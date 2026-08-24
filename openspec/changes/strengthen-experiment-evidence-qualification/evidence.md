@@ -189,10 +189,17 @@ Strict validation and direct comparison agree.
   uses `` `bug` `` while the test requires plain `bug`. The failure reproduces
   in the isolated four-test file. Neither the packet nor its test is part of this
   correction.
+- **Separate baseline resolution:** The owner authorized only the exact
+  classification-format correction. Commit `74df4c8` removed the backticks
+  without changing the advisory proposal's meaning or status. Its four focused
+  tests passed, and a fresh full fast-suite run then passed all 124 tests.
 
 ## Human Acceptance 1: An owner can apply the evidence boundary
 
-- **Result:** pending Change Review and owner decision.
+- **Result:** passed by explicit owner decision.
+- **Acceptance source:** The owner selected “Accept Human Acceptance 1” after
+  the guide, both standards, and all four lifecycle additions were rewritten,
+  independently read, corrected, and revalidated.
 - **Stable walkthrough:** `.openspec-kit/docs/experiment-readiness.md`.
 - **Raw-to-result example:** The guide defines `correctly_triaged`, derives
   `accuracy_percent` from accepted test issues, preserves the safe observation
@@ -202,6 +209,6 @@ Strict validation and direct comparison agree.
   unavailable runtime fact is a limitation or a stop, why manual scoring is
   rejected, and when recovery requires another decision?
 
-Independent review and owner acceptance remain separate from execution. This
-record grants no acceptance, completion, archive, experiment, publication, or
-external-effect authority.
+This acceptance applies only to Human Acceptance 1 for this reviewed delivery.
+It grants no completion, archive, experiment, publication, external-effect, or
+next-change authority.

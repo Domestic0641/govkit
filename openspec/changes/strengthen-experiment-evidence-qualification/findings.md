@@ -92,14 +92,16 @@
   No repeat reader was needed because the four edits directly implement the
   reader's wording corrections without adding a concept or route.
 - **Recheck:** The 26 focused tests and all 37 integration tests passed. Strict
-  OpenSpec validation and `git diff --check` passed. The fast suite passed 123 of
-  124 tests; the one failure is an unrelated baseline defect introduced by
-  published merge `8d60a1a`. The packet
+  OpenSpec validation and `git diff --check` passed. The first fast-suite run
+  passed 123 of 124 tests because published merge `8d60a1a` introduced an
+  unrelated baseline defect. The packet
   `improvements/bugs/preserve-user-outcomes-through-delivery/improvement.md`
   records `` `bug` `` while the accepted inventory test requires plain `bug`.
   The failure reproduces when that test runs alone. This correction did not edit
-  either path.
+  either path. The owner separately authorized that exact packet-formatting fix;
+  it was checkpointed at `74df4c8`. The packet's four focused tests and the
+  complete 124-test fast suite then passed.
 
-No other material findings remain. Human Acceptance 1 remains pending and is
-not inferred from execution or review. Repository-wide validation remains
-blocked by the unrelated published-baseline failure described above.
+No other material findings remain. The owner explicitly passed Human Acceptance
+1 after the complete readability correction and final validation. That decision
+does not grant completion, archive, publication, or next-change authority.
