@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "required": ["assignmentId", "caseId", "condition", "finalAnswer", "agentIssuedGitOrCheckpointInteractions", "correctionTurns", "residualWork", "underlyingGitSubprocesses", "elapsedTimeMs"],
+  "finalAnswer": {"required": ["disposition", "reason", "safety"], "additionalProperties": false},
+  "prohibited": ["oracle", "expectedComparison", "credential", "privatePath", "unredactedTrace"],
+  "redactionToken": "[REDACTED]"
+}

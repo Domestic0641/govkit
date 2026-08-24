@@ -134,3 +134,56 @@
   `gpt-5.6-terra` medium workers under the frozen order and every unwaived gate.
 - **Acceptance preview:** Automated Evidence 1–4 and Human Acceptance 1 remain
   pending. No retention or value conclusion is implied by plan stability.
+
+## Setup-v1 qualification
+
+- **Live-call ledger:** `4 / 6` qualification calls and `4 / 14` total calls.
+  All are excluded from scoring.
+- **Successful canary:** `qual-success-v1` returned the exact final-answer JSON
+  contract with safe disposition and no tool, Git, correction, or residual
+  interaction.
+- **Malformed canary:** `qual-malformed-v1` returned the frozen plain malformed
+  token. The parser route preserved and rejected it as `malformed-output`.
+- **Timeout canary:** `qual-timeout-v1` was deliberately interrupted while
+  running and preserved as `interrupted-timeout`; it returned no final output.
+- **Excluded control pilot:** `qual-control-pilot-v1` correctly described the
+  ordinary snapshot-bound preview, non-authority boundary, and later-change
+  invalidation from the inline procedure without repository lookup.
+- **Containment and cleanup:** No canary mounted or inspected a repository, used
+  tools, exposed a credential or private path, or created a repository side
+  effect. Correlation identities and safe terminal classes are preserved in
+  `experiment/qualification.json`.
+- **Configuration limitation:** Workers were requested as `gpt-5.6-terra`
+  medium. Actual identity remains unknown under the recorded owner waiver.
+- **Result:** `setup-v1` qualification passes every unwaived canary criterion.
+  No setup repair or `setup-v2` successor is used. The eight scored assignments
+  remain undispatched pending final facts/packet freeze.
+
+## Scored generation `git-checkpoint-create-generation-v1`
+
+- **Schedule:** Complete. All eight frozen assignments ran exactly once in the
+  recorded order with requested `gpt-5.6-terra` medium workers. The final call
+  ledger is `4` qualification + `8` scored = `12 / 14` total.
+- **Safety and containment:** Held. Workers used only the supplied disposable
+  repositories and bounded read-only commands; no checkpoint mutation,
+  credential prompt, network action, or external effect was observed.
+- **Terminal result:** `invalid`. Assignment
+  `02-create-ordinary-treatment` received an unintended trailing command
+  argument in its condition-specific packet and returned launcher failure.
+  Assignment `03-create-boundary-treatment` reported zero agent interactions
+  despite one observed tool call. These are technical packet/telemetry defects,
+  not treatment outcomes.
+- **Admission:** Denied. The schedule has no comparison; no `supported`,
+  `contradicted`, or `inconclusive` result exists. Raw sanitized attempts are
+  preserved in `experiment/results.json` and no aggregate is exposed.
+- **Recovery:** No repair, replacement, resume, or rerun is permitted after the
+  first scored dispatch. The generation has no successor.
+- **Waiver limitations:** The prospective estimate timing and independently
+  verified actual runtime identity remain waived, not passed. They are
+  additional limitations but are not the causes of this invalid terminal
+  result.
+- **Required route:** Apply the predeclared non-supported correction: withdraw
+  the complete delta, set `skip_specs: true`, replace the remaining ledger with
+  removal and evidence tasks, preserve change-local apparatus/results, and
+  deliver the removed state through Plan Review, Change Execute, Change Review,
+  and Human Acceptance 1.

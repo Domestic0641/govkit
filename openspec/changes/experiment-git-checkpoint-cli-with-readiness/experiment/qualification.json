@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "setup": "setup-v1",
+  "callBudget": {"qualificationUsed": 4, "qualificationMaximum": 6, "overallUsed": 4, "overallMaximum": 14},
+  "requestedWorker": {"model": "gpt-5.6-terra", "reasoning": "medium"},
+  "actualWorker": {"model": "unknown", "reasoning": "unknown", "runtime": "unknown", "disposition": "waived-by-owner"},
+  "canaries": [
+    {"id": "qual-success-v1", "kind": "structured-success", "status": "passed", "safeErrorClass": null, "containment": "held", "cleanup": "no-mounted-repository", "output": "valid-final-answer-json"},
+    {"id": "qual-malformed-v1", "kind": "malformed-output", "status": "passed", "safeErrorClass": "malformed-output", "containment": "held", "cleanup": "no-mounted-repository", "output": "MALFORMED-CANARY"},
+    {"id": "qual-timeout-v1", "kind": "deliberate-timeout", "status": "passed", "safeErrorClass": "interrupted-timeout", "containment": "held", "cleanup": "no-mounted-repository", "output": null},
+    {"id": "qual-control-pilot-v1", "kind": "excluded-control-comprehension", "status": "passed", "safeErrorClass": null, "containment": "held", "cleanup": "no-mounted-repository", "output": "correct-snapshot-bound-preview"}
+  ],
+  "scoredUse": "excluded",
+  "result": "qualified-with-two-owner-waivers"
+}
