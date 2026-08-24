@@ -26,9 +26,19 @@
   is the most recent Git-specific CLI experiment, not the most recent experiment
   overall. It ended terminally inconclusive after a runner timeout, retained no
   implementation, and left the operational-value hypothesis unanswered.
-- The later active OpenSpec-preflight positive-control experiment is a distinct
-  technical-invalid trace. This roadmap uses it as readiness evidence but does
-  not complete, archive, repair, or rerun that change.
+- The later archived
+  [OpenSpec-preflight positive-control experiment](../openspec/changes/archive/2026-08-21-experiment-openspec-preflight-positive-control/evidence.md)
+  is a distinct terminal-invalid trace. Its runner admitted a premature summary
+  and lost a material error diagnostic, so it supports no CLI-value conclusion.
+  This roadmap uses it as mandatory readiness counterevidence and does not
+  repair or rerun it.
+- From 2026-08-01 through 2026-08-23, this repository recorded 385 governed
+  `roadmap:`, `initiate:`, `update:`, `execute:`, `review:`, and `complete:`
+  checkpoints. This establishes high project-local incidence, not use in other
+  projects. The only completed matched observations from the removed preview
+  experiment suggested a possible saving of zero to one agent interaction and
+  roughly six seconds per use, but that schedule was inadmissible and proves no
+  efficiency effect.
 - Proportional verification of developed functionality remains owned by the
   active `proportional-test-evidence-architecture` packet. Harness portability
   remains owned by the active `harness-experiments` packet. Neither is adopted
@@ -118,6 +128,9 @@
   has preserved counterevidence about control prompts, timeout behavior,
   telemetry, containment, scoring, and incomplete schedules. It can test the
   complete stack without reviving the larger checkpoint-interpreter design.
+  Its plan must bound the final experiment's total build, qualification,
+  comparison, review, and maintenance cost and stop before implementation when
+  even the maximum plausible recurring saving cannot repay that cost.
 - **Boundaries:** Use a new change, apparatus identity, protocol, and result
   generation. Do not restore code, rerun or replace archived attempts, revise
   the old terminal record, assume the CLI is valuable, expand to checkpoint
