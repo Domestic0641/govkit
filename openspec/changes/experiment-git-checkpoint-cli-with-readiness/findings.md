@@ -11,9 +11,10 @@
   implementation would violate the confirmatory timing boundary. The historical
   roughly six-second observation is inadmissible and cannot repay the 7.2-second
   maximum-ceiling requirement or establish a lower bound.
-- **Disposition:** Valid pre-score stop. No qualification or scored call may be
-  dispatched. Route the exact terminal-removal correction through Change
-  Update and stable Plan Review.
+- **Disposition:** Valid pre-score stop under the unwaived plan. The owner
+  later waived prospective estimate timing and authorized the resumed bounded
+  experiment. This prerequisite remains waived, never passed, and its bias
+  limitation remains mandatory.
 
 ## Execution Finding 2: Actual model and runtime identity are unavailable
 
@@ -27,9 +28,56 @@
 - **Assessment:** Confirmed. The reviewed protocol requires the model and exact
   runtime identity to be bound before qualification. Requested configuration is
   not actual-configuration evidence.
-- **Disposition:** Independent stop before live qualification. Preserve zero
-  live calls and include the limitation in the terminal evidence and Change
-  Update packet.
+- **Disposition:** Independent stop under the unwaived plan. The owner later
+  waived actual runtime verification and authorized the resumed bounded
+  experiment. This prerequisite remains waived, never passed; requested
+  configuration must not be represented as host-verified actual configuration.
+
+## Owner override: resume the bounded experiment
+
+- **Target and result:** `experiment-git-checkpoint-cli-with-readiness`; resume
+  its frozen qualification and single scored generation.
+- **Authority:** Owner Direction, “Resume and waive both gates.”
+- **Waivers:** Execution Findings 1–2 prerequisites only: prospective estimate
+  timing and independent actual model/runtime identity.
+- **Risk record:** Post-implementation estimate bias and unverifiable actual
+  runtime identity limit attribution, reproducibility, review, and acceptance
+  interpretation. No other evidence, safety, containment, call, recovery,
+  review, or acceptance gate is waived.
+- **Route:** Change Update restores the build/comparison plan and delta, then
+  returns automatically to Plan Review before execution resumes.
+
+## Bounded Plan Review of the continuation override
+
+- **Entry:** Automatic handoff from owner-authorized Change Update.
+- **Immutable base:** `aa2c42cad169a51dea060a781ef55200b2fac6a6`.
+- **Working update checkpoint:** `a2ffc33` before safe review amendment.
+- **Review baseline:** The earlier stable build/comparison plan at `ee113ded`
+  plus the exact owner override of two prerequisites.
+- **Coverage:** `bounded`. The original plan and delta are restored; only the
+  estimate-timing and actual-runtime-verification dispositions change to
+  `waived`, with explicit risks and unchanged experiment boundaries.
+- **Rigor and mode:** Focused challenge, context-integrated Stage 1. The waiver
+  affects evidence strength but not safety, containment, permissions, corpus,
+  assignments, call ceilings, terminal states, scoring mechanics, review, or
+  acceptance. Bounded automatic Plan Review dispatches no isolated reviewer.
+- **Stage 1 result:** No material finding. The plan truthfully separates waiver
+  from pass, retains post-implementation timing bias and unverifiable-runtime
+  limitations, and preserves the simpler non-supported removal route.
+- **Stage 2 disposition:** No change after one mechanical EOF correction to the
+  restored delta. All five added requirements remain coherent with the design
+  and tasks. The override does not waive platform controls or permit a false
+  actual-configuration claim.
+- **Archive applicability:** OpenSpec 1.8.0 reports five purely `ADDED`
+  requirements and no accepted counterpart. The complete delta remains
+  archive-applicable only if retention is later supported, reviewed, and
+  accepted; every non-supported route still withdraws it before completion.
+- **Roadmap disposition:** No roadmap change. Item 3 remains Active with its
+  original objective, identity, sequence, dependencies, and boundaries.
+- **Result:** The override-corrected plan is stable and Plan-Reviewed. The
+  original exact execution Direction and owner-authorized continuation sequence
+  permit Change Execute to resume. Acceptance, completion, push, and
+  publication remain unauthorized.
 
 ## Bounded Plan Review of the terminal-removal correction
 

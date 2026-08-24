@@ -366,3 +366,30 @@ completion, push, and publication remain unauthorized.
   after plan stability a separately authorized/resumed Change Execute removal,
   automatic Change Review, Human Acceptance 1, and completion.
 - **Plan Review status:** Pending automatic review of this correction.
+
+## Owner override and resumed-experiment correction packet
+
+- **Source:** Owner Direction after the stable terminal-removal plan.
+- **Owner decision:** “Resume and waive both gates.”
+- **Waived prerequisites:** Prospective pre-build estimate timing and
+  independently verified actual model/reasoning/runtime identity for this
+  exact change and resumed bounded experiment.
+- **Known risks:** The cost estimate is post-implementation and carries timing
+  bias. Requested `gpt-5.6-terra` medium is not independently verified as
+  actual, limiting attribution and reproducibility.
+- **Changed protected meaning:** Restore the stable reviewed build/comparison
+  plan and complete delta, remove `skip_specs`, and permit the frozen route to
+  continue with both limitations explicit.
+- **Preserved protected meaning:** Item 3 objective and boundaries, new
+  identities, four cases and eight scored calls, call ceilings, assignment
+  order, containment, privacy, correctness and safety gates, terminal
+  exclusivity, one pre-score setup successor, no scored successor, review,
+  acceptance, and removal for a non-supported result remain unchanged.
+- **Affected paths and consequences:** Proposal, design, tasks, delta,
+  `.openspec.yaml`, plan review, findings, and evidence. This update neither
+  dispatches calls nor accepts or retains the CLI.
+- **Authorized sequence:** Change Update, automatic Plan Review, then resume
+  Change Execute through qualification and the single scored generation if the
+  plan is stable. No acceptance, completion, push, or publication is
+  authorized.
+- **Review status:** Pending automatic Plan Review.

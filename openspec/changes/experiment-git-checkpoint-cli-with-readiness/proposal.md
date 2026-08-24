@@ -1,35 +1,64 @@
 ## Why
 
-Roadmap Item 3 authorized one final bounded attempt to determine whether a
-small read-only Git checkpoint preview CLI could repay its complete cost. The
-execution reached a valid pre-score stop: a credible numeric cost estimate was
-not frozen before implementation began, and the actual model/runtime identity
-required by the protocol could not be verified. No qualification call, scored
-generation, comparison, or retention result exists.
+The Kit now has accepted rules for deciding whether an experiment is worth its
+cost and for checking the evidence route before scored observations begin. The
+Git checkpoint CLI question is a useful final test of those rules because two
+earlier candidate experiments and one positive-control comparison all ended
+without an admissible value result.
 
-The reviewed plan already required every pre-score stop to remove the
-experimental command and test, withdraw the delta, preserve the evidence, and
-reach an independently reviewed removed state before owner acceptance. This
-corrected plan applies that terminal route without reconstructing an estimate,
-repairing the stopped setup, or claiming value from deterministic correctness.
+The practical decision is whether to retain a small read-only CLI that previews
+an already-qualified checkpoint creation. At the pre-authoring base, this
+repository contained 385 governed lifecycle checkpoints dated 2026-08-01
+through 2026-08-23. That is strong local recurrence, not evidence about other
+projects. Earlier terminally inadmissible observations suggested at most one
+fewer agent interaction and roughly six seconds of elapsed saving per use;
+they prove no effect but make a small saving plausible.
+
+This final test uses a conservative 2,000-use local decision horizon, well
+below a one-year continuation of the observed local rate. Total measured
+implementation, apparatus, qualification, analysis, review, retained-test,
+and one-year maintenance allowance SHALL NOT exceed four maintainer-hours of
+equivalent effort or fourteen live model calls. Before build, the change stops
+validly if its estimate cannot fit that ceiling or if the minimum lower-bound
+whole-task saving needed to repay the estimate within 2,000 uses is not
+plausible. Direct Git tests cannot answer that whole-task question, so only a
+bounded comparison that passes this gate remains faithful evidence.
 
 ## What Changes
 
-- Remove `scripts/git-checkpoint-create-preview.mjs` and
-  `tests/git-checkpoint-create-preview.test.mjs`.
-- Preserve the change-local apparatus, deterministic observations, stop
-  findings, zero-call ledger, limitations, and removal evidence.
-- Prove that no accepted specification, test inventory entry, installed Kit
-  guidance, distribution surface, or permanent discovery surface retains or
-  advertises the experiment.
-- Return the removed state through Change Review and leave Human Acceptance 1
-  pending for the owner to accept the terminal evidence account.
+- Create a materially new experimental CLI, apparatus, protocol, and result
+  generation. Do not restore either removed checkpoint implementation.
+- Check the complete comparison route before scoring, including the control
+  wording, mounted inputs, assignments, output parsing, timeouts, safe
+  diagnostics, schedule locking, cleanup, containment, redaction, and final
+  result admission.
+- Compare the ordinary inline checkpoint procedure with the CLI on a small,
+  balanced set of checkpoint-create and mechanical-stop cases.
+- Measure both conditions from the moment the qualified facts are available
+  through the final usable answer, including condition-specific request work,
+  harness work, corrections, residual actions, and underlying Git work.
+- Permit at most one predetermined setup repair before scored dispatch. After
+  scored dispatch begins, do not repair, replace, resume, or rerun the
+  generation.
+- Keep correctness and safety as hard gates. Measure agent interactions,
+  correction turns, residual work, underlying Git work, elapsed time, supplied
+  context, request preparation, and maintenance cost without treating any one
+  compressed field as proof of value.
+- Retain the CLI only after independent Change Review and explicit owner
+  acceptance. Every stop, non-supported result, or owner rejection instead
+  returns through Change Update, Plan Review, Change Execute removal, Change
+  Review, and final owner acceptance of the reviewed removed state.
+- Keep the apparatus, raw sanitized results, and experiment evidence inside
+  this change. Do not change installed Kit guidance, checkpoint authority,
+  mutation rules, distribution, or permanent discovery surfaces.
 
 ## Capabilities
 
 ### New Capabilities
 
-None. The experiment earned no retained behavior contract.
+- `git-checkpoint-create-preview`: A small project-local command that inspects
+  and previews an already-qualified exact-path checkpoint creation without
+  mutating Git state or deciding governance authority.
 
 ### Modified Capabilities
 
@@ -37,49 +66,110 @@ None.
 
 ## Impact
 
-This is a behavior-preserving terminal cleanup with `skip_specs: true`. It
-changes only the experimental implementation/test and the change-local
-planning, apparatus, findings, and evidence records. It does not change the
-accepted checkpoint procedure, installed Kit content, distribution, roadmap
-strategy, another change, or any accepted specification.
+Planning anticipates one experimental script, a change-local apparatus and
+fixtures, focused tests, sanitized results, and lifecycle evidence. The
+experiment may make bounded model calls inside a contained runner only after a
+separate Change Execute instruction. It adds no runtime dependency and does not
+change accepted checkpoint instructions, lifecycle skills, installed Kit
+content, or distribution paths.
 
-The change remains the terminal delivery for Item 3 of the
+This change implements Item 3 of the
 [Evidence-driven experimentation roadmap](../../../roadmaps/evidence-driven-experimentation-roadmap.md).
-Item 3 stays Active until the removed state is delivered, reviewed, explicitly
-accepted, and completed through its retained lifecycle gates.
+Items 1 and 2 are Done. The active
+`make-planning-artifacts-owner-readable` change has a separate planning write
+set; future execution must recheck overlap and sequence any shared test-
+inventory surface.
+
+The owner confirmed this protected planning meaning with “Confirm planning
+scope.” That confirmation authorizes the complete first plan, its mechanical
+roadmap transition, checkpoint, and automatic Plan Review. It does not
+authorize implementation, model calls, experiment execution, retention,
+acceptance, completion, push, or publication.
+
+## Owner-authorized continuation override
+
+The owner directed “Resume and waive both gates.” For this target and the
+result of continuing the bounded qualification and scored experiment:
+
+- prospective pre-build estimate timing is **waived**, not passed. The recorded
+  estimate and break-even ledger are post-implementation and carry timing bias;
+  they cannot be represented as prospectively confirmatory; and
+- independent verification of actual model, reasoning, executable/version,
+  and runtime identity is **waived**, not passed. Calls request
+  `gpt-5.6-terra` with medium reasoning, but attribution and reproducibility
+  remain limited to that requested configuration.
+
+The override does not waive correctness, safety, containment, privacy,
+assignment-before-dispatch, terminal-state exclusivity, call ceilings,
+no-rerun rules, independent review, Human Acceptance 1, or any platform
+control. Every comparison and acceptance presentation must carry both
+limitations.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: The pre-score stop remains attributable
+### Automated Evidence 1: The experiment is worthwhile and ready before scoring
 
-- **Check:** Inspect the frozen identities, zero-call ledger, missing pre-build
-  estimate timing, unavailable actual runtime identity, predecessor
-  counterevidence, and recorded stop before any qualification or scored call.
-- **Expected result:** The record supports only a valid pre-score stop. It
-  exposes no generation state or comparison and cannot support retention.
+- **Check:** Reapply the value gate, bind the exact decision and stop point,
+  inspect the real route, run independent known-answer checks and selected
+  failures, and qualify the contained agent runner before any scored dispatch.
+- **Expected result:** The cheapest faithful route, relevant omissions, setup
+  identity, assignments, diagnostics, summary lock, containment, privacy, and
+  finite pre-score recovery limit are explicit and pass. The estimate fits the
+  four-hour total ceiling and has a plausible lower-bound break-even within the
+  2,000-use horizon. Otherwise the change records a valid pre-score stop,
+  starts no scored generation, and enters the reviewed removal route.
 
-### Automated Evidence 2: Experimental behavior is removed
+### Automated Evidence 2: The CLI is exact and read-only
 
-- **Check:** Inspect source, tests, inventory, delta artifacts, accepted specs,
-  documentation, installed Kit paths, and distribution roots.
-- **Expected result:** The CLI, focused test, and complete delta are absent;
-  `skip_specs: true` is coherent; no accepted or advertised capability remains.
+- **Check:** Exercise supported create previews and material malformed, stale,
+  conflicting, hostile-configuration, path-fidelity, identity, and topology
+  failures in disposable real repositories while comparing before-and-after
+  repository identities.
+- **Expected result:** A preview requires byte-exact staged-set equality,
+  preserves the caller's exact path order in output, and reports only the
+  qualified create effect. Every unsafe or unresolved case stops with a
+  bounded diagnostic. Worktree, index, refs, configuration, hooks, objects,
+  and observed external-effect proxies remain unchanged.
 
-### Automated Evidence 3: The terminal repository is valid
+### Automated Evidence 3: One scored generation reaches an honest result
 
-- **Check:** Run strict OpenSpec validation, applicable repository tests, JSON
-  and link checks, distribution checks, exact-path inspection, and
-  `git diff --check`.
-- **Expected result:** The removed state passes without weakening existing
-  checkpoint behavior or altering unrelated surfaces.
+- **Check:** Freeze a balanced corpus, independent Git oracle, control and
+  treatment packets, assignments, schedule, scorer, measures, admission rules,
+  and call ceiling before dispatch. Run one generation and preserve every
+  terminal attempt.
+- **Expected result:** The generation reaches exactly one terminal state:
+  `complete`, `invalid`, or `failed-safety`. Only `complete` yields one
+  `supported`, `contradicted`, or `inconclusive` comparison. A missing,
+  duplicate, malformed, timed-out, unsafe, prematurely summarized, or otherwise
+  inadmissible schedule yields no comparison and cannot be repaired or rerun.
+  Support additionally requires favorable direction in both pairs of each
+  class, no material paired regression, and credible whole-task break-even
+  after all shifted, build, review, retained-test, and maintenance work. Pair
+  discordance or unaccountable cost is `inconclusive`.
 
-### Human Acceptance 1: The owner accepts the reviewed terminal state
+### Automated Evidence 4: The terminal repository matches the result
 
-- **Observation or decision:** After independent Change Review, inspect the
-  stop reasons, zero-call record, preserved deterministic evidence, removed
-  implementation, limitations, and absence proof.
-- **Expected result:** The owner explicitly accepts or rejects the reviewed
-  removed state and evidence account without treating the prototype's
-  deterministic correctness as experiment-value evidence.
-- **Timing:** After Automated Evidence 1–3 and Change Review pass, before
-  completion.
+- **Check:** Inspect the implementation, delta, accepted specs, test inventory,
+  documentation, installed paths, distribution manifest, and archived evidence
+  before delivery.
+- **Expected result:** A retention candidate contains only the reviewed CLI and
+  its necessary tests. Every other result produces an exact Change Update
+  packet that withdraws the delta, sets `skip_specs: true`, and replaces the
+  ledger with terminal removal and evidence tasks. Removal is then implemented
+  and independently reviewed. In both families the apparatus and raw evidence
+  remain change-local and no installed or distributed Kit surface advertises
+  the experiment.
+
+### Human Acceptance 1: The owner decides whether the CLI earns retention
+
+- **Observation or decision:** After independent Change Review, the owner
+  compares correctness, safety, whole-task work, elapsed time, supplied
+  context, corrections, residual work, maintenance cost, counterevidence, and
+  the small-sample limits.
+- **Expected result:** The owner explicitly accepts retention or rejects it
+  without relying on prompt compression, field count, hidden Git subprocesses,
+  or a claim broader than the tested conditions. Rejection is removal authority,
+  not acceptance: after the complete correction, removal, and review sequence,
+  the owner separately accepts the reviewed removed state and evidence account.
+- **Timing:** After Automated Evidence 1–4 and Change Review pass, before
+  acceptance or completion.
