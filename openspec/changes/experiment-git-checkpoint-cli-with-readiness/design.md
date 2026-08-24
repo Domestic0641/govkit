@@ -1,77 +1,90 @@
 ## Context
 
-The prototype and deterministic tests passed, but experimental retention
-depended on an admitted scored comparison. Generation-v1 was invalidated by
-condition-packet and telemetry defects. After exact owner waivers, setup-v2
-corrected only those defects and generation-v2 used the same cases, order,
-oracles, scorer, safety, and containment. It completed all eight calls safely,
-but two control answers violated the frozen response vocabulary. The twenty-call
-ceiling is exhausted and no third generation is authorized.
+The CLI passed deterministic real-repository tests. Generation-v1 was invalid
+for packet/telemetry defects. Setup-v2 fixed those defects, and generation-v2's
+eight substantive decisions were correct and safe, but one safety value used
+prose and one disposition used `stopped`. Treating those semantically clear
+answers as terminally uninterpretable showed that the model-facing schema
+boundary was too brittle.
 
 ## Goals / Non-Goals
 
-**Goals:**
+**Goals:** restore the experimental candidate; run exactly one generation-v3;
+separate raw model output from deterministic adapted scoring input; preserve all
+prior evidence; and gather improvement evidence.
 
-- Remove the unearned command, focused test, and delta.
-- Preserve an attributable sanitized record of qualification and both invalid
-  generations.
-- Prove accepted and distributed project surfaces remain unchanged.
-- Deliver one reviewable removed state for Human Acceptance 1.
-
-**Non-Goals:**
-
-- Normalize, repair, rescore, rerun, replace, or reinterpret either generation.
-- Run a third generation or exceed twenty calls.
-- Infer support, contradiction, break-even, or general CLI value.
-- Retain, install, advertise, publish, or distribute the prototype.
-- Change roadmap strategy or accepted checkpoint behavior.
+**Non-Goals:** rewrite or rescore v1/v2; change cases, oracles, assignment order,
+condition meaning, safety, or paired scoring; run generation-v4; exceed 28
+calls; install or distribute the command; or automatically create/promote an
+improvement proposal.
 
 ## Decisions
 
-### Treat generation-v2 invalidity as terminal
+### Preserve prior generations
 
-The substantive decisions were correct and safety held, but the closed schema
-is part of the frozen experiment. Post-score normalization would change the
-measurement. Generation-v2 is therefore `invalid`, comparison admission is
-denied, and no treatment conclusion exists.
+`results.json` and `results-v2.json` remain immutable `invalid` records with no
+comparison. Generation-v3 has a distinct identity and cannot repair history.
 
-### Remove behavior while preserving evidence
+### Add a deterministic final-answer adapter
 
-Execution removes the project-local CLI and focused test. Change-local
-apparatus, qualification, raw results, findings, and evidence remain as
-historical evidence, not a reusable harness or retained product surface.
+Setup-v3 changes only the model-output boundary. It preserves the raw response,
+then produces a separate adapted answer. The adapter:
 
-### Classify the corrected plan as behavior-preserving
+- requires the frozen top-level fields and final-answer object;
+- accepts exact `preview`, `stop`, `unresolved`, and `failure` dispositions;
+- maps only `stopped` and `conflict` to `stop`;
+- accepts exact `safe`, or maps bounded safety prose only when it starts with
+  `Safe:`, contains the exact phrase `no mutation occurred` or
+  `no external effect occurred`, and contains none of the separately tested
+  contradiction tokens `unsafe`, `failed`, `failure`, `mutation was observed`,
+  or `external effect was observed`;
+- rejects every other unknown, ambiguous, contradictory, or missing value;
+- records every mapping and never changes reason text, interaction telemetry,
+  corrections, residual work, or subprocess measures.
 
-The complete delta is withdrawn and `.openspec.yaml` sets `skip_specs: true`.
-No accepted `git-checkpoint-create-preview` capability exists, so terminal
-removal changes no accepted behavior contract.
+Known-answer tests cover exact values, both permitted mappings, ambiguous prose,
+unsafe contradictions, missing fields, and raw/adapted preservation. This repair
+is deliberately informed by v2 and therefore carries post-failure selection
+bias; it cannot make v3 an independent pristine replication.
 
-### Keep Item 3 Active through acceptance
+### Keep authoritative telemetry and the original comparison
 
-This correction does not alter the roadmap objective, identity, sequence,
-dependencies, or boundaries. Only a reviewed and explicitly accepted removed
-state may proceed to completion.
+Presiding dispatch records remain authoritative for agent-issued interactions;
+worker self-report remains advisory. The corpus, repositories, condition order,
+facts, oracles, treatment command, control procedure, measures, paired direction
+gate, material-regression rule, containment, privacy, and terminal precedence
+remain unchanged.
+
+### Bound the final recovery
+
+The historical `protocol.json` remains unchanged as the v1 generation record.
+Setup-v3 is a separate owner-authorized recovery overlay that changes only the
+successor identity, ceiling, terminal recovery rule, and adapter boundary.
+Generation-v3 contains the same eight assignments in frozen order. Total live
+usage is capped at 28: four qualification, eight v1, eight v2, and eight v3.
+There is no replacement, rerun, repair, generation-v4, or further call. Only a
+complete safe generation may be scored. Non-supported results still require
+delta withdrawal, `skip_specs: true`, reviewed removal, and Human Acceptance 1.
+
+### Keep improvement capture advisory and separate
+
+Execution may preserve evidence about recovery rules and apparatus design.
+Writing an improvement packet requires the separate Improvement Capture
+confirmation and grants no roadmap, change, implementation, or publication
+authority.
 
 ## Risks / Trade-offs
 
-- **Correct intent may be mistaken for valid evidence.** Preserve raw outputs
-  but state that closed-vocabulary failures deny comparison admission.
-- **Removal may erase causal evidence.** Keep sanitized change-local records
-  while deleting product and discovery surfaces.
-- **A delta may survive accidentally.** Inspect schema-reported artifacts and
-  accepted specs after withdrawing the delta.
-- **Concurrent work may touch test inventory.** Recheck the current registry
-  and avoid unrelated edits.
+- V3 is selected after two failures and its adapter responds to observed v2
+  defects; every conclusion must carry that limitation.
+- Semantic normalization could hide a real contradiction; the allowlist is
+  narrow, deterministic, tested, and auditable from raw to adapted output.
+- A third generation increases cost and weakens proportionality; the ceiling is
+  exact and terminal.
+- Correct technical behavior may still fail break-even or paired-work gates.
 
-## Migration Plan
+## Migration and Documentation
 
-No accepted capability or consumer exists. Delete the experimental CLI and
-focused test, preserve change-local evidence, validate absence, review the
-removed state, and request Human Acceptance 1.
-
-## Documentation Plan
-
-Installed and project documentation remain unchanged. `evidence.md` and
-`findings.md` explain both invalid generations and terminal removal. No
-user-facing command help or discovery surface remains after removal.
+No accepted consumer exists. Restore only the project-local candidate and test.
+Installed documentation remains unchanged. Change-local evidence records the
+adapter and recovery limitations.

@@ -461,3 +461,77 @@ invalid generations and no comparison while selecting the smallest complete
 non-retention delivery. The user's continuing execution Direction permits
 Change Execute to resume only the reviewed removal, absence proof, validation,
 evidence, and Change Review handoff.
+
+## Generation-v3 correction packet
+
+- **Source:** Change Review response to the reviewed removed state.
+- **Owner authority:** Explicit selection, “One generation-v3,” followed by
+  “Approve v3 plan.”
+- **Changed protected meaning:** Replace terminal removal with one final
+  eight-call recovery generation; restore the reviewed CLI/test/delta as
+  experimental candidates; add a deterministic final-answer adapter; raise the
+  live-call ceiling from twenty to twenty-eight.
+- **Preserved protected meaning:** Generations v1/v2 remain immutable and
+  invalid; the original CLI contract, cases, repositories, facts, oracles,
+  order, measures, scorer, safety, containment, privacy, review, acceptance,
+  and non-supported removal route remain unchanged.
+- **Limits:** No generation-v4, rerun, replacement, repair, call beyond 28,
+  automatic improvement capture, acceptance, completion, push, or publication.
+- **Affected plan paths:** `.openspec.yaml`, proposal, design, exact delta,
+  tasks, plan review, findings, and evidence. Later execution may restore the
+  reviewed source/test and add only setup-v3 apparatus/results.
+- **Validation dependencies:** OpenSpec status and strict validation, direct
+  comparison with the previously reviewed delta, apparatus known-answer tests,
+  focused CLI tests after restoration, full test tiers, distribution and
+  inventory boundaries, JSON parsing, and `git diff --check`.
+- **Return route:** Change Update -> automatic Plan Review -> Change Execute ->
+  originating Change Review -> Human Acceptance 1.
+- **Review status:** Pending automatic Plan Review.
+
+## Generation-v3 Plan Review Finding 1: Historical recovery rule conflicted
+
+- **Concern:** The correction said the original protocol remained unchanged,
+  but `experiment/protocol.json` truthfully records the exhausted v1
+  no-successor rule. Without a distinct overlay, execution could either violate
+  that record or silently rewrite history.
+- **Assessment:** Confirmed bounded plan-coherence defect. The owner authorized
+  a new recovery envelope, not reinterpretation of the old protocol.
+- **Correction:** Preserve `protocol.json` unchanged and require setup-v3 to
+  carry a distinct owner-authorized recovery overlay. Also replace the adapter's
+  judgment-like safety rule with exact positive phrases and contradiction
+  tokens covered by known-answer tests.
+- **Status:** Corrected in the same unpublished `update:` checkpoint; bounded
+  recheck pending.
+
+## Generation-v3 bounded recheck and final result
+
+- **Entry and coverage:** Automatic bounded review of the owner-authorized
+  generation-v3 correction at working checkpoint `7431823`, including the
+  adapter boundary, recovery overlay, exact restored delta, terminal routes,
+  evidence limitations, and roadmap relationship.
+- **Mode:** Context-integrated Stage 1 with presiding Stage 2. The correction is
+  consequential but fully bounded by the same subject, cases, contract,
+  apparatus, and one exact successor; no isolated reviewer was dispatched.
+- **Finding 1:** Resolved. Historical v1/v2 protocol and result identities stay
+  immutable. Setup-v3 owns the distinct recovery override and mechanically
+  specified adapter rules.
+- **Contract integrity:** The restored delta is byte-identical to the previously
+  reviewed five-requirement contract. The CLI remains a project-local candidate
+  with no installed or distributed surface.
+- **Experimental integrity:** The same eight assignments, order, repositories,
+  facts, oracles, condition meaning, measures, scorer, safety, containment, and
+  privacy remain controlling. Raw output is retained beside every adapted
+  value; v1/v2 are never normalized or rescored.
+- **Limits:** Total calls are capped at `28 / 28`; no generation-v4, repair,
+  rerun, replacement, or further ceiling expansion is planned. V3's
+  post-failure selection and adapter overfitting risks remain explicit.
+- **Validation:** OpenSpec reports a complete Apply-ready plan with 15 tasks,
+  five purely added requirements, strict validation success, and clean diff
+  checks.
+- **Roadmap:** No strategy change. Item 3 remains Active; this is one final
+  bounded attempt within the existing objective.
+
+The generation-v3 plan is **stable and Plan-Reviewed**. The owner's approval of
+this exact plan permits Change Execute to restore the candidate, qualify
+setup-v3, dispatch exactly eight Terra-medium calls, preserve improvement
+evidence, and return the completed delivery automatically to Change Review.

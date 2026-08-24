@@ -332,3 +332,25 @@
 - **Expected result:** Acceptance authorizes the separate Change Complete
   preflight. Rejection returns one exact correction request through the governed
   review route. Acceptance is pending and is not inferred from continuation.
+
+## Owner-authorized generation-v3 correction
+
+- **Decision:** The owner rejected terminal acceptance and authorized exactly
+  one eight-call generation-v3.
+- **Ceiling:** Total live calls increase from twenty to twenty-eight: four
+  qualification, eight generation-v1, eight generation-v2, and eight
+  generation-v3. No generation-v4, replacement, repair, or call beyond 28 is
+  authorized.
+- **Correction:** Restore the reviewed CLI, focused test, and exact delta as
+  experimental candidates. Add only a deterministic raw-to-adapted final-answer
+  boundary with frozen semantic mappings and independent known-answer tests.
+- **Preserved evidence:** Generations v1/v2 remain immutable `invalid`, safety
+  held, comparisons denied, and unavailable for normalization or rescoring.
+- **Limitations:** Generation-v3 and its adapter are selected after observing
+  both earlier failures. This weakens independence and proportionality and must
+  remain explicit in scoring, review, and Human Acceptance 1.
+- **Improvement evidence:** Read-only investigation found that accepted recovery
+  rules permit bounded successors but do not require executable vocabulary
+  qualification, semantic-versus-serialization classification, or fault-specific
+  budgets. This supports a separate advisory improvement proposal; no packet or
+  lifecycle effect is created by this evidence record.
