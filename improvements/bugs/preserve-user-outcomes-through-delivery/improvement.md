@@ -43,6 +43,22 @@ The durable change records show four contributing conditions:
 - synthetic fixtures started after the hardest usability problem had already
   been solved manually.
 
+A second project incident shows a different failure mode through the same
+general outcome-preservation gap. A governed diagnostic change promised to
+assess competing causes and recommend a solution from evidence. A read-only
+setup check found an inconsistent recovery prerequisite before any diagnostic
+arm ran. The plan allowed that arm-level `incompatible` result to make the
+core implementation, observation, and proof tasks `not applicable`; the task
+ledger then appeared complete, and review accepted a next-step recommendation
+even though the cause remained unresolved and no tested condition supported a
+solution.
+
+This second incident does not show that negative or terminal results are
+generally unsuitable completion evidence. It shows one way a technically
+honest subordinate stop can be mistaken for satisfaction of a broader change
+outcome when the plan, task ledger, evidence labels, review, and acceptance do
+not keep those meanings separate.
+
 Detailed sanitized evidence is recorded in `evidence.md`. The evidence comes
 from one project and cannot establish prevalence across all Governance Kit
 users, but it demonstrates a complete failure path through existing gates.
@@ -91,6 +107,33 @@ to require the following when user workflow or operational burden is material:
 This would catch locally coherent solutions that are globally misaligned,
 reduce late rework, and make safety constraints easier to evaluate without
 weakening them.
+
+### Possible mitigations suggested by the second incident
+
+The second incident suggests additional ideas worth evaluating if this packet
+is adopted. They are hypotheses for design and compatibility review, not
+generally recommended Kit requirements:
+
+- Distinguish completion of a diagnostic arm, evidence obligation, or task
+  branch from satisfaction of the confirmed change outcome.
+- Ask planning to state which negative results are useful terminal outcomes
+  and which instead leave the promised outcome unresolved.
+- Classify a failed prerequisite as safely repairable in scope,
+  authority-blocked, intrinsically incompatible, or genuinely irrelevant
+  before using it to mark later work `not applicable`.
+- Treat a safely repairable prerequisite as unfinished work unless the owner
+  confirms a different bounded outcome.
+- Have review map each material terminal result back to the confirmed outcome
+  before presenting acceptance or completion.
+- Compose these checks with experiment-readiness rules that already separate
+  setup qualification, a complete run, and an admissible conclusion, rather
+  than defining a second experiment-state model.
+
+These ideas require comparison with existing minimum-sufficiency, evidence,
+experiment, review, acceptance, and completion rules. The evidence does not
+establish that every negative result needs reopening, that every prerequisite
+belongs in scope, or that one fixed terminal-result vocabulary should govern
+all changes.
 
 ### Converge on intent before protecting it
 
@@ -175,7 +218,7 @@ recovery, or refusal requirements. It does not require full live acceptance for
 every change or authorize agents to infer secrets, institutional decisions, or
 privileged effects.
 
-The packet contains sanitized evidence from one project. It omits private
-hostnames, routes, credentials, configuration values, personal data, and
-unrelated operational history. Capture grants no roadmap adoption, OpenSpec
-change, implementation, remote submission, publication, or deployment.
+The packet contains two sanitized failure paths from one project. It omits
+private hostnames, routes, credentials, configuration values, personal data,
+and unrelated operational history. Capture grants no roadmap adoption,
+OpenSpec change, implementation, remote submission, publication, or deployment.

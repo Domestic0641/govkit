@@ -54,6 +54,68 @@ The failure pattern can be evaluated without reproducing private operations:
 In the observed case, the component-level mechanism passed while this
 entry-point comparison failed immediately.
 
+## Second observed failure mode: terminal evidence without outcome satisfaction
+
+A later governed diagnostic change in the same project provides a distinct
+comparison:
+
+1. The owner clarified that the change should assess competing causes and
+   recommend a solution from evidence rather than presuppose one repair.
+2. The reviewed plan allowed an early `incompatible` result when no faithful
+   safe diagnostic arm was available.
+3. A read-only setup check found that an active recovery baseline and its
+   recovery copy were inconsistent.
+4. No diagnostic arm was implemented or run under that result. No attended
+   authentication attempt, service change, reboot, protected-consumer check,
+   or permanent repair occurred.
+5. The preserved evidence explicitly said that the root cause remained
+   unproven and described recovery-baseline repair followed by a diagnostic arm
+   as the next action.
+6. Core arm implementation, live observation, restoration, and final
+   recommendation tasks were nevertheless marked complete through
+   `not applicable` or the arm-level `incompatible` result.
+7. Mechanical task progress became complete, and review treated the recorded
+   next action as an evidence-backed recommendation sufficient for owner
+   acceptance.
+8. The owner later rejected that interpretation because neither the requested
+   cause assessment nor a solution supported by tested conditions had been
+   produced.
+
+This incident separates several claims that the recorded completion had
+collapsed:
+
+- The recovery prerequisite inconsistency was a supported technical finding.
+- The selected diagnostic arm did not qualify or run.
+- No tested explanation supported a causal conclusion.
+- A proposal for further recovery and diagnosis was a next investigation step,
+  not a solution recommendation supported by the planned experiment.
+- Honest termination of the arm record did not by itself establish completion
+  of the broader diagnostic outcome.
+
+The recently introduced experiment-readiness rules are relevant
+counterevidence to a broad Kit defect claim. They distinguish setup checks from
+a complete generation and prohibit comparisons from invalid or safety-failed
+runs. Applied to this incident, they could prevent the unrun arm from supporting
+a causal comparison. They do not by themselves establish how every parent
+change should treat a negative subordinate result, a repairable prerequisite,
+or a reasoned `not applicable` result.
+
+## Possible evaluation questions
+
+If the proposal is later adopted, the second incident could be used to examine
+these questions without presupposing their answers:
+
+1. When is a negative result itself the useful outcome promised by a change?
+2. When does a failed prerequisite leave the outcome unfinished rather than
+   make later work inapplicable?
+3. What evidence distinguishes an intrinsically incompatible diagnostic from a
+   safely repairable setup defect?
+4. At which lifecycle gate should subordinate terminal results be mapped to the
+   confirmed outcome?
+5. Can the existing experiment-readiness, minimum-sufficiency, review, and
+   completion rules be composed to close the gap without adding a parallel
+   status model?
+
 ## Intent-convergence comparison
 
 The recorded owner outcome emphasized simplification and automation of a setup
@@ -84,9 +146,13 @@ misalignment without requiring privileged mutation.
 
 ## Limitations
 
-- This is one detailed incident, not prevalence evidence.
+- These are two detailed incidents from one project, not prevalence evidence.
 - Private values and host topology are intentionally omitted.
-- The evidence demonstrates that current gates permit the failure; it does not
-  prove that every governed change with a human workflow will fail similarly.
+- The evidence demonstrates two ways current gates permitted outcome drift; it
+  does not prove that every governed change, negative result, failed
+  prerequisite, or human workflow will fail similarly.
+- The second incident does not establish that its possible mitigations should
+  be adopted generally or that the enhanced experiment rules are insufficient
+  for every experiment.
 - The recommended Governance Kit changes still require design, compatibility
   review, and proportional testing before adoption.
