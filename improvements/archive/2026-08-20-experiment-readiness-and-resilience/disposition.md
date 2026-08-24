@@ -5,7 +5,7 @@
   experimentation roadmap and its two proposal adoptions
 - **Disposition:** Adopted intact as advisory evidence and design support
 - **Destination:**
-  [`evidence-driven-experimentation`](../../../roadmaps/evidence-driven-experimentation-roadmap.md)
+  [`evidence-driven-experimentation`](../../../roadmaps/archive/2026-08-24-evidence-driven-experimentation/evidence-driven-experimentation-roadmap.md)
 
 The roadmap selects a minimum experiment-readiness and resilient-recovery
 contract as its second bounded outcome. Adoption does not authorize a universal

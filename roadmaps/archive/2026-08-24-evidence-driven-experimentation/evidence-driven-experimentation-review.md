@@ -1,10 +1,10 @@
 # Evidence-driven experimentation roadmap review
 
 This project-owned record holds the current reviewed baseline for the
-[evidence-driven experimentation roadmap](../evidence-driven-experimentation-roadmap.md).
+[evidence-driven experimentation roadmap](evidence-driven-experimentation-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 Earlier complete review episodes remain directly available from the
-[review archive index](README.md).
+[review archive index](../../reviews/README.md).
 
 ## Item 3 evidence correction
 

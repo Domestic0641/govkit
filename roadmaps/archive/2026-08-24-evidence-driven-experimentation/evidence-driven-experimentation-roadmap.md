@@ -12,22 +12,22 @@
 ## Evidence and constraints
 
 - The archived
-  [evidence-driven project exploration packet](../improvements/archive/2026-08-20-enhanced-project-exploration/improvement.md)
+  [evidence-driven project exploration packet](../../../improvements/archive/2026-08-20-enhanced-project-exploration/improvement.md)
   distinguishes hypothesis development from testing and supplies the
   proportional experiment-decision gate. Its broader advisory ideas do not
   become roadmap scope unless this roadmap selects them explicitly.
 - The archived
-  [experiment-readiness packet](../improvements/archive/2026-08-20-experiment-readiness-and-resilience/improvement.md)
+  [experiment-readiness packet](../../../improvements/archive/2026-08-20-experiment-readiness-and-resilience/improvement.md)
   derives a minimum readiness and recovery contract from two invalid or
   inconclusive experiment traces. It does not prove that every experiment needs
   one apparatus or fault matrix.
 - The archived
-  [checkpoint-preview experiment](../openspec/changes/archive/2026-08-20-experiment-exact-path-checkpoint-preview/evidence.md)
+  [checkpoint-preview experiment](../../../openspec/changes/archive/2026-08-20-experiment-exact-path-checkpoint-preview/evidence.md)
   is the most recent Git-specific CLI experiment, not the most recent experiment
   overall. It ended terminally inconclusive after a runner timeout, retained no
   implementation, and left the operational-value hypothesis unanswered.
 - The later archived
-  [OpenSpec-preflight positive-control experiment](../openspec/changes/archive/2026-08-21-experiment-openspec-preflight-positive-control/evidence.md)
+  [OpenSpec-preflight positive-control experiment](../../../openspec/changes/archive/2026-08-21-experiment-openspec-preflight-positive-control/evidence.md)
   is a distinct terminal-invalid trace. Its runner admitted a premature summary
   and lost a material error diagnostic, so it supports no CLI-value conclusion.
   This roadmap uses it as mandatory readiness counterevidence and does not
@@ -54,7 +54,7 @@
 - **Status:** Done; accepted specifications are synchronized and the completed
   change is archived.
 - **Change:**
-  [`establish-proportional-evidence-driven-exploration`](../openspec/changes/archive/2026-08-22-establish-proportional-evidence-driven-exploration/proposal.md)
+  [`establish-proportional-evidence-driven-exploration`](../../../openspec/changes/archive/2026-08-22-establish-proportional-evidence-driven-exploration/proposal.md)
 - **Outcome:** One thin, project-neutral exploration contract scales creative
   problem, audience, desired-outcome, and alternative development to the
   decision; grounds them in applicable project evidence and, when material,
@@ -86,7 +86,7 @@
 - **Status:** Done; accepted specifications are synchronized and the completed
   change is archived.
 - **Change:**
-  [`establish-experiment-readiness-and-resilient-recovery`](../openspec/changes/archive/2026-08-23-establish-experiment-readiness-and-resilient-recovery/proposal.md)
+  [`establish-experiment-readiness-and-resilient-recovery`](../../../openspec/changes/archive/2026-08-23-establish-experiment-readiness-and-resilient-recovery/proposal.md)
 - **Outcome:** Warranted experiments qualify their decision-critical components
   and exact production evidence path before scoring, retain privacy-safe causal
   diagnostics, enforce exclusive terminal states, and preserve invalid
@@ -108,9 +108,10 @@
 
 ### 3. Test the complete stack with a Git-operations CLI experiment
 
-- **Status:** Active
+- **Status:** Done; the accepted experiment reached a valid contradicted result,
+  removed the unearned CLI, and archived the completed change.
 - **Change:**
-  [`experiment-git-checkpoint-cli-with-readiness`](../openspec/changes/experiment-git-checkpoint-cli-with-readiness/proposal.md)
+  [`experiment-git-checkpoint-cli-with-readiness`](../../../openspec/changes/archive/2026-08-24-experiment-git-checkpoint-cli-with-readiness/proposal.md)
 - **Outcome:** A materially new successor to
   `experiment-exact-path-checkpoint-preview` applies the accepted decision and
   readiness contracts to determine whether a small read-only Git checkpoint
@@ -171,11 +172,9 @@
 ## Review record
 
 Roadmap review evidence is preserved in the
-[dedicated review record](reviews/evidence-driven-experimentation-review.md).
+[dedicated review record](evidence-driven-experimentation-review.md).
 
 ## Next governed action
 
-Item 3 has completed delivery and remains Active. Its next governed action is
-[Change Review](../.agents/skills/osgk-change-review/SKILL.md) for
-`experiment-git-checkpoint-cli-with-readiness`; delivery grants no acceptance,
-completion, push, or publication authority.
+None. All three items are Done, the objective is realized, and this roadmap and
+its review record are archived.

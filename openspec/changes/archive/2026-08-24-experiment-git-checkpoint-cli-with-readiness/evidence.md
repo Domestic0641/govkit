@@ -459,3 +459,27 @@
 - **Separate effect:** The same direction separately approves capture of the
   previewed advisory improvement packet. That capture grants no implementation,
   roadmap, change, completion, push, or publication authority.
+
+## Change Complete result
+
+- **Authority:** Owner direction, “Complete and archive change,” after passed
+  Change Review and Human Acceptance 1.
+- **OpenSpec archive:** Passed transactionally. The active change moved to
+  `openspec/changes/archive/2026-08-24-experiment-git-checkpoint-cli-with-readiness`.
+  Structured output reported `specsUpdated: false`, as required by the reviewed
+  `skip_specs: true` terminal state. No warning or rollback occurred.
+- **Roadmap effect:** Item 3 was the accepted final item. It is marked Done with
+  its valid contradicted outcome, and the realized roadmap plus review record
+  moved together to
+  `roadmaps/archive/2026-08-24-evidence-driven-experimentation/`. No successor
+  work was started.
+- **Links:** Affected roadmap and adopted-packet links were rewritten to the
+  archived locations; historical plain-text path observations remain historical
+  evidence rather than live links.
+- **Improvement packet:** The separately accepted advisory packet remains active
+  at `improvements/features/experiment-recovery-and-schema-qualification/` and
+  receives no adoption or implementation effect from completion.
+- **Validation:** Passed. Active-source absence and exact archive presence checks
+  passed; strict OpenSpec validation passed `19 / 19`; focused roadmap,
+  documentation, review-trace, improvement-organization, and integration-link
+  tests passed `17 / 17`; affected links resolve and `git diff --check` passes.

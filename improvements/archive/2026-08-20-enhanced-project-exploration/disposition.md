@@ -5,7 +5,7 @@
   experimentation roadmap and its two proposal adoptions
 - **Disposition:** Adopted intact as advisory evidence and design support
 - **Destination:**
-  [`evidence-driven-experimentation`](../../../roadmaps/evidence-driven-experimentation-roadmap.md)
+  [`evidence-driven-experimentation`](../../../roadmaps/archive/2026-08-24-evidence-driven-experimentation/evidence-driven-experimentation-roadmap.md)
 
 The roadmap selects a thin evidence-driven exploration contract and a
 proportional experiment-decision gate as its first bounded outcome. The
