@@ -61,7 +61,7 @@ implementation, execution, acceptance, completion, publication, or external
 effects.
 
 This change adopts the preserved
-[owner-readability improvement packet](../../../improvements/archive/2026-08-23-make-planning-artifacts-owner-readable/improvement.md)
+[owner-readability improvement packet](../../../../improvements/archive/2026-08-23-make-planning-artifacts-owner-readable/improvement.md)
 as advisory evidence. This plan, not the packet, is canonical for the detailed
 requirements, design, tasks, and proof.
 

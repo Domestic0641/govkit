@@ -106,7 +106,12 @@ corrected source-to-installation projection at
 
 ## Human Acceptance 1: The resulting rule is itself understandable
 
-- **Result:** pending Change Review and owner decision.
+- **Result:** passed by explicit owner acceptance on 2026-08-24.
+- **Acceptance source:** The owner stated, “I approve HA for the existing
+  change and completion.”
+- **Observed decision:** The owner accepted the reviewed rule and
+  representative before-and-after explanation as understandable, satisfying
+  the planned post-review human judgment.
 - **Changed rule for presentation:**
   `.openspec-kit/standards/documentation.md#make-planning-artifacts-understandable-to-their-owner`.
 - **Representative before:** “The wrapper consumer SHALL disposition material
@@ -119,8 +124,8 @@ corrected source-to-installation projection at
   Review checks, when an example is useful, and what the rule deliberately does
   not require?
 
-No execution observation or Fresh Reader result is recorded as Human
-Acceptance 1. Change Review owns presentation and the owner's acceptance
+No execution observation or Fresh Reader result is substituted for Human
+Acceptance 1. The terminal result comes from the owner's explicit post-review
 decision.
 
 ## Change Review
@@ -187,3 +192,30 @@ delivery remains unchanged and has no roadmap effect.
 - **Acceptance readiness:** ready for Human Acceptance 1. Automation and the
   Fresh Reader remain supporting evidence only; the owner decision is still
   pending and is not inferred.
+
+## Completion
+
+- **Owner acceptance:** passed. On 2026-08-24 the owner stated, “I approve HA
+  for the existing change and completion.” Human Acceptance 1 therefore has an
+  explicit post-review terminal result.
+- **Archive transaction:** `openspec archive
+  make-planning-artifacts-owner-readable --json --yes` succeeded once using
+  OpenSpec 1.8.0. It added three requirements and reported no modification,
+  removal, rename, warning, rollback, or skipped specification update.
+- **Accepted specifications:** `change-initiation`,
+  `documentation-management`, and `plan-review` each contain the reviewed
+  added requirement with all nine planned scenarios.
+- **Archive location:**
+  `openspec/changes/archive/2026-08-24-make-planning-artifacts-owner-readable/`.
+  The active change directory no longer exists.
+- **Links:** The archived proposal still reaches the preserved improvement
+  packet, and that packet's disposition now reaches this archived proposal.
+- **Roadmap effect:** not applicable because the change is standalone and no
+  roadmap owns it.
+- **Validation:** all 20 OpenSpec specifications and active changes passed
+  strict validation; the six focused readability tests, three OpenSpec
+  documentation tests, and all 115 fast tests passed; `git diff --check`
+  passed after removing one archive-generated trailing blank line.
+- **Limitations:** Completion establishes the accepted repository contract and
+  tested structure. It does not prove universal future agent compliance and
+  grants no execution authority to either successor change.
