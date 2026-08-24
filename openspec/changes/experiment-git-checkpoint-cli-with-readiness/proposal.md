@@ -17,9 +17,11 @@ they prove no effect but make a small saving plausible.
 This final test uses a conservative 2,000-use local decision horizon, well
 below a one-year continuation of the observed local rate. Total measured
 implementation, apparatus, qualification, analysis, review, retained-test,
-and one-year maintenance allowance SHALL NOT exceed four maintainer-hours of
-equivalent effort or fourteen live model calls. Before build, the change stops
-validly if its estimate cannot fit that ceiling or if the minimum lower-bound
+and one-year maintenance allowance originally SHALL NOT exceed four
+maintainer-hours of equivalent effort or fourteen live model calls. The
+owner-authorized successor override below raises only the call ceiling to
+twenty; the four-hour effort ceiling remains. Before build, the change stops
+validly if its estimate cannot fit the applicable ceiling or if the minimum lower-bound
 whole-task saving needed to repay the estimate within 2,000 uses is not
 plausible. Direct Git tests cannot answer that whole-task question, so only a
 bounded comparison that passes this gate remains faithful evidence.
@@ -105,6 +107,16 @@ no-rerun rules, independent review, Human Acceptance 1, or any platform
 control. Every comparison and acceptance presentation must carry both
 limitations.
 
+The owner later approved one successor generation and both additional waivers.
+Generation-v1 remains immutable and terminal-invalid. The no-scored-successor
+rule and original fourteen-call ceiling are **waived**, not passed, only for
+`setup-v2` and `git-checkpoint-create-generation-v2`. The new ceiling is twenty
+total calls: four historical qualification calls, eight immutable generation-v1
+calls, and eight generation-v2 calls. Setup-v2 changes only command-packet
+serialization and authoritative interaction telemetry. The question, corpus,
+oracles, condition order, scoring rules, safety, containment, privacy, and
+acceptance remain unchanged.
+
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence 1: The experiment is worthwhile and ready before scoring
@@ -116,7 +128,8 @@ limitations.
   identity, assignments, diagnostics, summary lock, containment, privacy, and
   finite pre-score recovery limit are explicit and pass. The estimate fits the
   four-hour total ceiling and has a plausible lower-bound break-even within the
-  2,000-use horizon. Otherwise the change records a valid pre-score stop,
+  2,000-use horizon. The active call ceiling is twenty under the recorded
+  successor override. Otherwise the change records a valid pre-score stop,
   starts no scored generation, and enters the reviewed removal route.
 
 ### Automated Evidence 2: The CLI is exact and read-only
@@ -135,7 +148,8 @@ limitations.
 
 - **Check:** Freeze a balanced corpus, independent Git oracle, control and
   treatment packets, assignments, schedule, scorer, measures, admission rules,
-  and call ceiling before dispatch. Run one generation and preserve every
+  and applicable call ceiling before dispatch. Preserve generation-v1
+  unchanged, then run the one authorized generation-v2 and preserve every
   terminal attempt.
 - **Expected result:** The generation reaches exactly one terminal state:
   `complete`, `invalid`, or `failed-safety`. Only `complete` yields one

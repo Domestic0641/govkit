@@ -393,3 +393,27 @@ completion, push, and publication remain unauthorized.
   plan is stable. No acceptance, completion, push, or publication is
   authorized.
 - **Review status:** Pending automatic Plan Review.
+
+## Successor-generation override and correction packet
+
+- **Source and authority:** Owner requested “Approve next generation” and then
+  selected approval of the successor with both required waivers.
+- **Waived prerequisites:** Generation-v1's no-scored-successor/no-rerun rule
+  and the fourteen-call ceiling, for exactly one `setup-v2` and
+  `git-checkpoint-create-generation-v2`.
+- **Known risks:** The successor is selected after observing generation-v1's
+  defects and raises total calls from twelve to twenty. This weakens original
+  preregistration, proportionality, independence, and cost claims.
+- **Changed protected meaning:** Permit one distinct eight-call successor after
+  two named apparatus corrections: argument-array serialization and
+  presiding-record interaction telemetry.
+- **Preserved protected meaning:** Generation-v1 remains immutable and invalid;
+  corpus, repositories, facts, oracles, condition order, control/treatment
+  meaning, response schema, scoring, safety, containment, privacy, terminal
+  precedence, review, acceptance, and non-supported removal remain unchanged.
+- **Excluded authority:** No repair or reinterpretation of generation-v1, no
+  third generation, no call beyond twenty, no output-driven replacement, and
+  no acceptance, completion, push, or publication.
+- **Authorized sequence:** Change Update, automatic Plan Review, then resume
+  Change Execute for setup-v2 checks and generation-v2 if stable.
+- **Review status:** Pending automatic Plan Review.

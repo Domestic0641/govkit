@@ -187,3 +187,43 @@
   removal and evidence tasks, preserve change-local apparatus/results, and
   deliver the removed state through Plan Review, Change Execute, Change Review,
   and Human Acceptance 1.
+
+## Owner-authorized successor
+
+- **Decision:** The owner approved one generation-v2 and waived both the
+  no-scored-successor rule and fourteen-call ceiling.
+- **Preserved predecessor:** Generation-v1 remains immutable, terminal
+  `invalid`, inadmissible for comparison, and unavailable for repair, rerun,
+  rescoring, or reinterpretation.
+- **New ceiling:** Twenty calls total: four qualification, eight generation-v1,
+  and eight generation-v2. Current usage remains `12 / 20` before successor
+  dispatch.
+- **Setup-v2 boundary:** Correct only command argument serialization and
+  authoritative interaction telemetry; repeat their known-answer checks before
+  dispatch. Preserve all other apparatus, corpus, packet, scorer, safety,
+  containment, and privacy identities.
+- **Limitations:** Generation-v2 is selected after observed technical failures
+  and exceeds the original proportional call budget. These limitations join
+  the prospective-estimate and actual-runtime waivers in review and Human
+  Acceptance 1.
+- **Prohibited successor:** No third generation or call beyond twenty is
+  authorized.
+
+## Successor-plan review
+
+- **Result:** passed after one bounded coherence correction. Earlier plan text
+  now identifies fourteen calls as generation-v1's original ceiling and twenty
+  as generation-v2's controlling owner-authorized ceiling.
+- **Plan integrity:** Generation-v1 remains immutable and terminal-invalid.
+  Setup-v2 changes only argument serialization and authoritative presiding
+  telemetry. Generation-v2 keeps the same corpus, facts, oracles, condition
+  order, scorer, safety, containment, privacy, and terminal precedence.
+- **Validation:** OpenSpec 1.8.0 reports a complete 35-task plan and the same
+  five purely added requirements. Strict validation and `git diff --check`
+  pass; no accepted counterpart exists.
+- **Execution readiness:** Usage is `12 / 20`. Eight generation-v2 calls remain
+  authorized after setup-v2 known-answer checks pass. No third generation or
+  further ceiling expansion is authorized.
+- **Acceptance preview:** Automated Evidence 1–4 and Human Acceptance 1 remain
+  pending. Every later conclusion must carry all four waiver limitations and
+  generation-v2's post-failure selection limitation.

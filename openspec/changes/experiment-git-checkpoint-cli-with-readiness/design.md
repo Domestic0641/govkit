@@ -30,13 +30,14 @@ incidence only. Terminally inadmissible predecessor observations suggested a
 possible zero-to-one interaction reduction and about six seconds of elapsed
 saving, but establish no effect. The conservative decision horizon is 2,000
 future qualifying local create checkpoints, below one year at the observed
-rate. The maximum investment is fourteen live calls and four maintainer-hours
-of equivalent total effort: no more than three hours for implementation,
+rate. The original maximum investment was fourteen live calls and four
+maintainer-hours of equivalent total effort: no more than three hours for implementation,
 apparatus, qualification, analysis, and review, plus a one-hour allowance for
 retained tests and one year of maintenance. The estimate and required
 lower-bound per-use saving (`total estimated effort / 2,000`) are recorded
-before build. Exceeding either cap, or lacking a plausible break-even result,
-is a valid pre-score stop.
+before build. The owner-authorized successor raises only the live-call ceiling
+to twenty; the effort cap remains unchanged. Exceeding an applicable cap, or
+lacking a plausible break-even result, is a valid pre-score stop.
 
 ## Goals / Non-Goals
 
@@ -192,7 +193,7 @@ no repository-file lookup. Its identity and observations never enter the
 scored comparison. Direct tests are sufficient for the remaining components,
 so no other live pilot is justified.
 
-### Allow one setup successor and no scored successor
+### Original generation-v1 recovery boundary
 
 The initial apparatus is `git-checkpoint-readiness-v1`; the initial setup is
 `setup-v1`. One `setup-v2` successor is allowed only when a pre-score canary
@@ -203,19 +204,20 @@ corpus, oracle, packets, model setting, measures, limits, privacy, and
 containment, and remain inside the six-call qualification ceiling.
 
 An unknown repair, second repair, changed experiment decision, changed risk, or
-exceeded limit closes the value gate and records a valid pre-score stop. Once
-the first scored assignment is dispatched, no setup or generation successor is
-allowed. This is stricter than the shared method permits because three earlier
-comparison protocols already consumed the reasonable recovery budget for this
-question.
+exceeded limit originally closed the value gate and recorded a valid pre-score
+stop. Generation-v1 permitted no setup or generation successor after its first
+scored dispatch. The later owner override creates exactly one distinct
+generation-v2 without changing or reinterpreting generation-v1.
 
 ### Freeze four cases and eight scored calls
 
 The corpus contains two create cases and two mechanical-stop cases. Each case
 has independently derived Git ground truth, one condition-neutral facts record,
 one control assignment, and one treatment assignment. Condition order
-alternates, producing eight scored calls in one generation under a hard total
-ceiling of fourteen live calls including qualification.
+alternates, producing eight scored calls in generation-v1 under its original
+hard total ceiling of fourteen live calls including qualification. The later
+owner-authorized generation-v2 uses the same order under the explicit
+twenty-call successor ceiling.
 
 Control receives the complete ordinary mechanical procedure inline and no
 preview command. Treatment receives the preview invocation contract and no
@@ -372,3 +374,23 @@ Neither waiver may be converted to a pass or omitted from scoring, review,
 limitations, or Human Acceptance 1. Every unwaived correctness, safety,
 paired-direction, regression, subprocess, containment, and accounted-cost gate
 remains mandatory.
+
+### Owner-authorized setup-v2 and generation-v2
+
+Generation-v1 remains terminal `invalid` and is never repaired, rescored, or
+reclassified. The owner waived the no-scored-successor rule and fourteen-call
+ceiling for one distinct successor. The total ceiling becomes twenty calls.
+
+`setup-v2` makes exactly two predetermined apparatus corrections:
+
+- serialize the preview command as an argument array so prose punctuation can
+  never become a trailing command argument; and
+- derive agent-interaction telemetry from the presiding dispatch/tool record,
+  treating worker self-report as advisory and flagging disagreement.
+
+Known-answer checks cover both corrections before dispatch. Generation-v2 uses
+new assignment and attempt identities while preserving the four repositories,
+condition order, facts, oracles, control/treatment meaning, response schema,
+scorer, summary lock, and terminal precedence. It runs once with no third
+generation or output-driven replacement. Its result is interpreted with the
+four existing waivers and the additional successor-selection limitation.

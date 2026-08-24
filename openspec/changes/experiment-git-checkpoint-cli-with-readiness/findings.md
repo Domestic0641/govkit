@@ -79,6 +79,60 @@
   permit Change Execute to resume. Acceptance, completion, push, and
   publication remain unauthorized.
 
+## Owner override: one successor generation
+
+- **Source:** Owner Direction after generation-v1 became terminal `invalid`.
+- **Decision:** Approve one next generation and both required waivers.
+- **Waivers:** No-scored-successor/no-rerun and fourteen-call ceiling only.
+- **Risks:** Generation-v2 is selected after observed failures and increases
+  total calls to twenty. It carries selection, proportionality, independence,
+  and cost limitations in addition to the two earlier waivers.
+- **Exact correction:** Preserve generation-v1; create setup-v2 with only
+  argument-array serialization and presiding-record interaction telemetry;
+  create eight new attempt identities in the unchanged order; run once; permit
+  no third generation.
+- **Route:** Change Update restores a complete successor ledger and returns it
+  automatically to Plan Review before execution resumes.
+
+## Successor Plan Review Finding 1: Earlier ceiling text remained absolute
+
+- **Source:** Automatic bounded Plan Review at working update checkpoint
+  `ac876c8`.
+- **Concern:** The override section set the new ceiling to twenty, but earlier
+  proposal and design sentences still described fourteen calls as the active
+  hard maximum.
+- **Assessment:** Confirmed local plan contradiction. The owner waived the
+  fourteen-call ceiling only for generation-v2; the four-hour effort ceiling
+  and every other limit remain unchanged.
+- **Disposition:** Exact same-run plan correction. Qualify fourteen as the
+  original generation-v1 ceiling and twenty as the controlling successor
+  ceiling, then return to bounded Plan Review.
+
+### Bounded recheck and final successor-plan result
+
+- **Resolution:** Proposal and design now distinguish generation-v1's original
+  fourteen-call limit from generation-v2's owner-authorized twenty-call total
+  ceiling. The four-hour effort ceiling remains unchanged.
+- **Coverage:** `bounded`; only the successor override, its two apparatus
+  corrections, call ceiling, preserved identities, evidence effects, and
+  retained removal route changed from the reviewed baseline.
+- **Rigor and mode:** Focused challenge, context-integrated Stage 1. Bounded
+  automatic Plan Review dispatched no isolated reviewer.
+- **Stage 1 result:** No further material finding. The simplest complete route
+  is one distinct successor with argument-array serialization and authoritative
+  presiding telemetry; broader apparatus changes or another generation are
+  unnecessary and prohibited.
+- **Stage 2 disposition:** Successor Plan Review Finding 1 is resolved. The
+  plan truthfully preserves generation-v1, records all four waivers and their
+  risks, keeps the five-requirement delta unchanged, and maintains every
+  unwaived safety, containment, scoring, review, and acceptance gate.
+- **Roadmap disposition:** No roadmap change. Item 3 remains Active with the
+  same objective, identity, sequence, dependencies, and boundaries.
+- **Result:** The generation-v2 plan is stable and Plan-Reviewed. The exact
+  owner sequence permits Change Execute to resume setup-v2 and generation-v2.
+  No third generation, acceptance, completion, push, or publication is
+  authorized.
+
 ## Bounded Plan Review of the terminal-removal correction
 
 - **Entry:** Automatic handoff from the owner-authorized Change Update.

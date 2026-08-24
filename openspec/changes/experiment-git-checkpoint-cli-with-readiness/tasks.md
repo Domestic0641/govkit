@@ -38,6 +38,15 @@
 - [ ] 5.4 For a complete generation, require favorable direction in both pairs of each class, no material paired regression, and conservative break-even across 2,000 uses using measured implementation, apparatus, qualification, analysis, review, retained-test, and maintenance allowance. Pair discordance or cost that cannot be accounted credibly is `inconclusive`; packet size, field count, timing alone, or hidden subprocesses cannot create support.
 - [x] 5.5 Keep the CLI, focused test, inventory entry, delta, and help as a retention candidate only for `supported`. For every pre-score stop or non-supported result, stop and report an exact Change Update packet to withdraw the delta, set `skip_specs: true`, and replace this ledger with terminal removal/evidence tasks; do not waive or mark inapplicable work complete. After supported delivery, owner rejection triggers the same correction packet and reviewed removal route.
 
+## 5A. Run the owner-authorized successor generation
+
+- [ ] 5A.1 Preserve generation-v1 unchanged as terminal `invalid`; record the owner waivers of the no-scored-successor rule and fourteen-call ceiling, the twenty-call successor ceiling, and the additional selection/cost limitations.
+- [ ] 5A.2 Create `setup-v2` by changing only command argument serialization and authoritative interaction telemetry. Add known-answer checks proving punctuation cannot become an argument and observed tool calls override conflicting self-report.
+- [ ] 5A.3 Record eight new generation-v2 assignment identities before dispatch while preserving the original corpus, repository identities, condition order, facts, oracles, packets, response schema, scoring rules, safety, containment, and privacy.
+- [ ] 5A.4 Run all eight generation-v2 assignments once in frozen order with no replacement, repair, resume, rerun, or third generation. Preserve every terminal attempt and the complete twenty-call ledger.
+- [ ] 5A.5 Transition generation-v2 exactly once to `complete`, `invalid`, or `failed-safety`. Only `complete` admits the unchanged comparison; preserve all four waiver limitations and the successor-selection limitation in every result.
+- [ ] 5A.6 Apply the existing retention/removal route to generation-v2's terminal result. A non-supported result still requires delta withdrawal, `skip_specs: true`, reviewed removal, and Human Acceptance 1.
+
 ## 6. Validate and prepare honest evidence
 
 - [x] 6.1 Record Automated Evidence 1–4 with commands, identities, observations, terminal results, counterevidence, limitations, terminal repository state, and any valid pre-score stop in `evidence.md`.
