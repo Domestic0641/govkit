@@ -175,8 +175,7 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 3 has an Apply-ready plan. After stable Plan Review, its next governed
-action is owner-invoked
-[Change Execute](../.agents/skills/osgk-change-execute/SKILL.md) for
-`experiment-git-checkpoint-cli-with-readiness`; planning grants no execution or
-model-call authority.
+Item 3 has completed delivery and remains Active. Its next governed action is
+[Change Review](../.agents/skills/osgk-change-review/SKILL.md) for
+`experiment-git-checkpoint-cli-with-readiness`; delivery grants no acceptance,
+completion, push, or publication authority.

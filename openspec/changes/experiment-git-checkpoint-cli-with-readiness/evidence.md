@@ -251,3 +251,84 @@
   the prototype CLI and focused test from retained source, withdraw the delta,
   set `skip_specs: true`, preserve sanitized apparatus and both invalid result
   records, and replace the remaining ledger with removal and evidence tasks.
+
+## Automated Evidence 1: The invalid generations remain attributable
+
+- **Result:** Passed. `experiment/results.json` remains generation-v1's
+  immutable `invalid` record. `experiment/results-v2.json` separately records
+  generation-v2 as `invalid`, its two closed-vocabulary defects, safety held,
+  comparison `null`, denied summary admission, and the complete `20 / 20`
+  ledger. Qualification, setup-v2, assignments, identities, and waiver
+  limitations remain change-local and parse as JSON.
+- **Conclusion:** Neither generation supports a treatment effect, break-even,
+  or retention claim. No repair, normalization, rerun, replacement, third
+  generation, or additional call is permitted.
+
+## Automated Evidence 2: Experimental behavior is removed
+
+- **Result:** Passed. `scripts/git-checkpoint-create-preview.mjs`,
+  `tests/git-checkpoint-create-preview.test.mjs`, and the complete delta are
+  absent. The test inventory never contained the focused test. Exact repository
+  search found no mention outside this historical change record.
+- **Boundary:** Root and Kit documentation, `.openspec-kit/`, distributable
+  skills, accepted specs, scripts, tests, and distribution roots retain no
+  command, help, capability contract, or discovery surface for the experiment.
+  `.openspec.yaml` truthfully uses `skip_specs: true`.
+
+## Automated Evidence 3: The terminal repository is valid
+
+- **Result:** Passed. `node --test tests/*.test.mjs` together with the
+  change-local apparatus suite passed `155 / 155`; the apparatus itself passed
+  `9 / 9`. Strict OpenSpec validation, all change-local JSON parsing, test
+  inventory validation, distribution-boundary coverage, exact-path absence,
+  external-reference absence, and `git diff --check` passed.
+- **Terminal state:** Only sanitized change-local planning, apparatus, raw
+  results, findings, and evidence preserve the experiment. No accepted or
+  distributed behavior changed. Human Acceptance 1 remains pending after
+  Change Review.
+
+## Change Review Preflight packet
+
+- **Lifecycle:** Plan-Reviewed removal execution complete; Change Review is the
+  mechanical next action.
+- **Delivered paths:** removed experimental CLI and focused test; withdrawn
+  delta; updated `.openspec.yaml`, proposal, design, tasks, findings, evidence,
+  review record, and change-local generation-v2 apparatus/results.
+- **Preserved scope:** Roadmap Item 3 remains Active with unchanged strategy,
+  objective, identity, sequence, dependencies, and boundaries.
+- **Review focus:** Verify the two immutable invalid terminal records, denied
+  comparison admission, `20 / 20` ceiling, absence of retained behavior, full
+  validation evidence, and pending Human Acceptance 1.
+
+## Change Review verification
+
+- **Preflight:** Automatic entry from completed Execute. OpenSpec status and
+  Apply instructions reported `9 / 9` tasks complete, zero delta specs,
+  `skip_specs: true`, repo-local scope, and bounded correction coverage.
+- **Stage 1:** Upstream Verify found completeness `9 / 9`, correctness passed
+  for the no-capability terminal state, and design coherence passed. Direct
+  inspection confirmed the command, focused test, inventory entry, delta,
+  accepted capability, installed guidance, and distributed surface are absent.
+- **Evidence claims:** Automated Evidence 1–3 are independently supported.
+  Both generations remain `invalid`; safety held; comparison admission remains
+  denied; technical correctness is not promoted into value evidence.
+- **Correction:** Review found one stale canonical roadmap pointer. Execute
+  mechanically advanced Item 3 from Change Execute to Change Review without
+  changing its Active status or strategy. Ten focused roadmap/documentation
+  tests, strict validation, and diff checks passed afterward.
+- **Final review:** No critical issue, warning, or suggestion remains. The full
+  repository and apparatus evidence remains `155 / 155`, with the apparatus
+  `9 / 9`; the roadmap-only correction did not invalidate it. Delivery is
+  acceptance-ready at the amended `execute:` checkpoint.
+
+## Human Acceptance 1: Owner accepts the reviewed terminal state
+
+- **Evidence presented:** Two immutable invalid generations; complete `20 / 20`
+  ledger; safety held; no admitted comparison or retention claim; prototype,
+  test, and delta removed; no accepted or distributed capability; all automated
+  evidence passed; four waivers and successor-selection limitations preserved.
+- **Decision requested:** Explicitly accept or reject this reviewed removed
+  state and its evidence account.
+- **Expected result:** Acceptance authorizes the separate Change Complete
+  preflight. Rejection returns one exact correction request through the governed
+  review route. Acceptance is pending and is not inferred from continuation.
