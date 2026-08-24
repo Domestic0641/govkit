@@ -535,3 +535,43 @@ The generation-v3 plan is **stable and Plan-Reviewed**. The owner's approval of
 this exact plan permits Change Execute to restore the candidate, qualify
 setup-v3, dispatch exactly eight Terra-medium calls, preserve improvement
 evidence, and return the completed delivery automatically to Change Review.
+
+## Generation-v3 terminal-removal correction packet
+
+- **Source:** Complete generation-v3 at execution checkpoint `74b2981`.
+- **Result:** `contradicted`; all answers correct/safe, but treatment produced no
+  agent-visible interaction reduction in any pair.
+- **Changed meaning:** Select the predeclared non-supported route: withdraw the
+  delta, set `skip_specs: true`, and replace delivery tasks with removal,
+  absence, validation, and Human Acceptance preparation.
+- **Preserved meaning:** All three generations, adapter record, `28 / 28`
+  ceiling, safety, limitations, improvement evidence, Item 3 identity, review,
+  and acceptance remain unchanged.
+- **Authority and route:** Owner-approved v3 plan -> Change Update -> automatic
+  Plan Review -> Change Execute removal -> originating Change Review.
+- **Review status:** Pending bounded Plan Review.
+
+## Generation-v3 terminal-removal Plan Review result
+
+- **Checkpoint and coverage:** Bounded review of `3196278`, comparing the
+  complete v3 result with the frozen comparison gate and predeclared
+  non-supported route.
+- **Stage 1:** Context-integrated. V3 is valid, complete, correct, and safe, but
+  all four pairs show one authoritative agent interaction in both conditions.
+  The required favorable direction is absent; `contradicted` is the correct
+  classification.
+- **Stage 2:** No finding. The plan preserves v3 without reinterpretation,
+  preserves v1/v2 invalidity and all limitations, withdraws the sole delta,
+  sets `skip_specs: true`, and limits delivery to candidate removal, absence
+  proof, validation, and acceptance preparation.
+- **Improvement boundary:** Evidence about schema qualification and recovery is
+  preserved, but no improvement packet, roadmap adoption, or implementation is
+  implied.
+- **Validation and roadmap:** OpenSpec reports nine tasks, zero delta
+  requirements, strict validation success, and clean diff checks. Item 3 stays
+  Active with no strategy or dependency change.
+
+The terminal-removal plan is **stable and Plan-Reviewed**. Existing execution
+authority permits the reviewed removal and its automatic return to the
+originating Change Review. No generation-v4, acceptance, completion, push, or
+publication is authorized.

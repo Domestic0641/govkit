@@ -1,38 +1,29 @@
 ## Why
 
-Roadmap Item 3 asks whether a small read-only Git checkpoint preview CLI repays
-its complete cost. Generation-v1 was invalid because of packet and telemetry
-defects. Owner-authorized generation-v2 completed safely and every substantive
-decision was correct, but two control answers used semantic equivalents outside
-the frozen response vocabulary. That exposed a recovery-policy and apparatus
-failure rather than a CLI failure.
+Roadmap Item 3 tested whether a read-only Git checkpoint preview CLI reduced
+agent-visible work enough to justify retention. Generations v1 and v2 were
+invalid. Owner-authorized generation-v3 completed safely and correctly, but its
+admitted comparison was `contradicted`: treatment and control each used one
+agent-visible tool interaction in all four pairs, so the required work reduction
+did not occur.
 
-The owner rejected terminal removal and authorized exactly one eight-call
-generation-v3. This correction restores the prototype and delta as experimental
-candidates, adds a deterministic final-answer adapter with known-answer checks,
-and raises the total call ceiling from 20 to 28. Generations v1 and v2 remain
-immutable and invalid; no generation-v4 is permitted.
+The reviewed plan requires every non-supported result to remove the CLI/test,
+withdraw the delta, preserve evidence, and reach reviewed removal before Human
+Acceptance 1.
 
 ## What Changes
 
-- Restore `scripts/git-checkpoint-create-preview.mjs` and its focused test from
-  the reviewed implementation checkpoint.
-- Restore the complete experimental capability delta.
-- Add a `setup-v3` recovery overlay, eight frozen generation-v3 identities, and
-  a deterministic adapter that validates the closed schema and maps only
-  predeclared semantic equivalents before scoring. Preserve the historical
-  `protocol.json` unchanged rather than rewriting its exhausted v1 rule.
-- Run the same four cases and eight assignments once in the same order, with no
-  replacement or rerun, under a `28 / 28` total call ceiling.
-- Collect local evidence for a separate advisory improvement proposal about
-  finite recovery, semantic validity, adapters, qualification, and budgeting.
+- Remove `scripts/git-checkpoint-create-preview.mjs` and its focused test.
+- Withdraw the experimental delta and set `skip_specs: true`.
+- Preserve qualification, setup-v2/v3, all assignments and raw results, the
+  valid contradicted comparison, safety evidence, waivers, and limitations.
+- Prove no accepted, installed, advertised, or distributed capability remains.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `git-checkpoint-create-preview`: project-local, read-only, snapshot-bound
-  preview of an already-qualified exact-path create request.
+None. The experiment did not earn retention.
 
 ### Modified Capabilities
 
@@ -40,44 +31,36 @@ None.
 
 ## Impact
 
-Only the project-local experimental CLI/test, its delta, change-local apparatus,
-and evidence records are affected. No installed or distributed Kit surface,
-accepted checkpoint procedure, other change, external system, or roadmap
-strategy changes. Retention still requires a complete admitted generation,
-Change Review, and explicit Human Acceptance 1.
+This is behavior-preserving terminal cleanup. It changes no accepted checkpoint
+behavior, installed Kit surface, distribution, roadmap strategy, other change,
+or external system. Item 3 remains Active through review and acceptance.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Recovery remains bounded and attributable
+### Automated Evidence 1: The final experimental result remains attributable
 
-- **Check:** Verify v1/v2 immutability, setup-v3 adapter known answers, frozen
-  assignments, the `28 / 28` ceiling, and prohibition of generation-v4.
-- **Expected result:** Only the named schema-adapter repair is new; all cases,
-  oracles, order, scoring, containment, and prior limitations remain visible.
+- **Check:** Inspect all generations, setup identities, complete `28 / 28`
+  ledger, v3 comparison, safety, telemetry, waivers, and limitations.
+- **Expected result:** V3 remains complete and contradicted; v1/v2 remain
+  invalid; no comparison is rewritten and no retention claim remains.
 
-### Automated Evidence 2: The CLI is exact and read-only
+### Automated Evidence 2: Experimental behavior is removed
 
-- **Check:** Restore and run the focused real-repository safety/contract suite.
-- **Expected result:** Exact preview and every stop case remain bounded and
-  mutation-free.
+- **Check:** Inspect CLI, test, delta, inventory, accepted specs, documentation,
+  installed Kit, and distribution roots.
+- **Expected result:** No retained or advertised experimental capability exists.
 
-### Automated Evidence 3: Generation-v3 reaches one honest terminal state
+### Automated Evidence 3: The terminal repository is valid
 
-- **Check:** Run eight assignments once and preserve raw plus adapted answers.
-- **Expected result:** The generation becomes exactly `complete`, `invalid`, or
-  `failed-safety`; only `complete` admits the unchanged paired comparison.
+- **Check:** Run apparatus and repository tests, strict OpenSpec, JSON, links,
+  inventory, distribution, absence, and diff checks.
+- **Expected result:** The removed state passes without unrelated changes.
 
-### Automated Evidence 4: The terminal repository matches the result
+### Human Acceptance 1: The owner accepts the reviewed result and removal
 
-- **Check:** Inspect source, delta, inventory, documentation, distribution, and
-  evidence after scoring.
-- **Expected result:** Only a supported result may retain the CLI/delta; every
-  other result returns through reviewed removal.
-
-### Human Acceptance 1: The owner decides retention
-
-- **Observation or decision:** After Change Review, inspect all generations,
-  adapter effects, correctness, safety, work, cost, limitations, and repository
-  state.
-- **Expected result:** Explicitly accept retention or require reviewed removal.
-- **Timing:** After Automated Evidence 1–4 and Change Review.
+- **Observation or decision:** Inspect the valid contradicted comparison,
+  technical correctness, safety, limitations, improvement evidence, and removed
+  state after Change Review.
+- **Expected result:** Explicitly accept or reject the evidence account and
+  terminal repository.
+- **Timing:** After Automated Evidence 1–3 and Change Review.

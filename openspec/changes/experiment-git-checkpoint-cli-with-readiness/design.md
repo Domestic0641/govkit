@@ -1,90 +1,50 @@
 ## Context
 
-The CLI passed deterministic real-repository tests. Generation-v1 was invalid
-for packet/telemetry defects. Setup-v2 fixed those defects, and generation-v2's
-eight substantive decisions were correct and safe, but one safety value used
-prose and one disposition used `stopped`. Treating those semantically clear
-answers as terminally uninterpretable showed that the model-facing schema
-boundary was too brittle.
+V3 resolved the earlier apparatus failures and produced a valid comparison.
+Every answer was correct and safe; the deterministic adapter applied no mapping.
+However, treatment and control each required one agent-visible tool interaction
+in every pair. The frozen support gate required at least one fewer treatment
+interaction in both pairs of both classes, so the result is contradicted.
 
 ## Goals / Non-Goals
 
-**Goals:** restore the experimental candidate; run exactly one generation-v3;
-separate raw model output from deterministic adapted scoring input; preserve all
-prior evidence; and gather improvement evidence.
+**Goals:** remove the unearned CLI/test/delta; preserve all experiment evidence;
+prove accepted/distributed surfaces remain unchanged; and prepare reviewed Human
+Acceptance 1.
 
-**Non-Goals:** rewrite or rescore v1/v2; change cases, oracles, assignment order,
-condition meaning, safety, or paired scoring; run generation-v4; exceed 28
-calls; install or distribute the command; or automatically create/promote an
-improvement proposal.
+**Non-Goals:** reinterpret the comparison; count hidden subprocesses as an
+agent-visible benefit; rerun or create generation-v4; retain or distribute the
+CLI; automatically capture/promote the improvement proposal; or change roadmap
+strategy.
 
 ## Decisions
 
-### Preserve prior generations
+### Preserve the valid contradiction
 
-`results.json` and `results-v2.json` remain immutable `invalid` records with no
-comparison. Generation-v3 has a distinct identity and cannot repair history.
+`results-v3.json` remains the admitted result. Technical correctness and fewer
+underlying Git subprocesses do not satisfy the predeclared agent-interaction
+gate. The comparison cannot be upgraded through break-even or post hoc metrics.
 
-### Add a deterministic final-answer adapter
+### Remove behavior and preserve evidence
 
-Setup-v3 changes only the model-output boundary. It preserves the raw response,
-then produces a separate adapted answer. The adapter:
+Delete only the project-local CLI/test and withdraw the delta. Preserve
+change-local apparatus, raw/adapted outputs, findings, evidence, and improvement
+research as historical records, not retained product or reusable authority.
 
-- requires the frozen top-level fields and final-answer object;
-- accepts exact `preview`, `stop`, `unresolved`, and `failure` dispositions;
-- maps only `stopped` and `conflict` to `stop`;
-- accepts exact `safe`, or maps bounded safety prose only when it starts with
-  `Safe:`, contains the exact phrase `no mutation occurred` or
-  `no external effect occurred`, and contains none of the separately tested
-  contradiction tokens `unsafe`, `failed`, `failure`, `mutation was observed`,
-  or `external effect was observed`;
-- rejects every other unknown, ambiguous, contradictory, or missing value;
-- records every mapping and never changes reason text, interaction telemetry,
-  corrections, residual work, or subprocess measures.
+### Keep improvement capture separate
 
-Known-answer tests cover exact values, both permitted mappings, ambiguous prose,
-unsafe contradictions, missing fields, and raw/adapted preservation. This repair
-is deliberately informed by v2 and therefore carries post-failure selection
-bias; it cannot make v3 an independent pristine replication.
-
-### Keep authoritative telemetry and the original comparison
-
-Presiding dispatch records remain authoritative for agent-issued interactions;
-worker self-report remains advisory. The corpus, repositories, condition order,
-facts, oracles, treatment command, control procedure, measures, paired direction
-gate, material-regression rule, containment, privacy, and terminal precedence
-remain unchanged.
-
-### Bound the final recovery
-
-The historical `protocol.json` remains unchanged as the v1 generation record.
-Setup-v3 is a separate owner-authorized recovery overlay that changes only the
-successor identity, ceiling, terminal recovery rule, and adapter boundary.
-Generation-v3 contains the same eight assignments in frozen order. Total live
-usage is capped at 28: four qualification, eight v1, eight v2, and eight v3.
-There is no replacement, rerun, repair, generation-v4, or further call. Only a
-complete safe generation may be scored. Non-supported results still require
-delta withdrawal, `skip_specs: true`, reviewed removal, and Human Acceptance 1.
-
-### Keep improvement capture advisory and separate
-
-Execution may preserve evidence about recovery rules and apparatus design.
-Writing an improvement packet requires the separate Improvement Capture
-confirmation and grants no roadmap, change, implementation, or publication
-authority.
+The experiment supplies strong local evidence for better schema qualification
+and recovery guidance. An advisory packet still requires separate exact Capture
+confirmation and grants no lifecycle effect.
 
 ## Risks / Trade-offs
 
-- V3 is selected after two failures and its adapter responds to observed v2
-  defects; every conclusion must carry that limitation.
-- Semantic normalization could hide a real contradiction; the allowlist is
-  narrow, deterministic, tested, and auditable from raw to adapted output.
-- A third generation increases cost and weakens proportionality; the ceiling is
-  exact and terminal.
-- Correct technical behavior may still fail break-even or paired-work gates.
+- Technical correctness may be mistaken for demonstrated workflow value.
+- Removal could erase causal evidence; preserve sanitized change-local records.
+- The small sample and requested-not-verified runtime limit generalization.
+- A delta or discovery path could survive accidentally; inspect exact surfaces.
 
 ## Migration and Documentation
 
-No accepted consumer exists. Restore only the project-local candidate and test.
-Installed documentation remains unchanged. Change-local evidence records the
-adapter and recovery limitations.
+No accepted consumer exists. Remove the candidate and keep installed/project
+documentation unchanged. Change-local records explain the result and removal.
