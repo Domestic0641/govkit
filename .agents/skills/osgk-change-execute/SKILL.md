@@ -122,11 +122,19 @@ with these exact values:
    authority, and do not infer value or generality beyond observed conditions.
    For an experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment): use the checked frozen setup, record assignments and run identities before dispatch, preserve the exclusive terminal result, and stop before a repair outside the reviewed recovery envelope.
-   Resolve pre-build prerequisites before apparatus work and pre-score checks
-   before dispatch. Admit comparison only through the qualified executable
-   path, preserve privacy-safe raw-to-derived provenance, distinguish requested,
-   selected, and observed runtime settings, and stop when a claim-dependent
-   fact, derivation, scorer rule, or exact recovery pair is unqualified.
+   Then apply these gates:
+   - Before building the test, confirm that every prerequisite marked “before
+     build” exists.
+   - Before sending work for scoring, run every check marked “before scoring.”
+   - Accept a comparison only when the checked path validates the response,
+     performs any format conversion, calculates the result, applies every
+     scoring rule, and admits the final summary.
+   - Keep enough privacy-safe source information to check each calculation.
+   - Record requested, selected, and independently observed runtime settings
+     separately.
+   - Stop when the claim depends on a missing fact, a calculation or scoring
+     rule is unchecked, or a proposed repair is not the exact pair approved by
+     the plan.
 7. Mark tasks complete only after implementation and required proof exist.
 8. For a roadmap-linked change, verify that the applicable roadmap, selected
    item, current Active status, and target `change-review <change>` pointer are

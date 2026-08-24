@@ -72,13 +72,23 @@ If direct checks cannot resolve an important live uncertainty, run the smallest
 useful pilot, give it its own identity, and exclude its observations from the
 scored comparison.
 
-Map every decision-critical response field, terminal criterion, measurement,
-comparison rule, and summary-admission rule to the actual response validator,
-optional adapter, raw-observation source, derivation, scorer, and admission
-path that will produce the result. Name which prerequisites must be resolved
-before building the apparatus and which checks need only pass before scoring.
-Stop before build when a pre-build fact cannot be satisfied; stop before scored
-dispatch when the complete checked route is not qualified.
+Show how each response becomes a result that the team is allowed to report.
+Name the real parts that do the work:
+
+- the **validator**, which rejects a response with the wrong structure or
+  values;
+- any **adapter**, which converts one known response format into another;
+- the source information used for each measure;
+- the calculation that turns that information into a result;
+- the **scorer**, which applies the agreed decision rule; and
+- the final check that keeps incomplete or invalid results out of the summary.
+
+For every response field, result, comparison rule, and final status rule that
+could change the decision, state which part checks or produces it. Include the
+rule that decides whether a result enters the summary. Also make two clear
+lists: what must exist before building the test, and what must pass before
+scoring begins. Stop before building when an item on the first list is missing.
+Stop before scoring when the complete checking path has not passed its tests.
 
 ### 2. Check the setup with answers defined in advance
 
@@ -87,12 +97,23 @@ checked. Test the applicable parsers, comparison rules, aggregation, redaction,
 assignment records, state changes, and summary-admission rule. Include selected
 failures that could invalidate the conclusion or hide a safety problem.
 
-When they affect the result, the known answers must exercise field types and
-closed values, exact and malformed responses, missing and extra fields,
-contradictions, raw-to-derived calculations, paired outcomes, failure states,
-and final admission. An adapter qualifies only the boundary it checks. A
-manual assessment may identify a defect, but it cannot become score authority
-for a rule omitted from the checked scorer and admission path.
+Use the known answers to test every case that could change or wrongly admit the
+result. As applicable, include:
+
+- a correct response and malformed data;
+- wrong value types or values outside an allowed list;
+- missing and unexpected fields;
+- fields that contradict one another;
+- a wrong calculation from source information;
+- a comparison missing either the baseline result or the result from the new
+  approach;
+- failed run states; and
+- the final decision to include or exclude the result from the summary.
+
+If an adapter checks only one field, it proves only that field. A person may
+notice that the scorer omitted a rule, but they may not apply that rule by hand
+and call the result valid. Correct the checked scorer and repeat the required
+checks instead.
 
 Stop if the required checks and upkeep cost more than the experiment can
 justify. Existing apparatus or work already spent does not make the experiment
@@ -112,14 +133,19 @@ terminal results impossible. The generation ends exactly once:
 - `failed-safety`: a privacy, permission, containment, or similar boundary
   failed.
 
-Record runtime configuration as three separate facts: what was requested,
-what the harness selected, and what the environment independently exposed as
-actual. Never describe requested or selected settings as actual without an
-independent observation. If actual settings are unavailable and the claim does
-not depend on them, record the limitation and continue. If the claim depends
-on them, stop until the claim or method changes. Permission helps only when it
-enables the planned observation and that observation is then performed; a
-waiver does not prove the setting.
+Record three different facts about the runtime:
+
+- **Requested:** what the caller asked to use.
+- **Selected:** what the test system says it selected.
+- **Observed:** what a source separate from the test system's own selection
+  message shows actually ran—for example, a service audit record.
+
+Do not call a requested or selected setting “actual” without that independent
+observation. If the actual setting is unknown, ask whether the claim depends on
+it. If it does not, state the limitation and continue. If it does, stop until
+the team changes the claim or can observe the setting. Permission to observe is
+not proof by itself, and neither is a waiver. The planned observation must
+actually happen.
 
 Only `complete` may expose the planned comparison. Leave an `invalid` or
 `failed-safety` generation unchanged. If broken software already created a
@@ -148,13 +174,16 @@ Report each evidence claim separately:
 Proof of an earlier item does not prove a later one. A failed generation does
 not erase valid, narrower technical findings.
 
-For each decision-critical derived value, preserve the smallest privacy-safe
-authoritative observation, its source class, and an inspectable calculation.
-A safe aggregate may replace raw detail only when it can still verify the
-derivation and dependent claim. Otherwise mark the measure unqualified, block
-its comparison, and retain only narrower valid evidence. Do not retain raw
-transcripts, unrelated logs, personal data, private paths, credentials, or
-unnecessary model content merely to create provenance.
+Keep enough source information to check every calculated result that affects a
+decision. Record the smallest privacy-safe observation, where it came from, and
+the calculation that produced the result. A safe total or summary may replace
+the detailed source only when it still lets a reviewer check the calculation
+and the claim. Otherwise, do not use that result in the comparison. Keep any
+narrower evidence that is still valid.
+
+Do not keep raw transcripts, unrelated logs, personal information, private
+paths, credentials, or unnecessary model content merely to show where a number
+came from.
 
 ### 5. Recover only within approved limits
 
@@ -162,10 +191,10 @@ Never repair or reinterpret a scored generation in place. A repair found
 before scoring creates a new setup identity and repeats every affected check.
 After scoring begins, another attempt must be a new generation.
 
-The reviewed plan may approve no recovery or a limited number of technical
-recovery attempts. When it approves none, every failed generation stops before
-repair or redispatch. When recovery is approved, every eligible failure must
-be paired with its permitted repair and the plan must state:
+The reviewed plan may allow no retry or a small number of technical retries. If
+it allows none, stop after a failed generation. Do not repair or send it again.
+If it allows a retry, the plan must pair each named failure with the one repair
+allowed for that failure. It must also state:
 
 - which technical failures qualify;
 - how many successor generations are allowed;
@@ -182,12 +211,18 @@ observed result, changes an approved decision or material risk, uses an
 undeclared failure or repair, or exceeds any limit. Continuing then requires a
 new owner decision and a reviewed plan.
 
-Common response-contract, serialization, measurement, or telemetry failures
-are examples, not a required taxonomy. Containment or safety failure,
-unresolved cause, a repair outside an exact pair, or any change to the claim,
-measure, comparison, permission, containment boundary, external effect, or
-material risk ends the envelope. Never rescore or rewrite an earlier
-generation.
+Lists of common response, formatting, measurement, or monitoring failures are
+examples only. They do not authorize a repair. Stop and ask for a new owner
+decision and reviewed plan when:
+
+- the cause is unknown;
+- the proposed repair is not the exact repair paired with that failure;
+- privacy, permission, or safety failed;
+- the experiment could affect systems or data outside its approved limits; or
+- the repair would change the claim, measure, comparison, permission, external
+  effect, or material risk.
+
+Never rescore or rewrite an earlier generation.
 
 ## Observable evidence and completion
 

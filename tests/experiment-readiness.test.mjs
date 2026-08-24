@@ -253,15 +253,15 @@ test('finite recovery preserves the predecessor and rejects every envelope escap
   assert.equal(predecessor.status, 'invalid');
 });
 
-test('decision-critical measures have useful meaning before apparatus build', () => {
+test('decision-critical measures have useful meaning before test construction', () => {
   for (const measure of Object.values(fixture.measurementContract)) {
     for (const field of ['meaning', 'unit', 'boundary', 'source', 'derivation', 'ambiguity']) {
       assert.ok(measure[field].length > 3, `${measure.name} omits ${field}`);
     }
   }
   assert.match(fixture.measurementContract.direct.decisionChangingResult, /at least 1 point/u);
-  assert.match(research, /plausible measured result that\s+would change action/u);
-  assert.match(research, /apparatus may remain a named readiness prerequisite/u);
+  assert.match(research, /one believable result that would change/u);
+  assert.match(research, /exact tool or runtime source may remain work to finish/u);
 });
 
 test('measure selection rejects undefined and decision-insensitive contracts before build', () => {
@@ -303,8 +303,8 @@ test('raw-to-derived provenance, runtime claims, and timing gates fail honestly'
   assert.equal(qualifyRuntime({ ...fixture.runtimeSettings, claimDependsOnObserved: true }).qualified, false);
   assert.deepEqual(fixture.prerequisites.preBuild, ['answer-key', 'privacy-authority', 'decision-threshold']);
   assert.ok(fixture.prerequisites.preScore.includes('admission-qualified'));
-  assert.match(method, /smallest privacy-safe\s+authoritative observation/u);
-  assert.match(method, /waiver does not prove the setting/u);
+  assert.match(method, /smallest privacy-safe observation/u);
+  assert.match(method, /neither is a waiver/u);
 });
 
 test('a partial adapter qualifies only its mapped boundary and cannot admit the route', () => {
@@ -353,10 +353,10 @@ test('formatting recovery is exact and rejects unresolved or meaning-changing re
 
 test('lifecycle duties use the canonical method and direct distribution', () => {
   for (const body of lifecycle) assert.match(body, /experiment-readiness method/u);
-  assert.match(lifecycle[0], /pre-build and pre-score/u);
-  assert.match(lifecycle[1], /manual score authority/u);
-  assert.match(lifecycle[2], /raw-to-derived provenance/u);
-  assert.match(lifecycle[3], /unchecked manual scoring/u);
+  assert.match(lifecycle[0], /before building, and what must pass before scoring/u);
+  assert.match(lifecycle[1], /may not add\s+a missing scoring rule by hand/u);
+  assert.match(lifecycle[2], /source information to check each calculation/u);
+  assert.match(lifecycle[3], /applied a missing scoring rule by hand/u);
   assert.match(distribution, /^\.agents\/skills\/osgk-\*\/\s*$/mu);
   assert.doesNotMatch(distribution, /\.openspec-kit\/skills/u);
 });

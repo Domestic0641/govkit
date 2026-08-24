@@ -153,6 +153,43 @@ Strict validation and direct comparison agree.
   37-test integration result remains valid because the correction changed only
   documentation and review records.
 
+### Whole-addition rewrite after owner feedback
+
+- **Owner observation:** The guide rewrite alone was insufficient. The owner
+  could not readily understand the additions to the testing standard and asked
+  for every affected addition to be rewritten.
+- **Changed reader surfaces:** The added passages in the research standard,
+  testing standard, Change Initiate, Plan Review, Change Execute, Change Review,
+  and the installed guide were evaluated together. The standards now explain
+  the practical action before naming a necessary technical part. The lifecycle
+  skills use questions and ordered checks that point back to the shared method.
+- **Fresh Reader:** A context-isolated reader using the requested/selected Terra-
+  low profile explained the practical owner outcome, each lifecycle duty, both
+  timing gates, the response-to-result path, calculated-result evidence, runtime
+  truth, manual-score rejection, and exact retry boundary. Actual runtime
+  configuration was not exposed and is not claimed.
+- **Reader findings:** Four phrases still assumed specialist context. “End-state
+  rule” now says the final status rule and summary decision. “Control or
+  treatment” now says baseline and new-approach results. “Independent signal”
+  now says a separate source such as a service audit record. The adaptive-repair
+  sentence now says directly that an unexpected failure or result cannot justify
+  an invented repair.
+- **Rerun decision:** No second reader was dispatched. The four post-reader edits
+  directly simplify the cited phrases and add no new rule, permission, route, or
+  concept.
+- **Focused result:** The combined experiment-readiness, evidence-exploration,
+  and distribution suite passed all 26 tests. Assertions now check the plain
+  wording without weakening the behavior checks.
+- **Broader result:** All 37 integration tests passed. Strict OpenSpec validation
+  and `git diff --check` passed.
+- **Fast-suite limitation:** The fast suite passed 123 of 124 tests after the
+  published baseline advanced to merge `8d60a1a`. The unrelated
+  `active improvement packets use the reviewed two-class migration` test fails
+  because `improvements/bugs/preserve-user-outcomes-through-delivery/improvement.md`
+  uses `` `bug` `` while the test requires plain `bug`. The failure reproduces
+  in the isolated four-test file. Neither the packet nor its test is part of this
+  correction.
+
 ## Human Acceptance 1: An owner can apply the evidence boundary
 
 - **Result:** pending Change Review and owner decision.

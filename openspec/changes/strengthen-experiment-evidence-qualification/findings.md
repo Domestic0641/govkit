@@ -65,5 +65,41 @@
   37-test integration result remains applicable because this correction changed
   documentation and review records only.
 
+## Owner Feedback 2: All affected additions were still hard to follow
+
+- **Source:** Owner feedback while Human Acceptance 1 remained pending.
+- **Assessment:** Material writing problem across the two changed standards and
+  four lifecycle instructions, not only the walkthrough. The first delivery used
+  compressed phrases such as “response-to-admission coverage,” “privacy-safe
+  provenance,” and “claim-dependent fact” without first stating the action and
+  outcome.
+- **Disposition:** Accepted as a within-plan wording and organization correction.
+  It changes no approved requirement, evidence boundary, permission, stop,
+  recovery rule, lifecycle route, or roadmap meaning.
+- **Resolution:** The research standard now asks what each result means, where its
+  source information comes from, how it is calculated, and which result would
+  change a decision. The testing standard defines each part of the response-to-
+  result path, separates before-build from before-scoring checks, explains source
+  evidence and runtime truth, and states retry stops directly. Change Initiate,
+  Plan Review, Change Execute, and Change Review now use short questions or
+  ordered actions instead of compressed policy phrases. The focused tests were
+  updated to check the same rules in their plain wording.
+- **Fresh Reader:** A context-isolated Terra-low reader correctly explained the
+  owner outcome, all four lifecycle duties, and every permission and recovery
+  boundary. It found four remaining terms that assumed specialist knowledge:
+  “end-state rule,” “control or treatment result,” “independent signal,” and
+  “adaptive repair authority.” Each was replaced with a concrete explanation.
+  No repeat reader was needed because the four edits directly implement the
+  reader's wording corrections without adding a concept or route.
+- **Recheck:** The 26 focused tests and all 37 integration tests passed. Strict
+  OpenSpec validation and `git diff --check` passed. The fast suite passed 123 of
+  124 tests; the one failure is an unrelated baseline defect introduced by
+  published merge `8d60a1a`. The packet
+  `improvements/bugs/preserve-user-outcomes-through-delivery/improvement.md`
+  records `` `bug` `` while the accepted inventory test requires plain `bug`.
+  The failure reproduces when that test runs alone. This correction did not edit
+  either path.
+
 No other material findings remain. Human Acceptance 1 remains pending and is
-not inferred from execution or review.
+not inferred from execution or review. Repository-wide validation remains
+blocked by the unrelated published-baseline failure described above.

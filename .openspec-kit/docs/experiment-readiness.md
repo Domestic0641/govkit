@@ -160,8 +160,9 @@ Stop and ask the owner for a new decision and reviewed plan when:
   or
 - the work would exceed an approved time or effort limit.
 
-This is not adaptive repair authority. A list of common failure examples does
-not allow the team to invent a repair for a new failure.
+Do not invent a new repair because an unexpected failure or result appeared.
+That requires a new owner decision and reviewed plan. A list of common failure
+examples does not authorize a repair for a new failure.
 
 ## What the Governance Kit provides
 

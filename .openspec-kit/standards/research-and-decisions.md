@@ -155,14 +155,20 @@ learning, limits, and reconsideration triggers in the existing artifact or
 lifecycle record that owns them; create no universal evidence record, research
 phase, or automatic promotion.
 
-Before selecting an experiment, define each measure that could change the
-decision. State what it means, its unit, where observation starts and ends, a
-candidate authoritative source, any derivation from that source, how ambiguous
-observations will be handled, and at least one plausible measured result that
-would change action or a material risk judgment. The exact runtime source or
-apparatus may remain a named readiness prerequisite, but the measure's useful
-decision meaning may not. Reject a measure whose meaning is unstable or whose
-plausible results cannot distinguish any practical action.
+Before choosing an experiment, make sure its results could change a real
+decision. For each result the team plans to use, write down:
+
+- what it means and which unit it uses;
+- which part of the experiment it covers;
+- where its source information will come from;
+- how that information will be turned into the reported result;
+- what to do if the information is unclear; and
+- one believable result that would change the team's action or view of risk.
+
+The exact tool or runtime source may remain work to finish before the experiment
+is ready. The meaning of the result may not. Do not choose a measure when its
+meaning could shift or when none of its likely results would affect a practical
+decision.
 
 ## Move a worthwhile experiment into readiness
 
@@ -180,10 +186,10 @@ readiness plan:
 - the signal required before moving to the next evidence stage; and
 - the condition that ends the work.
 
-Also carry the decision-critical measurement definitions, including their
-units, observation boundaries, candidate sources, derivations, ambiguity
-handling, and decision-changing examples. Separate facts needed before
-apparatus is built from checks that need only pass before scored dispatch.
+Put those measure definitions in the readiness plan. Keep the meaning, unit,
+covered work, source, calculation, unclear-case rule, and decision-changing
+example together. Clearly separate what must exist before building the test
+from what only needs to pass before scoring begins.
 
 Then use the shared
 [experiment-readiness method](testing-and-evidence.md#prepare-a-worthwhile-experiment)

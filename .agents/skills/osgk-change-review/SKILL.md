@@ -125,10 +125,16 @@ with these exact values:
    and assess each evidence claim separately. Reject comparisons from invalid,
    incomplete, safety-failed, unqualified, or unauthorized generations while
    retaining any bounded technical evidence.
-   Compare decision-critical derived values with their authoritative
-   privacy-safe observations, verify complete executable response-to-admission
-   coverage and runtime-setting claims, reject unchecked manual scoring, and
-   preserve narrower valid evidence when a broader comparison is inadmissible.
+   Review one result from beginning to end:
+   - Trace every important calculated result back to the smallest privacy-safe
+     source information needed to check it.
+   - Follow a response through validation, any format conversion, calculation,
+     scoring, and the final decision to include or exclude it.
+   - Confirm that runtime claims distinguish what was requested, selected, and
+     independently observed.
+   - Reject a result when a person applied a missing scoring rule by hand.
+   - If the full comparison cannot be used, keep any narrower technical
+     evidence that remains valid.
 4. Independently compare delivered behavior with the `skip_specs`
    classification approved by the latest valid Plan Review. If a marked
    change affects an accepted

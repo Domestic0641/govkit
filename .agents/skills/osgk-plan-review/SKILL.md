@@ -76,7 +76,25 @@ proof, evidence-reuse limits, source influence on credible alternatives, and
 whether a cheaper faithful method exists. For experiments, challenge practical
 decision value, total effort, escalation signals, stopping, and the separation
 of external support, implementation proof, and outcome value.
-Also apply the shared [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment): challenge measure usefulness, pre-build feasibility, complete executable response-to-admission coverage, requested/selected/observed runtime claims, privacy-safe derivations, relevant real-route checks, omissions, diagnostics, terminal states, and exact finite recovery pairs. Reject manual score authority and unnecessary platform or transcript work.
+Also apply the shared
+[experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
+Ask:
+
+- Could each measure change a real decision, and does it have a clear meaning,
+  source, and calculation?
+- Does the plan separate what must exist before building from what must pass
+  before scoring?
+- Can one response be followed through validation, any format conversion,
+  calculation, scoring, and the final decision to include or exclude it?
+- Does the plan keep requested, selected, and independently observed runtime
+  settings separate?
+- Is there enough privacy-safe source information to check each calculated
+  result without building an unnecessary platform or keeping unnecessary
+  transcripts?
+- Does every scoring rule run through the checked scorer? A person may not add
+  a missing scoring rule by hand.
+- If retry is allowed, does each named failure have one exact permitted repair
+  and a finite limit?
 
 Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is
