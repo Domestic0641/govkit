@@ -11,7 +11,7 @@
 
 - [ ] 3.1 Verify that `.agents/skills/osgk-change-initiate/SKILL.md` already reaches the new rule through its existing in-context writing step; make only the smallest link correction if the check proves a gap, and do not add another writing duty.
 - [ ] 3.2 Update `.agents/skills/osgk-plan-review/SKILL.md` so existing review assesses observable owner-comprehension failures, rejects style-only findings, and routes warranted corrections through Change Update.
-- [ ] 3.3 Mirror each lifecycle skill actually changed under `.openspec-kit/skills/` and verify every changed source and installed copy remains byte-identical.
+- [ ] 3.3 Verify that every changed lifecycle skill remains inside the declared `.agents/skills/osgk-*/` distribution payload and that focused installation tests project it to the installed target without a second source mirror.
 
 ## 4. Add focused proof
 

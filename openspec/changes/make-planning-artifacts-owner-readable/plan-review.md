@@ -236,3 +236,66 @@ provenance for the already-planned opaque and understandable fixtures, while
 keeping those fixtures focused on planning artifacts. The plan remains stable,
 Apply-ready, blocked on completion of the overlapping experiment-readiness
 change, and separately dependent on owner-invoked Change Execute authority.
+
+## Feedback Item 1: Correct the nonexistent skill-mirror path
+
+**Source:** Execution-entry inspection and owner-authorized Change Update on
+2026-08-24.
+
+**Concern:** The documentation plan and Task 3.3 required changed lifecycle
+skills to be mirrored under `.openspec-kit/skills/`, but that directory does
+not exist. The repository's declared distribution payload ships
+`.agents/skills/osgk-*/` directly, and the installer projects those source
+skills to the installed target.
+
+**Stage 2 assessment:** Supported. Creating a second source mirror would
+contradict the established distribution model. Replacing that path with the
+existing source-and-projection contract corrects the plan without changing its
+intended installed behavior or proof strength.
+
+**Disposition:** Accept as a bounded plan correction. Change only `design.md`,
+`tasks.md`, and this record. Preserve every requirement, implementation
+outcome, dependency, evidence label, acceptance obligation, roadmap decision,
+and execution boundary. Return automatically through bounded Plan Review.
+
+## Distribution-path correction return
+
+Change Update replaced the nonexistent mirror requirement with the repository's
+declared distribution model: changed Kit skills remain in
+`.agents/skills/osgk-*/`, and focused distribution and installation tests prove
+their target projection. No proposal, delta specification, implementation
+outcome, evidence label, acceptance obligation, dependency, or roadmap meaning
+changed.
+
+## Bounded distribution-path recheck
+
+- **Entry:** Automatic handoff from Change Update.
+- **Review baseline:** `384dc2c8aea5e0b03dd5765932dcd0236c584250`.
+- **Working commit:** `bde9dbffeae4eea0106c59a7558abd661c10af73`.
+- **Coverage:** Bounded. The changed wording, its direct distribution effect,
+  and its evidence dependencies are exact; protected planning meaning remains
+  unchanged.
+- **Rigor:** Verification. The correction is narrow, reversible, and directly
+  proved by the distribution manifest, installer projection, and focused tests.
+- **Stage 1:** Context-integrated under the automatic Verification route. No
+  material finding or limitation requires disposition.
+
+Plan Review confirmed that:
+
+- `.agents/skills/osgk-*/` is the declared source distribution boundary;
+- the installer projects those source skills to installed targets without a
+  second `.openspec-kit/skills/` source tree;
+- the documentation plan and task ledger now describe that same architecture;
+- no proposal, requirement, scenario, implementation outcome, dependency,
+  evidence label, Human Acceptance 1 obligation, roadmap decision, or
+  execution boundary changed;
+- the existing delta specifications remain applicable and the specification
+  classification remains unchanged;
+- 15 focused distribution, installation, and OpenSpec documentation tests,
+  strict OpenSpec validation, and `git diff --check` pass; and
+- Automated Evidence 1-3 remain feasible while Human Acceptance 1 remains
+  pending for Change Review.
+
+The corrected plan is stable and Apply-ready. The completed overlap dependency
+remains archived, and the owner's original execution authority remains
+applicable to this unchanged implementation outcome.
