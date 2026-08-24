@@ -125,6 +125,13 @@ with these exact values:
    Whenever Stage 1 assesses evidence, alternatives, recommendations, or
    experiment claims, load and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+   Apply the documentation standard's
+   [owner-readable planning-artifact rule](../../../.openspec-kit/standards/documentation.md#make-planning-artifacts-understandable-to-their-owner).
+   Record a readability finding only for an observable owner-comprehension
+   failure or a violated shared writing rule, not a style preference,
+   readability score, banned-word list, or necessary technical language. Route
+   a warranted correction through Stage 2 and Change Update. Do not select an
+   isolated reviewer solely for this check.
 5. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.

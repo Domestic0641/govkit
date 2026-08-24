@@ -260,6 +260,35 @@ For example:
   set,” write “leave the installed kit files unchanged and report that the kit
   must be corrected in its source repository.”
 
+### Make planning artifacts understandable to their owner
+
+A substantial planning artifact must let its intended owner understand the
+practical problem, intended result, important boundaries, authority, material
+risks, acceptance approach, and next decision. Give that practical framing
+before internal machinery when starting with the machinery would hide what the
+plan means.
+
+Define a necessary specialist term before relying on it. Add a concrete example
+when an abstraction would otherwise hide an important result, boundary, or
+decision. Make owner decisions visibly different from implementation detail.
+When several planning artifacts need the same safeguard, keep its complete rule
+with one canonical owner and give each other artifact only the local action and
+a useful reference.
+
+Apply this rule proportionately. A small edit that is already clear needs only
+the smallest useful clarity check. Necessary technical language is acceptable
+when it is defined, connected to the owner's decision, and illustrated when
+needed. Do not impose a universal template or vocabulary, use a readability
+score or banned-word list as proof of comprehension, rewrite prose
+automatically, remove technical language merely because it is technical, or
+expand minor work with ceremonial explanation.
+
+Clearer wording must preserve protected planning meaning: the approved
+consequential decisions and boundaries. Correct wording in context when that
+meaning remains unchanged. If a proposed clarification might change it, return
+through the governing confirmation or Change Update route instead of silently
+rewriting the plan.
+
 ### Make agent-facing procedures executable
 
 An agent-facing normative procedure must provide enough information for a
