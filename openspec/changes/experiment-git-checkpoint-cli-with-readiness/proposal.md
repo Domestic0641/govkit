@@ -7,11 +7,22 @@ earlier candidate experiments and one positive-control comparison all ended
 without an admissible value result.
 
 The practical decision is whether to retain a small read-only CLI that previews
-an already-qualified checkpoint creation. A supported result could remove
-repeated Git inspection from governed work. A contradicted, inconclusive,
-safety-failed, or disproportionate result would stop this line without a
-permanent command. Direct Git tests cannot answer the whole-task agent-effort
-question, so one bounded comparison remains the cheapest faithful evidence.
+an already-qualified checkpoint creation. At the pre-authoring base, this
+repository contained 385 governed lifecycle checkpoints dated 2026-08-01
+through 2026-08-23. That is strong local recurrence, not evidence about other
+projects. Earlier terminally inadmissible observations suggested at most one
+fewer agent interaction and roughly six seconds of elapsed saving per use;
+they prove no effect but make a small saving plausible.
+
+This final test uses a conservative 2,000-use local decision horizon, well
+below a one-year continuation of the observed local rate. Total measured
+implementation, apparatus, qualification, analysis, review, retained-test,
+and one-year maintenance allowance SHALL NOT exceed four maintainer-hours of
+equivalent effort or fourteen live model calls. Before build, the change stops
+validly if its estimate cannot fit that ceiling or if the minimum lower-bound
+whole-task saving needed to repay the estimate within 2,000 uses is not
+plausible. Direct Git tests cannot answer that whole-task question, so only a
+bounded comparison that passes this gate remains faithful evidence.
 
 ## What Changes
 
@@ -23,6 +34,9 @@ question, so one bounded comparison remains the cheapest faithful evidence.
   result admission.
 - Compare the ordinary inline checkpoint procedure with the CLI on a small,
   balanced set of checkpoint-create and mechanical-stop cases.
+- Measure both conditions from the moment the qualified facts are available
+  through the final usable answer, including condition-specific request work,
+  harness work, corrections, residual actions, and underlying Git work.
 - Permit at most one predetermined setup repair before scored dispatch. After
   scored dispatch begins, do not repair, replace, resume, or rerun the
   generation.
@@ -31,7 +45,9 @@ question, so one bounded comparison remains the cheapest faithful evidence.
   context, request preparation, and maintenance cost without treating any one
   compressed field as proof of value.
 - Retain the CLI only after independent Change Review and explicit owner
-  acceptance. Otherwise remove its implementation and delta before completion.
+  acceptance. Every stop, non-supported result, or owner rejection instead
+  returns through Change Update, Plan Review, Change Execute removal, Change
+  Review, and final owner acceptance of the reviewed removed state.
 - Keep the apparatus, raw sanitized results, and experiment evidence inside
   this change. Do not change installed Kit guidance, checkpoint authority,
   mutation rules, distribution, or permanent discovery surfaces.
@@ -79,8 +95,10 @@ acceptance, completion, push, or publication.
   failures, and qualify the contained agent runner before any scored dispatch.
 - **Expected result:** The cheapest faithful route, relevant omissions, setup
   identity, assignments, diagnostics, summary lock, containment, privacy, and
-  finite pre-score recovery limit are explicit and pass. Otherwise the change
-  records a valid pre-score stop and starts no scored generation.
+  finite pre-score recovery limit are explicit and pass. The estimate fits the
+  four-hour total ceiling and has a plausible lower-bound break-even within the
+  2,000-use horizon. Otherwise the change records a valid pre-score stop,
+  starts no scored generation, and enters the reviewed removal route.
 
 ### Automated Evidence 2: The CLI is exact and read-only
 
@@ -88,8 +106,9 @@ acceptance, completion, push, or publication.
   conflicting, hostile-configuration, path-fidelity, identity, and topology
   failures in disposable real repositories while comparing before-and-after
   repository identities.
-- **Expected result:** A preview preserves exact ordered paths and reports only
-  the qualified create effect. Every unsafe or unresolved case stops with a
+- **Expected result:** A preview requires byte-exact staged-set equality,
+  preserves the caller's exact path order in output, and reports only the
+  qualified create effect. Every unsafe or unresolved case stops with a
   bounded diagnostic. Worktree, index, refs, configuration, hooks, objects,
   and observed external-effect proxies remain unchanged.
 
@@ -104,6 +123,10 @@ acceptance, completion, push, or publication.
   `supported`, `contradicted`, or `inconclusive` comparison. A missing,
   duplicate, malformed, timed-out, unsafe, prematurely summarized, or otherwise
   inadmissible schedule yields no comparison and cannot be repaired or rerun.
+  Support additionally requires favorable direction in both pairs of each
+  class, no material paired regression, and credible whole-task break-even
+  after all shifted, build, review, retained-test, and maintenance work. Pair
+  discordance or unaccountable cost is `inconclusive`.
 
 ### Automated Evidence 4: The terminal repository matches the result
 
@@ -111,9 +134,12 @@ acceptance, completion, push, or publication.
   documentation, installed paths, distribution manifest, and archived evidence
   before delivery.
 - **Expected result:** A retention candidate contains only the reviewed CLI and
-  its necessary tests. Every other result removes the CLI and its delta. In
-  both cases the apparatus and raw evidence remain change-local and no installed
-  or distributed Kit surface advertises the experiment.
+  its necessary tests. Every other result produces an exact Change Update
+  packet that withdraws the delta, sets `skip_specs: true`, and replaces the
+  ledger with terminal removal and evidence tasks. Removal is then implemented
+  and independently reviewed. In both families the apparatus and raw evidence
+  remain change-local and no installed or distributed Kit surface advertises
+  the experiment.
 
 ### Human Acceptance 1: The owner decides whether the CLI earns retention
 
@@ -121,8 +147,10 @@ acceptance, completion, push, or publication.
   compares correctness, safety, whole-task work, elapsed time, supplied
   context, corrections, residual work, maintenance cost, counterevidence, and
   the small-sample limits.
-- **Expected result:** The owner explicitly accepts retention or rejects it and
-  triggers removal without relying on prompt compression, field count, hidden
-  Git subprocesses, or a claim broader than the tested conditions.
+- **Expected result:** The owner explicitly accepts retention or rejects it
+  without relying on prompt compression, field count, hidden Git subprocesses,
+  or a claim broader than the tested conditions. Rejection is removal authority,
+  not acceptance: after the complete correction, removal, and review sequence,
+  the owner separately accepts the reviewed removed state and evidence account.
 - **Timing:** After Automated Evidence 1–4 and Change Review pass, before
   acceptance or completion.

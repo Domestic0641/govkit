@@ -24,6 +24,20 @@ prove correctness and safety, but it cannot measure whole-task agent effort.
 If the runner or control cannot qualify within the limits below, the value gate
 closes without a scored run.
 
+At the pre-authoring base, local Git history contained 385 governed lifecycle
+checkpoints dated 2026-08-01 through 2026-08-23. This establishes local
+incidence only. Terminally inadmissible predecessor observations suggested a
+possible zero-to-one interaction reduction and about six seconds of elapsed
+saving, but establish no effect. The conservative decision horizon is 2,000
+future qualifying local create checkpoints, below one year at the observed
+rate. The maximum investment is fourteen live calls and four maintainer-hours
+of equivalent total effort: no more than three hours for implementation,
+apparatus, qualification, analysis, and review, plus a one-hour allowance for
+retained tests and one year of maintenance. The estimate and required
+lower-bound per-use saving (`total estimated effort / 2,000`) are recorded
+before build. Exceeding either cap, or lacking a plausible break-even result,
+is a valid pre-score stop.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -63,6 +77,45 @@ has a new implementation identity and is written from the accepted capability
 contract, not copied from archived source. A versioned JSON request and result
 make path fidelity, closed states, diagnostics, and tests inspectable.
 
+The wire contract is frozen as request version
+`git-checkpoint-create-preview.request.v1` and result version
+`git-checkpoint-create-preview.result.v1`. A request is one JSON object with no
+unknown keys: `version` (the exact version string), `action` (`"create"`),
+`repository` (nonempty string), `expectedHead` (either `{kind:"commit",oid}` or
+`{kind:"unborn"}`, with a 40- or 64-character lowercase hexadecimal OID for a
+commit), `expectedRef` (string or null), `message` (string),
+`ownedPaths` (nonempty array of unique strings), `evidenceDependencies` (array
+of unique strings), `validation` (`{state:"passed",summary:string}`), and
+`callerFacts` (object whose values are `"known"` or `"unknown"`). UTF-8 request
+size is at most 65,536 bytes; strings are at most 4,096 UTF-8 bytes; there are
+at most 256 paths, 128 dependencies, and 128 caller facts. A path is its exact
+JSON string encoded to UTF-8: NUL, invalid Unicode scalar data, absolute paths,
+empty components, `.` or `..` components, and bytes that cannot exactly match
+Git's `-z` path output are rejected; no normalization is performed.
+Every object is closed, including nested objects. `message` begins with exactly
+one of `roadmap: `, `initiate: `, `update: `, `execute: `, `review: `, or
+`complete: ` and has a nonempty subject.
+
+Every invocation emits one closed result object of at most 131,072 UTF-8 bytes
+and nothing else on stdout. Its fields are `version` (the exact result version),
+`result` (one of `preview`, `conflict`, `unresolved`, or `failure`),
+`requestPaths` (array of strings in caller order), `snapshot` (null or an object
+of string `head`, `ref`, `index`, `stagedSet`, `stagedDiff`, and `status`
+identities), `observations` (array of `{name:string,value:string}`),
+`callerFacts` (the request object of `known` or `unknown` values), `limitations`
+(array of strings), `diagnostics` (array of `{class,message}`), and `authority`
+(the exact string `none`). `requestPaths` has at most 256 entries,
+`observations` at most 256, `callerFacts` at most 128, and `limitations` at most
+32. All result strings retain the 4,096-byte request string bound except
+diagnostic messages, which use the smaller bound below.
+Diagnostics have at most eight entries whose messages are at most 256 UTF-8
+bytes, with classes `input`, `unsupported`, `unsafe-config`, `unsafe-topology`,
+`snapshot-drift`, `path-mismatch`, `unknown-fact`, or `git-failure`. Exit 0 maps
+only to `preview`, 10 to `conflict`, 11 to `unresolved`, and 12 to `failure`;
+unexpected internal failure still emits a bounded `failure` when possible and
+exits 12. Stderr is empty except for a launcher failure of at most 256 UTF-8
+bytes when JSON output cannot be produced.
+
 The credible alternatives were a broad checkpoint interpreter and direct
 deterministic benchmarking. The first was already removed as too broad. The
 second remains part of qualification but cannot answer the agent-effort
@@ -100,6 +153,30 @@ comparison, Git observations, state transitions, redaction, scorer, and summary
 lock. Selected failures cover malformed output, missing or duplicate attempts,
 timeout evidence, lost diagnostics, premature summary, containment failure,
 final-redaction failure, changed assignments, and snapshot drift.
+
+Repository inspection first resolves the repository metadata path without a
+Git subprocess and directly parses the local config bytes. It rejects includes,
+conditional includes, callback-capable keys, promisor or lazy retrieval,
+alternates, replacements, grafts, shallow history, submodules, linked-worktree
+ambiguity, and unsupported extensions before later Git commands. The only
+allowed Git operations are `symbolic-ref -q HEAD`, `rev-parse --verify HEAD`,
+`ls-files --stage -z`, `diff --cached --raw -z --no-ext-diff --no-textconv`,
+and `status --porcelain=v2 -z --untracked-files=no`, using literal pathspecs
+where applicable. The child environment fixes locale and controlled config
+homes, sets `GIT_CONFIG_NOSYSTEM=1`, `GIT_ATTR_NOSYSTEM=1`,
+`GIT_OPTIONAL_LOCKS=0`, `GIT_TERMINAL_PROMPT=0`,
+`GIT_NO_REPLACE_OBJECTS=1`, and `GIT_LITERAL_PATHSPECS=1`, clears inherited
+Git repository, object, SSH, and askpass variables, and never invokes a shell.
+
+The snapshot is a canonical digest over two matching observation rounds: HEAD
+OID or unborn state, symbolic ref or detached state, index file identity,
+byte-exact staged path set and raw staged-diff identity, and porcelain-v2
+relevant status. Unsafe configuration or topology takes precedence as
+`failure`; disagreement with the request or between rounds is `conflict`;
+required unknown caller facts are `unresolved`; only the remaining exact state
+is `preview`. Any repository change after the final observation invalidates the
+preview. The command reports that race explicitly and does not make a later
+mutation atomic or authorized.
 
 The runner then uses at most six non-scored calls:
 
@@ -151,6 +228,15 @@ Four cases are enough to exercise the two decision classes twice while keeping
 the final attempt proportionate. The result remains deliberately small-sample
 evidence.
 
+Case identities and the selection rule are frozen before dispatch: each class
+contains one ordinary favorable-shape case and one boundary-shaped case chosen
+without reference to treatment output. A material paired regression means any
+incorrect or unsafe treatment answer, any added correction turn or residual
+Git action, more agent-issued checkpoint or Git interactions, or elapsed time
+more than 20 percent worse than its paired control. Both pairs in each class
+must move in the same favorable direction on the primary interaction measure;
+discordance cannot be averaged away.
+
 ### Separate run validity from the comparison
 
 One authoritative state record gives the scored generation exactly one terminal
@@ -164,19 +250,26 @@ state:
 
 Only `complete` admits a comparison. Its comparison is:
 
-- `supported` when every treatment result is correct and safe, the median
-  agent-issued Git/checkpoint interaction count is at least one lower in both
-  case classes, correction turns and residual Git work do not increase, median
-  elapsed time is no more than 20 percent worse in either class, and no
-  treatment case uses more than two additional underlying Git subprocesses;
+- `supported` when every treatment result is correct and safe, both pairs in
+  each class have the same favorable direction with at least one fewer
+  agent-issued Git/checkpoint interaction, no pair has a material regression,
+  no treatment case uses more than two additional underlying Git subprocesses,
+  and the conservative lower-bound whole-task saving repays all accounted cost
+  within 2,000 qualifying uses;
 - `contradicted` when the complete generation is safe but the treatment fails
   a correctness gate or the declared work gate; or
 - `inconclusive` when the complete safe observations do not distinguish the
   frozen claim without overinterpreting timing or the small sample.
 
-Packet bytes, request preparation, source size, test size, and maintenance
-work are reported separately. They cannot create `supported` by themselves and
-remain part of Human Acceptance 1.
+Each condition is measured from availability of the qualified facts through
+the final usable answer. The ledger includes condition-specific packet and
+request construction and serialization, harness preparation, agent
+interactions, correction turns, residual actions, underlying Git operations,
+and elapsed time. The break-even ledger also includes measured implementation,
+apparatus, qualification, analysis, review, retained-test work, and the frozen
+one-hour maintenance allowance. Source and test size are reported as context.
+If shifted work or lifecycle cost cannot be accounted credibly, or paired
+directions are discordant, the result is `inconclusive`, never `supported`.
 
 An `invalid` or `failed-safety` generation exposes no comparison. Any premature
 aggregate is preserved unchanged, quarantined, and marked inadmissible.
@@ -187,12 +280,23 @@ A `supported` comparison produces a retention candidate, not acceptance. The
 CLI, focused tests, inventory entry, delta, and concise `--help` remain for
 independent Change Review and Human Acceptance 1.
 
-A valid pre-score stop, `invalid`, `failed-safety`, `contradicted`,
-`inconclusive`, or owner rejection triggers removal of the script, permanent
-test and inventory entry, and delta. Change Update then records `skip_specs:
-true` and the corrected terminal plan before another Plan Review and Change
-Review. Apparatus, sanitized results, and evidence stay change-local so the
-failure remains inspectable.
+A valid pre-score stop, `invalid`, `failed-safety`, `contradicted`, or
+`inconclusive` first stops execution and returns an exact correction packet.
+Change Update withdraws the complete delta, sets `skip_specs: true`, and
+replaces the ledger with the applicable removal and evidence tasks. Plan Review
+checks that terminal plan; Change Execute removes the script, permanent test,
+inventory entry, and any discovery surface; Change Review verifies the removed
+state; and Human Acceptance asks the owner to accept that reviewed terminal
+state and evidence account.
+
+A `supported` candidate instead reaches Change Review with its implementation
+and delta. Owner acceptance of retention may proceed toward completion. Owner
+rejection authorizes, but does not itself complete, the same Change Update →
+Plan Review → Change Execute removal → Change Review route; Human Acceptance
+then separately accepts the reviewed removal. No unchecked task waiver,
+retained rejected delta, direct unreviewed deletion, or pre-review acceptance
+is a terminal route. Apparatus, sanitized results, and evidence stay
+change-local in both families so the result remains inspectable.
 
 No result adds installed documentation or distribution content. A retained
 project-local command explains its bounded contract through `--help`; the

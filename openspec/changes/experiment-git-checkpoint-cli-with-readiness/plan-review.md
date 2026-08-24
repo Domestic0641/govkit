@@ -231,3 +231,108 @@ without changing objective, sequence, or Item 3 boundaries.
 The plan is not stable. All six findings are material and unresolved pending
 the exact owner decision above. No implementation or experiment authority is
 available.
+
+## Confirmed correction return
+
+- **Owner authority:** “Apply reviewed corrections.”
+- **Authorized sequence:** Roadmap Develop correction and review → Change
+  Update for Review Findings 1–5 → bounded Plan Review recheck.
+- **Roadmap result:** Review Finding 6 was corrected and passed bounded
+  context-integrated Verification at commit
+  `35b0c740062cd0c11b4aa119a890d7d5b3ca566b`.
+- **Change Update base:** Trusted plan checkpoint
+  `e44e0c855cfacf9020071cdf20cf67d9bfbff8bd`, with the reviewed roadmap
+  correction as its successor.
+
+The Change Update applies only Review Findings 1–5. The proposal and design now
+bind the local incidence evidence and limitation, 2,000-use decision horizon,
+four-hour total investment ceiling, fourteen-call ceiling, and pre-build
+break-even stop. The comparison measures both conditions from qualified facts
+through the final usable answer, includes shifted and lifecycle work, requires
+consistent favorable paired direction with no material regression, and makes
+unaccountable cost or pair discordance `inconclusive`.
+
+The delta and design now freeze the request and result versions, field types,
+closed values, UTF-8 byte and count limits, byte-exact staged-set comparison,
+caller-order output, diagnostics, exits, direct local-config check, complete
+allowed Git operation set and environment controls, repeated snapshot identity,
+result precedence, and post-preview race boundary. The task ledger makes each
+contract and comparison obligation executable.
+
+The proposal, design, and tasks also define both truthful terminal families.
+A pre-score stop or non-supported result requires a delta-withdrawing,
+`skip_specs: true` Change Update and replacement terminal ledger before reviewed
+removal. A supported candidate reaches Change Review; owner rejection then
+authorizes the same corrected and reviewed removal route. Neither branch waives
+tasks, retains a rejected delta, or treats unreviewed removal as accepted.
+
+These corrections preserve the confirmed Item 3 outcome, four-case/eight-call
+experiment, one bounded pre-score setup repair, no scored successor, and
+retention only after review and explicit acceptance. Implementation, live
+calls, experiment execution, retention, acceptance, completion, push, and
+publication remain excluded. Resolution and plan stability are pending the
+bounded Plan Review recheck.
+
+## Bounded correction recheck
+
+- **Entry:** Automatic return from the owner-confirmed Change Update.
+- **Working update checkpoint:**
+  `ce7022b4435c63abe9450242093a1d5f97fc2df8`.
+- **Coverage:** `bounded`; Review Findings 1–5 and their named plan surfaces.
+- **Rigor:** Focused challenge of the corrected value, comparison, contract,
+  and terminal-route decisions.
+- **Mode:** Context-integrated Stage 1 and presiding Stage 2. The initial
+  isolated Stage 1 record remains part of the review evidence; this bounded
+  recheck did not dispatch another isolated review.
+
+The recheck found one narrow residual issue in Review Finding 4: the first
+correction bounded total result bytes and diagnostic counts but did not freeze
+every result-array count or enumerate the lifecycle message-prefix vocabulary.
+The allowed same-run follow-up correction now closes nested objects, enumerates
+the six accepted lifecycle prefixes, bounds every result collection and string,
+and fixes the launcher-error byte limit. It changes no protected outcome,
+comparison, lifecycle route, or implementation authority.
+
+### Finding dispositions
+
+- **Finding 1 — resolved:** The plan records 385 local checkpoints and the
+  project-only limitation, treats predecessor observations as inadmissible,
+  binds a conservative 2,000-use horizon, caps total effort at four hours and
+  live calls at fourteen, and requires a plausible calculated break-even before
+  build.
+- **Finding 2 — resolved:** Both conditions now run from qualified facts to a
+  final usable answer. The ledger includes condition-specific preparation,
+  serialization, harness, interaction, correction, residual, Git, build,
+  qualification, analysis, review, retained-test, and maintenance work;
+  unaccountable cost forces `inconclusive`.
+- **Finding 3 — resolved:** The four-case/eight-call ceiling is preserved while
+  case selection and material regression are frozen before dispatch. Both
+  pairs in each class must move favorably, no pair may regress materially, and
+  discordance cannot be averaged into support.
+- **Finding 4 — resolved:** Proposal, design, delta, and tasks consistently bind
+  byte-exact staged-set equality with caller-order output, UTF-8 path fidelity,
+  complete schema and resource bounds, diagnostics and exits, direct local-
+  config inspection, the complete allowed Git operation/environment set,
+  repeated snapshot identity and precedence, and the post-preview race.
+- **Finding 5 — resolved:** Every pre-score stop and non-supported result enters
+  a delta-withdrawing, `skip_specs: true` Change Update before reviewed removal.
+  A supported candidate reaches Change Review; owner rejection then authorizes
+  the same correction, execution, review, and final acceptance route. No task
+  waiver or unreviewed removal is terminal.
+- **Finding 6 — resolved upstream:** The roadmap evidence status and value basis
+  were corrected and passed bounded Verification at `35b0c740062cd0c11b4aa119a890d7d5b3ca566b`.
+
+Strict OpenSpec validation passes with 29 unchecked implementation tasks and
+five purely `ADDED` requirements in the new
+`git-checkpoint-create-preview` capability. No accepted counterpart exists, so
+the retained route remains archive-complete; every removal route still requires
+the whole delta to be withdrawn before completion. Diff checks pass and the
+correction touches only the five authorized change-plan files.
+
+## Final Plan Review result
+
+The corrected plan is **stable and Plan-Reviewed**. It preserves the confirmed
+Item 3 outcome and exclusions while resolving all six findings. The next
+eligible lifecycle action is a separate owner-authorized Change Execute.
+Implementation, model calls, experiment execution, retention, acceptance,
+completion, push, and publication remain unauthorized.
