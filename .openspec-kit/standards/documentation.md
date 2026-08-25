@@ -251,6 +251,32 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
   supplied destination, verify that it contains the information the link
   promises.
 
+### Make every new or materially revised document understandable
+
+Apply this prospective contract whenever work creates a durable document,
+materially changes its meaning, organization, or guidance, or must correct a
+directly related comprehension defect to deliver the approved result. Covered
+documents include project and Kit guidance, agent instructions, OpenSpec
+planning, review, findings, and evidence records, and roadmaps. The contract
+does not require an audit or rewrite of unrelated existing documentation.
+
+Before first presenting a covered document as ready for use, decision, review,
+handoff, or acceptance, the producing workflow must apply the in-context
+evaluation below and correct observable problems. A later owner correction,
+review, or conditional Fresh Reader may reveal a miss, but none replaces this
+producer check.
+
+Make the result understandable to its intended human and agent readers. An
+agent-facing procedure must be understandable to the human maintainer who
+needs to inspect or change it as well as executable by an agent. Preserve
+necessary technical language, define it when needed, and connect it to the
+reader's practical action or decision. The reader must be able to identify the
+document's practical purpose, relevant result, important boundaries, and next
+action or decision without undisclosed author context. Apply the rule
+proportionately: a small clear document needs only a small check. Do not introduce a fixed template,
+controlled vocabulary, readability score, banned-word list, automatic rewrite,
+mechanical scoring requirement, or repository-wide documentation audit.
+
 For example:
 
 - Instead of “load context according to the context-bounded contract,” write
@@ -318,7 +344,10 @@ diagram, formal state machine, or copied domain-specific field list.
 
 ### Evaluating and correcting writing
 
-Use this procedure for substantial documentation writing or assessment.
+Use this procedure for substantial documentation writing or assessment and
+for every document covered by the prospective contract above. The producing
+workflow performs Step 1 before first presentation; the later Fresh Reader
+decision is separate and conditional.
 
 #### Step 1: Evaluate and correct in context
 

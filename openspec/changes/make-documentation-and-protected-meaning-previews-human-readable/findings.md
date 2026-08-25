@@ -1,0 +1,59 @@
+# Change Review findings
+
+## Review Finding 1: The production evaluation does not check required meaning
+
+- **Source:** isolated Stage 1 review of frozen delivery `ed9cc12`.
+- **Evidence:** `readability-evaluation.json` records outputs and self-asserted
+  booleans but no exact prompt or per-output producer/source. In
+  `tests/documentation-human-readability.test.mjs`, `checks.fidelity === true`
+  bypasses the required-meaning text check. The reviewer replaced an output
+  with unrelated text and the scorer still returned true. The known-answer
+  cases flip asserted booleans instead of detecting a defect in output text.
+- **Affected claims:** Automated Evidence 4 is inconclusive. Tasks 6.1–6.4 and
+  7.4 are not truthfully complete. The existing `complete` run cannot be
+  admitted as the planned checked generation.
+- **Stage 2 disposition:** `accept`; `plan correction`; pending owner decision.
+  The reviewed plan permits only one pre-score JSON-format repair. Correcting
+  prompts, provenance, and the scorer after scoring is outside that exact
+  recovery pair. Preserve the unsuccessful result and route a corrected
+  successor protocol through Change Update and Plan Review before execution.
+
+## Review Finding 2: The managed kernel exceeds its retained word limit
+
+- **Source:** isolated Stage 1 review of the complete governed-work delta and
+  delivered managed template.
+- **Evidence:** The retained modified requirement says the managed block is no
+  more than 450 words. The delivered template is 659 words, up from 626 at the
+  reviewed baseline. Managed-copy identity passes, but no test protects the
+  retained limit.
+- **Affected claims:** Delivery correctness and Automated Evidence 3 are
+  blocked. Strict validation and scenario preservation do not make the
+  delivered behavior satisfy the retained requirement.
+- **Stage 2 disposition:** `accept`; `plan correction`; pending owner decision.
+  A 209-word reduction could change protected governance meaning and cannot be
+  treated as a bounded implementation-only edit. Change Update must reconcile
+  the plan with the retained requirement, then Plan Review must assess the
+  proposed safe reduction and proof before execution resumes.
+
+## Consolidated Stage 2 route
+
+The practical correction is to revise the plan before changing delivery:
+
+1. preserve the current evaluation result as inadmissible and specify a
+   trustworthy successor with exact prompts, producer provenance, independently
+   defined expected meaning, an executable scorer that rejects unrelated or
+   distorted text, known-answer checks, and unchanged privacy and claim limits;
+2. add a protected managed-kernel reduction that reaches 450 words or fewer
+   without losing any required frame, authority, routing, declaration, stop,
+   handoff, documentation trigger, or footer behavior; and
+3. return through Change Update -> Plan Review -> Change Execute -> Change
+   Review, repeating only invalidated proof.
+
+Stable meaning remains unchanged: the prospective documentation outcome,
+practical-result-first communication, producer-before-first-presentation
+duty, conditional Fresh Reader, thin consumer ownership, standalone route,
+permissions, no-audit boundary, prohibited mechanical writing controls,
+separate Human Acceptance, and absence of external effects.
+
+No roadmap effect applies. Human Acceptance 1 remains pending. General
+execution authority does not authorize these plan corrections.

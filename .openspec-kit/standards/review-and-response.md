@@ -322,11 +322,13 @@ planning meaning and exact prior authority does not cover it, Stage 2 owns the
 owner briefing. Apply the canonical [protected-planning confirmation
 extension](planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
 before routing Roadmap Develop or Change Update. Use the assessment result to
-preview the proposed correction concretely, including what changes, affected
-surfaces and consequences, protected meaning that remains stable, and the
-requested correction-and-review route. Preserve the owner's exact confirmation
-and sequence in the correction packet; general feedback does not approve the
-interpreted protected result.
+lead with the practical recommendation and preview the correction concretely:
+what changes, what remains stable, affected surfaces and consequences,
+material uncertainty, the exact owner decision, and the requested correction-
+and-review route. Give that explanation before supporting impact detail and
+the authorization summary. A complete but opaque inventory is not sufficient.
+Preserve the owner's exact confirmation and sequence in the correction packet;
+general feedback does not approve the interpreted protected result.
 
 ## Decide authority and route corrections
 

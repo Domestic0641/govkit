@@ -417,6 +417,13 @@ points state only their local trigger, value, or consequence.
 
 ## Clear communication
 
+- Lead every consequential recommendation, decision, approval request, or
+  handoff with the practical result: what the owner can decide or do, what
+  would change, and the important consequence or boundary. Explain necessary
+  internal terms in ordinary language before relying on them.
+- Put required declarations, authorization summaries, evidence labels, and
+  lifecycle footers after the material explanation they support. Complete
+  metadata never substitutes for an understandable account of the decision.
 - Lead with the outcome, decision, or action needed.
 - Use familiar words and direct sentences.
 - Define a necessary technical term where the reader first meets it.

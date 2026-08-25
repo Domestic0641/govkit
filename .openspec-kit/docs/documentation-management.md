@@ -1,5 +1,23 @@
 # Manage documentation
 
+New or materially revised durable documents must be understandable to their
+intended readers before they are first presented as ready. This prospective
+rule covers project and Kit guidance, agent instructions, OpenSpec records,
+roadmaps, findings, and evidence. It does not trigger an audit or rewrite of
+unrelated existing documents.
+
+The producing workflow checks and corrects the complete changed reader surface
+while it still has the authoring context. A conditional Fresh Reader may later
+test stable, consequential guidance without that context, but it does not
+replace the producer's check.
+
+For example, “approve the semantic delta under the retained authority
+boundary” is administratively compact but opaque. Prefer: “Approve expanding
+the rule from plans to all new or materially revised documents. Existing
+documents will not be audited. Change Update will revise the plan and Plan
+Review will check it before implementation can resume.” Necessary technical
+terms remain welcome when they are defined and tied to the reader's decision.
+
 The kit manages documentation in two ways. Documentation required by a product
 or workflow change is planned and delivered inside that governed OpenSpec
 change. Documentation-only work can use the standalone documentation-

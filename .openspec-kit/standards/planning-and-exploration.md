@@ -168,12 +168,21 @@ read-only qualification, apply the common durable-write requirements above.
 Before mutation admission, scaffolding, or the first protected write, extend
 the same explanation with:
 
+- the practical recommendation and why it is being proposed;
+- concrete before-and-after meaning for each intended change;
+
 - the proposed protected meaning and intended outcome;
 - the protected meaning, boundaries, and non-goals that remain unchanged;
 - the governing roadmap objective and item, or the standalone owner objective;
 - the affected artifacts and direct roadmap, dependency, risk, evidence, and
   acceptance consequences; and
 - the exact planning effects and proposed lifecycle sequence.
+
+Present this explanation before the authorization summary. State material
+uncertainty and its consequence, then name the exact owner decision and route
+being requested. A complete affected-surface inventory is supporting detail;
+it is not sufficient when the owner still has to translate the practical
+recommendation or discover what changes and what remains stable.
 
 Shape the emphasis around the decision owner. Roadmap Develop makes the
 objective, sequencing rationale, dependencies, boundaries, and next usable

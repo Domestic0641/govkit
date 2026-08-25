@@ -130,8 +130,10 @@ disposition, cleanup, and validation live in the
 - [OpenSpec integration](docs/openspec-integration.md) — exact runtime,
   generated versus governed workflows, structured diagnostics, and archive.
 - [Documentation](standards/documentation.md) and [documentation
-  map](standards/documentation-map.md) — writing, placement, relationships, and
-  fresh-reader checks.
+  map](standards/documentation-map.md) — prospective understandable-document
+  rules, writing, placement, relationships, and conditional fresh-reader
+  checks. The [documentation management guide](docs/documentation-management.md)
+  explains what readers should expect.
 - [Experiment readiness](docs/experiment-readiness.md) — a plain-language
   walkthrough for a worthwhile experiment, including proportional checks,
   finite technical recovery, and when to stop.

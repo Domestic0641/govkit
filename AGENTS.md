@@ -98,6 +98,10 @@ these triggers or when unsure this kernel permits an action.
   decision remains, or a concrete blocker prevents safe progress.
 - Use plain language and follow the
   [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
+- Before first presenting new or materially revised durable documentation as
+  ready, apply the documentation standard's in-context writing evaluation.
+  Explain protected-meaning recommendations practically before required
+  metadata; keep necessary technical language defined and proportionate.
 - Use the [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md)
   for the exact runtime prerequisite, generated-workflow ownership, structured
   diagnostics, feature policy, and transactional archive boundaries.
