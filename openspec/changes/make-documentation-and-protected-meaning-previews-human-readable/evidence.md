@@ -71,19 +71,34 @@ no generated `openspec-*` workflow or second skill mirror changed.
 - **Distribution:** The managed template and root copy are byte-identical. The
   changed custom skill remains inside `.agents/skills/osgk-*/`; no generated
   integration changed.
+- **Managed-kernel correction:** The installed managed block is 449 words,
+  below its retained 450-word maximum. The focused test traces intake
+  classification, BUILD/CHANGE and OPERATE authority boundaries, frame reuse,
+  full-Governance triggers, lifecycle routing, exact-version preflight,
+  declaration, documentation, control-return, and footer behavior. During
+  remediation, the broad suite exposed omitted notification, permission, and
+  no-frame phrases; restoring them before the final green run demonstrates
+  that the trace detects meaningful loss rather than only checking word count.
 
 ## Automated Evidence 4: Updated instructions produce understandable tested cases
 
-- **Result:** supported within tested conditions.
-- **Protocol and result:** `readability-evaluation.json` freezes apparatus
-  `documentation-readability-v1`, generation
-  `documentation-readability-run-v1`, eight assignments, intended audiences,
-  required meaning, comprehension and fidelity checks, known-answer cases,
-  summary admission, privacy, stops, and the sole pre-score JSON-format repair.
-  The checked test rejects an opaque or meaning-distorting known answer and
-  admits the complete run only when every case passes. All eight ordinary and
-  technically dense cases passed and the exclusive terminal state is
-  `complete`; no repair or successor was used.
+- **Result:** v1 is inadmissible; successor v2 is supported within tested
+  conditions.
+- **Preserved unsuccessful run:** `readability-evaluation.json` remains
+  unchanged as v1. Review proved that its scorer trusted self-recorded
+  fidelity booleans and admitted unrelated output, and that it omitted exact
+  prompts and per-output provenance. It is retained as evidence but contributes
+  no accepted production claim.
+- **Corrected protocol and result:** `readability-evaluation-v2.json` freezes
+  the same eight assignments and claim with exact prompts, intended audiences,
+  per-output producer/source provenance, independently defined required
+  meaning, comprehension and fidelity criteria, known-answer cases, summary
+  admission, privacy, and stops. The focused test derives every result from
+  response content, rejects independently defined opaque, unrelated, and
+  meaning-distorting texts, rejects missing provenance, and rejects a v2
+  self-recorded `checks` field. All eight ordinary and technically dense cases
+  preserve every required meaning item and pass every applicable criterion;
+  the exclusive v2 terminal state is `complete`.
 - **Runtime:** requested and selected were the current presiding Codex model.
   No independent audit source exposed the observed model or reasoning, so
   observed runtime remains unknown. The claim does not depend on a particular
@@ -134,8 +149,10 @@ readability behavior. Strict validation agrees with the direct comparison.
 
 - **Result:** pending Change Review.
 - **Prepared presentation:** the ownership trace above, complete production
-  result in `readability-evaluation.json`, and ordinary and technically dense
-  outputs from all four categories are ready for owner inspection.
+  result in `readability-evaluation-v2.json`, the 449-word managed-kernel
+  semantic trace, and ordinary and technically dense outputs from all four
+  categories are ready for owner inspection. The v1 result remains visibly
+  inadmissible.
 - **Decision boundary:** Automation and Fresh Reader do not substitute for the
   owner's judgment. A missing or failed case, unresolved uncertainty, or
   negative owner judgment keeps acceptance pending.
@@ -190,3 +207,25 @@ The proposed route is Change Update -> Plan Review -> Change Execute -> Change
 Review. Preserve unaffected evidence, rerun the corrected production
 evaluation and managed-kernel checks, and repeat broader proof only where the
 correction changes its assumptions.
+
+### Bounded remediation review
+
+- **Frozen checkpoint:** `471f9a5` on the stable corrected plan `4d1cf34`.
+- **Method:** context-integrated review limited to the two accepted Stage 1
+  findings. Earlier unaffected evidence was preserved; no archive or acceptance
+  authority was inferred.
+- **Finding 1:** resolved. V1 remains unchanged and inadmissible. V2 has exact
+  prompts, per-output provenance, independently defined required meaning, and
+  content-derived scoring. Manual negative probes and the focused test reject
+  unrelated text, a meaning-distorting no-audit contradiction, missing
+  provenance, and self-recorded pass fields.
+- **Finding 2:** resolved. The complete distributed template is 449 words,
+  including its required boundary comments; the managed prose inside those
+  comments is 437 words. Root/template byte identity and the retained-behavior
+  trace pass.
+- **Repeated proof:** focused remediation tests passed 29/29; the full fast
+  suite passed 130/130; integration passed 37/37; strict OpenSpec validation,
+  Apply progress 27/27, and checkpoint `git diff --check` passed.
+- **Stage 2 decision:** no remaining material finding. Delivery is ready for
+  Human Acceptance 1, which remains an explicit owner decision and has not been
+  inferred.

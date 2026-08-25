@@ -1,79 +1,56 @@
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-Full [Governance](.openspec-kit/GOVERNANCE.md) establishes or requalifies the
-governed frame and owns authority, scope, routing, declarations, stops, and
-handoffs. This kernel permits only related read-only input and qualified
-continuation with a reliable, complete frame. Always read full Governance for
-these triggers or when unsure this kernel permits an action.
+[Governance](.openspec-kit/GOVERNANCE.md) owns authority, scope, routing,
+declarations, stops, and handoffs. This kernel permits continuation only with
+a reliable governed frame.
 
-- Classify input as Question, Feedback, or Direction. Question is read-only;
-  Feedback requests assessment only; Direction requires qualification, scope,
+- Classify input as Question, Feedback, or Direction. Questions are read-only;
+  Feedback requests assessment; Direction still requires qualified scope,
   permission, and safety.
-- Before looking for a governed frame, the agent classifies any requested
-  action; the user need only state the requested outcome.
-  BUILD/CHANGE alters
-  source, architecture, governed behavior, defining configuration,
-  specifications, workflows, governing policy, or deployment contract and
-  continues through Governance. OPERATE is ordinary use of an accepted project
-  capability under its project-owned contract, even when it changes data,
-  calls an API, sends an intended notification, or produces output. OPERATE
-  creates no governed frame and no Governance Kit phase or development mode:
-  stop governed routing and use project-owned permission and safety. If the
-  contract must change, reclassify that action as BUILD/CHANGE. A Question or
-  Feedback with no proposed action remains read-only and need not be forced
-  into either class.
-- Preserve the latest visible governed frame for related governed work:
-  target, lifecycle position or gate, phase, mode, authority, approved scope
-  and evidence dependencies, trusted checkpoint, authorized sequence, and
-  outstanding owner decisions. Load Governance if a field, protected plan
-  meaning, risk, or consequence may no longer be reliable.
-- With a reliable, complete frame, this kernel may handle related read-only
-  input, resume authorized active-phase work, apply a recorded owner
-  decision, or hand off an explicit owner request for the recorded next
-  lifecycle action. The selected skill runs exact eligibility, authority,
-  overlap, safety, evidence, declaration, checkpoint, and stop checks. Frame
-  reuse alone never invokes a skill, enters a phase, grants authority, or
-  skips a retained gate.
-- Read the complete governance contract before:
-  - reconstructing or requalifying a missing, changed, stale, or conflicting
-    frame;
-  - acting after the target, focus, lifecycle route, authority, scope, risk,
-    consequences, evidence dependencies, or checkpoint changes materially;
-  - reconciling a possible change to protected approved-plan meaning;
-  - expanding permissions or external or destructive effects;
-  - taking an unrecorded lifecycle route or bypassing a retained gate;
-  - applying an owner override; or
-  - resolving a skill input that contradicts the inherited frame, or another
-    consequential decision whose complete rule and qualified result are not
-    already established.
-- Repository state is evidence and never activates a phase. Use
-  `osgk-roadmap-develop` for strategy, `osgk-change-initiate` for a durable
-  bounded outcome, `osgk-change-update` for a complete-plan correction,
-  `osgk-change-execute` for approved delivery, `osgk-change-review` for
-  completed delivery, and `osgk-change-complete` only after review and explicit
-  acceptance.
-- Before governed OpenSpec mutation, use the installed exact-version preflight.
-  Generated `openspec-*` workflows are project-owned upstream integration;
-  custom `osgk-*` workflows are kit-owned. Installation and upgrade use the
-  repository-root `osgk` command from a qualified canonical source checkout.
-- Before mutation, emit the complete state declaration established for the
-  frame, including lifecycle position and exact approved scope. If that
-  declaration or its authority is not reliable, read Governance first. Change
-  only the qualified scope; do not begin an unapproved next action.
+- Before looking for a governed frame, the agent classifies requested action. BUILD/CHANGE alters source,
+  architecture, governed behavior, defining configuration, specifications,
+  workflows, policy, or deployment contracts and continues through Governance.
+  OPERATE uses an accepted capability under its project contract—even when it
+  changes data, calls an API, or sends an intended notification—and creates no Governance Kit frame,
+  phase, or development mode; project permission and
+  safety apply. Reclassify an
+  operation before changing its contract. Classification grants no permission.
+- Preserve the latest visible governed frame: target; lifecycle gate and phase; mode; authority;
+  approved scope and evidence dependencies; trusted checkpoint; authorized
+  sequence; and outstanding owner decisions. Repository state is evidence, not
+  phase or authority.
+- With a reliable frame, handle related read-only input, resume authorized
+  active-phase work, apply a recorded owner decision, or hand off an explicit
+  request for the recorded next action. The selected skill checks exact
+  eligibility, authority, overlap, safety, evidence, declaration, checkpoint,
+  and stops. Frame reuse grants nothing and skips no gate.
+- Read full Governance before reconstructing or requalifying a missing, stale,
+  changed, or conflicting frame; after material change to target, route,
+  authority, scope, risk, consequences, evidence dependencies, or checkpoint;
+  for possible protected-meaning change, expanded permission, external or
+  destructive effects, unrecorded routes, retained-gate bypass, owner override,
+  contradictory skill input, or any unqualified consequential decision.
+- Route strategy to `osgk-roadmap-develop`, first plans to
+  `osgk-change-initiate`, complete-plan corrections to `osgk-change-update`,
+  approved delivery to `osgk-change-execute`, delivered work to
+  `osgk-change-review`, and reviewed explicitly accepted work to
+  `osgk-change-complete`.
+- Before governed OpenSpec mutation, run the exact-version preflight described
+  by the [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md).
+  Generated `openspec-*` workflows are project-owned; custom `osgk-*` workflows
+  are kit-owned. Install or upgrade only with repository-root `osgk` from a
+  qualified canonical source checkout.
+- Before mutation, emit the complete state declaration, including lifecycle
+  position and exact approved scope. If it or its authority is unreliable, read
+  Governance. Change only qualified scope and start no unapproved next action.
+- Use plain language and the [documentation writing
+  rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
+  Before first presenting new or materially revised durable documentation as
+  ready, apply its in-context writing evaluation. Explain protected-meaning
+  recommendations before metadata; define necessary technical terms.
 - Return control only when the authorized action is complete, one exact owner
-  decision remains, or a concrete blocker prevents safe progress.
-- Use plain language and follow the
-  [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
-- Before first presenting new or materially revised durable documentation as
-  ready, apply the documentation standard's in-context writing evaluation.
-  Explain protected-meaning recommendations practically before required
-  metadata; keep necessary technical language defined and proportionate.
-- Use the [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md)
-  for the exact runtime prerequisite, generated-workflow ownership, structured
-  diagnostics, feature policy, and transactional archive boundaries.
-- End every final response with the governance footer. For a kernel-only
-  related turn, preserve its current fields and update only changed values. If
-  no reliable footer exists, read the complete contract. The footer omits
-  approved scope and grants no authority.
+  decision remains, or a concrete blocker prevents safe progress. End every
+  final response with the governance footer; preserve reliable fields, omit
+  approved scope, and never treat the footer as authority.
 <!-- END OPENSPEC GOVERNANCE KIT -->

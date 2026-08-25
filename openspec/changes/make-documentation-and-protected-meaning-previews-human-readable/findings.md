@@ -57,3 +57,23 @@ separate Human Acceptance, and absence of external effects.
 
 No roadmap effect applies. Human Acceptance 1 remains pending. General
 execution authority does not authorize these plan corrections.
+
+## Remediation disposition
+
+The owner approved the consolidated Change Update. The corrected plan passed
+Plan Review and bounded Change Execute remediation resolved both findings:
+
+- **Finding 1 resolved:** v1 is preserved unchanged and explicitly
+  inadmissible. Successor v2 records exact prompts and per-output provenance;
+  its scorer derives results from response content, rejects unrelated and
+  meaning-distorting text, rejects missing provenance, and cannot trust a
+  self-recorded pass field. All eight unchanged assignments passed within the
+  recorded conditions.
+- **Finding 2 resolved:** the managed template and root copy are byte-identical
+  at 449 words. Focused semantic tracing and the 130-test fast suite protect
+  the retained intake, authority, frame, routing, declaration, stop, handoff,
+  documentation, and footer behaviors.
+
+The invalidated proof was repeated: focused tests passed 29/29, the full fast
+suite passed 130/130, integration passed 37/37, strict OpenSpec validation and
+`git diff --check` passed. Human Acceptance 1 remains pending Change Review.
