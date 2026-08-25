@@ -147,7 +147,9 @@ implementation or later lifecycle authority.
 - **Expected result:** The managed agents block and root copy agree, changed
   Kit skills remain in the declared distribution payload, generated
   `openspec-*` skills remain untouched, and existing authority, confirmation,
-  review, and Fresh Reader boundaries still pass.
+  review, and Fresh Reader boundaries still pass. The managed block is no more
+  than 450 words and retains every required intake, frame, authority, routing,
+  declaration, stop, handoff, documentation-trigger, and footer behavior.
 
 ### Automated Evidence 4: Updated instructions consistently produce understandable examples within tested conditions
 
@@ -155,7 +157,8 @@ implementation or later lifecycle authority.
   least two independently produced cases—one ordinary and one technically
   dense—for each of four categories: human guidance or orientation, agent
   instructions, OpenSpec planning/review/evidence records, and protected-
-  meaning previews. Preserve exact inputs, expected meaning, assignments,
+  meaning previews. Preserve exact prompts, per-output producer provenance,
+  expected meaning defined independently of each response, assignments,
   requested, selected, and observed runtime facts, outputs, validation,
   scoring, and limitations in one fixed run.
 - **Expected result:** Every case preserves its required technical meaning and
@@ -166,6 +169,9 @@ implementation or later lifecycle authority.
   failed case fails this evidence label, remains visible, and requires a
   corrected successor run. The result supports only consistency within
   the evaluated cases, not guaranteed readability of every future draft.
+  The executable scorer must reject unrelated text and every response that
+  omits or distorts required meaning; self-recorded pass booleans are not
+  evidence and cannot admit a result.
 
 ### Human Acceptance 1: The owner accepts the ownership boundary and evaluated outputs as understandable
 

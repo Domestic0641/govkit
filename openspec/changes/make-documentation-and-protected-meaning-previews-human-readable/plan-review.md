@@ -384,3 +384,72 @@ The corrected plan is complete, coherent, minimum-sufficient, and Apply-ready.
 The plan is stable after this bounded recheck. The production evaluation has
 not run, no Human Acceptance has been inferred, and no execution authority is
 present. A separate Change Execute direction remains required.
+
+## Change Review correction return
+
+- **Source review:** automatic Change Review of delivery `36a09b7`.
+- **Findings implemented:** Review Finding 1 and Review Finding 2.
+- **Owner authority:** The owner approved the consolidated Change Update after
+  receiving the practical correction, changed and preserved protected meaning,
+  affected planning surfaces, consequences, and Update-to-Plan-Review route.
+- **Changed meaning:** Preserve evaluation run v1 as inadmissible and authorize
+  one successor v2 that fixes only missing exact prompts, per-output
+  provenance, independently defined expected meaning, and content-derived
+  scoring. Require the synchronized managed kernel to reach 450 words or fewer
+  with a direct trace and test for every retained behavior.
+- **Preserved meaning:** The prospective readability outcome, practical-result-
+  first communication, producer check, conditional Fresh Reader, thin
+  consumers, permissions, standalone route, no-audit and mechanical-control
+  boundaries, separate Human Acceptance, eight assignment identities and
+  categories, privacy, runtime-truth limits, and bounded evidence claim remain
+  unchanged.
+- **Affected planning paths:** `proposal.md`, `design.md`, `tasks.md`, and this
+  record. The delta requirements remain unchanged because they already require
+  the 450-word kernel and trustworthy meaning-preserving evidence.
+- **Invalidated proof:** Automated Evidence 3 and 4, managed-copy/semantic-loss
+  proof, tasks 2.4, 5.2, 6.1–6.4, 7.2, 7.4, and 7.5.
+- **Preserved proof:** Automated Evidence 1 and 2, delta archive applicability,
+  accepted-spec scenario preservation, canonical ownership, prospective scope,
+  thin consumer links, distribution boundary, and the first Fresh Reader result.
+- **Route:** automatic Plan Review, then Change Execute remediation under the
+  existing execution authority, followed by the originating Change Review.
+- **Roadmap/external effect:** none; the change remains standalone and no
+  publication, deployment, data, permission, or external effect is introduced.
+
+## Automatic Plan Review of the Change Review correction
+
+- **Entry and baseline:** automatic bounded return from Change Update;
+  immutable delivery-review checkpoint `36a09b7`, corrected-plan checkpoint
+  `40ef9f1`.
+- **Coverage and rigor:** bounded, Focused, context-integrated. Only the two
+  accepted review findings, four changed planning paths, nine reopened tasks,
+  and their evidence dependencies require recheck.
+- **Completeness:** passed. The plan preserves v1 as inadmissible, fixes the
+  precise prompt/provenance/scorer defects in one v2 successor, requires
+  content-derived known-answer checks, and forbids self-recorded pass booleans
+  from admitting results. The kernel task requires both the retained 450-word
+  maximum and a direct semantic trace, so word count cannot hide behavior loss.
+- **Minimum sufficiency:** passed. Repairing only the scorer/provenance path and
+  compressing only the synchronized managed block are the smallest complete
+  responses to the findings. No new apparatus, writing method, lifecycle,
+  roadmap effect, external effect, or unrelated documentation audit is added.
+- **Recovery readiness:** passed. V1 remains immutable and inadmissible. V2
+  preserves all assignment identities, categories, audiences, required meaning,
+  privacy, runtime-truth limits, summary rule, and claim boundary; it repeats
+  pre-build and pre-score checks before dispatch.
+- **Archive applicability:** passed. The correction changes no delta file.
+  OpenSpec 1.8.0 still reports two additions and three complete modifications
+  with scenario counts 3, 4, 12, 15, and 17. The governed-work delta already
+  owns the 450-word requirement and the other modified blocks retain their
+  accepted scenarios.
+- **Specification classification:** passed. `skip_specs` remains absent because
+  the plan changes accepted behavior through the five schema-reported deltas.
+- **Validation:** strict OpenSpec validation and `git diff --check` passed.
+- **Evidence and acceptance:** Automated Evidence 1 and 2 remain preserved.
+  Automated Evidence 3 and 4 remain invalidated until remediation. Human
+  Acceptance 1 remains pending and will receive only the corrected v2 result
+  and kernel trace after Change Review verifies them.
+- **Stage 2 result:** no material finding remains. The corrected plan is stable,
+  coherent, minimum-sufficient, and Apply-ready. The owner's approved sequence
+  and existing execution authority cover Change Execute remediation followed
+  by automatic return to the originating Change Review.

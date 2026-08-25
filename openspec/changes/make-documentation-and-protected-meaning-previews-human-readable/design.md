@@ -193,10 +193,25 @@ will freeze:
 Known clear, opaque, and meaning-distorting examples will test the validator
 and scoring program before real outputs are scored. Every assignment must
 preserve its required meaning and pass every applicable comprehension check.
+The apparatus will freeze the exact prompt and per-output producer provenance,
+keep expected meaning independent of the response, and derive each result from
+the response content. No self-asserted boolean may bypass a missing or distorted
+meaning check. Known-answer tests must replace output text, not merely flip an
+expected result field, and prove that unrelated text is rejected.
 An aggregate cannot hide a failed case. A failure ends that run as unsuccessful,
 remains in evidence, and permits a new run only after an exact plan-
 allowed correction. The experiment scorer is fixed acceptance evidence for
 these cases, not the documentation workflow's conditional Fresh Reader.
+
+The first delivery's `documentation-readability-run-v1` is preserved as
+inadmissible because its scorer allowed self-recorded fidelity to bypass
+required meaning and it omitted exact prompts and per-output provenance. The
+authorized successor `documentation-readability-run-v2` may change only those
+apparatus defects. It must preserve all eight categories and assignments,
+intended audiences, required meaning, comprehension criteria, privacy boundary,
+runtime-truth boundary, summary rule, and bounded claim. It repeats every
+pre-build and pre-score check before dispatch and does not rewrite the failed
+predecessor.
 
 The changed installed guidance and production outputs will still receive the
 documentation standard's in-context evaluation and conditional Fresh Reader
@@ -342,6 +357,11 @@ focused-test checks; any material conflict also returns through Change Update.
   reviewed, explicitly accepted, completed checkpoints; repeat affected checks
   and route abandonment, supersession, unresolved status, or material conflict
   through Change Update and Plan Review.
+- **The managed trigger violates its retained size contract** → Reduce the
+  synchronized template and root block to no more than 450 words while tracing
+  and testing every required intake, frame, authority, routing, declaration,
+  stop, handoff, documentation-trigger, and footer behavior. Word count alone
+  is not proof of semantic preservation.
 
 ## Migration Plan
 
@@ -349,8 +369,10 @@ focused-test checks; any material conflict also returns through Change Update.
    completed checkpoints; otherwise return through Change Update.
 2. Re-read the accepted standards, skills, specifications, distribution
    contract, and tests; stop for Change Update on a material conflict.
-3. Update the four canonical rule surfaces, managed trigger, owner guidance,
-   and Change Initiate; verify the other six existing consumer links.
+3. Update the four canonical rule surfaces, reduce the synchronized managed
+   trigger and root copy to no more than 450 words without semantic loss,
+   update owner guidance and Change Initiate, and verify the other six existing
+   consumer links.
 4. Add focused fixtures and ownership tests, qualify and run the bounded
    production evaluation, then run focused and full validation.
 5. Apply the contract to documentation created or materially revised after the
