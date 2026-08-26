@@ -1,5 +1,4 @@
 # experiment-readiness Specification
-
 ## Purpose
 Help a worthwhile experiment produce trustworthy evidence or stop with an honest, useful technical failure instead of a misleading conclusion.
 ## Requirements
@@ -282,4 +281,3 @@ original runtime-dependent claim.
 #### Scenario: Waiver does not prove identity
 - **WHEN** an owner waives a runtime-identity prerequisite without supplying an independent observation
 - **THEN** the record marks the prerequisite waived, preserves the limitation, and blocks the dependent comparison without treating the identity or claim as proved
-

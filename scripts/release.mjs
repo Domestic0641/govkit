@@ -20,7 +20,7 @@ export const RELEASE_CHECKS = Object.freeze([
   { name: 'active changes', command: 'openspec', args: ['validate', '--changes', '--strict', '--json'] },
   { name: 'fast tests', command: process.execPath, args: ['--test', ...FAST_TEST_FILES] },
   { name: 'integration tests', command: process.execPath, args: ['--test', ...INTEGRATION_TEST_FILES] },
-  { name: 'diff integrity', command: 'git', args: ['diff', '--check'] },
+  { name: 'release-delta diff integrity', command: 'git', args: ['diff', '--check'], candidateRange: true },
 ]);
 
 function releaseError(code, details = {}) { return Object.assign(new Error(code), { code, details }); }
@@ -130,18 +130,20 @@ export async function inspectSource(cwd, tag, { remote = 'origin', allowLocalCon
   return { cwd, tag, tagRef, commit, tree, localObject, localCommit, remote, remoteUrl, remoteLines };
 }
 
-export async function runChecks(cwd, { checks = RELEASE_CHECKS, output = console.log } = {}) {
+export async function runChecks(cwd, { checks = RELEASE_CHECKS, baseline, output = console.log } = {}) {
   validateTestInventory();
   const seenTests = checks.flatMap((phase) => phase.command === process.execPath && phase.args[0] === '--test' ? phase.args.slice(1) : []);
   if (seenTests.length && (new Set(seenTests).size !== seenTests.length || seenTests.length !== REQUIRED_TEST_FILES.length || REQUIRED_TEST_FILES.some((file) => !seenTests.includes(file)))) throw releaseError('release-check-inventory-invalid');
   const timings = [];
   for (const phase of checks) {
+    if (phase.candidateRange && !baseline) throw releaseError('release-baseline-required', { phase: phase.name });
+    const args = phase.candidateRange ? [...phase.args, `${baseline}..HEAD`] : phase.args;
     const started = process.hrtime.bigint(); output(`[start] ${phase.name}`);
-    const result = await runCommand(phase.command, phase.args, { cwd });
+    const result = await runCommand(phase.command, args, { cwd });
     const elapsedMs = Number(process.hrtime.bigint() - started) / 1e6;
     if (result.status !== 0 || (phase.expect && !phase.expect.test(result.stdout))) {
       output(`[fail] ${phase.name} ${elapsedMs.toFixed(0)}ms`);
-      throw releaseError('release-check-failed', { phase: phase.name, command: [phase.command, ...phase.args], elapsedMs, stdout: result.stdout, stderr: result.stderr });
+      throw releaseError('release-check-failed', { phase: phase.name, command: [phase.command, ...args], elapsedMs, stdout: result.stdout, stderr: result.stderr });
     }
     timings.push({ phase: phase.name, elapsedMs }); output(`[pass] ${phase.name} ${elapsedMs.toFixed(0)}ms`);
   }
@@ -153,7 +155,7 @@ async function canonicalRefs(cwd, remoteUrl) {
   return new Map(text.split('\n').filter(Boolean).map((line) => line.split(/\s+/u).reverse()));
 }
 
-export async function prepareCandidate(state, { output = console.log, checks = RELEASE_CHECKS, beforeTransfer } = {}) {
+export async function prepareCandidate(state, { output = console.log, checks = RELEASE_CHECKS, baseline, beforeTransfer } = {}) {
   if (state.remoteLines.length) throw releaseError('candidate-not-absent');
   const cloneRoot = await mkdtemp(join(tmpdir(), 'osgk-release-prepare-'));
   try {
@@ -164,7 +166,7 @@ export async function prepareCandidate(state, { output = console.log, checks = R
     await git(clone, '-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=release@openspec.invalid', 'tag', '-a', state.tag, state.commit, '-m', `OpenSpec Governance Kit ${state.tag}`);
     const candidateObject = await ref(clone, state.tagRef);
     if (await git(clone, 'rev-parse', `${state.tagRef}^{commit}`) !== state.commit || await git(clone, 'rev-parse', 'HEAD^{tree}') !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('candidate-clone-qualification-failed');
-    const timings = await runChecks(clone, { output, checks });
+    const timings = await runChecks(clone, { output, checks, baseline });
     const candidate = { ...state, localObject: candidateObject, localCommit: state.commit, timings };
     if (beforeTransfer && !await beforeTransfer(candidate)) return { ...candidate, declined: true };
     if (state.localObject) await git(state.cwd, 'update-ref', '-d', state.tagRef, state.localObject);
@@ -176,7 +178,7 @@ export async function prepareCandidate(state, { output = console.log, checks = R
   } finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
-export async function qualifyCandidate(state, { output = console.log, checks = RELEASE_CHECKS } = {}) {
+export async function qualifyCandidate(state, { output = console.log, checks = RELEASE_CHECKS, baseline } = {}) {
   if (state.localObject || state.remoteLines.length) throw releaseError('candidate-not-absent');
   const cloneRoot = await mkdtemp(join(tmpdir(), 'osgk-release-qualify-'));
   try {
@@ -184,13 +186,13 @@ export async function qualifyCandidate(state, { output = console.log, checks = R
     await checked('git', ['clone', '--quiet', '--no-local', state.cwd, clone], { cwd: cloneRoot });
     await git(clone, 'checkout', '--quiet', '--detach', state.commit);
     if (await git(clone, 'rev-parse', 'HEAD') !== state.commit || await git(clone, 'rev-parse', 'HEAD^{tree}') !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('candidate-clone-qualification-failed');
-    const timings = await runChecks(clone, { output, checks });
+    const timings = await runChecks(clone, { output, checks, baseline });
     output(`Qualified ${state.tag}\ncommit ${state.commit}\ntree ${state.tree}\nendpoint ${state.remoteUrl}\nCandidate clone cleanup: removed\nNo tag created. Next gate: independent Change Review and exact owner publication authority.`);
     return { ...state, timings };
   } finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
-export async function publishCandidate(state, { confirm, confirmed = false, output = console.log, verify = true, checks = RELEASE_CHECKS, runPush = runCommand } = {}) {
+export async function publishCandidate(state, { confirm, confirmed = false, output = console.log, verify = true, checks = RELEASE_CHECKS, baseline, runPush = runCommand } = {}) {
   if (!state.localObject || state.remoteLines.length) throw releaseError('publication-state-ineligible');
   const before = await canonicalRefs(state.cwd, state.remoteUrl);
   const disclosure = [`Publish exactly ${state.tag}`, `tag-object ${state.localObject}`, `commit ${state.commit}`, `tree ${state.tree}`, `endpoint ${state.remoteUrl}`, `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${state.remoteUrl} ${state.tagRef}:${state.tagRef}`, 'This creates an immutable canonical tag. Confirm only if stable review and exact owner authority exist.'].join('\n');
@@ -218,26 +220,28 @@ export async function publishCandidate(state, { confirm, confirmed = false, outp
     await git(clone, 'checkout', '--quiet', '--detach', state.tagRef);
     const commit = await git(clone, 'rev-parse', 'HEAD'); const tree = await git(clone, 'rev-parse', 'HEAD^{tree}');
     if (commit !== state.commit || tree !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('post-push-verification-failed', { commit, tree, published: true });
-    await runChecks(clone, { output, checks });
+    await runChecks(clone, { output, checks, baseline });
     output(`Canonical verification passed for ${state.tag}\ncommit ${commit}\ntree ${tree}\nNext gate: final Human Acceptance.`);
     return { changed, published: true, commit, tree };
   } catch (error) { error.details = { ...(error.details ?? {}), published: true, immutableTag: state.tag }; throw error; }
   finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
-export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', publish = false, checks = RELEASE_CHECKS, confirm, output = console.log, remote = 'origin', verify = true } = {}) {
+export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', publish = false, checks = RELEASE_CHECKS, baseline, confirm, output = console.log, remote = 'origin', verify = true } = {}) {
   const resolvedCwd = resolve(cwd);
-  const selectedTag = tag ?? (await selectReleaseTag(resolvedCwd, { bump, remote, output })).tag;
+  const selection = tag ? null : await selectReleaseTag(resolvedCwd, { bump, remote, output });
+  const selectedTag = tag ?? selection.tag;
+  const selectedBaseline = baseline ?? selection?.base;
   let state = await inspectSource(resolvedCwd, selectedTag, { remote, allowLocalConflict: publish });
-  if (!publish) return { phase: 'qualified', state: await qualifyCandidate(state, { output, checks }) };
+  if (!publish) return { phase: 'qualified', state: await qualifyCandidate(state, { output, checks, baseline: selectedBaseline }) };
   if (!confirm) throw releaseError('publication-authority-required');
-  state = await prepareCandidate(state, { output, checks, beforeTransfer: async (candidate) => {
+  state = await prepareCandidate(state, { output, checks, baseline: selectedBaseline, beforeTransfer: async (candidate) => {
     const disclosure = [`Publish exactly ${candidate.tag}`, `tag-object ${candidate.localObject}`, `commit ${candidate.commit}`, `tree ${candidate.tree}`, `endpoint ${candidate.remoteUrl}`, state.localObject ? `replace stale unpublished local tag-object ${state.localObject}` : 'create local annotated tag', `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${candidate.remoteUrl} ${candidate.tagRef}:${candidate.tagRef}`, 'This creates an immutable canonical tag. Answer yes only if review and authority are complete.'].join('\n');
     output(disclosure);
     return await confirm(disclosure) === 'yes';
   } });
   if (state.declined) return { phase: 'qualified', state };
-  return { phase: 'published', state, result: await publishCandidate(state, { confirmed: true, output, verify }) };
+  return { phase: 'published', state, result: await publishCandidate(state, { confirmed: true, output, verify, checks, baseline: selectedBaseline }) };
 }
 
 export async function terminalVersionSelection() {

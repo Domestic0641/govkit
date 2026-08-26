@@ -1,5 +1,4 @@
 # evidence-driven-exploration Specification
-
 ## Purpose
 Define a proportional, project-neutral exploration and evidence contract that develops credible choices, preserves evidentiary meaning, and selects experiments only when their plausible practical value earns their total effort.
 ## Requirements
@@ -222,4 +221,3 @@ execution, or make an experiment worthwhile merely because an apparatus exists.
 #### Scenario: The setup costs more than the answer is worth
 - **WHEN** checking and operating the apparatus would exceed the experiment's approved value or effort limit
 - **THEN** the experiment stops or uses cheaper evidence without treating past apparatus work as a reason to continue
-

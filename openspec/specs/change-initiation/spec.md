@@ -1,5 +1,4 @@
 # Change Initiation Specification
-
 ## Purpose
 
 Define how one authorized outcome becomes a coherent, approved, apply-ready OpenSpec change.
@@ -823,4 +822,3 @@ response contract or copy the complete shared method into its skill.
 #### Scenario: Necessary Governance Kit terms appear in the preview
 - **WHEN** the preview needs a term such as protected meaning, canonical owner, or lifecycle route
 - **THEN** Change Initiate defines the term where needed and connects it to the owner's practical decision rather than removing the term or assuming prior Kit knowledge
-

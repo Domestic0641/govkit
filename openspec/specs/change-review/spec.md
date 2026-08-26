@@ -1,5 +1,4 @@
 # Change Review Specification
-
 ## Purpose
 
 Define independent verification, durable findings, correction routing, and acceptance readiness for a completed governed change.
@@ -688,4 +687,3 @@ an immutable historical generation in place.
 #### Scenario: Review discovers a historical comparison defect
 - **WHEN** review finds that an immutable completed generation's comparison is unqualified
 - **THEN** it records and routes the defect through the authorized owning workflow without rewriting or rescoring that generation in place
-

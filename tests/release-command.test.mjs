@@ -91,6 +91,21 @@ test('preparation validates source without creating a tag and stops at review', 
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
 });
 
+test('release diff integrity checks the candidate range against its predecessor', async () => {
+  const fixture = await repo('release-delta-diff');
+  run(fixture.path, 'git', 'tag', '-a', 'v0.3.0', '-m', 'published');
+  run(fixture.path, 'git', 'push', '-q', 'origin', 'refs/tags/v0.3.0:refs/tags/v0.3.0');
+  await writeFile(join(fixture.path, 'README.md'), 'fixture\n\n');
+  run(fixture.path, 'git', 'add', 'README.md');
+  run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'introduce whitespace error');
+  const checks = [{ name: 'release-delta diff integrity', command: 'git', args: ['diff', '--check'], candidateRange: true }];
+  await assert.rejects(
+    () => runRelease({ cwd: fixture.path, checks, output() {} }),
+    (error) => error.code === 'release-check-failed' && error.details.phase === 'release-delta diff integrity' && error.details.command.at(-1) === 'v0.3.0..HEAD',
+  );
+  assert.equal(run(fixture.path, 'git', 'tag', '--list', 'v0.4.0'), '');
+});
+
 test('single-command publication choice leaves stale local candidate untouched when declined', async () => {
   const fixture = await repo('single-command-decline');
   run(fixture.path, 'git', 'tag', '-a', 'v1.2.3', '-m', 'stale'); const stale = run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3');

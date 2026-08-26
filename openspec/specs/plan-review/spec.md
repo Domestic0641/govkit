@@ -1,5 +1,4 @@
 # Plan Review Specification
-
 ## Purpose
 
 Define direct independent review of one complete Apply-ready OpenSpec plan
@@ -575,4 +574,3 @@ SHALL NOT create another review phase or mandatory isolated reviewer.
 #### Scenario: Existing review context is sufficient
 - **WHEN** the presiding review can assess owner readability from the stable plan, owner feedback, and existing writing evidence
 - **THEN** Plan Review completes the proportional check without dispatching an isolated reviewer solely for readability
-

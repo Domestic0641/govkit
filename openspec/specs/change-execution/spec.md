@@ -1,5 +1,4 @@
 # Change Execution Specification
-
 ## Purpose
 
 Define uninterrupted implementation, evidence, acceptance preparation, and checkpoint behavior for one approved governed change.
@@ -479,4 +478,3 @@ reviewed recovery envelope or through a newly approved plan.
 #### Scenario: Manual comparison would replace the checked scorer
 - **WHEN** the executable scorer cannot produce the planned result because it omits a frozen decision rule
 - **THEN** execution stops without using a manual calculation as the experiment's score authority
-
