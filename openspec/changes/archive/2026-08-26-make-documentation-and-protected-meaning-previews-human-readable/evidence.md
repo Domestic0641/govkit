@@ -320,3 +320,27 @@ correction changes its assumptions.
   resolve the archived evidence durably, followed by the failed focused check,
   strict validation, diff check, and completion re-entry. No roadmap, push,
   publication, successor, installation, or deployment effect is authorized.
+
+## Completion recovery and final review
+
+- **Authority:** the owner explicitly approved retiring the historical
+  evaluator from the permanent suite as part of this change, then directed
+  review and completion in the same recovery.
+- **Correction:** removed only the test that loaded and rescored the frozen v1
+  and v2 generation records from the active-change path. Those records remain
+  unchanged in this archive as historical acceptance evidence. Durable tests
+  for canonical ownership, consumer thinness, kernel limits and readability,
+  managed-copy synchronization, guide orientation, and distribution remain in
+  the permanent suite.
+- **Review:** the recovery introduces no product rule, accepted-spec, roadmap,
+  archive-location, installation, deployment, or external effect. The exact
+  diff matches the owner's decision and avoids coupling an evergreen suite to
+  one dated change archive.
+- **Verification:** the focused documentation suites, fast suite, integration
+  suite, strict validation of all accepted specifications, archive-presence
+  checks, historical-evidence checks, and `git diff --check` all pass after the
+  correction. The active change remains absent and the successful archive
+  transaction was not repeated.
+- **Disposition:** the recorded partial blocker is resolved. This standalone
+  change is complete locally; publication and reconciliation of the existing
+  local/remote history divergence remain outside this completion authority.

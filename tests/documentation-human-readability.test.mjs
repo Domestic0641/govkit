@@ -89,26 +89,3 @@ test('managed copy, guide orientation, and direct distribution remain coherent',
   assert.match(distribution, /\.agents\/skills\/osgk-\*\//);
   assert.doesNotMatch(distribution, /openspec-\*/);
 });
-
-test('successor evaluation derives admission from prompts, provenance, and response content', async () => {
-  const v1 = JSON.parse(await read('openspec/changes/make-documentation-and-protected-meaning-previews-human-readable/readability-evaluation.json'));
-  const run = JSON.parse(await read('openspec/changes/make-documentation-and-protected-meaning-previews-human-readable/readability-evaluation-v2.json'));
-  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
-  const contains = (output, marker) => normalize(output).includes(normalize(marker));
-  const score = item => Boolean(item.prompt && item.producer?.role && item.producer?.source && item.producer?.assignment === item.id)
-    && item.requiredMeaning.every(group => group.some(marker => contains(item.output, marker)))
-    && Object.values(item.criteria).every(group => group.some(marker => contains(item.output, marker)))
-    && item.contradictions.every(marker => !contains(item.output, marker));
-  assert.equal(v1.generationId, 'documentation-readability-run-v1');
-  assert.equal(run.predecessor.status, 'inadmissible');
-  assert.equal(run.predecessor.generationId, v1.generationId);
-  assert.equal(run.assignments.length, 8);
-  assert.deepEqual([...new Set(run.assignments.map(item => item.category))].sort(), ['agent-instruction', 'human-guidance', 'openspec-record', 'protected-preview']);
-  assert.ok(run.assignments.every(score));
-  assert.equal(run.terminalState, 'complete');
-  assert.match(run.claimLimit, /only to these assignments[\s\S]+does not guarantee/);
-  assert.equal(score({...run.assignments[0], output: 'Completely unrelated output.'}), false, 'unrelated case must fail');
-  assert.equal(score({...run.assignments[0], output: 'Audit every existing document before presenting it as ready.'}), false, 'meaning-distorting case must fail');
-  assert.equal(score({...run.assignments[0], producer: {}}), false, 'missing provenance must fail');
-  assert.equal(/"checks"\s*:/.test(await read('openspec/changes/make-documentation-and-protected-meaning-previews-human-readable/readability-evaluation-v2.json')), false, 'self-recorded checks are prohibited');
-});
