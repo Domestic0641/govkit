@@ -229,3 +229,62 @@ correction changes its assumptions.
 - **Stage 2 decision:** no remaining material finding. Delivery is ready for
   Human Acceptance 1, which remains an explicit owner decision and has not been
   inferred.
+
+## Human Acceptance ownership/readability remediation
+
+- **Result:** Finding 3 corrected; Human Acceptance remains pending.
+- **Canonical ownership:** Governance now states one consequential-response
+  rule without adjacent outcome/terminology restatement. Planning retains the
+  complete protected-meaning payload. Review and Change Initiate retain only
+  their canonical link and lifecycle-specific timing, emphasis, application,
+  consequence, and route. The prospective documentation section delegates the
+  complete writing, agent-procedure, prohibited-substitute, producer, and Fresh
+  Reader method to its owning subsections.
+- **Kernel:** The template and root managed copy are byte-identical and 440
+  words including boundary comments. The documentation trigger and producer-
+  before-first-presentation timing remain; copied protected-meaning and term-
+  definition method detail is removed. Governed-frame fields and full-
+  Governance triggers use sentences rather than a semicolon field chain.
+- **Guide:** The first substantive sentence links to and says the documentation
+  standard “requires” the behavior. Its prospective/no-audit explanation and
+  illustrative example remain subordinate guidance.
+- **Structural proof:** The focused test now checks canonical links and local
+  duties and rejects the removed Change Initiate payload, Review payload,
+  kernel method phrases, compressed frame chain, and missing guide attribution.
+  It does not treat the word `thin` as proof.
+- **Commands:** affected focused tests passed 38/38; `./osgk-test` passed
+  130/130; `./osgk-test --integration` passed 37/37; strict OpenSpec validation,
+  managed-copy identity, distribution checks, direct word count, and
+  `git diff --check` passed.
+- **Fresh Reader:** dispatched for the stable route-heavy packet using requested
+  profile `gpt-5.6-terra`, low reasoning, read-only fresh context. Actual model
+  and reasoning were not exposed. The reader identified the three canonical
+  owners, found no complete-method copy in the consumers, reconstructed frame
+  reuse and full-Governance triggers, found the kernel scannable, and found the
+  guide's normative attribution unmistakable. No material finding; optional
+  preferences concerned only splitting the two densest kernel bullets.
+- **Limitations:** Structural and Fresh Reader checks cover the supplied stable
+  surfaces. They do not execute arbitrary workflows, prove universal human
+  comprehension, or expand V2's eight-case claim.
+
+### Change Review of the Human Acceptance remediation
+
+- **Entry:** automatic bounded return from Execute checkpoint `58dfc8e` against
+  stable corrected plan `7fa4095`; context-integrated Stage 1.
+- **Completeness:** 33/33 CLI-reported tasks complete. Every task 8.1–8.6 path
+  and record is present; no delta or unaffected lifecycle skill changed.
+- **Correctness:** direct inspection confirms the documentation standard owns
+  the method, Planning owns the protected-meaning payload, Governance owns
+  universal communication, and the kernel, Change Initiate, Review, and guide
+  retain only their local trigger, timing, application, consequence, route, or
+  explanatory example. The unchanged five delta operations remain satisfied.
+- **Coherence:** implementation follows the corrected design's architectural-
+  deletion approach. The complete template is 440 words and byte-identical to
+  the root managed copy. Positive and negative ownership checks pass.
+- **Proof:** affected focused tests 38/38, fast 130/130, integration 37/37,
+  strict OpenSpec validation, 33/33 Apply progress, checkpoint diff check,
+  distribution, synchronization, and Fresh Reader all pass.
+- **Stage 2 result:** no critical issue, warning, or material suggestion.
+  Automated Evidence 1 and the affected portion of Automated Evidence 3 are
+  restored as supported within tested conditions. Human Acceptance 1 is ready
+  for explicit owner reassessment and remains uninferred.

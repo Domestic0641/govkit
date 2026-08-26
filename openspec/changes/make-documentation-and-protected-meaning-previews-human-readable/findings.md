@@ -101,3 +101,24 @@ suite passed 130/130, integration passed 37/37, strict OpenSpec validation and
 - **Authorized route:** owner-approved Change Update -> Plan Review -> Change
   Execute -> originating Change Review. No implementation, acceptance,
   completion, archive, or additional publication authority is inferred.
+
+### Finding 3 remediation disposition
+
+Resolved in bounded delivery. Change Initiate and Review now retain only their
+canonical links and local timing, emphasis, application, consequence, and
+route. The kernel drops copied method detail, replaces compressed field chains
+with sentences, remains byte-identical to root, and is 440 words including
+boundary comments. Governance is consolidated, the prospective section
+delegates its method, and the guide names the documentation standard as
+normative. Positive and negative ownership assertions pass. A context-isolated
+Fresh Reader found no material comprehension failure in the stable packet.
+Human Acceptance 1 remains withheld pending the originating Change Review.
+
+### Finding 3 Change Review result
+
+Bounded context-integrated Stage 1 and presiding Stage 2 found no remaining
+material issue. The corrected consumers preserve their local duties and links
+without the identified payload copies; the 440-word kernel remains complete
+and more scannable; guide ownership is explicit; and negative ownership tests
+protect the architecture. Finding 3 is resolved. Human Acceptance 1 remains an
+explicit owner decision.

@@ -125,11 +125,9 @@ authority declaration, scaffold, or artifact mutation.
 Before mutation admission, scaffolding, or a first-plan write, apply the
 planning standard's
 [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
-This is a thin pre-write response duty: first explain the practical proposal,
-changed and preserved meaning, consequences, uncertainty, owner decision, and
-route in understandable language. It is distinct from the later editorial
-pass over completed planning artifacts and does not copy that standard's
-complete method.
+This pre-write response duty is distinct from the later editorial pass over
+completed planning artifacts. Use the initiation-specific emphasis below and
+leave the shared decision content with the linked canonical owner.
 For initiation, emphasize the problem, explored direction, important design
 decisions, proposed outcome, boundaries, and acceptance approach. Preserve the
 exact explanation, confirmation source, and authorized sequence in the

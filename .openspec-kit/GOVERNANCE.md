@@ -424,11 +424,8 @@ points state only their local trigger, value, or consequence.
 - Put required declarations, authorization summaries, evidence labels, and
   lifecycle footers after the material explanation they support. Complete
   metadata never substitutes for an understandable account of the decision.
-- Lead with the outcome, decision, or action needed.
-- Use familiar words and direct sentences.
-- Define a necessary technical term where the reader first meets it.
-- Prefer short, scannable paragraphs and lists.
-- Omit repeated context and routine narration that does not help someone act,
+- Use familiar words, direct sentences, and short, scannable paragraphs or
+  lists. Omit context and routine narration that does not help someone act,
   decide, or verify.
 
 Use the [documentation writing rules](standards/documentation.md#write-clearly-and-effectively)

@@ -1,10 +1,11 @@
 # Manage documentation
 
-New or materially revised durable documents must be understandable to their
-intended readers before they are first presented as ready. This prospective
-rule covers project and Kit guidance, agent instructions, OpenSpec records,
-roadmaps, findings, and evidence. It does not trigger an audit or rewrite of
-unrelated existing documents.
+The [documentation standard](../standards/documentation.md#make-every-new-or-materially-revised-document-understandable)
+requires new or materially revised durable documents to be understandable to
+their intended readers before they are first presented as ready. This
+prospective rule covers project and Kit guidance, agent instructions, OpenSpec
+records, roadmaps, findings, and evidence. It does not trigger an audit or
+rewrite of unrelated existing documents.
 
 The producing workflow checks and corrects the complete changed reader surface
 while it still has the authoring context. A conditional Fresh Reader may later
