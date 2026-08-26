@@ -453,3 +453,65 @@ present. A separate Change Execute direction remains required.
   coherent, minimum-sufficient, and Apply-ready. The owner's approved sequence
   and existing execution authority cover Change Execute remediation followed
   by automatic return to the originating Change Review.
+
+## Human Acceptance correction return
+
+- **Source:** owner review of published delivery `58ea275`; Human Acceptance 1
+  explicitly withheld.
+- **Finding implemented:** Review Finding 3.
+- **Changed planning meaning:** canonical ownership must be demonstrated by
+  deleting generic method payloads from consumers, not by labeling them thin.
+  Kernel concision must come from architectural deletion and clearer prose,
+  not compressed field chains. The guide must identify the documentation
+  standard as normative, and Governance must consolidate its overlapping
+  communication bullets.
+- **Preserved meaning:** all accepted delta requirements and behavior;
+  practical-result-first communication; prospective coverage and no-audit
+  scope; producer-before-first-presentation timing; conditional Fresh Reader;
+  necessary technical language; protected-meaning completeness; the six
+  untouched lifecycle skills; V1 inadmissibility and V2's bounded result;
+  permissions, standalone route, separate Human Acceptance, and no external
+  effects.
+- **Changed planning paths:** `proposal.md`, `design.md`, `tasks.md`,
+  `findings.md`, and this record. Delta files remain unchanged because their
+  canonical-owner, thin-consumer, kernel, coverage, and behavior requirements
+  already require the correction.
+- **Invalidated proof:** Automated Evidence 1 ownership trace and consumer-
+  thinness checks; the kernel readability portion of Automated Evidence 3;
+  Human Acceptance 1 presentation. Other evidence remains preserved subject to
+  Plan Review confirmation.
+- **Validation and return:** tasks 8.1–8.6 define focused implementation and
+  repeated proof. Return automatically to Plan Review; if stable, execute only
+  this remediation and return to the originating Change Review.
+
+## Automatic Plan Review of the Human Acceptance correction
+
+- **Entry and checkpoint:** automatic bounded return from Change Update;
+  published predecessor `58ea275`, corrected-plan checkpoint `a4700a3`.
+- **Coverage and rigor:** bounded Verification, context-integrated. The owner
+  selected one exact cleanup packet; requirements, strategy, evidence claim,
+  and external effects are unchanged.
+- **Completeness:** passed. Tasks 8.1–8.6 cover every accepted finding:
+  Governance consolidation, prospective-section delegation, thin Initiate and
+  Review consumers, a clearer sub-450-word kernel, explicit guide authority,
+  structural ownership tests, repeated affected proof, and Change Review
+  return.
+- **Minimum sufficiency:** passed. The plan edits only the six already affected
+  implementation/proof surfaces and their synchronized root copy. It preserves
+  all six previously untouched lifecycle skills and adds no writing workflow,
+  repository audit, mandatory reader, comparative experiment, or new claim.
+- **Specification and archive applicability:** passed. OpenSpec still reports
+  five operations. No delta changed because existing requirements already own
+  canonical rules, thin consumers, protected-meaning behavior, prospective
+  coverage, and the kernel limit. `skip_specs` remains absent and correct.
+- **Evidence:** Automated Evidence 1 and the kernel-readability portion of
+  Automated Evidence 3 remain invalidated until execution. V1/V2 records and
+  limitations, Automated Evidence 2 and 4, distribution, and unrelated proof
+  remain preserved. Current focused tests pass but cannot satisfy the newly
+  planned negative ownership assertions before those assertions exist.
+- **Validation:** OpenSpec 1.8.0 strict validation, schema status, five-delta
+  inventory, 15 focused link/structure tests, and `git diff --check` passed.
+- **Stage 2 result:** no material finding remains. The corrected plan is stable
+  and Apply-ready at 27/33 tasks. Existing execution authority covers only the
+  approved bounded remediation, followed by automatic return to the
+  originating Change Review. Human Acceptance 1 remains withheld.

@@ -43,6 +43,12 @@ states only its local trigger, action, and route, then links to that rule.
   existing direct links in Roadmap Develop, Plan Review, Change Review, Change
   Update, Change Execute, and Manage Documentation; edit one only if execution
   proves a distinct gap and first returns through Change Update.
+- Keep Change Initiate and the Review Stage 2 application genuinely thin:
+  retain only local timing, emphasis, consequence, and route around their
+  canonical links, without restating the protected-meaning field set.
+- Use method deletion rather than compressed prose to keep the managed kernel
+  below 450 words, and make the installed guide explicitly identify the
+  documentation standard as its normative owner.
 - Add an installed owner explanation, representative positive and negative
   examples, and focused structural tests that state their inability to prove
   universal agent behavior or human comprehension.
@@ -109,6 +115,16 @@ confirmed the first-presentation, non-duplication, bounded-production, and
 Update-to-Plan-Review correction recorded in `plan-review.md`. That
 confirmation changes the plan and its proof obligations only; it does not add
 implementation or later lifecycle authority.
+
+On 2026-08-26, during Human Acceptance 1, the owner withheld acceptance and
+approved a bounded Change Update. The correction removes copied shared-method
+detail from Change Initiate, Review Stage 2, and the managed kernel; uses the
+saved kernel budget for clearer sentence structure; consolidates overlapping
+Governance wording; makes the guide explicitly subordinate to the
+documentation standard; separates prospective coverage/outcome from the
+standard's existing writing method; and replaces label-based thinness checks
+with negative ownership assertions. The six unchanged lifecycle skills,
+requirements, evidence claim, and standalone route remain unchanged.
 
 ## Evidence and Acceptance Plan
 

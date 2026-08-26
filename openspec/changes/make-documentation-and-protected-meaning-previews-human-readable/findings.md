@@ -77,3 +77,27 @@ Plan Review and bounded Change Execute remediation resolved both findings:
 The invalidated proof was repeated: focused tests passed 29/29, the full fast
 suite passed 130/130, integration passed 37/37, strict OpenSpec validation and
 `git diff --check` passed. Human Acceptance 1 remains pending Change Review.
+
+## Review Finding 3: Canonical ownership is named but consumers remain too thick
+
+- **Source:** owner Human Acceptance review of published checkpoint `58ea275`.
+- **Evidence:** Change Initiate links the protected-planning owner and then
+  repeats its generic field list. Review Stage 2 repeats most of the same
+  payload after its canonical link. The kernel adds protected-meaning and
+  terminology method details and reaches its limit partly through compressed
+  field and trigger sentences. Governance retains adjacent overlapping
+  communication bullets, the guide does not immediately identify its
+  normative owner, and the focused test treats the literal `thin` label as
+  evidence without rejecting copied method content.
+- **Affected claims:** Human Acceptance 1 is withheld. Automated Evidence 1 and
+  the managed-kernel readability portion of Automated Evidence 3 require
+  correction and repeat proof. V2's bounded semantic result, its limitations,
+  distribution, and unrelated evidence remain preserved.
+- **Stage 2 disposition:** `accept`; bounded plan correction. Remove duplicated
+  method detail, improve rather than compress the kernel, make guide authority
+  explicit, and test canonical ownership structurally. Preserve behavior,
+  requirements, the six untouched lifecycle skills, and the no-audit,
+  producer/Fresh Reader, standalone, permission, and acceptance boundaries.
+- **Authorized route:** owner-approved Change Update -> Plan Review -> Change
+  Execute -> originating Change Review. No implementation, acceptance,
+  completion, archive, or additional publication authority is inferred.

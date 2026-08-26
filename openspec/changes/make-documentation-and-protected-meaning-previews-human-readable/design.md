@@ -5,8 +5,8 @@ three related but distinct owners:
 
 - Governance owns universal agent communication.
 - The documentation standard owns durable writing and reader effectiveness.
-- The planning and review standards own confirmation content and Stage 2
-  correction previews.
+- The planning standard owns complete confirmation content; the review
+  standard owns Stage 2 assessment, local application, and routing.
 
 The current planning-artifact change adds a focused owner-comprehension rule,
 but it deliberately excludes general documentation. The existing Change
@@ -69,8 +69,9 @@ action, and route and links to that owner.
 
 Governance's `Clear communication` section will own the universal rule for
 consequential agent responses. The documentation standard will own the durable
-document contract. Planning and review standards will apply those rules to
-protected-meaning confirmation and Stage 2 previews.
+document contract. Planning will own the complete protected-meaning method;
+Review will apply it using Stage 2's assessment and route without restating its
+generic payload.
 
 The managed agents block will contain only the always-loaded trigger and links.
 Lifecycle skills will contain only their local timing, emphasis, and route.
@@ -80,8 +81,8 @@ The roles remain separate:
 - the universal rule says when understandable communication is required;
 - the documentation standard retains the complete writing method and the
   producing workflow's in-context evaluation;
-- planning and review retain the complete protected-meaning presentation
-  method; and
+- planning retains the complete protected-meaning presentation method while
+  Review retains only its Stage 2 application and route; and
 - Fresh Reader remains a conditional, context-isolated check after the
   producer has done its own work. It neither authors the document nor replaces
   the producer check.
@@ -237,6 +238,42 @@ accepted, completed checkpoints. If either is abandoned, superseded, or
 unresolved, execution must return through Change Update. Execution will re-read
 both checkpoints and repeat affected-link, consumer, distribution, delta, and
 focused-test checks; any material conflict also returns through Change Update.
+
+### 7. Correct ownership by deleting duplicate method detail
+
+Human Acceptance review found that the delivery named canonical owners
+correctly but copied too much of their methods into consumers. The correction
+keeps behavior unchanged while making location ownership observable:
+
+- Change Initiate keeps the canonical link, pre-first-write timing, distinction
+  from the later editorial pass, initiation-specific emphasis, and authority
+  consequence; it drops the generic protected-meaning field list.
+- Review Stage 2 keeps the canonical link, completed assessment, concrete local
+  application, opaque-inventory failure boundary, and correction-and-review
+  route; Planning alone states the generic payload.
+- The managed kernel keeps the always-loaded documentation trigger, producer-
+  before-first-presentation timing, and canonical link. It drops method detail
+  and uses the saved space to replace compressed field chains and long trigger
+  sentences with scannable prose while remaining below 450 words.
+- Governance consolidates overlapping outcome-first and term-definition
+  bullets without weakening practical-result-first or explanation-before-
+  metadata behavior.
+- The documentation standard's prospective section states coverage, timing,
+  intended outcome, proportionality, and no-audit scope, then delegates the
+  writing method and prohibitions to its existing canonical subsections.
+- The owner guide begins by attributing the requirement to and linking the
+  documentation standard; its explanatory summary and example remain.
+
+Focused proof must test architecture rather than labels. Positive checks retain
+canonical links, local timing, behavior, distribution, and kernel semantics.
+Negative checks reject distinctive shared-method restatements in Change
+Initiate, Review, the kernel, and the guide. A literal claim that a consumer is
+“thin” is not evidence of thinness.
+
+This correction changes no delta requirement: the current deltas already
+require one canonical owner, thin consumers, a concise kernel, prospective
+coverage, and the same protected-meaning behavior. It invalidates only the
+affected ownership/readability evidence and Human Acceptance presentation.
 
 ## Documentation Plan
 
