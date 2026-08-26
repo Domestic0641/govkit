@@ -19,17 +19,19 @@ test('canonical owners cover prospective documents and explanation before metada
   assert.match(documentation, /every new or materially revised document understandable/);
   assert.ok(documentation.includes('Before first presenting a covered document'));
   assert.ok(documentation.includes('the producing workflow must apply'));
-  assert.match(documentation, /agent-facing procedure[\s\S]+human maintainer[\s\S]+executable by an agent/);
+  assert.match(documentation, /agent-facing normative procedure[\s\S]+human maintainer/);
   assert.ok(documentation.includes('conditional Fresh Reader'));
   assert.match(documentation, /none replaces this\s+producer check/);
   for (const pattern of [/practical recommendation/, /before-and-after/, /material\s+uncertainty/]) assert.match(planning, pattern);
-  assert.match(review, /lead with the practical recommendation[\s\S]+complete but opaque inventory is not sufficient/);
+  assert.match(review, /protected-planning confirmation[\s\S]+assessment result[\s\S]+affected-surface inventory is supporting detail/);
+  assert.doesNotMatch(review, /what changes, what remains stable, affected surfaces and consequences/);
 });
 
-test('Change Initiate has a thin pre-write duty and existing consumers retain owner links', async () => {
+test('Change Initiate states only its local pre-write duty and consumers retain owner links', async () => {
   const initiate = await read(paths.initiate);
-  assert.match(initiate, /thin pre-write response duty/);
-  assert.match(initiate, /distinct from the later editorial[\s\S]+pass/);
+  assert.match(initiate, /protected-planning extension[\s\S]+pre-write response duty[\s\S]+distinct from the later editorial pass/);
+  assert.match(initiate, /initiation-specific emphasis[\s\S]+linked canonical owner/);
+  assert.doesNotMatch(initiate, /changed and preserved meaning, consequences, uncertainty, owner decision, and route/);
   const consumers = {
     '.agents/skills/osgk-roadmap-develop/SKILL.md': /planning-and-exploration\.md#add-requirements-for-protected-planning-meaning/,
     '.agents/skills/osgk-plan-review/SKILL.md': /documentation\.md#(?:evaluating-and-correcting-writing|make-planning-artifacts-understandable-to-their-owner)/,
@@ -54,8 +56,9 @@ test('fixtures distinguish opaque, understandable, small, and technical cases', 
 
 test('the contract prohibits mechanical substitutes and states structural-test limits', async () => {
   const documentation = await read(paths.documentation);
+  const normalized = documentation.replace(/\s+/g, ' ');
   for (const phrase of ['fixed template', 'controlled vocabulary', 'readability score', 'banned-word list', 'automatic rewrite', 'repository-wide documentation audit']) {
-    assert.ok(documentation.includes(phrase), phrase);
+    assert.ok(normalized.includes(phrase), phrase);
   }
   const source = await read('tests/documentation-human-readability.test.mjs');
   assert.match(source, /structural checks do not execute arbitrary agent workflows or prove human comprehension/);
@@ -76,6 +79,10 @@ test('managed copy, guide orientation, and direct distribution remain coherent',
     'osgk-change-complete', 'exact-version preflight', 'complete state declaration',
     'documentation writing', 'Return control only', 'governance footer',
   ]) assert.ok(template.includes(retained), `managed kernel lost: ${retained}`);
+  assert.doesNotMatch(template, /Explain protected-meaning recommendations before metadata/);
+  assert.doesNotMatch(template, /define necessary technical terms/);
+  assert.doesNotMatch(template, /latest visible governed frame:/, 'managed frame must not be a compressed field chain');
+  assert.match(guide, /^# Manage documentation[\s\S]+The \[documentation standard\][\s\S]+requires new or materially revised durable documents/);
   assert.match(guide, /prospective[\s\S]+does not trigger an audit/);
   assert.match(guide, /opaque[\s\S]+Prefer:/);
   assert.match(readme, /documentation management guide/);

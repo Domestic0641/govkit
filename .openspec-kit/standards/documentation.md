@@ -247,6 +247,10 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
   state the local action and link to that owner. Repeat only a pre-action
   safety, permission, prerequisite, scope, or stop constraint that the reader
   must know before following the link.
+- Do not substitute a fixed template, controlled vocabulary, readability
+  score, banned-word list, automatic rewrite, or mechanical scoring for reader
+  effectiveness. Apply the method proportionately; a small clear document
+  needs only a small check.
 - Make link text state what the destination provides. When evaluating a
   supplied destination, verify that it contains the information the link
   promises.
@@ -266,16 +270,14 @@ evaluation below and correct observable problems. A later owner correction,
 review, or conditional Fresh Reader may reveal a miss, but none replaces this
 producer check.
 
-Make the result understandable to its intended human and agent readers. An
-agent-facing procedure must be understandable to the human maintainer who
-needs to inspect or change it as well as executable by an agent. Preserve
-necessary technical language, define it when needed, and connect it to the
-reader's practical action or decision. The reader must be able to identify the
-document's practical purpose, relevant result, important boundaries, and next
-action or decision without undisclosed author context. Apply the rule
-proportionately: a small clear document needs only a small check. Do not introduce a fixed template,
-controlled vocabulary, readability score, banned-word list, automatic rewrite,
-mechanical scoring requirement, or repository-wide documentation audit.
+The reader must be able to identify the document's practical purpose, relevant
+result, important boundaries, and next action or decision without undisclosed
+author context. Apply [Write clearly and effectively](#write-clearly-and-effectively),
+the applicable audience rules, [Make agent-facing procedures
+executable](#make-agent-facing-procedures-executable), and [Evaluating and
+correcting writing](#evaluating-and-correcting-writing) for the complete method.
+Apply the contract proportionately. It does not create a repository-wide
+documentation audit.
 
 For example:
 
@@ -318,7 +320,10 @@ rewriting the plan.
 ### Make agent-facing procedures executable
 
 An agent-facing normative procedure must provide enough information for a
-fresh agent to perform its decisions without relying on hidden context.
+fresh agent to perform its decisions without relying on hidden context. It must
+also be understandable to the human maintainer who needs to inspect or change
+it. Preserve necessary technical language, define it when needed, and connect
+it to the reader's practical action or decision.
 
 When the procedure relies on a named state, frame, classification, or record,
 define every field that affects a decision. State:
