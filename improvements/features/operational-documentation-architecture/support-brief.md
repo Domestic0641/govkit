@@ -17,12 +17,15 @@ retain locally. Neither question substitutes for the other.
 
 ## Candidate operating model
 
-For each materially new or changed shared concept, planning could identify:
+For each materially new or changed reusable content set with multiple
+consumers, planning could identify:
 
 - the concept and why it is enduring;
+- the defined audience and relevant documentation collection;
 - the document that owns its complete explanation;
 - directly affected consumers and what each audience must do;
 - the minimum local context each consumer needs before acting;
+- the observable reason for any retained repetition;
 - links, summaries, intentional synchronized copies, obsolete restatements,
   or no enduring effect; and
 - focused structural, behavioral, and human proof.
@@ -40,6 +43,17 @@ The key distinction is temporal and operational:
 - A **canonical procedure** is the complete explanation used after the reader
   reaches that decision point. It remains with its owner and is linked rather
   than copied.
+
+The same architecture applies beyond procedures. A complete reusable
+explanation, reference, troubleshooting method, operator instruction, or user
+workflow should have one owner for its defined audience. A consumer may keep
+an intentional summary, entry-point orientation, or audience adaptation when
+that content serves a distinct task and its canonical relationship is clear.
+Within one audience's relevant documentation neighborhood, repetition with no
+observable reason is a defect. Ownership and consumer relationships determine
+that neighborhood; an arbitrary collection label cannot exempt a copy. Across
+audiences, adaptation is justified only by the different task or comprehension
+need, not merely by a different file.
 
 This distinction should refine, not weaken, the existing rule that safety,
 permission, prerequisite, scope, and stop information must not be hidden behind
@@ -63,6 +77,15 @@ A small local correction with one known owner and no affected consumers should
 remain local. A trigger should expand only to the relationships needed to
 establish ownership, discoverability, and consistency.
 
+For a triggered change, the producer should inspect the delivered non-owner
+surfaces, not only the documentation plan. Each should contain a canonical
+reference and only the local content justified by audience, task, timing,
+safety, permission, prerequisite, scope, navigation, recovery, stop, deliberate
+self-containment, attributed summary, or synchronized-copy mechanism. When a
+size reduction exposes copied shared content, deletion is preferable to
+compression because compression keeps competing ownership while making the
+copy harder to read.
+
 A release-level assessment can be a defined profile or use of Manage
 Documentation. It can inspect conflicting facts, stale lifecycle statements,
 duplicated normative ownership, audience leakage, oversized entry points,
@@ -83,6 +106,13 @@ layer:
   a public, safety, compatibility, or parsing contract; and
 - human inspection remains appropriate for audience fit, proportionality, and
   practical discoverability.
+
+Positive structural checks can establish the canonical owner, reference, and
+retained local duty. Targeted negative checks can reject distinctive copied
+payload already shown to recur. Neither a link, a `thin` label, a word count,
+nor a successful Fresh Reader result proves non-redundancy. Tests should avoid
+whole-prose snapshots and brittle synonym policing, and automation should not
+claim to prove semantic equivalence across arbitrary writing.
 
 The repository already contains useful examples: distribution tests derive
 the delivered `osgk-*` surface and reject hard-coded workflow counts, while
@@ -106,6 +136,14 @@ contains its execution contract, and detailed reference remains discoverable.
 The same underlying facts are presented for different tasks without copying
 all implementation machinery into the human entry point.
 
+### Operator documentation changes
+
+One runbook owns the complete recovery method. Entry points retain the
+conditions, permissions, safety constraints, and stop information operators
+need before following it. Another operator page does not copy the full method
+merely to be self-contained unless that self-containment is an explicit,
+tested operational requirement.
+
 ### Structural fact changes
 
 Adding a distributable skill updates the canonical distribution surface.
@@ -128,9 +166,9 @@ canonical procedure. The full procedure remains with its owner.
 - **Rely on current principles and periodic cleanup.** This adds no workflow
   cost but leaves consistent consumer disposition dependent on individual
   judgment and makes architectural debt easier to accumulate.
-- **Add a concise ownership-and-consumer decision to existing planning and
-  review.** This targets the observed operational gap with modest overhead and
-  is the recommended direction.
+- **Add a concise ownership-and-consumer decision to existing planning,
+  execution, and review.** This targets the observed operational gap with
+  modest overhead and is the recommended direction.
 - **Create a repository-wide concept inventory or documentation controller.**
   This may make relationships explicit but introduces persistent state,
   synchronization cost, and another authority surface without current
@@ -147,8 +185,14 @@ canonical procedure. The full procedure remains with its owner.
 2. Implement the smallest coherent planning, execution, review, documentation-
    standard, Manage Documentation, and focused-test changes needed to alter
    future behavior.
-3. Evaluate the machinery through the representative scenarios and practical
-   human inspection.
+3. Evaluate the machinery through representative project and Kit scenarios.
+   Evidence should show an explicit owner and consumer disposition, delivered
+   deletion or justification of repetition, retained audience-specific duties,
+   review challenge of the actual consumer text, and focused checks that reject
+   reintroduction of a known copied payload. It should also show that an
+   ordinary isolated edit remains lightweight and report any reduction in
+   duplicate maintenance surfaces or default context without treating size
+   alone as proof.
 4. Only after that delivery is reviewed, accepted, and completed, consider a
    separate governed outcome to consolidate the existing agent-facing
    governance corpus.
@@ -172,3 +216,31 @@ Revisit the architecture triggers if they impose full-corpus work on routine
 local edits or fail to catch material shared-rule and entry-point changes.
 Revisit test guidance if structural assertions weaken safety-critical local
 instructions or fail to prove actual workflow behavior.
+
+## Second bounded representative case
+
+The completed
+`make-documentation-and-protected-meaning-previews-human-readable` change
+demonstrates why the operating model must require delivered-text proof. At
+checkpoint `58ea275`, the change correctly named and linked canonical owners,
+reported singular ownership, and passed focused, fast, integration,
+validation, distribution, and Fresh Reader checks. Human Acceptance still
+found copied shared method content in Change Initiate, Review Stage 2, and the
+managed kernel.
+
+The correction through `b05b074` retained only lifecycle-specific timing,
+emphasis, application, consequence, and route; removed copied procedure;
+improved the kernel through architectural deletion rather than compression;
+made the guide's normative owner explicit; and paired positive owner/link/local
+duty assertions with negative checks against the known copied payload. A
+literal `thin` label ceased to count as proof. This bounded case reinforces the
+earlier representative case but does not establish a universal failure rate.
+
+The smallest systemic lesson is not to add another documentation principle.
+Planning should disposition material consumers, execution should verify the
+delivered non-owner text, proof should cover relationships and known
+duplication failures proportionately, and Change Review should challenge the
+claim against the text. A useful diagnostic is: what necessary
+audience-specific action, safety, or comprehension would be lost if the shared
+content were deleted and only the canonical reference plus justified local
+duty remained?
