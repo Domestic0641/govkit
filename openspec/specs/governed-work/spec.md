@@ -383,8 +383,14 @@ and requirement trace rather than treating a word-count target as proof.
 The universal communication rule SHALL require the agent to lead with the
 outcome or decision, use familiar words, define necessary terms at first use,
 prefer short scannable structure, and omit repetition or routine narration
-that does not help someone act, decide, or verify. Other surfaces SHALL
-reference this rule rather than restate it.
+that does not help someone act, decide, or verify. When a consequential agent
+response presents a recommendation, approval request, acceptance observation,
+or governed handoff, it SHALL distinguish facts, recommendations, uncertainty,
+decisions, and unresolved points when they materially affect the result. Its
+structure and detail SHALL be proportionate to the decision. Required
+declarations, authorization summaries, and governance footers SHALL supplement
+the explanation and SHALL NOT replace material decision content. Other
+surfaces SHALL reference this rule rather than restate it.
 
 When a shared instruction, field schema, or governing term changes, the action
 SHALL identify its canonical owner, enumerate every consumer, remove obsolete
@@ -392,91 +398,72 @@ restatements, preserve and verify intentional synchronized copies, and search
 the repository for stale terminology before completion.
 
 #### Scenario: Shared instruction has one owner
-- **WHEN** multiple skills or guidance surfaces need the same governance or
-  working rule
-- **THEN** one canonical surface defines it and each consumer retains only its
-  local trigger, phase-specific values, or consequence plus a reference
+- **WHEN** multiple skills or guidance surfaces need the same governance or working rule
+- **THEN** one canonical surface defines it and each consumer retains only its local trigger, phase-specific values, or consequence plus a reference
 
 #### Scenario: Always-loaded trigger differs from the full contract
 - **WHEN** a rule must apply even when no skill is invoked
-- **THEN** the managed `AGENTS.md` block states the concise trigger while
-  Governance owns the complete shared semantics
+- **THEN** the managed `AGENTS.md` block states the concise trigger while Governance owns the complete shared semantics
 
 #### Scenario: Reliable-frame work uses only the managed kernel
-- **WHEN** related read-only input, already-authorized in-phase work, or an
-  exact separately invoked next lifecycle action has a reliable frame and
-  raises no requalification, materiality, override, or other unqualified
-  consequential trigger
-- **THEN** the agent applies the managed kernel without reading the complete
-  Governance contract while preserving every exact skill gate
+- **WHEN** related read-only input, already-authorized in-phase work, or an exact separately invoked next lifecycle action has a reliable frame and raises no requalification, materiality, override, or other unqualified consequential trigger
+- **THEN** the agent applies the managed kernel without reading the complete Governance contract while preserving every exact skill gate
 
 #### Scenario: Requalification work loads the complete contract
-- **WHEN** an agent must reconstruct a frame, resolve unreliable fields,
-  reconcile possible protected-plan change, expand a consequential boundary,
-  enter an unrecorded route, apply an override, or make another consequential
-  decision not already qualified in the frame
-- **THEN** the managed block requires the agent to read Governance before that
-  decision or action
+- **WHEN** an agent must reconstruct a frame, resolve unreliable fields, reconcile possible protected-plan change, expand a consequential boundary, enter an unrecorded route, apply an override, or make another consequential decision not already qualified in the frame
+- **THEN** the managed block requires the agent to read Governance before that decision or action
 
 #### Scenario: Skill input invalidates an inherited frame
-- **WHEN** an operational skill's exact artifact, checkpoint, overlap, safety,
-  evidence, or approval checks contradict an inherited frame field
-- **THEN** the skill stops frame reuse and reads Governance before
-  requalification or mutation
+- **WHEN** an operational skill's exact artifact, checkpoint, overlap, safety, evidence, or approval checks contradict an inherited frame field
+- **THEN** the skill stops frame reuse and reads Governance before requalification or mutation
 
 #### Scenario: Governance is shortened without semantic loss
 - **WHEN** delivery removes or combines Governance prose for context efficiency
-- **THEN** before-and-after measurement, requirement trace, representative
-  routing scenarios, and link checks prove that every required input, decision,
-  outcome, authority boundary, stop, schema, link, and anchor remains usable
+- **THEN** before-and-after measurement, requirement trace, representative routing scenarios, and link checks prove that every required input, decision, outcome, authority boundary, stop, schema, link, and anchor remains usable
 
 #### Scenario: Shared instruction interface changes
-- **WHEN** a state field, checkpoint rule, handoff contract, input class, or
-  other shared instruction changes
-- **THEN** the action records the canonical owner and consumer set, updates or
-  removes every affected restatement, and verifies intentional synchronized
-  copies
+- **WHEN** a state field, checkpoint rule, handoff contract, input class, or other shared instruction changes
+- **THEN** the action records the canonical owner and consumer set, updates or removes every affected restatement, and verifies intentional synchronized copies
 
 #### Scenario: Governance front door stays cohesive
-- **WHEN** shared operational procedure grows without changing frame,
-  authority, mode, transition, stop, safety, or footer semantics
-- **THEN** the kit routes that procedure to the linked operational standard and
-  keeps the governed-state decision path together in `GOVERNANCE.md`
+- **WHEN** shared operational procedure grows without changing frame, authority, mode, transition, stop, safety, or footer semantics
+- **THEN** the kit routes that procedure to the linked operational standard and keeps the governed-state decision path together in `GOVERNANCE.md`
 
 #### Scenario: Phase-specific authority procedure accumulates in governance
-- **WHEN** correction, execution, review-remediation, concurrency, or another
-  workflow-specific rule has a canonical skill, standard, or guide owner
-- **THEN** Governance keeps only the universal trigger, approval and scope rule,
-  and a reference while the owning surface defines the procedure
+- **WHEN** correction, execution, review-remediation, concurrency, or another workflow-specific rule has a canonical skill, standard, or guide owner
+- **THEN** Governance keeps only the universal trigger, approval and scope rule, and a reference while the owning surface defines the procedure
 
 #### Scenario: Agent communication becomes dense or repetitive
 - **WHEN** an agent explains a result, decision, approval request, or handoff
-- **THEN** Governance requires plain, concise, scannable communication while
-  subject-specific surfaces avoid restating that universal rule
+- **THEN** Governance requires plain, concise, scannable communication while subject-specific surfaces avoid restating that universal rule
+
+#### Scenario: Consequential owner decision is explained before metadata
+- **WHEN** an agent needs approval for a result with material boundaries, consequences, uncertainty, or later lifecycle effects
+- **THEN** the response explains the practical result, decision, important consequences, and next route before presenting required governance metadata
+
+#### Scenario: Administrative fields are complete but the result is opaque
+- **WHEN** a response contains every required declaration or authorization field but the owner still cannot identify the recommendation or practical consequence
+- **THEN** the response does not satisfy the communication contract until the missing explanation is supplied
+
+#### Scenario: Simple handoff stays proportional
+- **WHEN** a routine handoff has one clear result and no material alternative, uncertainty, or hidden boundary
+- **THEN** the agent uses the smallest understandable explanation without adding ceremonial detail
 
 #### Scenario: Roadmap guidance mixes audiences
-- **WHEN** roadmap material includes both human orientation and normative agent
-  rules
-- **THEN** the kit README explains the model to people and the roadmap standard
-  owns the agent rules
+- **WHEN** roadmap material includes both human orientation and normative agent rules
+- **THEN** the kit README explains the model to people and the roadmap standard owns the agent rules
 
 #### Scenario: Template is considered for shared policy
-- **WHEN** a shared behavioral schema needs one canonical definition but is not
-  copied or instantiated as an artifact
-- **THEN** the kit keeps it in the applicable Governance or standard surface
-  instead of creating a template synchronization boundary
+- **WHEN** a shared behavioral schema needs one canonical definition but is not copied or instantiated as an artifact
+- **THEN** the kit keeps it in the applicable Governance or standard surface instead of creating a template synchronization boundary
 
 #### Scenario: Operational skill is read from entry to stop
 - **WHEN** an agent opens any distributed operational skill
-- **THEN** it can follow the nine ordered sections and identify every gate's
-  entry, pass, return, permitted-mutation, and stopping conditions without
-  reconstructing shared procedure from narrative duplicates
+- **THEN** it can follow the nine ordered sections and identify every gate's entry, pass, return, permitted-mutation, and stopping conditions without reconstructing shared procedure from narrative duplicates
 
 #### Scenario: Restructuring preserves workflow ownership
 - **WHEN** an operational skill is rewritten into the common section order
-- **THEN** it retains its existing target, phase, mutation boundary, upstream
-  composition, review ownership, proof obligations, and lifecycle stop unless
-  another requirement in the approved change explicitly modifies them
+- **THEN** it retains its existing target, phase, mutation boundary, upstream composition, review ownership, proof obligations, and lifecycle stop unless another requirement in the approved change explicitly modifies them
 
 ### Requirement: Governed actions run to a canonical stop
 The governance contract SHALL require an approved governed-skill phase to

@@ -382,15 +382,19 @@ readers need them and keep each decision with its criteria, action, and outcome.
 Link text SHALL state what its destination provides. When the destination is
 part of the evaluated packet, it SHALL contain the information the link
 promises.
-Every substantial documentation
-assessment and every execution that adds or materially rewrites documentation
-SHALL receive a same-context editorial pass. A separate Fresh Reader SHALL be
-conditional on materially new or rewritten owner guidance, route- or
-permission-heavy agent instructions, a bounded journey through supplied
-passages and links whose navigation is itself the comprehension risk, or
-unresolved high-risk density. Independent review SHALL verify delivered writing and its
-evidence without delegating another reader. Automated scores SHALL NOT replace
-reader judgment.
+
+Every substantial documentation assessment and every workflow that creates or
+materially revises documentation covered by the prospective documentation
+contract SHALL apply the same-context editorial pass before the producing
+workflow first presents the document as ready for use, decision, review,
+handoff, or acceptance. A separate Fresh Reader SHALL remain conditional on
+materially new or rewritten owner guidance, route- or permission-heavy agent
+instructions, a bounded journey through supplied passages and links whose
+navigation is itself the comprehension risk, or unresolved high-risk density.
+It SHALL be a later independent check and SHALL NOT replace or duplicate the
+producer's same-context editorial pass. Independent review SHALL verify
+delivered writing and its evidence without delegating another reader.
+Automated scores SHALL NOT replace reader judgment.
 
 Change Initiate and Change Update SHALL apply the same-context editorial step
 when substantially writing or revising planning artifacts. They SHALL correct
@@ -424,14 +428,13 @@ agent's responsibility.
 
 The documentation standard SHALL own the writing-evaluation sequence, packet,
 dispatch triggers, material rerun criteria, advisory boundary, skip behavior,
-limitations, and generic
-evidence fields. It SHALL NOT prescribe a model. Standalone assessment and
-execution SHALL own exact stable-packet timing, comment disposition, correction
-handling, and evidence location. The shared profile interface SHALL continue
-to select the configured Fresh Reader when dispatch occurs, preferring the
-fastest, lowest-cost suitable profile under its own mapping and routing
-consequential uncertainty rather than escalating the reader into lifecycle
-review.
+limitations, and generic evidence fields. It SHALL NOT prescribe a model.
+Standalone assessment and execution SHALL own exact stable-packet timing,
+comment disposition, correction handling, and evidence location. The shared
+profile interface SHALL continue to select the configured Fresh Reader when
+dispatch occurs, preferring the fastest, lowest-cost suitable profile under its
+own mapping and routing consequential uncertainty rather than escalating the
+reader into lifecycle review.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** guidance describes internal artifacts or phases before the reader's outcome
@@ -448,6 +451,14 @@ review.
 #### Scenario: Link promises focused guidance
 - **WHEN** an evaluated passage links to a supplied destination
 - **THEN** the link states what the destination provides and the destination contains the promised information
+
+#### Scenario: Covered document is first presented
+- **WHEN** a workflow creates or materially revises a document covered by the prospective documentation contract
+- **THEN** the producing workflow applies and corrects the same-context writing evaluation before first presenting the document as ready for use, decision, review, handoff, or acceptance
+
+#### Scenario: Later reading cannot substitute for the producer check
+- **WHEN** a covered document could receive owner feedback, lifecycle review, or a conditional Fresh Reader after its first presentation
+- **THEN** the producing workflow still completes the same-context editorial pass before first presentation and treats later independent reading as additional evidence rather than the writing method
 
 #### Scenario: Protected planning artifacts receive editorial correction
 - **WHEN** Change Initiate or Change Update substantially writes or revises planning artifacts
@@ -601,3 +612,34 @@ because it is technical, or use a readability score as proof of comprehension.
 #### Scenario: Safeguard has one complete owner
 - **WHEN** several planning artifacts need the same safeguard
 - **THEN** one artifact owns the complete rule and the others state only their local action and link or refer to that owner when useful
+
+### Requirement: Prospective documentation is understandable to its intended reader
+
+Every new or materially revised durable document SHALL let its intended reader
+understand the practical purpose, relevant result, important boundaries, and
+next action or decision without requiring undisclosed author context. This
+contract SHALL apply to project and Kit documentation, agent instructions,
+OpenSpec records, roadmaps, findings, and evidence records.
+
+The contract SHALL be applied proportionately. Necessary technical language
+SHALL remain permitted when it is defined and connected to the reader's task or
+decision. The contract SHALL NOT require an automatic audit or rewrite of
+unaffected existing documentation, a fixed template or vocabulary, a
+readability score, a banned-word list, automatic prose rewriting, or a
+mandatory isolated reader.
+
+#### Scenario: A durable document is added or materially revised
+- **WHEN** governed or documentation work creates a durable document or materially revises its meaning, organization, or reader guidance
+- **THEN** the owning workflow applies the existing effective-documentation writing method so the intended reader can understand its purpose, material meaning, boundaries, and next action or decision
+
+#### Scenario: Existing documentation is outside the changed neighborhood
+- **WHEN** an existing document is not created, materially revised, or directly affected by the current work and no observed defect makes it part of the required result
+- **THEN** the prospective contract does not require that document to be audited or rewritten
+
+#### Scenario: Agent instructions are technically executable but opaque
+- **WHEN** a new or materially revised agent instruction contains every operational field and route but hides its purpose, decision, or practical consequence behind unexplained internal language
+- **THEN** the instruction is not complete until it becomes understandable to its intended human maintainer and agent reader while preserving the operational contract
+
+#### Scenario: Technical precision is necessary
+- **WHEN** a document uses necessary technical terms that are defined where needed and connected to the reader's task or decision
+- **THEN** it satisfies the contract without replacing those terms merely to simplify vocabulary

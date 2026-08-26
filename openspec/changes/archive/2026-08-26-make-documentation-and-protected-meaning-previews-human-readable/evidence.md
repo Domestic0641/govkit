@@ -293,3 +293,30 @@ correction changes its assumptions.
   Automated Evidence 1 and the affected portion of Automated Evidence 3 are
   restored as supported within tested conditions. Human Acceptance 1 is ready
   for explicit owner reassessment and remains uninferred.
+
+## Change Complete transaction
+
+- **Authority:** explicit owner Direction, `Run Change Complete`, after Human
+  Acceptance 1 was recorded for reviewed delivery `f83fb09`.
+- **Archive result:** the single OpenSpec 1.8 transaction succeeded and moved
+  the active change to
+  `openspec/changes/archive/2026-08-26-make-documentation-and-protected-meaning-previews-human-readable`.
+  It synchronized two added and three modified requirements across
+  `change-initiation`, `documentation-management`, `governed-review`, and
+  `governed-work`; none were removed or renamed. No roadmap effect applies to
+  this standalone change.
+- **Successful validation:** all 18 accepted specifications passed strict
+  validation. The active change is absent, the archive destination exists, and
+  its relative `proposal.md` link remains within the archived directory.
+- **Post-archive blocker:** the focused documentation suite passed 37/38. The
+  evaluation test failed with `ENOENT` because
+  `tests/documentation-human-readability.test.mjs` still reads
+  `openspec/changes/make-documentation-and-protected-meaning-previews-human-readable/readability-evaluation.json`
+  and its v2 sibling after those records moved into the dated archive.
+- **Disposition:** completion is partial and must not be reported as complete.
+  Preserve the successful accepted-spec synchronization and archive move; do
+  not move the archive back or retry the archive transaction. The required
+  recovery is an authorized implementation correction that makes the test
+  resolve the archived evidence durably, followed by the failed focused check,
+  strict validation, diff check, and completion re-entry. No roadmap, push,
+  publication, successor, installation, or deployment effect is authorized.
