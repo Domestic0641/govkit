@@ -111,3 +111,6 @@
 - **Originating review:** Rechecked and resolved with no new material finding.
   The corrected delivery is acceptance-ready; this review result does not
   infer Human Acceptance.
+- **Human Acceptance:** Passed explicitly for delivery checkpoint `9821b86`
+  after the owner confirmed all five guided observations and selected `Accept
+  Human Acceptance 1`.
