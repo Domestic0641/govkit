@@ -1,7 +1,8 @@
 # Planning and exploration
 
-Use this standard when a governed workflow needs ordinary exploration or when
-Roadmap or Plan Review needs read-only Explore during higher-intensity Stage 1.
+Use this standard when a governed workflow needs ordinary exploration, when
+Roadmap or Plan Review needs read-only Explore during higher-intensity Stage 1,
+or when a lifecycle gate must preserve owner-confirmed planning meaning.
 The review standard owns review entry, Preflight, rigor, stages, dispositions,
 profiles, correction returns, and convergence.
 
@@ -214,3 +215,65 @@ The explanation and its authorization summary are not Governance's canonical
 pre-mutation state declaration or final lifecycle footer. Those controls report
 the governed frame in a fixed structure; they neither prescribe the
 explanation's presentation nor justify omitting material confirmation content.
+
+## Preserve the confirmed outcome through delivery
+
+Apply this rule when a change materially promises automation, simplification,
+setup, migration, recovery, or reduced operational burden. Protected planning
+confirms the outcome; this section owns the complete contract for preserving
+that confirmed meaning through later gates. It does not own execution, review,
+acceptance, or completion operations. Those workflows perform only their local
+action and link here.
+
+Record a concise owner-confirmed invariant in the existing proposal or design
+surface that owns its protected meaning. State:
+
+- the starting state;
+- the observable result;
+- the material primary interaction;
+- reproducible work the system owns;
+- irreducible user actions, such as approval, authentication, secret entry, or
+  an institutional decision; and
+- burden that must not return.
+
+Requirements, architecture, safeguards, and implementation details may refine
+how the invariant is satisfied, but they may not silently redefine it. A
+material refinement returns through protected-planning confirmation and updates
+affected proof and acceptance obligations.
+
+Map every material subordinate or terminal branch back to the parent outcome
+in ordinary language. A task, diagnostic arm, evidence result, negative or
+inconclusive result, `not applicable` branch, or stop satisfies the parent only
+when the confirmed invariant makes that branch the promised useful result. Do
+not create a fixed terminal vocabulary or a parallel status record.
+
+A prerequisite is safely repairable only when it is necessary to the confirmed
+outcome, technically safe and recoverable to repair, and inside qualified scope
+and current authority. Keep it as unfinished system-owned work. Missing
+authority or safety uses the existing stop or owner-decision route; intrinsic
+incompatibility and genuine irrelevance retain their existing meanings. An
+exact owner waiver records the unresolved outcome, risk, and limitation as
+`waived`; it never turns missing outcome proof into a pass.
+
+When the promised value materially depends on a named workflow or burden
+reduction, plan the cheapest authorized early observation from the confirmed
+starting state through the primary interaction far enough to expose
+prerequisites and ownership transfers. A read-only walking skeleton may be
+enough; unsafe, private, privileged, destructive, or unauthorized effects are
+never implied. Component checks retain their component claims but cannot alone
+prove the user-facing burden claim when this observation applies.
+
+Treat these observations as possible design counterevidence before turning
+them into user work or completion proof:
+
+- the real route encounters an unexpected prerequisite;
+- a new manual input describes state the system can observe, derive, or
+  restore;
+- a removed workaround returns;
+- a safeguard transfers reproducible work to the user; or
+- acceptance can pass without exercising the material primary interaction.
+
+Preserve every existing security, permission, privacy, recovery, refusal,
+documentation-ownership, evidence-integrity, and experiment-readiness rule.
+When counterevidence could change protected meaning, return it to the owning
+review and correction route instead of inferring authority or burden transfer.

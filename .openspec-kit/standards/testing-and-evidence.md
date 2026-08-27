@@ -226,6 +226,14 @@ Never rescore or rewrite an earlier generation.
 
 ## Observable evidence and completion
 
+- When the confirmed outcome materially promises setup, automation, migration,
+  recovery, simplification, or reduced burden, obtain the cheapest authorized
+  early real-entry or walking-skeleton observation from its starting state.
+  Record whether prerequisites, work ownership, and the primary interaction
+  preserve the parent outcome. Treat an unexpected prerequisite or burden
+  transfer as possible design counterevidence under [Preserve the confirmed
+  outcome through delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery),
+  without weakening component evidence or the experiment-readiness method.
 - For integrated, runtime, workflow, or user-facing claims, exercise the real
   path or the closest safe representative and record observable facts.
 - Every proposal contains an **Evidence and Acceptance Plan**. Use full stable

@@ -150,6 +150,13 @@ with these exact values:
    readability score, banned-word list, or necessary technical language. Route
    a warranted correction through Stage 2 and Change Update. Do not select an
    isolated reviewer solely for this check.
+   When the outcome-preservation rule applies, challenge the confirmed
+   invariant, cumulative burden transfer, bounded system-owned alternatives,
+   terminal mappings, safely repairable prerequisites, and real-entry proof
+   timing through its [canonical owner](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
+   When prerequisite repair is unsafe or outside current authority, block plan
+   stability and use Stage 2 to disposition the exact existing safety stop or
+   owner-decision route; do not treat the prerequisite as safely repairable.
 5. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.
