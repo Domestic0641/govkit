@@ -61,6 +61,10 @@
   example, and re-run human-focused writing and conditional Fresh Reader proof.
 - **Roadmap effect:** No roadmap change; Item 1 already requires an
   understandable single owner and thin consumers.
+- **Resolution:** Corrected through reviewed plan checkpoint `80fe805` and
+  bounded delivery. The canonical rule now leads with the practical universal
+  action, uses four short decision headings, and includes one diagnostic
+  example. In-context and Fresh Reader results are recorded in `evidence.md`.
 
 ## Human Acceptance Feedback 2: universal rule was narrowed incorrectly
 
@@ -74,3 +78,7 @@
   boundary and early real-entry proof conditional on material workflow or
   burden effects.
 - **Roadmap effect:** No roadmap change; this restores Item 1's stated outcome.
+- **Resolution:** Corrected through reviewed plan checkpoint `80fe805` and
+  bounded delivery. The universal core now applies to every governed change;
+  explicit burden details and early real-entry proof apply only when workflow
+  or burden is material and remain proportional.

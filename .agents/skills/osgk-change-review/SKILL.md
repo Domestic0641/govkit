@@ -183,10 +183,11 @@ with these exact values:
 
 ## Evidence and acceptance
 
-- Before acceptance readiness, map every material delivered terminal result to
-  the confirmed parent outcome and verify any applicable real-entry evidence
+- Before acceptance readiness, explain what every important delivered partial
+  or terminal result means for the confirmed outcome. When user workflow or
+  burden is material, also verify the applicable real-entry evidence
   under the [canonical outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
-  Unresolved mapping, returned derivable burden, or possible design
+  An unresolved outcome, returned reproducible burden, or possible design
   counterevidence remains a review item rather than acceptance proof.
 - Independently verify every Automated Evidence label and disposition every
   proof gap. Record actual commands, observations, results, sources, paths,

@@ -218,62 +218,79 @@ explanation's presentation nor justify omitting material confirmation content.
 
 ## Preserve the confirmed outcome through delivery
 
-Apply this rule when a change materially promises automation, simplification,
-setup, migration, recovery, or reduced operational burden. Protected planning
-confirms the outcome; this section owns the complete contract for preserving
-that confirmed meaning through later gates. It does not own execution, review,
-acceptance, or completion operations. Those workflows perform only their local
-action and link here.
+### Preserve the outcome of every change
 
-Record a concise owner-confirmed invariant in the existing proposal or design
-surface that owns its protected meaning. State:
+Every governed change has a result the owner confirmed. Finishing a task or a
+part of the work does not prove that the change achieved that result.
 
-- the starting state;
-- the observable result;
-- the material primary interaction;
-- reproducible work the system owns;
-- irreducible user actions, such as approval, authentication, secret entry, or
-  an institutional decision; and
-- burden that must not return.
+Before acceptance or completion, explain what each important partial,
+negative, stopped, inconclusive, or `not applicable` result means for the
+confirmed outcome. If it does not achieve that outcome, leave the change
+unfinished. Keep this check proportional: a small change may need one clear
+sentence, not a new artifact or fixed set of fields.
 
-Requirements, architecture, safeguards, and implementation details may refine
-how the invariant is satisfied, but they may not silently redefine it. A
-material refinement returns through protected-planning confirmation and updates
-affected proof and acceptance obligations.
+For example, if one arm of a diagnostic stops before the change identifies a
+supported solution, record the arm's honest result but leave the diagnostic
+outcome unresolved.
 
-Map every material subordinate or terminal branch back to the parent outcome
-in ordinary language. A task, diagnostic arm, evidence result, negative or
-inconclusive result, `not applicable` branch, or stop satisfies the parent only
-when the confirmed invariant makes that branch the promised useful result. Do
-not create a fixed terminal vocabulary or a parallel status record.
+The owner may refine the confirmed outcome through the existing planning
+correction route. Requirements, safeguards, or implementation convenience may
+not change it silently.
 
-A prerequisite is safely repairable only when it is necessary to the confirmed
-outcome, technically safe and recoverable to repair, and inside qualified scope
-and current authority. Keep it as unfinished system-owned work. Missing
-authority or safety uses the existing stop or owner-decision route; intrinsic
-incompatibility and genuine irrelevance retain their existing meanings. An
-exact owner waiver records the unresolved outcome, risk, and limitation as
-`waived`; it never turns missing outcome proof into a pass.
+### When the user's workflow or burden matters
 
-When the promised value materially depends on a named workflow or burden
-reduction, plan the cheapest authorized early observation from the confirmed
-starting state through the primary interaction far enough to expose
-prerequisites and ownership transfers. A read-only walking skeleton may be
-enough; unsafe, private, privileged, destructive, or unauthorized effects are
-never implied. Component checks retain their component claims but cannot alone
-prove the user-facing burden claim when this observation applies.
+Add a clear burden boundary when the change materially affects how a user or
+operator works. Common examples include setup, automation, migration,
+recovery, simplification, and reduced operational burden, but the list is not
+exhaustive.
 
-Treat these observations as possible design counterevidence before turning
-them into user work or completion proof:
+Write only the detail needed to protect the promise. When material, identify:
+
+- where the user starts;
+- what the user should be able to accomplish;
+- the important interaction;
+- reproducible work the system must do;
+- actions that genuinely require the user, such as approval, authentication,
+  entering an unavailable secret, or making an institutional decision; and
+- work that must not be shifted back to the user.
+
+Plan the cheapest authorized early check of the real entry path far enough to
+expose missing prerequisites and shifted work. A read-only walkthrough may be
+enough. Do not perform unsafe, private, privileged, destructive, or
+unauthorized effects. Component tests still prove their component claims, but
+they do not by themselves prove the promised workflow or burden reduction.
+
+### Do not let repairable work end the change
+
+A missing prerequisite remains unfinished system work when it is necessary to
+the confirmed outcome, safe and recoverable to repair, and within the approved
+scope and current authority. Do not report the missing prerequisite as the
+change's result.
+
+If repair would be unsafe or needs authority that has not been granted, use the
+existing stop or owner-decision route. Keep genuinely incompatible or irrelevant
+prerequisites on their existing routes. An exact owner waiver records what is
+still unresolved, the risk, and the limitation; it does not turn missing proof
+into a pass.
+
+### Treat unexpected real-use problems as evidence
+
+Pause before turning an unexpected real-use problem into a user task or proof
+of completion. It may show that the design does not preserve the confirmed
+outcome when:
 
 - the real route encounters an unexpected prerequisite;
 - a new manual input describes state the system can observe, derive, or
   restore;
-- a removed workaround returns;
-- a safeguard transfers reproducible work to the user; or
-- acceptance can pass without exercising the material primary interaction.
+- a workaround the change was meant to remove returns;
+- a safeguard shifts reproducible work to the user; or
+- acceptance can pass without using the important interaction.
 
-Preserve every existing security, permission, privacy, recovery, refusal,
-documentation-ownership, evidence-integrity, and experiment-readiness rule.
-When counterevidence could change protected meaning, return it to the owning
-review and correction route instead of inferring authority or burden transfer.
+If that evidence could change the confirmed outcome or plan, send it through
+the existing review and correction route. Preserve all current security,
+permission, privacy, recovery, refusal, documentation-ownership,
+evidence-integrity, and experiment-readiness rules.
+
+This section contains the complete shared rule. It does not run execution, review,
+acceptance, or completion; those workflows state their local action and link
+here.

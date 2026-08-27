@@ -110,8 +110,9 @@ with these exact values:
    and record its execution-owned decision and evidence.
 6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
-   Preserve every applicable confirmed outcome invariant through delivery and
-   perform its planned authorized real-entry observation. Apply the
+   Preserve every confirmed outcome through delivery. When user workflow or
+   burden is material, preserve its burden boundary and perform the planned
+   authorized real-entry observation. Apply the
    [canonical outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery):
    do not return derivable work to the user, and route possible design
    counterevidence to Plan Review Stage 2 before changing protected meaning.

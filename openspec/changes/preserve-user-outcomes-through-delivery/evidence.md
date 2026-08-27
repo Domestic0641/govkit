@@ -214,3 +214,93 @@ erasing the narrower facts that agents could reconstruct it and its structural
 checks passed. The two feedback items and authorized correction sequence are
 preserved in `findings.md`. Human Acceptance remains pending and will not be
 inferred after remediation.
+
+## Bounded readability and applicability remediation
+
+### Delivered wording and ownership
+
+The canonical section now presents four practical decisions in reader order:
+
+1. preserve the outcome of every change;
+2. add an explicit burden boundary only when user or operator workflow or
+   burden is material;
+3. keep safely repairable necessary work unfinished; and
+4. treat unexpected real-use problems as evidence before shifting work or
+   claiming completion.
+
+It includes one diagnostic-arm example and says directly that a small change
+may need one sentence rather than a new artifact or fixed fields. The two
+standard and five lifecycle consumers state only their local action and link to
+this complete rule. Generated `openspec-*` skills and distribution roots are
+unchanged.
+
+### In-context writing evaluation
+
+The producing context evaluated the canonical rule, two standard consumers,
+and five lifecycle consumers against the documentation standard. The practical
+result appears before internal mechanism; the universal and conditional duties
+are separate; each repair or evidence criterion sits with its action; the
+diagnostic example explains partial-result mapping; and the remaining terms
+are necessary route or authority language. A materially simpler explanation
+would omit repair, burden, evidence, or safety meaning. Human ease of
+comprehension was assessed separately from logical completeness.
+
+### Fresh Reader result
+
+- **Trigger:** Materially rewritten owner guidance plus route-heavy agent
+  instructions.
+- **Profile / request:** `fresh-reader`; Codex internal subagent;
+  `gpt-5.6-terra`, low reasoning; read-only bounded packet.
+- **Actual settings:** The host did not expose an independent model/reasoning
+  attestation, so requested settings are not claimed as actual observations.
+- **Human comprehension:** Pass. After one read, the reader stated the central
+  rule in ordinary language without first translating governance machinery.
+- **Logical reconstruction:** Pass. The reader correctly distinguished the
+  universal outcome and repair duties from the conditional burden boundary and
+  early real-entry proof, reconstructed routes and stops, and found no copied
+  complete method among consumers.
+- **Findings:** No material findings. Two non-material wording suggestions were
+  applied: “contains the complete shared rule” and plain warning language for
+  work shifted back to the user. They changed no reader task, route, authority,
+  safety rule, or stop, so no rerun was required.
+- **Limitation:** Passage-only evidence. It does not prove repository-wide
+  discoverability, all future-agent behavior, actual production outcomes, or
+  owner Human Acceptance.
+
+### Invalidated proof rerun
+
+- Focused outcome/ownership test: 4/4 passed across ten cases, including a
+  non-workflow partial result, a proportional non-workflow success, and the
+  conditional workflow/burden cases.
+- Full fast suite: 133/133 passed.
+- Full integration suite: 39/39 passed.
+- Exact OpenSpec 1.8.0 preflight: passed; Doctor healthy.
+- Strict OpenSpec validation: 1/1 passed.
+- Direct archive applicability: all six MODIFIED requirements preserve all 34
+  accepted predecessor scenarios. Current delta totals are change-completion
+  14, change-execution 9, change-initiation 7, change-review 8, governed-work
+  13, and plan-review 6.
+- Structural ownership/distribution checks and generated-skill absence: passed.
+- `git diff --check`: passed at the validation boundary.
+
+## Revised Human Acceptance 1 packet
+
+Human Acceptance remains pending. On one ordinary read, the owner is asked to
+confirm that the canonical rule clearly says:
+
+- every governed change must prove its confirmed result rather than infer it
+  from completed parts;
+- a result that does not achieve that outcome leaves the change unfinished;
+- safely repairable necessary work remains unfinished system work;
+- only changes with material user/operator workflow or burden need an explicit
+  burden boundary and proportional early real-entry proof;
+- unexpected real-use problems are evidence before they become user work or
+  completion proof; and
+- safety, permission, privacy, recovery, refusal, experiment integrity, owner
+  authority, lifecycle boundaries, one canonical owner, and thin consumers are
+  unchanged.
+
+The owner should reject acceptance again if the central rule is not clear on a
+first ordinary read, the universal/conditional distinction is unclear, a
+consumer copies the complete method, or any safeguard or proof limitation is
+misstated. No acceptance is inferred from the writing checks or Fresh Reader.

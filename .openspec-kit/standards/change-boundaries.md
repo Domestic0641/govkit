@@ -40,10 +40,9 @@ but it may not omit reviewed work or reopen parent, outcome, or plan decisions.
 Change Review verifies the result through its complexity, redundancy,
 maintainability, owner-intent, and direct-effect checks.
 
-For an applicable owner-confirmed outcome invariant, minimum sufficiency also
-maps each material subordinate or terminal branch to the parent outcome and
-keeps a safely repairable prerequisite as unfinished system-owned work. Apply
-the complete classification and safeguard rule in [Preserve the confirmed
+For every governed change, minimum sufficiency also explains what each
+important partial or terminal result means for the confirmed outcome and keeps
+safely repairable necessary work unfinished. Apply the complete rule in [Preserve the confirmed
 outcome through delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
 
 ## A sufficient change

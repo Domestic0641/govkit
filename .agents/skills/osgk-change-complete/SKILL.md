@@ -81,9 +81,9 @@ not load it merely because it is listed.
   every guard passes. Stop on unsafe, unauthorized, overlapping, or
   untruthful operation.
 
-Also stop when an applicable material terminal result is not mapped to the
-confirmed parent outcome, possible design counterevidence remains unresolved,
-or safely repairable system-owned work remains unfinished. Apply the
+For every governed change, also stop when an important partial or terminal
+result does not satisfy the confirmed outcome, possible design counterevidence
+remains unresolved, or safely repairable system-owned work remains unfinished. Apply the
 [canonical outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
 An exact owner waiver may record the unresolved result, authority, risk, and
 limitation, but never converts missing parent-outcome proof into a pass.

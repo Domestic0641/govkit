@@ -226,12 +226,14 @@ Never rescore or rewrite an earlier generation.
 
 ## Observable evidence and completion
 
-- When the confirmed outcome materially promises setup, automation, migration,
-  recovery, simplification, or reduced burden, obtain the cheapest authorized
+- When user or operator workflow or burden is material—including setup,
+  automation, migration, recovery, simplification, reduced burden, or another
+  important interaction outcome—obtain the cheapest authorized
   early real-entry or walking-skeleton observation from its starting state.
   Record whether prerequisites, work ownership, and the primary interaction
-  preserve the parent outcome. Treat an unexpected prerequisite or burden
-  transfer as possible design counterevidence under [Preserve the confirmed
+  preserve the parent outcome. Treat an unexpected prerequisite or work shifted
+  back to the user as a warning that the design may not meet the confirmed
+  outcome under [Preserve the confirmed
   outcome through delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery),
   without weakening component evidence or the experiment-readiness method.
 - For integrated, runtime, workflow, or user-facing claims, exercise the real
