@@ -47,3 +47,30 @@
   Change Review; the affected broader selection passed 36/36.
 - **Roadmap effect:** Mechanical current-item lifecycle synchronization only;
   no strategic roadmap change.
+
+## Human Acceptance Feedback 1: canonical rule is too dense
+
+- **Source:** Owner Human Acceptance 1 response after stable Change Review.
+- **Status:** Accepted as a material protected-plan and delivery defect;
+  acceptance remains failed and pending.
+- **Finding:** The canonical rule was logically reconstructable but required a
+  human maintainer to translate a dense chain of governance abstractions before
+  understanding the practical action.
+- **Required correction:** Put the practical rule first, group each decision
+  with its action, use ordinary language before necessary terms, add a concise
+  example, and re-run human-focused writing and conditional Fresh Reader proof.
+- **Roadmap effect:** No roadmap change; Item 1 already requires an
+  understandable single owner and thin consumers.
+
+## Human Acceptance Feedback 2: universal rule was narrowed incorrectly
+
+- **Source:** Owner Human Acceptance 1 response after stable Change Review.
+- **Status:** Accepted as a material protected-meaning defect.
+- **Finding:** The canonical applicability sentence limited the complete rule
+  to workflow and burden examples, although every governed change must preserve
+  its confirmed intended outcome.
+- **Required correction:** Make outcome preservation and terminal-result
+  mapping universal and proportional. Keep the explicit six-part burden
+  boundary and early real-entry proof conditional on material workflow or
+  burden effects.
+- **Roadmap effect:** No roadmap change; this restores Item 1's stated outcome.

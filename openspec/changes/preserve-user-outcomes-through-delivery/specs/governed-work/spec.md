@@ -8,19 +8,26 @@ sequence, security, permissions, privacy, migration, failure, recovery,
 rollback, operations, documentation ownership, evidence, acceptance,
 constraints, non-goals, assumptions, rationale, and rejected alternatives.
 
-When a governed change materially promises automation, simplification, setup,
-migration, recovery, or reduced operational burden, protected planning meaning
-SHALL include one concise outcome invariant confirmed by the owner. The
-invariant SHALL state the starting state, observable user result, material
-primary interaction, reproducible work owned by the system, irreducible user
-actions, and burden the promised outcome must not silently reintroduce.
+Every governed change SHALL preserve its owner-confirmed intended outcome
+through delivery. Every material partial, negative, stopped, `not applicable`,
+inconclusive, or other terminal result SHALL be mapped to what it means for
+that outcome before acceptance or completion. A result that does not satisfy
+the confirmed outcome SHALL leave it unresolved.
+
+When a change materially affects a user or operator workflow or promises setup,
+automation, migration, recovery, simplification, reduced burden, or another
+material interaction outcome, protected planning meaning SHALL make the burden
+boundary explicit enough to protect the promise. Proportionate content MAY
+include the starting state, observable user result, material primary
+interaction, reproducible work owned by the system, irreducible user actions,
+and burden the promised outcome must not silently reintroduce; these ideas
+SHALL NOT become a mandatory six-field artifact for every trivial change.
 Irreducible actions MAY include approval, attended authentication, an
 unavailable secret, or a consequential institutional decision; observable,
 derivable, or restorable state SHALL NOT become a user input merely because
 manual transcription is possible.
 
-Every material subordinate or terminal branch SHALL be mapped back to the
-confirmed parent outcome before acceptance or completion. Completion of a
+Completion of a
 task, diagnostic arm, apparatus result, evidence obligation, negative result,
 `not applicable` result, inconclusive result, or technical stop SHALL NOT by
 itself satisfy that outcome. A safely repairable prerequisite SHALL remain
@@ -38,8 +45,9 @@ but the record SHALL preserve the unresolved mapping or work, exact authority,
 risk, and limitation and SHALL NOT represent the waiver as satisfaction of the
 parent outcome.
 
-When the promised value concerns setup, automation, migration, recovery,
-simplification, or reduced user burden, the plan and evidence SHALL require a
+When user or operator workflow or burden is material, including setup,
+automation, migration, recovery, simplification, reduced burden, or another
+material interaction outcome, the plan and evidence SHALL require a
 proportional early observation from the real entry path or a walking skeleton
 before component evidence can stand as complete proof of that value. An
 unexpected real-route prerequisite, a request that transfers reproducible work
@@ -105,6 +113,17 @@ to its existing owner.
 - **THEN** the owner confirms the observable result, material primary
   interaction, system-owned reproducible work, irreducible user actions, and
   burden that must not return before that meaning becomes authoritative
+
+#### Scenario: Non-workflow change preserves its confirmed outcome
+- **WHEN** a governed diagnostic, research, policy, documentation, or safety
+  change reaches a partial, negative, or stopped result
+- **THEN** the lifecycle maps that result to the confirmed intended outcome and
+  leaves the outcome unresolved unless the result actually satisfies it
+
+#### Scenario: Trivial change remains proportional
+- **WHEN** a governed change has no material workflow or burden boundary
+- **THEN** it preserves and maps its confirmed outcome without manufacturing a
+  six-field artifact or early real-entry obligation
 
 #### Scenario: Subordinate stop does not satisfy the parent outcome
 - **WHEN** a diagnostic arm stops before producing the parent outcome and

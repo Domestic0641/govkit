@@ -10,14 +10,14 @@ choice, task group, safeguard, documentation action, proof method, and
 acceptance obligation for necessary contribution, dependency closure, safe
 delivery, and truthful proof.
 
-When the outcome-preservation rule applies, Plan Review SHALL challenge whether
-the owner-confirmed invariant remains authoritative across every planning
-surface; whether reproducible work has been transferred to the user; whether
-each material terminal branch maps honestly to the parent outcome; whether a
-safely repairable prerequisite remains unfinished; and whether proportional
-early real-entry-path or walking-skeleton evidence precedes any claim that
-component proof establishes automation, simplification, setup, migration,
-recovery, or reduced burden.
+For every governed change, Plan Review SHALL challenge whether the confirmed
+intended outcome remains authoritative across the plan, whether each material
+partial or terminal result maps honestly to it, and whether safely repairable
+necessary work remains unfinished. When user workflow or burden is material,
+Plan Review SHALL also challenge whether reproducible work has moved to the
+user and whether proportional early real-entry-path or walking-skeleton
+evidence precedes any claim that component proof establishes the promised
+workflow or burden result.
 
 The review SHALL identify credible simpler outcomes or approaches and compare
 their behavior, dependencies, risk, reversibility, documentation, proof, and
@@ -30,6 +30,12 @@ recovery, compatibility, documentation, and evidence.
 #### Scenario: A simpler complete approach exists
 - **WHEN** a credible approach delivers the same settled outcome with less complexity or risk and preserves required closure and proof
 - **THEN** Plan Review records the alternative as a material finding and routes any accepted plan correction through Change Update
+
+#### Scenario: Universal outcome check applies without workflow burden
+- **WHEN** a diagnostic, research, policy, documentation, or safety plan has no
+  material workflow or burden promise
+- **THEN** Plan Review still challenges partial and terminal result mapping but
+  does not require a six-field burden statement or real-entry observation
 
 #### Scenario: Smaller would be incomplete
 - **WHEN** removing planned work would weaken required behavior, safety, dependency closure, documentation, or truthful proof

@@ -40,11 +40,15 @@ constraints, not causes to weaken.
 
 ### 1. One shared rule lives with protected planning
 
-Add one focused outcome-preservation section to
-`.openspec-kit/standards/planning-and-exploration.md`. It will define:
+Add one focused, human-readable outcome-preservation section to
+`.openspec-kit/standards/planning-and-exploration.md`. Its universal core will
+require every governed change to preserve its confirmed outcome, map important
+partial or terminal results before acceptance or completion, and leave safely
+repairable necessary work unfinished. Its conditional workflow and burden
+extension will define:
 
-- when the rule applies;
-- the six invariant elements;
+- when an explicit burden boundary is material;
+- six proportionate burden-boundary elements rather than a mandatory schema;
 - owner confirmation and refinement authority;
 - the distinction between system-owned reproducible work and irreducible user
   actions;
@@ -104,22 +108,28 @@ Alternative rejected: introduce a lifecycle-wide `outcome.md` or outcome
 status field. Existing proposal, plan, evidence, findings, and review records
 already own the necessary meaning at their gates.
 
-### 3. The invariant is concise but not a fixed artifact schema
+### 3. The universal rule is proportional and the burden extension is not a schema
 
-The shared rule will provide an understandable ordinary-language form, not a
-mandatory data model. A plan may place the invariant in the proposal or design
-surface that canonically owns its protected meaning. Required content is
-behavioral: starting state, observable result, material primary interaction,
-system-owned reproducible work, irreducible user actions, and prohibited
-returned burden.
+Every governed change preserves its confirmed intended outcome. This does not
+require six fields or a new artifact for every small change. The amount written
+stays proportional to what could be misunderstood, substituted, or left
+unfinished.
+
+When user workflow or operational burden is material, the plan makes that
+boundary explicit in ordinary language. It may state the starting state,
+observable result, important interaction, system-owned reproducible work,
+irreducible user actions, and prohibited returned burden in the proposal or
+design surface that owns the meaning. These are required ideas when material,
+not a fixed data model.
 
 This keeps the invariant inspectable while allowing small changes to remain
 proportional and changes without material user workflow or burden promises to
 avoid ceremony.
 
-Alternative rejected: require the invariant for every change. That would add
-little value to changes without a material automation, setup, migration,
-recovery, simplification, or burden-reduction promise.
+Alternative rejected: limit the entire rule to automation and burden examples.
+That would allow diagnostic, research, policy, documentation, safety, or other
+governed changes to mistake a partial or stopped result for their confirmed
+outcome. Also rejected: impose a six-field ceremony on every trivial change.
 
 ### 4. Terminal mapping uses existing results rather than a taxonomy
 

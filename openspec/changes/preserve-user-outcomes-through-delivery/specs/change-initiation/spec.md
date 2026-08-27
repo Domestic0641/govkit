@@ -12,15 +12,16 @@ While that frame remains reliable, Initiation SHALL handle related read-only
 input and continue already-authorized planning without rereading full
 Governance. It SHALL reconcile consequential planning input across every
 affected requirement, decision, task, documentation action, evidence and
-acceptance claim, dependency, risk, and roadmap trace before mutation. When
-the outcome-preservation rule applies, the first complete plan SHALL preserve
-the owner-confirmed outcome invariant, identify every known material terminal
-branch and its mapping to the parent outcome, keep safely repairable
-prerequisites as unfinished work, distinguish prerequisites that are authority-
-blocked, unsafe, intrinsically incompatible, or genuinely irrelevant, and plan
-a proportional early real-entry-path
-or walking-skeleton observation before component proof can establish the
-promised operational value.
+acceptance claim, dependency, risk, and roadmap trace before mutation. For
+every governed change, the first complete plan SHALL preserve the confirmed
+intended outcome, identify known material partial or terminal results and what
+they mean for that outcome, and keep safely repairable necessary work
+unfinished. When user workflow or burden is material, the plan SHALL also make
+the burden boundary explicit enough to distinguish system-owned work from
+irreducible user actions and SHALL plan a proportional early real-entry-path or
+walking-skeleton observation before component proof can establish that value.
+Authority-blocked, unsafe, intrinsically incompatible, and genuinely irrelevant
+prerequisites SHALL retain their existing routes.
 
 After Initiation checkpoints the complete plan, Plan Review SHALL inherit the
 reliable target, roadmap relationship, protected plan meaning, authority
@@ -54,3 +55,9 @@ its footer as review or execution authority.
 - **THEN** Initiation records the invariant, terminal mappings, repairable
   prerequisites, design-counterevidence triggers, and early real-entry proof
   needed before the plan can reach automatic review
+
+#### Scenario: Plan preserves a non-workflow outcome proportionately
+- **WHEN** a governed documentation or policy change has no material workflow
+  or burden promise
+- **THEN** Initiation records its confirmed intended outcome and result mappings
+  without requiring a six-field burden statement or real-entry observation

@@ -338,3 +338,86 @@ strictly valid. Both owner feedback items are accepted and resolved without
 changing Item 1's protected outcome, roadmap strategy, accepted behavior, or
 single-owner architecture. Change Execute and every later or external effect
 remain unauthorized.
+
+## Human Acceptance correction entry — 2026-08-27
+
+### Change Review Stage 2 packet
+
+- **Source:** Owner Direction and explicit rejection of Human Acceptance 1 at
+  reviewed delivery checkpoint `8efc7f426b6f08bfb8af45b2124cbf1910a4cb97`.
+- **Feedback 1:** Accepted. The old canonical passage was logically
+  reconstructable but materially too dense for first-pass human comprehension.
+- **Feedback 2:** Accepted. The old applicability sentence incorrectly made the
+  complete rule conditional on workflow and burden examples.
+- **Changed protected meaning:** Every governed change universally and
+  proportionately preserves its confirmed intended outcome and maps material
+  partial or terminal results before acceptance or completion. The explicit
+  burden boundary and early real-entry proof remain conditional on material
+  workflow or burden effects.
+- **Preserved meaning:** Item 1 objective, safely repairable unfinished work,
+  system/user ownership boundary when material, safeguards, lifecycle and owner
+  authority, one canonical owner, thin consumers, and all exclusions.
+- **Roadmap disposition:** No roadmap change. The correction restores Item 1's
+  universal objective and does not alter identity, sequence, dependencies,
+  status, proof strategy, or later items.
+- **Authorized sequence:** Change Update -> bounded Plan Review -> bounded
+  Change Execute when stable and covered -> originating Change Review. Human
+  Acceptance, completion, archive, another item, experiment, push,
+  publication, installation, and deployment remain unauthorized.
+
+### Change Update return packet
+
+- **Plan correction:** Proposal, design, tasks, six MODIFIED deltas, this
+  record, findings, and evidence now distinguish the universal core from the
+  conditional workflow/burden extension and require human-focused writing
+  proof after delivery.
+- **Ownership check:** `planning-and-exploration.md` remains coherent as the
+  single owner because protected planning confirms every governed change's
+  intended outcome and the standard can state its later preservation contract
+  without taking over lifecycle operations.
+- **Invalidated proof:** Old canonical readability, old applicability wording,
+  old Automated Evidence 4 scope, old Human Acceptance packet, and every test
+  or scenario assumption that treated the whole rule as conditional.
+- **Preserved proof:** Prior implementation mechanics, safeguard tests,
+  distribution boundary, generated-skill absence, fixture route derivation,
+  and evidence unrelated to readability or applicability remain valid unless
+  the bounded delivery correction changes their assumptions.
+- **Return:** Automatic bounded Plan Review before any implementation rewrite.
+
+### Automatic bounded Plan Review result
+
+- **Coverage / rigor / mode:** Bounded Verification in the presiding context;
+  no isolated Stage 1 was selected. The correction affects only universal
+  applicability, human-readable information design, dependent scenarios,
+  remediation tasks, and the acceptance/evidence preview.
+- **Protected meaning:** Stable. The universal core restores the roadmap Item 1
+  objective. The conditional burden extension retains the existing system/user
+  boundary and proportional early real-entry proof without imposing six fields
+  or a walking skeleton on every trivial change.
+- **Ownership:** Stable. `planning-and-exploration.md` remains the coherent
+  single owner because it already confirms intended planning meaning and can
+  own preservation of that meaning without taking over lifecycle operations.
+  The plan still requires two standard and five lifecycle consumers to remain
+  thin and linked.
+- **Archive applicability:** Six MODIFIED requirements remain required;
+  `skip_specs` remains absent. Direct comparison preserves all 34 accepted
+  predecessor scenarios and the new scenarios make universal and conditional
+  applicability explicit. Strict OpenSpec validation passes.
+- **Documentation:** The corrected planning passages lead with the practical
+  universal rule, define the conditional burden extension after it, and avoid
+  requiring readers to infer the distinction from examples. The delivery plan
+  explicitly requires first-pass human comprehension evidence, practical-
+  result-first ordering, abstraction-density challenge, and simpler-wording
+  comparison. No planning-only Fresh Reader is needed because the final durable
+  Kit wording does not yet exist.
+- **Roadmap:** No roadmap change. Item 1 identity, objective, sequence,
+  dependencies, Active status, proof strategy, and later-item relationships
+  remain accurate.
+- **Execution consequence:** Tasks 6.1–6.6 are the minimum coherent bounded
+  remediation. The owner's existing Direction explicitly authorizes Execute
+  after stable bounded Plan Review, re-running only invalidated evidence and
+  returning to the originating Change Review.
+
+The corrected plan is stable and Apply-ready. Human Acceptance 1 remains
+failed and pending; no acceptance, completion, archive, later-item, experiment,
+push, publication, installation, or deployment authority is inferred.

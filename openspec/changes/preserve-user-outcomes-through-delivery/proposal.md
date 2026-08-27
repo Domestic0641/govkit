@@ -15,12 +15,16 @@ by Roadmap Develop; this change does not repeat that lifecycle effect.
 
 ## What Changes
 
-- Extend protected planning with one concise, owner-confirmed outcome invariant
-  when a change materially promises automation, simplification, setup,
-  migration, recovery, or reduced operational burden. The invariant records
-  the starting state, observable result, material primary interaction,
-  system-owned reproducible work, irreducible user actions, and burden that
-  must not return.
+- Require every governed change to preserve its confirmed intended outcome
+  through delivery. Partial, negative, stopped, inconclusive, not-applicable,
+  or other terminal results must be mapped to that outcome before acceptance
+  or completion; safely repairable necessary work remains unfinished.
+- When a change materially affects a user or operator workflow or promises
+  setup, automation, migration, recovery, simplification, reduced burden, or
+  another interaction outcome, make the burden boundary explicit enough to
+  protect it. Use the starting state, observable result, primary interaction,
+  system-owned work, irreducible user actions, and burden that must not return
+  only as proportionate content, not a mandatory schema for trivial changes.
 - Require planning and Plan Review to map material subordinate or terminal
   branches back to the parent outcome, keep safely repairable prerequisites as
   unfinished work unless the owner confirms a different bounded outcome, and
@@ -126,33 +130,37 @@ None.
   remain green, and no test result is described as universal future-agent
   compliance.
 
-### Automated Evidence 4: Changed agent instructions remain understandable
+### Automated Evidence 4: Changed guidance remains understandable
 
-- **Check:** After the five lifecycle-skill passages are stable, apply the
-  documentation standard's in-context writing evaluation to each passage and
-  record one Fresh Reader decision for the complete changed agent-instruction
-  packet. Because these passages route, permit, and stop consequential work,
-  dispatch exactly the existing allowed Fresh Reader route unless the stable
-  packet no longer meets that criterion; record any skip and its limitation.
-  Keep this comprehension check distinct from ownership, link, and distribution
-  structure checks.
-- **Expected result:** A fresh agent can reconstruct each relevant input,
-  criterion, local action, canonical source, route, and stop without hidden
-  authoring context. Any material comprehension finding is corrected through
-  the existing documentation and governed correction routes, while the reader's
-  conclusion remains limited to the supplied packet.
+- **Check:** After the canonical rule and any changed lifecycle passages are
+  stable, apply the documentation standard's full in-context evaluation to
+  every materially rewritten passage. Evaluate first-pass human comprehension,
+  practical-result-first ordering, abstraction density, necessary terminology,
+  and whether simpler wording preserves meaning. Apply the existing Fresh
+  Reader trigger to the stable packet with questions that distinguish logical
+  reconstruction from first-pass human comprehension and test universal versus
+  conditional applicability, ownership, routes, and stops.
+- **Expected result:** A human maintainer can explain the central rule after one
+  ordinary read, and a fresh agent can reconstruct each relevant input,
+  criterion, local action, canonical source, route, and stop. Any material
+  comprehension finding is corrected through existing routes; neither check
+  substitutes for Human Acceptance.
 
 ### Human Acceptance 1: The owner can apply the invariant to a representative change
 
 - **Observation or decision:** After Change Review, the owner reads the shared
-  rule, thin lifecycle trace, and two sanitized representative routes, then
-  identifies the starting state, observable result, material primary
-  interaction, system-owned work, irreducible user actions, prohibited returned
-  burden, terminal-branch mapping, and applicable early real-entry proof.
-- **Expected result:** The owner confirms that the contract preserves the
-  parent outcome without weakening safeguards or creating a parallel lifecycle
-  system. Confusion, an unresolved burden transfer, missing mapping, or an
-  overbroad proof claim keeps acceptance pending.
+  rule once and explains its central practical rule without translating a
+  chain of governance abstractions. The owner then applies the universal core
+  to a representative non-workflow result and the conditional burden extension
+  to the two sanitized workflow routes, identifying any applicable starting
+  state, result, interaction, system work, irreducible user action, returned
+  burden, result mapping, and early real-entry proof.
+- **Expected result:** The owner confirms that the practical action and the
+  universal-versus-conditional boundary are clear on one ordinary read, and
+  that the contract preserves the confirmed outcome without weakening
+  safeguards or creating a parallel lifecycle system. Confusion, excessive
+  abstraction, an unresolved burden transfer, missing mapping, or an overbroad
+  proof claim keeps acceptance pending.
 - **Timing:** After Automated Evidence 1–4 pass and independent Change Review,
   before completion.
 

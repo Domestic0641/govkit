@@ -9,17 +9,17 @@ changed surface alters evidence or assumptions that proof relied on. Execution-p
 evidence SHALL be input, not self-certification, and every proof gap SHALL
 enter Stage 2 for impact assessment and disposition.
 
-When an owner-confirmed outcome invariant applies, Change Review SHALL map
-every material task, diagnostic-arm, apparatus, evidence, negative,
+For every governed change, Change Review SHALL map every material task,
+diagnostic-arm, apparatus, evidence, negative,
 `not applicable`, inconclusive, and technical-stop result to the parent
 outcome before acceptance readiness. It SHALL verify that safely repairable
 prerequisites remain unfinished unless the owner confirmed a different bounded
 outcome, distinguish authority-blocked, unsafe, intrinsically incompatible, and
-genuinely irrelevant prerequisites through their existing routes, and verify
-that applicable early real-entry-path evidence exercises the
-material confirmed primary interaction. Component checks SHALL NOT stand as
-complete proof of automation, simplification, setup, migration, recovery, or
-reduced burden when that observation is missing.
+genuinely irrelevant prerequisites through their existing routes. When user
+workflow or burden is material, it SHALL verify that applicable early
+real-entry-path evidence exercises the important confirmed interaction.
+Component checks SHALL NOT stand as complete proof of the promised workflow or
+burden result when that observation is missing.
 
 Unexpected real-route prerequisites, transferred derivable work, returned
 workarounds, burden-shifting safeguards, and acceptance paths that bypass the
@@ -59,6 +59,12 @@ delivery-time obligations previewed by Plan Review.
   result but the confirmed parent outcome remains unobserved
 - **THEN** Change Review preserves the branch result, records the unresolved
   parent mapping, and does not open acceptance as though the outcome passed
+
+#### Scenario: Review maps a non-workflow terminal result
+- **WHEN** a governed policy or documentation change ends with a partial or
+  negative result and has no material workflow promise
+- **THEN** Change Review maps that result to the confirmed intended outcome
+  without requiring an unrelated burden statement or real-entry observation
 
 #### Scenario: Real-entry proof exposes returned burden
 - **WHEN** the confirmed primary interaction reintroduces a workaround or asks

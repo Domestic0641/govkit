@@ -16,8 +16,8 @@ apply that shared waiver policy without redefining it, record every waived
 check and known limitation in `evidence.md`, and SHALL NOT describe a waiver
 as passing evidence.
 
-When the stable plan contains an owner-confirmed outcome invariant, completion
-SHALL verify that Change Review mapped every material terminal branch to the
+For every governed change, completion SHALL verify that Change Review mapped
+every material terminal branch to the
 parent outcome, resolved every applicable design-counterevidence trigger, and
 left no safely repairable prerequisite disguised as completed or `not
 applicable` work. Missing mapping, an unresolved contradiction, or a safely

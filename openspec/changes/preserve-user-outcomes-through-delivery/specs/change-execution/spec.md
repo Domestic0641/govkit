@@ -10,9 +10,10 @@ applied only when current scope and authority cover it; every required
 planning edit SHALL use Change Update and automatic Plan Review before
 execution resumes.
 
-Execute SHALL preserve the owner-confirmed outcome invariant and burden
-boundary in its implementation choices and durable evidence. When the plan
-requires an early real-entry-path or walking-skeleton observation, Execute
+Execute SHALL preserve the confirmed intended outcome in its implementation
+choices and durable evidence. When user workflow or burden is material, it
+SHALL also preserve the confirmed burden boundary. When the plan requires an
+early real-entry-path or walking-skeleton observation, Execute
 SHALL obtain and record that observation before treating component evidence as
 complete proof of the promised value. An unexpected prerequisite, transferred
 reproducible input, returned workaround, burden-shifting safeguard, or bypass
@@ -64,6 +65,11 @@ handoff and SHALL NOT perform review or treat its footer as review authority.
   system can safely derive or restore
 - **THEN** Execute records possible design counterevidence and routes any plan
   inaccuracy before asking the user to reproduce that work
+
+#### Scenario: Non-workflow delivery preserves its outcome
+- **WHEN** a governed change has no material workflow or burden promise
+- **THEN** Execute preserves its confirmed intended outcome and result mappings
+  without manufacturing a real-entry observation
 
 #### Scenario: Subordinate technical stop remains narrower evidence
 - **WHEN** an apparatus or diagnostic arm stops honestly without producing the

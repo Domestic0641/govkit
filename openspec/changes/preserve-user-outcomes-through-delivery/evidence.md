@@ -202,3 +202,15 @@ Fixtures and walking skeletons are sanitized representative cases. They do not
 access private infrastructure, run an experiment, establish prevalence, prove
 production outcomes, or guarantee universal future-agent compliance. Human
 Acceptance remains pending.
+
+## Human Acceptance 1 result — rejected pending correction
+
+The owner did not accept the reviewed delivery. The owner found the canonical
+rule materially too dense for a human maintainer and found that its opening
+sentence incorrectly narrowed the universal outcome-preservation obligation to
+workflow and burden examples. This direct Human Acceptance observation
+supersedes the earlier acceptance-readiness claim for the old wording without
+erasing the narrower facts that agents could reconstruct it and its structural
+checks passed. The two feedback items and authorized correction sequence are
+preserved in `findings.md`. Human Acceptance remains pending and will not be
+inferred after remediation.
