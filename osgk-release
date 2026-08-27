@@ -14,7 +14,7 @@ else {
     if (!bump || !['patch', 'minor', 'major'].includes(bump)) throw Object.assign(new Error('invalid-version-selection'), { code: 'invalid-version-selection' });
     process.stdout.write(`Selected ${bump}: ${choices[bump]}\n`);
     await validateAutomaticReleaseSelector(process.cwd());
-    await runRelease({ tag: choices[bump], bump, publish: true, confirm: terminalConfirmation });
+    await runRelease({ tag: choices[bump], bump, baseline: base, publish: true, confirm: terminalConfirmation });
   }
   catch (error) {
     process.stderr.write(`release failed: ${error.code ?? error.message}\n`);

@@ -76,6 +76,11 @@ test('source-facing setup documents retain automatic release selection', async (
   await assert.rejects(() => validateAutomaticReleaseSelector(fixture), (error) => error.code === 'automatic-release-selector-missing' && error.details.missing[0] === 'docs/getting-started.md');
 });
 
+test('release command passes its resolved predecessor to qualification', async () => {
+  const command = await readFile(join(process.cwd(), 'osgk-release'), 'utf8');
+  assert.match(command, /runRelease\(\{ tag: choices\[bump\], bump, baseline: base, publish: true/u);
+});
+
 test('documented selector chooses the highest stable annotated tag automatically', async () => {
   const fixture = await repo('selector-resolution');
   for (const tag of ['v0.4.0', 'v0.5.0', 'v2.0.0-rc.1']) run(fixture.path, 'git', 'tag', '-a', tag, '-m', tag);
