@@ -207,3 +207,134 @@ Evidence 1–3 are proportional and previewed with their limitations. Human
 Acceptance 1 remains pending until delivery and Change Review. Change Execute,
 implementation, experiment execution, acceptance, completion, push,
 publication, installation, and deployment remain unauthorized.
+
+## Owner feedback entry and bounded correction — 2026-08-27
+
+### Preflight
+
+- **Entry:** Human Direction entered existing Plan Review Stage 2 against stable
+  reviewed checkpoint `c4b0c17df448ff16eb7905bc0d408a23c69d1c61`.
+- **Repository relationship:** After re-fetch, local `main`, `origin/main`, and
+  HEAD all resolve to that checkpoint; the worktree is clean and the change is
+  the sole active OpenSpec change.
+- **Lifecycle and roadmap:** The plan remains complete and roadmap Item 1
+  remains Active. The feedback changes neither its protected outcome nor its
+  dependency, boundary, proof, or next-action relationship.
+- **Coverage / rigor / mode:** `bounded` Focused challenge in the presiding
+  context. Human entry dispatches no lifecycle Stage 1 reviewer.
+- **OpenSpec and overlap:** Exact OpenSpec 1.8.0 preflight, status, doctor,
+  action context, and strict validation pass. The archived improvement packet
+  remains dispositioned historical advice; no active change or roadmap item
+  overlaps this correction.
+
+### Feedback Item 1 — documentation proof for five lifecycle skills
+
+- **Source and claim:** Owner Direction reports that structural thin-consumer
+  and distribution checks do not prove comprehension of five materially
+  revised route-, permission-, and consequence-heavy agent instructions.
+- **Assessment:** Accepted. The documentation prospective contract applies to
+  every materially revised durable skill, and its in-context producer check is
+  mandatory before presentation. The planned stable five-skill packet also
+  meets the existing route/permission-heavy Fresh Reader criterion unless the
+  final wording removes that condition; the decision and any skip must be
+  recorded after the actual passages stabilize.
+- **Correction class and route:** Within-outcome documentation-proof correction
+  through Change Update, returning automatically to bounded Plan Review.
+- **Affected surfaces:** proposal evidence and acceptance timing, design
+  documentation plan, tasks 3 and 5, and this record. Structural ownership and
+  distribution evidence remains separate and cannot substitute for
+  comprehension proof.
+- **Limit:** No Fresh Reader runs during this planning correction because the
+  future skill passages do not yet exist. Execute must use exactly the existing
+  conditional route and preserve its packet-scoped limitations.
+
+### Feedback Item 2 — canonical owner's declared scope
+
+- **Source and claim:** Owner Direction requires an evidence-based test of
+  whether `planning-and-exploration.md` can remain the singular complete owner
+  for a contract preserved through execution, review, acceptance, and
+  completion.
+- **Assessment:** Accepted. Current ownership semantics support that choice:
+  protected planning already owns confirmation and preservation of
+  consequential intent, while lifecycle standards and skills own their local
+  operations. The defect is the planned owner's misleadingly narrow opening
+  orientation, not a need to split the method or move operational duties into
+  it.
+- **Correction class and route:** Within-outcome ownership-clarity correction
+  through Change Update, returning automatically to bounded Plan Review.
+- **Affected surfaces:** design decision and documentation plan, task 2.1, and
+  this record. Implementation must minimally declare the cross-lifecycle
+  preservation boundary. If doing so would require the standard to own
+  lifecycle operations, Execute must stop and return to Plan Review to compare
+  `change-boundaries.md` as the alternative single complete owner.
+- **Roadmap disposition:** No roadmap effect. One canonical owner, thin
+  consumers, and every named exclusion remain unchanged.
+
+### Confirmed correction packet
+
+- **Changed meaning:** Add complete five-skill producer writing proof and one
+  stable-packet Fresh Reader decision; make the singular owner's
+  cross-lifecycle preservation scope explicit and preserve an evidence-based
+  stop before any ownership move.
+- **Preserved meaning:** The owner-confirmed invariant, system/user work
+  boundary, parent-outcome mapping, repairable-prerequisite behavior,
+  proportional early real-entry proof, design counterevidence, safeguards,
+  six MODIFIED capabilities, exclusions, roadmap Item 1, and pending Human
+  Acceptance 1.
+- **Authority and sequence:** The owner's exact Direction authorizes this
+  bounded Change Update and automatic bounded Plan Review only. It grants no
+  Execute, implementation, experiment, acceptance, completion, roadmap, push,
+  publication, installation, or deployment authority.
+
+### Automatic bounded Plan Review return
+
+- **Update packet:** The immutable reviewed predecessor is `c4b0c17`. The
+  correction changes only proposal, design, tasks, and this review record. It
+  invalidates the earlier claims that Automated Evidence 1–3 were the complete
+  proof set and that lifecycle-skill structural checks closed their full
+  documentation proof; all other reviewed claims remain valid.
+- **Coverage / rigor / mode:** `bounded` Verification in the presiding context.
+  Every changed surface and direct effect is known, protected outcome meaning
+  remains stable, and automatic bounded review dispatches no Stage 1 reviewer.
+- **Feedback Item 1:** Resolved in planning. Automated Evidence 4, task 3.7,
+  the documentation plan, evidence record, and acceptance timing now require
+  the five producer checks and one stable-packet Fresh Reader decision. The
+  plan neither simulates independence nor treats structural proof as reader
+  comprehension.
+- **Feedback Item 2:** Resolved in planning. The design explains why protected
+  planning remains a coherent singular owner, task 2.1 requires a minimal
+  cross-lifecycle scope declaration, and an exact stop returns any discovered
+  operational-ownership conflict to Plan Review before comparing
+  `change-boundaries.md` as the alternative complete owner.
+- **Delta and archive applicability:** The correction changes no delta text.
+  All six MODIFIED capabilities and all 34 accepted predecessor scenarios
+  remain byte-for-byte unchanged from the reviewed predecessor; `skip_specs`
+  remains absent and archive applicability is preserved.
+- **Documentation and task trace:** Every non-`NONE` documentation action now
+  has a delivery task and distinct proof. The corrected planning passages pass
+  the producer's in-context writing evaluation: purpose, ownership boundary,
+  conditional stop, proof separation, execution consequence, and next route
+  are explicit. These planning passages do not themselves meet the conditional
+  Fresh Reader trigger; the route-heavy delivery passages do and are not yet
+  available to test.
+- **Evidence and acceptance preview:** Automated Evidence 1–3 remain feasible
+  and limited as reviewed. Automated Evidence 4 is feasible only after the
+  five stable skill passages exist and is correctly limited to that packet.
+  Human Acceptance 1 remains pending after Automated Evidence 1–4 and Change
+  Review; no acceptance is inferred.
+- **Validation:** Exact OpenSpec 1.8.0 preflight and strict validation pass;
+  focused documentation, ownership, governance, lifecycle, and distribution
+  checks pass; the complete fast suite passes 129/129; and `git diff --check`
+  passes. Experiment-readiness, authority, waiver, security, permission,
+  privacy, recovery, refusal, and roadmap contracts remain unchanged.
+- **Checkpoint action:** The predecessor is published at `origin/main`, so it
+  is unsafe to amend. Operations therefore preserves `c4b0c17` and places this
+  complete correction and recheck in one linked `update:` successor.
+
+### Stable corrected result
+
+The corrected plan is complete, coherent, Apply-ready, roadmap-aligned, and
+strictly valid. Both owner feedback items are accepted and resolved without
+changing Item 1's protected outcome, roadmap strategy, accepted behavior, or
+single-owner architecture. Change Execute and every later or external effect
+remain unauthorized.

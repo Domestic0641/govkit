@@ -58,6 +58,23 @@ The existing protected-planning confirmation procedure already owns how
 consequential intent becomes authoritative. Keeping the full extension there
 avoids another database, phase, or planning mechanism.
 
+This ownership remains coherent only if the standard's opening scope makes the
+boundary visible: protected planning confirms the invariant, and this shared
+standard owns the contract for preserving that confirmed meaning through later
+lifecycle gates. It does not own execution, review, acceptance, or completion
+operations; their existing standards and skills remain thin consumers. Update
+the standard's orientation minimally so a fresh maintainer can identify that
+cross-lifecycle contract without mistaking the document for a lifecycle
+orchestrator.
+
+If implementation shows that a complete rule in this standard would need to
+own operational lifecycle behavior rather than preservation of confirmed
+meaning, stop and return the ownership issue to Plan Review. Compare
+`.openspec-kit/standards/change-boundaries.md` as the alternative singular
+owner, with protected planning still confirming the invariant. Do not split
+the complete method between the two standards or preserve the selected path
+merely because it was planned first.
+
 Alternative rejected: distribute the full rule across five lifecycle skills
 and three standards. That would make drift and duplicated correction likely.
 
@@ -237,8 +254,11 @@ future compliance.
   distribution and leave generated `openspec-*` integration unchanged.
 - **Relationships:** Each skill links to the canonical outcome-preservation
   rule and its existing local evidence or correction owner.
-- **Proof and tasks:** Tasks 3.1–3.6; structural thin-consumer, distribution,
-  generated-skill absence, and representative routing checks.
+- **Proof and tasks:** Tasks 3.1–3.7; in-context writing evaluation for every
+  stable changed passage, one explicit complete-packet Fresh Reader decision
+  and the existing Fresh Reader route when triggered, plus separate structural
+  thin-consumer, distribution, generated-skill absence, and representative
+  routing checks.
 
 ### Accepted specifications and planning history
 

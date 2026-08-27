@@ -126,6 +126,22 @@ None.
   remain green, and no test result is described as universal future-agent
   compliance.
 
+### Automated Evidence 4: Changed agent instructions remain understandable
+
+- **Check:** After the five lifecycle-skill passages are stable, apply the
+  documentation standard's in-context writing evaluation to each passage and
+  record one Fresh Reader decision for the complete changed agent-instruction
+  packet. Because these passages route, permit, and stop consequential work,
+  dispatch exactly the existing allowed Fresh Reader route unless the stable
+  packet no longer meets that criterion; record any skip and its limitation.
+  Keep this comprehension check distinct from ownership, link, and distribution
+  structure checks.
+- **Expected result:** A fresh agent can reconstruct each relevant input,
+  criterion, local action, canonical source, route, and stop without hidden
+  authoring context. Any material comprehension finding is corrected through
+  the existing documentation and governed correction routes, while the reader's
+  conclusion remains limited to the supplied packet.
+
 ### Human Acceptance 1: The owner can apply the invariant to a representative change
 
 - **Observation or decision:** After Change Review, the owner reads the shared
@@ -137,7 +153,7 @@ None.
   parent outcome without weakening safeguards or creating a parallel lifecycle
   system. Confusion, an unresolved burden transfer, missing mapping, or an
   overbroad proof claim keeps acceptance pending.
-- **Timing:** After Automated Evidence 1–3 pass and independent Change Review,
+- **Timing:** After Automated Evidence 1–4 pass and independent Change Review,
   before completion.
 
 The representative real-use anchor is a read-only walking skeleton over the
