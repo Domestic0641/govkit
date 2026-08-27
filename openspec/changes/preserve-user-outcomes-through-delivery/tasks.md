@@ -45,9 +45,9 @@
 
 ## 7. Remove remaining jargon and clarify lifecycle responsibility
 
-- [ ] 7.1 Replace `real-entry`, `walking skeleton`, `component evidence`, `derivable work`, `canonical owner`, and compressed counterevidence language in the affected durable rule and consumers with plain descriptions of the practical action.
-- [ ] 7.2 Make Initiation responsible for identifying requirements and prerequisites, including authorized work in the plan, and routing multi-change sequencing to Roadmap Develop; remove its repairable-work classification.
-- [ ] 7.3 Distinguish unfinished work already required by the approved plan from a delivery discovery that may require the plan to change; preserve Governance's current Plan Review Stage 2, Change Update, re-review, safety, recovery, reversibility, and authority routes.
-- [ ] 7.4 Make Execute carry out the approved workflow checks without redefining the plan, make Change Review state each acceptance blocker plainly, and make Complete rely on the resolved Change Review result instead of repeating its substantive assessment.
-- [ ] 7.5 Reconcile affected delta specifications, fixtures, structural tests, findings, evidence, and the Human Acceptance packet while preserving one canonical owner and thin consumers.
-- [ ] 7.6 Apply the full in-context writing evaluation and Fresh Reader trigger to the stable affected packet, rerun only invalidated proof, and return to the originating Change Review without inferring Human Acceptance.
+- [x] 7.1 Replace `real-entry`, `walking skeleton`, `component evidence`, `derivable work`, `canonical owner`, and compressed counterevidence language in the affected durable rule and consumers with plain descriptions of the practical action.
+- [x] 7.2 Make Initiation responsible for identifying requirements and prerequisites, including authorized work in the plan, and routing multi-change sequencing to Roadmap Develop; remove its repairable-work classification.
+- [x] 7.3 Distinguish unfinished work already required by the approved plan from a delivery discovery that may require the plan to change; preserve Governance's current Plan Review Stage 2, Change Update, re-review, safety, recovery, reversibility, and authority routes.
+- [x] 7.4 Make Execute carry out the approved workflow checks without redefining the plan, make Change Review state each acceptance blocker plainly, and make Complete rely on the resolved Change Review result instead of repeating its substantive assessment.
+- [x] 7.5 Reconcile affected delta specifications, fixtures, structural tests, findings, evidence, and the Human Acceptance packet while preserving one canonical owner and thin consumers.
+- [x] 7.6 Apply the full in-context writing evaluation and Fresh Reader trigger to the stable affected packet, rerun only invalidated proof, and return to the originating Change Review without inferring Human Acceptance.

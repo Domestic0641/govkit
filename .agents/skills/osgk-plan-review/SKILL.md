@@ -150,14 +150,14 @@ with these exact values:
    readability score, banned-word list, or necessary technical language. Route
    a warranted correction through Stage 2 and Change Update. Do not select an
    isolated reviewer solely for this check.
-   For every governed change, challenge whether important partial and terminal
-   results actually satisfy the confirmed outcome and whether safely repairable
-   work remains unfinished. When user workflow or burden is material, also
-   challenge shifted work, bounded system-owned alternatives, and real-entry proof
-   timing through its [canonical owner](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
-   When prerequisite repair is unsafe or outside current authority, block plan
-   stability and use Stage 2 to disposition the exact existing safety stop or
-   owner-decision route; do not treat the prerequisite as safely repairable.
+   For every governed change, apply the
+   [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
+   Challenge whether important partial and terminal results actually satisfy
+   the confirmed outcome and whether the plan includes the requirements and
+   prerequisites needed to achieve it. Return multi-change sequencing to
+   Roadmap Develop. When user workflow or burden is material, also challenge
+   work shifted to the user, system-owned alternatives, and the timing of the
+   planned check starting where the real user or operator starts.
 5. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.

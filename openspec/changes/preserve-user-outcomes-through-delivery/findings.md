@@ -103,3 +103,11 @@
 - **Roadmap effect:** No roadmap change. The correction improves the same Item
   1 rule and preserves its objective, lifecycle architecture, safeguards, and
   one-owner/thin-consumer structure.
+- **Resolution:** Corrected through reviewed plan checkpoint `cd5ebc0` and the
+  bounded delivery recorded in `evidence.md`. The affected rule and consumers
+  now use plain practical actions, preserve the current Governance route, and
+  assign distinct duties to Initiate, Execute, Change Review, and Complete.
+  Human Acceptance remains pending.
+- **Originating review:** Rechecked and resolved with no new material finding.
+  The corrected delivery is acceptance-ready; this review result does not
+  infer Human Acceptance.

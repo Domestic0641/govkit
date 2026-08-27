@@ -81,12 +81,14 @@ not load it merely because it is listed.
   every guard passes. Stop on unsafe, unauthorized, overlapping, or
   untruthful operation.
 
-For every governed change, also stop when an important partial or terminal
-result does not satisfy the confirmed outcome, possible design counterevidence
-remains unresolved, or safely repairable system-owned work remains unfinished. Apply the
-[canonical outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
-An exact owner waiver may record the unresolved result, authority, risk, and
-limitation, but never converts missing parent-outcome proof into a pass.
+For every governed change, apply the
+[outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
+Stop unless Change Review recorded whether the confirmed outcome was achieved
+and resolved or explicitly dispositioned every blocking finding about missing
+work, work shifted to the user, or evidence that the plan may be wrong. Do not
+repeat Change Review's substantive assessment. An exact owner waiver may record
+an unresolved result, authority, risk, and limitation, but it never converts
+missing outcome proof into a pass.
 
 When it passes, emit Governance's
 [canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)

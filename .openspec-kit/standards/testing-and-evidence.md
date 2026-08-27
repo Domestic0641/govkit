@@ -229,13 +229,14 @@ Never rescore or rewrite an earlier generation.
 - When user or operator workflow or burden is material—including setup,
   automation, migration, recovery, simplification, reduced burden, or another
   important interaction outcome—obtain the cheapest authorized
-  early real-entry or walking-skeleton observation from its starting state.
-  Record whether prerequisites, work ownership, and the primary interaction
-  preserve the parent outcome. Treat an unexpected prerequisite or work shifted
-  back to the user as a warning that the design may not meet the confirmed
+  early check starting where the real user or operator starts. A minimal
+  read-only end-to-end check may be enough. Record whether missing requirements,
+  work ownership, and the important interaction preserve the confirmed
+  outcome. Treat an unexpected requirement or work shifted back to the user as
+  a warning that the design may not meet the confirmed
   outcome under [Preserve the confirmed
   outcome through delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery),
-  without weakening component evidence or the experiment-readiness method.
+  without weakening evidence about individual parts or the experiment-readiness method.
 - For integrated, runtime, workflow, or user-facing claims, exercise the real
   path or the closest safe representative and record observable facts.
 - Every proposal contains an **Evidence and Acceptance Plan**. Use full stable

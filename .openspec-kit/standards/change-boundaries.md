@@ -41,8 +41,8 @@ Change Review verifies the result through its complexity, redundancy,
 maintainability, owner-intent, and direct-effect checks.
 
 For every governed change, minimum sufficiency also explains what each
-important partial or terminal result means for the confirmed outcome and keeps
-safely repairable necessary work unfinished. Apply the complete rule in [Preserve the confirmed
+important partial or terminal result means for the confirmed outcome and
+includes the requirements and prerequisites needed to achieve it. Apply the complete rule in [Preserve the confirmed
 outcome through delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
 
 ## A sufficient change

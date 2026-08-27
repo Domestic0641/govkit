@@ -327,3 +327,120 @@ wording assertions, and Human Acceptance packet. It preserves universal
 outcome applicability, the conditional workflow/burden extension, current
 safety and authority owners, current execution routing, roadmap meaning,
 distribution boundaries, generated-skill absence, and unrelated proof.
+
+### Feedback 3 in-context writing evaluation
+
+The producing context evaluated the materially changed canonical passage, two
+standard consumers, and five lifecycle consumers against the documentation
+rules. The practical actions now precede internal mechanisms. Initiate plans
+requirements and prerequisites; Execute finishes approved work and routes only
+a discovery that may require a plan change; Change Review states three
+acceptance blockers separately; and Complete checks the resolved review result
+without reassessing it. The changed passages no longer rely on `real-entry`,
+`walking skeleton`, `component evidence`, `derivable work`, `canonical owner`,
+repair classifications, or compressed counterevidence wording. The remaining
+route and authority terms name current Governance mechanisms required for the
+decision. A simpler statement would omit the distinction between within-plan
+work and a plan-changing discovery or omit the controlling route.
+
+The stable packet still triggers one Fresh Reader because misunderstanding its
+route, authority, and completion boundaries could select the wrong action or
+stop. The restricted reader packet excludes planning rationale, evidence,
+tests, history, and unrelated repository context.
+
+### Feedback 3 Fresh Reader result
+
+- **Profile / harness:** `fresh-reader`; Codex internal read-only subagent;
+  selected and requested `gpt-5.6-terra` with low reasoning. The host did not
+  expose independent actual-model or actual-reasoning attestation.
+- **First-pass human comprehension:** Pass.
+- **Logical reconstruction:** Pass.
+- **Observed result:** After one ordinary read, the reader correctly stated the
+  universal outcome rule, conditional workflow check, Initiate prerequisite and
+  Roadmap Develop duties, Execute distinction between approved work and a
+  plan-changing discovery, current Plan Review Stage 2 route, Change Review's
+  substantive decision, Complete's record check, and the one-owner/seven-
+  consumer structure.
+- **Material findings:** None. No copied complete method, competing owner,
+  duplicated substantive review, or route ambiguity caused an incorrect
+  action, authority, or stop.
+- **Non-material observations:** `Plan Review Stage 2` and `dispositioned`
+  remain specialist Governance terms. Their actions and routes were correctly
+  reconstructed, and replacing them here would duplicate or alter existing
+  canonical Governance terminology, so no further correction or rerun was
+  warranted.
+- **Limitations:** One restricted passage-only read. It does not establish
+  repository-wide discoverability, factual implementation alignment, universal
+  future-agent behavior, production outcome value, or owner Human Acceptance.
+
+### Feedback 3 invalidated proof rerun
+
+- Focused outcome/ownership test: 4/4 passed across ten corrected fixtures.
+- Full fast suite: `./osgk-test`, 133/133 passed.
+- Full integration suite: `./osgk-test --integration`, 39/39 passed.
+- Exact OpenSpec 1.8.0 preflight: passed; Doctor healthy.
+- Strict OpenSpec validation: 1/1 passed.
+- Direct archive-applicability comparison: all 34 accepted scenarios in the
+  six MODIFIED requirements remain present: completion 11, execution 6,
+  initiation 5, review 4, governed work 5, and plan review 3.
+- Structural ownership, direct-link, distribution, and generated-skill
+  exclusions remain covered by the focused and full suites.
+- `git diff --check`: passed.
+- The generic `npm test` probe was inapplicable because this repository has no
+  root `package.json`; it changed no repository file and is not evidence.
+
+### Revised Human Acceptance 1 packet after Feedback 3
+
+Human Acceptance remains pending. The owner is asked to confirm on one
+ordinary read that:
+
+- Initiation plans the known requirements and prerequisites and returns an
+  objective needing multiple sequenced changes to Roadmap Develop;
+- work already required by an approved plan remains unfinished until Execute
+  completes it;
+- a discovery that may change the plan, scope, or authority follows the current
+  Plan Review Stage 2, Change Update, and re-review route;
+- a planned workflow check starts where the real user or operator starts and
+  does not shift work the system can perform back to that person;
+- Change Review decides whether the outcome is proved and resolves each
+  acceptance blocker; and
+- Complete checks that resolved review result without repeating the substantive
+  assessment.
+
+The owner should reject acceptance if any practical action, responsibility, or
+route remains confusing. No writing check or Fresh Reader result infers Human
+Acceptance.
+
+## Originating Change Review result after Feedback 3
+
+- **Entry / coverage / mode:** Automatic return from bounded Execute;
+  context-integrated bounded Verification. No isolated lifecycle Stage 1 was
+  selected. The separate documentation Fresh Reader passed and is recorded
+  above.
+- **Delivery alignment:** Pass. The canonical rule, two standard consumers,
+  five lifecycle consumers, fixtures, tests, delta specifications, and tasks
+  implement the stable plan at `cd5ebc0` without changing Governance routing or
+  roadmap meaning.
+- **Feedback 3 disposition:** Resolved. Initiate plans requirements and
+  prerequisites; Execute distinguishes approved unfinished work from a
+  discovery that may require a plan change; Change Review states its
+  acceptance blockers plainly; Complete checks the resolved review result
+  without repeating the substantive assessment.
+- **Automated Evidence 1:** Passed within represented conditions: focused route
+  and ownership fixtures 4/4.
+- **Automated Evidence 2:** Passed: one complete owner and seven direct thin
+  consumers; no generated `openspec-*` edit or second method owner.
+- **Automated Evidence 3:** Passed: fast 133/133, integration 39/39, strict
+  OpenSpec 1/1, all 34 accepted predecessor scenarios preserved, and
+  `git diff --check` clean.
+- **Automated Evidence 4:** Passed within passage scope: full in-context
+  writing evaluation and Fresh Reader first-pass comprehension and logical
+  reconstruction passed with no material finding.
+- **Roadmap:** No change. Item 1 remains Active; no later item or strategic
+  meaning changed.
+- **Limitations:** Structural and represented-case proof does not establish
+  universal future-agent behavior, production value, repository-wide reader
+  comprehension, or owner acceptance.
+- **Acceptance readiness:** The corrected delivery is stable and ready for the
+  revised Human Acceptance 1 decision. Human Acceptance remains pending and is
+  not inferred.

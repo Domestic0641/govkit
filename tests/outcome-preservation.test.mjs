@@ -8,14 +8,14 @@ const canonicalAnchor = 'planning-and-exploration.md#preserve-the-confirmed-outc
 
 function deriveRoute({ facts }) {
   if (facts.exactWaiver) return 'waived-outcome-unresolved';
-  if (facts.transferredDerivableWork) return 'design-counterevidence';
-  if (facts.prerequisite) {
-    const { necessary, safe, recoverable, inScope, authorized } = facts.prerequisite;
+  if (facts.systemWorkShiftedToUser) return 'design-may-be-wrong';
+  if (facts.missingWork) {
+    const { necessary, safe, recoverable, inPlan, authorized } = facts.missingWork;
     if (!safe || !authorized) return 'authority-stop';
-    if (necessary && recoverable && inScope) return 'system-work-unfinished';
+    if (necessary && recoverable && inPlan) return 'plan-work-unfinished';
   }
   if (facts.subordinateStopOnly) return 'parent-unfinished';
-  if (facts.observationApplicable && facts.observationPerformed) return 'observation-required';
+  if (facts.workflowCheckRequired && facts.workflowCheckPerformed) return 'workflow-check-required';
   if (facts.outcomeSatisfied) return 'parent-satisfied';
   if (facts.observationApplicable === false) return 'component-proof-sufficient';
   return 'parent-unfinished';
@@ -25,13 +25,13 @@ test('representative routes preserve the parent outcome boundary', () => {
   assert.equal(fixtures.length, 10);
   const routes = new Map(fixtures.map((fixture) => [fixture.id, deriveRoute(fixture)]));
   assert.equal(routes.get('preserved-automation'), 'parent-satisfied');
-  assert.equal(routes.get('transferred-derivable-state'), 'design-counterevidence');
+  assert.equal(routes.get('system-work-shifted-to-user'), 'design-may-be-wrong');
   assert.equal(routes.get('subordinate-stop'), 'parent-unfinished');
-  assert.equal(routes.get('safely-repairable-prerequisite'), 'system-work-unfinished');
-  assert.equal(routes.get('authority-blocked-prerequisite'), 'authority-stop');
+  assert.equal(routes.get('approved-work-remains'), 'plan-work-unfinished');
+  assert.equal(routes.get('discovery-needs-authority'), 'authority-stop');
   assert.equal(routes.get('exact-waiver'), 'waived-outcome-unresolved');
-  assert.equal(routes.get('irreducible-user-action'), 'parent-satisfied');
-  assert.equal(routes.get('applicable-real-entry'), 'observation-required');
+  assert.equal(routes.get('genuine-user-action'), 'parent-satisfied');
+  assert.equal(routes.get('planned-workflow-check'), 'workflow-check-required');
   assert.equal(routes.get('non-applicable-observation'), 'parent-satisfied');
   assert.equal(routes.get('non-workflow-partial-result'), 'parent-unfinished');
   assert.notEqual(routes.get('subordinate-stop'), 'parent-satisfied');

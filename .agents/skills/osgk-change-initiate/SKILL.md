@@ -182,14 +182,14 @@ with these exact values:
    roadmap. Supply the complete plan and roadmap trace to Plan Review under the
    shared review standard; Initiate does not assess or disposition roadmap
    consequences.
-   For every governed change, use the
-   [canonical owner](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery)
-   to record the confirmed outcome, explain what important partial or terminal
-   results mean for it, and keep safely repairable work unfinished. When user
-   workflow or burden is material, also record the necessary burden boundary
-   and plan proportional early real-entry proof. When prerequisite repair is unsafe or
-   outside current authority, record the exact existing safety stop or owner
-   decision instead of classifying the prerequisite as safely repairable.
+   For every governed change, apply the
+   [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
+   Record the confirmed outcome, identify the requirements and prerequisites
+   needed to achieve it, and include all authorized work in the plan. Return an
+   objective that needs multiple sequenced changes to Roadmap Develop. When
+   user workflow or burden is material, also record the necessary division of
+   system and user work and plan a proportional early check starting where the
+   real user or operator starts.
    For an owner-authorized standalone packet adoption, after the admitted plan
    artifact exists, apply the improvement standard's intact archive,
    disposition record, change locator, plan link, exact-source closure, and

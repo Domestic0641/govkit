@@ -254,24 +254,31 @@ Write only the detail needed to protect the promise. When material, identify:
   entering an unavailable secret, or making an institutional decision; and
 - work that must not be shifted back to the user.
 
-Plan the cheapest authorized early check of the real entry path far enough to
-expose missing prerequisites and shifted work. A read-only walkthrough may be
-enough. Do not perform unsafe, private, privileged, destructive, or
-unauthorized effects. Component tests still prove their component claims, but
-they do not by themselves prove the promised workflow or burden reduction.
+Plan the cheapest authorized early check starting where the real user or
+operator starts. Continue far enough to expose missing requirements and work
+shifted to the user. A minimal read-only end-to-end check may be enough. Do not
+perform unsafe, private, privileged, destructive, or unauthorized effects. A
+test of one part still proves that part, but it does not by itself prove the
+complete workflow or promised burden reduction.
 
-### Do not let repairable work end the change
+### Finish necessary work or route the discovery
 
-A missing prerequisite remains unfinished system work when it is necessary to
-the confirmed outcome, safe and recoverable to repair, and within the approved
-scope and current authority. Do not report the missing prerequisite as the
-change's result.
+During planning, make every reasonable effort to identify the requirements and
+prerequisites needed for the confirmed outcome. Include all authorized work in
+the plan. If the objective needs multiple sequenced changes, return that
+sequencing question to Roadmap Develop.
 
-If repair would be unsafe or needs authority that has not been granted, use the
-existing stop or owner-decision route. Keep genuinely incompatible or irrelevant
-prerequisites on their existing routes. An exact owner waiver records what is
-still unresolved, the risk, and the limitation; it does not turn missing proof
-into a pass.
+During execution, work already required by the approved plan remains
+unfinished until it is done. If a discovery may require the plan, scope, or
+authority to change, preserve it and use Governance's existing Plan Review
+Stage 2, Change Update, and re-review route before execution resumes. Use the
+existing safety or owner-decision stop when needed. Consider recovery and
+reversibility through their existing rules; neither fact grants authority by
+itself.
+
+Merely recording the discovery, stopping, or obtaining a waiver does not prove
+the confirmed outcome. A waiver records what remains unresolved, its risk, and
+its limitation.
 
 ### Treat unexpected real-use problems as evidence
 
@@ -279,9 +286,9 @@ Pause before turning an unexpected real-use problem into a user task or proof
 of completion. It may show that the design does not preserve the confirmed
 outcome when:
 
-- the real route encounters an unexpected prerequisite;
-- a new manual input describes state the system can observe, derive, or
-  restore;
+- the real workflow exposes a missing requirement;
+- a new manual input asks for information the system can observe, calculate,
+  or restore;
 - a workaround the change was meant to remove returns;
 - a safeguard shifts reproducible work to the user; or
 - acceptance can pass without using the important interaction.

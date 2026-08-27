@@ -184,11 +184,13 @@ with these exact values:
 ## Evidence and acceptance
 
 - Before acceptance readiness, explain what every important delivered partial
-  or terminal result means for the confirmed outcome. When user workflow or
-  burden is material, also verify the applicable real-entry evidence
-  under the [canonical outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
-  An unresolved outcome, returned reproducible burden, or possible design
-  counterevidence remains a review item rather than acceptance proof.
+  or terminal result means for the confirmed outcome under the
+  [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
+  When user workflow or burden is material, also verify the recorded result of
+  the planned check starting where the real user or operator starts. Do not
+  open acceptance when the evidence fails to show that the confirmed outcome
+  was achieved, delivery shifts system-owned work to the user, or evidence that
+  may invalidate the plan remains unresolved.
 - Independently verify every Automated Evidence label and disposition every
   proof gap. Record actual commands, observations, results, sources, paths,
   commits, and limitations in `evidence.md`.
