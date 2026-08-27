@@ -1,0 +1,266 @@
+## Context
+
+See [proposal.md](proposal.md) for the owner-visible problem and roadmap trace.
+The Governance Kit already protects consequential planning meaning, chooses
+minimum sufficient results, separates experiment setup from admissible
+conclusions, records evidence and acceptance in existing change files, and
+routes material corrections through review. The gap is not a missing phase or
+record type: those existing gates can remain locally coherent while a parent
+user outcome or promised burden reduction is lost.
+
+The two archived incidents are sanitized representative evidence from one
+project. They demonstrate credible failure routes but do not establish
+prevalence or universal agent behavior. Current security, permission, privacy,
+recovery, refusal, documentation ownership, and experiment-readiness rules are
+constraints, not causes to weaken.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Give the complete reusable outcome-preservation rule one canonical owner.
+- Make each lifecycle gate perform one local action against the same confirmed
+  invariant without copying the complete procedure.
+- Compose parent-outcome mapping and real-entry proof with existing task,
+  evidence, acceptance, completion, and experiment-integrity records.
+- Prove the represented normative routes and ownership topology with focused
+  executable checks and sanitized fixtures.
+
+**Non-Goals:**
+
+- A phase, universal artifact or database, parallel ledger, terminal-result
+  vocabulary, mandatory live acceptance, adaptive experiment authority, or new
+  experiment framework.
+- Rewriting unrelated lifecycle, documentation, security, recovery, or
+  experiment guidance.
+- Claiming that structural or scenario checks guarantee all future agent
+  behavior or all project outcomes.
+
+## Decisions
+
+### 1. One shared rule lives with protected planning
+
+Add one focused outcome-preservation section to
+`.openspec-kit/standards/planning-and-exploration.md`. It will define:
+
+- when the rule applies;
+- the six invariant elements;
+- owner confirmation and refinement authority;
+- the distinction between system-owned reproducible work and irreducible user
+  actions;
+- parent-outcome mapping for material subordinate and terminal branches;
+- treatment of safely repairable prerequisites;
+- the proportional early real-entry-path trigger;
+- the five design-counterevidence observations; and
+- the requirement to preserve existing safety and experiment-integrity rules.
+
+The existing protected-planning confirmation procedure already owns how
+consequential intent becomes authoritative. Keeping the full extension there
+avoids another database, phase, or planning mechanism.
+
+Alternative rejected: distribute the full rule across five lifecycle skills
+and three standards. That would make drift and duplicated correction likely.
+
+### 2. Existing standards and lifecycle skills remain thin consumers
+
+The change-boundary standard will require the plan to map terminal branches
+and repairable prerequisites when applying minimum sufficiency. The
+testing/evidence standard will require applicable early real-entry proof and
+will classify the listed observations as possible counterevidence. Both will
+link to the shared owner instead of redefining the invariant.
+
+The five lifecycle skills will add only their local duty:
+
+- Initiate records the confirmed invariant and plans mappings and proof.
+- Plan Review challenges preservation, burden transfer, mappings, and proof.
+- Execute preserves the invariant, obtains the planned observation, and routes
+  possible counterevidence.
+- Change Review verifies terminal mappings and applicable real-entry evidence
+  before acceptance readiness.
+- Complete stops when mapping or repairable prerequisite work remains.
+
+Change Update already reconciles protected meaning under the shared planning
+rule and needs no new copied procedure. Governance routing, task state, and
+evidence files remain unchanged.
+
+Alternative rejected: introduce a lifecycle-wide `outcome.md` or outcome
+status field. Existing proposal, plan, evidence, findings, and review records
+already own the necessary meaning at their gates.
+
+### 3. The invariant is concise but not a fixed artifact schema
+
+The shared rule will provide an understandable ordinary-language form, not a
+mandatory data model. A plan may place the invariant in the proposal or design
+surface that canonically owns its protected meaning. Required content is
+behavioral: starting state, observable result, material primary interaction,
+system-owned reproducible work, irreducible user actions, and prohibited
+returned burden.
+
+This keeps the invariant inspectable while allowing small changes to remain
+proportional and changes without material user workflow or burden promises to
+avoid ceremony.
+
+Alternative rejected: require the invariant for every change. That would add
+little value to changes without a material automation, setup, migration,
+recovery, simplification, or burden-reduction promise.
+
+### 4. Terminal mapping uses existing results rather than a taxonomy
+
+Plans and reviews will explain what each material branch means for the parent
+outcome using ordinary language. They do not normalize task, diagnostic,
+apparatus, negative, inconclusive, `not applicable`, or stop results into a
+new vocabulary. A negative result can satisfy the parent outcome only when the
+confirmed invariant makes that result the promised useful outcome.
+
+A safely repairable prerequisite remains unfinished because repair can still
+enable the promised result. If the owner wants the finding itself to become
+the bounded outcome, that consequential change returns through protected
+planning confirmation.
+
+A prerequisite is safely repairable only when it is necessary to the confirmed
+outcome, technically safe and recoverable to repair, and inside qualified scope
+and current authority. Missing authority or safety uses the existing stop or
+owner-decision route. Intrinsic incompatibility and genuine irrelevance retain
+their existing meanings. An exact owner waiver can waive the repository check
+under the established override contract, but it preserves the unresolved
+outcome, risk, and limitation rather than turning them into passing evidence.
+
+Alternative rejected: fixed `preserved/refined/contradicted` states across all
+records. Those labels may be useful prose, but requiring them would create the
+parallel status model the roadmap excludes.
+
+### 5. Real-entry evidence is proportional and claim-bound
+
+Testing/evidence guidance will require an early observation only when the
+promised value depends materially on setup, automation, migration, recovery,
+simplification, or reduced burden. The observation begins from the confirmed
+starting state and exercises the primary interaction far enough to expose
+prerequisites and ownership transfers. It need not perform unsafe, privileged,
+destructive, private, or unauthorized effects; a read-only walking skeleton
+may be sufficient.
+
+Component tests remain valid for their component claims. They cannot alone
+prove the user-facing burden claim when the applicable real-entry observation
+has not occurred. Experiment-readiness remains the owner for setup, scoring,
+provenance, terminal validity, and recovery inside experiments.
+
+Alternative rejected: mandatory live acceptance for all changes. That is
+disproportionate and conflates delivery proof with owner judgment.
+
+### 6. Evidence checks prove represented contracts, not universal compliance
+
+Add a focused fixture that models:
+
+- a preserved automation outcome;
+- derivable state incorrectly transferred to the user;
+- a subordinate technical stop that leaves the parent outcome unfinished;
+- a safely repairable prerequisite;
+- an authority-blocked or unsafe prerequisite;
+- an exact waiver that preserves unresolved parent-outcome meaning;
+- a legitimate irreducible user action;
+- an applicable early real-entry observation; and
+- a change where the observation is not applicable.
+
+Executable tests will verify those decisions, complete MODIFIED requirement
+and scenario preservation, one shared owner with thin consumers, distribution
+coverage, and non-regression of experiment-readiness and current safety
+boundaries. The archived incidents supply representative shapes only; tests
+will contain no private infrastructure details.
+
+Alternative rejected: an agent-behavior experiment. The change needs normative
+contract and ownership proof, not a new experiment or a claim of universal
+future compliance.
+
+## Risks / Trade-offs
+
+- **Risk: The invariant becomes planning ceremony.** → Apply it only to
+  material promises in the named categories and allow concise prose in an
+  existing artifact.
+- **Risk: “Reproducible” is interpreted too broadly and conflicts with secrets
+  or authority.** → Preserve explicit irreducible actions and all existing
+  permission, privacy, security, refusal, and recovery controls.
+- **Risk: Real-entry proof is mistaken for permission to perform live or
+  privileged work.** → Require the cheapest authorized observation and allow a
+  read-only walking skeleton; missing authority remains a limitation or stop.
+- **Risk: A valid negative outcome is reopened unnecessarily.** → Map the
+  branch to the owner-confirmed invariant; negative is sufficient when it is
+  the promised outcome, not merely because it is terminal.
+- **Risk: Thin consumers become too vague to execute.** → Each consumer states
+  its gate-specific action and links directly to the complete shared rule;
+  focused tests verify both ownership and routing.
+- **Trade-off: Six accepted capabilities change for one shared rule.** → Their
+  contracts already own distinct lifecycle gates. Updating them preserves
+  externally relied-on behavior without copying the full procedure into six
+  implementations.
+
+## Migration Plan
+
+1. Add the shared outcome-preservation rule and thin standard consumers.
+2. Update the five lifecycle skills and their direct distributed source paths.
+3. Add focused fixtures and tests, then update the six accepted capability
+   behaviors through these deltas at completion.
+4. Run focused, fast, integration, distribution, documentation-ownership,
+   strict OpenSpec, scenario-preservation, and diff validation.
+5. Roll back before acceptance only after overlap and amendment-safety checks.
+   Revert an isolated change-owned delivery commit when that commit is the
+   exact rollback unit, or restore only explicitly enumerated change-owned
+   paths from the trusted base. Never use a broad reset or discard unrelated or
+   later work; preserve the exact partial state and recovery evidence if a
+   scoped rollback cannot complete. No data, external system, runtime
+   installation, or migration transaction is involved.
+
+## Documentation Plan
+
+### Canonical rule and standard consumers
+
+- **Audience and lasting need:** Governance Kit maintainers and agents need one
+  durable, executable outcome-preservation rule and unambiguous local actions
+  at sufficiency and evidence boundaries.
+- **Locations and actions:** Materially update
+  `.openspec-kit/standards/planning-and-exploration.md` as the complete owner;
+  materially update `.openspec-kit/standards/change-boundaries.md` and
+  `.openspec-kit/standards/testing-and-evidence.md` as thin linked consumers.
+- **Relationships:** Preserve protected-planning, minimum-sufficiency,
+  observable-evidence, experiment-readiness, and documentation-ownership links;
+  add no guide or entry-point summary unless implementation shows the canonical
+  surfaces are not discoverable or usable.
+- **Proof and tasks:** Tasks 2.1–2.4; ownership/link assertions, in-context
+  writing evaluation, focused route fixtures, and documentation-neighborhood
+  inspection.
+
+### Lifecycle skills
+
+- **Audience and lasting need:** Agents need one gate-specific action in each
+  lifecycle consumer without copied shared procedure.
+- **Locations and actions:** Materially update the five existing
+  `.agents/skills/osgk-*` consumers named in tasks 3.1–3.5; verify direct
+  distribution and leave generated `openspec-*` integration unchanged.
+- **Relationships:** Each skill links to the canonical outcome-preservation
+  rule and its existing local evidence or correction owner.
+- **Proof and tasks:** Tasks 3.1–3.6; structural thin-consumer, distribution,
+  generated-skill absence, and representative routing checks.
+
+### Accepted specifications and planning history
+
+- **Audience and lasting need:** Maintainers and later lifecycle workflows need
+  the six accepted behavior contracts and this change's planning evidence to
+  remain coherent through archive.
+- **Locations and actions:** The six MODIFIED deltas update accepted specs only
+  through guarded completion; proposal, design, tasks, Plan Review, evidence,
+  and conditional findings remain change-local history.
+- **Relationships:** Preserve full accepted scenario sets, roadmap trace,
+  archived advisory packet link, and archive-applicability evidence.
+- **Proof and tasks:** Tasks 1.2, 5.2, and 5.3; strict OpenSpec validation and
+  direct requirement/scenario comparison.
+
+### Fixture and test guidance
+
+- **Audience and lasting need:** Maintainers need privacy-safe executable cases
+  that explain what the focused checks prove and do not prove.
+- **Locations and actions:** Add one focused fixture and test under `tests/` and
+  update the test inventory only when required by the existing runner.
+- **Relationships:** Link assertions to canonical standards and skills; keep
+  sanitized historical evidence in its archived packet rather than duplicating
+  private or detailed incident material.
+- **Proof and tasks:** Tasks 4.1–4.4 and 5.1; known-answer route checks and an
+  explicit non-universal-compliance limitation.

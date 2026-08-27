@@ -54,7 +54,9 @@
 
 ### 1. Preserve user outcomes through delivery
 
-- **Status:** Ready, but not initiated.
+- **Status:** Active; the complete plan is awaiting Change Execute.
+- **Change:**
+  [`preserve-user-outcomes-through-delivery`](../openspec/changes/preserve-user-outcomes-through-delivery/proposal.md)
 - **Outcome:** Establish one owner-confirmed observable outcome invariant and
   keep its meaning available to the existing lifecycle. Separate system-owned
   reproducible work from irreducible user actions. Before acceptance or
@@ -248,6 +250,6 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 1 is Ready but not initiated. The next eligible action is owner-directed
-Change Initiate for `preserve-user-outcomes-through-delivery`; this roadmap
-does not authorize or start it.
+Item 1 is Active. The next eligible action is owner-directed Change Execute
+for `preserve-user-outcomes-through-delivery`; this roadmap does not authorize
+or start execution.
