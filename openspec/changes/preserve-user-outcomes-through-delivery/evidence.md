@@ -304,3 +304,26 @@ The owner should reject acceptance again if the central rule is not clear on a
 first ordinary read, the universal/conditional distinction is unclear, a
 consumer copies the complete method, or any safeguard or proof limitation is
 misstated. No acceptance is inferred from the writing checks or Fresh Reader.
+
+## Human Acceptance Feedback 3 plan correction
+
+The owner confirmed that active-execution plan-changing discoveries retain
+Governance's current Plan Review Stage 2, Change Update, and re-review route.
+The bounded correction therefore changes no lifecycle route. It removes
+remaining specialist shorthand, separates unfinished work already required by
+the plan from discoveries that may require the plan to change, and assigns one
+plain local responsibility to Initiate, Execute, Change Review, and Complete.
+
+Change Initiate now plans all known requirements and prerequisites and returns
+multi-change sequencing questions to Roadmap Develop. Execute completes work
+already required by the approved plan, carries out approved workflow checks,
+and uses the existing route only when a discovery may change the plan, scope,
+or authority. Change Review owns the substantive outcome and evidence
+assessment. Complete checks the resolved Change Review result and does not
+repeat that assessment.
+
+This correction invalidates the affected comprehension evidence, fixture and
+wording assertions, and Human Acceptance packet. It preserves universal
+outcome applicability, the conditional workflow/burden extension, current
+safety and authority owners, current execution routing, roadmap meaning,
+distribution boundaries, generated-skill absence, and unrelated proof.

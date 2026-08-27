@@ -16,18 +16,14 @@ apply that shared waiver policy without redefining it, record every waived
 check and known limitation in `evidence.md`, and SHALL NOT describe a waiver
 as passing evidence.
 
-For every governed change, completion SHALL verify that Change Review mapped
-every material terminal branch to the
-parent outcome, resolved every applicable design-counterevidence trigger, and
-left no safely repairable prerequisite disguised as completed or `not
-applicable` work. Missing mapping, an unresolved contradiction, or a safely
-repairable unfinished prerequisite SHALL block completion unless the owner
-explicitly confirmed a different bounded outcome through the applicable
-planning route or exactly waived that repository prerequisite under the
-existing override contract. A waiver SHALL record the unresolved result, exact
-authority, risk, and limitation and SHALL NOT be represented as parent-outcome
-satisfaction. Completion SHALL NOT infer that outcome from task progress,
-component evidence, a subordinate stop, a waiver, or acceptance alone.
+For every governed change, completion SHALL verify that Change Review recorded
+whether the confirmed outcome was achieved and resolved or explicitly
+dispositioned every blocking finding about missing work, work shifted to the
+user, or evidence that the plan may be wrong. Completion SHALL stop when that
+review result is missing, unresolved, stale, or applies to a different delivery
+checkpoint. It SHALL NOT repeat Change Review's substantive assessment or infer
+the outcome from task progress, tests of individual parts, a subordinate stop,
+a waiver, or acceptance alone.
 
 Before honoring an exact override, completion SHALL state which
 repository-required prerequisites will be skipped and any known risk. It SHALL
@@ -122,21 +118,20 @@ chat handoff SHALL NOT be the only durable completion record.
   dependency, Git, and authority guards pass
 - **THEN** completion may begin its ordered lifecycle mutation
 
-#### Scenario: Terminal branch lacks parent-outcome mapping
-- **WHEN** review records a technical stop but does not map it to the confirmed
-  parent outcome
-- **THEN** completion reports the missing mapping and performs no lifecycle
+#### Scenario: Review leaves the outcome unresolved
+- **WHEN** Change Review records a technical stop but does not establish what
+  it means for the confirmed outcome
+- **THEN** completion reports the unresolved review result and performs no lifecycle
   mutation
 
-#### Scenario: Repairable prerequisite was marked not applicable
-- **WHEN** evidence shows a safely repairable prerequisite remains and the
-  owner did not confirm a different bounded outcome
-- **THEN** completion routes the unfinished work to its lifecycle owner rather
-  than archiving the change
+#### Scenario: Review records unfinished necessary work
+- **WHEN** Change Review records necessary delivery work as unfinished
+- **THEN** completion stops and returns control to the lifecycle owner recorded
+  by Change Review rather than archiving the change
 
-#### Scenario: Owner exactly waives unresolved outcome mapping
-- **WHEN** the owner exactly waives the missing mapping or repairable
-  prerequisite as a repository requirement while requesting completion
+#### Scenario: Owner exactly waives an unresolved repository requirement
+- **WHEN** the owner exactly waives an unresolved repository requirement while
+  requesting completion
 - **THEN** completion records the unresolved outcome, exact waiver, risk, and
   limitation, continues only the other authorized guards and operations, and
   does not claim the parent outcome passed

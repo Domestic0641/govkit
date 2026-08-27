@@ -1,10 +1,10 @@
 ## Why
 
-A governed change can satisfy detailed tasks, safeguards, and component checks
-while silently losing the user-visible outcome that justified the work. This
-change keeps one owner-confirmed outcome invariant authoritative through the
-existing lifecycle so subordinate results, repairable prerequisites, and
-synthetic evidence cannot stand in for the promised parent outcome.
+A governed change can satisfy detailed tasks, safeguards, and checks of
+individual parts while silently losing the user-visible outcome that justified
+the work. This change keeps the confirmed outcome authoritative through the
+existing lifecycle so partial results, newly discovered necessary work, and
+indirect evidence cannot stand in for the promised result.
 
 This plan implements Item 1 of the reviewed
 [deterministic Governance Kit action packets roadmap](../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
@@ -18,26 +18,25 @@ by Roadmap Develop; this change does not repeat that lifecycle effect.
 - Require every governed change to preserve its confirmed intended outcome
   through delivery. Partial, negative, stopped, inconclusive, not-applicable,
   or other terminal results must be mapped to that outcome before acceptance
-  or completion; safely repairable necessary work remains unfinished.
+  or completion; discovering additional necessary work does not complete the
+  change.
 - When a change materially affects a user or operator workflow or promises
   setup, automation, migration, recovery, simplification, reduced burden, or
   another interaction outcome, make the burden boundary explicit enough to
   protect it. Use the starting state, observable result, primary interaction,
   system-owned work, irreducible user actions, and burden that must not return
   only as proportionate content, not a mandatory schema for trivial changes.
-- Require planning and Plan Review to map material subordinate or terminal
-  branches back to the parent outcome, keep safely repairable prerequisites as
-  unfinished work unless the owner confirms a different bounded outcome, and
-  plan proportional early real-entry-path evidence when that evidence is
+- Require Initiation to identify necessary requirements and prerequisites,
+  include authorized work in the plan, and route objectives that need multiple
+  sequenced changes to Roadmap Develop. Require Plan Review to challenge that
+  completeness and plan a proportional early check of the real workflow when
   needed to prove the promised value.
-- Require execution evidence and Change Review to treat unexpected real-route
-  prerequisites, transferred derivable work, returned workarounds, burden-
-  shifting safeguards, and bypassed material primary interactions as possible
-  design counterevidence rather than automatic operator work or completion
-  proof.
-- Require Change Completion to stop when a material terminal branch has not
-  been mapped to the confirmed parent outcome or a safely repairable
-  prerequisite remains unfinished.
+- Require execution to finish necessary work already covered by the approved
+  plan and to use the current Plan Review route when a discovery may require
+  the plan to change. Require Change Review to resolve missing outcome proof,
+  work shifted back to the user, and evidence that the design may be wrong.
+- Require Change Completion to rely on the resolved Change Review result rather
+  than repeat Change Review's substantive assessment.
 - Keep one canonical shared rule owner and thin lifecycle consumers. Preserve
   current security, permission, privacy, recovery, refusal, documentation
   ownership, minimum-sufficiency, and experiment-integrity requirements.
@@ -53,23 +52,23 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: Define the shared owner-confirmed outcome invariant,
-  parent-outcome mapping, repairable-prerequisite rule, proportional real-entry
-  proof trigger, and design-counterevidence conditions without a parallel
+- `governed-work`: Define the shared confirmed-outcome rule, treatment of
+  partial results and newly discovered necessary work, proportional checks of
+  the real workflow, and evidence that may show the design is wrong without a parallel
   lifecycle or result system.
 - `change-initiation`: Require the first complete plan to establish and preserve
-  the invariant, terminal-branch mapping, and applicable real-entry-path proof.
+  the outcome, include known requirements and prerequisites, and plan any
+  applicable check of the real workflow.
 - `plan-review`: Require independent challenge of outcome preservation, burden
-  transfer, terminal branches, repairable prerequisites, and proportional
-  early real-entry proof before execution readiness.
-- `change-execution`: Require delivery evidence to preserve the invariant and
-  route possible design counterevidence without transferring derivable work to
-  the user.
-- `change-review`: Require review and acceptance readiness to map material
-  terminal results to the parent outcome and verify applicable real-entry-path
-  evidence.
-- `change-completion`: Require completion to stop on unresolved outcome mapping
-  or safely repairable unfinished prerequisites.
+  transfer, terminal results, plan completeness, and proportional workflow
+  proof before execution readiness.
+- `change-execution`: Require delivery to preserve the outcome, perform the
+  approved workflow checks, finish within-plan work, and use the existing route
+  for discoveries that may require the plan to change.
+- `change-review`: Require review to decide what material results mean for the
+  confirmed outcome and verify planned workflow evidence before acceptance.
+- `change-completion`: Require completion to rely on the resolved Change Review
+  result instead of repeating its substantive assessment.
 
 ## Impact
 
@@ -95,14 +94,14 @@ None.
 ### Automated Evidence 1: Representative routes preserve the parent outcome
 
 - **Check:** Run a focused fixture and executable test across a preserved
-  automation outcome, transferred derivable state, a subordinate technical
-  stop, a safely repairable prerequisite, an authority-blocked or unsafe
-  prerequisite, an exact waiver that preserves unresolved outcome meaning, a
-  legitimate irreducible user action, an applicable early real-entry
-  observation, and a non-applicable observation case.
+  automation outcome, work improperly shifted to the user, a subordinate
+  technical stop, unfinished work already required by the plan, a discovery
+  that may require the plan to change, an exact waiver that preserves
+  unresolved outcome meaning, a legitimate irreducible user action, an
+  applicable workflow check, and a non-applicable workflow case.
 - **Expected result:** Each case keeps the owner-confirmed invariant
   authoritative, distinguishes system and user work, maps the material branch
-  to the parent outcome, and routes possible design counterevidence without
+  to the parent outcome, and routes evidence that may show a plan defect without
   weakening permission, privacy, recovery, refusal, or experiment-integrity
   rules. The result supports only the represented normative cases.
 
@@ -154,7 +153,7 @@ None.
   to a representative non-workflow result and the conditional burden extension
   to the two sanitized workflow routes, identifying any applicable starting
   state, result, interaction, system work, irreducible user action, returned
-  burden, result mapping, and early real-entry proof.
+  burden, result meaning, and planned workflow proof.
 - **Expected result:** The owner confirms that the practical action and the
   universal-versus-conditional boundary are clear on one ordinary read, and
   that the contract preserves the confirmed outcome without weakening
@@ -164,7 +163,7 @@ None.
 - **Timing:** After Automated Evidence 1–4 pass and independent Change Review,
   before completion.
 
-The representative real-use anchor is a read-only walking skeleton over the
+The representative real-use anchor is a minimal read-only end-to-end check over the
 sanitized setup and diagnostic failure shapes. It begins at each confirmed
 starting state and demonstrates how the first unexpected prerequisite or
 subordinate stop routes back to the parent outcome without accessing private

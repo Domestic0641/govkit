@@ -12,11 +12,13 @@ delivery, and truthful proof.
 
 For every governed change, Plan Review SHALL challenge whether the confirmed
 intended outcome remains authoritative across the plan, whether each material
-partial or terminal result maps honestly to it, and whether safely repairable
-necessary work remains unfinished. When user workflow or burden is material,
+partial or terminal result maps honestly to it, and whether the plan includes
+the requirements and prerequisites necessary to achieve it. If the objective
+requires multiple sequenced changes, Plan Review SHALL require the sequencing
+question to return to Roadmap Develop. When user workflow or burden is material,
 Plan Review SHALL also challenge whether reproducible work has moved to the
-user and whether proportional early real-entry-path or walking-skeleton
-evidence precedes any claim that component proof establishes the promised
+user and whether a proportional early check starting where the real user or
+operator starts precedes any claim that tests of individual parts establish the promised
 workflow or burden result.
 
 The review SHALL identify credible simpler outcomes or approaches and compare
@@ -35,7 +37,7 @@ recovery, compatibility, documentation, and evidence.
 - **WHEN** a diagnostic, research, policy, documentation, or safety plan has no
   material workflow or burden promise
 - **THEN** Plan Review still challenges partial and terminal result mapping but
-  does not require a six-field burden statement or real-entry observation
+  does not require a six-field burden statement or user-workflow check
 
 #### Scenario: Smaller would be incomplete
 - **WHEN** removing planned work would weaken required behavior, safety, dependency closure, documentation, or truthful proof

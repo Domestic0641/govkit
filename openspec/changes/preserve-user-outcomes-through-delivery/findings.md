@@ -82,3 +82,24 @@
   bounded delivery. The universal core now applies to every governed change;
   explicit burden details and early real-entry proof apply only when workflow
   or burden is material and remain proportional.
+
+## Human Acceptance Feedback 3: remaining jargon and lifecycle duties are unclear
+
+- **Source:** Owner Human Acceptance 1 review of the corrected canonical rule
+  and its seven consumers.
+- **Status:** Accepted as a material comprehension and responsibility-boundary
+  defect; Human Acceptance remains failed and pending.
+- **Findings:** `real-entry`, `walking skeleton`, `component evidence`,
+  `derivable work`, `canonical owner`, repair terminology, and compressed
+  counterevidence language obscure the practical action. Initiate should plan
+  requirements and prerequisites rather than classify repair. Execute should
+  carry out the approved plan and use the existing Governance route only for a
+  discovery that may require the plan to change. Change Review should state
+  each acceptance blocker plainly. Complete should rely on the resolved Change
+  Review result instead of repeating its substantive assessment.
+- **Confirmed route:** The owner withdrew the suggestion to route active-
+  execution plan changes through Change Review. Governance's existing Plan
+  Review Stage 2 -> Change Update -> Plan Review route remains controlling.
+- **Roadmap effect:** No roadmap change. The correction improves the same Item
+  1 rule and preserves its objective, lifecycle architecture, safeguards, and
+  one-owner/thin-consumer structure.

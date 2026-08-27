@@ -42,3 +42,12 @@
 - [x] 6.4 Apply the full in-context writing evaluation to every materially rewritten passage, explicitly testing first-pass human comprehension, practical-result-first ordering, abstraction density, necessary terminology, and whether simpler wording preserves meaning; then apply the existing Fresh Reader trigger to the stable packet with the corrected risk-specific questions.
 - [x] 6.5 Re-run affected focused tests, direct complete accepted-scenario comparison, strict OpenSpec validation, documentation and distribution checks, fast/integration checks whose assumptions changed, and `git diff --check`; preserve the failed Human Acceptance observation and correct only invalidated evidence claims.
 - [x] 6.6 Prepare the revised Human Acceptance 1 packet and leave the owner decision pending for the originating Change Review.
+
+## 7. Remove remaining jargon and clarify lifecycle responsibility
+
+- [ ] 7.1 Replace `real-entry`, `walking skeleton`, `component evidence`, `derivable work`, `canonical owner`, and compressed counterevidence language in the affected durable rule and consumers with plain descriptions of the practical action.
+- [ ] 7.2 Make Initiation responsible for identifying requirements and prerequisites, including authorized work in the plan, and routing multi-change sequencing to Roadmap Develop; remove its repairable-work classification.
+- [ ] 7.3 Distinguish unfinished work already required by the approved plan from a delivery discovery that may require the plan to change; preserve Governance's current Plan Review Stage 2, Change Update, re-review, safety, recovery, reversibility, and authority routes.
+- [ ] 7.4 Make Execute carry out the approved workflow checks without redefining the plan, make Change Review state each acceptance blocker plainly, and make Complete rely on the resolved Change Review result instead of repeating its substantive assessment.
+- [ ] 7.5 Reconcile affected delta specifications, fixtures, structural tests, findings, evidence, and the Human Acceptance packet while preserving one canonical owner and thin consumers.
+- [ ] 7.6 Apply the full in-context writing evaluation and Fresh Reader trigger to the stable affected packet, rerun only invalidated proof, and return to the originating Change Review without inferring Human Acceptance.

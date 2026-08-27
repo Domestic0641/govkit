@@ -30,30 +30,32 @@ manual transcription is possible.
 Completion of a
 task, diagnostic arm, apparatus result, evidence obligation, negative result,
 `not applicable` result, inconclusive result, or technical stop SHALL NOT by
-itself satisfy that outcome. A safely repairable prerequisite SHALL remain
-unfinished work unless the owner explicitly confirms a different bounded
-outcome.
+itself satisfy that outcome. Discovering additional necessary work SHALL NOT
+complete the change.
 
-A **safely repairable prerequisite** is necessary to the confirmed outcome,
-technically safe and recoverable to repair, and repairable within qualified
-scope and current authority. A prerequisite outside current authority, unsafe
-to repair, intrinsically incompatible, or genuinely irrelevant SHALL follow
-the existing stop, owner-decision, incompatibility, or not-applicable route and
-SHALL NOT be relabeled safely repairable to expand scope. An exact owner waiver
-MAY waive the repository prerequisite under the existing override contract,
-but the record SHALL preserve the unresolved mapping or work, exact authority,
-risk, and limitation and SHALL NOT represent the waiver as satisfaction of the
-parent outcome.
+Initiation SHALL make every reasonable effort to identify the requirements and
+prerequisites necessary for the confirmed outcome and include authorized work
+in the plan. An objective that requires multiple sequenced changes SHALL return
+to Roadmap Develop for that sequencing decision. During execution, missing
+work already required by the approved plan SHALL remain unfinished delivery
+work. A discovery that may change the plan, scope, or authority SHALL follow
+Governance's existing Plan Review Stage 2, Change Update, and re-review route.
+Safety, recovery, reversibility, authority, incompatibility, and relevance
+SHALL retain their existing owners and stops. Recording a discovery, stopping,
+or obtaining a waiver SHALL NOT establish that the confirmed outcome was
+achieved.
 
 When user or operator workflow or burden is material, including setup,
 automation, migration, recovery, simplification, reduced burden, or another
 material interaction outcome, the plan and evidence SHALL require a
-proportional early observation from the real entry path or a walking skeleton
-before component evidence can stand as complete proof of that value. An
-unexpected real-route prerequisite, a request that transfers reproducible work
+proportional early check starting where the real user or operator starts before
+tests of individual parts can stand as complete proof of that value. The check
+MAY use a minimal read-only end-to-end path. An unexpected missing requirement,
+a request that transfers reproducible work
 to the user, a returned workaround, a burden-shifting safeguard, or acceptance
 that bypasses a material confirmed primary interaction SHALL be treated as
-possible design counterevidence and reconciled against the invariant.
+evidence that the design may not preserve the confirmed outcome and reconciled
+through the existing route.
 
 These requirements SHALL extend the existing protected-planning,
 minimum-sufficiency, evidence, review, acceptance, and completion owners. They
@@ -123,7 +125,7 @@ to its existing owner.
 #### Scenario: Trivial change remains proportional
 - **WHEN** a governed change has no material workflow or burden boundary
 - **THEN** it preserves and maps its confirmed outcome without manufacturing a
-  six-field artifact or early real-entry obligation
+  six-field artifact or user-workflow check
 
 #### Scenario: Subordinate stop does not satisfy the parent outcome
 - **WHEN** a diagnostic arm stops before producing the parent outcome and
@@ -132,17 +134,16 @@ to its existing owner.
   keeps the outcome unfinished unless the result itself satisfies the
   confirmed invariant
 
-#### Scenario: Repairable prerequisite remains unfinished
-- **WHEN** a safe prerequisite can be repaired within qualified scope but no
-  planned primary observation has run
-- **THEN** the prerequisite remains unfinished work unless the owner confirms
-  a different bounded outcome
+#### Scenario: Approved necessary work remains unfinished
+- **WHEN** execution discovers missing work already required by the approved
+  plan and current scope and authority permit it
+- **THEN** the work remains unfinished delivery work until Execute completes it
 
-#### Scenario: Prerequisite repair lacks authority
-- **WHEN** a prerequisite is necessary and technically repairable but current
-  authority does not permit its repair
-- **THEN** the workflow stops or requests the existing owner decision without
-  expanding scope or describing the prerequisite as completed
+#### Scenario: Discovery may require the plan to change
+- **WHEN** execution discovers necessary work that may change the accepted
+  plan, scope, or authority
+- **THEN** execution preserves the discovery and uses the existing Plan Review
+  Stage 2 route before any correction or resumed delivery
 
 #### Scenario: Exact waiver preserves the unresolved outcome
 - **WHEN** the owner exactly waives an unresolved repository prerequisite under
@@ -150,8 +151,9 @@ to its existing owner.
 - **THEN** the workflow records the waiver, risk, limitation, and unresolved
   parent-outcome meaning without inventing passing evidence
 
-#### Scenario: Real entry path exposes transferred work
-- **WHEN** the first real entry path asks the user to transcribe state that the
+#### Scenario: Real workflow exposes transferred work
+- **WHEN** the planned workflow check asks the user to transcribe state that the
   system can observe, derive, or restore
-- **THEN** the workflow treats the request as possible design counterevidence
-  and does not classify it automatically as an irreducible user action
+- **THEN** the workflow treats the request as evidence that the design may not
+  preserve the confirmed outcome and does not classify it automatically as an
+  irreducible user action

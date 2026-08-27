@@ -421,3 +421,59 @@ remain unauthorized.
 The corrected plan is stable and Apply-ready. Human Acceptance 1 remains
 failed and pending; no acceptance, completion, archive, later-item, experiment,
 push, publication, installation, or deployment authority is inferred.
+
+## Human Acceptance Feedback 3 correction packet
+
+- **Protected correction:** Replace the remaining specialist shorthand with
+  plain descriptions; distinguish unfinished work already required by the plan
+  from a discovery that may require the plan to change; remove repair
+  classification from Initiate; make Execute carry out rather than redefine
+  planned workflow checks; make Review state each blocker plainly; and make
+  Complete rely on the resolved Change Review result.
+- **Preserved route:** Active-execution input that may require the accepted plan
+  to change still routes to Plan Review Stage 2, then an authorized Change
+  Update and bounded Plan Review before execution resumes. Ordinary execution
+  evidence remains with Execute. No Change Review routing change is planned.
+- **Affected plan:** Proposal, design, tasks, all six existing MODIFIED delta
+  specifications, findings, evidence, and the Human Acceptance packet. No
+  roadmap artifact or new OpenSpec artifact is required.
+- **Invalidated proof:** Human comprehension evidence, jargon-sensitive
+  structural assertions, affected fixture labels, and checks whose expected
+  consumer wording or lifecycle responsibility changed.
+- **Preserved proof:** Universal applicability, conditional workflow/burden
+  scope, roadmap objective and sequencing, safety and authority owners,
+  generated-skill absence, distribution boundary, and unrelated tests.
+- **Return sequence:** bounded Plan Review -> authorized bounded Change Execute
+  -> originating Change Review. Human Acceptance remains owner-only.
+
+### Automatic bounded Plan Review result for Feedback 3
+
+- **Result:** Stable and Apply-ready. The plan states the practical distinction
+  between unfinished work already required by the approved plan and a discovery
+  that may require the plan, scope, or authority to change.
+- **Lifecycle consistency:** Stable. Initiation plans known requirements and
+  prerequisites and returns multi-change sequencing to Roadmap Develop.
+  Active-execution plan-changing discoveries retain Governance's Plan Review
+  Stage 2 -> Change Update -> Plan Review route. Ordinary execution evidence
+  remains with Execute. Change Review owns the substantive acceptance-readiness
+  assessment; Complete checks its resolved result without repeating it.
+- **Protected meaning:** Stable. Every governed change still preserves its
+  confirmed outcome. Workflow and burden checks remain conditional and
+  proportional. Safety, recovery, reversibility, permission, owner authority,
+  and existing stops remain unchanged.
+- **Ownership and duplication:** Stable. One complete rule remains planned in
+  `planning-and-exploration.md`; the two standards and five lifecycle skills
+  receive only their local action and link to that rule.
+- **Archive applicability:** `skip_specs` remains absent. The six MODIFIED
+  capabilities remain necessary and retain their accepted predecessor
+  scenarios; this correction clarifies the added behavior rather than removing
+  accepted behavior.
+- **Proof and acceptance:** Strict OpenSpec validation and the focused 4/4
+  outcome/ownership test pass at the plan boundary. Delivery must update the
+  affected wording, fixtures, and assertions, rerun invalidated writing and
+  comprehension proof, and prepare a new Human Acceptance packet. Acceptance
+  remains failed and pending.
+- **Execution authority:** The owner's Direction authorizes the bounded
+  delivery correction after stable Plan Review. It does not authorize Human
+  Acceptance, completion, archive, roadmap mutation, push, publication,
+  installation, deployment, or another experiment.

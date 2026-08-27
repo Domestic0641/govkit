@@ -9,28 +9,29 @@ changed surface alters evidence or assumptions that proof relied on. Execution-p
 evidence SHALL be input, not self-certification, and every proof gap SHALL
 enter Stage 2 for impact assessment and disposition.
 
-For every governed change, Change Review SHALL map every material task,
+For every governed change, Change Review SHALL explain what every material task,
 diagnostic-arm, apparatus, evidence, negative,
 `not applicable`, inconclusive, and technical-stop result to the parent
-outcome before acceptance readiness. It SHALL verify that safely repairable
-prerequisites remain unfinished unless the owner confirmed a different bounded
-outcome, distinguish authority-blocked, unsafe, intrinsically incompatible, and
-genuinely irrelevant prerequisites through their existing routes. When user
-workflow or burden is material, it SHALL verify that applicable early
-real-entry-path evidence exercises the important confirmed interaction.
-Component checks SHALL NOT stand as complete proof of the promised workflow or
-burden result when that observation is missing.
+outcome before acceptance readiness. It SHALL verify that work required by the
+approved plan is complete and that any discovery requiring a plan, scope, or
+authority change followed its existing governed route. When user workflow or
+burden is material, it SHALL verify the recorded result of the planned check
+starting where the real user or operator starts. Tests of individual parts
+SHALL NOT stand as complete proof of the promised workflow or burden result.
 
-Unexpected real-route prerequisites, transferred derivable work, returned
+Unexpected missing requirements, work shifted back to the user, returned
 workarounds, burden-shifting safeguards, and acceptance paths that bypass the
-material primary interaction SHALL enter Stage 2 as possible design
-counterevidence. Review SHALL preserve every existing security, permission,
+important interaction SHALL enter Stage 2 when they may show that the design
+or plan does not preserve the confirmed outcome. Review SHALL preserve every existing security, permission,
 privacy, recovery, refusal, and experiment-integrity requirement while
 assessing that conflict.
 
-After Stage 2 has no blocking finding, required correction, pending decision,
-stale affected claim, unresolved parent-outcome mapping, or unfinished safely
-repairable prerequisite, Change Review SHALL determine acceptance readiness
+Change Review SHALL NOT declare acceptance readiness when the evidence does not
+show that the confirmed outcome was achieved. It SHALL NOT declare readiness
+when delivery shifts system-owned work to the user or when evidence that may
+invalidate the plan remains unresolved. After Stage 2 has no blocking finding,
+required correction, pending decision, stale affected claim, or such unresolved
+matter, Change Review SHALL determine acceptance readiness
 and present every remaining Human Acceptance label with its claim, high-level
 relevant evidence, requested observation or decision, expected result, and
 safe alternatives. It SHALL accept one combined owner response or guide the
@@ -64,13 +65,13 @@ delivery-time obligations previewed by Plan Review.
 - **WHEN** a governed policy or documentation change ends with a partial or
   negative result and has no material workflow promise
 - **THEN** Change Review maps that result to the confirmed intended outcome
-  without requiring an unrelated burden statement or real-entry observation
+  without requiring an unrelated burden statement or user-workflow check
 
-#### Scenario: Real-entry proof exposes returned burden
+#### Scenario: Workflow check exposes returned burden
 - **WHEN** the confirmed primary interaction reintroduces a workaround or asks
   the user for reproducible state
-- **THEN** Change Review treats the observation as possible design
-  counterevidence and routes the affected plan or delivery correction before
+- **THEN** Change Review treats the observation as evidence that the design may
+  not preserve the outcome and routes the affected plan or delivery correction before
   acceptance readiness
 
 #### Scenario: Prerequisite cannot be repaired under current authority

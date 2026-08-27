@@ -12,15 +12,13 @@ execution resumes.
 
 Execute SHALL preserve the confirmed intended outcome in its implementation
 choices and durable evidence. When user workflow or burden is material, it
-SHALL also preserve the confirmed burden boundary. When the plan requires an
-early real-entry-path or walking-skeleton observation, Execute
-SHALL obtain and record that observation before treating component evidence as
-complete proof of the promised value. An unexpected prerequisite, transferred
-reproducible input, returned workaround, burden-shifting safeguard, or bypass
-of a material confirmed primary interaction SHALL enter the existing
-discovery route as possible design counterevidence. Execute SHALL NOT turn
-derivable work into an operator task or treat a subordinate technical stop as
-parent-outcome completion without the required reconciliation.
+SHALL carry out and record the approved checks of the real workflow. A test of
+one part SHALL NOT by itself prove the complete workflow or promised burden
+reduction. Execute SHALL finish necessary work already required by the plan
+when current scope and authority allow it. It SHALL NOT ask the user to perform
+work the system can reliably observe, calculate, restore, or perform itself.
+A discovery that may require the accepted plan, scope, or authority to change
+SHALL use the existing Plan Review Stage 2 route before execution resumes.
 
 Execute SHALL preserve unfinished-delivery Feedback without treating it as
 mutation authority. If assessment shows the complete plan must change, Execute
@@ -60,16 +58,16 @@ handoff and SHALL NOT perform review or treat its footer as review authority.
 - **WHEN** Execute has checkpointed complete delivery
 - **THEN** Change Review receives the reliable frame and frozen impact packet automatically and enters review only after its own exact gate passes
 
-#### Scenario: First real path exposes a missing reproducible prerequisite
-- **WHEN** the first planned real-entry observation finds a prerequisite the
+#### Scenario: Planned workflow check exposes missing system work
+- **WHEN** the planned check starting where a real user starts finds work the
   system can safely derive or restore
-- **THEN** Execute records possible design counterevidence and routes any plan
-  inaccuracy before asking the user to reproduce that work
+- **THEN** Execute finishes it when the approved plan already requires it, or
+  routes a possible plan change before asking the user to reproduce that work
 
 #### Scenario: Non-workflow delivery preserves its outcome
 - **WHEN** a governed change has no material workflow or burden promise
 - **THEN** Execute preserves its confirmed intended outcome and result mappings
-  without manufacturing a real-entry observation
+  without manufacturing a user-workflow check
 
 #### Scenario: Subordinate technical stop remains narrower evidence
 - **WHEN** an apparatus or diagnostic arm stops honestly without producing the
