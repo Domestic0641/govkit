@@ -54,9 +54,9 @@
 
 ### 1. Preserve user outcomes through delivery
 
-- **Status:** Active; delivery is complete and awaiting Change Review.
+- **Status:** Done; delivery, review, Human Acceptance, and completion passed.
 - **Change:**
-  [`preserve-user-outcomes-through-delivery`](../openspec/changes/preserve-user-outcomes-through-delivery/proposal.md)
+  [`preserve-user-outcomes-through-delivery`](../openspec/changes/archive/2026-08-27-preserve-user-outcomes-through-delivery/proposal.md)
 - **Outcome:** Establish one owner-confirmed observable outcome invariant and
   keep its meaning available to the existing lifecycle. Separate system-owned
   reproducible work from irreducible user actions. Before acceptance or
@@ -86,7 +86,7 @@
 
 ### 2. Experiment with a static Governance action packet
 
-- **Status:** Proposed; conditional on Item 1 being Done.
+- **Status:** Ready; Item 1 is Done. No Item 2 planning has started.
 - **Outcome:** Without building a CLI, manually assemble the exact bounded,
   deterministic, source-linked packet a future generator might produce for a
   small representative set of historical Governance Kit Execute and Review
@@ -250,6 +250,5 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 1 is Active. The next eligible action is Change Review for
-`preserve-user-outcomes-through-delivery`; this roadmap does not authorize
-acceptance, completion, or archive.
+Item 1 is Done and Item 2 is Ready. The next eligible action is Change Initiate
+for Item 2; this roadmap does not itself authorize that planning action.

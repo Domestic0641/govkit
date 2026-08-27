@@ -458,3 +458,34 @@ Acceptance.
 - **Effect:** Human Acceptance 1 passes. This records acceptance only; it does
   not itself authorize Change Complete, specification synchronization, archive,
   roadmap transition, push, publication, installation, or deployment.
+
+## Change Complete result
+
+- **Authority:** Owner instruction `Complete`, following explicit Human
+  Acceptance 1.
+- **Guard result:** Passed. Planning and all 33 tracked tasks were complete;
+  Automated Evidence 1–4 and Human Acceptance 1 had terminal passing results;
+  blocking findings were resolved and re-reviewed; strict validation passed;
+  Git state and exact completion paths were safe.
+- **Specification synchronization:** OpenSpec archive updated six accepted
+  capabilities: `change-completion`, `change-execution`,
+  `change-initiation`, `change-review`, `governed-work`, and `plan-review`.
+  The transaction reported 0 added, 6 modified, 0 removed, and 0 renamed
+  requirements. Direct comparison preserved all 34 accepted predecessor
+  scenarios.
+- **Archive transaction:** Succeeded once without warnings. The active change
+  was removed and archived at
+  `openspec/changes/archive/2026-08-27-preserve-user-outcomes-through-delivery/`.
+- **Links:** The roadmap now links to the archived proposal. The archived
+  proposal's roadmap and adopted-improvement links were adjusted for its new
+  directory depth; its local design-to-proposal link remains valid.
+- **Roadmap effect:** Item 1 changed from Active to Done. Its one declared
+  successor, Item 2, changed from Proposed to Ready. The next-action pointer now
+  names Change Initiate for Item 2, but no Item 2 planning was started.
+- **Post-archive validation:** All 18 accepted specifications passed strict
+  OpenSpec validation. The focused outcome/ownership test passed 4/4, the full
+  fast suite passed 133/133, every affected Markdown link resolved, the active
+  change path was absent, the archive path was present, and `git diff --check`
+  passed after removing six OpenSpec-generated trailing blank lines.
+- **Excluded effects:** No successor initiation, push, publication,
+  installation, deployment, or release was performed.

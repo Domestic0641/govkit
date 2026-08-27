@@ -20,10 +20,18 @@ apply that shared waiver policy without redefining it, record every waived
 check and known limitation in `evidence.md`, and SHALL NOT describe a waiver
 as passing evidence.
 
+For every governed change, completion SHALL verify that Change Review recorded
+whether the confirmed outcome was achieved and resolved or explicitly
+dispositioned every blocking finding about missing work, work shifted to the
+user, or evidence that the plan may be wrong. Completion SHALL stop when that
+review result is missing, unresolved, stale, or applies to a different delivery
+checkpoint. It SHALL NOT repeat Change Review's substantive assessment or infer
+the outcome from task progress, tests of individual parts, a subordinate stop,
+a waiver, or acceptance alone.
+
 Before honoring an exact override, completion SHALL state which
 repository-required prerequisites will be skipped and any known risk. It SHALL
-then proceed without asking the owner to confirm the same exact override
-again.
+then proceed without asking the owner to confirm the same exact override again.
 
 Completion SHALL compare the proposal's Evidence and Acceptance Plan with
 `evidence.md`. Every full stable `Automated Evidence` and `Human Acceptance`
@@ -113,6 +121,24 @@ chat handoff SHALL NOT be the only durable completion record.
 - **WHEN** implementation, validation, review, findings, acceptance,
   dependency, Git, and authority guards pass
 - **THEN** completion may begin its ordered lifecycle mutation
+
+#### Scenario: Review leaves the outcome unresolved
+- **WHEN** Change Review records a technical stop but does not establish what
+  it means for the confirmed outcome
+- **THEN** completion reports the unresolved review result and performs no lifecycle
+  mutation
+
+#### Scenario: Review records unfinished necessary work
+- **WHEN** Change Review records necessary delivery work as unfinished
+- **THEN** completion stops and returns control to the lifecycle owner recorded
+  by Change Review rather than archiving the change
+
+#### Scenario: Owner exactly waives an unresolved repository requirement
+- **WHEN** the owner exactly waives an unresolved repository requirement while
+  requesting completion
+- **THEN** completion records the unresolved outcome, exact waiver, risk, and
+  limitation, continues only the other authorized guards and operations, and
+  does not claim the parent outcome passed
 
 ### Requirement: Ordered specification and change archive
 After guards pass, completion SHALL invoke the exact required global OpenSpec

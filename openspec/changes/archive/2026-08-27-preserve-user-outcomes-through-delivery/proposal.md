@@ -7,9 +7,9 @@ existing lifecycle so partial results, newly discovered necessary work, and
 indirect evidence cannot stand in for the promised result.
 
 This plan implements Item 1 of the reviewed
-[deterministic Governance Kit action packets roadmap](../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
+[deterministic Governance Kit action packets roadmap](../../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
 It uses the intact archived
-[preserve-user-outcomes-through-delivery packet](../../../improvements/archive/2026-08-27-preserve-user-outcomes-through-delivery/improvement.md)
+[preserve-user-outcomes-through-delivery packet](../../../../improvements/archive/2026-08-27-preserve-user-outcomes-through-delivery/improvement.md)
 as advisory support. The packet was already partially adopted and dispositioned
 by Roadmap Develop; this change does not repeat that lifecycle effect.
 
