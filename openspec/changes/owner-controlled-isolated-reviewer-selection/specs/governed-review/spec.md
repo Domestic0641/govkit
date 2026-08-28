@@ -53,7 +53,7 @@ owner-selectable model and reasoning combinations through this single
 interface. Documentation Fresh Reader SHALL remain separate, automatic,
 fresh-context, read-only, restricted to its documentation packet,
 Documentation-owned, and comprehension-only. It SHALL request
-`gpt-5.6-terra` with medium reasoning without asking the owner, and a lifecycle
+`gpt-5.6-terra` with low reasoning without asking the owner, and a lifecycle
 plan choice SHALL NOT change it. Its existing unavailable-reader limitation
 behavior SHALL remain intact.
 
@@ -218,13 +218,13 @@ semantic roles, precedence, evidence, and dispatch contracts.
 
 - **WHEN** Documentation selects a Codex Fresh Reader under its existing
   trigger
-- **THEN** it requests `gpt-5.6-terra` medium without an owner question and
+- **THEN** it requests `gpt-5.6-terra` low without an owner question and
   retains its read-only restricted comprehension contract
 
 #### Scenario: Separate fresh-reader work launches in Codex
 
 - **WHEN** Codex dispatches a separate Documentation Fresh Reader
-- **THEN** it requests Terra medium through the shared profile interface
+- **THEN** it requests Terra low through the shared profile interface
   without consulting lifecycle plan or producer configuration
 
 #### Scenario: Requested selector is unavailable

@@ -80,3 +80,35 @@ after stable Change Review; it is not inferred by this record.
   initiates the deterministic action-packet roadmap.
 - **Result:** Stable and Apply-ready. The current owner Direction separately
   authorizes Change Execute after stable reviewed planning.
+
+## Owner correction after first delivery
+
+During automatic Change Review, before the isolated delivery reviewer returned,
+the owner directed: leave Fresh Reader as Terra low. Change Review interrupted
+the now-stale reviewer and accepted an exact protected-plan correction.
+
+- **Changed meaning:** Fresh Reader remains the existing automatic
+  `gpt-5.6-terra` low profile. This change no longer modifies
+  `documentation-management` behavior.
+- **Preserved meaning:** Owner-controlled isolated lifecycle Stage 1 selection,
+  current-Direction/controlling-plan/ask precedence, plan applicability,
+  producer independence, and selected/requested/actual separation.
+- **Affected plan surfaces:** Proposal, design, governed-review delta, tasks,
+  delta inventory, and this record.
+- **Invalidated evidence:** Terra-medium Fresh Reader implementation, tests,
+  Fresh Reader observation, and the prior two-delta archive-applicability result.
+- **Route:** Change Update -> Plan Review -> Change Execute -> originating
+  Change Review. Existing execution authority covers the exact correction.
+
+### Bounded review of the owner correction
+
+- **Coverage/mode:** Bounded, context-integrated. No isolated reviewer or
+  reviewer-model question.
+- **Delta applicability:** Passed. The change now has one complete
+  `governed-review` modified requirement; `documentation-management` is
+  unchanged and has no delta.
+- **Coherence:** Proposal, design, tasks, governed-review scenarios, and
+  acceptance preview consistently preserve Fresh Reader at Terra low.
+- **Validation:** Structured Status remains complete, strict validation and
+  `git diff --check` passed.
+- **Result:** Stable and Apply-ready for the exact authorized remediation.

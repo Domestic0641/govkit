@@ -21,8 +21,8 @@ truthful about what was selected, requested, and actually observed.
 - Keep owner-selected, harness-requested, and independently observed actual
   configuration distinct, including plan/checkpoint provenance and unavailable
   actual values.
-- Keep Documentation Fresh Reader separate and automatic, but change its fixed
-  Codex request from Terra low to `gpt-5.6-terra` with medium reasoning.
+- Keep Documentation Fresh Reader separate and automatic at its existing fixed
+  Codex request of `gpt-5.6-terra` with low reasoning.
 - Keep lifecycle consumers thin by retaining one canonical selection owner and
   no generic worker framework or duplicated dispatch algorithm.
 
@@ -37,11 +37,8 @@ None.
 - `governed-review`: Replace producer-derived isolated lifecycle reviewer
   selection with explicit owner selection, including optional controlling-plan
   configuration, precedence, applicability, validation, provenance, override,
-  and truthful runtime evidence; update the separate Fresh Reader profile.
-- `documentation-management`: Change the fixed Codex Fresh Reader request from
-  Terra low to Terra medium while preserving its separate automatic,
-  fresh-context, read-only comprehension contract and unavailable-reader
-  behavior.
+  and truthful runtime evidence while preserving the separate Fresh Reader
+  profile.
 
 ## Impact
 

@@ -58,10 +58,10 @@ upstream-schema-adjacent configuration; proposal metadata obscures a technical
 lifecycle choice; a new planning artifact or sidecar adds disproportionate
 schema and ownership complexity.
 
-### Split lifecycle choices from the fixed Fresh Reader profile
+### Split lifecycle choices from the unchanged Fresh Reader profile
 
 The canonical profile data will list supported owner-selectable lifecycle
-model/reasoning combinations and separately fix Fresh Reader at Terra medium.
+model/reasoning combinations and separately preserve Fresh Reader at Terra low.
 The human-readable standard will own precedence, lifetime, conflict handling,
 and truthful records. JSON will not duplicate the dispatch algorithm.
 
@@ -109,12 +109,12 @@ that owner and retain lifecycle-specific duties.
 ## Migration Plan
 
 1. Replace the canonical producer/reviewer table with owner-choice precedence,
-   supported Codex choices, plan-surface rules, and separate Fresh Reader
-   Terra-medium configuration.
+   supported Codex choices, plan-surface rules, and the separate unchanged
+   Fresh Reader Terra-low configuration.
 2. Update shared review packet/evidence rules and thin lifecycle consumers.
-3. Modify accepted governed-review and documentation behavior through the
-   delta, update selection and Fresh Reader tests, and retain helper-specific
-   diagnostics tests.
+3. Modify accepted governed-review behavior through its delta, update
+   selection tests, preserve Fresh Reader tests at Terra low, and retain
+   helper-specific diagnostics tests.
 4. Validate all required scenarios, distribution non-redundancy, strict
    OpenSpec behavior, and documentation comprehension.
 
