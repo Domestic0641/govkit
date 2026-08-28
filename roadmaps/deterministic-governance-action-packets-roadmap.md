@@ -86,7 +86,9 @@
 
 ### 2. Experiment with a static Governance action packet
 
-- **Status:** Ready; Item 1 is Done. No Item 2 planning has started.
+- **Status:** Active; execution has not started.
+- **Change:**
+  [`experiment-static-governance-action-packet`](../openspec/changes/experiment-static-governance-action-packet/proposal.md)
 - **Outcome:** Without building a CLI, manually assemble the exact bounded,
   deterministic, source-linked packet a future generator might produce for a
   small representative set of historical Governance Kit Execute and Review
@@ -250,5 +252,6 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 1 is Done and Item 2 is Ready. The next eligible action is Change Initiate
-for Item 2; this roadmap does not itself authorize that planning action.
+Item 1 is Done and Item 2 is Active. The next eligible action is Change Execute
+for `experiment-static-governance-action-packet`; this roadmap does not itself
+authorize execution.
