@@ -12,21 +12,13 @@ const workflowPaths = {
 
 test('one canonical owner-selection authority exposes supported Codex choices', async () => {
   const standard = await readFile(profilePath, 'utf8');
-  const config = JSON.parse(await readFile('.openspec-kit/config/isolated-agent-profiles.json', 'utf8'));
-  const codex = config.harnesses.codex;
-
   assert.match(standard, /The owner chooses the model for an isolated lifecycle review/);
   assert.match(standard, /sole model-selection authority/);
-  assert.deepEqual(codex['stage-1-reviewer'].supported_choices.models, [
-    'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol'
-  ]);
-  assert.deepEqual(codex['stage-1-reviewer'].supported_choices.reasoning, [
-    'low', 'medium', 'high', 'xhigh'
-  ]);
-  assert.equal(codex.dispatch, 'internal-subagent-only');
-  assert.equal(config.profiles['stage-1-reviewer'].permissions, 'read-only');
+  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol']) assert.match(standard, new RegExp(model));
+  assert.match(standard, /`low`, `medium`, `high`, and `xhigh`/);
+  assert.match(standard, /fresh-context and\s+exactly `read-only`/);
   assert.doesNotMatch(standard, /^\| Producer model \|/m);
-  assert.equal(Object.hasOwn(codex, 'producer-reviewer-map'), false);
+  assert.doesNotMatch(standard, /producer-reviewer-map/);
 });
 
 test('selection precedence is current Direction, controlling plan, then owner question', async () => {
@@ -60,14 +52,14 @@ test('current owner override and frozen evidence conflict have distinct routes',
   assert.match(standard, /Route the\s+conflict through the plan or evidence correction mechanism/);
 });
 
-test('producer configuration cannot select a reviewer and helper remains diagnostic', async () => {
+test('producer configuration cannot select a reviewer and no current-config helper remains', async () => {
   const standard = await readFile(profilePath, 'utf8');
   const shared = await readFile(reviewPath, 'utf8');
   assert.match(standard, /Producer model or reasoning[\s\S]*never selects the lifecycle reviewer/);
-  assert.match(standard, /Do not invoke\s+`codex-current-config\.mjs` for reviewer selection/);
-  assert.match(standard, /remains available for qualified\s+runtime evidence, experiment forensics, and diagnostics/);
+  assert.doesNotMatch(standard, /codex-current-config\.mjs/);
   assert.doesNotMatch(shared, /operational Producer|applying the mapping|Producer fallback/);
-  assert.match(shared, /current explicit owner choice, otherwise the\s+controlling approved plan choice, otherwise one owner question/);
+  assert.doesNotMatch(shared, /current explicit owner choice, otherwise the\s+controlling approved plan choice, otherwise one owner question/);
+  assert.match(shared, /profile standard owns the choice, validation, stop, and evidence semantics/);
 });
 
 test('records preserve owner source, selected, requested, actual, and unavailable actual', async () => {
@@ -83,10 +75,7 @@ test('records preserve owner source, selected, requested, actual, and unavailabl
 
 test('Fresh Reader is separate, automatic, Terra low, and plan-independent', async () => {
   const standard = await readFile(profilePath, 'utf8');
-  const config = JSON.parse(await readFile('.openspec-kit/config/isolated-agent-profiles.json', 'utf8'));
-  assert.deepEqual(config.harnesses.codex['fresh-reader'], {
-    model: 'gpt-5.6-terra', reasoning: 'low'
-  });
+  assert.match(standard, /always requests\s+`gpt-5\.6-terra` with low reasoning for `fresh-reader`/);
   assert.match(standard, /Do not ask the owner\s+to select it, read a lifecycle plan choice, or derive it from the producer/);
   for (const phrase of ['fresh-context', 'read-only', 'Documentation-owned', 'documentation packet', 'comprehension-only']) {
     assert.match(standard, new RegExp(phrase));

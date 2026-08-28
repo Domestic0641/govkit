@@ -5,10 +5,11 @@
 The delivered rule begins with the owner-facing outcome: the owner chooses the
 model for an isolated lifecycle review, either in the approved plan for later
 automatic use or when the review is about to run. The canonical selection
-owner is `.openspec-kit/standards/isolated-agent-profiles.md`; profile JSON
-declares supported harness choices but does not duplicate precedence. Shared
-review prose owns Preflight timing and packet fields. Roadmap, Plan, and Change
-Review skills retain only their local routing and dispatch duties.
+owner is `.openspec-kit/standards/isolated-agent-profiles.md`; it now owns the
+supported choices and fixed Fresh Reader request directly. The redundant
+profile JSON is removed. Shared review prose owns only Preflight timing, packet
+freeze, and dispatch. Roadmap, Plan, and Change Review skills retain only their
+local routing and dispatch duties.
 
 The optional plan surface is a `Review configuration` section in `design.md`
 with one `Isolated Stage 1 reviewer` line. It uses an existing owner-reviewed
@@ -25,9 +26,10 @@ dispatch, and does not create a new OpenSpec artifact or machine-only sidecar.
 - Plan applicability is tied to the controlling checkpoint, excludes
   superseded/unrelated/archived work, supports repeated eligible review while
   valid, and routes frozen evidence conflicts through correction.
-- The producer model and reasoning have no reviewer-selection effect. The
-  current-configuration helper remains for qualified runtime evidence,
-  experiment forensics, and diagnostics.
+- The producer model and reasoning have no reviewer-selection effect. Consumer
+  inspection found no active operational use of the inconsistent current-
+  configuration helper, so the helper and its dedicated tests are removed.
+  Historical forensic evidence and its existing improvement remain intact.
 - Owner source, selected, requested, and independently observed actual model
   and reasoning are separate. An unavailable actual value remains unavailable.
 - Codex Fresh Reader remains separately fixed at `gpt-5.6-terra` low without an
@@ -44,13 +46,41 @@ dispatch, and does not create a new OpenSpec artifact or machine-only sidecar.
   --deltas-only`: one modified `governed-review` requirement;
   archive-applicability comparison preserves its complete accepted scenario
   set. `documentation-management` remains unchanged.
-- Focused selection, Fresh Reader, and helper suite: 20/20 passed.
-- Full project suite: 175/175 passed, zero failures.
+- Focused selection and Fresh Reader suite: 16/16 passed.
+- Full project suite after removing the helper test file: 171/171 passed, zero
+  failures. The first run exposed only its stale test-inventory entry; removing
+  that entry was the exact dependent correction, and the complete rerun passed.
 - Structural search found no active producer table, operational Producer
   selection, producer-row application, or Terra-medium Fresh Reader behavior in
   `.openspec-kit/`, custom lifecycle skills, or tests. Negative canary strings
   remain only inside tests that assert the obsolete behavior is absent.
 - `git diff --check`: passed.
+
+## Non-redundancy evidence
+
+- Active-source search found no operational invocation of
+  `codex-current-config.mjs` and no runtime reader of
+  `isolated-agent-profiles.json`. References outside this change are archived
+  historical evidence, which was not rewritten.
+- The helper executable, its four dedicated tests, the JSON surface, and its
+  stale test-inventory entry are removed.
+- The canonical profile standard now contains the full precedence, supported
+  choices, plan lifetime, Fresh Reader constant, stop rules, and runtime-truth
+  semantics once.
+- `review-and-response.md` retains only duties that belong to Review: resolution
+  occurs after isolated Preflight, and Review owns packet freeze and dispatch.
+  It links to the canonical owner rather than repeating precedence, validation
+  branches, or evidence fields.
+- Thin workflow consumers continue to link to the canonical owner and retain
+  only their lifecycle-local eligibility, packet, and dispatch operations.
+- A fixed Terra-low Documentation Fresh Reader passed. It reconstructed the
+  sole owner, neutral placeholder, precedence, supported choices, Fresh Reader
+  constant, and runtime-evidence distinction. It confirmed the remaining
+  Review prose is local packet/dispatch behavior, not another selector. Its one
+  nonblocking observation identified a second “select through the profile”
+  phrase; that phrase was removed, leaving one canonical link and the local
+  packet-validation/dispatch instruction. Actual reader configuration was not
+  independently exposed and remains unavailable.
 
 ## Documentation evaluation
 

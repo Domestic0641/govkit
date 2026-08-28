@@ -8,12 +8,10 @@ task, packet, result, and lifecycle decisions.
 
 ## Required semantic profiles
 
-The declarative configuration at
-[`../config/isolated-agent-profiles.json`](../config/isolated-agent-profiles.json)
-defines `stage-1-reviewer` for lifecycle challenge and `fresh-reader` for
-documentation comprehension. Both are fresh-context and exactly `read-only`.
-Neither may mutate reviewed meaning, implementation, review records,
-dispositions, routes, staging, or checkpoints.
+This standard defines `stage-1-reviewer` for lifecycle challenge and
+`fresh-reader` for documentation comprehension. Both are fresh-context and
+exactly `read-only`. Neither may mutate reviewed meaning, implementation,
+review records, dispositions, routes, staging, or checkpoints.
 
 ## Select an isolated lifecycle reviewer
 
@@ -37,10 +35,10 @@ resolve one model and reasoning choice in this order:
    Do not dispatch until the answer identifies exactly one supported choice.
 
 Human entry and context-integrated Stage 1 perform none of these steps and ask
-no reviewer-model question. Producer model or reasoning may remain useful
-diagnostic evidence, but never selects the lifecycle reviewer. Do not invoke
-`codex-current-config.mjs` for reviewer selection and do not infer a choice
-from the producer, defaults, prior reviews, or another model relationship.
+no reviewer-model question. Producer model or reasoning may be recorded when
+independently useful, but never selects the lifecycle reviewer. Do not infer a
+choice from the producer, defaults, prior reviews, or another model
+relationship.
 
 ### Optional complete-plan choice
 
@@ -49,12 +47,12 @@ A complete plan may add this owner-readable section to `design.md`:
 ```md
 ## Review configuration
 
-- **Isolated Stage 1 reviewer:** `gpt-5.6-terra`, reasoning `medium`
+- **Isolated Stage 1 reviewer:** `<supported-model>`, reasoning `<supported-level>`
 ```
 
 The section is optional and scoped only to isolated lifecycle Stage 1. Plan
 Review validates that the label is unambiguous and that its model/reasoning
-pair appears in the active harness's `supported_choices`. Missing means ask
+pair appears under Supported Codex choices below. Missing means ask
 later if isolation is selected, not choose a default. The field neither
 predicts whether isolation will occur nor configures a Fresh Reader or
 producer.
@@ -75,8 +73,8 @@ frozen condition.
 
 ### Supported Codex choices
 
-Codex accepts the exact model/reasoning pairs in the configuration's
-`stage-1-reviewer.supported_choices`. The current supported models are
+Codex accepts every pairing of the supported models and reasoning levels listed
+here. The current supported models are
 `gpt-5.6-luna`, `gpt-5.6-terra`, and `gpt-5.6-sol`; the supported reasoning
 levels are `low`, `medium`, `high`, and `xhigh`. Selection does not request
 `max`. An absent or incomplete harness definition, an unsupported plan choice,
@@ -116,19 +114,15 @@ unavailable when no independent source exposes it. Record overrides, frozen-
 condition conflicts, unsupported choices, request mismatches, fallback,
 findings, and limitations without silently substituting another selector.
 
-Unknown profiles, missing common fields, incomplete supported-choice sets,
-non-read-only permissions, and empty fallback values fail closed. If internal
-review dispatch is unavailable, use only the manual frozen-packet path. Profile
-selection grants no mutation authority.
-
-The helper at `../bin/codex-current-config.mjs` remains available for qualified
-runtime evidence, experiment forensics, and diagnostics. A helper failure must
-remain explicit and its output must not be converted into reviewer selection.
+If the active harness cannot honor one of these listed choices, stop before
+dispatch and obtain a new supported owner choice. If internal review dispatch
+is unavailable, use only the manual frozen-packet path. Reviewer selection
+grants no mutation authority.
 
 ## Keep role-specific behavior with its owner
 
 Review owns Stage 1 triggers, packets, finding labels, and advisory return.
 Documentation owns its Fresh Reader procedure. This standard does not create a
-generic worker framework, runtime broker, or lifecycle controller. A future
-harness adds one complete authoritative `supported_choices` definition and
-reuses these semantic, precedence, evidence, and role boundaries.
+generic worker framework, runtime broker, or lifecycle controller. Future
+harness support belongs in this standard and reuses these semantic,
+precedence, evidence, and role boundaries.

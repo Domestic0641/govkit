@@ -182,27 +182,21 @@ consumed with provenance and target type by the mode rules above.
 
 ### Freeze a contained packet
 
-Only after automatic Preflight selects isolated Stage 1, resolve the reviewer
-through the [isolated-agent profile standard](isolated-agent-profiles.md). That
-standard uses the applicable current explicit owner choice, otherwise the
-controlling approved plan choice, otherwise one owner question. It validates
-the exact model/reasoning pair against the active harness immediately before
-packet freeze and dispatch. Human entry and context-integrated Stage 1 perform
-no reviewer-choice resolution and ask no model question. An unsupported or
-ambiguous choice stops without dispatch or inferred substitution.
+Only after automatic Preflight selects isolated Stage 1, apply the canonical
+[selection and runtime-record rules](isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer).
+The profile standard owns the choice, validation, stop, and evidence semantics;
+this review standard owns when packet freeze and dispatch occur.
 
-The isolated Stage 1 packet identifies owner selection provenance, selected
-and requested configuration, later actual configuration when independently
-observable, and contains current normative artifacts, the change from the review baseline,
+The isolated Stage 1 packet includes the configuration record required by the
+profile standard and contains current normative artifacts, the change from the review baseline,
 the invalidated/preserved claim map, material risks, and an evidence index.
 Include only directly necessary primary evidence.
 Exclude the authoring conversation, private reasoning, superseded support
 records, full history, unrelated deltas, and repeated deterministic output
 unless a reviewed claim depends on them.
 
-Validate the packet before dispatch. Select `stage-1-reviewer` through the
-profile standard and dispatch
-exactly one internal subagent of the active harness. Never launch another
+Validate the packet, then dispatch exactly one internal subagent of the active
+harness. Never launch another
 harness or agent CLI. The subagent writes nothing, returns one labeled advisory
 packet, and terminates; never resume or follow up with it. If internal dispatch
 is unavailable, stop with the frozen manual packet and validate any returned

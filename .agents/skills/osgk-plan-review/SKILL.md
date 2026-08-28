@@ -54,7 +54,7 @@ not load it merely because it is listed.
   experiment claims that can affect plan stability.
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)
   and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
-  load and validate the profile configuration when Preflight selects isolation.
+  validate the owner choice against the standard when Preflight selects isolation.
 - The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
   [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap),
   [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),

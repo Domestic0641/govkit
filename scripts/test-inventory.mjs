@@ -1,6 +1,5 @@
 export const FAST_TEST_FILES = Object.freeze([
   'tests/adaptive-confirmations.test.mjs',
-  'tests/codex-current-config.test.mjs',
   'tests/documentation-human-readability.test.mjs',
   'tests/distribution-boundary.test.mjs',
   'tests/evidence-driven-exploration.test.mjs',
