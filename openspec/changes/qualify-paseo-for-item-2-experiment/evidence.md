@@ -235,3 +235,78 @@ Acceptance pending.**
 - **Repeated effect:** None reported.
 - **Acceptance/adjudication:** Not inferred; external gate application remains
   pending.
+
+## Later bounded forensic supplement
+
+This supplement was produced after the original qualification generation. It
+does not alter a frozen event, retrofit later knowledge into the run, apply the
+new lifecycle-review selection policy, score Paseo, or inspect Item 2's future
+corpus.
+
+### Backend reconnect and duplicate-effect check
+
+- **Source boundary:** The one local Codex rollout located deterministically by
+  the qualification change marker. Only event envelopes and bounded hashes or
+  counts were inspected; the rollout was not copied into project history.
+- **Privacy-safe identity:** Session digest `a865ec480ad45987` and source-path
+  digest `5c6f1f755b5fb88b`. These truncated one-way identifiers are forensic
+  correlation aids, not raw private thread or session identifiers.
+- **Session result:** Strong evidence of the same Codex backend session. One
+  rollout and one `session_meta` span the turns before backgrounding and after
+  reconnect, from `2026-08-28T11:29Z` through `14:22Z`. This upgrades backend
+  continuity beyond visible-conversation inference for that recorded rollout.
+- **Root continuation result:** Strong evidence of exactly one root
+  continuation in the reconnect interval: one user message, one turn context,
+  one task start, and one task completion.
+- **Duplicate-effect result:** Within the recorded root rollout, 47 bounded
+  custom-tool calls precede reconnect and 38 follow it; hash-only comparison
+  found zero exact pre/post repeats and zero duplicate calls after reconnect.
+  Repository history likewise contains no repeated qualification effect. This
+  is strong for recorded Codex commands/effects, but does not claim visibility
+  into unrecorded transport behavior.
+
+### Later runtime-configuration forensics
+
+The historical rollout metadata independently reports the producing session as
+`gpt-5.6-sol` with low reasoning and the Plan and Change reviewer rollouts as
+`gpt-5.6-sol` with medium reasoning. This is later forensic observation, not a
+fact known during the qualification. It does not turn the historical owner
+selection or harness request into actual-runtime proof at dispatch time.
+
+The original `missing_codex_home` result therefore remains correct for the
+in-run helper observation. Existing improvement
+`improvements/bugs/detect-codex-config-in-happy/improvement.md` owns the bounded
+home-discovery/invocation defect; it is not hidden inside the new reviewer-
+selection change. Future owner-controlled reviewer selection establishes who
+chooses a reviewer, while actual runtime identity still requires independent
+observation whenever an experiment claim depends on it.
+
+### Supplemental terminal interruption observation
+
+A later, separate, read-only isolated Codex subagent generation was started and
+terminally interrupted while running. Its privacy-safe supplemental identity is
+`59f28c6041985ff3`; the repository checkpoint was
+`73ae512a421269bb79d9dfaad09fe8fd45dc152`, during later Part 1 delivery and
+before any reviewed Part 1 behavior checkpoint. A subsequent root read-only Git
+status event completed. The interrupted generation remained terminal and
+produced no stale continuation, resurrection, duplicate work, or repository
+write.
+
+This is a faithful supplemental generation/abort observation, separate from
+the original qualification and not an Item 2 corpus event. Its evidence is
+strong for the active Codex agent-state boundary and limited for Paseo UI or
+transport presentation. The original E08 status-23 tool probe remains only a
+tool failure and is not reinterpreted.
+
+### Residual qualification limits
+
+- The owner experienced reconnect/progress as seamless with timely, relevant
+  notifications, but also did not notice that work was active during steering.
+  Both observations remain intact as a bounded progress-state UX ambiguity for
+  external adjudication.
+- The supplemental interruption does not prove every frontend or transport
+  failure mode. No decision-critical event was repeated for a better result.
+- No full Paseo or Codex log, transcript, raw private identity, credential,
+  hidden reasoning, or unrelated conversation was committed.
+- Item 2's future historical checkpoint corpus was not inspected, and Item 2
+  remains uninitiated.

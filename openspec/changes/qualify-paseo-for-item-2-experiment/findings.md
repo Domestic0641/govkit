@@ -5,6 +5,10 @@
 - **Cause isolation:** Not isolated.
 - **Attribution:** Unknown among Paseo, Codex harness exposure, transport, VPS environment, or another component. Paseo is not blamed merely because it is the frontend.
 - **Matched-comparison consequence:** Requested or selected labels cannot prove matched actual settings. Only independently qualified identical actual configuration across arms can neutralize the limit.
+- **Later forensic supplement:** The exact historical rollout metadata later
+  exposed producing `gpt-5.6-sol` low and reviewer `gpt-5.6-sol` medium values.
+  This is independently sourced later evidence, not knowledge available during
+  the run, and does not erase the helper's `missing_codex_home` result.
 
 ## Qualification Finding 2: Generation failure/abort challenge is unavailable
 
@@ -12,6 +16,19 @@
 - **Hard-gate relevance:** Failure/abort resurrection is not exercised by the tool probe.
 - **Cause isolation:** Not applicable; no frontend defect is asserted.
 - **Attribution:** Unavailable. This is an experiment limitation, not a Paseo, Codex, Governance Kit, transport, or VPS failure.
+- **Later supplemental result:** A distinct read-only Codex subagent generation
+  was terminally interrupted, followed by a later root event, with no stale
+  continuation, resurrection, duplicate work, or write. This supplements but
+  does not rewrite E13 and remains limited for Paseo presentation.
+
+## Qualification Finding 3: Progress-state evidence remains mixed
+
+- **Positive observation:** Reconnect/progress was seamless and notifications
+  were timely and relevant.
+- **Tension:** During steering, the owner did not notice that work was active.
+- **Disposition:** Preserve both; external adjudication decides their gate or
+  weighted meaning. The producing session does not collapse them into either a
+  perfect pass or a continuity failure.
 
 ## Change Review Stage 1 and Stage 2
 
