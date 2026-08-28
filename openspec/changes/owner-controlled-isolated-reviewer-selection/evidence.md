@@ -92,6 +92,8 @@ requested model, and actual runtime identity still depends on independent
 harness observation. The isolated review against delivery `7434ab4` used an
 agent-authored Terra-medium plan value that the owner had not selected; its
 selection provenance is invalid and its result is not accepted as compliant
-Change Review. The owner subsequently selected Sol medium explicitly, so a
-corrected review remains required. Human Acceptance remains pending and is not
-inferred.
+Change Review. The owner subsequently selected Sol medium explicitly. Final
+isolated Change Review against controlling plan `f672a66` used that current
+Direction, selected/requested Sol medium, left actual unavailable, ignored the
+Sol-low producer, and passed with no findings. Human Acceptance remains pending
+and is not inferred.
