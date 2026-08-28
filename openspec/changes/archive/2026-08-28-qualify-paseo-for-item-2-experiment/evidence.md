@@ -310,3 +310,27 @@ tool failure and is not reinterpreted.
   hidden reasoning, or unrelated conversation was committed.
 - Item 2's future historical checkpoint corpus was not inspected, and Item 2
   remains uninitiated.
+
+## Completion
+
+- **Human Acceptance 1:** Passed by the owner's explicit instruction to pass
+  the owner-observation acceptance after reviewing the recorded eleven iOS
+  observations. This confirms the observation record only; it does not decide
+  Paseo suitability.
+- **Human Acceptance 2:** Waived by the owner's exact instruction: “Waive
+  Human Acceptance 2 for qualify-paseo-for-item-2-experiment and authorize
+  archival despite its failed external adjudication, accepting the recorded
+  limitations.” The independent external adjudication was not passed: pre-score
+  admission failed, so no weighted score or 80/100 comparison was permitted.
+  The waiver does not convert that failed adjudication into a pass.
+- **Archive transaction:** `openspec archive
+  qualify-paseo-for-item-2-experiment --json --yes` succeeded once. The change
+  is archived as `2026-08-28-qualify-paseo-for-item-2-experiment`; `skip_specs:
+  true` remained applicable, so no accepted specification was synchronized.
+- **Roadmap and links:** This standalone prerequisite makes no roadmap effect.
+  Item 2 remains Ready and uninitiated. No internal Markdown or image target
+  required an archive-path rewrite.
+- **Validation and limitation:** Pre-archive strict change validation passed.
+  The completion waiver preserves the failed external adjudication and all
+  recorded evidence limitations. Completion does not initiate Item 2, score
+  Paseo, push, publish, deploy, or change the roadmap.
