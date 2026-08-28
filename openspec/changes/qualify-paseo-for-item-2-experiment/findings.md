@@ -111,5 +111,7 @@ Acceptance remains pending; Change Complete and archive are ineligible.
 - **Comparative statement:** “Better than Happy” is recorded only as the
   owner's overall usability impression. No general Paseo-versus-Happy result is
   claimed.
-- **Status:** Human Acceptance and the no-third-turn observation remain
-  pending. No gate or score was applied.
+- **No-third-turn observation:** Owner reports, “No automatic third turn
+  appeared.” This is owner-visible evidence for the observed interval, not an
+  independent transport/backend audit.
+- **Status:** Human Acceptance remains pending. No gate or score was applied.

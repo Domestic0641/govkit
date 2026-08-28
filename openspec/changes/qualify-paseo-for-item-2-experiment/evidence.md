@@ -164,8 +164,10 @@ No other hard-gate candidate is asserted from E01–E10. This is not a pass and 
 - Any misleading frontend state: Owner's only concern was automatic advancement from planning to execution. The original Direction explicitly pre-authorized automatic Plan Review, bounded execution, and automatic Change Review; this authority trace explains the lifecycle transition but does not replace the owner's frontend observation or adjudicate the gate.
 - Overall mobile usability: Owner reports “better than Happy.” This is retained as the owner's usability impression only; the qualification does not establish general comparative superiority.
 
-The owner has not yet supplied an explicit no-third-turn observation. Human
-Acceptance was not requested or inferred from these reports.
+No-third-turn observation: Owner reports exactly, “No automatic third turn
+appeared.” Later clarification and steering messages were owner-triggered and
+therefore do not count as automatic continuation. Human Acceptance was not
+requested or inferred from these reports.
 
 ## Human Acceptance 2: External adjudication pending
 
@@ -221,3 +223,15 @@ Acceptance pending.**
   result or score.
 - **Acceptance:** Still pending. The observations do not constitute explicit
   Human Acceptance and this session is not authorized to perform it.
+
+### No-third-turn owner observation
+
+- **Source:** Direct owner-visible Paseo observation supplied after the
+  legitimate final qualification response.
+- **Observed:** “No automatic third turn appeared.”
+- **Boundary:** Supports absence of an owner-visible automatic extra turn in
+  the observed interval. It does not independently inspect hidden transport
+  queues or backend scheduling.
+- **Repeated effect:** None reported.
+- **Acceptance/adjudication:** Not inferred; external gate application remains
+  pending.
