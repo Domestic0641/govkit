@@ -94,3 +94,22 @@ All four review findings are resolved. No new material defect is exposed, no
 roadmap effect applies, and `skip_specs: true` remains correct. The evidence is
 stable for owner observations and independent external adjudication. Human
 Acceptance remains pending; Change Complete and archive are ineligible.
+
+## Owner-observation review input
+
+- **Mobile burden observations:** Small multi-line composer; copying limited to
+  one paragraph at a time. Pasting, long-output navigation, reconnect/progress,
+  and notifications were reported positively.
+- **Progress ambiguity candidate:** The owner reported not noticing that work
+  was active during the steering experience, while also reporting seamless
+  progress clarity. This tension is decision-relevant to the frozen progress
+  gate but is not dispositioned by the producing session.
+- **Lifecycle-presentation concern:** The owner noticed automatic planning-to-
+  execution advancement. The original Direction supplied exact advance
+  authority, so no unauthorized transition is established; whether the
+  frontend presentation was misleading remains for external adjudication.
+- **Comparative statement:** “Better than Happy” is recorded only as the
+  owner's overall usability impression. No general Paseo-versus-Happy result is
+  claimed.
+- **Status:** Human Acceptance and the no-third-turn observation remain
+  pending. No gate or score was applied.

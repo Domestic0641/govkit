@@ -152,17 +152,20 @@ No other hard-gate candidate is asserted from E01–E10. This is not a pass and 
 
 ## Owner observations pending
 
-- Long-prompt composition/editing:
-- Paragraph/block deletion and replacement:
-- Copy from agent output:
-- Paste into composer:
-- Long-output navigation:
-- Steering-message experience:
-- Background/reconnect experience: Pre-review supporting owner observation, pending post-review confirmation or unavailability — reopened to the same visible conversation; the reconnect-request pause was latest and earlier progress remained present. Backend identity and hidden command-effect uniqueness were not independently observable.
-- Progress-state clarity:
-- Notification usefulness:
-- Any misleading frontend state:
-- Overall mobile usability:
+- Long-prompt composition/editing: Owner reports pass, with a small text box that makes multiple lines difficult to see at once.
+- Paragraph/block deletion and replacement: Owner reports pass, subject to the same small-composer visibility limitation.
+- Copy from agent output: Owner reports that only one paragraph can be copied at a time.
+- Paste into composer: Owner reports that pasting the handoff prompt from ChatGPT worked fine.
+- Long-output navigation: Owner reports that long-output navigation works fine.
+- Steering-message experience: Owner reports, “I didn’t even notice work was active.” This is preserved as an observation, not interpreted as a pass or failure.
+- Background/reconnect experience: Owner reports the experience was seamless. Earlier supporting detail states that reopening preserved the same visible conversation, with the reconnect-request pause latest and prior progress present. Backend identity and hidden command-effect uniqueness remain independently unavailable.
+- Progress-state clarity: Owner reports the experience was seamless. This sits alongside the steering observation that active work was not noticed and is left for external interpretation.
+- Notification usefulness: Owner reports notifications were very timely and relevant.
+- Any misleading frontend state: Owner's only concern was automatic advancement from planning to execution. The original Direction explicitly pre-authorized automatic Plan Review, bounded execution, and automatic Change Review; this authority trace explains the lifecycle transition but does not replace the owner's frontend observation or adjudicate the gate.
+- Overall mobile usability: Owner reports “better than Happy.” This is retained as the owner's usability impression only; the qualification does not establish general comparative superiority.
+
+The owner has not yet supplied an explicit no-third-turn observation. Human
+Acceptance was not requested or inferred from these reports.
 
 ## Human Acceptance 2: External adjudication pending
 
@@ -201,3 +204,20 @@ No gate, weighted category, score, threshold comparison, or suitability decision
 
 **Terminal state: Evidence ready for external frontend adjudication; Human
 Acceptance pending.**
+
+## Owner-observation Change Review entry
+
+- **Entry:** Human owner observations supplied after stable automatic Change
+  Review.
+- **Stage 1:** Context-integrated, as required for human review input; no
+  isolated reviewer was dispatched.
+- **Record fidelity:** All eleven fields preserve the owner's substance. Agent
+  interpretation is limited to the already-authorized lifecycle trace and the
+  explicit distinction between owner impression and comparative evidence.
+- **Potential external-review tensions:** The owner did not notice that work
+  was active during steering, while separately describing reconnect and
+  progress clarity as seamless. The small composer and one-paragraph copy
+  limit are also preserved. Change Review does not reconcile these into a gate
+  result or score.
+- **Acceptance:** Still pending. The observations do not constitute explicit
+  Human Acceptance and this session is not authorized to perform it.
