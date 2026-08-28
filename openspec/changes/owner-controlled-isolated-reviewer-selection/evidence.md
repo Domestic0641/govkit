@@ -30,7 +30,7 @@ dispatch, and does not create a new OpenSpec artifact or machine-only sidecar.
   experiment forensics, and diagnostics.
 - Owner source, selected, requested, and independently observed actual model
   and reasoning are separate. An unavailable actual value remains unavailable.
-- Codex Fresh Reader is separately fixed at `gpt-5.6-terra` medium without an
+- Codex Fresh Reader remains separately fixed at `gpt-5.6-terra` low without an
   owner question or plan/producer dependence. Its Documentation-owned trigger,
   restricted packet, fresh context, read-only permission, comprehension-only
   purpose, and unavailable-reader behavior remain intact.
@@ -41,13 +41,13 @@ dispatch, and does not create a new OpenSpec artifact or machine-only sidecar.
 - `openspec validate owner-controlled-isolated-reviewer-selection --strict`:
   passed.
 - `openspec show owner-controlled-isolated-reviewer-selection --json
-  --deltas-only`: two modified requirements; archive-applicability comparison
-  preserves the complete accepted scenario sets for `governed-review` and
-  `documentation-management`.
+  --deltas-only`: one modified `governed-review` requirement;
+  archive-applicability comparison preserves its complete accepted scenario
+  set. `documentation-management` remains unchanged.
 - Focused selection, Fresh Reader, and helper suite: 20/20 passed.
 - Full project suite: 175/175 passed, zero failures.
 - Structural search found no active producer table, operational Producer
-  selection, producer-row application, or Terra-low Fresh Reader behavior in
+  selection, producer-row application, or Terra-medium Fresh Reader behavior in
   `.openspec-kit/`, custom lifecycle skills, or tests. Negative canary strings
   remain only inside tests that assert the obsolete behavior is absent.
 - `git diff --check`: passed.
@@ -59,18 +59,30 @@ owner rule, then precedence, plan lifetime, supported choices, Fresh Reader,
 and runtime truth. One separate Documentation Fresh Reader was selected because
 the stable guidance is new and permission-heavy.
 
-- **Profile and request:** `fresh-reader`; selected/requested
-  `gpt-5.6-terra`, medium reasoning; read-only and fresh context.
-- **Actual:** Unavailable. The harness did not independently report runtime
-  identity, so selected/requested are not treated as actual.
+- **Superseded first observation:** The first delivery dispatched
+  `fresh-reader` with selected/requested `gpt-5.6-terra` medium. The owner then
+  corrected the plan to retain Terra low, so that observation is not proof of
+  the final behavior.
+- **Corrected profile:** `fresh-reader`; `gpt-5.6-terra`, low reasoning;
+  read-only and fresh context. The existing profile and role boundaries are
+  preserved.
+- **Actual:** Unavailable for both observations. The harness did not
+  independently report runtime identity, so selected/requested are not treated
+  as actual.
 - **Packet:** Only the canonical profile standard and thin consumer snippets;
   no planning rationale, evidence, history, or unrelated repository context.
-- **Result:** Passed. The reader reconstructed selection timing, precedence,
+- **Superseded result:** The reader reconstructed selection timing, precedence,
   context-integrated behavior, plan lifetime, unsupported/frozen conflicts,
   selected/requested/actual separation, producer independence, Fresh Reader
-  separation, and canonical ownership with no material finding.
+  separation, and canonical ownership with no material finding, but its
+  Terra-medium Fresh Reader statement was superseded by the owner correction.
+- **Corrected result:** A new Terra-low Fresh Reader reconstructed the owner
+  rule, three-step precedence, plan applicability, producer independence,
+  evidence separation, and fixed Terra-low Fresh Reader boundary with no
+  material comprehension finding.
 - **Limitation:** The reader intentionally did not assess repository-wide
-  discoverability or facts outside the restricted packet.
+  discoverability or facts outside the restricted packet. Its snippets also do
+  not independently prove the Documentation consumer's runtime dispatch.
 
 ## Acceptance preview and limitations
 

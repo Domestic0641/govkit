@@ -91,7 +91,7 @@ validates the owner-selected configuration.
 
 Documentation owns Fresh Reader triggers, restricted packets, comprehension
 questions, findings, and unavailable-reader limitations. Codex always requests
-`gpt-5.6-terra` with medium reasoning for `fresh-reader`. Do not ask the owner
+`gpt-5.6-terra` with low reasoning for `fresh-reader`. Do not ask the owner
 to select it, read a lifecycle plan choice, or derive it from the producer.
 
 Fresh Reader remains fresh-context, read-only, Documentation-owned, restricted

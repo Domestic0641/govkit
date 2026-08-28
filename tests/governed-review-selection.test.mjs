@@ -81,11 +81,11 @@ test('records preserve owner source, selected, requested, actual, and unavailabl
   assert.match(standard, /Leave actual\s+unavailable when no independent source exposes it/);
 });
 
-test('Fresh Reader is separate, automatic, Terra medium, and plan-independent', async () => {
+test('Fresh Reader is separate, automatic, Terra low, and plan-independent', async () => {
   const standard = await readFile(profilePath, 'utf8');
   const config = JSON.parse(await readFile('.openspec-kit/config/isolated-agent-profiles.json', 'utf8'));
   assert.deepEqual(config.harnesses.codex['fresh-reader'], {
-    model: 'gpt-5.6-terra', reasoning: 'medium'
+    model: 'gpt-5.6-terra', reasoning: 'low'
   });
   assert.match(standard, /Do not ask the owner\s+to select it, read a lifecycle plan choice, or derive it from the producer/);
   for (const phrase of ['fresh-context', 'read-only', 'Documentation-owned', 'documentation packet', 'comprehension-only']) {
