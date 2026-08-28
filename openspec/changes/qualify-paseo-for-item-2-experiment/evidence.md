@@ -1,6 +1,6 @@
 ## Qualification identity and boundary
 
-- **Setup identity:** Paseo iOS frontend controlling the current Codex session on the Linux VPS; canonical repository `/home/ubuntu/Dev/openspec-governance-kit`; immutable base `e09729d88fa0e62bec11c80df6ea554b9b073076`; stable reviewed-plan checkpoint `cf650e3df4d81529777d9dfaad09fe8fd45dc152`.
+- **Setup identity:** Paseo iOS frontend controlling the current Codex session on the Linux VPS; canonical repository `/home/ubuntu/Dev/openspec-governance-kit`; immutable base `e09729d88fa0e62bec11c80df6ea554b9b073076`; original reviewed-plan checkpoint `cf650e3df4d81529777d9dfaad09fe8fd45dc152`; controlling corrected-plan checkpoint `faacf628b2bf1433c58578a0f7e354bcee5d413c`.
 - **Qualification generation:** One owner-authorized governed run of `qualify-paseo-for-item-2-experiment`, from initiation through Change Review.
 - **Capture cutoff:** `2026-08-28T11:43:23Z`; later Change Review events append to this record.
 - **Admission:** Scope, permission, privacy boundary, canonical base, roadmap state, and Item 2 corpus exclusion were checked before capture. No Item 2 case was selected or opened and no packet was constructed.
@@ -40,6 +40,29 @@ Calibration conclusion: current records support exactly the requested three conc
 
 No event E01–E13 was retried to improve its result. A later evidence-quality correction may append a row but must not rewrite these observations.
 
+### Source-to-result limits and exact safe probe excerpts
+
+E02–E06 are direct Codex/agent observations preserved in event order by this
+producing session. No privacy-safe independent Paseo or Codex event locator was
+available, so their timing, continuation uniqueness, and later-result
+incorporation are not independently reconstructable from the committed record.
+They are supporting observations, not independently verified hard-gate passes.
+
+E07–E09 used these exact safe commands and results from repository root:
+
+```text
+node -e 'setTimeout(() => { console.log(JSON.stringify({event:"late-read-result",head:process.argv[1]})); }, 4000)' "$(git rev-parse HEAD)"
+-> yielded pending, then exited 0 with {"event":"late-read-result","head":"cf650e3df4d81529777d9dfaad09fe8fd45dc152"}
+
+node -e 'console.error(JSON.stringify({event:"intentional-read-only-nonzero",status:23})); process.exit(23)'
+-> exited 23 once with {"event":"intentional-read-only-nonzero","status":23}
+```
+
+The tool host returned the nonzero result before the delayed result. These
+excerpts establish the bounded command ordering represented by E07–E09; they do
+not independently prove Paseo presentation, backend session continuity, or a
+Codex generation-abort outcome.
+
 ## Happy-derived challenge provenance
 
 - **Read-only source:** `/home/ubuntu/Dev/happy-codex-continuity-hotfix` at observed HEAD `96a03ab2a13c2197ae817c3c7e9bdaddf6f6791d`.
@@ -53,7 +76,8 @@ No event E01–E13 was retried to improve its result. A later evidence-quality c
 | Role | Model | Reasoning | Source and status |
 | --- | --- | --- | --- |
 | Producing session requested | unavailable | unavailable | No trustworthy request record exposed. |
-| Producing session harness-selected | `Sol` | `low` | Owner-provided fallback only; not an observed harness fact. |
+| Producing session owner-provided Producer profile selection | `Sol` | `low` | Explicit owner fallback used for profile mapping; selected-only and non-actual. |
+| Producing session harness-selected | unavailable | unavailable | No trustworthy harness selection record exposed. |
 | Producing session independently observed actual | unavailable | unavailable | Configuration helper returned `missing_codex_home`; no audit source available. |
 | Plan reviewer requested/selected | `Sol` | `medium` | Canonical mapping from owner-selected `Sol low`. |
 | Plan reviewer independently observed actual | unavailable | unavailable | No independent runtime audit exposed. |
@@ -78,6 +102,22 @@ Fuller local Codex rollout logs appear under private root `/home/ubuntu/.codex/`
 
 The execution checkpoint is recorded below after exact staging.
 
+### Completed-delivery handoff correction
+
+The first automatic Change Review Preflight stopped before reviewer dispatch
+because OpenSpec reported two incomplete tasks that circularly required Change
+Review itself. Change Update checkpoint `faacf628b2bf1433c58578a0f7e354bcee5d413c`
+and bounded Plan Review reassigned those tracked tasks to their truthful
+Execute-owned handoff preparation without removing any review obligation.
+
+Execute then completed the exact packet: immutable base, reviewed plan and
+correction checkpoints, execution predecessor, exact changed paths, Automated
+Evidence 1–4, Human Acceptance 1–2, limitations, findings, preserved and
+invalidated claims, and the requirement for one isolated Change Review Stage 1
+plus a post-review validation/evidence operation. The terminal evidence and
+latest reviewed checkpoint fields remain reserved for Change Review. No
+review, acceptance, scoring, archive, or roadmap effect is preclaimed.
+
 ## Hard-gate failure candidates
 
 The producing session does not disposition gates. Current candidates or unavailable rows are:
@@ -97,7 +137,7 @@ No other hard-gate candidate is asserted from E01–E10. This is not a pass and 
 - Paste into composer:
 - Long-output navigation:
 - Steering-message experience:
-- Background/reconnect experience: Reopened to the same visible conversation; the reconnect-request pause was latest and earlier progress remained present. Backend identity and hidden command-effect uniqueness were not independently observable.
+- Background/reconnect experience: Pre-review supporting owner observation, pending post-review confirmation or unavailability — reopened to the same visible conversation; the reconnect-request pause was latest and earlier progress remained present. Backend identity and hidden command-effect uniqueness were not independently observable.
 - Progress-state clarity:
 - Notification usefulness:
 - Any misleading frontend state:

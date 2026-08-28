@@ -12,3 +12,59 @@
 - **Hard-gate relevance:** Failure/abort resurrection is not exercised by the tool probe.
 - **Cause isolation:** Not applicable; no frontend defect is asserted.
 - **Attribution:** Unavailable. This is an experiment limitation, not a Paseo, Codex, Governance Kit, transport, or VPS failure.
+
+## Change Review Stage 1 and Stage 2
+
+- **Entry and target:** Automatic new-delivery review of checkpoint
+  `2d96e4958d6d7b967573bb046c0f10ba9e77f57f` against controlling corrected plan
+  `faacf628b2bf1433c58578a0f7e354bcee5d413c` and immutable base
+  `e09729d88fa0e62bec11c80df6ea554b9b073076`.
+- **Reviewer configuration:** Current helper again returned
+  `missing_codex_home`. The owner-provided `Sol low` profile selection was
+  retained as selected-only/non-actual and mapped to one requested `Sol medium`
+  reviewer; actual reviewer configuration is unavailable.
+- **Coverage:** New first delivery; one isolated read-only Stage 1 reviewer.
+- **Limits:** Reviewer did not open private logs, inspect Item 2's future
+  corpus, construct a packet, score Paseo, or decide suitability.
+
+### Review Finding 1: Continuity claims need a checkable source-to-result boundary
+
+- **Disposition:** Accepted as a blocking evidence-quality correction.
+- **Correction:** Preserve exact safe E07–E09 commands/results and classify
+  E02–E06 as direct agent observations without an independent stable locator.
+  They may support external inspection but cannot become independently verified
+  hard-gate passes.
+- **Attribution:** Evidence-record limitation; no component cause established.
+
+### Review Finding 2: Owner fallback was mislabeled harness-selected
+
+- **Disposition:** Accepted as a blocking evidence-quality correction.
+- **Correction:** Record owner-provided Producer profile selection separately
+  and leave harness-selected and independently observed actual configuration
+  unavailable.
+- **Attribution:** Record-label defect, not a demonstrated Paseo runtime defect.
+
+### Review Finding 3: Setup identity named the superseded plan checkpoint
+
+- **Disposition:** Accepted as a blocking evidence-quality correction.
+- **Correction:** Distinguish original reviewed plan `cf650e3d…` from controlling
+  corrected plan `faacf628…`.
+- **Attribution:** Checkpoint-record defect only.
+
+### Review Finding 4: Owner-observation count and timing conflict
+
+- **Disposition:** Accepted as one bounded plan-and-evidence correction.
+- **Correction:** The frozen owner list contains eleven fields. Correct the
+  proposal's mistaken “ten” count through Change Update and label the reconnect
+  statement as pre-review supporting owner evidence pending post-review
+  confirmation or unavailability.
+- **Route:** One exposed-defect batch: Change Update -> bounded Plan Review ->
+  evidence-only Change Execute -> originating Change Review.
+- **Roadmap effect:** None. Item 2 remains Ready and uninitiated.
+
+### Stage 2 status
+
+Delivery is not yet stable because Review Finding 4 requires the exact bounded
+plan correction. Human Acceptance, external adjudication, Change Complete,
+archive, push, publication, installation, and deployment remain pending or
+unauthorized.
