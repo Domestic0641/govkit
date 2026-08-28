@@ -47,9 +47,9 @@ test('reader packet is targeted, advisory, and profile-neutral', () => {
   assert.equal(fixtures.questions.length, 2);
   assert.match(review, /conditional Fresh Reader decision/);
   assert.match(guide, /writing-evaluation procedure/);
-  assert.match(profile, /always\s+requests `gpt-5\.6-terra` with low reasoning for a fresh reader/);
+  assert.match(profile, /always requests\s+`gpt-5\.6-terra` with medium reasoning/);
   assert.equal(fixtures.profile.model, 'gpt-5.6-terra');
-  assert.equal(fixtures.profile.reasoning, 'low');
+  assert.equal(fixtures.profile.reasoning, 'medium');
 });
 
 test('generic policy has one owner and consumers remain concise', () => {

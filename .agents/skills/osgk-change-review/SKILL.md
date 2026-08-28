@@ -51,9 +51,9 @@ not load it merely because it is listed.
   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
 - **OpenSpec Explore:** Not owned here; Change Review uses its selected Stage 1
   verification mode and routes plan-changing investigation through Stage 2.
-- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
-  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
-  isolated Stage 1 validation and fallback.
+- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)
+  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
+  isolated Stage 1 owner-choice validation and fallback.
 - The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
   plus the roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
   delivery/plan boundary and bidirectional alignment.
@@ -105,8 +105,8 @@ with these exact values:
    `bounded` correction or revision stays context-integrated. Unreliable
    provenance or `unbounded` coverage stops without dispatch.
 2. For automatic isolation apply the shared contained-packet procedure. It
-   resolves the current presiding configuration through the profile standard
-   immediately before mapping and packet freeze, then dispatches exactly one
+   resolves the applicable owner-selected configuration through the profile
+   standard immediately before packet freeze, then dispatches exactly one
    internal subagent of the active harness. Never launch another harness or
    agent CLI. If internal dispatch is unavailable, stop with the frozen manual
    packet and later validate its returned identity and output contract. The

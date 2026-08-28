@@ -46,7 +46,7 @@ test('fails closed for malformed, missing-field, unsupported, and ambiguous curr
   ])), 'ambiguous_current_context');
 });
 
-test('producer guidance resolves current state only for automatic isolated Preflight', async () => {
+test('helper remains diagnostic and is not lifecycle reviewer selection authority', async () => {
   const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
   const profiles = await readFile('.openspec-kit/standards/isolated-agent-profiles.md', 'utf8');
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
@@ -54,13 +54,12 @@ test('producer guidance resolves current state only for automatic isolated Prefl
   assert.doesNotMatch(governance, /codex-current-config\.mjs|\*\*Producer:\*\*/);
   assert.doesNotMatch(operations, /codex-current-config\.mjs|producer boundary snapshot|carried producer/);
   assert.match(profiles, /codex-current-config\.mjs/);
-  assert.match(profiles, /immediately before profile mapping and packet freeze/);
-  assert.match(profiles, /Earlier transitions\s+are diagnostic and do not replace the current value or create a mixed row/);
-  assert.match(profiles, /explicit owner answer that identifies exactly one supported model and\s+reasoning row/);
-  assert.match(profiles, /owner-provided,\s+selected-only, and non-actual/);
+  assert.match(profiles, /runtime evidence, experiment forensics, and diagnostics/);
+  assert.match(profiles, /Do not invoke\s+`codex-current-config\.mjs` for reviewer selection/);
+  assert.match(profiles, /Producer model or reasoning[\s\S]*never selects the lifecycle reviewer/);
   assert.match(review, /Only after automatic Preflight selects isolated Stage 1/);
-  assert.match(review, /Human entry and context-integrated Stage 1 perform no\s+Producer lookup and do not ask for a Producer fallback/);
-  assert.match(review, /which exact supported model and reasoning row to\s+use/);
+  assert.match(review, /Human entry and context-integrated Stage 1 perform\s+no reviewer-choice resolution and ask no model question/);
+  assert.doesNotMatch(review, /operational Producer|Producer fallback|applying the mapping/);
 });
 
 function turn(timestamp, model, effort) {

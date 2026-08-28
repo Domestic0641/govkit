@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "required_profiles": [
     "stage-1-reviewer",
     "fresh-reader"
@@ -51,14 +51,24 @@
         "findings",
         "limitations"
       ],
-      "fallback": "best-suitable-isolated-or-labeled-simulated-reader"
+      "fallback": "best-suitable-isolated-or-skipped-with-limitation"
     }
   },
   "harnesses": {
     "codex": {
       "enabled": true,
       "dispatch": "internal-subagent-only",
-      "selection_authority": "../standards/isolated-agent-profiles.md#codex-selection-table"
+      "selection_authority": "../standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer",
+      "stage-1-reviewer": {
+        "supported_choices": {
+          "models": ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol"],
+          "reasoning": ["low", "medium", "high", "xhigh"]
+        }
+      },
+      "fresh-reader": {
+        "model": "gpt-5.6-terra",
+        "reasoning": "medium"
+      }
     }
   }
 }

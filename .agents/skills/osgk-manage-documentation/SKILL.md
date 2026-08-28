@@ -48,8 +48,8 @@ not load it merely because it is listed.
   criteria, packet, dispatch, skip, and disposition.
 - The documentation map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation)
   and [local-map criteria](../../../.openspec-kit/standards/documentation-map.md#when-a-project-needs-its-own-map).
-- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
-  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#keep-fresh-reader-separate-and-automatic)
+  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
   `fresh-reader` validation and unavailable-reader handling outside lifecycle review.
 - The review standard's [automatic owners](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [correction routes](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections):

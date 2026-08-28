@@ -58,7 +58,7 @@ not load it merely because it is listed.
   Preserve source-shaped alternatives, material source influence,
   external-versus-local evidence limits, and narrowing rationale; evidence
   supplies neither owner approval nor later lifecycle authority.
-- The profile standard's [selection and record rules](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+- The profile standard's [selection and record rules](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer):
   isolated Stage 1 profile selection.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
@@ -158,8 +158,8 @@ with exact values:
    planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For authorized automatic isolation apply the shared contained-packet
-   procedure. It resolves the current presiding configuration through the
-   profile standard immediately before mapping and packet freeze, then
+   procedure. It resolves the applicable owner-selected configuration through
+   the profile standard immediately before packet freeze, then
    dispatches exactly one internal subagent of the active harness. Never launch
    another harness or agent CLI. If internal dispatch is unavailable, stop with
    the frozen manual packet and later validate its returned identity and output

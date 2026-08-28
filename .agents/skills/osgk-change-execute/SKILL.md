@@ -52,7 +52,7 @@ not load it merely because it is listed.
   and [writing evaluation procedure](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing),
   plus the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
   writing, placement, and execution-owned reader evidence.
-- The profile standard's [truthful configuration record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+- The profile standard's [truthful configuration record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
   `fresh-reader` selection only, outside lifecycle Stage 1.
 - The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):

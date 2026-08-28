@@ -52,8 +52,8 @@ not load it merely because it is listed.
   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
   whenever review assesses evidence, alternatives, recommendations, or
   experiment claims that can affect plan stability.
-- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#map-semantics-to-the-active-harness)
-  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-the-actual-configuration):
+- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)
+  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
   load and validate the profile configuration when Preflight selects isolation.
 - The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
   [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap),
@@ -128,8 +128,8 @@ with these exact values:
    planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For automatic isolation apply the shared contained-packet procedure. It
-   resolves the current presiding configuration through the profile standard
-   immediately before mapping and packet freeze, then dispatches exactly one
+   resolves the applicable owner-selected configuration through the profile
+   standard immediately before packet freeze, then dispatches exactly one
    internal subagent of the active harness. Never launch another harness or
    agent CLI. If internal dispatch is unavailable, stop with the frozen manual
    packet and later validate its returned identity and output contract. The
@@ -170,6 +170,10 @@ with these exact values:
 7. Verify `isPlanningComplete`, every schema-reported artifact path and action
    context constraint, and the full nested capability paths. Do not replace
    CLI state with flat-path or top-level-only inspection.
+   When `design.md` contains an optional `Isolated Stage 1 reviewer` choice,
+   validate its one model/reasoning pair against the active harness through
+   the profile standard before declaring the plan stable. Missing is valid and
+   means ask only if a later automatic Preflight selects isolation.
 8. For every roadmap-linked complete plan, apply the shared review standard's
    roadmap alignment and response-impact procedure. Stage 1 records current
    alignment issues; Initiate and Update only supply the plan and trace.

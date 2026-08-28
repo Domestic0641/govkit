@@ -182,25 +182,18 @@ consumed with provenance and target type by the mode rules above.
 
 ### Freeze a contained packet
 
-Only after automatic Preflight selects isolated Stage 1, resolve the current
-presiding harness, model, and reasoning through the
-[isolated-agent profile standard](isolated-agent-profiles.md). Automatic entry
-is immediate continuation from the completed mutation in the same presiding
-workflow, so this current configuration is the operational Producer for
-reviewer selection. Resolve it immediately before applying the mapping and
-freezing the packet. Human entry and context-integrated Stage 1 perform no
-Producer lookup and do not ask for a Producer fallback. Missing, unsupported,
-or internally ambiguous current configuration stops automatic dispatch and
-returns one owner question: which exact supported model and reasoning row to
-use. Preserve the lookup diagnostic. After the owner supplies one unambiguous
-supported row, have the profile standard validate it, record it as
-owner-provided, selected-only, and non-actual, then resume mapping. An invalid
-or ambiguous answer remains stopped. An earlier configuration transition may
-remain diagnostic evidence but does not replace an unambiguous current value
-or create a mixed selection row.
+Only after automatic Preflight selects isolated Stage 1, resolve the reviewer
+through the [isolated-agent profile standard](isolated-agent-profiles.md). That
+standard uses the applicable current explicit owner choice, otherwise the
+controlling approved plan choice, otherwise one owner question. It validates
+the exact model/reasoning pair against the active harness immediately before
+packet freeze and dispatch. Human entry and context-integrated Stage 1 perform
+no reviewer-choice resolution and ask no model question. An unsupported or
+ambiguous choice stops without dispatch or inferred substitution.
 
-The isolated Stage 1 packet identifies that resolved Producer configuration
-and contains current normative artifacts, the change from the review baseline,
+The isolated Stage 1 packet identifies owner selection provenance, selected
+and requested configuration, later actual configuration when independently
+observable, and contains current normative artifacts, the change from the review baseline,
 the invalidated/preserved claim map, material risks, and an evidence index.
 Include only directly necessary primary evidence.
 Exclude the authoring conversation, private reasoning, superseded support
