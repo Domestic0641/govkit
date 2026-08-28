@@ -309,188 +309,255 @@ evidence SHALL NOT silently redefine intent.
 
 ### Requirement: Isolated review roles use one harness-extensible profile interface
 
-Every applicable workflow SHALL select a stable semantic profile from one
-declarative configuration surface when it runs isolated lifecycle Stage 1 or
-when a separate documentation workflow launches a fresh reader, rather than
-embed a harness-specific selector. The common profile contract SHALL define
-role, purpose, minimum capability, isolation and context-inheritance rule,
-role-scoped write and mutation boundary, packet boundary, escalation
-conditions, fallback, and the requested-versus-actual configuration record.
+Every applicable workflow SHALL apply a stable semantic profile from one
+canonical human-readable standard when it runs isolated lifecycle Stage 1 or
+when Documentation launches a Fresh Reader. The common profile contract SHALL
+define role, purpose, minimum capability, isolation, context, read-only
+permission, packet boundary, supported harness choices, fallback, and truthful
+configuration records without creating a generic worker framework.
 
-The initial configuration SHALL define `stage-1-reviewer` and the neutral
-`fresh-reader` mapping. The latter SHALL NOT make documentation fresh reading
-a lifecycle review stage. Harness mappings SHALL be additive so a future Pi
-Agent or other harness can resolve the same semantic profiles without changing
-review mode, rigor, workflow authority, packets, or disposition behavior. This
-change SHALL provide and claim support only for a Codex mapping. The
-`stage-1-reviewer` permission identifier SHALL remain exactly `read-only`
-across configuration, validation, and consumers. Its meaning forbids
-reviewed-result, review-record, disposition, route, and checkpoint writes.
+The owner SHALL be the only selection authority for an isolated lifecycle
+Stage 1 reviewer's model and reasoning. Only after automatic Review Preflight
+selects isolated Stage 1, the workflow SHALL resolve one supported choice in
+this order: an explicit choice in the current owner Direction applicable to
+this review; an explicit choice in the currently controlling owner-approved
+plan; or one owner question. It SHALL NOT inspect or infer the reviewer from
+the producer configuration, and no producer-to-reviewer mapping SHALL remain
+active or available as fallback selection behavior. Human and
+context-integrated Stage 1 SHALL NOT ask for reviewer configuration.
 
-All automatic isolated review SHALL be selected and dispatched through that
-shared interface. It SHALL have one authoritative human-readable
-producer/reviewer/reader mapping per supported harness rather than a second
-selector algorithm in workflow prose or data.
+A complete plan MAY contain an optional owner-readable model and reasoning
+choice scoped only to isolated lifecycle Stage 1. The choice SHALL be
+validated against the active harness's supported choices before the plan is
+stable and again before dispatch. Its authority SHALL last only while that
+plan and checkpoint control the reviewed work. It SHALL NOT be inherited from
+a superseded plan, archived or unrelated change, earlier review target,
+producer configuration, or Fresh Reader configuration. A missing choice SHALL
+mean ask the owner if isolation is later selected, not choose a default.
 
-When automatic Preflight selects isolated Stage 1, it MUST resolve the current
-presiding configuration compactly by harness, model, and reasoning level and
-freeze that Producer value in the reviewer packet. Reviewer selection MUST
-obtain Producer only through this conditional Preflight procedure and MUST NOT
-depend on a universal mutation declaration. For selection and evidence:
+A current explicit owner choice SHALL normally override a controlling-plan
+choice and the workflow SHALL record the override. If the configuration is a
+frozen decision-critical condition of an experiment or protected evidence
+contract, the workflow SHALL route the conflict through the owning plan or
+evidence correction mechanism instead of silently overriding it. A still-valid
+plan choice MAY apply to repeated eligible isolated reviews governed by the
+same plan unless the plan limits its lifetime, a later exact owner instruction
+replaces it, harness support changes, or decision-critical comparability makes
+it invalid.
 
-- `selected` is the mapping decision;
-- `requested` is the exact configuration sent to the harness; and
-- `actual` is the configuration the harness reports it used.
+For every isolated lifecycle reviewer, the record SHALL distinguish owner
+selection source, selected model/reasoning, requested model/reasoning sent to
+the harness, and actual model/reasoning independently reported or observed.
+Plan provenance SHALL include the controlling plan and checkpoint. A plan or
+owner choice SHALL NOT establish actual runtime identity; unavailable actual
+values SHALL remain unavailable. An ambiguous or unsupported owner answer, an
+unsupported controlling-plan choice, or an unhonorable request SHALL stop
+before dispatch without guessing or silent substitution.
 
-For Codex, the isolated-agent instructions SHALL provide one read-only helper
-that resolves the active thread's unambiguous current effective model and
-reasoning from allowlisted `turn_context` fields. The helper MAY return earlier
-effective transitions as diagnostic facts, but selection SHALL consume the
-current value. It SHALL NOT emit the thread identifier, source path, prompt or
-response content, reasoning content, credentials, token counts, or unrelated
-event metadata. Missing thread identity, no unique record, malformed input,
-missing fields, conflicting latest context, or an unsupported shape SHALL
-produce a structured failure without inferred or silent static-configuration
-fallback. After that failure, Review MUST ask the owner which exact supported
-model and reasoning row to use. An owner-supplied fallback MUST be explicitly
-identified as owner-provided, selected-only, and non-actual.
+The canonical standard SHALL define the read-only `stage-1-reviewer` and
+`fresh-reader` profiles. Codex lifecycle review SHALL expose the supported
+owner-selectable model and reasoning combinations through this single
+interface. Documentation Fresh Reader SHALL remain separate, automatic,
+fresh-context, read-only, restricted to its documentation packet,
+Documentation-owned, and comprehension-only. It SHALL request
+`gpt-5.6-terra` with low reasoning without asking the owner, and a lifecycle
+plan choice SHALL NOT change it. Its existing unavailable-reader limitation
+behavior SHALL remain intact.
 
-An automatic isolated reviewer MUST be an internal subagent of the active
-harness. The workflow MUST NOT launch another harness, a CLI agent process, or
-an external session to perform automatic independent review. When the active
-harness cannot create an internal subagent, the workflow MUST stop before
-Stage 1 and provide the exact frozen reviewer packet for the owner to paste
-into a fresh session. The presiding workflow MAY continue only after it
-receives a response satisfying that packet's identity and output contract.
-Profile selection SHALL grant no mutation authority. When a requested
-configuration cannot be honored, the workflow SHALL NOT silently substitute a
-different selector: it SHALL record selected, requested, and actual values when
-known plus the fallback, limitation, and confidence effect, then use only the
-role-owned manual packet path or another explicitly configured compliant
-internal fallback.
+An automatic isolated reviewer MUST be exactly one terminal, read-only internal
+subagent of the active harness. The workflow MUST NOT launch another harness,
+CLI agent, or external session. If internal dispatch is unavailable, it SHALL
+stop with the frozen manual packet. The reviewer SHALL write nothing and SHALL
+return only its labeled advisory packet. Selection SHALL grant no mutation
+authority.
 
-For Codex, the following table MUST be the sole model/reasoning selection
-authority for an independent reviewer and fresh documentation reader:
+No producer-discovery helper or separate profile configuration SHALL be
+required for reviewer selection. Future harness support SHALL extend the one
+canonical standard while reusing the semantic roles, precedence, evidence, and
+dispatch contracts.
 
-| Producer model | Independent reviewer | Fresh reader |
-|---|---|---|
-| Luna low | Luna medium | Terra low |
-| Luna medium | Luna high | Terra low |
-| Luna high | Luna xhigh | Terra low |
-| Luna xhigh | Luna xhigh | Terra low |
-| Terra low | Terra medium | Terra low |
-| Terra medium | Terra high | Terra low |
-| Terra high | Terra xhigh | Terra low |
-| Terra xhigh | Terra xhigh | Terra low |
-| Sol low | Sol medium | Terra low |
-| Sol medium | Sol high | Terra low |
-| Sol high | Sol xhigh | Terra low |
-| Sol xhigh | Sol xhigh | Terra low |
+#### Scenario: Context-integrated review asks no configuration question
 
-The selector MUST NOT request `max` reasoning and MUST NOT automatically move
-between model families. A harness without a complete authoritative mapping
-MUST stop with a configuration gap rather than infer one. Fresh-reader
-selection is fixed independently of producer intelligence; it is not a
-relative downgrade rule.
+- **WHEN** Preflight selects context-integrated Stage 1
+- **THEN** the workflow asks no reviewer-model question and performs no
+  lifecycle reviewer selection
 
 #### Scenario: Internal subagents are available
 
-- **WHEN** a complete review requires isolated Stage 1 and the active harness
-  supports internal subagents
-- **THEN** Preflight resolves the current presiding configuration, selects its
-  table row, and dispatches exactly one internal subagent with the frozen packet
-
-#### Scenario: Internal subagents are unavailable
-
-- **WHEN** isolated Stage 1 is required but the active harness cannot dispatch
-  an internal subagent
-- **THEN** the workflow stops and returns the frozen reviewer packet for the
-  owner to use manually in a fresh session
+- **WHEN** a complete review requires isolated Stage 1, has one supported
+  owner choice, and the active harness supports internal subagents
+- **THEN** Preflight dispatches exactly one internal reviewer with the selected
+  configuration and frozen packet
 
 #### Scenario: Another CLI agent could be launched
 
-- **WHEN** the active harness could launch another harness or agent CLI process
-  to obtain independent review
-- **THEN** it does not do so because that process is not an internal subagent
+- **WHEN** the active harness could launch another harness or agent CLI for
+  independent review
+- **THEN** it does not do so because automatic isolation requires an internal
+  subagent
+
+#### Scenario: Controlling plan preselects a reviewer
+
+- **WHEN** automatic Preflight selects isolated Stage 1 and the controlling
+  approved plan explicitly selects one supported model and reasoning pair
+- **THEN** the workflow dispatches that selected pair without reconfirmation and
+  records that plan and checkpoint as the owner-selection source
+
+#### Scenario: Isolated review has no prior owner choice
+
+- **WHEN** automatic Preflight selects isolated Stage 1 and neither current
+  Direction nor the controlling plan supplies an applicable supported choice
+- **THEN** the workflow asks which supported model and reasoning to use and
+  does not dispatch until one exact answer exists
+
+#### Scenario: Current Direction selects the reviewer
+
+- **WHEN** current owner Direction explicitly selects a supported reviewer for
+  the eligible isolated review
+- **THEN** the workflow uses it without asking again and records current
+  Direction as provenance
+
+#### Scenario: Plan choice is no longer supported
+
+- **WHEN** the controlling plan's isolated reviewer choice is unsupported by
+  the active harness at dispatch time
+- **THEN** the workflow stops before dispatch and asks for a supported owner
+  decision without guessing
+
+#### Scenario: Interactive answer is ambiguous or unsupported
+
+- **WHEN** an owner answer does not identify one supported model and reasoning
+- **THEN** the workflow remains stopped and dispatches nothing
+
+#### Scenario: Producer configuration is irrelevant
+
+- **WHEN** the producer uses any supported or unknown model and reasoning
+- **THEN** the lifecycle reviewer remains the applicable explicit owner choice
+  and no producer-to-reviewer derivation occurs
 
 #### Scenario: Producer configuration selects a reviewer
 
-- **WHEN** automatic isolated Preflight resolves the current presiding Codex
-  configuration as `Terra medium`
-- **THEN** the selected independent reviewer is `Terra high` and the selected
-  fresh reader is `Terra low`
+- **WHEN** automatic isolated Preflight knows the producer configuration
+- **THEN** that fact does not select the reviewer; only the applicable explicit
+  owner choice does
 
 #### Scenario: Producer already uses xhigh
 
-- **WHEN** isolated Preflight resolves Luna, Terra, or Sol at `xhigh` as the
-  current presiding configuration
-- **THEN** the independent reviewer keeps the same model at `xhigh` and never
-  requests `max`
-
-#### Scenario: Requested and actual configurations differ
-
-- **WHEN** the harness reports an actual reviewer configuration different from
-  the selected or requested configuration
-- **THEN** the evidence records all three values and the presiding workflow
-  applies the declared mismatch rule rather than silently claiming compliance
+- **WHEN** the producer uses xhigh reasoning
+- **THEN** reviewer reasoning remains the applicable owner choice and is not
+  raised, capped, or otherwise derived from the producer
 
 #### Scenario: Independent review launches in Codex
 
-- **WHEN** Codex requires isolated Stage 1 and has internal subagents
-- **THEN** it resolves the current presiding configuration through the shared
-  helper, applies the producer row, and launches one internal reviewer with the
-  selected configuration
+- **WHEN** Codex requires isolated Stage 1, has internal subagents, and has one
+  supported explicit owner choice
+- **THEN** it launches one internal reviewer with that selected/requested
+  configuration without invoking producer discovery
 
 #### Scenario: Context-integrated review needs no Producer lookup
 
-- **WHEN** human entry or proportional routing selects context-integrated Stage 1
-- **THEN** the workflow does not invoke current-configuration discovery for
-  reviewer selection and does not add Producer to the governed declaration
+- **WHEN** human entry or proportional routing selects context-integrated
+  Stage 1
+- **THEN** the workflow performs neither producer lookup nor reviewer-choice
+  resolution
 
 #### Scenario: Earlier thread transition is diagnostic
 
-- **WHEN** the Codex helper returns one unambiguous current configuration plus
-  an earlier effective transition in the same thread
-- **THEN** isolated Preflight selects from the current configuration and may
-  retain the transition as diagnostic evidence without creating a mixed row
+- **WHEN** runtime evidence reports an earlier model transition
+- **THEN** it may remain diagnostic evidence but has no lifecycle reviewer
+  selection effect
 
 #### Scenario: Current presiding configuration is unavailable
 
-- **WHEN** automatic Preflight selects isolated Stage 1 but the helper cannot
-  establish one supported current configuration
-- **THEN** automatic reviewer selection stops with a structured configuration
-  gap, asks the owner for an exact supported model and reasoning row, records
-  the answer as owner-provided selected-only and non-actual, and resumes only
-  after one unambiguous supported answer without emitting session content or
-  an inferred static value
+- **WHEN** the producer's current model or reasoning cannot be established
+- **THEN** eligible owner-selected reviewer dispatch is unaffected while the
+  unavailable producer fact remains unavailable
+
+#### Scenario: Prior plan is superseded
+
+- **WHEN** an older plan selected a reviewer but a newer controlling plan does
+  not
+- **THEN** the older choice is not inherited and an eligible isolated review
+  asks the owner
+
+#### Scenario: Same plan governs a repeated review
+
+- **WHEN** the same still-valid controlling plan explicitly selects a reviewer
+  for repeated isolated Stage 1 reviews and no invalidating condition applies
+- **THEN** a later eligible isolated review may reuse that approved choice
+  without reconfirmation
+
+#### Scenario: Current owner choice overrides the plan
+
+- **WHEN** current Direction selects a different supported reviewer and no
+  frozen evidence contract prevents the change
+- **THEN** the workflow uses and records the current choice as an override
+
+#### Scenario: Frozen experiment conflicts with an override
+
+- **WHEN** current Direction conflicts with model/reasoning frozen as a
+  decision-critical evidence condition
+- **THEN** the workflow routes the conflict through the owning correction
+  mechanism and does not silently dispatch under either choice
+
+#### Scenario: Requested and actual configurations differ
+
+- **WHEN** the harness reports an actual configuration different from the
+  owner-selected or requested configuration
+- **THEN** evidence records owner source, selected, requested, and actual
+  separately and applies the declared mismatch rule
+
+#### Scenario: Actual configuration is unavailable
+
+- **WHEN** no independent runtime source establishes the reviewer's actual
+  model or reasoning
+- **THEN** actual remains unavailable even when selected and requested values
+  match
 
 #### Scenario: Profile permission is validated
 
 - **WHEN** an isolated semantic profile is selected
-- **THEN** the presiding workflow validates its read-only permissions and
-  response contract before dispatch
+- **THEN** Preflight validates read-only permission and the response contract
+  before dispatch
+
+#### Scenario: Fresh Reader launches
+
+- **WHEN** Documentation selects a Codex Fresh Reader under its existing
+  trigger
+- **THEN** it requests `gpt-5.6-terra` low without an owner question and
+  retains its read-only restricted comprehension contract
 
 #### Scenario: Separate fresh-reader work launches in Codex
 
-- **WHEN** Codex dispatches a separate documentation fresh reader
-- **THEN** it requests Terra/low through the shared profile interface
+- **WHEN** Codex dispatches a separate Documentation Fresh Reader
+- **THEN** it requests Terra low through the shared profile interface
+  without consulting lifecycle plan or producer configuration
 
 #### Scenario: Requested selector is unavailable
 
-- **WHEN** the harness cannot satisfy the selected reviewer configuration
-- **THEN** it records the gap and stops or uses the declared manual packet path
-  rather than silently substituting another selector
+- **WHEN** the harness cannot honor the owner-selected reviewer configuration
+- **THEN** it records selected and requested values plus the gap and stops on
+  the manual packet path without silent substitution
+
+#### Scenario: Internal subagents are unavailable
+
+- **WHEN** an eligible isolated lifecycle review has a supported owner choice
+  but the active harness cannot dispatch an internal subagent
+- **THEN** the workflow stops with the frozen manual packet instead of
+  launching another harness or agent CLI
 
 #### Scenario: Another harness is configured later
 
-- **WHEN** another harness gains automated isolated-review support
-- **THEN** it adds one complete authoritative table while reusing the semantic
-  role and evidence contract
+- **WHEN** another harness gains isolated-review support
+- **THEN** it adds one complete authoritative supported-choice definition and
+  reuses the owner-selection, evidence, and role contracts
 
 #### Scenario: Harness has no mapping
 
-- **WHEN** the active harness has no complete authoritative mapping
-- **THEN** automatic selector inference stops with a configuration gap
+- **WHEN** the active harness has no complete authoritative supported-choice
+  definition
+- **THEN** isolated dispatch stops with a configuration gap rather than
+  inferring a reviewer
 
 ### Requirement: Roadmap and Plan Review rigor is proportional in every mode
 

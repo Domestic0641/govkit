@@ -125,5 +125,22 @@ selection provenance is invalid and its result is not accepted as compliant
 Change Review. The owner subsequently selected Sol medium explicitly. Final
 isolated Change Review against controlling plan `f672a66` used that current
 Direction, selected/requested Sol medium, left actual unavailable, ignored the
-Sol-low producer, and passed with no findings. Human Acceptance remains pending
-and is not inferred.
+Sol-low producer, and passed with no findings. At that review checkpoint Human
+Acceptance remained pending and was not inferred.
+
+## Human Acceptance and completion
+
+- **Human Acceptance:** Accepted. After the final non-redundancy correction and
+  stable Change Review, the owner instructed: “Complete.”
+- **Completion guard:** OpenSpec reported planning complete, all 11 tasks
+  complete, strict validation passing, one modified `governed-review` delta,
+  and a clean accepted-delivery checkpoint
+  `6af5ddf16ff7840972c9ffcbeb5dca824cf18206`.
+- **Archive transaction:** `openspec archive
+  owner-controlled-isolated-reviewer-selection --json --yes` succeeded once.
+  It synchronized one modified governed-review requirement and archived the
+  change as `2026-08-28-owner-controlled-isolated-reviewer-selection`.
+- **Roadmap/link effects:** None. The change is standalone and its Markdown
+  inventory contained no links requiring archive relocation.
+- **Publication:** No push, publication, installation, deployment, or successor
+  work occurred.
