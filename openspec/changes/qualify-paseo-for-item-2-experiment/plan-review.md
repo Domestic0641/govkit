@@ -80,3 +80,40 @@ owner's original sequence provides exact Change Execute authority for this
 reviewed qualification only, followed automatically by Change Review. Human
 Acceptance, suitability adjudication, Item 2 initiation, archive, push,
 publication, installation, and deployment remain unauthorized.
+
+### Post-execution task-placement correction
+
+Change Review Preflight correctly rejected the first delivery handoff because
+Tasks 4.3 and 4.4 required Change Review and its final checkpoint while still
+remaining incomplete execution-tracked OpenSpec tasks. That circular placement
+made completed delivery mechanically impossible even though the planned
+evidence work was finished.
+
+The bounded correction preserves every review, evidence, terminal-state, and
+authority obligation while assigning the tracked tasks to Execute's actual
+boundary: prepare and automatically hand off the exact completed-delivery
+packet, and reserve the review-owned evidence fields without performing or
+prejudging review. Change Review still must dispatch its selected Stage 1,
+incorporate the result, perform post-review validation, write the final
+checkpoint and terminal state, and leave Human Acceptance pending.
+
+The correction changes no capability, evidence meaning, acceptance rule,
+roadmap relationship, permission, risk, or external effect. Because the stable
+plan checkpoint already has a dependent execution commit, this correction uses
+one linked `update:` successor rather than rewriting either predecessor. It
+returns automatically to bounded Plan Review, then to Change Execute for the
+two corrected ledger rows, and finally to the originating Change Review.
+
+### Bounded Plan Review of task-placement correction
+
+Context-integrated Stage 1 rechecked only Tasks 4.3–4.4, their lifecycle
+owners, the handoff sequence, and dependent evidence/acceptance boundaries.
+The corrected rows are execution-completable, preserve all mandatory Change
+Review work, and do not pre-mark review, terminal readiness, or acceptance.
+OpenSpec preflight and strict validation pass; focused feature-policy and
+planning-readability checks pass 8/8; `git diff --check` passes.
+
+The corrected plan is stable at the linked Update checkpoint. Existing bounded
+Execute authority resumes for those two ledger rows and must return the
+completed packet automatically to the originating Change Review. No isolated
+Plan Review reviewer is warranted for this bounded correction.
