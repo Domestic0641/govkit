@@ -16,8 +16,8 @@ truthful about what was selected, requested, and actually observed.
 - Add an optional, owner-readable plan surface for the isolated Stage 1
   reviewer model and reasoning; a missing choice creates no default.
 - Remove the producer-to-reviewer selection ladder and all active lifecycle
-  dependence on producer configuration while preserving independent runtime
-  diagnostics and evidence uses.
+  dependence on producer configuration. Remove the unreliable current-config
+  helper because no active operational consumer remains.
 - Keep owner-selected, harness-requested, and independently observed actual
   configuration distinct, including plan/checkpoint provenance and unavailable
   actual values.
@@ -42,13 +42,13 @@ None.
 
 ## Impact
 
-The change affects the canonical isolated-agent profile standard and
-configuration, shared review routing and contained-packet rules, the
+The change affects the canonical isolated-agent profile standard, shared
+review routing and contained-packet rules, the
 owner-readable complete-plan surface, thin Plan Review, Change Review, and
 Roadmap Review consumers, governed-review and documentation requirements, and
-focused selection/Fresh Reader tests. It preserves
-`.openspec-kit/bin/codex-current-config.mjs` for qualified diagnostics and
-runtime-evidence consumers while removing its reviewer-selection coupling.
+focused selection/Fresh Reader tests. Supported lifecycle choices and the
+fixed Fresh Reader request remain in the human-readable canonical standard;
+the redundant profile JSON and unreliable current-config helper are removed.
 
 This is a standalone owner objective. It does not alter the deterministic
 action-packet roadmap, initiate Item 2, rewrite the historical Paseo

@@ -1,8 +1,8 @@
 ## 1. Canonical selection authority
 
 - [x] 1.1 Replace the producer-to-reviewer ladder in `.openspec-kit/standards/isolated-agent-profiles.md` with the owner-choice rule, precedence, plan applicability, override/frozen-evidence conflict handling, supported-choice validation, and distinct selection/request/actual records.
-- [x] 1.2 Update `.openspec-kit/config/isolated-agent-profiles.json` so it declares supported owner-selectable Codex lifecycle reviewer choices and preserves the separate fixed `gpt-5.6-terra` low Fresh Reader without duplicating dispatch precedence.
-- [x] 1.3 Preserve `.openspec-kit/bin/codex-current-config.mjs` and its valid diagnostic/evidence responsibilities while removing every active lifecycle reviewer-selection dependency on producer discovery.
+- [x] 1.2 Keep supported owner-selectable Codex lifecycle choices and the fixed `gpt-5.6-terra` low Fresh Reader in the canonical human-readable profile standard; remove the redundant profile JSON after proving it has no runtime consumer.
+- [x] 1.3 Remove `.openspec-kit/bin/codex-current-config.mjs` and its dedicated tests after proving no active operational consumer remains; preserve historical evidence and the existing improvement record.
 
 ## 2. Plan and review workflow integration
 
@@ -15,5 +15,5 @@
 
 - [x] 3.1 Replace producer-ladder assertions in `tests/governed-review-selection.test.mjs` with focused tests for current choice, plan choice, ask/unsupported stops, producer independence, supersession, reuse, override/frozen conflict, and selected/requested/actual separation.
 - [x] 3.2 Preserve Fresh Reader fixtures and tests at Terra low while verifying fresh context, read-only permissions, restricted packet, Documentation ownership, trigger, comprehension purpose, and unavailable-reader handling.
-- [x] 3.3 Add structural non-duplication checks proving one canonical selection owner, no active producer-to-reviewer ladder, and thin lifecycle consumers; retain helper tests for its remaining responsibilities.
+- [x] 3.3 Add structural non-duplication checks proving one canonical selection owner, no active producer-to-reviewer ladder, no obsolete helper/config references, and thin lifecycle consumers.
 - [x] 3.4 Run narrow selection and Fresh Reader tests, distribution/payload checks, broader relevant project tests, strict OpenSpec validation, archive-applicability comparison, documentation in-context evaluation and qualified Fresh Reader check, privacy/scope inspection, and `git diff --check`; record exact evidence and limitations.

@@ -2,8 +2,8 @@
 
 ### Requirement: Isolated review roles use one harness-extensible profile interface
 
-Every applicable workflow SHALL select a stable semantic profile from one
-declarative configuration surface when it runs isolated lifecycle Stage 1 or
+Every applicable workflow SHALL apply a stable semantic profile from one
+canonical human-readable standard when it runs isolated lifecycle Stage 1 or
 when Documentation launches a Fresh Reader. The common profile contract SHALL
 define role, purpose, minimum capability, isolation, context, read-only
 permission, packet boundary, supported harness choices, fallback, and truthful
@@ -47,7 +47,7 @@ values SHALL remain unavailable. An ambiguous or unsupported owner answer, an
 unsupported controlling-plan choice, or an unhonorable request SHALL stop
 before dispatch without guessing or silent substitution.
 
-The initial configuration SHALL define the read-only `stage-1-reviewer` and
+The canonical standard SHALL define the read-only `stage-1-reviewer` and
 `fresh-reader` profiles. Codex lifecycle review SHALL expose the supported
 owner-selectable model and reasoning combinations through this single
 interface. Documentation Fresh Reader SHALL remain separate, automatic,
@@ -64,11 +64,10 @@ stop with the frozen manual packet. The reviewer SHALL write nothing and SHALL
 return only its labeled advisory packet. Selection SHALL grant no mutation
 authority.
 
-The current-configuration helper MAY remain available for independently useful
-runtime evidence, experiment qualification, and diagnostics, but lifecycle
-reviewer selection SHALL NOT call or depend on it. Future harness support SHALL
-add one complete authoritative supported-choice definition while reusing the
-semantic roles, precedence, evidence, and dispatch contracts.
+No producer-discovery helper or separate profile configuration SHALL be
+required for reviewer selection. Future harness support SHALL extend the one
+canonical standard while reusing the semantic roles, precedence, evidence, and
+dispatch contracts.
 
 #### Scenario: Context-integrated review asks no configuration question
 
@@ -93,8 +92,8 @@ semantic roles, precedence, evidence, and dispatch contracts.
 #### Scenario: Controlling plan preselects a reviewer
 
 - **WHEN** automatic Preflight selects isolated Stage 1 and the controlling
-  approved plan explicitly selects supported Terra medium
-- **THEN** the workflow dispatches Terra medium without reconfirmation and
+  approved plan explicitly selects one supported model and reasoning pair
+- **THEN** the workflow dispatches that selected pair without reconfirmation and
   records that plan and checkpoint as the owner-selection source
 
 #### Scenario: Isolated review has no prior owner choice

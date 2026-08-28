@@ -147,3 +147,29 @@ independently observed.
 - **Result:** Pass with no findings. Fresh Reader remains separate at Terra
   low; the corrected plan is coherent, supported, and Apply-ready for the
   bounded review correction.
+
+## Non-redundancy correction
+
+The owner rejected the concrete Terra-medium plan example, questioned the
+unreliable current-config helper and profile JSON, and required proof that
+shared review prose repeats canonical selection content only when necessary.
+
+- **Changed meaning:** The optional plan example uses supported-model and
+  supported-level placeholders. The canonical human-readable profile standard
+  directly owns supported choices and the fixed Fresh Reader request. The
+  unused profile JSON, inconsistent helper, and helper-only tests are removed.
+- **Consumer proof:** Repository-wide active-consumer search found no workflow
+  invocation of the helper and no runtime reader of the JSON; only their own
+  tests and this change's records referenced them. Historical records and the
+  existing helper-defect improvement remain unchanged.
+- **Repetition proof:** `review-and-response.md` previously repeated the full
+  current-Direction/plan/ask precedence, validation stops, and configuration
+  fields. Those meanings belong to the profile standard and are removed from
+  the consumer. The remaining review prose is justified local behavior only:
+  it says resolution occurs after isolated Preflight and that Review owns
+  packet freeze and dispatch, then links to the canonical owner for all choice,
+  validation, stop, and evidence semantics.
+- **Plan Review:** Bounded and context-integrated. This correction reduces
+  surfaces and does not alter the owner-selection outcome, so no isolated
+  reviewer selection or dispatch occurs. The plan remains coherent and
+  Apply-ready under the existing within-plan correction authority.
