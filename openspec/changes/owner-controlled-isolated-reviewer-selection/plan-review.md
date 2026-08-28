@@ -112,3 +112,38 @@ the now-stale reviewer and accepted an exact protected-plan correction.
 - **Validation:** Structured Status remains complete, strict validation and
   `git diff --check` passed.
 - **Result:** Stable and Apply-ready for the exact authorized remediation.
+
+## Owner-selection provenance correction
+
+The owner later identified that the agent-authored Terra-medium lifecycle
+reviewer line had never been explicitly chosen by the owner. Automatic plan
+review did not convert that agent-authored value into an owner selection. The
+resulting Plan Review and Change Review dispatches therefore had invalid
+selection provenance and cannot establish compliant isolated review.
+
+The owner's subsequent exact Direction selects `gpt-5.6-sol` with medium
+reasoning. The optional plan line is corrected to that value. This correction
+does not derive Sol medium from the producing Sol-low configuration; its sole
+authority is the current explicit owner Direction. Bounded Plan Review
+validates and preserves the supported plan field without resolving or
+dispatching a reviewer. The required eligible isolated Change Review uses the
+current explicit Sol-medium selection and records selected, requested, and
+actual configuration separately, leaving actual unavailable unless
+independently observed.
+
+### Corrected selection Plan Review result
+
+- **Checkpoint reviewed:** `edc2cd0d942b357e4610142158bff4f37215df0a`
+  before this review-record amendment.
+- **Coverage:** Bounded, context-integrated Stage 1 and presiding Stage 2. The
+  exact plan-field and provenance correction is not effectively new, so no
+  isolated reviewer was eligible or dispatched and no reviewer choice was
+  resolved for this pass.
+- **Superseded observation:** An ineligible Sol-medium isolated Plan Review was
+  initially dispatched and reported no findings. Its mode contradicted the
+  bounded-review rule, so it is not used as plan-stability evidence.
+- **Producer independence:** The Sol-low producer was not consulted or used for
+  any selection.
+- **Result:** Pass with no findings. Fresh Reader remains separate at Terra
+  low; the corrected plan is coherent, supported, and Apply-ready for the
+  bounded review correction.

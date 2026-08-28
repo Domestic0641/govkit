@@ -89,8 +89,9 @@ the stable guidance is new and permission-heavy.
 Automated evidence supports the delivered behavior within the repository and
 test harness. It does not establish that every external harness will honor a
 requested model, and actual runtime identity still depends on independent
-harness observation. Corrected isolated Change Review passed with no findings
-against delivery `7434ab4` and controlling plan `0488cc1`; its reviewer came
-from the approved plan at selected/requested Terra medium, with actual
-configuration unavailable. Human Acceptance remains pending and is not
+harness observation. The isolated review against delivery `7434ab4` used an
+agent-authored Terra-medium plan value that the owner had not selected; its
+selection provenance is invalid and its result is not accepted as compliant
+Change Review. The owner subsequently selected Sol medium explicitly, so a
+corrected review remains required. Human Acceptance remains pending and is not
 inferred.

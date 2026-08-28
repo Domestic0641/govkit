@@ -35,7 +35,7 @@ obsolete.
 
 ## Review configuration
 
-- **Isolated Stage 1 reviewer:** `gpt-5.6-terra`, reasoning `medium`
+- **Isolated Stage 1 reviewer:** `gpt-5.6-sol`, reasoning `medium`
 
 This explicit choice is approved with this plan and applies to eligible
 isolated Plan Review and Change Review for this change while this checkpointed

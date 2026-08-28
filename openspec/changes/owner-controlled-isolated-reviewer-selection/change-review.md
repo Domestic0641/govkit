@@ -1,5 +1,17 @@
 # Change Review
 
+> **Invalidated review:** The owner did not select the Terra-medium reviewer
+> recorded below. The agent authored that plan value and incorrectly treated
+> automatic plan review as owner approval. This review does not satisfy the
+> owner-selection requirement. A corrected Sol-medium review is required.
+
+> **Corrected-review finding:** The first Sol-medium Change Review found that
+> the immediately preceding bounded Plan Review had been incorrectly recorded
+> and performed as isolated. That plan pass has now been reperformed in the
+> presiding context, with no reviewer selection or dispatch. The implementation
+> otherwise passed all review checks; final corrected Change Review remains
+> required.
+
 ## Review frame
 
 - **Immutable base:** `696eb0637906f69a4fe3dd1d3fc1b586d5a79619`
