@@ -117,3 +117,29 @@ The corrected plan is stable at the linked Update checkpoint. Existing bounded
 Execute authority resumes for those two ledger rows and must return the
 completed packet automatically to the originating Change Review. No isolated
 Plan Review reviewer is warranted for this bounded correction.
+
+### Change Review Finding 4 plan correction
+
+The proposal incorrectly described the frozen owner-observation list as ten
+fields even though the owner supplied eleven. Change Review accepted one exact
+correction: change the count to eleven without changing the fields, their
+meaning, acceptance timing, or external adjudication boundary. The supporting
+reconnect observation remains execution evidence pending post-review owner
+confirmation or unavailability; it is not inferred Human Acceptance.
+
+This factual count repair changes no protected outcome, capability,
+architecture, evidence rule, permission, risk, roadmap relationship, or
+external effect. It returns to bounded Plan Review, then evidence-only Execute,
+then the originating Change Review.
+
+### Bounded Plan Review of owner-observation count
+
+Context-integrated Stage 1 compared the corrected proposal with the owner's
+frozen eleven-field list and the unchanged evidence template. The count now
+matches; no field, timing, meaning, acceptance boundary, or external-scoring
+rule changed. Strict OpenSpec validation passes, focused planning checks pass
+8/8, and `git diff --check` passes. No new defect is exposed.
+
+The corrected plan is stable. Existing evidence-only Execute authority resumes
+for the exact Change Review findings and returns automatically to the
+originating Change Review; no isolated Plan Review reviewer is warranted.

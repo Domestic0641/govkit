@@ -85,7 +85,7 @@ present; the Happy checkout is unchanged by this run.
 ### Human Acceptance 1: Owner supplies the iOS frontend observations
 
 After independent Change Review, the owner supplies or explicitly leaves
-unavailable the ten fields under `Owner observations pending`. Expected: only
+unavailable the eleven fields under `Owner observations pending`. Expected: only
 the owner supplies these observations; the producing session does not infer
 them.
 
