@@ -68,3 +68,29 @@ Delivery is not yet stable because Review Finding 4 requires the exact bounded
 plan correction. Human Acceptance, external adjudication, Change Complete,
 archive, push, publication, installation, and deployment remain pending or
 unauthorized.
+
+### Evidence-only correction result
+
+All four accepted findings are corrected within the reviewed plan. The
+proposal now names eleven owner fields; evidence preserves exact safe probe
+commands and their limits; agent-only continuity claims are not promoted to
+independently reconstructable proof; runtime roles are separated truthfully;
+the current controlling plan checkpoint is explicit; and the reconnect entry
+is supporting evidence rather than inferred acceptance. No experiment event,
+score, gate disposition, roadmap fact, Item 2 state, or owner observation was
+changed or repeated. The corrected delivery returns automatically to the
+originating Change Review for bounded recheck.
+
+### Originating Change Review bounded return
+
+Context-integrated Stage 1 rechecked the four corrected surfaces and their
+dependent proof. Exact command excerpts now support the bounded tool-ordering
+claim; unsupported continuity independence is explicit; runtime role labels
+are truthful; controlling checkpoint identity is current; and the proposal and
+evidence agree on eleven owner fields and acceptance timing. The mandatory
+post-review operation passed without repeating an experiment event.
+
+All four review findings are resolved. No new material defect is exposed, no
+roadmap effect applies, and `skip_specs: true` remains correct. The evidence is
+stable for owner observations and independent external adjudication. Human
+Acceptance remains pending; Change Complete and archive are ineligible.

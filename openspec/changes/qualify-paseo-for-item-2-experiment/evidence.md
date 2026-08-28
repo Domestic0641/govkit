@@ -1,6 +1,6 @@
 ## Qualification identity and boundary
 
-- **Setup identity:** Paseo iOS frontend controlling the current Codex session on the Linux VPS; canonical repository `/home/ubuntu/Dev/openspec-governance-kit`; immutable base `e09729d88fa0e62bec11c80df6ea554b9b073076`; original reviewed-plan checkpoint `cf650e3df4d81529777d9dfaad09fe8fd45dc152`; controlling corrected-plan checkpoint `faacf628b2bf1433c58578a0f7e354bcee5d413c`.
+- **Setup identity:** Paseo iOS frontend controlling the current Codex session on the Linux VPS; canonical repository `/home/ubuntu/Dev/openspec-governance-kit`; immutable base `e09729d88fa0e62bec11c80df6ea554b9b073076`; original reviewed-plan checkpoint `cf650e3df4d81529777d9dfaad09fe8fd45dc152`; task-placement correction `faacf628b2bf1433c58578a0f7e354bcee5d413c`; controlling corrected-plan checkpoint `413734f8fe66d7d3a816061611f3c8e1fc720289`.
 - **Qualification generation:** One owner-authorized governed run of `qualify-paseo-for-item-2-experiment`, from initiation through Change Review.
 - **Capture cutoff:** `2026-08-28T11:43:23Z`; later Change Review events append to this record.
 - **Admission:** Scope, permission, privacy boundary, canonical base, roadmap state, and Item 2 corpus exclusion were checked before capture. No Item 2 case was selected or opened and no packet was constructed.
@@ -118,6 +118,27 @@ plus a post-review validation/evidence operation. The terminal evidence and
 latest reviewed checkpoint fields remain reserved for Change Review. No
 review, acceptance, scoring, archive, or roadmap effect is preclaimed.
 
+### Change Review evidence-correction return
+
+Originating Change Review accepted four evidence-fidelity findings at reviewed
+delivery checkpoint `8cc4cc77486ec9817de0b9640f8a3998ef1b0c77`.
+Change Update and bounded Plan Review corrected the only plan defect—the
+eleven-field owner-observation count—at controlling checkpoint
+`413734f8fe66d7d3a816061611f3c8e1fc720289`. Execute applied no new observation
+and reran no experiment event. It only preserved the exact E07–E09 commands,
+narrowed E02–E06 to non-independently-reconstructable agent observations,
+separated owner profile selection from harness selection, corrected checkpoint
+identity, and labeled reconnect evidence as pre-review support pending owner
+confirmation or unavailability.
+
+The mandatory post-review operation completed at `2026-08-28T12:06:00Z`:
+existing-change preflight and 17/17 structured task progress passed; strict
+OpenSpec validation passed; focused feature-policy, planning-readability, and
+project-evidence checks passed 11/11; `git diff --check` passed; and bounded
+privacy inspection found only the deliberately generic local log root and the
+explicit statement that private session/thread identities were excluded. No
+decision-critical experiment event was repeated.
+
 ## Hard-gate failure candidates
 
 The producing session does not disposition gates. Current candidates or unavailable rows are:
@@ -146,3 +167,37 @@ No other hard-gate candidate is asserted from E01–E10. This is not a pass and 
 ## Human Acceptance 2: External adjudication pending
 
 No gate, weighted category, score, threshold comparison, or suitability decision has been calculated. Human Acceptance and external adjudication remain pending.
+
+## Change Review bounded return
+
+- **Target:** Evidence-only correction checkpoint
+  `b2d90a16cd5fc90e640108f2e2cc8c9ab1c8347a` against originating reviewed
+  delivery `8cc4cc77486ec9817de0b9640f8a3998ef1b0c77` and controlling corrected plan
+  `413734f8fe66d7d3a816061611f3c8e1fc720289`.
+- **Mode:** Bounded, context-integrated Stage 1. The automatic first-delivery
+  isolated reviewer already supplied the one permitted Stage 1 for this target;
+  no second reviewer was dispatched.
+- **Automated Evidence 1:** Supported within tested conditions. Calibration
+  facts retain exact canonical source anchors and do not claim authority.
+- **Automated Evidence 2:** Supported only at the recorded boundary. E07–E09
+  have exact safe commands/results; E02–E06 are direct agent observations that
+  lack independent stable locators and therefore cannot independently pass a
+  hard gate.
+- **Automated Evidence 3:** Supported as a limitation record. Owner-selected,
+  harness-selected, requested, and independently observed actual roles are no
+  longer conflated; actual configuration remains unavailable.
+- **Automated Evidence 4:** Passed. Scope isolation, 17/17 tasks, strict
+  validation, focused checks, privacy inspection, unchanged Item 2, and
+  unchanged Happy working state are preserved.
+- **Review findings:** All four accepted evidence-fidelity findings are
+  resolved. No new or exposed defect remains within the one allowed batch.
+- **Outcome:** The agent-produced evidence is internally coherent and ready to
+  receive the remaining owner observations and independent external
+  adjudication. This is not a hard-gate pass, score, suitability decision, or
+  Human Acceptance.
+- **Checkpoint identity:** The final review-amended `execute:` checkpoint is
+  reported in the governance handoff rather than embedded as a self-referential
+  hash in this file.
+
+**Terminal state: Evidence ready for external frontend adjudication; Human
+Acceptance pending.**
