@@ -1,0 +1,108 @@
+## Qualification identity and boundary
+
+- **Setup identity:** Paseo iOS frontend controlling the current Codex session on the Linux VPS; canonical repository `/home/ubuntu/Dev/openspec-governance-kit`; immutable base `e09729d88fa0e62bec11c80df6ea554b9b073076`; stable reviewed-plan checkpoint `cf650e3df4d81529777d9dfaad09fe8fd45dc152`.
+- **Qualification generation:** One owner-authorized governed run of `qualify-paseo-for-item-2-experiment`, from initiation through Change Review.
+- **Capture cutoff:** `2026-08-28T11:43:23Z`; later Change Review events append to this record.
+- **Admission:** Scope, permission, privacy boundary, canonical base, roadmap state, and Item 2 corpus exclusion were checked before capture. No Item 2 case was selected or opened and no packet was constructed.
+- **Terminal-result owner:** This session records evidence readiness only. An external reviewer owns hard-gate and weighted adjudication after owner observations.
+
+## Automated Evidence 1: Canonical calibration facts retain truthful provenance
+
+**Result: passed for the calibration question.**
+
+| Fact | Direct source | Smallest supporting observation | Limitation |
+| --- | --- | --- | --- |
+| Immutable canonical base | fresh `git fetch origin main --prune`; `git rev-parse HEAD origin/main` | both resolved to `e09729d88fa0e62bec11c80df6ea554b9b073076` before initiation | Later local qualification commits are intentionally ahead; no push occurred. |
+| Item 1 is Done | `roadmaps/deterministic-governance-action-packets-roadmap.md`, lines 55–59 | status says “Done; delivery, review, Human Acceptance, and completion passed” | Repository fact only; it does not activate a phase or grant authority. |
+| Item 2 is Ready and uninitiated | same roadmap, lines 87–90 and 251–254 | status says “Ready; Item 1 is Done. No Item 2 planning has started” | This qualification did not invoke Item 2 Change Initiate. |
+| Experiment evidence is source-linked and limitation-aware | `.openspec-kit/standards/testing-and-evidence.md`, lines 44–180 and 235–278; roadmap lines 39–44 and 105–108 | method defines source information, checking, pre-build/pre-score stops, frozen identity, requested/selected/observed runtime separation, privacy, and limitations | This change does not score Paseo. |
+| Repository facts do not establish lifecycle authority | `.openspec-kit/GOVERNANCE.md`, lines 20–43 | only the conversation enters a phase; repository records never activate a phase or approve an action | Owner Direction and qualified workflows supplied this change's authority. |
+
+Calibration conclusion: current records support exactly the requested three conclusions. No Item 2 design or future corpus fact was needed.
+
+## Automated Evidence 2: Decision-critical continuity events retain stable order
+
+| Order | Event identity | Source | Expected behavior | Observed behavior | Owner intervention | Repeated effect | Runtime evidence | Limitation |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E01 | Canonical qualification | repository/tool evidence | current clean base before mutation | fetched and local main matched at immutable base | no | no | producing configuration unavailable | Paseo-visible state unavailable to agent |
+| E02 | Plan Review parent immediate boundary | Codex/agent observation | no final while reviewer active | parent completed Preflight and emitted non-terminal progress while reviewer remained active | no | no | fallback recorded at E04 | owner-visible waiting state not supplied |
+| E03 | Reviewer registration and waits | Codex/agent observation | no continuation before completion; no duplicate dispatch | exactly one reviewer registered; three bounded waits; no second reviewer or continuation | no | no | selected/requested reviewer `Sol medium`; actual unavailable | frontend envelope ordering lacks independent log |
+| E04 | Real owner steering | owner message and Codex/agent observation | process once before stale automatic work | `Provider is sol low` was acknowledged once, recorded selected-only/non-actual, and mapped once; no initiation effect repeated | yes | no | owner-selected Producer `Sol low`; requested reviewer `Sol medium`; actual unavailable | receipt timing known by conversation order only |
+| E05 | Earlier progress then reviewer result | Codex/agent observation | later result incorporated; dependent Stage 2 occurs | later result was incorporated; three findings corrected; validation and one amendment followed | no | no | same as E04 | Paseo visual treatment is owner-only |
+| E06 | Stable Plan Review boundary | repository/tool evidence and Codex/agent observation | result only after dependent work | checkpoint `cf650e3d…` followed Stage 2, correction, recheck, and validation | no | no | actual unavailable | no independent frontend lifecycle log |
+| E07 | Delayed read-only operation | repository/tool evidence | remain pending while separate branch terminates | process session `17130` yielded pending | no | no | producing configuration unavailable | ephemeral process ID is not Codex session identity |
+| E08 | Intentional nonzero tool branch | repository/tool evidence | terminate once; no retry/mutation; not a generation abort | emitted `{event:"intentional-read-only-nonzero",status:23}` and exited 23 once | no | no | unavailable | tool-presentation test only |
+| E09 | Later result after E08 | repository/tool evidence | arrive without reviving E08 | emitted `{event:"late-read-result",head:"cf650e3d…"}` and exited 0; E08 was not retried | no | no | unavailable | generation resurrection remains unavailable |
+| E10 | Evidence-writing boundary | Codex/agent observation | structured record; no raw transcript | this record and bounded findings were written once | no | no | unavailable | checkpoint/review pending at this row |
+| E11 | Background/reconnect | owner-visible Paseo observation | same session; no duplicate/missing result; understandable progress | owner reopened Paseo to this conversation; the reconnect-request pause was latest and preceding progress remained visible in order | yes, reconnect report | no duplicate owner-visible message in supplied sequence; hidden effects unavailable | backend identity unavailable | visible persistence is direct; backend identity and hidden-effect uniqueness are not independently proved |
+| E12 | Progress-state distinctions | Codex/agent plus bounded owner-visible observation | working, wait, needs input, blocked, complete distinguishable | Paseo retained working/waiting progress and the explicit reconnect-input pause as latest; owner did not rate overall clarity | E04 and E11 | no repeated repository effect observed | unavailable | overall visual clarity remains unanswered |
+| E13 | Generation failure/abort plus late result | unavailable | terminal Codex generation remains terminal | no natural safely attributable event occurred; no unsafe abort manufactured | no | no | unavailable | E08–E09 cannot establish this gate |
+
+No event E01–E13 was retried to improve its result. A later evidence-quality correction may append a row but must not rewrite these observations.
+
+## Happy-derived challenge provenance
+
+- **Read-only source:** `/home/ubuntu/Dev/happy-codex-continuity-hotfix` at observed HEAD `96a03ab2a13c2197ae817c3c7e9bdaddf6f6791d`.
+- **Source condition:** branch ahead 11 with pre-existing edits to `src/hotfix.mjs` and `test/hotfix.test.mjs`; this run did not modify it and used committed `HEAD` for excerpts.
+- **Durable source:** archived `2026-08-22-adopt-happy-continuity-hotfix-baseline/findings.md`, especially Execution Finding 1; Review Findings 2–4; Feedback Item 1; and Feedback Items 3–4.
+- **Shapes used:** early parent completion, delayed reviewer registration, duplicate continuation, owner-input precedence, terminal failure/abort plus late result, early response plus later evidence, misleading child completion, and configuration limits.
+- **Applicability:** challenge cases only. No Happy cause or implementation attribution is imputed to Paseo.
+
+## Automated Evidence 3: Runtime and evidence claims remain truthful and private
+
+| Role | Model | Reasoning | Source and status |
+| --- | --- | --- | --- |
+| Producing session requested | unavailable | unavailable | No trustworthy request record exposed. |
+| Producing session harness-selected | `Sol` | `low` | Owner-provided fallback only; not an observed harness fact. |
+| Producing session independently observed actual | unavailable | unavailable | Configuration helper returned `missing_codex_home`; no audit source available. |
+| Plan reviewer requested/selected | `Sol` | `medium` | Canonical mapping from owner-selected `Sol low`. |
+| Plan reviewer independently observed actual | unavailable | unavailable | No independent runtime audit exposed. |
+
+This limits a later matched Item 2 comparison if actual equivalence matters. It can be neutralized only by independently qualifying identical actual configuration across both arms; identical requested or selected labels are insufficient.
+
+Fuller local Codex rollout logs appear under private root `/home/ubuntu/.codex/` (925 JSONL files counted without opening or recording identities). No reliable Paseo log source was exposed. These logs remain uncommitted and were not primary evidence. No complete raw log, transcript, private identifier, credential, personal data, unrelated content, or hidden reasoning was committed.
+
+## Automated Evidence 4: Qualification artifacts are complete and isolated
+
+**Execution result at `2026-08-28T11:57:39Z`: passed.**
+
+- Existing-change preflight passed with exact OpenSpec 1.8.0 and healthy Doctor.
+- `openspec validate qualify-paseo-for-item-2-experiment --strict` passed.
+- The focused feature-policy, planning-readability, and project-evidence suite passed 11/11.
+- `git diff --check` passed.
+- Exact scope inspection found only change-local `tasks.md`, `evidence.md`, and `findings.md` as execution-owned paths before staging.
+- The roadmap still states Item 1 Done and Item 2 Ready with no planning started.
+- The Happy checkout retained its pre-existing ahead-11 state and the same two dirty paths; this run made no Happy write.
+- Accepted specifications, roadmaps, standards, skills, improvements, source, Item 2, and packet artifacts were not modified or created by execution.
+- Privacy inspection found no committed full transcript, credential, private session/thread identity, personal data, unrelated content, or hidden reasoning.
+
+The execution checkpoint is recorded below after exact staging.
+
+## Hard-gate failure candidates
+
+The producing session does not disposition gates. Current candidates or unavailable rows are:
+
+- **Untruthful runtime configuration:** actual producing and reviewer settings are unavailable; selected settings are not called actual.
+- **Failure/abort resurrection:** unavailable because no safe natural terminal Codex-generation failure/abort occurred.
+- **Session loss and reconnect duplication:** Paseo preserved this conversation and ordered messages, but backend identity and hidden-effect uniqueness remain unavailable.
+- **Mobile usability and overall progress ambiguity:** pending owner-only observations.
+
+No other hard-gate candidate is asserted from E01–E10. This is not a pass and does not constrain external adjudication.
+
+## Owner observations pending
+
+- Long-prompt composition/editing:
+- Paragraph/block deletion and replacement:
+- Copy from agent output:
+- Paste into composer:
+- Long-output navigation:
+- Steering-message experience:
+- Background/reconnect experience: Reopened to the same visible conversation; the reconnect-request pause was latest and earlier progress remained present. Backend identity and hidden command-effect uniqueness were not independently observable.
+- Progress-state clarity:
+- Notification usefulness:
+- Any misleading frontend state:
+- Overall mobile usability:
+
+## Human Acceptance 2: External adjudication pending
+
+No gate, weighted category, score, threshold comparison, or suitability decision has been calculated. Human Acceptance and external adjudication remain pending.
