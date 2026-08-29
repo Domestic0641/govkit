@@ -350,3 +350,21 @@ revised or ended. Human Acceptance 1 remains pending after Change Review.
   result, Item 3 eligibility, or roadmap termination decision is claimed.
 - **Human Acceptance 1:** Pending explicit owner acceptance or rejection of
   this reviewed result and consequence.
+
+## Resilience-plan update baseline
+
+- **Immutable update base:** `0377c5b7f8e81a072d6151066e285070564d0d0e`.
+- **Historical setup evidence:** Execution checkpoint
+  `55089de880871688f245db24c23092af832252d9` and reviewed checkpoint
+  `0377c5b7f8e81a072d6151066e285070564d0d0e` remain unchanged. They establish
+  a metadata-only selector run with five Execute and one Review candidate,
+  unresolved immediate-orchestration actual runtime, no identity reveal,
+  narrative inspection, packet, scored dispatch, participant result, A/B/C
+  diagnosis, or payback result.
+- **Classification:** Those facts are setup observations, not a scored Item 2
+  outcome and not Human Acceptance. This update does not retry or reinterpret
+  them.
+- **Planning authority:** Owner Direction authorizes Change Update and automatic
+  Plan Review only. Calibration, corpus selection, runtime pilot, Change
+  Execute, acceptance, completion, archive, Item 3, publication, and push are
+  excluded.

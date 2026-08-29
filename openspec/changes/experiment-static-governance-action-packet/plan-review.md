@@ -532,3 +532,135 @@ installation, and deployment have not begun.
   specification, roadmap, implementation, identity, packet, apparatus, or
   scored result changes. Change Update -> bounded Plan Review -> Change Execute
   -> originating Change Review remains authorized.
+
+## Owner-directed resilience Change Update
+
+- **Entry and authority:** Owner Direction on 2026-08-29 authorizes this exact
+  Change Update, automatic Plan Review, and at most one planning correction
+  batch for a newly introduced or exposed defect. It explicitly withholds
+  Change Execute and every experiment operation.
+- **Immutable base:** Published canonical checkpoint
+  `0377c5b7f8e81a072d6151066e285070564d0d0e`. The predecessor cannot be
+  amended; this run requires one consolidated `update:` successor.
+- **Historical stop preserved:** Final execution `55089de` and review
+  `0377c5b` remain immutable setup evidence. Five Execute and one Review row
+  were mechanically eligible under the prior selector; actual runtime was not
+  independently available through immediate orchestration; no identity,
+  narrative, packet, participant, comparison, A/B/C, or payback result exists.
+- **Changed protected meaning:** Add a non-scored calibration stage; replace
+  exclusive archive strata with deterministic global checkpoint assignment;
+  make artifact requirements decision-source dependent; require one hashed
+  selector for fixtures, feasibility, and final selection; qualify a
+  privacy-safe local-rollout runtime observer; allow two enumerated setup
+  repairs inside one cumulative envelope; allow one independently diagnosed
+  apparatus-only scored successor; and distinguish setup, generation, safety,
+  complete, and scientific terminal states.
+- **Preserved meaning:** The scientific question, manual static treatment,
+  four distinct archives, two Execute plus two Change Review checkpoints,
+  eight fresh contexts, matched arms, contamination and answer-key boundaries,
+  correctness/false-authority gates, measures, A/B/C, total cost/payback,
+  no-build success, and no Item 3 authority remain unchanged.
+- **Advisory evidence:**
+  `improvements/features/bounded-adaptive-experiment-authority/improvement.md`
+  supports the problem diagnosis but grants no authority and is not
+  implemented. The plan enumerates failure/repair pairs under current accepted
+  finite-recovery rules.
+- **Affected paths:** Existing `proposal.md`, `design.md`, `tasks.md`, and this
+  review record carry prospective meaning. `evidence.md` and `findings.md`
+  preserve the historical-stop and correction provenance. No delta spec,
+  roadmap, implementation, improvement, historical case, or product path is
+  changed; `skip_specs: true` remains applicable.
+- **Return route:** Automatic Plan Review must independently challenge every
+  resilience boundary before stability. Stable review does not authorize
+  Change Execute.
+
+## Automatic Plan Review of the resilience correction
+
+### Preflight and scope
+
+- **Entry:** Automatic return from Change Update working checkpoint `11859c4`
+  under the owner's exact Direction.
+- **Coverage:** Bounded but substantive, context-integrated review of the ten
+  owner-specified resilience effects against the prior reviewed plan and
+  immutable stop evidence. The scientific question and accepted project
+  behavior are unchanged; the review examines apparatus readiness and finite
+  recovery, not a new outcome.
+- **Dependencies:** Current canonical main, Roadmap Item 2, accepted experiment
+  readiness and finite-recovery rules, the full active change record, and the
+  advisory bounded-adaptive improvement. The improvement supplies context only.
+- **Excluded work:** No selector or fixture was created or run; no corpus,
+  identity, narrative, packet, runtime pilot, scored context, acceptance,
+  roadmap mutation, Item 3 action, improvement implementation, push, or
+  publication occurred.
+
+### Review Finding 8 — Structural admission remained discretionary
+
+- **Challenge:** The first correction draft made file requirements dependent
+  on whether an artifact was “needed,” but did not give the selector a
+  mechanical way to decide that before substantive inspection.
+- **Assessment:** Material newly introduced defect. It could recreate manual
+  selection discretion or broaden sources merely to obtain four cases.
+- **Disposition:** Resolved in the one authorized correction batch. `tasks.md`
+  is now the sole universal structural requirement for completed-work proof;
+  other absent files contribute no metadata. The explicit checkpoint classifier
+  determines mechanical candidacy, and the later independent source gate uses
+  frozen failure reason codes without substitution or narrative repair.
+
+### Independent challenge and dispositions
+
+- **Calibration versus adaptation:** Pass. Setup outputs are non-scored,
+  treatment-sensitive narratives and expected answers are forbidden, every
+  attempt has an immutable identity, repairs are enumerated, and frozen
+  scientific invariants cannot move in response to results.
+- **Checkpoint-level assignment and dual strata:** Pass. The scientific unit
+  remains a checkpoint, four distinct archives preserve independence, and the
+  first globally feasible seeded 2+2 assignment prevents human stratum choice.
+  Permitting dual-stratum candidacy improves representativeness without using
+  one archive twice.
+- **Structural relaxation:** Pass after Finding 8. Rules are source-driven:
+  missing modern artifacts do not automatically exclude older work, while
+  completed work, immutable checkpoint identity, authority, expected facts,
+  privacy, and reconstructability remain mandatory.
+- **Selector boundary:** Pass. The change-local script is narrowly read-only,
+  has fixed inputs and privacy-safe outputs, is hashed and fixture-checked, and
+  is neither a reusable product nor the generator under test. Calibration and
+  final selection use the identical frozen implementation and snapshot.
+- **Runtime audit:** Pass as a plan. The independent local-rollout observer uses
+  unique correlation and allowlisted metadata, rejects mismatches, freezes its
+  hash, and retains no prompt, response, reasoning, credential, or raw private
+  path. Actual equivalence remains a pre-comparison gate.
+- **Setup recovery:** Pass. Initial setup plus at most two corrected identities
+  is the minimum proportionate increase supported by two prior selector-rule
+  failures. Five failure/repair pairs, independent diagnosis, repeat checks,
+  immutable attempts, a cumulative 45 agent-minute/90 maintainer-minute/$0
+  incremental-cash ceiling, frozen invariants, and exact authority end satisfy
+  current finite-recovery rules.
+- **Scored successor:** Pass. It is reserved prospectively, restricted to four
+  independently diagnosable apparatus failures, cannot use semantic or
+  performance outcomes, preserves all scientific inputs and failed generation
+  evidence, uses fresh contexts, and permits no third generation. Exact total
+  scored-runtime/cost headroom remains an execution admission input and scoring
+  cannot begin until it is supplied and reserved.
+- **Terminal and outcome meaning:** Pass. Setup invalid/infeasible, generation
+  invalid, failed safety, complete generation, and scientific no-support are
+  exclusive. Only a complete generation exposes comparison; setup stops remain
+  historical evidence and leave Item 2 unfinished unless the owner/roadmap
+  changes strategy.
+- **Cost proportionality:** Pass with limitation. Sunk setup cost supplies no
+  reason to continue. Calibration has a hard cumulative ceiling; generation 1
+  cannot begin until the separate full successor headroom and payback inputs are
+  explicitly frozen under later Execute authority.
+
+### Stability result
+
+The corrected plan is complete, Apply-ready at 0/24 tasks, and aligned with
+active Roadmap Item 2. `skip_specs: true` remains correct because this is a
+project-local experiment plan with no accepted behavior or delta spec. The
+historical stop and pending Human Acceptance record remain preserved but are
+superseded as the next lifecycle gate by this owner-authorized plan revision;
+no acceptance is inferred. The roadmap's mechanical next-action sentence is
+stale but was not edited because this Direction excludes roadmap mutation.
+
+The next eligible lifecycle action is Change Execute only after separate exact
+owner authority and requalification of all execution inputs and ceilings. This
+Plan Review does not authorize it.

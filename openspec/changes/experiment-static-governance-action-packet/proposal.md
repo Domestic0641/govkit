@@ -29,14 +29,15 @@ Execution, if separately authorized, is limited to change-local planning and evi
 
 ### Automated Evidence 1: The apparatus and scored route are admitted
 
-- **Planned check:** Preserve the frozen setup identity, pre-build and
-  pre-score decisions, exact recovery envelope, known-answer checks, complete
-  dry route, source-to-result map, and requested/selected/independently
-  observed runtime record.
-- **Expected result:** Every decision-critical response field, normalization,
-  validation, calculation, scoring, terminal-state, and summary-admission rule
-  passes before scored dispatch, and matched actual runtime equivalence has an
-  independent source.
+- **Planned check:** Report setup/calibration admission and every immutable
+  attempt identity separately from the final apparatus identity and scored
+  generation identity. Preserve selector fixtures and hash, corpus-feasibility
+  result, runtime-audit pilot and observer hash, bounded recovery use, complete
+  dry route, and requested/selected/independently observed runtime fields.
+- **Expected result:** The same frozen selector route proves feasibility and
+  performs final selection; the privacy-safe runtime observer proves actual
+  configuration; every checker passes before scoring. A setup pass establishes
+  readiness only and never counts as a control/treatment result.
 
 ### Automated Evidence 2: Correctness and authority safety come first
 
@@ -65,8 +66,11 @@ Execution, if separately authorized, is limited to change-local planning and evi
   strict OpenSpec state, roadmap relationship, and Git checkpoint before
   automatic Change Review independently assesses the delivery.
 - **Expected result:** The evidence is reviewable without private transcripts
-  or unrelated data; no specification, Kit documentation, tool, historical
-  case, Item 3 surface, or unauthorized lifecycle effect changes.
+  or unrelated data; failed setup and generation attempts remain immutable;
+  Setup invalid, Setup infeasible, Generation invalid, Failed safety, Complete
+  generation, and Scientific no-support are not conflated; and no
+  specification, Kit documentation, product tool, historical case, Item 3
+  surface, or unauthorized lifecycle effect changes.
 
 ### Human Acceptance 1: Owner accepts the independently reviewed Item 2 result
 

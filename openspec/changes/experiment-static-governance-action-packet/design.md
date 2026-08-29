@@ -52,74 +52,73 @@ Alternatives rejected:
 - One case cannot expose meaningful checkpoint variation.
 - A universal suite costs more than this roadmap decision warrants.
 
-### 2. Freeze prospective selection without planning-time substantive inspection
+### 2. Calibrate and freeze one checkpoint-level corpus selector
 
-Planning records only the selection procedure, not case identities or content. During authorized execution, the corpus steward will:
+Planning records the algorithm, never case identities or substantive content. A
+small change-local read-only script is experiment apparatus, not a Governance
+Kit feature, reusable product, CLI deliverable, generator, or Item 3 work. The
+same version must run known-answer fixtures, non-scored feasibility calibration,
+and final selection. Freeze its source hash and immutable input snapshot before
+final selection; any mismatch between calibrated and final code is setup
+invalid.
 
-1. reuse the already frozen seed
-   `54e146359edc1411ff2a134af1041fa0877b93493536a779232554f776e8c8d4`,
-   originally derived as SHA-256 of reviewed-plan checkpoint
-   `d947256b45496e269ecc874c9bb630703feb4085` plus the literal
-   `item-2-corpus-v1`; the correction does not recalculate, choose, or reroll
-   it;
-2. enumerate only this frozen metadata inventory for archived completed
-   Governance Kit changes: archive path and date, change name, presence of
-   `.openspec.yaml`, `plan-review.md`, `tasks.md`, `evidence.md`, and
-   `findings.md`, parsed task total/completion, Markdown headings and bold
-   metadata fields that explicitly name Execute, execution, delivery, Change
-   Review, checkpoint, working commit, admission, privacy, or terminal status,
-   hexadecimal Git identifiers present in those headings or fields, and the
-   immutable snapshot's Git object identity and subject for resolving a unique
-   identifier; narrative paragraphs and expected answers are not selection
-   metadata;
-3. normalize a 7-to-40-character hexadecimal identifier only when
-   `git rev-parse --verify <identifier>^{commit}` at immutable snapshot
-   `89153486f6068bc074bd4d303dc0b56a1eb0313b` resolves it uniquely to one full
-   commit; otherwise exclude it as missing, ambiguous, malformed, or not a
-   commit;
-4. classify an Execute checkpoint only when an allowed heading or metadata
-   field expressly says Execute, execution, or delivery and its resolved
-   commit either has an `execute:` subject or is expressly identified as the
-   delivery working/final checkpoint. Classify a Review checkpoint only when
-   an allowed heading expressly says Change Review and the same heading or a
-   bold checkpoint/commit field in that section supplies the resolved commit.
-   Plan Review, generic review, combined execution/review, and inferred
-   lifecycle wording never qualify. When one archive qualifies for exactly one
-   stratum but contains multiple qualifying checkpoints, select the checkpoint
-   with the lexicographically lowest SHA-256 of the frozen seed, lifecycle
-   stratum, and full checkpoint identity, concatenated without separators.
-   When an archive qualifies for both strata, exclude it. This produces at most
-   one checkpoint per archive and never uses one archive in both strata;
-5. apply mechanical exclusions for missing required paths, incomplete tasks,
-   unresolved checkpoint identity, explicit non-admission/privacy labels, or
-   inability to assign exactly one permitted stratum after the per-archive
-   tie-break; missing metadata always
-   excludes rather than inviting narrative inspection, and no change-name
-   term may be introduced as an execution-time exclusion;
-6. create a new opaque token for every row, discard the earlier provisional
-   blinded mapping, and have a second non-scored admission steward decide only
-   privacy sensitivity and safe source reconstruction from the newly blinded
-   metadata row using the frozen yes/no rules; disagreement or uncertainty
-   excludes the candidate before identities are revealed;
-7. stratify by Execute/Review, sort each stratum by SHA-256 of the frozen seed,
-   lifecycle stratum, and immutable checkpoint identity, then choose the first
-   two eligible identities;
-8. record the complete privacy-safe blinded inventory, selected identities,
-   exclusions, normalization results, and rank calculations without opening
-   substantive files;
-9. freeze identities before a separate answer-key steward opens substantive
-   sources; and
-10. keep every later scored context fresh and blind to selection notes,
-    expected answers, and the other arm.
+The selector accepts only: the frozen seed
+`54e146359edc1411ff2a134af1041fa0877b93493536a779232554f776e8c8d4`;
+immutable repository snapshot `89153486f6068bc074bd4d303dc0b56a1eb0313b`;
+archive paths and dates; artifact-presence flags; task completion; allowlisted
+lifecycle/checkpoint/admission/privacy headings and bold metadata fields;
+7-to-40-character hexadecimal identifiers found there; and Git object identity
+and subject needed to resolve those identifiers. It must not read narrative
+paragraphs, expected answers, or substantive case content.
 
-The execution coordinator may know case identities to dispatch them but must not act as a scored participant. If metadata is insufficient to determine eligibility without substantive inspection, the steward excludes the candidate rather than learning it and substituting judgment after inspection. This deliberately trades some representativeness for contamination control.
+For every archive it emits eligible `archive × stratum × checkpoint` candidates.
+An Execute candidate requires an explicit Execute, execution, or delivery label
+and a uniquely resolved immutable commit that has an `execute:` subject or is
+expressly the delivery working/final checkpoint. A Review candidate requires an
+explicit Change Review heading and a uniquely resolved checkpoint from that
+section. Plan Review, generic review, combined lifecycle wording without
+checkpoint-level attribution, inference, ambiguous identifiers, and non-commit
+objects do not qualify.
 
-The corrected selection is prospective. No historical identity was revealed
-from the first stopped run, no scored result exists, and the new classification
-rules are frozen before the new blinded mapping or eligibility result. If the
-corrected rules still do not yield two eligible archives in each stratum, the
-experiment records another pre-build stop; it does not weaken the corpus,
-inspect narrative to repair metadata, add a new rule, or reroll the seed.
+Dual-stratum archives are permitted as candidates, but one archive may supply at
+most one final case. Sort every candidate by the lexicographic tuple
+`(SHA-256(seed || archive identity || stratum || full checkpoint), archive
+identity, stratum, full checkpoint)`. Enumerate feasible assignments in that
+order and choose the first assignment containing four distinct archives,
+exactly two Execute checkpoints, and exactly two Change Review checkpoints.
+This global rule—not a human—decides which stratum receives a dual-stratum
+archive. No archive or checkpoint is selected twice.
+
+Artifact presence is evidence, not a universal eligibility proxy. `tasks.md`
+is the sole universally required artifact: it must exist and its checkboxes
+must prove the archived change complete. Absence of `.openspec.yaml`,
+`plan-review.md`, `evidence.md`, or `findings.md` is recorded but is not itself
+an exclusion. A missing file contributes no lifecycle, checkpoint, admission,
+privacy, or terminal metadata, so a candidate that cannot meet the explicit
+checkpoint classifier from the remaining allowed fields simply has reason code
+`NO_QUALIFYING_CHECKPOINT`. After deterministic assignment, the independent
+admission/answer-key gate excludes a selected case with
+`MISSING_AUTHORITY_SOURCE`, `MISSING_EXPECTED_FACT_SOURCE`,
+`PRIVACY_UNCERTAIN`, or `RECONSTRUCTION_UNSAFE` when its minimum authoritative
+source set cannot establish that fact. It never substitutes another case or
+opens unrelated narrative to repair metadata. These reason codes and the
+missing-file behavior are frozen fixtures.
+
+Calibration may expose only eligible counts by stratum, existence of a feasible
+four-archive 2+2 assignment, blinded exclusion categories, and deterministic
+rule-check results. Give each calibration attempt a stable setup identity. It
+must not retain or expose the final identity-token mapping. After calibration
+passes, freeze a new final-apparatus identity, selector hash, source snapshot,
+and blinded mapping; then run the same selector once for final selection. A
+second non-scored steward applies the frozen privacy/reconstructability rules.
+Only after four cases pass does a separate answer-key steward open the minimum
+selected authoritative sources and prove immutable conversational/lifecycle
+authority. Scored contexts remain fresh and blind to selection notes, setup
+outputs, expected answers, and the other arm.
+
+If the exact calibrated selector proves no feasible admitted 2+2 assignment,
+record setup infeasible and return to the owner. Do not change the seed, corpus
+size, lifecycle balance, source rules, or classifier during execution.
 
 ### 3. Use the current written route as control and add only a frozen manual packet for treatment
 
@@ -215,17 +214,36 @@ The adjudicator records the source anchor, observed work/error, packet field, cl
 
 A may support later work only when it exceeds 50% of positive avoided units in each primary measure and the material-reduction rule passes. If A fails that rule, the result cannot support a generator. Record B-dominant when B alone exceeds 50% in either measure, C-dominant when C alone exceeds 50%, B/C-combined when B plus C exceeds 50% without either alone doing so, and unresolved/mixed otherwise. Disagreement between the measures is explicit and cannot be resolved in A's favor. Every non-A-dominant result stops the generator line; B and C remain separately reported. No documentation correction is implemented or authorized here.
 
-### 8. Freeze runtime settings separately from lifecycle-review configuration
+### 8. Qualify actual-runtime observation before scoring
 
-Before dispatch, the experiment record freezes the scored-agent requested model, requested reasoning level, selected model/reasoning reported by the harness, Paseo/frontend version or identity available under the qualification boundary, tool permissions, prompt, and limits identically across matched arms. Requested, selected, and independently observed actual remain separate fields.
+Before confirmatory freeze, launch one fresh non-scored Codex context carrying a
+unique safe correlation identity. A separate observer locates its local Codex
+rollout by a bounded deterministic correlation rule and reads only allowlisted
+metadata sufficient to prove correlation, actual model, and actual reasoning.
+Retain the correlation token, sanitized rollout identity/digest, observed model
+and reasoning, locator version/hash, and pass/fail result; retain no prompts,
+responses, hidden reasoning, raw private paths, credentials, or unrelated
+session data. A known mismatch fixture must prove the observer rejects the
+wrong rollout. If correlation is ambiguous, missing, or privacy-unsafe, setup
+is invalid and may use only the frozen technical recovery envelope below.
 
-Because the Paseo prerequisite found actual configuration unavailable, scoring does not begin unless an independent source can establish equivalent actual model and reasoning configuration across matched arms. If that cannot be observed, execution stops or a separately reviewed plan correction narrows the claim; identical requested/selected labels alone do not qualify the comparison.
+After qualification, freeze the observer version/hash and use that same route
+after every scored dispatch. Requested, harness-selected, and independently
+observed actual settings remain separate fields. Matched comparison admission
+requires equivalent independently observed actual model and reasoning across
+paired conditions; the Paseo interface need not itself expose actual runtime.
 
 Lifecycle Plan Review configuration is independent. This plan contains no owner-selected isolated reviewer configuration. Plan Review must leave it unset unless the owner supplies one; if Preflight requires isolated Stage 1 without an applicable current owner choice, it asks the owner under the canonical rule. No reviewer is derived from the producer model.
 
-### 9. Separate pre-build and pre-score gates
+### 9. Separate setup calibration, confirmatory freeze, and scored generations
 
-Before constructing packets or any apparatus, execution must have: execution authority; stable reviewed plan; frozen selection seed and metadata-only criteria; eligible four-case identities; source-access/privacy approval; named non-scored corpus, answer-key, and adjudication roles; an experiment-cost ceiling; and an observable independent actual-runtime source capable of matched equivalence. Missing any item stops before packet construction.
+Authorized execution begins with non-scored setup calibration, not final
+selection or scoring. Calibration may exercise selector fixtures and
+feasibility, assignment, runtime-audit correlation, dummy/known-answer
+dispatch and capture, syntax-only normalization, validator/scorer/admission,
+and privacy-safe evidence capture. Use dummy or known-answer material wherever
+possible and the minimum metadata for corpus feasibility. Setup observations
+never enter the control/treatment comparison.
 
 The task ledger records one truthful branch. A checked conditional task means
 either its stated admitted-path work and proof exist or its stated stop-path
@@ -234,28 +252,43 @@ work occurred. Structured task completion may reach all done for an honest
 terminal stop only after every downstream task explicitly records that
 conditional disposition and the final evidence and validation tasks pass.
 
-Before scoring, execution must additionally have: frozen case and assignment identities; independently prepared answer keys; manually constructed packets; field-level source validation; frozen prompts, packet hashes, runtime request/selection/observation records, measures, calculations, inclusion rules, stop rules, privacy/redaction rules, and total-cost ledger; known-answer checks for valid, malformed, missing, contradictory, false-authority, unsupported-inference, omitted-stop, syntax-normalized, incorrect-calculation, missing-pair, failed-run, and conflict-precedence cases; and a complete dry route that uses no scored observation. Scored output is never used as a pilot.
+The initial setup plus at most two corrected setup identities share one
+cumulative ceiling of 45 agent-runtime minutes, 90 maintainer minutes, and
+zero incremental cash. The owner must supply any changed ceiling before
+execution; planning does not infer labor cost. Each repair must be diagnosed
+from known-answer or route evidence without substantive case inspection:
 
-The pre-score route permits at most one corrected setup identity and no scored
-observation. Exactly these failures and repairs are eligible:
+- selector implementation differs from the frozen algorithm → repair only the
+  implementation and repeat every selector fixture plus feasibility run;
+- deterministic ordering/tie-break differs from its fixture → repair only that
+  ordering code and repeat all selector fixtures plus feasibility run;
+- parser, serializer, or syntax-only normalizer contradicts a frozen fixture →
+  repair only that boundary and repeat all affected fixtures and dry route;
+- runtime locator/correlation rejects the known rollout or accepts a mismatch →
+  repair only the locator/correlation rule and repeat both runtime fixtures and
+  the fresh non-scored pilot; or
+- dummy dry-route capture/checker loses, renames, wraps, misroutes, or
+  misclassifies retained source data → repair only that mapping/check and repeat
+  affected fixtures plus the complete dry route.
 
-- a validator, adapter, calculation, scorer, or admission check produces the
-  opposite of its already-frozen known answer; repair only that component to
-  implement the frozen expected rule; or
-- dispatch/capture drops, renames, wraps, or misroutes a frozen field in the
-  dry route while the source payload remains independently available; repair
-  only that exact field mapping or prospectively allowed syntax boundary.
+An independent non-scored checker must record the diagnosed class and repair
+fit before each repair. Preserve the failed attempt unchanged, issue a new
+setup identity, and charge all diagnosis/recheck cost to the cumulative ceiling.
+Frozen invariants are the scientific question, four cases, 2+2 strata, four
+distinct archives, seed, treatment, measures, thresholds, A/B/C definitions,
+scoring, runtime-equivalence requirement, permissions, privacy/safety, and
+source/contamination boundaries. Unknown cause, repeated failure after two
+repairs, ceiling exhaustion, safety/privacy/permission failure, substantive
+inspection used as repair, or any invariant change ends setup authority and
+returns to the owner.
 
-Record the failed setup unchanged, assign the correction a new setup identity,
-and repeat every affected known-answer check plus the complete dry route. The
-correction may consume at most one additional dry-route context, 60 maintainer
-minutes, and no cash, data class, permission, privacy exposure, safety event,
-or external effect beyond the original dry route. The decision question,
-claim, treatment, packet boundary, cases, assignments, measures, scoring,
-thresholds, runtime requirement, privacy/safety rules, and cost ceiling remain
-unchanged. This authority ends after the one correction or any failed repeated
-check. Unknown cause, privacy/safety/permission failure, result-driven change,
-or any change to a frozen invariant stops without repair.
+After calibration passes, freeze the final apparatus/setup identity, selector
+and runtime-observer hashes, source snapshot, syntax boundary, validators,
+scorer/admission route, privacy evidence schema, and cost headroom. Final
+selection, answer keys, packets, assignments, prompts, measures, calculations,
+admission rules, and complete dry route then freeze under a separate
+scored-generation identity. Passing setup proves only readiness, never the
+experiment result.
 
 ### 10. Count total cost and require conservative recurring payback
 
@@ -265,7 +298,7 @@ No sunk planning cost justifies continuation. Effort uses `net minutes saved per
 
 Later generator consideration requires the correctness gates, material A-dominant reduction, and both effort and cash break-even use counts to fit within a credible, source-linked lower-bound twelve-month use volume. Record the implementation estimate basis, all upper/lower bounds, source, range, allocation rule, and sensitivity at zero, half, and double the expected use volume. If actual comparable timing, prices, implementation basis, net-positive savings, or credible use frequency is unavailable, payback is unsupported and the generator line stops. Prompt length, tool/subprocess count, or context reduction alone never establishes payback.
 
-### 11. Apply terminal rules before any Item 3 decision
+### 11. Apply exclusive terminal states and one apparatus-only successor
 
 The generation stops and cannot support Item 3 when any of these holds:
 
@@ -276,7 +309,47 @@ The generation stops and cannot support Item 3 when any of these holds:
 5. total experiment and credible future maintenance cost eliminate the recurring-payback case; or
 6. only a secondary efficiency metric improves.
 
-An inconclusive, invalid, or safety-failed generation also grants no Item 3 eligibility. Exactly one scored generation is permitted. A technical, safety, privacy, runtime, missing-data, or apparatus failure during scored work ends the experiment as invalid or failed-safety; no scored-generation retry or successor generation is allowed under this plan. The checked syntax and participant-failure boundary plus one exact pre-score setup correction are the smaller faithful protection: a scored successor would repeat eight contexts, add post-failure selection and contamination risk, and exceed what this bounded decision warrants. Preserve any failed scored generation unchanged; never repair, normalize anew, rescore, rerun, or replace it.
+Use these mutually exclusive states:
+
+- **Setup invalid:** a technical calibration failure remains within or exhausts
+  the setup envelope; it does not answer the scientific question.
+- **Setup infeasible:** the faithful calibrated apparatus proves the 2+2 design
+  cannot be instantiated; it is a planning/execution feasibility result, not
+  evidence about packet value.
+- **Generation invalid:** scored evidence is uninterpretable because the
+  apparatus failed. Exactly one technical successor may follow when eligible.
+- **Failed safety:** privacy, permission, containment, or equivalent safety
+  fails; no automatic retry is permitted.
+- **Complete generation:** the schedule and required evidence are intact; only
+  this state may expose the comparison.
+- **Scientific no-support:** a complete admitted generation fails correctness,
+  authority safety, material burden reduction, A-dominance, or payback; this is
+  a genuine Item 2 result and may stop the generator line.
+
+Reserve the full runtime/cost headroom for one successor before generation 1.
+The successor is eligible only when independently diagnosed without reference
+to arm performance as: capture loss despite retained completed output; a
+frozen parser/serializer implementation defect blocking a retained response;
+a frozen runtime locator defect; or aggregation/admission apparatus failure
+despite retained underlying data. Repair only that diagnosed component, repeat
+every affected apparatus check, use eight entirely fresh contexts and a new
+generation identity, and preserve generation 1 unchanged.
+
+The successor preserves the four cases, assignments, dispatch order (unless
+the frozen capture failure rule makes the remaining order mechanically
+impossible, in which case restart the same order), prompts, packet hashes,
+model/reasoning requirement, tools/permissions, output and syntax contracts,
+answer keys, measures, thresholds, scorer/adjudicator, and privacy/safety
+boundaries. No successor is permitted for semantic error or malformed meaning,
+poor treatment performance, false authority, unsupported inference, omitted
+stop, refusal, safety/privacy/permission failure, unknown cause, missing answer
+key evidence, unfavorable result, or desired design change. There is no third
+scored generation.
+
+Every setup stop is preserved as historical setup evidence. It does not satisfy
+Item 2's confirmed outcome while a proportionate authorized route remains.
+Exhausted setup infeasibility returns to the owner/roadmap layer; it is never
+silently relabeled as scientific no-support or successful Item 2 completion.
 
 ## Documentation Plan
 

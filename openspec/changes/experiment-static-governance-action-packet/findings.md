@@ -242,3 +242,15 @@ is a later roadmap-layer decision; this delivery proves neither choice.
 - **Acceptance readiness:** Human Acceptance 1 is now the only remaining gate.
   The owner must accept or reject the reviewed honest stop and its consequence
   before Change Complete.
+
+## Owner-directed resilience correction
+
+The owner preserved the final pre-build stop as historical setup evidence and
+directed a prospective resilience correction. The confirmed Item 2 scientific
+question and rigor remain unchanged. The corrected plan separates non-scored
+calibration from confirmatory evidence; assigns checkpoint candidates globally
+across four distinct archives; makes structural artifacts source-dependent;
+uses one hashed selector and one privacy-safe runtime observer for calibration
+and final execution; permits two enumerated setup repairs within one cumulative
+ceiling; and permits exactly one apparatus-only scored successor. No execution,
+acceptance, roadmap completion, or Item 3 authority accompanies this record.
