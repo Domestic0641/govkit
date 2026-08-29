@@ -1,0 +1,131 @@
+# Execution findings
+
+## Finding 1: The frozen corpus is too small
+
+- **Status:** Terminal pre-build stop.
+- **Evidence:** Metadata-only enumeration found one mechanically eligible
+  Execute case and one mechanically eligible Review case. The stable plan
+  requires two of each before identities may be frozen or narratives opened.
+- **Disposition:** Preserve the stop. Do not relax an exclusion, reinterpret a
+  generic anchor, inspect prose to repair metadata, substitute a case, reroll
+  the seed, construct a packet, or dispatch a scored context.
+- **Consequence:** The experiment supplies no comparison and no support for
+  Item 3. A different corpus or selection rule would change the reviewed plan
+  and requires Change Update plus stable Plan Review.
+
+## Finding 2: Independent actual-runtime evidence is unavailable
+
+- **Status:** Unresolved pre-build limitation.
+- **Evidence:** The owner selected `gpt-5.6-sol` with low reasoning and the
+  dispatcher applied that selection. The available orchestration record showed
+  agent state but exposed no independent actual-model or actual-reasoning
+  observation for fresh subagent contexts.
+- **Disposition:** Do not relabel requested or selected settings as actual.
+  No scored dispatch occurred.
+- **Consequence:** Even with a sufficient corpus, the current observation path
+  would not admit the matched comparison without an independent audit source
+  or a separately reviewed plan correction.
+
+## Terminal conclusion
+
+Item 2 stopped before build under its reviewed missing-data and runtime gates.
+This is an honest bounded result, not an apparatus generation, a failed-safety
+event, or a successful comparison. A/B/C attribution and payback are
+unavailable. This execution supplies no current Item 3 eligibility or
+authority. Whether to revise the evidence route or end the roadmap objective
+is a later roadmap-layer decision; this delivery proves neither choice.
+
+## Change Review
+
+### Preflight
+
+- **Entry:** Automatic handoff from Change Execute checkpoint
+  `2ba1333449fd856e607ab8077f5d81ea4b5e9d84`.
+- **Baseline:** Stable reviewed-plan tree
+  `d947256b45496e269ecc874c9bb630703feb4085`; immutable run base
+  `9a0bc6d047a9d3c2925e0334e041f486cb76a406`.
+- **Coverage:** `new`. This is the first review of the delivery and its
+  terminal evidence. The changed surfaces and effects are known, reversible,
+  and limited to change-local records plus Item 2's mechanical pointer, but no
+  prior delivery review baseline exists.
+- **Risk and mode:** The evidence route is consequential and contains a
+  terminal experimental stop, task-ledger semantics, privacy constraints, and
+  a roadmap consequence. Automatic new-delivery review therefore used one
+  isolated Stage 1.
+- **Reviewer configuration:** Owner-selected `gpt-5.6-sol`, reasoning
+  `medium`; requested identically. The harness exposed no independent actual
+  model or reasoning field, so actual configuration remains unavailable.
+- **Scope packet:** Four changed paths; no accepted behavior, specification,
+  source, tool, integration, historical case, or Item 3 effect. Evidence
+  dependencies are the reviewed plan, roadmap Item 2, immutable archive tree,
+  OpenSpec structured state, and Git checkpoints. Known limitations are the
+  absent scored generation and unavailable independent runtime observation.
+
+### Review Finding 1: The task ledger falsely reports unperformed work as complete
+
+- **Source:** Isolated Stage 1 at execution checkpoint `2ba1333`.
+- **Evidence:** Tasks 2.1 through 6.4 are checked even though the ledger note
+  and `evidence.md` say identity selection, admission, packet construction,
+  dry/scored dispatch, scoring, adjudication, attribution, and payback were not
+  performed. Structured Apply consequently reports `21/21` and `all_done`.
+- **Assessment:** Material and accepted. A checked box represents completed
+  work under Execute and Verify; “terminally discharged” is not a defined
+  substitute. The current plan lacks truthful conditional task semantics for
+  its own pre-build stop branch.
+- **Response class / roadmap impact:** Plan correction; no roadmap-layer
+  effect if the correction only makes the already-approved stop branch
+  truthful.
+- **Disposition:** Pending owner decision. Change Update must revise the task
+  plan prospectively, followed by stable Plan Review and a bounded Execute
+  correction before this Change Review resumes.
+
+### Review Finding 2: The corpus count lacked a checkable source trace
+
+- **Source:** Isolated Stage 1 at execution checkpoint `2ba1333`.
+- **Evidence:** The original evidence kept only the aggregate 43-candidate
+  count and two surviving blinded rows, so the decisive count could not be
+  independently recalculated.
+- **Assessment:** Material local evidence-record gap. The steward's already
+  returned privacy-safe table and procedure are available without identity
+  reveal or new corpus inspection.
+- **Response class / roadmap impact:** Local correction; no roadmap change.
+- **Disposition:** Accepted and resolved in Stage 2. `evidence.md` now retains
+  all 43 blinded rows, frozen fields, per-row exclusion results, extraction
+  method, and immutable source checkpoint. Independent recheck remains part of
+  the resumed review after the plan correction.
+
+### Review Finding 3: The delivery overstated the roadmap consequence
+
+- **Source:** Isolated Stage 1 at execution checkpoint `2ba1333`.
+- **Evidence:** The original conclusion said the generator line stopped even
+  though no comparison, A/B/C attribution, cost estimate, or payback result
+  existed. The evidence supports no current Item 3 eligibility, not a proved
+  decision to end or revise the roadmap objective.
+- **Assessment:** Material local wording defect; protected roadmap meaning
+  remains unchanged when the conclusion is narrowed to observed evidence.
+- **Response class / roadmap impact:** Local correction; no roadmap change.
+- **Disposition:** Accepted and resolved in Stage 2. The terminal conclusion
+  now leaves route revision versus roadmap termination to its lifecycle owner.
+
+### Feedback Item 1: Consider adjusted selection criteria
+
+- **Source:** Owner Feedback after the isolated-reviewer selection.
+- **Concern:** A technical corpus-selection failure should not end a worthwhile
+  experiment when prospectively adjusted criteria could still answer the
+  objective.
+- **Assessment:** Valid. The current criteria are protected plan meaning
+  because they control representativeness, contamination, privacy, and
+  post-failure selection bias. Execute therefore could not change them after
+  observing the shortage. A prospective correction can remain faithful if it
+  keeps the same seed and four-case/two-stratum objective, defines every new
+  deterministic metadata source and lifecycle classification before identity
+  reveal, reblinds and reruns the entire selection, preserves conservative
+  privacy and immutable conversational-authority admission, and still stops if
+  two eligible cases per stratum do not result. Reducing the corpus to one case
+  per stratum would weaken the reviewed minimum variation and is not the
+  recommended correction.
+- **Response class / roadmap impact:** Plan correction with no roadmap-layer
+  effect if bounded as above; it preserves Item 2's outcome, treatment,
+  measures, thresholds, one-generation limit, privacy, and Item 3 boundary.
+- **Disposition:** Pending owner decision. The recommended route is Change
+  Update -> Plan Review -> Change Execute -> this Change Review.
