@@ -215,3 +215,27 @@ reader check.
 **Result: pending.** Human Acceptance follows Change Review. The owner must
 accept or reject this honest pre-build stop and its consequence that Item 3 is
 not eligible from this experiment.
+
+## Corrected-plan review evidence
+
+- OpenSpec 1.8.0 preflight passed for the admitted existing change.
+- Strict validation passed with the behavior-preserving `skip_specs: true`
+  informational result and no delta specifications.
+- Structured Apply reported the corrected 21-task ledger at `0/21`, matching
+  the reset execution state.
+- A metadata-only feasibility check required all five change files and complete
+  tasks, then inspected only permitted lifecycle headings/fields. It observed
+  at least five distinct archives with prospective Execute-form anchors and
+  four with Change Review headings containing a Git identifier. A resumed
+  steward run showed that this check did not exercise the plan's missing
+  per-archive multi-checkpoint rule, so it is superseded as execution-readiness
+  proof. It remains only evidence that candidate anchors exist; it never
+  established selection, admission, or identity freeze.
+- Plan coherence, writing order, roadmap alignment, exact changed paths, and
+  `git diff --check` passed. No corpus narrative, expected answer, packet,
+  apparatus, or scored output was opened or created.
+- Follow-up bounded review applied the approved per-archive digest tie-break to
+  the newly blinded steward output. It yielded three Execute-only and three
+  Review-only archives before privacy and authority admission, with every
+  dual-stratum archive excluded. This verifies classifier feasibility without
+  selecting or revealing a case.

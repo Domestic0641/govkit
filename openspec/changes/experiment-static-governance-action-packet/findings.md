@@ -129,3 +129,73 @@ is a later roadmap-layer decision; this delivery proves neither choice.
   measures, thresholds, one-generation limit, privacy, and Item 3 boundary.
 - **Disposition:** Pending owner decision. The recommended route is Change
   Update -> Plan Review -> Change Execute -> this Change Review.
+
+## Bounded Plan Review of the approved selection correction
+
+- **Entry:** Automatic return from Change Update checkpoint `6ce070b` under
+  the owner's approved correction sequence.
+- **Coverage and mode:** Bounded, context-integrated Verification. The
+  correction changes only the prospective metadata classifier and conditional
+  task semantics; the experiment outcome, treatment, corpus size, evidence
+  gates, privacy, and roadmap relationship remain stable.
+- **Review Finding 1:** Resolved in the corrected plan. Every downstream task
+  now names its admitted-path action and its stop-path `not applicable`
+  disposition. The ledger is reset to `0/21`; no checked task claims that
+  prohibited work occurred.
+- **Feedback Item 1:** Resolved in the corrected plan. The original seed is
+  preserved, abbreviated hashes require unique immutable resolution, only
+  explicit Execute/delivery or Change Review metadata classifies a checkpoint,
+  Plan Review and ambiguous labels remain excluded, every row is reblinded,
+  and four distinct archives remain mandatory.
+- **Feasibility check:** Metadata-only heading and field inspection at the
+  immutable snapshot found at least five distinct archives with prospective
+  Execute-form anchors and four with Change Review headings containing a Git
+  identifier before privacy and immutable-authority admission. This supports
+  execution readiness without selecting cases or proving final eligibility.
+- **Stage 1 result:** No new or exposed defect. The classifier is ordered and
+  executable, cannot use narrative repair, and stops rather than adding a new
+  rule after seeing eligibility. Conditional tasks preserve structured
+  completeness for both performed and honest-stop branches.
+- **Stage 2 result:** Stable. `skip_specs: true` remains correct; no accepted
+  behavior, specification, roadmap strategy, treatment, measure, threshold,
+  recovery rule, or Item 3 boundary changes.
+- **Return route:** The owner's approved sequence supplies exact authority to
+  resume Change Execute from this stable corrected plan and return the result
+  to the originating Change Review. Human Acceptance remains pending after
+  delivery review.
+
+### Review Finding 4: The corrected classifier omitted a per-archive tie-break
+
+- **Source:** Resumed Execute metadata-only observation at corrected-plan
+  checkpoint `d1ca4c8`.
+- **Evidence:** Several archives contained multiple qualifying Execute
+  checkpoints. The plan required at most one checkpoint per archive but did
+  not say which checkpoint to retain, so conservative exclusion produced zero
+  Execute candidates. No identities or scored results were exposed.
+- **Assessment:** Newly exposed bounded plan defect. The earlier feasibility
+  check counted possible anchors without applying this ambiguity rule and is
+  superseded for execution-readiness proof.
+- **Disposition:** Accepted under the permitted follow-up correction batch and
+  explicitly approved by the owner. Change Update adds the frozen digest
+  tie-break for archives belonging to exactly one stratum; dual-stratum
+  archives remain excluded. Return is bounded Plan Review, then authorized
+  Execute and the originating Change Review.
+
+### Bounded Plan Review of Review Finding 4
+
+- **Entry and coverage:** Automatic return from the amended `update:`
+  checkpoint `0b2cf29`; bounded, context-integrated Verification of the
+  tie-break and its directly dependent feasibility claim.
+- **Independent application:** Applying the frozen digest tie-break to the
+  already blinded metadata produces three Execute-only archives and three
+  Review-only archives before privacy and immutable-authority admission.
+  Archives with both strata remain excluded. No identity or narrative was
+  revealed.
+- **Result:** Review Finding 4 is resolved. The rule is deterministic,
+  prospective, seed-preserving, and complete for zero, one, or multiple
+  qualifying checkpoints and for dual-stratum archives. No new defect is
+  exposed; the correction run has reached its convergence limit.
+- **Stability and route:** The corrected plan is complete, Apply-ready, aligned
+  with active Roadmap Item 2, and retains `skip_specs: true`. The owner's
+  approved sequence authorizes Change Execute to resume and return to the
+  originating Change Review. Human Acceptance remains pending.

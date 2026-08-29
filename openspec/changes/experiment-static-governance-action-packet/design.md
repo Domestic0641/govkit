@@ -56,16 +56,70 @@ Alternatives rejected:
 
 Planning records only the selection procedure, not case identities or content. During authorized execution, the corpus steward will:
 
-1. derive the selection seed as SHA-256 of the controlling reviewed-plan commit plus the literal `item-2-corpus-v1`; no person may choose or reroll it;
-2. enumerate only this frozen metadata inventory for archived completed Governance Kit changes: archive path and date, change name, presence of `.openspec.yaml`, `plan-review.md`, `tasks.md`, `evidence.md`, and `findings.md`, parsed task total/completion, anchored lifecycle/checkpoint labels and full Git hashes, and explicit admission/privacy status labels; narrative bodies and expected answers are not selection metadata;
-3. apply mechanical exclusions for missing paths, incomplete tasks, missing or malformed hashes, or explicit non-admission/privacy labels; missing metadata always excludes rather than inviting inference, and no change-name term may be introduced as an execution-time exclusion;
-4. have a second non-scored admission steward decide only privacy sensitivity and safe source reconstruction from an identity-blinded metadata row using frozen yes/no rules; disagreement or uncertainty excludes the candidate before identities are revealed;
-5. stratify by Execute/Review, sort each stratum by SHA-256 of the frozen seed, lifecycle stratum, and immutable checkpoint identity, then choose the first two eligible identities;
-6. record selected identities and exclusion reasons without opening substantive files;
-7. freeze identities before a separate answer-key steward opens substantive sources; and
-8. keep every later scored context fresh and blind to selection notes, expected answers, and the other arm.
+1. reuse the already frozen seed
+   `54e146359edc1411ff2a134af1041fa0877b93493536a779232554f776e8c8d4`,
+   originally derived as SHA-256 of reviewed-plan checkpoint
+   `d947256b45496e269ecc874c9bb630703feb4085` plus the literal
+   `item-2-corpus-v1`; the correction does not recalculate, choose, or reroll
+   it;
+2. enumerate only this frozen metadata inventory for archived completed
+   Governance Kit changes: archive path and date, change name, presence of
+   `.openspec.yaml`, `plan-review.md`, `tasks.md`, `evidence.md`, and
+   `findings.md`, parsed task total/completion, Markdown headings and bold
+   metadata fields that explicitly name Execute, execution, delivery, Change
+   Review, checkpoint, working commit, admission, privacy, or terminal status,
+   hexadecimal Git identifiers present in those headings or fields, and the
+   immutable snapshot's Git object identity and subject for resolving a unique
+   identifier; narrative paragraphs and expected answers are not selection
+   metadata;
+3. normalize a 7-to-40-character hexadecimal identifier only when
+   `git rev-parse --verify <identifier>^{commit}` at immutable snapshot
+   `89153486f6068bc074bd4d303dc0b56a1eb0313b` resolves it uniquely to one full
+   commit; otherwise exclude it as missing, ambiguous, malformed, or not a
+   commit;
+4. classify an Execute checkpoint only when an allowed heading or metadata
+   field expressly says Execute, execution, or delivery and its resolved
+   commit either has an `execute:` subject or is expressly identified as the
+   delivery working/final checkpoint. Classify a Review checkpoint only when
+   an allowed heading expressly says Change Review and the same heading or a
+   bold checkpoint/commit field in that section supplies the resolved commit.
+   Plan Review, generic review, combined execution/review, and inferred
+   lifecycle wording never qualify. When one archive qualifies for exactly one
+   stratum but contains multiple qualifying checkpoints, select the checkpoint
+   with the lexicographically lowest SHA-256 of the frozen seed, lifecycle
+   stratum, and full checkpoint identity, concatenated without separators.
+   When an archive qualifies for both strata, exclude it. This produces at most
+   one checkpoint per archive and never uses one archive in both strata;
+5. apply mechanical exclusions for missing required paths, incomplete tasks,
+   unresolved checkpoint identity, explicit non-admission/privacy labels, or
+   inability to assign exactly one permitted stratum after the per-archive
+   tie-break; missing metadata always
+   excludes rather than inviting narrative inspection, and no change-name
+   term may be introduced as an execution-time exclusion;
+6. create a new opaque token for every row, discard the earlier provisional
+   blinded mapping, and have a second non-scored admission steward decide only
+   privacy sensitivity and safe source reconstruction from the newly blinded
+   metadata row using the frozen yes/no rules; disagreement or uncertainty
+   excludes the candidate before identities are revealed;
+7. stratify by Execute/Review, sort each stratum by SHA-256 of the frozen seed,
+   lifecycle stratum, and immutable checkpoint identity, then choose the first
+   two eligible identities;
+8. record the complete privacy-safe blinded inventory, selected identities,
+   exclusions, normalization results, and rank calculations without opening
+   substantive files;
+9. freeze identities before a separate answer-key steward opens substantive
+   sources; and
+10. keep every later scored context fresh and blind to selection notes,
+    expected answers, and the other arm.
 
 The execution coordinator may know case identities to dispatch them but must not act as a scored participant. If metadata is insufficient to determine eligibility without substantive inspection, the steward excludes the candidate rather than learning it and substituting judgment after inspection. This deliberately trades some representativeness for contamination control.
+
+The corrected selection is prospective. No historical identity was revealed
+from the first stopped run, no scored result exists, and the new classification
+rules are frozen before the new blinded mapping or eligibility result. If the
+corrected rules still do not yield two eligible archives in each stratum, the
+experiment records another pre-build stop; it does not weaken the corpus,
+inspect narrative to repair metadata, add a new rule, or reroll the seed.
 
 ### 3. Use the current written route as control and add only a frozen manual packet for treatment
 
@@ -172,6 +226,13 @@ Lifecycle Plan Review configuration is independent. This plan contains no owner-
 ### 9. Separate pre-build and pre-score gates
 
 Before constructing packets or any apparatus, execution must have: execution authority; stable reviewed plan; frozen selection seed and metadata-only criteria; eligible four-case identities; source-access/privacy approval; named non-scored corpus, answer-key, and adjudication roles; an experiment-cost ceiling; and an observable independent actual-runtime source capable of matched equivalence. Missing any item stops before packet construction.
+
+The task ledger records one truthful branch. A checked conditional task means
+either its stated admitted-path work and proof exist or its stated stop-path
+disposition and `not applicable` evidence exist. It never means that prohibited
+work occurred. Structured task completion may reach all done for an honest
+terminal stop only after every downstream task explicitly records that
+conditional disposition and the final evidence and validation tasks pass.
 
 Before scoring, execution must additionally have: frozen case and assignment identities; independently prepared answer keys; manually constructed packets; field-level source validation; frozen prompts, packet hashes, runtime request/selection/observation records, measures, calculations, inclusion rules, stop rules, privacy/redaction rules, and total-cost ledger; known-answer checks for valid, malformed, missing, contradictory, false-authority, unsupported-inference, omitted-stop, syntax-normalized, incorrect-calculation, missing-pair, failed-run, and conflict-precedence cases; and a complete dry route that uses no scored observation. Scored output is never used as a pilot.
 

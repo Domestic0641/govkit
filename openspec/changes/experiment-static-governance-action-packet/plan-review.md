@@ -454,3 +454,81 @@ Change Execute has not been authorized by this planning run. Corpus selection,
 substantive case inspection, packet or apparatus construction, dispatch,
 scoring, Human Acceptance, completion, archive, push, publication,
 installation, and deployment have not begun.
+
+## Change Review correction after the first execution stop
+
+- **Source:** Change Review Stage 2 at reviewed execution checkpoint
+  `c17b0bf20e567068f4671245dc6b6afafa2ebc3c`, including isolated
+  `Review Finding 1` and owner `Feedback Item 1` in `findings.md`.
+- **Observed stop:** The first metadata-only run found one mechanically
+  eligible Execute and one Review candidate under the original classifier.
+  No identity was revealed and no packet, apparatus, scored context, or result
+  existed. Change Review also found that checked downstream tasks falsely
+  represented unperformed work as complete.
+- **Owner decision:** On 2026-08-29 the owner approved the recommended
+  revision: prospectively adjust selection criteria while preserving the
+  experiment objective and correct the task ledger's stop semantics.
+- **Changed protected meaning:** Selection may normalize a unique abbreviated
+  Git identifier and classify a checkpoint only from newly enumerated explicit
+  lifecycle headings/metadata plus the immutable Git object/subject. The
+  existing seed is preserved, every row receives a new blinded token, the full
+  inventory is rerun, each archive can supply at most one case and cannot
+  appear in both strata, and insufficient corrected eligibility stops again.
+  Conditional tasks now state both admitted and stop-path obligations so a
+  checked box truthfully means the applicable branch was completed.
+- **Preserved protected meaning:** Four distinct historical checkpoint cases,
+  two Execute and two Change Review strata, eight fresh contexts, Paseo-only
+  frontend, manual packet boundary, correctness-first gates, A/B/C separation,
+  total-cost test, one scored generation, privacy and authority safeguards,
+  no-build success, and every Item 3 boundary remain unchanged. The treatment,
+  measures, thresholds, recovery limits, and Human Acceptance obligation do
+  not change.
+- **Paths and consequences:** `design.md` owns the corrected classifier and
+  task semantics; `tasks.md` resets execution and makes every conditional
+  branch explicit; this record preserves authority and the return route.
+  `proposal.md` remains accurate and unchanged. `skip_specs: true` remains
+  correct because no accepted behavior changes and no delta exists.
+- **Validation and evidence dependencies:** Fresh OpenSpec 1.8.0 admission,
+  strict validation, structured nested progress, plan coherence, writing
+  evaluation, and `git diff --check`; dependencies are the roadmap, reviewed
+  execution evidence/findings, immutable archive snapshot, and unchanged
+  experiment standards.
+- **Writing evaluation:** In-context review found the corrected design usable
+  in execution order: seed, inventory, normalization, classification,
+  exclusion, blinding, ranking, reveal, and stop. The task ledger now states
+  the action and honest result for both the admitted and stopped branches.
+  Terms remain tied to their existing experiment definitions; no Fresh Reader
+  is triggered because bounded Plan Review supplies the independent plan check.
+- **Authorized sequence:** Change Update -> bounded Plan Review -> Change
+  Execute -> originating Change Review. The decision grants no identity
+  reveal, packet construction, dispatch, acceptance, completion, roadmap
+  strategy, Item 3, push, publication, installation, or deployment authority
+  before those retained gates.
+
+## Follow-up correction for multiple checkpoints in one archive
+
+- **Source and defect:** The first corrected metadata-only rerun exposed that
+  several archives contained multiple qualifying Execute checkpoints. The
+  corrected plan required at most one checkpoint per archive but omitted the
+  deterministic choice among them. The steward conservatively excluded those
+  archives, producing zero Execute candidates; no identity was revealed and no
+  substantive or scored work began. The preceding bounded Plan Review's
+  feasibility count observed possible anchors but did not exercise this exact
+  per-archive ambiguity rule and therefore did not prove executable
+  eligibility.
+- **Owner decision:** On 2026-08-29 the owner approved the recommended bounded
+  follow-up correction.
+- **Changed meaning:** For an archive that qualifies for exactly one stratum,
+  choose the qualifying checkpoint with the lowest frozen-seed/stratum/full-
+  checkpoint digest. Continue excluding an archive that qualifies for both
+  strata. Then perform the unchanged cross-archive ranking and select two
+  distinct archives per stratum.
+- **Preserved meaning:** The seed, metadata sources, normalization, lifecycle
+  classifier, four-case/two-stratum design, new blinding, privacy and authority
+  admission, treatment, measures, thresholds, one-generation limit, terminal
+  stops, and Item 3 boundary remain unchanged.
+- **Scope and route:** `design.md` owns the tie-break; this record and the
+  execution evidence correct the earlier feasibility claim. No proposal,
+  specification, roadmap, implementation, identity, packet, apparatus, or
+  scored result changes. Change Update -> bounded Plan Review -> Change Execute
+  -> originating Change Review remains authorized.
