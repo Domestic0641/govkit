@@ -282,6 +282,42 @@ repairs, ceiling exhaustion, safety/privacy/permission failure, substantive
 inspection used as repair, or any invariant change ends setup authority and
 returns to the owner.
 
+The reviewed execution at `550cf5d` exhausted that first envelope and recorded
+`Setup invalid`. After rejecting that result, the owner approved one additional
+finite recovery envelope. It permits exactly two new setup identities:
+
+1. a fresh independent implementation of the unchanged selector algorithm and
+   the complete frozen known-answer fixture suite; and
+2. at most one successor that repairs only an independently diagnosed selector
+   parser/classifier or fixture-harness defect in the first new identity.
+
+The first new identity must be implemented in a fresh context that receives the
+frozen algorithm, fixture obligations, aggregate-only output contract, and
+historical failure classes, but no archive identities, narratives, earlier
+selector source, or treatment material. Before calibration, a separate checker
+must verify that the fixture suite covers every boundary and failure named in
+this design, including lifecycle ownership, checkpoint attribution, identifier
+resolution, task completion, optional artifacts, deterministic global
+assignment, privacy-safe aggregation, and fail-closed mismatch behavior.
+
+The sole permitted successor repair must be diagnosed without narrative or
+treatment inspection, change only selector parsing/classification or the
+fixture harness, and repeat the complete fixture suite plus metadata-only
+calibration. A failure in ranking, assignment, privacy, source access, runtime,
+permissions, safety, or any frozen scientific rule has no repair in this
+envelope. The additional envelope has a cumulative ceiling of 45
+agent-runtime minutes, 90 maintainer minutes, and zero incremental cash. It
+ends after the second new identity, any unknown or repeated defect, any
+ceiling/safety/privacy/permission failure, or any proposed change to a frozen
+scientific, source, privacy, runtime, scoring, or contamination decision.
+
+If the new selector and fixtures pass calibration, freeze that admitted
+apparatus and continue the existing final-selection and scored-generation
+sequence unchanged. If calibration proves the corpus infeasible, record
+`Setup infeasible`. If either new identity remains technically invalid, record
+`Setup invalid`. Preserve every predecessor identity and result; never amend or
+reinterpret `550cf5d` or its three historical setup identities.
+
 After calibration passes, freeze the final apparatus/setup identity, selector
 and runtime-observer hashes, source snapshot, syntax boundary, validators,
 scorer/admission route, privacy evidence schema, and cost headroom. Final

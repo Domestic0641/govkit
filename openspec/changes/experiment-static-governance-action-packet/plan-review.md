@@ -664,3 +664,36 @@ stale but was not edited because this Direction excludes roadmap mutation.
 The next eligible lifecycle action is Change Execute only after separate exact
 owner authority and requalification of all execution inputs and ceilings. This
 Plan Review does not authorize it.
+
+## Human-Acceptance rejection recovery correction
+
+- **Source and authority:** After resilience delivery `550cf5d`, the owner
+  rejected `Setup invalid` and approved two additional setup identities with
+  an additional cumulative ceiling of 45 agent-runtime minutes, 90 maintainer
+  minutes, and `$0` incremental cash.
+- **Changed protected meaning:** Replace the exhausted setup stop with one
+  finite successor envelope: a fresh independent selector and complete fixture
+  implementation followed by at most one independently diagnosed
+  parser/classifier or fixture-harness repair.
+- **Preserved protected meaning:** The Item 2 question, frozen seed and
+  snapshot, four-distinct-archive 2+2 design, treatment, measures, thresholds,
+  A/B/C definitions, scoring and admission, runtime equivalence, source
+  precedence, privacy, permissions, contamination controls, scored-generation
+  successor, terminal states, no Item 3 authority, and all historical
+  identities remain unchanged.
+- **Failure and authority end:** The envelope permits no repair for ranking,
+  assignment, privacy, source access, runtime, permission, safety, unknown
+  cause, repeated defect, or changed scientific meaning. It ends after the
+  second new identity or any cumulative-limit breach.
+- **Affected paths:** `design.md` and `tasks.md` carry prospective meaning;
+  this record, `findings.md`, and `evidence.md` preserve authority and
+  provenance. `skip_specs: true` remains correct; no delta or roadmap mutation
+  applies.
+- **Return route:** Change Update → automatic Plan Review → Change Execute →
+  originating Change Review. The owner's confirmed sequence supplies execution
+  authority only after stable Plan Review.
+- **Writing evaluation:** In-context review confirms that the owner decision,
+  two-identity maximum, permitted repair, repeated checks, invariants, limits,
+  authority end, and return route are explicit and separable from historical
+  evidence. No independent reader is needed before Plan Review because the
+  correction reuses defined terms and leaves no unresolved route ambiguity.

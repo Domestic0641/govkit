@@ -519,3 +519,32 @@ strategy decision. Human Acceptance remains pending after Change Review.
   boundary, and all scientific decisions unchanged. The owner must still set
   the new cumulative agent-runtime, maintainer-time, and incremental-cash
   ceiling before this correction is exact.
+
+### Approved resilience successor envelope
+
+The owner approved two additional setup identities and an additional
+cumulative ceiling of 45 agent-runtime minutes, 90 maintainer minutes, and
+`$0` incremental cash. The first identity is a fresh independent selector and
+complete fixture implementation; the second is available only for one
+independently diagnosed parser/classifier or fixture-harness repair. All
+scientific, privacy, runtime, scoring, source, contamination, and Item 3
+boundaries remain unchanged. This is planning authority and the confirmed
+Update → Plan Review → Execute → originating Change Review sequence; it is not
+evidence that setup passes.
+
+### Stable Plan Review of the successor envelope
+
+- **Checkpoint reviewed:** Provisional `b6cf14d`, with immutable predecessor
+  `550cf5d`.
+- **Checks:** Exact OpenSpec 1.8.0 preflight, strict validation, schema/action
+  context, 24/29 task progress, finite successor count, failure/repair pairing,
+  repeated checks, cumulative limits, authority end, frozen decisions,
+  `skip_specs`, roadmap alignment, writing clarity, and `git diff --check` all
+  passed.
+- **Result:** The plan is stable. It authorizes one fresh selector/fixture
+  identity and at most one bounded repair identity under the approved added
+  ceiling. It does not admit setup, expose a corpus, authorize Item 3, or infer
+  Human Acceptance.
+- **Route:** Change Execute resumes under the owner's confirmed sequence and
+  returns its successor delivery automatically to the originating Change
+  Review.

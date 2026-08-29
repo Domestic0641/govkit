@@ -347,3 +347,42 @@ acceptance, roadmap completion, or Item 3 authority accompanies this record.
   cumulative agent-runtime, maintainer-time, and incremental-cash ceiling.
   After confirmation, route Change Update → Plan Review → Change Execute →
   originating Change Review.
+
+### Feedback Item 2 owner decision
+
+The owner approved the recommended two-identity envelope with an additional
+45 agent-runtime minute, 90 maintainer minute, and `$0` incremental-cash
+ceiling. Change Update applies only that finite correction and returns it to
+Plan Review. No implementation, acceptance, completion, Item 3, push, or
+publication authority is inferred outside the confirmed sequence.
+
+### Bounded Plan Review of the approved resilience successor
+
+- **Entry:** Automatic return from Change Update checkpoint `b6cf14d`, linked
+  to rejected-delivery predecessor `550cf5d`.
+- **Coverage and rigor:** Bounded, Focused, context-integrated review. The
+  correction changes only setup-recovery authority and five execution tasks;
+  all changed effects and evidence dependencies are known, reversible, and
+  directly checkable.
+- **Finite recovery:** Pass. Exactly two new setup identities are allowed. The
+  first is an independent clean implementation plus complete fixtures; the
+  second exists only for one independently diagnosed parser/classifier or
+  fixture-harness repair. Every affected fixture and calibration repeats, and
+  no third identity is authorized.
+- **Invariants and limits:** Pass. The additional 45 agent-runtime minute, 90
+  maintainer minute, and `$0` incremental-cash ceiling is explicit. Scientific,
+  corpus, treatment, measure, scoring, runtime, source, privacy, permission,
+  contamination, and Item 3 boundaries remain frozen. Unknown, repeated,
+  safety, privacy, permission, ranking, assignment, runtime, source-access, or
+  meaning-changing failures stop.
+- **Evidence path:** Pass with preserved limitation. Fresh implementation and
+  independent fixture-coverage review precede metadata calibration. Aggregate
+  output remains privacy-safe. Passing setup proves readiness only; infeasible
+  or invalid setup remains a non-scientific terminal result.
+- **Roadmap and specifications:** Stable. Item 2 remains Active and no Item 3
+  effect occurs. `skip_specs: true` remains correct because no accepted
+  behavior or delta specification changes.
+- **Stage 2 result:** Stable with no new finding. The owner's approved sequence
+  supplies exact authority for Change Execute after this review; delivery must
+  return to the originating Change Review. Human Acceptance remains rejected
+  and cannot be reconsidered until that reviewed successor delivery exists.

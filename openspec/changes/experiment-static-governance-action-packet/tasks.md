@@ -45,3 +45,11 @@
 
 - [x] 8.1 Record setup admission, every immutable setup identity, final apparatus freeze, runtime qualification, corpus feasibility/selection, generation identities, successor basis, terminal state, correctness/authority result, burden/A/B/C/payback, privacy, scope, limits, and limitations without treating setup as experiment success.
 - [x] 8.2 Validate strict OpenSpec state, task truthfulness, evidence integrity, privacy/redaction, exact-path scope, roadmap alignment, and `git diff --check`; checkpoint and hand off to Change Review without performing review, Human Acceptance, completion, archive, or Item 3 work.
+
+## 9. Run the owner-approved resilience successor
+
+- [ ] 9.1 Requalify the immutable `550cf5d` predecessor, rejected Human Acceptance, stable corrected plan, additional two-identity maximum, additional 45 agent-runtime minute/90 maintainer minute/$0 ceiling, overlap, privacy boundary, fresh implementation role, independent checker role, and source access.
+- [ ] 9.2 In a fresh context, implement one new selector and the complete frozen known-answer fixture suite without access to archive identities, narratives, treatment material, or earlier selector source; freeze the new setup identity and source/fixture hashes before calibration.
+- [ ] 9.3 Independently verify complete fixture coverage, run every fixture and the metadata-only calibration, and either admit the setup, record `Setup infeasible`, or diagnose the sole eligible parser/classifier or fixture-harness repair without substantive inspection.
+- [ ] 9.4 If and only if task 9.3 records an eligible defect, create one final successor identity, apply only that repair, and repeat the complete fixture suite and calibration; otherwise record the branch as not applicable. Permit no further setup identity.
+- [ ] 9.5 If setup admits, continue tasks 3.1–8.2 on their existing admitted paths under new generation identities; otherwise preserve the exclusive setup terminal state, record every later path as not applicable, validate, create one linked `execute:` successor checkpoint, and return automatically to the originating Change Review.
