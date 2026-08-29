@@ -254,3 +254,96 @@ uses one hashed selector and one privacy-safe runtime observer for calibration
 and final execution; permits two enumerated setup repairs within one cumulative
 ceiling; and permits exactly one apparatus-only scored successor. No execution,
 acceptance, roadmap completion, or Item 3 authority accompanies this record.
+
+## Resilience execution Finding 1: Selector recovery exhausted
+
+- **Status:** Stable execution finding awaiting Change Review.
+- **Evidence:** The initial canonical selector and both plan-authorized repairs
+  passed their assignment fixtures but contradicted the independent strict
+  metadata calibration. Their aggregate results were respectively 74/24,
+  6/4, and 2/11 Execute/Review candidates; each incorrectly admitted a
+  four-archive assignment.
+- **Diagnosis:** Attempt 1 inferred lifecycle and checkpoint meaning from broad
+  keywords. Repair 1 mixed inherited artifact-title ownership with an
+  under-broad immediate grammar. Repair 2 remained unable to reproduce the
+  strict classifier after the final allowed correction.
+- **Disposition:** Record `Setup invalid`. Preserve all three identities and
+  the two independent diagnoses. Do not perform a third repair, use the
+  independent aggregate as a substitute selector, reveal identities, open
+  narratives, freeze a corpus, construct packets, or dispatch scoring.
+- **Consequence:** The experiment produces no packet-value comparison and no
+  Item 3 eligibility. Any further selector correction or changed recovery
+  envelope requires a reviewed plan correction and new owner authority.
+
+## Resilience Change Review
+
+### Preflight
+
+- **Entry and baseline:** Automatic handoff from delivery checkpoint
+  `dc7eca1`; immutable reviewed-plan base `8cf6162`; prior independently
+  reviewed delivery baseline `0377c5b`.
+- **Coverage:** Bounded revision. The six changed paths and their effects are
+  exact, the scientific question and protected plan meaning are unchanged,
+  historical evidence remains immutable, and only resilience-selector setup,
+  terminal evidence, task dispositions, and Item 2's pointer require review.
+- **Mode:** Context-integrated Stage 1, as required for a bounded automatic
+  Change Review. No isolated reviewer or reviewer-model selection applies.
+- **Risk and proof:** Consequential evidence semantics but reversible,
+  change-local effects. Direct checks can prove hashes, aggregate output,
+  recovery count, task state, validation, privacy-safe record shape, and
+  roadmap alignment. They cannot turn an invalid selector into corpus or
+  packet-value evidence.
+
+### Stage 1 and Stage 2 result
+
+- **Completeness:** OpenSpec reports 24/24 tasks. The corrected plan's branch
+  rule is satisfied: every downstream action that did not occur has an
+  explicit `not applicable` disposition in `evidence.md`; checked tasks do not
+  assert final selection, packet construction, scoring, or comparison.
+- **Correctness:** The three recorded selector and fixture hashes reproduce.
+  The final retained selector emits 2 Execute and 11 Review candidates across
+  six archives and reports a feasible assignment, contradicting the separate
+  strict calibration. That contradiction supports only `Setup invalid`.
+- **Coherence:** The two repairs use the sole allowed technical-failure class,
+  preserve every frozen scientific invariant, and stop after the second
+  repair. The limited assignment fixture suite is a setup limitation, not
+  evidence of apparatus admission; the delivery states that limitation and
+  claims no final apparatus.
+- **Evidence labels:** Automated Evidence 1 is honestly `not applicable` after
+  exhausted setup recovery. Automated Evidence 2–3 and scored calculations
+  remain not applicable because no generation exists. The privacy/scope
+  evidence remains valid. Human Acceptance 1 remains pending.
+- **Specifications and roadmap:** `skip_specs: true` remains correct; no
+  accepted behavior changed. Item 2 remains Active and points to Change
+  Review. No Item 3 effect or roadmap strategy decision occurred.
+- **Disposition:** No new Review Finding. The delivery is stable for its
+  bounded `Setup invalid` result and is ready for the owner's Human Acceptance
+  decision. Acceptance may acknowledge this reviewed stop or reject it and
+  pursue a separately authorized plan/roadmap correction; it cannot convert
+  the stop into scientific evidence.
+
+### Feedback Item 2: Technical setup needs another bounded successor envelope
+
+- **Source:** Owner Human Acceptance rejection after the stable resilience
+  Change Review.
+- **Concern:** The selector failed technically before substantive case
+  exposure, so ending the experiment without another bounded recovery path
+  does not provide the resilience the Kit is intended to support.
+- **Assessment:** Accepted as a plan-correction concern. Accepted Kit rules
+  permit finite technical successors but do not override an exhausted reviewed
+  envelope. The current two-repair maximum is protected plan meaning; another
+  attempt therefore requires a new owner decision and reviewed plan.
+- **Response class and roadmap effect:** `plan correction`; no roadmap-layer
+  change. The Item 2 question, boundaries, status, and relationship remain
+  unchanged.
+- **Recommended correction:** Add two further setup identities: one fresh
+  independent selector implementation and at most one repair for an
+  independently diagnosed enumerated parser/classifier or fixture defect.
+  Repeat the complete frozen fixture suite and metadata calibration after each
+  changed component. Preserve all current scientific, source, privacy,
+  runtime, scoring, and contamination invariants; permit no narrative opening
+  or scored work until setup admits.
+- **Disposition:** Pending one exact owner decision supplying the new
+  cumulative agent-runtime, maintainer-time, and incremental-cash ceiling.
+  After confirmation, route Change Update → Plan Review → Change Execute →
+  originating Change Review.

@@ -368,3 +368,154 @@ revised or ended. Human Acceptance 1 remains pending after Change Review.
   Plan Review only. Calibration, corpus selection, runtime pilot, Change
   Execute, acceptance, completion, archive, Item 3, publication, and push are
   excluded.
+
+## Resilience execution: exhausted setup recovery
+
+### Execution frame and limits
+
+- **Authority and base:** The owner's instruction, “Execute
+  experiment-static-governance-action-packet,” supplied separate Change
+  Execute authority at clean reviewed-plan base
+  `8cf616289ce50eefe06f34c489361af72b12cf9d`.
+- **Relationship:** Roadmap Item 2 remained Active. Historical checkpoints
+  `55089de` and `0377c5b` remained immutable setup evidence.
+- **Limits:** The run preserved the cumulative 45 agent-runtime minute, 90
+  maintainer minute, and `$0` incremental-cash setup ceiling. The two bounded
+  diagnoses and repairs completed inside that envelope. No owner labor rate,
+  credible use frequency, or implementation-cost basis was available, so the
+  optional labor-cash view and payback remained unsupported.
+- **Scored headroom:** The requested scored runtime remained `gpt-5.6-sol`,
+  reasoning `low`, with generation 1 plus one full eight-context successor
+  reserved prospectively. Setup never admitted, so none of that headroom was
+  dispatched or charged.
+- **Privacy:** Calibration retained aggregate counts and reason codes only. It
+  opened no archive narrative and retained no archive-to-token mapping,
+  selected identity, answer source, prompt, response, credential, or private
+  path.
+
+### Automated Evidence 1: The apparatus and scored route are admitted
+
+**Result: not applicable — setup recovery exhausted before admission.**
+
+The change-local selector and fixture runner are
+`apparatus/selector.mjs` and `apparatus/selector.test.mjs`. All synthetic
+assignment fixtures passed in each setup attempt, but the real metadata-only
+calibration exposed classifier divergence:
+
+| Setup identity | Selector hash | Fixture hash | Aggregate result | Disposition |
+| --- | --- | --- | --- | --- |
+| `6b69bc1b1177` | `dd68705f45f6` | `efd2f368d510` | 74 Execute, 24 Review; 31 candidate archives; falsely feasible | Invalid; broad keyword and checkpoint inference |
+| `009118823463` | `2c1d6f6c7f47` | `66f66c8da48e` | 6 Execute, 4 Review; four candidate archives; falsely feasible | Invalid after repair 1; ancestor ownership and narrow immediate grammar |
+| `7afb87e0becb` | `cf67056b33ff` | `66f66c8da48e` | 2 Execute, 11 Review; six candidate archives; falsely feasible | Invalid after repair 2; still contradicted independent strict calibration |
+
+The independent metadata steward's privacy-safe reference result was 7
+Execute and 6 Change Review checkpoint candidates confined to three distinct
+dual-stratum archives. That result proves only that all three selector
+implementations diverged; it is not substituted for the required frozen
+selector or promoted to final corpus evidence.
+
+Both repairs used the enumerated “selector implementation differs from the
+frozen algorithm” class. Each diagnosis was independent, changed only parser
+and classifier rules plus fixtures, preserved the seed
+`54e146359edc1411ff2a134af1041fa0877b93493536a779232554f776e8c8d4`,
+snapshot `89153486f6068bc074bd4d303dc0b56a1eb0313b`, scientific invariants,
+ordering, global assignment, privacy boundary, and source boundary, and reran
+the fixtures and calibration. The plan permits no third repair.
+
+The runtime-audit steward separately established that a privacy-safe local
+rollout observer is feasible with exact opaque-token correlation, a bounded
+time window, pseudonymous session-turn digest, allowlisted model/reasoning
+fields, and fail-closed mismatch handling. This is feasibility evidence only:
+the selector failure stopped setup before observer construction, correlation
+pilot, or mismatch dispatch.
+
+### Conditional task dispositions and terminal state
+
+- Tasks 1.1–2.2 and 2.5 completed on their admitted paths. Task 2.3 records
+  observer feasibility but its pilot is not applicable after the earlier
+  terminal selector failure. Task 2.4 is not applicable for the same reason.
+- Tasks 3.1–7.4 are not applicable: no setup was admitted, so there was no
+  final apparatus, selection, authority admission, answer key, assignment,
+  packet, dry route, scored generation, successor, scoring, A/B/C attribution,
+  or payback calculation.
+- Task 8 records and validates the terminal branch. Checked downstream tasks
+  mean their explicit stop-path disposition exists; they do not claim that
+  prohibited experiment work occurred.
+
+The exclusive terminal state is **Setup invalid**. Two permitted setup repairs
+were exhausted without a faithful selector. This is neither Setup infeasible,
+Generation invalid, Failed safety, Complete generation, nor Scientific
+no-support. It supplies no comparison, no Item 3 eligibility, and no roadmap
+strategy decision. Human Acceptance remains pending after Change Review.
+
+### Writing evaluation
+
+- **Passage and audience:** The resilience execution evidence, finding,
+  conditional task dispositions, and Item 2 pointer are for maintainers who
+  must distinguish a failed setup from an experiment result and identify the
+  permitted next action.
+- **In-context result:** The records lead with the practical stop, separate
+  observed aggregates from diagnosis and consequence, define what checked
+  downstream tasks mean, and state the privacy, recovery, scoring, Item 3, and
+  acceptance boundaries. No wording correction was needed after this check.
+- **Independent-reader decision:** Skipped. The additions preserve an already
+  reviewed terminal-state vocabulary, introduce no new route or permission,
+  and leave no unresolved comprehension risk after the in-context check.
+- **Result and limitation:** Ready for Change Review. This producer evaluation
+  checks clarity but does not independently verify the apparatus, evidence, or
+  lifecycle conclusion.
+
+### Resilience Change Review evidence
+
+- **Reviewed delivery:** Provisional execution checkpoint `dc7eca1` against
+  stable plan `8cf6162` and prior reviewed delivery `0377c5b`.
+- **Structured state:** Exact-version OpenSpec preflight passed with healthy
+  Doctor output and `spec-driven` schema. Strict validation passed with the
+  expected `skip_specs` information only. Apply reported `24/24` and
+  `all_done`.
+- **Focused apparatus check:** `node --test
+  openspec/changes/experiment-static-governance-action-packet/apparatus/selector.test.mjs`
+  passed four assignment/order fixtures. Running the retained calibration
+  reproduced 2 Execute, 11 Review, six distinct candidate archives, and
+  `feasible: true`; this is preserved as invalid setup output, not corpus
+  evidence.
+- **Trace:** `sha256sum` reproduced selector hash `cf67056b33ff...` and
+  fixture hash `66f66c8da48e...`. The two earlier source/fixture identities,
+  independent diagnoses, and unchanged seed/snapshot remain recorded. No
+  identity mapping or narrative was inspected during review.
+- **Scope and integrity:** `git diff --check` passed. The delivery changed
+  only the selector, its fixtures, tasks, evidence, findings, and Item 2's
+  mechanical status/pointer. No accepted spec, Kit behavior, historical case,
+  private record, Item 3 surface, push, publication, or deployment changed.
+- **Claim assessment:** Apparatus readiness is contradicted. Corpus
+  feasibility and packet value are inconclusive because the apparatus never
+  admitted. The exclusive `Setup invalid` terminal result is supported within
+  the observed recovery conditions. Runtime-observer feasibility remains a
+  narrow non-scored technical observation and was not promoted to an actual
+  runtime claim.
+- **Acceptance:** Human Acceptance 1 remains pending. The owner must decide
+  whether to accept or reject this independently reviewed `Setup invalid`
+  result and its limitation; acceptance cannot supply missing experiment
+  evidence or authorize Item 3.
+
+### Human Acceptance 1: rejected after resilience review
+
+- **Owner decision:** The owner rejected the reviewed `Setup invalid` outcome
+  and stated that technical or procedural experiment failures should receive
+  resilient bounded successors when the scientific meaning has not failed.
+- **Effect:** Human Acceptance did not pass. The change cannot proceed to
+  completion or archive, and the rejection does not itself make the selector
+  valid or authorize Item 3.
+- **Rule assessment:** The accepted experiment-readiness rules permit several
+  pre-authorized technical successors, but require a finite maximum, named
+  failure/repair pairs, repeated checks, cumulative limits, frozen decisions,
+  and an authority end. They do not require an unlimited retry, and the
+  current reviewed plan's two-setup-repair envelope is exhausted.
+- **Pending correction:** A further attempt requires Change Update and stable
+  Plan Review. The proposed minimum correction is one new independently
+  implemented setup identity plus at most one bounded technical repair, with
+  the seed, snapshot, four-case 2+2 rule, treatment, measures, scoring,
+  runtime-equivalence requirement, privacy, permissions, contamination
+  boundary, and all scientific decisions unchanged. The owner must still set
+  the new cumulative agent-runtime, maintainer-time, and incremental-cash
+  ceiling before this correction is exact.
