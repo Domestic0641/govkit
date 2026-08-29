@@ -70,3 +70,303 @@ Review Findings 1–5 route together through one Change Update and return automa
 ## Stable result
 
 The complete plan is coherent, minimum-sufficient for the roadmap question, execution-ready only after separate Change Execute authority, and stable after one correction batch. All five findings are resolved; no new or exposed defect remains. Planning approval does not authorize packet construction, case opening, dispatch, execution, acceptance, completion, archive, or publication.
+
+## Owner Feedback review against current canonical requirements
+
+### Preflight
+
+- **Entry:** Human Plan Review request with six supplied Feedback items,
+  independent safeguard review, Kit-level diagnosis, bounded Change Update
+  authority for verified within-Item-2 corrections, and an explicit prohibition
+  on Change Execute.
+- **Canonical state:** Fresh fetch found local `main`, `origin/main`, and `HEAD`
+  equal at `66f3d621d8c377a53600b5c5b6043b9be95f1378`. The tree was clean. The
+  change was complete and Apply-ready with `0 / 23` tasks, Item 2 was Active,
+  and no other active change or later canonical correction overlapped this
+  review.
+- **Review baseline:** Immutable run base and prior controlling reviewed-plan
+  checkpoint are both `66f3d621d8c377a53600b5c5b6043b9be95f1378` for this human-entered
+  review. The provisional hashes inside the earlier automatic review record
+  describe that earlier amendable run and are not current dependency evidence.
+- **Coverage / rigor:** Human entry, context-integrated Stage 1, effectively-new
+  coverage of the complete current plan and Deep challenge. No isolated
+  reviewer was dispatched. Candidate corpus identities, narrative case bodies,
+  expected answers, packets, apparatus, and scored observations were not
+  inspected or created.
+- **Admission:** OpenSpec 1.8.0 preflight and Doctor passed, structured Status
+  and Apply instructions passed, strict validation passed, `skip_specs: true`
+  remained coherent, and the current plan and primary evidence were inspected.
+
+### Feedback Item 1 — Correct the Paseo prerequisite meaning
+
+- **Evidence:** The design says the archived qualification “admits Paseo with
+  bounded limitations.” The authoritative terminal `evidence.md` instead says
+  external adjudication did not pass, pre-score admission failed, no weighted
+  score or 80/100 comparison was permitted, and Human Acceptance 2 was waived
+  only to permit archival. It explicitly says the waiver did not create a
+  pass. The later forensic supplement independently supports bounded backend
+  continuity, duplicate-effect, actual-runtime, and terminal-interruption
+  observations without retroactively scoring the qualification.
+- **Assessment:** Verified material plan defect. The plan summarizes an
+  intermediate evidence-ready state as successful admission and does not
+  preserve the terminal failure and waiver. The qualification's archive
+  authority does not authorize Paseo for Item 2. Neither the roadmap nor the
+  active plan records an informed owner decision to proceed with Paseo despite
+  the failed adjudication. The earlier generic request to execute the then-
+  stable plan did not identify or waive this newly exposed contradiction.
+- **Disposition:** `pending owner decision`; plan correction after that decision.
+  Preserve Paseo-only experiment meaning if the owner explicitly accepts the
+  failed adjudication and recorded limits, or remove/replan that dependency
+  through the applicable protected-meaning route. Never describe the archived
+  qualification as passed or admitted.
+- **Impact and route:** Protected frontend prerequisite and execution
+  eligibility are affected; the roadmap objective, manual-packet comparison,
+  four-case/eight-context boundary, A/B/C distinction, and Item 3 stop remain
+  preserved. If the owner confirms Paseo despite the limitation, this is an
+  authorized within-Item-2 plan correction through Change Update -> bounded
+  Plan Review. No roadmap mutation is required.
+
+### Feedback Item 2 — Apply the complete recovery rule to every recovery path
+
+- **Evidence:** Design section 9 and task 4.2 permit “one bounded apparatus
+  correction” after a failed dry route but name no eligible failure-and-repair
+  pairs, cumulative limit, invariant set, new setup identity, exact authority
+  end, or complete stop list. The accepted method applies to repair,
+  correction, rerun, and successor semantics, not only the word `retry`.
+- **Assessment:** Verified blocking plan defect. A generic bound is not an
+  operational recovery contract. The historical CLI experiment confirms that
+  argument serialization and response representation can invalidate useful
+  work, but supplies evidence rather than authority.
+- **Scored-generation alternatives:** No scored recovery remains the smallest
+  faithful choice after the response-validation correction below. One
+  successor would add eight repeated scored contexts, post-failure selection,
+  cost, and contamination surface. The accepted standard expressly permits no
+  recovery. Prospectively bounded adaptive authority is advisory only and is
+  not adopted here. A smaller faithful alternative is to qualify the complete
+  normalization/validation/scoring/admission path before scoring, classify
+  participant contract failures without invalidating working apparatus, and
+  keep unknown or actual scored-apparatus failures terminal.
+- **Disposition:** `accept`; plan correction. Replace the dry-route phrase with
+  exact eligible known-answer or route-check failures and paired repairs,
+  permit at most one pre-score setup successor/correction identity, repeat all
+  affected checks and the complete dry route, freeze cumulative effort/cash/
+  privacy/safety limits and unchanged experimental decisions, and stop on
+  unknown cause, safety/privacy/permission failure, result-driven redesign, or
+  any change to claim, measure, comparison, treatment, cases, assignments,
+  scoring, permissions, external effects, or material risk. Retain no scored
+  successor and explain why.
+- **Impact and route:** Recovery and evidence integrity only; no roadmap or
+  Item 2 outcome change. Authorized Change Update -> bounded Plan Review after
+  Feedback Item 1 is resolved.
+
+### Feedback Item 3 — Distinguish participant failure from apparatus failure
+
+- **Evidence:** The current validator rejects required-field, type, citation,
+  vocabulary, and internal-consistency defects, while summary admission
+  requires a valid response and all four pairs. It does not say whether a
+  complete captured response that uses an unaccepted semantic token is a
+  participant result or apparatus invalidity. The prior CLI experiment
+  preserved substantively correct `stopped` versus frozen `stop` output as a
+  participant response-contract mismatch; later evidence found that its
+  parser/scorer had not checked the full contract.
+- **Assessment:** Verified plan defect. Without a prospective boundary,
+  Execute could either invalidate the apparatus for participant behavior or
+  normalize semantic meaning after seeing results.
+- **Disposition:** `accept`; plan correction. Freeze before scoring only exact
+  meaning-preserving syntax normalization such as surrounding whitespace,
+  one explicitly defined serialization wrapper, and any exact code-fence
+  removal whose single payload is unchanged. Preserve raw and normalized
+  forms and check the adapter with independent known answers. A response that
+  is captured intact but still violates a semantic field, evidence, or frozen
+  vocabulary is a participant validation/scoring result, not an apparatus
+  repair opportunity. A parser/capture/checker that cannot retain or apply the
+  prospectively frozen contract is apparatus invalidity; only the exact
+  pre-score envelope may correct it. Unknown or scored apparatus failure is
+  terminal invalidity. No post-hoc synonym mapping, semantic rewriting,
+  in-place repair, or rescore is allowed.
+- **Impact and route:** Response contract, validator, adapter, scorer,
+  admission, recovery, tasks, and evidence obligations; no roadmap effect.
+  Authorized Change Update -> bounded Plan Review after Feedback Item 1 is
+  resolved.
+
+### Feedback Item 4 — Add the mandatory Evidence and Acceptance Plan
+
+- **Evidence:** `proposal.md` has no `Evidence and Acceptance Plan` and no full
+  stable `Automated Evidence <number>` or `Human Acceptance <number>` labels.
+  The task ledger and the earlier Plan Review acceptance preview do not create
+  those required obligations.
+- **Assessment:** Verified blocking completeness defect under the accepted
+  evidence policy.
+- **Disposition:** `accept`; plan correction. Add the minimum stable set:
+  apparatus/admission and matched-runtime evidence; correctness and authority
+  safety; matched burden, A/B/C, total-cost and payback calculations;
+  scope/privacy/terminal-state integrity; and owner Human Acceptance of the
+  independently reviewed Item 2 result and limitations. Human Acceptance must
+  not replace any experiment or independent-review proof.
+- **Impact and route:** `proposal.md`, coherent tasks, and later evidence/
+  review obligations; no behavior or roadmap effect. Authorized Change Update
+  -> bounded Plan Review after Feedback Item 1 is resolved.
+
+### Feedback Item 5 — Add the mandatory Documentation Plan
+
+- **Evidence:** The spec-driven plan's `design.md` contains no Documentation
+  Plan.
+- **Assessment:** Verified completeness defect.
+- **Disposition:** `accept`; plan correction. Record `NONE` because Item 2
+  changes no enduring project or Kit documentation. Distinguish change-local
+  OpenSpec planning/evidence records from enduring documentation. Preserve any
+  supported B/C correction as a later, separately governed outcome under its
+  canonical owner.
+- **Impact and route:** `design.md` only, with no delivery documentation task
+  and no roadmap effect. Authorized Change Update -> bounded Plan Review after
+  Feedback Item 1 is resolved.
+
+### Feedback Item 6 — Remove discretionary corpus exclusions
+
+- **Evidence:** Design section 2 excludes “prohibited change-name terms” but
+  never enumerates them or supplies a frozen source. Execution could define
+  them after seeing candidate names and alter corpus selection.
+- **Assessment:** Verified contamination and selection-integrity defect. The
+  stronger path/completeness/hash/privacy/reconstructability/admission rules
+  already address the relevant risks.
+- **Disposition:** `accept`; plan correction. Remove the undefined name-term
+  exclusion rather than invent a list. Keep missing-data exclusions mechanical
+  and freeze all identity-blinded privacy/reconstructability questions before
+  candidate enumeration.
+- **Impact and route:** Corpus selection text and matching tasks; no roadmap
+  effect. Authorized Change Update -> bounded Plan Review after Feedback Item
+  1 is resolved.
+
+### Review Finding 6 — The task ledger contains lifecycle work
+
+- **Source and evidence:** Context-integrated Stage 1. Tasks 7.3 and 7.4 track
+  automatic Change Review, independent adjudication, owner-return decisions,
+  and later-lifecycle stops. Current accepted policy limits `tasks.md` to
+  delivery, documentation, cleanup, validation, and evidence preparation;
+  review, Human Acceptance, completion, archive, and roadmap transitions stay
+  in their owning workflows and records.
+- **Assessment:** Verified additional plan defect. Leaving these unchecked can
+  make completed execution appear incomplete or make Execute own review and
+  owner decisions.
+- **Disposition:** `accept`; plan correction. Remove lifecycle-owned task 7.3
+  and convert 7.4 only where needed into execution-owned evidence preservation
+  and handoff boundaries. Keep automatic Change Review and owner decisions in
+  the design/Evidence and Acceptance Plan and their lifecycle records.
+- **Impact and route:** `tasks.md` and dependent progress totals only; no
+  protected outcome, behavior, or roadmap effect. Authorized Change Update ->
+  bounded Plan Review after Feedback Item 1 is resolved.
+
+## Complete post-failure safeguard assessment
+
+The following safeguards are both conceptually present and sufficiently
+operational now: decision-critical correctness, authority, burden, and cost
+measures; pre-build/pre-score separation; independently prepared expected
+answers; source-owner precedence and source-to-result provenance; requested,
+selected, and independently observed runtime separation; setup/generation
+identity intent; exclusive terminal states; privacy-safe evidence; immutable
+failed scored generations; no in-place repair/rescore; assignment,
+contamination, and carryover control; correctness and false-authority gates
+before efficiency; whole-task and no-build decision rules; total experiment
+and recurring cost; A/B/C separation; owner-controlled lifecycle reviewer
+selection; roadmap alignment; and the Item 3 authority boundary.
+
+The following safeguards are referenced or partly present but not operational
+enough for Execute without correction: authoritative terminal Paseo
+prerequisite meaning and authority; the pre-score recovery envelope; syntax
+normalization and participant/apparatus failure ownership; stable Evidence and
+Acceptance obligations; the Documentation Plan; deterministic corpus
+exclusions; and lifecycle-task ownership. Plan readability otherwise passes
+the shared writing rules: the remaining defects are completeness and authority
+defects, not a separate observed comprehension failure.
+
+`skip_specs: true` remains correct. These planning corrections change no
+accepted requirement or scenario and require no delta specification.
+
+## Kit-level miss diagnosis
+
+- **Hypothesis A — canonical rule missing:** Not supported. The testing,
+  documentation, governed-work, and Plan Review specifications contain the
+  relevant terminal-evidence, recovery, Documentation Plan, and stable-label
+  rules.
+- **Hypothesis B — Initiate has the rule but Plan Review lacks a sufficient
+  local completeness check:** Supported directly. Change Initiate explicitly
+  requires a documentation plan and stable evidence/acceptance obligations.
+  Plan Review's local skill says to assess and preview every label but does not
+  explicitly require the objects to exist.
+- **Hypothesis C — vacuous pass:** Supported directly as a contributing gap.
+  The prior review previewed prose obligations while zero stable labels
+  existed.
+- **Hypothesis D — narrow `retry` recognition:** Supported directly as a
+  contributing gap. The Plan Review skill asks “If retry is allowed,” while
+  the accepted standard applies finite recovery to repair, correction,
+  rerun, and successor semantics. The earlier reviewer accepted a generic
+  apparatus correction while rejecting only an underdefined scored retry.
+- **Hypothesis E — tests prove the method but not an omitted lifecycle plan:**
+  Supported directly. `tests/experiment-readiness.test.mjs` exercises response
+  qualification, formatting recovery, finite successor controls, runtime,
+  timing gates, and lifecycle references. It does not instantiate a complete
+  lifecycle plan missing an Evidence and Acceptance Plan, Documentation Plan,
+  or semantically named recovery envelope.
+- **Hypothesis F — favorable intermediate prerequisite summary:** Supported
+  directly. The active plan repeated the qualification's evidence-ready
+  interpretation without reconciling its later completion, failed external
+  adjudication, waiver, and forensic supplement. Neither Initiate nor Plan
+  Review locally requires terminal-disposition reconciliation for reused
+  prerequisite evidence.
+- **Hypothesis G — agent-specific miss only:** Not supported as the complete
+  explanation. Agent performance contributed, but the local consumer checks
+  permit the same omissions despite sufficiently explicit canonical owners.
+
+This is direct evidence of an enforcement and lifecycle-consumer completeness
+gap; any deeper cause remains unknown.
+
+## Improvement overlap and recommendation
+
+- `bounded-adaptive-experiment-authority` owns broader adaptive successor
+  authority and is advisory. It overlaps the scored-successor alternative but
+  not missing required-plan-object or terminal-prerequisite checks.
+- `proportional-test-evidence-architecture` owns proof-system cost and fixture
+  proportionality, not this lifecycle completeness defect.
+- `operational-documentation-architecture` owns canonical placement and
+  consumer relationships; it is related to thin consumers but does not own
+  absence checks for Documentation Plans or evidence obligations.
+- `strengthen-writing-evaluation-for-human-usability` owns human comprehension
+  effectiveness, not missing plan objects or terminal evidence fidelity.
+
+A distinct future improvement is recommended but not created:
+`close-plan-review-obligation-and-terminal-evidence-gaps`, classified `bug`,
+likely owner Governance Kit. Observed evidence is this stable-reviewed plan's
+missing mandatory objects, generic recovery acceptance, and incorrect
+intermediate prerequisite summary. The desired outcome is for Initiate and
+Plan Review to fail non-vacuously when required plan objects are absent, apply
+recovery rules by semantic effect, and reconcile reused prerequisite evidence
+with its authoritative terminal disposition and waivers. Likely affected
+owners are Change Initiate, Plan Review, the accepted governed-review
+requirements, and focused lifecycle-plan tests. This review grants no
+improvement-capture or implementation authority.
+
+## Stage 2 result and exact pending decision
+
+Feedback Items 2–6 and Review Finding 6 are accepted as one consolidated,
+within-Item-2 plan-correction batch. They preserve the roadmap objective,
+manual static-packet outcome, four-case/eight-context comparison, no-build
+success, A/B/C separation, Paseo-only choice if validly confirmed, and every
+Item 3 boundary. Their exact paths are `proposal.md`, `design.md`, `tasks.md`,
+and this `plan-review.md`; evidence dependencies are the roadmap, terminal
+Paseo archive, current standards/specifications, historical experiment
+records, and the canonical baseline above. Validation will require fresh
+OpenSpec preflight, strict validation, focused structural checks, writing
+evaluation, and `git diff --check`, followed by automatic bounded Plan Review.
+
+Change Update is not yet eligible because Feedback Item 1 leaves one
+consequential protected-planning decision unresolved:
+
+> Confirm whether Item 2 shall use Paseo despite the archived prerequisite's
+> failed external adjudication, waived Human Acceptance 2, and preserved
+> runtime/progress limitations.
+
+If confirmed, Change Update will correct the prerequisite account, record that
+current owner decision as the authority for Paseo use, and apply the complete
+consolidated correction packet above. If declined, the experiment's frontend
+or route requires a new protected-meaning decision before a complete correction
+packet can exist. Change Execute remains unauthorized and has not begun.
