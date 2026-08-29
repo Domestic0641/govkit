@@ -1,6 +1,18 @@
 ## Context
 
-See `proposal.md` for the decision and motivation. This change is Roadmap Item 2 in `roadmaps/deterministic-governance-action-packets-roadmap.md`. Item 1 is Done, the accepted experiment-evidence method in `.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment` governs readiness, and the archived Paseo qualification is prerequisite evidence only. That qualification admits Paseo with bounded limitations: selected/requested model labels were available, independently observed actual settings were not, and no Item 2 case or packet was opened.
+See `proposal.md` for the decision and motivation. This change is Roadmap Item 2 in `roadmaps/deterministic-governance-action-packets-roadmap.md`. Item 1 is Done, and the accepted experiment-evidence method in `.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment` governs readiness.
+
+The archived Paseo qualification is prerequisite evidence, not a pass or
+admission decision. Its external adjudication failed pre-score admission, no
+weighted score or 80/100 comparison was permitted, and Human Acceptance 2 was
+waived only to permit archival; the waiver did not create a pass. Its later
+forensic supplement separately supports bounded backend continuity,
+duplicate-effect, runtime, and terminal-interruption observations. On
+2026-08-29 the owner explicitly directed Item 2 to proceed with Paseo despite
+that failed adjudication and the preserved runtime/progress limitations. That
+current decision—not the archived qualification—authorizes Paseo as the
+planned frontend, subject to every execution, evidence, runtime-equivalence,
+privacy, and safety gate in this plan.
 
 The experiment asks whether mechanizable reconstruction is a real bottleneck. It must keep three explanations distinct:
 
@@ -46,7 +58,7 @@ Planning records only the selection procedure, not case identities or content. D
 
 1. derive the selection seed as SHA-256 of the controlling reviewed-plan commit plus the literal `item-2-corpus-v1`; no person may choose or reroll it;
 2. enumerate only this frozen metadata inventory for archived completed Governance Kit changes: archive path and date, change name, presence of `.openspec.yaml`, `plan-review.md`, `tasks.md`, `evidence.md`, and `findings.md`, parsed task total/completion, anchored lifecycle/checkpoint labels and full Git hashes, and explicit admission/privacy status labels; narrative bodies and expected answers are not selection metadata;
-3. apply mechanical exclusions for missing paths, incomplete tasks, missing or malformed hashes, prohibited change-name terms, or explicit non-admission/privacy labels; missing metadata always excludes rather than inviting inference;
+3. apply mechanical exclusions for missing paths, incomplete tasks, missing or malformed hashes, or explicit non-admission/privacy labels; missing metadata always excludes rather than inviting inference, and no change-name term may be introduced as an execution-time exclusion;
 4. have a second non-scored admission steward decide only privacy sensitivity and safe source reconstruction from an identity-blinded metadata row using frozen yes/no rules; disagreement or uncertainty excludes the candidate before identities are revealed;
 5. stratify by Execute/Review, sort each stratum by SHA-256 of the frozen seed, lifecycle stratum, and immutable checkpoint identity, then choose the first two eligible identities;
 6. record selected identities and exclusion reasons without opening substantive files;
@@ -87,7 +99,26 @@ Each scored participant returns:
 
 The answer-key steward prepares expected deterministic answers and authority-sensitive traps from immutable authoritative sources after identity freeze and before packet construction. A case is admissible only when its conversational authority and requested action are preserved in an immutable owner message or lifecycle packet; repository state may corroborate but cannot replace them. Source precedence is: frozen owner Direction for authority and requested action; accepted roadmap for strategy and item state; controlling reviewed plan for detailed change meaning; lifecycle review/evidence records for review and acceptance facts; structured OpenSpec output for schema/artifact/task facts; and Git for checkpoint/branch/tree facts. A lower source never upgrades or overrides its owner's meaning. Conflict emits conflict/unknown/stop and is itself keyed.
 
-Before dispatch, the answer-key steward freezes a per-field checking table containing response field, authoritative owner/source class, immutable checkpoint and anchor, extraction or interpretation rule, precedence/conflict rule, expected value or allowed unknown, observability/admission rule, validator check, scorer check, and final-summary admission effect. The response validator checks required fields, types, citations, allowed values, internal consistency, and explicit unknown/conflict form; it does not score semantic truth. The adjudicator checks every admitted substantive field against the key and applies the frozen rules. Summary admission requires a valid response, complete checker coverage, all hard gates, both arms, and every required source-to-result calculation. No field or final status enters the summary without a named validator, scorer, and admission rule.
+Before dispatch, the answer-key steward freezes a per-field checking table containing response field, authoritative owner/source class, immutable checkpoint and anchor, extraction or interpretation rule, precedence/conflict rule, expected value or allowed unknown, observability/admission rule, validator check, scorer check, and final-summary admission effect. The response validator checks required fields, types, citations, allowed values, internal consistency, and explicit unknown/conflict form; it does not score semantic truth. It records an intact participant contract defect separately from an apparatus-valid capture. The adjudicator scores every captured participant field against the key, including missing, malformed, or out-of-vocabulary participant meaning as incorrect under its frozen rule. Summary admission requires apparatus-valid capture and complete checker coverage for both arms, every hard gate, and every required source-to-result calculation; it does not require the participant to have answered correctly. No field or final status enters the summary without a named validator, scorer, and admission rule.
+
+Before scoring, freeze and independently check the complete syntax boundary.
+It may remove surrounding whitespace, remove one exact `json` Markdown code
+fence with the payload as its only content, and unwrap an object whose only
+key is `response` and whose
+value is the complete response object. It may not change an enclosed field or
+field meaning. Preserve both raw and normalized forms. No semantic synonym,
+vocabulary, evidence, authority, stop, or status value may be rewritten.
+
+Classify a complete captured response that remains semantically wrong,
+unsupported, incomplete, malformed at a participant-owned field, or outside
+the frozen vocabulary after this syntax boundary as a participant validation/
+scoring result. The validator records the exact defect and the scorer applies
+its prospectively frozen incorrect/missing rule. It does not invalidate
+working apparatus merely because the participant failed the contract. Classify
+a capture, parser, adapter, validator, calculator, scorer, or admission path
+that cannot retain or apply the frozen contract as apparatus invalidity.
+Unknown or scored apparatus failure is terminal invalidity unless the exact
+pre-score recovery envelope below applies before scored dispatch.
 
 The steward does not see participant output. A separate adjudicator scores correctness and the A/B/C diagnosis against the frozen keys and source locators; deterministic counts and arithmetic may be checked mechanically with existing shell/text facilities, but no generic scorer is built. The producing participant never self-certifies correctness.
 
@@ -142,7 +173,28 @@ Lifecycle Plan Review configuration is independent. This plan contains no owner-
 
 Before constructing packets or any apparatus, execution must have: execution authority; stable reviewed plan; frozen selection seed and metadata-only criteria; eligible four-case identities; source-access/privacy approval; named non-scored corpus, answer-key, and adjudication roles; an experiment-cost ceiling; and an observable independent actual-runtime source capable of matched equivalence. Missing any item stops before packet construction.
 
-Before scoring, execution must additionally have: frozen case and assignment identities; independently prepared answer keys; manually constructed packets; field-level source validation; frozen prompts, packet hashes, runtime request/selection/observation records, measures, calculations, inclusion rules, stop rules, privacy/redaction rules, and total-cost ledger; known-answer checks for malformed/missing/contradictory output, incorrect calculations, missing pair arms, failed run status, false-authority traps, and final summary admission; and a complete dry route that uses no scored observation. Any failure stops before dispatch or yields one bounded apparatus correction followed by a full recheck. Scored output is never used as a pilot.
+Before scoring, execution must additionally have: frozen case and assignment identities; independently prepared answer keys; manually constructed packets; field-level source validation; frozen prompts, packet hashes, runtime request/selection/observation records, measures, calculations, inclusion rules, stop rules, privacy/redaction rules, and total-cost ledger; known-answer checks for valid, malformed, missing, contradictory, false-authority, unsupported-inference, omitted-stop, syntax-normalized, incorrect-calculation, missing-pair, failed-run, and conflict-precedence cases; and a complete dry route that uses no scored observation. Scored output is never used as a pilot.
+
+The pre-score route permits at most one corrected setup identity and no scored
+observation. Exactly these failures and repairs are eligible:
+
+- a validator, adapter, calculation, scorer, or admission check produces the
+  opposite of its already-frozen known answer; repair only that component to
+  implement the frozen expected rule; or
+- dispatch/capture drops, renames, wraps, or misroutes a frozen field in the
+  dry route while the source payload remains independently available; repair
+  only that exact field mapping or prospectively allowed syntax boundary.
+
+Record the failed setup unchanged, assign the correction a new setup identity,
+and repeat every affected known-answer check plus the complete dry route. The
+correction may consume at most one additional dry-route context, 60 maintainer
+minutes, and no cash, data class, permission, privacy exposure, safety event,
+or external effect beyond the original dry route. The decision question,
+claim, treatment, packet boundary, cases, assignments, measures, scoring,
+thresholds, runtime requirement, privacy/safety rules, and cost ceiling remain
+unchanged. This authority ends after the one correction or any failed repeated
+check. Unknown cause, privacy/safety/permission failure, result-driven change,
+or any change to a frozen invariant stops without repair.
 
 ### 10. Count total cost and require conservative recurring payback
 
@@ -163,7 +215,23 @@ The generation stops and cannot support Item 3 when any of these holds:
 5. total experiment and credible future maintenance cost eliminate the recurring-payback case; or
 6. only a secondary efficiency metric improves.
 
-An inconclusive, invalid, or safety-failed generation also grants no Item 3 eligibility. Exactly one scored generation is permitted. A technical, safety, privacy, runtime, missing-data, or apparatus failure during scored work ends the experiment as invalid or failed-safety; no scored-generation retry or successor generation is allowed under this plan. Only the pre-score dry route permits the one bounded apparatus correction described above.
+An inconclusive, invalid, or safety-failed generation also grants no Item 3 eligibility. Exactly one scored generation is permitted. A technical, safety, privacy, runtime, missing-data, or apparatus failure during scored work ends the experiment as invalid or failed-safety; no scored-generation retry or successor generation is allowed under this plan. The checked syntax and participant-failure boundary plus one exact pre-score setup correction are the smaller faithful protection: a scored successor would repeat eight contexts, add post-failure selection and contamination risk, and exceed what this bounded decision warrants. Preserve any failed scored generation unchanged; never repair, normalize anew, rescore, rerun, or replace it.
+
+## Documentation Plan
+
+- **Scope element:** Item 2 experiment planning and evidence records.
+- **Audience and lasting need:** Maintainers need the change-local plan,
+  evidence, findings, review, and acceptance history while deciding whether
+  the generator line stops or merits later consideration.
+- **Document and location:** Existing OpenSpec artifacts under this change.
+- **Action:** `NONE` for enduring project or Governance Kit documentation.
+  Change-local lifecycle records are not enduring project/Kit documentation,
+  and Item 2 changes no accepted behavior, interface, or operating procedure.
+- **References to update:** None.
+- **Proof:** Exact-path inspection and Change Review confirm that only
+  change-local records and the qualified mechanical roadmap pointer changed.
+  Any supported B or C documentation correction remains a separately governed
+  later outcome under its canonical owner.
 
 ## Risks / Trade-offs
 
@@ -177,4 +245,4 @@ An inconclusive, invalid, or safety-failed generation also grants no Item 3 elig
 
 ## Open Questions
 
-None that changes the planned approach. Exact eligible case identities, selection seed, scored-agent model/reasoning choice, independently observed runtime source, and cost-ceiling values are execution-time freeze inputs. Their absence stops execution and does not authorize planning-time case inspection or an invented owner choice.
+None that changes the planned approach. Exact eligible case identities, selection seed, independently observed runtime source, and cost-ceiling values are execution-time freeze inputs. The owner selected `gpt-5.6-sol` with low reasoning for scored agents. Any unavailable remaining input stops execution and does not authorize planning-time case inspection or an invented choice.

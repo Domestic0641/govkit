@@ -370,3 +370,87 @@ current owner decision as the authority for Paseo use, and apply the complete
 consolidated correction packet above. If declined, the experiment's frontend
 or route requires a new protected-meaning decision before a complete correction
 packet can exist. Change Execute remains unauthorized and has not begun.
+
+## Owner decision and Change Update entry
+
+- **Decision:** On 2026-08-29 the owner directed, “yes, proceed with Paseo
+  despite those limitations.”
+- **Effect:** Feedback Item 1 is accepted for correction. Item 2 retains its
+  Paseo-only frontend under current informed owner authority while the plan
+  truthfully preserves the failed external adjudication, waived Human
+  Acceptance 2, and runtime/progress limitations. No archived result becomes a
+  pass.
+- **Preserved meaning:** Roadmap objective, manual static packets, four cases,
+  eight independent scored contexts, correctness-first gates, A/B/C
+  separation, total-cost decision, no-build success, and Item 3 boundary.
+- **Qualified correction:** Feedback Items 1–6 and Review Finding 6 form the
+  one consolidated correction packet described above. Change Update may edit
+  only the existing `proposal.md`, `design.md`, `tasks.md`, and this review
+  record, then returns automatically to bounded Plan Review. Change Execute,
+  case inspection, packet/apparatus construction, dispatch, acceptance,
+  completion, archive, and publication remain unauthorized.
+
+## Bounded Plan Review of the corrected plan
+
+- **Entry and baseline:** Automatic return from Change Update working commit
+  `17106a7b8f23deb759a9d110fb68f1f41c7e189d`, against human-review
+  checkpoint `3328673a7f900d43dcccbdd14c2aaf4c9cc2b9c7` and immutable original
+  plan base `66f3d621d8c377a53600b5c5b6043b9be95f1378`.
+- **Coverage / mode:** Bounded, context-integrated Stage 1. The correction
+  preserves the same Item 2 outcome and roadmap relationship; no isolated
+  reviewer was dispatched.
+- **Feedback Item 1:** Resolved. The plan preserves failed external
+  adjudication, the archive-only waiver, later forensic evidence, and the
+  owner's current informed authority for Paseo without manufacturing a pass.
+- **Feedback Item 2:** Resolved. The dry-route recovery now names eligible
+  failure/repair classes, one corrected setup identity, repeated checks,
+  cumulative limits, frozen invariants, authority end, and complete stops. No
+  scored successor is allowed, with a proportional rationale.
+- **Feedback Item 3:** Resolved after one newly exposed correction below. The
+  syntax boundary is prospective and meaning-preserving; raw and normalized
+  forms remain attributable; participant, apparatus, recovery, and terminal
+  results have distinct owners.
+- **Feedback Item 4:** Resolved. `proposal.md` now has four stable Automated
+  Evidence obligations and one Human Acceptance obligation with claims,
+  methods, expected results, and timing. Human Acceptance cannot replace
+  experiment or review proof.
+- **Feedback Item 5:** Resolved. `design.md` records a complete Documentation
+  Plan with `NONE` for enduring documentation and keeps B/C correction outside
+  Item 2.
+- **Feedback Item 6:** Resolved. The undefined name-term exclusion is removed;
+  no execution-time name exclusion may be invented.
+- **Review Finding 6:** Resolved. The 21-task ledger contains only delivery,
+  validation, evidence, and handoff work; Change Review and owner decisions
+  remain lifecycle-owned.
+
+### Review Finding 7 — Participant failure still depended on “valid” pair admission
+
+- **Evidence:** The first corrected task 5.3 still required every matched pair
+  and checker path to be “valid.” Read with the validator's allowed-value
+  checks, this could make an intact participant vocabulary or evidence failure
+  invalidate the apparatus instead of becoming an incorrect/missing score.
+- **Assessment:** Newly exposed local coherence defect in Feedback Item 3's
+  correction. It changes no protected outcome or roadmap meaning.
+- **Disposition and correction:** Accepted under the one permitted follow-up
+  batch. Pair admission now requires apparatus-valid capture and complete
+  checker coverage, not participant correctness. The validator records intact
+  participant defects and the scorer applies the frozen incorrect/missing
+  rule. Broken capture or checking remains apparatus invalidity.
+- **Status:** Resolved in the same bounded return. No post-hoc synonym mapping,
+  semantic rewrite, in-place repair, rescore, or scored successor was added.
+
+## Corrected-plan stability result
+
+The corrected plan is complete, coherent, minimum-sufficient, and aligned with
+Roadmap Item 2. Every supplied Feedback item and Review Findings 6–7 are
+resolved. `skip_specs: true` remains correct because no accepted behavior or
+scenario changes. The evidence and acceptance preview is feasible and
+separates experiment proof, independent review, and owner acceptance. The
+Documentation Plan is complete. The complete post-failure safeguard set is
+operational without constructing a generator, reusable scorer, telemetry
+platform, or documentation correction.
+
+Change Execute has not been authorized by this planning run. Corpus selection,
+substantive case inspection, packet or apparatus construction, dispatch,
+scoring, Human Acceptance, completion, archive, push, publication,
+installation, and deployment have not begun.
