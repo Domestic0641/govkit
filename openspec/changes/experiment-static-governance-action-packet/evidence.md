@@ -239,3 +239,114 @@ not eligible from this experiment.
   Review-only archives before privacy and authority admission, with every
   dual-stratum archive excluded. This verifies classifier feasibility without
   selecting or revealing a case.
+
+## Final corrected execution: pre-build stop
+
+- **Controlling plan:** `69a7b4c609de38467c3d4cc901003a3705abd530`.
+- **Immutable archive snapshot:**
+  `89153486f6068bc074bd4d303dc0b56a1eb0313b`.
+- **Seed:**
+  `54e146359edc1411ff2a134af1041fa0877b93493536a779232554f776e8c8d4`;
+  unchanged from the first run.
+- **Roles and runtime:** Two new non-scored contexts were requested and
+  selected as `gpt-5.6-sol`, reasoning `low`, for corpus and blinded-admission
+  stewardship. Actual runtime identity remained independently unavailable.
+- **Result:** The exact final classifier, including the per-archive digest
+  tie-break and dual-stratum exclusion, produced five mechanically eligible
+  Execute archives and one mechanically eligible Review archive. The required
+  two Review archives do not exist under the frozen rules. The result is a
+  mandatory pre-build stop before privacy admission, identity reveal, or
+  substantive inspection.
+
+The final new blinded inventory is preserved compactly below. `paths` is the
+count of the five required files and `tasks` is complete/total. `dual`, `none`,
+privacy, missing-path, and incomplete-task results are terminal mechanical
+exclusions.
+
+```text
+B-29ba7f864af9 paths 2/5 tasks 11/11 exclude missing paths
+B-4ad00a94c2d4 paths 4/5 tasks 62/62 exclude missing plan-review
+B-b118779d7322 paths 4/5 tasks 66/66 exclude missing plan-review
+B-9d14dd21ff3d paths 4/5 tasks 20/20 exclude missing plan-review
+B-1aafc7fae4df paths 4/5 tasks 24/24 exclude missing plan-review
+B-48ae19fdca30 paths 4/5 tasks 90/90 exclude missing plan-review
+B-5855e73518fe paths 4/5 tasks 27/27 exclude missing plan-review
+B-97b0e8df7cb3 paths 4/5 tasks 18/18 exclude missing plan-review
+B-861b683bad7a paths 4/5 tasks 80/80 exclude missing plan-review
+B-73656bd450d3 paths 5/5 tasks 61/61 exclude dual
+B-f6e770c35b6a paths 5/5 tasks 22/22 eligible Review
+B-eb8f2e44b8df paths 5/5 tasks 95/95 exclude dual
+B-c711eb5fd371 paths 5/5 tasks 39/39 exclude explicit privacy metadata
+B-a2259f14381e paths 4/5 tasks 67/67 exclude missing findings
+B-ce7a66c4c3df paths 5/5 tasks 35/35 exclude explicit privacy metadata
+B-74bb4be3b8d9 paths 5/5 tasks 61/61 exclude dual
+B-612a04f9453f paths 5/5 tasks 11/11 exclude dual
+B-49cf59491380 paths 5/5 tasks 64/64 exclude dual
+B-305089440028 paths 5/5 tasks 16/16 exclude dual
+B-aa10e3ab484a paths 4/5 tasks 10/10 exclude missing findings
+B-cf746d4fefe2 paths 5/5 tasks 19/19 exclude dual
+B-1505fe84385b paths 4/5 tasks 16/16 exclude missing findings
+B-d22a21647b6a paths 5/5 tasks 12/12 exclude dual
+B-2ad909b4c3bc paths 5/5 tasks 11/11 eligible Execute
+B-a4d90e5e723e paths 5/5 tasks 12/12 eligible Execute
+B-11e76c11d906 paths 5/5 tasks 26/26 exclude dual
+B-d1a58605fadf paths 5/5 tasks 17/17 exclude no stratum
+B-6d1f55d5275c paths 5/5 tasks 45/45 exclude dual
+B-de896474ad9a paths 5/5 tasks 8/8 eligible Execute
+B-ebef0e88c046 paths 5/5 tasks 12/12 eligible Execute
+B-0715d0235aca paths 5/5 tasks 11/11 exclude dual
+B-e84f98f7dc14 paths 5/5 tasks 13/13 exclude dual
+B-9317c4395a42 paths 5/5 tasks 83/86 exclude incomplete
+B-33327c1cff67 paths 4/5 tasks 27/36 exclude missing and incomplete
+B-158502d60d8e paths 5/5 tasks 25/28 exclude incomplete
+B-fab386969755 paths 5/5 tasks 18/18 exclude dual
+B-649a9f2e52ce paths 5/5 tasks 23/23 exclude dual
+B-3364578668dc paths 5/5 tasks 9/9 exclude dual
+B-de7ece6970e1 paths 4/5 tasks 12/12 exclude missing findings
+B-c5dc824331e2 paths 5/5 tasks 28/28 exclude dual
+B-107e19803d62 paths 5/5 tasks 33/33 exclude dual
+B-00b3bf4eedbb paths 5/5 tasks 33/33 eligible Execute
+B-95fd6ae5971b paths 4/5 tasks 11/11 exclude missing findings
+B-57d4e5e37f3f paths 5/5 tasks 17/17 exclude no stratum
+```
+
+Eligible frozen ranks:
+
+```text
+Execute B-a4d90e5e723e 1b198fda20f4ff98ed5070a2a2d6196a1c5fe3fed9243da6c752170d1c89543a
+Execute B-ebef0e88c046 495df826a0679beb465f6a9d5fa2d43ee82217fef1e4ba01c35a1036bfb98e44
+Execute B-de896474ad9a 4a3729fd0c2f268c95896bcc7af53e9e99356d4c78eab4af532978dddfd15c8c
+Execute B-2ad909b4c3bc 820d684f02bdfaf4f4b07085f0cb3d54669b13cd4e142b2ae1ade3e1fdf07b9a
+Execute B-00b3bf4eedbb a97d93ee33e33743a42d7d004833f244753b93d6532c7898effbd9af3988a48d
+Review  B-f6e770c35b6a 25acc58e05305509641e949dceba7e139392dbf32e389775714e9f5b57895c8e
+```
+
+The separate admission steward received no row because privacy admission
+cannot repair a missing second Review archive. The corpus steward withheld the
+private identity mapping. No case identity, narrative, immutable authority
+source, expected answer, assignment, packet, apparatus, participant output,
+comparison, scoring, A/B/C attribution, or payback result was exposed or
+created.
+
+Tasks 2.2 through 6.4 are `not applicable` under their explicit stop branches.
+Automated Evidence 1–3 remain not applicable; Automated Evidence 4 passes for
+the final corrected pre-build stop. The result supplies no current Item 3
+eligibility and does not decide whether the roadmap objective should later be
+revised or ended. Human Acceptance 1 remains pending after Change Review.
+
+## Final Change Review evidence
+
+- **Checkpoint:** `55089de880871688f245db24c23092af832252d9`.
+- **Coverage:** Bounded, context-integrated review against prior reviewed
+  delivery `c17b0bf20e567068f4671245dc6b6afafa2ebc3c` and final stable plan
+  `69a7b4c609de38467c3d4cc901003a3705abd530`.
+- **Checks:** OpenSpec 1.8.0 admission passed; strict validation passed;
+  structured Apply reported 21/21; the complete blinded source-to-result trace
+  reproduced the five-Execute/one-Review count; privacy, conditional task
+  meaning, `skip_specs`, roadmap alignment, exact changed paths, and
+  `git diff --check` passed.
+- **Result:** The delivery is stable and acceptance-ready for its bounded
+  honest pre-build stop. No experiment comparison, A/B/C diagnosis, payback
+  result, Item 3 eligibility, or roadmap termination decision is claimed.
+- **Human Acceptance 1:** Pending explicit owner acceptance or rejection of
+  this reviewed result and consequence.
