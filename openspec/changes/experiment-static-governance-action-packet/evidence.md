@@ -548,3 +548,78 @@ evidence that setup passes.
 - **Route:** Change Execute resumes under the owner's confirmed sequence and
   returns its successor delivery automatically to the originating Change
   Review.
+
+## Resilience successor execution
+
+- **Frame:** Stable corrected plan `b3a6cbf`, immutable rejected-delivery
+  predecessor `550cf5d`, owner-approved two-identity maximum, and an added
+  cumulative 45 agent-runtime minute/90 maintainer minute/`$0` ceiling.
+- **Roles and privacy:** A fresh `gpt-5.6-sol`/low implementer received the
+  selector design and fixture obligations without earlier selector source,
+  archive identities, narratives, treatment material, evidence, or findings.
+  A separate checker inspected only the new selector, new fixtures, and frozen
+  plan. Neither role was scored. No identity mapping or substantive archive
+  content was retained or exposed.
+- **First new setup identity:** `186a3759833d`; selector hash
+  `815a41842cbb...`; fixture hash `4682c1b42b86...`. Fourteen fixtures passed,
+  but calibration returned 11 Execute and 15 Change Review candidates and a
+  feasible 2+2 assignment. The independent checker rejected admission because
+  lifecycle values and non-checkpoint Change Review metadata could confer
+  checkpoint status, and the fixture suite omitted those false-positive
+  boundaries.
+- **Eligible repair:** The checker independently classified one combined
+  parser/classifier and fixture-harness defect. The permitted repair required
+  lifecycle ownership from the immediate label, checkpoint-level Change
+  Review attribution, and negative fixtures for lifecycle-value inference,
+  non-checkpoint review fields, bare review headings, and combined lifecycle
+  wording. Seed, snapshot, ranking, assignment, source, privacy, and all
+  scientific rules remained unchanged.
+- **Final setup identity:** `eac3f33feee0`; selector hash
+  `0e3c82561856...`; fixture hash `b750ecb891d5...`. The complete 14-test suite
+  passed, but aggregate calibration returned 15 Execute and 5 Change Review
+  candidates across an admitted-looking feasible 2+2 result. That output still
+  contradicts the independent strict metadata reference and is not admitted.
+- **Placement correction:** The fresh implementer initially wrote the two new
+  files under repository-root `apparatus/`. Execution moved the unchanged
+  files into the approved change-local `apparatus/` directory. Hashes remained
+  identical, so this scope correction created no setup identity or new result.
+- **Terminal state:** **Setup invalid**. The sole successor repair failed to
+  produce a faithful selector, the defect repeated, and no further setup
+  identity is authorized. Final selection, privacy/reconstructability
+  admission, answer keys, packets, runtime pilot, dry route, scored generation,
+  comparison, A/B/C attribution, and payback are not applicable. No Item 3
+  eligibility or scientific conclusion exists.
+
+### Successor writing evaluation
+
+The evidence is written for maintainers deciding whether the bounded recovery
+worked. It separates each immutable identity, diagnosis, allowed repair,
+placement-only correction, aggregate result, and authority end; it states the
+practical consequence before any next decision. An independent Fresh Reader
+is not needed because no new owner guidance or route is introduced and the
+originating Change Review will independently assess the record.
+
+### Originating Change Review evidence for the successor
+
+- **Checkpoints:** Successor delivery `1752b5f`, stable corrected plan
+  `b3a6cbf`, rejected-delivery baseline `550cf5d`.
+- **Commands and results:** Exact OpenSpec 1.8.0 preflight passed; strict
+  validation passed with only the expected `skip_specs` information; Apply
+  reported 29/29 and `all_done`; the 14-test successor suite passed; aggregate
+  calibration reproduced 15 Execute, 5 Change Review, feasible 2+2, 31
+  `NO_QUALIFYING_CHECKPOINT`, and 3 `TASKS_INCOMPLETE`; `sha256sum` reproduced
+  `0e3c82561856...` and `b750ecb891d5...`; `git diff --check` passed.
+- **Privacy and provenance:** Review used aggregate output and the frozen
+  source/fixture files only. It opened no archive identity mapping, selected
+  narrative, answer key, packet, prompt, response, credential, or private
+  path. The local placement correction preserved source and fixture hashes.
+- **Automated evidence:** Apparatus admission remains not applicable because
+  the selector is invalid. Correctness/authority, burden/attribution/payback,
+  and scored-route evidence remain not applicable. Scope/privacy/terminal-state
+  evidence passes for the bounded stop.
+- **Assessment:** Setup invalidity is supported within the observed recovery
+  conditions. The scientific claim remains inconclusive. No comparison or
+  Item 3 eligibility is admitted.
+- **Human Acceptance 1:** Pending a new explicit owner decision for this
+  independently reviewed successor result. The earlier rejection remains
+  preserved but is not silently applied to the new delivery.

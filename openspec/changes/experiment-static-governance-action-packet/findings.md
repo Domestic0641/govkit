@@ -386,3 +386,53 @@ publication authority is inferred outside the confirmed sequence.
   supplies exact authority for Change Execute after this review; delivery must
   return to the originating Change Review. Human Acceptance remains rejected
   and cannot be reconsidered until that reviewed successor delivery exists.
+
+## Resilience successor Finding 1: Final selector remains invalid
+
+- **Status:** Terminal technical finding awaiting originating Change Review.
+- **Evidence:** The first new identity passed 14 fixtures but returned 11/15
+  Execute/Review candidates. Independent checking found over-broad lifecycle
+  value and Change Review checkpoint inference plus missing negative fixtures.
+  The sole repaired identity passed the expanded suite but returned 15/5 and
+  remained inconsistent with the strict metadata reference.
+- **Disposition:** Preserve both identities and record `Setup invalid`. Do not
+  admit the apparent feasible assignment, reveal identities, open narratives,
+  create another selector identity, or continue to packets or scoring.
+- **Consequence:** The approved recovery envelope is exhausted without a
+  packet-value result. Any further recovery requires another owner decision
+  and reviewed plan; no Item 3 action is eligible.
+
+### Originating Change Review of the resilience successor
+
+- **Entry and coverage:** Automatic return from `1752b5f`, bounded against
+  prior reviewed delivery `550cf5d` and stable successor plan `b3a6cbf`.
+  Context-integrated Stage 1 covers the two new apparatus files, five task
+  dispositions, evidence/finding additions, and mechanical Item 2 pointer.
+- **Completeness:** OpenSpec reports 29/29. Both new setup identities, the
+  independent first-identity diagnosis, the sole repair, aggregate outputs,
+  placement correction, terminal branch, privacy boundary, and authority end
+  are recorded. No downstream experiment action is represented as performed.
+- **Correctness:** The final source and fixture hashes reproduce. Fourteen
+  tests pass, including the repaired checkpoint-attribution negatives.
+  Aggregate calibration reproduces 15 Execute and 5 Change Review candidates
+  and a feasible 2+2 assignment. Because that remains inconsistent with the
+  independent strict reference, review rejects apparatus admission and the
+  apparent assignment.
+- **Recovery compliance:** The first new identity remained immutable; one
+  independent checker diagnosed the only repair; the second identity changed
+  only parser/classifier and fixture-harness behavior; every test and
+  calibration repeated; no third identity was created. Added time/cash limits
+  and all scientific and privacy invariants were preserved.
+- **Evidence meaning:** `Setup invalid` is supported within the bounded
+  recovery conditions. Corpus feasibility, packet value, correctness,
+  authority safety, burden, A/B/C attribution, and payback remain
+  inconclusive—not negative scientific results. Runtime-observer feasibility
+  remains narrower historical setup evidence.
+- **Specifications and roadmap:** `skip_specs: true` remains correct. Item 2
+  stays Active; no Item 3 effect, strategy decision, accepted behavior,
+  specification, Kit source, historical case, push, or publication changed.
+- **Stage 2 result:** Stable with no new finding. Human Acceptance 1 remains
+  rejected and must be presented again for this new reviewed delivery. The
+  owner may accept the bounded technical stop or reject it and authorize a
+  new reviewed recovery decision; neither choice can manufacture experiment
+  evidence.

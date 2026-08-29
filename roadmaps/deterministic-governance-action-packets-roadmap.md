@@ -86,7 +86,7 @@
 
 ### 2. Experiment with a static Governance action packet
 
-- **Status:** Active; resilience execution exhausted setup recovery and awaits Change Review.
+- **Status:** Active; the approved resilience successor exhausted setup recovery and awaits Change Review.
 - **Change:**
   [`experiment-static-governance-action-packet`](../openspec/changes/experiment-static-governance-action-packet/proposal.md)
 - **Outcome:** Without building a CLI, manually assemble the exact bounded,
@@ -252,8 +252,9 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-Item 1 is Done and Item 2 remains Active. Resilience execution preserved an
-honest `Setup invalid` stop after exhausting two bounded selector repairs for
+Item 1 is Done and Item 2 remains Active. The owner-approved resilience
+successor preserved another honest `Setup invalid` stop after its fresh
+selector and sole repair both failed admission for
 `experiment-static-governance-action-packet`; the next eligible action is
 Change Review for that delivery. This roadmap does not itself authorize any
 Item 3 work.
