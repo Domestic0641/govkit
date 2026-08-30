@@ -116,6 +116,12 @@ test('human projection is a lifecycle-neutral fact catalog', async () => {
   assert.doesNotMatch(catalog,/## Rule catalog|Purpose \/ first-slice use/);
   assert.match(guide,/## How future shadow checks work/);
   assert.match(guide,/report\s+cannot serve as its own verification source/);
+  assert.match(guide,/## Qualify a translated packet with a paired check/);
+  assert.match(guide,/## Qualify[\s\S]*### 2\. Admit the CLI route before dispatch/);
+  assert.match(guide,/terminal status against the predicted result classes/);
+  assert.match(guide,/Control receives no packet, catalog, prompt, hint, or/);
+  assert.match(guide,/`useful`, `neutral`, `burdensome`, or/);
+  assert.match(guide,/never determines entry provenance, coverage, rigor, or routing/);
   assert.doesNotMatch(guide,/## Shadow qualification contract/);
 });
 

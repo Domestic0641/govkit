@@ -95,3 +95,159 @@ ordinary authorized work. It does not add a gate or authorize extra work.
    decides whether to retain, refine, promote, or remove the capability. The
    observations themselves never make a field mandatory or grant lifecycle
    authority.
+
+## Qualify a translated packet with a paired check
+
+Use this supplemental method only under a reviewed change that authorizes the
+historical case, evidence collection, isolated agents, cleanup, and later
+owner disposition. It qualifies packet accuracy and observable utility; it
+does not enter Plan Review, select its provenance or routing, or turn an
+experimental conclusion into a governed finding.
+
+### 1. Select and sanitize one candidate
+
+Choose a recent completed Plan Review only when its exact candidate checkpoint
+immediately before substantive review can be reconstructed. Record why the
+case represents the route being tested. Reject it when the checkpoint is
+ambiguous, sanitization would change decision-relevant inputs, secrets cannot
+be excluded, or the historical outcome could leak through files, prompts,
+context, or reachable Git history.
+
+The owning reviewed plan must define what counts as recent, representative,
+directly necessary, materially burdensome, and disproportionate before case
+selection. It must also name the mandatory entry and Stage-1 routes whose
+different packet timing, consumer, available context, authority boundary, or
+observable decisions require direct evidence. Do not invent those thresholds
+or routes during the experiment.
+
+Create one history-free sanitized baseline. Remove or mask the target review
+record, later findings, evidence, acceptance, completion, and other
+outcome-bearing material. Retain the candidate plan, accepted specification
+counterparts, directly necessary roadmap/context evidence, project
+instructions, and read-only diagnostics needed for a legitimate review.
+
+### 2. Admit the CLI route before dispatch
+
+In one disposable clone, the presiding agent works from its repository root
+and runs the command shown at the start of this guide with the frozen change
+name and frame reference, and with the literal `plan-review` and `preflight`
+arguments. Record that complete command with disposable path components
+replaced by stable role labels such as `<admission-clone>`. Run it directly
+before any isolated assignment is frozen. Define the expected answers first
+from the named authoritative sources. Check:
+
+- terminal status against the predicted result classes, including an expected
+  nonzero exit when deterministic blockers, conflicts, or unknowns exist;
+- readable `osgk-governance-qualification-report/v1` JSON and the expected
+  contract version;
+- selected fact IDs, values, classes, summary, and blocker mapping;
+- privacy-safe diagnostics sufficient to identify a failure without retaining
+  a transcript, secret, private path, or unrelated environment detail; and
+- a clean clone after the read-only command, checked with
+  `git status --porcelain=v1 --untracked-files=all`.
+
+Record the setup identity, command class, terminal status, safe error class,
+source expectations, observed summary, admission decision, and limitations.
+This Phase 1 result proves only that the complete command and inspection path
+works in the test environment. It is not packet accuracy or utility evidence.
+Stop before agent dispatch if output is missing, malformed, incomplete,
+unexpected, or unsafe. Never repair a failed setup in place.
+
+### 3. Freeze matched Phase-2 arms
+
+Only after Phase 1 passes, create control and treatment clones from the same
+sanitized baseline. Record and compare `git rev-parse HEAD^{tree}` and require
+empty `git status --porcelain=v1 --untracked-files=all` output in both clones.
+The owning plan must explicitly list any ignored or external apparatus that
+the tree hash does not cover and prove it is identical separately. Before
+either agent runs, freeze:
+
+- source checkpoint, sanitization, outcome exclusions, and clone identities;
+- common review assignment, candidate inputs, model, reasoning, permissions,
+  tools, environment, resource bounds, and no-retry rule;
+- selected fact IDs, named verification sources, observable measures, and
+  per-field accuracy and utility classes;
+- privacy, authority, external-effect, cleanup, and stopping boundaries;
+- separate verifier and evaluator roles; and
+- the treatment-only instruction, including command, delivery time,
+  non-authority wording, expected terminal behavior, catalog path, and safe
+  continuation if report production fails.
+
+Both arms are clone-local evidence-only reviews. They may inspect and return
+comparable privacy-safe observations, but they do not write governed records,
+commit, checkpoint, route corrections, declare lifecycle stability or
+readiness, invoke acceptance or execution, contact external systems, or mutate
+the source checkout. Control receives no packet, catalog, prompt, hint, or
+report identity. The presiding agent gives both arms the same target and
+provenance in their common assignment. The treatment agent alone then runs
+the frozen command in its own clone before manually reconstructing the
+selected structural facts, retains the readable report produced by that
+invocation, and reads the neutral catalog. It does not consume the Phase-1
+report. If production fails, it records the failure and may continue only the
+underlying evidence-only review; it does not retry, substitute, or consume a
+packet.
+
+### 4. Verify accuracy and compare utility separately
+
+An independent verifier compares every selected treatment report field with a
+fresh observation of its named authoritative source. Classify it
+`supported`, `contradicted`, or `inconclusive`; include false or missed
+blockers, conflicts, unknowns, correction burden, maintenance effects, and
+limitations. The report cannot verify itself.
+
+A separate evaluator compares only observable arm results. For every field,
+record whether its treatment use was `useful`, `neutral`, `burdensome`, or
+`inconclusive`, what decision it informed, and when it arrived. Also compare
+reconstructed facts, source reads, commands, blocker timing, findings, result
+class, assumptions, authority handling, semantic overreach, elapsed effort
+when reliable, and total burden across setup, both arms, verification, and
+evaluation. The verifier and evaluator must be distinct isolated roles, not
+either arm or the presiding agent. The verifier completes field classifications
+without seeing the evaluator's conclusions; the evaluator may then use the
+frozen arm outputs and completed accuracy results. Both may inspect the frozen
+prompts and setup record. Do not flatten the result into one score or infer
+hidden reasoning.
+
+Admit the comparison only when clone identity, treatment delivery, matched
+settings, privacy, verifier/evaluator separation, and the complete checking
+path hold. Requested and selected runtime settings are not actual runtime
+identity; record actual identity only from harness or platform metadata that
+neither tested arm supplied. If no such source is exposed, record identity as
+unavailable and mark identity-dependent claims inconclusive. Mark affected
+claims inconclusive when identity, timing, outcome isolation, evidence, or
+attribution is weak.
+
+### 5. Preserve evidence, coverage, stops, and cleanup
+
+Retain only the minimum privacy-safe trace needed to check each result: phase
+and run identities, hashes, command class and terminal status, safe error
+class, source categories, per-field accuracy and utility dispositions,
+admission/exclusion decisions, limitations, and exact validation commands. Do
+not retain raw transcripts, chain of thought, credentials, personal data,
+private paths, or unrelated logs. Preserve reproducible command arguments but
+replace disposable or private absolute paths with the recorded clone-role
+labels; retain hashes separately.
+
+Treat the first valid pair as method qualification and bounded local evidence,
+not universal performance proof. Direct matched evidence is required for each
+materially distinct mandatory route named by the owning plan. An accepted
+entry and Stage-1 combination means one entry provenance and one Stage-1 mode
+that the owning governance procedure permits. Record every such combination
+as `directly qualified` when a valid matched pair covers it, `equivalent` when
+recorded evidence proves the same packet timing, consumer, available context,
+authority boundary, and observable decisions, or `unqualified` otherwise.
+The packet never determines entry provenance, coverage, rigor, or routing, and
+no general coverage claim is available while a materially distinct route is
+unqualified.
+
+Stop on failed admission, clone drift, outcome leakage, unmatched settings,
+unsafe authority use, unavailable privacy-safe evidence, or disproportionate
+cost. Preserve negative, invalid, and inconclusive results without rerunning
+for a favorable outcome. After required evidence and hashes are retained,
+delete only explicitly resolved disposable clones: the reviewed plan must name
+their exact role paths and authorize cleanup, and the presiding agent must
+record their hashes, clean state, retained evidence, and exact resolved paths
+before deletion. Never mutate or delete the source checkout. The owning
+reviewed change and later owner decision—not
+the experiment—decide whether to retain, refine, promote supported fields, or
+remove the packet.

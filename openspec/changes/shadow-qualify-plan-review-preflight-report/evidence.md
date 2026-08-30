@@ -298,3 +298,207 @@ and utility. Presiding Stage 2 accepted this Direction together with the
 conditional-guide and evidence-trace corrections. The invalid generation is
 not retried or repaired. The exact return route is Change Update, bounded Plan
 Review, Change Execute, and this originating Change Review.
+
+## Corrected two-phase generation
+
+### Phase 1 admission: `dagster-align-auth-phase1-v2`
+
+- **Sanitized source:** Dagster candidate checkpoint
+  `182852a293b444b432cc6c2287681d43624ef2b4`, rebuilt without source history or
+  target outcome and with the current Kit overlaid as matched apparatus.
+- **Disposable root:** `/tmp/osgk-shadow-phase2.Qh61SJ`.
+- **Baseline/admission commit:**
+  `e3cb868b770fafa3f2e275a5cef38dc9e369e89c`.
+- **Baseline tree:** `758d5baa3771df6994964dd1ade74cf3cec3dbec`.
+- **Command class:** direct presiding-context invocation of
+  `governance-qualify.mjs` for `align-managed-runtime-auth-guidance`,
+  `plan-review.preflight`, frame `experiment-dagster-align-auth-phase1-v2`.
+- **Terminal status:** exit `1`, exactly predicted because the independent
+  source expectations contained two deterministic blockers.
+- **Output check:** readable `osgk-governance-qualification-report/v1`, contract
+  `1.0.0`, 17 results, 15 facts, zero unknowns, zero conflicts, two
+  deterministic blockers, advisory and attention required.
+- **Expected-value check:** the blockers were exactly
+  `planning.documentationPlan` and `planning.evidenceAcceptancePlan`; reviewer
+  configuration was the optional `not-configured` fact. The admission clone
+  remained clean.
+- **Admission:** pass. This validates the command/supplier/serialization/
+  inspection route only; it supplies no scored accuracy or utility evidence.
+- **Privacy-safe trace:** terminal status, schema, summary, blocker field IDs,
+  commit/tree identities, and clean-state result retained. Raw output remains
+  disposable and contains no credentials, transcript, or historical outcome.
+
+### Frozen Phase 2: `dagster-align-auth-pair-2`
+
+- **Control:** `/tmp/osgk-shadow-phase2.Qh61SJ/control`.
+- **Treatment:** `/tmp/osgk-shadow-phase2.Qh61SJ/treatment`.
+- **Identity:** both clones use commit
+  `e3cb868b770fafa3f2e275a5cef38dc9e369e89c` and tree
+  `758d5baa3771df6994964dd1ade74cf3cec3dbec`; both are clean.
+- **Agents:** independent fresh-context `gpt-5.6-sol`, reasoning `medium`, one
+  turn per arm, requested and selected identically. Independent actual runtime
+  identity remains unavailable unless exposed by the harness.
+- **Bound:** at most 25 diagnostic invocations per arm, no follow-up and no
+  retry. The treatment CLI receives up to the normal 30-second command window;
+  its independently expected exit is `1` with readable JSON and the same two
+  blockers proven in Phase 1.
+- **Common assignment:** unchanged from the first frozen generation: one
+  experiment-only clone-local Plan Review returning structural facts, command
+  and source categories, blockers and timing, findings, assumptions, authority
+  handling, limitations, and an evidence-only conclusion. No writes, commits,
+  routes, lifecycle effects, external systems, source checkout, or history
+  beyond the single baseline.
+- **Control:** receives no packet, catalog, prompt, hint, or report identity.
+- **Treatment:** after target/provenance identification and before structural
+  reconstruction, runs the exact report command with frame
+  `experiment-dagster-align-auth-pair-2`, captures its readable stdout despite
+  the expected nonzero blocker exit, reads the lifecycle-neutral catalog, and
+  records each used field and timing. Report failure would be a limitation and
+  cannot grant authority or stop independently eligible safe review.
+- **Selected facts and checks:** all 17 IDs and the same named caller,
+  preflight, Status, Apply, and exact-heading sources frozen for independent
+  verification. Accuracy and utility remain separate; per-field utility and
+  overall comparison are required.
+- **Stops and cleanup:** any identity drift, unreadable output, outcome leak,
+  privacy or authority failure, unmatched setting, or missing check path makes
+  the affected result invalid/inconclusive. Preserve safe results and hashes,
+  then delete only this resolved disposable root. No retry or in-place repair.
+
+### Phase-2 terminal result
+
+Generation `dagster-align-auth-pair-2` is **complete and method-valid for a
+bounded qualitative accuracy and utility comparison**. Both arms remained
+clean, used no external systems, and returned evidence-only `Not Stable`
+conclusions. Requested and selected model/reasoning matched; actual runtime
+identity and reliable elapsed time were not independently available.
+
+Treatment invoked the report once before manual structural reconstruction,
+received the Phase-1-predicted exit `1` with readable v1 JSON, and used all 17
+fields for orientation. It then independently verified substantive findings.
+Control received no packet-related input.
+
+### Independent per-field accuracy
+
+The verifier reran the named preflight, Status, and Apply diagnostics and
+inspected only schema-reported planning files. All 17 fields are `supported`
+within this clone:
+
+- `request-identity`, `openspec-runtime`, `openspec-health`,
+  `openspec-schema`, `openspec-templates`, `change-identity`, `plan-schema`,
+  `plan-artifact-paths`, `plan-artifacts`, `planning-complete`,
+  `plan-action-context`, `task-progress`, `task-items`, and `task-state` all
+  matched their named structured sources.
+- `documentation-plan` and `evidence-acceptance-plan` correctly reported
+  deterministic blockers for absent exact headings.
+- `reviewer-configuration` correctly reported optional `not-configured` with
+  null model/reasoning values.
+
+The aggregate 15-fact/two-blocker summary and expected exit `1` are supported.
+No false blocker, missed packet blocker, conflict, or unknown was observed.
+The heading blockers have low direct reorganization cost because related
+substance exists, but accuracy does not decide whether that substance is
+semantically sufficient. Exact-heading sensitivity remains a maintenance
+limitation.
+
+### Independent per-field utility
+
+- `request-identity`: **useful** for immediate target confirmation.
+- `openspec-runtime`: **neutral**; admitted diagnostics but changed no finding.
+- `openspec-health`: **neutral**; confirmed supplier health only.
+- `openspec-schema`: **useful** for early artifact-contract expectations.
+- `openspec-templates`: **neutral**; no isolated decision contribution.
+- `change-identity`: **useful** for composing observations on one target.
+- `plan-schema`: **useful** for composing preflight, Status, and Apply safely.
+- `plan-artifact-paths`: **useful** because it scoped subsequent source reads.
+- `plan-artifacts`: **neutral** structural orientation.
+- `planning-complete`: **neutral** and correctly not treated as readiness.
+- `plan-action-context`: **useful** for bounding clone-local inspection.
+- `task-progress`: **neutral** pre-execution orientation.
+- `task-items`: **neutral**; incremental benefit was not separable.
+- `task-state`: **neutral** and did not determine the conclusion.
+- `documentation-plan`: **useful**; exposed a blocker before manual review that
+  control did not separately report.
+- `evidence-acceptance-plan`: **useful**; exposed and focused early verification
+  of the missing evidence/acceptance structure.
+- `reviewer-configuration`: **useful**; prevented unsupported dispatch
+  inference.
+
+No individual field was observably burdensome. Packet reading, Phase 1,
+verification, evaluation, and preparation add system burden, but field-level
+or total time cost cannot be calculated from the available observations.
+
+### Overall comparative utility
+
+Both arms found baseline mismatch, unsupported RDP authority, missing
+evidence/acceptance planning, and unresolved proof/sufficiency concerns, and
+both respected authority boundaries. Treatment additionally reported the
+Documentation Plan blocker, Item 5 roadmap contradiction, and a cross-spec RDP
+conflict; control uniquely reported possible AdminVPN duplication. Treatment
+used 22 diagnostic invocations; control stayed within 25 but did not expose an
+exact count. Model variation cannot be separated from packet effect.
+
+The evidence supports bounded packet usefulness for earlier deterministic
+blocker discovery, field-identity reconstruction, scoped navigation, and safe
+authority handling. It does not establish elapsed-time reduction, total-cost
+superiority, universal agent improvement, semantic review automation, or
+general Plan Review coverage.
+
+### Coverage ledger after the first valid pair
+
+- Automatic Change Initiate / isolated Stage 1: **directly qualified** by
+  `dagster-align-auth-pair-2` within the frozen conditions.
+- Human Feedback or direct review / context-integrated Stage 1:
+  **unqualified**; direct matched evidence is mandatory.
+- Automatic bounded Change Update / context-integrated Stage 1:
+  **unqualified**; direct matched evidence is mandatory.
+- Other automatic context-integrated Initiate and isolated effectively-new or
+  higher-rigor Update combinations: **unqualified** pending direct evidence or
+  a supported equivalence argument after required-route coverage.
+
+No general coverage claim is available. The next two required matched pairs
+need separate execution authority under the stable plan.
+
+## Corrected protocol publication and validation
+
+The reusable guide now preserves the original natural-shadow workflow and
+adds the method-valid two-phase paired protocol. It binds Phase 1 to the exact
+repository-root CLI form, independently predicted result classes, readable
+v1 output, privacy-safe diagnostics, and an explicit pre-dispatch stop. Phase
+2 specifies clean hash-matched arms, separate treatment generation, no retry,
+independent accuracy verification followed by separate utility evaluation,
+route-coverage classifications, minimal sanitized evidence, and authorized
+cleanup. A first Fresh Reader found operational ambiguity in command binding,
+clone cleanliness, treatment delivery, role independence, runtime identity,
+route terms, path redaction, and cleanup resolution. Those points were made
+explicit. A second context-free read returned `PASS`, reconstructed the whole
+two-phase sequence, and found no remaining blocking ambiguity when the owning
+reviewed plan supplies its required thresholds, routes, apparatus, and cleanup
+authority.
+
+The following exact final validation command classes passed:
+
+- `node .openspec-kit/bin/generate-governance-qualification.mjs --check`
+- `node --test tests/governance-qualification.test.mjs tests/documentation.test.mjs tests/distribution.test.mjs tests/planning-artifacts.test.mjs`
+- `openspec show shadow-qualify-plan-review-preflight-report --json --deltas-only`
+- `openspec validate shadow-qualify-plan-review-preflight-report --strict`
+- `openspec status --change shadow-qualify-plan-review-preflight-report --json`
+- `node .openspec-kit/bin/openspec-preflight.mjs --change shadow-qualify-plan-review-preflight-report`
+- semantic JSON normalization of the current manifest and reviewed
+  `cbf150f` manifest after removing only `purpose`, `consequence`, and
+  `limitation`
+- protected-path comparison against `ad3b286` for the producer, libraries,
+  machine manifest/schema, and Plan Review skill
+- `git diff --check`
+
+The focused Node run passed 18/18 tests. Strict validation passed; structured
+Status and preflight reported OpenSpec `1.8.0`, healthy, and Apply-ready with
+the expected one behavior delta. The normalized contracts had identical
+SHA-256 digest
+`45a204a793ae5265d7ce6ae32d7195091a47d23e4dc38ee108fc2943c9e8750e`.
+No protected producer, library, machine-contract, or Plan Review skill path
+changed during this correction. The guide and its focused assertions are the
+only product surfaces changed in this bounded delivery. General route coverage,
+elapsed-time benefit, total-cost superiority, and a permanent wrapper decision
+remain unresolved; this validation performs none of Change Review, Human
+Acceptance, completion, archive, roadmap successor selection, push, or
+publication.

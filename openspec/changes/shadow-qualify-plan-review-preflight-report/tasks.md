@@ -27,17 +27,17 @@
   pre-substantive-review candidate can be reconstructed and whose outcome can
   be withheld. Record why it is representative and reject ambiguous, unsafe,
   or outcome-contaminated candidates.
-- [ ] 3.2 Build one sanitized baseline that identically removes or masks review
+- [x] 3.2 Build one sanitized baseline that identically removes or masks review
   outcomes, later findings, evidence, acceptance, and other leakage without
   changing decision-relevant inputs; record the source checkpoint,
   sanitization, retained inputs, and privacy proof.
-- [ ] 3.3 Create one explicitly resolved sanitized admission clone. From the
+- [x] 3.3 Create one explicitly resolved sanitized admission clone. From the
   presiding context, run the exact treatment CLI command and admit Phase 2 only
   after checking that terminal status matches independently predicted result
   classes, plus readable report schema, selected field identities and expected
   structural values, blocker mapping, and privacy-safe diagnostics. Stop before
   dispatch on any mismatch or unreadable result.
-- [ ] 3.4 After Phase 1 passes, create explicitly resolved disposable control
+- [x] 3.4 After Phase 1 passes, create explicitly resolved disposable control
   and treatment clones, prove their decision-relevant hashes match, and freeze
   identical model, reasoning, permissions, tools, environment, canonical
   review instructions, resource bounds, isolated agent contexts, and the
@@ -45,7 +45,7 @@
   identities, selected fact IDs and sources, delivery timing, non-authority and
   failure wording, observable measures, verifier/evaluator separation, stops,
   cleanup, and disposition owner before either agent runs.
-- [ ] 3.5 Freeze both arms as experiment-only clone-local reviews: allow
+- [x] 3.5 Freeze both arms as experiment-only clone-local reviews: allow
   read-only diagnostics and comparable returned analysis, but prohibit
   governed record writes, commits, checkpoints, correction routing, lifecycle
   declarations, acceptance, execution, external effects, and source Dagster
@@ -53,13 +53,13 @@
 
 ## 4. Run and Evaluate the Matched Pair
 
-- [ ] 4.1 Only after the recorded Phase-1 admission passes, dispatch the
+- [x] 4.1 Only after the recorded Phase-1 admission passes, dispatch the
   independent control agent without any packet-related
   prompt, report, catalog, hint, or access to the historical result. Dispatch
   the independent treatment agent under the matched settings with the frozen
   instruction to generate and consume the actual advisory report and neutral
   catalog before reconstructing candidate packet facts.
-- [ ] 4.2 Preserve only privacy-safe observable outputs and measures from both
+- [x] 4.2 Preserve only privacy-safe observable outputs and measures from both
   arms: commands and source reads, facts reconstructed, blockers found or
   missed, blocker timing, findings and result class, limitations, unsupported
   assumptions, false authority, semantic overreach, elapsed effort where
@@ -67,12 +67,12 @@
   command class and terminal status, safe error class, source categories,
   admission or exclusion decision, and limitations. Retain no chain of
   thought, private context, or unsupported causal claim.
-- [ ] 4.3 Through an independent verifier, compare every selected treatment
+- [x] 4.3 Through an independent verifier, compare every selected treatment
   packet field with a fresh authoritative-source observation and classify it
   `supported`, `contradicted`, or `inconclusive`, including false or missed
   blockers, conflicts, unknowns, correction burden, maintenance effects, and
   limitations.
-- [ ] 4.4 Through a separate evaluator, compare control and treatment per field
+- [x] 4.4 Through a separate evaluator, compare control and treatment per field
   and for the overall review without flattening results into one score. Mark
   and record a per-field utility disposition as well as the overall comparison.
   Mark claims inconclusive when settings drift, outcome leakage, agent uncertainty,
@@ -82,10 +82,10 @@
   authority until matched evidence covers human Feedback/context-integrated,
   automatic Initiate/isolated, and automatic bounded Update/context-integrated
   routes; never rerun merely to obtain a favorable outcome.
-- [ ] 4.6 Preserve required hashes and privacy-safe evidence, then remove only
+- [x] 4.6 Preserve required hashes and privacy-safe evidence, then remove only
   the explicitly resolved disposable clones under the approved cleanup
   procedure. Never mutate or delete the source Dagster checkout.
-- [ ] 4.7 Maintain a ledger of every accepted Plan Review entry and Stage 1
+- [x] 4.7 Maintain a ledger of every accepted Plan Review entry and Stage 1
   routing combination as `directly qualified`, `equivalent`, or `unqualified`.
   Require equivalence evidence for packet timing, consumer, available context,
   authority boundary, and observable decisions; claim no general coverage
@@ -114,7 +114,7 @@
   consumption, present the evidence and proposed permanent wrapper outcome for
   owner decision. Do not write wrapper instructions or tests unless a later
   Change Update defines them and returns them through Plan Review.
-- [ ] 5.6 Only after a method-valid pair, preserve the existing natural-shadow
+- [x] 5.6 Only after a method-valid pair, preserve the existing natural-shadow
   workflow and supplement the qualification guide with the validated agent-led
   paired protocol, including inputs, selection, sanitization, clone identity,
   matched dispatch, treatment delivery, independent accuracy verification,
@@ -127,12 +127,12 @@
 
 ## 6. Validate the Delivery
 
-- [ ] 6.1 Verify Item 2's producer and machine fact contract remain unchanged;
+- [x] 6.1 Verify Item 2's producer and machine fact contract remain unchanged;
   verify the catalog rewrite changes only canonical human-facing explanations
   and generated projections, verify the guide changes only the reusable
   qualification method, and verify the Plan Review skill remains unchanged
   during this Item 3 delivery.
-- [ ] 6.2 Run and record the exact command set for OpenSpec preflight,
+- [x] 6.2 Run and record the exact command set for OpenSpec preflight,
   structured Status, strict validation,
   `skip_specs` consistency, task/evidence integrity and privacy checks, focused
   planning tests, and `git diff --check`; record exact results and limitations
