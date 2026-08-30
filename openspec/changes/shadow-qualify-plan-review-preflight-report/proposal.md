@@ -19,12 +19,10 @@ those two local questions and support an honest owner disposition.
   outcome. First run and inspect the actual CLI in one sanitized clone from the
   presiding context, and stop unless it returns readable contract-valid output
   with the expected structural facts and privacy-safe diagnostics. Only after
-  that admission passes, create two isolated, identical clones of the admitted
-  state and dispatch independent governed agents with matched review
-  instructions and settings.
-- Keep the control clone packet-free. In the treatment clone, use a frozen
-  additional prompt to generate and give the agent the actual advisory report
-  and Item 2's lifecycle-neutral fact catalog before relevant reconstruction.
+  that admission passes, run a disclosed matched pair focused on authoritative
+  field accuracy and treatment-agent reported usability. Both arms know they
+  are participating in a bounded test; only treatment receives the packet and
+  lifecycle-neutral catalog.
 - Compare selected decision-relevant fields with fresh observations from their
   named authoritative sources and record privacy-safe per-field accuracy as
   `supported`, `contradicted`, or `inconclusive`.
@@ -32,16 +30,20 @@ those two local questions and support an honest owner disposition.
   results per field: reconstruction, blockers found or missed, blocker timing,
   unsupported assumptions, limitations, authority handling, review result,
   commands, elapsed effort, and total all-role burden.
+- On a fresh sanitized case, run a separately frozen blind matched pair focused
+  on observable utility and behavioral parity. Give both arms ordinary review
+  assignments without the comparative hypothesis or expected outcome; only
+  treatment receives the advisory packet. Preregister observable measures and
+  initially mask arm labels from the evaluator.
 - Turn the validated method into a reusable agent-led qualification procedure
   in the existing qualification guide so later translated packets can repeat
   case selection, isolation, dispatch, verification, comparison, and cleanup
   without requiring the owner to conduct each trial.
-- After the first pair establishes a valid method, repeat the paired protocol
-  across the materially distinct Plan Review entry/consumer routes: human
-  Feedback with context-integrated review, automatic Change Initiate with
-  isolated Stage 1, and automatic bounded Change Update with context-integrated
-  review. Record every other accepted route as directly covered, supported by
-  an explicit equivalence argument, or still unqualified.
+- After one method-valid fresh blind pair, stop when its bounded evidence can
+  resolve disposition. Record every other accepted route as directly covered,
+  supported by an explicit equivalence argument, or unqualified. Additional
+  route work requires separate authority, an all-role budget, and one plausible
+  result that could change disposition.
 - Freeze a reproducible observation envelope in this change's ordinary
   evidence before each use. Preserve negative and inconclusive results and stop
   when further evidence is unavailable, unsafe, burdensome, or unlikely to
@@ -70,12 +72,12 @@ None.
 
 - The authorized delivery surface is this change's ordinary `evidence.md` and
   task ledger plus the canonical manifest's human-facing explanations,
-  regenerated fact catalog, the existing qualification guide's reusable paired
+  regenerated fact catalog, the existing qualification guide's reusable three-stage
   protocol, and directly affected generation, distribution, documentation, and
   comprehension checks. Product code, lifecycle skills, fact IDs, fields,
   sources, derivations, result classes, schema, machine consequences, and
   authority boundaries remain unchanged. The accepted qualification evidence
-  contract and guide obligation gain the bounded paired method.
+  contract and guide obligation gain the bounded three-stage method.
 - No agent-only explanatory packet, telemetry service, transcript collection,
   aggregate packet score, lifecycle controller, lifecycle hook, or automatic
   promotion mechanism is introduced. The controlled pilot is bounded to
@@ -90,11 +92,12 @@ None.
 
 ## Confirmed Outcome and Boundaries
 
-The owner confirmed that Item 3 must answer two unresolved local questions:
+The owner confirmed that Item 3 must answer three unresolved local questions:
 whether decision-relevant packet facts agree with fresh authoritative-source
-observations in representative authorized Plan Review work, and whether a
-governed agent can use the actual advisory report plus the existing delivered
-fact documentation safely and usefully. Actual consumption must be observed
+observations in representative authorized Plan Review work; whether a governed
+agent reports that the actual advisory report and existing fact documentation
+are understandable and useful; and whether blind observation shows useful
+behavior without material regression. Actual consumption must be observed
 before creating any agent-only explanation.
 
 The fact packet remains a mechanically qualified current situation. A possible
@@ -117,7 +120,7 @@ Strict OpenSpec validation, repository inspection, and focused existing tests
 must establish that Item 3 changes no producer, fact identity, machine
 contract, derivation, source, result class, lifecycle skill, or authority
 boundary. The accepted evidence contract and guide obligation gain the bounded
-paired method while preserving the natural-shadow route; other planned product
+three-stage method while preserving the natural-shadow route; other planned product
 change is limited to the human-facing explanation rewrite and regenerated
 catalog. This proves preservation only, not packet accuracy or value.
 
@@ -141,9 +144,9 @@ qualification-contract delta and no implementation mutation during planning.
 
 After a method-valid pair, focused documentation and distribution checks must
 establish that the existing qualification guide contains one agent-readable
-supplemental paired protocol with explicit
-inputs, frozen controls, accuracy and utility separation, evidence schema,
-stops, cleanup, and repeat conditions. A dry reconstruction from the guide must
+  supplemental three-stage protocol with explicit smoke admission, disclosed
+  accuracy/usability testing, blind behavioral testing, frozen controls,
+  evidence schema, stops, cleanup, and repeat conditions. A dry reconstruction from the guide must
 produce the same experiment envelope without relying on private conversation
 context or owner-authored instructions. If the pilot is method-invalid, success
 instead requires preserved failure evidence and a stop for reviewed correction;
@@ -169,37 +172,63 @@ unexpected report stops before assignments are frozen or agents are
 dispatched. Preserve the command class, terminal status, safe error class,
 checked source expectations, result-admission decision, and limitations.
 
-### Real-Use Evidence 3: A matched control isolates packet utility
+### Real-Use Evidence 3: A disclosed pair qualifies accuracy and reported usability
 
-Freeze one sanitized pre-review tree and create two isolated clones. Give
+Freeze one sanitized pre-review tree and create two isolated clones. Tell both
+agents they are performing a bounded test and give
 independent agents the same candidate plan, canonical Plan Review instructions,
 model, reasoning level, permissions, tool availability, and bounded resource
 limits. Give only the treatment agent the frozen packet prompt, actual report,
 and existing fact documentation. Withhold the historical review outcome from
 both agents. A separate evaluator compares privacy-safe observable results per
 field and across the complete review, while a separate verifier performs the
-authoritative accuracy checks. Unmatched settings, outcome leakage, clone
+authoritative accuracy checks. Treatment may report whether each field was
+understandable and useful; control supplies a packet-free baseline for what an
+agent finds anyway and for possible narrowing or missed findings, but cannot
+validate treatment's subjective report. Unmatched settings, outcome leakage, clone
 drift, evaluator contamination, or weak corroboration makes the affected claim
 `inconclusive`.
 
-After Phase 1 passes, the first pair determines whether Phase 2's experimental
+After Phase 1 passes, the disclosed pair determines whether Phase 2's experimental
 method is valid and, when valid, supplies bounded local evidence; it does not
-by itself establish general agent-performance improvement.
-After a method-valid first pair, repeat the frozen protocol for the materially
-distinct entry routes required below. Beyond that coverage, repeat only when
-ambiguity blocks disposition and another authorized case could change it.
+by itself establish normal behavioral effect, productivity improvement, or
+causal utility.
 
-### Real-Use Evidence 4: Entry-route coverage is explicit
+### Real-Use Evidence 4: A blind pair tests observable utility and parity
 
-After a method-valid first pair, maintain a coverage ledger for every accepted
-Plan Review entry and Stage 1 routing combination. At minimum, direct human
-Feedback/context-integrated review, automatic Change Initiate/isolated Stage 1,
-and automatic bounded Change Update/context-integrated review require matched
-evidence. A route may inherit evidence only when its packet timing, consumer,
+Use a fresh sanitized candidate so disclosed-test learning cannot contaminate
+the result. Freeze matched ordinary review assignments without telling either
+arm that it is in a comparative test, naming the hypothesis, disclosing
+expected blockers, or revealing the historical outcome. Treatment necessarily
+sees the packet; control receives no packet-related information. Preregister
+time or actions to first valid blocker, source reads, commands, reconstructed
+facts, false or missed blockers, material findings, result class, authority
+handling, semantic overreach, and complete burden. Initially give the
+independent evaluator an outcome-only adapter result labeled Arm A and Arm B.
+The adapter removes packet-specific markers and is checked against leakage,
+malformed input, missing arms, wrong calculations, failed runs, and exclusion
+cases before scoring.
+
+Preregister each measure's meaning, unit, source, calculation, unclear-case
+rule, support/fail/inconclusive threshold, and decision effect. Behavioral
+parity means treatment does not materially degrade semantic
+coverage, correctness, authority handling, safety, or the evidence-supported
+review conclusion. It does not require identical prose or findings. The blind
+pair may support observable behavioral utility only within these non-regression
+boundaries; it does not expose hidden reasoning or prove universal causality.
+
+### Real-Use Evidence 5: Entry-route coverage is explicit
+
+After method-valid disclosed and blind pairs, maintain a coverage ledger for
+every accepted Plan Review entry and Stage 1 routing combination. The fresh
+blind pair directly qualifies only its isolated experimental configuration;
+fresh clones do not directly qualify context-integrated routes. A route may
+inherit evidence only when its packet timing, consumer,
 available context, and authority boundary are demonstrably equivalent; record
 that argument. Untested or non-equivalent routes remain `unqualified`, and the
 change cannot claim general Plan Review coverage while any materially distinct
-route remains unqualified.
+route remains unqualified. Stop once disposition is resolved; further route
+evidence is separately authorized only when a plausible result could change it.
 
 ### Human Acceptance 1: The evidence supports a truthful disposition
 
@@ -223,12 +252,13 @@ informal explanation to the observed agent.
 
 This plan does not assume that the packet reduces burden, that every fact is
 useful, that existing documentation is sufficient, or that any field deserves
-promotion. One matched pair does not establish general agent-performance
+promotion. No single matched pair establishes general agent-performance
 improvement, semantic review automation, or production fitness beyond the
 controlled authorized conditions. It neither commits a task-specific rule packet
 nor treats remaining procedure reconstruction as proof that one should exist.
-The initial pilot does run one packet/no-packet pair, but does not flatten its
-results into an aggregate score or generalize from one case. It also does not
+The disclosed pair does not establish ordinary behavior, and a single blind
+pair does not establish universal causality. Neither stage flattens results
+into an aggregate score or generalizes from one case. The plan also does not
 commit automatic wrapper behavior. Only if controlled observations show safe,
 accurate, and useful packet consumption may a later Change Update
 propose the exact permanent wrapper wording, tests, and behavior for Plan

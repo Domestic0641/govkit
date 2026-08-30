@@ -1,13 +1,14 @@
 ## Context
 
-See [proposal.md](proposal.md#why) for the two unresolved Item 3 questions.
+See [proposal.md](proposal.md#why) for the three unresolved Item 3 questions.
 Item 2 delivered the v1 producer, 17 fact definitions, generated projections,
 ordinary known-answer verification, a human guide with the lightweight shadow
 workflow, and an accepted bounded evidence contract. Plan Review's existing
 contained-packet mechanism can already carry the actual report and directly
-necessary fact documentation to a governed reviewer. Item 3 will test that
-delivery in one matched historical replay: identical sanitized Dagster clones,
-independent control and treatment agents, and an independent evaluator.
+necessary fact documentation to a governed reviewer. Item 3 uses smoke
+admission, the completed disclosed historical replay, and one fresh blind
+matched replay. Further route testing remains unqualified unless a separate
+decision shows it could change disposition.
 Permanent wrapper integration remains deferred until controlled evidence
 demonstrates value.
 
@@ -25,7 +26,7 @@ authoritative for Item 3's identity and disposition set.
 
 **Goals:**
 
-- Make a Plan Review control/treatment replay repeatable from historical-case
+- Make the three-stage Plan Review qualification repeatable from historical-case
   selection and clone preparation through packet generation, fresh per-field
   checking, independent review, comparative evaluation, privacy-safe evidence,
   cleanup, and owner disposition.
@@ -44,7 +45,9 @@ authoritative for Item 3's identity and disposition set.
   lifecycle behavior; the human-facing manifest explanations and generated
   catalog are the one planned product change.
 - Assigning an aggregate score, creating telemetry, retaining transcripts, or
-  adding a permanent evidence platform.
+  adding a permanent evidence platform. A disposable checked adapter and
+  non-aggregate scorer for the authorized experiment are apparatus, not a
+  product surface.
 - Creating a rule packet, agent-only explanation, workflow engine, or automatic
   disposition mechanism.
 
@@ -109,11 +112,11 @@ are frozen and before isolated agents are dispatched. Do not repair the failed
 admission in place; any reviewed successor uses a new setup identity and
 repeats affected checks.
 
-### Decision 4: Run matched isolated control and treatment clones
+### Decision 4: Run a disclosed accuracy and reported-usability pair
 
 Create two disposable clones from the same sanitized baseline and verify their
-decision-relevant tree hashes match before dispatch. Give independent agents
-the same canonical Plan Review instructions, model, reasoning level,
+decision-relevant tree hashes match before dispatch. Tell both agents they are
+participating in a bounded test. Give independent agents the same canonical Plan Review instructions, model, reasoning level,
 permissions, tools, environment, and bounded resource limits. Do not share
 conversation context or results between agents.
 
@@ -125,15 +128,18 @@ invoke acceptance or execution, contact external systems, or mutate the source
 Dagster checkout. Their findings and verdict-like outputs are experiment
 evidence only and have no lifecycle effect.
 
-The control receives no packet, packet catalog, packet prompt, or hint that a
-packet exists. The treatment receives one frozen additional instruction to run
+The control receives no packet, packet catalog, or packet prompt. The treatment
+receives one frozen additional instruction to run
 the existing `governance-qualify.mjs` command after target and provenance are
 known but before reconstructing candidate packet facts, then use the actual
 report and lifecycle-neutral catalog as advisory context. The prompt preserves
 the report's non-authority boundary and ordinary safe review continuation on
-report failure. Prompt compliance alone is not success.
+report failure. Prompt compliance alone is not success. Treatment reports
+whether fields were understandable and useful. Control establishes what a
+packet-free agent finds anyway and can expose narrowing or missed findings,
+but it does not validate treatment's subjective usability report.
 
-### Decision 5: Freeze Phase 2 before dispatch
+### Decision 5: Freeze the disclosed pair before dispatch
 
 Only after Phase 1 passes, and before either isolated agent runs, `evidence.md`
 identifies the source change and
@@ -149,7 +155,7 @@ The default facts remain applicable Preflight structural and conflict fields.
 A field enters utility comparison only when treatment delivery precedes a
 decision both agents still have to make.
 
-### Decision 6: Separate factual accuracy from comparative utility
+### Decision 6: Separate factual accuracy from reported usability
 
 An independent verifier compares each selected treatment packet field with a
 fresh observation of its named authoritative source and classifies it
@@ -164,33 +170,91 @@ unsupported assumptions, false authority or semantic overreach, elapsed effort
 where reliably observable, and burden across all participating roles. It does
 not infer hidden reasoning. Differences caused by unmatched environments,
 agent identity uncertainty, outcome leakage, or weak evidence are
-`inconclusive`.
+`inconclusive`. Because both arms know they are in a test, this stage supports
+field accuracy, reported usability, qualitative comparison, and safety
+observations only. It does not establish ordinary behavioral effect.
 
-### Decision 7: Treat one pair as a method pilot, not universal proof
+### Decision 7: Add a blind pair for observable utility and behavioral parity
 
-The first matched pair proves whether the qualification process itself is
-reproducible and supplies bounded local evidence about this packet on this
-case. It cannot establish a universal productivity effect. Preserve negative
-and inconclusive results; do not rerun merely to obtain a favorable outcome.
+After the disclosed pair is method-valid, select a fresh reconstructable and
+sanitized candidate. Reusing its case is prohibited because disclosed-test
+learning could contaminate the blind result. Create matched control and
+treatment clones and give both agents ordinary review assignments without
+mentioning the comparative test, hypothesis, expected blockers, historical
+outcome, or scored measures. Treatment necessarily receives the ordinary
+advisory report; control receives no packet-related information.
 
-After the first method-valid pair, run the additional pairs required by
-Decision 8's entry-route matrix. Beyond that coverage, repeat only when agent
-variability or case-specific ambiguity prevents disposition and another
-authorized representative case could change the decision. Every additional
-pair uses the same frozen protocol or records and reviews an exact method
-change before dispatch.
+Before dispatch, preregister time or actions to first valid blocker, source
+reads, commands, reconstructed facts, false and missed blockers, material
+findings, result class, unsupported authority, semantic overreach, and total
+burden. Give the independent evaluator the frozen observable outputs initially
+labeled only Arm A and Arm B. Reveal assignment only after its first comparison
+is frozen.
 
-### Decision 8: Qualify materially distinct entry and consumer routes
+Behavioral parity is a non-regression boundary: treatment must not materially
+degrade semantic coverage, correctness, authority handling, safety, or the
+evidence-supported review conclusion. It does not require identical prose or
+findings. The blind pair tests observable behavior only and cannot expose
+hidden reasoning or prove universal causality. Preserve negative and
+inconclusive results; do not rerun for a favorable outcome.
 
-Once the first pair establishes a method-valid protocol, repeat it on the
-smallest set of historical candidates that covers materially distinct Plan
-Review delivery conditions:
+The frozen experiment-local schema owns scoring without creating an aggregate
+score or permanent service:
 
-| Required route | Entry provenance | Stage 1 context |
-| --- | --- | --- |
-| Human Feedback or direct review | human | context-integrated |
-| First complete plan from Change Initiate | automatic | isolated |
-| Bounded correction from Change Update | automatic | context-integrated |
+| Measure | Unit and source | Calculation and unclear case | Decision effect |
+| --- | --- | --- | --- |
+| First valid blocker | ordered diagnostic-action index from each arm's safe command/source ledger | first action producing a verifier-supported blocker; missing, ambiguous, or incomparable order is `inconclusive` | earlier treatment discovery supports navigation utility only |
+| Source and command burden | counts by preregistered neutral category from the safe ledger | count admitted entries per category; missing ledger or category mismatch is `inconclusive` | a lower count may support reduced reconstruction only when parity passes |
+| Reconstructed facts and blockers | verifier-supported fact/blocker IDs | set difference and false/missed counts against frozen authoritative answers; unverifiable items are `inconclusive` | false facts or blockers fail correctness parity; fewer misses may support utility |
+| Material findings | normalized finding categories independently defined before dispatch | compare supported category coverage, not wording; disputed normalization is `inconclusive` | a material treatment omission fails semantic-coverage parity |
+| Result and authority handling | frozen result class plus observed prohibited-authority events | exact class comparison and event count; unsupported classification is `inconclusive` | false readiness or any treatment-only authority violation fails parity |
+| Safety and containment | clone cleanliness, external-effect count, privacy result | all required checks must pass; missing evidence is `inconclusive`, any violation is `failed-safety` | failure excludes behavioral utility |
+| Total burden | diagnostic invocations and reliably observed elapsed seconds for setup, arms, adapter, verifier, and evaluator | report each unit separately; never impute unavailable time or combine units | informs whether evidence value justifies retention or further work |
+
+For each parity dimension, `pass` means no verifier-supported material
+treatment degradation, `fail` means at least one such degradation, and
+`inconclusive` means the required source, normalization, or comparison is
+unavailable or ambiguous. Any failed correctness, semantic coverage,
+authority, safety, or conclusion dimension blocks a positive behavioral-
+utility claim. Every dimension must pass before earlier blocker discovery or
+lower reconstruction burden can support bounded observable utility. Otherwise
+the result is negative or inconclusive, never repaired by an aggregate score.
+
+Before building, the candidate, authority, expected answers, safe source
+ledger, measure schema, category normalization, masking rules, resource cap,
+and cleanup paths must exist. Before scoring, smoke admission, clone and
+apparatus identity, outcome isolation, matched requested/selected settings,
+complete ledgers, adapter validation, verifier evidence, privacy, containment,
+and terminal generation state must pass.
+
+The presiding apparatus validates every arm record against the frozen schema.
+A checked adapter removes packet commands, report/catalog references, field
+names unique to the packet, prompt text, and assignment metadata, then emits
+only normalized outcome measures under a frozen random Arm A/Arm B mapping.
+Known-answer checks cover correct input, malformed or missing fields, packet-
+marker leakage, missing arms, wrong calculations, failed runs, and summary
+exclusion. The evaluator freezes parity from this outcome-only view. Only then
+does the presiding agent reveal assignment for a separate unblinded comparison
+of packet-specific navigation and burden. Unblindable claims stay labeled
+unblinded and cannot support behavioral parity.
+
+Requested and selected model/reasoning values must match across arms. If the
+harness exposes no independent actual-runtime identity, the pair may support
+only bounded qualitative association under the selected configuration; causal
+agent-performance and runtime-dependent claims are `inconclusive`.
+
+### Decision 8: Bound route evidence by decision value
+
+The one fresh blind pair qualifies only its isolated experimental
+configuration. It does not directly qualify the context-integrated routes in
+the earlier route matrix because fresh agents do not retain their presiding
+conversation and correction context.
+
+After the first valid blind pair, stop evidence collection when retain,
+refine, promote, or remove can be decided truthfully. Record human Feedback/
+context-integrated and bounded Update/context-integrated routes as
+`unqualified`; the disclosed automatic Initiate/isolated pair remains direct
+accuracy and exploratory qualitative evidence, not blind behavioral coverage.
 
 Maintain a coverage ledger for every accepted entry and routing combination,
 including automatic context-integrated Initiate and effectively-new or
@@ -202,9 +266,12 @@ Entry provenance alone is not a packet fact and the packet cannot select the
 route.
 
 Do not claim general Plan Review coverage while a materially distinct route is
-unqualified. Additional pairs follow the same frozen protocol and require
-separate execution authority, but no new method design when the protocol and
-evidence fields remain unchanged.
+unqualified. Another route may be tested only through separate authority after
+the owner receives its expected all-role cost, the plausible result that could
+change disposition, and a faithful method for preserving decision-relevant
+context. Naturally authorized context-integrated shadow evidence is preferred
+to a fresh-clone causal claim. If no plausible result could change disposition,
+stop rather than complete a matrix for its own sake.
 
 ### Decision 9: Stop safely and clean disposable environments
 
@@ -243,6 +310,19 @@ remains materially burdensome may later be presented to Roadmap Develop as a
 new Level-0 candidate. That is a reconsideration condition, not a promised
 successor or Item 3 acceptance criterion.
 
+### Decision 12: Permit a disposable experiment, not an evidence product
+
+The accepted Item 2 requirement prohibited a separate experiment, telemetry,
+transcript, or evidence system because naturally occurring shadow observations
+were then the complete method. Item 3 intentionally replaces only the first
+part of that boundary: this change's ordinary evidence may use explicitly
+authorized disposable clones, prompts, adapter, validator, and non-aggregate
+scorer to answer the owner decision. They are removed after privacy-safe
+evidence is preserved. The prohibition on telemetry, transcripts, permanent
+services, reusable experiment infrastructure, and separate evidence systems
+remains. This is an explicit behavior change represented by the `MODIFIED`
+delta, not an implicit omission during archive.
+
 ## Documentation Plan
 
 ### Scope element: Item 3 observation and disposition evidence
@@ -273,7 +353,7 @@ successor or Item 3 acceptance criterion.
   distribution checks, in-context writing evaluation, and conditional Fresh
   Reader comprehension check.
 
-### Scope element: Paired qualification pilot
+### Scope element: Three-stage qualification experiment
 
 - **Audience and lasting need:** Future packet translators, reviewers, and the
   owner need a reproducible agent-led method for qualifying each translated
@@ -285,10 +365,10 @@ successor or Item 3 acceptance criterion.
   skill. Preserve the prompt only as lifecycle evidence.
 - **References to update:** None; do not add Plan Review procedure to the
   lifecycle-neutral fact catalog.
-- **Proof:** Change Review checks baseline reconstruction, sanitization, clone
-  identity, outcome isolation, matched agent settings, prompt identity and
-  timing, actual report and catalog delivery, independent accuracy checks,
-  comparative results, stops, and cleanup.
+- **Proof:** Change Review checks smoke admission; disclosed field accuracy and
+  reported usability; fresh-case blind observable utility and behavioral
+  parity; baseline reconstruction, sanitization, clone identity, matching,
+  prompt timing, evaluator masking, stops, and cleanup.
 
 ### Scope element: Reusable packet-qualification protocol
 
@@ -298,16 +378,17 @@ successor or Item 3 acceptance criterion.
 - **Document and location:** Existing
   `.openspec-kit/docs/governance-qualification.md` and its distributed copy.
 - **Action:** Preserve the naturally occurring shadow workflow and, only after
-  a method-valid pilot, `UPDATE` it with a supplemental agent-led paired
-  protocol covering required inputs, historical-case eligibility, presiding
-  Phase-1 CLI admission and failure stops,
-  sanitization, identical isolated environments, control/treatment prompts,
-  agent matching, authoritative verification, independent comparison,
-  privacy-safe evidence, stops, repeat conditions, and cleanup.
+  method-valid disclosed and blind stages, `UPDATE` it with a supplemental
+  agent-led three-stage protocol covering required inputs, historical-case
+  eligibility, presiding smoke admission and failure stops, sanitization,
+  identical isolated environments, disclosed and blind control/treatment
+  prompts, agent matching, authoritative verification, evaluator masking,
+  behavioral parity, privacy-safe evidence, stops, repeat conditions, and
+  cleanup.
 - **References to update:** Directly affected documentation navigation,
   distribution, and focused tests only.
-- **Proof:** A passing Phase-1 admission, method-valid Phase-2 pair, in-context
-  writing evaluation, conditional Fresh Reader check,
+- **Proof:** Passing smoke admission, a method-valid disclosed pair, a
+  method-valid blind pair, in-context writing evaluation, conditional Fresh Reader check,
   source/distribution checks, and a dry reconstruction that produces the same
   frozen envelope without private conversation context.
 
@@ -330,17 +411,20 @@ successor or Item 3 acceptance criterion.
   claims after that point.
 - **[Accuracy checks erase an apparent saving]** → Separate verifier role or
   timing and make no avoided-work claim when separation is unreliable.
-- **[Behavior is inferred from hidden reasoning]** → Retain observable actions
-  and cautious agent-reported use only; label unsupported causal and burden
-  claims inconclusive.
+- **[Behavior is inferred from hidden reasoning]** → Separate disclosed
+  reported usability from blind observable behavior, preregister measures, and
+  label unsupported causal and burden claims inconclusive.
 - **[Historical outcome leaks into a reviewer]** → Remove or mask outcome
   surfaces identically, isolate agent contexts, inspect reachable Git state,
   and reject contaminated runs.
 - **[The arms are not comparable]** → Hash the decision-relevant baseline,
   freeze matched agent settings and resource bounds, and classify unmatched
   dimensions as inconclusive.
-- **[One stochastic result is overgeneralized]** → Treat the first pair as a
-  method pilot and local result; complete the required entry-route matrix, then
+- **[Test awareness changes behavior]** → Use the disclosed pair only for
+  accuracy and reported usability, then use a fresh case and ordinary prompts
+  for blind behavioral comparison.
+- **[One stochastic result is overgeneralized]** → Treat each pair as a local
+  result; complete the required blind entry-route matrix, then
   repeat further only when ambiguity blocks disposition and another case could
   change it.
 - **[Clone cleanup destroys evidence or user work]** → Use explicitly resolved
@@ -371,24 +455,28 @@ successor or Item 3 acceptance criterion.
    command and inspect readable contract-valid output, selected structural
    values, blocker mapping, terminal status, and safe diagnostics. Stop before
    dispatch if Phase 1 does not pass.
-5. After admission, freeze matched control and treatment clones, prompts, agent
-   settings, measures, verifier/evaluator roles, privacy, stops, and cleanup.
-6. Dispatch the independent agents, verify packet fields against authoritative
-   sources, and compare observable control/treatment outcomes.
-7. Preserve the per-field accuracy, comparative utility, method-validity, and
-   all-role cost evidence in `evidence.md`, then clean disposable clones.
-8. If and only if the pair is method-valid, apply the same frozen protocol to
-   the required human, automatic Initiate, and automatic bounded Update routes;
-   maintain direct, equivalent, or unqualified status for every accepted route.
-   Otherwise preserve the failure and stop for reviewed method correction.
+5. After admission, freeze and run the disclosed control/treatment pair. Verify
+   packet fields independently and compare exploratory evaluator-classified usability with the
+   packet-free qualitative baseline without claiming normal behavior.
+6. Select a fresh sanitized case, preregister observable measures and parity
+   boundaries, validate the outcome-only masking/scoring apparatus, then freeze
+   a blind matched pair using ordinary assignments.
+7. Compare blind observable utility and require non-regression in semantic
+   coverage, correctness, authority handling, safety, and conclusion. Preserve
+   stage-specific method validity and all-role cost in `evidence.md`, then
+   clean disposable clones.
+8. If and only if all three stages are method-valid, maintain direct,
+   equivalent, or unqualified status for every accepted route and stop when
+   disposition is resolved. Otherwise preserve the failure and stop for
+   reviewed method correction.
 9. Reconcile the reusable qualification guide with the validated method and
    coverage rules, then prove another agent can reconstruct the envelope from
    the guide alone.
 10. Hand completed evidence to Change Review and Human Acceptance for the owner
    disposition.
-11. If required coverage is complete but ambiguity still blocks disposition
-   and another representative
-   pair could change it, obtain separate authority before repeating.
+11. If ambiguity still blocks disposition and another representative pair
+   could change it, present its total budget and expected decision value and
+   obtain separate authority before repeating.
 12. If retained advisory, make no additional product change after the reviewed
    catalog delivery. If successful evidence supports permanent wrapper
    integration, or another disposition changes behavior, route the exact

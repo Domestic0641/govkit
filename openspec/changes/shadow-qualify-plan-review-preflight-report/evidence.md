@@ -502,3 +502,49 @@ elapsed-time benefit, total-cost superiority, and a permanent wrapper decision
 remain unresolved; this validation performs none of Change Review, Human
 Acceptance, completion, archive, roadmap successor selection, push, or
 publication.
+
+## Three-stage protocol correction
+
+Owner Direction after the second-generation result replaces the remaining
+two-phase experiment plan with a three-stage protocol. The completed
+`dagster-align-auth-pair-2` result remains valid bounded evidence for smoke
+admission, all-17-field accuracy, treatment-reported usability, qualitative
+packet/no-packet comparison, and safety observations. Because both arms knew
+they were participating in a test, it does not establish normal behavioral
+effect, productivity improvement, time savings, or causal packet utility.
+
+The corrected plan adds a fresh-case blind stage with ordinary review prompts,
+no disclosed hypothesis, expected blockers, historical outcome, or scored
+measures, treatment-only packet delivery, preregistered observable measures,
+initial Arm A/Arm B evaluator masking, and explicit behavioral non-regression
+boundaries. The existing two-phase guide and its validation evidence are now
+historical delivery evidence, not proof that the revised three-stage guide task
+is complete. Guide reconciliation, blind evidence, route coverage, disposition,
+and final validation are reopened.
+
+The previous execution stop was an authority gate: the stable plan required
+additional human/context-integrated and automatic bounded Update/context-
+integrated pairs, but required separate execution authority for them. It was
+not a technical blocker. The owner instead authorized this plan revision; no
+blind run or additional route experiment is authorized by the correction
+alone.
+
+## Three-stage Plan Review evidence
+
+Automatic effectively-new Focused Stage 1 used the plan-selected and requested
+`gpt-5.6-sol`, reasoning `medium`, in one isolated read-only review. Actual
+runtime identity was unavailable from an independent harness source. The
+review accepted the three-stage separation in principle but found the blind
+stage not score-ready, arm-label masking ineffective without an adapter,
+context-integrated route claims unsupported by fresh clones, mandatory route
+breadth unjustified by decision value, and the prior pair retroactively
+overstated as treatment self-report. These findings invalidate plan stability
+but do not invalidate the earlier 17-field accuracy result or narrower
+exploratory qualitative observations.
+
+The owner resolved Review Finding 8 by approving one decision-bearing fresh
+blind pair. The correction requires checked non-aggregate scoring, an outcome-
+only masking adapter, explicit runtime-identity limitations, and a stop once
+disposition is resolved. It relabels the completed disclosed pair as field
+accuracy plus exploratory evaluator-classified usability and safety evidence,
+not preregistered treatment self-report. Other routes remain unqualified.

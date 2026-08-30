@@ -646,3 +646,134 @@ Bounded context-integrated Verification passed: proposal and delta already
 required exit-status inspection and expected blocker mapping rather than exit
 zero; design and task wording now agree. Strict validation and `git diff
 --check` pass. The two-phase plan remains stable and Apply-ready.
+
+## Three-stage correction return packet
+
+Owner Direction at execution checkpoint `9b761c2` accepts the exact correction
+recorded as Owner Correction 4 in `findings.md`. Change Update preserves the
+completed smoke and disclosed-pair evidence but removes its claim to ordinary
+behavioral utility. It adds a fresh-case blind stage, preregistered observable
+measures, evaluator label masking, behavioral-parity non-regression boundaries,
+and blind direct evidence for mandatory route coverage.
+
+Affected planning paths are `proposal.md`, `design.md`, `tasks.md`, and
+`specs/governance-action-qualification/spec.md`; lifecycle trace updates are
+`findings.md`, `evidence.md`, and this record. The Item 2 producer, machine
+contract, delivered catalog explanations, Plan Review skill, roadmap, source
+Dagster checkout, and prior raw experiment results remain unchanged. The
+existing guide is implementation state and is deliberately not mutated by
+Change Update; its three-stage reconciliation task is reopened.
+
+The correction invalidates general behavioral-utility, route-coverage,
+reusable-three-stage-guide, final-validation, acceptance-readiness, and
+disposition claims. It preserves per-field accuracy and disclosed reported-
+usability evidence with their stated limitations. The return route is bounded
+Plan Review, then Change Execute remediation and the originating Change Review.
+
+Change Update's archive-applicability check used OpenSpec `1.8.0` and
+`openspec show ... --json --deltas-only`. The one `MODIFIED` requirement keeps
+both accepted scenarios—natural shadow use and incidental favorable
+observations—and adds explicit smoke, disclosed-pair, blind-pair, stage-failure,
+experimental-authority, and route-coverage scenarios. No accepted requirement
+or scenario is implicitly omitted. `skip_specs` remains absent because the
+corrected qualification behavior still changes and the schema reports one
+delta.
+
+In-context writing evaluation found the three questions, awareness boundary,
+control limitation, fresh-case rule, observable measures, evaluator masking,
+and parity boundary understandable and consistently ordered across proposal,
+design, requirement, and tasks. A Fresh Reader is deferred to delivery task
+6.6 because the enduring agent-facing guide has not yet been updated; this
+planning correction does not present that guide as ready.
+
+Update validation passed exact OpenSpec preflight and Doctor, structured
+Status, strict validation, 18 focused planning/qualification/documentation/
+distribution tests, task-state inspection (17 complete, 15 pending), archive
+applicability comparison, and `git diff --check`.
+
+## Three-stage isolated Stage 1
+
+- **Entry and scope:** Automatic return from Change Update; effectively-new
+  coverage because the evidence and acceptance method was materially reframed;
+  Focused rigor.
+- **Reviewer configuration:** Owner selection from controlling `design.md` at
+  `1b414b8`: `gpt-5.6-sol`, reasoning `medium`; requested and selected values
+  matched. The harness exposed no independent actual runtime identity.
+- **Result:** Five material findings. Checked scoring and actual outcome-only
+  masking are missing; clone pairs cannot directly qualify context-integrated
+  routes; mandatory route breadth lacks experiment-value justification; and
+  the completed pair was retroactively overstated as treatment-reported
+  usability. Stale summaries and one archive-policy rationale also need
+  correction.
+- **Archive applicability:** Structurally passes because both accepted
+  scenarios remain present. Stability is blocked until the silent policy
+  expansion is explicitly reconciled.
+- **Stage 2:** Findings 5, 6, 7, and 9 are accepted corrections within the
+  owner-selected three-stage outcome. Finding 8 leaves one consequential owner
+  choice about evidence breadth and cost. Plan stability, execution resumption,
+  guide readiness, disposition, acceptance, and general coverage remain closed.
+
+## Owner resolution and correction scope
+
+The owner instructed `Execute`, accepting Stage 2's recommended bounded
+alternative for Finding 8: one score-ready fresh blind pair, then stop if the
+evidence resolves disposition. The correction also implements Findings 5, 6,
+7, and 9 through an experiment-local checked measure schema, known-answer
+apparatus tests, outcome-only masking before parity evaluation, explicit
+unblinded claims, context-integrated route limitations, runtime-identity claim
+limits, exploratory relabeling of the prior usability result, coherent
+summaries, and explicit archive-policy rationale. The correction grants no
+extra route experiment or implementation authority until this Plan Review
+returns stable.
+
+## Bounded re-review after owner resolution
+
+- **Checkpoint and mode:** Automatic bounded return at `ba6f14b`; Focused
+  context-integrated recheck. The one isolated Stage 1 allowance for this plan
+  target and review baseline was already consumed by the earlier effectively-
+  new review.
+- **Finding 5:** Resolved. The design now freezes each decisive measure's
+  meaning, unit, source, calculation, unclear-case result, threshold, decision
+  effect, and admission rule. It identifies experiment-local validator,
+  adapter, and non-aggregate scorer ownership; separates build prerequisites
+  from scoring admission; and requires known-answer failure tests.
+- **Finding 6:** Resolved. Arm labels are no longer treated as masking by
+  themselves. A checked adapter removes packet markers and emits an outcome-
+  only view for frozen parity evaluation. Assignment is revealed only for a
+  separate unblinded navigation/burden comparison.
+- **Finding 7:** Resolved. Fresh-clone evidence qualifies only the isolated
+  experimental configuration. Context-integrated routes remain unqualified
+  unless naturally authorized shadow evidence or a separately reviewed
+  context-preserving method supports them.
+- **Finding 8:** Resolved by owner decision. The plan runs one blind pair and
+  stops when disposition is resolved. Another route needs separate authority,
+  a total all-role budget, and one plausible disposition-changing result.
+- **Finding 9:** Resolved. The completed disclosed pair is accuracy plus
+  exploratory evaluator-classified usability and safety evidence, not
+  preregistered treatment self-report or causal behavior evidence.
+- **Limitations:** Actual runtime identity remains optional only for the
+  narrowed qualitative association; causal and runtime-dependent claims become
+  inconclusive when no independent identity source exists. Summaries now state
+  three questions and multiple cases. The design explicitly records why Item
+  3 permits disposable experiment apparatus while preserving the prohibition
+  on a permanent experiment, telemetry, transcript, or evidence system.
+- **Experiment readiness:** Pass at plan level. The plan defines decision-
+  bearing measures, non-regression admission, validators, adapter, scorer,
+  known-answer checks, privacy-safe sources, no-retry behavior, total-burden
+  reporting, and stop conditions. Execution must still instantiate and pass
+  those frozen checks before dispatch.
+- **Archive applicability:** Pass using OpenSpec `1.8.0`. The single
+  `MODIFIED` delta preserves both accepted scenarios and explicitly replaces
+  the no-separate-experiment clause only for authorized disposable apparatus;
+  every new behavior has a scenario. `skip_specs` remains absent.
+- **Roadmap and acceptance preview:** Pass. The smallest decision-bearing blind
+  result aligns with Item 3's evidence-value and burden limits. Acceptance,
+  disposition, general coverage, completion, archive, push, and publication
+  remain closed.
+- **Validation:** Exact OpenSpec preflight/Doctor, structured Status and Show,
+  strict validation, 18 focused tests, task-state inspection, and
+  `git diff --check` passed.
+
+The corrected three-stage plan is stable and Apply-ready. Existing owner
+execution authority resumes for the one blind pair, guide reconciliation,
+disposition packet, and validation, followed by the originating Change Review.

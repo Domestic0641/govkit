@@ -20,28 +20,51 @@ SHALL preserve only privacy-safe command, terminal-status, diagnostic,
 expectation, and admission evidence; it SHALL NOT count as packet accuracy or
 utility evidence. A failed Phase 1 SHALL stop before isolated dispatch.
 
-Comparative utility qualification SHALL then use a bounded agent-led paired
-method: one reconstructable and sanitized
+Disclosed accuracy and reported-usability qualification SHALL then use a
+bounded agent-led paired method: one reconstructable and sanitized
 historical candidate, identical isolated control and treatment environments,
-matched independent review agents, no packet information in control,
+matched independent review agents who know they are participating in a test,
+no packet information in control,
 treatment-only delivery of the actual report and lifecycle-neutral catalog,
 fresh independent authoritative-source verification, and separate comparison
-of privacy-safe observable outcomes. Experimental reviews and their records
+of privacy-safe observable outcomes. The control SHALL establish a packet-free
+qualitative baseline and possible narrowing or missed findings, but SHALL NOT
+be treated as validation of treatment's subjective usability report. This
+stage SHALL NOT establish normal behavioral effect or causal utility.
+
+Observable behavioral qualification SHALL use a fresh sanitized candidate and
+a separately frozen blind pair. Both agents SHALL receive ordinary review
+assignments without disclosure of the comparative test, hypothesis, expected
+blockers, historical outcome, or scored measures. Treatment SHALL receive the
+advisory packet before relevant reconstruction; control SHALL receive no
+packet-related information. Observable measures and non-regression boundaries
+SHALL be preregistered before dispatch with meaning, unit, source, calculation,
+unclear-case rule, threshold, decision effect, checked scorer owner, and final
+admission rule. A checked adapter SHALL remove packet-specific markers and
+produce an outcome-only Arm A and Arm B view. A separate evaluator SHALL first
+compare only that view and freeze its parity comparison before assignment is
+revealed. Packet-specific navigation and burden SHALL be evaluated separately
+after unmasking and SHALL NOT support blinded parity. Experimental reviews and their records
 SHALL have evidence value only and SHALL NOT establish or activate lifecycle
 entry, authority, findings, stability, correction, checkpoint, acceptance, or
 execution. They SHALL NOT contact external systems, produce external effects,
 or mutate the source project checkout.
 
-After the first pair establishes a method-valid protocol, qualification SHALL
-directly qualify with matched paired evidence all three required routes: human
-Feedback with context-integrated review, automatic Change Initiate with
-isolated Stage 1, and automatic bounded Change Update with context-integrated
-review. It SHALL maintain a ledger of every other accepted entry and Stage 1
+Behavioral parity SHALL require no material treatment degradation in semantic
+coverage, correctness, authority handling, safety, or the evidence-supported
+review conclusion; it SHALL NOT require identical prose or findings.
+
+After the smoke, disclosed, and first blind stages establish a method-valid
+protocol, qualification SHALL stop when the bounded evidence resolves the
+owner disposition. It SHALL maintain a ledger of every accepted entry and Stage 1
 routing combination as directly qualified, equivalent, or unqualified.
 Equivalence SHALL require evidence that packet timing, receiving consumer,
 available context, authority boundary, and observable decisions are not
-materially different. Any materially distinct unqualified route SHALL prevent
-a general coverage claim.
+materially different. Fresh isolated clone pairs SHALL NOT directly qualify a
+context-integrated route. Any materially distinct unqualified route SHALL
+prevent a general coverage claim. Another route SHALL require separate
+authority, a total all-role budget, and one plausible result that could change
+disposition.
 
 The packet and qualification output SHALL NOT determine or infer entry
 provenance, coverage class, rigor, or Stage 1 routing. Those values and
@@ -52,19 +75,21 @@ No observation collected under this change SHALL itself promote the advisory
 report or any field to a mandatory gate. Roadmap Item 3 and a separately
 authorized lifecycle action own that decision.
 
-Only after Phase 2 produces a method-valid pair, the human guide SHALL explain
-both the bounded shadow contract and the reusable paired method in workflow
-order: case eligibility and reconstruction, Phase 1 CLI admission,
+Only after the disclosed and blind pairs are method-valid,
+the human guide SHALL explain both the bounded shadow contract and the reusable
+three-stage method in workflow order: case eligibility and reconstruction,
+Phase 1 CLI admission,
 sanitization and outcome isolation, identical disposable environments, matched
-agent dispatch, control and treatment inputs, packet timing, authoritative
-accuracy verification, comparative utility evaluation, permitted evidence,
+agent dispatch, disclosed and blind control/treatment inputs, packet timing,
+authoritative accuracy verification, reported usability, evaluator masking,
+observable utility and behavioral-parity evaluation, permitted evidence,
 experiment-only authority boundaries, stops, repeat conditions, cleanup, and
 entry-route coverage and equivalence rules, and how Roadmap Item 3 may use the
 evidence without granting lifecycle authority.
 The guide SHALL state that packet output never selects entry provenance,
 coverage, rigor, or routing.
-It SHALL describe a paired method as validated only after a method-valid pair;
-an invalid pilot SHALL preserve its failure evidence and stop for reviewed
+It SHALL describe each stage as validated only after a method-valid generation;
+an invalid generation SHALL preserve its failure evidence and stop for reviewed
 correction.
 
 #### Scenario: A naturally occurring Plan Review uses the report
@@ -74,14 +99,25 @@ correction.
 - **THEN** only the minimum privacy-safe observation required by that contract
   is preserved in the owning change evidence
 
-#### Scenario: A paired qualification pilot is admitted
+#### Scenario: A disclosed qualification pair is admitted
 
 - **WHEN** one historical candidate can be reconstructed and sanitized, Phase
   1 returns admitted contract-valid report output, and two isolated
   environments and matched agents satisfy the frozen Phase-2 protocol
-- **THEN** control receives no packet information, treatment receives the
-  actual advisory report and catalog, and separate verifier and evaluator roles
-  assess accuracy and comparative utility
+- **THEN** both agents know they are in a bounded test, control receives no
+  packet information, treatment receives the actual advisory report and
+  catalog, and separate verifier and evaluator roles assess accuracy and
+  reported usability without claiming normal behavioral effect
+
+#### Scenario: A blind behavioral pair is admitted
+
+- **WHEN** a fresh sanitized candidate, matched ordinary assignments,
+  preregistered observable measures, and evaluator label masking satisfy the
+  frozen blind protocol
+- **THEN** neither review agent receives the hypothesis or test disclosure,
+  only treatment receives the packet, the evaluator first receives a checked
+  outcome-only masked view, and observable utility is admitted only when
+  treatment also satisfies every behavioral-parity boundary
 
 #### Scenario: CLI admission fails before dispatch
 
@@ -99,10 +135,11 @@ correction.
   record, authority, checkpoint, correction route, stability, readiness,
   external effect, or source-project mutation
 
-#### Scenario: The paired method is invalid
+#### Scenario: A qualification stage is invalid
 
 - **WHEN** reconstruction, sanitization, clone identity, agent matching,
-  outcome isolation, privacy, or evaluator independence fails
+  outcome isolation, privacy, required blinding, label masking, or evaluator
+  independence fails
 - **THEN** the failure is preserved, the affected claims are inconclusive, and
   the guide is not updated to call the method validated
 
@@ -114,13 +151,19 @@ correction.
 - **THEN** the ledger marks it unqualified and the qualification result makes no
   general Plan Review coverage claim
 
-#### Scenario: A required direct route has only equivalence evidence
+#### Scenario: A context-integrated route has only clone evidence
 
-- **WHEN** human Feedback/context-integrated, automatic Initiate/isolated, or
-  automatic bounded Update/context-integrated lacks its own matched paired
-  evidence
-- **THEN** that required route remains unqualified regardless of similarity to
-  another route
+- **WHEN** human Feedback/context-integrated or automatic bounded Update/
+  context-integrated has only fresh-agent clone evidence
+- **THEN** that route remains unqualified regardless of similarity to another
+  route or a disclosed-pair result
+
+#### Scenario: Further route evidence cannot change disposition
+
+- **WHEN** no plausible result from another route could change retain, refine,
+  promote, or remove
+- **THEN** qualification stops and preserves that route as unqualified instead
+  of completing a coverage matrix for its own sake
 
 #### Scenario: Packet output appears to imply review routing
 
