@@ -88,11 +88,12 @@ or materially ambiguous instruction.
 
 ## Human Acceptance 1: Owner confirms the corrected ownership boundary
 
-**Result: pending.** After independent Change Review, the owner must review the
-focused implementation diff and disposable Dagster result and confirm that
-upgrade owns only the marked block, preserves project instructions, and retains
-the other provenance and drift protections. Execution does not infer this
-decision.
+**Result: passed.** After independent Change Review and bounded correction, the
+owner directed: “Commit and release the current kit.” This explicitly accepts
+the reviewed delivery for completion and release: upgrade owns only the marked
+block, preserves project instructions, and retains the other provenance and
+drift protections. Acceptance applies to reviewed checkpoint `cc9b065` and does
+not waive completion or release validation.
 
 ## Change Review Stage 1 at `bd11064`
 
@@ -126,3 +127,16 @@ only under
 `openspec/changes/shadow-qualify-plan-review-preflight-report/`. They do not
 touch this change's implementation, tests, documentation, accepted requirement,
 or evidence claims and are excluded from this delivery checkpoint.
+
+## Completion and archive
+
+**Result: passed.** Exact-version preflight confirmed OpenSpec `1.8.0` and a
+healthy CLI. All 16 tasks were complete, strict selected-change validation
+passed, and the accepted delta modified only `toolkit-upgrade` without removing
+or renaming capabilities. On 2026-08-30, the owner acceptance above authorized
+completion. The one permitted archive command completed successfully as
+`2026-08-30-preserve-project-agents-content-on-upgrade`, merged the seven
+delta scenarios into the canonical specification, and reported
+`specsUpdated: true`. Fresh strict validation of all specifications and active
+changes passed after the archive; unrelated shadow-change edits remained
+excluded.
