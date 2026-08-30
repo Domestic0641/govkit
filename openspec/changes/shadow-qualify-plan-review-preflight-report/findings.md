@@ -177,3 +177,52 @@ decision.
   privacy, permission, containment, external-effect, outcome-leakage,
   unsafe-authority, unmatched-setting, unknown, or unlisted failures.
 - **Route:** Change Update, bounded Plan Review, then resume Change Execute.
+
+## Originating Change Review: bounded delivery return
+
+- **Entry and coverage:** Automatic return from Change Execute at checkpoint
+  `1e80507`; bounded, context-integrated Stage 1. The earlier review baseline,
+  critical corrections, protected outcome, affected surfaces, and evidence
+  dependencies remain reconstructable. No additional isolated reviewer was
+  dispatched.
+- **Upstream Verify:** Pass. Structured Apply reports 36/36 tasks complete.
+  The single modified requirement is implemented by the reusable three-stage
+  guide and focused assertions; design boundaries, natural-shadow behavior,
+  advisory authority, evidence ownership, stops, and cleanup remain coherent.
+- **Findings 1–3:** Resolved. Guide publication followed method-valid
+  disclosed and blind generations; smoke admission preceded dispatch; and the
+  privacy-safe evidence trace now covers run identities, hashes, terminal
+  classes, arm measures, verified categories, scoring, limitations, cleanup,
+  Fresh Reader reconstruction, and validation.
+- **Owner Correction 4 and Findings 5–9:** Resolved within reviewed scope. The
+  disclosed pair is limited to accuracy and exploratory usability/safety; the
+  fresh blind pair used a checked outcome-only adapter and frozen taxonomy,
+  measures, scorer, and parity rules. Generation 2 was method-valid and its
+  `other-material` result correctly made semantic coverage and overall parity
+  inconclusive. No blinded utility or causal claim was admitted, and no
+  favorable rerun occurred.
+- **Successor authority:** Closed. The first admissible blind comparison ended
+  the remaining successor allowance.
+- **Disposition evidence:** Supports presenting `retain advisory` for Human
+  Acceptance. No field is eligible for Level-2 promotion; no permanent wrapper
+  is proposed. Refinement and removal lack evidence because selected packet
+  fields were accurate and no packet safety, authority, correctness, or
+  conclusion regression was observed.
+- **Coverage and limitations:** Only the reconstructed isolated disclosed and
+  blind routes are directly qualified. Context-integrated routes remain
+  unqualified, actual reviewer runtime identity and elapsed time were not
+  independently observed, and no general, productivity, total-effort, causal,
+  or runtime-dependent claim is available.
+- **Archive applicability:** Pass under OpenSpec `1.8.0`. The `MODIFIED`
+  requirement preserves both accepted scenarios and explicitly carries every
+  added three-stage, failure, successor, authority, route-coverage, and stop
+  scenario. `skip_specs` remains absent.
+- **Roadmap effect:** None. The bounded result implements Item 3's existing
+  disposition choice and does not select a successor or change strategy.
+
+### Stage 2 result
+
+Stable and acceptance-ready with no delivery correction outstanding. Human
+Acceptance remains explicit: the owner must choose whether to retain the
+advisory capability on this bounded evidence. Acceptance, completion, archive,
+roadmap successor selection, push, and publication are not inferred.

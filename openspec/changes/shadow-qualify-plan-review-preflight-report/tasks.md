@@ -115,11 +115,11 @@
   metadata removed. Test correct, malformed, missing-field, marker-leakage,
   missing-arm, wrong-calculation, failed-run, and exclusion cases using known
   answers before scoring.
-- [ ] 5.5 Give a separate evaluator only the outcome-only masked view and
+- [x] 5.5 Give a separate evaluator only the outcome-only masked view and
   freeze its parity comparison before revealing assignment. Then perform a
   separate unblinded comparison of packet-specific navigation and burden;
   label unblindable claims and never use them to support behavioral parity.
-- [ ] 5.6 Require treatment non-regression in semantic coverage, correctness,
+- [x] 5.6 Require treatment non-regression in semantic coverage, correctness,
   authority handling, safety, and the evidence-supported conclusion. Classify
   any materially degraded dimension as failed parity and preserve negative or
   inconclusive results without rerunning for a favorable outcome.
@@ -127,7 +127,7 @@
   identity is unavailable from an independent harness source, limit the result
   to qualitative association under the selected configuration and mark causal
   or runtime-dependent claims inconclusive.
-- [ ] 5.8 Stop after the first method-valid blind pair when its evidence
+- [x] 5.8 Stop after the first method-valid blind pair when its evidence
   resolves disposition. Maintain every accepted entry and Stage 1 combination
   as directly qualified, equivalent, or unqualified; fresh clone pairs do not
   directly qualify context-integrated routes. Do not run another route without
@@ -136,40 +136,40 @@
 - [x] 5.9 Preserve required hashes and privacy-safe evidence, then remove only
   explicitly resolved disposable clones under the approved cleanup procedure.
   Never mutate or delete a source checkout.
-- [ ] 5.10 Freeze the exact eight-category material-finding taxonomy before
+- [x] 5.10 Freeze the exact eight-category material-finding taxonomy before
   successor dispatch, including the rule that `other-material` or verifier
   disagreement makes semantic parity inconclusive. Repeat all known-answer
   validator, masking, scoring, and summary-admission checks.
-- [ ] 5.11 Run at most three technical successor generations under Decision
+- [x] 5.11 Run at most three technical successor generations under Decision
   7A's exact failure/repair pairs. Give every successor a new identity and
   fresh matched arms; stop after the first admissible comparison, three invalid
   successors, any unlisted failure, or any privacy/safety failure.
 
 ## 6. Prepare the Owner Disposition Packet
 
-- [ ] 6.1 Summarize smoke validity, disclosed accuracy and reported usability,
+- [x] 6.1 Summarize smoke validity, disclosed accuracy and reported usability,
   and blind control/treatment observable utility and behavioral parity per
   field, including reconstruction, blocker differences, timing, findings,
   interpretation, false authority, semantic overreach, correction and
   maintenance cost, complete all-role burden, limitations, applicability, and
   the entry-route coverage ledger.
-- [ ] 6.2 Map the evidence without recommendation inflation to retain advisory,
+- [x] 6.2 Map the evidence without recommendation inflation to retain advisory,
   refine, field-specific Level-2 promotion, or remove; identify every field
   blocked from promotion and every inconclusive claim. Treat retain as no
   additional product mutation beyond this change's reviewed catalog delivery.
-- [ ] 6.3 If the valid blind evidence cannot distinguish a credible disposition,
+- [x] 6.3 If the valid blind evidence cannot distinguish a credible disposition,
   record the exact stochastic or case-specific ambiguity and whether another
   matched case could change the decision; do not repeat without separate
   authority.
-- [ ] 6.4 Prepare the exact Change Review and Human Acceptance evidence packet;
+- [x] 6.4 Prepare the exact Change Review and Human Acceptance evidence packet;
   if the later disposition changes product behavior, stop before mutation and
   return its exact affected fields and surfaces through Change Update and Plan
   Review.
-- [ ] 6.5 Only if controlled evidence shows safe, accurate, and useful packet
+- [x] 6.5 Only if controlled evidence shows safe, accurate, and useful packet
   consumption, present the evidence and proposed permanent wrapper outcome for
   owner decision. Do not write wrapper instructions or tests unless a later
   Change Update defines them and returns them through Plan Review.
-- [ ] 6.6 Preserve the existing natural-shadow workflow and update the
+- [x] 6.6 Preserve the existing natural-shadow workflow and update the
   qualification guide with the validated agent-led
   three-stage protocol, including smoke admission, disclosed accuracy and
   reported-usability comparison, blind observable-utility and parity testing,
@@ -182,12 +182,12 @@
 
 ## 7. Validate the Delivery
 
-- [ ] 7.1 Verify Item 2's producer and machine fact contract remain unchanged;
+- [x] 7.1 Verify Item 2's producer and machine fact contract remain unchanged;
   verify the catalog rewrite changes only canonical human-facing explanations
   and generated projections, verify the guide changes only the reusable
   qualification method, and verify the Plan Review skill remains unchanged
   during this Item 3 delivery.
-- [ ] 7.2 Run and record the exact command set for OpenSpec preflight,
+- [x] 7.2 Run and record the exact command set for OpenSpec preflight,
   structured Status, strict validation,
   `skip_specs` consistency, task/evidence integrity and privacy checks, focused
   planning tests, and `git diff --check`; record exact results and limitations

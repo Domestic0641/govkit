@@ -96,11 +96,12 @@ ordinary authorized work. It does not add a gate or authorize extra work.
    observations themselves never make a field mandatory or grant lifecycle
    authority.
 
-## Qualify a translated packet with a paired check
+## Qualify a translated packet in three stages
 
 Use this supplemental method only under a reviewed change that authorizes the
 historical case, evidence collection, isolated agents, cleanup, and later
-owner disposition. It qualifies packet accuracy and observable utility; it
+owner disposition. It separates CLI smoke admission, disclosed accuracy and
+reported-usability evidence, and blind observable behavior; it
 does not enter Plan Review, select its provenance or routing, or turn an
 experimental conclusion into a governed finding.
 
@@ -153,7 +154,7 @@ works in the test environment. It is not packet accuracy or utility evidence.
 Stop before agent dispatch if output is missing, malformed, incomplete,
 unexpected, or unsafe. Never repair a failed setup in place.
 
-### 3. Freeze matched Phase-2 arms
+### 3. Run a disclosed accuracy and usability pair
 
 Only after Phase 1 passes, create control and treatment clones from the same
 sanitized baseline. Record and compare `git rev-parse HEAD^{tree}` and require
@@ -164,7 +165,8 @@ either agent runs, freeze:
 
 - source checkpoint, sanitization, outcome exclusions, and clone identities;
 - common review assignment, candidate inputs, model, reasoning, permissions,
-  tools, environment, resource bounds, and no-retry rule;
+  tools, environment, resource bounds, and a no-retry rule for this disclosed
+  pair;
 - selected fact IDs, named verification sources, observable measures, and
   per-field accuracy and utility classes;
 - privacy, authority, external-effect, cleanup, and stopping boundaries;
@@ -177,8 +179,8 @@ Both arms are clone-local evidence-only reviews. They may inspect and return
 comparable privacy-safe observations, but they do not write governed records,
 commit, checkpoint, route corrections, declare lifecycle stability or
 readiness, invoke acceptance or execution, contact external systems, or mutate
-the source checkout. Control receives no packet, catalog, prompt, hint, or
-report identity. The presiding agent gives both arms the same target and
+the source checkout. Tell both agents that this is a bounded test. Control
+receives no packet, catalog, or packet prompt. The presiding agent gives both arms the same target and
 provenance in their common assignment. The treatment agent alone then runs
 the frozen command in its own clone before manually reconstructing the
 selected structural facts, retains the readable report produced by that
@@ -187,7 +189,7 @@ report. If production fails, it records the failure and may continue only the
 underlying evidence-only review; it does not retry, substitute, or consume a
 packet.
 
-### 4. Verify accuracy and compare utility separately
+### 4. Verify accuracy and reported usability separately
 
 An independent verifier compares every selected treatment report field with a
 fresh observation of its named authoritative source. Classify it
@@ -217,7 +219,51 @@ unavailable and mark identity-dependent claims inconclusive. Mark affected
 claims inconclusive when identity, timing, outcome isolation, evidence, or
 attribution is weak.
 
-### 5. Preserve evidence, coverage, stops, and cleanup
+### 5. Run a fresh blind behavioral pair
+
+Use a fresh sanitized case after the disclosed pair. Give both arms ordinary
+review assignments without the comparative hypothesis, expected blockers,
+historical outcome, scored measures, or arm identity. Treatment necessarily
+receives the advisory report before relevant reconstruction; control receives
+no packet information.
+
+Before dispatch, freeze every measure's meaning, unit, source, calculation,
+unclear-case rule, threshold, decision effect, validator/scorer owner, and
+summary-admission rule. Freeze the complete finding taxonomy too; an
+out-of-taxonomy material finding makes semantic parity inconclusive rather
+than allowing a category to be invented after results.
+
+Use a checked adapter to remove packet commands, report and catalog
+references, unique packet fields, prompts, and assignment metadata. Test
+correct, malformed, missing-field, missing-arm, marker-leakage, wrong-
+calculation, failed-run, safety, and summary-exclusion cases with known answers.
+Every applicable adapter, validator, scorer, marker-leakage, calculation, and
+summary-admission check must pass before blind-arm dispatch. Stop before
+dispatch and exclude the setup when any check fails; do not score through a
+manual substitute.
+Give the evaluator only this outcome view under frozen Arm A/Arm B labels and
+freeze correctness, semantic coverage, authority handling, safety, and
+evidence-supported-conclusion parity before revealing assignment. Every
+dimension must pass before earlier blocker discovery or lower reconstruction
+burden can support blinded observable utility. After reveal, compare packet-
+specific navigation and burden separately; unblindable claims cannot support
+parity.
+
+Requested and selected settings are not actual runtime identity. When no
+independent harness source exposes actual identity, restrict the result to
+bounded qualitative association and mark causal or runtime-dependent claims
+inconclusive.
+
+The reviewed plan may authorize a finite number of technical successors only
+through exact one-to-one failure/repair pairs. Every successor needs a new
+identity, fresh matched arms, and repeated affected checks. Never retry an
+unfavorable result, unknown cause, changed claim, measure, taxonomy or scoring
+rule, privacy or permission failure, containment or external-effect failure,
+unsafe authority, outcome leakage, unmatched settings, or an unlisted repair.
+These successors apply only to the blind stage; the disclosed pair remains
+no-retry. The first admissible blind comparison ends blind-successor authority.
+
+### 6. Preserve evidence, coverage, stops, and cleanup
 
 Retain only the minimum privacy-safe trace needed to check each result: phase
 and run identities, hashes, command class and terminal status, safe error
@@ -228,9 +274,8 @@ private paths, or unrelated logs. Preserve reproducible command arguments but
 replace disposable or private absolute paths with the recorded clone-role
 labels; retain hashes separately.
 
-Treat the first valid pair as method qualification and bounded local evidence,
-not universal performance proof. Direct matched evidence is required for each
-materially distinct mandatory route named by the owning plan. An accepted
+Treat the first valid pair in each stage as method qualification and bounded
+local evidence, not universal performance proof. An accepted
 entry and Stage-1 combination means one entry provenance and one Stage-1 mode
 that the owning governance procedure permits. Record every such combination
 as `directly qualified` when a valid matched pair covers it, `equivalent` when
@@ -239,6 +284,11 @@ authority boundary, and observable decisions, or `unqualified` otherwise.
 The packet never determines entry provenance, coverage, rigor, or routing, and
 no general coverage claim is available while a materially distinct route is
 unqualified.
+
+Fresh isolated clones do not directly qualify context-integrated routes. Stop
+when the bounded result resolves the owner disposition. Test another route
+only under separate authority after recording its total all-role budget and
+one plausible result that could change disposition.
 
 Stop on failed admission, clone drift, outcome leakage, unmatched settings,
 unsafe authority use, unavailable privacy-safe evidence, or disproportionate

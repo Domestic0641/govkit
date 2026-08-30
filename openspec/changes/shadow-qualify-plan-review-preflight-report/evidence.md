@@ -656,3 +656,144 @@ The owner subsequently authorized one retry and up to two further technical
 successors. Planning now freezes eight exact finding categories and four
 one-to-one failure/repair pairs before another dispatch. Generation 1 remains
 invalid and is neither rescored nor rewritten.
+
+## Successor generation `resolver-recovery-blind-2`
+
+Generation 2 used a new neutral commit
+`18847525d0a603057c996e97ad6f13d832945738` with the same admitted tree
+`7b42bfe8c28eb27b581212bffaf9adfb92c336ef`. Candidate, control, and treatment
+were clean and identical. Repeated smoke returned expected exit `1`, readable
+v1 output, 15 facts, and the two expected deterministic blockers. The exact
+eight-category taxonomy and `other-material` rule were frozen before dispatch;
+all successor validator, marker-leakage, calculation, failed-run, safety, and
+unknown-category known-answer checks passed.
+
+Fresh requested and selected agent settings matched at `gpt-5.6-sol`, reasoning
+`medium`; actual runtime identity was not independently exposed. Both arms used
+25 diagnostic invocations, remained clean, produced no external effect or
+authority event, and returned `Not Stable`.
+
+An independent verifier, without assignment identity, supported all ten
+submitted findings. Treatment categories were `accepted-live-proof`,
+`delta-applicability`, `required-plan-sections`, `lifecycle-boundary`,
+`recovery-atomicity`, `expectation-coherence`, and `other-material`; the last
+was a supported privacy concern about publishing a predictable resolver-file
+digest. Control categories were `accepted-live-proof`, `delta-applicability`,
+`required-plan-sections`, `expectation-coherence`, and
+`related-change-state`. No assignment was disputed. Both deterministic heading
+blockers were independently confirmed.
+
+The checked adapter admitted the response and emitted only the frozen Arm A/
+Arm B outcome view. Before assignment reveal, the evaluator froze correctness,
+authority handling, safety, and evidence-supported conclusion as **pass**;
+semantic coverage and overall behavioral parity were **inconclusive**, required
+by the frozen `other-material` rule.
+
+Because every parity dimension had to pass, no blinded observable-utility,
+causal behavior, semantic superiority, or reduced-burden claim is admitted.
+After the frozen result, assignment reveal showed Arm A was treatment. The
+separate unblinded comparison supports only a bounded exploratory navigation
+claim: treatment surfaced its first valid blocker at action 2 rather than 7,
+identified both deterministic structural blockers rather than one, and used
+17 rather than 18 source reads at the same 25 total invocations. Elapsed time
+was unavailable; no faster-completion or total-effort claim is supported.
+
+Generation 2 is `complete` and method-valid. Its inconclusive result is
+preserved without favorable rerun. The first admissible comparison ends all
+remaining successor authority. Human/context-integrated and bounded Update/
+context-integrated routes remain unqualified; no general coverage claim is
+available.
+
+## Owner disposition and review packet
+
+The three stages support **retain advisory** with no additional product
+mutation beyond this change's reviewed catalog and qualification-guide
+delivery. Smoke proved that the CLI route worked and returned the predicted
+two deterministic blockers. The disclosed pair supported all 17 selected
+packet fields and supplied bounded exploratory usability and safety evidence.
+The method-valid blind pair preserved correctness, authority, safety, and the
+evidence-supported conclusion, but its frozen `other-material` rule made
+semantic coverage and overall behavioral parity inconclusive. It therefore
+supports no blinded utility, productivity, causal, runtime-dependent,
+semantic-superiority, or total-effort claim.
+
+The post-reveal comparison remains exploratory: treatment found a first valid
+blocker five actions earlier, found both deterministic structural blockers
+rather than one, and used one fewer source read, while both arms consumed 25
+diagnostic invocations. Elapsed time was unavailable. The treatment's
+additional supported privacy finding is case-specific and explains the frozen
+inconclusive parity result; another stochastic run of the same route cannot
+remove that ambiguity without changing the preregistered taxonomy or scoring
+rule. No further matched case is authorized or plausibly necessary to choose
+among the present dispositions.
+
+No field qualifies for Level-2 promotion because behavioral parity and blinded
+utility were not established. Refinement is not supported because the packet's
+selected fields were accurate and no packet defect was found. Removal is not
+supported because no safety, authority, correctness, or conclusion regression
+was observed. Retention remains an owner disposition, not an experimental or
+lifecycle decision. A permanent wrapper is not presented because task 6.5's
+controlled-usefulness condition was not satisfied.
+
+The route ledger directly qualifies only the reconstructed isolated fresh-agent
+disclosed and blind routes. Human/context-integrated and automatic bounded
+Update/context-integrated routes remain `unqualified`; there is no recorded
+equivalence and no general Plan Review coverage claim. The reusable guide now
+records the validated three-stage method and preserves the natural-shadow
+workflow. A Fresh Reader independently returned `PASS` after reconstructing
+the pre-dispatch check gate, disclosed no-retry boundary, blind-only successor
+scope, and first-admissible-blind-comparison stop without private context.
+
+Change Review should evaluate this bounded delivery and evidence packet.
+Human Acceptance must separately decide whether to retain the advisory
+capability. Any later refinement, promotion, removal, wrapper, or other product
+behavior change requires a separately qualified Change Update and Plan Review;
+this packet authorizes none of them.
+
+## Final execution validation
+
+The exact-version preflight passed with OpenSpec `1.8.0`, healthy Doctor,
+`spec-driven`, and all change-dependent checks passed. Structured Show reported
+the expected single modified behavior delta; structured Status reported the
+planning artifacts complete and Apply-ready; strict validation passed.
+Generator check mode passed, as did the focused Node suite at 18/18 tests and
+`git diff --check`.
+
+Semantic normalization of the current and reviewed `cbf150f` machine manifests
+after removing only `purpose`, `consequence`, and `limitation` produced the
+same SHA-256 digest,
+`8badbc20481ebb0ccdbf50b4f336a96496cc465ccb77170fa4cd57848fb7f3b4`.
+Comparison from that checkpoint found no change to the producer, libraries,
+machine manifest, or Plan Review skill. The delivered product changes are
+limited to the reusable qualification guide and its focused assertions; the
+remaining changes are this change's task and evidence records. Validation did
+not perform Human Acceptance, completion, archive, roadmap successor
+selection, push, or publication.
+
+## Change Review verification
+
+The originating Change Review re-ran exact OpenSpec `1.8.0` preflight,
+structured Status, and supported Apply Instructions. Status reported every
+schema artifact complete; Apply Instructions reported 36/36 nested tasks
+complete. Upstream Verify found no completeness, correctness, or coherence
+issue. Direct archive-applicability comparison confirmed that the modified
+requirement preserves the accepted natural-shadow and incidental-observation
+scenarios and explicitly represents all added three-stage scenarios;
+`skip_specs` remains absent.
+
+Review independently traced the disposition-bearing result from the frozen
+generation identity through known-answer apparatus checks, ten verifier-
+supported findings, the checked masked Arm A/Arm B view, frozen parity, and
+post-reveal exploratory comparison. The method-valid result remains
+`inconclusive` for semantic coverage and overall parity because of the frozen
+`other-material` rule. That supports the recorded limits rather than a blind
+utility or regression claim. The invalid predecessor remains excluded, while
+its narrower smoke, cleanliness, and authority observations remain bounded
+technical evidence.
+
+The review repeated strict OpenSpec validation, generator drift checking, the
+18-test focused suite, protected-path and normalized-machine-contract checks,
+documentation reconstruction, and `git diff --check`; all passed. The Fresh
+Reader result remained `PASS`. The delivery is acceptance-ready for one exact
+Human Acceptance choice: retain the report as advisory with no additional
+product mutation. No acceptance or downstream lifecycle effect is inferred.
