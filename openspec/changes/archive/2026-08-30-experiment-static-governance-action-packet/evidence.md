@@ -711,3 +711,27 @@ eligible action is a separately owner-invoked Change Complete, which must
 preserve `skip_specs`, the `Setup invalid` history, the superseded claim, the
 unachieved outcome, and the waiver without marking the prior roadmap item Done
 or authorizing the new automation slice.
+
+## Change Complete
+
+- **Authority:** On 2026-08-30 the owner invoked Change Complete after Human
+  Acceptance 1 passed and the missing packet-value outcome was explicitly
+  waived solely as a completion prerequisite.
+- **Archive transaction:** `openspec archive
+  experiment-static-governance-action-packet --json --yes` succeeded exactly
+  once and reported archive
+  `openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet`
+  with `specsUpdated: false`.
+- **Specification result:** `skip_specs: true` remains valid. The change had no
+  delta specifications and changed no accepted requirement or scenario.
+- **Terminal meaning:** The proof-first experiment is archived as superseded
+  and unachieved. `Setup invalid` remains bounded historical setup evidence.
+  No packet-value, correctness-comparison, burden, A/B/C-attribution, payback,
+  or scientific result was produced. Human Acceptance and the waiver do not
+  turn the missing outcome into a pass.
+- **Roadmap effect:** Archive locators are updated, but no prior roadmap item is
+  marked Done and the new Level-1 implementation item is not promoted to
+  Ready. The roadmap reserves that readiness decision for a later Roadmap
+  Develop action.
+- **External effects:** No push, publication, installation, deployment,
+  successor initiation, or implementation occurred.

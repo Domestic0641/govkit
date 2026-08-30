@@ -46,7 +46,7 @@ current facts, provenance, conflicts, unknowns, and mechanical blockers.
 ### Direct Governance Kit evidence — highest applicability
 
 - The active
-  [`experiment-static-governance-action-packet`](../openspec/changes/experiment-static-governance-action-packet/evidence.md)
+  [`experiment-static-governance-action-packet`](../openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/evidence.md)
   consumed several plans, selector implementations, recovery envelopes,
   reviews, and owner decisions without producing one scored packet-value,
   correctness, burden, A/B/C-attribution, or payback observation. Its latest
@@ -57,7 +57,7 @@ current facts, provenance, conflicts, unknowns, and mechanical blockers.
   reconstruction, and recovery limits. It neither supports nor contradicts
   deterministic packet value.
 - The same change's
-  [`plan-review.md`](../openspec/changes/experiment-static-governance-action-packet/plan-review.md)
+  [`plan-review.md`](../openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/plan-review.md)
   records that a formerly stable plan omitted its Documentation Plan and
   Evidence and Acceptance Plan, underdefined recovery, and misrepresented a
   prerequisite's terminal evidence. Later correction exposed more structural
@@ -451,9 +451,9 @@ and advisory.
 ## Disposition of the active static-packet experiment
 
 The prior proof-first Roadmap Item 2 is strategically **superseded**, not Done.
-Its active change remains
-[`experiment-static-governance-action-packet`](../openspec/changes/experiment-static-governance-action-packet/proposal.md)
-until a later authorized lifecycle action retires it.
+Its change is archived at
+[`experiment-static-governance-action-packet`](../openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/proposal.md)
+with its unachieved outcome and limitations preserved.
 
 The truthful disposition is:
 
@@ -464,24 +464,14 @@ The truthful disposition is:
 > deterministic Governance automation.
 
 No further selector, recovery, execution, packet, scoring, or prior Item 3
-action is strategically justified. The change's existing artifacts and
-evidence remain unchanged by Roadmap Develop.
-
-Truthful retirement requires a later owner-invoked Change Review human entry.
-That review must reconcile the reviewed `Setup invalid` delivery with this
-roadmap supersession, record the packet-value claim as `superseded` and
-unachieved rather than supported or contradicted, and present Human Acceptance
-1 without inferring it. To permit archive without fiction, the owner would
-then need to accept the truthful terminal record for retirement and explicitly
-waive the missing packet-value outcome solely as a completion prerequisite,
-acknowledging that the experiment did not achieve its confirmed comparison
-outcome. A separately authorized Change Complete may then archive the change
-with its `skip_specs` meaning and limitations intact. It must not mark the old
-item Done, claim the outcome was achieved, promote implementation, or supply
-authority for the new slice.
-
-If the owner does not provide that acceptance and exact waiver, the change
-remains active but stopped. Rejection supplies no recovery authority.
+action is strategically justified. The later owner-invoked Change Review
+recorded the packet-value claim as `superseded` and unachieved. Human
+Acceptance 1 passed for that truthful record, and the owner waived the missing
+packet-value outcome solely as a completion prerequisite while preserving it
+as a limitation rather than a pass. Change Complete then archived the change
+with `skip_specs` and every limitation intact. These lifecycle actions do not
+mark the old item Done, claim its outcome was achieved, promote
+implementation, or supply authority for the new slice.
 
 ## Decisions, rejected paths, and revision triggers
 
@@ -516,12 +506,12 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-The next governed action is an explicit owner request for Change Review of
-`experiment-static-governance-action-packet` to reconcile the latest reviewed
-delivery with this roadmap's supersession and present the truthful retirement
-decision. No further experiment execution or deterministic implementation is
-authorized. After truthful retirement, Roadmap Develop may mark Item 2 Ready;
-Change Initiate still requires separate owner authority.
+The next governed action is Roadmap Develop to requalify the archived
+experiment, confirm that the roadmap has one coherent future implementation
+direction, and decide whether the Level-1 Plan Review structural report may
+move from Proposed to Ready. No further experiment execution or deterministic
+implementation is authorized. Change Initiate still requires separate owner
+authority after any readiness decision.
 
 The roadmap strategy has been reconsidered using proportional local and
 external evidence. No deterministic-kernel implementation or further Item 2

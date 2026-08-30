@@ -144,7 +144,7 @@ relationship and scope qualification. Capture does not select that route.
 - Detailed evidence: inline above
 - Extended research, brainstorming, rationale, architecture, or phasing: none
 - Optional sanitized references:
-  - `openspec/changes/experiment-static-governance-action-packet/plan-review.md`
+  - `openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/plan-review.md`
   - `.agents/skills/osgk-change-initiate/SKILL.md`
   - `.agents/skills/osgk-plan-review/SKILL.md`
   - `.openspec-kit/standards/testing-and-evidence.md`

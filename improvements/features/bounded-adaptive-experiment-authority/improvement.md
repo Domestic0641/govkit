@@ -326,10 +326,10 @@ requires separately authorized Roadmap Develop or Change Initiate work.
 - Detailed evidence: inline above
 - Extended research, architecture, or implementation specification: none
 - Sanitized references:
-  - `openspec/changes/experiment-static-governance-action-packet/design.md`
-  - `openspec/changes/experiment-static-governance-action-packet/evidence.md`
-  - `openspec/changes/experiment-static-governance-action-packet/findings.md`
-  - `openspec/changes/experiment-static-governance-action-packet/plan-review.md`
+  - `openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/design.md`
+  - `openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/evidence.md`
+  - `openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/findings.md`
+  - `openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/plan-review.md`
   - `.openspec-kit/standards/testing-and-evidence.md`
   - `.openspec-kit/standards/planning-and-exploration.md`
   - `openspec/changes/archive/2026-08-28-qualify-paseo-for-item-2-experiment/evidence.md`
