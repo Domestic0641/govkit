@@ -94,6 +94,29 @@ upgrade owns only the marked block, preserves project instructions, and retains
 the other provenance and drift protections. Execution does not infer this
 decision.
 
+## Change Review Stage 1 at `bd11064`
+
+**Result: correction required.** One owner-selected isolated reviewer inspected
+the complete first delivery using `gpt-5.6-sol` with medium reasoning. Actual
+runtime identity was unavailable. Review Finding 1 identified an extra-end-
+marker shape accepted by the boundary helper. Review Finding 2 identified that
+the recorded end-marker-at-EOF obligation lacked an exact fixture. Stage 2
+accepted both as bounded implementation-only corrections under the original
+execution authority. The full dispositions and return packet are in
+`findings.md`; Human Acceptance remains pending.
+
+### Bounded correction result
+
+**Result: passed.** Change Execute tightened the shared boundary
+routine to require exactly one occurrence of each marker in begin-before-end
+order. Focused coverage now includes the previously accepted stray-end-prefix
+shape and explicit v1 and v2 upgrades whose end marker is the final byte of the
+file. `node --test tests/toolkit-sync.test.mjs` passed 11/11, strict selected-
+change validation passed, and `git diff --check` passed. The prior fast,
+integration, bootstrap, documentation, and disposable Dagster observations
+remain reliable because the correction narrows malformed-marker acceptance and
+adds missing fixture coverage without changing their inputs or claims.
+
 ## Limitations and overlap
 
 The real-project check observed one local Dagster checkpoint and one local

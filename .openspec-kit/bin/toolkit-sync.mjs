@@ -581,9 +581,10 @@ async function observeTarget(root, contract) {
 }
 
 function managedBlockBoundary(text) {
-  const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'; const end = '<!-- END OPENSPEC GOVERNANCE KIT -->'; const first = text.indexOf(begin); const last = text.indexOf(end);
-  if (first < 0 || last < first || text.indexOf(begin, first + 1) >= 0 || text.indexOf(end, last + 1) >= 0) return null;
-  const after = last + end.length;
+  const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'; const end = '<!-- END OPENSPEC GOVERNANCE KIT -->';
+  const first = text.indexOf(begin); const lastBegin = text.lastIndexOf(begin); const firstEnd = text.indexOf(end); const lastEnd = text.lastIndexOf(end);
+  if (first < 0 || first !== lastBegin || firstEnd < first || firstEnd !== lastEnd) return null;
+  const after = firstEnd + end.length;
   return { prefix: text.slice(0, first), block: text.slice(first, after), suffix: text.slice(after) };
 }
 function requireManagedBlock(text) { const boundary = managedBlockBoundary(text); if (!boundary) throw coded('managed-block-ambiguous'); return boundary; }
