@@ -123,7 +123,9 @@ test('human projection is a lifecycle-neutral fact catalog', async () => {
   assert.match(guide,/`useful`, `neutral`, `burdensome`, or/);
   assert.match(guide,/never determines entry provenance, coverage, rigor, or routing/);
   assert.match(guide,/### 5\. Run a fresh blind behavioral pair/);
-  assert.match(guide,/out-of-taxonomy material finding makes semantic parity inconclusive/);
+  assert.match(guide,/verifier-supported treatment-only material finding is no regression/);
+  assert.match(guide,/control-only finding fails parity unless treatment has an/);
+  assert.match(guide,/preserve the original result without rescoring/);
   assert.match(guide,/The first admissible blind comparison ends blind-successor authority/);
   assert.doesNotMatch(guide,/## Shadow qualification contract/);
 });

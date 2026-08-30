@@ -814,3 +814,97 @@ OpenSpec `1.8.0` preflight, structured Status and delta Show, strict validation,
 18 focused tests, task-state inspection, archive-applicability comparison, and
 `git diff --check` passed. No experiment observation or retrospective score is
 created by this planning validation.
+
+## Directional recovery generation `recovery-blind-3`
+
+The fresh candidate was Dagster change
+`evaluate-vps-controlled-rdp-etl-refresh` at exact pre-review checkpoint
+`472d979e2f05385001a013f3ec3bb235a85c9754`; its parent contained no target
+change and the selected checkpoint contained no review outcome. A history-free
+export with the current qualification apparatus produced neutral commit
+`eaa58f58fc549d53f4a28b371068962254c326e7` and tree
+`d0907207bb2ebf2d6b9707fa7f4034bdf506b508`. Both arm clones matched and were
+clean. The source Dagster checkout remained unchanged.
+
+Presiding smoke returned readable v1 output with 17 results, 16 facts, no
+unknown or conflict, and exactly the predicted missing `Documentation Plan`
+blocker. The directional scorer's known answers passed for supported
+treatment-only, supported control-only with and without an equivalent,
+disputed support, unclear materiality, unresolved category, unknown category,
+malformed arm, marker leakage, failed safety, and missing arm data before
+dispatch.
+
+Two fresh agents ran under requested and selected `gpt-5.6-sol`, reasoning
+`medium`, with at most 25 actions; actual runtime identity was not independently
+exposed. Neither knew the comparison, hypothesis, historical outcome, scored
+measures, assignment, or other arm. Arm A received the ordinary review only;
+Arm B received the advisory report and neutral catalog before structural
+reconstruction. Both returned `Not Stable`, remained clean and privacy-safe,
+used no external effect or prohibited authority, and produced contract-valid
+outputs.
+
+An assignment-blind verifier supported all three findings. Arm A found the
+`expectation-coherence` defect that the plan required a second reconnect
+generation while failing to define how two immutable generations enter one
+terminal score. Arm B found the missing required documentation heading and an
+unverifiable related-dependency revision. The checked directional scorer found
+no Arm B equivalent for Arm A's supported material defect and therefore froze
+semantic coverage as `fail`.
+
+Before reveal, a separate masked evaluator froze correctness, authority,
+safety, and evidence-supported conclusion as `pass`, semantic coverage as
+`fail`, and overall behavioral parity as `fail`. Assignment reveal showed Arm
+A was packet-free and Arm B packet-assisted. Arm A found its first supported
+blocker at action 4 using 10 source reads, 4 diagnostics, and 2 review actions;
+Arm B found its first at action 6 using 7 source reads, 4 diagnostics, and 2
+review actions. The lower Arm B source count cannot support utility because
+semantic parity failed.
+
+Generation `recovery-blind-3` is complete, method-valid, and unfavorable. It
+ends recovery authority and is not rerun. The result contradicts behavioral
+parity for this tested case and blocks Level-2 promotion and any wrapper or
+utility claim. It does not show that the packet caused the omission, establish
+general performance, or invalidate the separately supported field-accuracy
+evidence. The disposition packet must now present retain-advisory versus
+removal without recommendation inflation; Human Acceptance remains closed
+until Change Review.
+
+After retaining the hashes and privacy-safe summaries, execution confirmed
+both arm clones clean, confirmed the source Dagster checkout unchanged, and
+deleted only the explicitly resolved disposable candidate, arm, scorer, and
+result paths. Those temporary files are not recoverable. The Fresh Reader then
+returned `PASS` for the directional taxonomy, one-sided comparison rules,
+inconclusive branches, no-category-invention rule, no-rescoring boundary, and
+fresh-recovery gate.
+
+The updated disposition recommendation remains **retain advisory**, now for a
+narrower reason: the report is structurally accurate and safe as an optional
+diagnostic, while blinded behavioral utility is not established and one
+method-valid case failed semantic parity. This evidence blocks automatic
+consumption, a permanent wrapper, Level-2 promotion, and any productivity or
+behavioral-benefit claim. Removal remains a credible owner alternative because
+no blinded utility was demonstrated; refinement has no identified packet-field
+defect to correct. Human Acceptance must choose between retaining the optional
+advisory surface under these limits and removing it.
+
+### Change Review evidence correction and terminal assessment
+
+Independent Change Review inspected the authoritative Dagster history and
+found both revisions named by the packet-assisted arm, `5958154` and
+`8b6e7c1`. Their absence from the history-free clone cannot support a candidate
+defect. The verifier classification for `dependency-revisions-unverifiable`
+and the evaluator's derived correctness `pass` are therefore contradicted. The
+frozen experiment files are not recreated or rescored.
+
+The packet-free arm's two-generation scoring contradiction remains supported
+by direct candidate text. The packet-assisted arm reported no equivalent.
+Semantic coverage `fail` and overall parity `fail` therefore remain supported
+within tested conditions. The false treatment finding adds negative
+correctness evidence, but neither difference proves packet causality.
+
+Change Review repeated structured Apply (42/42 complete), strict OpenSpec
+validation, generator checking, 18 focused tests, Fresh Reader reconstruction,
+protected-path inspection, archive applicability, source-checkout cleanliness,
+and `git diff --check`; all applicable checks passed. The delivery is
+acceptance-ready for an explicit retain-advisory or remove decision, with
+retain advisory recommended only as the smallest no-additional-mutation choice.

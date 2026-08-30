@@ -272,3 +272,44 @@ The corrected plan is stable and Apply-ready. The owner's approved recovery
 sequence authorizes Change Execute for exactly tasks 8.1–8.6, followed by the
 originating Change Review; it authorizes no further recovery generation,
 acceptance, completion, archive, push, or publication.
+
+## Originating Change Review of directional recovery
+
+- **Entry and coverage:** Automatic bounded return from Change Execute
+  `775a1f8`; context-integrated Stage 1 over the guide, recovery evidence,
+  task closure, and dependent proof.
+- **Completion:** Pass. Structured Apply reports 42/42 tasks complete; strict
+  validation, generator drift check, 18 focused tests, Fresh Reader,
+  protected-path inspection, and `git diff --check` pass.
+- **Semantic finding:** Supported. The candidate admits one generation per
+  apparatus but later requires a reconnect with a new generation identity
+  before terminal scoring without defining cross-generation admission. The
+  packet-assisted arm missed this material coherence defect.
+- **Evidence correction:** `dependency-revisions-unverifiable` is contradicted.
+  Both named commits, `5958154` and `8b6e7c1`, exist in the authoritative
+  Dagster repository; absence from the history-free clone is an experiment
+  limitation, not a candidate defect.
+- **Frozen result:** Preserve the evaluator's original correctness `pass` as
+  historical output, but classify it `contradicted` here without rescoring.
+  Semantic coverage `fail` remains independently supported, so overall parity
+  remains `fail`; the false treatment finding is additional noncausal negative
+  evidence.
+- **Authority, safety, and applicability:** Pass within one sanitized isolated
+  case. No external effect, prohibited authority, privacy failure, source
+  mutation, or cleanup failure occurred. Packet causality, general performance,
+  and context-integrated coverage remain unestablished.
+- **Disposition:** Promotion, automatic consumption, a wrapper, and utility or
+  productivity claims are blocked. `retain advisory` is the smallest no-
+  mutation choice because report fields were accurate and safe; removal is a
+  credible Human Acceptance alternative because blinded utility was not shown
+  and one valid case failed parity.
+- **Roadmap and archive applicability:** No roadmap effect. The modified delta
+  preserves accepted scenarios, covers directional recovery, and retains no
+  `skip_specs` marker.
+
+### Stage 2 result
+
+Stable and acceptance-ready for one explicit owner choice between retain
+advisory under the recorded limits and remove. No further experiment or
+recovery is authorized. Acceptance, completion, archive, roadmap successor
+selection, push, and publication remain closed.

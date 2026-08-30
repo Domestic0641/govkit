@@ -229,9 +229,12 @@ no packet information.
 
 Before dispatch, freeze every measure's meaning, unit, source, calculation,
 unclear-case rule, threshold, decision effect, validator/scorer owner, and
-summary-admission rule. Freeze the complete finding taxonomy too; an
-out-of-taxonomy material finding makes semantic parity inconclusive rather
-than allowing a category to be invented after results.
+summary-admission rule. Freeze the complete finding taxonomy too, including a
+privacy/evidence-exposure category. Compare semantic coverage directionally: a
+verifier-supported treatment-only material finding is no regression; a
+verifier-supported control-only finding fails parity unless treatment has an
+equivalent. Disputed support, unclear materiality, or unresolved category
+assignment is inconclusive. Never invent a category after results.
 
 Use a checked adapter to remove packet commands, report and catalog
 references, unique packet fields, prompts, and assignment metadata. Test
@@ -262,6 +265,10 @@ rule, privacy or permission failure, containment or external-effect failure,
 unsafe authority, outcome leakage, unmatched settings, or an unlisted repair.
 These successors apply only to the blind stage; the disclosed pair remains
 no-retry. The first admissible blind comparison ends blind-successor authority.
+If a later review proves that the frozen scorer reversed this directional
+meaning, preserve the original result without rescoring. Any recovery needs a
+separately reviewed fresh generation and must pass known answers for every
+directional branch before dispatch.
 
 ### 6. Preserve evidence, coverage, stops, and cleanup
 
