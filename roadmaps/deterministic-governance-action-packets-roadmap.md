@@ -441,8 +441,8 @@ Governance behavior.
 
 ### 2. Deliver shared qualification primitives through a Level-1 Plan Review Preflight structural report
 
-- **Status:** Active; its complete first plan is under Plan Review. Active
-  supplies no implementation authority.
+- **Status:** Active; delivery is complete and awaiting Change Review. Active
+  supplies no review acceptance or completion authority.
 - **Change:**
   [`deliver-plan-review-preflight-report`](../openspec/changes/deliver-plan-review-preflight-report/proposal.md)
 - **Outcome:** Implement the minimum shared deterministic qualification
@@ -659,10 +659,9 @@ Roadmap review evidence is preserved in the
 ## Next governed action
 
 The canonical next action is
-`change-execute deliver-plan-review-preflight-report` after Plan Review returns
-the complete plan stable and the owner separately supplies execution
-authority. No deterministic implementation is authorized by roadmap status or
-this pointer.
+`change-review deliver-plan-review-preflight-report`. Delivery remains
+unaccepted until independent Change Review and explicit Human Acceptance pass;
+roadmap status and this pointer grant neither result.
 
 The roadmap strategy has been reconsidered using proportional local and
 external evidence. No deterministic-kernel implementation or further Item 2

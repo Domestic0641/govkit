@@ -37,13 +37,12 @@ complete validation-and-ownership correction episode is preserved in the
   causal experiment.
 - **Readiness:** Item 2 is Active through the complete first plan at
   [`deliver-plan-review-preflight-report`](../openspec/changes/deliver-plan-review-preflight-report/proposal.md).
-  The plan remains under Plan Review.
-- **Authority:** Active status and the next-action pointer grant no
-  implementation authority.
+  Delivery is complete and awaiting Change Review.
+- **Authority:** Active status and the next-action pointer grant no review
+  acceptance or completion authority.
 
 ## Next governed action
 
 The canonical next action is
-`change-execute deliver-plan-review-preflight-report` after Plan Review returns
-the complete plan stable and the owner separately supplies execution
-authority.
+`change-review deliver-plan-review-preflight-report`. Delivery remains
+unaccepted until independent Change Review and explicit Human Acceptance pass.

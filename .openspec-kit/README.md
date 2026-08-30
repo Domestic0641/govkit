@@ -129,6 +129,8 @@ disposition, cleanup, and validation live in the
   classification, topology, capture, adoption, disposition, and validation.
 - [OpenSpec integration](docs/openspec-integration.md) — exact runtime,
   generated versus governed workflows, structured diagnostics, and archive.
+- [Governance qualification](docs/governance-qualification.md) — invoke and
+  interpret the optional advisory Plan Review structural report.
 - [Documentation](standards/documentation.md) and [documentation
   map](standards/documentation-map.md) — prospective understandable-document
   rules, writing, placement, relationships, and conditional fresh-reader

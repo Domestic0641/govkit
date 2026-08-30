@@ -113,6 +113,14 @@ contract. Unknown warnings are preserved for governance disposition rather
 than silently reclassified. Runtime or generated-integration requalification
 also verifies that the selected schema and resolved templates agree.
 
+The optional [governance qualification
+report](governance-qualification.md) composes the existing OSGK preflight and
+supported bare Status and Apply Instructions commands through a thin read-only
+process boundary. Those commands remain the owners of runtime, routing,
+schema, artifact, dependency, task, completion, and template behavior. The
+report preserves their structured values and diagnostics; it does not recreate
+their behavior or become a Plan Review gate.
+
 Treat `skip_specs` as a lifecycle policy, not a convenient archive flag. It is
 valid only when the planned change does not alter accepted behavior. Use the
 schema-reported nested artifact paths and CLI-reported nested task progress.

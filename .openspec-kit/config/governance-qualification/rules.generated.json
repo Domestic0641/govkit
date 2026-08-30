@@ -1,0 +1,647 @@
+{
+  "conflicts": [
+    {
+      "id": "change-identity",
+      "inputs": [
+        "request.change",
+        "status.changeName",
+        "apply.changeName"
+      ],
+      "precedence": "none"
+    },
+    {
+      "id": "repository-identity",
+      "inputs": [
+        "preflight.repositoryIdentity",
+        "status.root.path",
+        "apply.root.path"
+      ],
+      "precedence": "none"
+    },
+    {
+      "id": "schema-identity",
+      "inputs": [
+        "preflight.schema.name",
+        "status.schemaName",
+        "apply.schemaName"
+      ],
+      "precedence": "none"
+    }
+  ],
+  "contractVersion": "1.0.0",
+  "failureMapping": {
+    "identity-mismatch": {
+      "attentionRequired": true,
+      "class": "conflict",
+      "exit": 1
+    },
+    "invalid-request": {
+      "attentionRequired": true,
+      "class": "deterministic_blocker",
+      "exit": 1,
+      "invokeSuppliers": false
+    },
+    "invalid-reviewer": {
+      "attentionRequired": true,
+      "class": "deterministic_blocker",
+      "exit": 1
+    },
+    "optional-reviewer-absent": {
+      "attentionRequired": false,
+      "class": "fact",
+      "exit": 0
+    },
+    "required-structure-false": {
+      "attentionRequired": true,
+      "class": "deterministic_blocker",
+      "exit": 1
+    },
+    "supplier-failure-or-invalid-type": {
+      "attentionRequired": true,
+      "class": "unknown",
+      "exit": 1
+    },
+    "valid": {
+      "attentionRequired": false,
+      "class": "fact",
+      "exit": 0
+    }
+  },
+  "freshness": {
+    "mode": "current-invocation",
+    "observedAt": "after-supplier-observation",
+    "productionPayloadInputs": "rejected"
+  },
+  "operation": {
+    "action": "plan-review",
+    "operation": "preflight"
+  },
+  "publicFields": {
+    "change.identity": {
+      "inputs": [
+        "request.change",
+        "status.changeName",
+        "apply.changeName"
+      ],
+      "valueSchema": "{requested:string,status:string,apply:string}"
+    },
+    "openspec.health": {
+      "inputs": [
+        "preflight.doctor.healthy",
+        "preflight.doctor.status"
+      ],
+      "valueSchema": "{healthy:boolean,status:array}"
+    },
+    "openspec.runtime": {
+      "inputs": [
+        "preflight.executable",
+        "preflight.version",
+        "preflight.requiredVersion",
+        "preflight.packageIdentity",
+        "preflight.repositoryIdentity",
+        "status.root.path",
+        "apply.root.path"
+      ],
+      "valueSchema": "{executable:string,version:string,requiredVersion:string,packageIdentity:string,repositoryIdentity:string}"
+    },
+    "openspec.schema": {
+      "inputs": [
+        "preflight.schema.name",
+        "preflight.schema.source"
+      ],
+      "valueSchema": "{name:string,source:string}"
+    },
+    "openspec.templates": {
+      "inputs": [
+        "preflight.templates"
+      ],
+      "valueSchema": "object<string,{path:string,source:string}>"
+    },
+    "plan.actionContext": {
+      "inputs": [
+        "status.actionContext"
+      ],
+      "valueSchema": "object"
+    },
+    "plan.artifactPaths": {
+      "inputs": [
+        "status.artifactPaths"
+      ],
+      "valueSchema": "object"
+    },
+    "plan.artifacts": {
+      "inputs": [
+        "status.artifacts"
+      ],
+      "valueSchema": "array"
+    },
+    "plan.isPlanningComplete": {
+      "inputs": [
+        "status.isPlanningComplete"
+      ],
+      "valueSchema": "boolean"
+    },
+    "plan.schema": {
+      "inputs": [
+        "preflight.schema.name",
+        "status.schemaName",
+        "apply.schemaName"
+      ],
+      "valueSchema": "{preflight:string,status:string,apply:string}"
+    },
+    "planning.documentationPlan": {
+      "inputs": [
+        "status.artifactPaths.design",
+        "design exact heading"
+      ],
+      "valueSchema": "{artifactPath:string,heading:\"## Documentation Plan\",present:boolean}"
+    },
+    "planning.evidenceAcceptancePlan": {
+      "inputs": [
+        "status.artifactPaths.proposal or design",
+        "proposal/design exact heading"
+      ],
+      "valueSchema": "{artifactPath:string,heading:\"## Evidence and Acceptance Plan\",present:boolean}"
+    },
+    "request.identity": {
+      "inputs": [
+        "request.change",
+        "request.action",
+        "request.operation",
+        "request.frameRef"
+      ],
+      "valueSchema": "{change:string,action:string,operation:string,frameRef:string}"
+    },
+    "reviewer.configuration": {
+      "inputs": [
+        "status.artifactPaths.design",
+        "design exact Review configuration section",
+        "supportedReviewers"
+      ],
+      "valueSchema": "{status:not-configured|supported|invalid,artifactPath:string,model:string|null,reasoning:string|null}"
+    },
+    "tasks.items": {
+      "inputs": [
+        "apply.tasks"
+      ],
+      "valueSchema": "array"
+    },
+    "tasks.progress": {
+      "inputs": [
+        "apply.progress"
+      ],
+      "valueSchema": "object"
+    },
+    "tasks.state": {
+      "inputs": [
+        "apply.state"
+      ],
+      "valueSchema": "string"
+    }
+  },
+  "reportSchema": "osgk-governance-qualification-report/v1",
+  "resultClasses": [
+    "fact",
+    "unknown",
+    "conflict",
+    "deterministic_blocker"
+  ],
+  "rules": [
+    {
+      "applicability": "plan-review.preflight",
+      "check": "validated-request",
+      "consequence": "Inspect the explicit request values.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "phase",
+        "authority",
+        "approval",
+        "readiness"
+      ],
+      "field": "request.identity",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "request-identity",
+      "limitation": "Presence and syntax do not prove authority.",
+      "nextLookup": null,
+      "order": 1,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/GOVERNANCE.md#understand-the-governed-frame",
+      "supplier": "caller"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "preflight-runtime",
+      "consequence": "Inspect the existing OSGK preflight diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "authority",
+        "quality"
+      ],
+      "field": "openspec.runtime",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "openspec-runtime",
+      "limitation": "Runtime admission is not lifecycle admission.",
+      "nextLookup": ".openspec-kit/docs/openspec-integration.md#troubleshoot-safely",
+      "order": 2,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "No precedence: preserve all three identity observations and emit conflict on mismatch",
+      "source": ".openspec-kit/docs/openspec-integration.md#check-the-runtime-before-governed-work",
+      "supplier": "osgk-preflight"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "preflight-health",
+      "consequence": "Inspect the existing OSGK preflight diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality",
+        "readiness"
+      ],
+      "field": "openspec.health",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "openspec-health",
+      "limitation": "Health does not establish plan quality.",
+      "nextLookup": ".openspec-kit/docs/openspec-integration.md#troubleshoot-safely",
+      "order": 3,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics",
+      "supplier": "osgk-preflight"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "preflight-schema",
+      "consequence": "Resolve schema identity conflicts before relying on the packet.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality"
+      ],
+      "field": "openspec.schema",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "openspec-schema",
+      "limitation": "Schema identity does not establish artifact quality.",
+      "nextLookup": null,
+      "order": 4,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "osgk-preflight"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "preflight-templates",
+      "consequence": "Inspect missing template provenance.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality"
+      ],
+      "field": "openspec.templates",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "openspec-templates",
+      "limitation": "Template identity does not validate authored content.",
+      "nextLookup": null,
+      "order": 5,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics",
+      "supplier": "osgk-preflight"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "compare-change-identity",
+      "consequence": "Resolve the identity conflict before relying on the packet.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "authority",
+        "approval"
+      ],
+      "field": "change.identity",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "change-identity",
+      "limitation": "Matching identity does not authorize an action.",
+      "nextLookup": null,
+      "order": 6,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "No precedence: preserve all three identity observations and emit conflict on mismatch",
+      "source": ".openspec-kit/GOVERNANCE.md#understand-the-governed-frame",
+      "supplier": "caller,status,apply"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "compare-schema-identity",
+      "consequence": "Resolve the schema conflict before relying on the packet.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "readiness"
+      ],
+      "field": "plan.schema",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "plan-schema",
+      "limitation": "Matching schema identity does not prove readiness.",
+      "nextLookup": null,
+      "order": 7,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "No precedence: preserve all three identity observations and emit conflict on mismatch",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "osgk-preflight,status,apply"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "status-artifact-paths",
+      "consequence": "Inspect the Status contract diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality"
+      ],
+      "field": "plan.artifactPaths",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "plan-artifact-paths",
+      "limitation": "Paths do not establish content quality.",
+      "nextLookup": null,
+      "order": 8,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "openspec-status"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "status-artifacts",
+      "consequence": "Inspect the Status contract diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality"
+      ],
+      "field": "plan.artifacts",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "plan-artifacts",
+      "limitation": "Artifact status does not establish semantic sufficiency.",
+      "nextLookup": null,
+      "order": 9,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#preserve-the-generated-workflow-profile",
+      "supplier": "openspec-status"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "status-planning-complete",
+      "consequence": "Complete schema-required planning artifacts before substantive review.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "readiness",
+        "quality"
+      ],
+      "field": "plan.isPlanningComplete",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "planning-complete",
+      "limitation": "True is structural only and does not prove readiness.",
+      "nextLookup": null,
+      "order": 10,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "openspec-status"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "status-action-context",
+      "consequence": "Inspect the Status contract diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "authority"
+      ],
+      "field": "plan.actionContext",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "plan-action-context",
+      "limitation": "Action context cannot grant authority.",
+      "nextLookup": null,
+      "order": 11,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "openspec-status"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "apply-progress",
+      "consequence": "Inspect the Apply Instructions diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "acceptance"
+      ],
+      "field": "tasks.progress",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "task-progress",
+      "limitation": "Progress is not acceptance.",
+      "nextLookup": null,
+      "order": 12,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "openspec-apply-instructions"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "apply-tasks",
+      "consequence": "Inspect the Apply Instructions diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality"
+      ],
+      "field": "tasks.items",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "task-items",
+      "limitation": "Task text is not parsed or judged.",
+      "nextLookup": null,
+      "order": 13,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "openspec-apply-instructions"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "apply-state",
+      "consequence": "Inspect the Apply Instructions diagnostic.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "readiness"
+      ],
+      "field": "tasks.state",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "task-state",
+      "limitation": "Apply state is not lifecycle readiness.",
+      "nextLookup": null,
+      "order": 14,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
+      "supplier": "openspec-apply-instructions"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "exact-documentation-plan-heading",
+      "consequence": "Add or correct the required structural object through the owning planning workflow.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality",
+        "readiness"
+      ],
+      "field": "planning.documentationPlan",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "documentation-plan",
+      "limitation": "Presence does not establish completeness or quality.",
+      "nextLookup": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
+      "order": 15,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
+      "supplier": "schema-reported-design"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "exact-evidence-acceptance-heading",
+      "consequence": "Add or correct the required structural object through the owning planning workflow.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "quality",
+        "readiness"
+      ],
+      "field": "planning.evidenceAcceptancePlan",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "evidence-acceptance-plan",
+      "limitation": "Presence does not establish sufficiency or quality.",
+      "nextLookup": ".openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion",
+      "order": 16,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion",
+      "supplier": "schema-reported-proposal-or-design"
+    },
+    {
+      "applicability": "plan-review.preflight",
+      "check": "exact-reviewer-configuration",
+      "consequence": "Correct an explicit malformed or unsupported choice through the owning planning workflow.",
+      "contractVersion": "1.0.0",
+      "excluded": [
+        "selection",
+        "dispatch",
+        "authority"
+      ],
+      "field": "reviewer.configuration",
+      "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
+      "id": "reviewer-configuration",
+      "limitation": "Configuration does not select or dispatch a reviewer.",
+      "nextLookup": ".openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer",
+      "order": 17,
+      "possibleResults": [
+        "fact",
+        "unknown",
+        "conflict",
+        "deterministic_blocker"
+      ],
+      "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
+      "source": ".openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer",
+      "supplier": "schema-reported-design"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": ".openspec-kit/config/governance-qualification/rules.json",
+  "supportedReviewers": {
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-terra",
+      "gpt-5.6-sol"
+    ],
+    "reasoning": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source": ".openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer"
+  }
+}
