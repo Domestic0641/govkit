@@ -11,8 +11,17 @@ SHALL own the observations; the contract SHALL NOT create telemetry,
 transcript retention, or a permanent experiment service.
 
 Naturally occurring authorized Plan Review work MAY supply supplemental shadow
-observations under that contract. Comparative utility qualification SHALL use
-a bounded agent-led paired method: one reconstructable and sanitized
+observations under that contract. Before comparative utility qualification
+dispatches isolated agents, the presiding context SHALL run the exact report
+command directly in a sanitized clone and admit Phase 2 only when the command
+returns readable contract-valid output whose selected structural values and
+blocker mapping agree with independently defined source expectations. Phase 1
+SHALL preserve only privacy-safe command, terminal-status, diagnostic,
+expectation, and admission evidence; it SHALL NOT count as packet accuracy or
+utility evidence. A failed Phase 1 SHALL stop before isolated dispatch.
+
+Comparative utility qualification SHALL then use a bounded agent-led paired
+method: one reconstructable and sanitized
 historical candidate, identical isolated control and treatment environments,
 matched independent review agents, no packet information in control,
 treatment-only delivery of the actual report and lifecycle-neutral catalog,
@@ -43,8 +52,9 @@ No observation collected under this change SHALL itself promote the advisory
 report or any field to a mandatory gate. Roadmap Item 3 and a separately
 authorized lifecycle action own that decision.
 
-The human guide SHALL explain both the bounded shadow contract and the reusable
-paired method in workflow order: case eligibility and reconstruction,
+Only after Phase 2 produces a method-valid pair, the human guide SHALL explain
+both the bounded shadow contract and the reusable paired method in workflow
+order: case eligibility and reconstruction, Phase 1 CLI admission,
 sanitization and outcome isolation, identical disposable environments, matched
 agent dispatch, control and treatment inputs, packet timing, authoritative
 accuracy verification, comparative utility evaluation, permitted evidence,
@@ -66,11 +76,20 @@ correction.
 
 #### Scenario: A paired qualification pilot is admitted
 
-- **WHEN** one historical candidate can be reconstructed and sanitized and two
-  isolated environments and matched agents satisfy the frozen protocol
+- **WHEN** one historical candidate can be reconstructed and sanitized, Phase
+  1 returns admitted contract-valid report output, and two isolated
+  environments and matched agents satisfy the frozen Phase-2 protocol
 - **THEN** control receives no packet information, treatment receives the
   actual advisory report and catalog, and separate verifier and evaluator roles
   assess accuracy and comparative utility
+
+#### Scenario: CLI admission fails before dispatch
+
+- **WHEN** the presiding Phase-1 command returns no readable report, an invalid
+  schema or field set, unexpected structural values or blocker mapping, or
+  insufficient privacy-safe diagnostics
+- **THEN** the setup result is preserved and qualification stops before
+  control or treatment agents are dispatched
 
 #### Scenario: An experimental agent returns a review conclusion
 

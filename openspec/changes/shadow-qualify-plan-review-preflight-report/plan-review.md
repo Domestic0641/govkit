@@ -547,3 +547,102 @@ passed, and `git diff --check` passed. The correction remains uncommitted over
 `2898e18` because the checkpoint-safety conflict is unchanged. No experiment,
 clone operation, agent dispatch, wrapper change, disposition, acceptance,
 Roadmap Develop, push, or publication authority is inferred.
+
+## Change Review correction: admit the CLI before isolated dispatch
+
+- **Source:** Owner Direction during Change Review of delivery `3080e71`, plus
+  accepted Review Findings 1–3 in `findings.md`.
+- **Protocol:** Phase 1 is a presiding-context setup/admission check in a
+  sanitized clone. It runs the exact CLI command and inspects terminal status,
+  readable report schema, selected fields and known structural values, blocker
+  mapping, and privacy-safe diagnostics. Phase 2 freezes and dispatches
+  isolated control/treatment agents only after Phase 1 passes.
+- **Evidence:** Preserve a minimal checkable privacy-safe trace for admission,
+  arm observations, per-field accuracy and utility, Fresh Reader identity, and
+  exact validation commands. Preserve the earlier invalid generation without
+  reconstructing missing evidence.
+- **Guide and delta:** Publish the reusable paired guide only after a
+  method-valid Phase 2 pair. The delta gains Phase-1 admission and makes the
+  guide requirement explicitly conditional.
+- **Protected meaning:** Item 3 still tests packet accuracy and utility, keeps
+  the packet advisory, requires matched isolated Phase 2, prohibits lifecycle
+  effects and unsafe evidence, and retains the four owner dispositions.
+- **Roadmap effect:** None. The change remains Roadmap Item 3 and no strategic
+  dependency, status, successor, or disposition changes.
+- **Affected paths:** `proposal.md`, `design.md`, `tasks.md`, the existing
+  `governance-action-qualification` delta, this review record, `findings.md`,
+  and `evidence.md`.
+- **Classification:** Accepted behavior still changes, so `skip_specs` remains
+  absent and the existing modified delta remains required.
+- **Return route:** Bounded Plan Review, then Change Execute remediation and
+  return to the originating Change Review. No experiment rerun or product
+  mutation is authorized by this Update alone.
+
+## Status after two-phase protocol correction
+
+The qualified planning correction is applied and returning to bounded Plan
+Review. Earlier Apply-ready status is historical; stability must be
+re-established before execution resumes.
+
+## Bounded Plan Review of the two-phase protocol correction
+
+- **Coverage and mode:** Automatic bounded Verification in the presiding
+  context over the five corrected paths and their directly affected evidence,
+  delta, and execution obligations. No isolated reviewer was dispatched.
+- **Phase separation:** Pass. Phase 1 checks the complete CLI/report path and
+  known structural answers in a sanitized clone before any isolated assignment
+  is frozen. A failure stops before dispatch and cannot become scored accuracy
+  or utility evidence. Phase 2 retains matched isolated control/treatment
+  agents only after admission.
+- **Evidence trace:** Pass. The plan now requires privacy-safe run identities,
+  command class and terminal status, safe error class, source categories,
+  per-field accuracy and utility dispositions, admission/exclusion decisions,
+  Fresh Reader facts, exact validation commands, and limitations while still
+  prohibiting transcripts, chain of thought, secrets, private paths, and
+  unrelated logs.
+- **Guide and requirement:** Pass. The guide obligation is explicitly
+  conditional on a method-valid Phase 2 pair and includes Phase-1 admission.
+  The invalid earlier generation remains evidence but is not published as a
+  validated reusable method.
+- **Task state:** Pass. The six unaffected baseline, catalog, and candidate-
+  selection tasks remain complete; the 19 baseline-rebuild, admission,
+  experiment, disposition, guide, and final-validation tasks are reopened.
+- **Archive applicability:** Pass. The complete accepted requirement and both
+  accepted scenarios remain represented; the corrected delta adds the bounded
+  paired method, route coverage, conditional guide, and one coherent Phase-1
+  failure scenario without implicit omission.
+- **Classification:** Pass. `skip_specs` remains absent because the accepted
+  qualification procedure changes and the schema reports one modified delta.
+- **Roadmap alignment:** Pass. Item 3's outcome, Active status, four
+  dispositions, cost/stop boundary, and post-item route remain unchanged. No
+  roadmap-layer effect exists.
+- **Validation:** Exact OpenSpec `1.8.0` preflight and Doctor passed; Status is
+  planning-complete with 6/25 tasks complete; strict validation passed; 40
+  focused planning, qualification, experiment-readiness, and outcome tests
+  passed; `git diff --check` passed.
+- **Limitations:** Plan stability does not repair or validate the earlier
+  generation, authorize Phase 1 or Phase 2 execution, establish packet value,
+  open acceptance, or authorize push/publication.
+
+## Current status after bounded requalification
+
+The corrected two-phase plan is stable and Apply-ready. The next lifecycle
+route is Change Execute remediation under the still-applicable owner execution
+Direction, followed by return to the originating Change Review. No experiment
+result, acceptance, disposition, completion, archive, push, or publication is
+inferred.
+
+## Bounded terminal-status clarification
+
+Execution preflight exposed that this candidate is independently expected to
+produce deterministic blockers and therefore a nonzero report exit. Requiring
+an unconditional successful exit would reject correct behavior. The Phase-1
+gate now requires the terminal status predicted by the expected result classes,
+along with readable contract-valid JSON and matching blocker mapping. This
+preserves the owner-directed “prove the CLI works” outcome, changes no evidence
+claim or roadmap meaning, and remains within the reviewed correction.
+
+Bounded context-integrated Verification passed: proposal and delta already
+required exit-status inspection and expected blocker mapping rather than exit
+zero; design and task wording now agree. Strict validation and `git diff
+--check` pass. The two-phase plan remains stable and Apply-ready.

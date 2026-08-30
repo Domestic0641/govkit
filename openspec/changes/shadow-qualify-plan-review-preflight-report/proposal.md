@@ -16,8 +16,12 @@ those two local questions and support an honest owner disposition.
   authority limits.
 - Select one recent completed Dagster Plan Review whose pre-review candidate
   state can be reconstructed and sanitized without exposing its historical
-  outcome. Create two isolated, identical clones of that state and dispatch
-  independent governed agents with matched review instructions and settings.
+  outcome. First run and inspect the actual CLI in one sanitized clone from the
+  presiding context, and stop unless it returns readable contract-valid output
+  with the expected structural facts and privacy-safe diagnostics. Only after
+  that admission passes, create two isolated, identical clones of the admitted
+  state and dispatch independent governed agents with matched review
+  instructions and settings.
 - Keep the control clone packet-free. In the treatment clone, use a frozen
   additional prompt to generate and give the agent the actual advisory report
   and Item 2's lifecycle-neutral fact catalog before relevant reconstruction.
@@ -154,7 +158,18 @@ allowed privacy-safe evidence and classify each field as `supported`,
 blockers, conflicts, unknowns, unsupported assumptions, correction burden,
 limitations, and maintenance effects.
 
-### Real-Use Evidence 2: A matched control isolates packet utility
+### Real-Use Evidence 2: A qualified CLI route precedes matched utility testing
+
+Before any isolated scored generation, the presiding agent runs the exact CLI
+command directly in a sanitized clone and checks its exit status, readable JSON
+schema, selected field identities and expected structural values, blocker
+mapping, and privacy-safe diagnostic behavior. This is Phase 1 setup admission,
+not packet accuracy or utility evidence. A missing, malformed, incomplete, or
+unexpected report stops before assignments are frozen or agents are
+dispatched. Preserve the command class, terminal status, safe error class,
+checked source expectations, result-admission decision, and limitations.
+
+### Real-Use Evidence 3: A matched control isolates packet utility
 
 Freeze one sanitized pre-review tree and create two isolated clones. Give
 independent agents the same candidate plan, canonical Plan Review instructions,
@@ -167,14 +182,14 @@ authoritative accuracy checks. Unmatched settings, outcome leakage, clone
 drift, evaluator contamination, or weak corroboration makes the affected claim
 `inconclusive`.
 
-The first pair determines whether the experimental method is valid and, when
-valid, supplies bounded local evidence; it does not by itself establish general
-agent-performance improvement.
+After Phase 1 passes, the first pair determines whether Phase 2's experimental
+method is valid and, when valid, supplies bounded local evidence; it does not
+by itself establish general agent-performance improvement.
 After a method-valid first pair, repeat the frozen protocol for the materially
 distinct entry routes required below. Beyond that coverage, repeat only when
 ambiguity blocks disposition and another authorized case could change it.
 
-### Real-Use Evidence 3: Entry-route coverage is explicit
+### Real-Use Evidence 4: Entry-route coverage is explicit
 
 After a method-valid first pair, maintain a coverage ledger for every accepted
 Plan Review entry and Stage 1 routing combination. At minimum, direct human

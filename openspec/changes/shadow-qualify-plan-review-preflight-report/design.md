@@ -89,7 +89,27 @@ case if reconstruction is ambiguous, sanitization changes decision-relevant
 meaning, secrets cannot be excluded, or the historical result can leak through
 Git history, files, prompts, or agent context.
 
-### Decision 3: Run matched isolated control and treatment clones
+### Decision 3: Admit the CLI route in the presiding context
+
+Before freezing or dispatching isolated arms, create one sanitized admission
+clone from the selected baseline. The presiding agent runs the exact treatment
+CLI command directly in that clone and inspects the observable output against
+known structural answers from the named authoritative sources. Admission
+requires the terminal status independently expected from the predicted result
+classes, readable report JSON with the expected schema, the selected field
+identities and result classes, correct blocker
+mapping, and privacy-safe diagnostics sufficient to explain failure without a
+transcript or private data.
+
+Phase 1 proves only that the complete command, supplier, serialization, and
+inspection path works in the experimental environment. It is not a scored
+accuracy or utility observation and supplies no lifecycle authority. A missing,
+malformed, incomplete, timed-out, or unexpected result stops before assignments
+are frozen and before isolated agents are dispatched. Do not repair the failed
+admission in place; any reviewed successor uses a new setup identity and
+repeats affected checks.
+
+### Decision 4: Run matched isolated control and treatment clones
 
 Create two disposable clones from the same sanitized baseline and verify their
 decision-relevant tree hashes match before dispatch. Give independent agents
@@ -113,9 +133,10 @@ report and lifecycle-neutral catalog as advisory context. The prompt preserves
 the report's non-authority boundary and ordinary safe review continuation on
 report failure. Prompt compliance alone is not success.
 
-### Decision 4: Freeze the experiment before dispatch
+### Decision 5: Freeze Phase 2 before dispatch
 
-Before either agent runs, `evidence.md` identifies the source change and
+Only after Phase 1 passes, and before either isolated agent runs, `evidence.md`
+identifies the source change and
 candidate snapshot, sanitization operations and proof, identical clone hashes,
 historical-outcome exclusions, agent and environment settings, control and
 treatment prompts, packet contract and catalog identities, selected fact IDs,
@@ -128,7 +149,7 @@ The default facts remain applicable Preflight structural and conflict fields.
 A field enters utility comparison only when treatment delivery precedes a
 decision both agents still have to make.
 
-### Decision 5: Separate factual accuracy from comparative utility
+### Decision 6: Separate factual accuracy from comparative utility
 
 An independent verifier compares each selected treatment packet field with a
 fresh observation of its named authoritative source and classifies it
@@ -145,7 +166,7 @@ not infer hidden reasoning. Differences caused by unmatched environments,
 agent identity uncertainty, outcome leakage, or weak evidence are
 `inconclusive`.
 
-### Decision 6: Treat one pair as a method pilot, not universal proof
+### Decision 7: Treat one pair as a method pilot, not universal proof
 
 The first matched pair proves whether the qualification process itself is
 reproducible and supplies bounded local evidence about this packet on this
@@ -153,13 +174,13 @@ case. It cannot establish a universal productivity effect. Preserve negative
 and inconclusive results; do not rerun merely to obtain a favorable outcome.
 
 After the first method-valid pair, run the additional pairs required by
-Decision 7's entry-route matrix. Beyond that coverage, repeat only when agent
+Decision 8's entry-route matrix. Beyond that coverage, repeat only when agent
 variability or case-specific ambiguity prevents disposition and another
 authorized representative case could change the decision. Every additional
 pair uses the same frozen protocol or records and reviews an exact method
 change before dispatch.
 
-### Decision 7: Qualify materially distinct entry and consumer routes
+### Decision 8: Qualify materially distinct entry and consumer routes
 
 Once the first pair establishes a method-valid protocol, repeat it on the
 smallest set of historical candidates that covers materially distinct Plan
@@ -185,7 +206,7 @@ unqualified. Additional pairs follow the same frozen protocol and require
 separate execution authority, but no new method design when the protocol and
 evidence fields remain unchanged.
 
-### Decision 8: Stop safely and clean disposable environments
+### Decision 9: Stop safely and clean disposable environments
 
 Stop the experiment when clone identity diverges, outcome leakage is detected,
 agent settings cannot be matched, privacy-safe evidence cannot be retained,
@@ -195,7 +216,7 @@ place. Delete disposable clones through the authorized cleanup procedure only
 after required privacy-safe evidence and hashes are preserved. The historical
 Dagster repository and its accepted change remain unchanged.
 
-### Decision 9: Separate evidence collection from behavior-changing disposition
+### Decision 10: Separate evidence collection from behavior-changing disposition
 
 Change Execute may freeze and perform authorized representative observations
 and prepare their per-field summary. It stops for Change Review and Human
@@ -210,7 +231,7 @@ Acceptance 1 before the owner disposition.
 Pre-authorizing every possible change would let evidence select unreviewed
 behavior. Ending with evidence but no owner disposition would fail Item 3.
 
-### Decision 10: Keep possible rule packets outside this plan
+### Decision 11: Keep possible rule packets outside this plan
 
 The evaluated fact packet describes a mechanically qualified current
 situation. A possible rule packet would describe task inputs, procedures,
@@ -278,13 +299,15 @@ successor or Item 3 acceptance criterion.
   `.openspec-kit/docs/governance-qualification.md` and its distributed copy.
 - **Action:** Preserve the naturally occurring shadow workflow and, only after
   a method-valid pilot, `UPDATE` it with a supplemental agent-led paired
-  protocol covering required inputs, historical-case eligibility,
+  protocol covering required inputs, historical-case eligibility, presiding
+  Phase-1 CLI admission and failure stops,
   sanitization, identical isolated environments, control/treatment prompts,
   agent matching, authoritative verification, independent comparison,
   privacy-safe evidence, stops, repeat conditions, and cleanup.
 - **References to update:** Directly affected documentation navigation,
   distribution, and focused tests only.
-- **Proof:** A method-valid pair plus in-context writing evaluation, conditional Fresh Reader check,
+- **Proof:** A passing Phase-1 admission, method-valid Phase-2 pair, in-context
+  writing evaluation, conditional Fresh Reader check,
   source/distribution checks, and a dry reconstruction that produces the same
   frozen envelope without private conversation context.
 
@@ -344,25 +367,29 @@ successor or Item 3 acceptance criterion.
    changing machine meaning.
 3. Select and reconstruct one representative historical Dagster candidate;
    sanitize outcome-bearing material and prove the retained review inputs.
-4. Freeze matched control and treatment clones, prompts, agent settings,
-   measures, verifier/evaluator roles, privacy, stops, and cleanup.
-5. Dispatch the independent agents, verify packet fields against authoritative
+4. In a sanitized admission clone, have the presiding agent run the exact CLI
+   command and inspect readable contract-valid output, selected structural
+   values, blocker mapping, terminal status, and safe diagnostics. Stop before
+   dispatch if Phase 1 does not pass.
+5. After admission, freeze matched control and treatment clones, prompts, agent
+   settings, measures, verifier/evaluator roles, privacy, stops, and cleanup.
+6. Dispatch the independent agents, verify packet fields against authoritative
    sources, and compare observable control/treatment outcomes.
-6. Preserve the per-field accuracy, comparative utility, method-validity, and
+7. Preserve the per-field accuracy, comparative utility, method-validity, and
    all-role cost evidence in `evidence.md`, then clean disposable clones.
-7. If and only if the pair is method-valid, apply the same frozen protocol to
+8. If and only if the pair is method-valid, apply the same frozen protocol to
    the required human, automatic Initiate, and automatic bounded Update routes;
    maintain direct, equivalent, or unqualified status for every accepted route.
    Otherwise preserve the failure and stop for reviewed method correction.
-8. Reconcile the reusable qualification guide with the validated method and
+9. Reconcile the reusable qualification guide with the validated method and
    coverage rules, then prove another agent can reconstruct the envelope from
    the guide alone.
-9. Hand completed evidence to Change Review and Human Acceptance for the owner
+10. Hand completed evidence to Change Review and Human Acceptance for the owner
    disposition.
-10. If required coverage is complete but ambiguity still blocks disposition
+11. If required coverage is complete but ambiguity still blocks disposition
    and another representative
    pair could change it, obtain separate authority before repeating.
-11. If retained advisory, make no additional product change after the reviewed
+12. If retained advisory, make no additional product change after the reviewed
    catalog delivery. If successful evidence supports permanent wrapper
    integration, or another disposition changes behavior, route the exact
    correction through Change Update before implementation.
