@@ -2,429 +2,461 @@
 
 ## Objective
 
-- **Audience or user:** Governance Kit owners and maintainers who need agents
-  to carry governed work without repeatedly reconstructing deterministic facts
-  from prose, while preserving semantic judgment and owner authority.
-- **Functional outcome:** Establish one reusable, evidence-gated way to move
-  eligible deterministic Governance responsibilities into a small
-  machine-checked capability, then deliver and locally qualify one useful
-  read-only Plan Review slice without creating a parallel lifecycle system.
-- **Next usable state:** A versioned, read-only Plan Review structural report
-  composes existing authoritative sources, explains every field through
-  provenance and a deterministic rule, fails closed on missing or conflicting
-  inputs, and remains advisory until naturally occurring use earns any
-  mechanical gate.
-- **Terminal truth:** A concrete slice may remain advisory, be refined, earn a
-  mechanical gate, or be removed. External precedent can justify trying a
-  pattern; only local observable evidence can retain or promote a Governance
-  capability. Removal is an honest product decision, not proof that
-  deterministic automation in general is ineffective.
-
-## Strategic decision
-
-The proof-first historical experiment strategy is superseded. The project does
-not need another costly experiment to re-prove the general proposition that
-deterministic software can improve consistency and predictability for
-well-defined deterministic duties. Direct project failures, OpenSpec's
-structured interfaces, current OSGK preflight behavior, and independent
-current engineering precedent support that proposition strongly enough for a
-small, reversible Level-1 implementation.
-
-That conclusion does not establish that any particular OSGK automation is
-correct, maintainable, or useful. Every concrete slice must still identify a
-real repeated burden, define its source and semantic exclusions, pass ordinary
-contract tests, and earn retention or promotion through proportional shadow
-use on naturally occurring governed work.
-
-The adapter is not the architecture. A CLI, JSON command, library call, or
-other thin interface may expose the result. The architectural owner is the
-bounded deterministic contract that composes authoritative sources and reports
-current facts, provenance, conflicts, unknowns, and mechanical blockers.
-
-## Evidence and its weight
-
-### Direct Governance Kit evidence — highest applicability
-
-- The active
-  [`experiment-static-governance-action-packet`](../openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/evidence.md)
-  consumed several plans, selector implementations, recovery envelopes,
-  reviews, and owner decisions without producing one scored packet-value,
-  correctness, burden, A/B/C-attribution, or payback observation. Its latest
-  independently reviewed result is `Setup invalid`: a fresh selector and its
-  sole permitted repair both passed their fixtures but failed admission
-  against the independent strict calibration. This is evidence about
-  apparatus cost, heterogeneous historical records, prose-semantic
-  reconstruction, and recovery limits. It neither supports nor contradicts
-  deterministic packet value.
-- The same change's
-  [`plan-review.md`](../openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/plan-review.md)
-  records that a formerly stable plan omitted its Documentation Plan and
-  Evidence and Acceptance Plan, underdefined recovery, and misrepresented a
-  prerequisite's terminal evidence. Later correction exposed more structural
-  defects. These are direct examples of deterministic conditions that review
-  should not have required an owner to rediscover.
-- Historical CLI experiments show both sides of the boundary. Deterministic
-  technical correctness can be achieved, but the final valid Git-checkpoint
-  comparison found no whole-task interaction saving and the unearned CLI was
-  removed. A concrete capability therefore needs local value evidence after it
-  works; implementation correctness alone is insufficient.
-- The completed outcome-preservation work remains a necessary foundation:
-  subordinate task, setup, evidence, or terminal-state success cannot stand in
-  for the owner-confirmed parent outcome.
-
-### OpenSpec and existing OSGK mechanisms — strong near-domain precedent
-
-Current canonical OpenSpec `1.8.0` already supplies structured status,
-instructions, schema, template provenance, artifact paths, planning
-completion, action context, nested task progress, and root identity. OSGK's
-existing `.openspec-kit/bin/openspec-preflight.mjs` already resolves the exact
-runtime and package identity, consumes Doctor, validates required structured
-contracts, checks schema/template provenance, and fails closed on incompatible
-or malformed output.
-
-Existing standards also define deterministic Git/checkpoint checks, structured
-task/status operations, and reviewer-configuration validation. Those
-procedures are authoritative but are not yet composed into one reusable
-read-only current-action report. New logic must compose these owners, not
-duplicate OpenSpec state or invent another lifecycle source.
-
-### Prior local rule-surface research — applicable with strong limits
-
-- The active
-  [`portable-behavioral-governance`](../improvements/features/portable-behavioral-governance/support-brief.md)
-  research uses four specialist categories to separate the governing rule,
-  the observed state, the evidence for that observation, and the authority to
-  act. The useful point is simple: a passing check is not approval or
-  permission. The source treats the categories as a descriptive lens and
-  rejects turning them into a database, mandatory artifact taxonomy,
-  duplicated rule set, or controller.
-- The archived
-  [`experiment-governable-checkpoint-interpreter`](../openspec/changes/archive/2026-08-18-experiment-governable-checkpoint-interpreter/design.md)
-  developed a coverage-ledger shape with stable element IDs, source anchors,
-  inputs, decision kind, precedence, outcomes, judgment and authority ports,
-  effects, stops, recovery, and generated human projections. Those fields are
-  useful design precedent. The interpreter ultimately failed a critical
-  exact-facts gate, produced inconclusive value evidence, and was removed. Its
-  full finite-process model, independent oracle, universal coverage ledger,
-  and evaluation apparatus are counterevidence to copying that architecture
-  into the first slice.
-- The active
-  [`operational-documentation-architecture`](../improvements/features/operational-documentation-architecture/improvement.md)
-  research supports one complete canonical owner, thin consumers, derived
-  structural facts, and generated or synchronized projections rather than
-  competing hand-maintained copies.
-
-The recommendation is selective reuse, not adoption of the four-category
-taxonomy. Use it during design only if it reveals a real confusion that the
-plain contract fields below do not prevent. Do not require its terminology in
-the manifest, API, generated reference, or flowchart. Reuse only the earlier
-ledger ideas that help a maintainer answer: when does this rule run, what does
-it read, what exact check does it perform, what can it report or block, and
-what decision remains with an agent or owner? Omit anything that does not help
-the first Preflight operation answer one of those questions. Generate human
-and machine views from one manifest. Do not adopt any packet, restore the
-removed interpreter, or pre-model the complete Governance lifecycle.
-
-### Current external precedent — corroboration, not local proof
-
-- The 2026-08-26 primary
-  [SKILL.state paper](https://arxiv.org/html/2608.26263v1), inspected
-  2026-08-30, reports improved long-horizon accuracy and token use when a
-  runtime supplies immutable procedure, explicit current state, and the latest
-  observation instead of an accumulating transcript. Its applicability is
-  directional: it supports exploring a compact current execution abstraction.
-  Its own limitations are decisive for OSGK: a state may not be sufficient
-  when schema must be discovered, an earlier observation's relevance was
-  missed, or the historical trajectory is itself the subject of audit,
-  provenance, or explanation. OSGK therefore must preserve durable canonical
-  records and source-reference them; it must not replace history with mutable
-  state or adopt state-patch execution from this paper.
-- [Official OpenAI model guidance](https://developers.openai.com/api/docs/guides/latest-model),
-  inspected 2026-08-30, recommends programmatic processing for bounded,
-  predictable filtering, joining, validation, and reduction, while keeping
-  approval and fresh semantic judgment in direct model flow. It also requires
-  representative local evaluation before treating fewer calls, tokens, or
-  turns as improvement. This closely corroborates the proposed ownership and
-  promotion boundary, but does not prove an OSGK slice useful.
-- [Anthropic's trustworthy-agent guidance](https://www.anthropic.com/research/trustworthy-agents),
-  inspected 2026-08-30, treats the harness as the home of instructions and
-  guardrails and keeps meaningful human control over consequential actions.
-  This supports the machine/agent/owner separation, not any OSGK data model.
-- [LangGraph persistence guidance](https://docs.langchain.com/oss/javascript/langgraph/persistence),
-  inspected 2026-08-30, distinguishes thread checkpoints from longer-lived
-  stores and demonstrates explicit state, inspection, interruption, and
-  recovery patterns. It is evidence that those runtime patterns exist, not a
-  reason for OSGK to add persistence. OSGK can derive its initial report on
-  demand from canonical records.
-- [Temporal documentation](https://docs.temporal.io/), inspected 2026-08-30,
-  demonstrates the value of durable execution for processes that must resume
-  across failures. That precedent becomes relevant only if successful
-  lower-level OSGK automation exposes a real durable-orchestration problem.
-
-Independent evidence converges on structured, validated state and explicit
-control boundaries. No single paper, vendor framework, social-media summary,
-or failed experiment determines this strategy.
-
-## Ownership boundary
-
-### Machine-owned candidates
-
-A machine may own only a result deterministically derivable from explicit
-inputs and stable authoritative sources. Candidate facts include:
-
-- OpenSpec runtime version and identity, Doctor health, schema, package-owned
-  templates, schema-reported artifact paths, planning completion, action
-  context, and nested task progress;
-- Git HEAD, branch, worktree state, exact ancestry or equality relationships,
-  and other explicitly defined checkpoint facts;
-- presence and deterministic structural validity of required planning objects;
-- supported configuration-value validation, including an explicitly recorded
-  reviewer configuration;
-- existence, equality, freshness, compatibility, and deterministic
-  cross-record conflicts;
-- source provenance and deterministic blockers; and
-- for a later separately justified mutation, idempotency and duplicate-effect
-  checks.
-
-Missing, stale, unsupported, malformed, or conflicting information produces
-`unknown`, `conflict`, or `deterministic_blocker`. The machine must not infer
-semantic meaning from loose prose merely to fill a field.
-
-### Agent-owned responsibilities
-
-Agents retain owner-intent interpretation, substantive plan quality, evidence
-applicability and sufficiency, protected meaning, outcome-preserving correction
-judgment, review findings, architecture and design recommendations,
-documentation effectiveness, roadmap alternatives, and strategy.
-
-### Owner-owned responsibilities
-
-Only the owner supplies lifecycle authority, approval, Human Acceptance,
-waiver or risk acceptance, protected planning approval, consequential scope or
-strategy decisions, and reviewer choice when no current applicable choice is
-already recorded. A machine may report that Change Execute is structurally the
-recorded next action. It may not report that Change Execute is authorized.
-
-## Current-action-state hypothesis and limits
-
-The long-term hypothesis is a small deterministic Governance current-action
-state: a versioned, on-demand composition that exposes the procedure identity,
-explicit target, mechanically current lifecycle and artifact facts, checkpoint
-facts, pending mechanical work, blockers, conflicts, unknowns, provenance, and
-latest machine observation needed for one bounded action.
-
-Durable owner Directions, roadmaps, proposals, designs, tasks, specifications,
-reviews, evidence, findings, Human Acceptance, waivers, Git, and accepted
-specifications remain canonical. The current-action state references them and
-is replaceable. It is not a persistent database, authority record, event log,
-conversation replacement, or second lifecycle state system.
-
-The roadmap does not commit to persistent storage, event sourcing, state-patch
-execution, conversation-history elimination, durable multi-agent sequencing,
-retry infrastructure, or a workflow runtime. Those remain later possibilities
-only if lower levels expose a concrete unresolved problem whose value can
-repay their cost.
-
-### Qualification architecture boundary
-
-The current-action-state hypothesis has four deliberately separate layers:
-
-1. **Shared deterministic qualification primitives** compose existing
-   authoritative suppliers into narrowly defined source probes for runtime,
-   schema, artifacts, tasks, configuration, provenance, compatibility,
-   conflicts, and unknowns.
-2. **A shared versioned fact contract** exposes neutral facts and mechanical
-   blockers without naming a lifecycle decision, interpreting prose, or
-   granting authority.
-3. **An action-specific qualification policy** selects the facts and
-   structural rules applicable to one explicitly requested action. The first
-   policy is Plan Review only.
-4. **A thin report adapter** exposes the selected facts and policy result to an
-   agent through JSON, a CLI, or another replaceable interface.
-
-The qualified Governance frame supplies the explicit target and requested
-action. Repository state may corroborate or conflict with that input; the
-qualification capability must not discover lifecycle phase, authority, or
-permission from Git or OpenSpec state. Canonical procedure sources remain the
-owners of rules. The fact contract source-references them rather than copying
-their prose into a parallel compiled rule system.
-
-This boundary designs the first slice for reuse without implementing a general
-lifecycle framework. The first change may implement only primitives and facts
-required by its Plan Review scenario, must keep neutral primitives separate
-from Plan Review policy, and must implement no Change Initiate, Execute,
-Change Review, Change Complete, or other workflow policy. A second consumer
-requires its own Level-0 eligibility evidence and later roadmap authority.
-
-The first explicit operation is `plan-review.preflight`, not Plan Review as a
-whole. Entry supplies the already qualified target, action, review provenance,
-and authority reference. The operation checks only deterministic Preflight
-facts and structural blockers. Stage 1 inspection, findings, evidence
-sufficiency, and plan-quality judgment remain agent-owned; Stage 2 disposition,
-protected-meaning assessment, correction routing, and readiness judgment also
-remain agent-owned. Any later `plan-review.stage-1-context` or Stage 2 support
-is a new candidate that starts at Level 0.
-
-### Human-readable deterministic rule contract
-
-The deterministic configuration surface must be understandable without the
-earlier research vocabulary. It must project reproducibly into both the
-machine contract and a normal human reference. The first implementation plan
-must choose one repository-native, schema-validated source manifest and use
-plain fields that answer these questions:
-
-| Plain question | Minimum fields and meaning |
-| --- | --- |
-| Which rule is this? | Contract version, stable rule ID, and supported OpenSpec, schema, or configuration versions |
-| When does it run? | Explicit action and operation, required input conditions, and conditions under which the rule does not apply |
-| Where does the rule come from? | Canonical source path and stable anchor plus a short purpose; reference the source instead of copying the complete rule |
-| What does it read and check? | Authoritative supplier, named inputs, deterministic check ID, exact derivation inputs, and precedence where sources can disagree |
-| What did it find? | Observed result, source identities, observation time or hash when useful, freshness rule, limitations, and one of `fact`, `unknown`, `conflict`, or `deterministic_blocker` |
-| What may happen because of it? | The allowed mechanical consequence, safe remediation or next lookup, and an explicit statement of the judgments and owner decisions the machine cannot make |
-| How is it shown to a maintainer? | Short explanation, display order or group, and flowchart connection only where the connection improves understanding |
-
-A proposed field or rule is admitted only if a maintainer can explain its
-specific value to `plan-review.preflight` in this plain form. If the field
-does not support a needed fact, diagnosis, blocker, or boundary, leave it out.
-The implementation plan must not introduce specialist categories merely to
-make the schema appear complete.
-
-Complex extraction and validation remain in tested code addressed by stable
-check IDs; the manifest must not become a programming language. Canonical
-standards and accepted specifications remain the normative semantic owners;
-the manifest is canonical only for their bounded deterministic
-representation. Generated JSON and one generated Markdown reference containing
-both a readable rule catalog and a Mermaid or equivalently maintainable
-flowchart are the minimum derived projections. They carry the manifest/contract
-version and source identity, reject manual drift, and never become independent
-rule owners.
-
-Every configured rule needs ordinary known-answer coverage for applicability,
-valid, missing, stale, conflicting, unsupported, false-authority, and
-projection-consistency behavior as applicable. Do not construct an independent
-oracle or complete-lifecycle conformance program for the first slice.
-
-### First-slice source boundary
-
-The roadmap owns the source boundary, not the complete field design. Item 2's
-future `design.md` must define each admitted field's schema, authoritative
-source, existing supplier, exact derivation, semantic boundary, and failure
-behavior.
-
-The first slice may use only:
-
-- explicit caller input for the target and `plan-review.preflight` operation;
-- existing OSGK preflight results;
-- OpenSpec structured status and Apply-instruction facts;
-- required planning-object presence and narrow structural checks; and
-- explicitly recorded reviewer-configuration presence and supported-value
-  checks.
-
-Git/checkpoint interpretation and roadmap or lifecycle facts derived from
-loose prose remain deferred. Repository state must not establish phase,
-authority, acceptance, or strategy. The Item 2 plan may narrow this list but
-must not broaden it without a roadmap correction. This keeps field evolution
-with the change that implements it and avoids synchronizing implementation
-detail back into the roadmap.
-
-## Reusable automation-graduation ladder
-
-### Level 0 — Agent owned
-
-Identify one real repeated burden, inconsistency, or failure. Establish whether
-the responsibility is genuinely deterministic, name authoritative sources,
-and state what remains semantic. A responsibility may remain permanently at
-Level 0.
-
-### Level 1 — Read-only report
-
-Emit only deterministic facts, provenance, conflicts, unknowns, and possible
-mechanical blockers through a versioned machine-readable contract. Perform no
-mutation, lifecycle authorization, or semantic decision.
-
-### Level 2 — Mechanical validation
-
-Only after reliable Level-1 use may a field become an automatically consumed
-deterministic gate. A structural blocker can prevent a false structural pass;
-the agent still owns the substantive review.
-
-### Level 3 — Action preparation
-
-Only after a Level-2 gate creates observed value may code prepare bounded
-mechanical inputs or context for the next operation. Preparation grants no
-permission.
-
-### Level 4 — Idempotent mutation
-
-Only project evidence of a repeated mechanical effect can justify mutation.
-Require explicit authority, an exact mutation contract, idempotency,
-duplicate-effect protection, recovery, external-effect boundaries,
-verification, and rollback or safe failure as applicable.
-
-### Level 5 — Deterministic orchestration
-
-Consider durable continuation, multi-agent sequencing, retry control, or a
-workflow runtime only after lower levels demonstrate a remaining orchestration
-problem. Do not introduce infrastructure in anticipation of future need.
-
-A candidate can stop permanently at any level. Technical feasibility never
-promotes it.
-
-## Evidence model for every slice
-
-### A. Eligibility
-
-Before implementation, require a real project problem, a sufficiently
-deterministic responsibility, authoritative sources, explicit semantic
-exclusions, and a plausible useful outcome. Otherwise leave it Level 0.
-
-### B. Contract verification
-
-After separately authorized implementation, use ordinary software tests for
-known-answer valid, missing, stale, conflicting, unsupported-version/schema,
-malformed-source, false-authority, and exact-provenance cases. Every
-decision-relevant output must be explainable from its source and rule. Do not
-construct a historical experimental corpus unless a later specific claim
-cannot be answered more cheaply.
-
-### C. Shadow use on naturally occurring work
-
-Naturally occurring shadow qualification is ordinary product validation, not
-a controlled scored experiment. It does not invoke experiment-readiness
-machinery unless a later plan explicitly chooses a comparative causal
-experiment that requires it.
-
-Before shadow observations can influence retention or promotion, record only:
-
-- which report fields are being qualified;
-- what naturally occurring use counts;
-- what makes each field supported, contradicted, or inconclusive;
-- how false and missed blockers are handled;
-- the cost and stop boundary; and
-- who decides whether to retain, refine, promote, or remove the capability.
-
-The Level-1 implementation plan may record this lightweight contract, or Item
-3 must record it before decision-bearing shadow use. Normal change evidence
-ownership applies; do not create a separate experimental evidence system.
-Earlier or incidental observations remain useful context but cannot by
-themselves promote mandatory behavior.
-
-Then run the capability while existing Governance remains authoritative.
-Observe factual correctness, false and missed blockers, useful
-inconsistencies, remaining agent reconstruction, corrective exchanges avoided
-or introduced, owner burden, maintenance difficulty, and any semantic decision
-the code attempted to own. Use the smallest proportional set of naturally
-occurring qualifying cases; no universal count is required.
-
-### D. Promotion decision
-
-Retain as advisory, refine, promote to a mechanical gate, or remove. Promotion
-requires local evidence against the lightweight qualification contract. A
-confirmed false-authority result, false blocker, or missed deterministic blocker
-for a candidate field prevents its promotion until correction and fresh
-qualification; inconclusive evidence cannot make behavior mandatory. External
-evidence can justify bounded exploration but cannot qualify mandatory
-Governance behavior.
+- **Audience:** Governance Kit owners and maintainers who need agents to carry
+  repeatable governed work without repeatedly reconstructing mechanical facts
+  or loading every potentially relevant rule at task entry.
+- **Functional outcome:** Incrementally migrate eligible, bounded agent tasks
+  to explicit task contracts. Each contract owns only its task procedure and
+  composes neutral qualified facts with explicitly bound rules that remain
+  canonically owned by Governance, standards, accepted specifications, or
+  another proper source.
+- **Next usable state:** A shadow `plan-review.preflight` task contract selects
+  the facts and shared rules needed for Preflight, delivers them progressively,
+  preserves semantic and authority boundaries, and produces a typed structural
+  handoff that a fresh Stage 1 agent can use without narrowing its independent
+  substantive review.
+- **Terminal truth:** Some Governance responsibilities may remain permanently
+  prose-led, semantic, or owner-controlled. A candidate may be refined,
+  retained in shadow, promoted for its exact bounded task, removed, or left
+  legacy. No result promotes another task, fact, lifecycle gate, or automation
+  level automatically.
+
+## Strategic interpretation of completed evidence
+
+### Item 2 established a credible neutral fact substrate
+
+The completed Level-1 producer is technically credible within its tested
+conditions. Its valid qualification route independently supported the
+represented fact values. Its versioned machine contract, source provenance,
+`fact`, `unknown`, `conflict`, and `deterministic_blocker` result classes,
+fail-closed behavior, and advisory authority limits remain useful evidence.
+
+This does not establish that all facts belong in every agent task, that the
+catalog is an effective instruction surface, or that any fact may become an
+automatic lifecycle gate. Technical correctness and task usefulness remain
+separate claims.
+
+### Item 3 blocked the generic report as an automatic task interface
+
+Item 3 is complete. The accurate Level-1 substrate remains available as an
+optional advisory diagnostic, but the current generic report and catalog are
+not qualified for automatic Plan Review consumption.
+
+One method-valid blind case failed semantic parity: the packet-assisted arm
+missed a material cross-section coherence defect that the packet-free arm
+found. The result blocks automatic consumption, permanent wrapping, Level-2
+promotion, and productivity or behavioral-benefit claims for the current
+interface. It does not prove packet causality, general agent degradation, or a
+defect in the independently supported fact values.
+
+The owner feedback and completed Change Review preserve several live
+explanations. The neutral catalog presents unlike observations with too much
+equal weight, repeats common contract language, and often foregrounds supplier
+mechanics rather than practical task meaning. It was intentionally designed
+not to tell lifecycle procedures how to use facts. Task-specific framing,
+catalog clarity, information load, and ordinary model variance therefore
+remain plausible contributors. The evidence cannot select one cause.
+
+### The qualification apparatus became disproportionate
+
+The Item 3 protocol accumulated smoke admission, disclosed and blind pairs,
+history-free clones, adapters, masking, taxonomies, scorers, recovery
+generations, and scoring corrections. Several generations failed because of
+apparatus or protocol defects rather than product facts. A history-free clone
+also removed legitimate Git context and produced a false candidate finding.
+
+These failures are preserved as evidence against controlled comparison as the
+default validation method. They do not erase the valid field-accuracy result
+or the unfavorable semantic-parity observation. They do establish that more
+apparatus and sunk cost are not reasons to run another paired, blind, causal,
+recovery, or route-coverage experiment.
+
+### The evidence principle remains unchanged
+
+Ordinary product qualification should use the cheapest faithful evidence.
+Controlled causal experiments are exceptional and require a practical
+decision that cannot be resolved more cheaply. Negative and inconclusive
+results remain visible. Technical interest, available apparatus, and sunk cost
+do not justify another evidence stage.
+
+## Strategic decision: make the repeatable task the unit of migration
+
+The next architecture hypothesis is a **task contract** for one discrete,
+repeatable agent task. A candidate task has:
+
+1. a stable identity and explicit objective;
+2. explicit inputs and task-owned procedure;
+3. explicit bindings to canonically owned shared rules;
+4. deterministic gates where applicable;
+5. agent-owned semantic judgment points;
+6. owner or current-governed-frame authority points;
+7. stops;
+8. standardized typed output;
+9. a handoff to the next task or lifecycle consumer; and
+10. evidence sufficient to validate its execution.
+
+This is materially different from renaming the earlier report or a generic
+“rule packet.” The report exposes task-neutral observations. A task contract
+explains which observations matter to one task, when shared rules apply, what
+local procedure uses them, what remains semantic or owner-controlled, and what
+typed result the next task receives. It is a composition surface, not a new
+policy store, rule compiler, workflow runtime, or authority source.
+
+Do not assume every Governance activity should become a contract. Keep a task
+legacy when its boundary is incoherent, semantic judgment dominates, rule
+ownership cannot be made reliable, or the contract adds more context and
+maintenance than it removes.
+
+## Architectural layers and ownership
+
+### 1. Neutral deterministic facts
+
+The existing qualification layer answers what was observed, where it came
+from, how it was mechanically derived, which result class applies, and what
+the observation cannot establish. Facts remain reusable across tasks and own
+no lifecycle-specific procedure. They may corroborate or contradict an
+explicit task input. They do not infer authority, approval, semantic quality,
+protected meaning, or strategy.
+
+### 2. Neutral fact catalog
+
+The catalog explains each observation in task-neutral terms: practical general
+meaning, provenance, result classes, limitations, and compact technical
+lineage where useful. It must not hide a Plan Review procedure or duplicate
+task-specific instructions.
+
+A later separately governed correction may simplify this surface by:
+
+- distinguishing report metadata, primary observations, derived consistency
+  checks, structural summaries, and blockers;
+- moving common result-class, precedence, and structural-outcome text to
+  contract-level sections;
+- giving each fact a concise practical meaning; and
+- keeping detailed lineage in compact technical provenance.
+
+A complete catalog rewrite is not a prerequisite for the task-contract
+hypothesis unless the first task cannot be understood without it.
+
+### 3. Canonically owned shared rules
+
+Shared Governance policy stays with its natural canonical owner. Examples
+include governed-frame reliability, authority and scope, outcome preservation,
+protected meaning, review rigor, minimum sufficiency, evidence proportionality,
+documentation obligations, architecture rules, archive applicability,
+reviewer selection, overlap, checkpoint safety, and completion requirements.
+
+Important rules may gain stable identities or stable source anchors where that
+improves reliable binding. Their canonical Governance contract, standard,
+accepted specification, or other proper source remains normative. Do not
+create `rules.json`, a universal rule database, a compiled Governance model,
+or a second normative rule set.
+
+### 4. Task contract
+
+A task contract composes task-owned procedure, selected facts, shared-rule
+bindings, deterministic gates, judgment ports, authority ports, stops, typed
+output, and handoff. It owns the binding and local task consequence, not the
+shared rule's meaning. It must not copy a shared rule merely for convenience.
+
+### 5. Instantiated task packet
+
+At runtime, a task packet combines the task identity and version, relevant
+current facts, governed-frame inputs, task procedure, applicable shared-rule
+bindings, and output requirements. It uses progressive disclosure instead of
+front-loading every possible fact and rule.
+
+### 6. Typed task result
+
+Each migrated task produces an inspectable structured result that separates
+deterministic claims from semantic judgment. It may record facts consumed,
+mechanical blockers, unknowns and conflicts, agent judgments, authority or
+decision requirements, task conclusions, and the next-task handoff.
+
+A typed result neither creates authority nor transitions the lifecycle. The
+owning Governance procedure and current governed frame retain those decisions.
+
+## Bind shared rules without copying them
+
+A first-class binding answers:
+
+- which canonical shared rule applies and who owns it;
+- at which task step or judgment it applies;
+- its trigger or condition;
+- the task input, gate, or judgment it governs;
+- the local consequence, output, stop, or handoff it affects;
+- whether the agent needs a reference, concise canonical projection, or the
+  complete source section; and
+- what remains semantic or owner-controlled.
+
+The relationship is:
+
+`canonical shared rule -> task binding -> local task consequence`
+
+It is not a copied task-specific rewrite. A task contract may state a local
+action such as “stop Preflight when the selected reviewer configuration is
+unsupported,” but the reviewer-selection standard continues to own supported
+choices and selection meaning.
+
+### Deliver shared rules just in time
+
+The candidate must evaluate just-in-time rule delivery instead of loading
+every Governance standard at task entry. Each binding selects one mode:
+
+1. **Reference:** Supply the stable identity and source when validated current
+   context already contains the rule or traceability alone is sufficient. A
+   reference never substitutes for a consequential semantic read that the
+   binding requires.
+2. **Concise canonical projection:** Supply a representation maintained by the
+   canonical owner or reproducibly derived and validated from it. The
+   projection identifies its canonical owner, carries a checkable current
+   source identity or anchor, and fails closed when current correspondence
+   cannot be established.
+3. **Load canonical source:** Require the agent to inspect the exact owning
+   section before a consequential semantic judgment. The contract states when
+   and why the source is required.
+
+Progressive disclosure must not hide a consequential rule. The task contract
+must make the trigger and required delivery mode inspectable before the local
+decision occurs.
+
+### Grow a derived rule-dependency view
+
+Task migration should progressively make shared-rule ownership inspectable
+without centralizing policy. Derived navigation or evidence may answer:
+
+- for a shared rule: its canonical owner, task consumers, task steps, local
+  purposes, delivery modes, broken anchors, and possible competing owners;
+- for a task: facts consumed, task-owned rules, shared-rule bindings, remaining
+  agent judgments, and remaining owner decisions; and
+- across the system: rule-to-task consumers, task-to-rule dependencies, orphan
+  rules, suspicious duplicates, and competing owners.
+
+These indexes are derived and replaceable. They are never normative owners,
+registries that grant authority, or a prerequisite for the first task.
+
+## Coexist with written skills during migration
+
+Each bounded task uses one explicit state.
+
+### Legacy
+
+The written skill or procedure owns the task. No task contract exists.
+
+### Candidate / shadow
+
+A task contract represents the bounded task under qualification. The written
+procedure remains authoritative. Synthetic work and agent-managed operational
+shadow may use the candidate. Any disagreement resolves against current
+canonical instructions.
+
+### Contract-owned
+
+Only after successful qualification and explicit owner promotion does the task
+contract become the canonical operational owner of that bounded task
+interface and procedure. The written skill becomes a thin invoker,
+orientation layer, or generated human projection for that subtask. Duplicated
+task-specific procedure is removed or reduced to local trigger, consequence,
+and reference. Shared rules remain canonically owned outside the contract.
+
+### Further migration
+
+Every additional task starts again at Level 0. Success for Preflight does not
+qualify Plan Review Stage 1, Stage 2, Change Review, Change Complete, or any
+other lifecycle work.
+
+For each migrated task, inventory its facts and rules, identify each shared
+rule's proper owner, correct only the ownership defects necessary for a
+coherent contract, bind to the surviving owners, and maintain a task-to-rule
+dependency view. Do not normalize the complete rule corpus before product
+evidence exists. A broader consolidation may be reconsidered only after
+several contracts expose actual systemic duplication.
+
+## Preserve the governed frame as a shared context boundary
+
+Current Governance remains authoritative for the governed frame. A task packet
+may contain machine-qualified frame evidence, caller or conversation inputs,
+authority references, approved scope, checkpoint facts, and explicit unknowns
+or conflicts.
+
+Machine facts may corroborate or contradict those inputs. They may not
+independently infer current phase, owner authority, approval, Human Acceptance,
+protected meaning, or strategy. A task result may prepare the mechanically
+supported part of a handoff, but the current Governance owner remains
+responsible for the complete governed frame.
+
+## First candidate: `plan-review.preflight`
+
+Current evidence supports `plan-review.preflight` as the cheapest valuable
+first candidate. The fact engine exists; Item 3 exposed a specific consumption
+and interface problem; Preflight is discrete and repeatable; it has meaningful
+deterministic inputs; it already hands work to Stage 1; and its semantic and
+authority exclusions are reasonably clear.
+
+### Exact candidate boundary
+
+The candidate owns the complete canonical Preflight task it could eventually
+replace. Its procedure includes:
+
+- receiving the qualified Plan Review target and governed-frame inputs;
+- verifying the review baseline, changed-surface and claim map, evidence
+  dependencies, and limitations;
+- selecting and consuming applicable deterministic structural facts;
+- identifying mechanical unknowns, conflicts, and blockers;
+- applying task-owned structural procedure;
+- invoking and binding the shared rules needed during Preflight;
+- making agent-owned coverage and rigor classifications, Stage 1 mode
+  selection, and contained-packet sufficiency judgments;
+- producing a typed Preflight result; and
+- producing the Stage 1 structural handoff.
+
+Deterministic facts support those agent judgments; they never replace them or
+turn semantic classifications into machine facts.
+
+It does not own Stage 1 substantive inspection, evidence applicability or
+sufficiency judgment, protected-meaning assessment, architecture
+recommendation, documentation-quality judgment, Stage 2 disposition,
+correction routing, lifecycle authority, acceptance, or readiness. Stage 1 and
+Stage 2 remain written tasks unless each is separately qualified later.
+
+### Select facts for the task instead of dumping the catalog
+
+The first plan must justify each admitted fact by its Preflight use. Primary
+task inputs are likely to include request and change identity, schema
+agreement, artifact paths and structural artifact state, action context,
+planning structural completion, Documentation Plan presence, Evidence and
+Acceptance Plan presence, and reviewer configuration.
+
+Conditional diagnostic inputs are likely to include OpenSpec runtime identity,
+Doctor health, template information, detailed task progress, items, and state,
+and detailed provenance. Expose them prominently only when a task step or
+diagnostic condition makes them relevant.
+
+This classification is an initial roadmap hypothesis, not a frozen field
+design. The future change plan owns exact field admission and may narrow it
+without a roadmap correction; broadening beyond the first candidate's
+structural boundary requires Roadmap Develop.
+
+### Preserve Stage 1 semantic breadth
+
+The unfavorable blind evidence is a mandatory design constraint. Qualified
+structural facts replace only their named reconstruction work. They must not
+narrow Stage 1's full independent semantic obligations.
+
+The typed Preflight result and handoff must explicitly preserve Stage 1's
+responsibility for applicable owner and roadmap alignment, outcome
+completeness, semantic coherence, evidence applicability and sufficiency,
+cross-section contradictions, architecture and design judgment, alternatives
+and minimum sufficiency, documentation quality, archive applicability, and
+protected meaning. The contract references the canonical Stage 1 procedure;
+it does not copy that procedure.
+
+## Qualify a candidate with proportional agent-managed evidence
+
+Codex may run the qualification work with fresh verifier agents. The owner
+retains consequential promotion, acceptance, scope, and strategy decisions.
+The default question is whether an agent can understand and execute the task
+contract, preserve semantic and authority boundaries, and produce the expected
+typed result—not whether one stochastic treatment beats a control.
+
+### Phase 0 — Static contract verification
+
+Without model evaluation, check task schema, source identities, fact and
+shared-rule bindings, task-owned versus shared-rule ownership, source anchors,
+deterministic gates, semantic and authority exclusions, typed output, handoff,
+generated projections, and absence of duplicated canonical policy.
+
+### Phase 1 — Comprehension canary
+
+Give one fresh agent the candidate contract and one representative instantiated
+packet. Require a typed comprehension result that identifies the objective,
+the meaning and task-specific role of each input, the point at which each rule
+enters, behavior for every result class, remaining agent judgments and owner
+decisions, stops, output, and next-task handoff. Compare it with frozen known
+answers. A failure stops before behavioral qualification.
+
+### Phase 2 — Synthetic execution
+
+Use the smallest useful fixed cases: valid ordinary state, a mechanical
+blocker or conflict, and a mixed structural and semantic case. The mixed case
+contains one condition visible through deterministic facts and one separate
+material semantic issue outside those facts.
+
+Run candidate Preflight first, then give its typed result to a fresh Stage 1
+agent using the existing canonical written Stage 1 procedure. Passing requires
+correct structural handling and preservation and detection of the unrelated
+semantic obligation. Frozen known facts and obligations are ground truth;
+another stochastic packet-free agent is not.
+
+### Phase 3 — Independent verification
+
+A distinct verifier checks deterministic fact and result accuracy, false or
+missed blockers, schema validity, shared-rule application, authority behavior,
+prohibited conclusions, required semantic-handoff breadth, and policy
+nonduplication. No chain of thought or transcript retention is required.
+
+### Phase 4 — Agent-managed operational shadow
+
+Only after synthetic qualification passes, use the candidate during one
+genuine authorized Plan Review while the written Preflight remains
+authoritative. Codex and fresh verifier agents may compare the candidate with
+authoritative sources and the written Preflight outcome. Record facts consumed
+without redundant reconstruction, unnecessary rechecks, false or missed
+blockers, semantic narrowing, shared-rule application defects, introduced
+burden, and maintenance problems. The owner need not perform source comparison
+or manual scoring.
+
+### Phase 5 — Owner disposition
+
+The owner chooses retain candidate, refine and requalify, promote the bounded
+task, or remove it. Promotion transfers operational ownership only for
+`plan-review.preflight` and requires a separately governed activation and
+documentation/rule-ownership reconciliation so the written Plan Review skill
+becomes a thin consumer rather than a competing procedural owner.
+
+Do not require packet-free control arms, blind assignment masking,
+treatment/control taxonomies, historical corpus selection, aggregate
+productivity scores, repeated stochastic runs, transcript retention, generic
+scorer infrastructure, or recovery envelopes. A controlled experiment remains
+eligible only if a later genuine causal decision cannot be resolved more
+cheaply and its value repays the apparatus.
+
+### Preserve test-environment fidelity
+
+Prefer small purpose-built synthetic fixtures. When a real repository snapshot
+is necessary, preserve all context legitimately available to the real task,
+including necessary predecessor history. Exclude only later review or outcome
+information that would leak the answer. Record exact limitations. Never create
+a history-free environment when history is part of what the real task could
+inspect.
+
+## Promotion, removal, and common-engine boundaries
+
+Promotion means only that the task contract becomes the canonical owner of the
+bounded `plan-review.preflight` interface and procedure. It does not promote
+every fact to a lifecycle gate, convert Stage 1 or Stage 2, grant mutation or
+authority, orchestrate work, or replace Governance or shared standards.
+
+Promotion requires supported static, comprehension, synthetic, independent,
+and operational-shadow evidence; correct and reproducible deterministic
+outputs; no invented or missed mechanical blocker; preserved Stage 1 semantic
+breadth; correct authority behavior; proportionate maintenance; explicit owner
+promotion; and reconciliation that removes the duplicate written procedure.
+
+Refine and requalify when the candidate has a correctable bounded defect.
+Retain in shadow when it remains informative but promotion evidence is
+insufficient. Remove or keep the task legacy when boundaries remain
+incoherent, rule ownership is ambiguous, semantic judgment dominates,
+contracts add more context than they remove, qualification costs exceed likely
+benefit, semantic behavior narrows unsafely, or maintenance exceeds the
+repeated burden solved.
+
+Do not build or commit to a generic task engine. The first candidate may use
+repository-native representations and existing internal agent dispatch. Only
+after at least two distinct task contracts have been successfully activated
+and expose materially similar needs may Roadmap Develop reconsider a loader,
+shared-rule resolver, packet renderer, typed-result validator, registry, or
+common harness. Extract only demonstrated common behavior; do not pre-model
+the Governance lifecycle.
 
 ## Minimum conditional sequence
 
@@ -436,234 +468,163 @@ Governance behavior.
 - **Outcome:** Preserve the owner-confirmed parent outcome and burden boundary
   so local task, apparatus, evidence, or terminal-state success cannot be
   mistaken for whole-outcome success.
-- **Why retained:** Every later automation slice needs this invariant. A
-  machine-checked local fact remains subordinate to the owner-confirmed result.
+- **Why first:** Every later automation result must remain subordinate to the
+  owner-confirmed parent outcome.
+- **Dependencies and boundaries:** No automation dependency; it changed shared
+  outcome-preservation rules without creating deterministic machinery.
+- **Primary real-use scenario:** A governed delivery with a locally successful
+  task or evidence stage remains unfinished when the confirmed parent outcome
+  has not been achieved.
 
-### 2. Deliver shared qualification primitives through a Level-1 Plan Review Preflight structural report
-
-- **Status:** Done; delivery, bounded Change Review, Human Acceptance, and
-  completion passed.
-- **Change:**
-  [`deliver-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-deliver-plan-review-preflight-report/proposal.md)
-- **Outcome:** Implement the minimum shared deterministic qualification
-  primitives and neutral versioned fact contract needed by one read-only Plan
-  Review Preflight policy and advisory report. The report accepts an explicit
-  change identity, `plan-review` action, `preflight` operation, and qualified-
-  frame reference; reuses OpenSpec status, Apply instructions, and OSGK
-  preflight; and reports only the initial field groups admitted below.
-- **Initial contract:** OpenSpec runtime/health/schema/template facts; change
-  identity; schema-reported artifact paths; planning completion; action
-  context; nested task progress; presence and narrowly defined structural
-  validity of the Documentation Plan and Evidence and Acceptance Plan; explicit
-  reviewer-configuration presence and supported-value validity; provenance;
-  conflicts; unknowns; and deterministic blockers.
-- **Explicit exclusions:** No substantive plan-quality judgment, semantic
-  evidence sufficiency, protected-meaning interpretation, terminal-evidence
-  reconciliation from loose prose, roadmap/checkpoint inference, phase,
-  authority, execution approval, Human Acceptance, or strategy. No Stage 1
-  review packet, finding, evidence assessment, Stage 2 disposition, correction
-  route, or readiness conclusion.
-- **Configuration and projections:** Deliver one plain-language,
-  schema-validated deterministic rule manifest containing only the initial
-  Preflight rules, plus reproducible JSON and one generated Markdown reference
-  containing the human rule catalog and a flow projection where it improves
-  understanding. Generated views identify their manifest/contract version and
-  reject manual drift. The manifest references each canonical rule source and
-  does not restate its complete prose. The earlier four-category research lens
-  is not a required schema, API, documentation, or flowchart structure.
-- **Reuse boundary:** Runtime/schema, structured artifact/task,
-  configuration, provenance, conflict, and unknown probes use neutral names
-  and interfaces when their derivation is not Plan Review-specific. The Plan
-  Review policy alone owns which of those facts apply to this action and its
-  required-object structural blockers. No other lifecycle policy, universal
-  action schema, procedure compiler, or speculative field is implemented.
-- **Primary real-use scenario:** During a naturally occurring Plan Review, run
-  the report before substantive assessment. It must truthfully identify a
-  missing required planning object or invalid explicit reviewer configuration,
-  explain the source and rule, and leave the reviewer to judge plan quality
-  and the owner to supply authority.
-- **Why this is the cheapest faithful first slice:** Direct project evidence
-  shows these omissions and configuration conditions were missed; current
-  structured suppliers already provide most inputs; the remaining checks are
-  narrow and mechanically testable. Git, roadmap, terminal-history, mutation,
-  and orchestration concerns would enlarge the first contract without being
-  necessary to create a useful state.
-- **Compared with direct lifecycle-consumer correction:** Strengthening Change
-  Initiate and Plan Review prose and focused fixtures is the cheapest way to
-  make their existing agent duties explicit, and remains worthwhile for
-  semantic recovery and terminal-evidence reconciliation. It does not make the
-  deterministic presence/configuration facts reusable or machine checked and
-  therefore cannot by itself reach this roadmap's next usable state. A general
-  plan parser would be broader and more brittle. The selected minimum is one
-  shared deterministic structural-check contract, exposed first as the
-  advisory report; Change Initiate and Plan Review keep their existing
-  procedural requirements and must not implement duplicate rule logic. Only
-  locally qualified fields may later be consumed by either lifecycle as a
-  Level-2 gate.
-- **Boundaries:** One coherent future OpenSpec change must include the
-  contract, implementation, ordinary tests, documentation, and evidence needed
-  for an advisory report, and may record the lightweight shadow qualification
-  contract if later observations are intended to carry decision weight. The
-  shared primitive/fact contract owns neutral derivation rules; the Plan Review
-  policy owns only action-specific applicability and structural rules; neither
-  the report adapter nor a lifecycle skill may duplicate them. A CLI may be a
-  thin adapter. This roadmap supplies no Change Initiate or implementation
-  authority.
-
-### 3. Shadow-qualify and disposition the first slice
+### 2. Deliver the Level-1 Plan Review fact substrate
 
 - **Status:** Done; delivery, Change Review, Human Acceptance, and completion
   passed.
 - **Change:**
-  [`shadow-qualify-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-shadow-qualify-plan-review-preflight-report/proposal.md)
-- **Outcome:** Retained the accurate Level-1 advisory fact substrate for
-  separately governed future work. The current generic report/catalog was not
-  qualified as an automatically consumed Plan Review task interface; no field
-  was promoted and no utility claim was accepted.
-- **Primary real-use scenario:** Compare report fields with authoritative
-  sources during real Plan Reviews and record false blockers, missed blockers,
-  avoided reconstruction, introduced burden, semantic overreach, and
-  maintenance effects. Existing Governance remains authoritative throughout
-  shadow use.
-- **Positive signal for promotion:** The candidate fields are supported during
-  qualifying real use, catch a useful inconsistency or credibly avoid repeated
-  reconstruction, stay within the recorded cost boundary, and have no
-  unresolved false-authority result, false blocker, or missed deterministic
-  blocker. A defect blocks that field's promotion pending correction and fresh
-  qualification; insufficient real use is inconclusive, not a pass.
-- **Stop or remove:** Remove or keep advisory when the report is unreliable,
-  duplicates readily available output without practical benefit, increases
-  owner/agent burden, requires semantic prose inference, or costs more to
-  maintain than the risk it protects.
-- **Boundaries:** Promotion changes only the locally evidenced structural
-  fields. It does not automatically broaden the report, select the next
-  candidate, or authorize Level 3.
+  [`deliver-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-deliver-plan-review-preflight-report/proposal.md)
+- **Outcome:** Delivered the technically credible neutral deterministic fact
+  producer, machine contract, provenance, result classes, fail-closed
+  behavior, advisory report, and neutral catalog.
+- **Boundary:** Technical credibility within tested conditions, not automatic
+  task consumption or Level-2 eligibility.
+- **Why second:** Later task-interface work needs a trustworthy neutral fact
+  substrate before it can test selection, instruction, or handoff behavior.
+- **Dependencies and boundaries:** Depends on Item 1's outcome invariant. It
+  delivered read-only facts and no lifecycle authority or automatic gate.
+- **Primary real-use scenario:** An agent or verifier compares the advisory
+  report with canonical Plan Review inputs and can trace each structural fact,
+  unknown, conflict, or blocker to its source and deterministic rule.
 
-After Item 3, Roadmap Develop must select any next deterministic responsibility
-from observed governed-work evidence. No next candidate is precommitted. It
-starts again at Level 0 and may stop there. Mutation and orchestration remain
-deferred until prior levels expose and qualify a real need.
+### 3. Qualify and disposition the generic fact delivery
+
+- **Status:** Done; delivery, Change Review, explicit retain-advisory Human
+  Acceptance, and completion passed.
+- **Change:**
+  [`shadow-qualify-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-shadow-qualify-plan-review-preflight-report/proposal.md)
+- **Outcome:** Retained the accurate advisory fact substrate but did not
+  qualify the generic report/catalog as an automatically consumed Plan Review
+  task interface. No field was promoted and no utility claim was accepted.
+- **Preserved evidence:** One valid blind case failed semantic parity; packet
+  causality and general degradation remain unestablished; catalog clarity,
+  information load, task framing, and model variance remain live; the
+  history-free fixture caused a false finding; and apparatus cost argues
+  against controlled comparison as the default.
+- **Why third:** Fact accuracy did not answer whether the generic report and
+  catalog were a safe or useful agent-task interface.
+- **Dependencies and boundaries:** Depends on Item 2. It retained the neutral
+  substrate but promoted no fact, wrapper, lifecycle hook, or utility claim.
+- **Primary real-use scenario:** A fresh review agent receives the generic
+  delivery while canonical review remains authoritative, allowing accuracy,
+  semantic breadth, authority behavior, and burden to be observed separately.
+
+### 4. Define and synthetically qualify the first task-contract candidate
+
+- **Status:** Ready.
+- **Outcome:** Create a shadow `plan-review.preflight` task contract using
+  repository-native representations, explicit shared-rule bindings,
+  just-in-time rule delivery, selected facts, typed output, and a Stage 1
+  handoff. Complete static verification, comprehension canary, fixed synthetic
+  execution, and independent verification.
+- **Why now:** It responds directly to Item 3's unqualified interface and
+  tests the semantic-narrowing risk and task-framing hypothesis while reusing
+  the credible Item 2 substrate. Its independent value is an inspectable
+  safety decision before genuine shadow use.
+- **Primary real-use scenario:** A Governance maintainer uses the candidate's
+  static, comprehension, synthetic, and independent-verifier results to decide
+  whether entering an operational shadow is safe and justified. In the key
+  synthetic proof, candidate Preflight handles the known structural condition
+  and a fresh written-procedure Stage 1 agent still finds the separate known
+  semantic defect.
+- **Dependencies and boundaries:** Depends on Items 2 and 3. Written Preflight
+  remains authoritative; no skill conversion, catalog-wide rewrite, lifecycle
+  gate, generic engine, or genuine Plan Review consumption is included.
+
+### 5. Shadow the candidate on genuine Plan Review and obtain disposition
+
+- **Status:** Proposed.
+- **Outcome:** After Item 4 passes, observe the candidate during one genuine
+  authorized Plan Review, independently verify its typed result and semantic
+  handoff, and present retain, refine, promote, or remove for explicit owner
+  disposition.
+- **Why separate:** Genuine governed work has different authority, evidence,
+  and maintenance consequences from fixed synthetic qualification. Item 4 can
+  stop safely without entering an operational review.
+- **Primary real-use proof:** The candidate correctly handles structural
+  Preflight work without narrowing the authoritative written Stage 1 review or
+  shifting routine source comparison and scoring to the owner.
+- **Dependencies and boundaries:** Depends on successful Item 4 qualification
+  and separate authority for the genuine Plan Review. It records evidence and
+  disposition only. Promotion implementation, skill reconciliation, another
+  task, and generic machinery require later governed action.
+
+If the owner chooses promotion after Item 5, Roadmap Develop must define the
+smallest activation result that transfers only the bounded Preflight procedure
+and removes the competing written owner. Only after that activation succeeds
+may Roadmap Develop select another task from observed governed-work burden.
+The second task is deliberately not precommitted. Only after at least two
+successful activations may common-engine extraction be reconsidered.
 
 ## Cost and stop rules
 
-For every item or candidate ask:
+For every candidate ask:
 
-- What practical decision or usable capability does this create?
-- Is it the cheapest faithful route?
-- What positive signal earns the next level?
-- What exact condition stops or removes it?
-- Is evidence machinery becoming a second product?
-- Can a simpler real-use observation answer the question?
-- Does the work move the owner toward a usable state?
+- What repeated agent burden is being reduced?
+- Is the task sufficiently discrete?
+- Which parts are deterministic and which judgments remain semantic?
+- Which shared rules apply and who owns them?
+- Does the contract bind to those owners instead of copying them?
+- Can relevant rules be delivered just in time without hiding them?
+- What typed result creates value for the next task?
+- Is qualification cheaper than the uncertainty it resolves?
+- Is the contract becoming a second rule system?
+- Is common runtime machinery being introduced before reuse exists?
 
-Stop before safeguards accumulate into apparatus whose complexity exceeds the
-value of the claim. Count design, implementation, tests, fixtures, source
-compatibility, review, shadow observation, diagnosis, and maintenance. Sunk
-cost never justifies another stage.
-
-## Relevant active improvement packets
-
-No packet is adopted or mutated by this roadmap revision. Each remains active
-and advisory.
-
-- [`close-plan-review-obligation-and-terminal-evidence-gaps`](../improvements/bugs/close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md):
-  Directly addresses absent required plan objects, recovery wording, and
-  terminal-evidence fidelity. Item 2 history strengthens its premise. Its
-  non-vacuous required-object rules are an input to the first slice's shared
-  structural contract, while its direct consumer wording and focused fixtures
-  are a parallel opportunity and its recovery and terminal-evidence
-  reconciliation remain agent-owned. It addresses the root Plan Review
-  enforcement gap, but a prose-and-test correction alone does not reach the
-  machine-checked reusable outcome. It is not a prerequisite and is not
-  adopted; future planning must prevent duplicate rules across the shared
-  contract, Change Initiate, and Plan Review.
-- [`bounded-adaptive-experiment-authority`](../improvements/features/bounded-adaptive-experiment-authority/improvement.md):
-  Addresses repeated recovery/authority friction. The increasingly generous
-  failed Item 2 envelopes strengthen that friction evidence but weaken this
-  packet as the answer to the present strategic problem: more recovery did not
-  make the proof-first apparatus proportionate. It treats a symptom of the old
-  experiment route, not the root need for incremental product validation.
-  Defer unless a later worthwhile experiment exposes a bounded authority gap.
-- [`proportional-test-evidence-architecture`](../improvements/features/proportional-test-evidence-architecture/improvement.md):
-  Addresses proof machinery becoming a second product. Item 2 strongly
-  reinforces its premise. Treat it as a parallel portfolio opportunity and a
-  constraint on every automation slice, not as a prerequisite or automatic
-  adoption into this objective.
-- [`operational-documentation-architecture`](../improvements/features/operational-documentation-architecture/improvement.md):
-  Addresses canonical ownership, duplication, consumer relationships, and
-  documentation-neighborhood cost. Heterogeneous historical records and prose
-  reconstruction strengthen its relevance, but documentation correction alone
-  does not compose current deterministic facts. It is a parallel opportunity,
-  not the first-slice root solution.
-- [`strengthen-writing-evaluation-for-human-usability`](../improvements/bugs/strengthen-writing-evaluation-for-human-usability/improvement.md):
-  Addresses prose that is logically reconstructable but hard for maintainers
-  to use. Repeated Item 2 plan revision reinforces the burden signal, but this
-  remains a parallel human-usability correction. It neither substitutes for
-  deterministic checks nor blocks the first slice.
-
-## Disposition of the active static-packet experiment
-
-The prior proof-first Roadmap Item 2 is strategically **superseded**, not Done.
-Its change is archived at
-[`experiment-static-governance-action-packet`](../openspec/changes/archive/2026-08-30-experiment-static-governance-action-packet/proposal.md)
-with its unachieved outcome and limitations preserved.
-
-The truthful disposition is:
-
-> The proof-first static-packet experiment was superseded because setup and
-> apparatus cost became disproportionate and repeatedly prevented observation
-> of the intended packet-value question. Its `Setup invalid` results remain
-> valid historical setup evidence. They neither prove nor disprove
-> deterministic Governance automation.
-
-No further selector, recovery, execution, packet, scoring, or prior Item 3
-action is strategically justified. The later owner-invoked Change Review
-recorded the packet-value claim as `superseded` and unachieved. Human
-Acceptance 1 passed for that truthful record, and the owner waived the missing
-packet-value outcome solely as a completion prerequisite while preserving it
-as a limitation rather than a pass. Change Complete then archived the change
-with `skip_specs` and every limitation intact. These lifecycle actions do not
-mark the old item Done, claim its outcome was achieved, promote
-implementation, or supply authority for the new slice.
+Stop or keep the task legacy when its boundary cannot be made coherent, rule
+ownership remains ambiguous, semantic judgment dominates, context grows,
+qualification machinery exceeds plausible value, semantic behavior narrows,
+or maintenance exceeds the repeated burden solved.
 
 ## Decisions, rejected paths, and revision triggers
 
-- **Selected:** Incremental product validation with one narrow read-only
-  structural slice and a reusable promotion ladder.
-- **Rejected:** Another historical matched experiment as a prerequisite for
-  any automation. Its apparatus has become more expensive than the general
-  claim warrants, and no scored observation exists.
-- **Rejected:** Preserving the old inspector and cold-resume items because of
-  sunk effort. They are broader than the first useful state and assume a
-  retained generator before local product evidence exists.
-- **Rejected:** A broad deterministic kernel, persistent state database,
-  workflow engine, or orchestration framework as the first implementation.
-- **Rejected:** Instruction-only correction as the complete response. Clearer
-  instructions remain valuable, but direct Plan Review evidence shows that
-  stable deterministic obligations can still be missed and repeatedly
-  reconstructed.
-- **Rejected:** Separate structural rule implementations in a report, Change
-  Initiate, and Plan Review. One shared deterministic contract owns admitted
-  rules; lifecycle consumers may use only fields that later earn promotion.
+- **Selected:** Incremental task-contract migration beginning with a shadow
+  and synthetically qualified `plan-review.preflight` candidate.
+- **Rejected:** Treating the generic report/catalog as an automatically
+  consumed task interface. Item 3 did not qualify it.
+- **Rejected:** Making a complete neutral-catalog rewrite a prerequisite. The
+  task contract should supply task meaning; catalog simplification remains
+  separately eligible if comprehension needs it.
+- **Rejected:** Another blind, paired, causal, recovery, or route-coverage
+  experiment. Use direct comprehension and execution against frozen answers.
+- **Rejected:** System-wide rule normalization before the first candidate.
+  Correct only ownership defects encountered by the task.
+- **Rejected:** A central rule database, compiled Governance model, generic
+  task engine, workflow runtime, persistent state service, telemetry system,
+  registry, or orchestration platform before demonstrated reuse.
+- **Rejected:** Converting all Governance prose to contracts. Semantic policy,
+  rationale, cross-task rules, and owner-controlled responsibilities remain
+  prose-led where appropriate.
 
-Revisit the strategy when OpenSpec supplies a materially equivalent report,
-the first slice cannot be expressed without semantic prose inference, contract
-tests expose an unstable source boundary, shadow evidence shows no useful
-local value, maintenance cost becomes disproportionate, or successful lower
-levels expose a specific need for preparation, mutation, or orchestration.
+Revisit the selected architecture if the first task cannot bind rules without
+duplicating policy, progressive disclosure hides consequential obligations,
+the mixed synthetic case narrows Stage 1, operational shadow adds more burden
+than it removes, maintenance is disproportionate, or OpenSpec supplies a
+materially equivalent qualified task interface. Reconsider common machinery
+only after at least two activated tasks demonstrate the same need.
 
 ## Review record
 
-Roadmap review evidence is preserved in the
+Roadmap Review evidence is preserved in the
 [dedicated review record](deterministic-governance-action-packets-review.md).
 
 ## Next governed action
 
-The canonical next action is Roadmap Develop to select the next Level-0
-automation candidate from observed governed-work evidence. No candidate is
-precommitted, and this pointer grants no roadmap-development or implementation
-authority.
+The exact next action is owner-authorized Change Initiate for Item 4, “Define
+and synthetically qualify the first task-contract candidate.” This Roadmap
+Develop action does not authorize or begin it.
 
-The roadmap strategy has been reconsidered using proportional local and
-external evidence. No deterministic-kernel implementation or further Item 2
-experiment execution has been authorized by this Direction.
+The roadmap now defines an incremental task-contract architecture in which
+task-owned procedure composes neutral qualified facts with explicitly bound,
+canonically owned shared rules. Shared Governance policy remains outside task
+contracts; relevant rules are referenced or supplied at the point of use. No
+task contract, shared-rule engine, generic task runtime, or further behavioral
+experiment has been implemented or authorized by this Roadmap Develop action.

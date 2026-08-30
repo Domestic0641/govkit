@@ -1,48 +1,45 @@
-# Lightweight shadow qualification roadmap review
+# Incremental task-contract architecture roadmap review
 
 This project-owned record holds the current reviewed baseline for the
 [incremental deterministic Governance automation roadmap](deterministic-governance-action-packets-roadmap.md).
-It is operational evidence, not canonical strategy or lifecycle authority. The
-complete validation-and-ownership correction episode is preserved in the
-[roadmap review archive](reviews/archive/2026-08-30-shadow-product-validation-ownership-review.md).
+It is operational evidence, not canonical strategy or lifecycle authority.
+The complete review episode is preserved in the
+[roadmap review archive](reviews/archive/2026-08-30-incremental-task-contract-architecture-review.md).
 
 ## Current reviewed baseline
 
-- **Result:** Stable after automatic bounded Focused Roadmap Review and an
-  isolated Fresh Reader with no material finding.
-- **Authoring base:** Reviewed plain-language checkpoint `0250fde`.
-- **Frozen authoring checkpoint:** `2603427`; the final amended `roadmap:`
+- **Result:** Stable after automatic Deep Roadmap Review, four accepted and
+  resolved findings, bounded verification, focused validation, and a passing
+  Fresh Reader.
+- **Authoring base:** `2ce80bc317a9aa71e2db194a1ac364be61766d3d`.
+- **Frozen authoring checkpoint:**
+  `621428625a96d81373e0c427c6ab9b1e451272b8`; the final amended `roadmap:`
   checkpoint is reported by the Roadmap Develop handoff.
-- **Operation:** The first slice is exactly `plan-review.preflight`. It accepts
-  qualified-frame inputs and reports deterministic Preflight facts and
-  blockers. Stage 1 and Stage 2 remain outside the slice.
-- **Configuration:** One plain-language, schema-validated manifest owns the
-  bounded deterministic representation. It generates JSON and one Markdown
-  reference containing a readable rule catalog and a flowchart only where the
-  flow adds understanding.
-- **Schema:** The historical four-category taxonomy is not required in the
-  manifest, API, documentation, or flowchart. Each admitted rule must plainly
-  state when it runs, its source, what it reads and checks, what it found, its
-  allowed mechanical consequence, and the decisions it cannot make.
-- **Detailed ownership:** The roadmap owns the allowed source groups,
-  architectural boundaries, and deferred areas. Item 2's future `design.md`
-  owns exact field schemas, sources, derivations, semantic boundaries, and
-  failure behavior.
-- **Shadow qualification:** Naturally occurring shadow use is ordinary product
-  validation, not a controlled scored experiment. Its lightweight contract
-  records only the qualified fields, qualifying use, per-field result rules,
-  false/missed-blocker handling, cost/stop boundary, and decision owner.
-- **Evidence ownership:** Normal change evidence ownership applies. Experiment
-  readiness applies only if a later plan explicitly selects a comparative
-  causal experiment.
-- **Readiness:** Item 2 is Active through the complete first plan at
-  [`deliver-plan-review-preflight-report`](../openspec/changes/deliver-plan-review-preflight-report/proposal.md).
-  Delivery is complete and awaiting Change Review.
-- **Authority:** Active status and the next-action pointer grant no review
-  acceptance or completion authority.
+- **Architecture:** Task-owned procedure composes selected neutral qualified
+  facts with explicit bindings to shared rules that remain canonically owned
+  outside the contract.
+- **First candidate:** `plan-review.preflight` owns the complete bounded
+  Preflight task, including its agent judgments, typed result, and Stage 1
+  handoff. It owns neither Stage 1 nor Stage 2.
+- **Rule delivery:** Bindings choose reference, validated concise canonical
+  projection, or exact source load at the point of use. Projections fail closed
+  when current correspondence cannot be established.
+- **Migration:** Written procedures remain authoritative in candidate/shadow
+  state. Explicit promotion transfers only the bounded task and removes its
+  duplicate written procedure; every later task restarts at Level 0.
+- **Qualification:** Static verification, comprehension, fixed synthetic
+  execution, independent verification, one authorized operational shadow, and
+  owner disposition replace controlled comparison as the default method.
+- **Evidence boundary:** Item 2's fact substrate remains technically credible
+  within tested conditions. Item 3 blocks automatic generic report/catalog
+  consumption and Level-2 or productivity claims without proving packet
+  causality or general degradation.
+- **Engine boundary:** Common task machinery may be reconsidered only after at
+  least two activated contracts demonstrate materially similar needs.
+- **Authority:** No task contract, automatic consumption, promotion, engine,
+  implementation, or further behavioral experiment was authorized.
 
 ## Next governed action
 
-The canonical next action is
-`change-review deliver-plan-review-preflight-report`. Delivery remains
-unaccepted until independent Change Review and explicit Human Acceptance pass.
+The exact next action is owner-authorized Change Initiate for Roadmap Item 4,
+“Define and synthetically qualify the first task-contract candidate.”
