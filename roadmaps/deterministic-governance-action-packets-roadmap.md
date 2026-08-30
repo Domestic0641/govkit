@@ -660,7 +660,7 @@ Roadmap review evidence is preserved in the
 ## Next governed action
 
 The canonical next action is
-`change-execute shadow-qualify-plan-review-preflight-report` for Roadmap Item 3,
+`change-review shadow-qualify-plan-review-preflight-report` for Roadmap Item 3,
 “Shadow-qualify and disposition the first slice.” Active status and this
 pointer grant no implementation authority.
 

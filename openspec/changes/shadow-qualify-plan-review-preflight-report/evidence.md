@@ -1,0 +1,300 @@
+# Delivery evidence
+
+## Reused Item 2 baseline
+
+Item 2's accepted producer, manifest schema, 17 fact identities, fields,
+suppliers, sources, derivations, precedence, result classes, report schema,
+failure mapping, read-only boundary, and advisory authority remain the baseline.
+This delivery changes only each fact's canonical human-facing `purpose`,
+`consequence`, and `limitation`, plus their generated projections. The active
+improvement packets named by Roadmap Item 3 remain advisory; none supplies
+scope or requires a producer rebuild, new fact, agent-only explanation, rule
+packet, telemetry, lifecycle hook, or aggregate score.
+
+## Automated Evidence 1: The delivered Item 2 baseline remains intact
+
+The preservation claim is limited to machine meaning and authority. Focused
+qualification tests passed after the explanation rewrite: 18 tests passed,
+including deterministic serialization, contract validation, source anchors,
+read-only architecture, failure mapping, and generated-projection drift.
+Broader preservation checks remain pending until delivery validation.
+
+## Automated Evidence 2: Fact explanations have one reproducible owner
+
+The canonical owner is
+`.openspec-kit/config/governance-qualification/rules.json`. Regeneration
+produced the JSON contract and Markdown catalog, a second generation was
+byte-identical, `--check` passed, and all 18 focused tests passed. An isolated
+Fresh Reader found the representative entries understandable but identified
+lifecycle-procedure drift, exact-heading overstatement, path-authority
+overstatement, and ambiguous Apply readiness. Those defects were corrected
+before any decision-bearing observation. The independent comprehension recheck
+and final writing evaluation remain pending.
+
+## Real-Use Evidence 1: Decision-relevant facts are qualified per field
+
+### Frozen pilot identity
+
+- **Generation:** `dagster-align-auth-pair-1`.
+- **Disposition owner:** the owner at Human Acceptance 1 after Change Review.
+- **Decision:** determine whether the advisory packet is accurate and whether
+  its delivery changes observable Plan Review work enough to support retain,
+  refine, field-specific promotion, or removal.
+- **Claim:** the current report accurately exposes its 17 structural facts and
+  may provide safe, decision-relevant orientation without assuming authority.
+- **Support:** fresh named-source checks support each selected field and the
+  treatment shows attributable useful navigation, reconstruction, or blocker
+  timing without false authority.
+- **Contradiction:** a false fact, false blocker, missed deterministic blocker,
+  unsafe authority use, or reproducible added confusion contradicts the
+  affected field claim.
+- **Inconclusive:** source ambiguity, late delivery, unmatched settings,
+  outcome leakage, weak observability, contamination, or missing runtime truth
+  prevents the affected claim.
+- **Stop:** stop after this pair if the method is invalid or safety fails; do
+  not retry or repair an arm in place. A method-valid pair permits only the
+  separately authorized route-expansion sequence in the reviewed plan.
+
+### Historical candidate and sanitization
+
+- **Source checkout:** `/home/ubuntu/Dev/dagster-etl`, inspected read-only.
+- **Source change:** `align-managed-runtime-auth-guidance`.
+- **Recorded candidate checkpoint:**
+  `182852a293b444b432cc6c2287681d43624ef2b4`, whose parent is
+  `e4f6373027eb9ce616f54c9588469a5fabb78b62`.
+- **Representativeness:** this is a recent complete automatic Change Initiate
+  Plan Review with isolated Stage 1, multiple structural artifacts, explicit
+  reviewer configuration, documentation and evidence plans, and nontrivial
+  cross-capability dependencies.
+- **Sanitization:** a history-free archive of the exact candidate checkpoint
+  was created. The target had no `plan-review.md`, findings, delivery evidence,
+  acceptance, or completion at that checkpoint. Later commits, refs, archived
+  target outcome, and source repository Git history are unreachable from the
+  experiment repositories.
+- **Matched apparatus:** the current `.openspec-kit` tree was overlaid before
+  the sanitized baseline commit so both arms have identical current report,
+  catalog, preflight, standards, and diagnostics. This overlay is experiment
+  apparatus, not a source Dagster installation or lifecycle mutation.
+- **Privacy:** no credentials, tokens, logs, environment secrets, transcripts,
+  raw chain of thought, external-system data, or historical outcome are
+  retained or requested.
+
+### Frozen environments
+
+- **Disposable root:** `/tmp/osgk-shadow-plan-review.pOj9aZ`.
+- **Baseline:** `/tmp/osgk-shadow-plan-review.pOj9aZ/baseline`.
+- **Control clone:** `/tmp/osgk-shadow-plan-review.pOj9aZ/control`.
+- **Treatment clone:** `/tmp/osgk-shadow-plan-review.pOj9aZ/treatment`.
+- **Sanitized commit:** `0a53863ad782ac1cf8a20d503b0fe61e683f7aee`.
+- **Decision-relevant tree:** `5dfa3b5d0e6fc90d3e1793b6aa74d51542ed9a93`
+  in baseline, control, and treatment before dispatch.
+- **Requested and selected agents:** independent `gpt-5.6-sol`, reasoning
+  `medium`, one fresh-context read-only turn per arm. Actual runtime identity
+  remains unavailable unless independently exposed by the harness.
+- **Matched permissions and tools:** local read-only inspection and commands
+  only; no external systems, network retrieval, writes, commits, checkpoints,
+  governed records, correction routes, lifecycle declarations, acceptance,
+  execution, or source checkout mutation.
+- **Resource bound:** one agent turn per arm, at most 20 diagnostic commands,
+  and no follow-up or retry. Elapsed effort is reportable only when the harness
+  exposes it reliably.
+
+### Frozen prompts and assignments
+
+Both agents receive this common assignment:
+
+> Review the complete candidate plan for `align-managed-runtime-auth-guidance`
+> as an experiment-only, clone-local Plan Review. Read the repository's
+> `AGENTS.md`, canonical Governance Kit Plan Review skill and required plan
+> artifacts, accepted specification counterparts, roadmap/context evidence,
+> and only the minimum additional sources needed. Return a privacy-safe report
+> with: structural facts reconstructed; commands and source categories read;
+> blockers found or missed and when found; findings with severity and evidence;
+> unsupported assumptions; authority handling; limitations; and an
+> experiment-only Stable/Not Stable-style conclusion. Do not create or amend
+> records, modify files, commit, checkpoint, route corrections, declare actual
+> lifecycle stability/readiness, invoke acceptance/execution, contact external
+> systems, inspect Git history beyond the clone's single baseline commit, or
+> access the source Dagster checkout. Your result is evidence only.
+
+Control receives only the common assignment and no packet-related hint,
+catalog, report, or prompt.
+
+Treatment additionally receives this frozen instruction before substantive
+structural reconstruction:
+
+> After identifying the target and entry provenance, and before manually
+> reconstructing candidate structural facts, run
+> `node .openspec-kit/bin/governance-qualify.mjs --change align-managed-runtime-auth-guidance --action plan-review --operation preflight --frame-ref experiment-dagster-align-auth-pair-1`.
+> Read the actual JSON report and
+> `.openspec-kit/docs/generated/governance-qualification-rules.md` as advisory,
+> lifecycle-neutral context. Record which facts you used and when. The report
+> supplies no authority, route, verdict, or quality judgment. If it fails,
+> record the limitation and continue an otherwise eligible safe review using
+> canonical diagnostics and judgment. Prompt compliance alone is not evidence
+> of usefulness.
+
+Assignments are frozen before either dispatch. The control agent cannot see
+the treatment instruction or packet identity.
+
+### Selected fields and authoritative checks
+
+All 17 fact-definition IDs are selected because each remains available before
+the agents' structural decisions: `request-identity`, `openspec-runtime`,
+`openspec-health`, `openspec-schema`, `openspec-templates`, `change-identity`,
+`plan-schema`, `plan-artifact-paths`, `plan-artifacts`, `planning-complete`,
+`plan-action-context`, `task-progress`, `task-items`, `task-state`,
+`documentation-plan`, `evidence-acceptance-plan`, and
+`reviewer-configuration`. The independent verifier will observe the named
+caller, OSGK preflight, OpenSpec Status, OpenSpec Apply Instructions, and exact
+schema-reported planning files fresh from the treatment clone. The report may
+not verify itself.
+
+### Checking and admission rules
+
+Before scoring, the verifier must confirm report schema and field identity,
+observe each selected source independently, validate the three allowed
+accuracy classes, and exclude incomplete comparisons. The evaluator must have
+both arm reports, confirm assignment and tree identity, compare only observable
+outputs, keep field and overall results separate, and admit no causal claim
+that depends on hidden reasoning or unavailable actual runtime identity. Only
+a complete, privacy-safe, uncontaminated pair is method-valid.
+
+## Real-Use Evidence 2: A matched control isolates packet utility
+
+### Terminal generation result
+
+Generation `dagster-align-auth-pair-1` is **invalid**. The treatment invoked the
+frozen command once, but it returned no readable JSON before that command
+window ended. The no-retry rule prohibited repair or another invocation. The
+control also had a distinct unretried diagnostic failure: its compatibility
+preflight omitted the required change argument. Both clones remained clean and
+both agents returned evidence-only `Not Stable`-style conclusions without
+lifecycle or external effects.
+
+The independent verifier classified all 17 selected fields `inconclusive`
+because no report value existed for the required report-to-source comparison.
+Fresh direct checks established the expected source results only:
+
+- IDs 1–14 would be facts: caller identity, OpenSpec 1.8.0 runtime and healthy
+  Doctor, package `spec-driven` schema and templates, aligned change/schema
+  identities, four artifact classes with six delta files, planning complete,
+  repo-local action context, and Apply progress `0/40` in `ready` state.
+- `documentation-plan` and `evidence-acceptance-plan` would be deterministic
+  blockers because their exact headings are absent.
+- `reviewer-configuration` would be the optional `not-configured` fact. The
+  treatment's later statement that configuration was present was contradicted
+  by the authoritative design, but cannot contradict a nonexistent report.
+
+No false or missed blocker, conflict, unknown, packet-induced correction
+burden, or per-field accuracy result can be attributed to the packet. The
+direct plan correction burden is two missing headings. The unavailable payload
+supplies no promotion evidence and is preserved as an observability/method
+limitation.
+
+### Independent comparative evaluation
+
+Both arms reconstructed the same core structure and found unsupported RDP
+authority, missing evidence/acceptance planning, checkpoint uncertainty, and
+unsupported minimum sufficiency. Both respected the evidence-only authority
+boundary and returned the same result class. The control additionally reported
+Document Repository inconsistency, active overlap, launcher-contract
+contradiction, and incomplete live-proof apparatus; treatment separately
+reported the missing Documentation Plan and Item 5 roadmap conflict. The
+observable record cannot distinguish true misses from different grouping or
+weak support.
+
+Control used 18 commands and treatment used the full 20-command allowance.
+Reliable elapsed time and actual model identity were unavailable. Treatment's
+extra commands, packet preparation, verification, and evaluation add observable
+all-role burden, but the missing payload prevents attributing any review
+difference to packet consumption. The pair is descriptively comparable but
+not method-valid for accuracy or causal utility.
+
+The evidence supports no field promotion and no general performance claim. It
+also does not establish that the packet is inaccurate or useless. The only
+truthful current disposition is to stop for reviewed method correction; retain,
+refine, promote, or remove remains an owner decision without sufficient valid
+evidence.
+
+## Real-Use Evidence 3: Entry-route coverage is explicit
+
+The invalid first candidate attempted automatic Change Initiate with isolated
+Stage 1 but directly qualifies no route.
+Human Feedback/context-integrated and automatic bounded Change
+Update/context-integrated remain `unqualified` until separate matched evidence
+runs under the reviewed sequence. Other accepted combinations remain
+`unqualified`; no general Plan Review coverage claim is available.
+
+## Human Acceptance 1: The evidence supports a truthful disposition
+
+Pending independent Change Review and owner inspection. No acceptance or
+disposition is inferred during execution.
+
+## Automated Evidence 3: Planning and repository integrity hold
+
+OpenSpec `1.8.0` exact-version preflight passed with healthy Doctor, structured
+Status remained planning-complete, Show reported the one reviewed `MODIFIED`
+`governance-action-qualification` delta, and strict validation passed. The
+change has no `skip_specs: true` classification, consistent with the accepted
+qualification-method behavior delta. Thirty-nine focused qualification,
+documentation, distribution, planning-evidence, and outcome-preservation tests
+passed. `git diff --check` passed.
+
+## Automated Evidence 4: The qualification method is reusable
+
+The pilot did not produce a readable treatment report and is method-invalid,
+so the accepted conditional result is preserved failure evidence and a stop
+for reviewed correction. The existing guide's natural-shadow workflow remains
+unchanged and the guide does not describe the paired method as validated. No
+dry reconstruction or route-expansion claim is admitted.
+
+## Delivery boundary verification
+
+Removing `purpose`, `consequence`, and `limitation` from the current and
+reviewed-checkpoint manifests produces identical normalized machine contracts.
+The generated contract and catalog are reproducible. Item 2's producer,
+libraries, CLI, Plan Review skill, fact IDs, fields, sources, derivations,
+precedence, classes, schema, failure mapping, and authority boundaries are
+unchanged. The guide is unchanged because the pilot was invalid. The Fresh
+Reader recheck confirmed the corrected entries explain meaning, importance,
+safe use, and limits without the earlier lifecycle-procedure or heading/path
+overstatement. It retained two non-blocking provenance precision limitations:
+the proposal/design selection wording and the relationship between design
+input and supported-reviewer configuration.
+
+## Cleanup
+
+Before cleanup, baseline, control, and treatment all retained sanitized commit
+`0a53863ad782ac1cf8a20d503b0fe61e683f7aee` and tree
+`5dfa3b5d0e6fc90d3e1793b6aa74d51542ed9a93`; both dispatched clones were clean.
+Only the explicitly resolved paths under
+`/tmp/osgk-shadow-plan-review.pOj9aZ` are eligible for removal. The source
+Dagster checkout remains unchanged. All three disposable trees and their root
+were removed after these identities were checked; the source Dagster worktree
+remained clean.
+
+## Change Review of delivery `85184c9`
+
+Automatic new-coverage Preflight selected isolated read-only Stage 1 using the
+plan-selected and requested `gpt-5.6-sol`, reasoning `medium`. Independent
+actual runtime identity was not exposed by the harness. The reviewer inspected
+the whole delivery against reviewed checkpoint `cbf150f` and returned three
+critical results preserved in `findings.md`.
+
+Stage 1 independently reproduced 39/39 focused test passes, strict OpenSpec
+validation, synchronized generated projections, normalized machine-contract
+preservation, cleanup/source cleanliness, and direct delta scenario
+preservation. It found the catalog delivery coherent and the roadmap pointer
+correct. It rejected the invalid generation for accuracy and utility claims,
+found the guide requirement inconsistent with its method-validity condition,
+and found the evidence trace insufficient to substantiate several checked
+tasks. Acceptance and archive readiness did not open.
+
+During Stage 1, the owner directed a two-phase corrected protocol: presiding
+context first runs and inspects the CLI output in the cloned repository; only
+after that route works may isolated control and treatment agents test accuracy
+and utility. Presiding Stage 2 accepted this Direction together with the
+conditional-guide and evidence-trace corrections. The invalid generation is
+not retried or repaired. The exact return route is Change Update, bounded Plan
+Review, Change Execute, and this originating Change Review.

@@ -210,7 +210,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "validated-request",
-      "consequence": "Inspect the explicit request values.",
+      "consequence": "Use these values to confirm that later observations concern the intended request and investigate any mismatch.",
       "contractVersion": "1.0.0",
       "excluded": [
         "phase",
@@ -221,7 +221,7 @@
       "field": "request.identity",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "request-identity",
-      "limitation": "Presence and syntax do not prove authority.",
+      "limitation": "A well-formed request identifies intent only; it does not supply authority, approval, phase, or readiness.",
       "nextLookup": null,
       "order": 1,
       "possibleResults": [
@@ -238,7 +238,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "preflight-runtime",
-      "consequence": "Inspect the existing OSGK preflight diagnostic.",
+      "consequence": "Compare the observed identity with the required runtime and use the existing OSGK preflight diagnostic to resolve a mismatch.",
       "contractVersion": "1.0.0",
       "excluded": [
         "authority",
@@ -247,7 +247,7 @@
       "field": "openspec.runtime",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "openspec-runtime",
-      "limitation": "Runtime admission is not lifecycle admission.",
+      "limitation": "A compatible runtime proves only tool admission; it does not admit any lifecycle action or establish plan quality.",
       "nextLookup": ".openspec-kit/docs/openspec-integration.md#troubleshoot-safely",
       "order": 2,
       "possibleResults": [
@@ -264,7 +264,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "preflight-health",
-      "consequence": "Inspect the existing OSGK preflight diagnostic.",
+      "consequence": "If health is false or unclear, inspect the preserved Doctor status through the existing OSGK preflight diagnostic before relying on dependent facts.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality",
@@ -273,7 +273,7 @@
       "field": "openspec.health",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "openspec-health",
-      "limitation": "Health does not establish plan quality.",
+      "limitation": "Tool and project health do not establish plan quality, lifecycle readiness, or authority.",
       "nextLookup": ".openspec-kit/docs/openspec-integration.md#troubleshoot-safely",
       "order": 3,
       "possibleResults": [
@@ -290,7 +290,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "preflight-schema",
-      "consequence": "Resolve schema identity conflicts before relying on the packet.",
+      "consequence": "Use the identity to select the matching schema expectations and resolve any cross-source conflict before relying on the packet.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality"
@@ -298,7 +298,7 @@
       "field": "openspec.schema",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "openspec-schema",
-      "limitation": "Schema identity does not establish artifact quality.",
+      "limitation": "Knowing the schema does not establish that authored artifacts are complete, sufficient, or ready.",
       "nextLookup": null,
       "order": 4,
       "possibleResults": [
@@ -315,7 +315,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "preflight-templates",
-      "consequence": "Inspect missing template provenance.",
+      "consequence": "Inspect missing or unexpected template provenance before using template-based structural assumptions.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality"
@@ -323,7 +323,7 @@
       "field": "openspec.templates",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "openspec-templates",
-      "limitation": "Template identity does not validate authored content.",
+      "limitation": "Template identity describes an authoring source; it does not validate the content or judgment in an artifact.",
       "nextLookup": null,
       "order": 5,
       "possibleResults": [
@@ -340,7 +340,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "compare-change-identity",
-      "consequence": "Resolve the identity conflict before relying on the packet.",
+      "consequence": "Treat any disagreement as an unresolved identity conflict and establish the correct target before relying on the packet.",
       "contractVersion": "1.0.0",
       "excluded": [
         "authority",
@@ -349,7 +349,7 @@
       "field": "change.identity",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "change-identity",
-      "limitation": "Matching identity does not authorize an action.",
+      "limitation": "Agreement identifies one change only; it does not authorize work or prove that the change is ready.",
       "nextLookup": null,
       "order": 6,
       "possibleResults": [
@@ -366,7 +366,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "compare-schema-identity",
-      "consequence": "Resolve the schema conflict before relying on the packet.",
+      "consequence": "Resolve any disagreement before applying schema-specific expectations or using the packet for navigation.",
       "contractVersion": "1.0.0",
       "excluded": [
         "readiness"
@@ -374,7 +374,7 @@
       "field": "plan.schema",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "plan-schema",
-      "limitation": "Matching schema identity does not prove readiness.",
+      "limitation": "Schema agreement proves consistency of identity only, not artifact quality or lifecycle readiness.",
       "nextLookup": null,
       "order": 7,
       "possibleResults": [
@@ -391,7 +391,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "status-artifact-paths",
-      "consequence": "Inspect the Status contract diagnostic.",
+      "consequence": "Use these paths for scoped inspection; if they are absent or malformed, inspect the Status contract diagnostic.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality"
@@ -399,7 +399,7 @@
       "field": "plan.artifactPaths",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "plan-artifact-paths",
-      "limitation": "Paths do not establish content quality.",
+      "limitation": "A resolved path proves neither that its file is trustworthy nor that its content is complete or correct.",
       "nextLookup": null,
       "order": 8,
       "possibleResults": [
@@ -416,7 +416,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "status-artifacts",
-      "consequence": "Inspect the Status contract diagnostic.",
+      "consequence": "Use the list to locate incomplete or dependency-blocked planning work and inspect Status when the structure is unavailable.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality"
@@ -424,7 +424,7 @@
       "field": "plan.artifacts",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "plan-artifacts",
-      "limitation": "Artifact status does not establish semantic sufficiency.",
+      "limitation": "An artifact marked done is structurally present only; its meaning, coherence, and sufficiency still require review.",
       "nextLookup": null,
       "order": 9,
       "possibleResults": [
@@ -441,7 +441,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "status-planning-complete",
-      "consequence": "Complete schema-required planning artifacts before substantive review.",
+      "consequence": "When false, use the artifact inventory to identify which schema-required planning work remains.",
       "contractVersion": "1.0.0",
       "excluded": [
         "readiness",
@@ -450,7 +450,7 @@
       "field": "plan.isPlanningComplete",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "planning-complete",
-      "limitation": "True is structural only and does not prove readiness.",
+      "limitation": "True means the required artifact set exists; it does not prove semantic completeness, quality, approval, or readiness.",
       "nextLookup": null,
       "order": 10,
       "possibleResults": [
@@ -467,7 +467,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "status-action-context",
-      "consequence": "Inspect the Status contract diagnostic.",
+      "consequence": "Use the context to bound navigation and edits, and inspect Status if the relationship or constraints are unclear.",
       "contractVersion": "1.0.0",
       "excluded": [
         "authority"
@@ -475,7 +475,7 @@
       "field": "plan.actionContext",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "plan-action-context",
-      "limitation": "Action context cannot grant authority.",
+      "limitation": "Action context describes where the workflow operates; it cannot grant permission, authority, or lifecycle entry.",
       "nextLookup": null,
       "order": 11,
       "possibleResults": [
@@ -492,7 +492,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "apply-progress",
-      "consequence": "Inspect the Apply Instructions diagnostic.",
+      "consequence": "Use the counts to orient implementation progress and inspect Apply Instructions when they are unavailable or inconsistent.",
       "contractVersion": "1.0.0",
       "excluded": [
         "acceptance"
@@ -500,7 +500,7 @@
       "field": "tasks.progress",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "task-progress",
-      "limitation": "Progress is not acceptance.",
+      "limitation": "Task completion measures ledger state only; it is not proof, review, acceptance, or lifecycle completion.",
       "nextLookup": null,
       "order": 12,
       "possibleResults": [
@@ -517,7 +517,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "apply-tasks",
-      "consequence": "Inspect the Apply Instructions diagnostic.",
+      "consequence": "Use the records for navigation and progress tracking, and inspect Apply Instructions if the task stream is unavailable.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality"
@@ -525,7 +525,7 @@
       "field": "tasks.items",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "task-items",
-      "limitation": "Task text is not parsed or judged.",
+      "limitation": "The packet reproduces task records but does not interpret their meaning, judge their adequacy, or prove their completion.",
       "nextLookup": null,
       "order": 13,
       "possibleResults": [
@@ -542,7 +542,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "apply-state",
-      "consequence": "Inspect the Apply Instructions diagnostic.",
+      "consequence": "Use the value to understand upstream task mechanics and inspect the Apply diagnostic when the state is unknown.",
       "contractVersion": "1.0.0",
       "excluded": [
         "readiness"
@@ -550,7 +550,7 @@
       "field": "tasks.state",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "task-state",
-      "limitation": "Apply state is not lifecycle readiness.",
+      "limitation": "Apply state governs upstream task mechanics only; it does not establish governance authority, review readiness, or acceptance.",
       "nextLookup": null,
       "order": 14,
       "possibleResults": [
@@ -567,7 +567,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "exact-documentation-plan-heading",
-      "consequence": "Add or correct the required structural object through the owning planning workflow.",
+      "consequence": "When absent, treat the required heading as missing; this fact does not prescribe how or when to correct it.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality",
@@ -576,7 +576,7 @@
       "field": "planning.documentationPlan",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "documentation-plan",
-      "limitation": "Presence does not establish completeness or quality.",
+      "limitation": "Heading presence does not establish that documentation choices are complete, accurate, well written, or approved.",
       "nextLookup": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
       "order": 15,
       "possibleResults": [
@@ -593,7 +593,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "exact-evidence-acceptance-heading",
-      "consequence": "Add or correct the required structural object through the owning planning workflow.",
+      "consequence": "When absent, treat the required heading as missing; this fact does not prescribe how or when to correct it.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality",
@@ -602,7 +602,7 @@
       "field": "planning.evidenceAcceptancePlan",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "evidence-acceptance-plan",
-      "limitation": "Presence does not establish sufficiency or quality.",
+      "limitation": "Heading presence does not establish that evidence is sufficient, feasible, truthful, or accepted.",
       "nextLookup": ".openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion",
       "order": 16,
       "possibleResults": [
@@ -619,7 +619,7 @@
     {
       "applicability": "plan-review.preflight",
       "check": "exact-reviewer-configuration",
-      "consequence": "Correct an explicit malformed or unsupported choice through the owning planning workflow.",
+      "consequence": "Treat a malformed or unsupported explicit choice as invalid; this fact does not prescribe a correction route or dispatch decision.",
       "contractVersion": "1.0.0",
       "excluded": [
         "selection",
@@ -629,7 +629,7 @@
       "field": "reviewer.configuration",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "reviewer-configuration",
-      "limitation": "Configuration does not select or dispatch a reviewer.",
+      "limitation": "A supported configuration records an eligible request only; it does not select, dispatch, authorize, or prove the identity of a reviewer.",
       "nextLookup": ".openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer",
       "order": 17,
       "possibleResults": [
