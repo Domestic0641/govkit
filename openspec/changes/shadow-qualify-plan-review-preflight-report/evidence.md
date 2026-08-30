@@ -908,3 +908,92 @@ protected-path inspection, archive applicability, source-checkout cleanliness,
 and `git diff --check`; all applicable checks passed. The delivery is
 acceptance-ready for an explicit retain-advisory or remove decision, with
 retain advisory recommended only as the smallest no-additional-mutation choice.
+
+## Owner feedback: investigate failure causes and catalog usefulness
+
+The owner requested a causal investigation of the failed behavioral-parity
+case and supplied direct feedback on the governance qualification fact catalog.
+This section preserves that Feedback and its recommended dispositions only. It
+does not authorize or route Change Update, revise the plan, reopen execution,
+accept a disposition, or authorize another experiment.
+
+### Failure-cause assessment
+
+The false packet-assisted finding about unavailable dependency revisions has a
+supported cause: the history-free sanitized clone omitted Git history even
+though commits `5958154` and `8b6e7c1` exist in the authoritative Dagster
+repository. This was missing experiment context, not a packet-field accuracy
+failure or candidate defect.
+
+No single cause for the packet-assisted arm's missed two-generation scoring
+contradiction can be established because privacy rules deliberately excluded
+raw transcripts and hidden reasoning. The retained evidence supports these
+separate dispositions:
+
+- **Packet accuracy:** unlikely cause; the selected report fields were
+  independently supported.
+- **Missing candidate content:** unlikely cause for the missed contradiction;
+  the complete contradictory text was present in the supplied design.
+- **Catalog clarity:** plausible contributor because several explanations
+  foreground supplier mechanics rather than practical governed-work meaning.
+- **Information format and load:** plausible contributor. The treatment
+  received 17 JSON results plus a 20,872-byte, 2,253-word catalog containing
+  repeated contract language.
+- **Instructional framing or interpretation gap:** plausible contributor. The
+  packet-before-reconstruction instruction may have focused attention on
+  surfaced structural checks without clearly reinforcing full independent
+  semantic-review breadth.
+- **Ordinary agent variance:** unresolved. One blind case cannot distinguish
+  stochastic omission from packet-induced narrowing.
+
+The observed pattern is consistent with, but does not prove, attention
+narrowing: the packet-assisted arm used 7 rather than 10 source reads and found
+the packet-visible heading blocker, while missing the deeper cross-section
+contradiction. No causal packet-harm claim is admitted.
+
+### Catalog feedback and assessment
+
+The owner observed that the catalog presents unlike things uniformly as
+facts. Requested operation and runtime identity are composite request/runtime
+metadata; change-identity and schema-identity agreement are derived consistency
+checks; provenance lists constituent inputs rather than supplying a new primary
+fact. These entries may remain useful for target binding, reproducibility, and
+integrity, but their current equal presentation obscures their roles.
+
+The owner also found the OpenSpec-health meaning and rationale unclear and too
+close to implementation mechanics. Its practical meaning should explain that
+health indicates whether the selected OpenSpec project is structurally valid
+enough to trust its diagnostics, avoiding continued work on invalid or
+internally inconsistent artifacts. Comparable entries should state the
+governed-work risk they help prevent, not merely how a supplier produced them.
+
+The repetition concern is confirmed in the delivered catalog: all 17 entries
+repeat the same structural outcome classes, 14 repeat the same precedence
+language, and all 17 manifest definitions carry the same generic first-slice-
+use statement. This increases reading load without adding field-specific
+meaning and may jeopardize usefulness, although the present experiment cannot
+prove that it caused the observed omission.
+
+### Recommended dispositions, deliberately deferred
+
+1. Classify entries explicitly as report metadata, primary observation,
+   derived agreement check, structural summary, or deterministic blocker.
+2. Move common result-class, precedence, and structural-outcome explanations
+   to one contract-level section and retain only per-entry exceptions.
+3. Rewrite each entry around the practical condition, why it matters to
+   governed work, safe interpretation or use, and what it cannot establish.
+4. Keep detailed constituent-input lineage in a compact technical provenance
+   section rather than presenting it as the entry's meaning.
+5. Preserve the v1 machine contract unless a separately reviewed contract
+   revision authorizes removing, relocating, or renaming fields.
+6. Before another behavioral comparison, run a focused comprehension check in
+   which a fresh agent explains each selected field's meaning, significance,
+   safe use, and limitation.
+7. Authorize no further blind utility test unless comprehension passes and a
+   reviewed plan establishes that another comparison could change the owner
+   disposition.
+
+Because this feedback directly concerns the active change's acceptance
+evidence, the recommended future route is Change Review assessment followed by
+Change Update only if separately authorized. Per the owner's exact instruction,
+that route is not activated here.
