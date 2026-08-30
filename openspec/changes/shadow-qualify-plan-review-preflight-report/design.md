@@ -5,8 +5,17 @@ Item 2 delivered the v1 producer, 17 fact definitions, generated projections,
 ordinary known-answer verification, a human guide with the lightweight shadow
 workflow, and an accepted bounded evidence contract. Plan Review's existing
 contained-packet mechanism can already carry the actual report and directly
-necessary fact documentation to a governed reviewer. This plan therefore owns
-observation and disposition evidence, not another product integration.
+necessary fact documentation to a governed reviewer. Item 3 will test that
+delivery in one matched historical replay: identical sanitized Dagster clones,
+independent control and treatment agents, and an independent evaluator.
+Permanent wrapper integration remains deferred until controlled evidence
+demonstrates value.
+
+The generated catalog currently exposes each definition's technical purpose,
+but several entries merely restate mechanics—for example, “Preserve nested CLI
+progress”—without explaining the fact's general meaning or importance in
+governed work. The manifest already owns these lifecycle-neutral explanations,
+so this change improves that owner before observing whether agents can use it.
 
 The Item 3 change's `evidence.md` will hold actual observations. `plan-review.md`
 continues to own pre-execution review facts, while the roadmap remains
@@ -16,137 +25,184 @@ authoritative for Item 3's identity and disposition set.
 
 **Goals:**
 
-- Make representative Plan Review observations repeatable from packet
-  generation through fresh per-field checking, exact consumer use,
-  privacy-safe evidence, and owner disposition.
+- Make a Plan Review control/treatment replay repeatable from historical-case
+  selection and clone preparation through packet generation, fresh per-field
+  checking, independent review, comparative evaluation, privacy-safe evidence,
+  cleanup, and owner disposition.
 - Keep accuracy separate from usefulness and preserve both at field
   granularity.
 - Deliver each fact before its named consumer's relevant decision point and
   separate task use from direct verification sufficiently to support truthful
   reconstruction and timing claims.
 - Produce evidence for all four roadmap dispositions without presuming one.
+- Make every existing fact explanation understandable without changing its
+  machine meaning or creating a second explanation owner.
 
 **Non-Goals:**
 
-- Changing the producer, fact contract, generated documentation, Plan Review,
-  or another accepted behavior before evidence demonstrates a defect or value.
-- Running a controlled comparison, assigning an aggregate score, creating
-  telemetry, retaining transcripts, or adding an evidence platform.
+- Changing the producer, fact contract, Plan Review wrapper, or another
+  lifecycle behavior; the human-facing manifest explanations and generated
+  catalog are the one planned product change.
+- Assigning an aggregate score, creating telemetry, retaining transcripts, or
+  adding a permanent evidence platform.
 - Creating a rule packet, agent-only explanation, workflow engine, or automatic
   disposition mechanism.
 
 ## Decisions
 
-### Decision 1: Reuse Item 2's complete delivered observation path
+### Decision 1: Rewrite explanations in the canonical manifest before observation
 
-Each observation will use the documented report command, generated fact
-catalog, accepted shadow contract, ordinary change evidence, and Plan Review's
-existing contained-packet mechanism. No lifecycle hook, guide expansion,
-manifest edit, generated projection, new fixture family, or distribution
-change precedes the first observation.
+For every existing fact, revise only the manifest's human-facing explanation
+fields and regenerate the catalog. Each entry must answer in ordinary language:
 
-This is the cheapest complete alternative because the existing path supplied
-the actual packet and catalog successfully during this plan's first Stage 1.
-Durable consumer behavior may be planned later only when an observation or
-owner disposition identifies its exact need. Building that integration first
-would test new machinery instead of the delivered packet.
+- **What is this?** Describe the value or condition without repeating only its
+  field name or implementation mechanism.
+- **Why is it important?** Explain generally which governed-work mistake,
+  ambiguity, or repeated reconstruction it can help prevent.
+- **How may the agent use it?** State the safe inspection, navigation,
+  comparison, or blocker response it supports.
+- **What does it not establish?** Preserve its judgment and authority limits.
 
-### Decision 2: Freeze the observation envelope before seeing results
+Keep provenance, value shape, check ID, source link, outcomes, and identifiers
+visible after the plain explanation. Do not change fact IDs, report fields,
+sources, derivations, precedence, result classes, schema, or machine
+consequences. The manifest stays canonical and the Markdown catalog stays
+generated; an agent-only summary is rejected because it would drift.
 
-Before each observation, `evidence.md` will identify:
+Apply the in-context writing evaluation and conditional Fresh Reader check
+before using the catalog in decision-bearing observations. A reader must be
+able to explain selected facts' meaning, importance, safe use, and limits
+without inventing lifecycle instructions.
 
-- the authorized Plan Review target and qualified-frame reference;
-- report schema, contract version, manifest hash, invocation, and catalog
-  identity;
-- selected fact-definition IDs and why each could affect the named consumer;
-- for every selected field, the consumer role and lifecycle stage, the exact
-  decision point before which it could help, and packet delivery time;
-- requested and independently observed agent identity when available;
-- direct authoritative source, fresh check, verifier identity, and verifier
-  timing;
-- permitted accuracy and usefulness evidence, complete all-role burden,
-  privacy limits, stops, and disposition owner; and
-- whether task use and verification can be separated reliably.
+### Decision 2: Reconstruct one representative historical Dagster case
 
-The default candidate set is the applicable Preflight structural and conflict
-surface: `change-identity`, `plan-schema`, `plan-artifact-paths`,
-`plan-artifacts`, `planning-complete`, `documentation-plan`,
-`evidence-acceptance-plan`, and `reviewer-configuration`. A field enters an
-observation only when it is delivered before a decision its exact consumer
-still has to make. Other v1 fields enter only when the target makes them
-decision-relevant before results are interpreted. No quota or favorable
-exceptional case is required.
+Select one recent completed Dagster Plan Review only after confirming that its
+exact candidate plan and repository state immediately before substantive
+review can be reconstructed. Because automatic review may be amended into the
+same checkpoint, “immediately before” means the recorded candidate snapshot,
+not blindly the parent commit.
 
-### Decision 3: Attribute use to exact Plan Review consumers and stages
+Create one sanitized baseline that removes or masks `plan-review.md`, findings,
+later evidence, acceptance, and other outcome-bearing material identically for
+both arms. Preserve every input needed for a legitimate Plan Review. Reject the
+case if reconstruction is ambiguous, sanitization changes decision-relevant
+meaning, secrets cannot be excluded, or the historical result can leak through
+Git history, files, prompts, or agent context.
 
-Plan Review has distinct consumers:
+### Decision 3: Run matched isolated control and treatment clones
 
-- the presiding agent performs Preflight, mode and rigor selection, Stage 2,
-  correction routing, and stability decisions;
-- a context-integrated Stage 1 reviewer performs substantive inspection in the
-  presiding context; or
-- an isolated Stage 1 reviewer receives one frozen packet and returns advisory
-  findings.
+Create two disposable clones from the same sanitized baseline and verify their
+decision-relevant tree hashes match before dispatch. Give independent agents
+the same canonical Plan Review instructions, model, reasoning level,
+permissions, tools, environment, and bounded resource limits. Do not share
+conversation context or results between agents.
 
-The observation maps each selected field to one of those roles and to the
-decision it could affect. A field delivered to isolated Stage 1 after
-Preflight cannot support a claim that it saved presiding Preflight
-reconstruction. A field delivered after any relevant decision cannot support
-an earlier-blocker claim. Mixed or inseparable roles are recorded and the
-affected usefulness dimension is `inconclusive`.
+Both arms are experiment-only, clone-local reviews. Agents may run read-only
+diagnostics and return the same observable analysis and conclusion shape used
+for comparison, but SHALL NOT create or amend governed review records, commit
+or checkpoint, route corrections, declare lifecycle stability or readiness,
+invoke acceptance or execution, contact external systems, or mutate the source
+Dagster checkout. Their findings and verdict-like outputs are experiment
+evidence only and have no lifecycle effect.
 
-The task consumer receives the actual report and catalog before its own direct
-verification where that ordering is safe. Fresh accuracy checks occur through
-a distinct verifier or later timing where feasible. When the consumer must
-independently reconstruct a fact to satisfy Plan Review, the evidence records
-that work and claims no avoided reconstruction for that field.
+The control receives no packet, packet catalog, packet prompt, or hint that a
+packet exists. The treatment receives one frozen additional instruction to run
+the existing `governance-qualify.mjs` command after target and provenance are
+known but before reconstructing candidate packet facts, then use the actual
+report and lifecycle-neutral catalog as advisory context. The prompt preserves
+the report's non-authority boundary and ordinary safe review continuation on
+report failure. Prompt compliance alone is not success.
 
-### Decision 4: Record linked per-field accuracy and usefulness judgments
+### Decision 4: Freeze the experiment before dispatch
 
-Each selected field's accuracy record contains its stable ID and field, safe
-report result, fresh source identity and observation, `supported`,
-`contradicted`, or `inconclusive` classification, applicable defect class,
-correction burden, maintenance effect, and limitation.
+Before either agent runs, `evidence.md` identifies the source change and
+candidate snapshot, sanitization operations and proof, identical clone hashes,
+historical-outcome exclusions, agent and environment settings, control and
+treatment prompts, packet contract and catalog identities, selected fact IDs,
+authoritative checks, observable measures, resource bounds, privacy rules,
+stop conditions, evaluator and verifier separation, cleanup, and disposition
+owner. Freeze both arms before seeing either result; do not tune the treatment
+after observing the control.
 
-Its usefulness record contains consumer role and stage, pending decision,
-delivery and verifier timing, observable use, reconstruction avoided/still
-performed/unknown, blocker timing, class and limitation interpretation, false
-authority or semantic overreach, and burden across every participating role.
-An agent report can establish what it says it did, not hidden reasoning or
-causal savings. Commands, task output, and review findings may corroborate a
-narrow claim. Weakly supported claims remain inconclusive.
+The default facts remain applicable Preflight structural and conflict fields.
+A field enters utility comparison only when treatment delivery precedes a
+decision both agents still have to make.
 
-No raw prompts, transcripts, chain of thought, private paths, credentials, or
-unrelated context are retained. No aggregate score may flatten field-specific
-consequences.
+### Decision 5: Separate factual accuracy from comparative utility
 
-### Decision 5: Stop proportionately and preserve negative results
+An independent verifier compares each selected treatment packet field with a
+fresh observation of its named authoritative source and classifies it
+`supported`, `contradicted`, or `inconclusive`, including false or missed
+blockers, conflicts, unknowns, unsupported assumptions, correction burden, and
+maintenance effects.
 
-An observation stops without in-place repair when authority or target identity
-is lost, privacy-safe evidence cannot be retained, packet use materially
-burdens the real review, the packet risks an unsafe lifecycle decision, or
-fresh comparison becomes unreliable. The underlying Plan Review continues
-when independently eligible and safe.
+A separate evaluator compares privacy-safe observable control and treatment
+evidence: facts reconstructed, commands and source reads, blockers found or
+missed, blocker timing, review findings and result class, limitations,
+unsupported assumptions, false authority or semantic overreach, elapsed effort
+where reliably observable, and burden across all participating roles. It does
+not infer hidden reasoning. Differences caused by unmatched environments,
+agent identity uncertainty, outcome leakage, or weak evidence are
+`inconclusive`.
 
-A defect is recorded, not repaired inside the observation. More observations
-are not justified to obtain a favorable class. Collection ends when the
-smallest available representative set distinguishes credible dispositions, or
-when further authorized use is unavailable or unlikely to change the decision.
-Insufficient use remains inconclusive.
+### Decision 6: Treat one pair as a method pilot, not universal proof
 
-This ordinary product validation cannot establish causality or a general
-productivity effect. It is preferable to a packet/no-packet experiment because
-the roadmap asks first whether the delivered fields are locally accurate and
-useful at proportionate cost.
+The first matched pair proves whether the qualification process itself is
+reproducible and supplies bounded local evidence about this packet on this
+case. It cannot establish a universal productivity effect. Preserve negative
+and inconclusive results; do not rerun merely to obtain a favorable outcome.
 
-### Decision 6: Separate evidence collection from behavior-changing disposition
+After the first method-valid pair, run the additional pairs required by
+Decision 7's entry-route matrix. Beyond that coverage, repeat only when agent
+variability or case-specific ambiguity prevents disposition and another
+authorized representative case could change the decision. Every additional
+pair uses the same frozen protocol or records and reviews an exact method
+change before dispatch.
+
+### Decision 7: Qualify materially distinct entry and consumer routes
+
+Once the first pair establishes a method-valid protocol, repeat it on the
+smallest set of historical candidates that covers materially distinct Plan
+Review delivery conditions:
+
+| Required route | Entry provenance | Stage 1 context |
+| --- | --- | --- |
+| Human Feedback or direct review | human | context-integrated |
+| First complete plan from Change Initiate | automatic | isolated |
+| Bounded correction from Change Update | automatic | context-integrated |
+
+Maintain a coverage ledger for every accepted entry and routing combination,
+including automatic context-integrated Initiate and effectively-new or
+higher-rigor isolated Update. A route can be marked `directly qualified`,
+`equivalent`, or `unqualified`. `Equivalent` requires an explicit argument that
+packet timing, receiving consumer, available context, authority boundary, and
+observable decisions do not differ materially from a directly qualified route.
+Entry provenance alone is not a packet fact and the packet cannot select the
+route.
+
+Do not claim general Plan Review coverage while a materially distinct route is
+unqualified. Additional pairs follow the same frozen protocol and require
+separate execution authority, but no new method design when the protocol and
+evidence fields remain unchanged.
+
+### Decision 8: Stop safely and clean disposable environments
+
+Stop the experiment when clone identity diverges, outcome leakage is detected,
+agent settings cannot be matched, privacy-safe evidence cannot be retained,
+the packet risks an unsafe authority decision, or cost exceeds the frozen
+bound. Record the failed method or negative result; do not repair either arm in
+place. Delete disposable clones through the authorized cleanup procedure only
+after required privacy-safe evidence and hashes are preserved. The historical
+Dagster repository and its accepted change remain unchanged.
+
+### Decision 9: Separate evidence collection from behavior-changing disposition
 
 Change Execute may freeze and perform authorized representative observations
 and prepare their per-field summary. It stops for Change Review and Human
 Acceptance 1 before the owner disposition.
 
-- `retain advisory` requires no product mutation and may proceed to truthful
-  completion after acceptance.
+- `retain advisory` requires no additional product mutation after the reviewed
+  catalog delivery, and may proceed to truthful completion after acceptance.
 - `refine`, field-specific `promote`, or `remove` is not known until evidence
   exists. The exact decision must route through Change Update and Plan Review
   before product mutation.
@@ -154,7 +210,7 @@ Acceptance 1 before the owner disposition.
 Pre-authorizing every possible change would let evidence select unreviewed
 behavior. Ending with evidence but no owner disposition would fail Item 3.
 
-### Decision 7: Keep possible rule packets outside this plan
+### Decision 10: Keep possible rule packets outside this plan
 
 The evaluated fact packet describes a mechanically qualified current
 situation. A possible rule packet would describe task inputs, procedures,
@@ -180,17 +236,57 @@ successor or Item 3 acceptance criterion.
 - **Proof:** Change Review checks the frozen envelopes, per-field source and use
   records, privacy boundary, limitations, and disposition packet.
 
-### Scope element: Existing report, fact definitions, guide, and Plan Review
+### Scope element: Existing report and lifecycle-neutral fact definitions
 
-- **Audience and lasting need:** Humans and agents already have Item 2's
-  accepted producer, fact meanings, shadow workflow, and review procedure.
-- **Document and location:** Existing manifest, generated fact catalog,
-  qualification guide, and Plan Review skill.
-- **Action:** `NONE` until an observation identifies one exact defect or the
-  owner selects a behavior-changing disposition.
-- **References to update:** None.
-- **Proof:** Repository inspection and existing focused tests show these
-  surfaces remain unchanged during Item 3 evidence collection.
+- **Audience and lasting need:** Humans and agents across governed lifecycle
+  work need understandable fact meanings that do not assume one consumer.
+- **Document and location:** Canonical explanation fields in
+  `.openspec-kit/config/governance-qualification/rules.json` and generated
+  `.openspec-kit/docs/generated/governance-qualification-rules.md`.
+- **Action:** `UPDATE` every existing fact explanation to state what it is, why
+  it is generally important in governed work, safe use, and limits. Add no
+  Plan Review-specific procedure to the catalog.
+- **References to update:** Generated catalog, distribution copy, and directly
+  affected generator/documentation checks only.
+- **Proof:** Manifest validation, byte-identical regeneration, drift and
+  distribution checks, in-context writing evaluation, and conditional Fresh
+  Reader comprehension check.
+
+### Scope element: Paired qualification pilot
+
+- **Audience and lasting need:** Future packet translators, reviewers, and the
+  owner need a reproducible agent-led method for qualifying each translated
+  item without requiring the owner to conduct every trial.
+- **Document and location:** Frozen case-selection, clone, prompts, dispatch,
+  verification, evaluation, cleanup, and delivery record in this change's
+  ordinary `evidence.md` during authorized execution.
+- **Action:** `NONE` for durable product documentation and the Plan Review
+  skill. Preserve the prompt only as lifecycle evidence.
+- **References to update:** None; do not add Plan Review procedure to the
+  lifecycle-neutral fact catalog.
+- **Proof:** Change Review checks baseline reconstruction, sanitization, clone
+  identity, outcome isolation, matched agent settings, prompt identity and
+  timing, actual report and catalog delivery, independent accuracy checks,
+  comparative results, stops, and cleanup.
+
+### Scope element: Reusable packet-qualification protocol
+
+- **Audience and lasting need:** Agents translating later toolkit processes
+  need to reproduce accuracy and utility qualification without the owner
+  manually designing or running every trial.
+- **Document and location:** Existing
+  `.openspec-kit/docs/governance-qualification.md` and its distributed copy.
+- **Action:** Preserve the naturally occurring shadow workflow and, only after
+  a method-valid pilot, `UPDATE` it with a supplemental agent-led paired
+  protocol covering required inputs, historical-case eligibility,
+  sanitization, identical isolated environments, control/treatment prompts,
+  agent matching, authoritative verification, independent comparison,
+  privacy-safe evidence, stops, repeat conditions, and cleanup.
+- **References to update:** Directly affected documentation navigation,
+  distribution, and focused tests only.
+- **Proof:** A method-valid pair plus in-context writing evaluation, conditional Fresh Reader check,
+  source/distribution checks, and a dry reconstruction that produces the same
+  frozen envelope without private conversation context.
 
 ### Scope element: Future task-specific rule packets
 
@@ -214,11 +310,27 @@ successor or Item 3 acceptance criterion.
 - **[Behavior is inferred from hidden reasoning]** → Retain observable actions
   and cautious agent-reported use only; label unsupported causal and burden
   claims inconclusive.
+- **[Historical outcome leaks into a reviewer]** → Remove or mask outcome
+  surfaces identically, isolate agent contexts, inspect reachable Git state,
+  and reject contaminated runs.
+- **[The arms are not comparable]** → Hash the decision-relevant baseline,
+  freeze matched agent settings and resource bounds, and classify unmatched
+  dimensions as inconclusive.
+- **[One stochastic result is overgeneralized]** → Treat the first pair as a
+  method pilot and local result; complete the required entry-route matrix, then
+  repeat further only when ambiguity blocks disposition and another case could
+  change it.
+- **[Clone cleanup destroys evidence or user work]** → Use explicitly resolved
+  disposable paths, preserve only approved evidence and hashes first, and
+  never delete the source Dagster checkout.
 - **[The packet influences authority or judgment]** → State its limitations,
   keep Plan Review controlling, and record overreach as a negative result with
   no lifecycle effect.
 - **[Evidence work becomes a second product]** → Add no new product surface,
   runner, telemetry, transcript store, broad fixtures, or scorer.
+- **[Simplification changes machine meaning]** → Limit edits to human-facing
+  explanations and prove IDs, fields, sources, derivations, classes, schema,
+  machine consequences, and authority boundaries remain unchanged.
 - **[A selected disposition needs unknown implementation]** → Retain advisory
   can close directly; every behavior-changing disposition routes through a
   reviewed plan correction.
@@ -226,19 +338,41 @@ successor or Item 3 acceptance criterion.
 ## Migration Plan
 
 1. Revalidate Item 2's accepted producer, contract, documentation, and evidence
-   boundary without modifying them.
-2. During separately authorized Change Execute, freeze and perform the smallest
-   representative observations using the existing report, catalog, guide, and
-   contained review packet.
-3. Preserve the per-field evidence and all-role costs in `evidence.md`.
-4. Hand completed evidence to Change Review and Human Acceptance for the owner
+   boundary.
+2. Rewrite the canonical explanations, regenerate the catalog, and pass
+   generation, distribution, writing, and comprehension checks without
+   changing machine meaning.
+3. Select and reconstruct one representative historical Dagster candidate;
+   sanitize outcome-bearing material and prove the retained review inputs.
+4. Freeze matched control and treatment clones, prompts, agent settings,
+   measures, verifier/evaluator roles, privacy, stops, and cleanup.
+5. Dispatch the independent agents, verify packet fields against authoritative
+   sources, and compare observable control/treatment outcomes.
+6. Preserve the per-field accuracy, comparative utility, method-validity, and
+   all-role cost evidence in `evidence.md`, then clean disposable clones.
+7. If and only if the pair is method-valid, apply the same frozen protocol to
+   the required human, automatic Initiate, and automatic bounded Update routes;
+   maintain direct, equivalent, or unqualified status for every accepted route.
+   Otherwise preserve the failure and stop for reviewed method correction.
+8. Reconcile the reusable qualification guide with the validated method and
+   coverage rules, then prove another agent can reconstruct the envelope from
+   the guide alone.
+9. Hand completed evidence to Change Review and Human Acceptance for the owner
    disposition.
-5. If retained advisory, leave product behavior unchanged. Otherwise route the
-   exact correction through Change Update before implementation.
+10. If required coverage is complete but ambiguity still blocks disposition
+   and another representative
+   pair could change it, obtain separate authority before repeating.
+11. If retained advisory, make no additional product change after the reviewed
+   catalog delivery. If successful evidence supports permanent wrapper
+   integration, or another disposition changes behavior, route the exact
+   correction through Change Update before implementation.
 
-Rollback before disposition removes only Item 3's change-owned evidence and
-task progress. Item 2's accepted advisory capability remains intact. Removing
-that capability later requires the separately reviewed owner disposition.
+Stopping a pilot before disposition preserves its privacy-safe method evidence
+and removes only explicitly resolved disposable clones; it does not change the
+source Dagster checkout or silently undo delivered catalog explanations. A full
+rollback of this change must separately restore Item 2's catalog explanations
+under qualified rollback authority. Removing Item 2's underlying advisory
+capability still requires a separately reviewed owner disposition.
 
 ## Review configuration
 

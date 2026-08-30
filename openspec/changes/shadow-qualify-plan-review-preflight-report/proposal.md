@@ -9,17 +9,35 @@ those two local questions and support an honest owner disposition.
 
 ## What Changes
 
-- During naturally occurring or otherwise representative authorized Plan
-  Reviews, give the exact governed consumer the actual advisory report together
-  with Item 2's existing canonical/generated fact documentation through the
-  existing contained review packet.
+- Rewrite every existing fact definition's human-facing explanation in the
+  canonical manifest and regenerated catalog so readers can understand what
+  the fact tells them, why it is generally important in governed work, how it
+  may be used, and what it cannot establish. Preserve all machine meaning and
+  authority limits.
+- Select one recent completed Dagster Plan Review whose pre-review candidate
+  state can be reconstructed and sanitized without exposing its historical
+  outcome. Create two isolated, identical clones of that state and dispatch
+  independent governed agents with matched review instructions and settings.
+- Keep the control clone packet-free. In the treatment clone, use a frozen
+  additional prompt to generate and give the agent the actual advisory report
+  and Item 2's lifecycle-neutral fact catalog before relevant reconstruction.
 - Compare selected decision-relevant fields with fresh observations from their
   named authoritative sources and record privacy-safe per-field accuracy as
   `supported`, `contradicted`, or `inconclusive`.
-- Observe per field which consumer role used the packet, when it received the
-  fact, which pending decision the fact could affect, which reconstruction was
-  credibly avoided or still performed, and whether blockers, limitations,
-  authority boundaries, and total all-role burden were handled correctly.
+- Have an independent evaluator compare observable control and treatment
+  results per field: reconstruction, blockers found or missed, blocker timing,
+  unsupported assumptions, limitations, authority handling, review result,
+  commands, elapsed effort, and total all-role burden.
+- Turn the validated method into a reusable agent-led qualification procedure
+  in the existing qualification guide so later translated packets can repeat
+  case selection, isolation, dispatch, verification, comparison, and cleanup
+  without requiring the owner to conduct each trial.
+- After the first pair establishes a valid method, repeat the paired protocol
+  across the materially distinct Plan Review entry/consumer routes: human
+  Feedback with context-integrated review, automatic Change Initiate with
+  isolated Stage 1, and automatic bounded Change Update with context-integrated
+  review. Record every other accepted route as directly covered, supported by
+  an explicit equivalence argument, or still unqualified.
 - Freeze a reproducible observation envelope in this change's ordinary
   evidence before each use. Preserve negative and inconclusive results and stop
   when further evidence is unavailable, unsafe, burdensome, or unlikely to
@@ -39,20 +57,25 @@ None.
 
 ### Modified Capabilities
 
-None. Item 3 uses Item 2's accepted report, shadow contract, fact catalog,
-qualification guide, and the existing Plan Review contained-packet mechanism.
-It does not change accepted behavior merely to create qualification work.
+- `governance-action-qualification`: Preserve naturally occurring shadow
+  observations while adding a bounded, agent-led paired qualification method
+  and evidence-only experiment boundary for repeatable accuracy and utility
+  testing. No Plan Review runtime behavior changes.
 
 ## Impact
 
 - The authorized delivery surface is this change's ordinary `evidence.md` and
-  task ledger. Existing product code, lifecycle skills, accepted
-  specifications, fact definitions, generated projections, guides, tests, and
-  distribution remain unchanged unless observed evidence later supports an
-  exact reviewed correction.
-- No Plan Review hook, agent-only explanatory packet, telemetry service,
-  transcript collection, controlled causal experiment, aggregate packet
-  score, lifecycle controller, or automatic promotion mechanism is introduced.
+  task ledger plus the canonical manifest's human-facing explanations,
+  regenerated fact catalog, the existing qualification guide's reusable paired
+  protocol, and directly affected generation, distribution, documentation, and
+  comprehension checks. Product code, lifecycle skills, fact IDs, fields,
+  sources, derivations, result classes, schema, machine consequences, and
+  authority boundaries remain unchanged. The accepted qualification evidence
+  contract and guide obligation gain the bounded paired method.
+- No agent-only explanatory packet, telemetry service, transcript collection,
+  aggregate packet score, lifecycle controller, lifecycle hook, or automatic
+  promotion mechanism is introduced. The controlled pilot is bounded to
+  disposable clones and privacy-safe observable evidence.
 - The change is roadmap-driven by Item 3 of
   [`deterministic-governance-action-packets-roadmap.md`](../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
   Item 2 remains the owner of the contract, producer, documentation, ordinary
@@ -87,16 +110,40 @@ acceptance, completion, archive, push, or publication authority.
 ### Automated Evidence 1: The delivered Item 2 baseline remains intact
 
 Strict OpenSpec validation, repository inspection, and focused existing tests
-must establish that Item 3 changes no accepted specification, producer,
-manifest, generated projection, guide, lifecycle skill, distribution payload,
-or test contract. This proves preservation only, not packet accuracy or value.
+must establish that Item 3 changes no producer, fact identity, machine
+contract, derivation, source, result class, lifecycle skill, or authority
+boundary. The accepted evidence contract and guide obligation gain the bounded
+paired method while preserving the natural-shadow route; other planned product
+change is limited to the human-facing explanation rewrite and regenerated
+catalog. This proves preservation only, not packet accuracy or value.
 
-### Automated Evidence 2: Planning and repository integrity hold
+### Automated Evidence 2: Fact explanations have one reproducible owner
 
-Run the exact OpenSpec preflight, structured Status, `skip_specs` consistency,
-focused planning checks, task-state inspection, and `git diff --check`. The
-expected result is a complete behavior-preserving evidence plan with no delta
-specification and no implementation mutation.
+Validate the manifest, regenerate the catalog twice, and run drift,
+distribution, structure, and focused documentation checks. Every fact must
+plainly explain what it is, why it is generally important in governed work,
+the safe response or use it supports, and what it cannot decide. The expected
+result is one canonical explanation owner, byte-identical projections,
+unchanged machine semantics, and no agent-only explanatory copy.
+
+### Automated Evidence 3: Planning and repository integrity hold
+
+Run the exact OpenSpec preflight, structured Status, specification
+classification checks, focused planning checks, task-state inspection, and
+`git diff --check`. The expected result is a complete plan with one bounded
+qualification-contract delta and no implementation mutation during planning.
+
+### Automated Evidence 4: The qualification method is reusable
+
+After a method-valid pair, focused documentation and distribution checks must
+establish that the existing qualification guide contains one agent-readable
+supplemental paired protocol with explicit
+inputs, frozen controls, accuracy and utility separation, evidence schema,
+stops, cleanup, and repeat conditions. A dry reconstruction from the guide must
+produce the same experiment envelope without relying on private conversation
+context or owner-authored instructions. If the pilot is method-invalid, success
+instead requires preserved failure evidence and a stop for reviewed correction;
+the guide must not call the method validated.
 
 ### Real-Use Evidence 1: Decision-relevant facts are qualified per field
 
@@ -107,33 +154,67 @@ allowed privacy-safe evidence and classify each field as `supported`,
 blockers, conflicts, unknowns, unsupported assumptions, correction burden,
 limitations, and maintenance effects.
 
-### Real-Use Evidence 2: An exact governed consumer actually uses the packet
+### Real-Use Evidence 2: A matched control isolates packet utility
 
-For each selected field, freeze the consumer role and Plan Review stage, the
-decision point before which the fact could help, packet delivery time, verifier
-identity and timing, and complete burden across the responsible observer,
-presiding agent, isolated or context-integrated reviewer, verifier, and
-maintenance work. Then give that consumer the actual report and Item 2's
-existing fact documentation. Record observable use, reconstruction credibly
-avoided or still performed, blocker timing, interpretation, false authority,
-semantic overreach, and burden. Delivery after the relevant decision, mixed or
-inseparable roles, hidden reasoning, or weak corroboration remains
-`inconclusive` for the affected usefulness claim.
+Freeze one sanitized pre-review tree and create two isolated clones. Give
+independent agents the same candidate plan, canonical Plan Review instructions,
+model, reasoning level, permissions, tool availability, and bounded resource
+limits. Give only the treatment agent the frozen packet prompt, actual report,
+and existing fact documentation. Withhold the historical review outcome from
+both agents. A separate evaluator compares privacy-safe observable results per
+field and across the complete review, while a separate verifier performs the
+authoritative accuracy checks. Unmatched settings, outcome leakage, clone
+drift, evaluator contamination, or weak corroboration makes the affected claim
+`inconclusive`.
+
+The first pair determines whether the experimental method is valid and, when
+valid, supplies bounded local evidence; it does not by itself establish general
+agent-performance improvement.
+After a method-valid first pair, repeat the frozen protocol for the materially
+distinct entry routes required below. Beyond that coverage, repeat only when
+ambiguity blocks disposition and another authorized case could change it.
+
+### Real-Use Evidence 3: Entry-route coverage is explicit
+
+After a method-valid first pair, maintain a coverage ledger for every accepted
+Plan Review entry and Stage 1 routing combination. At minimum, direct human
+Feedback/context-integrated review, automatic Change Initiate/isolated Stage 1,
+and automatic bounded Change Update/context-integrated review require matched
+evidence. A route may inherit evidence only when its packet timing, consumer,
+available context, and authority boundary are demonstrably equivalent; record
+that argument. Untested or non-equivalent routes remain `unqualified`, and the
+change cannot claim general Plan Review coverage while any materially distinct
+route remains unqualified.
 
 ### Human Acceptance 1: The evidence supports a truthful disposition
 
 After independent Change Review, the owner inspects the per-field accuracy and
-agent-usefulness evidence, exclusions, all-role cost, and limitations, then
+comparative agent-usefulness evidence, method-validity result, exclusions,
+entry-route coverage ledger, all-role cost, and limitations, then
 chooses retain advisory, refine, promote only individually supported
 structural fields to Level 2, or remove. Insufficient representative use is
 `inconclusive`, not a pass. A confirmed false-authority result, false blocker,
 or missed deterministic blocker prevents promotion of the affected field.
+General Plan Review coverage also remains unavailable while any materially
+distinct entry route is unqualified.
+
+Before the first decision-bearing observation, documentation evidence must
+also establish that the regenerated catalog is understandable in ordinary
+language without implying authority or task procedure. A material
+comprehension defect routes through reviewed correction rather than an
+informal explanation to the observed agent.
 
 ## Claims Deliberately Not Established by Planning or Delivery
 
 This plan does not assume that the packet reduces burden, that every fact is
 useful, that existing documentation is sufficient, or that any field deserves
-promotion. It does not establish causality, general agent-performance
+promotion. One matched pair does not establish general agent-performance
 improvement, semantic review automation, or production fitness beyond the
-observed authorized conditions. It neither commits a task-specific rule packet
+controlled authorized conditions. It neither commits a task-specific rule packet
 nor treats remaining procedure reconstruction as proof that one should exist.
+The initial pilot does run one packet/no-packet pair, but does not flatten its
+results into an aggregate score or generalize from one case. It also does not
+commit automatic wrapper behavior. Only if controlled observations show safe,
+accurate, and useful packet consumption may a later Change Update
+propose the exact permanent wrapper wording, tests, and behavior for Plan
+Review.

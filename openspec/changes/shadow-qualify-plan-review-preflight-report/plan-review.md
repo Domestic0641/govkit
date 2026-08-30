@@ -147,3 +147,403 @@ Stable and Apply-ready. Both Stage 1 findings are resolved, no owner decision
 remains for planning, and no acceptance is inferred. Plan stability grants no
 execution authority; Change Execute requires a separate qualified owner
 Direction.
+
+## Owner Direction after stable review: clarify the fact catalog first
+
+- **Source:** Owner Direction after stable checkpoint `3d983d0`.
+- **Decision:** Keep the initial Item 3 evaluation observational, without a
+  direct packet/no-packet comparison. Before decision-bearing observations,
+  rewrite the catalog so each fact's meaning, purpose, and importance are
+  understandable in simple language.
+- **Exact correction:** Revise the canonical manifest's human-facing
+  explanations and regenerate the catalog. Each fact must explain what it is,
+  why it matters to Plan Review, how an agent may safely use it, and what it
+  cannot establish. Preserve IDs, fields, sources, derivations, result classes,
+  schema, machine consequences, and authority boundaries; create no agent-only
+  copy.
+- **Comparative evaluation:** Deferred. It may be added only through Change
+  Update and Plan Review if completed observation cannot support a disposition
+  because causal ambiguity remains material and a bounded comparison could
+  change the decision.
+- **Classification:** Plan correction with no roadmap effect and no accepted
+  behavior change; `skip_specs: true` remains correct.
+- **Authority and route:** The Direction supplies exact planning authority for
+  Change Update followed by bounded Plan Review. It grants no implementation,
+  observation, comparison, disposition, acceptance, push, or publication
+  authority.
+
+## Status after owner-directed correction
+
+Change Update has applied the catalog-rewrite scope and comparative-evaluation
+reconsideration gate. The corrected plan is returning to bounded Plan Review;
+stability is not yet re-established.
+
+## Bounded recheck of the owner-directed correction
+
+- **Coverage and mode:** Bounded, context-integrated Verification of the four
+  planning artifacts and this review record. No isolated reviewer was
+  dispatched.
+- **Catalog correction:** Coherent and sufficient. The manifest remains the
+  single editable owner; the catalog remains generated. Each fact must explain
+  what it is, why it matters to Plan Review, safe use, and what it cannot
+  establish while retaining technical provenance and limitations.
+- **Behavior classification:** `skip_specs: true` remains correct. The rewrite
+  changes documentation quality, not fact identity, report shape, source,
+  derivation, result class, precedence, machine consequence, accepted
+  lifecycle behavior, or authority.
+- **Comparison boundary:** Coherent. Initial evidence remains observational.
+  A comparison is eligible only when material causal ambiguity prevents a
+  disposition, a bounded comparison could change that decision, and Change
+  Update plus Plan Review first define its method and authority.
+- **Documentation ownership:** Pass. No agent-only explanation is planned; the
+  existing guide and Plan Review skill change only if execution verifies an
+  independently necessary factual or link correction.
+- **Evidence and acceptance preview:** Automated Evidence 1–3 separately cover
+  machine-semantics preservation, reproducible understandable projections, and
+  plan integrity. Real-Use Evidence 1–2 and Human Acceptance 1 remain feasible
+  and retain negative and inconclusive outcomes.
+- **Roadmap effect:** None. Item 3's outcome, four dispositions, cost stops,
+  field-specific promotion, and no-precommitted-successor boundary remain
+  unchanged.
+- **Validation:** OpenSpec `1.8.0` preflight passed; Status remains complete
+  with Specs skipped; strict validation passed; 13 focused planning and
+  outcome-preservation tests passed; `git diff --check` passed.
+
+## Current status
+
+The corrected plan is stable and Apply-ready, with no planning decision
+remaining. No execution, observation, comparison, acceptance, disposition, or
+publication authority is inferred. Checkpoint finalization remains subject to
+the operations safety rules and must exclude unrelated working-tree changes.
+
+## Owner correction: lifecycle-neutral meanings and automatic consumption
+
+- **Source:** The owner clarified that catalog explanations must describe each
+  fact's general meaning and importance, not Plan Review-specific procedure,
+  and approved the proposed automatic Plan Review correction.
+- **Catalog boundary:** The canonical manifest remains the sole editable owner
+  of human-facing explanations. Each explanation states what the fact means,
+  why it is generally important in governed work, safe use, and limits. The
+  generated catalog remains lifecycle-neutral.
+- **Consumption behavior:** Every eligible automatic Initiate or Update handoff
+  and direct Plan Review invokes the existing advisory CLI after target and
+  provenance qualification and before manual reconstruction of candidate
+  structural facts. The presiding agent receives the report and catalog;
+  isolated Stage 1 receives applicable content in its frozen packet.
+- **Failure and authority:** Report health never supplies lifecycle authority or
+  a verdict. Failure is recorded as an advisory limitation and independently
+  eligible review continues through canonical diagnostics and judgment.
+- **Representative target:** Prefer the next eligible genuine Dagster review
+  only when exact candidate-kit installation has separate authority and can be
+  established safely; otherwise use the next unrelated eligible Governance Kit
+  review. This Item 3 plan's own review is exploratory only.
+- **Comparison:** The initial evaluation remains observational. A comparison
+  still requires material decision-blocking ambiguity and a separately reviewed
+  Change Update.
+- **Classification and scope:** This is a bounded behavior correction to
+  `plan-review`, so `skip_specs` is removed and one `plan-review` delta is
+  restored. Scope is limited to the planning artifacts, review record, schema
+  classification, and that delta. No implementation or Roadmap Develop is
+  authorized.
+
+## Status after the automatic-consumption correction
+
+The approved correction is applied to the plan and is undergoing bounded Plan
+Review requalification. Earlier stable statements above are historical and do
+not establish current stability.
+
+## Bounded Plan Review of the automatic-consumption correction
+
+- **Coverage and mode:** Bounded isolated Stage 1 followed by presiding Stage 2
+  over the corrected proposal, design, tasks, schema classification,
+  `plan-review` delta, and this review record.
+- **Stage 1 result:** No critical finding. Two warning-level wording findings
+  identified that planning evidence could be confused with future delivery and
+  that retain/rollback language did not account for this change's catalog and
+  invocation mutations.
+- **Stage 2 correction:** Automated Evidence 3 now distinguishes the
+  implementation-free planning correction from later bounded delivery.
+  `retain advisory` now means no additional mutation after the reviewed
+  catalog and invocation delivery. Observation stop and full change rollback
+  are separately defined.
+- **Catalog meaning:** Pass. Explanations are lifecycle-neutral and cover what
+  each fact means, why it is generally important, safe use, and limits without
+  embedding Plan Review procedure.
+- **Actual consumption:** Pass. The added requirement covers automatic
+  Initiate, automatic Update, and direct eligible review before structural
+  reconstruction; isolated Stage 1 forwarding is explicit.
+- **Authority and failure:** Pass. The report remains advisory, report failure
+  does not independently block an otherwise eligible safe review, and routine
+  invocation does not itself create Item 3 evidence.
+- **Evaluation route:** Pass. The preferred representative target and fallback
+  are explicit, this plan's own review is exploratory, and no initial
+  packet-free comparison is authorized.
+- **Specification classification:** Pass. Removing `skip_specs` and adding one
+  bounded `plan-review` delta accurately represent the behavior change.
+- **Validation:** OpenSpec `1.8.0` structured Status is complete; delta show
+  reports one added requirement; strict validation passed; 63 broad focused
+  tests and the final 13 planning tests passed; `git diff --check` passed.
+- **Limitations:** Review establishes plan coherence only. It does not implement
+  the wrapper or catalog rewrite, observe real agent use, authorize Dagster
+  installation, or establish packet value.
+
+## Current status after requalification
+
+The corrected plan is stable and Apply-ready. No planning decision remains and
+no execution, observation, installation, comparison, disposition, acceptance,
+Roadmap Develop, push, or publication authority is inferred. The working-tree
+correction remains uncommitted because unrelated commits advanced HEAD beyond
+the reviewed checkpoint while this correction was in progress; checkpoint
+handling must fail closed rather than create another unqualified successor.
+
+## Owner correction: test prompt-based invocation before wrapper integration
+
+- **Source:** Owner Direction after the automatic-consumption correction.
+- **Decision:** Use explicit human prompt instructions for the first packet-use
+  observations. Do not add permanent Plan Review wrapper wording or behavior
+  yet. Only consider that integration if prompt-based observations show safe
+  and useful packet consumption.
+- **Protected meaning preserved:** The fact catalog remains lifecycle-neutral;
+  the agent receives the actual advisory report and catalog before relevant
+  reconstruction; per-field accuracy, usefulness, burden, blocker timing, and
+  authority effects remain the decision evidence; no initial packet-free
+  comparison or rule packet is introduced.
+- **Prompt boundary:** Freeze the exact prompt, timing, target, and delivery in
+  the observation envelope. The prompt states that the report is advisory and
+  that an otherwise eligible safe review continues if report production fails.
+  Prompt compliance alone is not evidence of usefulness.
+- **Later wrapper gate:** Successful evidence may support an owner decision to
+  propose permanent wrapper wording. That outcome requires a later Change
+  Update, delta classification, Plan Review, and implementation authority; it
+  is not pre-authorized here.
+- **Specification classification:** The current plan changes documentation and
+  records evidence but no accepted lifecycle behavior. Restore
+  `skip_specs: true` and remove the premature `plan-review` delta.
+- **Scope and authority:** Update only the current planning artifacts, schema
+  marker, delta removal, and review record. No prompt observation,
+  implementation, Roadmap Develop, comparison, disposition, push, or
+  publication is authorized by this correction.
+
+## Status after prompt-first correction
+
+The approved correction is applied and returning to bounded Plan Review.
+Earlier stable status is historical; current stability has not yet been
+re-established.
+
+## Bounded Plan Review of the entry-route correction
+
+- **Coverage and mode:** Bounded isolated Stage 1 and presiding Stage 2 over
+  the entry matrix, coverage ledger, modified qualification requirement,
+  acceptance, guide obligation, and archive applicability.
+- **Stage 1 findings:** The planning artifacts required direct paired evidence
+  for three routes, but the delta initially allowed equivalence for them. The
+  delta also omitted the explicit rule that packet output cannot select entry
+  provenance or review routing.
+- **Stage 2 correction:** Human Feedback/context-integrated, automatic Change
+  Initiate/isolated, and automatic bounded Change Update/context-integrated now
+  each require their own matched paired evidence. Equivalence is available only
+  for other accepted combinations. The requirement and scenarios now prohibit
+  packet selection or inference of entry provenance, coverage, rigor, or Stage
+  1 routing.
+- **Coverage claim:** Pass. Every accepted entry/routing combination is tracked
+  as directly qualified, equivalent, or unqualified. Any materially distinct
+  unqualified route prevents a general Plan Review coverage claim.
+- **Method sequencing:** Pass. The first pair determines method validity;
+  required route trials then reuse the frozen protocol under separate execution
+  authority. Additional repetition beyond coverage requires decision-relevant
+  ambiguity.
+- **Archive applicability:** Pass. The modified canonical requirement and both
+  retained scenarios remain complete, with coherent paired-method, authority,
+  guide, coverage, failure, and safety extensions.
+- **Validation:** OpenSpec `1.8.0` Status is planning-complete, Show reports one
+  modified delta, strict validation passed, 31 focused tests passed, and
+  `git diff --check` passed.
+- **Limitations:** No route has yet been experimentally qualified and the
+  packet currently has no evidence-backed all-entry-point coverage claim.
+
+## Current status after entry-route requalification
+
+The corrected plan is stable and Apply-ready. No planning decision remains.
+The correction remains uncommitted over `2898e18` because the existing
+checkpoint-safety conflict is unchanged. No experiment, clone operation, agent
+dispatch, wrapper change, disposition, acceptance, Roadmap Develop, push, or
+publication authority is inferred.
+
+## Bounded Plan Review of the paired-pilot correction
+
+- **Coverage and mode:** Two bounded isolated Stage 1 passes with presiding
+  Stage 2 correction over proposal, design, tasks, the qualification delta,
+  schema classification, archive applicability, and this review record.
+- **Initial findings:** The first pass found missing experiment-only lifecycle
+  boundaries, incorrect Specs-skipped classification for a reusable accepted
+  procedure, and unconditional publication of a potentially invalid method.
+- **Corrections:** Both arms are now clone-local evidence-only reviews with no
+  governed records, checkpoints, routes, lifecycle conclusions, external
+  effects, or source-project mutation. One `MODIFIED`
+  `governance-action-qualification` requirement preserves the natural-shadow
+  route and adds the bounded paired method. Guide publication as validated is
+  conditional on a method-valid pair; invalid method evidence stops for
+  reviewed correction.
+- **Recheck findings:** The second pass confirmed those resolutions and found
+  three residual issues: an obsolete no-spec-change claim, incomplete
+  external-effect wording in the delta, and unconditional “validates” wording.
+  Stage 2 corrected all three.
+- **Archive applicability:** Pass. The modified requirement exists canonically,
+  retains both accepted scenarios, preserves evidence ownership, advisory and
+  promotion limits, and coherently replaces the blanket experiment exclusion
+  with a bounded paired protocol.
+- **Repeatability:** Pass. A valid pilot must yield a guide procedure from which
+  another agent can reconstruct the frozen envelope without private
+  conversation context or owner-written trial instructions.
+- **Evidence separation:** Pass. Independent authoritative verification owns
+  packet accuracy; a separate evaluator owns observable control/treatment
+  utility comparison. One pair determines method validity and supplies only
+  bounded local evidence.
+- **Validation:** OpenSpec `1.8.0` Status is planning-complete, Show reports one
+  modified delta, strict validation passed, 31 focused tests passed, and
+  `git diff --check` passed.
+- **Limitations:** No Dagster case has been selected or cloned, no agents have
+  been dispatched, no catalog or guide has been edited, and no packet accuracy
+  or utility result has been established.
+
+## Current status after paired-pilot requalification
+
+The corrected plan is stable and Apply-ready. No planning decision remains.
+The correction remains uncommitted over `2898e18` because the existing
+checkpoint-safety conflict is unchanged. No execution, Dagster experiment,
+clone creation or cleanup, agent dispatch, wrapper change, disposition,
+acceptance, Roadmap Develop, push, or publication authority is inferred.
+
+## Owner correction: require entry-route coverage
+
+- **Source:** Owner directed “Add that” after review established that one paired
+  case would not qualify every Plan Review entry route.
+- **Required direct coverage:** After a method-valid pilot, run matched pairs
+  for human Feedback/direct context-integrated review, automatic Change
+  Initiate with isolated Stage 1, and automatic bounded Change Update with
+  context-integrated review.
+- **Complete route ledger:** Record every accepted entry and Stage 1 routing
+  combination—including automatic context-integrated Initiate and isolated
+  effectively-new or higher-rigor Update—as directly qualified, equivalent, or
+  unqualified. Equivalence requires evidence that timing, consumer, available
+  context, authority boundary, and observable decisions are materially the
+  same.
+- **Claim boundary:** Entry provenance is not a packet fact and the packet does
+  not select review routing. No general Plan Review coverage claim is permitted
+  while a materially distinct route remains unqualified.
+- **Preserved method:** The first pair still establishes method validity; all
+  later route trials reuse its frozen protocol under separate execution
+  authority. Accuracy verification, comparative evaluation, privacy, evidence-
+  only agents, safe cleanup, lifecycle-neutral catalog, and deferred wrapper
+  integration remain unchanged.
+- **Classification and scope:** This extends the existing modified
+  `governance-action-qualification` requirement and its reusable guide
+  obligation. No additional capability or Plan Review runtime delta is added.
+  Scope is limited to proposal, design, tasks, the existing delta, and this
+  review record. No trial execution or other lifecycle effect is authorized.
+
+## Status after entry-route correction
+
+The approved correction is applied and returning to bounded Plan Review.
+Earlier stable status is historical; current stability has not yet been
+re-established.
+
+## Bounded Plan Review of the prompt-first correction
+
+- **Coverage and mode:** Bounded isolated Stage 1 followed by presiding Stage 2
+  over the prompt-first proposal, design, tasks, schema classification, absence
+  of deltas, and review record.
+- **Stage 1 finding:** One warning found that direct human Plan Review uses the
+  context-integrated route, so the plan could not truthfully promise isolated
+  Stage 1 forwarding or automatic-handoff evidence from the initial prompts.
+- **Stage 2 correction:** Initial observations are now explicitly authorized
+  direct human, context-integrated Plan Reviews. They do not attach prompts to
+  automatic Initiate or Update handoffs and claim no isolated-reviewer
+  evidence. Automatic and isolated integration remain possible content of a
+  later evidence-backed wrapper correction.
+- **Prompt sufficiency:** Pass. The frozen prompt covers invocation timing,
+  actual report and lifecycle-neutral catalog delivery, advisory authority,
+  safe failure continuation, and the distinction between prompt compliance and
+  useful consumption.
+- **Evidence and acceptance:** Pass. Accuracy and usefulness remain per field;
+  representative-target preference, burden, blockers, semantic overreach,
+  disposition choices, and the conditional comparison gate remain intact.
+- **Specification classification:** Pass. This correction plans documentation
+  and evidence work only. `skip_specs: true` is restored, Status reports Specs
+  skipped, and Show reports zero deltas.
+- **Validation:** OpenSpec `1.8.0` structured Status is complete; strict
+  validation passed; 13 focused planning tests passed; `git diff --check`
+  passed.
+- **Limitations:** Review does not run a prompt observation, establish packet
+  value, authorize permanent wrapper behavior, or perform Roadmap Develop.
+
+## Current status after prompt-first requalification
+
+The corrected plan is stable and Apply-ready. No planning decision remains.
+The correction remains uncommitted over current `2898e18` because the earlier
+checkpoint-safety conflict is unchanged. No execution, prompt observation,
+wrapper mutation, comparison, disposition, acceptance, Roadmap Develop, push,
+or publication authority is inferred.
+
+## Owner correction: replace standalone trials with an agent-led paired pilot
+
+- **Source:** Owner approved the proposed direct controlled-study correction.
+- **Outcome:** Item 3 must prove a repeatable agent-led process for qualifying
+  the accuracy and utility of later packet translations, without requiring the
+  owner to manually conduct every trial.
+- **Pilot design:** Reconstruct one representative recent Dagster candidate
+  immediately before substantive Plan Review, sanitize historical outcomes,
+  create identical disposable control and treatment clones, and dispatch
+  independent agents under matched settings. Only treatment receives the
+  packet prompt, actual report, and lifecycle-neutral catalog.
+- **Accuracy and utility:** A distinct verifier compares packet fields with
+  fresh authoritative sources. A separate evaluator compares observable review
+  behavior and results between arms. One pair is a method pilot and local
+  result, not universal agent-performance proof.
+- **Repeatability:** Reconcile the validated method into the existing
+  qualification guide so another agent can reconstruct the experiment envelope
+  without private conversation context or owner-authored instructions.
+- **Safety:** Withhold historical outcomes, reject contaminated or ambiguous
+  cases, freeze both arms before dispatch, retain no chain of thought, preserve
+  privacy-safe evidence, and remove only explicitly resolved disposable clones.
+- **Later effects:** Permanent wrapper integration remains conditional on safe,
+  accurate, useful controlled evidence and requires a later Change Update and
+  Plan Review. Rule packets remain outside this change.
+- **Initial classification:** The correction was first treated as documentation
+  and evidence only. Bounded review found that adding a reusable agent
+  procedure changes the accepted qualification evidence contract. The
+  corrected classification removes `skip_specs` and adds one
+  `governance-action-qualification` delta while leaving Plan Review runtime
+  behavior unchanged. Scope is limited to the planning artifacts, that delta,
+  and review record. No
+  experiment execution, Dagster mutation, wrapper change, Roadmap Develop,
+  acceptance, push, or publication is authorized.
+
+## Status after paired-pilot correction
+
+The approved correction is applied and returning to bounded Plan Review.
+Earlier stable status is historical; current stability has not yet been
+re-established.
+
+## Authoritative current status
+
+The later owner-approved entry-route correction and its bounded requalification
+supersede every earlier interim status above. The plan is stable and Apply-ready
+with these final controls:
+
+- one method-valid paired pilot precedes route expansion;
+- human Feedback/context-integrated, automatic Change Initiate/isolated, and
+  automatic bounded Change Update/context-integrated each require direct
+  matched evidence;
+- all other accepted entry and Stage 1 combinations are recorded as directly
+  qualified, supported-equivalent, or unqualified;
+- any materially distinct unqualified route prevents a general Plan Review
+  coverage claim; and
+- packet output never determines entry provenance, coverage, rigor, or routing.
+
+OpenSpec Status is planning-complete, Show reports one modified qualification
+delta, strict validation passed, 31 focused tests passed, archive applicability
+passed, and `git diff --check` passed. The correction remains uncommitted over
+`2898e18` because the checkpoint-safety conflict is unchanged. No experiment,
+clone operation, agent dispatch, wrapper change, disposition, acceptance,
+Roadmap Develop, push, or publication authority is inferred.
