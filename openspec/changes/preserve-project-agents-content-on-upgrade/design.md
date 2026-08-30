@@ -1,10 +1,12 @@
 ## Context
 
 See [proposal.md](proposal.md) for the defect and owner-visible outcome. The
-existing writer already replaces only the bytes between the two Governance Kit
-markers. Recognition fails earlier because v1 path comparison and v2
+existing writer reconstructs the file by replacing the bytes between the two
+Governance Kit markers, but it also adds a final newline when the reconstructed
+file lacks one. Recognition fails earlier because v1 path comparison and v2
 `managedIdentities` handling both treat `AGENTS.md` as an indivisible managed
-path.
+path; apply also needs the small final-newline correction to preserve every
+surrounding project-owned byte.
 
 The observed Dagster ETL target has trustworthy v2 provenance and a clean
 history. Its only recorded managed-identity mismatch is the complete
@@ -70,19 +72,24 @@ Assessment may read the complete root instruction file because it is already
 an allowlisted managed-block container. The target commit/tree, manifest entry,
 and recomputed plan identities bind its exact pre-upgrade bytes. Any change
 between assessment and apply therefore stops before writes. After replay, the
-existing writer replaces exactly one block and preserves the prefix and suffix.
+writer will replace exactly one block and preserve the prefix and suffix
+byte-for-byte, including whether project-owned content after the end marker has
+a final newline.
 
-This separates two facts that were conflated: project ownership permits later
-project commits, while exact replay still prevents an approved plan from being
-applied to different input.
+The writer must not normalize surrounding whitespace or append a newline after
+reconstruction. This separates two facts that were conflated: project ownership
+permits later project commits, while exact replay still prevents an approved
+plan from being applied to different input.
 
 ### 4. Exercise both record generations and the real operator entry path
 
 Focused tests will cover v1 and v2 predecessors with project-only prefix and
-suffix changes; block changes and malformed markers; other managed drift; and
-assessment-to-apply input drift. A disposable clone of the observed Dagster
-ETL checkpoint will exercise the repository-root command from assessment
-through approval, checkpoint verification, and `already-current` repeat.
+suffix changes, including noncanonical surrounding whitespace and an end marker
+at EOF without a final newline; block changes and malformed markers; other
+managed drift; and assessment-to-apply input drift. A disposable clone of the
+observed Dagster ETL checkpoint will exercise the repository-root command from
+assessment through approval, checkpoint verification, and `already-current`
+repeat.
 
 The real-project check will use sanitized assertions and preserve no private
 path, remote, or product content in durable evidence. It may use the local

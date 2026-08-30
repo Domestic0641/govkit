@@ -45,9 +45,9 @@ None.
   state, assessment-manifest, replay, and managed-identity handling.
 - **Tests:** focused toolkit-sync fixtures, repository-root command coverage,
   and a disposable real-project upgrade check based on the Dagster ETL state.
-- **Documentation:** `.openspec-kit/docs/getting-started.md`,
-  `.openspec-kit/docs/toolkit-setup.md`, and source-maintainer release or setup
-  guidance only where needed to describe the corrected boundary.
+- **Documentation:** `docs/getting-started.md`, `docs/toolkit-setup.md`, and
+  related source-maintainer or installed-pointer guidance only where its
+  actual text needs to describe the corrected boundary.
 - **Accepted behavior:** one complete `toolkit-upgrade` requirement is modified;
   installation's existing tracked-project-`AGENTS.md` merge behavior remains
   unchanged.
