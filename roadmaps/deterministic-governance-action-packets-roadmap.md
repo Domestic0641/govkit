@@ -88,6 +88,39 @@ procedures are authoritative but are not yet composed into one reusable
 read-only current-action report. New logic must compose these owners, not
 duplicate OpenSpec state or invent another lifecycle source.
 
+### Prior local rule-surface research — applicable with strong limits
+
+- The active
+  [`portable-behavioral-governance`](../improvements/features/portable-behavioral-governance/support-brief.md)
+  research describes four planes: normative intent, material reality,
+  epistemic support, and control authority. This separation prevents a passing
+  material observation from becoming normative approval or control authority.
+  The source explicitly treats the lens as descriptive and rejects turning it
+  into a database, mandatory artifact taxonomy, duplicated rule set, or
+  controller.
+- The archived
+  [`experiment-governable-checkpoint-interpreter`](../openspec/changes/archive/2026-08-18-experiment-governable-checkpoint-interpreter/design.md)
+  developed a coverage-ledger shape with stable element IDs, source anchors,
+  inputs, decision kind, precedence, outcomes, judgment and authority ports,
+  effects, stops, recovery, and generated human projections. Those fields are
+  useful design precedent. The interpreter ultimately failed a critical
+  exact-facts gate, produced inconclusive value evidence, and was removed. Its
+  full finite-process model, independent oracle, universal coverage ledger,
+  and evaluation apparatus are counterevidence to copying that architecture
+  into the first slice.
+- The active
+  [`operational-documentation-architecture`](../improvements/features/operational-documentation-architecture/improvement.md)
+  research supports one complete canonical owner, thin consumers, derived
+  structural facts, and generated or synchronized projections rather than
+  competing hand-maintained copies.
+
+The recommendation is selective reuse. Treat the four planes as orthogonal
+schema sections rather than one enum, because one fact can span several
+planes. Reuse only the ledger fields needed to make one deterministic rule
+sourced, applicable, explainable, and safely bounded. Generate human and
+machine views from one manifest. Do not adopt any packet, restore the removed
+interpreter, or pre-model the complete Governance lifecycle.
+
 ### Current external precedent — corroboration, not local proof
 
 - The 2026-08-26 primary
@@ -219,6 +252,47 @@ from Plan Review policy, and must implement no Change Initiate, Execute,
 Change Review, Change Complete, or other workflow policy. A second consumer
 requires its own Level-0 eligibility evidence and later roadmap authority.
 
+The first explicit operation is `plan-review.preflight`, not Plan Review as a
+whole. Entry supplies the already qualified target, action, review provenance,
+and authority reference. The operation checks only deterministic Preflight
+facts and structural blockers. Stage 1 inspection, findings, evidence
+sufficiency, and plan-quality judgment remain agent-owned; Stage 2 disposition,
+protected-meaning assessment, correction routing, and readiness judgment also
+remain agent-owned. Any later `plan-review.stage-1-context` or Stage 2 support
+is a new candidate that starts at Level 0.
+
+### Human-readable deterministic rule contract
+
+The deterministic configuration surface must be reviewable by maintainers and
+must project reproducibly into both the machine contract and a normal human
+reference. The first implementation plan must choose one repository-native,
+schema-validated source manifest and preserve these logical fields:
+
+| Section | Minimum fields and meaning |
+| --- | --- |
+| Identity and compatibility | Contract version, stable rule ID, supported OpenSpec/schema/configuration versions |
+| Applicability | Explicit action and operation, qualifying input facts, and conditions under which the rule does not apply |
+| Normative | Canonical source path and stable anchor plus the bounded semantic purpose; the manifest references rather than copies the complete rule |
+| Material | Authoritative supplier, input/fact IDs, deterministic check ID, derivation inputs, precedence, and observed result |
+| Epistemic | Provenance, observation identity/time as applicable, freshness or invalidation condition, deterministic result status, and limitations |
+| Control boundary | Possible `fact`, `unknown`, `conflict`, or `deterministic_blocker` outcome; next mechanical consequence; explicit judgment and authority ports that the machine cannot satisfy |
+| Human projection | Short explanation, safe remediation or next lookup, display order/group, and flow node/edge metadata where useful |
+
+Complex extraction and validation remain in tested code addressed by stable
+check IDs; the manifest must not become a programming language. Canonical
+standards and accepted specifications remain the normative semantic owners;
+the manifest is canonical only for their bounded deterministic
+representation. Generated JSON and one generated Markdown reference containing
+both a readable rule catalog and a Mermaid or equivalently maintainable
+flowchart are the minimum derived projections. They carry the manifest/contract
+version and source identity, reject manual drift, and never become independent
+rule owners.
+
+Every configured rule needs ordinary known-answer coverage for applicability,
+valid, missing, stale, conflicting, unsupported, false-authority, and
+projection-consistency behavior as applicable. Do not construct an independent
+oracle or complete-lifecycle conformance program for the first slice.
+
 ### Field admission contract
 
 No decision-relevant field enters a versioned report until its plan records
@@ -228,7 +302,7 @@ are:
 
 | Field group | Authority and existing supplier | New logic and exact derivation | Semantic boundary and failure |
 | --- | --- | --- | --- |
-| Target and requested action | Explicit caller input | Validate a supported action identifier; never discover it from repository state | Missing or unsupported input is a deterministic blocker; input supplies no authority |
+| Target, action, operation, and qualification reference | Explicit caller input | Validate `plan-review.preflight` and required input identities; never discover them from repository state | Missing or unsupported input is a deterministic blocker; the input and its authority reference supply no authority by themselves |
 | OpenSpec runtime, health, schema, templates | Existing OSGK preflight over OpenSpec structured output | Compose the preflight result; do not reimplement its probes | Any failed or missing contract remains the preflight's explicit blocker |
 | Change identity, artifact paths, planning completion, action context | `openspec status --change ... --json` | Select and version only required fields from the existing output | Report exact values or incompatible/malformed source; do not infer lifecycle phase |
 | Nested task progress and state | `openspec instructions apply --change ... --json` | Preserve CLI-reported totals, nested tasks, and state | Incomplete or malformed progress is factual; it does not establish outcome achievement |
@@ -339,7 +413,7 @@ Governance behavior.
 - **Why retained:** Every later automation slice needs this invariant. A
   machine-checked local fact remains subordinate to the owner-confirmed result.
 
-### 2. Deliver shared qualification primitives through a Level-1 Plan Review structural report
+### 2. Deliver shared qualification primitives through a Level-1 Plan Review Preflight structural report
 
 - **Status:** Ready; the superseded experiment is truthfully archived, the
   qualification ownership boundary is explicit, and this is the roadmap's one
@@ -347,10 +421,10 @@ Governance behavior.
   implementation authority.
 - **Outcome:** Implement the minimum shared deterministic qualification
   primitives and neutral versioned fact contract needed by one read-only Plan
-  Review policy and advisory report. The report accepts an explicit change
-  identity and `plan-review` action, reuses OpenSpec status, Apply
-  instructions, and OSGK preflight, and reports only the initial field groups
-  admitted below.
+  Review Preflight policy and advisory report. The report accepts an explicit
+  change identity, `plan-review` action, `preflight` operation, and qualified-
+  frame reference; reuses OpenSpec status, Apply instructions, and OSGK
+  preflight; and reports only the initial field groups admitted below.
 - **Initial contract:** OpenSpec runtime/health/schema/template facts; change
   identity; schema-reported artifact paths; planning completion; action
   context; nested task progress; presence and narrowly defined structural
@@ -360,7 +434,16 @@ Governance behavior.
 - **Explicit exclusions:** No substantive plan-quality judgment, semantic
   evidence sufficiency, protected-meaning interpretation, terminal-evidence
   reconciliation from loose prose, roadmap/checkpoint inference, phase,
-  authority, execution approval, Human Acceptance, or strategy.
+  authority, execution approval, Human Acceptance, or strategy. No Stage 1
+  review packet, finding, evidence assessment, Stage 2 disposition, correction
+  route, or readiness conclusion.
+- **Configuration and projections:** Deliver one human-readable,
+  schema-validated deterministic rule manifest containing only the initial
+  Preflight rules, plus reproducible JSON and one generated Markdown reference
+  containing the human rule catalog and flow projection. Generated views
+  identify their manifest/contract version and reject manual drift. The
+  manifest references canonical normative sources and does not restate their
+  complete prose.
 - **Reuse boundary:** Runtime/schema, structured artifact/task,
   configuration, provenance, conflict, and unknown probes use neutral names
   and interfaces when their derivation is not Plan Review-specific. The Plan
@@ -549,10 +632,11 @@ Roadmap review evidence is preserved in the
 ## Next governed action
 
 The next governed action is an explicit owner request for Change Initiate on
-Item 2's shared qualification primitives and Level-1 Plan Review structural
-report. No further experiment execution or deterministic implementation is
-authorized by this roadmap correction. Change Initiate requires separate owner
-authority and must preserve the minimum first-slice and no-other-policy
+Item 2's shared qualification primitives, human-readable deterministic rule
+manifest, and Level-1 `plan-review.preflight` structural report. No further
+experiment execution or deterministic implementation is authorized by this
+roadmap correction. Change Initiate requires separate owner authority and must
+preserve the minimum first-slice, derived-projection, and no-other-policy
 boundaries above.
 
 The roadmap strategy has been reconsidered using proportional local and
