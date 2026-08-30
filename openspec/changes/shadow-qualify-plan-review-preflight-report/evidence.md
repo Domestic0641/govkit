@@ -651,3 +651,8 @@ treatment were clean, execution deleted only the two explicitly resolved
 disposable roots containing admission, arm, and scorer apparatus. Those
 temporary files are not recoverable. The source Dagster checkout remained
 clean and unchanged.
+
+The owner subsequently authorized one retry and up to two further technical
+successors. Planning now freezes eight exact finding categories and four
+one-to-one failure/repair pairs before another dispatch. Generation 1 remains
+invalid and is neither rescored nor rewritten.

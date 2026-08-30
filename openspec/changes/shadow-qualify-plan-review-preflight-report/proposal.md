@@ -48,6 +48,10 @@ those two local questions and support an honest owner disposition.
   evidence before each use. Preserve negative and inconclusive results and stop
   when further evidence is unavailable, unsafe, burdensome, or unlikely to
   change the disposition.
+- After the first invalid blind generation, allow no more than three technical
+  successors under the design's exact failure/repair table. A successor cannot
+  react to an unfavorable result, change a claim or scoring rule, or recover
+  from privacy, permission, containment, or safety failure.
 - Present the smallest representative evidence set for an explicit owner
   disposition: retain advisory, refine, promote only locally supported
   structural fields to Level 2, or remove.

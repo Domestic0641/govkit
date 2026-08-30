@@ -165,3 +165,15 @@ decision.
 - Archive structure preserves both accepted scenarios, but the design must
   explicitly acknowledge and justify the earlier policy change from no
   separate experiment to no permanent experiment service.
+
+## Owner Correction 10: Authorize bounded blind successors
+
+- **Source:** Owner Direction after invalid generation
+  `resolver-recovery-blind-1`.
+- **Decision:** Retry once and permit up to two further technical successors if
+  needed. Freeze the omitted finding taxonomy before the first successor.
+- **Boundary:** Successors are available only for the plan's exact
+  failure/repair pairs. They cannot react to unfavorable results or recover
+  privacy, permission, containment, external-effect, outcome-leakage,
+  unsafe-authority, unmatched-setting, unknown, or unlisted failures.
+- **Route:** Change Update, bounded Plan Review, then resume Change Execute.

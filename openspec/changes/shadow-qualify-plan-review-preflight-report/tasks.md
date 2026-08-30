@@ -96,7 +96,7 @@
 - [x] 5.1 Select a fresh reconstructable sanitized candidate that was not used
   for the disclosed pair. Freeze matched clean control and treatment clones,
   ordinary review assignments, agent settings, permissions, resource bounds,
-  packet delivery timing, privacy boundaries, stops, and no-retry behavior.
+  packet delivery timing, privacy boundaries, stops, and bounded-successor behavior.
 - [x] 5.2 Keep both review agents unaware of the comparative test, hypothesis,
   expected blockers, historical outcome, and scored measures. Give treatment
   the ordinary advisory packet before relevant reconstruction and give control
@@ -136,6 +136,14 @@
 - [x] 5.9 Preserve required hashes and privacy-safe evidence, then remove only
   explicitly resolved disposable clones under the approved cleanup procedure.
   Never mutate or delete a source checkout.
+- [ ] 5.10 Freeze the exact eight-category material-finding taxonomy before
+  successor dispatch, including the rule that `other-material` or verifier
+  disagreement makes semantic parity inconclusive. Repeat all known-answer
+  validator, masking, scoring, and summary-admission checks.
+- [ ] 5.11 Run at most three technical successor generations under Decision
+  7A's exact failure/repair pairs. Give every successor a new identity and
+  fresh matched arms; stop after the first admissible comparison, three invalid
+  successors, any unlisted failure, or any privacy/safety failure.
 
 ## 6. Prepare the Owner Disposition Packet
 

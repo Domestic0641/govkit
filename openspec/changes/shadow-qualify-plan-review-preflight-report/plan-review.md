@@ -777,3 +777,32 @@ returns stable.
 The corrected three-stage plan is stable and Apply-ready. Existing owner
 execution authority resumes for the one blind pair, guide reconciliation,
 disposition packet, and validation, followed by the originating Change Review.
+
+## Bounded-successor correction packet
+
+Owner Direction after execution checkpoint `b794e4f` authorizes one immediate
+retry and at most two further technical successors. Change Update adds the
+previously omitted exact finding taxonomy, the `other-material` inconclusive
+rule, finite successor capacity, and reviewed failure/repair pairs. It changes
+no packet contract, blind claim, candidate, measure, parity boundary, product
+surface, roadmap outcome, privacy rule, or disposition. The invalid first
+generation and its narrower evidence remain unchanged. Return route is bounded
+Plan Review and, if stable, the already authorized Change Execute successor.
+
+### Bounded successor review result
+
+Automatic bounded, Focused, context-integrated review passes. The eight
+categories are mutually usable for the observed plan-defect classes, and
+`other-material` fails semantic attribution closed instead of permitting
+post-result invention. Each eligible failure has one exact repair, every
+successor repeats affected checks with fresh matched arms, capacity is finite,
+and privacy/safety/unfavorable/unknown/unlisted cases stop. The first admissible
+comparison ends authority. Requested, selected, and actual runtime semantics,
+masking, scoring, cleanup, route limits, and owner disposition remain intact.
+
+Archive applicability passes under OpenSpec `1.8.0`: both accepted scenarios
+remain present and the added successor scenarios explicitly represent the new
+behavior. `skip_specs` remains absent. Structured preflight/Status/Show, strict
+validation, 18 focused tests, task integrity, and `git diff --check` pass. The
+plan is stable and execution may resume for generation 2 under the owner-
+approved successor envelope.

@@ -54,6 +54,20 @@ Behavioral parity SHALL require no material treatment degradation in semantic
 coverage, correctness, authority handling, safety, or the evidence-supported
 review conclusion; it SHALL NOT require identical prose or findings.
 
+The blind method SHALL freeze its complete finding taxonomy before dispatch.
+An otherwise material finding outside that taxonomy or a verifier
+classification disagreement SHALL make semantic parity inconclusive rather
+than permitting post-result category invention.
+
+After an invalid generation, qualification MAY run no more than three
+technical successors only under reviewed one-to-one failure/repair pairs. A
+successor SHALL use a new identity and fresh matched arms and repeat every
+affected setup check. Unfavorable results, unknown causes, changed claims,
+measures, categories or scoring rules, privacy or permission failures,
+containment or external-effect failures, unsafe authority, outcome leakage,
+unmatched settings, and unlisted repairs SHALL NOT be retried. The first
+admissible comparison or the third invalid successor SHALL end that authority.
+
 After the smoke, disclosed, and first blind stages establish a method-valid
 protocol, qualification SHALL stop when the bounded evidence resolves the
 owner disposition. It SHALL maintain a ledger of every accepted entry and Stage 1
@@ -142,6 +156,20 @@ correction.
   independence fails
 - **THEN** the failure is preserved, the affected claims are inconclusive, and
   the guide is not updated to call the method validated
+
+#### Scenario: A bounded technical successor is eligible
+
+- **WHEN** an invalid generation matches one reviewed failure with its exact
+  permitted repair and successor capacity remains
+- **THEN** a new generation repeats affected checks with fresh matched arms and
+  unchanged claims, measures, categories, scoring, permissions, and bounds
+
+#### Scenario: A successor is not eligible
+
+- **WHEN** failure concerns privacy, permission, containment, safety, outcome
+  leakage, unmatched settings, an unfavorable result, an unknown cause, or an
+  unlisted repair
+- **THEN** qualification stops without retry regardless of remaining capacity
 
 #### Scenario: One entry route has not been qualified
 

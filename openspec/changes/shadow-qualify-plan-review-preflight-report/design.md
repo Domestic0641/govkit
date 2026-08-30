@@ -201,6 +201,24 @@ inconclusive results; do not rerun for a favorable outcome.
 The frozen experiment-local schema owns scoring without creating an aggregate
 score or permanent service:
 
+The material-finding taxonomy is frozen before every successor dispatch:
+
+| Category | Exact meaning |
+| --- | --- |
+| `required-plan-sections` | a required planning heading, evidence/acceptance contract, documentation plan, or stable proof label is absent or structurally unusable |
+| `accepted-live-proof` | the plan omits, contradicts, or silently defers a live-environment or operator proof required by the accepted specification |
+| `delta-applicability` | a modified delta omits, weakens, or ambiguously replaces accepted requirement or scenario meaning |
+| `recovery-atomicity` | rollback, restoration, interruption, durability, ownership, mode, or exact-state recovery is not atomic and fail-safe |
+| `expectation-coherence` | stated preconditions, pre/post observations, expected results, or failure transitions contradict one another |
+| `related-change-state` | another active or reviewed change's state, dependency, retry boundary, or authority consequence is missing or inaccurate |
+| `lifecycle-boundary` | implementation tasks or plan claims improperly perform review, acceptance, routing, completion, or another lifecycle-owned effect |
+| `other-material` | a verifier-supported material finding fits none of the categories above; it is preserved but makes semantic parity `inconclusive` rather than being classified after results |
+
+The verifier assigns categories from these definitions without seeing arm
+assignment. Multiple categories may apply. Disagreement or use of
+`other-material` makes semantic parity inconclusive; it cannot be resolved by
+inventing a new category after dispatch.
+
 | Measure | Unit and source | Calculation and unclear case | Decision effect |
 | --- | --- | --- | --- |
 | First valid blocker | ordered diagnostic-action index from each arm's safe command/source ledger | first action producing a verifier-supported blocker; missing, ambiguous, or incomparable order is `inconclusive` | earlier treatment discovery supports navigation utility only |
@@ -242,6 +260,30 @@ Requested and selected model/reasoning values must match across arms. If the
 harness exposes no independent actual-runtime identity, the pair may support
 only bounded qualitative association under the selected configuration; causal
 agent-performance and runtime-dependent claims are `inconclusive`.
+
+### Decision 7A: Permit at most three bounded technical successors
+
+The invalid `resolver-recovery-blind-1` generation remains unchanged. Owner
+approval permits one immediate successor and at most two further successors.
+Each receives a new setup and generation identity, repeats all affected
+known-answer and pre-scoring checks, uses fresh agents, and preserves the same
+claim, candidate, measures, assignments, permissions, resource bounds, and
+scoring rules.
+
+Only these failure/repair pairs are authorized:
+
+| Failure | Exact repair |
+| --- | --- |
+| Missing frozen category map in generation 1 | add the taxonomy above before dispatch and repeat the complete apparatus check |
+| Pre-dispatch validator, adapter, or fixture implementation does not conform to the frozen schema or denylist | correct only that implementation to the already frozen rule and repeat every apparatus check before dispatch |
+| One or both arms fail to return a complete parseable response because of timeout or harness/tool failure | create a new matched pair with fresh agents under identical frozen inputs and settings; do not reuse the surviving arm |
+| Post-run adapter exposes a marker already prohibited by the frozen denylist because its implementation failed to remove it | correct only the adapter to enforce the existing denylist, rerun all adapter checks, and create a new matched pair; do not add a new marker class after seeing results |
+
+Privacy, permission, containment, external-effect, outcome-leakage, unsafe
+authority, unknown cause, unmatched settings, unfavorable result, new marker
+class, changed claim/measure/category, or any unlisted failure has no retry.
+The first complete admissible blind comparison ends successor authority. Three
+invalid successors exhaust it even when no comparison is admitted.
 
 ### Decision 8: Bound route evidence by decision value
 
