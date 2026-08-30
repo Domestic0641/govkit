@@ -512,9 +512,11 @@ Governance behavior.
 
 ### 3. Shadow-qualify and disposition the first slice
 
-- **Status:** Ready; the reviewed and accepted Level-1 predecessor is Done,
-  and its accepted implementation already records the lightweight
-  qualification contract required before decision-bearing observations.
+- **Status:** Active through the complete first plan at
+  [`shadow-qualify-plan-review-preflight-report`](../openspec/changes/shadow-qualify-plan-review-preflight-report/proposal.md);
+  the reviewed and accepted Level-1 predecessor is Done, and its accepted
+  implementation already records the lightweight qualification contract
+  required before decision-bearing observations.
 - **Outcome:** Use the smallest local evidence set to retain the report as
   advisory, refine it, promote only earned structural fields to a Level-2 Plan
   Review gate, or remove it.
@@ -657,9 +659,10 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-The canonical next action is `change-initiate` for Roadmap Item 3,
-“Shadow-qualify and disposition the first slice.” Ready status and this pointer
-grant no planning or implementation authority.
+The canonical next action is
+`change-execute shadow-qualify-plan-review-preflight-report` for Roadmap Item 3,
+“Shadow-qualify and disposition the first slice.” Active status and this
+pointer grant no implementation authority.
 
 The roadmap strategy has been reconsidered using proportional local and
 external evidence. No deterministic-kernel implementation or further Item 2
