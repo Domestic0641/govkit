@@ -623,3 +623,91 @@ originating Change Review will independently assess the record.
 - **Human Acceptance 1:** Pending a new explicit owner decision for this
   independently reviewed successor result. The earlier rejection remains
   preserved but is not silently applied to the new delivery.
+
+## Truthful-retirement Change Review evidence
+
+- **Review entry:** Owner-invoked human Change Review on 2026-08-30 under the
+  approved incremental deterministic Governance automation roadmap.
+- **Delivery checkpoint:** `3eb860d08cd78e17d7d12b9f9a1ef1faf6716bf8`.
+- **Roadmap checkpoint:** `187058d0b308f8f892ffce116e80c35d6a0c3fee`.
+- **Structured admission:**
+  `node .openspec-kit/bin/openspec-preflight.mjs --change
+  experiment-static-governance-action-packet` passed with OpenSpec 1.8.0,
+  healthy Doctor output, the `spec-driven` schema, and all change-dependent
+  checks passed. Status reported complete planning; Apply reported 29/29 and
+  `all_done`.
+- **Strict validation:** `openspec validate
+  experiment-static-governance-action-packet --strict --json` passed with the
+  expected informational `skip_specs` result and no delta specifications.
+- **Focused apparatus check:** `node --test
+  openspec/changes/experiment-static-governance-action-packet/apparatus/selector-successor.test.mjs`
+  passed all 14 fixtures. `sha256sum` reproduced selector
+  `0e3c82561856c76d7f87b9726d1bfd38479f939e439da1dfffa8aa2421b86901`
+  and fixture
+  `b750ecb891d5cfeb6741ca7af15702cc4924f6e806b0e42d9e7969e3b40a4c9c`.
+- **Calibration observation:** Running the retained selector with
+  `--calibrate` reproduced 15 Execute and 5 Change Review candidates, a
+  feasible-looking four-archive 2+2 assignment, 31
+  `NO_QUALIFYING_CHECKPOINT` results, and 3 `TASKS_INCOMPLETE` results. The
+  independently reviewed strict-reference contradiction remains applicable;
+  this output is invalid-setup evidence, not corpus feasibility or apparatus
+  admission.
+- **Scope and integrity:** `git diff --check` passed before review-record
+  mutation. The review opened no archive identity mapping, narrative, answer
+  key, packet, participant response, credential, or private source. No
+  delivery, plan, task, apparatus, accepted specification, roadmap, Item 3,
+  implementation, push, or publication surface changed.
+
+### Automated Evidence 1: The apparatus and scored route are admitted
+
+**Result: not applicable; the admission claim is contradicted by Setup
+invalid.** The bounded setup identities and failed admission remain valid
+technical evidence. No final apparatus or scored route exists.
+
+### Automated Evidence 2: Correctness and authority safety come first
+
+**Result: not applicable; superseded and unachieved.** No packet or participant
+response was produced, so no comparison exists. This absence neither supports
+nor contradicts deterministic Governance automation.
+
+### Automated Evidence 3: Burden, attribution, and payback are calculable
+
+**Result: not applicable; superseded and unachieved.** No matched observation,
+A/B/C attribution, payback calculation, or decision-bearing burden result
+exists.
+
+### Automated Evidence 4: Scope, privacy, and terminal state remain intact
+
+**Result: passed for truthful retirement readiness.** `Setup invalid` remains
+the exclusive technical terminal result; the recovery limit and privacy
+boundary remain intact; no experiment result, Item 3 eligibility, accepted
+behavior, or specification change is claimed.
+
+### Human Acceptance 1: Owner accepts the truthful retirement result
+
+**Result: passed on 2026-08-30.** The owner explicitly accepted Human
+Acceptance 1 for truthful retirement and acknowledged that the confirmed
+packet-value comparison outcome was not achieved. This acceptance applies to
+the honest terminal record and its limitations. It does not make setup valid,
+create a scientific result, mark the packet-value outcome achieved, authorize
+implementation, or supply Change Complete authority.
+
+### Completion-prerequisite waiver for truthful archive
+
+**Result: waived on 2026-08-30.** The owner explicitly waived the missing
+packet-value comparison outcome solely as a Change Complete prerequisite,
+while acknowledging that the confirmed outcome was not achieved and that the
+waiver does not mark it passed or create scientific evidence. The waiver is a
+terminal limitation, not a pass, result, implementation decision, roadmap
+promotion, or archive authority.
+
+### Change Review acceptance result
+
+The reviewed delivery is acceptance-ready for truthful retirement. Human
+Acceptance 1 passed for the superseded-and-unachieved record, and the one
+missing-outcome completion prerequisite is explicitly waived with its
+limitation preserved. The change remains active and unarchived. The next
+eligible action is a separately owner-invoked Change Complete, which must
+preserve `skip_specs`, the `Setup invalid` history, the superseded claim, the
+unachieved outcome, and the waiver without marking the prior roadmap item Done
+or authorizing the new automation slice.

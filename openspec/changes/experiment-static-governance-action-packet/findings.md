@@ -436,3 +436,76 @@ publication authority is inferred outside the confirmed sequence.
   owner may accept the bounded technical stop or reject it and authorize a
   new reviewed recovery decision; neither choice can manufacture experiment
   evidence.
+
+## Human-entered truthful-retirement Change Review
+
+### Preflight and scope
+
+- **Entry:** Human Change Review Direction on 2026-08-30 to pursue truthful
+  retirement under the approved incremental deterministic Governance
+  automation roadmap.
+- **Baseline:** Latest delivered experiment checkpoint `3eb860d` and current
+  roadmap checkpoint `187058d`. The delivery, plan, tasks, apparatus, and prior
+  evidence are unchanged; only their current roadmap consequence is newly
+  reconciled.
+- **Coverage and mode:** Bounded, context-integrated review. Human entry does
+  not dispatch an isolated reviewer. The review preserves the prior complete
+  delivery verification and repeats only current structured state, strict
+  validation, successor fixtures, hashes, calibration, scope, and evidence-
+  meaning checks affected by retirement.
+- **Authority boundary:** Review-only findings and evidence may be recorded.
+  No recovery, plan correction, experiment execution, Human Acceptance,
+  completion, archive, roadmap mutation, Item 3 action, implementation, push,
+  or publication is inferred.
+
+### Stage 1 verification
+
+- **Completeness:** OpenSpec 1.8.0 preflight and healthy Doctor output pass;
+  Status reports complete planning; Apply reports 29/29 tasks and `all_done`.
+  Checked downstream tasks retain their explicit stop-path meaning and do not
+  claim that packet construction or scoring occurred.
+- **Correctness:** Strict validation passes with only the expected
+  `skip_specs` information. All 14 successor fixtures pass, and SHA-256
+  reproduces selector `0e3c82561856...` and fixture
+  `b750ecb891d5...`. Current aggregate calibration reproduces 15 Execute and 5
+  Change Review candidates, a feasible-looking 2+2 assignment, 31
+  `NO_QUALIFYING_CHECKPOINT` exclusions, and 3 incomplete-task exclusions.
+  That output remains contradicted by the independently reviewed strict
+  reference and is retained only as invalid-setup output.
+- **Coherence:** Both permitted successor identities, the sole repair,
+  repeated checks, limits, privacy boundary, scientific invariants, and
+  authority end remain recorded. No third identity or later experiment action
+  exists. `skip_specs: true` remains correct because no accepted behavior or
+  scenario changed.
+
+### Claim-relative assessment
+
+- **Setup invalidity:** `supported within tested conditions`. The fresh
+  selector and its sole permitted repair both failed admission despite passing
+  their fixtures, and the recovery envelope ended.
+- **Apparatus admission:** `contradicted`. The selector never became a
+  trustworthy final apparatus; its apparent assignment is inadmissible.
+- **Packet-value comparison and correctness/authority comparison:**
+  `superseded` and unachieved. No packet, participant response, admitted
+  generation, or comparison exists, so the strategic supersession neither
+  supports nor contradicts deterministic Governance automation.
+- **Burden, A/B/C attribution, and payback:** `superseded` and unachieved. No
+  decision-bearing observations or calculations exist.
+- **Narrow retained evidence:** Runtime-observer feasibility and the bounded
+  setup identities remain historical technical evidence only. They do not
+  establish packet value, production fitness, or Item 3 eligibility.
+
+### Stage 2 disposition and roadmap alignment
+
+No delivery or plan correction is warranted. The approved roadmap now owns the
+strategic decision: the proof-first experiment is superseded because its setup
+and apparatus cost became disproportionate and repeatedly prevented the
+intended observation. Further recovery is explicitly stopped unless a later
+Roadmap Develop decision creates a new evidence-supported reason.
+
+The delivery is stable for a truthful retirement decision, not successful for
+its confirmed packet-value outcome. Human Acceptance 1 may accept that honest
+terminal record; it cannot convert the missing comparison into achieved
+evidence. Archive eligibility additionally requires the owner's exact waiver
+of the missing packet-value outcome solely as a Change Complete prerequisite.
+Without both decisions the change remains active and stopped.
