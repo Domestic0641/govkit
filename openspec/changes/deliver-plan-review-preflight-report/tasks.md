@@ -36,3 +36,20 @@
 - [x] 5.6 Record Automated Evidence 6 by validating the manifest, generating JSON and Markdown twice, introducing controlled drift and source-owner mismatch, and proving deterministic output, drift rejection, and one canonical bounded rule owner.
 - [x] 5.7 Record Automated Evidence 7 by starting at the documented installed-user entry point, exercising one owned representative missing-object or invalid-configuration case, then running focused links and structure, distribution synchronization, strict OpenSpec validation, archive applicability, the proportionate project test tier, rollback-path inspection, and `git diff --check`.
 - [x] 5.8 Create or update `evidence.md` with separate Automated Evidence 1–7 sections recording exact baselines or suppliers, commands or observations, compared paths and fields, expected and actual results, source identities, and limitations; preserve Human Acceptance 1 as pending until after independent Change Review and state explicitly that delivery proves neither overall Plan Review parity nor superiority, burden reduction, retention, or promotion.
+
+## 6. Correct the human fact surfaces
+
+- [ ] 6.1 Rename the generated human surface to “Fact catalog,” give every
+  entry a descriptive heading, separately label its stable fact-definition ID
+  and report field, and explain meaning, provenance, rationale, outcomes, and
+  limitations without embedding lifecycle-specific instructions.
+- [ ] 6.2 Preserve the public v1 `ruleId` key and generated compatibility path,
+  and add tests proving the fact catalog remains synchronized and does not
+  claim that Plan Review or another phase consumes the report automatically.
+- [ ] 6.3 Rewrite “Shadow qualification contract” as a workflow-ordered
+  explanation of actor, timing, comparison, retained evidence,
+  classification, stops, and Roadmap Item 3 effect without changing its
+  measurement or authority boundary.
+- [ ] 6.4 Repeat the writing evaluation, bounded Fresh Reader check, focused
+  generation/documentation tests, full suite, strict validation, and Human
+  Acceptance presentation against the intended human surfaces.

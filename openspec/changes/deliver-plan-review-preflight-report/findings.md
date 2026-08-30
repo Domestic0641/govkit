@@ -174,9 +174,10 @@ the owner and is not inferred from automated results.
 
 ## Owner acceptance disposition
 
-The owner determined that the raw per-run report is not human readable or
-independently verifiable without agent validation and waived Human Acceptance
-1. This is recorded as `waived`, not `passed`. The static generated rule
+The owner initially determined that the raw per-run report is not human
+readable or independently verifiable without agent validation and waived
+Human Acceptance 1. After inspecting the intended human surfaces, the owner
+replaced that waiver with `passed with feedback`. The static generated rule
 catalog remains an inspectable contract projection, but it is not a management
 layer or a human projection of an individual report. That limitation remains
 visible for any later retention, promotion, or roadmap decision.
@@ -209,4 +210,26 @@ and usage guide and supplied four findings:
 
 These findings contradict the earlier documentation-readability conclusion
 for the owner-facing acceptance surface. They do not invalidate the report's
-tested machine contract, but they prevent a human-surface acceptance pass.
+tested machine contract. The owner later passed the human surface with this
+feedback, so the findings remain remediation work rather than a failed label.
+
+## Confirmed correction packet
+
+The owner confirmed the correction with one refinement: shared fact
+definitions cover lifecycle-neutral meaning, provenance, and rationale;
+meaning and rationale may converge where repetition adds no value. They do not
+record how every lifecycle phase uses a fact. A later rule catalog may instruct
+an agent across several lifecycle phases, while a lifecycle procedure may own
+narrower contextual rules. The owner otherwise approved the
+stated correction and Update -> Plan Review -> Execute -> originating Review
+sequence. No roadmap meaning, public v1 report key, supplier, classification,
+authority boundary, or safety behavior changes.
+
+## Corrected Plan Review
+
+Automatic bounded Plan Review at plan checkpoint `a44f67b` found the revised
+proposal, design, delta, and tasks coherent and Apply-ready. The correction
+keeps shared fact definitions lifecycle-neutral, defers shared or
+procedure-owned rule catalogs, preserves the public v1 machine contract and roadmap outcome, and
+adds four exact human-surface remediation tasks. No further plan finding was
+identified. Execution and its evidence remain outstanding.

@@ -155,13 +155,16 @@ independent recheck.
   routing/authority, safety/stop meaning, relationships, or a substantial
   passage changes.
 
-## Human Acceptance 1: waived
+## Human Acceptance 1: passed with feedback
 
 After independent Change Review, the owner inspected a successful report and
 an actual fixture-generated missing-object report with every value and source
 explained. The owner found the report was not human readable or independently
 verifiable without agent validation and explicitly instructed, “I waive ha.”
-Human Acceptance 1 is therefore `waived`, not `passed`. The known limitation is
+The owner initially waived acceptance because the raw report was presented as
+the review surface. After inspecting the intended generated catalog and usage
+guide, the owner explicitly concluded that the catalog passes Human Acceptance
+with feedback. The known limitation is
 that delivery has not demonstrated a usable owner-facing per-run inspection
 surface; the generated Markdown projection explains the static rule contract,
 not the values and conclusions of one report. Delivery does not establish
@@ -216,8 +219,19 @@ the catalog does not explain how each data point is ultimately used, “Rule
 catalog” conflicts with the intended distinction between qualified facts and
 future agent instructions, and the Shadow qualification contract is unclear.
 
-This evidence supersedes the prior documentation-readability conclusion for
-the owner-facing acceptance surface. Human Acceptance 1 remains `waived`, not
-passed, and the accepted findings require correction before any later owner
-acceptance could pass. The underlying automated machine-contract evidence
+This evidence supersedes the earlier waiver. Human Acceptance 1 is `passed
+with feedback`; the accepted feedback remains planned remediation and does not
+invalidate the pass. The underlying automated machine-contract evidence
 remains supported within its tested conditions.
+
+### Delivery success assessment
+
+The delivery was technically successful within automated conditions: the
+focused suite passed 17/17, the repository suite passed 188/188, strict
+OpenSpec validation and generated-drift checks passed, and the production
+adapter emitted 17 facts with zero diagnostics without changing repository
+state. It was not successful as a complete owner-visible outcome: Human
+Acceptance did not pass, the owner found the intended human surfaces unclear,
+and the catalog did not communicate its fact-definition role. The result is
+therefore a working machine capability with an unfulfilled human usability
+outcome, not a fully successful change.

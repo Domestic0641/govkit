@@ -159,15 +159,23 @@ this change.
 - **THEN** the report states only that those structural checks passed and does
   not infer that their content is complete, sufficient, readable, or correct
 
-### Requirement: One manifest owns the deterministic rule representation
+### Requirement: One manifest owns the deterministic fact definitions
 
 The capability SHALL use one repository-native, plain-language,
-schema-validated source manifest for the admitted rules. Each rule SHALL state
+schema-validated source manifest for the admitted fact definitions. Each definition SHALL state
 its stable identity and contract version, applicability, canonical source and
 purpose, authoritative supplier and inputs, deterministic check and
 precedence, possible observed results and limitations, allowed mechanical
 consequence or safe lookup, excluded judgments and owner decisions, and
 maintainer-facing presentation information.
+
+Human projections SHALL call this a fact catalog, distinguish the stable
+fact-definition ID from the report field, and explain each fact's meaning,
+provenance, rationale, possible structural results, and limitations in clear
+language. They SHALL NOT encode phase-specific agent instructions as
+properties of a shared fact. A future rule catalog may define qualified use
+across several lifecycle phases, and a lifecycle procedure may own narrower
+rules for its context.
 
 Complex extraction and validation SHALL remain in tested code addressed by
 stable check identifiers; the manifest SHALL NOT become a programming
@@ -187,10 +195,10 @@ four-category research taxonomy.
 - **THEN** the manifest records its stable source anchor and bounded purpose
   without copying the complete normative procedure
 
-### Requirement: Generated machine and human projections cannot drift
+### Requirement: Generated machine and human fact projections cannot drift
 
 The source manifest SHALL reproducibly generate a versioned JSON projection
-and one versioned Markdown reference containing a readable rule catalog and a
+and one versioned Markdown reference containing a readable fact catalog and a
 Mermaid or equivalently maintainable flow projection where the flow improves
 understanding. Both projections SHALL identify the manifest or contract
 version and source identity. Validation SHALL reject manual drift between the
@@ -258,6 +266,12 @@ separate experiment, telemetry, transcript, or evidence system.
 No observation collected under this change SHALL itself promote the advisory
 report or any field to a mandatory gate. Roadmap Item 3 and a separately
 authorized lifecycle action own that decision.
+
+The human guide SHALL explain this contract in workflow order: who performs a
+shadow comparison, when it occurs, which report value is compared with which
+direct source, what privacy-safe evidence may be retained, how the observation
+is classified, when collection stops, and how Roadmap Item 3 may use the
+evidence without granting lifecycle authority.
 
 #### Scenario: A naturally occurring Plan Review uses the report
 

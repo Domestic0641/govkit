@@ -28,7 +28,7 @@ thinly wrapped where appropriate, but their behavior must not be rebuilt.
 - Separate neutral source probes and fact normalization from the
   `plan-review.preflight` policy and the presentation adapter.
 - Make every field, structural blocker, and limitation traceable to one stable
-  rule and its source.
+  fact definition and its source.
 - Keep the manifest understandable to maintainers and generate machine and
   human projections reproducibly.
 - Establish ordinary contract evidence and a lightweight later-shadow-use
@@ -47,17 +47,25 @@ thinly wrapped where appropriate, but their behavior must not be rebuilt.
 
 ## Decisions
 
-### Decision 1: Use one source manifest with normalized generated views
+### Decision 1: Use one fact-definition manifest with normalized generated views
 
 Add a repository-native JSON source manifest under
 `.openspec-kit/config/governance-qualification/`. It will contain
-human-readable rule records and a small top-level schema and contract version.
+human-readable fact-definition records and a small top-level schema and contract version.
 Dependency-free validation code will enforce the manifest schema and stable
 enumerations. The generated contract JSON will be a deterministic normalized
 projection for consumers rather than a byte-for-byte copy: it will omit
 authoring-only explanation and order keys and arrays canonically. The generated
 Markdown reference will contain the same version/source identity, a readable
-rule catalog, and one Mermaid flow for the operation boundary.
+fact catalog, and one Mermaid flow for the observation boundary.
+
+The fact catalog explains meaning, provenance, rationale, possible structural
+results, and limitations. It does not encode how every lifecycle phase uses a
+fact. A future rule catalog may give an agent specific instructions based on
+qualified facts across several lifecycle phases, while a lifecycle procedure
+may own narrower rules; that layer is outside this change. The
+v1 machine key `ruleId` remains unchanged for compatibility and is labelled as
+the stable fact-definition identifier on human surfaces.
 
 This retains one editable rule owner while giving code and maintainers purpose-
 built views. A Markdown manifest would require a bespoke parser; YAML would add
@@ -269,10 +277,11 @@ and dispatch. Moving those procedures into the manifest or generating the
 standard from the manifest would turn this first slice into a reviewer
 controller and is rejected.
 
-### Decision 8: Generate documentation from the manifest and keep usage guidance separate
+### Decision 8: Generate a fact catalog and keep usage guidance separate
 
 Generate `.openspec-kit/docs/generated/governance-qualification-rules.md` as
-the installed human rule catalog and flow projection. A short maintained
+the installed human fact catalog and flow projection. The retained filename is
+a v1 compatibility path, not the document's human name. A short maintained
 `.openspec-kit/docs/governance-qualification.md` will explain invocation,
 inputs, result interpretation, limitations, and the advisory boundary, and
 will link to the generated catalog rather than repeat its rules. The installed

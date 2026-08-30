@@ -15,9 +15,10 @@ and every consequential decision with agents and owners.
   accepts an explicit change identity, action, operation, and qualified-frame
   reference, then reports facts, provenance, unknowns, conflicts, and
   deterministic blockers.
-- Define one plain-language, schema-validated rule manifest as the bounded rule
-  representation and generate reproducible JSON plus one Markdown reference
-  with a readable catalog and a useful flow projection.
+- Define one plain-language, schema-validated fact-definition manifest and
+  generate reproducible JSON plus one Markdown fact catalog and flow. Fact
+  definitions remain lifecycle-neutral; later rule catalogs may serve one or
+  several lifecycle phases, or a lifecycle procedure may own narrower rules.
 - Reuse existing OpenSpec CLI commands, structured responses, and the OSGK
   preflight as authoritative suppliers. The implementation may invoke or
   thinly wrap those surfaces where appropriate but will not rebuild, fork, or
@@ -34,7 +35,7 @@ and every consequential decision with agents and owners.
 
 - `governance-action-qualification`: Versioned, read-only deterministic
   qualification facts and the first advisory `plan-review.preflight` policy,
-  report, rule manifest, and generated projections.
+  report, fact-definition manifest, and generated projections.
 
 ### Modified Capabilities
 
@@ -137,13 +138,14 @@ and `git diff --check`. The expected result is an explainable missing-object or
 invalid-reviewer-configuration report, intact distribution and rollback
 paths, and passing repository validation.
 
-### Human Acceptance 1: The advisory report is useful without claiming authority
+### Human Acceptance 1: The human fact surfaces are understandable without claiming authority
 
-After independent Change Review, the owner inspects one safe representative
-Plan Review entry-path observation and decides whether the report explains a
-missing required planning object or invalid explicit reviewer configuration
-through understandable provenance and rules while leaving plan quality and
-authority decisions to the reviewer and owner. This acceptance does not
+After independent Change Review, the owner inspects the usage guide and
+generated fact catalog, using one safe representative report only as supporting
+evidence. The owner decides whether those surfaces explain each fact's meaning,
+provenance, rationale, limitations, and structural outcomes while leaving
+lifecycle-specific use, plan quality, and authority to their owning workflows.
+This acceptance does not
 retain, promote, or make any field mandatory; Roadmap Item 3 owns that later
 decision.
 
