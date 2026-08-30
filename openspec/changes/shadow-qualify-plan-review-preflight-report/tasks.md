@@ -93,23 +93,23 @@
 
 ## 5. Run and Evaluate Blind Behavioral Pairs
 
-- [ ] 5.1 Select a fresh reconstructable sanitized candidate that was not used
+- [x] 5.1 Select a fresh reconstructable sanitized candidate that was not used
   for the disclosed pair. Freeze matched clean control and treatment clones,
   ordinary review assignments, agent settings, permissions, resource bounds,
   packet delivery timing, privacy boundaries, stops, and no-retry behavior.
-- [ ] 5.2 Keep both review agents unaware of the comparative test, hypothesis,
+- [x] 5.2 Keep both review agents unaware of the comparative test, hypothesis,
   expected blockers, historical outcome, and scored measures. Give treatment
   the ordinary advisory packet before relevant reconstruction and give control
   no packet-related information. Record any unavoidable awareness or leakage
   and mark affected claims inconclusive.
-- [ ] 5.3 Before dispatch, preregister observable measures: time or actions to
+- [x] 5.3 Before dispatch, preregister observable measures: time or actions to
   first valid blocker, source reads, commands, reconstructed facts, false and
   missed blockers, material findings, result class, unsupported authority,
   semantic overreach, and complete all-role burden. For every decisive measure
   and parity dimension freeze meaning, unit, source, calculation, unclear-case
   rule, threshold, decision effect, validator/scorer owner, and summary-
   admission rule. Retain no chain of thought.
-- [ ] 5.4 Build disposable checked apparatus that validates the frozen arm
+- [x] 5.4 Build disposable checked apparatus that validates the frozen arm
   schema and emits an outcome-only Arm A/Arm B view with packet commands,
   report/catalog references, unique field names, prompts, and assignment
   metadata removed. Test correct, malformed, missing-field, marker-leakage,
@@ -123,7 +123,7 @@
   authority handling, safety, and the evidence-supported conclusion. Classify
   any materially degraded dimension as failed parity and preserve negative or
   inconclusive results without rerunning for a favorable outcome.
-- [ ] 5.7 Record requested and selected runtime settings separately. If actual
+- [x] 5.7 Record requested and selected runtime settings separately. If actual
   identity is unavailable from an independent harness source, limit the result
   to qualitative association under the selected configuration and mark causal
   or runtime-dependent claims inconclusive.
@@ -133,7 +133,7 @@
   directly qualify context-integrated routes. Do not run another route without
   separate authority, a total all-role budget, and a plausible result that
   could change disposition.
-- [ ] 5.9 Preserve required hashes and privacy-safe evidence, then remove only
+- [x] 5.9 Preserve required hashes and privacy-safe evidence, then remove only
   explicitly resolved disposable clones under the approved cleanup procedure.
   Never mutate or delete a source checkout.
 

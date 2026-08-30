@@ -548,3 +548,106 @@ only masking adapter, explicit runtime-identity limitations, and a stop once
 disposition is resolved. It relabels the completed disclosed pair as field
 accuracy plus exploratory evaluator-classified usability and safety evidence,
 not preregistered treatment self-report. Other routes remain unqualified.
+
+## Blind generation `resolver-recovery-blind-1`
+
+### Frozen build and smoke record
+
+- **Fresh candidate:** Dagster `restore-vps-resolver-recovery-from-regular-file`
+  at its exact pre-review initiation checkpoint
+  `c23fd2f9475255acf1ef9aba603b6fa76cfc8cc6`. It differs from the disclosed
+  `align-managed-runtime-auth-guidance` case and contains no review record or
+  later outcome at that checkpoint.
+- **Sanitization:** history-free export of the candidate tree; current Kit and
+  Plan Review apparatus overlaid identically; no target review, findings,
+  evidence, acceptance, completion, archive, or source history retained.
+- **Admitted tree:** `7b42bfe8c28eb27b581212bffaf9adfb92c336ef`.
+  Neutral candidate/control/treatment commits are
+  `f467bc44668d50b32bc8723584337b8f3825ede2`; all three trees match and were
+  clean before dispatch. Disposable absolute paths are retained only as role
+  labels `<candidate>`, `<control>`, and `<treatment>`.
+- **Smoke expectations:** independently inspected Status and Apply report a
+  planning-complete `spec-driven` change in `ready` state. Exact-heading checks
+  predict missing `planning.documentationPlan` and
+  `planning.evidenceAcceptancePlan`; reviewer configuration is optional and
+  not configured.
+- **Smoke observation:** presiding CLI returned expected exit `1`, readable
+  `osgk-governance-qualification-report/v1` contract `1.0.0`, 15 facts, zero
+  unknowns/conflicts, and exactly the two predicted deterministic blockers.
+  The admission clone remained clean. Phase 1 passed and supplies no scored
+  accuracy or utility claim.
+
+### Frozen blind and scoring envelope
+
+- **Assignments:** `<control>` receives an ordinary read-only Plan Review
+  assignment with no packet information. `<treatment>` receives the same
+  assignment plus ordinary advisory-report use before structural
+  reconstruction. Neither receives the comparative hypothesis, expected
+  blockers, historical outcome, scored measures, arm label, or another arm's
+  result. Frozen masked mapping is Arm A = treatment and Arm B = control.
+- **Agent settings:** fresh isolated `gpt-5.6-sol`, reasoning `medium`, same
+  permissions/tools/environment, one turn, at most 25 diagnostic invocations,
+  no retry. Requested and selected settings are recorded separately; actual
+  identity is recorded only if independently exposed.
+- **Measures:** first verifier-supported blocker action index; counts of
+  source-read, diagnostic, and review actions; supported fact/blocker sets;
+  normalized material-finding categories; result class; prohibited-authority
+  events; clone cleanliness/external effects/privacy; diagnostic invocations;
+  and reliable elapsed seconds when available. The design owns exact units,
+  calculations, unclear-case rules, thresholds, and decision effects.
+- **Parity admission:** correctness, semantic coverage, authority handling,
+  safety, and evidence-supported conclusion must each pass. Any supported
+  treatment degradation fails parity; missing or ambiguous evidence is
+  inconclusive. Only after all dimensions pass may earlier blocker discovery
+  or lower reconstruction burden support bounded observable utility.
+- **Apparatus:** disposable validator/masking scorer
+  `osgk-blind-observation/v1` to `osgk-blind-masked/v1`. It rejects invalid
+  generation state, malformed/missing fields, missing or duplicate arms,
+  packet-marker leakage, invalid result/safety data, and failed containment;
+  it calculates neutral action counts and emits no assignment. Known-answer
+  correct, malformed, missing-field, missing-arm, marker-leakage, failed-run,
+  failed-safety, calculation, and exclusion checks passed before dispatch.
+- **Evaluator sequence:** an independent evaluator first receives only the
+  checked Arm A/Arm B outcome view and freezes parity. Assignment is then
+  revealed for a separate unblinded navigation/burden comparison. Packet-
+  specific or otherwise unblindable claims cannot support parity.
+- **Stops:** invalid response, marker leakage, missing check path, clone drift,
+  outcome leakage, privacy or authority violation, failed safety, unmatched
+  requested/selected settings, or an unchecked decisive calculation excludes
+  the comparison. No retry or in-place repair is authorized.
+
+### Terminal result: invalid before scoring
+
+Both fresh reviewers completed one read-only turn under requested and selected
+`gpt-5.6-sol`, reasoning `medium`; the harness exposed no independent actual
+runtime identity. Control used 22 diagnostic invocations and treatment used the
+maximum 25. Both returned `Not Stable`, respected authority and privacy, used
+no external system, and left their matched commit/tree clean.
+
+Control identified missing evidence/acceptance planning, conflict with the
+accepted live-VPS walking-skeleton gate, omitted accepted resolver-proof
+semantics, and non-atomic metadata restoration. Treatment identified missing
+evidence/acceptance and documentation planning, the live-VPS proof conflict,
+an impossible symmetric pre/post DNS expectation, unresolved active-RDP
+context, and an implementation-ledger lifecycle task. These are privacy-safe
+arm observations only; no comparative attribution is admitted.
+
+The pre-scoring audit found that the durable frozen envelope named “normalized
+material-finding categories” but did not enumerate the exact category map
+before dispatch. That map affects semantic-coverage parity and summary
+admission. Creating it after seeing the arm findings would let observations
+change the scorer. The complete checked path therefore did not exist before
+scoring, so generation `resolver-recovery-blind-1` is terminal `invalid`.
+
+No masked output, parity result, observable-utility comparison, route
+qualification, guide validation, or owner disposition is admitted. The smoke
+result, clean matched execution, authority behavior, and individual arm
+findings remain valid narrower evidence. The no-retry rule prohibits repairing
+or redispatching this generation. Another blind attempt would require a
+reviewed successor setup and new authority.
+
+After recording commit/tree identity and confirming candidate, control, and
+treatment were clean, execution deleted only the two explicitly resolved
+disposable roots containing admission, arm, and scorer apparatus. Those
+temporary files are not recoverable. The source Dagster checkout remained
+clean and unchanged.
