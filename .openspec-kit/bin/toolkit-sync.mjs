@@ -300,7 +300,7 @@ async function verifyV1Predecessor(sourceRoot, targetRoot, state) {
   const actualPaths = checkpointPaths(targetRoot, record.resultCheckpoint);
   if (canonicalize(actualPaths) !== canonicalize(expectedPaths)) throw coded('v1-path-set-mismatch', { actualPaths, expectedPaths });
   assertOnlyManagedCheckpoint(managedPaths);
-  assertManagedUnchanged(targetRoot, record.resultCheckpoint, managedPaths);
+  assertManagedUnchanged(targetRoot, record.resultCheckpoint, managedPaths.filter((path) => path !== 'AGENTS.md'));
   await verifyPredecessorSource(sourceRoot, targetRoot, record.sourceCommit, record.resultCheckpoint, managedPaths);
   return { schema: 'recognized-predecessor/v1', stateSchema: state.schema, publicIdentity: { schema: state.schema, publicPlanId: state.publicPlanId, sourceCommit: record.sourceCommit, resultCheckpoint: record.resultCheckpoint }, appliedFrom: record.baseline, resultCheckpoint: record.resultCheckpoint, stateBlob, managedPaths };
 }
@@ -328,7 +328,7 @@ async function verifyV2Predecessor(sourceRoot, targetRoot, state) {
   const checkpoint = candidates[0]; assertAncestor(targetRoot, checkpoint, 'HEAD');
   if (git(targetRoot, ['rev-parse', `${checkpoint}:${STATE_PATH}`]).trim() !== stateBlob) throw coded('managed-state-drift');
   const managedPaths = Object.keys(state.managedIdentities).sort();
-  assertManagedUnchanged(targetRoot, checkpoint, managedPaths);
+  assertManagedUnchanged(targetRoot, checkpoint, managedPaths.filter((path) => path !== 'AGENTS.md'));
   for (const [path, blob] of Object.entries(state.managedIdentities)) if (git(targetRoot, ['rev-parse', `${checkpoint}:${path}`], false).stdout.trim() !== blob) throw coded('managed-identity-mismatch', { path });
   await verifyPredecessorSource(sourceRoot, targetRoot, state.source.commit, checkpoint, managedPaths);
   return { schema: 'recognized-predecessor/v2', stateSchema: state.schema, publicIdentity: { schema: state.schema, publicPlanId: state.publicPlanId, sourceCommit: state.source.commit, resultCheckpoint: checkpoint }, appliedFrom: state.appliedFrom, resultCheckpoint: checkpoint, stateBlob, managedPaths };
@@ -349,8 +349,11 @@ async function verifyPredecessorSource(sourceRoot, targetRoot, sourceCommit, che
     if (expected.status !== 0 || expected.stdout.trim() !== git(targetRoot, ['rev-parse', `${checkpoint}:${path}`], false).stdout.trim()) throw coded('predecessor-source-mismatch', { path });
   }
   const block = await gitText(sourceRoot, sourceCommit, '.openspec-kit/templates/agents-block.md');
-  const agents = await gitText(targetRoot, checkpoint, 'AGENTS.md');
-  if (extractManagedBlock(agents) !== block.trimEnd()) throw coded('managed-block-drift');
+  const canonical = requireManagedBlock(block).block;
+  const checkpointBlock = requireManagedBlock(await gitText(targetRoot, checkpoint, 'AGENTS.md')).block;
+  if (checkpointBlock !== canonical) throw coded('managed-block-drift');
+  const currentBlock = requireManagedBlock(await gitText(targetRoot, 'HEAD', 'AGENTS.md')).block;
+  if (currentBlock !== checkpointBlock) throw coded('managed-block-drift');
 }
 
 async function makeAssessmentManifest(sourceRoot, targetRoot, state, predecessor, incomingPaths, base) {
@@ -455,12 +458,10 @@ async function writeManagedBlock(sourceRoot, targetRoot, operation, changed, pri
     if (privateInput.status === 'absent' && existing) throw coded('managed-block-input-drift');
     if (privateInput.status === 'tracked-project-input' && (!existing || git(targetRoot, ['hash-object', '--', 'AGENTS.md']).trim() !== privateInput.blob)) throw coded('managed-block-input-drift');
   }
-  const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'; const end = '<!-- END OPENSPEC GOVERNANCE KIT -->';
   if (operation === 'upgrade') {
-    const first = existing.indexOf(begin); const last = existing.indexOf(end);
-    if (first < 0 || last < first || existing.indexOf(begin, first + 1) >= 0 || existing.indexOf(end, last + 1) >= 0) throw coded('managed-block-ambiguous');
-    existing = `${existing.slice(0, first)}${block}${existing.slice(last + end.length)}`;
-    await writeFile(path, existing.endsWith('\n') ? existing : `${existing}\n`);
+    const boundary = requireManagedBlock(existing);
+    existing = `${boundary.prefix}${block}${boundary.suffix}`;
+    await writeFile(path, existing);
   } else if (existing) await appendFile(path, `${existing.endsWith('\n') ? '' : '\n'}${block}\n`);
   else await writeFile(path, `${block}\n`, { flag: 'wx' });
   if (operation === 'install' && hashBytes(await readFile(path)) !== privateInput.resultSha256) throw coded('managed-block-result-mismatch');
@@ -579,11 +580,14 @@ async function observeTarget(root, contract) {
   return { ...result, ignoredPaths };
 }
 
-function extractManagedBlock(text) {
+function managedBlockBoundary(text) {
   const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'; const end = '<!-- END OPENSPEC GOVERNANCE KIT -->'; const first = text.indexOf(begin); const last = text.indexOf(end);
   if (first < 0 || last < first || text.indexOf(begin, first + 1) >= 0 || text.indexOf(end, last + 1) >= 0) return null;
-  return text.slice(first, last + end.length).trimEnd();
+  const after = last + end.length;
+  return { prefix: text.slice(0, first), block: text.slice(first, after), suffix: text.slice(after) };
 }
+function requireManagedBlock(text) { const boundary = managedBlockBoundary(text); if (!boundary) throw coded('managed-block-ambiguous'); return boundary; }
+function extractManagedBlock(text) { return managedBlockBoundary(text)?.block ?? null; }
 
 async function readManagedText(root, path) {
   normalizeRepoPath(path); const full = resolve(root, path); const info = await lstat(full);

@@ -95,3 +95,19 @@ test('repository-root bootstrap installs into a clean project with tracked AGENT
   assert.equal(run(target, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(target, 'git', 'rev-parse', 'HEAD'), result.checkpoint.checkpoint);
   assert.match(output.join('\n'), /Type "approve"/u);
 });
+
+test('repository-root bootstrap upgrades while preserving project-owned AGENTS content', async () => {
+  const upgradeSource = await sourceClone('upgrade-source'); const target = join(root, 'upgrade-target'); await initTarget(target);
+  const installInteraction = approving(); await runBootstrap({ target, sourceRoot: upgradeSource, interaction: installInteraction, output(){} }); assert.equal(installInteraction.count, 1);
+  const installed = await readFile(join(target, 'AGENTS.md'), 'utf8'); const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'; const first = installed.indexOf(begin);
+  const projectPrefix = '# Project infrastructure\n\nkeep this rule\n'; const projectSuffix = '\nproject suffix without newline';
+  await writeFile(join(target, 'AGENTS.md'), `${projectPrefix}${installed.slice(first).trimEnd()}${projectSuffix}`); commit(target, 'project-owned instructions');
+  await writeFile(join(upgradeSource, '.openspec-kit/templates/agents-block.md'), `${begin}\nupgraded fixture\n<!-- END OPENSPEC GOVERNANCE KIT -->\n`); commit(upgradeSource, 'next toolkit release');
+  const beforeRemote = run(target, 'git', 'remote'); const interaction = approving(); const output = [];
+  const result = await runBootstrap({ target, sourceRoot: upgradeSource, interaction, output(line){ output.push(line); } });
+  assert.equal(result.status, 'success'); assert.equal(result.route, 'upgrade'); assert.equal(interaction.count, 1); assert.match(output.join('\n'), /Recommended pathway: upgrade/u);
+  const incoming = (await readFile(join(upgradeSource, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd();
+  assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `${projectPrefix}${incoming}${projectSuffix}`);
+  assert.equal(run(target, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(target, 'git', 'remote'), beforeRemote);
+  const repeat = approving(); const repeatResult = await runBootstrap({ target, sourceRoot: upgradeSource, interaction: repeat, output(){} }); assert.equal(repeatResult.status, 'already-current'); assert.equal(repeat.count, 0);
+});

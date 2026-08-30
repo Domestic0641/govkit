@@ -48,6 +48,8 @@ test('release ownership and automatic supported selector stay coherent', async (
   for (const pattern of [/project-owned procedure/u, /\.\/osgk-release\n/u, /defaults to minor/u, /patch `v0\.3\.1`, minor `v0\.4\.0`, and major `v1\.0\.0`/u, /Each required test file is scheduled once/u, /external authority facts/u, /Publish now\? \[yes\/no\]/u, /never force-pushes, pushes a branch,\nfollows another tag/u, /later superseding release tag/u]) assert.match(release, pattern);
   for (const path of ['README.md', '.openspec-kit/README.md', 'docs/getting-started.md', 'docs/toolkit-setup.md', '.openspec-kit/docs/getting-started.md']) assert.doesNotMatch(await readFile(path, 'utf8'), /v[0-9]+\.[0-9]+\.[0-9]+/u, `${path} hard-codes a release tag`);
   assert.match(setup, /not a latest-version resolver/u); assert.match(setup, /predecessor evidence/u); assert.match(setup, /`already-current`/u); assert.match(setup, /specifications remain the normative/u);
+  assert.match(setup, /only its one marked\nGovernance Kit block is a managed surface/u); assert.match(setup, /presence or absence of a final newline/u);
+  assert.match(guide, /preserves every surrounding project-owned byte/u);
   await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-installation.md', 'utf8'), /ENOENT/u); await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8'), /ENOENT/u);
   assert.doesNotMatch(guide, /(?:npm pack|GitHub Release|package registry)/iu);
 });

@@ -72,6 +72,15 @@ Recognized-current setup accepts only verified predecessor state:
   operation paths, state blob, and managed identities to exactly one result
   checkpoint in target ancestry.
 
+For both formats, the complete root `AGENTS.md` identity proves the exact
+historical result checkpoint. After that checkpoint, only its one marked
+Governance Kit block is a managed surface. Later project commits may change
+instructions before or after the block. Recognition validates the checkpoint
+and current block against the predecessor source and refuses missing,
+duplicate, malformed, reversed, or changed boundaries. Upgrade replaces only
+that block and preserves every surrounding byte, including whitespace and the
+presence or absence of a final newline.
+
 The v1 and v2 labels name tool-owned record formats. Owners do not select, edit,
 or repair them. A later supported tag selects one exact incoming commit and
 tree. It is not a latest-version resolver and does not prove predecessor
@@ -103,10 +112,12 @@ directory, all checkouts and registrations, one absent root, and one new ref.
 
 ## Apply and verify the checkpoint
 
-Apply writes only disclosed paths, updates the managed block, runs supported
-OpenSpec generation under isolated settings, verifies workflows, and writes
-the public plan and installed state last. Contained Git disables callbacks,
-hooks, signing, pagers, editors, maintenance, replacement objects, and unsafe
+Apply writes only disclosed paths, replaces only the validated managed block in
+root `AGENTS.md`, runs supported OpenSpec generation under isolated settings,
+verifies workflows, and writes the public plan and installed state last. The
+complete assessed input remains bound to replay, so a project-owned edit after
+approval also stops before writes. Contained Git disables callbacks, hooks,
+signing, pagers, editors, maintenance, replacement objects, and unsafe
 configuration or transforms.
 
 The helper reports checkpoint candidates but does not stage or commit. The

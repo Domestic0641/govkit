@@ -191,6 +191,10 @@ test('v1 predecessor graph requires authoritative evidence, exact ancestry, and 
     const predecessorTracked = run(source, 'git', 'ls-tree', '-r', '--name-only', predecessorSource).split(/\r?\n/u).filter(Boolean);
     const expectedPaths = [...predecessorTracked.filter((path) => path.startsWith('.openspec-kit/') || path.startsWith('.agents/skills/osgk-') || path.startsWith('.agents/skills/openspec-') || path === '.agents/skills/.openspec-target'), 'AGENTS.md', 'openspec/config.yaml', '.openspec-kit/install-state.json'].sort();
     assert.deepEqual(actualPaths, expectedPaths);
+    const projectPrefix = '# Project rules\n\n  preserve this spacing  \n'; const projectSuffix = '\n\nProject suffix without newline';
+    const predecessorBlock = (await readFile(join(target, 'AGENTS.md'), 'utf8')).trimEnd();
+    await writeFile(join(target, 'AGENTS.md'), `${projectPrefix}${predecessorBlock}${projectSuffix}`); commitAll(target, 'project-owned root instructions');
+    await writeFile(join(source, '.openspec-kit/templates/agents-block.md'), '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\nfixture release two\n<!-- END OPENSPEC GOVERNANCE KIT -->\n');
     await writeFile(join(source, '.openspec-kit/config/toolkit-release-evidence.json'), `${JSON.stringify({ schema: 'toolkit-release-evidence/v1', v1: [{ publicPlanId, sourceCommit: predecessorSource, baseline, resultCheckpoint, resultTree, pathSetContract: 'v1-distribution-plus-generated-and-state', evidence: 'fixture' }] }, null, 2)}\n`); commitAll(source, 'incoming release evidence');
     await withFakeOpenSpec(fixture, async () => { const plan = await upgradeAssess(input(fixture)); assert.equal(plan.executionPayload.predecessor.stateSchema, 'toolkit-installation-state/v1'); });
     await writeFile(join(source, '.openspec-kit/config/toolkit-release-evidence.json'), '{"schema":"toolkit-release-evidence/v1","v1":[]}\n'); commitAll(source, 'remove predecessor evidence');
@@ -198,6 +202,56 @@ test('v1 predecessor graph requires authoritative evidence, exact ancestry, and 
     await writeFile(join(source, '.openspec-kit/config/toolkit-release-evidence.json'), `${JSON.stringify({ schema: 'toolkit-release-evidence/v1', v1: [{ publicPlanId, sourceCommit: predecessorSource, baseline, resultCheckpoint, resultTree, pathSetContract: 'v1-distribution-plus-generated-and-state', evidence: 'fixture' }] }, null, 2)}\n`); commitAll(source, 'restore predecessor evidence');
     await writeFile(join(target, '.openspec-kit/GOVERNANCE.md'), 'local divergence\n'); commitAll(target, 'managed drift');
     await withFakeOpenSpec(fixture, async () => assert.rejects(() => upgradeAssess(input(fixture)), /managed-surface-drift/));
+    await cp(join(source, '.openspec-kit/GOVERNANCE.md'), join(target, '.openspec-kit/GOVERNANCE.md')); commitAll(target, 'restore managed surface');
+    await withFakeOpenSpec(fixture, async () => {
+      const plan = await upgradeAssess(input(fixture)); const result = await upgradeApply({ ...input(fixture), executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }); checkpoint(target, result, 'upgrade v1 fixture');
+      const incomingBlock = (await readFile(join(source, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd();
+      assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `${projectPrefix}${incomingBlock}${projectSuffix}`);
+      assert.equal((await upgradeAssess(input(fixture))).status, 'already-current');
+    });
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
+
+test('v2 upgrade preserves surrounding AGENTS bytes and rejects boundary or replay drift', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-upgrade-v2-agents-'));
+  try {
+    const fixture = await makeFixture(base);
+    await withFakeOpenSpec(fixture, async () => {
+      const installPlan = await installAssess(input(fixture)); checkpoint(fixture.target, await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId }), 'install v2 fixture');
+      const oldBlock = (await readFile(join(fixture.source, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd();
+      const prefix = '# Project\n\n\tkeep tab\n'; const suffix = '\n  trailing project text'; const projectAgents = `${prefix}${oldBlock}${suffix}`;
+      await writeFile(join(fixture.target, 'AGENTS.md'), projectAgents); commitAll(fixture.target, 'project instructions after install');
+      await writeFile(join(fixture.source, '.openspec-kit/templates/agents-block.md'), '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\nfixture release two\n<!-- END OPENSPEC GOVERNANCE KIT -->\n'); commitAll(fixture.source, 'release two');
+      await writeFile(join(fixture.source, '.agents/skills/osgk-change-execute/SKILL.md'), 'osgk-change-execute release two\n'); commitAll(fixture.source, 'release two projected skill');
+
+      const stalePlan = await upgradeAssess(input(fixture));
+      await writeFile(join(fixture.target, 'AGENTS.md'), `${prefix}new project byte\n${oldBlock}${suffix}`); commitAll(fixture.target, 'change after assessment');
+      await assert.rejects(() => upgradeApply({ ...input(fixture), executionPlanId: stalePlan.executionPlanId, publicPlanId: stalePlan.publicPlanId }), /plan-drift/);
+
+      await writeFile(join(fixture.target, 'AGENTS.md'), projectAgents); commitAll(fixture.target, 'restore assessed project bytes');
+      const plan = await upgradeAssess(input(fixture)); const result = await upgradeApply({ ...input(fixture), executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }); checkpoint(fixture.target, result, 'upgrade v2 fixture');
+      const newBlock = (await readFile(join(fixture.source, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd(); const upgraded = `${prefix}${newBlock}${suffix}`;
+      assert.equal(await readFile(join(fixture.target, 'AGENTS.md'), 'utf8'), upgraded);
+      assert.equal((await upgradeAssess(input(fixture))).status, 'already-current');
+
+      const publicPlanPath = join(fixture.target, '.openspec-kit/install-public-plan.json'); const publicPlan = await readFile(publicPlanPath, 'utf8');
+      await writeFile(publicPlanPath, '{}\n'); commitAll(fixture.target, 'public plan drift'); await assert.rejects(() => upgradeAssess(input(fixture)), /public-plan-mismatch/);
+      await writeFile(publicPlanPath, publicPlan); commitAll(fixture.target, 'restore public plan');
+      const statePath = join(fixture.target, '.openspec-kit/install-state.json'); const state = await readFile(statePath, 'utf8');
+      await writeFile(statePath, '{}\n'); commitAll(fixture.target, 'state drift'); await assert.rejects(() => upgradeAssess(input(fixture)), /unsupported-installed-state/);
+      await writeFile(statePath, state); commitAll(fixture.target, 'restore state');
+      const projectionPath = join(fixture.target, '.agents/skills/osgk-change-execute/SKILL.md'); const projection = await readFile(projectionPath, 'utf8');
+      await writeFile(projectionPath, `${projection}drift\n`); commitAll(fixture.target, 'projected skill drift'); await assert.rejects(() => upgradeAssess(input(fixture)), /managed-surface-drift/);
+      await writeFile(projectionPath, projection); commitAll(fixture.target, 'restore projected skill');
+
+      const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'; const end = '<!-- END OPENSPEC GOVERNANCE KIT -->';
+      for (const [name, invalid] of [['missing', `${prefix}${suffix}`], ['duplicate', `${upgraded}\n${newBlock}`], ['reversed', `${prefix}${end}\n${begin}${suffix}`], ['malformed', `${prefix}${begin}\nfixture release two${suffix}`]]) {
+        await writeFile(join(fixture.target, 'AGENTS.md'), invalid); commitAll(fixture.target, `${name} managed markers`);
+        await assert.rejects(() => upgradeAssess(input(fixture)), /managed-block-ambiguous/);
+      }
+      await writeFile(join(fixture.target, 'AGENTS.md'), `${prefix}${newBlock.replace('release two', 'locally changed')}${suffix}`); commitAll(fixture.target, 'changed managed block');
+      await assert.rejects(() => upgradeAssess(input(fixture)), /managed-block-drift/);
+    });
   } finally { await rm(base, { recursive: true, force: true }); }
 });
 

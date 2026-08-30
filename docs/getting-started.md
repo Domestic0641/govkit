@@ -9,7 +9,9 @@ project, upgrades a recognized current installation, or reports
 One command selects the outcome: a missing path leads to create-and-install, a
 clean Git repository leads to install, and a recognized current installation
 leads to upgrade or `already-current`. “Recognized” means its committed state,
-managed files, and predecessor evidence all pass validation.
+managed files, and predecessor evidence all pass validation. For root
+`AGENTS.md`, only the marked Governance Kit block is managed; project-owned
+instructions before or after that block may change after installation.
 
 ## Prepare the source checkout
 
@@ -89,10 +91,12 @@ Use the same command with a clean Kit-enabled repository:
 ```
 
 The utility recommends `upgrade` only when recorded evidence and Kit-managed
-files prove a supported current installation. After `approve`, success creates
-one verified upgrade commit. Repeating the exact source against an exact
-current v2 installation reports `already-current`, asks for no approval, and
-writes nothing.
+files prove a supported current installation. It validates the marked block in
+root `AGENTS.md`, preserves every surrounding project-owned byte, and refuses
+missing, duplicate, malformed, or changed block boundaries. After `approve`,
+success creates one verified upgrade commit. Repeating the exact source against
+an exact current v2 installation reports `already-current` and asks for no approval,
+then writes nothing.
 
 ## If the utility stops
 
