@@ -226,3 +226,49 @@ Stable and acceptance-ready with no delivery correction outstanding. Human
 Acceptance remains explicit: the owner must choose whether to retain the
 advisory capability on this bounded evidence. Acceptance, completion, archive,
 roadmap successor selection, push, and publication are not inferred.
+
+## Owner Correction 11: Recover directional semantic scoring
+
+- **Source:** Owner Direction after the acceptance-ready presentation.
+- **Finding:** Automatically making a supported treatment-only privacy finding
+  inconclusive is a technical scorer failure, not semantic uncertainty.
+- **Decision:** Withdraw acceptance readiness. Add an explicit privacy-evidence-
+  risk category and directional comparison. Preserve generation 2 under its
+  frozen rule without retrospective rescoring, then run one fresh blind
+  recovery generation after corrected known-answer checks pass.
+- **Boundaries:** Fresh candidate and matched arms; unchanged claims, measures,
+  permissions, masking, privacy, runtime, authority, and no-favorable-rerun
+  rules. A complete result or apparatus failure ends recovery authority.
+- **Roadmap effect:** None.
+- **Route:** Change Update, bounded Plan Review, Change Execute, then return to
+  this originating Change Review.
+
+## Bounded Plan Review of directional recovery
+
+- **Entry and mode:** Automatic return from Change Update `07b5b83`; bounded,
+  Focused, context-integrated review.
+- **Directional rule:** Pass. Treatment-only supported material findings cannot
+  indicate treatment degradation. Control-only supported findings fail absent
+  an equivalent; disputed, unclear, or unresolved findings remain
+  inconclusive. The rule applies through the checked scorer, not human repair.
+- **Result responsiveness:** Acceptable under exact owner correction. The prior
+  generation remains frozen and unrescored. The fresh generation cannot change
+  claims, measures, permissions, masking, safety, runtime, authority, or
+  summary admission beyond the corrected direction and explicit privacy
+  category.
+- **Readiness:** Pass. The plan requires known answers for every directional
+  branch and repeats the complete checking path before dispatch. One fresh
+  candidate and fresh matched arms prevent redispatch of the observed run.
+- **Retry and stop:** Pass. This is one recovery generation outside the closed
+  prior allowance. Apparatus failure or the first complete result ends the
+  authority; no favorable rerun is available.
+- **Archive applicability:** Pass under OpenSpec `1.8.0`. The modified
+  requirement preserves both accepted scenarios and adds explicit directional
+  comparison and scorer-recovery scenarios. `skip_specs` remains absent.
+- **Roadmap and acceptance:** No roadmap effect. Acceptance remains closed
+  pending a new completed delivery and originating Change Review.
+
+The corrected plan is stable and Apply-ready. The owner's approved recovery
+sequence authorizes Change Execute for exactly tasks 8.1–8.6, followed by the
+originating Change Review; it authorizes no further recovery generation,
+acceptance, completion, archive, push, or publication.

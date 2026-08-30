@@ -806,3 +806,19 @@ behavior. `skip_specs` remains absent. Structured preflight/Status/Show, strict
 validation, 18 focused tests, task integrity, and `git diff --check` pass. The
 plan is stable and execution may resume for generation 2 under the owner-
 approved successor envelope.
+
+## Directional-scoring recovery correction packet
+
+Owner Direction after reviewed checkpoint `d995669` withdraws acceptance
+readiness and classifies the automatic-inconclusive `other-material` rule as a
+technical scorer defect. Change Update adds an explicit privacy-evidence-risk
+category and directional comparison: supported treatment-only passes
+non-regression; supported control-only fails without an equivalent; disputed,
+unclear, or unresolved findings remain inconclusive.
+
+Generation 2 remains frozen and is not rescored. One fresh blind recovery
+generation is authorized outside the exhausted prior successor allowance,
+conditional on fresh identities and complete known-answer checks. All other
+claims and experiment boundaries remain unchanged. A complete result or
+apparatus failure ends recovery authority. The return route is bounded Plan
+Review, Change Execute, and the originating Change Review.

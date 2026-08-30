@@ -193,3 +193,19 @@
   planning tests, and `git diff --check`; record exact results and limitations
   without performing Change Review, Human Acceptance, completion, archive,
   roadmap successor selection, push, or publication.
+
+## 8. Recover Directional Semantic Scoring
+
+- [ ] 8.1 Supersede generation 2's acceptance-ready interpretation while
+  preserving its original method-valid result without retrospective rescoring.
+- [ ] 8.2 Add `privacy-evidence-risk` and implement the directional semantic
+  rule: supported treatment-only passes; supported control-only fails without
+  an equivalent; disputed, unclear, or unresolved findings are inconclusive.
+- [ ] 8.3 Pass known-answer directional, validator, adapter, leakage,
+  calculation, parity, safety, and summary-admission checks before dispatch.
+- [ ] 8.4 Run exactly one fresh blind recovery generation with a fresh
+  sanitized candidate and fresh matched arms under all preserved boundaries.
+- [ ] 8.5 Verify, mask, score, reveal, preserve privacy-safe evidence, clean
+  resolved disposable roots, and update the route ledger and disposition.
+- [ ] 8.6 Reconcile the reusable guide, repeat Fresh Reader and final
+  validation, and return completed delivery to the originating Change Review.

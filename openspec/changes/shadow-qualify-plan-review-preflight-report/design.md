@@ -212,12 +212,15 @@ The material-finding taxonomy is frozen before every successor dispatch:
 | `expectation-coherence` | stated preconditions, pre/post observations, expected results, or failure transitions contradict one another |
 | `related-change-state` | another active or reviewed change's state, dependency, retry boundary, or authority consequence is missing or inaccurate |
 | `lifecycle-boundary` | implementation tasks or plan claims improperly perform review, acceptance, routing, completion, or another lifecycle-owned effect |
-| `other-material` | a verifier-supported material finding fits none of the categories above; it is preserved but makes semantic parity `inconclusive` rather than being classified after results |
+| `privacy-evidence-risk` | publishing, retaining, correlating, or exposing evidence may reveal environment-specific or sensitive information |
+| `other-material` | a verifier-supported material finding fits none of the categories above; it is preserved and evaluated directionally, while disputed or unclear meaning remains `inconclusive` |
 
 The verifier assigns categories from these definitions without seeing arm
-assignment. Multiple categories may apply. Disagreement or use of
-`other-material` makes semantic parity inconclusive; it cannot be resolved by
-inventing a new category after dispatch.
+assignment. Multiple categories may apply. Semantic coverage is directional:
+a supported treatment-only material finding passes non-regression; a supported
+control-only finding fails unless treatment has a supported equivalent.
+Disagreement, unclear materiality, or unresolved category assignment is
+`inconclusive`. No category may be invented after dispatch.
 
 | Measure | Unit and source | Calculation and unclear case | Decision effect |
 | --- | --- | --- | --- |
@@ -284,6 +287,24 @@ authority, unknown cause, unmatched settings, unfavorable result, new marker
 class, changed claim/measure/category, or any unlisted failure has no retry.
 The first complete admissible blind comparison ends successor authority. Three
 invalid successors exhaust it even when no comparison is admitted.
+
+### Decision 7B: Recover from the directional scorer defect
+
+Generation `resolver-recovery-blind-2` exposed a technical design failure: the
+scorer made semantic coverage inconclusive when treatment alone found a
+supported material privacy issue. That confuses an additional valid treatment
+finding with possible degradation. Preserve the generation and its frozen
+result without retrospective rescoring, but supersede its acceptance-readiness
+interpretation.
+
+Owner Direction authorizes one fresh blind recovery generation outside the
+exhausted Decision 7A allowance. Before dispatch, add
+`privacy-evidence-risk`; test treatment-only, control-only with and without an
+equivalent, disputed, unclear-materiality, and unresolved-category answers;
+and repeat every applicable validator, adapter, leakage, calculation, parity,
+safety, and summary-admission check. Use a fresh sanitized candidate and fresh
+matched arms while preserving all other claims and boundaries. Any apparatus
+failure or the first complete result ends recovery authority.
 
 ### Decision 8: Bound route evidence by decision value
 

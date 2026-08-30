@@ -59,6 +59,21 @@ An otherwise material finding outside that taxonomy or a verifier
 classification disagreement SHALL make semantic parity inconclusive rather
 than permitting post-result category invention.
 
+Semantic-coverage comparison SHALL be directional. A verifier-supported
+treatment-only material finding SHALL establish no semantic regression for
+that finding. A verifier-supported control-only material finding SHALL fail
+semantic parity unless treatment has a verifier-supported equivalent. A
+disputed finding, unclear materiality, or unresolved category SHALL remain
+inconclusive. The frozen taxonomy SHALL include privacy and evidence-exposure
+risk rather than forcing such a finding into a catch-all category.
+
+When a completed comparison exposes a technical scorer rule that reverses
+this directional meaning, its original result SHALL remain unchanged and
+SHALL NOT establish acceptance readiness. A separately reviewed recovery MAY
+run one fresh blind generation only after the corrected scorer and complete
+checking path pass known-answer tests; it SHALL NOT retrospectively rescore or
+rerun the observed generation.
+
 After an invalid generation, qualification MAY run no more than three
 technical successors only under reviewed one-to-one failure/repair pairs. A
 successor SHALL use a new identity and fresh matched arms and repeat every
@@ -163,6 +178,19 @@ correction.
   permitted repair and successor capacity remains
 - **THEN** a new generation repeats affected checks with fresh matched arms and
   unchanged claims, measures, categories, scoring, permissions, and bounds
+
+#### Scenario: Directional semantic coverage is compared
+
+- **WHEN** independent verification supports a material finding in only one arm
+- **THEN** a treatment-only finding counts as no semantic regression, while a
+  control-only finding fails parity unless treatment has a supported equivalent
+
+#### Scenario: A directional scorer defect requires recovery
+
+- **WHEN** a completed generation exposes a scorer rule that treats an
+  additional supported treatment finding as semantic uncertainty
+- **THEN** the original result is preserved without rescoring and one separately
+  reviewed fresh generation may run only after corrected known-answer checks pass
 
 #### Scenario: A successor is not eligible
 

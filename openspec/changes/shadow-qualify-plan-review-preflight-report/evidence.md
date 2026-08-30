@@ -797,3 +797,20 @@ documentation reconstruction, and `git diff --check`; all passed. The Fresh
 Reader result remained `PASS`. The delivery is acceptance-ready for one exact
 Human Acceptance choice: retain the report as advisory with no additional
 product mutation. No acceptance or downstream lifecycle effect is inferred.
+
+### Superseded acceptance-readiness interpretation
+
+Owner Direction identifies the frozen `other-material` behavior as a technical
+scorer failure. Generation 2 and its original inconclusive result remain
+unchanged, but the inference that they were sufficient to open Human
+Acceptance is superseded. No retrospective rescoring is admitted. Recovery
+requires a reviewed directional scorer and one fresh blind generation.
+
+### Directional recovery plan validation
+
+Bounded Plan Review confirmed the scorer direction, explicit privacy category,
+known-answer branches, fresh-generation boundary, and terminal stop. Exact
+OpenSpec `1.8.0` preflight, structured Status and delta Show, strict validation,
+18 focused tests, task-state inspection, archive-applicability comparison, and
+`git diff --check` passed. No experiment observation or retrospective score is
+created by this planning validation.

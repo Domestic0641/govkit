@@ -52,6 +52,11 @@ those two local questions and support an honest owner disposition.
   successors under the design's exact failure/repair table. A successor cannot
   react to an unfavorable result, change a claim or scoring rule, or recover
   from privacy, permission, containment, or safety failure.
+- Treat a supported treatment-only material finding as evidence of preserved
+  semantic coverage, not as uncertainty merely because control did not report
+  it. Preserve the completed blind comparison without retrospective rescoring
+  and run one fresh recovery generation under a corrected, pretested
+  directional scorer with an explicit privacy-evidence-risk category.
 - Present the smallest representative evidence set for an explicit owner
   disposition: retain advisory, refine, promote only locally supported
   structural fields to Level 2, or remove.
