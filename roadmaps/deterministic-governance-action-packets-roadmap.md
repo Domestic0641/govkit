@@ -441,10 +441,10 @@ Governance behavior.
 
 ### 2. Deliver shared qualification primitives through a Level-1 Plan Review Preflight structural report
 
-- **Status:** Active; delivery is complete and awaiting Change Review. Active
-  supplies no review acceptance or completion authority.
+- **Status:** Done; delivery, bounded Change Review, Human Acceptance, and
+  completion passed.
 - **Change:**
-  [`deliver-plan-review-preflight-report`](../openspec/changes/deliver-plan-review-preflight-report/proposal.md)
+  [`deliver-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-deliver-plan-review-preflight-report/proposal.md)
 - **Outcome:** Implement the minimum shared deterministic qualification
   primitives and neutral versioned fact contract needed by one read-only Plan
   Review Preflight policy and advisory report. The report accepts an explicit
@@ -512,10 +512,9 @@ Governance behavior.
 
 ### 3. Shadow-qualify and disposition the first slice
 
-- **Status:** Proposed; conditional on reviewed and accepted Level-1 delivery.
-  It must record the lightweight qualification contract before
-  decision-bearing shadow observations unless the accepted implementation
-  plan already owns it.
+- **Status:** Ready; the reviewed and accepted Level-1 predecessor is Done,
+  and its accepted implementation already records the lightweight
+  qualification contract required before decision-bearing observations.
 - **Outcome:** Use the smallest local evidence set to retain the report as
   advisory, refine it, promote only earned structural fields to a Level-2 Plan
   Review gate, or remove it.
@@ -658,10 +657,9 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-The canonical next action is
-`change-review deliver-plan-review-preflight-report`. Delivery remains
-unaccepted until independent Change Review and explicit Human Acceptance pass;
-roadmap status and this pointer grant neither result.
+The canonical next action is `change-initiate` for Roadmap Item 3,
+“Shadow-qualify and disposition the first slice.” Ready status and this pointer
+grant no planning or implementation authority.
 
 The roadmap strategy has been reconsidered using proportional local and
 external evidence. No deterministic-kernel implementation or further Item 2

@@ -270,3 +270,26 @@ summary; its before/after Git-status SHA-256 remained identical at
 `8fa3b092abf7e39b569935674913659b4d4c17e5ea2b91e6cda3bd97a87ccac0`.
 Bounded Change Review found no remaining issue. Human Acceptance 1 remains
 `passed with feedback`, and the accepted feedback is now implemented.
+
+## Completion result
+
+- **Guard:** OpenSpec preflight was ready; planning and all four artifacts were
+  complete; Apply reported 28/28 and `all_done`; Automated Evidence 1–7 and
+  Human Acceptance 1 had honest terminal results; bounded Change Review had no
+  remaining finding; checkpoint `c0bd4df` was clean and trusted.
+- **Specification synchronization:** The OpenSpec 1.8 archive transaction
+  created accepted capability `governance-action-qualification` with eight
+  added requirements, zero modifications, removals, or renames.
+- **Archive:** The same structured transaction moved the active change to
+  `openspec/changes/archive/2026-08-30-deliver-plan-review-preflight-report`.
+  No archive warning was returned.
+- **Links:** The archived proposal's roadmap link was rebased for its new
+  location; internal proposal, design, and delta links remain relative within
+  the archived directory.
+- **Roadmap:** Item 2 is Done, its change link targets the archive, Item 3 is
+  Ready, and the pointer names `change-initiate` for Item 3 without starting
+  successor work.
+- **Final validation:** Strict validation passed all 19 active accepted
+  specifications; focused qualification tests passed 18/18; the complete
+  repository suite passed 189/189; generated-projection check, archived-link
+  inspection, and `git diff --check` passed.
