@@ -188,6 +188,37 @@ retry infrastructure, or a workflow runtime. Those remain later possibilities
 only if lower levels expose a concrete unresolved problem whose value can
 repay their cost.
 
+### Qualification architecture boundary
+
+The current-action-state hypothesis has four deliberately separate layers:
+
+1. **Shared deterministic qualification primitives** compose existing
+   authoritative suppliers into narrowly defined source probes for runtime,
+   schema, artifacts, tasks, configuration, provenance, compatibility,
+   conflicts, and unknowns.
+2. **A shared versioned fact contract** exposes neutral facts and mechanical
+   blockers without naming a lifecycle decision, interpreting prose, or
+   granting authority.
+3. **An action-specific qualification policy** selects the facts and
+   structural rules applicable to one explicitly requested action. The first
+   policy is Plan Review only.
+4. **A thin report adapter** exposes the selected facts and policy result to an
+   agent through JSON, a CLI, or another replaceable interface.
+
+The qualified Governance frame supplies the explicit target and requested
+action. Repository state may corroborate or conflict with that input; the
+qualification capability must not discover lifecycle phase, authority, or
+permission from Git or OpenSpec state. Canonical procedure sources remain the
+owners of rules. The fact contract source-references them rather than copying
+their prose into a parallel compiled rule system.
+
+This boundary designs the first slice for reuse without implementing a general
+lifecycle framework. The first change may implement only primitives and facts
+required by its Plan Review scenario, must keep neutral primitives separate
+from Plan Review policy, and must implement no Change Initiate, Execute,
+Change Review, Change Complete, or other workflow policy. A second consumer
+requires its own Level-0 eligibility evidence and later roadmap authority.
+
 ### Field admission contract
 
 No decision-relevant field enters a versioned report until its plan records
@@ -308,15 +339,18 @@ Governance behavior.
 - **Why retained:** Every later automation slice needs this invariant. A
   machine-checked local fact remains subordinate to the owner-confirmed result.
 
-### 2. Deliver a Level-1 Plan Review structural report
+### 2. Deliver shared qualification primitives through a Level-1 Plan Review structural report
 
-- **Status:** Proposed; it becomes Ready only after the superseded active
-  experiment is truthfully retired and the roadmap has one coherent active
-  implementation direction.
-- **Outcome:** Implement the smallest read-only, versioned report that accepts
-  an explicit change identity and `plan-review` action, reuses OpenSpec status,
-  Apply instructions, and OSGK preflight, and reports only the initial field
-  groups admitted below.
+- **Status:** Ready; the superseded experiment is truthfully archived, the
+  qualification ownership boundary is explicit, and this is the roadmap's one
+  coherent implementation direction. Ready supplies no Change Initiate or
+  implementation authority.
+- **Outcome:** Implement the minimum shared deterministic qualification
+  primitives and neutral versioned fact contract needed by one read-only Plan
+  Review policy and advisory report. The report accepts an explicit change
+  identity and `plan-review` action, reuses OpenSpec status, Apply
+  instructions, and OSGK preflight, and reports only the initial field groups
+  admitted below.
 - **Initial contract:** OpenSpec runtime/health/schema/template facts; change
   identity; schema-reported artifact paths; planning completion; action
   context; nested task progress; presence and narrowly defined structural
@@ -327,6 +361,12 @@ Governance behavior.
   evidence sufficiency, protected-meaning interpretation, terminal-evidence
   reconciliation from loose prose, roadmap/checkpoint inference, phase,
   authority, execution approval, Human Acceptance, or strategy.
+- **Reuse boundary:** Runtime/schema, structured artifact/task,
+  configuration, provenance, conflict, and unknown probes use neutral names
+  and interfaces when their derivation is not Plan Review-specific. The Plan
+  Review policy alone owns which of those facts apply to this action and its
+  required-object structural blockers. No other lifecycle policy, universal
+  action schema, procedure compiler, or speculative field is implemented.
 - **Primary real-use scenario:** During a naturally occurring Plan Review, run
   the report before substantive assessment. It must truthfully identify a
   missing required planning object or invalid explicit reviewer configuration,
@@ -354,9 +394,11 @@ Governance behavior.
   contract, implementation, ordinary tests, documentation, and evidence needed
   for an advisory report, and must prospectively define the smallest shadow
   protocol if later observations are to carry decision weight. The shared
-  contract, not its report adapter or a lifecycle skill, owns each admitted
-  deterministic rule. A CLI may be a thin adapter. This roadmap supplies no
-  Change Initiate or implementation authority.
+  primitive/fact contract owns neutral derivation rules; the Plan Review policy
+  owns only action-specific applicability and structural rules; neither the
+  report adapter nor a lifecycle skill may duplicate them. A CLI may be a thin
+  adapter. This roadmap supplies no Change Initiate or implementation
+  authority.
 
 ### 3. Shadow-qualify and disposition the first slice
 
@@ -506,12 +548,12 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-The next governed action is Roadmap Develop to requalify the archived
-experiment, confirm that the roadmap has one coherent future implementation
-direction, and decide whether the Level-1 Plan Review structural report may
-move from Proposed to Ready. No further experiment execution or deterministic
-implementation is authorized. Change Initiate still requires separate owner
-authority after any readiness decision.
+The next governed action is an explicit owner request for Change Initiate on
+Item 2's shared qualification primitives and Level-1 Plan Review structural
+report. No further experiment execution or deterministic implementation is
+authorized by this roadmap correction. Change Initiate requires separate owner
+authority and must preserve the minimum first-slice and no-other-policy
+boundaries above.
 
 The roadmap strategy has been reconsidered using proportional local and
 external evidence. No deterministic-kernel implementation or further Item 2
