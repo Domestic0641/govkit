@@ -284,4 +284,3 @@ evidence without granting lifecycle authority.
 - **WHEN** a field appears useful outside the recorded qualification contract
   or lacks sufficient local evidence
 - **THEN** it remains advisory and cannot become a mandatory behavior
-
