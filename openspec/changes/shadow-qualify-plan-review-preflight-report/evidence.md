@@ -228,8 +228,31 @@ runs under the reviewed sequence. Other accepted combinations remain
 
 ## Human Acceptance 1: The evidence supports a truthful disposition
 
-Pending independent Change Review and owner inspection. No acceptance or
-disposition is inferred during execution.
+**Accepted — retain advisory.** After Change Review and inspection of the
+complete evidence, the owner retained the existing Level-1 governance
+qualification fact producer and v1 report only as an optional reusable fact
+substrate for separately governed future work. The owner authorized no
+Level-2 promotion, automatic Plan Review consumption, permanent wrapper or
+lifecycle hook, task contract, rule packet, catalog redesign, agent
+integration, or further behavioral experiment. No productivity, burden-
+reduction, semantic-parity, general Plan Review improvement, causal-utility,
+or current agent-task-interface claim is accepted.
+
+The accepted evidence disposition preserves these limits:
+
+- all 17 fact fields were supported in the valid accuracy route;
+- the method-valid blind evidence did not establish utility;
+- one valid case failed semantic parity because the packet-assisted arm missed
+  a material semantic-coherence finding;
+- packet causality remains unproven;
+- the history-free clone created one false candidate finding by omitting
+  legitimate repository history;
+- catalog clarity, information load, task-specific instructional framing, and
+  ordinary agent variance remain live explanations; and
+- direct report/catalog delivery is not qualified as an agent task interface.
+
+This is Human Acceptance 1 for the exact disposition: retain advisory under
+the recorded limitations; no promotion and no utility claim.
 
 ## Automated Evidence 3: Planning and repository integrity hold
 

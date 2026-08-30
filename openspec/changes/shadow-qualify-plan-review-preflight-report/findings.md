@@ -313,3 +313,44 @@ Stable and acceptance-ready for one explicit owner choice between retain
 advisory under the recorded limits and remove. No further experiment or
 recovery is authorized. Acceptance, completion, archive, roadmap successor
 selection, push, and publication remain closed.
+
+## Owner disposition and catalog/task-contract feedback
+
+- **Source:** Exact owner Direction and Feedback after the latest Change
+  Review record.
+- **Disposition:** Accept retention only at Level 1. The existing producer and
+  v1 report remain an optional advisory fact substrate for separately governed
+  future work. Human Acceptance 1 is `accepted — retain advisory under the
+  exact recorded limitations; no promotion and no utility claim`.
+- **Evidence meaning:** All 17 fact fields were supported in the valid accuracy
+  route, but the method-valid blind evidence did not establish utility. One
+  valid case failed semantic parity because the packet-assisted arm missed a
+  material semantic-coherence finding. Packet causality is unproven. The
+  history-free clone produced one false candidate finding by omitting
+  legitimate repository history. Catalog clarity, information load, task-
+  specific instructional framing, and ordinary agent variance remain live
+  explanations. Direct report/catalog delivery is not qualified as an agent
+  task interface.
+- **Feedback assessment:** Accept as a future-facing design hypothesis that
+  the fact catalog should stay task-neutral, classify entries more clearly,
+  and avoid repeated contract prose. Task-specific use belongs in a separate
+  task contract rather than in each neutral fact definition. A possible Plan
+  Review Preflight task contract is a post-Item-3 Roadmap Develop candidate;
+  the present underperformance does not establish that hypothesis.
+- **Response class and route:** `no change` for the accepted Item 3 delivery;
+  `separate outcome` for any future task contract or catalog redesign. No task
+  contract, rule packet, catalog redesign, agent integration, scorer, adapter,
+  taxonomy, historical corpus, test generation, or further experiment is
+  authorized in this change.
+- **Roadmap effect:** Completion may mark Item 3 Done and record that it
+  retained the accurate advisory fact substrate but did not qualify the
+  generic report/catalog as an automatically consumed Plan Review task
+  interface. The next strategic action is Roadmap Develop to select the next
+  Level-0 automation candidate; it is not initiated here.
+
+### Final Change Review result
+
+Stable, explicitly accepted, and eligible for Change Complete if its fresh
+completion guards pass. Promotion, automatic consumption, permanent
+integration, product correction, and additional evidence generation remain
+outside authority.
