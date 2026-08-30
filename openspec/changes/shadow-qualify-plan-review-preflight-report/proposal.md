@@ -1,35 +1,34 @@
 ## Why
 
 Roadmap Item 2 delivered an advisory `plan-review.preflight` fact packet and
-established its represented implementation correctness, but it deliberately
-did not establish whether its decision-relevant facts remain accurate during
-real Plan Reviews or whether giving the packet to a governed agent is useful.
-Roadmap Item 3 now needs the smallest reproducible real-use process that can
-answer those two local questions and support an honest owner disposition.
+established its represented implementation correctness, but deliberately did
+not establish whether its decision-relevant facts remain accurate during real
+Plan Reviews or whether giving the packet to a governed agent is useful.
+Roadmap Item 3 needs the smallest reproducible real-use process that can answer
+those two local questions and support an honest owner disposition.
 
 ## What Changes
 
-- Define a bounded shadow-use process for naturally occurring or otherwise
-  representative authorized Plan Reviews that gives the governed agent the
-  actual advisory report together with Item 2's existing canonical/generated
-  fact documentation.
-- Compare decision-relevant report fields with fresh observations from each
-  field's named authoritative source and preserve privacy-safe per-field
-  results as `supported`, `contradicted`, or `inconclusive`.
-- Observe how the agent uses the packet: reconstruction credibly avoided,
-  facts still independently reconstructed, blockers surfaced earlier, result
-  classes and limitations interpreted correctly, false authority or semantic
-  overreach, and total burden or maintenance effects.
-- Make the process reproducible through a frozen observation protocol,
-  explicit inclusion and exclusion rules, stable evidence fields, cost and
-  stop boundaries, and a direct-check method that does not use the report as
-  its own verification source.
-- Preserve per-field evidence instead of reducing the packet to one aggregate
-  score, and present the evidence for an explicit owner disposition: retain
-  advisory, refine, promote only locally supported structural fields to Level
-  2, or remove.
-- Keep an evidence-dependent product mutation behind Change Update. A retain-
-  advisory disposition may close without product mutation; refinement,
+- During naturally occurring or otherwise representative authorized Plan
+  Reviews, give the exact governed consumer the actual advisory report together
+  with Item 2's existing canonical/generated fact documentation through the
+  existing contained review packet.
+- Compare selected decision-relevant fields with fresh observations from their
+  named authoritative sources and record privacy-safe per-field accuracy as
+  `supported`, `contradicted`, or `inconclusive`.
+- Observe per field which consumer role used the packet, when it received the
+  fact, which pending decision the fact could affect, which reconstruction was
+  credibly avoided or still performed, and whether blockers, limitations,
+  authority boundaries, and total all-role burden were handled correctly.
+- Freeze a reproducible observation envelope in this change's ordinary
+  evidence before each use. Preserve negative and inconclusive results and stop
+  when further evidence is unavailable, unsafe, burdensome, or unlikely to
+  change the disposition.
+- Present the smallest representative evidence set for an explicit owner
+  disposition: retain advisory, refine, promote only locally supported
+  structural fields to Level 2, or remove.
+- Keep every evidence-dependent product mutation behind Change Update. A
+  retain-advisory disposition may close without product mutation; refinement,
   promotion, or removal must first be specified exactly in a corrected plan.
 
 ## Capabilities
@@ -40,123 +39,92 @@ None.
 
 ### Modified Capabilities
 
-- `governance-action-qualification`: Make the delivered shadow-qualification
-  contract reproducible for real-use accuracy and agent-usefulness evidence,
-  while preserving the report's advisory and read-only boundary.
-- `plan-review`: Permit a bounded shadow observation during an otherwise
-  authorized Plan Review to supply the actual report and existing fact
-  documentation to the governed agent without making either a gate, authority
-  source, or substitute for review judgment.
+None. Item 3 uses Item 2's accepted report, shadow contract, fact catalog,
+qualification guide, and the existing Plan Review contained-packet mechanism.
+It does not change accepted behavior merely to create qualification work.
 
 ## Impact
 
-- The implementation may update the Plan Review and qualification workflow
-  instructions, the existing governance-qualification guide and generated
-  fact documentation only where Item 2's delivered meaning is not sufficiently
-  actionable, focused lifecycle tests, and this change's ordinary evidence
-  record. It will not rebuild the producer or redefine its fact contract merely
-  to create qualification work.
-- No agent-only explanatory packet, telemetry service, transcript collection,
-  scored causal experiment, aggregate packet score, lifecycle controller, or
-  automatic promotion mechanism is introduced.
+- The authorized delivery surface is this change's ordinary `evidence.md` and
+  task ledger. Existing product code, lifecycle skills, accepted
+  specifications, fact definitions, generated projections, guides, tests, and
+  distribution remain unchanged unless observed evidence later supports an
+  exact reviewed correction.
+- No Plan Review hook, agent-only explanatory packet, telemetry service,
+  transcript collection, controlled causal experiment, aggregate packet
+  score, lifecycle controller, or automatic promotion mechanism is introduced.
 - The change is roadmap-driven by Item 3 of
   [`deterministic-governance-action-packets-roadmap.md`](../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
-  Item 2 remains the owner of the fact-definition contract, deterministic
-  producer, ordinary contract verification, and represented implementation
-  correctness.
-- Active improvement packets remain advisory and unchanged. Their concerns
-  about non-vacuous checks, proof cost, documentation ownership, and human
-  usability constrain this plan but are neither adopted nor dispositioned.
+  Item 2 remains the owner of the contract, producer, documentation, ordinary
+  verification, and represented implementation correctness.
+- Active improvement packets remain advisory and unchanged. Their cost,
+  ownership, and usability concerns constrain the evidence work but are not
+  adopted or dispositioned.
 
 ## Confirmed Outcome and Boundaries
 
-The owner confirmed that Roadmap Item 3 must answer two unresolved local
-questions: whether decision-relevant packet facts agree with fresh
-authoritative-source observations in representative authorized Plan Review
-work, and whether a governed agent can use the actual advisory report plus the
-existing delivered fact documentation safely and usefully. The plan must
-observe actual consumption before creating any agent-only explanatory packet.
+The owner confirmed that Item 3 must answer two unresolved local questions:
+whether decision-relevant packet facts agree with fresh authoritative-source
+observations in representative authorized Plan Review work, and whether a
+governed agent can use the actual advisory report plus the existing delivered
+fact documentation safely and usefully. Actual consumption must be observed
+before creating any agent-only explanation.
 
 The fact packet remains a mechanically qualified current situation. A possible
-future rule packet would instead describe deterministic task inputs,
-procedures, gates, judgment boundaries, authority boundaries, and outputs. No
-rule-packet capability is committed here. After Item 3, Roadmap Develop may
-consider one only as a new Level-0 candidate if observed governed-work evidence
-shows that qualified facts are useful while deterministic procedure
-reconstruction remains materially burdensome.
+future rule packet would describe deterministic task inputs, procedures,
+gates, judgment and authority boundaries, and outputs. No such capability is
+committed. After Item 3, Roadmap Develop may consider one only as a new Level-0
+candidate if observed work shows that qualified facts are useful while
+deterministic procedure reconstruction remains materially burdensome.
 
-The authorized sequence is first-plan creation, validation, one `initiate:`
-working checkpoint, and automatic Plan Review Preflight. It grants no
-implementation, observation, product disposition, roadmap development,
+The authorized planning sequence is first-plan correction, validation, the
+existing `initiate:` working checkpoint, and bounded Plan Review. It grants no
+execution, observation, disposition, product correction, roadmap development,
 acceptance, completion, archive, push, or publication authority.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: The shadow protocol is reproducible and bounded
+### Automated Evidence 1: The delivered Item 2 baseline remains intact
 
-Focused fixtures and structural inspection must establish one stable protocol
-for eligible Plan Review work, selected fields, report and documentation
-delivery, fresh direct checks, per-field classification, privacy-safe evidence,
-cost accounting, stops, and disposition ownership. The same sanitized inputs
-must produce the same classification, while unavailable or ambiguous direct
-evidence remains `inconclusive` rather than guessed.
+Strict OpenSpec validation, repository inspection, and focused existing tests
+must establish that Item 3 changes no accepted specification, producer,
+manifest, generated projection, guide, lifecycle skill, distribution payload,
+or test contract. This proves preservation only, not packet accuracy or value.
 
-### Automated Evidence 2: Per-field accuracy classification is faithful
+### Automated Evidence 2: Planning and repository integrity hold
 
-Known-answer cases must cover agreement, false fact, false blocker, missed
-deterministic blocker, conflict, unknown, unsupported assumption, and
-unavailable comparison. The result must identify the exact fact-definition ID,
-report result, fresh source observation, classification, correction burden,
-and limitation without treating one field as proof for another.
-
-### Automated Evidence 3: Plan Review remains authoritative
-
-Existing and focused lifecycle tests must show that supplying or withholding a
-shadow packet does not establish entry, authority, reviewer selection, plan
-quality, evidence sufficiency, protected meaning, finding disposition, plan
-stability, or execution readiness. Failure of the report or documentation path
-must not block the authorized Plan Review itself.
-
-### Automated Evidence 4: Existing producer and fact contract are not rebuilt
-
-Source, manifest, generated-projection, and distribution checks must show that
-shadow qualification invokes the delivered producer and uses the existing
-canonical/generated fact definitions. Any clarification must preserve one
-canonical definition owner and reproducible projections rather than introduce
-an agent-only interpretation surface or duplicate derivation logic.
-
-### Automated Evidence 5: Repository and documentation integrity hold
-
-Run strict OpenSpec validation, delta archive-applicability inspection,
-focused qualification and Plan Review tests, documentation link and generation
-checks, distribution verification, the proportionate project test tier, and
-`git diff --check`. These checks prove contract integrity within their stated
-scope, not agent usefulness.
+Run the exact OpenSpec preflight, structured Status, `skip_specs` consistency,
+focused planning checks, task-state inspection, and `git diff --check`. The
+expected result is a complete behavior-preserving evidence plan with no delta
+specification and no implementation mutation.
 
 ### Real-Use Evidence 1: Decision-relevant facts are qualified per field
 
-During naturally occurring or otherwise representative authorized Plan Review
-work, compare every selected packet field with a fresh observation from its
-named source. Preserve only the privacy-safe evidence allowed by the protocol
-and classify each field as `supported`, `contradicted`, or `inconclusive`.
-Record false blockers, missed blockers, conflicts, unknowns, unsupported
-assumptions, correction burden, limitations, and maintenance effects.
+During authorized representative Plan Review work, compare every preselected
+packet field with a fresh observation from its named source. Preserve only the
+allowed privacy-safe evidence and classify each field as `supported`,
+`contradicted`, or `inconclusive`. Record false facts, false blockers, missed
+blockers, conflicts, unknowns, unsupported assumptions, correction burden,
+limitations, and maintenance effects.
 
-### Real-Use Evidence 2: A governed agent actually uses the delivered packet
+### Real-Use Evidence 2: An exact governed consumer actually uses the packet
 
-Give the Plan Review agent the actual advisory report and Item 2's existing
-fact documentation. Record, per applicable field, which source reconstruction
-was credibly avoided, which facts were still independently reconstructed,
-whether useful blockers appeared earlier, whether classes and limitations were
-interpreted correctly, whether false authority or semantic overreach occurred,
-and whether the packet reduced or increased total agent burden. Do not retain
-raw model transcripts or private context.
+For each selected field, freeze the consumer role and Plan Review stage, the
+decision point before which the fact could help, packet delivery time, verifier
+identity and timing, and complete burden across the responsible observer,
+presiding agent, isolated or context-integrated reviewer, verifier, and
+maintenance work. Then give that consumer the actual report and Item 2's
+existing fact documentation. Record observable use, reconstruction credibly
+avoided or still performed, blocker timing, interpretation, false authority,
+semantic overreach, and burden. Delivery after the relevant decision, mixed or
+inseparable roles, hidden reasoning, or weak corroboration remains
+`inconclusive` for the affected usefulness claim.
 
 ### Human Acceptance 1: The evidence supports a truthful disposition
 
 After independent Change Review, the owner inspects the per-field accuracy and
-agent-usefulness evidence, its exclusions and costs, and decides exactly one
-disposition: retain advisory, refine, promote only individually supported
+agent-usefulness evidence, exclusions, all-role cost, and limitations, then
+chooses retain advisory, refine, promote only individually supported
 structural fields to Level 2, or remove. Insufficient representative use is
 `inconclusive`, not a pass. A confirmed false-authority result, false blocker,
 or missed deterministic blocker prevents promotion of the affected field.
@@ -164,9 +132,8 @@ or missed deterministic blocker prevents promotion of the affected field.
 ## Claims Deliberately Not Established by Planning or Delivery
 
 This plan does not assume that the packet reduces burden, that every fact is
-useful, that existing documentation is sufficient for agents, or that any
-field deserves promotion. It does not establish a causal comparison, general
-agent-performance improvement, semantic review automation, or production
-fitness beyond the observed authorized Plan Review conditions. It neither
-commits a task-specific rule packet nor treats remaining procedural
-reconstruction as proof that one should be built.
+useful, that existing documentation is sufficient, or that any field deserves
+promotion. It does not establish causality, general agent-performance
+improvement, semantic review automation, or production fitness beyond the
+observed authorized conditions. It neither commits a task-specific rule packet
+nor treats remaining procedure reconstruction as proof that one should exist.
