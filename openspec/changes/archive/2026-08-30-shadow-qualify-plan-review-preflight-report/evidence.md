@@ -1020,3 +1020,35 @@ Because this feedback directly concerns the active change's acceptance
 evidence, the recommended future route is Change Review assessment followed by
 Change Update only if separately authorized. Per the owner's exact instruction,
 that route is not activated here.
+
+## Change Complete and archive result
+
+- **Accepted checkpoint:** `f1aa16cf7be02eba2294265c2779cfe3cd47ebc6`.
+- **Human Acceptance:** Passed as `retain advisory under the exact recorded
+  limitations; no promotion and no utility claim`.
+- **Archive transaction:** OpenSpec `1.8.0` archived the change once as
+  `2026-08-30-shadow-qualify-plan-review-preflight-report`, modified the one
+  accepted `governance-action-qualification` capability, and reported no
+  added, removed, or renamed capability.
+- **Roadmap effect:** Item 3 is Done. It retained the accurate Level-1 advisory
+  fact substrate but did not qualify the current generic report/catalog as an
+  automatically consumed Plan Review task interface.
+- **Completion validation:** Strict validation passed for all 19 accepted
+  specifications; the 18 focused qualification, documentation, distribution,
+  and planning-artifact tests passed; the active change is absent, the archive
+  and synchronized accepted spec are present, the relocated roadmap link was
+  repaired, and `git diff --check` passed.
+- **Preserved limitations:** The 17 fields remain supported for the valid
+  accuracy route; method-valid blind utility is unestablished; one valid case
+  failed semantic parity after the packet-assisted arm missed a material
+  semantic-coherence finding; causality is unproven; the history-free clone
+  created one false finding by omitting legitimate history; catalog clarity,
+  information load, task-specific framing, and ordinary agent variance remain
+  live explanations; direct report/catalog delivery is not a qualified agent
+  task interface.
+- **Not authorized:** Level-2 promotion, automatic Plan Review consumption,
+  wrapper or lifecycle-hook integration, task-contract or rule-packet
+  implementation, catalog redesign, agent integration, further experiment,
+  scorer, adapter, taxonomy, corpus, or test generation.
+- **Next governed action:** Roadmap Develop to select the next Level-0
+  automation candidate. It was not initiated during completion.

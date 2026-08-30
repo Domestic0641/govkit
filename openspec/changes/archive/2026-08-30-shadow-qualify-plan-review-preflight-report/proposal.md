@@ -92,7 +92,7 @@ None.
   promotion mechanism is introduced. The controlled pilot is bounded to
   disposable clones and privacy-safe observable evidence.
 - The change is roadmap-driven by Item 3 of
-  [`deterministic-governance-action-packets-roadmap.md`](../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
+  [`deterministic-governance-action-packets-roadmap.md`](../../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
   Item 2 remains the owner of the contract, producer, documentation, ordinary
   verification, and represented implementation correctness.
 - Active improvement packets remain advisory and unchanged. Their cost,

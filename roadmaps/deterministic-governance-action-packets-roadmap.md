@@ -512,14 +512,14 @@ Governance behavior.
 
 ### 3. Shadow-qualify and disposition the first slice
 
-- **Status:** Active through the complete first plan at
-  [`shadow-qualify-plan-review-preflight-report`](../openspec/changes/shadow-qualify-plan-review-preflight-report/proposal.md);
-  the reviewed and accepted Level-1 predecessor is Done, and its accepted
-  implementation already records the lightweight qualification contract
-  required before decision-bearing observations.
-- **Outcome:** Use the smallest local evidence set to retain the report as
-  advisory, refine it, promote only earned structural fields to a Level-2 Plan
-  Review gate, or remove it.
+- **Status:** Done; delivery, Change Review, Human Acceptance, and completion
+  passed.
+- **Change:**
+  [`shadow-qualify-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-shadow-qualify-plan-review-preflight-report/proposal.md)
+- **Outcome:** Retained the accurate Level-1 advisory fact substrate for
+  separately governed future work. The current generic report/catalog was not
+  qualified as an automatically consumed Plan Review task interface; no field
+  was promoted and no utility claim was accepted.
 - **Primary real-use scenario:** Compare report fields with authoritative
   sources during real Plan Reviews and record false blockers, missed blockers,
   avoided reconstruction, introduced burden, semantic overreach, and
@@ -659,10 +659,10 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-The canonical next action is
-`change-review shadow-qualify-plan-review-preflight-report` for Roadmap Item 3,
-“Shadow-qualify and disposition the first slice.” Active status and this
-pointer grant no implementation authority.
+The canonical next action is Roadmap Develop to select the next Level-0
+automation candidate from observed governed-work evidence. No candidate is
+precommitted, and this pointer grants no roadmap-development or implementation
+authority.
 
 The roadmap strategy has been reconsidered using proportional local and
 external evidence. No deterministic-kernel implementation or further Item 2
