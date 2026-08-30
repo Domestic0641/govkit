@@ -232,7 +232,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/GOVERNANCE.md#understand-the-governed-frame",
-      "supplier": "caller"
+      "supplier": "caller",
+      "title": "Requested operation"
     },
     {
       "applicability": "plan-review.preflight",
@@ -257,7 +258,8 @@
       ],
       "precedence": "No precedence: preserve all three identity observations and emit conflict on mismatch",
       "source": ".openspec-kit/docs/openspec-integration.md#check-the-runtime-before-governed-work",
-      "supplier": "osgk-preflight"
+      "supplier": "osgk-preflight",
+      "title": "OpenSpec runtime identity"
     },
     {
       "applicability": "plan-review.preflight",
@@ -282,7 +284,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics",
-      "supplier": "osgk-preflight"
+      "supplier": "osgk-preflight",
+      "title": "OpenSpec health"
     },
     {
       "applicability": "plan-review.preflight",
@@ -306,7 +309,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "osgk-preflight"
+      "supplier": "osgk-preflight",
+      "title": "OpenSpec schema"
     },
     {
       "applicability": "plan-review.preflight",
@@ -330,7 +334,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics",
-      "supplier": "osgk-preflight"
+      "supplier": "osgk-preflight",
+      "title": "OpenSpec templates"
     },
     {
       "applicability": "plan-review.preflight",
@@ -355,7 +360,8 @@
       ],
       "precedence": "No precedence: preserve all three identity observations and emit conflict on mismatch",
       "source": ".openspec-kit/GOVERNANCE.md#understand-the-governed-frame",
-      "supplier": "caller,status,apply"
+      "supplier": "caller,status,apply",
+      "title": "Change identity agreement"
     },
     {
       "applicability": "plan-review.preflight",
@@ -379,7 +385,8 @@
       ],
       "precedence": "No precedence: preserve all three identity observations and emit conflict on mismatch",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "osgk-preflight,status,apply"
+      "supplier": "osgk-preflight,status,apply",
+      "title": "Plan schema agreement"
     },
     {
       "applicability": "plan-review.preflight",
@@ -403,7 +410,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "openspec-status"
+      "supplier": "openspec-status",
+      "title": "Plan artifact paths"
     },
     {
       "applicability": "plan-review.preflight",
@@ -427,7 +435,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#preserve-the-generated-workflow-profile",
-      "supplier": "openspec-status"
+      "supplier": "openspec-status",
+      "title": "Plan artifacts and dependencies"
     },
     {
       "applicability": "plan-review.preflight",
@@ -452,7 +461,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "openspec-status"
+      "supplier": "openspec-status",
+      "title": "Planning completion"
     },
     {
       "applicability": "plan-review.preflight",
@@ -476,7 +486,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "openspec-status"
+      "supplier": "openspec-status",
+      "title": "Plan action context"
     },
     {
       "applicability": "plan-review.preflight",
@@ -500,7 +511,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "openspec-apply-instructions"
+      "supplier": "openspec-apply-instructions",
+      "title": "Task progress"
     },
     {
       "applicability": "plan-review.preflight",
@@ -524,7 +536,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "openspec-apply-instructions"
+      "supplier": "openspec-apply-instructions",
+      "title": "Task items"
     },
     {
       "applicability": "plan-review.preflight",
@@ -548,7 +561,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy",
-      "supplier": "openspec-apply-instructions"
+      "supplier": "openspec-apply-instructions",
+      "title": "Apply task state"
     },
     {
       "applicability": "plan-review.preflight",
@@ -573,7 +587,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
-      "supplier": "schema-reported-design"
+      "supplier": "schema-reported-design",
+      "title": "Documentation Plan presence"
     },
     {
       "applicability": "plan-review.preflight",
@@ -598,7 +613,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion",
-      "supplier": "schema-reported-proposal-or-design"
+      "supplier": "schema-reported-proposal-or-design",
+      "title": "Evidence and Acceptance Plan presence"
     },
     {
       "applicability": "plan-review.preflight",
@@ -624,7 +640,8 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer",
-      "supplier": "schema-reported-design"
+      "supplier": "schema-reported-design",
+      "title": "Reviewer configuration"
     }
   ],
   "schemaVersion": 1,

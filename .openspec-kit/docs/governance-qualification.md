@@ -25,7 +25,8 @@ proof of authority.
 ## Interpret the result
 
 The command writes one `osgk-governance-qualification-report/v1` JSON object to
-standard output. Each ordered rule has one result:
+standard output. Each ordered fact definition has one result. The compatibility
+key for its stable fact-definition ID is `ruleId`:
 
 - `fact` means the named current source supports the exact bounded value;
 - `unknown` means an admitted source could not establish the value;
@@ -40,9 +41,12 @@ corrections, and stability. The report never establishes phase, authority,
 approval, acceptance, plan or evidence quality, protected meaning, strategy,
 or readiness.
 
-For each rule's source, consequence, limitation, and bounded operation flow,
-see the generated [governance qualification rule
-catalog](generated/governance-qualification-rules.md).
+For each fact's meaning, provenance, rationale, structural outcomes, and
+limitations, see the generated [governance qualification fact
+catalog](generated/governance-qualification-rules.md). The compatibility
+filename still contains `rules`, but the document defines facts. It does not
+give Plan Review or another lifecycle phase instructions, and no current Plan
+Review procedure consumes the report automatically.
 
 ## Troubleshoot safely
 
@@ -64,26 +68,30 @@ and OpenSpec commands remain usable because neither depends on this report;
 the [Governance contract](../GOVERNANCE.md) selects the qualified change route
 and authority.
 
-## Shadow qualification contract
+## How future shadow checks work
 
-Later naturally occurring shadow use may inform Roadmap Item 3 only under this
-lightweight contract:
+A shadow check is a later observation of this advisory capability during
+ordinary authorized work. It does not add a gate or authorize extra work.
 
-- The qualified fields are the v1 fields in the generated catalog.
-- A qualifying use is an otherwise authorized, naturally occurring Plan
-  Review in which the report is compared with a direct check of its named
-  source.
-- A field is `supported` when both agree, `contradicted` when the report emits
-  a false fact or blocker or misses a deterministic blocker, and
-  `inconclusive` when the source or comparison is unavailable or ambiguous.
-- Preserve only the rule ID, sanitized input classification, report result,
-  direct-check result, correction burden, and limitation in the owning
-  change's ordinary evidence. Do not create telemetry, transcripts, or a
-  separate evidence system.
-- A confirmed false-authority result, false blocker, or missed blocker
-  prevents promotion of that field. Stop if privacy-safe evidence cannot be
-  retained, ordinary work would be materially burdened, or the accepted
-  capability is removed.
-
-Only the owner, through Roadmap Item 3, may decide to retain, refine, promote,
-or remove this capability. Shadow observations never make a field mandatory.
+1. During a naturally occurring Plan Review, the responsible agent may run the
+   report only when the ordinary review is already authorized.
+2. For each field being checked, the agent compares the report value with a
+   fresh direct check of the exact source named in the fact catalog. The report
+   cannot serve as its own verification source.
+3. The agent classifies that field as:
+   - `supported` when the report and direct source agree;
+   - `contradicted` when the report states a false fact or blocker, or misses a
+     deterministic blocker; or
+   - `inconclusive` when the source or comparison is unavailable or ambiguous.
+4. The owning change's ordinary evidence may retain only the fact-definition
+   ID, sanitized input classification, report result, direct-check result,
+   correction burden, and limitation. Do not retain transcripts or create
+   telemetry or a separate evidence system.
+5. Stop collecting observations if privacy-safe evidence cannot be retained,
+   ordinary work becomes materially burdened, or the capability is removed. A
+   confirmed false-authority result, false blocker, or missed blocker prevents
+   promotion of the affected field.
+6. Roadmap Item 3 may later use these observations as evidence when the owner
+   decides whether to retain, refine, promote, or remove the capability. The
+   observations themselves never make a field mandatory or grant lifecycle
+   authority.

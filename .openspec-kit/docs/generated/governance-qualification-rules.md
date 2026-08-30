@@ -1,258 +1,226 @@
 <!-- Generated from .openspec-kit/config/governance-qualification/rules.json; do not edit. -->
-# Governance qualification rules
+# Governance qualification fact catalog
 
-Contract `osgk-governance-qualification-report/v1` (version `1.0.0`) is generated from the plain-language rule manifest. Production observations are current-invocation only, use the four listed result classes, apply the three no-precedence identity comparisons, and follow the manifest's exhaustive failure mapping. The report is advisory: it does not establish phase, authority, approval, acceptance, quality, strategy, or readiness.
+This catalog defines the meaning, provenance, rationale, and limits of facts in contract `osgk-governance-qualification-report/v1` version `1.0.0`. It does not tell a lifecycle phase how to act on those facts. A future rule catalog may serve several lifecycle phases, and a lifecycle procedure may own narrower rules. No current Plan Review procedure consumes this report automatically.
+
+Production observations are current-invocation only. The report is advisory: it does not establish phase, authority, approval, acceptance, quality, strategy, or readiness.
 
 ```mermaid
 flowchart LR
   R[Explicit request] --> P[Existing OSGK preflight]
   P --> S[OpenSpec Status and Apply Instructions]
   S --> N[Neutral observations]
-  N --> Q[plan-review.preflight rules]
-  Q --> A[Advisory v1 report]
+  N --> F[Fact definitions]
+  F --> A[Advisory v1 report]
 ```
 
-## Rule catalog
+## Fact catalog
 
-### `request-identity` — `request.identity`
+### Requested operation
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve the explicit request without inferring authority. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `request.change`, `request.action`, `request.operation`, `request.frameRef`.
-- **Value schema:** `{change:string,action:string,operation:string,frameRef:string}`.
-- **Check / supplier:** `validated-request` through `caller`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/GOVERNANCE.md#understand-the-governed-frame).
-- **Mechanical consequence:** Inspect the explicit request values.
+- **Fact-definition ID:** `request-identity` (the v1 report retains this as `ruleId`).
+- **Report field:** `request.identity`.
+- **Meaning and rationale:** Preserve the explicit request without inferring authority.
+- **Provenance:** Read `request.change`, `request.action`, `request.operation`, `request.frameRef` through `caller`; validate with `validated-request`. [Canonical source](../../../.openspec-kit/GOVERNANCE.md#understand-the-governed-frame).
+- **Value shape:** `{change:string,action:string,operation:string,frameRef:string}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the explicit request values.
 - **Limitation:** Presence and syntax do not prove authority.
-- **Excluded judgments:** `phase`, `authority`, `approval`, `readiness`.
+- **Does not decide:** `phase`, `authority`, `approval`, `readiness`.
 
-### `openspec-runtime` — `openspec.runtime`
+### OpenSpec runtime identity
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Report the admitted runtime identity. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `preflight.executable`, `preflight.version`, `preflight.requiredVersion`, `preflight.packageIdentity`, `preflight.repositoryIdentity`, `status.root.path`, `apply.root.path`.
-- **Value schema:** `{executable:string,version:string,requiredVersion:string,packageIdentity:string,repositoryIdentity:string}`.
-- **Check / supplier:** `preflight-runtime` through `osgk-preflight`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** No precedence: preserve all three identity observations and emit conflict on mismatch.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#check-the-runtime-before-governed-work).
-- **Mechanical consequence:** Inspect the existing OSGK preflight diagnostic.
+- **Fact-definition ID:** `openspec-runtime` (the v1 report retains this as `ruleId`).
+- **Report field:** `openspec.runtime`.
+- **Meaning and rationale:** Report the admitted runtime identity.
+- **Provenance:** Read `preflight.executable`, `preflight.version`, `preflight.requiredVersion`, `preflight.packageIdentity`, `preflight.repositoryIdentity`, `status.root.path`, `apply.root.path` through `osgk-preflight`; validate with `preflight-runtime`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#check-the-runtime-before-governed-work).
+- **Value shape:** `{executable:string,version:string,requiredVersion:string,packageIdentity:string,repositoryIdentity:string}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. No precedence: preserve all three identity observations and emit conflict on mismatch.
+- **If attention is required:** Inspect the existing OSGK preflight diagnostic.
 - **Limitation:** Runtime admission is not lifecycle admission.
-- **Excluded judgments:** `authority`, `quality`.
+- **Does not decide:** `authority`, `quality`.
 - **Safe next lookup:** [canonical guidance](../../../.openspec-kit/docs/openspec-integration.md#troubleshoot-safely).
 
-### `openspec-health` — `openspec.health`
+### OpenSpec health
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve Doctor health and status. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `preflight.doctor.healthy`, `preflight.doctor.status`.
-- **Value schema:** `{healthy:boolean,status:array}`.
-- **Check / supplier:** `preflight-health` through `osgk-preflight`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics).
-- **Mechanical consequence:** Inspect the existing OSGK preflight diagnostic.
+- **Fact-definition ID:** `openspec-health` (the v1 report retains this as `ruleId`).
+- **Report field:** `openspec.health`.
+- **Meaning and rationale:** Preserve Doctor health and status.
+- **Provenance:** Read `preflight.doctor.healthy`, `preflight.doctor.status` through `osgk-preflight`; validate with `preflight-health`. [Canonical source](../../../.openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics).
+- **Value shape:** `{healthy:boolean,status:array}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the existing OSGK preflight diagnostic.
 - **Limitation:** Health does not establish plan quality.
-- **Excluded judgments:** `quality`, `readiness`.
+- **Does not decide:** `quality`, `readiness`.
 - **Safe next lookup:** [canonical guidance](../../../.openspec-kit/docs/openspec-integration.md#troubleshoot-safely).
 
-### `openspec-schema` — `openspec.schema`
+### OpenSpec schema
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Report the selected schema identity. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `preflight.schema.name`, `preflight.schema.source`.
-- **Value schema:** `{name:string,source:string}`.
-- **Check / supplier:** `preflight-schema` through `osgk-preflight`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Resolve schema identity conflicts before relying on the packet.
+- **Fact-definition ID:** `openspec-schema` (the v1 report retains this as `ruleId`).
+- **Report field:** `openspec.schema`.
+- **Meaning and rationale:** Report the selected schema identity.
+- **Provenance:** Read `preflight.schema.name`, `preflight.schema.source` through `osgk-preflight`; validate with `preflight-schema`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `{name:string,source:string}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Resolve schema identity conflicts before relying on the packet.
 - **Limitation:** Schema identity does not establish artifact quality.
-- **Excluded judgments:** `quality`.
+- **Does not decide:** `quality`.
 
-### `openspec-templates` — `openspec.templates`
+### OpenSpec templates
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve every schema template identity. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `preflight.templates`.
-- **Value schema:** `object<string,{path:string,source:string}>`.
-- **Check / supplier:** `preflight-templates` through `osgk-preflight`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics).
-- **Mechanical consequence:** Inspect missing template provenance.
+- **Fact-definition ID:** `openspec-templates` (the v1 report retains this as `ruleId`).
+- **Report field:** `openspec.templates`.
+- **Meaning and rationale:** Preserve every schema template identity.
+- **Provenance:** Read `preflight.templates` through `osgk-preflight`; validate with `preflight-templates`. [Canonical source](../../../.openspec-kit/standards/operations-and-handoffs.md#use-structured-openspec-diagnostics).
+- **Value shape:** `object<string,{path:string,source:string}>`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect missing template provenance.
 - **Limitation:** Template identity does not validate authored content.
-- **Excluded judgments:** `quality`.
+- **Does not decide:** `quality`.
 
-### `change-identity` — `change.identity`
+### Change identity agreement
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Compare explicit and supplier change identities without precedence. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `request.change`, `status.changeName`, `apply.changeName`.
-- **Value schema:** `{requested:string,status:string,apply:string}`.
-- **Check / supplier:** `compare-change-identity` through `caller,status,apply`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** No precedence: preserve all three identity observations and emit conflict on mismatch.
-- **Canonical source:** [source](../../../.openspec-kit/GOVERNANCE.md#understand-the-governed-frame).
-- **Mechanical consequence:** Resolve the identity conflict before relying on the packet.
+- **Fact-definition ID:** `change-identity` (the v1 report retains this as `ruleId`).
+- **Report field:** `change.identity`.
+- **Meaning and rationale:** Compare explicit and supplier change identities without precedence.
+- **Provenance:** Read `request.change`, `status.changeName`, `apply.changeName` through `caller,status,apply`; validate with `compare-change-identity`. [Canonical source](../../../.openspec-kit/GOVERNANCE.md#understand-the-governed-frame).
+- **Value shape:** `{requested:string,status:string,apply:string}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. No precedence: preserve all three identity observations and emit conflict on mismatch.
+- **If attention is required:** Resolve the identity conflict before relying on the packet.
 - **Limitation:** Matching identity does not authorize an action.
-- **Excluded judgments:** `authority`, `approval`.
+- **Does not decide:** `authority`, `approval`.
 
-### `plan-schema` — `plan.schema`
+### Plan schema agreement
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Compare schema identities without precedence. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `preflight.schema.name`, `status.schemaName`, `apply.schemaName`.
-- **Value schema:** `{preflight:string,status:string,apply:string}`.
-- **Check / supplier:** `compare-schema-identity` through `osgk-preflight,status,apply`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** No precedence: preserve all three identity observations and emit conflict on mismatch.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Resolve the schema conflict before relying on the packet.
+- **Fact-definition ID:** `plan-schema` (the v1 report retains this as `ruleId`).
+- **Report field:** `plan.schema`.
+- **Meaning and rationale:** Compare schema identities without precedence.
+- **Provenance:** Read `preflight.schema.name`, `status.schemaName`, `apply.schemaName` through `osgk-preflight,status,apply`; validate with `compare-schema-identity`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `{preflight:string,status:string,apply:string}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. No precedence: preserve all three identity observations and emit conflict on mismatch.
+- **If attention is required:** Resolve the schema conflict before relying on the packet.
 - **Limitation:** Matching schema identity does not prove readiness.
-- **Excluded judgments:** `readiness`.
+- **Does not decide:** `readiness`.
 
-### `plan-artifact-paths` — `plan.artifactPaths`
+### Plan artifact paths
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve schema-reported artifact paths opaquely. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `status.artifactPaths`.
-- **Value schema:** `object`.
-- **Check / supplier:** `status-artifact-paths` through `openspec-status`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Inspect the Status contract diagnostic.
+- **Fact-definition ID:** `plan-artifact-paths` (the v1 report retains this as `ruleId`).
+- **Report field:** `plan.artifactPaths`.
+- **Meaning and rationale:** Preserve schema-reported artifact paths opaquely.
+- **Provenance:** Read `status.artifactPaths` through `openspec-status`; validate with `status-artifact-paths`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `object`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the Status contract diagnostic.
 - **Limitation:** Paths do not establish content quality.
-- **Excluded judgments:** `quality`.
+- **Does not decide:** `quality`.
 
-### `plan-artifacts` — `plan.artifacts`
+### Plan artifacts and dependencies
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve schema-reported artifacts and dependencies. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `status.artifacts`.
-- **Value schema:** `array`.
-- **Check / supplier:** `status-artifacts` through `openspec-status`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#preserve-the-generated-workflow-profile).
-- **Mechanical consequence:** Inspect the Status contract diagnostic.
+- **Fact-definition ID:** `plan-artifacts` (the v1 report retains this as `ruleId`).
+- **Report field:** `plan.artifacts`.
+- **Meaning and rationale:** Preserve schema-reported artifacts and dependencies.
+- **Provenance:** Read `status.artifacts` through `openspec-status`; validate with `status-artifacts`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#preserve-the-generated-workflow-profile).
+- **Value shape:** `array`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the Status contract diagnostic.
 - **Limitation:** Artifact status does not establish semantic sufficiency.
-- **Excluded judgments:** `quality`.
+- **Does not decide:** `quality`.
 
-### `planning-complete` — `plan.isPlanningComplete`
+### Planning completion
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Report the upstream planning-completion fact. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `status.isPlanningComplete`.
-- **Value schema:** `boolean`.
-- **Check / supplier:** `status-planning-complete` through `openspec-status`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Complete schema-required planning artifacts before substantive review.
+- **Fact-definition ID:** `planning-complete` (the v1 report retains this as `ruleId`).
+- **Report field:** `plan.isPlanningComplete`.
+- **Meaning and rationale:** Report the upstream planning-completion fact.
+- **Provenance:** Read `status.isPlanningComplete` through `openspec-status`; validate with `status-planning-complete`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `boolean`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Complete schema-required planning artifacts before substantive review.
 - **Limitation:** True is structural only and does not prove readiness.
-- **Excluded judgments:** `readiness`, `quality`.
+- **Does not decide:** `readiness`, `quality`.
 
-### `plan-action-context` — `plan.actionContext`
+### Plan action context
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve action context opaquely. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `status.actionContext`.
-- **Value schema:** `object`.
-- **Check / supplier:** `status-action-context` through `openspec-status`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Inspect the Status contract diagnostic.
+- **Fact-definition ID:** `plan-action-context` (the v1 report retains this as `ruleId`).
+- **Report field:** `plan.actionContext`.
+- **Meaning and rationale:** Preserve action context opaquely.
+- **Provenance:** Read `status.actionContext` through `openspec-status`; validate with `status-action-context`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `object`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the Status contract diagnostic.
 - **Limitation:** Action context cannot grant authority.
-- **Excluded judgments:** `authority`.
+- **Does not decide:** `authority`.
 
-### `task-progress` — `tasks.progress`
+### Task progress
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve nested CLI progress. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `apply.progress`.
-- **Value schema:** `object`.
-- **Check / supplier:** `apply-progress` through `openspec-apply-instructions`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Inspect the Apply Instructions diagnostic.
+- **Fact-definition ID:** `task-progress` (the v1 report retains this as `ruleId`).
+- **Report field:** `tasks.progress`.
+- **Meaning and rationale:** Preserve nested CLI progress.
+- **Provenance:** Read `apply.progress` through `openspec-apply-instructions`; validate with `apply-progress`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `object`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the Apply Instructions diagnostic.
 - **Limitation:** Progress is not acceptance.
-- **Excluded judgments:** `acceptance`.
+- **Does not decide:** `acceptance`.
 
-### `task-items` — `tasks.items`
+### Task items
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Preserve CLI-reported tasks in order. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `apply.tasks`.
-- **Value schema:** `array`.
-- **Check / supplier:** `apply-tasks` through `openspec-apply-instructions`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Inspect the Apply Instructions diagnostic.
+- **Fact-definition ID:** `task-items` (the v1 report retains this as `ruleId`).
+- **Report field:** `tasks.items`.
+- **Meaning and rationale:** Preserve CLI-reported tasks in order.
+- **Provenance:** Read `apply.tasks` through `openspec-apply-instructions`; validate with `apply-tasks`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `array`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the Apply Instructions diagnostic.
 - **Limitation:** Task text is not parsed or judged.
-- **Excluded judgments:** `quality`.
+- **Does not decide:** `quality`.
 
-### `task-state` — `tasks.state`
+### Apply task state
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Report the upstream Apply state. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `apply.state`.
-- **Value schema:** `string`.
-- **Check / supplier:** `apply-state` through `openspec-apply-instructions`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-- **Mechanical consequence:** Inspect the Apply Instructions diagnostic.
+- **Fact-definition ID:** `task-state` (the v1 report retains this as `ruleId`).
+- **Report field:** `tasks.state`.
+- **Meaning and rationale:** Report the upstream Apply state.
+- **Provenance:** Read `apply.state` through `openspec-apply-instructions`; validate with `apply-state`. [Canonical source](../../../.openspec-kit/docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+- **Value shape:** `string`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Inspect the Apply Instructions diagnostic.
 - **Limitation:** Apply state is not lifecycle readiness.
-- **Excluded judgments:** `readiness`.
+- **Does not decide:** `readiness`.
 
-### `documentation-plan` — `planning.documentationPlan`
+### Documentation Plan presence
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Check the exact required Documentation Plan heading. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `status.artifactPaths.design`, `design exact heading`.
-- **Value schema:** `{artifactPath:string,heading:"## Documentation Plan",present:boolean}`.
-- **Check / supplier:** `exact-documentation-plan-heading` through `schema-reported-design`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
-- **Mechanical consequence:** Add or correct the required structural object through the owning planning workflow.
+- **Fact-definition ID:** `documentation-plan` (the v1 report retains this as `ruleId`).
+- **Report field:** `planning.documentationPlan`.
+- **Meaning and rationale:** Check the exact required Documentation Plan heading.
+- **Provenance:** Read `status.artifactPaths.design`, `design exact heading` through `schema-reported-design`; validate with `exact-documentation-plan-heading`. [Canonical source](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
+- **Value shape:** `{artifactPath:string,heading:"## Documentation Plan",present:boolean}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Add or correct the required structural object through the owning planning workflow.
 - **Limitation:** Presence does not establish completeness or quality.
-- **Excluded judgments:** `quality`, `readiness`.
+- **Does not decide:** `quality`, `readiness`.
 - **Safe next lookup:** [canonical guidance](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
 
-### `evidence-acceptance-plan` — `planning.evidenceAcceptancePlan`
+### Evidence and Acceptance Plan presence
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Check the exact required Evidence and Acceptance Plan heading. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `status.artifactPaths.proposal or design`, `proposal/design exact heading`.
-- **Value schema:** `{artifactPath:string,heading:"## Evidence and Acceptance Plan",present:boolean}`.
-- **Check / supplier:** `exact-evidence-acceptance-heading` through `schema-reported-proposal-or-design`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion).
-- **Mechanical consequence:** Add or correct the required structural object through the owning planning workflow.
+- **Fact-definition ID:** `evidence-acceptance-plan` (the v1 report retains this as `ruleId`).
+- **Report field:** `planning.evidenceAcceptancePlan`.
+- **Meaning and rationale:** Check the exact required Evidence and Acceptance Plan heading.
+- **Provenance:** Read `status.artifactPaths.proposal or design`, `proposal/design exact heading` through `schema-reported-proposal-or-design`; validate with `exact-evidence-acceptance-heading`. [Canonical source](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion).
+- **Value shape:** `{artifactPath:string,heading:"## Evidence and Acceptance Plan",present:boolean}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Add or correct the required structural object through the owning planning workflow.
 - **Limitation:** Presence does not establish sufficiency or quality.
-- **Excluded judgments:** `quality`, `readiness`.
+- **Does not decide:** `quality`, `readiness`.
 - **Safe next lookup:** [canonical guidance](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion).
 
-### `reviewer-configuration` — `reviewer.configuration`
+### Reviewer configuration
 
-- **Applies to:** `plan-review.preflight`; contract `1.0.0`.
-- **Purpose / first-slice use:** Validate an optional explicit isolated-reviewer configuration. Provide one admitted structural fact, diagnosis, blocker, or semantic boundary.
-- **Inputs:** `status.artifactPaths.design`, `design exact Review configuration section`, `supportedReviewers`.
-- **Value schema:** `{status:not-configured|supported|invalid,artifactPath:string,model:string|null,reasoning:string|null}`.
-- **Check / supplier:** `exact-reviewer-configuration` through `schema-reported-design`.
-- **Possible results:** `fact`, `unknown`, `conflict`, `deterministic_blocker`.
-- **Precedence:** Use only the named authoritative supplier; no cross-source precedence applies.
-- **Canonical source:** [source](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer).
-- **Mechanical consequence:** Correct an explicit malformed or unsupported choice through the owning planning workflow.
+- **Fact-definition ID:** `reviewer-configuration` (the v1 report retains this as `ruleId`).
+- **Report field:** `reviewer.configuration`.
+- **Meaning and rationale:** Validate an optional explicit isolated-reviewer configuration.
+- **Provenance:** Read `status.artifactPaths.design`, `design exact Review configuration section`, `supportedReviewers` through `schema-reported-design`; validate with `exact-reviewer-configuration`. [Canonical source](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer).
+- **Value shape:** `{status:not-configured|supported|invalid,artifactPath:string,model:string|null,reasoning:string|null}`.
+- **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
+- **If attention is required:** Correct an explicit malformed or unsupported choice through the owning planning workflow.
 - **Limitation:** Configuration does not select or dispatch a reviewer.
-- **Excluded judgments:** `selection`, `dispatch`, `authority`.
+- **Does not decide:** `selection`, `dispatch`, `authority`.
 - **Safe next lookup:** [canonical guidance](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer).

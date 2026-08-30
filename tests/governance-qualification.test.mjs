@@ -102,6 +102,23 @@ test('generated projections are stable and check mode rejects drift', async () =
   await writeFile(jsonPath,`${json1.trim()} `); try { const drift=spawnSync(process.execPath,[generator,'--check'],{encoding:'utf8'}); assert.notEqual(drift.status,0); assert.match(drift.stderr,/rules.generated.json/); } finally { await writeFile(jsonPath,json1); }
 });
 
+test('human projection is a lifecycle-neutral fact catalog', async () => {
+  const catalog=await readFile('.openspec-kit/docs/generated/governance-qualification-rules.md','utf8');
+  const guide=await readFile('.openspec-kit/docs/governance-qualification.md','utf8');
+  assert.match(catalog,/# Governance qualification fact catalog/);
+  assert.match(catalog,/## Fact catalog/);
+  assert.match(catalog,/### Requested operation/);
+  assert.match(catalog,/\*\*Fact-definition ID:\*\* `request-identity`/);
+  assert.match(catalog,/\*\*Report field:\*\* `request\.identity`/);
+  assert.match(catalog,/\*\*Meaning and rationale:\*\*/);
+  assert.match(catalog,/\*\*Provenance:\*\*/);
+  assert.match(catalog,/No current Plan Review procedure consumes this report automatically/);
+  assert.doesNotMatch(catalog,/## Rule catalog|Purpose \/ first-slice use/);
+  assert.match(guide,/## How future shadow checks work/);
+  assert.match(guide,/report\s+cannot serve as its own verification source/);
+  assert.doesNotMatch(guide,/## Shadow qualification contract/);
+});
+
 test('architecture stays read-only, one-policy, and dependent on existing commands', async () => {
   const adapter=await readFile('.openspec-kit/lib/governance-qualification/suppliers.mjs','utf8'); const policy=await readFile('.openspec-kit/lib/governance-qualification/policy.mjs','utf8'); const neutral=await readFile('.openspec-kit/lib/governance-qualification/neutral-probes.mjs','utf8'); const cli=await readFile('.openspec-kit/bin/governance-qualify.mjs','utf8');
   assert.match(adapter,/openspec-preflight\.mjs/); assert.match(adapter,/instructions','apply/); assert.doesNotMatch(`${adapter}${policy}${cli}`,/writeFile|appendFile|rename\(|unlink\(|dispatch|git commit/);

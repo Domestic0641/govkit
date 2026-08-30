@@ -39,17 +39,17 @@
 
 ## 6. Correct the human fact surfaces
 
-- [ ] 6.1 Rename the generated human surface to “Fact catalog,” give every
+- [x] 6.1 Rename the generated human surface to “Fact catalog,” give every
   entry a descriptive heading, separately label its stable fact-definition ID
   and report field, and explain meaning, provenance, rationale, outcomes, and
   limitations without embedding lifecycle-specific instructions.
-- [ ] 6.2 Preserve the public v1 `ruleId` key and generated compatibility path,
+- [x] 6.2 Preserve the public v1 `ruleId` key and generated compatibility path,
   and add tests proving the fact catalog remains synchronized and does not
   claim that Plan Review or another phase consumes the report automatically.
-- [ ] 6.3 Rewrite “Shadow qualification contract” as a workflow-ordered
+- [x] 6.3 Rewrite “Shadow qualification contract” as a workflow-ordered
   explanation of actor, timing, comparison, retained evidence,
   classification, stops, and Roadmap Item 3 effect without changing its
   measurement or authority boundary.
-- [ ] 6.4 Repeat the writing evaluation, bounded Fresh Reader check, focused
+- [x] 6.4 Repeat the writing evaluation, bounded Fresh Reader check, focused
   generation/documentation tests, full suite, strict validation, and Human
   Acceptance presentation against the intended human surfaces.

@@ -235,3 +235,38 @@ Acceptance did not pass, the owner found the intended human surfaces unclear,
 and the catalog did not communicate its fact-definition role. The result is
 therefore a working machine capability with an unfulfilled human usability
 outcome, not a fully successful change.
+
+## Human-surface remediation evidence
+
+- The generated document is now titled “Governance qualification fact
+  catalog” and uses descriptive headings. Every entry separately labels its
+  stable fact-definition ID and report field, then states meaning/rationale,
+  provenance, value shape, structural outcomes, response, limitation, and
+  excluded decisions.
+- The public v1 report retains `ruleId`, and the generated compatibility path
+  remains unchanged. Focused tests prove both compatibility facts and prove
+  that the human catalog does not claim automatic Plan Review consumption.
+- The usage guide now presents future shadow checks in actor-and-time order,
+  requires a fresh direct-source comparison, defines all three classifications
+  and permitted evidence, states stop conditions, and bounds Roadmap Item 3's
+  non-authorizing use.
+- In-context writing evaluation found the revised structure direct and
+  lifecycle-neutral. A bounded Terra-low Fresh Reader check returned no
+  findings for the fact identifiers, fact/rule boundary, or shadow workflow.
+- Focused qualification tests passed 18/18; the full repository suite passed
+  189/189; generated-projection check and `git diff --check` passed.
+
+These observations supersede the prior owner-facing usability limitation for
+the corrected surfaces while preserving Human Acceptance 1 as `passed with
+feedback` and preserving all limitations on value, promotion, and authority.
+
+### Final corrected-delivery verification
+
+The focused suite passed 18/18 and the full repository suite passed 189/189.
+Strict OpenSpec validation, generated-projection check, and diff hygiene
+passed. OpenSpec Apply reports 28/28 and `all_done`. A fresh production
+invocation returned 17 facts, zero diagnostics, exit 0, and an advisory
+summary; its before/after Git-status SHA-256 remained identical at
+`8fa3b092abf7e39b569935674913659b4d4c17e5ea2b91e6cda3bd97a87ccac0`.
+Bounded Change Review found no remaining issue. Human Acceptance 1 remains
+`passed with feedback`, and the accepted feedback is now implemented.
