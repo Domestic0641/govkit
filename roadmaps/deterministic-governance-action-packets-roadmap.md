@@ -304,24 +304,28 @@ valid, missing, stale, conflicting, unsupported, false-authority, and
 projection-consistency behavior as applicable. Do not construct an independent
 oracle or complete-lifecycle conformance program for the first slice.
 
-### Field admission contract
+### First-slice source boundary
 
-No decision-relevant field enters a versioned report until its plan records
-the authoritative source, existing supplier, need for new logic, exact
-derivation, semantic boundary, and failure behavior. The current candidates
-are:
+The roadmap owns the source boundary, not the complete field design. Item 2's
+future `design.md` must define each admitted field's schema, authoritative
+source, existing supplier, exact derivation, semantic boundary, and failure
+behavior.
 
-| Field group | Authority and existing supplier | New logic and exact derivation | Semantic boundary and failure |
-| --- | --- | --- | --- |
-| Target, action, operation, and qualification reference | Explicit caller input | Validate `plan-review.preflight` and required input identities; never discover them from repository state | Missing or unsupported input is a deterministic blocker; the input and its authority reference supply no authority by themselves |
-| OpenSpec runtime, health, schema, templates | Existing OSGK preflight over OpenSpec structured output | Compose the preflight result; do not reimplement its probes | Any failed or missing contract remains the preflight's explicit blocker |
-| Change identity, artifact paths, planning completion, action context | `openspec status --change ... --json` | Select and version only required fields from the existing output | Report exact values or incompatible/malformed source; do not infer lifecycle phase |
-| Nested task progress and state | `openspec instructions apply --change ... --json` | Preserve CLI-reported totals, nested tasks, and state | Incomplete or malformed progress is factual; it does not establish outcome achievement |
-| Required planning-object presence | Schema-reported paths plus canonical OSGK requirements for Documentation Plan and Evidence and Acceptance Plan | Check existence and narrowly defined structural labels/shape; each rule names its canonical requirement | Presence does not prove quality; missing or malformed required structure is a mechanical blocker |
-| Reviewer configuration | Controlling `design.md` field and the supported-choice list owned by the isolated-profile standard | Parse only the explicit labeled field and compare the exact model/reasoning pair with the allowlist | Absence is `unknown/not recorded`, not a chosen default; applicability and owner choice remain outside the report |
-| Git and checkpoint facts | Git objects/refs plus Operations' exact rules; no reusable report helper exists yet | Defer from the first slice; later fields must run named equality, ancestry, dirt, and publication checks without semantic labels | Missing or ambiguous topology fails closed; Git never establishes phase, authority, acceptance, or strategy |
-| Roadmap item, pointer, lifecycle record, and provenance facts | Canonical roadmap and lifecycle records; no stable structured supplier currently covers all fields | Defer from the first slice unless a later plan defines an explicit bounded grammar or adds an authoritative structured source | Loose prose is not parsed for an answer; ambiguity is `unknown/conflict`, never inferred authority |
-| Latest machine observation | The current report invocation and exact source identities | Emit report-contract version, observed source identities, and observation time/hash as applicable | It is replaceable diagnostic output, not durable lifecycle history |
+The first slice may use only:
+
+- explicit caller input for the target and `plan-review.preflight` operation;
+- existing OSGK preflight results;
+- OpenSpec structured status and Apply-instruction facts;
+- required planning-object presence and narrow structural checks; and
+- explicitly recorded reviewer-configuration presence and supported-value
+  checks.
+
+Git/checkpoint interpretation and roadmap or lifecycle facts derived from
+loose prose remain deferred. Repository state must not establish phase,
+authority, acceptance, or strategy. The Item 2 plan may narrow this list but
+must not broaden it without a roadmap correction. This keeps field evolution
+with the change that implements it and avoids synchronizing implementation
+detail back into the roadmap.
 
 ## Reusable automation-graduation ladder
 
@@ -385,14 +389,25 @@ cannot be answered more cheaply.
 
 ### C. Shadow use on naturally occurring work
 
-Before any observation can influence retention or promotion, prospectively
-freeze the decision-relevant fields, qualifying occurrences, evidence owner
-and durable location, predicted useful observation, per-field support,
-contradiction, and inconclusive criteria, false- and missed-blocker treatment,
-cost boundary, stop rule, and decision authority. The Level-1 implementation
-plan may define that protocol, or Item 3 must enter prospectively before
-decision-bearing shadow use. Earlier or incidental observations remain
-exploratory.
+Naturally occurring shadow qualification is ordinary product validation, not
+a controlled scored experiment. It does not invoke experiment-readiness
+machinery unless a later plan explicitly chooses a comparative causal
+experiment that requires it.
+
+Before shadow observations can influence retention or promotion, record only:
+
+- which report fields are being qualified;
+- what naturally occurring use counts;
+- what makes each field supported, contradicted, or inconclusive;
+- how false and missed blockers are handled;
+- the cost and stop boundary; and
+- who decides whether to retain, refine, promote, or remove the capability.
+
+The Level-1 implementation plan may record this lightweight contract, or Item
+3 must record it before decision-bearing shadow use. Normal change evidence
+ownership applies; do not create a separate experimental evidence system.
+Earlier or incidental observations remain useful context but cannot by
+themselves promote mandatory behavior.
 
 Then run the capability while existing Governance remains authoritative.
 Observe factual correctness, false and missed blockers, useful
@@ -404,7 +419,7 @@ occurring qualifying cases; no universal count is required.
 ### D. Promotion decision
 
 Retain as advisory, refine, promote to a mechanical gate, or remove. Promotion
-requires local evidence against the prospectively recorded per-field rule. A
+requires local evidence against the lightweight qualification contract. A
 confirmed false-authority result, false blocker, or missed deterministic blocker
 for a candidate field prevents its promotion until correction and fresh
 qualification; inconclusive evidence cannot make behavior mandatory. External
@@ -487,19 +502,20 @@ Governance behavior.
   Level-2 gate.
 - **Boundaries:** One coherent future OpenSpec change must include the
   contract, implementation, ordinary tests, documentation, and evidence needed
-  for an advisory report, and must prospectively define the smallest shadow
-  protocol if later observations are to carry decision weight. The shared
-  primitive/fact contract owns neutral derivation rules; the Plan Review policy
-  owns only action-specific applicability and structural rules; neither the
-  report adapter nor a lifecycle skill may duplicate them. A CLI may be a thin
-  adapter. This roadmap supplies no Change Initiate or implementation
+  for an advisory report, and may record the lightweight shadow qualification
+  contract if later observations are intended to carry decision weight. The
+  shared primitive/fact contract owns neutral derivation rules; the Plan Review
+  policy owns only action-specific applicability and structural rules; neither
+  the report adapter nor a lifecycle skill may duplicate them. A CLI may be a
+  thin adapter. This roadmap supplies no Change Initiate or implementation
   authority.
 
 ### 3. Shadow-qualify and disposition the first slice
 
 - **Status:** Proposed; conditional on reviewed and accepted Level-1 delivery.
-  It must enter prospectively before decision-bearing shadow observations
-  unless the accepted implementation plan already froze the complete protocol.
+  It must record the lightweight qualification contract before
+  decision-bearing shadow observations unless the accepted implementation
+  plan already owns it.
 - **Outcome:** Use the smallest local evidence set to retain the report as
   advisory, refine it, promote only earned structural fields to a Level-2 Plan
   Review gate, or remove it.
@@ -508,13 +524,12 @@ Governance behavior.
   avoided reconstruction, introduced burden, semantic overreach, and
   maintenance effects. Existing Governance remains authoritative throughout
   shadow use.
-- **Positive signal for promotion:** Repeatedly correct provenance-backed
-  structural facts, at least one useful caught inconsistency or credible
-  avoided reconstruction, no observed false-authority result, false blocker,
-  or missed deterministic blocker for the candidate field in its qualifying
-  occurrences, and maintenance cost within the prospectively recorded bound.
-  Any such defect blocks promotion pending correction and fresh qualification;
-  an insufficient opportunity set is inconclusive, not a pass.
+- **Positive signal for promotion:** The candidate fields are supported during
+  qualifying real use, catch a useful inconsistency or credibly avoid repeated
+  reconstruction, stay within the recorded cost boundary, and have no
+  unresolved false-authority result, false blocker, or missed deterministic
+  blocker. A defect blocks that field's promotion pending correction and fresh
+  qualification; insufficient real use is inconclusive, not a pass.
 - **Stop or remove:** Remove or keep advisory when the report is unreliable,
   duplicates readily available output without practical benefit, increases
   owner/agent burden, requires semantic prose inference, or costs more to
