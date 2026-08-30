@@ -1,28 +1,29 @@
-# Plan Review Preflight rule-contract roadmap review
+# Plain-language Plan Review Preflight roadmap review
 
 This project-owned record holds the current reviewed baseline for the
 [incremental deterministic Governance automation roadmap](deterministic-governance-action-packets-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority. The
-complete schema-clarification episode is preserved in the
-[roadmap review archive](reviews/archive/2026-08-30-plan-review-preflight-contract-schema-review.md).
+complete plain-language correction episode is preserved in the
+[roadmap review archive](reviews/archive/2026-08-30-plain-language-preflight-contract-review.md).
 
 ## Current reviewed baseline
 
-- **Result:** Stable after automatic bounded Focused Roadmap Review.
-- **Authoring base:** Reviewed shared-qualification checkpoint `7ef4559`.
-- **Frozen authoring checkpoint:** `548c6a8`; the final amended `roadmap:`
+- **Result:** Stable after automatic bounded Focused Roadmap Review and an
+  isolated Fresh Reader with no material finding.
+- **Authoring base:** Reviewed rule-contract checkpoint `fbf52eb`.
+- **Frozen authoring checkpoint:** `1248b00`; the final amended `roadmap:`
   checkpoint is reported by the Roadmap Develop handoff.
 - **Operation:** The first slice is exactly `plan-review.preflight`. It accepts
   qualified-frame inputs and reports deterministic Preflight facts and
   blockers. Stage 1 and Stage 2 remain outside the slice.
-- **Configuration:** One human-readable, schema-validated manifest owns the
+- **Configuration:** One plain-language, schema-validated manifest owns the
   bounded deterministic representation. It generates JSON and one Markdown
-  reference containing both the readable rule catalog and flowchart.
-- **Schema:** Normative, material, epistemic, and control concerns are
-  orthogonal sections. Stable rule IDs, applicability, source anchors, check
-  IDs, precedence, outcomes, provenance, invalidation, judgment ports, and
-  authority ports make each rule explainable without creating another
-  authority system.
+  reference containing a readable rule catalog and a flowchart only where the
+  flow adds understanding.
+- **Schema:** The historical four-category taxonomy is not required in the
+  manifest, API, documentation, or flowchart. Each admitted rule must plainly
+  state when it runs, its source, what it reads and checks, what it found, its
+  allowed mechanical consequence, and the decisions it cannot make.
 - **Readiness:** Item 2 remains Ready. The clarification narrows the first
   operation and its configuration rather than adding another consumer or
   implementation direction.
@@ -31,5 +32,5 @@ complete schema-clarification episode is preserved in the
 ## Next governed action
 
 The next eligible action is an explicit owner request for Change Initiate on
-Item 2's shared qualification primitives, human-readable rule manifest, and
+Item 2's shared qualification primitives, plain-language rule manifest, and
 Level-1 `plan-review.preflight` report.

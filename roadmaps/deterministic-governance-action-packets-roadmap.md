@@ -92,12 +92,12 @@ duplicate OpenSpec state or invent another lifecycle source.
 
 - The active
   [`portable-behavioral-governance`](../improvements/features/portable-behavioral-governance/support-brief.md)
-  research describes four planes: normative intent, material reality,
-  epistemic support, and control authority. This separation prevents a passing
-  material observation from becoming normative approval or control authority.
-  The source explicitly treats the lens as descriptive and rejects turning it
-  into a database, mandatory artifact taxonomy, duplicated rule set, or
-  controller.
+  research uses four specialist categories to separate the governing rule,
+  the observed state, the evidence for that observation, and the authority to
+  act. The useful point is simple: a passing check is not approval or
+  permission. The source treats the categories as a descriptive lens and
+  rejects turning them into a database, mandatory artifact taxonomy,
+  duplicated rule set, or controller.
 - The archived
   [`experiment-governable-checkpoint-interpreter`](../openspec/changes/archive/2026-08-18-experiment-governable-checkpoint-interpreter/design.md)
   developed a coverage-ledger shape with stable element IDs, source anchors,
@@ -114,12 +114,16 @@ duplicate OpenSpec state or invent another lifecycle source.
   structural facts, and generated or synchronized projections rather than
   competing hand-maintained copies.
 
-The recommendation is selective reuse. Treat the four planes as orthogonal
-schema sections rather than one enum, because one fact can span several
-planes. Reuse only the ledger fields needed to make one deterministic rule
-sourced, applicable, explainable, and safely bounded. Generate human and
-machine views from one manifest. Do not adopt any packet, restore the removed
-interpreter, or pre-model the complete Governance lifecycle.
+The recommendation is selective reuse, not adoption of the four-category
+taxonomy. Use it during design only if it reveals a real confusion that the
+plain contract fields below do not prevent. Do not require its terminology in
+the manifest, API, generated reference, or flowchart. Reuse only the earlier
+ledger ideas that help a maintainer answer: when does this rule run, what does
+it read, what exact check does it perform, what can it report or block, and
+what decision remains with an agent or owner? Omit anything that does not help
+the first Preflight operation answer one of those questions. Generate human
+and machine views from one manifest. Do not adopt any packet, restore the
+removed interpreter, or pre-model the complete Governance lifecycle.
 
 ### Current external precedent — corroboration, not local proof
 
@@ -263,20 +267,27 @@ is a new candidate that starts at Level 0.
 
 ### Human-readable deterministic rule contract
 
-The deterministic configuration surface must be reviewable by maintainers and
-must project reproducibly into both the machine contract and a normal human
-reference. The first implementation plan must choose one repository-native,
-schema-validated source manifest and preserve these logical fields:
+The deterministic configuration surface must be understandable without the
+earlier research vocabulary. It must project reproducibly into both the
+machine contract and a normal human reference. The first implementation plan
+must choose one repository-native, schema-validated source manifest and use
+plain fields that answer these questions:
 
-| Section | Minimum fields and meaning |
+| Plain question | Minimum fields and meaning |
 | --- | --- |
-| Identity and compatibility | Contract version, stable rule ID, supported OpenSpec/schema/configuration versions |
-| Applicability | Explicit action and operation, qualifying input facts, and conditions under which the rule does not apply |
-| Normative | Canonical source path and stable anchor plus the bounded semantic purpose; the manifest references rather than copies the complete rule |
-| Material | Authoritative supplier, input/fact IDs, deterministic check ID, derivation inputs, precedence, and observed result |
-| Epistemic | Provenance, observation identity/time as applicable, freshness or invalidation condition, deterministic result status, and limitations |
-| Control boundary | Possible `fact`, `unknown`, `conflict`, or `deterministic_blocker` outcome; next mechanical consequence; explicit judgment and authority ports that the machine cannot satisfy |
-| Human projection | Short explanation, safe remediation or next lookup, display order/group, and flow node/edge metadata where useful |
+| Which rule is this? | Contract version, stable rule ID, and supported OpenSpec, schema, or configuration versions |
+| When does it run? | Explicit action and operation, required input conditions, and conditions under which the rule does not apply |
+| Where does the rule come from? | Canonical source path and stable anchor plus a short purpose; reference the source instead of copying the complete rule |
+| What does it read and check? | Authoritative supplier, named inputs, deterministic check ID, exact derivation inputs, and precedence where sources can disagree |
+| What did it find? | Observed result, source identities, observation time or hash when useful, freshness rule, limitations, and one of `fact`, `unknown`, `conflict`, or `deterministic_blocker` |
+| What may happen because of it? | The allowed mechanical consequence, safe remediation or next lookup, and an explicit statement of the judgments and owner decisions the machine cannot make |
+| How is it shown to a maintainer? | Short explanation, display order or group, and flowchart connection only where the connection improves understanding |
+
+A proposed field or rule is admitted only if a maintainer can explain its
+specific value to `plan-review.preflight` in this plain form. If the field
+does not support a needed fact, diagnosis, blocker, or boundary, leave it out.
+The implementation plan must not introduce specialist categories merely to
+make the schema appear complete.
 
 Complex extraction and validation remain in tested code addressed by stable
 check IDs; the manifest must not become a programming language. Canonical
@@ -437,13 +448,14 @@ Governance behavior.
   authority, execution approval, Human Acceptance, or strategy. No Stage 1
   review packet, finding, evidence assessment, Stage 2 disposition, correction
   route, or readiness conclusion.
-- **Configuration and projections:** Deliver one human-readable,
+- **Configuration and projections:** Deliver one plain-language,
   schema-validated deterministic rule manifest containing only the initial
   Preflight rules, plus reproducible JSON and one generated Markdown reference
-  containing the human rule catalog and flow projection. Generated views
-  identify their manifest/contract version and reject manual drift. The
-  manifest references canonical normative sources and does not restate their
-  complete prose.
+  containing the human rule catalog and a flow projection where it improves
+  understanding. Generated views identify their manifest/contract version and
+  reject manual drift. The manifest references each canonical rule source and
+  does not restate its complete prose. The earlier four-category research lens
+  is not a required schema, API, documentation, or flowchart structure.
 - **Reuse boundary:** Runtime/schema, structured artifact/task,
   configuration, provenance, conflict, and unknown probes use neutral names
   and interfaces when their derivation is not Plan Review-specific. The Plan
@@ -632,7 +644,7 @@ Roadmap review evidence is preserved in the
 ## Next governed action
 
 The next governed action is an explicit owner request for Change Initiate on
-Item 2's shared qualification primitives, human-readable deterministic rule
+Item 2's shared qualification primitives, plain-language deterministic rule
 manifest, and Level-1 `plan-review.preflight` structural report. No further
 experiment execution or deterministic implementation is authorized by this
 roadmap correction. Change Initiate requires separate owner authority and must
