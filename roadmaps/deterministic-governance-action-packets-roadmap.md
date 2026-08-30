@@ -441,10 +441,10 @@ Governance behavior.
 
 ### 2. Deliver shared qualification primitives through a Level-1 Plan Review Preflight structural report
 
-- **Status:** Ready; the superseded experiment is truthfully archived, the
-  qualification ownership boundary is explicit, and this is the roadmap's one
-  coherent implementation direction. Ready supplies no Change Initiate or
-  implementation authority.
+- **Status:** Active; its complete first plan is under Plan Review. Active
+  supplies no implementation authority.
+- **Change:**
+  [`deliver-plan-review-preflight-report`](../openspec/changes/deliver-plan-review-preflight-report/proposal.md)
 - **Outcome:** Implement the minimum shared deterministic qualification
   primitives and neutral versioned fact contract needed by one read-only Plan
   Review Preflight policy and advisory report. The report accepts an explicit
@@ -658,13 +658,11 @@ Roadmap review evidence is preserved in the
 
 ## Next governed action
 
-The next governed action is an explicit owner request for Change Initiate on
-Item 2's shared qualification primitives, plain-language deterministic rule
-manifest, and Level-1 `plan-review.preflight` structural report. No further
-experiment execution or deterministic implementation is authorized by this
-roadmap correction. Change Initiate requires separate owner authority and must
-preserve the minimum first-slice, derived-projection, and no-other-policy
-boundaries above.
+The canonical next action is
+`change-execute deliver-plan-review-preflight-report` after Plan Review returns
+the complete plan stable and the owner separately supplies execution
+authority. No deterministic implementation is authorized by roadmap status or
+this pointer.
 
 The roadmap strategy has been reconsidered using proportional local and
 external evidence. No deterministic-kernel implementation or further Item 2

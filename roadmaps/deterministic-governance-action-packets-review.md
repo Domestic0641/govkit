@@ -35,13 +35,15 @@ complete validation-and-ownership correction episode is preserved in the
 - **Evidence ownership:** Normal change evidence ownership applies. Experiment
   readiness applies only if a later plan explicitly selects a comparative
   causal experiment.
-- **Readiness:** Item 2 remains Ready. The clarification narrows the first
-  operation and its configuration rather than adding another consumer or
-  implementation direction.
-- **Authority:** Ready grants no Change Initiate or implementation authority.
+- **Readiness:** Item 2 is Active through the complete first plan at
+  [`deliver-plan-review-preflight-report`](../openspec/changes/deliver-plan-review-preflight-report/proposal.md).
+  The plan remains under Plan Review.
+- **Authority:** Active status and the next-action pointer grant no
+  implementation authority.
 
 ## Next governed action
 
-The next eligible action is an explicit owner request for Change Initiate on
-Item 2's shared qualification primitives, plain-language rule manifest, and
-Level-1 `plan-review.preflight` report.
+The canonical next action is
+`change-execute deliver-plan-review-preflight-report` after Plan Review returns
+the complete plan stable and the owner separately supplies execution
+authority.
