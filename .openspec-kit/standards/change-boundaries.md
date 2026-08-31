@@ -23,6 +23,23 @@ or truthful proof. Record useful excluded work only through a separately
 authorized future-idea or roadmap route; an observation or finding does not
 promote itself into active scope.
 
+### Keep proof subordinate to its parent objective
+
+Proof apparatus, fixtures, validators, scorers, recovery, proof venues,
+evidence-only helpers, and subordinate prerequisite work inherit the parent
+objective, decision value, effort boundary, required next usable state, and
+stopping conditions. A separate file, module, or change does not give that work
+independent value.
+
+Promoting proof work into a durable independent capability requires explicit
+owner authority and evidence of present independent value. Reconsider the
+boundary when proof proposes a persistent service, privileged helper, new
+configuration or credential surface, build pipeline, backup or recovery
+integration, reusable CLI or API, or separate install, upgrade, or removal
+lifecycle. These signals require reconsideration; they are not automatic
+prohibitions. Preserve the distinct history of any broader objective-hierarchy
+work rather than treating this narrow inherited-parent rule as its adoption.
+
 Apply one distinct decision at each boundary: Roadmap Develop minimizes the
 objective-to-sequence relationship; Change Initiate minimizes the roadmap or
 legitimate standalone owner objective-to-change-outcome relationship and the

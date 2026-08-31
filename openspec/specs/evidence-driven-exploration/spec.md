@@ -1,4 +1,27 @@
 # evidence-driven-exploration Specification
+
+## Requirement: Evidence method is selected by parent decision value
+
+Governed exploration SHALL use the least elaborate safe and faithful evidence capable of resolving the parent decision, without omitting prerequisite safety, permission, privacy, correctness, recovery, or integration checks. Controlled scoring SHALL be selected only for a practical comparison or causal-attribution need that cheaper faithful methods cannot answer.
+
+### Scenario: Path-only launcher question uses direct observation
+
+- **WHEN** the unresolved decision is only whether an existing launcher starts
+- **THEN** the plan selects launched, did-not-launch, or inconclusive direct observation instead of more experiment machinery
+
+### Scenario: Integrated risk retains broader proof
+
+- **WHEN** a named shared-runtime, release, destructive-recovery, migration, security, or permission risk is affected
+- **THEN** the plan retains the broader proof required by that contract
+
+## Requirement: Proof methodology resets when it stops advancing the decision
+
+Before further hardening after material warning evidence, the owning workflow SHALL reassess the parent decision, evidence gained, cheaper faithful methods, and whether to continue, simplify, stop, split, or seek promotion. Warning signals SHALL be semantic, not quotas.
+
+### Scenario: Apparatus repairs add no decision evidence
+
+- **WHEN** repeated setup corrections still do not reach the decision-bearing action
+- **THEN** the workflow reassesses rather than automatically adding another repair
 ## Purpose
 Define a proportional, project-neutral exploration and evidence contract that develops credible choices, preserves evidentiary meaning, and selects experiments only when their plausible practical value earns their total effort.
 ## Requirements

@@ -1,4 +1,18 @@
 # Change Review Specification
+
+## Requirement: Review reuses valid evidence and reruns broadly only for named risk
+
+Change Review SHALL reuse prior evidence while its code basis, assumptions, and covered claims remain unchanged. It SHALL rerun broader proof only for a named affected shared risk or invalidated assumption and SHALL NOT require an evidence-lease subsystem.
+
+### Scenario: Documentation correction leaves runtime evidence intact
+
+- **WHEN** runtime code, assumptions, and covered claims are unchanged
+- **THEN** review records reuse rationale instead of rerunning broader proof
+
+### Scenario: Shared runtime assumption changes
+
+- **WHEN** a shared runtime assumption supporting prior qualification changes
+- **THEN** review names it and reruns the affected integrated proof
 ## Purpose
 
 Define independent verification, durable findings, correction routing, and acceptance readiness for a completed governed change.

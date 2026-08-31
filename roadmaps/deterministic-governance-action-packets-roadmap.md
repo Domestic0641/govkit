@@ -569,7 +569,7 @@ demonstrated common behavior; do not pre-model the Governance lifecycle.
 
 ### 3A. Prevent proof-system overbuild
 
-- **Status:** Ready; the next prerequisite before Item 4 execution.
+- **Status:** Active; delivery is checkpointed for Change Review.
 - **Outcome:** Proof, fixtures, apparatus, validators, scorers, recovery
   machinery, and evidence-only support work remain subordinate to the parent
   decision. Plans select the least elaborate safe and faithful method; Stage 2
@@ -716,9 +716,9 @@ Roadmap Review evidence is preserved in the
 
 ## Next governed action
 
-The exact next action is owner-authorized Change Initiate for Item 3A, “Prevent
-proof-system overbuild.” This Roadmap Develop action does not authorize or
-begin it. Item 4 Change Execute is ineligible until Item 3A is accepted and the
+The exact next action is `change-review prevent-proof-system-overbuild` for
+Item 3A, “Prevent proof-system overbuild.” Item 4 Change Execute is ineligible
+until Item 3A is accepted and the
 active `define-preflight-task-contract` plan is corrected through Change Update
 and Plan Review. Item 5 remains separately governed after Item 4 passes.
 

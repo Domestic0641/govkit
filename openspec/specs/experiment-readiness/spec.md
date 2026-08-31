@@ -1,4 +1,18 @@
 # experiment-readiness Specification
+
+## Requirement: Controlled scored readiness is a specialist method
+
+The complete readiness contract SHALL apply only after evidence selection identifies a practical comparison or causal-attribution need that cheaper faithful evidence cannot answer. Conditional activation SHALL preserve privacy, permission, safety, raw-to-derived provenance, truthful terminal evidence, checked-scorer correctness, immutable failed generations, and actual-runtime truth when required.
+
+### Scenario: Focused validation does not activate scored readiness
+
+- **WHEN** a deterministic check or direct observation answers the decision faithfully
+- **THEN** controlled-experiment apparatus, scoring, generations, and recovery readiness are not required
+
+### Scenario: Causal comparison activates readiness
+
+- **WHEN** causal attribution is required and cheaper methods cannot distinguish outcomes
+- **THEN** the complete experiment-readiness contract applies before scored observation
 ## Purpose
 Help a worthwhile experiment produce trustworthy evidence or stop with an honest, useful technical failure instead of a misleading conclusion.
 ## Requirements

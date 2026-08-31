@@ -1,4 +1,22 @@
 # Change Initiation Specification
+
+## Requirement: Material proof machinery passes a conditional planning gate
+
+When a plan proposes material proof machinery, its existing Evidence and Acceptance Plan SHALL record the claim, selected method, cheaper alternatives, proof-owned surfaces, invalidated evidence, and stop condition. Ordinary focused tests SHALL NOT require this expanded explanation, and no new artifact SHALL be created.
+
+### Scenario: Auxiliary scorers are proposed
+
+- **WHEN** auxiliary scorers or aggregators are proposed as prerequisites
+- **THEN** the plan explains why direct output validation cannot answer the decision more directly
+
+## Requirement: Proof work inherits the parent objective
+
+Proof-only work SHALL inherit the parent objective, decision value, effort boundary, next usable state, and stopping conditions. Independent promotion SHALL require explicit owner authority and evidence of present value.
+
+### Scenario: Proof helper proposes durable configuration
+
+- **WHEN** proof proposes a durable configuration or privileged support surface
+- **THEN** the plan rechecks parent value and requires evidence of an unmet need
 ## Purpose
 
 Define how one authorized outcome becomes a coherent, approved, apply-ready OpenSpec change.

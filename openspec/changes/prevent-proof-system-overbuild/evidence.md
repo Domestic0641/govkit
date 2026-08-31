@@ -1,0 +1,123 @@
+# Prevent proof-system overbuild delivery evidence
+
+## Delivery scope
+
+Execution added the least-elaborate evidence hierarchy, conditional Proof
+Method Gate, parent-relative reset, evidence reuse rule, inherited proof
+boundary, and Stage 2 current-value assessment to their canonical standards.
+The controlled-scored method remains wholly owned by the testing standard; the
+owner guide and lifecycle skills are thin consumers. Six accepted behavior
+specifications carry the corresponding requirements. Three static fixture
+cases cover launcher feasibility, Preflight proof-about-proof, and high-risk
+integrated evidence. No runtime, registry, classifier, scorer, service,
+database, configuration surface, or new lifecycle artifact was introduced.
+
+The active `define-preflight-task-contract` change was not edited.
+
+## Automated Evidence 1: Canonical ownership and thin consumers
+
+- **Result:** passed.
+- **Observation:** `testing-and-evidence.md` owns selection, reset, reuse, the
+  conditional gate, and controlled-scored readiness. Change boundaries owns
+  inherited proof value; review/response owns the four mapped distinctions.
+  The guide and lifecycle skills link to those owners without reproducing the
+  specialist procedure.
+- **Checks:** focused experiment-readiness, evidence-driven-exploration,
+  documentation-readability, distribution-boundary, and feature-policy tests.
+- **Limitation:** static checks establish source organization and contract
+  wording, not later human acceptance.
+
+## Automated Evidence 2: Sanitized launcher-feasibility regression
+
+- **Result:** passed.
+- **Command:** `node --test tests/proof-method-selection.test.mjs`.
+- **Observation:** the path-only case selects bounded real-use observation with
+  `launched`, `did-not-launch`, or `inconclusive` results and adds no experiment
+  apparatus.
+
+## Automated Evidence 3: Preflight proof-about-proof regression
+
+- **Result:** passed.
+- **Command:** `node --test tests/proof-method-selection.test.mjs`.
+- **Observation:** direct deterministic output validation remains selected;
+  auxiliary scorers and aggregators require an explicit unmet comparison or
+  causal-attribution need.
+
+## Automated Evidence 4: High-risk integrated control
+
+- **Result:** passed.
+- **Command:** `node --test tests/proof-method-selection.test.mjs`.
+- **Observation:** named shared-runtime, release, destructive-recovery,
+  migration, security, and permission risks retain affected integration and
+  safety checks.
+
+## Automated Evidence 5: Plan and repository integrity
+
+- **Result:** passed for every changed claim.
+- **Commands:** strict OpenSpec validation; focused and full Node test runs;
+  changed-link checks; `git diff --check`.
+- **Broader qualification:** the repository-wide test run reached the unrelated
+  existing `improvement-organization` expectation failure. No changed surface
+  or claim depends on that packet-organization assertion, so successful
+  affected results are reused and no in-scope correction is warranted.
+- **Runtime:** exact `@fission-ai/openspec@1.8.0` admission passed with healthy
+  Doctor state before mutation.
+
+## Documentation writing evaluation
+
+- **Passage and audience:** changed standards, owner walkthrough, accepted
+  specs, and lifecycle consumers for owners and governed agents.
+- **In-context result:** selection-to-reset-to-specialist ordering is logical;
+  each concept has one canonical owner; consumers state local trigger and
+  consequence; stable guide path and links remain intact.
+- **Independent result:** a context-isolated Fresh Reader correctly identified
+  every owner, trigger, reset action, and Stage 2 mapping. It found one dangling
+  fragment, one imprecise reuse link, and an optional-assurance field ambiguity;
+  all three were corrected without changing approved meaning. No second
+  quasi-standard or duplicated specialist method remained.
+- **Rerun decision:** no second reader; corrections were bounded to the exact
+  observable defects and did not change the reader task or governed meaning.
+
+## Improvement relationships and preserved evidence
+
+The proportional-evidence, controlled-experiment-isolation, and objective-
+hierarchy packets remain coordinated but distinct active inputs. Bounded
+adaptive experiment authority remains deferred. Review-dispatch and terminal-
+evidence defects remain separate. Configuration-surface evidence remains
+corroboration only. No active improvement packet was edited, archived,
+adopted, rejected, deferred, or otherwise dispositioned.
+
+Prior broad evidence is reused where its code basis, assumptions, and covered
+claims are unchanged. Only standards/spec/navigation and thin-consumer tests
+were invalidated and rerun. Privacy, permission, safety, raw-to-derived
+provenance, truthful terminal evidence, checked-scorer authority, immutable
+failed generations, and actual-runtime truth remain preserved by the
+unchanged canonical specialist method and its passing focused suite.
+
+## Human Acceptance 1: Owner satisfaction
+
+- **Result:** pending after independent Change Review.
+- **Required decision:** whether delivery is complete, understandable,
+  proportionate, and ready for completion.
+
+## Change Review — first delivery
+
+- **Preflight:** automatic entry; `new` coverage; focused challenge; isolated
+  Stage 1 selected from the controlling plan (`gpt-5.6-sol`, medium reasoning).
+  Requested settings matched the selection; actual runtime identity was not
+  independently available.
+- **Stage 1 result:** two material findings. Accepted-spec synchronization is a
+  blocking plan correction; release-inventory omission is a separable blocking
+  local correction.
+- **Archive applicability:** a temporary-copy OpenSpec 1.8.0 archive succeeds
+  but appends all nine complete deltas after the nine parser-inert abbreviated
+  accepted-spec preambles, confirming duplicate visible requirement blocks.
+- **Acceptance readiness:** blocked pending the plan correction and bounded
+  re-review. Human Acceptance 1 remains unopened.
+
+### Review Finding 2 correction evidence
+
+- **Correction:** `tests/proof-method-selection.test.mjs` is included in
+  `FAST_TEST_FILES`; no new runner or test tier was introduced.
+- **Checks:** focused regression suite, release inventory/command checks,
+  strict OpenSpec validation, and `git diff --check`.

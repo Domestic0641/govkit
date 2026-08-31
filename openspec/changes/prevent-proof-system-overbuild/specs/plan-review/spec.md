@@ -7,7 +7,7 @@ assurance`, or `reject`. Stage 2 SHALL express that assessment through its
 existing disposition and response-class fields rather than creating another
 recorded taxonomy: a blocker uses `accept` and the applicable correction class;
 separate value uses `defer` and `separate outcome`; optional assurance uses
-`defer` or `no change`; and rejection uses `reject` and `no change`.
+`defer` with `no change`; and rejection uses `reject` and `no change`.
 
 A `blocking now` assessment SHALL record the concrete current claim, safety,
 permission, correctness, or recovery consequence that makes deferral
