@@ -173,3 +173,24 @@ unchanged canonical specialist method and its passing focused suite.
   they do not substitute for Human Acceptance 1.
 - **Acceptance readiness:** ready for the owner's explicit Human Acceptance 1
   decision. Acceptance is not inferred.
+
+## Change Review — supplied human feedback
+
+- **Entry:** human Feedback entered Change Review Stage 2 directly at
+  checkpoint `2f2e7fa`; no Stage 1 finding or additional reviewer was created.
+- **Assessment:** Feedback Item 1 is an accepted plan correction. Feedback
+  Items 2–4 are accepted local corrections; Item 2 is review-record-only and
+  Items 3–4 are implementation-only documentation corrections.
+- **Roadmap impact:** no roadmap-layer effect. The reviewed ownership
+  architecture, Item 3A outcome, active improvement packets, and exclusion of
+  `define-preflight-task-contract` remain unchanged.
+- **Record correction:** `findings.md` no longer uses a separate
+  `Parent-relative classification` field. Existing disposition, response
+  class, and concrete current consequence carry the assessment.
+- **Evidence status:** prior evidence remains reusable at this assessment
+  checkpoint because no implementation or delta has changed yet. Correction
+  execution must rerun only checks invalidated by its eventual edits.
+- **Acceptance readiness:** withdrawn pending exact protected-planning
+  confirmation for Feedback Item 1, the canonical correction route, bounded
+  re-review, and restored acceptance readiness. Human Acceptance 1 remains
+  pending and is not inferred.
