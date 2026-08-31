@@ -106,11 +106,11 @@ with these exact values:
    provenance or `unbounded` coverage stops without dispatch.
 2. For automatic isolation apply the shared contained-packet procedure. It
    resolves the applicable owner-selected configuration through the profile
-   standard immediately before packet freeze, then dispatches exactly one
-   internal subagent of the active harness. Never launch another harness or
-   agent CLI. If internal dispatch is unavailable, stop with the frozen manual
-   packet and later validate its returned identity and output contract. The
-   reviewer remains read-only and one-shot.
+   standard immediately before packet freeze, then uses the canonical
+   active-harness mechanism in the shared contained-packet procedure. If the
+   mapped mechanism is unavailable, stop with the frozen manual packet and
+   later validate its returned identity and output contract. The reviewer
+   remains read-only and one-shot.
 3. Compose upstream Verify in Stage 1. Preserve Verify output, roadmap
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to

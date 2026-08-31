@@ -39,6 +39,8 @@ async function makeSource(root) {
   await writeFile(join(root, '.openspec-kit/config/openspec-generation/openspec/config.json'), '{}\n');
   await writeFile(join(root, '.openspec-kit/distribution.txt'), '.openspec-kit/\n.agents/skills/osgk-*/\n');
   await writeFile(join(root, '.openspec-kit/GOVERNANCE.md'), 'release one\n');
+  await mkdir(join(root, '.openspec-kit/pi/extensions'), { recursive: true });
+  await cp('.openspec-kit/pi/extensions/osgk-isolated-review.ts', join(root, '.openspec-kit/pi/extensions/osgk-isolated-review.ts'));
   await writeFile(join(root, '.openspec-kit/templates/agents-block.md'), '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\nfixture\n<!-- END OPENSPEC GOVERNANCE KIT -->\n');
   await mkdir(join(root, 'openspec'), { recursive: true }); await writeFile(join(root, 'openspec/config.yaml'), 'schema: spec-driven\n');
   await writePreflight(root);

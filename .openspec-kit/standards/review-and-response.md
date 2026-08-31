@@ -195,13 +195,17 @@ Exclude the authoring conversation, private reasoning, superseded support
 records, full history, unrelated deltas, and repeated deterministic output
 unless a reviewed claim depends on them.
 
-Validate the packet, then dispatch exactly one internal subagent of the active
-harness. Never launch another
-harness or agent CLI. The subagent writes nothing, returns one labeled advisory
-packet, and terminates; never resume or follow up with it. If internal dispatch
-is unavailable, stop with the frozen manual packet and validate any returned
-response before Stage 2. Bounded Stage 1 runs in the presiding context and
-dispatches no reviewer.
+Validate the packet, then dispatch exactly one sanctioned, validated,
+profile-mapped mechanism of the active harness. For Codex this is one internal
+subagent. For qualified Pi this is the registered `osgk_isolated_review` tool,
+which may create exactly one fresh no-session Pi child. The operating agent
+never directly launches Pi, Codex, another harness, an arbitrary agent
+executable, or an unregistered adapter. The child writes nothing, returns one
+labeled advisory packet, and terminates; never resume or follow up with it. If
+the mapped mechanism, result validation, termination, or cleanup is
+unavailable, reject the result and stop with the complete frozen manual
+packet. Bounded Stage 1 runs in the presiding context and dispatches no
+reviewer.
 
 ## Stage 1 — inspect and challenge
 

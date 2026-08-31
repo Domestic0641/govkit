@@ -85,6 +85,18 @@ Review owns lifecycle triggers, the contained packet, one-shot internal-agent
 dispatch, and the frozen manual-packet route. This standard only supplies and
 validates the owner-selected configuration.
 
+### Qualified Pi choices
+
+Pi 0.84.4 is qualified only in a trusted repository with ready
+`openai-codex` OAuth and the managed `.pi/extensions/osgk-isolated-review.ts`
+projection. `stage-1-reviewer` requests `gpt-5.6-sol` with medium reasoning.
+The registered tool fixes provider, cwd, read-only tools, one in-memory fresh
+session, timeout, cancellation, output validation, and cleanup; callers may
+provide only the frozen packet, profile, exact model, and exact reasoning.
+Another Pi version, provider, model, reasoning level, extension identity, trust
+state, or tool boundary is unsupported until requalified. Missing or
+mismatched configuration uses the frozen manual packet without substitution.
+
 ## Keep Fresh Reader separate and automatic
 
 Documentation owns Fresh Reader triggers, restricted packets, comprehension
@@ -96,6 +108,12 @@ Fresh Reader remains fresh-context, read-only, Documentation-owned, restricted
 to the documentation packet, and comprehension-only. If no suitable isolated
 reader is available, Documentation records a skipped independent check and its
 limitation under the existing role-owned behavior.
+
+For qualified Pi 0.84.4, Fresh Reader uses the same registered mechanism with
+`openai-codex/gpt-5.6-terra`, low reasoning, its separate restricted
+documentation packet, and the `Fresh Reader Result:` label. Failure records the
+unavailable-reader limitation; it does not substitute Stage 1, another model,
+another provider, or another mechanism.
 
 ## Validate and record runtime truth
 

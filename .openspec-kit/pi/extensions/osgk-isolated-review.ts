@@ -13,6 +13,22 @@ const TIMEOUT_MS = 180_000;
 const MAX_PACKET_BYTES = 96 * 1024;
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
 
+type Dependencies = {
+  createAgentSession: typeof createAgentSession;
+  DefaultResourceLoader: typeof DefaultResourceLoader;
+  getAgentDir: typeof getAgentDir;
+  ModelRuntime: typeof ModelRuntime;
+  SessionManager: typeof SessionManager;
+};
+
+const DEFAULT_DEPENDENCIES: Dependencies = {
+  createAgentSession,
+  DefaultResourceLoader,
+  getAgentDir,
+  ModelRuntime,
+  SessionManager,
+};
+
 const PROFILES = {
   "stage-1-reviewer": {
     model: "gpt-5.6-sol",
@@ -49,7 +65,25 @@ function assistantText(messages: any[]): string {
     .trim();
 }
 
-export default function osgkIsolatedReview(pi: ExtensionAPI) {
+function abortError(signal: AbortSignal) {
+  return new Error(String(signal.reason ?? "cancelled"));
+}
+
+async function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+  if (signal.aborted) throw abortError(signal);
+  return await Promise.race([
+    work,
+    new Promise<never>((_, reject) =>
+      signal.addEventListener("abort", () => reject(abortError(signal)), { once: true }),
+    ),
+  ]);
+}
+
+export function createOsgkIsolatedReview(
+  dependencies: Dependencies = DEFAULT_DEPENDENCIES,
+  timeoutMs = TIMEOUT_MS,
+) {
+  return function osgkIsolatedReview(pi: ExtensionAPI) {
   let active = false;
 
   pi.registerTool({
@@ -71,7 +105,7 @@ export default function osgkIsolatedReview(pi: ExtensionAPI) {
       const cwd = process.cwd();
       const startedAt = new Date().toISOString();
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort("timeout"), TIMEOUT_MS);
+      const timer = setTimeout(() => controller.abort("timeout"), timeoutMs);
       const onParentAbort = () => controller.abort("cancelled");
       signal?.addEventListener("abort", onParentAbort, { once: true });
       let session: any;
@@ -79,15 +113,16 @@ export default function osgkIsolatedReview(pi: ExtensionAPI) {
       let observedModel: string | null = null;
 
       try {
-        const modelRuntime = await ModelRuntime.create({ signal: controller.signal });
+        if (signal?.aborted) controller.abort("cancelled");
+        const modelRuntime = await abortable(dependencies.ModelRuntime.create({ signal: controller.signal }), controller.signal);
         const model = modelRuntime.getModel(PROVIDER, fixed.model);
         if (!model) throw new Error("required-model-unavailable");
-        const auth = await modelRuntime.checkAuth(PROVIDER);
-        if (auth.status !== "ready") throw new Error("required-provider-unavailable");
+        const auth = await abortable(modelRuntime.checkAuth(PROVIDER, { signal: controller.signal }), controller.signal);
+        if (!auth) throw new Error("required-provider-unavailable");
 
-        const resourceLoader = new DefaultResourceLoader({
+        const resourceLoader = new dependencies.DefaultResourceLoader({
           cwd,
-          agentDir: getAgentDir(),
+          agentDir: dependencies.getAgentDir(),
           noExtensions: true,
           noSkills: true,
           noPromptTemplates: true,
@@ -95,17 +130,24 @@ export default function osgkIsolatedReview(pi: ExtensionAPI) {
           noContextFiles: true,
           systemPrompt: fixed.instruction,
         });
-        await resourceLoader.reload();
+        await abortable(resourceLoader.reload(), controller.signal);
 
-        ({ session } = await createAgentSession({
+        const sessionCreation = dependencies.createAgentSession({
           cwd,
           model,
           thinkingLevel: fixed.reasoning,
           tools: [...READ_ONLY_TOOLS],
-          sessionManager: SessionManager.inMemory(cwd),
+          sessionManager: dependencies.SessionManager.inMemory(cwd),
           resourceLoader,
           modelRuntime,
-        }));
+        }).then((created) => {
+          if (controller.signal.aborted) {
+            created.session.dispose();
+            throw abortError(controller.signal);
+          }
+          return created;
+        });
+        ({ session } = await abortable(sessionCreation, controller.signal));
 
         const unsubscribe = session.subscribe((event: any) => {
           if (event.type === "message_start" && event.message?.role === "assistant") {
@@ -115,16 +157,7 @@ export default function osgkIsolatedReview(pi: ExtensionAPI) {
           if (controller.signal.aborted && session?.isStreaming) void session.abort();
         });
         try {
-          await Promise.race([
-            session.prompt(params.packet),
-            new Promise((_, reject) =>
-              controller.signal.addEventListener(
-                "abort",
-                () => reject(new Error(String(controller.signal.reason ?? "cancelled"))),
-                { once: true },
-              ),
-            ),
-          ]);
+          await abortable(session.prompt(params.packet), controller.signal);
         } finally {
           unsubscribe();
         }
@@ -161,4 +194,7 @@ export default function osgkIsolatedReview(pi: ExtensionAPI) {
       }
     },
   });
+  };
 }
+
+export default createOsgkIsolatedReview();

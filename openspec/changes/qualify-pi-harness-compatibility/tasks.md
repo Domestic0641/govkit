@@ -8,7 +8,7 @@
 ## 2. Prove ordinary Pi compatibility
 
 - [x] 2.1 In fresh trusted no-session Pi, verify root `AGENTS.md`, both `.agents/skills` families, and exact repository-backed OpenSpec state without inherited context.
-- [ ] 2.2 From a fresh non-Pi checkpoint, give Pi only repository state and ordinary Direction; verify reconstruction of the governed frame and next action or stop.
+- [x] 2.2 From a fresh non-Pi checkpoint, give Pi only repository state and ordinary Direction; verify reconstruction of the governed frame and next action or stop.
 - [x] 2.3 In governed Explore, use sanctioned Pi web access for one current authoritative lookup; record access configuration, observable result, and provenance without granting web or shell to isolated children.
 - [x] 2.4 Keep `selectedTools` and `.pi/skills` unchanged when shared discovery passes. If it fails, stop for Change Update and renewed Plan Review.
 
@@ -17,28 +17,28 @@
 - [x] 3.1 Define one narrow entry for both profiles: explicitly selected `openai-codex`, one fresh no-session child, frozen packet, enforced read-only tools, explicit model/reasoning, fixed cwd, and no arbitrary dispatch inputs.
 - [x] 3.2 Use source inspection, deterministic checks, and at most one acceptance-excluded feasibility probe to select configuration-only, the declared adapter, or stop before the integrated run.
 - [x] 3.3 If configuration leaves exactly one closeable gap, implement `.openspec-kit/pi/extensions/osgk-isolated-review.ts` with managed projection `.pi/extensions/osgk-isolated-review.ts` and focused tests. Add no generic surface.
-- [ ] 3.4 Correct `PI-EXEC-001` by treating a present Pi 0.84.4 `AuthCheck` as authenticated and an absent check as unavailable; prove both known answers, then prove write/edit/shell unavailable, provider defaulting/substitution, widening, extra/continued children, packet escape, malformed output, child failure, timeout/cancellation, and dirty process/tree outcomes fail closed using observable evidence.
-- [ ] 3.5 Preserve the first admitted journey as terminal `invalid`. After focused requalification passes, run one new-identity successor integrated Pi journey with the same Stage 1 and Fresh Reader assignments. A further semantic gap stops without another successor.
+- [x] 3.4 Correct `PI-EXEC-001` by treating a present Pi 0.84.4 `AuthCheck` as authenticated and an absent check as unavailable; prove both known answers, then prove write/edit/shell unavailable, provider defaulting/substitution, widening, extra/continued children, packet escape, malformed output, child failure, timeout/cancellation, and dirty process/tree outcomes fail closed using observable evidence.
+- [x] 3.5 Preserve the first admitted journey as terminal `invalid`. After focused requalification passes, run one new-identity successor integrated Pi journey with the same Stage 1 and Fresh Reader assignments. A further semantic gap stops without another successor.
 
 ## 4. Reconcile canonical governance and profiles
 
-- [ ] 4.1 Update `review-and-response.md`, the sole dispatch-procedure owner, for exactly one sanctioned validated profile-mapped active-harness mechanism while retaining direct invocation, packet, one-shot, fallback, and handoff rules.
-- [ ] 4.2 Update `isolated-agent-profiles.md`, the sole mapping/model/runtime-truth owner, with qualified Pi versions, mechanism, trust/configuration, truth fields, failures, and requalification; preserve Codex.
-- [ ] 4.3 Reconcile lifecycle skills and prose through references to canonical owners; do not duplicate procedure.
-- [ ] 4.4 Add required Pi Fresh Reader over the same primitive with its own packet, model policy, output, and failure rules. Stop if it needs another mechanism or broader architecture.
+- [x] 4.1 Update `review-and-response.md`, the sole dispatch-procedure owner, for exactly one sanctioned validated profile-mapped active-harness mechanism while retaining direct invocation, packet, one-shot, fallback, and handoff rules.
+- [x] 4.2 Update `isolated-agent-profiles.md`, the sole mapping/model/runtime-truth owner, with qualified Pi versions, mechanism, trust/configuration, truth fields, failures, and requalification; preserve Codex.
+- [x] 4.3 Reconcile lifecycle skills and prose through references to canonical owners; do not duplicate procedure.
+- [x] 4.4 Add required Pi Fresh Reader over the same primitive with its own packet, model policy, output, and failure rules. Stop if it needs another mechanism or broader architecture.
 
 ## 5. Correct compatibility and conditionally distribute
 
-- [ ] 5.1 Correct the compatibility contract and guide for shared discovery and the qualification boundary; keep `selectedTools: ["codex"]` and create no `.pi/skills` duplication.
-- [ ] 5.2 If no extension is needed, prove distribution and Toolkit Sync unchanged. If required, project the declared asset through existing Toolkit Sync; keep `.openspec-kit/distribution.txt` unchanged.
-- [ ] 5.3 For the adapter branch only, test existing install, recognized-current upgrade, collision, drift, removal/recovery, preservation, and no global Pi/configuration/credential/trust mutation.
-- [ ] 5.4 Update only documentation required for prerequisites, trust/authentication, ordinary entry and Explore web use, Stage 1/Fresh Reader/fallback, versions, limits, and `selectedTools` distinction.
+- [x] 5.1 Correct the compatibility contract and guide for shared discovery and the qualification boundary; keep `selectedTools: ["codex"]` and create no `.pi/skills` duplication.
+- [x] 5.2 If no extension is needed, prove distribution and Toolkit Sync unchanged. If required, project the declared asset through existing Toolkit Sync; keep `.openspec-kit/distribution.txt` unchanged.
+- [x] 5.3 For the adapter branch only, test existing install, recognized-current upgrade, collision, drift, removal/recovery, preservation, and no global Pi/configuration/credential/trust mutation.
+- [x] 5.4 Update only documentation required for prerequisites, trust/authentication, ordinary entry and Explore web use, Stage 1/Fresh Reader/fallback, versions, limits, and `selectedTools` distinction.
 
 ## 6. Validate the complete portability result
 
-- [ ] 6.1 Inject one child failure and prove termination, cleanup, and complete manual-packet return; compare boundary and labels without scoring prose or finding count.
-- [ ] 6.2 Run one joined scenario: fresh non-Pi checkpoint to fresh Pi, representative bounded workflow with real triggers that invoke both Stage 1 and Fresh Reader, then checkpoint to another fresh environment.
-- [ ] 6.3 Run focused governed-review/profile, compatibility, conditional adapter/Toolkit Sync, link, generated-content, and strict OpenSpec checks. Create no new test framework.
-- [ ] 6.4 Apply Documentation's in-context writing evaluation and use qualified Fresh Reader when its existing trigger requires it.
-- [ ] 6.5 Do not complete unless ordinary Pi, governed Explore web research, sanctioned Pi Stage 1, and Pi Fresh Reader succeed within the reviewed boundary.
-- [ ] 6.6 Prepare Human Acceptance, checkpoint only reviewed paths, and hand delivery automatically to Change Review.
+- [x] 6.1 Inject one child failure and prove termination, cleanup, and complete manual-packet return; compare boundary and labels without scoring prose or finding count.
+- [x] 6.2 Run one joined scenario: fresh non-Pi checkpoint to fresh Pi, representative bounded workflow with real triggers that invoke both Stage 1 and Fresh Reader, then checkpoint to another fresh environment.
+- [x] 6.3 Run focused governed-review/profile, compatibility, conditional adapter/Toolkit Sync, link, generated-content, and strict OpenSpec checks. Create no new test framework.
+- [x] 6.4 Apply Documentation's in-context writing evaluation and use qualified Fresh Reader when its existing trigger requires it.
+- [x] 6.5 Do not complete unless ordinary Pi, governed Explore web research, sanctioned Pi Stage 1, and Pi Fresh Reader succeed within the reviewed boundary.
+- [x] 6.6 Prepare Human Acceptance, checkpoint only reviewed paths, and hand delivery automatically to Change Review.

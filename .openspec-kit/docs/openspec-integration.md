@@ -58,7 +58,8 @@ outside the governed change.
 OpenSpec 1.8 generates repository-local skills into the public discovery root
 for each prescribed tool. The compatibility contract lists `codex` and `pi` as
 supported and selects `codex` for source generation. Codex discovers
-`.agents/skills`; Pi discovers `.pi/skills`. Unknown, global-only, empty, or
+`.agents/skills`; current trusted Pi 0.84.4 also discovers `.agents/skills`.
+Unknown, global-only, empty, or
 unqualified tool selections fail closed.
 
 The source repository directly generates the selected upstream workflows into
@@ -77,6 +78,15 @@ projection. They do not mutate global tool configuration. Use the installed
 [install and upgrade page](getting-started.md) to reach the canonical
 repository's complete target qualification, approval, checkpoint, and recovery
 instructions.
+
+Pi compatibility is separate from OpenSpec source-tool selection. Keep
+`selectedTools: ["codex"]`; do not duplicate generated or Governance Kit
+skills into `.pi/skills`. Qualified automatic Pi Stage 1 and Fresh Reader need
+Pi 0.84.4, explicit project trust, ready `openai-codex` OAuth, and the managed
+`.pi/extensions/osgk-isolated-review.ts` projection. Toolkit Sync projects that
+extension but never installs Pi, changes credentials, grants trust, or edits
+global Pi configuration. Ordinary governed Pi Explore may use an explicitly
+granted web route; that permission never reaches either isolated child.
 
 ## Preserve the generated workflow profile
 

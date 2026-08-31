@@ -83,12 +83,12 @@ test('Fresh Reader is separate, automatic, Terra low, and plan-independent', asy
   assert.match(standard, /skipped independent check and its\s+limitation/);
 });
 
-test('review consumers remain thin and automatic isolation remains internal-only', async () => {
+test('review consumers remain thin and delegate automatic isolation to the canonical harness mechanism', async () => {
   for (const [name, path] of Object.entries(workflowPaths)) {
     const workflow = await readFile(path, 'utf8');
     assert.match(workflow, /profile standard/);
-    assert.match(workflow, /exactly one\s+internal subagent/);
-    assert.match(workflow, /Never launch\s+another harness or\s+agent CLI/);
+    assert.match(workflow, /canonical\s+active-harness mechanism/);
+    assert.match(workflow, /mapped mechanism is unavailable/);
     assert.doesNotMatch(workflow, /current owner Direction[\s\S]*controlling approved plan[\s\S]*Which model/, `${name} duplicates precedence`);
     assert.doesNotMatch(workflow, /codex-current-config\.mjs/, `${name} couples producer discovery`);
   }

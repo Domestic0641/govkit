@@ -192,3 +192,196 @@ Stage 2 records no new finding. The corrected plan is stable and Apply-ready.
 The owner's original execution Direction remains applicable to the same
 outcome and exact corrected sequence, so Execute may resume at tasks 3.4 and
 3.5 before continuing any dependent documentation or support claim.
+
+## Successor integrated journey
+
+Focused requalification passed four of four adapter checks, confirmed ready
+`openai-codex` OAuth, removed the invalid `auth.status` assumption, and loaded
+the corrected project extension. One new no-session parent then invoked only
+`osgk_isolated_review`, sequentially, for the unchanged Stage 1 Sol-medium and
+Fresh Reader Terra-low assignments.
+
+The terminal result was `INTEGRATED_PI_SUCCESS`. Stage 1 returned the required
+`Stage 1 Advisory:` label; Fresh Reader returned `Fresh Reader Result:`. Both
+children used the fixed provider, profile configuration, cwd, in-memory fresh
+session, and read-only tool set, then terminated. No child received shell,
+write, edit, network, session continuation, or arbitrary dispatch inputs.
+
+Stage 1 identified incomplete canonical Pi mechanism, fallback, and runtime
+test documentation. Fresh Reader independently found that shared discovery was
+clear but Pi prerequisites, isolated review, Fresh Reader, and fallback were
+not yet understandable. Those findings mapped directly to pending tasks 4 and
+5. Delivery updated the canonical review/profile owners, installed-user
+prerequisites, compatibility discovery fact, lifecycle references, Toolkit
+Sync projection, and focused tests before completion.
+## Failure, joined scenario, and final validation
+
+A controlled Stage 1 call supplied Terra instead of the fixed Sol profile.
+The adapter rejected it before child creation, performed no retry, and the
+operating Pi returned `MANUAL_FALLBACK_RETURNED pi-fallback-1 COMPLETE
+PACKET_PRESERVED`. The packet identity, completeness marker, and failure
+boundary were checked without comparing prose or finding count.
+
+The joined scenario began at non-Pi checkpoint `133c74e`, resumed in fresh
+trusted no-session Pi using only repository state and ordinary Direction,
+reconstructed the execution frame, performed the authoritative web lookup,
+and later invoked both real isolated-role triggers through the successor
+journey. The corrected delivery returns to a clean Git checkpoint for review
+without relying on Pi session history.
+
+Focused adapter, governed-review/profile, Fresh Reader, distribution, Toolkit
+Sync lifecycle/upgrade/collision/drift/recovery/preservation, and documentation
+tests passed 34 of 34. Node syntax checking, strict OpenSpec validation, and
+`git diff --check` passed. `.openspec-kit/distribution.txt` and
+`selectedTools: ["codex"]` remain unchanged; no `.pi/skills` tree exists.
+Pi/global configuration, credentials, trust settings, and provider inventory
+were not mutated.
+
+The in-context writing evaluation corrected canonical ownership and reader
+order: prerequisites and trust first, shared discovery versus source-tool
+selection next, then the managed mechanism, separate Stage 1 and Fresh Reader
+roles, fallback, and limits. A final qualified Pi Fresh Reader returned
+`Fresh Reader Result: PASS` for the revised installed-user packet.
+
+All four required outcomes now pass within the reviewed boundary: ordinary Pi
+governance, ordinary-context Explore web research, sanctioned Pi Stage 1, and
+Pi Fresh Reader. Human Acceptance remains pending for Change Review.
+
+## Repository-wide integration validation
+
+The first broad `tests/*.test.mjs` run exposed two delivery-related integration
+gaps beyond the focused suite: the release inventory did not schedule the new
+Pi regression test, and Toolkit Sync did not carry the Pi extension projection
+field through its install and upgrade execution-plan payloads. The latter also
+needed the canonical target-to-source mapping during predecessor verification.
+All three paths were corrected within the planned Toolkit Sync and validation
+scope. The Pi, release, Toolkit Sync, and full repository-root bootstrap tests
+then passed, including install, upgrade, checkpoint, collision, drift, and
+preservation coverage.
+
+The final broad run reached one failure only:
+`active improvement packets use the reviewed two-class migration`. It concerns
+backticks around metadata in an existing active improvement packet. Neither
+that packet nor the improvement-proposal contract is in this change's diff, so
+the result is recorded as an unrelated pre-existing repository condition and
+was not changed under Pi execution authority. Every Pi-related and integrated
+bootstrap/release test passed in that run. Strict OpenSpec validation,
+generated governance qualification checking, and `git diff --check` also
+passed after the integration corrections.
+
+## Change Review — first delivery
+
+Automatic Change Review classified delivery `80359aa` as effectively new with
+Deep rigor against pre-delivery reviewed baseline `133c74e`. The controlling
+Plan Review supplied the owner choice `gpt-5.6-sol`, medium. One contained,
+read-only Stage 1 was selected and requested with that configuration; the
+harness did not independently expose actual runtime model or reasoning. The
+reviewer returned one `Stage 1 Advisory:` result, terminated, wrote nothing,
+and was not resumed or followed up.
+
+OpenSpec 1.8.0 reported all 27 tasks complete. `openspec show
+qualify-pi-harness-compatibility --json --deltas-only` reported five delta
+requirements and 48 scenarios. Direct archive-applicability comparison found
+the sole `MODIFIED` governed-review requirement preserves all 28 accepted
+scenario identities and adds four Pi scenarios; the four `ADDED` requirements
+do not collide with accepted requirements. Strict validation passed.
+
+Stage 1 found two blocking proof defects. First, adapter timeout/cancellation
+covered `session.prompt()` but not every awaited setup phase or a pre-aborted
+parent. Second, the preserved failure was a pre-child configuration rejection,
+not the required injected child failure; source-assertion tests did not execute
+the adapter failure paths; and Toolkit Sync's main fixture omitted the adapter
+source, so its lifecycle tests did not prove the new projection branch. Stage
+2 accepted both as one local implementation/evidence correction batch already
+required by the stable plan. The batch changes no requirement, architecture,
+roadmap relationship, support boundary, or acceptance meaning and returns to
+Change Execute under the still-applicable owner execution Direction.
+
+The reviewer independently confirmed the broad-suite improvement metadata
+failure predates the delivery baseline and is outside the change diff. It does
+not block this correction route. Human Acceptance remains closed until the
+accepted review findings are corrected and the originating Change Review
+passes.
+
+## Review correction evidence
+
+Change Execute resumed from review checkpoint `8d92342` for only the accepted
+implementation-and-proof batch. The adapter now uses one linked timeout and
+parent-cancellation controller across `ModelRuntime.create`, `checkAuth` with
+Pi 0.84.4's supported signal option, resource reload, session creation, and
+prompt. It checks pre-abort before setup. If session creation resolves after
+timeout, the late session is disposed before it can be admitted; active child
+failure or cancellation aborts streaming, final disposal runs, and the
+single-call lock is released.
+
+`node --test tests/pi-isolated-review.test.mjs` passed 9 of 9 executable and
+structural cases. The dependency-injected cases observed: present AuthCheck
+completed and disposed once; absent AuthCheck failed; pre-abort failed before
+child creation; two consecutive authentication stalls timed out, proving lock
+release; an injected child prompt failure disposed the child; parent
+cancellation aborted and disposed the streaming child; malformed output was
+rejected and disposed; and a session resolving after setup timeout was
+disposed. No case admitted an invalid result or changed repository state.
+
+Toolkit Sync's canonical source fixture now includes
+`.openspec-kit/pi/extensions/osgk-isolated-review.ts`. The command `node --test
+tests/pi-isolated-review.test.mjs tests/governed-review-selection.test.mjs
+tests/fresh-reader-conditional.test.mjs tests/toolkit-sync.test.mjs
+tests/osgk-bootstrap.test.mjs tests/release-command.test.mjs
+tests/distribution-boundary.test.mjs tests/documentation.test.mjs` passed 64 of
+64. This exercised the adapter-bearing repository-root install and upgrade,
+engine install/upgrade/already-current, collision and drift refusals,
+recognized v1/v2 predecessor paths, failure recovery, checkpoint integrity,
+worktree and project-owned-content preservation, distribution boundary,
+release inventory, lifecycle delegation, and documentation. The tests use
+temporary repositories and the installed Pi package only to load the trusted
+adapter module; they perform no live model call and mutate no Pi global state.
+
+## Change Review — bounded correction return
+
+The originating Change Review classified `8d92342..8c6a58d` as bounded and
+kept Stage 1 context-integrated. No second isolated reviewer was dispatched.
+Direct inspection confirmed the production default still binds the real Pi
+0.84.4 dependencies, the tool exposes no new caller-controlled input, every
+setup and prompt await is governed by the linked controller, and late session
+creation cannot admit or retain a child. The adapter-bearing Toolkit Sync
+fixture covers the real conditional source/projection pair through the
+existing lifecycle tests. No new finding was identified.
+
+The planned evidence has these terminal review results:
+
+- **Automated Evidence 1: Current Pi identity, discovery, and Explore web
+  access — passed.** Supported within tested Pi 0.84.4, trusted repository,
+  explicit `openai-codex`, and recorded web-access conditions.
+- **Automated Evidence 2: Focused deterministic boundary checks — passed.**
+  Supported by nine executable/structural adapter cases, with actual model
+  reasoning remaining unavailable where Pi did not expose it independently.
+- **Automated Evidence 3: One integrated Pi review journey — passed.** The
+  first run remains invalid; the one reviewed successor completed both labeled
+  roles under the frozen conditions. No further live journey was used for the
+  review-only cleanup correction.
+- **Automated Evidence 4: One injected failure and manual fallback — passed.**
+  The corrected executable case injects failure after child creation and
+  observes disposal; the recorded operating fallback preserves the complete
+  packet and label boundary.
+- **Automated Evidence 5: One joined portability scenario — passed.** Supported
+  within the recorded fresh non-Pi to trusted Pi to fresh-checkpoint sequence.
+- **Automated Evidence 6: Conditional adapter projection and focused
+  regression — passed.** Supported by the adapter-bearing install, upgrade,
+  collision, drift, recovery, checkpoint, and preservation suite.
+- **Human Acceptance 1: Pi compatibility outcome and limitation — pending.**
+  The owner must inspect the evidence and confirm the documented ordinary Pi
+  entry plus isolated-review/fallback interaction is understandable and usable
+  without a hidden Codex operating dependency.
+- **Human Acceptance 2: Minimum architecture and truthful support claim —
+  pending.** The owner must confirm the narrow Pi 0.84.4 `openai-codex`
+  boundary, one registered adapter, unchanged `selectedTools`, and absence of
+  `.pi/skills` duplication are the acceptable minimum architecture.
+
+Strict OpenSpec validation, generated-governance checking, focused 64/64
+tests, and `git diff --check` pass. The previously recorded broad-suite
+improvement metadata failure remains unchanged and unrelated. The confirmed
+Pi compatibility outcome is supported within tested conditions; general Pi
+versions, other providers, untrusted projects, and arbitrary isolated workers
+remain explicitly unsupported. Delivery is acceptance-ready, not accepted or
+complete.

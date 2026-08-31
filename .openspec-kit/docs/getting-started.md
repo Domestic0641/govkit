@@ -7,3 +7,11 @@ instructions.
 
 This installed copy governs the current project; it is not an installation or
 upgrade source. Do not edit installed kit files to perform setup or repair.
+
+For qualified Pi support, install Pi 0.84.4 separately, authenticate the
+`openai-codex` provider, and explicitly trust the project before using its
+managed extension. Toolkit Sync projects the repository-local adapter; it does
+not install or upgrade Pi, authenticate providers, grant trust, or change
+global Pi settings. If the mapped mechanism is unavailable, isolated Stage 1
+returns the complete frozen manual packet and Fresh Reader records its
+unavailable-reader limitation.
