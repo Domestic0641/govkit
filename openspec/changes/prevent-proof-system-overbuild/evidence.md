@@ -6,8 +6,8 @@ Execution added the least-elaborate evidence hierarchy, conditional Proof
 Method Gate, parent-relative reset, evidence reuse rule, inherited proof
 boundary, and Stage 2 current-value assessment to their canonical standards.
 The controlled-scored method remains wholly owned by the testing standard; the
-owner guide and lifecycle skills are thin consumers. Six accepted behavior
-specifications carry the corresponding requirements. Three static fixture
+owner guide and lifecycle skills are thin consumers. Six complete delta
+specifications carry the archive-time requirements. Three static fixture
 cases cover launcher feasibility, Preflight proof-about-proof, and high-risk
 integrated evidence. No runtime, registry, classifier, scorer, service,
 database, configuration surface, or new lifecycle artifact was introduced.
@@ -142,3 +142,34 @@ unchanged canonical specialist method and its passing focused suite.
   preserved.
 - **Execution authority:** the owner's approved continuation covers bounded
   remediation and return to the originating Change Review.
+
+### Review Finding 1 correction evidence
+
+- **Correction:** removed all six parser-inert accepted-spec preambles; the
+  complete deltas are the only synchronization source.
+- **Temporary archive:** OpenSpec 1.8.0 reported nine additions. Each of the
+  nine requirement headings and fourteen scenario headings appeared exactly
+  once in the archived accepted specifications.
+- **Scope:** no delta, canonical standard, lifecycle behavior, roadmap meaning,
+  or `define-preflight-task-contract` path changed during remediation.
+
+## Change Review — bounded remediation
+
+- **Preflight:** automatic return from bounded Change Execute; context-
+  integrated Verification review; no additional isolated dispatch.
+- **Checkpoint:** `d20caaf745e2a5012565fb26745796f656478e15`.
+- **Completeness:** 16/16 CLI-reported tasks complete; all nine delta
+  requirements and fourteen scenarios remain present.
+- **Correctness:** accepted specs are byte-unchanged from reviewed base
+  `34b744d`; a disposable OpenSpec 1.8.0 archive adds all nine requirements and
+  every requirement/scenario heading appears exactly once.
+- **Evidence:** 43/43 affected proof, experiment-readiness, exploration, and
+  release-inventory/command checks passed; strict OpenSpec validation and
+  `git diff --check` passed.
+- **Findings:** Review Findings 1 and 2 are resolved. No new finding, roadmap
+  effect, invalidated integrity guarantee, or plan divergence was observed.
+- **Claim result:** supported within tested conditions. Static/source proof and
+  the disposable archive establish the planned documentation/spec behavior;
+  they do not substitute for Human Acceptance 1.
+- **Acceptance readiness:** ready for the owner's explicit Human Acceptance 1
+  decision. Acceptance is not inferred.

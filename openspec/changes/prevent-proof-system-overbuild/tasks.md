@@ -8,7 +8,7 @@
 ## 2. Controlled-experiment specialization and thin consumers
 
 - [x] 2.1 Retain `.openspec-kit/standards/testing-and-evidence.md` as the canonical normative owner of the complete controlled-scored readiness method; reduce `.openspec-kit/docs/experiment-readiness.md` to an owner walkthrough, canonical link, and bounded non-normative example while preserving its path, anchors, README navigation, and distribution links.
-- [ ] 2.2 Keep the six accepted specifications unchanged during execution and retain the complete evidence-driven exploration, experiment readiness, initiation, Plan Review, execution, and review deltas as the sole archive-time synchronization source; prove in a temporary copy that each added requirement and scenario appears exactly once after archive.
+- [x] 2.2 Keep the six accepted specifications unchanged during execution and retain the complete evidence-driven exploration, experiment readiness, initiation, Plan Review, execution, and review deltas as the sole archive-time synchronization source; prove in a temporary copy that each added requirement and scenario appears exactly once after archive.
 - [x] 2.3 Reduce Change Initiate, Plan Review, Change Execute, and Change Review skill changes to their local gate timing, consequence, and canonical links; remove or avoid duplicated proportionality and specialist-method prose.
 - [x] 2.4 Verify that privacy, permission, safety, raw/derived provenance, truthful terminal evidence, checked-scorer authority, immutable failed generations, and actual-runtime truth remain unchanged after specialization.
 

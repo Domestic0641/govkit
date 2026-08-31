@@ -1,13 +1,4 @@
 # Change Execution Specification
-
-## Requirement: Execution rechecks proof hardening against the parent decision
-
-Before further material proof hardening after a cumulative warning signal, Change Execute SHALL apply the canonical parent-relative reset. It SHALL continue only when in-plan work directly advances a required decision or risk; otherwise it SHALL simplify or stop, or route a split or promotion through existing gates.
-
-### Scenario: Proof infrastructure becomes a workstream
-
-- **WHEN** material proof code grows but the next correction still does not approach the decision-bearing action
-- **THEN** execution stops further hardening and performs the parent-relative reassessment
 ## Purpose
 
 Define uninterrupted implementation, evidence, acceptance preparation, and checkpoint behavior for one approved governed change.

@@ -17,8 +17,8 @@
   retain complete deltas for archive-time synchronization; revise task wording
   and proof accordingly; verify each archived requirement and scenario appears
   exactly once in a temporary copy.
-- **Status:** owner approved the recommended correction; routed through Change
-  Update and Plan Review before bounded execution.
+- **Status:** resolved. Bounded Change Review verified unchanged accepted specs,
+  complete deltas, and exact-once archive output.
 
 ## Review Finding 2 — regression suite is absent from the release inventory
 
@@ -32,5 +32,5 @@
   and delivery evidence.
 - **Authority:** the existing execution authority covers this validation-
   support correction without changing the reviewed outcome or plan.
-- **Status:** corrected by adding the regression suite to the fast release-test
-  inventory; bounded recheck pending.
+- **Status:** resolved. Bounded Change Review verified release inventory and
+  command checks with the regression suite scheduled exactly once.

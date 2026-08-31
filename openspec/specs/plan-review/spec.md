@@ -1,22 +1,4 @@
 # Plan Review Specification
-
-## Requirement: Stage 2 classifies findings by current value
-
-Stage 2 SHALL distinguish blocking now, separate valuable outcome, optional assurance, and reject through existing disposition and response-class fields. Optional assurance SHALL use `defer` with `no change`. Every blocker SHALL name a concrete current claim, safety, permission, correctness, recovery, or terminal-evidence consequence.
-
-### Scenario: Useful validator is not currently required
-
-- **WHEN** a validator is useful but the current outcome and risks do not require it
-- **THEN** Stage 2 does not make it a stability blocker
-
-## Requirement: Plan Review challenges proof-system overbuild
-
-Plan Review SHALL compare material proof machinery with the simpler complete alternative and classify current value before generalized machinery becomes a stability requirement.
-
-### Scenario: A meta-governance harness is proposed
-
-- **WHEN** generalized machinery exceeds the three bounded regression decisions
-- **THEN** review blocks it only for a concrete current consequence
 ## Purpose
 
 Define direct independent review of one complete Apply-ready OpenSpec plan
