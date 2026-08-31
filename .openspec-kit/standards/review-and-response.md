@@ -270,6 +270,23 @@ or change work. Deferral alone creates neither a packet nor active scope.
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:
 
+Before admitting a finding to current plan scope, classify its parent-relative
+value and express that assessment through the existing disposition and
+response-class fields:
+
+- **blocking now:** `accept` with the applicable local, plan, or strategic
+  correction; record the concrete current claim, safety, permission,
+  correctness, recovery, or terminal-evidence consequence that makes deferral
+  unacceptable;
+- **separate valuable outcome:** `defer` with `separate outcome`;
+- **optional assurance:** `defer` with `no change`; or
+- **reject:** `reject` with `no change`.
+
+These distinctions are an assessment, not a third recorded taxonomy.
+Technical usefulness alone does not make a finding a prerequisite. Existing
+correctness, permission, safety, recovery, and truthful terminal-evidence
+blockers remain blockers when they have a concrete current consequence.
+
 1. state the concern, request, or alternative and verify its material claim;
 2. identify the settled decisions and protected meaning it may affect;
 3. recover the relevant evidence, rationale, assumptions, constraints, and
