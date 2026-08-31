@@ -1,43 +1,32 @@
-# Minimum viable task-contract architecture roadmap review
+# Prevent proof-system overbuild roadmap review
 
 This project-owned record holds the current reviewed baseline for the
 [incremental deterministic Governance automation roadmap](deterministic-governance-action-packets-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 The complete review episode is preserved in the
-[roadmap review archive](reviews/archive/2026-08-31-minimum-viable-task-contract-architecture-review.md).
+[roadmap review archive](reviews/archive/2026-08-31-prevent-proof-system-overbuild-review.md).
 
 ## Current reviewed baseline
 
-- **Result:** Stable after automatic bounded Focused Roadmap Review, no Stage 1
-  findings, scoped validation, and a passing isolated Fresh Reader.
-- **Immutable base:** `0107645d423f6bf1331834aac9d0be7f78ed3eda`.
-- **Frozen authoring checkpoint:**
-  `cb9ec07e10d4c52e1a11b210129ca3e0bf50de5f`; the final `roadmap:`
+- **Result:** Stable after automatic effectively-new Focused Roadmap Review,
+  one accepted canonical-status finding, and bounded recheck.
+- **Immutable base:** `b170222`.
+- **Frozen authoring checkpoint:** `2fe77af`; the final amended `roadmap:`
   checkpoint is reported by the Roadmap Develop handoff.
-- **Minimum contract:** v0 contains only identity, objective, inputs,
-  owner-readable prose or Markdown procedure, and output schema.
-- **Runtime boundary:** Candidate-specific preparation gathers declared inputs
-  and renders the packet; completion validates candidate-result identity and
-  schema/integrity and returns the validated task result.
-- **Rule use:** The procedure uses ordinary Markdown links or source anchors to
-  canonical owners. Item 4 adds no binding or mechanically resolved rule-
-  delivery subsystem.
-- **Governed frame:** Governance remains responsible for the visible reliable
-  frame. Existing `--frame-ref` is opaque provenance/correlation plumbing, not
-  a dereferenceable authority-bearing frame artifact.
-- **Migration and qualification:** Candidate/shadow authority, complete bounded
-  Preflight ownership, Stage 1 semantic breadth, proportional synthetic
-  qualification, and Item 4 then Item 5 sequencing remain unchanged.
-- **Deferred architecture:** Richer gates, rule identities and delivery, typed
-  frame interfaces, transformations, actions, receipts, graphs, and common
-  runtime extraction are possible later work, not Item 4 requirements.
-- **Engine boundary:** Common machinery remains ineligible until at least two
-  activated contracts demonstrate materially similar needs.
-- **Authority:** No OpenSpec change, implementation, task contract, runtime,
-  automatic consumption, operational shadow, promotion, or Item 5 work was
-  authorized.
+- **Sequence:** Completed Items 1–3 are unchanged. Item 3A, “Prevent proof-
+  system overbuild,” is Ready and is the next prerequisite.
+- **Item 4:** Remains `Active` because its reviewed plan exists. Change Execute
+  is blocked until Item 3A is accepted and the plan is corrected through Change
+  Update and Plan Review.
+- **Item 5:** Remains separately governed after Item 4 passes.
+- **Portfolio:** The proof-cost, controlled-experiment isolation, and objective-
+  hierarchy packets feed the future change without losing distinct ownership;
+  adaptive authority remains deferred and the narrow defect packets remain
+  separate.
+- **Authority:** No change initiation, plan correction, implementation,
+  standard, skill, test, Dagster, publication, or release work was authorized.
 
 ## Next governed action
 
-The exact next action remains owner-authorized Change Initiate for Roadmap Item
-4, “Define and synthetically qualify the first task-contract candidate.”
+The exact next action is separately owner-authorized Change Initiate for Item
+3A, “Prevent proof-system overbuild.”
