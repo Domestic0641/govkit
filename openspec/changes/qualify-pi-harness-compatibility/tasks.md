@@ -1,0 +1,44 @@
+## 1. Freeze the Pi qualification tranche
+
+- [ ] 1.1 Re-run exact OpenSpec admission, record the execution checkpoint and clean status, and freeze the confirmed Pi-compatibility outcome, non-goals, branch conditions, stop rule, privacy boundary, time/effort limit, and one permitted pre-scoring apparatus-repair retry in `evidence.md`.
+- [ ] 1.2 Reconfirm installed Pi executable/package/version, npm current version and repository identity, exact provider/model/thinking availability, trust behavior, relevant 0.84.4 package source/docs, and the applicability limits of historical Pi 0.84.1/OpenSpec 1.8 evidence without recording credentials or unrelated environment details.
+- [ ] 1.3 Define the frozen ordinary-discovery fixture, Stage 1 packet schema, valid advisory-result schema, manual fallback packet, validator, scorer, summary-admission rule, process/repository observations, requested/selected/observed configuration fields, and setup/generation identities under the shared experiment-readiness method.
+- [ ] 1.4 Add known-answer apparatus tests for valid and malformed outputs, missing/extra/contradictory fields, mutation, agent/tool/cwd widening, multiple/chain/parallel dispatch, resume/follow-up, direct CLI/unregistered adapter, packet escape, configuration mismatch/unavailability, child failure, timeout, cancellation, lingering process, dirty tree, cleanup failure, redaction, and invalid summary exclusion; stop before a live generation unless all prerequisite checks pass.
+
+## 2. Prove ordinary Pi compatibility
+
+- [ ] 2.1 In a fresh trusted no-session Pi context, verify observable loading of root `AGENTS.md`, canonical `.agents/skills/osgk-*`, generated `.agents/skills/openspec-*`, and exact repository-backed OpenSpec status/preflight without inherited conversation or hidden controller state.
+- [ ] 2.2 From a non-Pi fresh environment checkpoint, give Pi only repository state and ordinary owner Direction; record whether it reconstructs target, gate, authority source, scope, evidence dependencies, checkpoint, remaining work, outstanding decisions, and the correct next action or stop.
+- [ ] 2.3 Compare the cold-run result with current authoritative package facts and historical 0.84.1 evidence; record the supported scope and limits. Leave `selectedTools` and `.pi/skills` unchanged when shared-root discovery passes, and reopen only the concretely required discovery/generation surface if it fails.
+
+## 3. Qualify the smallest Pi isolated reviewer
+
+- [ ] 3.1 Configure the smallest supported Pi mechanism with one fixed Stage 1 entry, one fresh no-session child, frozen packet only, enforced read/grep/find/ls-or-smaller tools, explicit model/reasoning request, no arbitrary agents/tools/cwd/tasks/chain/parallel/resume/follow-up/cross-harness inputs, and observable termination/cleanup.
+- [ ] 3.2 Run adversarial pre-generation checks proving write/edit and unrestricted shell are unavailable, project/user agent substitution and direct/unregistered dispatch fail, a second or continued child cannot be requested, packet/output validation cannot be bypassed, and working tree/checkpoint/process observations do not rely on agent self-report.
+- [ ] 3.3 Run exactly one admitted live generation against the frozen representative review fixture; validate packet identity, process/session flags, tool events, selected/requested/observed configuration truth, advisory output, exit, termination, cleanup, repository identity, and summary admission.
+- [ ] 3.4 If and only if configuration leaves one concrete closeable semantic gap, implement the reviewed narrow Pi extension interface and its focused unit/conformance tests, assign a new setup identity, repeat all affected known-answer checks, and run the one permitted successor generation. Do not add generic worker or orchestration features.
+- [ ] 3.5 Apply the fail-closed decision: select configuration-only mapping, select the proven narrow extension, or stop the change with preserved evidence and the manual fallback if required semantics need broader architecture, safety failed, the cause is unknown, decision-critical runtime truth is unavailable, or the retry boundary is exhausted.
+
+## 4. Reconcile canonical governance and profiles after a passing gate
+
+- [ ] 4.1 Update `review-and-response.md` as the sole dispatch-procedure owner to require exactly one sanctioned validated profile-mapped mechanism of the active harness, retain direct CLI/agent prohibitions and all packet/one-shot/fallback rules, and remove the internal-process-only implication.
+- [ ] 4.2 Update `isolated-agent-profiles.md` as the sole Pi mapping/model/runtime-truth owner with the exact qualified Pi versions, trust/configuration boundary, supported model/reasoning choices, mechanism identity, requalification triggers, mismatch/unavailable rules, and manual fallback; preserve the Codex mapping.
+- [ ] 4.3 Reconcile Roadmap/Plan/Change Review skills and other affected prose by linking to the canonical owners and removing only duplicated contradictory dispatch wording; do not create another procedure or change lifecycle triggers.
+- [ ] 4.4 Assess Fresh Reader against the already-qualified primitive. Add only the mechanical Pi profile mapping and focused checks if it introduces no new mechanism or meaningful qualification burden; otherwise record the unsupported limitation and make no Fresh Reader implementation change.
+
+## 5. Correct compatibility and conditionally distribute the result
+
+- [ ] 5.1 Correct `.openspec-kit/config/openspec-compatibility.json` and `.openspec-kit/docs/openspec-integration.md` to record current Pi `.agents/skills` discovery and the exact qualification boundary; keep `selectedTools: ["codex"]` and avoid `.pi/skills` duplication unless Task 2 produced contrary required evidence.
+- [ ] 5.2 If no extension is needed, prove distribution inventory, Toolkit Sync operations, and installed state remain unchanged. If the narrow extension is required, add one canonical kit-owned asset, update `.openspec-kit/distribution.txt`, and extend existing Toolkit Sync plan/apply/upgrade/hash/scoped-diff/state logic only enough to project the declared repository-local Pi extension.
+- [ ] 5.3 Add installation/upgrade canaries for the selected branch, including clean install, recognized-current upgrade, collision, managed drift, unsupported/missing Pi, preservation, failure ledger, cleanup, and no global Pi package/configuration/credential/trust mutation.
+- [ ] 5.4 Update only installed-user and maintainer documentation needed to explain prerequisites, user trust/authentication responsibilities, ordinary Pi entry, supported Stage 1 invocation/fallback, exact versions/configurations, limitations, requalification, and the distinction between harness support and OpenSpec `selectedTools`.
+
+## 6. Validate portability and the complete outcome
+
+- [ ] 6.1 Compare the qualified automatic Pi result with the frozen manual packet on the same fixture, including factual coverage, labeled output, failure behavior, owner steps, and honest fallback; do not substitute same-context review for isolation.
+- [ ] 6.2 From the Pi checkpoint or explicit stop, resume in another fresh supported environment without Pi conversation history and verify reconstruction of the same frame, evidence limits, checkpoint, outstanding decisions, and eligible next action.
+- [ ] 6.3 Complete one representative bounded low-risk OSGK workflow in Pi from the real user entry point through its truthful checkpoint/review/handoff/stop, inspecting actual diffs, tasks, evidence, findings, owner interventions, and hidden-session independence.
+- [ ] 6.4 Run focused governed-review/profile, OpenSpec compatibility, distribution, Toolkit Sync, Fresh Reader-if-applicable, link, generated-content, strict OpenSpec validation, and full relevant regression suites; record commands, observations, exact paths/commits, results, and limitations under stable Automated Evidence labels.
+- [ ] 6.5 Apply Documentation's in-context writing evaluation to every new or materially revised durable document, correct only meaning-preserving clarity/organization issues, and run a Fresh Reader only when the shared documentation trigger and an available qualified profile require it.
+- [ ] 6.6 Check every partial, negative, inconclusive, not-applicable, or stopped result against the confirmed outcome. Do not mark delivery complete unless ordinary Pi compatibility and sanctioned Pi isolated Stage 1 are both truthfully achieved within the reviewed boundary; route any broader gap to separate owner consideration without expanding this change.
+- [ ] 6.7 Prepare Human Acceptance 1–2 with the smallest owner-visible ordinary Pi and isolated-review/fallback actions, then checkpoint only the exact reviewed implementation/evidence paths and hand the delivery automatically to Change Review.
