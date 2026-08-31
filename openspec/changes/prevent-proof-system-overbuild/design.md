@@ -170,8 +170,11 @@ No packet is archived or marked adopted by this lifecycle action.
 
 ## Migration Plan
 
-1. Edit canonical standards and accepted specifications first, preserving
-   existing anchors or adding redirects where specialist guidance moves.
+1. Edit canonical standards and delta specifications first. Keep accepted
+   specifications unchanged during execution; OpenSpec archive is the sole
+   synchronization path after review and acceptance. Verify in a temporary
+   copy that every added requirement and scenario appears exactly once after
+   archive.
 2. Reduce lifecycle skills to local timing, consequence, and canonical links.
 3. Add the three bounded regression examples using existing test organization.
 4. Run focused documentation/spec/source tests, strict OpenSpec validation,

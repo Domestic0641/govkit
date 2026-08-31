@@ -121,3 +121,24 @@ unchanged canonical specialist method and its passing focused suite.
   `FAST_TEST_FILES`; no new runner or test tier was introduced.
 - **Checks:** focused regression suite, release inventory/command checks,
   strict OpenSpec validation, and `git diff --check`.
+
+### Review Finding 1 owner decision
+
+- **Decision:** approved by “Continue yes.”
+- **Qualified correction:** retain complete deltas as the sole archive-time
+  synchronization source, remove direct accepted-spec preambles during bounded
+  execution, and prove exact-once archive applicability in a temporary copy.
+- **Route:** Change Update → Plan Review → Change Execute → originating Change
+  Review.
+
+### Corrected Plan Review result
+
+- **Preflight:** automatic Change Update handoff; bounded coverage;
+  context-integrated Verification review.
+- **Result:** stable and Apply-ready. The plan retains all nine complete deltas,
+  leaves `skip_specs` absent, makes archive the sole accepted-spec
+  synchronization path, and requires exact-once temporary-archive proof.
+- **Roadmap impact:** no roadmap-layer change; Item 3A outcome and sequence are
+  preserved.
+- **Execution authority:** the owner's approved continuation covers bounded
+  remediation and return to the originating Change Review.

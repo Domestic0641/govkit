@@ -169,3 +169,22 @@ The next eligible workflow is separately owner-authorized Change Execute for
 remains untouched and ineligible for execution until this prerequisite is
 delivered, reviewed, accepted, and completed, followed by its own authorized
 Change Update and Plan Review.
+
+## Change Review correction — accepted-spec synchronization
+
+- **Source:** Change Review Finding 1 at delivery checkpoint `693fb51`.
+- **Owner decision:** approved by “Continue yes.”
+- **Protected-meaning effect:** preserve all nine behavior changes and complete
+  deltas, but make OpenSpec archive the sole accepted-spec synchronization
+  path. Execution removes the parser-inert abbreviated accepted-spec preambles
+  and does not replace them with direct edits.
+- **Changed planning surfaces:** Design Migration Plan step 1 and task 2.2.
+- **Preserved meaning:** canonical rule ownership, all requirements and
+  scenarios, bounded regressions, roadmap sequence, integrity safeguards,
+  Human Acceptance, and exclusion of `define-preflight-task-contract`.
+- **Invalidated proof:** earlier task 2.2 completion and accepted-spec delivery
+  claim. All other focused proof remains applicable.
+- **Required proof:** strict validation plus a temporary-copy archive showing
+  each added requirement and scenario exactly once in its accepted capability.
+- **Return route:** Plan Review, then bounded Change Execute remediation, then
+  the originating Change Review.

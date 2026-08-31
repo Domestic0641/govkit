@@ -17,7 +17,8 @@
   retain complete deltas for archive-time synchronization; revise task wording
   and proof accordingly; verify each archived requirement and scenario appears
   exactly once in a temporary copy.
-- **Status:** pending owner decision.
+- **Status:** owner approved the recommended correction; routed through Change
+  Update and Plan Review before bounded execution.
 
 ## Review Finding 2 — regression suite is absent from the release inventory
 
