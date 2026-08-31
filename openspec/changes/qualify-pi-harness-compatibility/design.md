@@ -1,0 +1,145 @@
+## Context
+
+See [proposal.md](proposal.md) for the outcome. The owner authorized this as a standalone change subordinate to practical harness portability; no active roadmap materially applies. The adopted advisory evidence is the intact harness-experiments packet, while accepted specifications and the four delta capabilities remain normative.
+
+At baseline `86dfbd3c32556b8d0a5303c014e03ba9ca691bde`, the installed runtime is `@earendil-works/pi-coding-agent` 0.84.1 and the npm registry reports 0.84.4 as current. The 0.84.4 package tarball and its declared source repository, [earendil-works/pi](https://github.com/earendil-works/pi), were inspected on 2026-08-31 as the authoritative current sources for package behavior. Their packaged documentation states that Pi loads root/ancestor `AGENTS.md`, trusted project `.agents/skills`, explicit tool allowlists, `--no-session`, model and thinking inputs, extensions, read-only tool factories, and subprocess/RPC mechanisms. The installed 0.84.1 package documents the same relevant discovery and CLI controls. The current machine has not yet supplied confirmatory cold-session, child-containment, or end-to-end OSGK results, so those claims remain planned observations.
+
+Historical OpenSpec 1.8 evidence proves that Pi 0.84.1, the authenticated `openai-codex` provider, `gpt-5.6-terra`, and medium thinking passed the generated workflow matrix and representative custom-skill refusals. It also explains why Pi was supported but not selected. That evidence does not qualify current ordinary shared-root discovery or isolated Stage 1.
+
+The existing rule owners are deliberately retained:
+
+- `review-and-response.md` owns Stage 1 triggers, packet, dispatch procedure, advisory return, fallback, and Stage 2 handoff;
+- `isolated-agent-profiles.md` owns harness/profile mapping, model selection, validation, and selected/requested/actual truth;
+- the OpenSpec runtime compatibility contract owns generation candidates, supported tools, selected tools, and discovery facts;
+- the distribution boundary owns kit payload membership; and
+- Toolkit Sync owns target assessment, approved projection, validation, recovery, and checkpointing.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Establish the smallest truthful Pi support result: ordinary governed work, sanctioned web research for governed Explore, sanctioned isolated Stage 1, and Fresh Reader where the evidence gate passes.
+- Use one change because research, qualification, normative correction, optional narrow adapter, distribution, documentation, and proof are dependency closure for one present compatibility outcome.
+- Make every negative or partial result explicit relative to the confirmed outcome and preserve the manual packet fallback.
+- Start validation where a real Pi user starts: trust the repository, receive ordinary Direction, discover instructions/skills/state, and continue without Codex session state.
+
+**Non-Goals:**
+
+- Automation parity with Codex, arbitrary providers/models, generic workers, planning/execution workers, a harness broker, daemon, persistent Pi sessions, cross-vendor dispatch, broad CLI work, Toolkit Sync redesign, or global Pi lifecycle/configuration management.
+- Promotion of the broader portability improvement into a roadmap or support for any additional harness.
+
+## Decisions
+
+### 1. Use one evidence-gated change, not an experiment change followed by an implementation change
+
+The experiment has no independent user value: its only purpose is to decide which minimum implementation can establish the same Pi compatibility result. Keeping it in one change lets one reviewed execution freeze the claims, qualify the apparatus, run the tranche, implement only the supported branch, and prove the complete result.
+
+The gate is still a real stop. A negative result that rules out configuration and a narrow adapter does not complete the outcome and does not authorize another architecture. It ends execution with preserved evidence and a separate owner consideration. Splitting now would create an experiment whose acceptance could be mistaken for compatibility and would require the later plan to repeat the same decision boundary.
+
+Alternative rejected: two preplanned changes. Reconsider only if execution proves the qualification cannot be contained or interpreted safely inside the reviewed task/evidence boundary.
+
+### 2. Separate ordinary Pi compatibility from OpenSpec generation selection
+
+The first tranche uses a trusted fresh Pi context to observe `AGENTS.md`, canonical OSGK skills, generated OpenSpec skills, status/preflight, repository-backed frame reconstruction, and sanctioned web research during governed Explore. Passing shared-root discovery corrects the stale `.pi/skills` mapping and leaves `selectedTools: ["codex"]` unchanged. Failure stops for Change Update and renewed review; it does not activate a generation migration.
+
+Explore web access belongs to the ordinary operating Pi context. It does not grant network, shell, or additional tools to the isolated Stage 1 or Fresh Reader child.
+
+`selectedTools` is a source-generation and installer-projection input, not a harness-support badge. Adding Pi for visual symmetry would cause duplicate generation/projection work without advancing the objective. It becomes eligible only if a real cold run proves Pi-specific generation is required.
+
+Alternative rejected: preemptively select Pi or duplicate every skill under `.pi/skills`.
+
+### 3. Replace the implementation-specific dispatch phrase at its canonical owner
+
+`review-and-response.md` will say that isolated Stage 1 uses exactly one sanctioned, validated, profile-mapped mechanism of the active harness. It will continue to prohibit the operating agent from direct CLI/agent invocation. `isolated-agent-profiles.md` will define the Pi mapping and runtime truth. Lifecycle skills will link to that rule and retain only local action statements; they will not each restate the procedure.
+
+For Codex, the qualified mapping remains one internal subagent. For Pi, a registered mechanism may internally create exactly one no-session Pi child. Process identity is implementation evidence, not the safety invariant.
+
+Alternative rejected: waive the existing rule for Pi or copy Pi-specific procedure into each review skill.
+
+### 4. Qualify supported Pi configuration before writing an adapter
+
+The apparatus will first attempt a profile-constrained use of current Pi primitives. The candidate surface is conceptually `osgk_isolated_review(packet, model, reasoning)` regardless of whether configuration alone or an extension supplies it. Parent-visible inputs cannot select an agent, tools, cwd, task count, chain/parallel mode, session continuation, or another harness.
+
+The child receives a generated immutable packet representation and a fixed system/profile instruction. It runs with no session and an enforced read-only tool set (`read`, `grep`, `find`, `ls`, or a smaller sufficient set); write, edit, unrestricted shell, arbitrary extension/tool activation, and project-agent selection are unavailable. The runner records exit/termination, sanitized configuration facts, one validated output, and cleanup.
+
+If supported configuration cannot close one concrete semantic gap, a repository-owned extension may be implemented. It must use current supported Pi extension/SDK/CLI surfaces, pin its compatibility boundary, and expose only the narrow schema above. Extension code is trusted code with host permissions, so its value is containment of the child contract, not a sandbox claim.
+
+Alternatives rejected: stock Pi's general subagent example, because it exposes agent selection, parallel/chain, cwd, and broad tools; generic extraction of a worker runtime; direct operating-agent invocation of `pi`; and cross-harness fallback.
+
+### 5. Use bounded technical qualification, not experiment infrastructure
+
+Source/runtime inspection and deterministic boundary checks select configuration-only, the declared narrow adapter, or stop before the integrated run. At most one disposable feasibility probe may answer that selection question, and it is excluded from acceptance evidence. After selection, one mechanism is frozen and one integrated Pi journey is admitted. There is no scorer, experiment-generation state machine, stochastic retry policy, generic runner, repair framework, or broad malformed-input matrix. A semantic gap in the admitted run stops for Change Update and renewed review.
+
+This corrects the documented proportional-testing failure mode: the earlier apparatus grew from 423 to 1,634 runner lines, 224 to 1,012 test lines, and 24 to 66 cases while no generation reached decision-bearing action. Here each check maps directly to a support promise: discovery and Explore web access; one-child isolation and read-only containment; output/failure/cleanup; Fresh Reader separation; manual fallback; or cold repository-backed continuation. Other checks are out of scope.
+
+### 6. Treat runtime configuration truth conservatively
+
+The record separates owner-selected, requested, Pi-resolved/selected, and independently observed facts. CLI arguments, child JSON events, package/runtime version output, process identity, and provider usage metadata are used only for the facts they actually establish. If actual reasoning or model identity is not independently observable, it remains unavailable. The route may proceed only if the support claim does not depend on the unavailable value; otherwise it fails closed.
+
+No credential values, raw private prompts, unrelated environment details, or full transcripts enter evidence. The smallest checkable event/output fragments and hashes are retained.
+
+### 7. Keep distribution conditional and reuse Toolkit Sync
+
+Configuration-only success changes no payload. If one narrow extension is required, its canonical source is `.openspec-kit/pi/extensions/osgk-isolated-review.ts` and its managed project-local projection is `.pi/extensions/osgk-isolated-review.ts`. Pi loads it only after explicit project trust. Existing Toolkit Sync operations own identity/hash, install, recognized-current upgrade, collision/drift refusal, removal, recovery, and cleanup. `.openspec-kit/distribution.txt` remains unchanged because its existing `.openspec-kit/` namespace entry already includes the source.
+
+Toolkit Sync does not install or update Pi, set trust, manage credentials, or change global Pi settings. A user must already provide Pi and credentials and approve project trust. The installed documentation states those genuine user responsibilities; reproducible projection and validation remain system work.
+
+Alternative rejected: add a separate installer or redesign selected-tool topology.
+
+### 8. Require Fresh Reader without enlarging the primitive
+
+Pi Fresh Reader is part of the qualified result. It uses the same sanctioned primitive as Stage 1 with its own fixed profile, restricted documentation packet, model policy, labeled output, and failure semantics. If that mechanical mapping requires a second mechanism or materially broader runtime architecture, the change stops.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence 1: Current Pi identity, discovery, and Explore web access
+
+Record installed and current Pi identity, source, trust mode, and a fresh no-session run. Show root `AGENTS.md`, both shared skill families, exact OpenSpec status/preflight, repository-backed lifecycle state, and one governed Explore lookup with current web evidence and source provenance. Expected result: `.agents/skills` works and `.pi/skills` plus `selectedTools` remain unnecessary. Discovery failure stops for Change Update and renewed review.
+
+### Automated Evidence 2: Focused deterministic boundary checks
+
+Check only the narrow schema, rejection of agent/tool/cwd/task widening, one no-session child, unavailable write/edit/shell paths, packet confinement, malformed output, nonzero exit, timeout/cancellation, cleanup, and clean tree/checkpoint. If no adapter is needed, adapter installation tests are not built.
+
+### Automated Evidence 3: One integrated Pi review journey
+
+Run the selected mechanism once in a representative bounded Pi workflow, invoking Stage 1 and the separate Fresh Reader profile where their real triggers apply. Inspect tree/checkpoint, processes, tools, packet identities, session flags, configuration facts, labeled outputs, termination, and cleanup. Each invocation must create exactly one fresh read-only child. A semantic failure stops; it is not retried.
+
+### Automated Evidence 4: One injected failure and manual fallback
+
+Inject one controlled child failure and verify termination, cleanup, and return of the complete frozen manual packet without in-context substitution. Compare boundary, labels, limitations, and owner steps—not prose or finding count.
+
+### Automated Evidence 5: One joined portability scenario
+
+Start from a fresh non-Pi checkpoint, resume in fresh Pi with repository state and ordinary Direction only, perform the representative bounded workflow including applicable review profiles or truthful fallback, then checkpoint and resume in another fresh environment without Pi history.
+
+### Automated Evidence 6: Conditional adapter projection and focused regression
+
+If an adapter exists, run focused containment plus existing Toolkit Sync inventory, install, recognized-current upgrade, collision/drift, removal/recovery, and cold-discovery checks. Otherwise prove those surfaces unchanged. Run focused existing regressions for Codex review, manual fallback, generated workflow integrity, and installation safety.
+
+### Human Acceptance 1: Pi compatibility outcome and limitation
+
+After Change Review, the owner inspects the evidence summary and performs the documented ordinary Pi entry plus one isolated-review or fallback interaction. Expected result: the owner confirms that practical governed work and the claimed Stage 1 route are understandable and usable, and that limitations do not hide Codex dependency. Timing: after independent Change Review and remediation.
+
+### Human Acceptance 2: Minimum architecture and truthful support claim
+
+After Change Review, the owner confirms that the result contains no generic orchestration or unnecessary selected-tool/skill duplication, and accepts either the exact qualified Pi support boundary or the fail-closed conclusion that the outcome was not achieved. A negative conclusion does not count as compatibility acceptance or change completion. Timing: before completion/archive.
+
+## Risks / Trade-offs
+
+- **Pi extension trust is host-level rather than sandboxed** → expose one fixed schema, keep project-local installation explicit, eliminate shell/write tools from the child, test bypasses, and avoid claiming a security sandbox.
+- **Model/reasoning “actual” may be unobservable** → separate requested/selected/observed, narrow the claim, and fail closed when the claim depends on unavailable evidence.
+- **Current package 0.84.4 differs from installed 0.84.1** → record both, run direct checks against the execution version, and define version requalification triggers instead of generalizing across releases.
+- **A live model result is nondeterministic** → assess only invariant behavior and observable containment, not exact prose or finding count; use one admitted journey and no selective reruns.
+- **Conditional tasks can become hidden scope** → every branch has an explicit entry condition, unchanged-surface proof, and stop; no branch may silently broaden the parent objective.
+- **One change can become too large** → stop immediately if qualification requires materially broader architecture; do not split or continue without separate owner consideration.
+
+## Migration Plan
+
+1. Freeze and qualify the first-tranche apparatus without changing normative support claims.
+2. Run ordinary discovery and constrained Stage 1 qualification.
+3. Select exactly one reviewed branch: configuration-only mapping, one narrow adapter, or fail-closed stop.
+4. On a passing branch, update canonical standards/spec-owned surfaces, then conditional distribution/Toolkit Sync surfaces and documentation.
+5. Run conformance, adversarial, cold-resumption, real-workflow, focused regression, and documentation checks.
+6. Roll back through ordinary Git restoration of change-owned files. Installation canaries use existing Toolkit Sync recovery; no global Pi state is mutated by this change.
+
+The active improvement packet is adopted intact at `improvements/archive/2026-08-31-harness-experiments/` with its advisory status preserved and linked from this plan.
