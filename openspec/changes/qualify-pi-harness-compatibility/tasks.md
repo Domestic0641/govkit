@@ -37,7 +37,7 @@
 ## 6. Validate the complete portability result
 
 - [ ] 6.1 Inject one child failure and prove termination, cleanup, and complete manual-packet return; compare boundary and labels without scoring prose or finding count.
-- [ ] 6.2 Run one joined scenario: fresh non-Pi checkpoint to fresh Pi, representative bounded workflow with Stage 1 and Fresh Reader when triggered, then checkpoint to another fresh environment.
+- [ ] 6.2 Run one joined scenario: fresh non-Pi checkpoint to fresh Pi, representative bounded workflow with real triggers that invoke both Stage 1 and Fresh Reader, then checkpoint to another fresh environment.
 - [ ] 6.3 Run focused governed-review/profile, compatibility, conditional adapter/Toolkit Sync, link, generated-content, and strict OpenSpec checks. Create no new test framework.
 - [ ] 6.4 Apply Documentation's in-context writing evaluation and use qualified Fresh Reader when its existing trigger requires it.
 - [ ] 6.5 Do not complete unless ordinary Pi, governed Explore web research, sanctioned Pi Stage 1, and Pi Fresh Reader succeed within the reviewed boundary.
