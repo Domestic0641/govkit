@@ -353,10 +353,10 @@ test('formatting recovery is exact and rejects unresolved or meaning-changing re
 
 test('lifecycle duties use the canonical method and direct distribution', () => {
   for (const body of lifecycle) assert.match(body, /experiment-readiness method/u);
-  assert.match(lifecycle[0], /before building, and what must pass before scoring/u);
-  assert.match(lifecycle[1], /may not add\s+a missing scoring rule by hand/u);
-  assert.match(lifecycle[2], /source information to check each calculation/u);
-  assert.match(lifecycle[3], /applied a missing scoring rule by hand/u);
+  assert.match(lifecycle[0], /evidence-method selection and conditional Proof Method/u);
+  assert.match(lifecycle[1], /linked\s+standard owns the specialist checks/u);
+  assert.match(lifecycle[2], /parent-relative reset/u);
+  assert.match(lifecycle[3], /Reuse prior evidence/u);
   assert.match(distribution, /^\.agents\/skills\/osgk-\*\/\s*$/mu);
   assert.doesNotMatch(distribution, /\.openspec-kit\/skills/u);
 });

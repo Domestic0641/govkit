@@ -180,10 +180,56 @@ only where the forensic evidence demonstrates a gap:
 12. A broader suite requires a named shared-surface or integration risk
     introduced since the last relevant broader pass. Reuse prior broad evidence
     while its assumptions and covered surfaces remain unchanged.
+13. Stage 2 separates review findings into outcome blockers, independently
+    valuable follow-up work, and optional assurance. Only the first category is
+    presumed necessary for plan stability; the others require an explicit
+    reason when they are promoted into the current correction.
+14. Before requiring new proof infrastructure, compare it with the smallest
+    faithful real observation. A validator, scorer, experiment framework, or
+    dedicated execution venue must protect a material risk that the bounded
+    observation cannot adequately expose.
+15. When the owner reports that testing or evidence machinery has displaced the
+    practical outcome, reassess proof scope and present the minimum safe path.
+    Do not interpret that feedback as permission to omit material safety,
+    permission, privacy, or correctness proof.
 These rules must not create a large per-test bureaucracy. A short rationale in
 the plan and evidence record is enough for ordinary checks. Detailed cost and
 alternative analysis belongs only to materially expensive fixtures or test
 families.
+
+## Review-driven scope expansion trace
+
+A sanitized installed-project correction began with three concrete Windows
+failures: a work laptop could not find an installed VPN client because discovery
+used only `PATH`; a managed RDP session was classified as a laptop and therefore
+received an inapplicable VPN blocker; and a batch launcher emitted a nonfatal
+missing-label warning. The smallest useful proof was a focused code/test repair
+followed by one bounded launcher smoke run on each already available Windows
+environment.
+
+Plan Review instead returned five plan-stability findings. In addition to the
+three reported behaviors, it required removal of an unrelated persistent
+console setting, a formally qualified Windows proof venue, implementation and
+known-answer testing of an acceptance validator/scorer, stronger executable-
+path trust controls, and narrower acceptance terminology. The technical
+observations had value, but their combined treatment made every concern part of
+one prerequisite correction and obscured the original operating problem. The
+owner then explicitly identified the testing process as out of control.
+
+The reusable lesson is not to suppress reviewer findings. It is to disposition
+them proportionally. Stage 2 should first identify the minimum correction and
+evidence necessary to answer the owner-visible decision. It should then ask of
+each additional finding: does this block safe correction now, does it belong in
+a separately governed follow-up, or is it an optional assurance improvement?
+Promotion into the current plan requires a concrete consequence of deferral.
+The existence of a new testing mechanism is not evidence that the mechanism is
+needed.
+
+This trace is limited to one installed-project review episode. It does not
+establish that real Windows execution, executable-path safety, persistent
+configuration controls, or truthful acceptance labels are generally optional.
+It establishes that their relevance and required timing must be tied to the
+specific decision and risk rather than accumulated automatically.
 
 ## Remote-feasibility evidence trace
 
