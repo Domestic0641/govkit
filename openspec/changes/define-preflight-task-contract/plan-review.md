@@ -2,235 +2,201 @@
 
 ## Review Preflight
 
-- **Entry provenance:** Automatic from Change Initiate, followed by automatic
-  return from one bounded Change Update.
+- **Entry provenance:** Automatic from Change Initiate, followed by bounded
+  Change Update returns for Review Findings 1–3, owner Feedback Item 1, and the
+  final owner-directed simplification.
 - **Roadmap relationship:** Item 4, “Define and synthetically qualify the first
   task-contract candidate,” in
   [`roadmaps/deterministic-governance-action-packets-roadmap.md`](../../../roadmaps/deterministic-governance-action-packets-roadmap.md#4-define-and-synthetically-qualify-the-first-task-contract-candidate).
 - **Immutable run base:** `9b656dbb575f75af8c44adef74e70aa79a9886b3`.
-- **Initial plan checkpoint:**
-  `0f0995fb25ff2867873decc17fcdba4cdf797c81`.
-- **Corrected plan checkpoint:**
-  `41b98e738d8ce9dee4047219e99ea0805a3831c7` before this record.
-- **Prior stable reviewed-plan checkpoint:**
-  `b8ff5d0f5ec462f27b8186c29826411d747584a5`, before the later owner-approved
-  fact-use and supervised-translation correction.
-- **Review baseline:** New plan target; no prior independently reviewed plan
-  checkpoint. The stable reviewed roadmap and minimum-architecture review at
-  `9b656db` are the protected strategic baseline.
+- **Prior published reviewed plan:**
+  `b8ff5d0f5ec462f27b8186c29826411d747584a5`.
+- **Latest stable predecessor:**
+  `86dfbd3c32556b8d0a5303c014e03ba9ca691bde`.
+- **Checkpoint relationship:** The published predecessor remains preserved;
+  later corrections use linked consolidated `update:` successors. The final
+  reviewed checkpoint is reported in the workflow handoff.
 - **Schema state:** OpenSpec `1.8.0`, healthy repository root,
-  `spec-driven`, `isPlanningComplete: true`; proposal, delta specification,
-  design, and tasks resolve at their schema-reported paths.
-- **Record path:**
-  `openspec/changes/define-preflight-task-contract/plan-review.md`.
-- **Changed plan paths:** `.openspec.yaml`, `proposal.md`, `design.md`,
-  `tasks.md`, and
-  `specs/governance-action-qualification/spec.md` within this change.
-- **Direct effect:** Establish an Apply-ready plan for one candidate-specific,
-  five-field shadow `plan-review.preflight` contract, fixed synthetic
-  qualification, and the minimum correction required for its reused
-  reviewer-configuration fact.
-- **Implemented labels:** Initial Change Initiate plan; Review Findings 1–3
-  corrected through bounded Change Update.
-- **Affected surfaces:** Governance qualification behavior, candidate task
-  definition and command boundary, deterministic supplier compatibility,
-  typed Preflight result and Stage 1 handoff, fixture-specific evidence
-  scoring, generated qualification projections, maintainer documentation,
-  rollback, proof, and later Item 5 eligibility.
-- **Preserved claims:** Written Preflight and Stage 1 remain authoritative;
-  Governance owns the reliable frame; `frameRef` remains opaque provenance;
-  semantic judgments remain agent-owned; the generic v0 shape has only five
-  fields; no operational shadow, activation, effect, persistence,
-  orchestration, generic runtime, generic scorer, or mechanically resolved
-  rule delivery is included.
-- **Invalidated claims:** The initial plan's noncanonical coverage/rigor enum,
-  trust in the substrate's incorrect `max` reviewer value, and unvalidated
-  fresh-agent pass aggregation were invalidated and replaced at `41b98e7`.
-- **Evidence dependencies:** Current plan artifacts; accepted
-  `governance-action-qualification` specification; current qualification
-  manifest, validator, projections, tests, and guide; canonical Governance,
-  Plan Review, isolated-profile, evidence, documentation, architecture,
-  roadmap, and operations standards; reviewed roadmap/support material.
-- **Overlap:** No other active OpenSpec change exists. Item 5 remains a later,
-  separately authorized roadmap item.
-- **Limitations:** No candidate implementation or synthetic runtime result
-  exists yet. Actual isolated Stage 1 runtime identity was unavailable.
+  `spec-driven`, and every schema-reported artifact complete.
+- **Current plan paths:** `.openspec.yaml`, `proposal.md`, `design.md`,
+  `tasks.md`, and `specs/plan-review-preflight-task/spec.md` within this change.
+- **Direct effect:** Plan one candidate-specific five-field shadow Preflight
+  task, one narrow task capability, fixed supervised synthetic qualification,
+  and the minimum existing reviewer-value prerequisite fix.
+- **Preserved protected meaning:** Written Preflight and Stage 1 remain
+  authoritative; Governance owns the reliable frame; semantic Preflight
+  judgments remain agent-owned; ordinary canonical references replace rule
+  bindings; there is no typed frame, persistence, orchestration, action,
+  receipt, registry, generic runtime, or genuine operational shadow; Item 5
+  remains separate.
+- **Evidence dependencies:** Current plan; accepted
+  `governance-action-qualification` contract and implementation; reviewed
+  roadmap/support material; canonical Governance, review, isolated-profile,
+  evidence, architecture, documentation, roadmap, and operations standards.
+- **Overlap:** No other active change overlaps Item 4. The current branch
+  preserves the published reviewed predecessor and contains only linked plan
+  corrections.
+- **Limitations:** No candidate code or behavioral qualification evidence
+  exists. Actual identity of the initial isolated reviewer was unavailable.
 
-## Review calibration and Stage 1 selection
+## Review calibration
 
-- **Initial coverage:** `new`, because this target had no prior reviewed plan.
-- **Initial rigor:** Focused. The plan is consequential and has bounded
-  architecture, supplier, and evidence-readiness risks, but the owner and
-  reviewed roadmap already froze the candidate, sequence, and minimum-v0
-  architecture.
-- **Initial Stage 1 mode:** Isolated, read-only, one shot, because automatic
-  new Plan Review with Focused rigor requires isolation.
-- **Owner selection source:** Current owner Direction: “use sol medium for
-  review.”
-- **Selected/requested reviewer:** `gpt-5.6-sol`, reasoning `medium`.
-- **Actual reviewer identity:** Unavailable from an independent runtime source.
-- **Correction-return coverage:** `bounded`; only the four existing planning
-  artifacts changed, protected meaning remained stable, and every affected
-  claim was directly recheckable.
-- **Correction-return rigor and mode:** Focused, context-integrated. The same
-  governed run permits no second isolated Stage 1 for this target and baseline.
+- **Initial review:** Automatic, `new`, Focused, isolated Stage 1 using the
+  owner-selected `gpt-5.6-sol` with medium reasoning. Actual runtime identity
+  was unavailable.
+- **Correction returns:** `bounded`, Focused, context-integrated. Canonical
+  review rules prohibit another isolated Stage 1 for this same target and
+  baseline.
+- **Current recheck:** Presiding-context review of only the owner-directed
+  simplification and its directly affected capability, interface, proof, and
+  documentation surfaces.
 
-## Isolated Stage 1 result
+## Preserved initial findings
 
 ### Review Finding 1 — Use canonical Preflight classifications
 
-- **Claim:** The initial result schema used coverage and rigor values that
-  could not represent the authoritative Plan Review classifications or the
-  `unbounded` stop.
-- **Affected surfaces:** Result schema, completion validation, fixtures, and
-  Stage 1 handoff.
-- **Evidence:** The Plan Review standard requires coverage `new`, `bounded`,
-  `effectively new`, or `unbounded` and rigor `Verification`, `Focused`,
-  `Deep`, or `Adversarial`.
-- **Stage 2 disposition:** Accepted as a bounded plan defect.
-- **Correction:** The delta and design now use those exact canonical values,
-  make `unbounded` fail closed before dispatch, and require conditional tests
-  for every mode-changing provenance/coverage/rigor combination.
-- **Bounded recheck:** Resolved. No roadmap or protected-outcome effect.
+The initial plan used noncanonical coverage and rigor values. The plan still
+uses exactly `new`, `bounded`, `effectively new`, or `unbounded` and
+`Verification`, `Focused`, `Deep`, or `Adversarial`. `unbounded` cannot claim a
+Stage-1-ready result. The final correction removes only duplicated routing-
+matrix validation; it does not change the canonical values or agent duty.
+
+**Disposition:** Resolved and preserved.
 
 ### Review Finding 2 — Close the reviewer-value supplier dependency
 
-- **Claim:** The reused qualification substrate currently accepts reasoning
-  `max`, although the canonical isolated-profile standard explicitly supports
-  only `low`, `medium`, `high`, and `xhigh`.
-- **Affected surfaces:** Existing qualification manifest/projections/test,
-  preparation trust boundary, fixtures, and documentation plan.
-- **Evidence:** Direct comparison of the isolated-agent profile with
-  `.openspec-kit/lib/governance-qualification/manifest.mjs` and the existing
-  focused test exposed a source-text false positive.
-- **Stage 2 disposition:** Accepted as the smallest dependency-closure fix
-  required before the candidate may trust this supplier.
-- **Correction:** The plan now limits implementation to removing `max`,
-  regenerating existing projections, and strengthening the exact-set test. It
-  explicitly rejects broader catalog redesign.
-- **Bounded recheck:** Resolved. The correction is necessary and smaller than
-  a candidate-local competing profile rule.
+The existing substrate admits reasoning `max`, while the canonical profile
+supports only `low`, `medium`, `high`, and `xhigh`. The final plan retains only
+removal of `max`, regeneration of the existing projections, and the smallest
+exact-set regression. It expressly rejects catalog redesign.
 
-### Review Finding 3 — Check every qualification response end to end
+**Disposition:** Resolved and preserved under the existing neutral fact owner.
 
-- **Claim:** The initial plan froze answers and checklists but did not define
-  checked validation, scoring, and terminal admission for the comprehension,
-  mixed-case Stage 1, and independent-verifier responses.
-- **Affected surfaces:** Fixture shapes, candidate-specific qualification
-  code/tests, evidence tasks, and acceptance.
-- **Evidence:** The experiment-readiness method requires every
-  decision-changing response to pass a defined validator, scorer, and final
-  admission rule, including malformed and contradictory known answers.
-- **Stage 2 disposition:** Accepted as a bounded evidence-integrity defect.
-- **Correction:** The plan now requires three fixture-specific typed
-  validators/scorers and one terminal `pass`/`fail`/`inconclusive` aggregator,
-  with known-good, wrong, missing, malformed, contradictory, inconclusive, and
-  wrongly admitted tests. It prohibits a reusable or generic scoring system.
-- **Bounded recheck:** Resolved. The task-specific checked path is the simplest
-  credible complete alternative.
+### Review Finding 3 — Check qualification evidence end to end
 
-## Final Stage 1 and Stage 2 assessment
+The initial plan did not mechanically connect fresh-agent evidence to the Item
+4 conclusion. The final plan preserves one checked end-to-end path but replaces
+three scorer abstractions and a broad malformed matrix with one small
+candidate-specific checker. It validates response shapes, compares the frozen
+decision-relevant answers, detects missing/malformed/contradictory evidence,
+checks the seeded defect and verifier verdict, and returns `pass`, `fail`, or
+`inconclusive`.
 
-The bounded recheck found no new material defect. The corrected plan preserves
-the roadmap's objective-to-change outcome and closes the change outcome through
-definition, preparation, semantic agent execution, strict completion,
-synthetic qualification, documentation, evidence, and rollback. It also
-preserves the minimum-sufficiency hierarchy: every new field and module has a
-concrete first-candidate requirement, existing repository mechanisms are
-reused where sufficient, task-specific procedure/schema remains preferred,
-and all elegance-only extensions are deferred.
+**Disposition:** Resolved with a simpler complete mechanism.
 
-The delta remains archive-applicable: it adds uniquely named requirements and
-does not partially replace an accepted requirement. Documentation ownership is
-explicit, including the generated projection changed by the substrate fix.
-The evidence plan states the decision each result can change, pre-build and
-pre-score gates, typed validation/scoring, runtime-setting truth, privacy-safe
-retention, no-retry behavior, terminal aggregation, and stopping condition.
+## Preserved owner Feedback Item 1
 
-Review Findings 1–3 were resolved at the first stable checkpoint. The later
-owner feedback below supersedes that checkpoint's execution readiness until
-its bounded correction and recheck complete.
+The owner required facts to be referenced at their procedure-use point and the
+complete written Preflight translation to be human-supervised. The final plan
+retains a fixture-local bidirectional trace and explicit owner or designated-
+maintainer acceptance before behavioral qualification. The trace remains
+evidence, not a sixth task field, rule binding, runtime input, or policy owner.
 
-## Feedback Item 1 — Colocate fact use and supervise Preflight translation
+**Disposition:** Resolved and preserved.
 
-- **Source:** Owner feedback and subsequent explicit approval.
-- **Concern:** The prior plan supplied the complete qualification report and
-  explained fact roles outside the procedure. That duplicated task meaning and
-  did not prove that the complete written Preflight had been deliberately
-  translated and human-supervised.
-- **Protected meaning affected:** Agent-readable resolved inputs, procedure
-  authorship, qualification readiness, and evidence integrity.
-- **Preserved meaning:** Exactly five generic task fields; ordinary canonical
-  rule references; existing neutral fact substrate; candidate-specific
-  prepare/complete; agent-owned semantic judgment; no rule bindings,
-  projection framework, generic engine, operational shadow, Stage 1, or Stage
-  2 implementation.
-- **Stage 2 disposition:** Accept as a bounded required correction. The roadmap
-  already requires selected facts rather than catalog dumping, and explicit
-  human supervision strengthens translation proof without adding a runtime
-  abstraction.
-- **Owner-approved correction:** Declare only invocation, primary facts, and
-  conditional diagnostics in `inputs`; state each fact's use and consequence
-  at the applicable procedure step; add a fixture-local bidirectional trace
-  from every authoritative Preflight obligation to candidate steps and back;
-  require explicit owner or designated-maintainer translation acceptance
-  before any fresh-agent or synthetic scoring; and validate fact selection,
-  diagnostic triggers, links, judgments, stops, outputs, and Stage 1 handoff.
-- **Affected paths:** Existing `proposal.md`, `design.md`, `tasks.md`, delta
-  specification, and this review record only.
-- **Roadmap effect:** None. This correction implements the roadmap's existing
-  fact-selection and complete-task boundaries.
+## Final simplification — Corrections 1–8
 
-## Final bounded recheck after Feedback Item 1
+### Correction 1 — Select task inputs
 
-The corrected plan no longer exposes the entire qualification report to the
-agent. It names ten primary structural facts and four conditional diagnostic
-groups, gives each diagnostic an exact activation condition, and keeps the
-complete report internal to candidate-specific preparation. Input declarations
-own shape, source, availability, and limitation; the procedure owns use,
-consequence, judgment, stop, and output at the point they matter.
+**Adopted.** Prepare keeps the full qualification report internal and projects
+four task-specific inputs: target identity, plan structure, required planning
+objects, and reviewer configuration. Runtime, Doctor, template, detailed task,
+and provenance facts appear only for a named diagnosis or procedure step. No
+generic projection framework is planned.
 
-The fixture-local translation trace is evidence only. It is not a sixth task
-field, runtime input, rule binding, policy owner, or generic projection. The
-explicit human gate occurs after static freeze and before behavioral scoring,
-and absence or ambiguity stops qualification. Static bidirectional checks,
-human supervision, fresh comprehension, fixed synthetic execution, mixed-case
-Stage 1, independent verification, and terminal aggregation now form one
-complete evidence chain.
+### Correction 2 — Remove result/handoff duplication
 
-The correction preserves the minimum-sufficiency rule: fixed field selection
-and a fixture-local trace meet the concrete first-candidate need, while a
-generic fact selector, translation system, or registry remains deferred. No
-new material defect, strategic choice, roadmap effect, or owner decision
-remains. Review Findings 1–3 and Feedback Item 1 are resolved. The corrected
-plan is stable and Apply-ready.
+**Adopted.** One typed result owns status, blockers, coverage, rigor, Stage 1
+mode, one `reviewPacket`, and one Stage 1 canonical reference. The result's
+packet is the structural handoff; no parallel `preflight.*` or
+`stage1Handoff` copy remains.
+
+### Correction 3 — Keep complete structural
+
+**Adopted.** Completion validates identity, prepared-target agreement, fields,
+enums, contract uniqueness, blocker/ready-packet conditions, the Stage 1
+reference, and the directly impossible `unbounded`-ready combination. The
+agent applies canonical routing; fixed cases and independent verification test
+its correctness. Completion does not encode the routing matrix.
+
+### Correction 4 — Reduce scoring apparatus
+
+**Adopted.** One small local checker replaces separate scorers and aggregator.
+It covers only failures that could wrongly admit Item 4 or hide a material
+failure. All roadmap-required qualification stages remain.
+
+### Correction 5 — Correct capability ownership
+
+**Adopted.** New capability `plan-review-preflight-task` owns the task layer.
+The accepted `governance-action-qualification` capability remains neutral and
+owns only its existing fact contract. Its reviewer-value implementation fix
+needs no behavior delta because the accepted contract already requires exact
+canonical support.
+
+### Correction 6 — Minimize invocation
+
+**Adopted.** The caller supplies only `change` and
+`reviewEntryProvenance`. Candidate-specific prepare knows task identity/version
+and internally supplies the adapter's required opaque correlation label. The
+label is not authority, a frame object, or an agent responsibility.
+
+### Correction 7 — Complete against the packet
+
+**Adopted.** The interface is `complete(preparedPacket, candidateResult)`.
+The packet remains ephemeral or fixture-local; no run ID, receipt, store,
+database, or hashing system is introduced.
+
+### Correction 8 — Reference Stage 1 instead of copying it
+
+**Adopted.** The result contains one ordinary canonical Stage 1 reference and
+states that its structural packet does not narrow or replace the authoritative
+procedure. The duplicated semantic-obligation list is removed. The mixed case
+is the principal behavioral proof.
+
+## Architecture, archive, and minimum-sufficiency recheck
+
+The new capability is the smallest coherent ownership boundary because the
+accepted qualification capability explicitly excludes semantic Plan Review
+judgment and Stage 1 handoff behavior. A generic task capability would be too
+broad. The new delta contains only the candidate's five-field definition,
+projection, single result, structural completion, and qualification behavior,
+so archive applicability is coherent and uniquely named.
+
+Every remaining module has a direct Item 4 need: one definition, one
+candidate-specific task module/command, one translation trace, three fixtures,
+one qualification checker, focused tests, evidence, and one documentation
+section. Removing any would prevent preparation, structural completion,
+supervised translation, a required synthetic case, checked admission, or
+maintainer use. Generic extraction remains deferred.
+
+The final plan distinguishes interface validation from Governance judgment.
+Completion prevents malformed or internally impossible results; the agent and
+linked canonical procedure own semantic coverage, rigor, routing, authority,
+and packet-sufficiency judgments. Qualification evidence checks that behavior
+without making validator code a second policy owner.
+
+No correction changes the roadmap outcome, sequence, Item 4/5 boundary,
+authority model, or accepted semantic breadth. No further correction or owner
+decision remains. The plan is stable and Apply-ready.
 
 ## Acceptance and execution preview
 
-- **Automated evidence:** Static contract/link/distribution/read-only checks;
-  exact reviewer-profile projection; bidirectional Preflight translation and
-  fact-use checks; primary/diagnostic selection; strict prepare/complete and
-  mode-routing tests; three frozen synthetic cases; typed canary, mixed-case,
-  and verifier scoring; terminal aggregation; generated-drift checks; strict
-  OpenSpec and focused regressions. These are planned, not yet executed.
-- **Human translation supervision:** Required after the translation packet is
-  frozen and before any fresh-agent or synthetic scoring. It is planned, not
-  yet performed.
-- **Human acceptance:** After separately authorized delivery and Change Review,
-  the owner decides whether Item 4 is accepted. Passing Item 4 neither
-  activates the candidate nor authorizes Item 5.
-- **Execution authority:** Absent. Stable Plan Review supplies no permission to
-  implement.
+- **Planned automated evidence:** Static shape, projection, translation, link,
+  schema, read-only, exact reviewer-value, generated-drift, focused regression,
+  three synthetic cases, canary, mixed-case fresh Stage 1, independent
+  verification, and one checked final result.
+- **Planned human translation supervision:** Required after trace/static freeze
+  and before behavioral qualification.
+- **Human delivery acceptance:** Remains a later owner decision after Change
+  Review. Passing Item 4 does not activate the task or authorize Item 5.
+- **Execution authority:** Absent. Stable Plan Review grants none.
 - **Next eligible action:** Separately owner-authorized Change Execute for
   `define-preflight-task-contract`.
 
 ## Validation
 
-- Exact OpenSpec `1.8.0` preflight passed at the corrected checkpoint.
-- `openspec status --change define-preflight-task-contract --json` reported
-  every schema artifact complete at its resolved path.
-- `openspec validate define-preflight-task-contract --strict --json` passed.
+- Exact OpenSpec `1.8.0` preflight and structured Status passed.
+- Strict OpenSpec validation passed.
+- Delta archive applicability passed for the new uniquely named capability.
+- Focused qualification and review-selection regressions passed.
 - `git diff --check` passed.
-- Focused governance-qualification and review-selection tests passed 27 of 27.
-- The isolated reviewer independently found no delta archive-applicability
-  defect; bounded recheck confirmed all six delta requirement names are unique.

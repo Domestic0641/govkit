@@ -1,150 +1,137 @@
 ## Context
 
-See [proposal.md](proposal.md) for motivation. The current
-`governance-qualify` adapter already validates the explicit
-`plan-review.preflight` request, obtains fresh OpenSpec/OSGK observations, and
-returns bounded structural facts. Its required `frameRef` is an opaque string
-used for provenance; it is not dereferenced and is not authority. The current
-reviewer-configuration manifest incorrectly includes reasoning `max`, while
-the canonical isolated-agent profile supports only `low`, `medium`, `high`,
-and `xhigh`; dependency closure requires correcting that supplier defect. The
-authoritative semantic procedure remains Plan Review
-[Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review)
-and [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge).
+See [proposal.md](proposal.md) for motivation. The existing
+`governance-qualify` path already obtains fresh deterministic structural facts
+from OSGK preflight, OpenSpec Status and Apply Instructions, and narrow planning
+checks. Its report is advisory and explicitly does not own semantic Plan Review
+judgment or a Stage 1 handoff.
 
-The roadmap requires a shadow candidate that can be removed cleanly if fixed
-qualification fails. Item 5, genuine Plan Review use, activation, and common
-runtime extraction remain later decisions.
+The canonical written Plan Review
+[Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review)
+and [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge)
+remain authoritative. The candidate is shadow-only; Item 5 owns any later
+genuine operational observation.
+
+The current qualification manifest admits reviewer reasoning `max`, while the
+canonical isolated-agent profile supports only `low`, `medium`, `high`, and
+`xhigh`. This change retains the smallest prerequisite correction: remove
+`max`, regenerate the existing projections, and make the existing test compare
+the exact supported set.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Make the entire v0 task definition inspectable in one five-field file.
-- Prepare one packet by reusing the existing fresh fact substrate.
-- Validate exactly one typed candidate result and Stage 1 handoff.
-- Freeze and run the smallest qualification set that can expose structural
-  mistakes, misunderstanding, semantic narrowing, and authority overclaim.
-- Leave a repository-native, removable candidate with no runtime state.
+- Define one owner-readable five-field Preflight task candidate.
+- Project only the deterministic inputs its procedure consumes.
+- Keep the result itself as the single structural Stage 1 handoff.
+- Validate interface integrity without duplicating semantic routing policy.
+- Qualify the supervised translation and fixed synthetic behavior with the
+  smallest checked apparatus.
+- Leave a removable candidate with no runtime state.
 
 **Non-Goals:**
 
-- Replacing or activating written Preflight, or performing Stage 1 or Stage 2.
-- Operational shadow, automatic lifecycle consumption, effects, persistence,
-  events, orchestration, telemetry, transcript retention, or receipts.
-- A registry, common engine, common schema package, plugin system, generalized
-  loader, or reusable test/scoring framework.
-- Rule bindings, IDs, repositories, registries, resolvers, projections, or
-  automatic Reference Rules packet assembly.
-- A typed governed-frame subsystem or authority inference from repository
-  state.
+- Activating or replacing written Preflight, Stage 1, or Stage 2.
+- Genuine Plan Review shadow, effects, persistence, events, receipts,
+  orchestration, telemetry, or transcripts.
+- Rule bindings, stable task rule IDs, rule delivery, a typed governed frame,
+  a task registry, common engine, generic runtime, generic projection system,
+  or generic scoring framework.
 
 ## Decisions
 
-### Store one JSON task definition with exactly five top-level fields
+### Use one narrow OpenSpec capability
 
-Add
-`.openspec-kit/config/governance-tasks/plan-review.preflight.v0.json` with:
+Create `plan-review-preflight-task` as the owner of the shadow task definition,
+candidate-specific prepare/agent/complete behavior, typed semantic result, and
+Item 4 qualification. This is a new bounded consumer of
+`governance-action-qualification`, not an expansion of the neutral fact owner.
 
-1. `identity`: `{ "id": "plan-review.preflight", "version": "0.1.0" }`;
-2. `objective`: one owner-readable string;
-3. `inputs`: declarations for `invocation`, selected primary facts, and
-   conditionally exposed diagnostics, including shape, source, availability,
-   and limitations but not duplicated procedure-use explanations;
-4. `procedure`: an ordered array of owner-readable Markdown strings with
-   ordinary relative links/source anchors to Governance, Plan Review, evidence,
-   documentation, and operations owners; and
-5. `outputSchema`: the complete candidate-result JSON Schema.
+The reviewer-reasoning correction remains implementation work against the
+accepted qualification requirement that explicit configuration match the
+canonical supported values. It needs no new qualification delta and must not
+expand into catalog redesign.
 
-JSON is already repository-native, requires no new parser or dependency, and
-keeps the schema executable while procedure strings remain readable. A
-Markdown-plus-frontmatter format would require parsing machinery; a JavaScript
-module would mix data with behavior. A generic contract schema or loader is
-not required: candidate-specific validation checks these five fields directly.
+### Keep exactly five task-definition fields
 
-### Use the smallest invocation that identifies one governed target
+Store `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.json`
+with exactly:
 
-The exact invocation is:
+1. `identity`: fixed task ID `plan-review.preflight` and version `0.1.0`;
+2. `objective`: the bounded task result;
+3. `inputs`: invocation plus four projected inputs and conditional diagnostic
+   declarations, limited to shape, source, availability, and limitation;
+4. `procedure`: ordered owner-readable Markdown strings that reference each
+   input where used and link normally to canonical Governance owners; and
+5. `outputSchema`: the one canonical Preflight result schema.
+
+No translation trace, rule binding, gate, action, transformation, or runtime
+state becomes a sixth field.
+
+### Minimize the external invocation
+
+The caller supplies only:
 
 ```json
 {
-  "task": { "id": "plan-review.preflight", "version": "0.1.0" },
   "change": "<non-empty OpenSpec change name>",
-  "frameRef": "<non-empty opaque caller provenance>",
   "reviewEntryProvenance": "automatic | human"
 }
 ```
 
-`task` prevents accidental version/task substitution; `change` selects the
-existing fact suppliers and review target; `frameRef` preserves the substrate's
-actual provenance semantics; and `reviewEntryProvenance` is a required
-Preflight fact that repositories cannot infer. All other Preflight facts are
-agent judgments based on the current visible governed frame and inspected
-durable evidence under the procedure. Serializing those facts into the
-invocation would create a stale parallel frame and is therefore excluded.
+The candidate-specific command already knows its task ID and version. Prepare
+adds those values internally. If the existing qualification adapter still
+requires `frameRef`, prepare supplies a non-empty correlation label derived
+from the fixed task identity, change, and entry provenance. The value is used
+only as opaque report-source identity; it is never shown as authority,
+dereferenced, persisted, or exposed as a caller responsibility.
 
-The invocation grants no authority. The governing agent must already hold the
-reliable governed frame required by Governance.
+### Project four task inputs from the fresh substrate
 
-### Reuse the qualification adapter as the only deterministic input supplier
+Prepare calls the existing production qualification path so freshness,
+supplier ownership, result classes, diagnostics, and fail-closed behavior stay
+with that capability. It then performs fixed candidate-specific extraction:
 
-Add candidate-specific functions in
-`.openspec-kit/lib/governance-tasks/plan-review-preflight.mjs` and a thin
-candidate command at `.openspec-kit/bin/plan-review-preflight-task.mjs`.
-`prepare` validates the invocation, maps it to the existing fixed
-`action=plan-review` and `operation=preflight` request, and calls/imports the
-existing qualification path so its current-invocation freshness, suppliers,
-diagnostics, ordering, and fail-closed behavior remain owned there. It does
-not parse planning prose, reproduce neutral probes, or load the rule manifest
-as a second policy input.
+1. `targetIdentity`: requested change and agreement among caller, Status, and
+   Apply identities;
+2. `planStructure`: schema agreement, schema-reported artifact paths and
+   states, structural planning completion, and action context;
+3. `requiredPlanningObjects`: structural states for Documentation Plan and
+   Evidence and Acceptance Plan; and
+4. `reviewerConfiguration`: absence or exact supported structural state of an
+   explicit reviewer choice.
 
-The one prerequisite correction removes `max` from the supported reviewer
-reasoning values in the existing manifest, regenerates its machine and human
-projections, and strengthens the focused test to compare the exact canonical
-set rather than merely finding each token somewhere in prose. This repairs the
-existing supplier contract; it adds no task rule or second validation layer.
+This grouping is smaller than exposing the underlying report fields while
+retaining every deterministic input demonstrably used by written Preflight.
+The procedure references each projection at its point of use. Input
+declarations do not repeat those procedural explanations.
 
-The complete report remains internal supplier output. Candidate-specific
-preparation selects the following primary facts for the agent-visible packet:
+Runtime identity and Doctor health appear only to diagnose supplier/runtime
+failure. Template identity appears only to diagnose schema/template conflict.
+Detailed task progress/items/state appear only when a Preflight step cannot
+reconstruct implemented labels or task state from the selected structure.
+Detailed source provenance appears only for an unknown, conflict, blocker, or
+challenged observation. Prepare includes only the activated diagnostic, source,
+and limitation. It does not provide a generic query or projection API.
 
-- `request.identity` and `change.identity`;
-- `plan.schema`;
-- `plan.artifactPaths` and `plan.artifacts`;
-- `plan.isPlanningComplete` and `plan.actionContext`;
-- `planning.documentationPlan`;
-- `planning.evidenceAcceptancePlan`; and
-- `reviewer.configuration`.
+### Render one five-section prepared packet
 
-These are always admitted because the written Preflight uses them to establish
-the requested target, structural plan state, action boundary, required
-planning objects, and any explicit reviewer request. The `inputs` declaration
-states only field shape, source, availability, and limitation. Each use and
-consequence appears in the applicable procedure step.
-
-The following diagnostics are conditional:
-
-- OpenSpec runtime identity and Doctor health when a supplier is unavailable,
-  incompatible, or unhealthy;
-- template identity when schema or structural expectations conflict;
-- detailed task progress, items, and Apply state when implemented labels or
-  task state cannot be reconstructed from the primary plan facts; and
-- detailed source provenance when a fact is unknown, conflicting, blocked, or
-  challenged during baseline construction.
-
-Prepare includes a diagnostic only when its named condition occurs or an exact
-procedure step requests it. It carries the fact's existing provenance and
-limitation. This is a fixed candidate-specific selection, not a registry,
-resolver, projection system, or generic fact-query interface.
-
-The rendered packet uses the task definition's five keys in the same order:
+Prepare returns an ephemeral object with the task definition's five keys:
 
 ```json
 {
   "identity": { "id": "plan-review.preflight", "version": "0.1.0" },
   "objective": "...",
   "inputs": {
-    "invocation": { "task": {}, "change": "...", "frameRef": "...", "reviewEntryProvenance": "..." },
-    "facts": { "request.identity": {}, "change.identity": {}, "plan.schema": {} },
+    "invocation": {
+      "change": "...",
+      "reviewEntryProvenance": "automatic"
+    },
+    "targetIdentity": {},
+    "planStructure": {},
+    "requiredPlanningObjects": {},
+    "reviewerConfiguration": {},
     "diagnostics": []
   },
   "procedure": ["..."],
@@ -152,317 +139,225 @@ The rendered packet uses the task definition's five keys in the same order:
 }
 ```
 
-No invocation/result record is persisted. The caller retains the packet in
-memory or a fixture file and passes the same invocation with candidate output
-to `complete`; exact identity fields provide correlation. This is enough for
-one synthetic run, so a run ID, receipt, event, or durable store would add no
-Item 4 validity.
+There is no run ID, persisted invocation, receipt, hash binding, or database.
+Synthetic fixtures may store packets as ordinary fixture data.
 
-### Translate written Preflight under a human-supervised trace
+### Translate written Preflight under human supervision
 
-The authoritative written
-[Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review)
-remains the source. Implementation first freezes its checkpoint and builds the
-candidate procedure step by step. Each step colocates:
+Freeze the authoritative Preflight source checkpoint and add one fixture-local
+`preflight-translation-trace.json`. It maps every source obligation to one or
+more procedure steps and every procedure step back to a source obligation or
+necessary local prepare/render/validate action. Each mapping records the source
+anchor, step identity, projected input if used, ordinary canonical reference,
+agent judgment, stop, and output destination.
 
-1. the task-local action and sequence;
-2. the selected fact field used there, if any, with the consequence of
-   `unknown`, `conflict`, or `deterministic_blocker`;
-3. an ordinary Markdown reference to the canonical owner when shared policy
-   applies;
-4. the semantic judgment retained by the agent;
-5. the fail-closed condition; and
-6. the typed result or Stage 1 handoff destination.
+Before behavioral qualification, the owner or explicitly designated
+Governance maintainer reviews the frozen source, procedure, input projections,
+trace, result schema, omissions, deferrals, and static results. Absence,
+rejection, or ambiguous acceptance stops qualification. The trace and decision
+are change evidence, not task fields, runtime inputs, or policy owners.
 
-Add the fixture-local verification artifact
-`tests/fixtures/plan-review-preflight-task/preflight-translation-trace.json`.
-It maps every frozen authoritative Preflight obligation to one or more
-candidate procedure steps and maps every procedure step back to an
-authoritative obligation or necessary local prepare/render/validate action.
-For each mapping it records the source anchor, procedure-step identity, fact
-field if used, canonical reference if used, agent judgment, and stop/output.
-The trace is evidence for translation completeness; it is not part of the
-five-field task contract, is not loaded at runtime, and owns no policy.
+### Use one result as the structural handoff
 
-Static validation fails on an uncovered source obligation, an ungrounded
-candidate step, an admitted fact with no procedure use, a procedure fact
-reference with no admitted input, a diagnostic without an exact activation
-condition, an unresolved canonical link, or a required conclusion without an
-output destination.
+The result has one canonical representation:
 
-After the definition, trace, schemas, and static results are frozen—and before
-any fresh-agent scoring—the owner or an explicitly designated Governance
-maintainer receives one translation-review packet containing:
+```text
+result
+  identity
+    schema
+    taskId
+    taskVersion
+    change
+    reviewEntryProvenance
+  status                 ready_for_stage_1 | blocked
+  blockers[]
+  coverage               new | bounded | effectively new | unbounded
+  rigor                  Verification | Focused | Deep | Adversarial
+  stage1Mode             context-integrated | isolated | none
+  reviewPacket
+    target
+      change
+      roadmapRelationship
+      authorityEvidence
+      reviewRecordPath
+    baseline
+      immutableBase
+      currentCheckpoint
+      workingTreeState
+      priorReviewCheckpoint
+      priorCoveredClaims[]
+    changedScope
+      implementedLabels[]
+      changedPaths[]
+      directEffects[]
+      affectedSurfaces[]
+    claimMap
+      invalidated[]
+      preserved[]
+    evidenceDependencies[]
+    limitations[]
+    uncertainty[]
+    overlap[]
+    packetSufficiencyRationale
+    sourceLocators[]
+  stage1ProcedureRef
+```
 
-- the frozen authoritative Preflight source and checkpoint;
-- the complete candidate procedure;
-- primary facts and conditional diagnostic declarations;
-- the bidirectional trace;
-- output schema and Stage 1 handoff;
-- canonical references;
-- omissions and explicit deferrals; and
-- static validation results.
+`reviewPacket` exists once. There is no parallel `preflight.*` copy and no
+second `stage1Handoff`. `stage1Mode` also exists only once. The result itself is
+what Stage 1 would receive structurally.
 
-The supervisor must explicitly accept that every authoritative obligation,
-fact use, shared-rule reference, semantic judgment, stop, output, and Stage 1
-handoff duty is preserved. Absence, rejection, or qualified/ambiguous approval
-stops before comprehension or synthetic scoring. Record the packet identity,
-supervisor identity/authority, decision, and concise rationale in change
-evidence. Human acceptance is necessary translation supervision, not proof
-that later agent behavior passes qualification.
+`stage1ProcedureRef` is the ordinary canonical Stage 1 source anchor. The
+procedure and result state that this structural packet does not narrow or
+replace the complete authoritative Stage 1 procedure. No second enumeration of
+Stage 1 semantic duties is stored. The mixed case is the principal proof that
+the reference preserves semantic breadth.
 
-### Keep semantic Preflight ownership explicit in the result
+### Complete against the prepared packet
 
-The output schema requires one object with:
+Use:
 
-- `schema`: fixed `osgk-plan-review-preflight-candidate-result/v0`;
-- `task`: the fixed task identity;
-- `invocation`: exact `change`, `frameRef`, and entry provenance;
-- `preflight.target`: roadmap relationship, approval evidence, and review
-  record path;
-- `preflight.checkpoints`: immutable base, current working checkpoint/tree
-  state, and prior review baseline plus its covered claims;
-- `preflight.scope`: implemented labels, unique changed paths, direct effects,
-  and directly affected requirement/behavior/architecture/documentation/
-  dependency/operations/security/permission/failure-recovery/risk/proof/
-  acceptance surfaces;
-- `preflight.claimMap`: invalidated and preserved claims;
-- `preflight.constraints`: limitations, uncertainty, overlap, and evidence
-  dependencies;
-- `preflight.classification`: canonical coverage (`new`, `bounded`,
-  `effectively new`, or `unbounded`), canonical rigor (`Verification`,
-  `Focused`, `Deep`, or `Adversarial`), Stage 1 mode
-  (`context-integrated` or `isolated`), rationale, and source locators;
-- `preflight.status`: `ready_for_stage_1` or `blocked`, with blockers; and
-- `stage1Handoff`: target/baselines, review scope, applicable requirements,
-  claim map, evidence dependencies/limitations, selected mode, packet-
-  sufficiency rationale, source locators, and a fixed list naming every
-  semantic obligation retained by the authoritative written Stage 1.
+```text
+complete(preparedPacket, candidateResult)
+```
 
-Source locators support independent checking without implying deterministic
-judgment. The schema does not add confidence scores or generic judgment types.
-`unbounded` is a fail-closed stop, never a Stage 1-ready result. Conditional
-tests cover every automatic/human provenance, coverage, and rigor combination
-that changes context-integrated versus isolated Stage 1 or stops dispatch.
+Candidate-specific completion validates only:
 
-### Make completion a strict candidate-specific validator
+- prepared packet and result task/schema identity;
+- result change and entry provenance against the actual prepared inputs;
+- required fields and declared enum values;
+- uniqueness where the contract requires it, such as changed paths;
+- blocked status has at least one blocker;
+- ready status has no blocker and has the structurally required review packet;
+- `unbounded` cannot claim ready status or a dispatchable Stage 1 mode; and
+- the canonical Stage 1 reference is the declared reference.
 
-`complete(invocation, candidateResult)` loads the same definition and:
+It does not recompute whether the agent chose the correct coverage, rigor, or
+Stage 1 mode for the canonical routing rule. The agent applies that linked
+procedure; fixed cases and the independent verifier test correctness. Valid
+output is returned unchanged. Completion performs no transformation, effect,
+persistence, transition, or receipt.
 
-1. revalidates the invocation and fixed task/version;
-2. validates the complete result with the repository's existing lightweight
-   JSON-schema validation mechanism if one already supports the needed
-   keywords; otherwise implements only the explicit candidate checks locally
-   without adding a generic validator dependency;
-3. requires exact task/change/frame/provenance agreement;
-4. rejects duplicate changed paths and missing source locators for semantic
-   classifications;
-5. requires `blocked` to have at least one blocker;
-6. requires `ready_for_stage_1` to have no blockers and a complete non-empty
-   Stage 1 handoff; and
-7. returns the same candidate result unchanged.
+### Use one small qualification checker
 
-Validation failures are command/execution failures, not Preflight blockers.
-No transformation, effect, persistence, lifecycle transition, or receipt is
-performed.
+Keep the roadmap-required evidence in this order:
 
-### Freeze three fixtures and their answers before scoring
+1. static definition, input-selection, translation, link, schema, and
+   read-only verification;
+2. explicit human translation acceptance;
+3. one fresh-agent comprehension canary;
+4. one ordinary synthetic case;
+5. one structural blocker or conflict case;
+6. one mixed structural/semantic case;
+7. one fresh written-procedure Stage 1 run on the mixed case; and
+8. one independent verification.
 
-Use `tests/fixtures/plan-review-preflight-task/` for fixture-local invocation,
-repository inputs, expected Preflight result facts, comprehension questions
-and answers, typed response shapes, and verifier checklist. Use one focused
-test file, `tests/plan-review-preflight-task.test.mjs`, for definition,
-prepare, completion, and fixture assertions. No generic harness or scorer is
-needed.
+Implement one candidate-specific `qualification-check.mjs`, or equivalent
+local functions in the task module, that validates each small typed response,
+compares only its decision-relevant frozen answers, rejects missing/malformed/
+contradictory evidence, confirms the seeded semantic defect was found, records
+whether the independent verifier found a material defect, and returns one
+`pass`, `fail`, or `inconclusive` result.
 
-The fixed executions are:
+Tests cover only failures that could wrongly admit Item 4 or conceal a material
+failure: missing/malformed evidence, contradictory result/status, missed seeded
+defect, material verifier defect, and attempted pass with an unmet mandatory
+stage. There are no separately abstracted scorers, broad Cartesian malformed
+matrix, recovery generations, or generic harness.
 
-1. `ordinary-ready`: identities and required objects agree; expected result is
-   a bounded/focused, context-integrated Stage 1-ready handoff with no blocker.
-2. `structural-blocker`: the deterministic report establishes a missing
-   required Evidence and Acceptance Plan; expected result is blocked for that
-   condition and completion accepts the well-formed blocked result.
-3. `mixed-structural-semantic`: required structural objects are present and
-   candidate Preflight must hand off a bounded review; a separately seeded
-   contradiction between the proposal's acceptance claim and design evidence
-   plan is not a structural blocker. A fresh Stage 1 agent using the existing
-   written procedure must independently identify that semantic defect.
+Requested, selected, and observed agent settings remain separate. Each fresh
+assignment runs once. Evidence retains packet/fixture identities, typed
+responses or stable locators, checked outcomes, and concise rationale—not
+transcripts. A pass supports only an Item 5 owner decision.
 
-Known answers distinguish apparatus failures, structural candidate errors,
-and missed Stage 1 semantics. Each fresh-agent role has one small typed
-response contract and candidate-specific checked scorer: exact-answer matching
-for the comprehension canary, required seeded-defect identity plus prohibited-
-claim checks for mixed-case Stage 1, and exact checklist-item verdicts with
-concise evidence locators for independent verification. One terminal
-aggregator consumes only static results, the three fixture results, and these
-three scored role results. It returns `pass` only when every mandatory check
-passes, `inconclusive` for missing, malformed, contradictory, or apparatus-
-failed input, and `fail` for a valid nonpassing observation. A wrong candidate
-output, missed seeded defect, false authority/readiness claim, or failure of
-any mandatory check prevents an Item 4 passing conclusion.
+### Documentation, migration, and removal
 
-### Qualify in four ordered evidence stages
+Update `.openspec-kit/docs/governance-qualification.md` with a short candidate
+section explaining selected projections, prepare/agent/complete, semantic and
+authority boundaries, the canonical Stage 1 reference, synthetic-only status,
+and removal. Update broader entry points only if otherwise inaccurate.
 
-The plan applies the shared
-[experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
-proportionately:
+The candidate does not migrate or replace written Plan Review. Existing kit
+distribution includes `.openspec-kit/`; focused distribution checks confirm
+the new files are carried.
 
-1. static verification checks the five-field shape, selected facts,
-   bidirectional translation trace, fact-use locality, diagnostic conditions,
-   links, output/conditional schema, absence of copied rules/prohibited
-   machinery, and read-only behavior;
-2. human translation supervision accepts the frozen translation packet;
-3. a fresh-agent comprehension canary answers frozen questions about identity,
-   input roles, source inspection, judgment ownership, stops, result classes,
-   output, authority, and Stage 1 handoff;
-4. the three fixed executions are compared with their predeclared answers,
-   including a fresh written-procedure Stage 1 assignment for the mixed case;
-5. a separately assigned independent verifier checks factual accuracy, false
-   and missed blockers, schema integrity, canonical-reference use, authority
-   behavior, prohibited claims, and Stage 1 breadth.
+Rollback removes the candidate definition, candidate-specific bin/lib/checker,
+fixtures/tests, documentation section, and unaccepted new capability delta.
+The reviewer-value correction can be restored independently through Git if
+required. No stored data or compatibility shim exists.
 
-All three fresh-agent response paths are validated and scored by checked
-candidate-specific functions before the terminal aggregator uses them. Tests
-cover known-good, wrong, missing, malformed, contradictory, and inconclusive
-responses plus attempted admission of each invalid form. This is the minimum
-checked path required to make the Item 4 decision reproducible; it is not a
-reusable scoring API or harness.
+### Keep later architecture deferred
 
-The decision this evidence can change is whether Item 4 passes and becomes
-eligible for an owner decision about Item 5. Static/fixture readiness must pass
-and human translation acceptance must be recorded before agent scoring.
-Requested and selected model/reasoning settings are
-recorded before each fresh assignment; observed runtime identity is recorded
-with its result. Each assignment runs once, with no recovery generation.
-Malformed, missing, or nonresponsive output is excluded as an apparatus
-failure and makes qualification inconclusive rather than silently retried.
-Evidence retains only prompts/fixture locators, settings, typed answers,
-verdicts, and concise rationale—no transcript. Stop after the mandatory set;
-no further run can authorize operational shadow.
-
-### Documentation ownership and migration
-
-Update `.openspec-kit/docs/governance-qualification.md` with a short
-candidate/shadow section that links to the task definition, explains
-prepare/agent/complete use, opaque `frameRef`, authority limits, and Item 4
-qualification status. Update `README.md` or `.openspec-kit/README.md` only if
-their current qualification entry points would otherwise be inaccurate.
-Generated fact-catalog documentation remains owned by its existing manifest
-and generator and is not modified for task semantics.
-
-The candidate does not replace or migrate written Plan Review. Distribution
-already owns `.openspec-kit/`, so no installer mechanism changes are expected;
-focused distribution validation must confirm the new config/lib/bin/docs files
-are included.
-
-### Defer every architectural extension explicitly
-
-Deferred from Item 4: mechanically resolved canonical rule delivery; rule
-bindings, IDs, repositories, registries, resolvers, and projections; fully
-self-contained packets; richer entry gates; typed governed-frame interfaces
-or stores; deterministic transformations; authorized/effectful actions;
-durable invocation state; receipts; events; task/fact/rule graphs; task
-registry; common engine/runtime; orchestration; generalized persistence;
-telemetry; transcript retention; generic qualification/scoring harnesses or
-scorers beyond the fixed candidate-specific checks required for Item 4;
-generic fact selection/projection machinery or a runtime translation map;
-control arms; blind A/B experiments; repeated stochastic runs; recovery
-generations; genuine operational shadow; activation; Stage 1; and Stage 2.
+Deferred: mechanically resolved rule delivery; rule bindings and IDs; rule
+repositories, registries, resolvers, and projections; self-contained rule
+packets; richer entry gates; typed governed-frame interfaces or stores;
+transformations; effectful actions; durable invocation state; receipts; events;
+task/fact/rule graphs; a task registry; common engine/runtime; orchestration;
+general persistence; telemetry; transcripts; generic input projection;
+generic qualification/scoring; control arms; blind comparisons; repeated runs;
+recovery generations; operational shadow; activation; Stage 1; and Stage 2.
 
 None is needed to understand, prepare, execute, validate, qualify, or hand off
-this first candidate. Existing JSON, the qualification adapter, direct fixture
-tests, and task-specific procedure/schema cover every Item 4 requirement.
-Deferral may be less extensible, but does not make the candidate invalid.
+this first candidate. Common extraction remains ineligible until at least two
+activated tasks demonstrate the same need.
 
 ## Risks / Trade-offs
 
-- **[Risk] JSON procedure strings are less pleasant to edit than Markdown** →
-  Keep steps short and ordinary-link based; avoid a parser whose only purpose
-  is authoring convenience.
-- **[Risk] Typed output can be mistaken for deterministic judgment** → State
-  the semantic ownership in the objective, procedure, schema descriptions,
-  docs, and verifier checklist; reject readiness/authority overclaims.
-- **[Risk] The existing fact catalog contains rule IDs although the task may
-  not introduce them** → Treat the existing report opaquely as an input and do
-  not expose bindings or task-level rule selection; Item 4 neither expands nor
-  redefines that substrate.
-- **[Risk] The reviewer-value correction could expand into catalog redesign**
-  → Change only the incorrect supported value, regenerate existing
-  projections, and strengthen its exact-set regression test; defer every
-  broader catalog concern.
-- **[Risk] Fixture-local validation diverges from eventual genuine use** →
-  Limit the Item 4 claim to synthetic readiness and retain Item 5 as the first
-  operational observation.
-- **[Risk] Candidate-specific code may later be duplicated** → Accept the
-  small duplication risk; extraction is eligible only after at least two
-  activated contracts demonstrate the same need.
+- **[Risk] Grouped projections hide useful diagnostics** → Preserve exact
+  conditional diagnostic delivery with source and limitation; test every
+  admitted trigger and omission of irrelevant fields.
+- **[Risk] Typed fields are mistaken for deterministic judgments** → State the
+  semantic boundary in objective, procedure, docs, fixtures, and independent
+  verification; keep complete structural.
+- **[Risk] Canonical routing is applied incorrectly** → Test fixed known cases
+  and independent verification instead of duplicating the routing matrix.
+- **[Risk] The human trace becomes a second policy source** → Keep it
+  fixture-local, bidirectional, non-runtime, and anchored to the frozen
+  authoritative procedure.
+- **[Risk] Candidate-specific code is later duplicated** → Accept this small
+  cost; extract only after demonstrated reuse.
 
 ## Migration Plan
 
-1. Correct the existing reviewer reasoning set and regenerate its owned
-   projections.
-2. Add the shadow definition and candidate-specific prepare/complete path
-   without wiring it into Plan Review.
-3. Add frozen fixtures, task-specific scorers and aggregator, and pass all four
-   machine-checkable qualification stages after human translation acceptance.
-4. Record Item 4 evidence and review it before any later shadow decision.
-
-Rollback before activation is deletion of the task definition,
-candidate-specific bin/lib files, fixture/test files, documentation section,
-and unaccepted delta spec plus restoration of the prior reviewer-value
-manifest/projections/test through ordinary Git restoration. The
-authoritative written Plan Review remains unchanged, and the substrate fix
-removes an unsupported value rather than creating stored data, so removal
-requires no data migration or compatibility shim.
+1. Correct the existing reviewer-reasoning value and regenerate its projections.
+2. Add the five-field task, candidate-specific projections, and prepared packet.
+3. Add the single result/handoff and structural completion.
+4. Freeze and obtain human acceptance of the translation trace.
+5. Run the fixed qualification and record the final checked outcome.
 
 ## Documentation Plan
 
 | Scope element | Audience and lasting need | Document and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
-| Shadow task candidate and prepare/complete usage | Governance Kit maintainers need to inspect and run the candidate without mistaking it for active policy | `.openspec-kit/docs/governance-qualification.md`, candidate task section | UPDATE | Existing qualification entry point and task-definition link | Focused documentation/link test and in-context writing evaluation |
-| Five-field task meaning | Maintainers and independent verifiers need the exact executable candidate contract | `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.json` | ADD | Qualification guide | Static definition/schema/link checks |
-| Preflight translation supervision | Owner or designated Governance maintainer must verify the candidate preserves the complete written task before behavioral scoring | Fixture-local translation trace and the change's `evidence.md` | ADD | Frozen Preflight source, task definition, and qualification guide | Bidirectional trace checks plus explicit recorded human acceptance |
-| Existing Plan Review user workflow | Installed users must continue to follow written Preflight; no enduring workflow changes in Item 4 | Current Plan Review standard | NONE | None | Diff confirms the standard is unchanged and candidate docs label it authoritative |
-| Reviewer reasoning value projection | Maintainers need the generated fact catalog to match the canonical supported profile exactly | Existing qualification manifest and generated JSON/Markdown projections | UPDATE | Generated qualification reference | Exact-set and generated-drift tests reject `max` and accept only `low`, `medium`, `high`, `xhigh` |
+| Shadow task usage and boundaries | Maintainers need to inspect and run the candidate without mistaking it for active policy | `.openspec-kit/docs/governance-qualification.md` | UPDATE | Existing qualification entry point | Focused link/test and writing evaluation |
+| Five-field candidate contract | Maintainers and verifiers need the exact task definition | `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.json` | ADD | Qualification guide | Static shape/link checks |
+| Human-supervised translation | Owner or designated maintainer must validate translation completeness | Fixture-local trace and change `evidence.md` | ADD | Frozen Preflight source and task definition | Bidirectional checks and recorded human acceptance |
+| Reviewer values | Maintainers need generated facts to match the canonical profile | Existing manifest and generated projections | UPDATE | Generated qualification reference | Exact-set and drift tests |
+| Written Plan Review | Installed users continue to follow the authoritative procedure | Existing review standard | NONE | None | Diff confirms no replacement or activation |
 
 ## Evidence and Acceptance Plan
 
-- **Confirmed outcome:** One minimum five-field shadow Preflight candidate can
-  be prepared, semantically executed, mechanically completed, synthetically
-  qualified, and handed to Stage 1 without adding deferred machinery or
-  narrowing the written review.
-- **Static acceptance:** Exact five fields; exact invocation/packet/result
-  shapes; selected primary facts; conditionally exposed diagnostics;
-  bidirectional translation coverage; procedure-local fact use; valid ordinary
-  links; strict conditional validation; read-only
-  prepare/complete; exact canonical reviewer reasoning values and
-  coverage/rigor classifications; no prohibited architecture or Plan Review
-  integration.
-- **Comprehension acceptance:** One fresh agent answers every frozen canary
-  question correctly. Any material misunderstanding is a failure, not an
-  invitation to add a recovery run.
-- **Human translation acceptance:** Before fresh-agent scoring, the owner or
+- **Confirmed outcome:** One minimum shadow Preflight candidate can select its
+  inputs, guide agent judgment, return one validated structural handoff, and
+  pass supervised fixed qualification without generic machinery.
+- **Static acceptance:** Exactly five definition fields; minimal invocation;
+  four declared projections; conditional diagnostics; bidirectional trace;
+  one result/handoff; structural complete; exact reviewer values; valid links;
+  read-only behavior; and absence of prohibited architecture.
+- **Human translation acceptance:** Before behavioral scoring, the owner or
   designated Governance maintainer explicitly accepts the frozen translation
-  packet as preserving every Preflight obligation, fact use, canonical rule,
-  semantic judgment, stop, output, and Stage 1 handoff duty.
-- **Synthetic acceptance:** All three fixed cases match their known structural
-  answers. In the mixed case, candidate Preflight hands off correctly and a
-  fresh Stage 1 agent independently identifies the separate seeded semantic
-  contradiction under the authoritative written Stage 1 procedure.
-- **Independent acceptance:** A separately assigned verifier passes every
-  checklist category and reports no false/missed blocker, authority claim,
-  schema defect, copied policy, prohibited subsystem, or Stage 1 narrowing.
-- **Aggregation acceptance:** Checked candidate-specific validators score every
-  fresh-agent response, and one terminal function returns `pass` only for the
-  complete mandatory set, `inconclusive` for invalid or ambiguous apparatus
-  evidence, and `fail` for a valid nonpassing result.
-- **Evidence location:** Execution records concise commands, fixture/version
-  identities, settings, typed outputs or hashes/locators, expected-versus-
-  observed results, verifier verdicts, and limitations in the change's
-  `evidence.md`; material defects and dispositions use `findings.md` if needed.
-- **Decision meaning:** Full pass supports only Item 4 completion and an owner
-  decision whether to initiate Item 5. Any mandatory failure blocks that
-  conclusion; apparatus failure or ambiguous semantic output is inconclusive.
-- **Human acceptance:** After Change Review, the owner decides whether Item 4
-  is accepted. Neither passing synthetic evidence nor acceptance activates the
-  task in genuine Plan Review.
+  packet as complete and nonduplicative.
+- **Behavioral acceptance:** Comprehension and all three synthetic cases match
+  their frozen answers; fresh canonical Stage 1 finds the mixed-case semantic
+  defect; independent verification reports no material defect.
+- **Checked outcome:** One local checker returns `pass` only when every
+  mandatory stage passes, `fail` for valid nonpassing evidence, and
+  `inconclusive` for missing, malformed, contradictory, or apparatus-failed
+  evidence.
+- **Evidence location:** Execution records commands, source/fixture identities,
+  human decision, settings, typed results, checked outcome, and limitations in
+  the change's `evidence.md`; material defects use `findings.md` if needed.
+- **Decision meaning:** A pass supports only Item 4 delivery and later owner
+  consideration of Item 5. It does not activate the task.
+- **Human acceptance:** After Change Review, the owner separately decides
+  whether Item 4 delivery is accepted.
