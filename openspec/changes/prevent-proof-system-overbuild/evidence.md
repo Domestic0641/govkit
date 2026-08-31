@@ -96,9 +96,13 @@ unchanged canonical specialist method and its passing focused suite.
 
 ## Human Acceptance 1: Owner satisfaction
 
-- **Result:** pending after independent Change Review.
-- **Required decision:** whether delivery is complete, understandable,
-  proportionate, and ready for completion.
+- **Result:** passed.
+- **Owner decision:** “ha pass.”
+- **Accepted meaning:** the corrected delivery is complete, understandable,
+  proportionate, preserves necessary high-risk proof, and is ready for Change
+  Complete eligibility.
+- **Boundary:** acceptance authorizes no archive, completion, push,
+  publication, or successor-change work by itself.
 
 ## Change Review — first delivery
 
@@ -194,3 +198,83 @@ unchanged canonical specialist method and its passing focused suite.
   confirmation for Feedback Item 1, the canonical correction route, bounded
   re-review, and restored acceptance readiness. Human Acceptance 1 remains
   pending and is not inferred.
+
+## Feedback correction delivery
+
+- **Plan correction:** owner confirmation “approve” authorized Change Update,
+  bounded Plan Review, execution, and return here. The Plan Review delta now
+  compares material proof machinery with a credible simpler complete way to
+  answer the current decision. It makes additional assurance machinery a
+  stability requirement only for a concrete current unresolved claim or risk.
+- **Archive applicability:** OpenSpec 1.8.0 strict validation passed. A
+  temporary-copy archive added all nine requirements; the revised Plan Review
+  requirement and scenario each appeared exactly once.
+- **Findings record:** the separate `Parent-relative classification` fields
+  remain absent. Existing disposition, response class, and concrete current
+  consequence carry every assessment.
+- **Permanent standard:** the active objective-hierarchy history sentence was
+  removed from `change-boundaries.md`. This change's proposal, design, and
+  evidence retain the relationship; no improvement packet changed.
+- **Readability:** the owner guide now accurately identifies itself as a
+  summary and ends with a concise ownership statement. Research links to the
+  canonical selection decision and retains its own result-value and total-
+  effort safeguards. Testing now calls the numbered hierarchy a default
+  escalation order and directs readers to the least elaborate faithful safe
+  method. Change boundaries says durable proof work must be useful on its own
+  now. Stable headings and the established Proof Method Gate and reset terms
+  were deliberately not renamed because doing so would add churn without
+  improving the corrected passages.
+- **Documentation evaluation:** the touched guidance follows a direct
+  selection -> value -> readiness sequence, keeps one normative owner, retains
+  visible permission warnings, and removes repeated inventory prose. No Fresh
+  Reader was selected: these are bounded clarifications with no unresolved
+  route, permission, safety, or comprehension risk, and the supplied feedback
+  explicitly excluded another reader merely for this correction.
+- **Focused checks:** 42/42 tests passed across proof-method selection,
+  evidence-driven exploration, experiment readiness, documentation
+  readability/navigation, and OpenSpec feature policy. Strict OpenSpec
+  validation and `git diff --check` passed.
+- **Evidence reused:** prior runtime, privacy, permission, safety,
+  raw-to-derived provenance, checked-scorer, immutable failed-generation,
+  broad integration, release, and regression evidence remains applicable. The
+  edits changed no runtime code, safety contract, permission boundary, scorer,
+  fixture family, test inventory, or assumptions underlying that evidence.
+- **Limitations:** source and structural checks establish the corrected durable
+  guidance and archive behavior; they do not substitute for Human Acceptance
+  1, which remains pending until bounded Change Review restores readiness.
+
+## Change Review — bounded feedback correction
+
+- **Preflight:** automatic return from Change Execute checkpoint `3201da3`;
+  bounded coverage and context-integrated Verification review. No isolated
+  Stage 1, additional reviewer, or Fresh Reader was selected.
+- **Completeness:** OpenSpec reports 16/16 tasks complete. All four supplied
+  feedback items have a recorded consequence, disposition, response class,
+  authority, route, correction, and resolved status.
+- **Correctness:** the Plan Review delta contains no reference to this change's
+  three fixtures, canonical normative edits as a universal alternative, or no
+  runtime mechanism as a generic rule. The findings record has no separate
+  classification field, and the permanent boundary standard has no active-
+  improvement history sentence.
+- **Archive applicability:** an independent temporary-copy OpenSpec 1.8.0
+  archive added all nine requirements. The revised Plan Review requirement and
+  scenario each appeared exactly once in the accepted specification.
+- **Evidence:** 42/42 affected proof-method, exploration, experiment-readiness,
+  documentation, navigation, and feature-policy tests passed. Strict OpenSpec
+  validation, direct source inspection, changed-anchor coverage, and `git diff
+  --check` passed.
+- **Evidence reuse:** prior broad integration, release, runtime, privacy,
+  permission, safety, provenance, scorer, recovery, and failed-generation
+  evidence remains supported within its tested conditions. No corrected file
+  changes its code basis, assumptions, or covered claims.
+- **Documentation result:** the bounded passages are clearer and keep one
+  authoritative owner. Permission warnings remain visible, Research retains
+  decision-value safeguards, and stable terms outside the corrected passages
+  were not rewritten.
+- **Findings:** no new review finding, roadmap effect, plan divergence,
+  improvement-packet effect, or invalidated shared-risk assumption was found.
+- **Acceptance readiness:** restored. Delivery is ready for the owner's
+  explicit Human Acceptance 1 decision; acceptance is not inferred.
+- **Acceptance result:** Human Acceptance 1 subsequently passed by explicit
+  owner decision “ha pass.” The delivery is accepted and awaits separately
+  invoked Change Complete.

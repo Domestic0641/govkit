@@ -56,7 +56,9 @@
   with a credible simpler complete way to answer the current decision, and
   admit assurance machinery only when omission leaves a concrete current
   claim or risk unresolved. Additional rigor alone is insufficient.
-- **Status:** pending protected-planning confirmation.
+- **Status:** resolved. The owner confirmed the correction; bounded Change
+  Update and Plan Review made the revised delta stable, and execution delivered
+  the approved wording.
 
 ## Feedback Item 2 — findings record creates a third taxonomy
 
@@ -92,7 +94,8 @@
   correction or roadmap effect is required.
 - **Recommendation:** remove only the history sentence and preserve inherited
   parent-objective and promotion semantics unchanged.
-- **Status:** pending bounded execution.
+- **Status:** resolved. Execution removed only the active-history sentence;
+  inherited-parent and promotion semantics are unchanged.
 
 ## Feedback Item 4 — directly affected guidance is unnecessarily abstract
 
@@ -117,7 +120,9 @@
   safeguards, clarify the evidence order as a default escalation order if the
   reviewed meaning remains unchanged, and simplify only terminology in the
   touched passages where precision and stable references remain intact.
-- **Status:** pending bounded execution.
+- **Status:** resolved. Execution clarified the owner guide, canonical evidence
+  order, Research handoff, and directly affected boundary wording without
+  creating another owner or weakening decision-value safeguards.
 
 No supplied item changes roadmap Item 3A, reopens the approved ownership
 architecture, or authorizes changes to active improvement packets or

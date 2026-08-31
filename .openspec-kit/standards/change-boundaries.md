@@ -32,13 +32,12 @@ stopping conditions. A separate file, module, or change does not give that work
 independent value.
 
 Promoting proof work into a durable independent capability requires explicit
-owner authority and evidence of present independent value. Reconsider the
+owner authority and evidence that it is useful on its own now. Reconsider the
 boundary when proof proposes a persistent service, privileged helper, new
 configuration or credential surface, build pipeline, backup or recovery
 integration, reusable CLI or API, or separate install, upgrade, or removal
-lifecycle. These signals require reconsideration; they are not automatic
-prohibitions. Preserve the distinct history of any broader objective-hierarchy
-work rather than treating this narrow inherited-parent rule as its adoption.
+lifecycle. These signs require reconsideration; they are not automatic
+prohibitions.
 
 Apply one distinct decision at each boundary: Roadmap Develop minimizes the
 objective-to-sequence relationship; Change Initiate minimizes the roadmap or

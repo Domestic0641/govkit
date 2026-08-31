@@ -2,10 +2,11 @@
 
 Use this owner walkthrough only after the evidence-method decision has selected
 a controlled scored experiment for a practical comparison or causal-
-attribution need. The complete normative contract is
+attribution need. This page summarizes the sequence for owners. The complete
+rules are in
 [Prepare a worthwhile experiment](../standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
-This page helps an owner follow that contract; it does not restate or replace
-it and does not authorize an experiment, data collection, or external effects.
+That testing and evidence standard is authoritative. It does not authorize an
+experiment, data collection, or external effects.
 
 ## Follow the canonical sequence
 
@@ -40,6 +41,5 @@ checks.
 
 This example is illustrative. It is not a reusable protocol, required
 threshold, universal apparatus, telemetry platform, or maintenance framework.
-The standard remains the sole owner of privacy, permission, raw-to-derived
-provenance, safe diagnostics, actual-runtime truth, immutable failed
-generations, recovery, evidence reporting, and stopping rules.
+The standard remains the sole owner of experiment-readiness and evidence-
+integrity rules.

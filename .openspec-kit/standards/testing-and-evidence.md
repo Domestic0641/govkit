@@ -19,8 +19,9 @@ or deciding whether work is complete.
 
 ### Select the least elaborate faithful method
 
-Select evidence by the parent decision it must resolve. Prefer, in order, the
-first safe method that can answer the claim faithfully:
+Select evidence by the parent decision it must resolve. Use this as the default
+escalation order. Choose the least elaborate safe method that can answer the
+claim faithfully:
 
 1. accepted evidence or current-state inspection;
 2. a focused deterministic or static check;

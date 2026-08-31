@@ -135,11 +135,9 @@ collection, retention, human-research, telemetry, worker, prototype,
 experiment, lifecycle, or external-effect authority.
 
 Apply the canonical [least-elaborate evidence selection](testing-and-evidence.md#select-the-least-elaborate-faithful-method)
-before selecting an experiment. Select one only when a practical decision
-requires comparison or causal attribution that cheaper faithful methods cannot
-answer and at least one plausible result can change action,
-materially reduce risk, or repay the total expected effort. Record
-proportionately:
+first. If it selects an experiment, continue only when at least one plausible
+result can change action, materially reduce risk, or justify the experiment's
+total expected effort. Record proportionately:
 
 - the decision or risk the result can change;
 - the likely result and any less likely but consequential result;
