@@ -8,11 +8,17 @@ generic task runtime.
 
 ### Requirement: One five-field definition owns the shadow candidate
 
-The capability SHALL provide one versioned shadow `plan-review.preflight`
+The capability SHALL provide one versioned shadow `plan-review.preflight` YAML
 definition containing only identity, objective, inputs, owner-readable
 procedure, and output schema. The procedure SHALL use ordinary Markdown links
 to canonical Governance owners and SHALL reference each deterministic input at
 the step where it is used.
+
+All maintained definitions, traces, review packets, fixture inputs, expected
+answers, and typed evidence responses intended for human inspection MUST use
+YAML; narrative evidence and guidance SHALL use Markdown. JSON MAY be emitted
+only as transient machine interchange and MUST NOT be the maintained artifact
+a person is asked to review or accept.
 
 The candidate MUST NOT introduce task-level rule bindings or IDs, a rule
 repository or resolver, a typed governed-frame subsystem, persistence,
@@ -27,13 +33,23 @@ a generic runtime.
 
 ### Requirement: Preparation projects the minimum task inputs
 
-Preparation SHALL accept only a non-empty change identity and review-entry
-provenance `automatic` or `human`. It SHALL supply the known task identity and
-version and any non-authoritative opaque correlation value required by the
-existing qualification adapter internally.
+Preparation SHALL accept a non-empty change identity, review-entry provenance
+`automatic` or `human`, and the canonical mutation handoff supplied by the
+enclosing governed workflow. The handoff SHALL contain target and roadmap
+relationship, authority evidence, review-record path, immutable base, current
+checkpoint and tree state, prior review checkpoint and covered claims,
+implemented labels, changed paths and direct effects, affected surfaces,
+invalidated and preserved claims, evidence dependencies, limitations,
+uncertainty, overlap, and source locators. It is a candidate-specific factual
+handoff, not a typed governed frame, authority source, persisted invocation,
+or generic runtime interface.
+
+Preparation SHALL supply the known task identity and version and any non-
+authoritative opaque correlation value required by the existing qualification
+adapter internally.
 
 Preparation SHALL reuse a fresh existing `governance-qualify` result and
-project only these Preflight-specific inputs into the agent packet:
+project only these qualification inputs into the agent packet:
 
 - target identity agreement;
 - plan structure, containing schema agreement, schema-reported artifact
@@ -42,6 +58,15 @@ project only these Preflight-specific inputs into the agent packet:
   Evidence and Acceptance Plan states; and
 - reviewer-configuration structure.
 
+Preparation SHALL preserve the mutation handoff separately from qualification
+facts and SHALL verify its immutable base, current checkpoint, and working-tree
+claims through named read-only Git inspection. Governed-frame facts supplied
+by the presiding workflow, mutation-handoff facts, qualification facts, named
+inspection results, and agent judgments MUST remain explicitly distinguishable
+in the prepared packet and translation trace. A fact MUST NOT be attributed to
+plan structure, heading presence, reviewer configuration, or diagnostics when
+that source does not contain it.
+
 Runtime, Doctor, template, detailed task, and detailed provenance diagnostics
 SHALL appear only when required to explain an unknown, conflict, blocker, or a
 specific declared procedure step. Preparation SHALL NOT expose the complete
@@ -49,10 +74,11 @@ generic report or add a generic projection framework.
 
 #### Scenario: Ordinary invocation is prepared
 
-- **WHEN** the caller supplies a valid change and entry provenance and no
-  diagnostic condition is active
-- **THEN** the packet contains the invocation and four projected task inputs
-  without unrelated qualification fields
+- **WHEN** the caller supplies a valid change, entry provenance, and canonical
+  mutation handoff and no diagnostic condition is active
+- **THEN** the packet contains the invocation, mutation handoff, named
+  inspection results, and four projected qualification inputs with distinct
+  source classes and without unrelated qualification fields
 
 #### Scenario: Diagnostic evidence is required
 
@@ -121,10 +147,13 @@ SHALL perform no transformation, effect, persistence, transition, or receipt.
 
 ### Requirement: Translation and qualification preserve written procedure
 
-Before behavioral scoring, a bidirectional candidate-specific trace SHALL map
+Before behavioral scoring, a bidirectional candidate-specific YAML trace SHALL map
 every frozen authoritative Preflight obligation to task procedure steps and
 every procedure step back to an authoritative obligation or necessary local
-prepare/render/validate action. The owner or explicitly designated Governance
+prepare/inspect/render/validate action. Each obligation SHALL name the actual
+governed-frame, mutation-handoff, qualification, named-inspection, or agent-
+judgment source that supports it; a procedure instruction alone is not proof
+that its required fact is available. The owner or explicitly designated Governance
 maintainer SHALL inspect and explicitly accept the frozen source, procedure,
 input use, canonical links, result schema, trace, omissions, deferrals, and
 static results before qualification continues.

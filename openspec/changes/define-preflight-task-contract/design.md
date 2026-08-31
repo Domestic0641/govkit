@@ -23,7 +23,10 @@ the exact supported set.
 **Goals:**
 
 - Define one owner-readable five-field Preflight task candidate.
-- Project only the deterministic inputs its procedure consumes.
+- Attribute every required Preflight fact to its actual governed-frame,
+  mutation-handoff, qualification, named-inspection, or agent-judgment source.
+- Keep maintained human-reviewed declarative artifacts in YAML and narrative
+  evidence or guidance in Markdown.
 - Keep the result itself as the single structural Stage 1 handoff.
 - Validate interface integrity without duplicating semantic routing policy.
 - Qualify the supervised translation and fixed synthetic behavior with the
@@ -55,12 +58,13 @@ expand into catalog redesign.
 
 ### Keep exactly five task-definition fields
 
-Store `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.json`
+Store `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.yaml`
 with exactly:
 
 1. `identity`: fixed task ID `plan-review.preflight` and version `0.1.0`;
 2. `objective`: the bounded task result;
-3. `inputs`: invocation plus four projected inputs and conditional diagnostic
+3. `inputs`: invocation, canonical mutation handoff, four projected
+   qualification inputs, named inspection results, and conditional diagnostic
    declarations, limited to shape, source, availability, and limitation;
 4. `procedure`: ordered owner-readable Markdown strings that reference each
    input where used and link normally to canonical Governance owners; and
@@ -69,16 +73,33 @@ with exactly:
 No translation trace, rule binding, gate, action, transformation, or runtime
 state becomes a sixth field.
 
-### Minimize the external invocation
+### Accept the canonical mutation handoff
 
-The caller supplies only:
+The caller supplies:
 
-```json
-{
-  "change": "<non-empty OpenSpec change name>",
-  "reviewEntryProvenance": "automatic | human"
-}
+```yaml
+change: <non-empty OpenSpec change name>
+reviewEntryProvenance: automatic | human
+mutationHandoff:
+  target: {}
+  baseline: {}
+  changedScope: {}
+  claimMap: {}
+  evidenceDependencies: []
+  limitations: []
+  uncertainty: []
+  overlap: []
+  sourceLocators: []
 ```
+
+The handoff is the factual packet already required by the canonical Operations
+handoff and review Preflight procedures. It carries roadmap relationship,
+authority evidence, record path, immutable base, current tree/checkpoint,
+prior review checkpoint and claims, implemented labels, changed paths and
+effects, affected surfaces, claim map, dependencies, limitations, uncertainty,
+overlap, and locators. It is not a typed governed frame: it cannot establish
+authority, activate a phase, persist invocation state, or replace the
+presiding workflow's verified frame.
 
 The candidate-specific command already knows its task ID and version. Prepare
 adds those values internally. If the existing qualification adapter still
@@ -87,7 +108,7 @@ from the fixed task identity, change, and entry provenance. The value is used
 only as opaque report-source identity; it is never shown as authority,
 dereferenced, persisted, or exposed as a caller responsibility.
 
-### Project four task inputs from the fresh substrate
+### Compose the handoff, four qualification inputs, and named inspection
 
 Prepare calls the existing production qualification path so freshness,
 supplier ownership, result classes, diagnostics, and fail-closed behavior stay
@@ -102,10 +123,15 @@ with that capability. It then performs fixed candidate-specific extraction:
 4. `reviewerConfiguration`: absence or exact supported structural state of an
    explicit reviewer choice.
 
-This grouping is smaller than exposing the underlying report fields while
-retaining every deterministic input demonstrably used by written Preflight.
-The procedure references each projection at its point of use. Input
-declarations do not repeat those procedural explanations.
+This grouping is smaller than exposing the underlying report fields. It does
+not claim that OpenSpec plan structure supplies lifecycle authority, roadmap
+relationship, Git state, mutation effects, affected surfaces, claim maps,
+overlap, or evidence dependencies. Those facts remain in the separately named
+mutation handoff. Prepare verifies its immutable base, current checkpoint, and
+working-tree claims with named read-only Git commands. The agent follows the
+canonical procedure to judge eligibility, sufficiency, coverage, rigor, and
+mode. Each fact remains labeled as governed-frame, mutation-handoff,
+qualification, named-inspection, or agent-judgment evidence.
 
 Runtime identity and Doctor health appear only to diagnose supplier/runtime
 failure. Template identity appears only to diagnose schema/template conflict.
@@ -119,37 +145,41 @@ and limitation. It does not provide a generic query or projection API.
 
 Prepare returns an ephemeral object with the task definition's five keys:
 
-```json
-{
-  "identity": { "id": "plan-review.preflight", "version": "0.1.0" },
-  "objective": "...",
-  "inputs": {
-    "invocation": {
-      "change": "...",
-      "reviewEntryProvenance": "automatic"
-    },
-    "targetIdentity": {},
-    "planStructure": {},
-    "requiredPlanningObjects": {},
-    "reviewerConfiguration": {},
-    "diagnostics": []
-  },
-  "procedure": ["..."],
-  "outputSchema": {}
-}
+```yaml
+identity: {id: plan-review.preflight, version: 0.1.0}
+objective: ...
+inputs:
+  invocation: {change: ..., reviewEntryProvenance: automatic}
+  mutationHandoff: {}
+  qualification:
+    targetIdentity: {}
+    planStructure: {}
+    requiredPlanningObjects: {}
+    reviewerConfiguration: {}
+  inspection: {}
+  diagnostics: []
+procedure: [...]
+outputSchema: {}
 ```
 
 There is no run ID, persisted invocation, receipt, hash binding, or database.
-Synthetic fixtures may store packets as ordinary fixture data.
+Maintained task definitions, traces, review packets, synthetic fixture inputs,
+expected answers, and retained typed evidence responses use YAML. Narrative
+evidence and guidance use Markdown. Commands may emit transient JSON for
+machine interchange, but no person is asked to inspect or approve a maintained
+JSON artifact. The candidate uses one fixed-shape, candidate-specific YAML
+loader and does not create a generic YAML framework or new dependency.
 
 ### Translate written Preflight under human supervision
 
 Freeze the authoritative Preflight source checkpoint and add one fixture-local
-`preflight-translation-trace.json`. It maps every source obligation to one or
+`preflight-translation-trace.yaml`. It maps every source obligation to one or
 more procedure steps and every procedure step back to a source obligation or
-necessary local prepare/render/validate action. Each mapping records the source
-anchor, step identity, projected input if used, ordinary canonical reference,
-agent judgment, stop, and output destination.
+necessary local prepare/inspect/render/validate action. Each mapping records the source
+anchor, step identity, actual governed-frame, mutation-handoff, qualification,
+named-inspection, or agent-judgment source, ordinary canonical reference,
+stop, and output destination. A linked instruction is not treated as proof
+that its required fact is available.
 
 Before behavioral qualification, the owner or explicitly designated
 Governance maintainer reviews the frozen source, procedure, input projections,
@@ -306,6 +336,14 @@ activated tasks demonstrate the same need.
 - **[Risk] Grouped projections hide useful diagnostics** → Preserve exact
   conditional diagnostic delivery with source and limitation; test every
   admitted trigger and omission of irrelevant fields.
+- **[Risk] YAML loading grows into generic configuration machinery** → Support
+  only the fixed candidate schema with one candidate-specific loader, reject
+  unsupported YAML constructs visibly, add no dependency or reusable parser
+  abstraction, and test round-trip meaning for every maintained YAML artifact.
+- **[Risk] A trace label overstates fact availability** → Require every
+  obligation to name its actual source class and verify that the named field,
+  inspection, or judgment can produce the claimed output; procedure prose by
+  itself never proves availability.
 - **[Risk] Typed fields are mistaken for deterministic judgments** → State the
   semantic boundary in objective, procedure, docs, fixtures, and independent
   verification; keep complete structural.
@@ -320,9 +358,11 @@ activated tasks demonstrate the same need.
 ## Migration Plan
 
 1. Correct the existing reviewer-reasoning value and regenerate its projections.
-2. Add the five-field task, candidate-specific projections, and prepared packet.
+2. Add the YAML five-field task, canonical mutation handoff, candidate-specific
+   qualification projections, named Git inspection, and prepared packet.
 3. Add the single result/handoff and structural completion.
-4. Freeze and obtain human acceptance of the translation trace.
+4. Freeze and obtain human acceptance of the source-attributed YAML
+   translation trace and review packet.
 5. Run the fixed qualification and record the final checked outcome.
 
 ## Documentation Plan
@@ -330,8 +370,8 @@ activated tasks demonstrate the same need.
 | Scope element | Audience and lasting need | Document and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | Shadow task usage and boundaries | Maintainers need to inspect and run the candidate without mistaking it for active policy | `.openspec-kit/docs/governance-qualification.md` | UPDATE | Existing qualification entry point | Focused link/test and writing evaluation |
-| Five-field candidate contract | Maintainers and verifiers need the exact task definition | `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.json` | ADD | Qualification guide | Static shape/link checks |
-| Human-supervised translation | Owner or designated maintainer must validate translation completeness | Fixture-local trace and change `evidence.md` | ADD | Frozen Preflight source and task definition | Bidirectional checks and recorded human acceptance |
+| Five-field candidate contract | Maintainers and verifiers need the exact task definition | `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.yaml` | ADD | Qualification guide | Static shape/link checks |
+| Human-supervised translation | Owner or designated maintainer must validate translation completeness | Fixture-local YAML trace and review packet plus change `evidence.md` | ADD | Frozen Preflight source and task definition | Bidirectional fact-source checks and recorded human acceptance |
 | Reviewer values | Maintainers need generated facts to match the canonical profile | Existing manifest and generated projections | UPDATE | Generated qualification reference | Exact-set and drift tests |
 | Written Plan Review | Installed users continue to follow the authoritative procedure | Existing review standard | NONE | None | Diff confirms no replacement or activation |
 

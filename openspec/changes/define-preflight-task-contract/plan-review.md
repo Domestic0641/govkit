@@ -225,3 +225,96 @@ correction or owner decision remains. The plan is stable and Apply-ready.
   inspection; Design has no competing Evidence and Acceptance Plan owner; and
   Tasks reference every stable evidence and acceptance ID.
 - `git diff --check` passed.
+
+## Execution Feedback Item 2 — Use YAML and correct fact-source attribution
+
+During the first execution attempt, the owner asked to inspect the frozen
+translation packet and required proof of how it mapped to the wrapper, facts,
+and shared rules. The inspection showed that the JSON trace proved only label
+presence: it incorrectly attributed authority, roadmap, Git baseline, mutation
+scope, affected-surface, claim-map, overlap, and evidence-dependency facts to
+OpenSpec plan structure, heading presence, or diagnostics that did not contain
+them. It also mapped review-entry provenance to target identity instead of the
+invocation. The owner rejected packet
+`plan-review.preflight-translation-v0-2026-08-31`, required every maintained
+human-readable artifact to use YAML or Markdown, and confirmed the disclosed
+fact-source correction and Change Update → Plan Review → resumed Change
+Execute sequence.
+
+**Stage 2 disposition:** Accept as a plan correction within Item 4. Replace
+maintained human-reviewed JSON definitions, traces, review packets, fixture
+inputs, expected answers, and retained typed evidence responses with YAML;
+keep narrative material in Markdown and JSON only as transient machine
+interchange. Add the canonical mutation handoff already owned by Operations,
+keep neutral qualification projections narrow, verify checkpoint claims by
+named read-only Git inspection, and distinguish governed-frame facts,
+mutation-handoff facts, qualification facts, inspected facts, and agent
+judgments. This creates no typed governed frame, authority source, generic
+YAML framework, activation, operational shadow, or Item 5 authority.
+
+**Correction class and route:** Protected plan correction. Change Update owns
+the five existing planning artifacts and this record, then returns the complete
+plan to bounded Plan Review. The rejected execution implementation and its
+static results prove only the reviewer-value prerequisite and expose the
+translation defect; no candidate delivery or translation-acceptance claim is
+preserved.
+
+### Change Update validation for Feedback Item 2
+
+- Exact OpenSpec `1.8.0` preflight passed against the same repo-local
+  `spec-driven` change and healthy project root.
+- `openspec show define-preflight-task-contract --json --deltas-only` reports
+  five `ADDED` requirements for the new capability. No accepted counterpart
+  exists, so the corrected requirements remain archive-applicable without a
+  `MODIFIED` scenario-preservation question.
+- `openspec validate define-preflight-task-contract --strict --json` passed.
+- `.openspec.yaml` still omits `skip_specs`, correctly matching the
+  schema-reported behavioral delta.
+- In-context writing review confirmed that the correction explains the YAML
+  boundary, actual fact sources, preserved authority boundary, and execution
+  consequences consistently across Proposal, Design, Specification, Tasks,
+  and records.
+- `git diff --check` passed.
+
+### Bounded Plan Review return for Feedback Item 2
+
+- **Entry provenance:** Automatic from Change Update checkpoint `45b7194`;
+  the originating owner Direction and confirmed protected correction remain
+  recorded above.
+- **Coverage and mode:** `bounded`, Focused, context-integrated. The correction
+  changes the candidate's declarative format and factual input boundary but
+  preserves the roadmap outcome, inactive synthetic-only status, canonical
+  procedure ownership, result/handoff purpose, evidence sequence, and Item 5
+  separation. Human-origin review remains in the presiding context.
+- **Affected surfaces reviewed:** Proposal outcome and evidence claims; Design
+  format, invocation, composition, risks, migration, and documentation plan;
+  all five new-capability requirements and scenarios; Tasks 1.2–4.1; rejected
+  execution evidence; and the owner Feedback record.
+- **Fact-source result:** The corrected plan no longer claims that neutral
+  OpenSpec structure supplies governed authority, roadmap relationship, Git
+  state, delivery effects, affected surfaces, claim maps, overlap, or evidence
+  dependencies. The canonical mutation handoff supplies its own factual
+  fields, `governance-qualify` remains narrow, Git inspection checks checkpoint
+  claims, and the task distinguishes those sources from agent judgments.
+- **YAML result:** Every maintained definition, trace, review packet, fixture
+  input, expected answer, and retained typed response intended for human
+  inspection uses YAML; narrative records remain Markdown; JSON is limited to
+  transient machine interchange. The candidate-specific loader does not
+  introduce a dependency or generic YAML/configuration framework.
+- **Minimum sufficiency:** Supplying the already-required canonical mutation
+  handoff is simpler and more truthful than expanding the neutral
+  qualification substrate or inventing a typed governed frame. Named Git
+  verification covers only checkpoint claims that can be checked locally.
+- **Roadmap impact:** None. Item 4 remains Active with the same outcome,
+  dependencies, boundaries, and Item 5 relationship.
+- **Evidence preview:** Automated Evidence 1 now requires YAML loading,
+  source-class separation, and named Git checks. Automated Evidence 2 requires
+  a new source-attributed YAML packet and fresh human supervision. Automated
+  Evidence 3–4 remain gated on that supervision. Automated Evidence 5 remains
+  valid but must be repeated at final delivery. Human Acceptance 1 remains the
+  later owner decision after Change Review.
+- **Stage 2 result:** No new finding. Feedback Item 2 is resolved in the plan;
+  the corrected plan is coherent, strict-valid, archive-applicable, and
+  Apply-ready. Existing execution authority covers resumption of this stable
+  corrected plan, but none of the rejected candidate implementation counts as
+  completed delivery beyond Task 1.1.

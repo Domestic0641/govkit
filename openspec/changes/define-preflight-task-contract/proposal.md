@@ -8,17 +8,22 @@ with the agent, and is qualified synthetically before genuine Plan Review use.
 
 ## What Changes
 
-- Add one candidate-specific v0 task definition containing only identity,
-  objective, inputs, owner-readable procedure, and output schema.
-- Add preparation that accepts only change identity and review-entry
-  provenance, reuses `governance-qualify` internally, and projects four small
-  Preflight-specific inputs plus conditionally necessary diagnostics.
+- Add one candidate-specific v0 YAML task definition containing only identity,
+  objective, inputs, owner-readable procedure, and output schema. Keep every
+  maintained human-reviewed definition, trace, packet, and fixture in YAML or
+  Markdown; JSON is transient machine interchange only.
+- Add preparation that accepts change identity, review-entry provenance, and
+  the canonical mutation handoff supplied by the enclosing governed workflow.
+  Reuse `governance-qualify` internally for its narrow structural facts,
+  verify checkpoint facts through named Git inspection, and distinguish
+  governed-frame facts, mutation facts, qualification facts, inspected facts,
+  and agent judgments.
 - Add agent execution under the linked authoritative written Preflight and one
   canonical typed result whose `reviewPacket` is itself the Stage 1 structural
   handoff.
 - Add completion that validates the prepared packet and result structure and
   integrity without reimplementing semantic review-routing policy.
-- Add a human-supervised translation trace, static verification, one
+- Add a human-supervised YAML translation trace, static verification, one
   comprehension canary, three fixed synthetic cases including the mandatory
   mixed case and fresh written-procedure Stage 1, and independent verification
   through one small candidate-specific qualification checker.
@@ -67,8 +72,9 @@ activate the task or authorize genuine shadow use.
   contract tests, canonical links, distribution result, and prohibited-
   architecture checks.
 - **Expected result:** The candidate has exactly the five generic fields,
-  accepts the minimal invocation, projects only its declared Preflight inputs
-  and activated diagnostics, returns one structural handoff, remains read-
+  accepts the declared invocation and canonical mutation handoff, projects
+  only its declared qualification inputs and activated diagnostics, verifies
+  named checkpoint facts, returns one structural handoff, remains read-
   only and synthetic-only, and introduces none of the deferred machinery.
 
 #### Automated Evidence 2: The written Preflight translation is complete and supervised
@@ -78,7 +84,8 @@ activate the task or authorize genuine shadow use.
   maintainer decision for the frozen translation packet.
 - **Expected result:** Every authoritative Preflight obligation maps to the
   candidate procedure or output, every candidate step maps back without
-  invented policy or duplicate ownership, and unqualified human translation
+  invented policy or duplicate ownership, every fact is attributed to its
+  actual source or agent judgment, and unqualified human translation
   acceptance is recorded before behavioral qualification.
 
 #### Automated Evidence 3: The fixed synthetic qualification produces the known results
