@@ -15,6 +15,11 @@
 - **Prior stable reviewed-plan checkpoint:**
   `b8ff5d0f5ec462f27b8186c29826411d747584a5`, before the later owner-approved
   fact-use and supervised-translation correction.
+- **Checkpoint relationship:** The prior stable checkpoint was published while
+  the approved correction was in progress, so it was preserved. The corrected
+  tree is carried by one linked consolidated `update:` successor with the
+  published checkpoint and the correction work as parents; its final hash is
+  reported in the workflow handoff.
 - **Review baseline:** New plan target; no prior independently reviewed plan
   checkpoint. The stable reviewed roadmap and minimum-architecture review at
   `9b656db` are the protected strategic baseline.
