@@ -1,21 +1,25 @@
 #!/usr/bin/env node
 import { access, readFile, realpath } from 'node:fs/promises';
 import { constants } from 'node:fs';
-import { delimiter, dirname, join, resolve } from 'node:path';
+import { delimiter, dirname, join, resolve, win32 } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
 let failureContext = {};
-let args;
-try { args = parseArgs(process.argv.slice(2)); }
-catch (error) { if (error?.osgkReported) process.exit(1); throw error; }
-failureContext.change = args.change;
-failureContext.mode = args.bootstrap ? 'bootstrap' : 'existing-change';
-failureContext.schema = args.schema;
-const projectRoot = resolve(args.root ?? process.cwd());
-const configPath = resolve(projectRoot, args.config ?? '.openspec-kit/config/openspec-compatibility.json');
+let projectRoot;
 
-try {
+async function main() {
+  let args;
+  try { args = parseArgs(process.argv.slice(2)); }
+  catch (error) { if (error?.osgkReported) process.exit(1); throw error; }
+  failureContext.change = args.change;
+  failureContext.mode = args.bootstrap ? 'bootstrap' : 'existing-change';
+  failureContext.schema = args.schema;
+  projectRoot = resolve(args.root ?? process.cwd());
+  const configPath = resolve(projectRoot, args.config ?? '.openspec-kit/config/openspec-compatibility.json');
+
+  try {
   const config = JSON.parse(await readFile(configPath, 'utf8'));
   failureContext = {
     ...failureContext,
@@ -95,13 +99,16 @@ try {
       ? { status: 'skipped: target change does not yet exist', instructionsApply: 'skipped: target change does not yet exist', instructionsArchive: 'skipped: target change does not yet exist' }
       : { status: 'passed', instructionsApply: 'passed', instructionsArchive: 'passed' }
   });
-} catch (error) {
-  if (error?.osgkReported) process.exitCode = 1;
-  else {
-    reportFailure('preflight_error', { message: error instanceof Error ? error.message : String(error) });
-    process.exitCode = 1;
+  } catch (error) {
+    if (error?.osgkReported) process.exitCode = 1;
+    else {
+      reportFailure('preflight_error', { message: error instanceof Error ? error.message : String(error) });
+      process.exitCode = 1;
+    }
   }
 }
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
 
 function parseArgs(values) {
   const parsed = {};
@@ -115,21 +122,80 @@ function parseArgs(values) {
   return parsed;
 }
 
-async function resolveExecutable(name) {
-  if (name.includes('/')) {
-    try { await access(name, constants.X_OK); return name; }
-    catch { fail('command_missing', { command: name, path: process.env.PATH ?? '' }); }
+export async function resolveExecutable(name, options = {}) {
+  const platform = options.platform ?? process.platform;
+  const env = options.env ?? process.env;
+  const accessFn = options.accessFn ?? access;
+  const windows = platform === 'win32';
+  const pathValue = environmentValue(env, 'PATH') ?? '';
+  const explicit = windows
+    ? win32.isAbsolute(name) || /[\\/]/.test(name)
+    : name.includes('/');
+  const candidates = executableCandidates(name, windows, env);
+
+  if (explicit) {
+    for (const candidate of candidates) {
+      try { await accessFn(candidate, windows ? constants.F_OK : constants.X_OK); return candidate; }
+      catch {}
+    }
+    fail('command_missing', { command: name, path: pathValue });
   }
-  for (const directory of (process.env.PATH ?? '').split(delimiter)) {
-    const candidate = join(directory, name);
-    try { await access(candidate, constants.X_OK); return candidate; } catch {}
+  const pathDelimiter = windows ? ';' : delimiter;
+  for (const directory of pathValue.split(pathDelimiter).filter(Boolean)) {
+    for (const executable of candidates) {
+      const candidate = windows ? win32.join(directory, executable) : join(directory, executable);
+      try { await accessFn(candidate, windows ? constants.F_OK : constants.X_OK); return candidate; }
+      catch {}
+    }
   }
-  fail('command_missing', { command: name, path: process.env.PATH ?? '' });
+  fail('command_missing', { command: name, path: pathValue });
 }
 
-function run(command, commandArgs, checked = true) {
-  const result = spawnSync(command, commandArgs, { cwd: projectRoot, encoding: 'utf8', env: process.env });
-  if (checked && result.status !== 0) fail('command_failed', { failedContract: `command:${commandArgs.join(' ')}`, command, args: commandArgs, status: result.status, stderr: result.stderr.trim() });
+function executableCandidates(name, windows, env) {
+  if (!windows || win32.extname(name)) return [name];
+  const pathExt = environmentValue(env, 'PATHEXT') ?? '.COM;.EXE;.BAT;.CMD';
+  return pathExt.split(';').filter(Boolean).map(extension => `${name}${extension.startsWith('.') ? extension : `.${extension}`}`);
+}
+
+function environmentValue(env, name) {
+  const key = Object.keys(env).find(candidate => candidate.toUpperCase() === name);
+  return key === undefined ? undefined : env[key];
+}
+
+export function serializeWindowsCommand(command, commandArgs) {
+  if (/["%\r\n]/.test(command)) fail('unsafe_command_path', { command, commandType: 'cmd' });
+  for (const token of commandArgs) {
+    if (!/^(?:--[a-z][a-z-]*|[a-z][a-z0-9-]*)$/.test(token)) {
+      fail('unsafe_command_argument', { command, commandType: 'cmd', token });
+    }
+  }
+  return `""${command}"${commandArgs.length ? ` ${commandArgs.join(' ')}` : ''}"`;
+}
+
+export function run(command, commandArgs, checked = true, options = {}) {
+  const platform = options.platform ?? process.platform;
+  const env = options.env ?? process.env;
+  const spawn = options.spawnSyncFn ?? spawnSync;
+  const commandScript = platform === 'win32' && win32.extname(command).toLowerCase() === '.cmd';
+  const spawnedCommand = commandScript ? environmentValue(env, 'COMSPEC') ?? 'cmd.exe' : command;
+  const spawnedArgs = commandScript
+    ? ['/d', '/s', '/v:off', '/c', serializeWindowsCommand(command, commandArgs)]
+    : commandArgs;
+  const result = spawn(spawnedCommand, spawnedArgs, { cwd: options.cwd ?? projectRoot, encoding: 'utf8', env });
+  if (result.error || (checked && result.status !== 0)) {
+    const details = {
+      failedContract: `command:${commandArgs.join(' ')}`,
+      command,
+      commandType: commandScript ? 'cmd' : 'executable',
+      args: commandArgs,
+      status: result.status ?? null,
+      signal: result.signal ?? null,
+    };
+    if (result.error?.code) details.errorCode = result.error.code;
+    if (typeof result.stdout === 'string' && result.stdout.length > 0) details.stdout = result.stdout.trim();
+    if (typeof result.stderr === 'string' && result.stderr.length > 0) details.stderr = result.stderr.trim();
+    fail('command_failed', details);
+  }
   return result;
 }
 
