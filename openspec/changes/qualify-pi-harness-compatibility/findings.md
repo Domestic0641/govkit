@@ -185,3 +185,20 @@ grants no acceptance or completion authority.
   and untrusted-evidence rules; require separate Codex and Pi proof; preserve
   the complete upstream MIT notice; and record hosted search as an additional
   same-selected-model Responses call whose generated prose is not local proof.
+- **Execution disposition:** Closed. The adapter implements the exact matrix,
+  hosted-only boundary, budgets, untrusted-evidence handling, complete notice,
+  and harness-specific proof without direct URL networking.
+
+### PI-CHANGE-S1-003 — delivered hosted-web boundary was not fail-closed
+
+- **Source:** Isolated Change Review of delivery `8b9c48d`, selected from the
+  controlling plan as Sol-medium.
+- **Accepted batch:** A recovered web-tool error could still admit a labeled
+  advisory; hosted read could return and authorize unrelated citations; Fresh
+  Reader duplicated its pair in adapter code; the MIT notice omitted the year;
+  and evidence overstated executable/live detail.
+- **Correction disposition:** Closed in bounded Execute remediation. A shared
+  failure state rejects the entire result, read filters to the exact cited URL
+  and never expands from read output, the adapter consumes the canonical
+  profile marker, the complete 2025 MIT notice is present, focused tests execute
+  failure and mixed-source cases, and live command/result evidence is recorded.

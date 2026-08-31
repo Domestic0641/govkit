@@ -474,3 +474,92 @@ fetching. Both search and source reading remain mediated by official OpenAI
 hosted search, bound to the selected Stage 1 model. Fixed invocation budgets,
 untrusted-evidence handling, exact selector parity, separate harness proof, and
 complete license retention become explicit plan obligations.
+
+## Reviewer configuration and Pi hosted-web delivery
+
+The canonical profile now owns the twelve Stage 1 choices (Luna, Terra, and
+Sol crossed with low, medium, high, and xhigh) and the automatic Terra-low
+Fresh Reader pair. The Pi adapter validates the full Stage 1 matrix without a
+fixed Sol-medium default and supplies web tools only to Stage 1.
+
+The canonical adapter carries Nico Bailon's complete MIT notice and adapts the
+Codex-auth and streamed-response parsing pattern from integrity-pinned
+`pi-web-access@0.27.0`. It calls only the fixed ChatGPT Codex Responses endpoint
+with the selected reviewer model. Search returns cited sources; read accepts
+only a source cited during the same review and uses hosted search again. There
+is no direct source fetch, endpoint override, browser cookie, other provider,
+API key, or automatic fallback. Fixed call/query/result/excerpt/deadline and
+aggregate limits apply, and results are labeled untrusted external evidence.
+
+`node --test tests/pi-isolated-review.test.mjs` passed 13 cases, including all
+twelve selector pairs, mocked OAuth non-disclosure, selected-model hosted
+requests, result-scoped reads, uncited rejection, Fresh Reader non-inheritance,
+failure, cancellation, timeout, and cleanup. The combined Pi, Toolkit Sync,
+and release suite passed 24 of 24.
+
+Real Pi 0.84.4 qualification used explicit `openai-codex`, project trust,
+no-session operation, and only the registered adapter. An isolated Sol-medium
+Stage 1 completed hosted search and a cited-source read and returned
+`Stage 1 Advisory: OK`. A separate sequential boundary run completed Luna-low
+and Terra-xhigh and returned `SELECTOR_BOUNDARIES_OK`; deterministic evidence
+covers every matrix member. The earlier missing-tool allowlist and HTTP 400
+probes failed closed with no admitted research result and led to the exact
+custom-tool allowlist and upstream-compatible streamed request corrections.
+
+The independent Codex Focused Plan Review used public primary-source research
+with provenance while keeping external support distinct from repository proof.
+Fresh Reader remains web-free. Human Acceptance remains pending after Change
+Review.
+
+## Change Review hosted-web correction
+
+Isolated Change Review at delivery `8b9c48d` found `PI-CHANGE-S1-003`. The
+bounded remediation makes any web-tool error terminal for the Stage 1 adapter
+even if the child later returns a labeled result. Hosted read now returns only
+the exact normalized cited URL and does not add read-response citations to the
+search allowlist. Fresh Reader configuration is read from the canonical stable
+marker in `isolated-agent-profiles.md`; the adapter owns no duplicate pair. The
+in-file notice now exactly includes `Copyright (c) 2025 Nico Bailon` and the
+complete MIT permission and warranty text.
+
+The combined governed-selection and Pi adapter suite passed 23 of 23. It now
+executes web-failure-to-terminal-rejection and mixed-source filtering in
+addition to the prior selector, auth, isolation, timeout, cancellation, and
+cleanup cases. Strict OpenSpec validation and `git diff --check` pass. The full
+repository suite passed 203 of 204; its sole improvement-packet formatting
+failure is byte-identical at reviewed plan base `a2abc0e` and delivery and is
+therefore a preserved unrelated baseline failure.
+
+The post-correction live command used Pi 0.84.4 with `--approve`,
+`--no-session`, only the explicit managed adapter, `openai-codex/gpt-5.6-sol`,
+medium reasoning, and parent allowlist `osgk_isolated_review`. The frozen child
+packet required one hosted search for the official OpenAI web-search guide and
+one read of the first cited `developers.openai.com` URL. It returned:
+
+```text
+Stage 1 Advisory: LIVE_WEB_OK URL=https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.2
+```
+
+An immediately prior live read whose exact citation was not reproduced set the
+shared failure flag and returned no admitted child result, proving the corrected
+fail-closed boundary under real OAuth. No credential, token, private prompt,
+response body, or unrelated environment value was retained.
+
+## Change Review final stability decision
+
+The automatic bounded return review at `93ad896` stayed context-integrated and
+found no new item. Direct inspection and the 23-case focused suite confirm the
+shared web-failure state is checked before advisory admission, read output is
+exact-source filtered without transitive authorization, the canonical profile
+marker is the sole Fresh Reader pair source, the complete upstream notice is
+distributed with the adapter, and Fresh Reader has no web tools. The successful
+and fail-closed live OAuth observations establish both principal terminal paths
+within Pi 0.84.4's tested conditions.
+
+OpenSpec reports 33 of 33 tasks complete. Strict validation passes; five delta
+operations remain archive-applicable, with all 28 accepted scenario identities
+preserved by the modified requirement. The unrelated one-of-204 baseline test
+failure remains nonblocking. `PI-PLAN-S1-001`, `PI-PLAN-S1-002`, and
+`PI-CHANGE-S1-003` are closed. The delivery is stable and ready for the two
+explicit Human Acceptance decisions; review grants no acceptance, completion,
+archive, publication, or roadmap authority.

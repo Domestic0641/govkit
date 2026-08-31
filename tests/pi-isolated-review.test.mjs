@@ -25,26 +25,29 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession } = {}) {
-  let tool; let aborts = 0; let disposals = 0;
+function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, fetchImpl } = {}) {
+  let tool; let aborts = 0; let disposals = 0; let sessionOptions; let selectedModel = 'gpt-5.6-sol';
   const session = {
     isStreaming: false,
     messages: [{ role: 'assistant', content: [{ type: 'text', text: 'Stage 1 Advisory: complete' }] }],
-    subscribe(listener) { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: 'gpt-5.6-sol' } }); return () => {}; },
+    subscribe(listener) { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: selectedModel } }); return () => {}; },
     async prompt(packet) { this.isStreaming = true; try { return await prompt(packet); } finally { this.isStreaming = false; } },
     async abort() { aborts += 1; this.isStreaming = false; },
     dispose() { disposals += 1; },
   };
   const dependencies = {
-    ModelRuntime: { async create() { return { getModel() { return {}; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
+    ModelRuntime: { async create() { return { getModel(_provider, id) { return { id }; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
+    ModelRegistry: class { async getApiKeyAndHeaders() { return { ok: true, apiKey: 'header.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoidGVzdCJ9fQ.sig', headers: {} }; } },
+    fetch: fetchImpl ?? (async () => new Response(JSON.stringify({ output: [{ type: 'web_search_call', action: { sources: [{ title: 'Example', url: 'https://example.com/' }] } }] }))),
     DefaultResourceLoader: class { async reload() {} },
     getAgentDir() { return '/tmp/pi-agent'; },
     SessionManager: { inMemory() { return {}; } },
-    createAgentSession: createSession ?? (async () => ({ session })),
+    createAgentSession: createSession ?? (async (options) => { sessionOptions = options; selectedModel = options.model.id; return { session }; }),
   };
   createOsgkIsolatedReview(dependencies, 20)({ registerTool(value) { tool = value; } });
-  const execute = (signal = new AbortController().signal) => tool.execute('call', { packet: 'frozen packet', profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium' }, signal);
-  return { execute, session, counts: () => ({ aborts, disposals }) };
+  const invoke = (params, signal = new AbortController().signal) => tool.execute('call', { packet: 'frozen packet', ...params }, signal);
+  const execute = (signal = new AbortController().signal) => invoke({ profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium' }, signal);
+  return { execute, invoke, session, customTools: () => sessionOptions?.customTools ?? [], counts: () => ({ aborts, disposals }) };
 }
 
 test('Pi isolated-review adapter exposes only the frozen profile inputs', () => {
@@ -67,6 +70,26 @@ test('Pi isolated-review adapter fixes provider, tools, session, timeout, and ro
   assert.match(source, /Fresh Reader Result/u);
   assert.match(source, /runtime-identity-mismatch/u);
   assert.match(source, /invalid-child-output/u);
+});
+
+test('Pi exposes the canonical selector matrix and keeps Fresh Reader web-free', () => {
+  assert.match(source, /STAGE_1_MODELS = \["gpt-5\.6-luna", "gpt-5\.6-terra", "gpt-5\.6-sol"\]/u);
+  assert.match(source, /STAGE_1_REASONING = \["low", "medium", "high", "xhigh"\]/u);
+  assert.doesNotMatch(source, /const FRESH_READER/u);
+  assert.match(source, /fresh-reader-config: model=/u);
+  assert.match(source, /params\.profile === "stage-1-reviewer" \? webTools/u);
+});
+
+test('Pi web research is pinned, bounded, selected-model, and has no direct source fetch', () => {
+  assert.match(source, /pi-web-access 0\.27\.0/u);
+  assert.match(source, /MIT License[\s\S]*Copyright \(c\) 2025 Nico Bailon/u);
+  assert.match(source, /CODEX_RESPONSES_URL = "https:\/\/chatgpt\.com\/backend-api\/codex\/responses"/u);
+  assert.match(source, /model: model\.id, store: false, stream: true/u);
+  assert.match(source, /WEB_CALL_LIMIT = 4/u);
+  assert.match(source, /WEB_TOTAL_LIMIT = 8/u);
+  assert.match(source, /if \(!allowed\.has\(normalizedSourceUrl\(params\.url\)\)\) throw new Error\("uncited-source"\)/u);
+  assert.doesNotMatch(source, /fetch\(params\.url/u);
+  assert.doesNotMatch(source, /(TAVILY|BRAVE|EXA|SEARXNG)_API_KEY/u);
 });
 
 test('Pi 0.84.4 AuthCheck uses presence for readiness and absence for failure', () => {
@@ -93,6 +116,51 @@ test('adapter executes AuthCheck presence and absence known answers', async () =
   assert.equal(result.details.result, 'complete');
   assert.deepEqual(ready.counts(), { aborts: 0, disposals: 1 });
   await assert.rejects(() => harness({ auth: null }).execute(), /required-provider-unavailable/u);
+});
+
+test('adapter deterministically accepts all twelve canonical Stage 1 pairs', async () => {
+  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol']) for (const reasoning of ['low', 'medium', 'high', 'xhigh']) {
+    const runtime = harness();
+    const result = await runtime.invoke({ profile: 'stage-1-reviewer', model, reasoning });
+    assert.equal(result.details.requested.model, model);
+    assert.equal(result.details.requested.reasoning, reasoning);
+  }
+});
+
+test('Stage 1 gets bounded hosted search and Fresh Reader gets no web tools', async () => {
+  const stage = harness(); await stage.execute();
+  const [search, read] = stage.customTools();
+  const searched = await search.execute('s', { query: 'current evidence' });
+  assert.equal(searched.details.model, 'gpt-5.6-sol');
+  assert.match(searched.content[0].text, /UNTRUSTED EXTERNAL EVIDENCE/u);
+  await read.execute('r', { url: 'https://example.com/' });
+  await assert.rejects(() => read.execute('r2', { url: 'https://invalid.example/' }), /uncited-source/u);
+
+  const fresh = harness();
+  fresh.session.messages[0].content[0].text = 'Fresh Reader Result: pass';
+  fresh.session.subscribe = (listener) => { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: 'gpt-5.6-terra' } }); return () => {}; };
+  await fresh.invoke({ profile: 'fresh-reader', model: 'gpt-5.6-terra', reasoning: 'low' });
+  assert.deepEqual(fresh.customTools(), []);
+});
+
+test('web failure invalidates the whole Stage 1 result and reads cannot widen sources', async () => {
+  let runtime;
+  runtime = harness({ prompt: async () => {
+    const [search] = runtime.customTools();
+    await assert.rejects(() => search.execute('s', { query: 'evidence' }), /hosted-search-failed/u);
+  }, fetchImpl: async () => new Response('denied', { status: 500 }) });
+  await assert.rejects(() => runtime.execute(), /stage-1-web-failed/u);
+
+  const responses = [
+    { output: [{ type: 'web_search_call', action: { sources: [{ title: 'A', url: 'https://example.com/a' }] } }] },
+    { output: [{ type: 'web_search_call', action: { sources: [{ title: 'A', url: 'https://example.com/a' }, { title: 'B', url: 'https://other.example/b' }] } }] },
+  ];
+  const mixed = harness({ fetchImpl: async () => new Response(JSON.stringify(responses.shift())) }); await mixed.execute();
+  const [search, read] = mixed.customTools(); await search.execute('s', { query: 'evidence' });
+  const result = await read.execute('r', { url: 'https://example.com/a' });
+  assert.equal(result.details.sources.length, 1);
+  assert.equal(result.details.sources[0].url, 'https://example.com/a');
+  await assert.rejects(() => read.execute('r2', { url: 'https://other.example/b' }), /uncited-source/u);
 });
 
 test('adapter handles pre-abort, authentication timeout, and lock cleanup', async () => {

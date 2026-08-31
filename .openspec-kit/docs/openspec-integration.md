@@ -85,8 +85,12 @@ skills into `.pi/skills`. Qualified automatic Pi Stage 1 and Fresh Reader need
 Pi 0.84.4, explicit project trust, ready `openai-codex` OAuth, and the managed
 `.pi/extensions/osgk-isolated-review.ts` projection. Toolkit Sync projects that
 extension but never installs Pi, changes credentials, grants trust, or edits
-global Pi configuration. Ordinary governed Pi Explore may use an explicitly
-granted web route; that permission never reaches either isolated child.
+global Pi configuration. Pi Stage 1 accepts the canonical Luna/Terra/Sol ×
+low/medium/high/xhigh reviewer choices and uses the same authenticated Codex
+hosted-search route for bounded public research; it never fetches arbitrary
+URLs or falls back to another provider. Fresh Reader consumes the canonical
+Terra-low pair and receives no web tools. Ordinary governed Pi Explore may use
+an explicitly granted web route independently of those isolated profiles.
 
 ## Preserve the generated workflow profile
 
