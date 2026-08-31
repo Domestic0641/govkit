@@ -33,11 +33,26 @@ The complete review episode is preserved in the
   runtime extraction are possible later work, not Item 4 requirements.
 - **Engine boundary:** Common machinery remains ineligible until at least two
   activated contracts demonstrate materially similar needs.
-- **Authority:** No OpenSpec change, implementation, task contract, runtime,
-  automatic consumption, operational shadow, promotion, or Item 5 work was
-  authorized.
+- **Current lifecycle state:** OpenSpec change
+  [`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md)
+  now holds the stable reviewed Item 4 plan. No implementation, task contract,
+  runtime, automatic consumption, operational shadow, promotion, or Item 5
+  work has been authorized or begun.
 
 ## Next governed action
 
-The exact next action remains owner-authorized Change Initiate for Roadmap Item
-4, “Define and synthetically qualify the first task-contract candidate.”
+The roadmap's Item 4 lifecycle state was later found stale after Change
+Initiate and stable Plan Review completed for
+[`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md).
+Owner Direction entered this human, bounded, context-integrated roadmap review.
+Stage 2 confirmed a mechanical roadmap-layer correction only: Item 4 is
+`Active`, its active-change link is explicit, and the next-action pointer is
+separately owner-authorized Change Execute for that change. The objective,
+item outcome, sequence, dependencies, boundaries, qualification proof, Item 5
+gate, and execution authority are unchanged. Focused link/status inspection
+and `git diff --check` passed; no isolated reviewer was dispatched for this
+clerical lifecycle synchronization.
+
+The exact next action is separately owner-authorized Change Execute for
+`define-preflight-task-contract`. This review and correction do not authorize
+or begin it.
