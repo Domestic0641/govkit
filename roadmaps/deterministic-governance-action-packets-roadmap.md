@@ -292,6 +292,12 @@ and interface problem; Preflight is discrete and repeatable; it has meaningful
 deterministic inputs; it already hands work to Stage 1; and its semantic and
 authority exclusions are reasonably clear.
 
+The noncanonical
+[task-contract architecture support brief](deterministic-governance-task-contract-architecture-brief.md)
+preserves detailed exploration of deterministic entry, bounded agent work,
+deterministic completion, receipts, derived graph views, and the governed-frame
+bootstrap question. It does not change this roadmap's sequence or authority.
+
 ### Exact candidate boundary
 
 The candidate owns the complete canonical Preflight task it could eventually
