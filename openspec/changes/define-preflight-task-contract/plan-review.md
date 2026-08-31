@@ -4,7 +4,7 @@
 
 - **Entry provenance:** Automatic from Change Initiate, followed by bounded
   Change Update returns for Review Findings 1–3, owner Feedback Item 1, and the
-  final owner-directed simplification.
+  final owner-directed simplification and evidence-ownership correction.
 - **Roadmap relationship:** Item 4, “Define and synthetically qualify the first
   task-contract candidate,” in
   [`roadmaps/deterministic-governance-action-packets-roadmap.md`](../../../roadmaps/deterministic-governance-action-packets-roadmap.md#4-define-and-synthetically-qualify-the-first-task-contract-candidate).
@@ -48,8 +48,9 @@
   review rules prohibit another isolated Stage 1 for this same target and
   baseline.
 - **Current recheck:** Presiding-context review of only the owner-directed
-  simplification and its directly affected capability, interface, proof, and
-  documentation surfaces.
+  simplification and the later evidence-ownership correction, limited to their
+  directly affected capability, interface, proof, task, and documentation
+  surfaces.
 
 ## Preserved initial findings
 
@@ -93,6 +94,26 @@ maintainer acceptance before behavioral qualification. The trace remains
 evidence, not a sixth task field, rule binding, runtime input, or policy owner.
 
 **Disposition:** Resolved and preserved.
+
+## Evidence ownership correction
+
+The Proposal previously lacked the stable Evidence and Acceptance Plan labels
+required by the canonical evidence standard. A later unreviewed edit added an
+unlabelled summary while Design retained a second unlabelled copy. This was an
+authoring defect in Change Initiate and a repeated Plan Review miss; strict
+OpenSpec validation did not expose it because the upstream schema does not
+encode the Governance-specific evidence section.
+
+The corrected Proposal now solely owns Automated Evidence 1–5 and Human
+Acceptance 1 with the required check, expected-result, observation/decision,
+and timing fields. Design contains only a technical production mapping to
+those IDs, and Tasks cite the IDs that they produce or reconcile. The repair
+does not add a qualification stage, alter a result threshold, activate the
+candidate, or change Corrections 1–8.
+
+**Disposition:** Resolved by bounded Change Update and presiding-context
+recheck; no further isolated Stage 1 was permitted or needed for this same
+target and baseline.
 
 ## Final simplification — Corrections 1–8
 
@@ -176,8 +197,9 @@ and packet-sufficiency judgments. Qualification evidence checks that behavior
 without making validator code a second policy owner.
 
 No correction changes the roadmap outcome, sequence, Item 4/5 boundary,
-authority model, or accepted semantic breadth. No further correction or owner
-decision remains. The plan is stable and Apply-ready.
+authority model, or accepted semantic breadth. The Proposal evidence labels,
+Design production mapping, and Task references now agree. No further planning
+correction or owner decision remains. The plan is stable and Apply-ready.
 
 ## Acceptance and execution preview
 
@@ -199,4 +221,7 @@ decision remains. The plan is stable and Apply-ready.
 - Strict OpenSpec validation passed.
 - Delta archive applicability passed for the new uniquely named capability.
 - Focused qualification and review-selection regressions passed.
+- Proposal evidence labels and required fields passed focused structural
+  inspection; Design has no competing Evidence and Acceptance Plan owner; and
+  Tasks reference every stable evidence and acceptance ID.
 - `git diff --check` passed.

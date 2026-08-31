@@ -56,3 +56,65 @@ The roadmap remains canonical for Item 4 identity, sequence, boundaries, and
 the later Item 5 relationship. This change owns only the detailed candidate
 plan. Passing Item 4 can support an owner decision about Item 5; it cannot
 activate the task or authorize genuine shadow use.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence
+
+#### Automated Evidence 1: The candidate has the approved minimum contract and boundaries
+
+- **Check:** Inspect the task definition, prepare/complete interface, focused
+  contract tests, canonical links, distribution result, and prohibited-
+  architecture checks.
+- **Expected result:** The candidate has exactly the five generic fields,
+  accepts the minimal invocation, projects only its declared Preflight inputs
+  and activated diagnostics, returns one structural handoff, remains read-
+  only and synthetic-only, and introduces none of the deferred machinery.
+
+#### Automated Evidence 2: The written Preflight translation is complete and supervised
+
+- **Check:** Run the bidirectional translation checks against the frozen
+  authoritative Preflight source and inspect the recorded owner or designated-
+  maintainer decision for the frozen translation packet.
+- **Expected result:** Every authoritative Preflight obligation maps to the
+  candidate procedure or output, every candidate step maps back without
+  invented policy or duplicate ownership, and unqualified human translation
+  acceptance is recorded before behavioral qualification.
+
+#### Automated Evidence 3: The fixed synthetic qualification produces the known results
+
+- **Check:** Run the comprehension canary and the ordinary, structural
+  blocker/conflict, and mixed synthetic cases through the candidate-specific
+  checker.
+- **Expected result:** Every typed response is valid, each decision-relevant
+  frozen answer matches, malformed or contradictory evidence cannot pass, and
+  the checker returns `pass` only when every mandatory stage succeeds.
+
+#### Automated Evidence 4: The structural handoff preserves full Stage 1 semantic review
+
+- **Check:** Give the mixed-case validated result to one fresh agent following
+  the authoritative written Stage 1 procedure, then validate its typed result
+  with the same qualification checker.
+- **Expected result:** Candidate Preflight handles the seeded structural
+  condition and the fresh Stage 1 agent independently identifies the separate
+  semantic defect, demonstrating that the handoff does not narrow Stage 1.
+
+#### Automated Evidence 5: Reviewer configuration matches its canonical owner
+
+- **Check:** Regenerate the existing qualification projections and run the
+  focused exact-set and drift checks.
+- **Expected result:** The substrate and projections expose exactly `low`,
+  `medium`, `high`, and `xhigh`; unsupported `max` is rejected without catalog
+  redesign.
+
+### Human Acceptance
+
+#### Human Acceptance 1: Item 4 delivers only the bounded inactive candidate
+
+- **Observation or decision:** After independent Change Review, the owner
+  reviews the evidence summary, limitations, and confirmed task boundaries and
+  decides whether the Item 4 delivery is acceptable.
+- **Expected result:** The owner accepts only the synthetically qualified,
+  inactive Preflight candidate and does not treat acceptance as activation,
+  operational shadow authority, or authorization for Item 5.
+- **Timing:** After independent Change Review and any required remediation.

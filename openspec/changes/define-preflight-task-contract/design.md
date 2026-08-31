@@ -335,29 +335,18 @@ activated tasks demonstrate the same need.
 | Reviewer values | Maintainers need generated facts to match the canonical profile | Existing manifest and generated projections | UPDATE | Generated qualification reference | Exact-set and drift tests |
 | Written Plan Review | Installed users continue to follow the authoritative procedure | Existing review standard | NONE | None | Diff confirms no replacement or activation |
 
-## Evidence and Acceptance Plan
+### Produce the Proposal evidence obligations
 
-- **Confirmed outcome:** One minimum shadow Preflight candidate can select its
-  inputs, guide agent judgment, return one validated structural handoff, and
-  pass supervised fixed qualification without generic machinery.
-- **Static acceptance:** Exactly five definition fields; minimal invocation;
-  four declared projections; conditional diagnostics; bidirectional trace;
-  one result/handoff; structural complete; exact reviewer values; valid links;
-  read-only behavior; and absence of prohibited architecture.
-- **Human translation acceptance:** Before behavioral scoring, the owner or
-  designated Governance maintainer explicitly accepts the frozen translation
-  packet as complete and nonduplicative.
-- **Behavioral acceptance:** Comprehension and all three synthetic cases match
-  their frozen answers; fresh canonical Stage 1 finds the mixed-case semantic
-  defect; independent verification reports no material defect.
-- **Checked outcome:** One local checker returns `pass` only when every
-  mandatory stage passes, `fail` for valid nonpassing evidence, and
-  `inconclusive` for missing, malformed, contradictory, or apparatus-failed
-  evidence.
-- **Evidence location:** Execution records commands, source/fixture identities,
-  human decision, settings, typed results, checked outcome, and limitations in
-  the change's `evidence.md`; material defects use `findings.md` if needed.
-- **Decision meaning:** A pass supports only Item 4 delivery and later owner
-  consideration of Item 5. It does not activate the task.
-- **Human acceptance:** After Change Review, the owner separately decides
-  whether Item 4 delivery is accepted.
+The Proposal is the sole owner of the stable evidence and acceptance claims.
+The implementation produces them as follows without creating a second claim
+list: contract, interface, link, read-only, distribution, and architecture
+checks establish Automated Evidence 1; the frozen bidirectional trace and
+recorded supervision establish Automated Evidence 2; the canary, three fixed
+cases, and local checker establish Automated Evidence 3; fresh authoritative
+Stage 1 on the mixed case establishes Automated Evidence 4; and the existing
+projection regeneration plus exact-set checks establish Automated Evidence 5.
+Execution records commands, source and fixture identities, supervision,
+requested/selected/observed agent settings, typed results, checked outcomes,
+and limitations under those IDs in `evidence.md`. Human Acceptance 1 remains
+the owner's post-Change-Review decision and cannot activate the candidate or
+authorize Item 5.
