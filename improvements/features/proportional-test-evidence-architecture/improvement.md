@@ -81,6 +81,22 @@ not retroactively invalidate the safety decisions or broad results. They show
 that proof scope, proof maintenance, and validation frequency can become
 detached from the risk introduced by the current delta.
 
+A second sanitized installed-project trace shows the same failure arising
+during Plan Review rather than implementation. The practical correction was
+three bounded Windows behaviors: discover an already installed VPN client from
+its normal installation location on a work laptop, recognize a managed RDP
+session so it does not inherit the laptop's VPN prerequisite, and repair a
+nonfatal batch-label lookup. Review then made plan stability depend on five
+broader obligations, including removal of an unrelated console registry write,
+a separately qualified Windows proof venue, a new evidence validator/scorer,
+stronger executable-path threat controls, and revised acceptance terminology.
+Some findings were independently useful, but the combined correction packet
+displaced the immediate outcome and prompted explicit owner feedback that
+testing had become overcomplicated. This evidence does not show that the
+findings were technically false or that security boundaries may be ignored. It
+shows that review needs to distinguish outcome-blocking proof from separable
+assurance improvements before making every useful observation a prerequisite.
+
 The current normative standard is not silent. It already requires tests to
 reduce named risks and earn implementation and maintenance cost; rejects tests
 for count, coverage, ceremony, or apparent rigor; prefers the narrowest useful
@@ -156,6 +172,16 @@ Do not unit-test governance ceremony merely because the ceremony accumulated
 complexity; first ask whether the ceremony should be simplified or removed.
 This does not exclude justified tests of scorers, redaction, destructive
 cleanup, permissions, or irreversible safety boundaries.
+
+Before accepting a review-driven expansion, Stage 2 should state the minimum
+safe correction that answers the owner's decision, identify which findings
+actually block it, and route independently valuable findings as follow-up work
+unless deferral would create a material safety, permission, or correctness
+risk. A validator, scorer, experiment framework, or dedicated proof venue
+should not become mandatory when a bounded real-platform smoke observation can
+faithfully answer the decision at lower cost. Explicit owner feedback that the
+proof process has overwhelmed the outcome is evidence requiring scope
+reassessment, not by itself a request to weaken rigor.
 
 A broader suite should require a named shared-surface or integration risk
 introduced since the last relevant broader-suite pass. Prior broad evidence may
