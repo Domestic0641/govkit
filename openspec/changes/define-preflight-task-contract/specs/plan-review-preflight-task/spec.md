@@ -1,198 +1,123 @@
 ## Purpose
 
-Define and synthetically qualify one candidate-specific shadow Plan Review
+Define and proportionately qualify one candidate-specific shadow Plan Review
 Preflight task without replacing written Governance procedure or creating a
-generic task runtime.
+generic task or evaluation runtime.
 
 ## ADDED Requirements
 
 ### Requirement: One five-field definition owns the shadow candidate
 
-The capability SHALL provide one versioned shadow `plan-review.preflight` YAML
-definition containing only identity, objective, inputs, owner-readable
-procedure, and output schema. The procedure SHALL use ordinary Markdown links
-to canonical Governance owners and SHALL reference each deterministic input at
-the step where it is used.
-
-All maintained definitions, traces, review packets, fixture inputs, expected
-answers, and typed evidence responses intended for human inspection MUST use
-YAML; narrative evidence and guidance SHALL use Markdown. JSON MAY be emitted
-only as transient machine interchange and MUST NOT be the maintained artifact
-a person is asked to review or accept.
-
-The candidate MUST NOT introduce task-level rule bindings or IDs, a rule
-repository or resolver, a typed governed-frame subsystem, persistence,
-orchestration, actions, receipts, events, a task registry, a common engine, or
-a generic runtime.
+The capability SHALL provide one versioned shadow `plan-review.preflight`
+definition containing exactly identity, objective, inputs, owner-readable
+procedure, and output schema. The procedure SHALL use ordinary canonical links
+and reference selected inputs where they are used. It MUST NOT copy shared
+policy or introduce task-level rule bindings, a governed-frame subsystem,
+persistence, orchestration, a registry, common engine, or generic runtime.
 
 #### Scenario: Maintainer inspects the definition
 
-- **WHEN** a maintainer opens the task definition
+- **WHEN** a maintainer opens the candidate definition
 - **THEN** its complete candidate-local meaning is visible through exactly the
   five fields and ordinary canonical references
 
-### Requirement: Preparation projects the minimum task inputs
+### Requirement: Preparation selects only necessary current facts
 
-Preparation SHALL accept a non-empty change identity, review-entry provenance
-`automatic` or `human`, and the canonical mutation handoff supplied by the
-enclosing governed workflow. The handoff SHALL contain target and roadmap
-relationship, authority evidence, review-record path, immutable base, current
-checkpoint and tree state, prior review checkpoint and covered claims,
-implemented labels, changed paths and direct effects, affected surfaces,
-invalidated and preserved claims, evidence dependencies, limitations,
-uncertainty, overlap, and source locators. It is a candidate-specific factual
-handoff, not a typed governed frame, authority source, persisted invocation,
-or generic runtime interface.
-
-Preparation SHALL supply the known task identity and version and any non-
-authoritative opaque correlation value required by the existing qualification
-adapter internally.
-
-Preparation SHALL reuse a fresh existing `governance-qualify` result and
-project only these qualification inputs into the agent packet:
-
-- target identity agreement;
-- plan structure, containing schema agreement, schema-reported artifact
-  paths/state, structural planning completion, and action context;
-- required planning-object structure, containing Documentation Plan and
-  Evidence and Acceptance Plan states; and
-- reviewer-configuration structure.
-
-Preparation SHALL preserve the mutation handoff separately from qualification
-facts and SHALL verify its immutable base, current checkpoint, and working-tree
-claims through named read-only Git inspection. Governed-frame facts supplied
-by the presiding workflow, mutation-handoff facts, qualification facts, named
-inspection results, and agent judgments MUST remain explicitly distinguishable
-in the prepared packet and translation trace. A fact MUST NOT be attributed to
-plan structure, heading presence, reviewer configuration, or diagnostics when
-that source does not contain it.
-
-Runtime, Doctor, template, detailed task, and detailed provenance diagnostics
-SHALL appear only when required to explain an unknown, conflict, blocker, or a
-specific declared procedure step. Preparation SHALL NOT expose the complete
-generic report or add a generic projection framework.
+Preparation SHALL validate the candidate invocation and canonical mutation
+handoff, obtain fresh existing qualification facts, select the primary facts
+used by the procedure, expose diagnostics only for a named unknown, conflict,
+blocker, or procedure need, and verify checkpoint claims through named read-
+only Git inspection. Fact sources, limitations, handoff facts, inspection
+results, and agent judgments SHALL remain distinguishable.
 
 #### Scenario: Ordinary invocation is prepared
 
-- **WHEN** the caller supplies a valid change, entry provenance, and canonical
-  mutation handoff and no diagnostic condition is active
-- **THEN** the packet contains the invocation, mutation handoff, named
-  inspection results, and four projected qualification inputs with distinct
-  source classes and without unrelated qualification fields
+- **WHEN** a valid invocation and handoff have no active diagnostic condition
+- **THEN** the prepared packet contains the five-field candidate, required
+  primary facts, and no unrelated diagnostics
 
-#### Scenario: Diagnostic evidence is required
+#### Scenario: A diagnostic condition is active
 
-- **WHEN** a projected input is unknown, conflicting, blocked, or its procedure
-  step declares a supporting diagnostic necessary
+- **WHEN** a required fact is unknown, conflicting, blocked, or specifically
+  challenged by a procedure step
 - **THEN** preparation includes only the supporting diagnostic with its source
   and limitation
 
-### Requirement: The agent produces one canonical Preflight result
-
-The agent SHALL follow the task procedure and authoritative written Preflight,
-inspect ordinary canonical references as needed, make the semantic judgments
-still owned by Preflight, and produce exactly one typed result.
-
-The result SHALL contain result/task identity, status, blockers, coverage,
-rigor, Stage 1 mode, one canonical `reviewPacket`, and one ordinary canonical
-Stage 1 procedure reference. The `reviewPacket` SHALL be the single structural
-handoff and contain the target, review baseline, changed scope, claim map,
-evidence dependencies, limitations, and only other information strictly
-required by written Preflight. It SHALL NOT repeat those values in a second
-handoff object or copy a list of Stage 1 semantic obligations.
-
-The result and procedure reference SHALL state that the structural handoff
-does not narrow or replace the complete authoritative Stage 1 procedure.
-
-#### Scenario: Preflight is ready for Stage 1
-
-- **WHEN** the agent establishes a nonblocked, sufficient Preflight result
-- **THEN** the validated result's `reviewPacket` is the structural Stage 1
-  handoff and the canonical reference retains the complete Stage 1 procedure
-
-#### Scenario: Preflight cannot establish required context
-
-- **WHEN** required context is missing, stale, conflicting, or
-  unreconstructable
-- **THEN** the agent returns a blocked result and does not claim Stage 1
-  readiness
-
 ### Requirement: Completion validates interface integrity only
 
-Completion SHALL receive the prepared packet and one candidate result. It
-SHALL validate task/result identity, agreement with the prepared change and
-inputs, required fields and enumerations, contract-defined uniqueness, blocker
-presence for blocked status, structurally complete `reviewPacket` for
-Stage-1-ready status, and directly impossible internal combinations such as
-`unbounded` coverage with Stage-1-ready status.
+Completion SHALL receive the prepared packet and actual candidate result and
+validate task/result/target identity, required schema and enumerations,
+contract-defined uniqueness, blocker and ready-handoff conditional fields,
+canonical references, and directly impossible combinations. It SHALL return a
+valid result unchanged and SHALL NOT recompute semantic Preflight, persist
+state, perform an effect, create a receipt, or make a lifecycle transition.
 
-Completion SHALL NOT recompute the canonical provenance, coverage, rigor, and
-Stage 1 mode routing matrix or otherwise become a second implementation of
-semantic Preflight. A valid result SHALL be returned unchanged. Completion
-SHALL perform no transformation, effect, persistence, transition, or receipt.
+#### Scenario: Result is valid
 
-#### Scenario: Result is structurally valid
-
-- **WHEN** one candidate result agrees with the prepared packet and satisfies
-  the schema and narrow integrity constraints
-- **THEN** completion returns that result unchanged
+- **WHEN** the candidate result agrees with the prepared packet and satisfies
+  schema and integrity constraints
+- **THEN** completion returns it unchanged
 
 #### Scenario: Result is invalid
 
-- **WHEN** the result is malformed, mismatched, missing a required blocker or
-  review packet, duplicates a unique entry, or asserts an impossible
-  `unbounded` ready state
-- **THEN** completion rejects it as validation failure without returning a
-  substantive Preflight result
+- **WHEN** the candidate result is malformed, mismatched, conditionally
+  incomplete, duplicated where uniqueness is required, or internally
+  impossible
+- **THEN** completion rejects it without returning a substantive Preflight
+  result
 
-### Requirement: Translation and qualification preserve written procedure
+### Requirement: Written Preflight and Stage 1 remain authoritative
 
-Before behavioral scoring, a bidirectional candidate-specific YAML trace SHALL map
-every frozen authoritative Preflight obligation to task procedure steps and
-every procedure step back to an authoritative obligation or necessary local
-prepare/inspect/render/validate action. Each obligation SHALL name the actual
-governed-frame, mutation-handoff, qualification, named-inspection, or agent-
-judgment source that supports it; a procedure instruction alone is not proof
-that its required fact is available. The owner or explicitly designated Governance
-maintainer SHALL inspect and explicitly accept the frozen source, procedure,
-input use, canonical links, result schema, trace, omissions, deferrals, and
-static results before qualification continues.
+The candidate SHALL link to authoritative written Preflight and Stage 1. Its
+typed structural handoff SHALL NOT narrow, replace, or claim ownership of the
+semantic review responsibilities in those procedures and SHALL NOT contain a
+Stage 1 finding or Stage 2 disposition.
 
-Qualification SHALL then include static verification, one comprehension
-canary, an ordinary synthetic case, a structural blocker or conflict case, a
-mixed structural/semantic case, fresh written-procedure Stage 1 on the mixed
-case, and independent verification. One small candidate-specific checker SHALL
-validate the expected typed response shapes, compare only decision-relevant
-frozen answers, reject missing/malformed/contradictory evidence, check that the
-seeded semantic defect was found and whether the verifier reported a material
-defect, and return `pass`, `fail`, or `inconclusive`.
+#### Scenario: Candidate is ready for Stage 1
 
-Qualification MUST NOT add separate scorer components, a generic scoring
-framework, control arms, blind comparisons, repeated stochastic runs,
-recovery generations, telemetry, transcript retention, or operational shadow.
+- **WHEN** candidate Preflight establishes a sufficient nonblocked handoff
+- **THEN** the result supplies the required structure and explicitly leaves
+  the complete semantic judgment to authoritative Stage 1
 
-#### Scenario: Translation is incomplete or unsupervised
+### Requirement: Qualification uses the least elaborate faithful proof
 
-- **WHEN** the bidirectional trace has an uncovered or invented step or human
-  translation acceptance is absent or ambiguous
-- **THEN** behavioral qualification does not begin
+Qualification SHALL use focused deterministic checks for the five-field
+contract, prepare selection and diagnostics, complete validation, identity,
+integrity, read-only and authority constraints, canonical links, and focused
+supplier regression. A frozen owner-readable obligation checklist and explicit
+owner or designated-maintainer confirmation SHALL establish one-time semantic
+translation completeness against authoritative written Preflight.
+
+Qualification SHALL use one ordinary structural case and one mixed structural
+and semantic case. In the mixed case, candidate Preflight SHALL handle the
+structural condition and one fresh agent following authoritative written Stage
+1 SHALL still identify the separate seeded semantic defect.
+
+Qualification MUST NOT require a bidirectional trace framework, static trace
+checker, separate structural-blocker fixture, comprehension canary, independent
+verifier, auxiliary response scorer, terminal aggregator, exhaustive response
+matrix, control arm, repeated run, masking, recovery generation, generic
+evaluation machinery, activation, or operational shadow unless a later
+qualified correction demonstrates distinct current decision value.
+
+#### Scenario: Translation is confirmed
+
+- **WHEN** the designated reviewer confirms the frozen checklist preserves all
+  written Preflight obligations and authority boundaries
+- **THEN** the one-time semantic translation obligation is satisfied without a
+  machine-maintained translation framework
 
 #### Scenario: Mixed case preserves semantic breadth
 
-- **WHEN** candidate Preflight correctly handles the fixture's structural
-  condition and returns its review packet
-- **THEN** a fresh agent following the canonical written Stage 1 procedure
-  still identifies the separate seeded semantic defect
+- **WHEN** candidate Preflight correctly handles the mixed case's structural
+  condition and emits its handoff
+- **THEN** the fresh authoritative Stage 1 observation identifies the separate
+  seeded semantic defect
 
-#### Scenario: Qualification evidence is invalid
+#### Scenario: Item 4 qualification passes
 
-- **WHEN** mandatory evidence is missing, malformed, contradictory, hides the
-  seeded defect, or reports a material independent-verifier defect
-- **THEN** the checker does not admit an Item 4 pass
-
-#### Scenario: Qualification passes
-
-- **WHEN** supervised translation and every mandatory static, comprehension,
-  synthetic, mixed-case, and independent check passes
-- **THEN** the evidence supports only eligibility for an owner decision about
-  separately governed Item 5 operational shadow
+- **WHEN** focused product checks, translation confirmation, the ordinary case,
+  and the mixed-case observation all support their bounded claims
+- **THEN** the evidence supports only that the candidate is usable enough for
+  the next roadmap decision, without activation, general qualification,
+  productivity or causal proof, or automatic Item 5 eligibility

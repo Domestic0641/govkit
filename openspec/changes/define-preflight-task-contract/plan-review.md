@@ -1,5 +1,10 @@
 # Plan Review — define the first Preflight task-contract candidate
 
+> **Current result:** The requalification section at the end of this record
+> supersedes earlier execution-readiness and proof-architecture conclusions.
+> Earlier sections remain historical evidence of the reviewed plan and its
+> successive corrections.
+
 ## Review Preflight
 
 - **Entry provenance:** Automatic from Change Initiate, followed by bounded
@@ -214,6 +219,201 @@ correction or owner decision remains. The plan is stable and Apply-ready.
 - **Execution authority:** Absent. Stable Plan Review grants none.
 - **Next eligible action:** Separately owner-authorized Change Execute for
   `define-preflight-task-contract`.
+
+## Proof-system proportionality requalification
+
+### Entry, authority, and correction packet
+
+- **Entry provenance:** Human Direction after acceptance of Roadmap Item 3A,
+  followed by the roadmap-selected `Change Update -> Plan Review` route.
+- **Decision-bearing question:** Can one minimum five-field shadow
+  `plan-review.preflight` contract be correctly prepared and completed while
+  preserving authoritative written Preflight and Stage 1 semantic
+  responsibility?
+- **Protected meaning preserved:** One five-field shadow definition;
+  candidate-specific prepare and complete; actual result schema, identity, and
+  integrity validation; selected primary facts and conditional diagnostics;
+  canonical links; written Preflight authority; no activation or operational
+  shadow; and the focused reviewer-reasoning supplier correction where still
+  required.
+- **Correction authority:** The owner explicitly directed current Item 4
+  requalification under the accepted proportional-proof rules and supplied
+  the protected outcome, exclusions, proof-method gate, acceptance meaning,
+  review classification, and Update-to-Plan-Review sequence.
+- **Roadmap baseline:** Accepted upstream Item 3A and updated Item 4 at
+  `origin/main` `8eb2a05`; local `main` remains divergent and contains partial
+  implementation from the superseded plan.
+- **Planning paths corrected:** `proposal.md`, `design.md`, `tasks.md`, and
+  `specs/plan-review-preflight-task/spec.md`.
+- **Review record:** This `plan-review.md` section.
+- **Execution overlap:** Existing dirty product and proof files are preserved.
+  Their presence does not satisfy corrected tasks or authorize continuation.
+  Later Change Execute must reconcile them to the corrected plan.
+
+### Old proof surfaces retained
+
+- **Focused deterministic product-contract tests — retained.** They directly
+  protect the five-field shape, prepare fact selection, conditional diagnostic
+  behavior, complete validation, identity/integrity/read-only/authority
+  constraints, and canonical reference validity. These are product risks and
+  ordinary regressions, not evaluation apparatus.
+- **Focused supplier regression — retained conditionally.** The candidate must
+  not consume a reviewer-reasoning set that contradicts the canonical
+  isolated-profile contract. Execution must first compare accepted upstream
+  state and retain only the smallest still-required correction/test.
+- **Human translation supervision — retained in simplified form.** Translation
+  completeness is partly semantic, so one explicit owner or designated-
+  maintainer confirmation remains decision-bearing. The maintained object is
+  a concise one-time obligation checklist, not a generalized trace system.
+- **Ordinary structural execution — retained.** It directly demonstrates that
+  candidate prepare/complete can produce and validate the expected Preflight
+  result and Stage 1 handoff.
+- **Mixed structural/semantic execution and one fresh Stage 1 agent — retained.**
+  This is the only place agent behavior is itself the claim. It directly tests
+  whether the candidate handoff suppresses a separate semantic defect that
+  authoritative Stage 1 must still find.
+
+### Old proof surfaces removed or deferred
+
+- **Three fixture families — reduced to two cases.** The ordinary and mixed
+  cases prove distinct behaviors. A separate structural-blocker fixture is
+  removed because deterministic prepare/complete tests cover blocker and
+  malformed-result contracts more faithfully and cheaply.
+- **Bidirectional translation trace and static trace checker — removed.** Their
+  principal risk is apparatus consistency, not candidate behavior. A direct
+  owner-readable checklist against frozen written Preflight answers the
+  semantic translation question with less maintenance.
+- **Fresh-agent comprehension canary — removed.** It duplicates direct
+  contract inspection and the representative executions. No separate Item 4
+  decision depends on a scored paraphrase of contract meaning.
+- **Separate fresh independent verifier — removed.** Ordinary Change Review
+  and human inspection can assess the bounded deterministic results and the
+  single mixed-case observation. A fourth perspective has no demonstrated
+  current consequence.
+- **Three typed auxiliary validators/scorers — removed.** They validate the
+  auxiliary agents rather than the product. Direct review of the one remaining
+  agent observation is sufficient and avoids turning its answer into a
+  software-maintained scoring contract.
+- **Terminal pass/fail/inconclusive aggregator — removed.** Change Review can
+  reconcile the small evidence set directly. An aggregator would merely encode
+  the review decision in another product surface.
+- **Wrong/missing/malformed/contradictory/inconclusive matrices for auxiliary
+  roles — removed.** Those matrices protect removed scorer interfaces and add
+  no product-contract coverage.
+- **Repeated runs, control arms, masking, recovery generations, generic scorer
+  infrastructure, and causal packet-vs-control framing — rejected.** Item 4
+  asks a bounded usability and semantic-preservation question, not comparative
+  or causal utility.
+
+### Corrected evidence and acceptance plan
+
+1. Focused deterministic tests establish exact product-contract behavior and
+   the still-applicable supplier regression.
+2. A frozen, concise, owner-readable checklist maps authoritative written
+   Preflight obligations to the candidate's steps, inputs, outputs, omissions,
+   and canonical links. Explicit owner or designated-maintainer confirmation
+   establishes semantic translation completeness.
+3. One ordinary structural case demonstrates the expected candidate Preflight
+   result and Stage 1 handoff through actual prepare/complete behavior.
+4. One mixed case demonstrates correct structural handling, then one fresh
+   agent following authoritative written Stage 1 must identify the separate
+   seeded semantic defect.
+5. Ordinary Change Review inspects these results and limitations directly. It
+   does not use auxiliary scorers or terminal aggregation.
+
+A pass means only that the five-field candidate is usable enough for the next
+roadmap decision, written Preflight remains authoritative, and Stage 1 retains
+its semantic obligation in the representative mixed case. A pass does not
+activate Preflight, qualify all Plan Review tasks, prove productivity or causal
+utility, or qualify Item 5 automatically.
+
+### Cumulative proportionality assessment
+
+The retained product is one candidate definition, candidate-local
+prepare/complete and command surfaces, a focused supplier correction, and
+maintainer guidance. These surfaces implement the hypothesis and can survive
+into a later decision.
+
+Proof-only maintenance is now one concise checklist, two small representative
+cases, focused tests, and one fresh-agent result. Each uniquely protects one
+Item 4 decision: interface correctness, translation completeness,
+representative structural behavior, or Stage 1 semantic breadth. The removed
+trace, auxiliary roles, scorers, aggregator, and matrices mainly protected
+their own evaluation path. Taken together they resembled a small behavioral-
+evaluation product and were not subordinate to the five-field candidate.
+
+No numeric ratio is used. The corrected architecture is proportionate because
+each remaining proof surface has a direct decision consequence and no
+remaining proof surface generalizes beyond this candidate.
+
+### Stage 1 review and Stage 2 disposition
+
+The supplied owner Direction entered Stage 2 directly. The corrected plan then
+received a bounded, context-integrated Stage 1 recheck of the changed proof,
+acceptance, task, requirement, overlap, and roadmap-alignment surfaces.
+
+- **Feedback Item 2 — old proof architecture exceeds parent-relative value:**
+  **blocking now**, accepted as a plan correction. Without removal, an Item 4
+  pass would depend on an evaluation product whose upkeep and failure modes do
+  not establish the candidate's usability or Stage 1 breadth.
+- **Potential additional scorer, fixture family, or evaluator role:**
+  **optional assurance** by default and deferred with no change. It may become
+  blocking only if a concrete current candidate-contract, correctness,
+  authority, or semantic-preservation failure cannot be established by the
+  retained cheaper method.
+- **Generic proof/evaluation framework:** **reject**. It is outside Item 4 and
+  has no demonstrated independent present value.
+- **A future independently valuable evaluation capability:** **separate
+  valuable outcome** only if later evidence establishes its own product
+  objective and authority; this plan creates no such scope.
+
+The recheck found no new blocking defect. The proposal, design, delta, and
+tasks now agree on the same narrow outcome, exclusions, evidence, acceptance,
+and later cleanup. The delta remains an added candidate behavior contract and
+`skip_specs` remains inappropriate. The changed requirement names remain
+unique and archive-applicable.
+
+### Corrected Plan Review result
+
+**Result: Stable and Apply-ready after branch integration/reconciliation.**
+The corrected plan is semantically stable and proportionate. However, local
+`main` is behind the accepted upstream Governance/roadmap baseline and contains
+dirty partial implementation from the superseded plan. This review grants no
+execution authority and does not represent that overlap as corrected delivery.
+
+The next eligible lifecycle action is separately authorized Change Execute
+after the maintainer safely integrates the accepted upstream baseline and
+reconciles the dirty partial implementation against this corrected plan.
+
+### Requalification validation and acceptance preview
+
+- Exact OpenSpec `1.8.0` compatibility preflight passed with healthy Doctor,
+  `spec-driven` schema, and resolved existing-change action context.
+- `openspec status --change define-preflight-task-contract --json` reports all
+  four schema artifacts complete at their resolved paths.
+- `openspec validate define-preflight-task-contract --strict --json` passes
+  with no issue.
+- The five corrected delta requirement names are unique, additive, and remain
+  archive-applicable; `skip_specs` is not set and would be incorrect because
+  accepted behavior changes.
+- Focused inspection confirms the old proof surfaces appear only as explicit
+  historical context, removal/defer instructions, or prohibited scope in the
+  corrected artifacts—not as retained acceptance requirements.
+- The documentation in proposal, design, tasks, delta, and this record leads
+  with the narrow Item 4 result, explains the authority boundary in plain
+  language, and uses stable terms consistently.
+- `git diff --check` passes.
+- Automated Evidence preview: exact product-contract checks and the focused
+  supplier regression are coherent, feasible, and proportionate but not yet
+  rerun against the corrected implementation.
+- Human translation preview: explicit owner or designated-maintainer review of
+  the frozen concise checklist remains required; it has not been inferred from
+  prior trace supervision.
+- Representative behavior preview: the ordinary and mixed cases, including
+  one fresh authoritative Stage 1 observation, remain planned and unexecuted.
+- Human Acceptance preview: after separately authorized execution and Change
+  Review, the owner decides whether Item 4 is accepted. No plan or evidence
+  result activates the candidate or authorizes Item 5.
 
 ## Validation
 

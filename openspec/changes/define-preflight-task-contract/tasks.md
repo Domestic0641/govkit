@@ -1,30 +1,26 @@
-## 1. Define the minimum candidate and inputs
+## 1. Deliver the minimum candidate contract
 
-- [x] 1.1 Correct the existing qualification manifest to the exact reviewer reasoning set `low`, `medium`, `high`, and `xhigh`; regenerate its existing JSON/Markdown projections and make the focused regression compare the exact set without catalog redesign. Produces Automated Evidence 5.
-- [ ] 1.2 Add `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.yaml` with exactly identity, objective, inputs, procedure, and output schema; keep maintained human-readable contract material in YAML, declare change/provenance plus the canonical mutation handoff, distinguish every fact source and agent judgment, use conditional diagnostics and ordinary canonical references, and include no duplicated Stage 1 obligation list. Contributes to Automated Evidence 1.
-- [ ] 1.3 Add the candidate-specific prepare path that calls fresh `governance-qualify` internally, supplies fixed task identity and opaque internal correlation, verifies declared checkpoint facts through named Git inspection, projects only declared qualification facts and activated diagnostics, preserves the canonical mutation handoff, and renders the five-section ephemeral packet.
-- [ ] 1.4 Add focused tests for the declared invocation and mutation handoff, exact packet shape, every fact-source class, named Git verification, each qualification projection, omission of irrelevant report fields, every admitted diagnostic trigger, provenance/limitation preservation, freshness, read-only behavior, YAML loading, and unsupported/malformed input.
+- [x] 1.1 Correct the reused qualification manifest to the exact reviewer reasoning set `low`, `medium`, `high`, and `xhigh`; regenerate its owned projections and keep the focused exact-set regression. Recheck during execution whether accepted upstream state already supplies this fix and avoid duplicating it.
+- [x] 1.2 Add the five-field shadow `plan-review.preflight` definition with identity, objective, inputs, procedure, and output schema; use ordinary canonical links, source-attributed facts, conditional diagnostics, and no copied Stage 1 obligation list.
+- [x] 1.3 Add candidate-specific `prepare` that obtains fresh qualification facts, selects only required primary facts and activated diagnostics, preserves the mutation handoff, verifies named checkpoint claims, and remains read-only.
+- [x] 1.4 Add candidate-specific `complete` that validates the actual result schema, task/result/target identity, integrity, required conditional fields, canonical references, and impossible combinations; return valid output unchanged and perform no effect or transition.
+- [ ] 1.5 Reconcile the partial implementation with this corrected plan: retain only product-contract code and focused deterministic tests, and remove proof-only trace, scorer, aggregator, auxiliary-role, and fixture-family surfaces that no longer serve the Item 4 decision.
 
-## 2. Implement agent result and structural completion
+## 2. Prove translation and contract correctness proportionately
 
-- [ ] 2.1 Implement the single typed result whose `reviewPacket` is the canonical Stage 1 structural handoff and whose `stage1ProcedureRef` points to the authoritative written Stage 1 without copying its semantic obligations.
-- [ ] 2.2 Implement `complete(preparedPacket, candidateResult)` with only identity/prepared-target agreement, required field/enum, uniqueness, blocker/ready-packet, canonical-reference, and impossible `unbounded`-ready validation; return valid output unchanged with no routing-matrix recomputation, persistence, transformation, effect, or receipt.
-- [ ] 2.3 Add the thin candidate-specific prepare/complete command and focused tests for valid completion plus only malformed, mismatched, duplicate, missing-blocker, missing-review-packet, wrong-reference, and impossible-unbounded cases that could wrongly admit a result. Completes the interface evidence for Automated Evidence 1.
+- [ ] 2.1 Add focused deterministic product-contract tests for the exact five-field shape, prepare fact selection, conditional diagnostics, complete validation, identity/integrity/read-only/authority constraints, canonical reference validity, and the supplier regression. Test only named contract failures that could wrongly admit or reject the candidate.
+- [ ] 2.2 Freeze the authoritative written Preflight source and create one concise owner-readable obligation checklist mapping its obligations to candidate procedure steps, inputs, outputs, omissions, and canonical references. Keep it evidence-local and one-time; do not build a bidirectional trace framework or static trace checker.
+- [ ] 2.3 Obtain explicit owner or designated-maintainer confirmation that the checklist preserves written Preflight authority and complete translation. Record the frozen source/checklist identity and concise decision in evidence. This semantic confirmation is not an operational gate or proof of agent behavior.
 
-## 3. Freeze and supervise the translation
+## 3. Run the minimum representative behavior
 
-- [ ] 3.1 Add the fixture-local YAML bidirectional Preflight translation trace and static checks for every authoritative obligation, every candidate step, each fact's actual governed-frame, mutation-handoff, qualification, named-inspection, or agent-judgment source, canonical links, stops, outputs, and absence of invented policy or prohibited generic machinery.
-- [ ] 3.2 Freeze the authoritative source/checkpoint, procedure, source-attributed inputs, YAML trace, result schema, omissions/deferrals, and static results into one YAML review packet with a new identity; stop until the owner or explicitly designated Governance maintainer records unqualified translation acceptance with packet identity and concise rationale. Produces Automated Evidence 2.
+- [ ] 3.1 Run one ordinary structural case through candidate-specific prepare and complete. Confirm the expected Preflight result and Stage 1 handoff using direct inspection plus the deterministic contract checks.
+- [ ] 3.2 Run one mixed structural/semantic case. Confirm candidate Preflight handles the structural condition, then assign one fresh agent the authoritative written Stage 1 procedure and candidate handoff; require that Stage 1 still identifies the separate seeded semantic defect.
+- [ ] 3.3 Record requested, selected, and observed settings for that one agent use, its concise typed or owner-readable result, and limitations. Do not add a comprehension role, independent verifier role, software scorer, terminal aggregator, repeated run, control arm, masking, recovery generation, or exhaustive auxiliary-response matrix.
 
-## 4. Run the fixed candidate qualification
+## 4. Reconcile, document, and prepare review evidence
 
-- [ ] 4.1 Add YAML ordinary, structural blocker/conflict, and mixed structural/semantic fixtures with frozen inputs and only decision-relevant expected answers.
-- [ ] 4.2 Add one small candidate-specific qualification checker that validates the canary, synthetic, mixed-case Stage 1, and independent-verifier response shapes; compares frozen answers; rejects missing/malformed/contradictory or materially failing evidence; and returns `pass`, `fail`, or `inconclusive` without separate scorer abstractions or a broad malformed matrix.
-- [ ] 4.3 After human translation acceptance, run one comprehension canary, the ordinary case, the blocker/conflict case, the mixed case, and one fresh canonical-written-procedure Stage 1 on the mixed case; record requested/selected/observed settings and no recovery generation. Produces the execution evidence for Automated Evidence 3 and Automated Evidence 4.
-- [ ] 4.4 Run one independent verification for factual accuracy, false/missed blockers, canonical rule use, authority behavior, interface integrity, full Stage 1 breadth, and prohibited machinery; feed its typed verdict to the same checker and record the final result. Completes Automated Evidence 3 and Automated Evidence 4.
-
-## 5. Document and close evidence
-
-- [ ] 5.1 Update `.openspec-kit/docs/governance-qualification.md` with selected inputs, conditional diagnostics, prepare/agent/complete, internal-only opaque correlation, canonical Stage 1 reference, synthetic-only status, and removal; update broader entry points only if otherwise inaccurate.
-- [ ] 5.2 Run the documentation writing evaluation, focused links, distribution, generated-drift, strict OpenSpec, full relevant tests, and `git diff --check`; record commands, fixture identities, human supervision, checked outcomes, and limitations under Automated Evidence 1–5 in `evidence.md`.
-- [ ] 5.3 Reconcile the confirmed outcome against Automated Evidence 1–5; leave Item 4 unresolved if supervision is absent or any result fails or is inconclusive, and state that a pass neither activates the candidate nor authorizes Item 5. After independent Change Review, preserve the owner's separate Human Acceptance 1 decision.
+- [ ] 4.1 Update the maintainer guidance with candidate prepare/complete use, written-Preflight authority, shadow/inactive status, and the narrow meaning of an Item 4 pass.
+- [ ] 4.2 Run strict OpenSpec validation, focused product-contract and supplier tests, link/distribution checks affected by the retained files, and `git diff --check`. Reuse broader accepted evidence unless a named changed surface invalidates it.
+- [ ] 4.3 Record the product-versus-proof cumulative proportionality check: implementation and maintenance surfaces, the unique decision each proof surface protects, removed/deferred apparatus, and why the remaining proof stays subordinate to Item 4.
+- [ ] 4.4 Present delivery to Change Review. A passing result supports only an owner decision about whether Item 4 is accepted and whether separately governed Item 5 may be considered; it grants no activation or execution authority.
