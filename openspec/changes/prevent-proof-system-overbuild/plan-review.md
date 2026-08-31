@@ -188,3 +188,53 @@ Change Update and Plan Review.
   each added requirement and scenario exactly once in its accepted capability.
 - **Return route:** Plan Review, then bounded Change Execute remediation, then
   the originating Change Review.
+
+## Change Review correction — generalize proof-overbuild review behavior
+
+- **Source:** supplied Feedback Item 1 at delivery checkpoint `2f2e7fa`,
+  assessed and accepted by Change Review Stage 2 at `0d1d68f`.
+- **Owner confirmation:** “approve.”
+- **Before:** the added Plan Review requirement treated this change's small
+  canonical edits, thin consumers, focused regression examples, lack of a
+  runtime mechanism, and three bounded decisions as the generic comparison.
+- **After:** Plan Review compares material proof machinery with a credible
+  simpler complete way to answer the current decision. Assurance machinery is
+  a stability requirement only when omission leaves a concrete current claim
+  or risk unresolved; technical usefulness or extra rigor alone is
+  insufficient.
+- **Changed planning surface:** `specs/plan-review/spec.md` only. Proposal,
+  design, and tasks remain coherent because their change-specific descriptions
+  still govern this delivery rather than permanent generic behavior.
+- **Preserved meaning:** the approved ownership architecture, Item 3A outcome,
+  all other requirements and scenarios, high-risk proof safeguards, active
+  improvement history, Human Acceptance boundary, and exclusion of
+  `define-preflight-task-contract`.
+- **Roadmap impact:** no roadmap-layer effect.
+- **Prior proof invalidated:** strict validation and archive applicability for
+  the changed Plan Review delta, including its exact-once archived requirement
+  and scenario. All implementation evidence remains reusable until execution
+  changes delivered surfaces.
+- **Authorized route:** Change Update -> bounded Plan Review -> Change Execute
+  -> originating Change Review.
+
+### Bounded Plan Review result
+
+- **Preflight:** automatic Change Update handoff at `f99c81e`; bounded coverage
+  and context-integrated Verification review.
+- **Plan coherence:** the revised requirement and scenario express the
+  confirmed reusable principle. Proposal, design, and tasks still correctly
+  describe this change's bounded implementation and require no correction.
+- **Archive applicability:** OpenSpec 1.8.0 reports the requirement as an
+  `ADDED` delta. A temporary-copy archive added all nine planned requirements,
+  and the revised Plan Review requirement and scenario each appeared exactly
+  once in the accepted specification.
+- **Classification:** `skip_specs` remains absent because the change still
+  alters accepted behavior through complete schema-reported deltas.
+- **Evidence:** strict OpenSpec validation and `git diff --check` passed. No
+  implementation surface changed, so delivery evidence remains reusable until
+  bounded execution invalidates specific documentation claims.
+- **Result:** stable and Apply-ready. No new finding or roadmap-layer effect
+  was identified.
+- **Execution consequence:** the owner's confirmed sequence authorizes bounded
+  Change Execute for Feedback Items 1, 3, and 4, followed by the originating
+  Change Review. Human Acceptance 1 remains pending.

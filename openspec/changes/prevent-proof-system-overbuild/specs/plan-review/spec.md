@@ -23,13 +23,15 @@ prerequisite.
 - **THEN** Stage 2 classifies the finding as blocking now and records the concrete permission consequence
 
 ### Requirement: Plan Review challenges proof-system overbuild
-Plan Review SHALL compare material proof machinery with the simpler complete
-alternative of small canonical normative edits, thin lifecycle consumers,
-focused regression examples, and no runtime mechanism. Recommendations for
-additional validators, scorers, proof venues, registries, or generalized
-machinery SHALL pass the finding classification before becoming plan-stability
-requirements.
+When a plan proposes material proof machinery, Plan Review SHALL compare it
+with a credible simpler complete way to answer the current decision.
+Additional validators, scorers, proof venues, registries, generalized
+harnesses, or other assurance machinery SHALL become plan-stability
+requirements only when omitting them would leave a concrete current claim,
+safety, permission, correctness, recovery, or terminal-evidence consequence
+unresolved. Technical usefulness or additional rigor alone SHALL NOT make the
+machinery a current prerequisite.
 
-#### Scenario: The correction begins building a meta-governance harness
-- **WHEN** the proof-system correction proposes generalized machinery beyond the three bounded regression decisions
-- **THEN** review challenges that machinery and blocks it only if omission would create a concrete current consequence
+#### Scenario: Simpler faithful proof answers the current decision
+- **WHEN** a smaller faithful check can resolve the current decision and the proposed generalized proof machinery protects no additional current required claim or risk
+- **THEN** Plan Review does not make that generalized machinery a stability requirement merely because it would provide additional assurance
