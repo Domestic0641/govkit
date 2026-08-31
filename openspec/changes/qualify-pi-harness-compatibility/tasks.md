@@ -1,7 +1,7 @@
 ## 1. Fix the qualification boundary
 
 - [ ] 1.1 Re-run exact OpenSpec admission and freeze the outcome, non-goals, branch conditions, fail-closed rule, privacy boundary, and time/effort limit in `evidence.md`.
-- [ ] 1.2 Reconfirm installed/current Pi versions and source, provider/model/thinking availability, trust behavior, web capability, and limits of historical evidence without recording secrets.
+- [ ] 1.2 Preserve the observed installed Pi 0.84.4, ready `openai-codex` OAuth, and successful no-session/no-tools Codex-provider smoke call; reconfirm exact model/thinking, trust, web capability, and historical-evidence limits without recording secrets.
 - [ ] 1.3 Map every check to one promised behavior and exclude scorers, experiment generations, generic runners, repair/retry machinery, and unrelated matrices.
 - [ ] 1.4 Freeze the Stage 1 and Fresh Reader packets, labeled outputs, manual fallback, observable process/repository facts, configuration-truth fields, and focused boundary checks.
 
@@ -14,10 +14,10 @@
 
 ## 3. Select and qualify the smallest Pi primitive
 
-- [ ] 3.1 Define one narrow entry for both profiles: one fresh no-session child, frozen packet, enforced read-only tools, explicit model/reasoning, fixed cwd, and no arbitrary dispatch inputs.
+- [ ] 3.1 Define one narrow entry for both profiles: explicitly selected `openai-codex`, one fresh no-session child, frozen packet, enforced read-only tools, explicit model/reasoning, fixed cwd, and no arbitrary dispatch inputs.
 - [ ] 3.2 Use source inspection, deterministic checks, and at most one acceptance-excluded feasibility probe to select configuration-only, the declared adapter, or stop before the integrated run.
 - [ ] 3.3 If configuration leaves exactly one closeable gap, implement `.openspec-kit/pi/extensions/osgk-isolated-review.ts` with managed projection `.pi/extensions/osgk-isolated-review.ts` and focused tests. Add no generic surface.
-- [ ] 3.4 Prove write/edit/shell unavailable; widening, extra/continued children, packet escape, malformed output, child failure, timeout/cancellation, and dirty process/tree outcomes fail closed using observable evidence.
+- [ ] 3.4 Prove write/edit/shell unavailable; provider defaulting/substitution, widening, extra/continued children, packet escape, malformed output, child failure, timeout/cancellation, and dirty process/tree outcomes fail closed using observable evidence.
 - [ ] 3.5 Run one admitted integrated Pi journey. A semantic gap stops for Change Update and renewed review; do not repair and retry under this plan.
 
 ## 4. Reconcile canonical governance and profiles

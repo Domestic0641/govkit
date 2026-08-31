@@ -101,3 +101,16 @@ The exact update scope is proposal, the four existing delta capabilities, design
 ## Stage 2 stability decision
 
 The corrected plan is **stable and Apply-ready**, but this review grants no implementation authority. The single change remains subordinate to minimum-sufficient Pi portability. Execution must stop and return evidence for owner consideration if shared skill discovery fails, sanctioned Explore web research cannot be supported truthfully, the narrow mechanism cannot meet Stage 1 or Fresh Reader semantics, or either role requires materially broader architecture.
+
+## Owner provider correction
+
+The owner subsequently required Codex to be Pi's only OSGK-qualified provider. Runtime verification on 2026-08-31 found installed Pi 0.84.4, ready `openai-codex` OAuth, and a successful no-session/no-tools `openai-codex/gpt-5.6-sol` medium smoke response. The correction makes provider selection explicit for every qualification and profile invocation, records provider truth, rejects defaulting/substitution, and fails closed on mismatch. It does not manage or delete user-global Pi providers. The correction narrows the support claim and returns to bounded Plan Review without implementation authority.
+
+### Bounded provider-correction review
+
+- **Preflight:** Automatic Change Update return; bounded coverage and Verification rigor. The correction narrows the provider set, has direct current runtime evidence, changes no architecture or permission, and has no credible materially different implementation alternative. Stage 1 remains context-integrated.
+- **Stage 1:** The proposal, runtime-integration and governed-review deltas, design, tasks, and runtime observations agree that `openai-codex` is the only OSGK-qualified Pi provider. Explicit selection and provider-truth evidence prevent Pi's documented default provider or model inference from widening the claim. Global provider removal remains correctly excluded.
+- **Archive applicability:** The governed-review `MODIFIED` requirement retains its accepted scenario set. The added runtime-integration scenarios are additive and archive cleanly.
+- **Evidence and acceptance:** Current installation, OAuth readiness, and one successful no-session/no-tools model response establish installation and basic provider operation only; the planned cold discovery, web, isolation, Fresh Reader, fallback, and resumption evidence remains required. No self-report is substituted for observable provider evidence where available.
+- **Validation:** Planning remains complete; strict OpenSpec validation and `git diff --check` pass.
+- **Stage 2 decision:** No finding requires correction. The provider-narrowed plan is stable and Apply-ready. This review supplies no Change Execute authority.

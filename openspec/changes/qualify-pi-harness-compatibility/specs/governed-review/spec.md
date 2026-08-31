@@ -235,7 +235,7 @@ dispatch contracts.
 
 ### Requirement: Pi support remains bounded by qualification evidence
 
-OSGK SHALL claim automatic Pi isolated Stage 1 and Fresh Reader support only for the exact Pi package line, trust configuration, provider/model configuration, registered mechanism, and repository/tool boundary that pass their governed qualification. The frozen manual Stage 1 packet and unavailable-reader limitation SHALL remain available. Both profiles SHALL use the same narrow sanctioned primitive, with separate role packets, model policy, outputs, and failure consequences and without new lifecycle or runtime architecture.
+OSGK SHALL claim automatic Pi isolated Stage 1 and Fresh Reader support only for the exact Pi package line, trust configuration, `openai-codex` provider/model configuration, registered mechanism, and repository/tool boundary that pass their governed qualification. Every Pi profile SHALL explicitly select `openai-codex`; no other provider may be inferred, substituted, or supported. Requested, selected, and observable provider identity SHALL be recorded, and mismatch or unavailability SHALL fail closed through the role's existing fallback. The frozen manual Stage 1 packet and unavailable-reader limitation SHALL remain available. Both profiles SHALL use the same narrow sanctioned primitive, with separate role packets, model policy, outputs, and failure consequences and without new lifecycle or runtime architecture.
 
 #### Scenario: Qualification passes within the narrow boundary
 - **WHEN** the complete Pi discovery, containment, adversarial, failure, resumption, and bounded real-workflow evidence passes for the declared configuration

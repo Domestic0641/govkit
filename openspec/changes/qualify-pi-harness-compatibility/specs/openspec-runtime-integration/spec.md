@@ -6,6 +6,16 @@ The compatibility contract and installed documentation SHALL distinguish current
 
 `selectedTools` SHALL change only if real generation or installation evidence proves that the Pi compatibility outcome requires Pi-specific OpenSpec generation. Historical Pi 0.84.1 qualification SHALL remain evidence only for its recorded version, provider, model, configuration, and workflow matrix.
 
+OSGK's Pi support contract SHALL qualify and invoke only the explicitly selected `openai-codex` provider. It SHALL NOT infer a provider from Pi defaults or model names, silently substitute another provider, or claim support for another Pi provider. This restriction SHALL NOT require OSGK to remove or disable providers in user-global Pi configuration.
+
+#### Scenario: Another Pi provider is available
+- **WHEN** Pi exposes or defaults to a provider other than `openai-codex`
+- **THEN** OSGK does not select or qualify it and every governed Pi invocation explicitly selects `openai-codex`
+
+#### Scenario: Codex provider is unavailable or mismatched
+- **WHEN** `openai-codex` cannot be selected or observable provider evidence contradicts the request
+- **THEN** Pi qualification or the governed invocation fails closed without provider substitution
+
 #### Scenario: Current Pi discovers shared project skills
 - **WHEN** a trusted fresh current Pi session loads root `AGENTS.md`, canonical `.agents/skills/osgk-*`, and generated `.agents/skills/openspec-*`
 - **THEN** ordinary Pi compatibility uses the shared root and leaves `.pi/skills` projection and `selectedTools` unchanged
