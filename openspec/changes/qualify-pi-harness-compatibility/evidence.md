@@ -385,3 +385,92 @@ Pi compatibility outcome is supported within tested conditions; general Pi
 versions, other providers, untrusted projects, and arbitrary isolated workers
 remain explicitly unsupported. Delivery is acceptance-ready, not accepted or
 complete.
+
+## Human Acceptance feedback and correction authority
+
+The owner did not accept the delivery. They identified that Deep or
+Adversarial reviewers may need independent current web research, rejected Pi's
+hardcoded Sol-medium Stage 1 mapping, required the controlling plan's reviewer
+pair to govern with an owner question when no exact pair is available, and
+required Pi and Codex to consume one Fresh Reader configuration surface.
+
+Change Review assessed these as protected review-permission, selector, and
+configuration changes within the same standalone Pi compatibility outcome.
+The owner confirmed the complete correction with `go ahead`: Pi Stage 1 gets
+Codex-equivalent sanctioned public web search/read availability; the model
+route is controlling plan, exact current owner choice only when the plan is
+silent, then ask; and the canonical Fresh Reader profile is the sole pair
+owner consumed by both harnesses. Fresh Reader remains web-free. Provider
+exclusivity, trust, one-child isolation, no session, packet boundary, no
+shell/write, timeout, cleanup, fallback, `selectedTools`, `.pi/skills`, and no
+roadmap remain unchanged.
+
+The earlier Stage 1 and Fresh Reader live results remain evidence for their
+tested fixed configurations but no longer prove the corrected dynamic selector
+or Stage 1 web boundary. Both Human Acceptance items are invalidated until the
+corrected plan is reviewed, implemented, requalified, and returned through
+Change Review.
+
+Change Update used OpenSpec 1.8.0 to inspect the delta inventory. The corrected
+`MODIFIED` requirement preserves all 28 accepted scenarios, explicitly changes
+the plan/owner precedence and override behavior, and contains 34 scenarios
+after the existing and new Pi cases. The other four delta operations remain
+additive and non-colliding. Strict validation and `git diff --check` passed.
+
+## Human-feedback corrected-plan review
+
+Plan Review entered automatically from Change Update checkpoint `2af32c4`.
+The review treated the correction as Focused because public network access adds
+a permission-sensitive boundary even though the adapter remains narrow.
+
+Installed Pi 0.84.4 primary documentation and SDK declarations confirm that an
+in-memory child may receive caller-supplied custom tools. They do not expose a
+built-in general public-web search tool through the qualified session API. A
+targeted project and user Pi inventory found only
+`.pi/extensions/osgk-isolated-review.ts`; no existing web/search extension is
+available to reuse. The earlier ordinary Pi lookup used the presiding process's
+shell and does not establish isolated-child web capability.
+
+Consequently the plan cannot yet bind its promised search/read behavior to an
+observable mechanism. A complete correction must name or constrain the search
+backend, define public URL reading and provenance behavior, state whether any
+credential is permitted, reject private/authenticated destinations and unsafe
+redirects, preserve the no-shell/no-write boundary, and specify deterministic
+tests and failure fallback. Selecting those terms during Execute would exceed
+the reviewed plan.
+
+Stage 2 accepts `PI-PLAN-S1-001` as the single blocking batch. The reviewer-pair
+precedence and shared Fresh Reader configuration need no further owner decision,
+but the change is not Apply-ready until the web backend decision is recorded
+through Change Update and this Plan Review is renewed.
+
+## Owner-selected Pi web correction
+
+After research into current Pi practice, the owner directed “implement your
+recommendation.” The selected route follows the most visible Pi extension
+pattern while narrowing it for governance: audit and adapt only the
+OpenAI/Codex-auth search path from MIT-licensed `pi-web-access@0.27.0`, whose
+npm integrity is
+`sha512-D/z7ILwbnJeDjzFPC1j3G1OvO+j2vl2H13ByYcH5FLbrJ1yBdbBwTBcl96Bbt2NEqH5vdmoZ/EpbDG8BTF9W7Q==`.
+The package's full extension, endpoint overrides, provider cascade, keyless
+Exa route, browser cookies, cloning, downloads, media processing, and other
+broad capabilities are explicitly excluded.
+
+The corrected plan keeps the repository-owned adapter authoritative, preserves
+MIT attribution, resolves existing Pi `openai-codex` authentication only in
+trusted host code, and exposes fixed search plus search-result-scoped public
+reading to Stage 1. It adds DNS and redirect revalidation, private/reserved
+destination rejection, provenance and resource limits, credential
+non-disclosure, no provider fallback, and the existing complete manual fallback.
+Fresh Reader remains web-free. This closes the backend choice without adding a
+new vendor key or treating the third-party extension as trusted wholesale.
+
+Focused isolated Plan Review at `59af6e7` independently matched the tarball
+integrity and MIT license and confirmed Pi 0.84.4 exposes the required auth,
+model-registry, and custom-tool primitives. It blocked Apply readiness on four
+open execution decisions recorded as `PI-PLAN-S1-002`. Stage 2 accepted the
+batch and selected the smaller correction: no adapter-owned arbitrary URL
+fetching. Both search and source reading remain mediated by official OpenAI
+hosted search, bound to the selected Stage 1 model. Fixed invocation budgets,
+untrusted-evidence handling, exact selector parity, separate harness proof, and
+complete license retention become explicit plan obligations.

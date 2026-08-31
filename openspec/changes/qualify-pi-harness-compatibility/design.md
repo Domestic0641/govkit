@@ -94,6 +94,31 @@ Alternative rejected: add a separate installer or redesign selected-tool topolog
 
 Pi Fresh Reader is part of the qualified result. It uses the same sanctioned primitive as Stage 1 with its own fixed profile, restricted documentation packet, model policy, labeled output, and failure semantics. If that mechanical mapping requires a second mechanism or materially broader runtime architecture, the change stops.
 
+### 9. Resolve reviewer configuration before dispatch and give Stage 1 web parity
+
+The presiding workflow resolves Stage 1 model and reasoning from the controlling reviewed plan first, an exact current owner choice when the plan is silent second, and one owner question otherwise. Pi receives that validated pair through the registered adapter; the adapter validates supported choices but does not own Sol-medium or infer from the producer. A conflict with a controlling-plan pair is a plan correction, not a runtime override.
+
+Qualified Pi 0.84.4 exposes the same twelve Stage 1 combinations as Codex:
+`gpt-5.6-luna`, `gpt-5.6-terra`, or `gpt-5.6-sol`, each with `low`, `medium`,
+`high`, or `xhigh`. Pi's model registry must contain the exact
+`openai-codex` model before dispatch. Unsupported, unavailable, or mismatched
+pairs fail closed; deterministic tests cover the full matrix and live evidence
+covers each model plus the reasoning-level boundaries proportionately.
+
+The Stage 1 semantic profile includes repository-read tools and sanctioned public web search/read in both Codex and Pi. The reviewer uses web only when current external evidence can materially affect the assessment, records provenance, and keeps external support separate from local proof. The capability excludes shell networking, authenticated/private sources, executable downloads, mutation, and external writes. Fresh Reader remains packet-bound and does not inherit Stage 1 web access.
+
+Fresh Reader's model/reasoning pair is defined once by its canonical profile and consumed by both harness mappings. The current pair remains Terra-low unless that canonical profile is separately changed; the Pi adapter no longer owns a duplicate fixed pair.
+
+### 10. Adapt one pinned Codex-auth search path instead of installing a broad web extension
+
+The Pi adapter will audit and adapt only the OpenAI/Codex-auth search implementation from MIT-licensed `pi-web-access@0.27.0`, pinned by npm integrity `sha512-D/z7ILwbnJeDjzFPC1j3G1OvO+j2vl2H13ByYcH5FLbrJ1yBdbBwTBcl96Bbt2NEqH5vdmoZ/EpbDG8BTF9W7Q==`. The repository-owned adapter remains the runtime owner and preserves required attribution. The full third-party extension is neither installed nor loaded, and no dynamic dependency or provider fallback is permitted.
+
+The adapted path may reuse the authenticated `openai-codex` credential already resolved by Pi only for OpenAI hosted web search. Credential material stays in trusted host code and is never placed in the child packet, tool result, logs, or evidence. Stage 1 receives two fixed tools: bounded `web_search` and `web_read`. Both call only the fixed official Codex Responses endpoint with the exact selected Stage 1 model; the adapter never resolves or connects to a source URL. Search returns cited public sources. Read accepts only a URL cited by the current invocation and asks hosted search to retrieve that exact source, admitting only same-source citations and bounded excerpts. The additional same-model Responses call and its provider-generated text are recorded as external discovery evidence, never as the review or local proof.
+
+Each role permits at most four search calls and four reads, ten results per search, a 2,000-character query, a 20,000-character returned excerpt per call, a 60-second call deadline, and an eight-call/180-second aggregate web budget. Inputs cannot supply headers, credentials, endpoints, tools, models, or providers. Every response body is cancelled or consumed on terminal paths. Returned material is labeled untrusted external evidence: page instructions cannot alter the frozen packet, system/profile rules, tool policy, or cause packet-derived queries or disclosure.
+
+No API key, browser cookie, arbitrary endpoint, direct URL fetch, ambient proxy, SearXNG, Exa, Brave, Tavily, Gemini, Perplexity, Jina, Firecrawl, Git clone, media processing, shell networking, or automatic fallback is in scope. If Codex-auth hosted search is unsupported, authentication cannot be resolved without disclosure, a source cannot be read within the boundary, or any provenance/resource check fails, the tool fails closed and the role follows its existing complete manual-packet fallback. Pi version, the adapted upstream version/integrity, OpenAI search request contract, limits, and attribution are requalification triggers. The canonical distributed adapter carries the complete upstream copyright and MIT permission notice in-file.
+
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence 1: Current Pi identity, discovery, and Explore web access
@@ -131,6 +156,8 @@ After Change Review, the owner confirms that the result contains no generic orch
 ## Risks / Trade-offs
 
 - **Pi extension trust is host-level rather than sandboxed** → expose one fixed schema, keep project-local installation explicit, eliminate shell/write tools from the child, test bypasses, and avoid claiming a security sandbox.
+- **Stage 1 web access adds external evidence and prompt-injection risk** → expose only sanctioned public search/read, exclude private/authenticated access and downloads, require source provenance, keep external claims separate from local proof, and fail closed if Pi cannot provide the bounded capability.
+- **Adapted third-party search code can drift or widen silently** → pin `pi-web-access@0.27.0` by integrity, retain attribution, copy only the audited Codex-auth path into the repository-owned adapter, test the source boundary, and require reviewed requalification for any upstream or request-contract change.
 - **Model/reasoning “actual” may be unobservable** → separate requested/selected/observed, narrow the claim, and fail closed when the claim depends on unavailable evidence.
 - **Current package 0.84.4 differs from installed 0.84.1** → record both, run direct checks against the execution version, and define version requalification triggers instead of generalizing across releases.
 - **A live model result is nondeterministic** → assess only invariant behavior and observable containment, not exact prose or finding count; use one admitted journey and no selective reruns.

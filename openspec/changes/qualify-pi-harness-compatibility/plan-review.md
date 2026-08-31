@@ -146,3 +146,105 @@ source evidence. The partial adapter, projection, and test files are not
 Update-owned and remain untouched. This packet returns automatically to Plan
 Review; execution may resume only after the corrected plan is stable and the
 existing execution authority remains applicable.
+
+## Human Acceptance feedback correction packet
+
+The owner rejected acceptance readiness and confirmed a plan-changing
+correction with `go ahead`. The correction preserves the standalone practical
+Pi compatibility outcome while changing three protected behaviors:
+
+1. Stage 1 in every qualified harness exposes sanctioned public web
+   search/read so a reviewer can independently investigate current
+   alternatives, upstream behavior, or best practices when material. The
+   boundary excludes shell networking, private/authenticated access,
+   executable downloads, mutation, and external writes and requires source
+   provenance. Fresh Reader remains packet-bound and web-free.
+2. Pi no longer owns a fixed Sol-medium Stage 1 pair. The presiding workflow
+   uses the controlling reviewed plan's exact supported pair first, an exact
+   current owner choice only when the plan is silent, and asks the owner when
+   neither supplies one. Conflicts route plan correction; producer state never
+   selects or substitutes.
+3. The canonical Fresh Reader profile owns its model/reasoning pair once and
+   Codex and Pi consume it. The current Terra-low policy remains until that
+   canonical profile changes; Pi does not maintain another fixed copy.
+
+The exact planning scope is `proposal.md`, the existing governed-review delta,
+`design.md`, `tasks.md`, `plan-review.md`, `findings.md`, and `evidence.md`.
+The correction adds no roadmap, provider, generic worker, shell, private
+network, mutation, selected-tool, `.pi/skills`, acceptance, completion, or
+publication authority. It invalidates the earlier dynamic-selector, Stage 1
+research-boundary, Fresh Reader configuration-owner, and Human Acceptance
+proof. Prior discovery, provider, isolation, lifecycle, cleanup, Toolkit Sync,
+and fixed-configuration live evidence remain applicable within their tested
+conditions.
+
+`skip_specs` remains inapplicable because the correction changes accepted
+review selection and permission behavior through the existing complete
+`MODIFIED` governed-review requirement. Change Update returns automatically to
+Plan Review. A stable reviewed correction then gates Change Execute remediation
+and return to the originating Change Review.
+
+### Update archive-applicability result
+
+OpenSpec 1.8.0 reports five delta operations. The complete `MODIFIED` isolated
+review requirement retains all 28 accepted scenario identities. It explicitly
+changes the selection precedence and existing override scenario, preserves the
+three prior Pi-specific scenarios, and adds current-Direction conflict, Stage 1
+web research, and Fresh Reader packet-bound scenarios for 34 total. The four
+`ADDED` requirements remain non-colliding. Strict validation passes; no
+accepted scenario is omitted implicitly.
+
+## PI-PLAN-S1-001 correction return packet
+
+The owner authorized the researched recommendation with “implement your
+recommendation.” Change Update binds Pi Stage 1 web access to an audited,
+attributed adaptation of only MIT-licensed `pi-web-access@0.27.0`'s
+OpenAI/Codex-auth hosted-search path, pinned by npm integrity. The full package
+is not installed or loaded. Other providers, credentials, endpoint overrides,
+browser cookies, clone/download/media behavior, and automatic fallback are
+excluded.
+
+The repository-owned adapter exposes fixed bounded search and
+search-result-scoped public reading, keeps credential material in trusted host
+code, validates DNS and every redirect, rejects private/reserved and
+credentialed destinations, caps resources and content, records provenance, and
+fails closed to the existing manual packet. Fresh Reader remains web-free. The
+reviewer selector and shared Fresh Reader corrections are unchanged.
+
+The corrected existing paths are `proposal.md`, the governed-review delta,
+`design.md`, `tasks.md`, `plan-review.md`, `findings.md`, and `evidence.md`.
+Prior fixed-configuration live web proof remains invalid for the new boundary;
+provider readiness, isolation, cleanup, distribution, Toolkit Sync, and
+Fresh Reader evidence remain applicable within their tested conditions. The
+packet returns automatically to Plan Review before any implementation.
+
+### Focused isolated review and bounded correction
+
+Automatic Preflight classified the backend correction as effectively new and
+Focused because it adds authentication and public-network semantics. The
+controlling plan supplied `gpt-5.6-sol` with medium reasoning; one isolated
+read-only reviewer used exactly that pair. It confirmed the upstream pin,
+integrity, MIT license, Pi 0.84.4 primitives, planning completeness, strict
+validation, and archive applicability, then returned `PI-PLAN-S1-002` with four
+blocking gaps.
+
+Stage 2 accepted the batch. The bounded correction declares Pi parity with all
+twelve canonical Codex Stage 1 pairs, removes direct source fetching in favor
+of selected-model hosted search for both search and cited-source reading, fixes
+per-call and aggregate budgets plus untrusted-evidence behavior, requires the
+complete MIT notice in the adapter, and separately proves Codex and Pi web
+semantics. Hosted search is truthfully recorded as an additional same-model
+Responses call; its generated prose is external discovery material, not the
+review or local proof.
+
+### Renewed Stage 2 stability decision
+
+The bounded return is stable and Apply-ready. All accepted findings have exact
+requirements, design, tasks, failure behavior, and evidence dependencies; no
+search provider, credential, endpoint, model, direct-network implementation,
+or fallback choice remains for Execute. The complete modified requirement
+continues to preserve all accepted scenario identities, the added scenarios
+state the new behavior explicitly, `skip_specs` remains inapplicable, and
+strict OpenSpec validation plus `git diff --check` pass. The owner's explicit
+implementation Direction remains applicable, so Change Execute may resume and
+must return the completed correction to the originating Change Review.

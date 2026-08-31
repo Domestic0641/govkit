@@ -108,3 +108,80 @@ distribution, Toolkit Sync ownership, documentation, or acceptance contract.
 Both accepted findings are closed, archive applicability remains clean, and
 the delivery is ready for the two explicit Human Acceptance decisions. Review
 grants no acceptance or completion authority.
+
+## Human Acceptance feedback correction
+
+### Feedback Item 1 — Stage 1 needs Codex-equivalent web availability
+
+- **Source:** Owner feedback during Human Acceptance.
+- **Concern:** Repository-only Pi Stage 1 cannot independently discover
+  current alternatives, upstream behavior, or best practices needed by some
+  Deep and Adversarial reviews, while Codex reviewers ordinarily have public
+  web search/read available.
+- **Disposition:** Accepted as a blocking plan correction. The Stage 1 profile
+  will expose sanctioned public web search/read in each qualified harness,
+  with provenance and no shell networking, private/authenticated access,
+  executable downloads, mutation, or external writes. Fresh Reader remains
+  packet-bound and web-free.
+
+### Feedback Item 2 — Pi must not hardcode the Stage 1 reviewer pair
+
+- **Source:** Owner feedback and explicit confirmation `go ahead`.
+- **Concern:** Pi's fixed Sol-medium mapping bypasses the canonical owner
+  selection surface even though the adapter accepts model and reasoning.
+- **Disposition:** Accepted as a blocking plan correction. Resolve the
+  controlling plan's exact supported pair first, use an exact current owner
+  choice only when the plan is silent, and otherwise ask. A conflict routes
+  plan correction; producer configuration never selects or substitutes.
+
+### Feedback Item 3 — Fresh Reader configuration must have one owner
+
+- **Source:** Owner feedback and explicit confirmation `go ahead`.
+- **Concern:** Repeating Terra-low in the Pi adapter creates a second model
+  policy instead of consuming the same canonical Fresh Reader configuration
+  as Codex.
+- **Disposition:** Accepted as a blocking plan correction. Keep Fresh Reader
+  automatic, separate, packet-bound, and comprehension-only, but define its
+  pair once in the canonical profile and make every harness mapping consume
+  it.
+
+## Corrected-plan review finding
+
+### PI-PLAN-S1-001 — public web search/read has no qualified backend
+
+- **Source:** Context-integrated Stage 1 review of the feedback correction at
+  checkpoint `2af32c4`, using the installed Pi 0.84.4 package documentation,
+  SDK declarations, and project extension inventory.
+- **Finding:** Pi can register a narrow custom tool, but the installed Pi API
+  exposes no built-in general public-search tool and this workspace supplies no
+  reusable web/search extension. The corrected plan promises sanctioned public
+  search/read without selecting a search service, URL-reading mechanism,
+  credential contract, provenance contract, or network protections such as
+  private-address and redirect rejection. Execute would therefore have to make
+  an unreviewed dependency and security decision or claim a capability it has
+  not actually provided.
+- **What remains stable:** Controlling-plan-first Stage 1 model selection,
+  owner selection only when the plan is silent, the ask-on-ambiguity rule, and
+  one canonical Fresh Reader pair consumed by both harnesses are coherent and
+  implementable. Fresh Reader remains web-free.
+- **Stage 2 disposition:** Correction authorized by the owner's “implement your
+  recommendation” Direction. Change Update specifies a pinned, attributed
+  adaptation of only `pi-web-access@0.27.0`'s OpenAI/Codex-auth search path,
+  result-scoped hardened reading, no broad extension installation, no other
+  provider or credential, and no automatic fallback. Closure remains pending
+  renewed Plan Review.
+
+### PI-PLAN-S1-002 — corrected web plan leaves four execution decisions open
+
+- **Source:** Isolated Focused Stage 1 at checkpoint `59af6e7`, selected from
+  the controlling plan as `gpt-5.6-sol` with medium reasoning.
+- **Accepted findings:** The Pi selector matrix is not explicit; direct URL
+  fetching does not prevent connection-time DNS rebinding; network/resource
+  and untrusted-content limits are incomplete; and the evidence plan does not
+  separately prove Codex and Pi web behavior.
+- **Stage 2 disposition:** Blocking bounded correction. Define Pi parity with
+  the canonical Codex Stage 1 matrix; keep search and read behind the official
+  hosted-search endpoint rather than opening arbitrary URLs; add fixed budgets
+  and untrusted-evidence rules; require separate Codex and Pi proof; preserve
+  the complete upstream MIT notice; and record hosted search as an additional
+  same-selected-model Responses call whose generated prose is not local proof.
