@@ -7,14 +7,14 @@
   or loading every potentially relevant rule at task entry.
 - **Functional outcome:** Incrementally migrate eligible, bounded agent tasks
   to explicit task contracts. Each contract owns only its task procedure and
-  composes neutral qualified facts with explicitly bound rules that remain
-  canonically owned by Governance, standards, accepted specifications, or
-  another proper source.
+  composes the inputs and ordinary canonical references needed for that task.
+  Shared rules remain canonically owned by Governance, standards, accepted
+  specifications, or another proper source.
 - **Next usable state:** A shadow `plan-review.preflight` task contract selects
-  the facts and shared rules needed for Preflight, delivers them progressively,
-  preserves semantic and authority boundaries, and produces a typed structural
-  handoff that a fresh Stage 1 agent can use without narrowing its independent
-  substantive review.
+  the inputs needed for Preflight, directs the agent to ordinary canonical
+  references when required, preserves semantic and authority boundaries, and
+  produces a typed structural handoff that a fresh Stage 1 agent can use
+  without narrowing its independent substantive review.
 - **Terminal truth:** Some Governance responsibilities may remain permanently
   prose-led, semantic, or owner-controlled. A candidate may be refined,
   retained in shadow, promoted for its exact bounded task, removed, or left
@@ -82,18 +82,18 @@ do not justify another evidence stage.
 ## Strategic decision: make the repeatable task the unit of migration
 
 The next architecture hypothesis is a **task contract** for one discrete,
-repeatable agent task. A candidate task has:
+repeatable agent task. The minimum v0 contract contains only:
 
-1. a stable identity and explicit objective;
-2. explicit inputs and task-owned procedure;
-3. explicit bindings to canonically owned shared rules;
-4. deterministic gates where applicable;
-5. agent-owned semantic judgment points;
-6. owner or current-governed-frame authority points;
-7. stops;
-8. standardized typed output;
-9. a handoff to the next task or lifecycle consumer; and
-10. evidence sufficient to validate its execution.
+1. identity;
+2. objective;
+3. inputs;
+4. an ordinary owner-readable prose or Markdown procedure; and
+5. an output schema.
+
+The procedure can state rules, judgments, authority constraints, stops, and
+handoff obligations in ordinary prose and can link to their canonical owners.
+They are not separate first-class v0 schema concepts unless one proves strictly
+necessary to execute or qualify the first candidate.
 
 This is materially different from renaming the earlier report or a generic
 “rule packet.” The report exposes task-neutral observations. A task contract
@@ -101,6 +101,11 @@ explains which observations matter to one task, when shared rules apply, what
 local procedure uses them, what remains semantic or owner-controlled, and what
 typed result the next task receives. It is a composition surface, not a new
 policy store, rule compiler, workflow runtime, or authority source.
+
+Apply this minimum-sufficiency rule to v0: if removing a proposed field, schema
+concept, or subsystem would not prevent the first candidate from being
+understood, prepared, executed by an agent, mechanically validated,
+synthetically qualified, or handed off to Stage 1, leave it out.
 
 Do not assume every Governance activity should become a contract. Keep a task
 legacy when its boundary is incoherent, semantic judgment dominates, rule
@@ -145,25 +150,31 @@ protected meaning, review rigor, minimum sufficiency, evidence proportionality,
 documentation obligations, architecture rules, archive applicability,
 reviewer selection, overlap, checkpoint safety, and completion requirements.
 
-Important rules may gain stable identities or stable source anchors where that
-improves reliable binding. Their canonical Governance contract, standard,
-accepted specification, or other proper source remains normative. Do not
-create `rules.json`, a universal rule database, a compiled Governance model,
-or a second normative rule set.
+For v0, the procedure uses ordinary prose and normal Markdown links or source
+anchors to these canonical owners, as current lifecycle skills do. The agent
+loads the owning source when the procedure requires it. The initial packet
+need not be completely self-contained. Do not create a bindings section,
+`[rule:...]` syntax, stable rule IDs, a rule repository, registry, resolver,
+projection system, rule packet, rule loader, mechanically assembled Reference
+Rules block, `rules.json`, a universal rule database, a compiled Governance
+model, or a second normative rule set for Item 4.
+
+Stable identities or mechanically resolved rule delivery remain credible
+later enhancements if actual task evidence shows that navigation or
+reconstruction burden justifies them.
 
 ### 4. Task contract
 
-A task contract composes task-owned procedure, selected facts, shared-rule
-bindings, deterministic gates, judgment ports, authority ports, stops, typed
-output, and handoff. It owns the binding and local task consequence, not the
-shared rule's meaning. It must not copy a shared rule merely for convenience.
+A v0 task contract contains only identity, objective, inputs, procedure, and
+output schema. The procedure owns the local task use and consequence but must
+not copy a shared rule merely for convenience.
 
 ### 5. Instantiated task packet
 
-At runtime, a task packet combines the task identity and version, relevant
-current facts, governed-frame inputs, task procedure, applicable shared-rule
-bindings, and output requirements. It uses progressive disclosure instead of
-front-loading every possible fact and rule.
+At runtime, a task packet combines the identity, objective, relevant inputs,
+procedure, and output requirements. The agent follows ordinary source links in
+the procedure when required instead of receiving a mechanically assembled rule
+packet.
 
 ### 6. Typed task result
 
@@ -175,64 +186,18 @@ decision requirements, task conclusions, and the next-task handoff.
 A typed result neither creates authority nor transitions the lifecycle. The
 owning Governance procedure and current governed frame retain those decisions.
 
-## Bind shared rules without copying them
+## Reference shared rules without copying them
 
-A first-class binding answers:
+The v0 procedure states the local action in ordinary prose and links to the
+canonical rule owner. For example, it may say to stop Preflight when the
+selected reviewer configuration is unsupported and link to the reviewer
+selection standard, which continues to own supported choices and their
+meaning. Consequential rules must remain visible before the decision that uses
+them, but Item 4 does not need a binding subsystem to achieve that result.
 
-- which canonical shared rule applies and who owns it;
-- at which task step or judgment it applies;
-- its trigger or condition;
-- the task input, gate, or judgment it governs;
-- the local consequence, output, stop, or handoff it affects;
-- whether the agent needs a reference, concise canonical projection, or the
-  complete source section; and
-- what remains semantic or owner-controlled.
-
-The relationship is:
-
-`canonical shared rule -> task binding -> local task consequence`
-
-It is not a copied task-specific rewrite. A task contract may state a local
-action such as “stop Preflight when the selected reviewer configuration is
-unsupported,” but the reviewer-selection standard continues to own supported
-choices and selection meaning.
-
-### Deliver shared rules just in time
-
-The candidate must evaluate just-in-time rule delivery instead of loading
-every Governance standard at task entry. Each binding selects one mode:
-
-1. **Reference:** Supply the stable identity and source when validated current
-   context already contains the rule or traceability alone is sufficient. A
-   reference never substitutes for a consequential semantic read that the
-   binding requires.
-2. **Concise canonical projection:** Supply a representation maintained by the
-   canonical owner or reproducibly derived and validated from it. The
-   projection identifies its canonical owner, carries a checkable current
-   source identity or anchor, and fails closed when current correspondence
-   cannot be established.
-3. **Load canonical source:** Require the agent to inspect the exact owning
-   section before a consequential semantic judgment. The contract states when
-   and why the source is required.
-
-Progressive disclosure must not hide a consequential rule. The task contract
-must make the trigger and required delivery mode inspectable before the local
-decision occurs.
-
-### Grow a derived rule-dependency view
-
-Task migration should progressively make shared-rule ownership inspectable
-without centralizing policy. Derived navigation or evidence may answer:
-
-- for a shared rule: its canonical owner, task consumers, task steps, local
-  purposes, delivery modes, broken anchors, and possible competing owners;
-- for a task: facts consumed, task-owned rules, shared-rule bindings, remaining
-  agent judgments, and remaining owner decisions; and
-- across the system: rule-to-task consumers, task-to-rule dependencies, orphan
-  rules, suspicious duplicates, and competing owners.
-
-These indexes are derived and replaceable. They are never normative owners,
-registries that grant authority, or a prerequisite for the first task.
+Mechanically resolved delivery, stable rule identities, concise canonical
+projections, and derived rule-dependency views remain possible later
+architecture. They are not prerequisites for the first task.
 
 ## Coexist with written skills during migration
 
@@ -264,21 +229,27 @@ Every additional task starts again at Level 0. Success for Preflight does not
 qualify Plan Review Stage 1, Stage 2, Change Review, Change Complete, or any
 other lifecycle work.
 
-For each migrated task, inventory its facts and rules, identify each shared
-rule's proper owner, correct only the ownership defects necessary for a
-coherent contract, bind to the surviving owners, and maintain a task-to-rule
-dependency view. Do not normalize the complete rule corpus before product
-evidence exists. A broader consolidation may be reconsidered only after
-several contracts expose actual systemic duplication.
+For each migrated task, select only needed facts, identify each shared rule's
+proper owner, correct only ownership defects necessary for a coherent
+contract, and link to the surviving owners. Do not normalize the complete rule
+corpus before product evidence exists. Broader consolidation may be
+reconsidered only after several contracts expose actual systemic duplication.
 
 ## Preserve the governed frame as a shared context boundary
 
-Current Governance remains authoritative for the governed frame. A task packet
-may contain machine-qualified frame evidence, caller or conversation inputs,
-authority references, approved scope, checkpoint facts, and explicit unknowns
-or conflicts.
+Current Governance remains authoritative for establishing and carrying the
+governed frame. It keeps that frame visible or reconstructable from the
+conversation and durable records; the repository has no lifecycle database,
+hidden typed frame state, or dereferenceable qualified-frame artifact.
 
-Machine facts may corroborate or contradict those inputs. They may not
+The existing `governance-qualify --frame-ref` input is only a required opaque
+caller-supplied string echoed as provenance. The command does not dereference
+it or accept it as authority. Item 4 may carry such a value only as
+provenance/correlation plumbing; it must not treat the value as proof that a
+qualified-frame object exists.
+
+Machine facts may corroborate or contradict the governing agent's supplied
+context. They may not
 independently infer current phase, owner authority, approval, Human Acceptance,
 protected meaning, or strategy. A task result may prepare the mechanically
 supported part of a handoff, but the current Governance owner remains
@@ -294,22 +265,24 @@ authority exclusions are reasonably clear.
 
 The noncanonical
 [task-contract architecture support brief](deterministic-governance-task-contract-architecture-brief.md)
-preserves detailed exploration of deterministic entry, bounded agent work,
-deterministic completion, receipts, derived graph views, and the governed-frame
-bootstrap question. It does not change this roadmap's sequence or authority.
+preserves the minimum v0 architecture and labels richer entry gates, rule
+delivery, frame interfaces, transformations, actions, receipts, graphs, and
+common runtime extraction as possible later extensions. It does not change
+this roadmap's sequence or authority.
 
 ### Exact candidate boundary
 
 The candidate owns the complete canonical Preflight task it could eventually
 replace. Its procedure includes:
 
-- receiving the qualified Plan Review target and governed-frame inputs;
+- receiving the Plan Review target and minimum invocation context established
+  by the governing Plan Review/Governance agent;
 - verifying the review baseline, changed-surface and claim map, evidence
   dependencies, and limitations;
 - selecting and consuming applicable deterministic structural facts;
 - identifying mechanical unknowns, conflicts, and blockers;
 - applying task-owned structural procedure;
-- invoking and binding the shared rules needed during Preflight;
+- following ordinary links to canonical rules when the procedure requires it;
 - making agent-owned coverage and rigor classifications, Stage 1 mode
   selection, and contained-packet sufficiency judgments;
 - producing a typed Preflight result; and
@@ -366,19 +339,18 @@ typed result—not whether one stochastic treatment beats a control.
 
 ### Phase 0 — Static contract verification
 
-Without model evaluation, check task schema, source identities, fact and
-shared-rule bindings, task-owned versus shared-rule ownership, source anchors,
-deterministic gates, semantic and authority exclusions, typed output, handoff,
-generated projections, and absence of duplicated canonical policy.
+Without model evaluation, check the minimum task schema, source links, input
+selection, semantic and authority exclusions, typed output and handoff, and
+absence of duplicated canonical policy or speculative subsystems.
 
 ### Phase 1 — Comprehension canary
 
 Give one fresh agent the candidate contract and one representative instantiated
 packet. Require a typed comprehension result that identifies the objective,
-the meaning and task-specific role of each input, the point at which each rule
-enters, behavior for every result class, remaining agent judgments and owner
-decisions, stops, output, and next-task handoff. Compare it with frozen known
-answers. A failure stops before behavioral qualification.
+the meaning and task-specific role of each input, when canonical sources must
+be inspected, behavior for every result class, remaining agent judgments and
+owner decisions, stops, output, and next-task handoff. Compare it with frozen
+known answers. A failure stops before behavioral qualification.
 
 ### Phase 2 — Synthetic execution
 
@@ -396,7 +368,7 @@ another stochastic packet-free agent is not.
 ### Phase 3 — Independent verification
 
 A distinct verifier checks deterministic fact and result accuracy, false or
-missed blockers, schema validity, shared-rule application, authority behavior,
+missed blockers, schema validity, canonical-rule use, authority behavior,
 prohibited conclusions, required semantic-handoff breadth, and policy
 nonduplication. No chain of thought or transcript retention is required.
 
@@ -407,7 +379,7 @@ genuine authorized Plan Review while the written Preflight remains
 authoritative. Codex and fresh verifier agents may compare the candidate with
 authoritative sources and the written Preflight outcome. Record facts consumed
 without redundant reconstruction, unnecessary rechecks, false or missed
-blockers, semantic narrowing, shared-rule application defects, introduced
+blockers, semantic narrowing, canonical-rule use defects, introduced
 burden, and maintenance problems. The owner need not perform source comparison
 or manual scoring.
 
@@ -443,8 +415,8 @@ every fact to a lifecycle gate, convert Stage 1 or Stage 2, grant mutation or
 authority, orchestrate work, or replace Governance or shared standards.
 
 Promotion requires supported static, comprehension, synthetic, independent,
-and operational-shadow evidence; correct and reproducible deterministic
-outputs; no invented or missed mechanical blocker; preserved Stage 1 semantic
+and operational-shadow evidence; correct preparation and mechanical
+validation; no invented or missed mechanical blocker; preserved Stage 1 semantic
 breadth; correct authority behavior; proportionate maintenance; explicit owner
 promotion; and reconciliation that removes the duplicate written procedure.
 
@@ -456,13 +428,12 @@ contracts add more context than they remove, qualification costs exceed likely
 benefit, semantic behavior narrows unsafely, or maintenance exceeds the
 repeated burden solved.
 
-Do not build or commit to a generic task engine. The first candidate may use
-repository-native representations and existing internal agent dispatch. Only
-after at least two distinct task contracts have been successfully activated
-and expose materially similar needs may Roadmap Develop reconsider a loader,
-shared-rule resolver, packet renderer, typed-result validator, registry, or
-common harness. Extract only demonstrated common behavior; do not pre-model
-the Governance lifecycle.
+Do not build or commit to a generic task engine. The first candidate may add
+only the smallest repository-native loader, rendering, and validation code
+actually required to qualify `plan-review.preflight`. Only after at least two
+distinct task contracts have been successfully activated and expose materially
+similar needs may Roadmap Develop reconsider common machinery. Extract only
+demonstrated common behavior; do not pre-model the Governance lifecycle.
 
 ## Minimum conditional sequence
 
@@ -527,9 +498,11 @@ the Governance lifecycle.
 
 - **Status:** Ready.
 - **Outcome:** Create a shadow `plan-review.preflight` task contract using
-  repository-native representations, explicit shared-rule bindings,
-  just-in-time rule delivery, selected facts, typed output, and a Stage 1
-  handoff. Complete static verification, comprehension canary, fixed synthetic
+  the minimum identity, objective, inputs, owner-readable procedure, and output
+  schema. Add only the candidate-specific preparation, packet rendering, and
+  candidate-result validation needed to select facts, follow ordinary
+  canonical references, produce a typed result and Stage 1 handoff, and
+  complete static verification, comprehension canary, fixed synthetic
   execution, and independent verification.
 - **Why now:** It responds directly to Item 3's unqualified interface and
   tests the semantic-narrowing risk and task-framing hypothesis while reusing
@@ -543,7 +516,9 @@ the Governance lifecycle.
   semantic defect.
 - **Dependencies and boundaries:** Depends on Items 2 and 3. Written Preflight
   remains authoritative; no skill conversion, catalog-wide rewrite, lifecycle
-  gate, generic engine, or genuine Plan Review consumption is included.
+  gate, first-class rule-binding or rule-delivery subsystem, qualified-frame
+  data type or persistence, configurable transformation or action, receipt or
+  graph system, generic engine, or genuine Plan Review consumption is included.
 
 ### 5. Shadow the candidate on genuine Plan Review and obtain disposition
 
@@ -577,9 +552,8 @@ For every candidate ask:
 - What repeated agent burden is being reduced?
 - Is the task sufficiently discrete?
 - Which parts are deterministic and which judgments remain semantic?
-- Which shared rules apply and who owns them?
-- Does the contract bind to those owners instead of copying them?
-- Can relevant rules be delivered just in time without hiding them?
+- Which shared rules apply, who owns them, and does the procedure link to those
+  owners without copying them?
 - What typed result creates value for the next task?
 - Is qualification cheaper than the uncertainty it resolves?
 - Is the contract becoming a second rule system?
@@ -603,6 +577,11 @@ or maintenance exceeds the repeated burden solved.
   experiment. Use direct comprehension and execution against frozen answers.
 - **Rejected:** System-wide rule normalization before the first candidate.
   Correct only ownership defects encountered by the task.
+- **Deferred beyond Item 4 unless evidence requires them:** Mechanically
+  resolved rule delivery, stable rule identities, richer deterministic entry
+  gates, typed governed-frame interfaces, transformations, authorized actions,
+  richer invocation receipts, derived task/fact/rule graphs, and common task
+  runtime extraction.
 - **Rejected:** A central rule database, compiled Governance model, generic
   task engine, workflow runtime, persistent state service, telemetry system,
   registry, or orchestration platform before demonstrated reuse.
@@ -610,8 +589,8 @@ or maintenance exceeds the repeated burden solved.
   rationale, cross-task rules, and owner-controlled responsibilities remain
   prose-led where appropriate.
 
-Revisit the selected architecture if the first task cannot bind rules without
-duplicating policy, progressive disclosure hides consequential obligations,
+Revisit the selected architecture if the first task cannot use ordinary links
+without duplicating policy, source navigation hides consequential obligations,
 the mixed synthetic case narrows Stage 1, operational shadow adds more burden
 than it removes, maintenance is disproportionate, or OpenSpec supplies a
 materially equivalent qualified task interface. Reconsider common machinery
@@ -628,9 +607,9 @@ The exact next action is owner-authorized Change Initiate for Item 4, “Define
 and synthetically qualify the first task-contract candidate.” This Roadmap
 Develop action does not authorize or begin it.
 
-The roadmap now defines an incremental task-contract architecture in which
-task-owned procedure composes neutral qualified facts with explicitly bound,
-canonically owned shared rules. Shared Governance policy remains outside task
-contracts; relevant rules are referenced or supplied at the point of use. No
-task contract, shared-rule engine, generic task runtime, or further behavioral
-experiment has been implemented or authorized by this Roadmap Develop action.
+The roadmap now defines an incremental task-contract architecture in which the
+minimum task-owned procedure composes selected neutral facts with ordinary
+links to canonically owned shared rules. Shared Governance policy remains
+outside task contracts. No task contract, rule-binding subsystem,
+qualified-frame type, generic task runtime, or further behavioral experiment
+has been implemented or authorized by this Roadmap Develop action.

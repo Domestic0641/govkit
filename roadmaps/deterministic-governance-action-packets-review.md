@@ -1,45 +1,43 @@
-# Incremental task-contract architecture roadmap review
+# Minimum viable task-contract architecture roadmap review
 
 This project-owned record holds the current reviewed baseline for the
 [incremental deterministic Governance automation roadmap](deterministic-governance-action-packets-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 The complete review episode is preserved in the
-[roadmap review archive](reviews/archive/2026-08-30-incremental-task-contract-architecture-review.md).
+[roadmap review archive](reviews/archive/2026-08-31-minimum-viable-task-contract-architecture-review.md).
 
 ## Current reviewed baseline
 
-- **Result:** Stable after automatic Deep Roadmap Review, four accepted and
-  resolved findings, bounded verification, focused validation, and a passing
-  Fresh Reader.
-- **Authoring base:** `2ce80bc317a9aa71e2db194a1ac364be61766d3d`.
+- **Result:** Stable after automatic bounded Focused Roadmap Review, no Stage 1
+  findings, scoped validation, and a passing isolated Fresh Reader.
+- **Immutable base:** `0107645d423f6bf1331834aac9d0be7f78ed3eda`.
 - **Frozen authoring checkpoint:**
-  `621428625a96d81373e0c427c6ab9b1e451272b8`; the final amended `roadmap:`
+  `cb9ec07e10d4c52e1a11b210129ca3e0bf50de5f`; the final `roadmap:`
   checkpoint is reported by the Roadmap Develop handoff.
-- **Architecture:** Task-owned procedure composes selected neutral qualified
-  facts with explicit bindings to shared rules that remain canonically owned
-  outside the contract.
-- **First candidate:** `plan-review.preflight` owns the complete bounded
-  Preflight task, including its agent judgments, typed result, and Stage 1
-  handoff. It owns neither Stage 1 nor Stage 2.
-- **Rule delivery:** Bindings choose reference, validated concise canonical
-  projection, or exact source load at the point of use. Projections fail closed
-  when current correspondence cannot be established.
-- **Migration:** Written procedures remain authoritative in candidate/shadow
-  state. Explicit promotion transfers only the bounded task and removes its
-  duplicate written procedure; every later task restarts at Level 0.
-- **Qualification:** Static verification, comprehension, fixed synthetic
-  execution, independent verification, one authorized operational shadow, and
-  owner disposition replace controlled comparison as the default method.
-- **Evidence boundary:** Item 2's fact substrate remains technically credible
-  within tested conditions. Item 3 blocks automatic generic report/catalog
-  consumption and Level-2 or productivity claims without proving packet
-  causality or general degradation.
-- **Engine boundary:** Common task machinery may be reconsidered only after at
-  least two activated contracts demonstrate materially similar needs.
-- **Authority:** No task contract, automatic consumption, promotion, engine,
-  implementation, or further behavioral experiment was authorized.
+- **Minimum contract:** v0 contains only identity, objective, inputs,
+  owner-readable prose or Markdown procedure, and output schema.
+- **Runtime boundary:** Candidate-specific preparation gathers declared inputs
+  and renders the packet; completion validates candidate-result identity and
+  schema/integrity and returns the validated task result.
+- **Rule use:** The procedure uses ordinary Markdown links or source anchors to
+  canonical owners. Item 4 adds no binding or mechanically resolved rule-
+  delivery subsystem.
+- **Governed frame:** Governance remains responsible for the visible reliable
+  frame. Existing `--frame-ref` is opaque provenance/correlation plumbing, not
+  a dereferenceable authority-bearing frame artifact.
+- **Migration and qualification:** Candidate/shadow authority, complete bounded
+  Preflight ownership, Stage 1 semantic breadth, proportional synthetic
+  qualification, and Item 4 then Item 5 sequencing remain unchanged.
+- **Deferred architecture:** Richer gates, rule identities and delivery, typed
+  frame interfaces, transformations, actions, receipts, graphs, and common
+  runtime extraction are possible later work, not Item 4 requirements.
+- **Engine boundary:** Common machinery remains ineligible until at least two
+  activated contracts demonstrate materially similar needs.
+- **Authority:** No OpenSpec change, implementation, task contract, runtime,
+  automatic consumption, operational shadow, promotion, or Item 5 work was
+  authorized.
 
 ## Next governed action
 
-The exact next action is owner-authorized Change Initiate for Roadmap Item 4,
-“Define and synthetically qualify the first task-contract candidate.”
+The exact next action remains owner-authorized Change Initiate for Roadmap Item
+4, “Define and synthetically qualify the first task-contract candidate.”
