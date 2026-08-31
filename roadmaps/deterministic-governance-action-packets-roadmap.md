@@ -569,7 +569,10 @@ demonstrated common behavior; do not pre-model the Governance lifecycle.
 
 ### 3A. Prevent proof-system overbuild
 
-- **Status:** Active; delivery is checkpointed for Change Review.
+- **Status:** Done; delivery, bounded feedback correction, Change Review,
+  Human Acceptance, and completion passed.
+- **Change:**
+  [`prevent-proof-system-overbuild`](../openspec/changes/archive/2026-08-31-prevent-proof-system-overbuild/proposal.md)
 - **Outcome:** Proof, fixtures, apparatus, validators, scorers, recovery
   machinery, and evidence-only support work remain subordinate to the parent
   decision. Plans select the least elaborate safe and faithful method; Stage 2
@@ -599,8 +602,8 @@ demonstrated common behavior; do not pre-model the Governance lifecycle.
 
 ### 4. Define and synthetically qualify the first task-contract candidate
 
-- **Status:** Active; Change Execute is blocked pending acceptance of Item 3A,
-  then Change Update and corrected Plan Review requalification.
+- **Status:** Active; Change Update and corrected Plan Review requalification
+  are the next eligible work before Change Execute.
 - **Outcome:** Create a shadow `plan-review.preflight` task contract using
   the minimum identity, objective, inputs, owner-readable procedure, and output
   schema. Add only the candidate-specific preparation, packet rendering, and
@@ -716,11 +719,11 @@ Roadmap Review evidence is preserved in the
 
 ## Next governed action
 
-The exact next action is `change-review prevent-proof-system-overbuild` for
-Item 3A, “Prevent proof-system overbuild.” Item 4 Change Execute is ineligible
-until Item 3A is accepted and the
-active `define-preflight-task-contract` plan is corrected through Change Update
-and Plan Review. Item 5 remains separately governed after Item 4 passes.
+The exact next action is `change-update define-preflight-task-contract` for
+Item 4, “Define and synthetically qualify the first task-contract candidate.”
+Item 4 Change Execute remains ineligible until that active plan is corrected
+and passes Plan Review. Item 5 remains separately governed after Item 4
+passes.
 
 The roadmap now defines an incremental task-contract architecture in which the
 minimum task-owned procedure composes selected neutral facts with ordinary

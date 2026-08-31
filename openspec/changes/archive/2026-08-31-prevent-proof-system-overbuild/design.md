@@ -210,7 +210,7 @@ regression cases, and non-goals without reconstructing them across artifacts.
 
 ## Roadmap Trace and Dependencies
 
-The selected authority is [Item 3A, “Prevent proof-system overbuild”](../../../roadmaps/deterministic-governance-action-packets-roadmap.md#3a-prevent-proof-system-overbuild).
+The selected authority is [Item 3A, “Prevent proof-system overbuild”](../../../../roadmaps/deterministic-governance-action-packets-roadmap.md#3a-prevent-proof-system-overbuild).
 Its reviewed sequence makes this change a prerequisite to Item 4 execution.
 This plan preserves Items 1–3, the five-field Item 4 hypothesis, and Item 5.
 After this change is accepted and completed, the active

@@ -278,3 +278,31 @@ unchanged canonical specialist method and its passing focused suite.
 - **Acceptance result:** Human Acceptance 1 subsequently passed by explicit
   owner decision “ha pass.” The delivery is accepted and awaits separately
   invoked Change Complete.
+
+## Change Complete
+
+- **Authority:** owner instruction “complete and merge,” following explicit
+  Human Acceptance 1 “ha pass.”
+- **OpenSpec transaction:** exact OpenSpec 1.8.0 archive completed once with
+  nine additions, no modifications, removals, renames, warnings, or rollback.
+- **Accepted specifications:** synchronized `change-execution`,
+  `change-initiation`, `change-review`, `evidence-driven-exploration`,
+  `experiment-readiness`, and `plan-review` capabilities.
+- **Archive:** the active change was removed and is preserved at
+  `openspec/changes/archive/2026-08-31-prevent-proof-system-overbuild/`.
+- **Links:** the one roadmap link in archived `design.md` was adjusted for its
+  new depth and verified from the archived location.
+- **Roadmap effect:** Item 3A is Done and links to the archived change. Item 4
+  remains Active; the canonical next action is
+  `change-update define-preflight-task-contract` before its Plan Review and
+  any later execution.
+- **Validation:** strict validation passed for all 20 active specifications and
+  changes; 80/80 focused documentation, roadmap, proof, experiment-readiness,
+  feature-policy, inventory, and release tests passed; archive state, exact-
+  once Plan Review synchronization, relocated links, and `git diff --check`
+  passed.
+- **Related improvements:** retained unchanged as coordinated but distinct
+  evidence sources. Completion neither adopts nor rejects their broader
+  outcomes, consistent with the owner's explicit correction boundary.
+- **Boundary:** no successor planning or execution, improvement-packet change,
+  push, publication, deployment, or release was performed by completion.
