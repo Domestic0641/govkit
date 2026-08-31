@@ -68,23 +68,52 @@ Recording this evidence grants no lifecycle or implementation authority.
     apply, activation, VPN action, RDP retry, ETL execution, or related Human
     Acceptance occurred.
 
+### Objective drift inside the parent change
+
+17. After the permanent resolver subsystem was retired, the parent experiment
+    retained a bounded temporary prerequisite. Objective drift nevertheless
+    reappeared inside the same change rather than through another child change.
+18. The change-local runner grew from 423 to 1,634 lines and its dedicated test
+    module from 224 to 1,012 lines. Executed focused cases grew from 24 to 66.
+19. Successive corrections expanded generation binding, rollback checks,
+    certificate handling, launch-surface qualification, path-only packet
+    construction, VPN-handler configuration binding, and protected attendance.
+20. A read-only attended Windows inspection found an existing no-argument ETL
+    launcher on the intended user's `PATH`, making the smallest remaining
+    practical question whether remote desktop could start that command.
+21. Three later terminal attempts stopped before the Windows launcher in
+    VPN/DNS readiness, configuration binding, and protected attendance. They
+    established no result about the path-only launcher.
+22. The final record preserves owner feedback that accumulated apparatus and
+    fail-closed sequencing imposed substantial cost while the practical launch
+    question remained unresolved.
+23. The terminal correction stopped the controlled experiment, retained its
+    narrower attended-connectivity evidence, and moved the launcher question to
+    ordinary technical validation without inheriting the scorer, generation
+    state machine, mapped-status protocol, or fixture suite.
+
 ### Current Governance Kit comparison
 
-17. The current change-boundary standard orders minimum sufficiency by first
+24. The current change-boundary standard orders minimum sufficiency by first
     preserving the parent objective and required next usable state.
-18. It requires a sufficient change to have standalone present value and
+25. It requires a sufficient change to have standalone present value and
     independent proof, and says one-consumer enabling work without standalone
     value should be combined with its downstream outcome.
-19. It permits a separate enabling capability when it is independently usable
+26. It permits a separate enabling capability when it is independently usable
     and provable now, reduces a present operational or safety risk, or has
     multiple current consumers. Possible future reuse is insufficient.
-20. Change Initiate owns both objective-to-change-outcome and
+27. Change Initiate owns both objective-to-change-outcome and
     change-outcome-to-plan sufficiency. Plan Review independently challenges
     both and compares credible simpler complete alternatives.
-21. Plan Review currently evaluates a contribution against its roadmap
+28. Plan Review currently evaluates a contribution against its roadmap
     objective/item or a legitimate standalone owner objective. The records do
     not make originating-objective provenance or promotion evidence explicit
     when a discovered prerequisite is placed in a newly standalone change.
+29. Current rules do not explicitly state that the same transitive objective
+    constraint applies to apparatus, fixtures, validators, recovery, and support
+    machinery that remain inside the parent change, nor do they require
+    cumulative methodology reconsideration when local corrections repeatedly
+    fail to reach the decision-bearing action.
 
 ## Provenance
 
@@ -116,14 +145,18 @@ The failure pattern can be inspected without private operational access:
 6. Examine whether successive safety or completeness corrections increased
    lasting cost without triggering reconsideration of the child objective.
 
-In this trace, a transient exact-host test was a credible parent-relative
-alternative. It was not a complete alternative to the asserted permanent
-resolver product, so review rejected transient recovery while leaving the
-earlier objective-definition decision untouched.
+In the first part of this trace, a transient exact-host test was a credible
+parent-relative alternative. It was not a complete alternative to the asserted
+permanent resolver product, so review rejected transient recovery while leaving
+the earlier objective-definition decision untouched. In the later parent
+change, the existing path-only launcher was a credible decision-bearing route,
+but successive local apparatus corrections did not trigger a cumulative return
+to that simpler method.
 
 ## Limitations
 
-- This is one high-quality project-local trace, not prevalence evidence.
+- This is one high-quality project-local sequence with two related objective-
+  drift forms, not prevalence evidence.
 - Repository history proves planning, implementation, correction, removal, and
   preserved evidence. It cannot independently prove that no out-of-band host
   action occurred; the no-live-effect statement is bounded to the reviewed
@@ -133,6 +166,7 @@ earlier objective-definition decision untouched.
   alone invalidates a legitimate safety requirement.
 - Existing accepted rules already own much of the intended behavior. The
   proposed defect is limited to provenance, promotion, transitive
-  proportionality, and their enforcement by lifecycle consumers.
+  proportionality, cumulative reconsideration, and their enforcement by
+  lifecycle consumers.
 - Private hostnames, resolver content, addresses, credentials, connection
   paths, and unrelated operational details are omitted.

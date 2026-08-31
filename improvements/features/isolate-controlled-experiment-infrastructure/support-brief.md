@@ -12,6 +12,13 @@ strong evidence-path and terminal-state safeguards. Current strategy and
 surface inspection show that those safeguards no longer need to dominate
 ordinary deterministic-product validation.
 
+A later remote-feasibility trace strengthens that conclusion. A question about
+connecting to an existing Windows environment and starting an existing ETL
+launcher was treated as a controlled scored experiment even though its first
+decision-bearing result was sequential and binary. The specialist method then
+made apparatus identity, generation identity, scoring, admission, recovery,
+and their fixtures part of the critical path before the launcher was reached.
+
 ## Surface inventory and classification
 
 ### Installed and user-facing
@@ -81,6 +88,21 @@ Retain behind an explicit controlled-experiment trigger:
 - requested/selected/observed runtime separation when causal attribution
   depends on actual runtime; and
 - scorer/manual authority separation for the frozen comparison.
+
+### Activation boundary
+
+Before applying category B, planning should establish that the practical
+decision requires controlled comparison or causal attribution and that this is
+the cheapest faithful method. Direct validation, sequential feasibility, and
+diagnostic investigation may still need privacy, permission, containment,
+provenance, and honest terminal results, but they do not presumptively need the
+complete controlled scored-experiment stack.
+
+This boundary should remain a decision rule rather than a mandatory taxonomy
+or new artifact. If a real path can answer the question by connecting,
+performing the smallest representative action, and observing its result, the
+plan should explain why that route is insufficient before introducing scored
+generations and comparison machinery.
 
 ### C. Duplicated representation
 
@@ -312,3 +334,9 @@ uniquely protects installed behavior that no smaller check can cover, if
 installed consumers require more local safety context than a thin link can
 provide, or if a future experiment reveals that specialist isolation causes
 material readiness errors.
+
+Also reconsider the selected methodology during execution when successive
+setup corrections grow apparatus, privilege, fixtures, tests, recovery, or
+operator ceremony without reaching the decision-bearing action. More complete
+apparatus is not evidence that controlled experimentation remains the right
+method.

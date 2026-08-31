@@ -133,6 +133,21 @@ This is an observability and authority lesson, not a proposal for a telemetry
 platform. A plan should distinguish “the primary interface does not expose the
 fact” from “no authorized independent source can establish it.”
 
+### Remote-feasibility counterevidence
+
+A later sanitized project trace narrows this proposal. A remote-desktop
+feasibility change received repeated bounded corrections and newly identified
+successor attempts. Its runner and dedicated tests continued to grow, while
+later attempts stopped in VPN/DNS readiness, configuration binding, and
+protected attendance without reaching the existing Windows launcher. The
+terminal correction moved that unresolved question out of the scored
+experiment and into ordinary technical validation.
+
+This supports the distinction between setup calibration and scored results,
+but it does not show that more adaptive authority would have solved the
+failure. Additional authority could instead have prolonged a controlled method
+whose apparatus no longer repaid the remaining decision value.
+
 ## Distinguish the failure classes
 
 ### Setup feasibility
@@ -189,6 +204,13 @@ an invalid generation cannot establish treatment value by themselves.
 
 Define one bounded adaptive experiment mandate that a reviewed plan may grant
 across three stages.
+
+This mandate is eligible only after controlled experimentation has been
+justified as the cheapest faithful methodology for a decision that genuinely
+needs comparison or causal attribution. It cannot substitute for method
+selection, replenish the parent effort or proportionality budget, or excuse
+continued apparatus hardening after cumulative evidence shows that a simpler
+direct, sequential, or diagnostic route is more faithful.
 
 ### 1. Setup calibration authority
 
@@ -276,6 +298,12 @@ approved effort to establish feasibility and reach one confirmatory attempt,
 while immutable identities, finite limits, and retained owner gates make
 result chasing and scientific redesign visible.
 
+Adaptive authority ends when cumulative setup and apparatus work no longer
+repays the practical decision. Successive prerequisite-only failures, material
+growth in architecture, privilege, fixtures, tests, recovery, or operator
+ceremony, or discovery of a simpler faithful real path require methodology and
+parent-objective reconsideration before another attempt.
+
 ## Alternatives considered
 
 - **Keep exact failure-to-repair enumeration only:** safest in advance and
@@ -311,6 +339,16 @@ owns the cost and structure of tests, fixtures, and evidence systems. This
 packet uses total effort as an authority boundary but does not redesign test
 architecture or decide whether a test family earns its cost.
 
+[`isolate-controlled-experiment-infrastructure`](../isolate-controlled-experiment-infrastructure/improvement.md)
+owns the specialist-method activation boundary. This packet applies only after
+that boundary is satisfied and must not make an unnecessarily elaborate method
+easier to continue.
+
+[`preserve-objective-hierarchy-across-subordinate-work`](../../bugs/preserve-objective-hierarchy-across-subordinate-work/improvement.md)
+owns transitive parent-objective constraints and cumulative reconsideration
+across prerequisite and apparatus work. Adaptive authority remains subordinate
+to those constraints.
+
 [`operational-documentation-architecture`](../operational-documentation-architecture/improvement.md)
 owns canonical placement, duplication, and consumer relationships. It does
 not own adaptive experiment authority, even when fragmented guidance makes a
@@ -320,6 +358,11 @@ The archived enhanced-exploration work continues to own hypothesis
 development, evidence meaning, experiment selection, and proportional
 stopping. No active roadmap currently owns this exact improvement. Adoption
 requires separately authorized Roadmap Develop or Change Initiate work.
+
+Portfolio recommendation: narrow and defer this proposal until controlled-
+experiment activation, proof-system proportionality, and transitive objective
+constraints are resolved. Retain it as a distinct authority question rather
+than merging it into those owners.
 
 ## Optional supporting material
 
@@ -355,6 +398,10 @@ requires separately authorized Roadmap Develop or Change Initiate work.
 - The first selector correction and missing tie-break also expose local
   planning and review defects. Adaptive authority must not become a way to
   bypass incomplete plans or suppress those defects.
+- The later remote-feasibility trace is counterevidence to prioritizing this
+  packet before method selection, proof-system proportionality, and transitive
+  objective constraints are resolved. It supports narrowing and deferral, not
+  additional recovery machinery.
 - Do not expose private infrastructure, credentials, repository details,
   personal information, session identifiers, raw transcripts, or unnecessary
   rollout metadata in reusable Kit records.

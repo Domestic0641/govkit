@@ -64,6 +64,23 @@ improved routine feedback, but the remaining integration cost still requires a
 claim, risk, frequency, and cheapest-faithful-alternative account; tier
 placement alone does not establish proportionality.
 
+A later sanitized project trace supplies direct evidence about disposable
+experiment apparatus. A change-local runner grew from 423 to 1,634 lines and
+its dedicated test module from 224 to 1,012 lines; executed focused cases grew
+from 24 to 66. The apparatus handled generation state, packet binding,
+prerequisite orchestration, evidence admission, scoring, cleanup, and protected
+attendance for a practical question that no generation ultimately reached.
+
+The same trace records the ordinary project unit suite of approximately 749
+tests passing three times during apparatus development. A later broad rerun was
+stopped at the owner's direction after 268 passes, five skips, and no failures.
+Final record-only reconciliation deliberately reused relevant earlier evidence
+and omitted the broad suite because no production, shared-runtime, definition,
+integration, or test-infrastructure surface had changed. These observations do
+not retroactively invalidate the safety decisions or broad results. They show
+that proof scope, proof maintenance, and validation frequency can become
+detached from the risk introduced by the current delta.
+
 The current normative standard is not silent. It already requires tests to
 reduce named risks and earn implementation and maintenance cost; rejects tests
 for count, coverage, ceremony, or apparent rigor; prefers the narrowest useful
@@ -130,6 +147,24 @@ includes setup, data construction, agent or tool execution, calibration,
 scoring, and maintenance as well as test runtime. Exact commands, thresholds,
 markers, and tier membership remain project-owned.
 
+Disposable evidence apparatus is not entitled to production-grade regression
+coverage merely because it has become complicated. Each material apparatus
+test should protect a decision-changing misclassification risk, a material
+privacy or safety risk, or a demonstrated apparatus defect credible enough to
+recur. Otherwise prefer focused inspection, a dry run, or the real observation.
+Do not unit-test governance ceremony merely because the ceremony accumulated
+complexity; first ask whether the ceremony should be simplified or removed.
+This does not exclude justified tests of scorers, redaction, destructive
+cleanup, permissions, or irreversible safety boundaries.
+
+A broader suite should require a named shared-surface or integration risk
+introduced since the last relevant broader-suite pass. Prior broad evidence may
+be reused while its code basis, affected assumptions, and claimed coverage
+remain unchanged. A delta confined to change-local apparatus does not by itself
+invalidate unrelated production tests, and a full or release suite normally
+belongs at the applicable integration or release boundary unless shared
+production behavior changed.
+
 This should produce faster routine feedback, clearer release qualification,
 less fixture maintenance, and more trustworthy verification claims. Its value
 is not a smaller test count by itself. The value is the minimum-cost body of
@@ -149,6 +184,11 @@ documentation structure.
 No active roadmap applies. If adopted, the proposal should enter Roadmap
 Develop or another separately authorized planning route. This packet neither
 selects that route nor promotes the current repository repair.
+
+Portfolio recommendation: prioritize this after, or in one coherent bounded
+plan with, the controlled-experiment activation boundary. Coordinate one proof
+inventory and one set of canonical rules rather than creating parallel test
+and experiment governance systems.
 
 ## Optional supporting material
 

@@ -25,6 +25,11 @@ Apply this discipline before optimizing a test design. Review the protected
 behavior and risk before investing in isolation, fixture generation,
 calibration, or repeated integrated setup.
 
+It also applies to disposable evidence apparatus. Complexity created by the
+proof process is not an independent reason to preserve or regression-test that
+process. First decide whether the mechanism remains the cheapest faithful way
+to answer the practical question.
+
 ## Questions for the forensic inventory
 
 Start with measured evidence rather than an assumed redesign. Inventory tests
@@ -169,10 +174,40 @@ only where the forensic evidence demonstrates a gap:
 10. Fixture cost includes design, data construction, agent or model turns,
     tokens, calibration, orchestration, scoring, diagnosis, and maintenance—not
     only command runtime.
+11. Every material test of disposable apparatus protects a decision-changing
+    misclassification risk, material privacy or safety risk, or demonstrated
+    recurring defect. Apparatus complexity alone earns no regression suite.
+12. A broader suite requires a named shared-surface or integration risk
+    introduced since the last relevant broader pass. Reuse prior broad evidence
+    while its assumptions and covered surfaces remain unchanged.
 These rules must not create a large per-test bureaucracy. A short rationale in
 the plan and evidence record is enough for ordinary checks. Detailed cost and
 alternative analysis belongs only to materially expensive fixtures or test
 families.
+
+## Remote-feasibility evidence trace
+
+One sanitized project change provides a representative proof-system failure:
+
+- a change-local runner grew from 423 to 1,634 lines;
+- its dedicated test module grew from 224 to 1,012 lines;
+- focused execution grew from 24 to 66 cases;
+- approximately 749 unrelated project unit tests were recorded as passing
+  three times while the apparatus evolved;
+- a later broad rerun was stopped by the owner after 268 passes, five skips,
+  and no failures; and
+- final record-only reconciliation correctly selected structural inspection
+  and omitted the broad project suite because no shared production or test
+  surface had changed.
+
+Later apparatus generations stopped before the existing Windows launcher in
+resolver/VPN readiness, configuration binding, and protected attendance. The
+trace therefore demonstrates substantial testing of the route to the test
+without resolving the practical launcher question. It does not prove that
+every apparatus test was unnecessary. Privacy-safe admission, cleanup, and
+terminal-state checks protected real risks. The reusable defect is the absence
+of a recurring requirement to justify the apparatus portfolio and broader
+suite against the decision and the risk introduced by the latest delta.
 
 ## Credible approaches and trade-offs
 

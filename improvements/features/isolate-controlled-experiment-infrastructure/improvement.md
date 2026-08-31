@@ -117,6 +117,30 @@ automatically a controlled scored experiment. Experiment readiness should
 apply only when the plan explicitly selects that methodology because the
 decision requires it.
 
+### Remote-feasibility evidence strengthens the activation boundary
+
+A later sanitized project trace shows the cost of activating the specialist
+method for a primarily sequential feasibility question. The practical question
+was whether an existing remote-desktop path could start an existing Windows ETL
+launcher. The shortest faithful route was to establish access, connect, start
+the launcher, and observe. It did not primarily require a treatment/control
+comparison or causal attribution.
+
+The change-local runner nevertheless grew from 423 to 1,634 lines and its
+apparatus-specific test module from 224 to 1,012 lines. Executed focused cases
+grew from 24 to 66. Later generations stopped in VPN/DNS readiness, handler-
+configuration binding, and protected attendance layers without reaching the
+existing launcher. The terminal correction retained attended-connectivity
+evidence but moved the unresolved launcher question to ordinary technical
+validation with `launched`, `did not launch`, and `inconclusive` results.
+
+This is direct evidence for a method-selection boundary, not proof that every
+individual safety check was wrong. Bounded uncertainty alone should not invoke
+generation identities, scored admission, immutable terminal states, recovery
+semantics, or a fixture matrix. Those controls should follow only when the
+decision genuinely needs a controlled comparison or causal attribution that a
+cheaper direct, sequential, or diagnostic observation cannot supply.
+
 ### Suspected overbuilt surfaces
 
 The strongest simplification candidate is the generic synthetic apparatus in
@@ -182,7 +206,8 @@ Plan one bounded Governance Kit simplification change that:
 2. keeps broadly applicable evidence-integrity rules in the core research and
    testing standards;
 3. makes controlled scored experiment readiness an optional specialist
-   capability activated only by an explicit methodological choice;
+   capability activated only after the plan establishes that controlled
+   comparison or causal attribution is the cheapest faithful method;
 4. gives that capability one complete normative owner while preserving the
    accepted behavioral contract;
 5. reduces Change Initiate, Plan Review, Change Execute, and Change Review to
@@ -203,6 +228,11 @@ portfolio that still detects every demonstrated evidence-integrity regression.
 The capability should expand again only when a real future decision genuinely
 needs controlled comparison or causal attribution, cannot be answered more
 cheaply, and has enough expected value to justify additional apparatus.
+
+The Kit need not impose a universal method taxonomy. A sufficient activation
+question is whether the practical decision requires comparison or causal
+attribution, or whether direct validation, sequential feasibility, or
+diagnostic investigation can answer it faithfully with less machinery.
 
 ## Related proposals and roadmap fit
 
@@ -245,6 +275,10 @@ chooses to act, the appropriate governed route is a separately authorized
 Change Initiate for one bounded Governance Kit simplification change unless
 later qualification finds that coordinating the related active proposals
 requires Roadmap Develop.
+
+Portfolio recommendation: prioritize this method-selection and specialist-
+activation boundary first, coordinated with proportional proof architecture.
+Resolve those questions before expanding adaptive experiment authority.
 
 ## Optional supporting material
 

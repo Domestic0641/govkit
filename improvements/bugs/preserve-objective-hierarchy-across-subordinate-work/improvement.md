@@ -69,6 +69,20 @@ Detailed sanitized observations and checkpoint roles are preserved in
 [`evidence.md`](evidence.md). This is one project-local trace and does not
 establish frequency or generality.
 
+The parent experiment later supplied a second failure form after the permanent
+resolver subsystem had been retired. Subordinate machinery remained inside the
+parent change, but successive corrections expanded experiment apparatus,
+fixtures, prerequisite orchestration, configuration binding, recovery, and
+attendance controls. Later attempts still stopped before the existing Windows
+launcher. Local review improved each mechanism while the complete trajectory
+became less proportionate to the parent feasibility decision.
+
+This evidence shows that objective promotion need not create a child change.
+Internal apparatus or support work can acquire an implicit objective and
+proportionality budget of its own. Technical coherence, improved safety, or
+internal completeness does not make that subordinate objective independently
+valuable.
+
 ## Exploration, ideas, and options
 
 Three responses were considered:
@@ -93,6 +107,12 @@ Strengthen Change Initiate and Plan Review so work discovered inside an active
 roadmap item, change, experiment, execution, or review retains its originating
 objective and discovery reason even when another OpenSpec change owns its
 execution.
+
+Apply that originating objective transitively to child changes, internal
+prerequisites, experiment apparatus, fixtures, validators and scorers, recovery
+machinery, and support code. These surfaces remain constrained by the parent
+decision value, effort boundary, next usable state, and stopping conditions
+unless independently sufficient value is explicitly established.
 
 Before treating discovered work as an independently owned outcome, classify it
 as one of:
@@ -129,6 +149,15 @@ safety, recovery, permission, or evidence requirements. It should instead
 allow those requirements to reveal when the selected outcome no longer repays
 its originating decision value.
 
+The same cumulative reconsideration applies within one change. Trigger it when
+successive corrections improve only setup or apparatus, repeated terminal
+failures provide no evidence about the decision-bearing action, or architecture,
+privilege, fixture/test burden, recovery, or operator ceremony grows materially.
+The response is to reconsider methodology, the parent objective, cheaper
+evidence, a simpler faithful alternative, and stop or reframe—not merely to
+continue hardening the locally selected mechanism. These are proportional
+signals, not universal counts or complexity quotas.
+
 The likely value is earlier rejection or reframing of locally coherent but
 globally disproportionate child objectives, without forcing all prerequisite
 work into one large change or preventing independently valuable capabilities
@@ -153,6 +182,11 @@ evidence, not creation of a self-justifying child objective.
 No active packet completely owns this provenance and promotion defect. No
 roadmap relationship is proposed. Adoption and prioritization remain future
 Governance Kit decisions.
+
+Portfolio recommendation: prioritize this after method selection and
+proof-system proportionality, or include its narrow transitive-objective rule
+in the same bounded plan when that remains coherent. Do not merge away its
+distinct ownership of objective provenance and implicit subordinate outcomes.
 
 ## Optional supporting material
 
