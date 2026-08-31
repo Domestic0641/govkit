@@ -70,6 +70,8 @@ Alternatives rejected: stock Pi's general subagent example, because it exposes a
 
 Source/runtime inspection and deterministic boundary checks select configuration-only, the declared narrow adapter, or stop before the integrated run. At most one disposable feasibility probe may answer that selection question, and it is excluded from acceptance evidence. After selection, one mechanism is frozen and one integrated Pi journey is admitted. There is no scorer, experiment-generation state machine, stochastic retry policy, generic runner, repair framework, or broad malformed-input matrix. A semantic gap in the admitted run stops for Change Update and renewed review.
 
+The first admitted journey ended `invalid` before child creation because the adapter treated Pi 0.84.4's present `AuthCheck` as a status-bearing object. That result remains immutable and inadmissible. The exact correction is to accept a present `AuthCheck` from the explicitly selected `openai-codex` provider and reject an absent check; it does not change the provider, profile, model, reasoning, packet, tool, session, output, timeout, cancellation, or cleanup contracts. After focused known-answer checks prove the corrected presence/absence rule and every earlier pre-journey condition still passes, one successor journey with a new run identity is permitted by the corrected plan. It repeats both frozen profile assignments once. Any further semantic failure stops without another successor.
+
 This corrects the documented proportional-testing failure mode: the earlier apparatus grew from 423 to 1,634 runner lines, 224 to 1,012 test lines, and 24 to 66 cases while no generation reached decision-bearing action. Here each check maps directly to a support promise: discovery and Explore web access; one-child isolation and read-only containment; output/failure/cleanup; Fresh Reader separation; manual fallback; or cold repository-backed continuation. Other checks are out of scope.
 
 ### 6. Treat runtime configuration truth conservatively
@@ -104,7 +106,7 @@ Check only the narrow schema, rejection of agent/tool/cwd/task widening, one no-
 
 ### Automated Evidence 3: One integrated Pi review journey
 
-Run the selected mechanism once in a representative bounded Pi workflow, invoking Stage 1 and the separate Fresh Reader profile where their real triggers apply. Inspect tree/checkpoint, processes, tools, packet identities, session flags, configuration facts, labeled outputs, termination, and cleanup. Each invocation must create exactly one fresh read-only child. A semantic failure stops; it is not retried.
+Preserve the first admitted journey as `invalid`. After the exact `AuthCheck` correction and focused requalification pass, run one new-identity successor journey in a representative bounded Pi workflow, invoking Stage 1 and the separate Fresh Reader profile where their real triggers apply. Inspect tree/checkpoint, processes, tools, packet identities, session flags, configuration facts, labeled outputs, termination, and cleanup. Each invocation must create exactly one fresh read-only child. A further semantic failure stops; no additional successor is permitted.
 
 ### Automated Evidence 4: One injected failure and manual fallback
 

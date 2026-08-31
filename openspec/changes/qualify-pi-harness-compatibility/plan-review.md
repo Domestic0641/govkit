@@ -114,3 +114,35 @@ The owner subsequently required Codex to be Pi's only OSGK-qualified provider. R
 - **Evidence and acceptance:** Current installation, OAuth readiness, and one successful no-session/no-tools model response establish installation and basic provider operation only; the planned cold discovery, web, isolation, Fresh Reader, fallback, and resumption evidence remains required. No self-report is substituted for observable provider evidence where available.
 - **Validation:** Planning remains complete; strict OpenSpec validation and `git diff --check` pass.
 - **Stage 2 decision:** No finding requires correction. The provider-narrowed plan is stable and Apply-ready. This review supplies no Change Execute authority.
+
+## PI-EXEC-001 execution correction packet
+
+The owner confirmed the recorded Change Update route with “Go ahead.” The
+first admitted integrated journey is permanently `invalid`: both profile calls
+failed before child creation because the adapter expected a `status` member on
+Pi 0.84.4's `AuthCheck`, although that contract contains `type` and optional
+`source`. Independent CLI admission and the successful parent Pi request
+preserve provider-readiness evidence but do not admit either failed child.
+
+The authorized correction changes only the plan's exact runtime-contract and
+recovery meaning. Execute must accept a present `AuthCheck` for the explicitly
+selected `openai-codex` provider, reject an absent check, and prove those two
+known answers before another integrated run. If all earlier pre-journey gates
+still pass, one successor journey with a new identity repeats the frozen Stage
+1 Sol-medium and Fresh Reader Terra-low assignments. Any further semantic
+failure stops with no additional successor.
+
+The confirmed outcome, standalone relationship, provider exclusivity,
+profiles, models, reasoning, packet and label contracts, read-only tools,
+in-memory child sessions, cwd, timeout, cancellation, cleanup, manual fallback,
+privacy boundary, non-goals, and acceptance outcome remain unchanged. No
+proposal or delta-spec correction is required, and `skip_specs` remains
+inapplicable because the change still modifies accepted behavior through its
+existing delta specifications.
+
+The affected plan paths are `design.md`, `tasks.md`, and this review record.
+`PI-EXEC-001` in `findings.md` and the terminal run in `evidence.md` remain the
+source evidence. The partial adapter, projection, and test files are not
+Update-owned and remain untouched. This packet returns automatically to Plan
+Review; execution may resume only after the corrected plan is stable and the
+existing execution authority remains applicable.

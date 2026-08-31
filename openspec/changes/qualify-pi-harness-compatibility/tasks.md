@@ -17,8 +17,8 @@
 - [x] 3.1 Define one narrow entry for both profiles: explicitly selected `openai-codex`, one fresh no-session child, frozen packet, enforced read-only tools, explicit model/reasoning, fixed cwd, and no arbitrary dispatch inputs.
 - [x] 3.2 Use source inspection, deterministic checks, and at most one acceptance-excluded feasibility probe to select configuration-only, the declared adapter, or stop before the integrated run.
 - [x] 3.3 If configuration leaves exactly one closeable gap, implement `.openspec-kit/pi/extensions/osgk-isolated-review.ts` with managed projection `.pi/extensions/osgk-isolated-review.ts` and focused tests. Add no generic surface.
-- [ ] 3.4 Prove write/edit/shell unavailable; provider defaulting/substitution, widening, extra/continued children, packet escape, malformed output, child failure, timeout/cancellation, and dirty process/tree outcomes fail closed using observable evidence.
-- [ ] 3.5 Run one admitted integrated Pi journey. A semantic gap stops for Change Update and renewed review; do not repair and retry under this plan.
+- [ ] 3.4 Correct `PI-EXEC-001` by treating a present Pi 0.84.4 `AuthCheck` as authenticated and an absent check as unavailable; prove both known answers, then prove write/edit/shell unavailable, provider defaulting/substitution, widening, extra/continued children, packet escape, malformed output, child failure, timeout/cancellation, and dirty process/tree outcomes fail closed using observable evidence.
+- [ ] 3.5 Preserve the first admitted journey as terminal `invalid`. After focused requalification passes, run one new-identity successor integrated Pi journey with the same Stage 1 and Fresh Reader assignments. A further semantic gap stops without another successor.
 
 ## 4. Reconcile canonical governance and profiles
 

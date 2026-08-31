@@ -165,3 +165,30 @@ A separate no-session/no-tools Pi call loaded it and returned
   and no repair or retry occurred. Attempted state was disposed.
 - **Decision:** Stop Execute and route `PI-EXEC-001` through Change Update and
   renewed Plan Review, as required after an admitted semantic failure.
+
+## Corrected-plan review
+
+Automatic Plan Review entered from Update checkpoint `ece73dc` with bounded
+coverage and Verification rigor. Context-integrated Stage 1 found the exact
+presence/absence correction faithful to Pi 0.84.4's declared `AuthCheck`
+contract and narrower than any mechanism change. The two known-answer checks
+must pass before the successor journey, so the earlier defect cannot silently
+reach another child assignment.
+
+The one-successor allowance is finite and does not reinterpret or retry the
+invalid run in place: it requires a reviewed plan correction, a new run
+identity, unchanged frozen assignments, and no further successor. This is the
+smallest faithful evidence route for the unresolved compatibility outcome.
+Requested, selected, and observed runtime fields, privacy-safe evidence,
+manual fallback, and terminal-state separation remain unchanged.
+
+OpenSpec 1.8.0 reports planning complete and strict validation passes. The
+five existing delta requirements remain unchanged and archive-applicable; the
+correction changes no requirement or scenario inventory. `skip_specs` remains
+inapplicable. `git diff --check` passes, the worktree was clean at Preflight,
+and no overlap changed the Pi surfaces or evidence assumptions.
+
+Stage 2 records no new finding. The corrected plan is stable and Apply-ready.
+The owner's original execution Direction remains applicable to the same
+outcome and exact corrected sequence, so Execute may resume at tasks 3.4 and
+3.5 before continuing any dependent documentation or support claim.
