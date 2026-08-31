@@ -292,11 +292,19 @@ dispatch contracts.
 
 ### Requirement: Pi support remains bounded by qualification evidence
 
-OSGK SHALL claim automatic Pi isolated Stage 1 and Fresh Reader support only for the exact Pi package line, trust configuration, `openai-codex` provider/model configuration, registered mechanism, and repository/tool boundary that pass their governed qualification. Every Pi profile SHALL explicitly select `openai-codex`; no other provider may be inferred, substituted, or supported. Requested, selected, and observable provider identity SHALL be recorded, and mismatch or unavailability SHALL fail closed through the role's existing fallback. The frozen manual Stage 1 packet and unavailable-reader limitation SHALL remain available. Both profiles SHALL use the same narrow sanctioned primitive, with separate role packets, model policy, outputs, and failure consequences and without new lifecycle or runtime architecture.
+OSGK SHALL claim automatic Pi isolated Stage 1 and Fresh Reader support only for the exact Pi package line, trust configuration, `openai-codex` provider/model configuration, registered mechanism, and repository/tool boundary that pass their governed qualification. For a qualified non-interactive host, the recorded configuration SHALL include the host and version plus independently observed registration of the exact managed adapter supplied through Pi's explicit extension-path input. Host startup that omits the adapter SHALL be an unsupported configuration, not successful automatic-review compatibility. Every Pi profile SHALL explicitly select `openai-codex`; no other provider may be inferred, substituted, or supported. Requested, selected, and observable provider identity SHALL be recorded, and mismatch or unavailability SHALL fail closed through the role's existing fallback. The frozen manual Stage 1 packet and unavailable-reader limitation SHALL remain available. Both profiles SHALL use the same narrow sanctioned primitive, with separate role packets, model policy, outputs, and failure consequences and without new lifecycle or runtime architecture.
 
 #### Scenario: Qualification passes within the narrow boundary
 - **WHEN** the complete Pi discovery, containment, adversarial, failure, resumption, and bounded real-workflow evidence passes for the declared configuration
 - **THEN** the Pi profile records the supported configuration, mechanism, evidence limits, and requalification triggers without claiming Codex automation parity
+
+#### Scenario: Paseo-hosted Pi registers isolated review
+- **WHEN** a qualified Paseo version launches Pi with the identity-verified managed adapter as its explicit extension path
+- **THEN** the session observes `osgk_isolated_review` before dispatch and may use the existing Pi profile contract without granting blanket project trust
+
+#### Scenario: Paseo-hosted Pi omits isolated review
+- **WHEN** a Paseo-managed Pi session exposes only built-in tools because no managed adapter path was supplied
+- **THEN** the workflow records the hosted-launch configuration gap, returns the frozen manual packet, and makes no automatic-review support claim
 
 #### Scenario: Qualification requires broader architecture
 - **WHEN** the smallest supported Pi mechanism cannot satisfy the required semantics without a generic worker framework, broker, daemon, persistent orchestration, cross-harness dispatch, or broad CLI framework

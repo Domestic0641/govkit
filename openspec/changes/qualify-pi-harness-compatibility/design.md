@@ -25,7 +25,7 @@ The existing rule owners are deliberately retained:
 
 **Non-Goals:**
 
-- Automation parity with Codex, arbitrary providers/models, generic workers, planning/execution workers, a harness broker, daemon, persistent Pi sessions, cross-vendor dispatch, broad CLI work, Toolkit Sync redesign, or global Pi lifecycle/configuration management.
+- Automation parity with Codex, arbitrary providers/models, generic workers, planning/execution workers, a generic harness broker or daemon, persistent Pi sessions, cross-vendor dispatch, broad CLI work, Toolkit Sync redesign, or global Pi lifecycle/configuration management. The narrowly qualified Paseo RPC launch path is limited to explicitly loading the same managed adapter and does not establish general hosted-session support.
 - Promotion of the broader portability improvement into a roadmap or support for any additional harness.
 
 ## Decisions
@@ -84,11 +84,19 @@ The qualified Pi provider is exclusively `openai-codex`. Every governed Pi quali
 
 ### 7. Keep distribution conditional and reuse Toolkit Sync
 
-Configuration-only success changes no payload. If one narrow extension is required, its canonical source is `.openspec-kit/pi/extensions/osgk-isolated-review.ts` and its managed project-local projection is `.pi/extensions/osgk-isolated-review.ts`. Pi loads it only after explicit project trust. Existing Toolkit Sync operations own identity/hash, install, recognized-current upgrade, collision/drift refusal, removal, recovery, and cleanup. `.openspec-kit/distribution.txt` remains unchanged because its existing `.openspec-kit/` namespace entry already includes the source.
+Configuration-only success changes no payload. If one narrow extension is required, its canonical source is `.openspec-kit/pi/extensions/osgk-isolated-review.ts` and its managed project-local projection is `.pi/extensions/osgk-isolated-review.ts`. Interactive Pi loads it only after explicit project trust. A qualified non-interactive host such as Paseo may instead pass that exact managed projection through Pi's explicit extension-path input, which loads only the named adapter and does not approve other project-local resources. Existing Toolkit Sync operations own identity/hash, install, recognized-current upgrade, collision/drift refusal, removal, recovery, and cleanup. `.openspec-kit/distribution.txt` remains unchanged because its existing `.openspec-kit/` namespace entry already includes the source.
 
 Toolkit Sync does not install or update Pi, set trust, manage credentials, or change global Pi settings. A user must already provide Pi and credentials and approve project trust. The installed documentation states those genuine user responsibilities; reproducible projection and validation remain system work.
 
 Alternative rejected: add a separate installer or redesign selected-tool topology.
+
+### 7a. Treat Paseo-hosted Pi launch as an explicit-adapter boundary
+
+Paseo 0.6.1 launches Pi in RPC mode and can pass extension paths to Pi, but its observed default launch supplied neither project approval nor the managed adapter path. The resulting session exposed only built-in tools, so the presiding workflow truthfully returned the manual packet even though the adapter was installed.
+
+The minimum correction is for the Paseo Pi-provider launch to pass the exact workspace `.pi/extensions/osgk-isolated-review.ts` projection as an explicit extension when that managed file is present and verified. The launch must fail closed on a missing, drifting, or different path and must not add `--approve`, discover arbitrary project extensions, mutate Pi settings, or make the packet select an extension. Evidence must start a new Paseo-managed worktree session, observe the registered tool before review, dispatch one isolated reviewer, and preserve the existing provider, model, packet, child, web, cleanup, and fallback contracts.
+
+Alternatives rejected: blanket `--approve`, global extension installation, copying the adapter outside the workspace, teaching the adapter to self-register after startup, or accepting manual fallback as successful Paseo compatibility.
 
 ### 8. Require Fresh Reader without enlarging the primitive
 

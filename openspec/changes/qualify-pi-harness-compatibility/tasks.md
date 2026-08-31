@@ -51,3 +51,10 @@
 - [x] 7.4 Requalify Pi 0.84.4 for all twelve canonical Stage 1 pairs (Luna/Terra/Sol × low/medium/high/xhigh) and the canonical Fresh Reader pair; deterministically validate the complete matrix, obtain proportionate live evidence for each model and reasoning boundary, and fail closed for unsupported, unavailable, or mismatched selections.
 - [x] 7.5 Add focused tests for selection precedence, the full selector matrix, shared Fresh Reader configuration, Codex-auth non-disclosure, upstream pin/full notice, fixed endpoint and selected-model binding, provenance, result-scoped hosted reads, all fixed budgets, body cleanup, untrusted-content isolation, no direct fetch/provider fallback/broad capability, failure/manual fallback, and Fresh Reader non-inheritance.
 - [x] 7.6 Update canonical standards, lifecycle references, installed-user documentation, and evidence; separately prove representative Codex and Pi isolated Stage 1 search, cited-source reading, provenance, external/local-proof separation, boundary and failure behavior; rerun strict OpenSpec, archive applicability, generated-content, focused regression, Fresh Reader, and Human Acceptance preparation before returning to Change Review.
+
+## 8. Correct Paseo-hosted Pi adapter loading
+
+- [ ] 8.1 Add the narrow Paseo Pi-provider launch integration that supplies only the identity-verified managed workspace adapter through Pi's explicit extension-path input; do not pass blanket `--approve` or discover arbitrary extensions.
+- [ ] 8.2 Add focused launch tests for present/verified, absent, drifting, and substituted adapter paths, preserving existing Pi provider/model/tool and fallback boundaries.
+- [ ] 8.3 Run one new Paseo-managed worktree journey that observes `osgk_isolated_review` at session start and completes one isolated Stage 1 dispatch; retain the reported missing-tool session as immutable failed acceptance evidence.
+- [ ] 8.4 Reconcile installed-user and compatibility guidance, rerun focused Pi/Paseo, Toolkit Sync, release, strict OpenSpec, archive-applicability, and writing checks, then return the correction to Change Review and Human Acceptance.

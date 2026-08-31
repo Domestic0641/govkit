@@ -563,3 +563,22 @@ failure remains nonblocking. `PI-PLAN-S1-001`, `PI-PLAN-S1-002`, and
 `PI-CHANGE-S1-003` are closed. The delivery is stable and ready for the two
 explicit Human Acceptance decisions; review grants no acceptance, completion,
 archive, publication, or roadmap authority.
+
+## Paseo-hosted Human Acceptance failure
+
+The owner started real-work session
+`01a05a09-b48e-7ccc-90ee-cdf4745bcfa5` through Paseo 0.6.1 in the managed
+`shallow-monkey` worktree. The adapter projection was present and the delivery
+commit was in the worktree's ancestry, but the session exposed only `bash`,
+`read`, and `write`; `osgk_isolated_review` was never registered. Inspection of
+Paseo's Pi runtime shows that RPC launch appends configured extension paths but
+the session contained none, and the default launch does not add project
+approval. This is a valid fail-closed result and not accepted compatibility.
+
+The owner authorized the recommended narrow correction. Prior native trusted-Pi
+evidence remains valid for its tested boundary, while the ordinary-entry and
+both Human Acceptance claims are invalid for Paseo-hosted use. Required
+successor evidence is one fresh Paseo-managed worktree session that receives
+only the identity-verified managed adapter as an explicit Pi extension,
+observes the registered tool before review, and completes one isolated Stage 1
+without changing the existing child or fallback contracts.

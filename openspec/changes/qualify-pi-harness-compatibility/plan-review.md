@@ -248,3 +248,74 @@ state the new behavior explicitly, `skip_specs` remains inapplicable, and
 strict OpenSpec validation plus `git diff --check` pass. The owner's explicit
 implementation Direction remains applicable, so Change Execute may resume and
 must return the completed correction to the originating Change Review.
+
+## Human Acceptance Paseo-host correction packet
+
+Real-work session `01a05a09-b48e-7ccc-90ee-cdf4745bcfa5`, started by Paseo
+0.6.1 in a new managed worktree, exposed only Pi's built-in `bash`, `read`, and
+`write` tools. The managed adapter projection existed and matched the delivered
+change, but Paseo's RPC launch supplied neither project approval nor an explicit
+extension path. The workflow correctly returned a manual packet, so the
+delivery did not meet the owner's end-to-end hosted-use expectation.
+
+The owner confirmed the recommended correction with “Yes please.” The same Pi
+compatibility outcome now includes one narrow hosted boundary: a qualified
+Paseo Pi-provider launch supplies the exact identity-verified workspace adapter
+through Pi's explicit extension-path input. It does not pass blanket
+`--approve`, load arbitrary project extensions, install globally, change Pi
+settings, add another adapter, or establish generic daemon/session support.
+
+The correction changes `proposal.md`, the existing governed-review and
+distribution-boundary deltas, `design.md`, `tasks.md`, this review record, and
+acceptance evidence. It invalidates the prior claim that explicit interactive
+project trust alone is a complete entry contract and invalidates both Human
+Acceptance items until a fresh Paseo-managed worktree observes tool registration
+and completes one isolated Stage 1 dispatch. All child isolation, provider,
+model/reasoning, hosted-web, packet, cleanup, fallback, Toolkit Sync, and
+selected-tool behavior is preserved.
+
+`skip_specs` remains inapplicable because hosted registration changes the
+existing accepted distribution and governed-review behavior. The correction
+returns to Plan Review before implementation; stable Plan Review gates Execute
+remediation and return to the originating Change Review.
+
+### Automatic Focused Plan Review of the hosted correction
+
+Preflight used prior stable delivery `93ad896` as the target-specific review
+baseline and `ed14abc` as the corrected-plan checkpoint. Entry was automatic
+from Change Update. Coverage is effectively new and rigor is Focused: the
+adapter and child contracts are preserved, but the correction adds a new
+trusted host-launch boundary, external product dependency, real-user entry
+path, and identity claim. The correction is reversible, but its implementation
+owner and proof surface were uncertain. One isolated read-only Stage 1 used the
+controlling `gpt-5.6-sol`, medium choice; selected and requested values match,
+while actual runtime identity remains unavailable.
+
+`PI-PLAN-S1-004` contains three blocking findings:
+
+1. The plan assigns Paseo provider-launch work without naming a repository-owned
+   implementation surface. The only observed implementation is in an installed
+   third-party package outside this repository and distribution boundary.
+2. “Identity-verified” has no verifier, trust root, hash comparison, symlink or
+   race behavior, or launch-time failure owner. Paseo currently appends supplied
+   extension paths without verifying their content.
+3. Paseo's existing provider command override can potentially launch Pi with a
+   repository-owned wrapper or explicit extension argument, but the plan did
+   not compare that supported configuration path before selecting a broader
+   provider modification.
+
+Stage 2 accepts the batch. The plan is not stable or Apply-ready. The minimum
+credible route is a repository-owned launch wrapper selected through Paseo's
+supported provider command configuration: it can resolve the current workspace,
+compare the managed projection with its canonical kit source before launch,
+append the explicit extension only on a match, and otherwise launch Pi without
+the adapter so review fails closed. This avoids editing installed Paseo code,
+but it introduces a durable user/global Paseo provider configuration and must
+be proven for OSGK and non-OSGK workspaces plus new and resumed sessions.
+
+The alternative is a separately owned upstream or forked Paseo change with a
+released-version dependency. Choosing between those routes changes delivery
+ownership, user burden, distribution, upgrade, and rollback behavior. Existing
+owner approval did not decide that newly exposed consequence. Plan Review stops
+for one owner decision, then routes the selected exact correction through
+Change Update and back to Plan Review. No implementation is authorized.
