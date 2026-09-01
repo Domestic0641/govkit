@@ -103,6 +103,15 @@ Because the rewrite materially changed route-heavy passages, Fresh Reader was re
 - **Accepted decision:** The route prevents competing active Kit packets and local-`main` backlog while preserving explicit owner control over each push, draft-PR create/update, fork maintainer-edit, cleanup commit, and cleanup-push effect.
 - **Timing:** After the complete reviewed evidence and simplified before/after explanation were presented.
 
+## Completion
+
+- **Archive transaction:** `openspec archive route-kit-owned-improvements-to-canonical-source --json --yes` completed once with structured success.
+- **Specification synchronization:** Modified one requirement in `openspec/specs/improvement-reporting/spec.md`; no capability was added, removed, renamed, or retired.
+- **Archive:** The active change was removed and is present at `openspec/changes/archive/2026-09-01-route-kit-owned-improvements-to-canonical-source/`.
+- **Roadmap effect:** Not applicable; this change is standalone.
+- **Link result:** Rebased the proposal's one repository-relative supporting-packet link for the archived source location; its destination exists.
+- **Warnings:** None reported by the archive transaction.
+
 ## Delivery limitation
 
 The change governs an agent procedure through accepted requirements, canonical guidance, a consuming skill, owner documentation, and focused structural evidence. It intentionally adds no executable GitHub integration. Public GitHub documentation supports branch, fork, and draft-PR feasibility but does not prove local behavior or supply Governance authority.
