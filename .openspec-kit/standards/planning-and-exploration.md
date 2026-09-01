@@ -218,6 +218,26 @@ explanation's presentation nor justify omitting material confirmation content.
 
 ## Preserve the confirmed outcome through delivery
 
+### Check the required plan sections
+
+Every complete plan must have:
+
+- one Documentation Plan in the schema-reported design artifact; and
+- one Evidence and Acceptance Plan in the schema-reported proposal artifact.
+
+Do not accept a missing, duplicate, misplaced, or unreadable section. Check
+that the evidence plan uses the stable Automated Evidence and Human Acceptance
+labels required by the testing standard. Then review the content itself; a
+heading or label does not prove that the plan is useful or complete.
+
+The [documentation standard](documentation.md#plan-documentation-during-a-governed-change)
+owns the Documentation Plan. The [testing and evidence
+standard](testing-and-evidence.md#observable-evidence-and-completion) owns the
+Evidence and Acceptance Plan. Change Initiate performs this check before its
+checkpoint. Plan Review repeats it independently before stability or an
+acceptance preview. The Governance Qualification report may help as optional
+advice, but neither workflow requires it or treats it as a gate.
+
 ### Preserve the outcome of every change
 
 Every governed change has a result the owner confirmed. Finishing a task or a

@@ -218,27 +218,14 @@ with these exact values:
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
    Record only Initiate's local planning trigger and consequence; link instead
    of duplicating either canonical method.
-4. Before checkpointing, inspect the schema-reported design and proposal
-   artifacts directly. Require exactly one Documentation Plan in design and
-   exactly one Evidence and Acceptance Plan in the proposal, no misplaced or
-   duplicate object, readable content, and every policy-required stable
-   Automated Evidence and Human Acceptance label. Reject a missing, duplicate,
-   misplaced, unreadable, or structurally incomplete object. Assess full
-   semantic content and explicit policy-compliant inapplicability separately;
-   representative structure does not establish quality or readiness. The
-   optional Governance Qualification report remains advisory and is not a
-   required input or lifecycle gate.
-5. When the plan reuses a prerequisite claim, start at the explicitly cited
-   prerequisite change's canonical `evidence.md`. Follow only its direct links
-   to owning `findings.md`, review, completion or archive records, and explicit
-   supplements that can change that claim. Preserve the authorized owning
-   record's terminal disposition unless another authorized owning record
-   explicitly changes it; chronology alone does not control. Keep waivers and
-   supplements within their stated effects, record current authority
-   separately from historical evidence, and stop on unresolved link,
-   ownership, chronology, or precedence conflict. Do not broaden into
-   repository-wide history without a concrete contradiction that can change
-   the cited claim.
+4. Before checkpointing, apply the planning standard's [required plan-section
+   check](../../../.openspec-kit/standards/planning-and-exploration.md#check-the-required-plan-sections).
+   Return an incomplete plan for correction when the check fails. The optional
+   Governance Qualification report is advice only; do not require it or use it
+   as a gate.
+5. When the plan reuses evidence from an earlier change, apply the testing
+   standard's [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
+   Stop when the authoritative result cannot be reconstructed safely.
 6. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
 7. Hand the frozen first-plan scope packet automatically to Plan Review

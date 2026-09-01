@@ -248,6 +248,12 @@ came from.
 
 ### 5. Recover only within approved limits
 
+Treat any new attempt after failure or invalidity as recovery, whatever the
+plan calls it. This includes a repair, correction, rerun, replacement,
+continuation, redrive, or successor. Apply this section to what the path does,
+not to a keyword. A plan may instead make the failure terminal and allow no
+recovery.
+
 Never repair or reinterpret a scored generation in place. A repair found
 before scoring creates a new setup identity and repeats every affected check.
 After scoring begins, another attempt must be a new generation.
@@ -284,6 +290,26 @@ decision and reviewed plan when:
   effect, or material risk.
 
 Never rescore or rewrite an earlier generation.
+
+## Reuse earlier governed evidence truthfully
+
+When a plan relies on evidence from an earlier change:
+
+1. Start with the cited change's `evidence.md`.
+2. Follow only its direct links to findings, review, completion or archive
+   records, and supplements that can change the cited claim.
+3. Keep the terminal result from the authorized owning record unless another
+   authorized owning record explicitly changes it. A newer date alone does not
+   make a record authoritative.
+4. Keep each waiver and supplement within its stated scope. Archive does not
+   turn a failure or waiver into a pass.
+5. Record a current owner decision separately. Permission to proceed now does
+   not rewrite what happened before.
+6. Stop with a clear limitation or blocker when links, ownership, chronology,
+   or precedence cannot be resolved.
+
+Do not search unrelated repository history without a concrete contradiction
+that could change the cited claim.
 
 ## Observable evidence and completion
 
