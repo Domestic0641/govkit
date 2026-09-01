@@ -73,7 +73,7 @@ test('capture and disposition contracts define intent, collisions, and dating', 
   const ownerRoute = markdownSection(contract, 'Choose the repository before capture');
   assert.match(ownerRoute, /SOURCE_IDENTITY[\s\S]*\.openspec-kit\/bin\/osgk\.mjs[\s\S]*Domestic0641\/openspec-governance-kit/);
   assert.match(ownerRoute, /default branch without writing[\s\S]*gh repo view[\s\S]*defaultBranchRef[\s\S]*checkout remote matches/);
-  assert.match(ownerRoute, /For a new packet, no packet or pull request match[\s\S]*For an enhancement, require one canonical packet and one matching open draft pull request[\s\S]*No match stops/);
+  assert.match(ownerRoute, /For an enhancement, require exactly one canonical active packet[\s\S]*Reuse exactly one matching open draft pull request[\s\S]*no matching open draft pull request exists[\s\S]*new dedicated enhancement branch and draft pull request/);
   assert.match(ownerRoute, /Multiple or conflicting matches stop before any write or remote action/);
   assert.match(ownerRoute, /including packets found in the Kit repository[\s\S]*local `main`/);
   assert.match(ownerRoute, /Local approval never authorizes a remote action/);
