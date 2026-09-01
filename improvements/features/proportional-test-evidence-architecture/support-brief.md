@@ -121,8 +121,8 @@ make the tradeoff explicit, not to prefer shallow tests.
 
 ## Bounded forensic inventory
 
-Before proposing exact normative changes or test rationalization, inspect only
-the OSGK families likely to change the decision:
+The bounded read-only inventory inspected the OSGK families most likely to
+change the decision:
 
 - bootstrap and Toolkit Sync installation/upgrade families;
 - release and archive transaction families;
@@ -137,10 +137,28 @@ to recover the risk the family was introduced to protect. Preserve
 counterevidence: bootstrap, installation, upgrade, release, and archive tests
 protect real user-visible and recoverability contracts.
 
-The inventory should produce evidence-backed candidates to retain, narrow,
-consolidate, re-tier, reserve for release, or retire. It should not implement
-those outcomes and should stop when the residual governance check becomes
-clear.
+The inventory produced evidence-backed candidates for later retain, narrow,
+consolidate, re-tier, release-only, or retirement assessment. It implemented
+none of those outcomes. Its principal conclusion is that the residual
+governance check is small, while exact project-local test decisions still need
+affected-family evidence.
+
+Observed family direction, without implementation authority:
+
+- cheap deterministic policy, documentation, and contract checks remain
+  credible default verification, with phrase- or topology-coupled fixtures
+  eligible for opportunistic consolidation;
+- OpenSpec preflight is a subprocess-heavy affected-surface or intentional
+  integration candidate despite its current `fast` label;
+- Pi qualification needs a prepared dependency context and an intentional
+  trigger rather than an assumption that every checkout can execute it;
+- bootstrap and Toolkit Sync protect different wrapper and engine contracts,
+  while their repeated install, upgrade, and managed-content journeys warrant
+  bounded overlap comparison;
+- archive transaction and release checks protect consequential destructive and
+  publication behavior whose cost is plausibly justified; and
+- experiment readiness should retain only the accepted contracts whose
+  recurring risk and unique value justify promotion from decision apparatus.
 
 ## Credible approaches and trade-offs
 
@@ -177,17 +195,19 @@ causal limitations. Do not treat counts as value judgments.
 
 ### Phase 2: perform the bounded OSGK family inventory
 
-Recover protected claims, risks, overlap, costs, triggers, and retirement
-conditions for the candidate families. Decide which experiment-readiness
-concerns represent durable product contracts and which remain synthetic
-decision apparatus.
+Completed read-only at canonical main commit `ab36ab7`. The inventory recovered
+protected claims, approximate isolated costs, plausible execution triggers,
+overlap candidates, and experiment-harness boundaries. It did not make exact
+test-retirement or tier decisions.
 
 ### Phase 3: select the smallest reusable correction
 
-If current rules prove operationally sufficient, repair only project-local
-portfolio selection through separately authorized work. If a lifecycle gap
-remains, add only the minimum planning/review responsibility to existing
-canonical owners. Create no new phase, artifact, registry, or scoring system.
+The inventory supports only the minimum planning/review responsibility in
+existing canonical owners: materially significant retained families and any
+promotion of decision apparatus should expose their protected claim, recurring
+risk, unique value, cost, trigger, and retirement condition. Exact project-
+local portfolio selection remains separately authorized work. Create no new
+phase, artifact, registry, or scoring system.
 
 ### Phase 4: separately authorize any portfolio repair
 
