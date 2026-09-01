@@ -45,6 +45,10 @@ Commands include:
 
 **Result: passed; Fresh Reader not warranted during execution.** In-context inspection found the revised lifecycle guidance states purpose, canonical ownership, semantic boundaries, failure routing, and the next action directly. Generated qualification guidance now identifies both consumers without claiming authority or readiness. The changes use existing mechanisms and bounded terminology; independent Change Review remains the appropriate comprehension challenge.
 
+## Change Review — Initial return
+
+**Result: correction required.** Automatic Change Review classified the first delivery as new and dispatched one isolated Stage 1 reviewer using owner-selected/requested `gpt-5.6-sol` with medium reasoning; actual runtime identity was not independently exposed. Review Findings 1–3 in `findings.md` identify two deterministic qualification defects and one final-proof inconsistency. Stage 2 accepted one bounded implementation/evidence correction batch and routed it through Change Execute back to this Change Review. No acceptance was opened.
+
 ## Human Acceptance 1: Maintainer confirms representative semantic behavior
 
 **Result: pending.** After independent Change Review, the owner or delegated maintainer must inspect the aliased-recovery and intermediate-versus-terminal scenarios and confirm that current authority remains separate from historical evidence and that the correction is useful and proportional. Execution performs no acceptance.
