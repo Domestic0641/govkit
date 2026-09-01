@@ -209,3 +209,10 @@ grants no acceptance or completion authority.
 - **Disposition:** The custom Paseo provider-command wrapper is rejected as the default. Route precedence is fixed: bounded `pi-subagents` qualification, then automatic fallback to packaging the existing narrow adapter as one installed Pi-native OSGK plugin. A wrapper is unavailable unless both routes are disproved and a later reviewed owner decision selects it.
 - **Preserved evidence:** The failed Paseo session proves project-local adapter discovery is insufficient in hosted RPC entry. Successful native Pi isolation and adapter behavior remain applicable because activation/distribution, not child semantics, failed.
 - **Route:** Change Update, renewed Plan Review, then—only if stable—the already-authorized bounded Execute sequence.
+
+### PI-PLAN-S1-005 — plugin architecture correction lacked complete package and proof contracts
+
+- **Source:** Automatic isolated Focused Plan Review at `30aea9e`.
+- **Accepted batch:** Package/distribution ownership was incomplete; install/protocol/recovery facts were undeclared; Route A's probe and rejection threshold were overloaded; Paseo retained an unnamed configuration escape; obsolete proof and acceptance were not fully invalidated.
+- **Correction:** Canonicalize kit-owned `openspec-governance-kit-pi` under `.openspec-kit/pi/package/`; bind exact release/integrity and protocol/preflight contracts; use a finite source/injected/two-live-call table; remove all Paseo correction authority; invalidate every architecture-dependent prior claim and require successful plugin-backed Human Acceptance.
+- **Route:** Change Update and bounded renewed Plan Review. No implementation is authorized by this finding.
