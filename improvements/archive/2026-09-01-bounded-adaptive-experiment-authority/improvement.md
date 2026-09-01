@@ -328,18 +328,18 @@ identity, exclusive terminal states, privacy-safe diagnostics, finite recovery,
 and the current exact failure-to-repair rules. This packet proposes an
 additional reviewed authority envelope; it does not replace that method.
 
-[`close-plan-review-obligation-and-terminal-evidence-gaps`](../../bugs/close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md)
+[`close-plan-review-obligation-and-terminal-evidence-gaps`](../2026-09-01-close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md)
 owns non-vacuous Plan Review completeness, recovery-by-semantic-effect checks,
 and terminal prerequisite fidelity. Item 2's missing tie-break and earlier
 conditional-task defect reinforce that packet, but those Plan Review defects
 are not absorbed here.
 
-[`proportional-test-evidence-architecture`](../proportional-test-evidence-architecture/improvement.md)
+[`proportional-test-evidence-architecture`](../../features/proportional-test-evidence-architecture/improvement.md)
 owns the cost and structure of tests, fixtures, and evidence systems. This
 packet uses total effort as an authority boundary but does not redesign test
 architecture or decide whether a test family earns its cost.
 
-[`isolate-controlled-experiment-infrastructure`](../isolate-controlled-experiment-infrastructure/improvement.md)
+[`isolate-controlled-experiment-infrastructure`](../../features/isolate-controlled-experiment-infrastructure/improvement.md)
 owns the specialist-method activation boundary. This packet applies only after
 that boundary is satisfied and must not make an unnecessarily elaborate method
 easier to continue.
@@ -349,7 +349,7 @@ owns transitive parent-objective constraints and cumulative reconsideration
 across prerequisite and apparatus work. Adaptive authority remains subordinate
 to those constraints.
 
-[`operational-documentation-architecture`](../operational-documentation-architecture/improvement.md)
+[`operational-documentation-architecture`](../../features/operational-documentation-architecture/improvement.md)
 owns canonical placement, duplication, and consumer relationships. It does
 not own adaptive experiment authority, even when fragmented guidance makes a
 setup route harder to understand.

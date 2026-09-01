@@ -386,15 +386,19 @@ owns the specialist activation and consolidation question.
 [Preserve objective hierarchy across subordinate work](../improvements/bugs/preserve-objective-hierarchy-across-subordinate-work/improvement.md)
 owns transitive parent-objective provenance and promotion. These three feed the
 future change without losing their distinct ownership.
-[Bounded adaptive experiment authority](../improvements/features/bounded-adaptive-experiment-authority/improvement.md)
-remains deferred until a future experiment first passes method selection and
-then independently demonstrates an authority gap.
-[Prevent repeated isolated review dispatch](../improvements/bugs/prevent-repeated-isolated-review-dispatch/improvement.md)
-and [close Plan Review obligation and terminal evidence gaps](../improvements/bugs/close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md)
-remain separate narrow defects; the latter's correctness checks must still be
-proportionate. [Require evidence before a new configuration surface](../improvements/bugs/require-evidence-before-new-configuration-surface/improvement.md)
-remains corroborating boundary evidence rather than a proof-system architecture
-owner.
+[Bounded adaptive experiment authority](../improvements/archive/2026-09-01-bounded-adaptive-experiment-authority/improvement.md)
+is rejected under the current product strategy. Reconsider adaptive authority
+only if a future real controlled experiment first passes least-elaborate-method
+selection and then independently shows that current exact bounded recovery
+authority is itself the blocking problem; any renewed work requires a new
+evidence-backed proposal.
+[Prevent repeated isolated review dispatch](../improvements/archive/2026-09-01-prevent-repeated-isolated-review-dispatch/improvement.md)
+is resolved through the governing review procedure without claiming universal
+runtime enforcement. [Close Plan Review obligation and terminal evidence gaps](../improvements/archive/2026-09-01-close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md)
+remains a separate completed correction whose correctness checks must still be
+proportionate. [Require evidence before a new configuration surface](../improvements/archive/2026-09-01-require-evidence-before-new-configuration-surface/improvement.md)
+is closed because current standards cover the demonstrated concern and the
+packet supplied insufficient incremental evidence for standalone development.
 
 ## Requalify Item 4 with proportional agent-managed evidence
 
