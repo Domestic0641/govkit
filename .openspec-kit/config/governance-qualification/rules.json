@@ -41,7 +41,7 @@
   },
   "supportedReviewers": {
     "models": ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol"],
-    "reasoning": ["low", "medium", "high", "xhigh", "max"],
+    "reasoning": ["low", "medium", "high", "xhigh"],
     "source": ".openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer"
   },
   "rules": [
