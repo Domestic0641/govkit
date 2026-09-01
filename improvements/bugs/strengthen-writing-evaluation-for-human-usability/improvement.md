@@ -64,8 +64,37 @@ authority rules, and one canonical owner with thin consumers.
 This recurrence strengthens a workflow hypothesis: materially clearer language
 was available from the same agent after concrete owner feedback without major
 loss of protected meaning. It supports an elicitation or evaluation failure
-more strongly than a general writing-capability limitation. It does not prove
-causation, a universal model property, or multiple independent project cases.
+more strongly than a general writing-capability limitation. Recent completed
+changes now provide additional repository cases, though they still do not
+prove causation or a universal model property.
+
+In `route-kit-owned-improvements-to-canonical-source`, in-context evaluation
+and a Fresh Reader initially passed route-heavy text. Owner feedback later
+found unnecessary repetition, dense sentences, and an unclear remote gate.
+After the standard became the sole complete owner and the skill and guide were
+shortened, another Fresh Reader found the phrase “qualified GitHub route” did
+not tell an agent how to perform the required read-only lookup. The final text
+added the concrete command and stop.
+
+In `close-plan-review-obligation-and-terminal-evidence-gaps`, the first writing
+evaluation passed and did not select a Fresh Reader. Later owner feedback still
+required shared-rule consolidation and plain-language rewrites: recovery became
+“find experiment paths that can try again,” mechanical OpenSpec completeness
+was separated from Governance Kit semantic checks, and duplicated Change
+Initiate review/checkpoint detail became one direct handoff instruction.
+
+`prevent-proof-system-overbuild` supplies a smaller corroborating case. Its
+initial Fresh Reader correctly reconstructed owners, triggers, resets, and
+finding mappings, but later owner feedback still removed change-specific
+language from a permanent requirement and simplified the guide and standards.
+The correction deliberately avoided renaming stable terms that were not the
+problem, showing that simplification can remain targeted.
+
+Pi compatibility supplies counterevidence and a boundary. Its final package
+and integration guidance passed owner acceptance after stating prerequisites,
+roles, failure behavior, and ownership in decision order. The later empty
+`Fresh Reader Result:` incident was an output-admission defect; it cannot count
+as comprehension evidence and does not show that the prose itself was unclear.
 
 ## Competing explanations
 
@@ -95,27 +124,32 @@ The evidence does not support one undifferentiated diagnosis.
 
 ## Exploration, ideas, and options
 
-The defect spans the producer and reader boundary. A future correction should
-strengthen the existing method proportionately rather than add a new review
-system:
+The documentation standard now already requires ordinary words; actor, action,
+object, and next step; practical framing before internal machinery; prospective
+producer evaluation; conditional Fresh Reader selection; route reconstruction;
+and separate Human Acceptance. Those delivered rules should not be proposed
+again.
 
-- assess faithful reconstruction or execution separately from practical
-  comprehension on a first ordinary read;
+The residual defect spans the producer and reader boundary. A future
+correction should strengthen the existing method proportionately rather than
+add a new review system:
+
 - require the producer to state a substantial passage's practical rule or
   action in one ordinary-language sentence, then compare the final prose with
   that simpler statement before readiness;
-- ask whether the same protected meaning can be expressed with fewer
+- ask whether the same protected meaning can be expressed materially more
+  simply and with fewer
   conceptual layers and whether each specialist term is necessary to the
   intended reader rather than merely mirroring the internal governance model;
-- ask which document or workflow needs to own each decision and delete shared
-  conceptual explanation from consumers that need only one local action;
-- have a Fresh Reader paraphrase the practical rule before reconstructing
-  detailed routes, then record those two results separately;
+- have the producer and, when selected, Fresh Reader identify the actor,
+  condition, action, consequence, and stop in ordinary language before
+  reconstructing detailed routes, then record practical comprehension and
+  logical reconstruction separately;
 - ask whether an important abstraction can be replaced with the actual action
   and whether examples accidentally appear to define applicability; and
-- preserve later owner rejection after a writing-evidence pass as
-  counterevidence to the method's sufficiency, even when the route was
-  reconstructed correctly.
+- preserve later owner rejection after a writing-evidence pass as stronger
+  counterevidence for the challenged passage, invalidating the prior usability
+  pass even when route reconstruction remains valid.
 
 The evidence does not yet warrant a fixed recurrence threshold, automatic
 method-review trigger, mandatory additional reader, or a rule that Change
@@ -132,21 +166,22 @@ automated, and Fresh Reader evidence.
 
 ## Recommendation and likely value
 
-Plan one bounded Governance Kit correction that makes the existing writing
-evaluation explicitly test both:
+Plan one bounded Governance Kit correction that strengthens the existing
+writing evaluation's already separate reconstruction and comprehension checks:
 
 1. whether an agent can faithfully reconstruct and execute the rule; and
 2. whether the intended human reader can readily understand its practical
    idea, action, distinctions, and consequences on a first ordinary read.
 
 The correction should improve both the producer and risk-specific Fresh Reader
-questions. It should add the ordinary-language statement and
-simpler-equivalent challenge above, distinguish necessary domain terms from
-internal shorthand, and preserve post-pass owner correction as counterevidence.
-It should not add another review system or treat a reader pass as a substitute
-for Human Acceptance. This should reduce false confidence from technically
-correct but unnecessarily difficult prose while preserving precision,
-executable routing, proportionality, and the owner's independent decision.
+questions. It should add the ordinary-language statement, actor/condition/
+action/consequence/stop reconstruction, and simpler-equivalent challenge;
+distinguish necessary domain terms from internal shorthand; and make post-pass
+owner correction supersede the challenged usability claim. It should not add
+another review system or treat a reader pass as a substitute for Human
+Acceptance. This should reduce false confidence from technically correct but
+unnecessarily difficult prose while preserving precision, executable routing,
+proportionality, and the owner's independent decision.
 
 ## Related proposals and roadmap fit
 
@@ -178,10 +213,17 @@ shared responsibility and retained one plain local action. This packet still
 owns evaluation effectiveness: correct canonical placement and a structurally
 thin consumer can contain prose that the writing method fails to make usable.
 
+One later change may adopt both packets because their affected standard,
+consumer, and test surfaces overlap. Its requirements and evidence must remain
+separate: canonical placement, justified consumer content, links, and non-
+duplication cannot prove first-read comprehension; clear prose cannot prove
+that the correct document owns it.
+
 No active roadmap currently owns this writing-evaluation outcome. The active
-deterministic action-packets roadmap owns the source change episode, not this
-advisory method correction. Capture does not select or start a roadmap or
-OpenSpec change.
+deterministic action-packets roadmap owns source change episodes, not this
+advisory method correction. The original recurrence plus the recent route,
+plan-obligation, and proof-guidance corrections are sufficient for a bounded
+Change Initiate. Capture does not select or start a roadmap or OpenSpec change.
 
 ## Optional supporting material
 
@@ -191,19 +233,22 @@ OpenSpec change.
 
 ## Boundaries and limitations
 
-This proposal does not prescribe a universal readability metric, style score,
-controlled vocabulary, banned-word list, mandatory multiple readers, generic
-prose rewriter, generic model judge, model or reasoning-profile change, or
-full-corpus audit. It does not claim that Fresh Reader is generally ineffective,
-that the final wording has owner acceptance, or that the later correction has
-validated a reusable method change.
+This proposal does not prescribe a universal readability metric, prose score,
+large readability matrix, controlled vocabulary, banned-word list, mandatory
+Fresh Reader for every edit, mandatory multiple readers, generic semantic
+linter, generic prose rewriter, generic model judge, model or reasoning-profile
+change, or full-corpus audit. It does not claim that Fresh Reader is generally
+ineffective or that every later owner preference invalidates otherwise sound
+evidence; the contradiction must concern practical comprehension of the same
+passage.
 
 The local session supports the number and character of owner feedback rounds
 and the agent's immediate ability to simplify, but the packet preserves only
 sanitized paraphrases and Git-backed conclusions. It excludes private
 conversation details, hidden reasoning, identifiers, and unrelated content.
-The observation is one Governance Kit case with within-case recurrence, not a
-universal performance estimate or multiple independent project cases.
+The evidence now includes one detailed repeated episode and three recent
+corroborating change records, plus Pi counterevidence. These are related
+Governance Kit cases rather than an independent prevalence sample.
 
 Reconsider this recommendation if a broader sample shows that explicit
 first-pass questions reliably expose the same defects before presentation, if

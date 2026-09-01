@@ -86,12 +86,10 @@ size reduction exposes copied shared content, deletion is preferable to
 compression because compression keeps competing ownership while making the
 copy harder to read.
 
-A release-level assessment can be a defined profile or use of Manage
-Documentation. It can inspect conflicting facts, stale lifecycle statements,
-duplicated normative ownership, audience leakage, oversized entry points,
-historical evidence in durable guidance, manually duplicated structural facts,
-progressive disclosure, default agent-context surfaces, and discoverability.
-It should not become a lifecycle phase or automatic release approval.
+The existing documentation-neighborhood method and optional bounded whole-
+repository Manage Documentation assessment already cover broader inspection
+when expressly selected. This proposal does not add a release-level profile or
+automatic release approval.
 
 ## Testing principle
 
@@ -180,12 +178,12 @@ canonical procedure. The full procedure remains with its owner.
 
 ## Suggested phasing
 
-1. During future Change Initiate planning, verify representative current
-   duplication, consumer-treatment, architecture-trigger, and testing examples.
+1. During future Change Initiate planning, select the exact canonical owners,
+   directly affected consumers, and focused test surfaces from the verified
+   recent cases.
 2. Implement the smallest coherent planning, execution, review, documentation-
-   standard, Manage Documentation, and focused-test changes needed to alter
-   future behavior.
-3. Evaluate the machinery through representative project and Kit scenarios.
+   standard, and focused-test changes needed to alter future behavior.
+3. Evaluate the correction through representative project and Kit scenarios.
    Evidence should show an explicit owner and consumer disposition, delivered
    deletion or justification of repetition, retained audience-specific duties,
    review challenge of the actual consumer text, and focused checks that reject
@@ -244,3 +242,94 @@ claim against the text. A useful diagnostic is: what necessary
 audience-specific action, safety, or comprehension would be lost if the shared
 content were deleted and only the canonical reference plus justified local
 duty remained?
+
+## Recent evidence classification
+
+### Prevent proof-system overbuild
+
+- **Architecture and duplication:** accepted-spec preambles and complete deltas
+  created duplicate visible owners. Human feedback also found change-specific
+  implementation strategy presented as permanent Plan Review behavior.
+- **Successful correction:** canonical standards separately own method
+  selection/reset, inherited proof value, and finding classification. Skills
+  keep only their local trigger and consequence.
+- **Residual lesson:** structural proof should establish exact-once ownership
+  and the consumer relationship, not reward a repeated phrase in every file.
+
+### Close Plan Review obligation and terminal-evidence gaps
+
+- **Architecture and authority:** an advisory report became a mandatory
+  dependency even though lifecycle consumers owned the required judgment.
+- **Duplication:** shared plan-section, recovery, and evidence-reuse procedure
+  remained in more than one lifecycle consumer.
+- **Comprehension:** after authority and ownership were repaired, owner feedback
+  still required direct plain-language steps and removal of duplicated
+  review/checkpoint detail.
+- **Successful correction:** planning and testing standards own the complete
+  shared rules; Change Initiate and Plan Review retain links and local failure
+  consequences.
+
+### Route Kit-owned improvements to canonical source
+
+- **Architecture and duplication:** the shared standard was identified as
+  canonical, yet the Capture skill repeated its routing procedure and the
+  owner guide approached a second procedural owner.
+- **Comprehension:** the route passed an initial Fresh Reader before the owner
+  found dense sentences and unclear remote-gate wording. A later reader then
+  found that “qualified GitHub route” was not executable without a concrete
+  read-only lookup.
+- **Successful correction:** the standard contains the complete procedure, the
+  skill states invocation timing and local return behavior, and the guide gives
+  the owner-facing journey and permission consequences.
+
+### Pi compatibility
+
+- **Positive structural evidence:** one canonical Fresh Reader profile is
+  consumed by Codex and Pi; a duplicate executable projection was removed;
+  upstream owns provider mechanics while Governance Kit owns its policy facade;
+  and the package README states only local installation and boundary facts.
+- **Limitation:** the empty labeled Fresh Reader result was an output-admission
+  and evidence-integrity defect, not evidence that a reader misunderstood text.
+
+## Exact structural decisions
+
+A directly affected non-owner surface should use the smallest justified form:
+
+- **Link:** the reader has enough local context to select the canonical
+  procedure safely.
+- **Audience summary:** a different audience needs orientation or consequences,
+  with the canonical relationship explicit.
+- **Local invariant:** one pre-action safety, permission, prerequisite, scope,
+  timing, recovery, or stop fact must be visible before following the link.
+- **Local action and consequence:** a lifecycle consumer needs to say what it
+  does at its own gate and what happens on failure.
+- **Removal:** the copied explanation contributes no distinct action,
+  consequence, audience need, or safe entry context.
+
+These are decision outcomes, not required labels or a new documentation
+artifact.
+
+The neighborhood sweep begins with the owner and changed consumers, then
+follows only directly affected entry points, links, summaries, mirrors,
+generated copies, and moved destinations. A focused contradiction can justify
+one further expansion. File count, directory, or prose similarity alone does
+not define the neighborhood.
+
+Structural tests should positively establish the owner, link, and retained
+local duty; behavior tests should prove the consumer still acts correctly; and
+targeted negative checks may reject a distinctive copied payload already shown
+to recur. Exact prose remains appropriate only when wording itself is the
+contract. Neither repeated phrases nor a Fresh Reader pass proves ownership.
+
+## Readiness and coordinated adoption
+
+The two duplicate-owner incidents, two thin-consumer corrections, one owner-
+guide boundary correction, and Pi positive controls are sufficient for a
+bounded Change Initiate. A later plan need not rediscover whether the problem
+exists, but it must still select exact affected canonical owners and consumers.
+
+The usability packet may be adopted in the same change because the relevant
+standard, lifecycle consumers, and tests overlap. The plan must retain two
+independent results: correct documentation topology and practical human
+comprehension. A link-correct thin consumer may still be opaque; clear prose
+may still live in the wrong owner.
