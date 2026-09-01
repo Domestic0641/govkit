@@ -43,15 +43,17 @@ Treating enhancements as exempt was rejected because it recreates the same wrong
 
 ### Use repository-backed branch and draft-PR state
 
-The workflow will use ordinary Git and GitHub branch/PR facts already needed by the submission preview. It will not create a registry or hidden lifecycle state. If the relationship cannot be resolved exactly, the result is a sanitized manual handoff and stop.
+The repository-owned canonical identity must resolve exactly to `Domestic0641/openspec-governance-kit`; it takes precedence over local remote names, paths, packet text, or remembered state. The workflow will inspect both originating and canonical repositories and match packet path/slug, canonical base repository and branch, and head repository and branch. One matching open draft PR identifies an existing intake, zero permits a new-intake preview, and multiple or conflicting candidates stop without mutation.
+
+A fork preview must name fork owner/head repository and branch, canonical base repository and branch, and the maintainer-edit setting. Enabling maintainer edits is separately authorized because it expands a permission-relevant effect. These are ordinary Git and GitHub facts, not a registry or hidden lifecycle state.
 
 Automatic push was rejected because local capture authority does not grant an external effect. A cross-repository controller was rejected as disproportionate to the two-owner topology.
 
 ### Correct misroutes only after canonical establishment
 
-A correction first establishes the canonical packet and then requests exact authority to remove only the wrong active copy. Git history remains the audit trail; no destructive history rewrite is planned.
+A correction establishes canonical intake only after a validated canonical local checkpoint, separately authorized successful push, and open draft PR. Separate cleanup authority then creates a history-preserving commit that removes only the wrong active packet path; any cleanup push receives another exact preview and authorization. Withheld or failed push, PR, cleanup, or cleanup-push work preserves the last completed state and reports exact residual locations and effects.
 
-Deleting first was rejected because failure during transfer could lose the only active packet.
+Deleting first was rejected because failure during transfer could lose the only active packet. Calling cleanup “non-destructive” without qualification was also rejected: the working-tree removal is intentional, while history remains preserved.
 
 ## Documentation Plan
 
@@ -61,7 +63,7 @@ Deleting first was rejected because failure during transfer could lose the only 
 - **Document and location:** `.openspec-kit/standards/improvement-proposals.md` as canonical shared procedure; `.agents/skills/osgk-improvement-capture/SKILL.md` as the Capture-specific ordered route; `.openspec-kit/docs/improvement-proposals.md` as the owner journey.
 - **Action:** UPDATE.
 - **References to update:** Related local anchors and distributable guidance; no duplicate full rule in consumers.
-- **Proof:** Focused assertions and link inspection confirm the shared owner, create/enhance coverage, ordering, and readable owner route.
+- **Proof:** Focused assertions and link inspection confirm the shared owner, create/enhance coverage, ordering, and readable owner route. The documentation evaluation records the required Fresh Reader dispatch-or-skip decision and any result or limitation.
 
 ### Scope element: Accepted behavior contract
 
@@ -73,7 +75,8 @@ Deleting first was rejected because failure during transfer could lose the only 
 
 ## Risks / Trade-offs
 
-- **[Existing packets may lack an identifiable draft-PR relationship]** → Stop with a manual handoff instead of inventing state; preserve a bounded correction path.
+- **[Existing packets may lack one identifiable draft-PR relationship]** → Apply zero/one/multiple candidate rules and stop with a manual handoff on conflict instead of inventing state.
+- **[Fork maintainer edits can broaden modification and workflow exposure]** → Disable them unless the exact setting is separately previewed and authorized.
 - **[Dedicated branches add small overhead for Kit-local observations]** → Accept the cost to provide one visible intake queue and consistent identity.
 - **[Prose-only controls can regress in ordering]** → Add focused tests for semantic anchors and ordering without asserting complete prose.
 - **[GitHub documentation can change]** → Treat it only as feasibility support; local tests and accepted requirements prove Kit behavior.

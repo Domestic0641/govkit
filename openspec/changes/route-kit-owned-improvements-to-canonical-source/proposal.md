@@ -33,15 +33,15 @@ Focused tests will show that local write/checkpoint authority does not authorize
 
 ### Automated Evidence 3: Fail-closed and correction behavior is preserved
 
-Focused tests will cover unavailable or ambiguous canonical routes, project-local duplicate prevention, fork fallback authorization, same-intake enhancement behavior, and canonical-first non-destructive misroute correction.
+Focused tests will cover unavailable or ambiguous canonical routes, zero/one/multiple intake candidates, cross-repository duplicate prevention, fork head/base and maintainer-edit authorization, same-intake enhancement behavior, and canonical-checkpoint/push/open-draft-PR establishment before history-preserving misroute cleanup. Each withheld or failed authority and effect will have a finite residual-state result.
 
 ### Automated Evidence 4: Distribution and documentation remain coherent
 
-The distribution check, focused documentation/link inspection, strict OpenSpec validation, relevant test suite, and `git diff --check` will pass for the changed canonical and distributed surfaces.
+The distribution check, focused documentation/link inspection, strict OpenSpec validation, relevant test suite, and `git diff --check` will pass for the changed canonical and distributed surfaces. Documentation evidence will record the required Fresh Reader dispatch-or-skip decision, result or limitation, and disposition.
 
 ### Human Acceptance 1: Owner can follow the complete intake journey
 
-After independent Change Review, the owner will inspect one new-proposal walkthrough and one enhancement walkthrough from ownership classification through canonical local checkpoint and separate remote preview. The expected result is that repository, branch, draft-PR state, authority boundaries, and stop outcomes are clear without hidden context.
+After independent Change Review, the owner will inspect one new-proposal walkthrough, one enhancement walkthrough, and one representative unavailable, conflicting, or misroute-correction walkthrough from ownership classification through canonical local checkpoint and separate remote previews. The expected result is that repository, head/base branch, draft-PR state, maintainer-edit setting, authority boundaries, and residual stop outcomes are clear without hidden context.
 
 ### Human Acceptance 2: Owner accepts the safety boundary
 
