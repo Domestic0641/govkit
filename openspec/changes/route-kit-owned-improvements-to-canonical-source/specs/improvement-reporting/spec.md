@@ -23,8 +23,8 @@ When the canonical checkout, packet identity, branch relationship, duplicate sta
 - **THEN** the workflow uses a dedicated intake branch and draft pull request rather than committing the active packet to the local default branch
 
 #### Scenario: Kit proposal is previewed without submission authority
-- **WHEN** the owner authorizes the canonical local packet write and checkpoint but does not authorize the previewed push or draft-pull-request create or update
-- **THEN** the workflow performs only the local effects, returns the destination, files, branch, commit, and draft-pull-request preview, and stops without a GitHub write
+- **WHEN** a sanitized Kit-owned packet is ready for preview but exact authorization for the push or draft-pull-request create or update is absent, whether or not separately authorized local capture has completed
+- **THEN** the workflow returns the destination, files, branch, commit, and draft-pull-request preview, performs at most the separately authorized local effects, and stops without a GitHub write
 
 #### Scenario: Exact draft-PR submission is authorized
 - **WHEN** the owner separately authorizes the previewed branch push and draft-pull-request create or update effects

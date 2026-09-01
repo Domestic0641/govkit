@@ -60,7 +60,7 @@ checkpoint, and optional Kit draft-PR route.
   [owner-repository route](../../../.openspec-kit/standards/improvement-proposals.md#route-capture-to-the-owner-repository-before-writing) before naming paths, requesting write approval, or writing a new or enhanced packet.
 - Apply its
   [active identity and topology rules](../../../.openspec-kit/standards/improvement-proposals.md#use-one-active-identity-and-topology) in the qualified destination.
-- For Kit ownership, resolve exactly `Domestic0641/openspec-governance-kit`, inspect originating and canonical repositories for the slug, and resolve zero, one, or multiple matching branch-and-draft-PR candidates under the shared rule. Stop with a sanitized manual handoff on unavailable, stale, ambiguous, or conflicting identity; create no active fallback.
+- For Kit ownership, read `SOURCE_IDENTITY` from `.openspec-kit/bin/osgk.mjs`, require exactly `Domestic0641/openspec-governance-kit`, resolve its current default branch through the qualified GitHub route, verify the checkout remote, inspect originating and canonical repositories for the slug, and apply the shared creation-versus-enhancement zero/one/multiple candidate rules. Stop with a sanitized manual handoff on unavailable, stale, ambiguous, or conflicting identity; create no active fallback.
 - Stop without a packet write or invented destination when ownership remains
   unresolved.
 
@@ -171,7 +171,7 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 For a sanitized Kit-owned packet already routed to its qualified canonical intake:
 
 - return an exact create-or-update preview naming packet paths, dedicated branch, commit message, push target, and draft-PR title and body;
-- for an enhancement, use a new local checkpoint and the one resolved existing branch and open draft PR;
+- for an enhancement, require exactly one canonical packet and matching open draft PR before writing, then use a new local checkpoint and that resolved existing branch and PR; zero or multiple matches stop with a sanitized manual handoff;
 - require separate owner authorization for the exact push and draft-PR create or update effects;
 - when a fork is authorized, preview its owner, head repository and branch, canonical base repository and branch, and maintainer-edit setting; enabling maintainer edits requires separate exact authorization; and
 - return a sanitized manual handoff and stop when canonical identity, duplicate state, or the zero/one/multiple intake-candidate result cannot be qualified.

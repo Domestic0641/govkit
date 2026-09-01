@@ -10,6 +10,13 @@ function markdownAnchor(heading) {
   return heading.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
 }
 
+function markdownSection(source, heading) {
+  const start = source.indexOf(`## ${heading}`);
+  assert.notEqual(start, -1, `missing section ${heading}`);
+  const end = source.indexOf('\n## ', start + 3);
+  return source.slice(start, end === -1 ? source.length : end);
+}
+
 test('active improvement packets use the reviewed two-class migration', async () => {
   const activeEntries = (await readdir(improvements, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && entry.name !== 'archive')
@@ -63,12 +70,19 @@ test('capture and disposition contracts define intent, collisions, and dating', 
   assert.ok(contract.indexOf('Route capture to the owner repository before writing') < contract.indexOf('Confirm and checkpoint a capture'));
   assert.match(contract, /new packet or an enhancement/);
   assert.match(contract, /Domestic0641\/openspec-governance-kit/);
-  assert.match(contract, /Exactly one matching open draft pull request[\s\S]*Zero matches[\s\S]*Multiple candidates/);
-  assert.match(contract, /maintainer edits[\s\S]*separate permission effect/);
+  const ownerRoute = markdownSection(contract, 'Route capture to the owner repository before writing');
+  assert.match(ownerRoute, /SOURCE_IDENTITY[\s\S]*\.openspec-kit\/bin\/osgk\.mjs[\s\S]*Domestic0641\/openspec-governance-kit/);
+  assert.match(ownerRoute, /current default-branch metadata[\s\S]*verify that the canonical checkout's remote/);
+  assert.match(ownerRoute, /For creation, zero matching packets and pull requests[\s\S]*For enhancement, exactly one canonical packet and matching open draft pull request is required[\s\S]*zero matches stops/);
+  assert.match(ownerRoute, /Multiple candidates or any identity conflict[\s\S]*without packet mutation or remote effect/);
+  assert.match(ownerRoute, /Kit-local discovery[\s\S]*local `main`/);
+  assert.match(ownerRoute, /Local write and checkpoint authority never grants push or pull-request authority/);
+  assert.match(ownerRoute, /fork owner and head repository and branch[\s\S]*canonical base repository and branch[\s\S]*maintainer-edit setting/);
+  assert.match(ownerRoute, /maintainer edits[\s\S]*separate permission effect/);
   assert.match(contract, /create and validate the canonical local checkpoint[\s\S]*open draft pull request[\s\S]*history-preserving commit/);
-  assert.match(contract, /withheld or failed push[\s\S]*exact residual locations and effects/);
+  assert.match(ownerRoute, /withheld or failed push, pull request, cleanup, or cleanup push[\s\S]*exact residual locations and effects/);
   assert.match(skill, /owner-repository route/);
-  assert.match(skill, /zero, one, or multiple matching branch-and-draft-PR candidates/);
+  assert.match(skill, /creation-versus-enhancement zero\/one\/multiple candidate rules/);
   assert.match(skill, /create-or-update preview/);
   assert.match(guide, /New and enhanced Governance Kit-owned proposals/);
 });

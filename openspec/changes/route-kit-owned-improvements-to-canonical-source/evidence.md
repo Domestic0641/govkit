@@ -35,7 +35,53 @@ The delivered procedure makes ownership select the repository before capture for
   - focused link checks inside `tests/improvement-organization.test.mjs`
 - **Result:** all listed focused checks passed with no reported inventory, validation, whitespace, or link error. A broader `node --test tests/*.test.mjs` run passed 199 of 201 tests; its two failures were outside this change: `tests/pi-isolated-review.test.mjs` could not resolve `pi-web-access/openai-search.ts`, and concurrently modified `tests/plan-obligation-contracts.test.mjs` expected governance-qualification wording that concurrently modified lifecycle skills no longer contained. Neither failure exercised or depended on this change's four implementation files or focused test. The focused suite was rerun successfully after those observations.
 - **Writing evaluation:** In-context review corrected ordering and owner-language clarity while preserving approved meaning. Because the agent procedure is route- and permission-heavy, a Fresh Reader was dispatched through the canonical `fresh-reader` profile (`gpt-5.6-terra`, low). It found no material comprehension failure and confirmed that the shared standard is canonical and the skill/guide are consistent. Its optional suggestion clarified that zero matching PRs permit new intake while one match is required for enhancement; no rerun was needed because this was a bounded clarification of candidate cardinality already present in the standard.
+- **Fresh Reader packet:** Intended audience was a project owner and agent maintainer. The reader task was to reconstruct destination timing, existing-intake selection, separate permissions, and failure behavior. The supplied stable passages were the owner-repository and remote-gate sections of `.openspec-kit/standards/improvement-proposals.md`, sections 3 and 11 of `.agents/skills/osgk-improvement-capture/SKILL.md`, and the before-writing, capture, and later-state sections of `.openspec-kit/docs/improvement-proposals.md`. Scope excluded implementation correctness and unrelated repository context. Questions covered project-versus-Kit routing; new, one-PR enhancement, and conflicting-candidate outcomes; each local, remote, fork, and cleanup permission; Kit-local/default-branch and fallback prohibitions; misroute prerequisites and residual states; and canonical-owner consistency. These new, enhancement, and conflicting cases served as the representative compatible and incompatible requests. The stable packet was the post-focused-test delivery documentation immediately before checkpoint. Requested profile was `fresh-reader`, model `gpt-5.6-terra`, reasoning low; actual runtime identity was unavailable independently.
 - **Fresh Reader limitation:** The restricted packet did not confirm live repository identity, remote availability, or procedures outside the supplied journey.
+
+## Representative non-remote walkthroughs
+
+### New Kit-owned proposal with no existing packet or PR
+
+- **Input:** Governance Kit ownership; `SOURCE_IDENTITY` resolves to `Domestic0641/openspec-governance-kit`; canonical default branch and checkout remote agree; no slug or PR candidate exists.
+- **Observed route:** Prepare canonical packet path, dedicated head branch, local checkpoint, and exact push plus draft-PR-create preview. Perform no remote effect without separate authorization.
+- **Expected/result:** New-intake preview; no project-local or local-`main` fallback. Supported by the delivered standard, skill, guide, and section-bounded tests.
+
+### Enhancement with one matching canonical intake
+
+- **Input:** Governance Kit ownership; one canonical packet and one open draft PR have matching slug, canonical base, and head repository/branch.
+- **Observed route:** Request enhancement write approval, create a new local `improvement:` checkpoint, and separately preview branch push and draft-PR update.
+- **Expected/result:** Reuse the one intake; do not amend the prior checkpoint or create a second packet. Supported within documented and structurally tested conditions.
+
+### Enhancement with zero or multiple matching PRs
+
+- **Input:** Existing enhancement subject with either no matching open draft PR or conflicting/multiple candidates.
+- **Observed route:** Return a sanitized manual handoff and stop before write or remote effect.
+- **Expected/result:** No new intake is created for the enhancement. Supported by explicit canonical create/enhance cardinality and focused section assertions.
+
+### Authorized fork fallback
+
+- **Input:** Direct branch write unavailable; fork fallback under consideration.
+- **Observed route:** Preview fork owner, head repository/branch, canonical base repository/branch, and maintainer-edit setting. Require separate authorization for push, PR effect, and enabling maintainer edits.
+- **Expected/result:** No inferred fork or permission effect. Supported by focused section assertions.
+
+### Partially completed misroute correction
+
+- **Input:** Wrong active copy exists; canonical local checkpoint succeeds, but canonical push/PR, cleanup commit, or cleanup push is withheld or fails.
+- **Observed route:** Stop at the last completed state, preserve Git history, and report exact canonical and wrong-copy locations and completed effects.
+- **Expected/result:** Wrong copy is not removed before successful canonical push and open draft PR; every later effect remains separately authorized. Supported by focused section assertions.
+
+## Change Review remediation
+
+Isolated Change Review Stage 1 (`gpt-5.6-sol`, medium; actual runtime identity unavailable independently) found three material gaps. The bounded correction:
+
+- conditioned zero-candidate new intake on creation and made zero-candidate enhancement stop;
+- made `.openspec-kit/bin/osgk.mjs` `SOURCE_IDENTITY` and canonical repository default-branch metadata the authoritative reconstruction sources;
+- preserved the accepted preview-without-remote-authority scenario in the delta;
+- strengthened section-bounded tests for identity, ordering, cardinality, Kit-local behavior, fork fields and permissions, effect separation, and residual states;
+- recorded five representative non-remote walkthroughs; and
+- completed the durable Fresh Reader packet record.
+
+Post-correction `openspec validate --strict`, direct accepted-to-delta archive-applicability comparison, the 27-test focused suite, and exact-path `git diff --check` all passed. Review Findings 1–3 are resolved within tested conditions. The broad-suite limitation recorded above remains unrelated and does not become a repository-wide pass claim.
 
 ## Human Acceptance 1: Owner can follow the complete intake journey
 
