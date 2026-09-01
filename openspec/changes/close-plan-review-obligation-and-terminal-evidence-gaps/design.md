@@ -33,19 +33,15 @@ Local accepted requirements, lifecycle records, and focused tests remain the con
 
 ## Decisions
 
-### 1. Extend structural qualification and keep semantic judgment in lifecycle consumers
+### 1. Keep structural enforcement lifecycle-owned and the qualification report advisory
 
-The existing governance-qualification report already probes schema-reported plan paths for exact Documentation Plan and Evidence and Acceptance Plan headings. Delivery will extend that deterministic contract to report the count and canonical placement required by this plan: one Documentation Plan in design and one Evidence and Acceptance Plan in the proposal. It will add stable-label structural facts only to the extent that accepted policy defines a deterministic shape. Missing, duplicate, misplaced, unreadable, or structurally incomplete objects become deterministic blockers; heading presence never establishes content quality.
+Change Initiate and Plan Review will inspect OpenSpec's schema-reported design and proposal paths directly under their existing lifecycle duties. Each consumer must verify exactly one Documentation Plan in design, exactly one Evidence and Acceptance Plan in the proposal, no misplaced duplicate object, readable content, and the required stable-label structure before checkpointing or stability. They retain semantic responsibility for completeness, sufficiency, and policy-compliant inapplicability.
 
-This affects the canonical qualification rule source, neutral probe, manifest/public field definition, generated JSON and human catalog, qualification tests, and any directly affected consumer or distribution check. Change Initiate will consume or directly invoke the qualified structural facts before checkpointing when the supported qualification route applies; it will not recreate a competing parser. Plan Review Preflight will consume the same facts, while both lifecycle skills retain independent duties to assess semantic completeness and route defects. If the current qualification command remains scoped only to Plan Review, delivery must extend its supported operation through that contract rather than bypassing it with copied logic.
+The existing Governance Qualification report remains the accepted optional Level-1 advisory capability. This change does not add a `change-initiate.preflight` policy, modify its fact contract or generated projections, or make report execution or a report result a lifecycle gate. Focused tests protect the lifecycle instructions and representative structural cases without importing, extending, or promoting the report.
 
-The shared documentation and testing standards remain the canonical owners of what the objects contain. The existing Plan Review requirements remain canonical for evidence preview, evidence-source scrutiny, and finite recovery; their complete MODIFIED deltas add the new local consequences without creating parallel requirement owners.
+**Alternative considered:** Promote the report into mandatory lifecycle consumption. Rejected by the owner because the accepted `governance-action-qualification` capability explicitly retains advisory-only behavior and no promotion outcome is authorized here.
 
-**Alternative considered:** Keep all checks as lifecycle prose. Rejected for object presence, uniqueness, placement, and stable-label structure because an existing deterministic qualification mechanism already owns those facts and can expose them without judging quality.
-
-**Alternative considered:** Put semantic recovery and evidence reconciliation into qualification. Rejected because those decisions require claim-relative judgment and would turn a bounded structural report into the parser or evidence judge this change excludes.
-
-**Alternative considered:** Rely on only one lifecycle boundary. Rejected because Initiate must not knowingly checkpoint an incomplete first plan and independent Plan Review must detect producer misses or later-plan defects.
+**Alternative considered:** Add a generalized plan validator. Rejected because it would be proof machinery disproportionate to the observed instruction-consumer defect and would duplicate agent judgment.
 
 ### 2. Use bounded semantic inspection, not a universal parser
 
@@ -77,7 +73,7 @@ The plan summary must therefore preserve the terminal result, later directly lin
 
 ### 4. Match each proof claim to what its mechanism can observe
 
-Extend the existing governance-qualification tests for deterministic structure: canonical artifact placement, exact object count, stable-label shape where deterministic, missing objects, duplicates, and passing controls. Update manifest-source and generated-projection tests with that public contract.
+Add focused lifecycle-contract checks for canonical artifact placement, exact object count, stable-label shape, unreadable objects, missing objects, duplicates, and passing controls. Keep fixtures representative and do not turn them into production parsing logic.
 
 Use focused static requirement, skill, link, and distribution checks for semantic duties. Representative passages should show that repair, correction, rerun, replacement, continuation, redrive, and successor effects all route to the canonical finite-recovery owner, and that terminal-evidence consumers state every step of the bounded lookup. These checks prove durable instructions and ownership, not that every future agent will interpret arbitrary prose correctly.
 
@@ -95,7 +91,7 @@ Use the ordinary Plan Review and Change Review records plus Human Acceptance 1 f
 - **Documentation and testing standards:** Continue to own Documentation Plan content, Evidence and Acceptance Plan content, terminal-result semantics, waivers, and finite recovery.
 - **Governed-work and Plan Review specifications:** Own the new observable lifecycle obligations in this change.
 - **Change Initiate and Plan Review skills:** Add the smallest local checks and routing consequences.
-- **Governance qualification:** Owns deterministic object placement, count, and structurally defined label facts, plus generated projections; it never judges semantic quality or readiness.
+- **Governance qualification:** Remains an unchanged optional Level-1 advisory report and is not a lifecycle gate or mandatory consumer dependency.
 - **Focused tests:** Demonstrate deterministic qualification behavior and durable lifecycle contracts within stated observation limits, without becoming semantic production decision logic.
 
 No evidenced upstream gap requires custom duplication. If implementation reveals that upstream status cannot expose a schema artifact, the skills should still inspect the schema-reported artifact paths rather than adding another artifact inventory.
@@ -114,10 +110,10 @@ No evidenced upstream gap requires custom duplication. If implementation reveals
 This is an instruction, requirement, and test correction with no data or deployment migration.
 
 1. Update canonical accepted requirements through the planned delta specifications.
-2. Extend the existing qualification rule source, neutral probe, public fact contract, generated projections, and focused tests for deterministic structure.
-3. Update Change Initiate and Plan Review consumers while preserving linked standard and accepted-requirement ownership.
+2. Update Change Initiate and Plan Review to perform their required schema-path and semantic checks directly while leaving Governance Qualification unchanged and advisory.
+3. Add focused lifecycle-contract tests without introducing production parsing machinery.
 4. Add focused static contract checks and preserve bounded representative semantic observations for later review and acceptance.
-5. Run focused qualification/lifecycle tests, generated-projection and distribution checks, strict OpenSpec validation, archive-applicability comparison, link checks, and `git diff --check`.
+5. Run focused lifecycle tests, strict OpenSpec validation, archive-applicability comparison, advisory-boundary checks, link checks, and `git diff --check`.
 6. Roll back by reverting the governed delivery commit before acceptance if the changed consumers cannot be made coherent. Historical plans and archives remain untouched.
 
 ## Documentation Plan
@@ -127,8 +123,8 @@ This is an instruction, requirement, and test correction with no data or deploym
 - **Audience and lasting need:** Governance Kit maintainers and agents need to know where mandatory-object presence, semantic recovery identification, and prerequisite terminal reconciliation are enforced without creating competing policy owners.
 - **Document and location:** `.agents/skills/osgk-change-initiate/SKILL.md`, `.agents/skills/osgk-plan-review/SKILL.md`, and directly related `.openspec-kit/standards/` sections only where canonical ownership or links require correction.
 - **Action:** `UPDATE`.
-- **References to update:** Accepted `governed-work` and `plan-review` requirements; governance-qualification rule source, public fact schema, generated JSON and human catalog; generated/distributed mirrors required by the repository distribution boundary; and focused tests that verify qualification and consumer structure.
-- **Proof:** Search for stale narrow recovery language and conflicting local restatements; verify generated and distributable mirrors; run focused qualification, instruction/spec, distribution, and link checks.
+- **References to update:** Accepted `governed-work` and `plan-review` requirements; focused tests that verify lifecycle-consumer structure and the unchanged advisory boundary of Governance Qualification.
+- **Proof:** Search for stale narrow recovery language and conflicting local restatements; verify the report remains optional and unchanged; run focused instruction/spec, advisory-boundary, distribution, and link checks.
 
 ### Scope element: Installed-user orientation
 

@@ -32,6 +32,15 @@
 - **Changed correction paths:** `.openspec-kit/lib/governance-qualification/probes.mjs`, `.openspec-kit/lib/governance-qualification/neutral-probes.mjs`, `tests/governance-qualification.test.mjs`, this record, and `evidence.md`.
 - **Preserved proof:** Reviewed delta applicability, lifecycle static contracts, generated projections, distribution checks, and documentation guidance are unaffected. The complete suite includes their final-state checks.
 
+## Review Finding 4 — Mandatory report consumption contradicts the accepted advisory boundary
+
+- **Source:** Owner question after the bounded recheck at `bd2d194`.
+- **Evidence:** `openspec/specs/governance-action-qualification/spec.md` limits the first policy to advisory `plan-review.preflight`, states that its blockers do not become mandatory lifecycle gates, and preserves separate promotion authority. Delivery added `change-initiate.preflight` and required both lifecycle skills to consume the report without modifying that accepted capability.
+- **Assessment:** Verified; blocking plan defect. The earlier acceptance-ready result is withdrawn.
+- **Disposition:** `accept`; `plan correction`.
+- **Owner decision:** `Keep report advisory`.
+- **Route:** Change Update → Plan Review → Change Execute → originating Change Review. The corrected plan preserves lifecycle-owned mandatory checks and removes report promotion.
+
 ## Bounded Change Review recheck
 
 - **Coverage / mode:** Bounded, context-integrated Stage 1. The correction changes only the deterministic scanner, result class, focused fixtures, and owning review/evidence records; no second isolated reviewer was dispatched.

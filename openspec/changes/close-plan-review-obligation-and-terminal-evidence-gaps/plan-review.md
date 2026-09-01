@@ -103,6 +103,16 @@ Execution must provide four distinct automated proof groups:
 
 After independent Change Review, Human Acceptance 1 asks the owner or delegated maintainer to inspect representative aliased-recovery and intermediate-versus-terminal evidence scenarios and confirm that the correction is useful and proportional. That observation remains necessary because static contracts cannot prove universal semantic judgment. It cannot replace any automated structural or coherence result, and this Plan Review records no acceptance.
 
+## Post-delivery accepted-spec contradiction and correction return
+
+- **Source:** Owner question after Change Review exposed that the delivered mandatory report consumption conflicts with the accepted `governance-action-qualification` capability.
+- **Assessment:** Verified blocking plan defect. The accepted report is optional Level-1 advisory behavior; it explicitly prohibits becoming a mandatory lifecycle gate under its accepted contract. This plan changed `governed-work` and `plan-review` but omitted that controlling capability and therefore could not authorize report promotion.
+- **Owner decision:** `Keep report advisory`.
+- **Qualified correction:** Preserve mandatory Documentation Plan, Evidence and Acceptance Plan, recovery-effect, and terminal-evidence obligations, but make their enforcement lifecycle-owned through direct schema-reported artifact inspection. Remove the added Change Initiate report operation, mandatory report calls, report-owned blockers, qualification implementation/projection changes, and dependent proof claims. Leave the accepted advisory report unchanged.
+- **Changed plan paths:** `proposal.md`, `design.md`, `tasks.md`, this record, and directly affected evidence/finding records. The capability deltas remain behaviorally correct because they require lifecycle verification without requiring the report.
+- **Preserved meaning:** Mandatory non-vacuous checks at both lifecycle boundaries; semantic recovery by effect; bounded truthful terminal-evidence reconciliation; standalone status; no parser, schema, phase, generalized evidence judge, or roadmap effect.
+- **Execution consequence:** After stable Plan Review, Change Execute must revert the report/code/generated-guide changes, replace report-dependent skill instructions and tests with lifecycle-owned checks, refresh evidence, and return to the originating Change Review. Existing execution authority covers that exact remediation after Plan Review stability.
+
 ## Stable result
 
 The corrected first plan is complete, coherent, minimum-sufficient, and stable. Review Findings 1–4 are resolved in one correction batch; no newly introduced or exposed defect remains. Planning stability supplies no implementation, execution, acceptance, completion, archive, roadmap, push, or publication authority.

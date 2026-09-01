@@ -32,7 +32,7 @@ The owner approved this standalone plan after being informed that the active det
 
 ### Automated Evidence 1: Mandatory plan structure fails closed
 
-Run deterministic governance-qualification fixtures against the schema-reported design and proposal paths. The expected result is that absent or duplicate Documentation Plan and Evidence and Acceptance Plan headings, a misplaced evidence plan, and missing policy-required stable label structure produce explicit blockers, while one correctly placed object of each kind passes the structural probe. This evidence proves only structure, not semantic plan quality.
+Run focused lifecycle-owned checks against the schema-reported design and proposal paths. The expected result is that Change Initiate and Plan Review explicitly reject absent, duplicate, misplaced, unreadable, or structurally incomplete Documentation Plan and Evidence and Acceptance Plan objects, while preserving policy-compliant stable labels and inapplicability. These checks prove the durable lifecycle contract and representative structure only, not universal interpretation or semantic plan quality. The optional Governance Qualification report remains advisory and unchanged.
 
 ### Automated Evidence 2: Lifecycle contracts cover recovery by effect
 
@@ -44,7 +44,7 @@ Run focused static contract checks for the lookup start, direct-link boundary, s
 
 ### Automated Evidence 4: Existing lifecycle contracts remain coherent
 
-Run strict OpenSpec validation, direct archive-applicability comparison for every modified requirement and accepted scenario, the affected Governance Kit test suite, generated-projection and distribution checks where applicable, focused link checks, and `git diff --check`. The expected result is that accepted specifications, qualification sources and projections, lifecycle skills, canonical standards, and tests agree without adding a parser, schema extension, new phase, or generalized evidence machinery.
+Run strict OpenSpec validation, direct archive-applicability comparison for every modified requirement and accepted scenario, the affected Governance Kit test suite, generated-projection and distribution checks where applicable, focused link checks, and `git diff --check`. The expected result is that accepted specifications, lifecycle skills, canonical standards, and focused tests agree without adding a parser, schema extension, new phase, or generalized evidence machinery.
 
 ### Human Acceptance 1: Maintainer confirms representative semantic behavior
 

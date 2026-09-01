@@ -53,6 +53,10 @@ Commands include:
 
 **Result: ready for bounded recheck.** Review Finding 1 was corrected by accepting stable labels at policy-permitted heading levels three through six and restricting label counting to the single canonical Evidence and Acceptance Plan section. Fixtures now cover the canonical level-four template shape, labels outside the object, missing label families, and non-sequential labels. Review Finding 2 was corrected by classifying unreadable required objects as deterministic blockers and testing an unreadable artifact. Review Finding 3 was corrected with one complete final-state suite run: 216/216 passed. The correction preserves all accepted behavior and plan meaning and changes only the qualification probe, its result classification, focused fixtures, and evidence.
 
+## Change Review — Accepted-spec contradiction
+
+**Result: acceptance readiness withdrawn.** Owner inspection exposed that mandatory report consumption contradicted the accepted advisory-only `governance-action-qualification` capability. Review Finding 4 records the blocking plan defect. The owner selected `Keep report advisory`; Change Update now preserves lifecycle-owned mandatory checks while removing report promotion. Earlier qualification implementation evidence is invalidated and must be replaced after stable Plan Review and remediation.
+
 ## Change Review — Stable result
 
 **Result: passed.** Bounded context-integrated recheck resolved Review Findings 1–3. Focused final checks passed 23/23, strict OpenSpec validation and generated-projection checks passed, exact Git separation was verified, and the complete corrected suite result remains 216/216. Delivery is acceptance-ready; Human Acceptance 1 remains pending.
