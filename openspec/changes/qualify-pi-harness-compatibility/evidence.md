@@ -582,3 +582,9 @@ successor evidence is one fresh Paseo-managed worktree session that receives
 only the identity-verified managed adapter as an explicit Pi extension,
 observes the registered tool before review, and completes one isolated Stage 1
 without changing the existing child or fallback contracts.
+
+## Pi plugin architecture correction evidence boundary
+
+The owner resolved the prior hosted-architecture decision in favor of a Pi-native plugin boundary. Existing native Pi isolation evidence remains valid for the tested child contract; session `01a05a09-b48e-7ccc-90ee-cdf4745bcfa5` remains immutable evidence that project-local extension discovery did not activate under Paseo RPC.
+
+Execution evidence must first identify the exact released/source `pi-subagents` package and run only the bounded decision probe recorded in the corrected design/tasks. One sufficient rejection fact ends Route A; no broad matrix or repair campaign follows. The selected plugin is then proved through ordinary terminal Pi and one fresh plus one resumed Paseo-managed Pi session without a provider-command override or per-launch OSGK arguments. If Paseo suppresses ordinary installed packages, exact host evidence is a stop rather than authority for a wrapper.

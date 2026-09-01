@@ -1,17 +1,19 @@
 ## ADDED Requirements
 
-### Requirement: Toolkit Sync projects only an accepted Pi adapter and does not manage Pi globally
+### Requirement: Toolkit Sync detects but never manages the global Pi plugin
 
-If and only if pre-admission qualification selects the kit-owned Pi adapter, existing Toolkit Sync install and recognized-current upgrade SHALL project and hash-verify `.openspec-kit/pi/extensions/osgk-isolated-review.ts` as `.pi/extensions/osgk-isolated-review.ts` alongside the existing payload operations. The source/projection pair SHALL use one declared managed identity; assessment, approval, scoped diff, collision, recognized-current upgrade, removal, rollback, recovery, cleanup, and checkpoint rules SHALL remain unchanged. Toolkit Sync SHALL NOT redesign tool selection, add Pi to `selectedTools`, or install, upgrade, authenticate, configure, credential, or globally trust Pi.
+Toolkit Sync SHALL NOT silently install, update, remove, configure, credential, authenticate, or trust a global Pi package. Pi compatibility MAY require one explicitly user-installed pinned/versioned OSGK Pi package. Existing assessment MAY detect the exact installed package and compatible project protocol state, report missing or incompatible status, provide one exact installation/update instruction for the user to run, return control, and revalidate later.
 
-#### Scenario: Pi adapter is unnecessary
-- **WHEN** configuration-only Pi qualification succeeds or Pi isolated Stage 1 remains unsupported
-- **THEN** Toolkit Sync adds no adapter projection operation and retains current selected tools
+Toolkit Sync SHALL retain only project-owned protocol/profile assets required by OSGK. It SHALL remove the executable adapter projection operation when the installed plugin makes it duplicative, while preserving existing collision, drift, recovery, approval, scoped-diff, and checkpoint rules for remaining assets. It SHALL NOT redesign selected tools or add Pi to `selectedTools`.
 
-#### Scenario: Qualified adapter is installed
-- **WHEN** the accepted narrow adapter is present in the canonical distribution and a target installation is approved
-- **THEN** Toolkit Sync projects it to the declared repository-local Pi extension path, verifies its identity and scoped diff, and records the operation without changing global Pi state
+#### Scenario: Plugin prerequisite is missing
+- **WHEN** assessment cannot find the exact compatible installed OSGK Pi package
+- **THEN** it reports the required version and exact user-run installation instruction, performs no global effect, and returns control
 
-#### Scenario: Existing target has a collision or drift
-- **WHEN** the adapter destination is unrelated, project-owned, linked, malformed, or differs from a verified managed projection
-- **THEN** Toolkit Sync fails closed under its existing collision, preservation, recovery, and approval rules
+#### Scenario: User installs the prerequisite
+- **WHEN** the user later performs the installation or update
+- **THEN** a new assessment revalidates package identity and the project protocol relationship before automatic review is claimed
+
+#### Scenario: Executable projection is obsolete
+- **WHEN** the installed plugin provides the selected runtime implementation and no separate project-local executable purpose exists
+- **THEN** Toolkit Sync no longer projects `.pi/extensions/osgk-isolated-review.ts` and preserves only required project-owned protocol/profile material

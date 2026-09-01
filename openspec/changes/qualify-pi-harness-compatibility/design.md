@@ -25,7 +25,7 @@ The existing rule owners are deliberately retained:
 
 **Non-Goals:**
 
-- Automation parity with Codex, arbitrary providers/models, generic workers, planning/execution workers, a generic harness broker or daemon, persistent Pi sessions, cross-vendor dispatch, broad CLI work, Toolkit Sync redesign, or global Pi lifecycle/configuration management. The narrowly qualified Paseo RPC launch path is limited to explicitly loading the same managed adapter and does not establish general hosted-session support.
+- Automation parity with Codex, arbitrary providers/models, generic workers, planning/execution workers, a generic harness broker or daemon, persistent Pi sessions, cross-vendor dispatch, broad CLI work, Toolkit Sync redesign, silent global Pi package management, or Paseo-owned execution. One explicit user installation of a pinned OSGK Pi package is an allowed prerequisite. Paseo visualization is future/nonblocking.
 - Promotion of the broader portability improvement into a roadmap or support for any additional harness.
 
 ## Decisions
@@ -56,23 +56,23 @@ For Codex, the qualified mapping remains one internal subagent. For Pi, a regist
 
 Alternative rejected: waive the existing rule for Pi or copy Pi-specific procedure into each review skill.
 
-### 4. Qualify supported Pi configuration before writing an adapter
+### 4. Qualify `pi-subagents` first beneath a fixed OSGK plugin boundary
 
-The apparatus will first attempt a profile-constrained use of current Pi primitives. The candidate surface is conceptually `osgk_isolated_review(packet, model, reasoning)` regardless of whether configuration alone or an extension supplies it. Parent-visible inputs cannot select an agent, tools, cwd, task count, chain/parallel mode, session continuation, or another harness.
+The production interface is `osgk_isolated_review(packet, profile, model, reasoning)`. The OSGK Pi plugin owns that schema and profile validation. The parent cannot name agents, tools, cwd, task count, chain/parallel mode, resume/follow-up, sessions, or another harness.
 
-The child receives a generated immutable packet representation and a fixed system/profile instruction. It runs with no session and an enforced read-only tool set (`read`, `grep`, `find`, `ls`, or a smaller sufficient set); write, edit, unrestricted shell, arbitrary extension/tool activation, and project-agent selection are unavailable. The runner records exit/termination, sanitized configuration facts, one validated output, and cleanup.
+Execution first inspects the exact released/source `pi-subagents` version, Pi compatibility and package loading, public programmatic APIs, process/session semantics, capability ceilings, preflight, external/background APIs, cancellation/cleanup, and lifecycle metadata. One bounded probe then attempts exactly one Stage 1 call and one Fresh Reader call through a restricted programmatic primitive. It proves fresh/no inherited context, fixed repository cwd, frozen packet, exact provider/model/reasoning request and observable truth, read-only tools, Stage 1-only bounded web, one labeled result, termination, timeout/cancellation, malformed/failure cleanup, and manual fallback. Negative API/source evidence may establish a boundary without redundant live cases.
 
-If supported configuration cannot close one concrete semantic gap, a repository-owned extension may be implemented. It must use current supported Pi extension/SDK/CLI surfaces, pin its compatibility boundary, and expose only the narrow schema above. Extension code is trusted code with host permissions, so its value is containment of the child contract, not a sandbox claim.
+Route A is rejected automatically if the governed route can access prohibited generic behavior rather than having it structurally unavailable; any consequential contract above cannot be enforced or observed truthfully; Fresh Reader inherits web; shell/write/edit is required; or adoption needs a fork, broad upstream modification, large compatibility machinery, or material runtime/security/maintenance complexity. Do not repair or redesign `pi-subagents` in this change.
 
-Alternatives rejected: stock Pi's general subagent example, because it exposes agent selection, parallel/chain, cwd, and broad tools; generic extraction of a worker runtime; direct operating-agent invocation of `pi`; and cross-harness fallback.
+If Route A passes, pin its package/Pi compatibility relationship and use it only as a replaceable internal dependency. If it fails, Route B moves/refactors the already-qualified fresh-`AgentSession` implementation into the same plugin package and preserves its fixed profiles, containment, Codex-auth bounded Stage 1 web path, Fresh Reader separation, runtime truth, failures, cleanup, and fallback. The plugin, not `pi-subagents`, remains the governed contract.
+
+Alternative rejected: the generic pi-subagents tool/UI as the governance interface.
 
 ### 5. Use bounded technical qualification, not experiment infrastructure
 
-Source/runtime inspection and deterministic boundary checks select configuration-only, the declared narrow adapter, or stop before the integrated run. At most one disposable feasibility probe may answer that selection question, and it is excluded from acceptance evidence. After selection, one mechanism is frozen and one integrated Pi journey is admitted. There is no scorer, experiment-generation state machine, stochastic retry policy, generic runner, repair framework, or broad malformed-input matrix. A semantic gap in the admitted run stops for Change Update and renewed review.
+Source/API inspection plus one narrow executable probe decides Route A. Test only material boundaries: one-child/no-session and non-resumption, inaccessible prohibited inputs/tools, fixed cwd/packet/provider/profile, Stage 1 versus Fresh Reader web separation, result/termination, and timeout/cancellation/failure/cleanup. Existing accepted adapter evidence is reused for Route B. There is no generic runner, adversarial matrix, package-manager matrix, repeated live-run campaign, or work to fix unrelated `pi-subagents` features.
 
-The first admitted journey ended `invalid` before child creation because the adapter treated Pi 0.84.4's present `AuthCheck` as a status-bearing object. That result remains immutable and inadmissible. The exact correction is to accept a present `AuthCheck` from the explicitly selected `openai-codex` provider and reject an absent check; it does not change the provider, profile, model, reasoning, packet, tool, session, output, timeout, cancellation, or cleanup contracts. After focused known-answer checks prove the corrected presence/absence rule and every earlier pre-journey condition still passes, one successor journey with a new run identity is permitted by the corrected plan. It repeats both frozen profile assignments once. Any further semantic failure stops without another successor.
-
-This corrects the documented proportional-testing failure mode: the earlier apparatus grew from 423 to 1,634 runner lines, 224 to 1,012 test lines, and 24 to 66 cases while no generation reached decision-bearing action. Here each check maps directly to a support promise: discovery and Explore web access; one-child isolation and read-only containment; output/failure/cleanup; Fresh Reader separation; manual fallback; or cold repository-backed continuation. Other checks are out of scope.
+After route selection, package and prove only the selected implementation. A material failure in the selected production route stops for review rather than triggering repeated adaptation.
 
 ### 6. Treat runtime configuration truth conservatively
 
@@ -82,21 +82,19 @@ No credential values, raw private prompts, unrelated environment details, or ful
 
 The qualified Pi provider is exclusively `openai-codex`. Every governed Pi qualification and profile invocation must select it explicitly and record requested, selected, and observable provider identity. Pi defaults, model-name inference, and other available providers are insufficient. A different or unavailable provider fails closed as unsupported. OSGK does not remove or disable providers in global Pi configuration; exclusivity governs the OSGK support contract and its invocations.
 
-### 7. Keep distribution conditional and reuse Toolkit Sync
+### 7. Install one Pi-native OSGK package and keep governance in the project
 
-Configuration-only success changes no payload. If one narrow extension is required, its canonical source is `.openspec-kit/pi/extensions/osgk-isolated-review.ts` and its managed project-local projection is `.pi/extensions/osgk-isolated-review.ts`. Interactive Pi loads it only after explicit project trust. A qualified non-interactive host such as Paseo may instead pass that exact managed projection through Pi's explicit extension-path input, which loads only the named adapter and does not approve other project-local resources. Existing Toolkit Sync operations own identity/hash, install, recognized-current upgrade, collision/drift refusal, removal, recovery, and cleanup. `.openspec-kit/distribution.txt` remains unchanged because its existing `.openspec-kit/` namespace entry already includes the source.
+The selected implementation is a versioned, independently identifiable Pi package/plugin explicitly installed once by the user through Pi's native package mechanism. Ordinary terminal Pi and Pi hosted through RPC discover it through the same installed extension environment, without per-launch OSGK arguments. The plugin registers only `osgk_isolated_review(packet, profile, model, reasoning)` and fails closed unless the current cwd is an OSGK-managed repository with a compatible narrow protocol/profile marker.
 
-Toolkit Sync does not install or update Pi, set trust, manage credentials, or change global Pi settings. A user must already provide Pi and credentials and approve project trust. The installed documentation states those genuine user responsibilities; reproducible projection and validation remain system work.
+The project owns workflow qualification, trigger decisions, model precedence, authority, packet content, Stage 2, acceptance, and checkpoints. The plugin owns Pi runtime integration only. A versioned protocol handshake replaces launch-time byte comparison of several project files. Toolkit Sync may detect exact plugin/protocol compatibility, report missing or incompatible state, print one exact installation/update instruction, return control, and revalidate later. It must never install, update, remove, or configure a global package, credential, provider, or trust automatically.
 
-Alternative rejected: add a separate installer or redesign selected-tool topology.
+The executable `.openspec-kit/pi/extensions/osgk-isolated-review.ts` to `.pi/extensions/osgk-isolated-review.ts` projection is retired after package migration unless a concrete separate project-local purpose is proved during execution and returned for review. Project-owned protocol/profile material remains in the kit. Avoid duplicate executable copies.
 
-### 7a. Treat Paseo-hosted Pi launch as an explicit-adapter boundary
+### 7a. Keep Paseo outside the authority chain
 
-Paseo 0.6.1 launches Pi in RPC mode and can pass extension paths to Pi, but its observed default launch supplied neither project approval nor the managed adapter path. The resulting session exposed only built-in tools, so the presiding workflow truthfully returned the manual packet even though the adapter was installed.
+Direct Pi proves ordinary installed-plugin activation first. Then one fresh and one resumed Paseo-managed Pi session must observe the same installed plugin through Pi's ordinary package/extension environment, without a provider-command override or OSGK launch arguments. Each checks registration before dispatch; the fresh session completes one bounded isolated review, and the resumed session proves ordinary persistence of plugin availability without a persistent review child/session.
 
-The minimum correction is for the Paseo Pi-provider launch to pass the exact workspace `.pi/extensions/osgk-isolated-review.ts` projection as an explicit extension when that managed file is present and verified. The launch must fail closed on a missing, drifting, or different path and must not add `--approve`, discover arbitrary project extensions, mutate Pi settings, or make the packet select an extension. Evidence must start a new Paseo-managed worktree session, observe the registered tool before review, dispatch one isolated reviewer, and preserve the existing provider, model, packet, child, web, cleanup, and fallback contracts.
-
-Alternatives rejected: blanket `--approve`, global extension installation, copying the adapter outside the workspace, teaching the adapter to self-register after startup, or accepting manual fallback as successful Paseo compatibility.
+If Paseo suppresses ordinary installed packages, preserve exact host/version/launch evidence and stop for owner consideration unless an already-supported tiny configuration correction lies inside reviewed scope. Do not fall back to a wrapper. The prior failed Paseo session remains evidence that project-local discovery was insufficient, while native Pi isolation evidence remains valid. Paseo lifecycle metadata exposed by `pi-subagents` is recorded only as a future observation opportunity; visualization is nonblocking and cannot weaken isolation.
 
 ### 8. Require Fresh Reader without enlarging the primitive
 
@@ -133,11 +131,11 @@ No API key, browser cookie, arbitrary endpoint, direct URL fetch, ambient proxy,
 
 Record installed and current Pi identity, source, trust mode, and a fresh no-session run. Show root `AGENTS.md`, both shared skill families, exact OpenSpec status/preflight, repository-backed lifecycle state, and one governed Explore lookup with current web evidence and source provenance. Expected result: `.agents/skills` works and `.pi/skills` plus `selectedTools` remain unnecessary. Discovery failure stops for Change Update and renewed review.
 
-### Automated Evidence 2: Focused deterministic boundary checks
+### Automated Evidence 2: Bounded `pi-subagents` decision probe
 
-Check only the narrow schema, rejection of agent/tool/cwd/task widening, one no-session child, unavailable write/edit/shell paths, packet confinement, malformed output, nonzero exit, timeout/cancellation, cleanup, and clean tree/checkpoint. If no adapter is needed, adapter installation tests are not built.
+Inspect the pinned package/source and run one restricted programmatic probe covering only the material Route A boundaries: fixed public schema, prohibited inputs unavailable, one fresh child/no resume, fixed cwd/frozen packet/provider/profile, read-only tools, Stage 1-only web, labeled result/termination, and timeout/cancellation/failure/cleanup. Record the first automatic-rejection condition if one occurs and stop testing Route A.
 
-### Automated Evidence 3: One integrated Pi review journey
+### Automated Evidence 3: One integrated selected-plugin journey
 
 Preserve the first admitted journey as `invalid`. After the exact `AuthCheck` correction and focused requalification pass, run one new-identity successor journey in a representative bounded Pi workflow, invoking Stage 1 and the separate Fresh Reader profile where their real triggers apply. Inspect tree/checkpoint, processes, tools, packet identities, session flags, configuration facts, labeled outputs, termination, and cleanup. Each invocation must create exactly one fresh read-only child. A further semantic failure stops; no additional successor is permitted.
 
@@ -149,9 +147,9 @@ Inject one controlled child failure and verify termination, cleanup, and return 
 
 Start from a fresh non-Pi checkpoint, resume in fresh Pi with repository state and ordinary Direction only, perform the representative bounded workflow including applicable review profiles or truthful fallback, then checkpoint and resume in another fresh environment without Pi history.
 
-### Automated Evidence 6: Conditional adapter projection and focused regression
+### Automated Evidence 6: Plugin activation and focused regression
 
-If an adapter exists, run focused containment plus existing Toolkit Sync inventory, install, recognized-current upgrade, collision/drift, removal/recovery, and cold-discovery checks. Otherwise prove those surfaces unchanged. Run focused existing regressions for Codex review, manual fallback, generated workflow integrity, and installation safety.
+Prove exact installed-package/protocol detection and refusal without automatically changing global state. Prove ordinary direct-Pi activation, then fresh and resumed Paseo-hosted activation without a custom provider command. Run focused regressions for the selected child implementation, Codex review, manual fallback, generated workflow integrity, Toolkit Sync detection, and installation safety.
 
 ### Human Acceptance 1: Pi compatibility outcome and limitation
 
@@ -163,7 +161,7 @@ After Change Review, the owner confirms that the result contains no generic orch
 
 ## Risks / Trade-offs
 
-- **Pi extension trust is host-level rather than sandboxed** → expose one fixed schema, keep project-local installation explicit, eliminate shell/write tools from the child, test bypasses, and avoid claiming a security sandbox.
+- **Pi plugin trust is host-level rather than sandboxed** → expose one fixed schema, keep project-local installation explicit, eliminate shell/write tools from the child, test bypasses, and avoid claiming a security sandbox.
 - **Stage 1 web access adds external evidence and prompt-injection risk** → expose only sanctioned public search/read, exclude private/authenticated access and downloads, require source provenance, keep external claims separate from local proof, and fail closed if Pi cannot provide the bounded capability.
 - **Adapted third-party search code can drift or widen silently** → pin `pi-web-access@0.27.0` by integrity, retain attribution, copy only the audited Codex-auth path into the repository-owned adapter, test the source boundary, and require reviewed requalification for any upstream or request-contract change.
 - **Model/reasoning “actual” may be unobservable** → separate requested/selected/observed, narrow the claim, and fail closed when the claim depends on unavailable evidence.
@@ -176,8 +174,8 @@ After Change Review, the owner confirms that the result contains no generic orch
 
 1. Freeze and qualify the first-tranche apparatus without changing normative support claims.
 2. Run ordinary discovery and constrained Stage 1 qualification.
-3. Select exactly one reviewed branch: configuration-only mapping, one narrow adapter, or fail-closed stop.
-4. On a passing branch, update canonical standards/spec-owned surfaces, then conditional distribution/Toolkit Sync surfaces and documentation.
+3. Inspect and probe `pi-subagents`; select Route A only if every material boundary passes, otherwise record the reason and select Route B automatically.
+4. Package the selected internal implementation behind the same installed Pi-native OSGK plugin and project protocol handshake; remove duplicate project-local executable projection unless separately justified.
 5. Run conformance, adversarial, cold-resumption, real-workflow, focused regression, and documentation checks.
 6. Roll back through ordinary Git restoration of change-owned files. Installation canaries use existing Toolkit Sync recovery; no global Pi state is mutated by this change.
 

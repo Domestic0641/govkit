@@ -202,3 +202,10 @@ grants no acceptance or completion authority.
   and never expands from read output, the adapter consumes the canonical
   profile marker, the complete 2025 MIT notice is present, focused tests execute
   failure and mixed-source cases, and live command/result evidence is recorded.
+
+## Owner resolution of hosted architecture decision
+
+- **Source:** Owner architectural Direction following the Paseo-host Plan Review stop.
+- **Disposition:** The custom Paseo provider-command wrapper is rejected as the default. Route precedence is fixed: bounded `pi-subagents` qualification, then automatic fallback to packaging the existing narrow adapter as one installed Pi-native OSGK plugin. A wrapper is unavailable unless both routes are disproved and a later reviewed owner decision selects it.
+- **Preserved evidence:** The failed Paseo session proves project-local adapter discovery is insufficient in hosted RPC entry. Successful native Pi isolation and adapter behavior remain applicable because activation/distribution, not child semantics, failed.
+- **Route:** Change Update, renewed Plan Review, then—only if stable—the already-authorized bounded Execute sequence.

@@ -290,30 +290,36 @@ dispatch contracts.
 
 ## ADDED Requirements
 
-### Requirement: Pi support remains bounded by qualification evidence
+### Requirement: Pi support remains bounded by plugin and child qualification evidence
 
-OSGK SHALL claim automatic Pi isolated Stage 1 and Fresh Reader support only for the exact Pi package line, trust configuration, `openai-codex` provider/model configuration, registered mechanism, and repository/tool boundary that pass their governed qualification. For a qualified non-interactive host, the recorded configuration SHALL include the host and version plus independently observed registration of the exact managed adapter supplied through Pi's explicit extension-path input. Host startup that omits the adapter SHALL be an unsupported configuration, not successful automatic-review compatibility. Every Pi profile SHALL explicitly select `openai-codex`; no other provider may be inferred, substituted, or supported. Requested, selected, and observable provider identity SHALL be recorded, and mismatch or unavailability SHALL fail closed through the role's existing fallback. The frozen manual Stage 1 packet and unavailable-reader limitation SHALL remain available. Both profiles SHALL use the same narrow sanctioned primitive, with separate role packets, model policy, outputs, and failure consequences and without new lifecycle or runtime architecture.
+OSGK SHALL claim automatic Pi isolated Stage 1 and Fresh Reader support only when one installed Pi-native OSGK plugin exposes the fixed governed interface and validates a compatible project-owned protocol/profile state. The plugin SHALL explicitly select `openai-codex`, preserve profile-owned model/reasoning selection, fixed cwd and packet, read-only containment, Stage 1-only sanctioned web, truthful requested/selected/observable facts, one labeled advisory, termination, timeout, cancellation, failure, cleanup, and manual fallback.
 
-#### Scenario: Qualification passes within the narrow boundary
-- **WHEN** the complete Pi discovery, containment, adversarial, failure, resumption, and bounded real-workflow evidence passes for the declared configuration
-- **THEN** the Pi profile records the supported configuration, mechanism, evidence limits, and requalification triggers without claiming Codex automation parity
+The internal child route SHALL be selected by precedence: first bounded qualification of a restricted programmatic `pi-subagents` primitive; automatically fall back to the existing qualified fresh-`AgentSession` implementation on any material rejection condition. Neither route SHALL expose generic subagent behavior to OSGK. Paseo MAY host or later observe Pi children but SHALL NOT enter the governance authority chain.
 
-#### Scenario: Paseo-hosted Pi registers isolated review
-- **WHEN** a qualified Paseo version launches Pi with the identity-verified managed adapter as its explicit extension path
-- **THEN** the session observes `osgk_isolated_review` before dispatch and may use the existing Pi profile contract without granting blanket project trust
+#### Scenario: pi-subagents passes the bounded decision test
+- **WHEN** source/API evidence and one proportionate probe prove all consequential contracts and structurally exclude prohibited generic inputs and lifecycle paths
+- **THEN** the OSGK plugin pins that compatibility boundary and uses pi-subagents only internally
 
-#### Scenario: Paseo-hosted Pi omits isolated review
-- **WHEN** a Paseo-managed Pi session exposes only built-in tools because no managed adapter path was supplied
-- **THEN** the workflow records the hosted-launch configuration gap, returns the frozen manual packet, and makes no automatic-review support claim
+#### Scenario: pi-subagents is automatically rejected
+- **WHEN** prohibited behavior remains reachable, one consequential contract cannot be enforced or observed truthfully, Fresh Reader inherits web, write/edit/unrestricted shell is required, or adoption requires a fork, broad modification, large compatibility machinery, or material complexity
+- **THEN** the change records the first sufficient reason, performs no redesign of pi-subagents, and selects the existing narrow adapter implementation
+
+#### Scenario: Direct Pi activates the installed plugin
+- **WHEN** compatible OSGK project state and the exact plugin are present for ordinary terminal Pi
+- **THEN** `osgk_isolated_review` registers without OSGK-specific launch arguments and may dispatch exactly one governed child
+
+#### Scenario: Paseo hosts ordinary Pi plugin loading
+- **WHEN** a fresh or resumed Paseo-managed Pi session uses Pi's ordinary installed package environment
+- **THEN** it observes the same registered plugin without a custom provider-command wrapper; the fresh session may complete one bounded review and resume creates no persistent review path
+
+#### Scenario: Paseo suppresses installed packages
+- **WHEN** a supported fresh test shows the host does not expose Pi's ordinary installed plugin environment
+- **THEN** the change preserves the exact host limitation and returns it for owner consideration without introducing a wrapper workaround
+
+#### Scenario: Visualization is unavailable
+- **WHEN** Pi or pi-subagents lifecycle metadata is insufficient for Paseo's Subagents UI
+- **THEN** compatibility may still pass because visualization is nonblocking and no isolation or scope is weakened to obtain it
 
 #### Scenario: Qualification requires broader architecture
-- **WHEN** the smallest supported Pi mechanism cannot satisfy the required semantics without a generic worker framework, broker, daemon, persistent orchestration, cross-harness dispatch, or broad CLI framework
-- **THEN** implementation stops, preserves the gap evidence, retains the manual fallback, and returns the broader question for separate owner consideration
-
-#### Scenario: Pi Fresh Reader is qualified separately
-- **WHEN** the Pi Stage 1 primitive passes its boundary checks
-- **THEN** Documentation still proves the Fresh Reader's automatic model policy, restricted documentation packet, comprehension-only result, one-shot termination, failure behavior, and unavailable-reader limitation before claiming support
-
-#### Scenario: Pi Fresh Reader needs a broader mechanism
-- **WHEN** Pi Fresh Reader cannot use the same narrow primitive without distinct runtime architecture or broader tools
-- **THEN** the change stops with the limitation and does not claim the confirmed Pi compatibility outcome complete
+- **WHEN** neither internal route can satisfy the fixed plugin contract within the reviewed boundary
+- **THEN** implementation stops with manual fallback and requires a separately reviewed owner decision before any Paseo wrapper or other architecture
