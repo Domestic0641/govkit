@@ -54,7 +54,7 @@
 
 ## 5. Final Real-Environment Check
 
-- [ ] 5.1 After every preceding delivery task passes, have an owner-authorized
+- [x] 5.1 After every preceding delivery task passes, have an owner-authorized
   operator use one managed-work-laptop session for a tiny disposable round-trip
   of a path containing spaces and the supported identifier-token contract,
   immediately followed by the ordinary preflight entry path with the standard

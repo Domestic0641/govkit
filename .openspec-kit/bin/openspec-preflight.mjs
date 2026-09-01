@@ -181,7 +181,9 @@ export function run(command, commandArgs, checked = true, options = {}) {
   const spawnedArgs = commandScript
     ? ['/d', '/s', '/v:off', '/c', serializeWindowsCommand(command, commandArgs)]
     : commandArgs;
-  const result = spawn(spawnedCommand, spawnedArgs, { cwd: options.cwd ?? projectRoot, encoding: 'utf8', env });
+  const spawnOptions = { cwd: options.cwd ?? projectRoot, encoding: 'utf8', env };
+  if (commandScript) spawnOptions.windowsVerbatimArguments = true;
+  const result = spawn(spawnedCommand, spawnedArgs, spawnOptions);
   if (result.error || (checked && result.status !== 0)) {
     const details = {
       failedContract: `command:${commandArgs.join(' ')}`,

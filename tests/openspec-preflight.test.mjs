@@ -69,6 +69,7 @@ test('Windows cmd invocation uses the restricted deterministic command contract'
     '""C:\\Program Files\\npm\\openspec.cmd" status --change valid-name --json"',
   ]);
   assert.equal(observed.options.env.ComSpec, 'C:\\Windows\\System32\\cmd.exe');
+  assert.equal(observed.options.windowsVerbatimArguments, true);
 });
 
 test('Windows cmd serialization rejects unsupported paths and dynamic tokens', () => {
@@ -104,12 +105,14 @@ test('non-Windows execution stays on the direct path', () => {
   run('/usr/bin/openspec', ['--version'], true, {
     platform: 'linux',
     env: {},
-    spawnSyncFn: (command, args) => {
-      observed = { command, args };
+    spawnSyncFn: (command, args, options) => {
+      observed = { command, args, options };
       return { status: 0, signal: null, stdout: '1.8.0\n', stderr: '' };
     },
   });
-  assert.deepEqual(observed, { command: '/usr/bin/openspec', args: ['--version'] });
+  assert.equal(observed.command, '/usr/bin/openspec');
+  assert.deepEqual(observed.args, ['--version']);
+  assert.equal('windowsVerbatimArguments' in observed.options, false);
 });
 
 test('exact required version passes after contracts pass', async () => {
