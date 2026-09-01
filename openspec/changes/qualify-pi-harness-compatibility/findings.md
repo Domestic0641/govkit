@@ -255,6 +255,17 @@ grants no acceptance or completion authority.
 - **Correction:** Bind every current identity surface and the exact qualified checkpoint to annotated tag `v1.5.4`; publish only that tag, verify it canonically, explicitly upgrade the user Pi package, then run the pending direct/Paseo evidence. Preserve all historical tags and evidence.
 - **Boundary:** No branch push, merge, GitHub Release, npm publication, force operation, other ref, credential/trust/provider/Paseo configuration mutation, acceptance, or completion.
 
+## Human Change Review of two end-to-end Pi sessions
+
+### PI-CHANGE-S1-004 — empty Fresh Reader payload is admitted as a valid result
+
+- **Source:** Human-entry Change Review of Pi session `01a05cdc-faf4-78f8-ac64-70742d630fa0`, supplied by the owner after two end-to-end governed changes.
+- **Observed:** The final `fresh-reader` invocation completed in 3.069 seconds and returned exactly `Fresh Reader Result:` with no substantive payload. The adapter admitted it because output validation requires only the label prefix and maximum size.
+- **Assessment:** Blocking local implementation defect. Plugin loading, child creation, termination, cleanup, and label routing succeeded, but an empty labeled result does not satisfy the fixed profile's requirement to return one comprehension result and cannot support documentation evidence. The defect is bounded to shared child-output admission and its focused tests; it changes no plan, roadmap, profile, provider/model, web, timeout, dependency, release, or acceptance meaning.
+- **Disposition:** Accept as an implementation-only correction within the stable plan.
+- **Required correction:** Reject a label followed only by whitespace for both Stage 1 and Fresh Reader, preserve the existing maximum-size and exact-label checks, and add focused known-answer coverage for empty and non-empty labeled payloads. Reuse the two session records without rerunning either completed end-to-end change; repeat only the affected child-output admission check.
+- **Route:** Change Execute remediation -> originating Change Review. Current review authority does not authorize implementation.
+
 ### PI-EXEC-RELEASE-001 — published patch tag disagrees with plugin identity
 
 - **Observed:** Immutable `v1.5.1` points to `b3a13c1`, while its protocol, preflight, documentation, and plugin constant name `v1.6.0`.

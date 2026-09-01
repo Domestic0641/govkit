@@ -830,6 +830,18 @@ owner. Automated Evidence 6 is supported within the stated Pi 0.84.4,
 `openai-codex`, `v1.5.4`, and Paseo-hosted conditions. Human Acceptance remains
 pending independent Change Review.
 
+## Human Change Review evidence from two end-to-end Pi changes
+
+The owner supplied Pi sessions `01a05cd5-ad78-7259-aa03-50d350966e09` for `close-plan-review-obligation-and-terminal-evidence-gaps` and `01a05cdc-faf4-78f8-ac64-70742d630fa0` for `route-kit-owned-improvements-to-canonical-source`. Both sessions used `openai-codex/gpt-5.6-sol`, completed their governed changes, obtained explicit Human Acceptance, synchronized accepted specifications, archived once, committed clean checkpoints `3c8f00b` and `81de36c`, and returned completion footers. The archived change records preserve their review findings, remediation, validation, acceptance, and limitations.
+
+The first session made one installed-plugin Stage 1 call. It completed in 143.681 seconds and returned a substantive labeled advisory that identified three material delivery defects later corrected before acceptance. The second session made two ordinary web searches, three result-scoped reads, two Stage 1 calls, and three Fresh Reader calls. One ordinary search reached its 60-second operation timeout and returned a bounded tool error; unrelated governed work continued, and a later agent-selected search succeeded without provider fallback. All five isolated calls terminated below the ten-minute ceiling. Their substantive results exposed plan, delivery, and documentation defects that were dispositioned and corrected. No session record shows a broad upstream tool, copied-web fallback, persistent review child, or timeout diagnostic beyond the reviewed coarse boundary.
+
+These observations support installed-plugin activation, ordinary bounded web behavior, cited reading, repeated Stage 1 and Fresh Reader dispatch, useful advisory findings, termination, and complete repository-backed lifecycle work under Pi 0.84.4, `openai-codex`, and installed OSGK `v1.5.4`. They supplement rather than replace the recorded fresh/resumed Paseo proof. They do not independently expose actual child reasoning identity or credential contents.
+
+One final Fresh Reader call returned only `Fresh Reader Result:` and was admitted. Source inspection confirms child-output validation checks the required prefix and maximum size but not non-whitespace content after the label. `PI-CHANGE-S1-004` therefore blocks acceptance readiness until a bounded implementation correction rejects empty labeled payloads. The other session evidence remains valid; neither end-to-end change needs rerun.
+
+Review diagnostics reconfirmed OpenSpec 1.8.0 health, 56/56 task completion, strict change validity, and archive applicability: the modified governed-review delta preserves all 28 accepted scenario identities and contains 45 reviewed scenarios. A focused local adapter test could not run in the source worktree because ignored `node_modules/` and `pi-web-access/openai-search.ts` were absent; this is the already documented prepared-dependency condition, not contradictory implementation evidence. The immutable `v1.5.4` release and both supplied installed-plugin sessions demonstrate successful dependency loading. No dependency installation was performed during this read-only review.
+
 ## Change Review of `v1.5.4` delivery
 
 Automatic Change Review entered from Execute checkpoint `77c2259`. Coverage is
