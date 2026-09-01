@@ -234,6 +234,13 @@ grants no acceptance or completion authority.
 - **Preserved meaning:** The ten-minute ceiling, parent cancellation, cleanup, web budgets, policy facade, provider/model restrictions, broad-tool exclusion, fallback behavior, standalone outcome, roadmap relationship, and Human Acceptance meaning remain unchanged.
 - **Route:** Change Update -> renewed Plan Review -> Change Execute -> Change Review.
 
+### PI-EXEC-RELEASE-002 — dependency-backed candidate needs a successor release identity
+
+- **Source:** Execute stop after dependency-backed local implementation and proof at `26096c2`.
+- **Disposition:** Owner authorized Change Update to select a successor immutable tag and publication/upgrade sequence. Select `v1.5.4`, the next unused patch after immutable `v1.5.3`.
+- **Correction:** Bind every current identity surface and the exact qualified checkpoint to annotated tag `v1.5.4`; publish only that tag, verify it canonically, explicitly upgrade the user Pi package, then run the pending direct/Paseo evidence. Preserve all historical tags and evidence.
+- **Boundary:** No branch push, merge, GitHub Release, npm publication, force operation, other ref, credential/trust/provider/Paseo configuration mutation, acceptance, or completion.
+
 ### PI-EXEC-RELEASE-001 — published patch tag disagrees with plugin identity
 
 - **Observed:** Immutable `v1.5.1` points to `b3a13c1`, while its protocol, preflight, documentation, and plugin constant name `v1.6.0`.

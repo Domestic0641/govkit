@@ -716,3 +716,24 @@ states the dependency ownership, loaded-resource boundary, policy ownership,
 and timeout relationship in the reader's decision order without duplicating
 the canonical review procedure. No further Fresh Reader trigger applies to
 this bounded package note.
+
+## Owner-authorized successor release decision
+
+After Execute checkpoint `26096c2` proved the dependency-backed candidate
+locally, the owner authorized Change Update to select a successor immutable tag
+and publication/upgrade sequence. The selected identity is `v1.5.4`, the next
+unused patch after immutable `v1.5.3`. This preserves every historical tag and
+keeps the existing annotated-tag release channel rather than introducing
+another version source.
+
+The authorized sequence is Change Update, Plan Review, Change Execute, and
+Change Review. After stable review, Execute may make all current identity
+surfaces agree on `v1.5.4`, run complete existing release qualification, create
+and push only annotated tag `v1.5.4`, verify tag object/commit/tree/dependencies/
+protocol from a fresh canonical checkout, explicitly upgrade the user Pi
+package to the exact Git pin, and perform the pending direct and fresh/resumed
+Paseo proof. It must stop on dirty state, mismatch, failed qualification,
+ambiguous destination, failed canonical verification, partial installation, or
+incompatible post-upgrade preflight. No branch push, merge, GitHub Release, npm
+publication, force operation, other ref effect, credential/trust/provider/Paseo
+configuration mutation, acceptance, or completion is included.
