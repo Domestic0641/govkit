@@ -21,12 +21,12 @@ test('one canonical owner-selection authority exposes supported Codex choices', 
   assert.doesNotMatch(standard, /producer-reviewer-map/);
 });
 
-test('selection precedence is current Direction, controlling plan, then owner question', async () => {
+test('selection precedence is controlling plan, current Direction when silent, then owner question', async () => {
   const standard = await readFile(profilePath, 'utf8');
   const current = standard.indexOf('current owner Direction');
   const plan = standard.indexOf('currently controlling approved plan');
   const ask = standard.indexOf('Which model and reasoning level should I use');
-  assert.ok(current > 0 && plan > current && ask > plan);
+  assert.ok(plan > 0 && current > plan && ask > current);
   assert.match(standard, /do not\s+ask again/);
   assert.match(standard, /Human entry and context-integrated Stage 1[\s\S]*ask\s+no reviewer-model question/);
   assert.match(standard, /ambiguous or unsupported interactive answer stops before dispatch/);
@@ -44,12 +44,11 @@ test('optional plan selection is readable, scoped, validated, and not inherited'
   assert.match(planReview, /validate its one model\/reasoning pair against the active harness/);
 });
 
-test('current owner override and frozen evidence conflict have distinct routes', async () => {
+test('current owner selection and frozen evidence conflict have distinct routes', async () => {
   const standard = await readFile(profilePath, 'utf8');
-  assert.match(standard, /current explicit owner choice normally overrides the plan/);
-  assert.match(standard, /record\s+names the override/);
-  assert.match(standard, /frozen by an experiment or\s+another protected evidence contract/);
-  assert.match(standard, /Route the\s+conflict through the plan or evidence correction mechanism/);
+  assert.match(standard, /current explicit owner choice does not silently override a controlling-plan/);
+  assert.match(standard, /When the plan is silent, the current exact\s+choice governs/);
+  assert.match(standard, /Route a conflict through the plan or evidence correction mechanism/);
 });
 
 test('producer configuration cannot select a reviewer and no current-config helper remains', async () => {
@@ -83,12 +82,12 @@ test('Fresh Reader is separate, automatic, Terra low, and plan-independent', asy
   assert.match(standard, /skipped independent check and its\s+limitation/);
 });
 
-test('review consumers remain thin and automatic isolation remains internal-only', async () => {
+test('review consumers remain thin and delegate automatic isolation to the canonical harness mechanism', async () => {
   for (const [name, path] of Object.entries(workflowPaths)) {
     const workflow = await readFile(path, 'utf8');
     assert.match(workflow, /profile standard/);
-    assert.match(workflow, /exactly one\s+internal subagent/);
-    assert.match(workflow, /Never launch\s+another harness or\s+agent CLI/);
+    assert.match(workflow, /canonical\s+active-harness mechanism/);
+    assert.match(workflow, /mapped mechanism is unavailable/);
     assert.doesNotMatch(workflow, /current owner Direction[\s\S]*controlling approved plan[\s\S]*Which model/, `${name} duplicates precedence`);
     assert.doesNotMatch(workflow, /codex-current-config\.mjs/, `${name} couples producer discovery`);
   }

@@ -117,7 +117,7 @@ with these exact values:
    report. Apply the standard's canonical triggers to the stable packet. When
    dispatch is required, select the shared `fresh-reader` profile, which owns
    exact harness selection independently of producer or passage
-   complexity. Use one context-isolated read-only subagent with the governing
+   complexity. Use the canonical active-harness mechanism with the governing
    agent's risk-specific comprehension questions. When no suitable isolated
    reader is available, record the skipped check and limitation; do not
    substitute another same-context reread. Record the standard's evidence

@@ -58,7 +58,8 @@ outside the governed change.
 OpenSpec 1.8 generates repository-local skills into the public discovery root
 for each prescribed tool. The compatibility contract lists `codex` and `pi` as
 supported and selects `codex` for source generation. Codex discovers
-`.agents/skills`; Pi discovers `.pi/skills`. Unknown, global-only, empty, or
+`.agents/skills`; current trusted Pi 0.84.4 also discovers `.agents/skills`.
+Unknown, global-only, empty, or
 unqualified tool selections fail closed.
 
 The source repository directly generates the selected upstream workflows into
@@ -77,6 +78,16 @@ projection. They do not mutate global tool configuration. Use the installed
 [install and upgrade page](getting-started.md) to reach the canonical
 repository's complete target qualification, approval, checkpoint, and recovery
 instructions.
+
+Pi compatibility is separate from OpenSpec source-tool selection. Keep
+`selectedTools: ["codex"]`; do not duplicate generated or Governance Kit
+skills into `.pi/skills`. Qualified automatic Pi Stage 1 and Fresh Reader need
+Pi 0.84.4, explicit project trust, ready `openai-codex` OAuth, and the explicitly user-installed canonical OSGK Git package pinned at `v1.5.3` and compatible project protocol. The read-only Pi compatibility preflight reports missing or incompatible state and the exact `pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.3` instruction. Toolkit Sync installs the project protocol but never installs Pi packages, changes credentials, grants trust, or edits global Pi configuration. Pi Stage 1 accepts the canonical Luna/Terra/Sol ×
+low/medium/high/xhigh reviewer choices and uses the same authenticated Codex
+hosted-search route for bounded public research; it never fetches arbitrary
+URLs or falls back to another provider. Fresh Reader consumes the canonical
+Terra-low pair and receives no web tools. Ordinary governed Pi Explore may use
+an explicitly granted web route independently of those isolated profiles.
 
 ## Preserve the generated workflow profile
 

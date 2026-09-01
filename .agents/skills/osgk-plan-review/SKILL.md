@@ -114,11 +114,11 @@ with these exact values:
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For automatic isolation apply the shared contained-packet procedure. It
    resolves the applicable owner-selected configuration through the profile
-   standard immediately before packet freeze, then dispatches exactly one
-   internal subagent of the active harness. Never launch another harness or
-   agent CLI. If internal dispatch is unavailable, stop with the frozen manual
-   packet and later validate its returned identity and output contract. The
-   reviewer remains read-only and one-shot.
+   standard immediately before packet freeze, then uses the canonical
+   active-harness mechanism in the shared contained-packet procedure. If the
+   mapped mechanism is unavailable, stop with the frozen manual packet and
+   later validate its returned identity and output contract. The reviewer
+   remains read-only and one-shot.
 4. Apply the shared Stage 1 inspection checklist, including its Plan Review
    roadmap/owner objective-to-change-outcome, change-outcome-to-plan, and credible simpler-complete-
    alternative check. Preserve reviewer and Explore findings with stable
