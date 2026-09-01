@@ -905,3 +905,11 @@ acceptable. Acceptance is not inferred.
 **Result: passed.** The same owner confirmation accepts the installed Pi-native plugin, exact pinned upstream dependency/private-import stop, narrow policy facade, no generic orchestration, unchanged OpenSpec source-tool selection, no `.pi/skills` duplication, and exact qualified support boundary as minimum-sufficient. This acceptance grants no completion, archive, roadmap, push, publication, release, or other external authority.
 
 The reviewed delivery is accepted and eligible for Change Complete.
+
+## Completion
+
+**Result: passed.** After the owner instructed “complete,” exact OpenSpec 1.8.0 preflight, Status, Apply, Archive Instructions, strict validation, task progress, delta inventory, acceptance, findings, archive collision, and Git guards passed. All 56 tracked tasks were complete. The reviewed `skip_specs` conclusion remained inapplicable because the change contains four added requirements and one modified requirement across four accepted capabilities.
+
+`openspec archive qualify-pi-harness-compatibility --json --yes` ran exactly once and returned structured success. It synchronized four added requirements and one modified requirement into `distribution-boundary`, `governed-review`, `openspec-runtime-integration`, and `toolkit-installation`, then moved the change to `openspec/changes/archive/2026-09-01-qualify-pi-harness-compatibility/`. No requirement was removed or renamed, and no warning was reported. Post-archive inspection confirmed the active path is absent, the archive exists, and all 19 remaining OpenSpec items pass strict validation.
+
+The archive contains one same-directory `design.md` link to `proposal.md`, which remains valid, and one external GitHub source link, which requires no rewrite. No roadmap effect applies because the accepted change is standalone. OpenSpec's synchronized files carried one extra blank EOF line each; completion removed only those four validation-only blank lines, after which `git diff --check` passed. No implementation, roadmap, push, publication, release, installation, or successor action was performed.
