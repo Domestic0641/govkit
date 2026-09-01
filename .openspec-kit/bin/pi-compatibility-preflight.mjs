@@ -28,7 +28,7 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnS
 }
 
 function result(status, protocol, reason, piVersion = null) {
-  const installSpec = protocol?.plugin?.installSpec ?? 'git:github.com/Domestic0641/openspec-governance-kit@v1.5.3';
+  const installSpec = protocol?.plugin?.installSpec ?? 'git:github.com/Domestic0641/openspec-governance-kit@v1.5.4';
   return {
     schema: 'osgk-pi-compatibility-preflight/v1',
     status,

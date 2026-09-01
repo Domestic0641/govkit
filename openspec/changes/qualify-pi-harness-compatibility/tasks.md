@@ -81,7 +81,7 @@
 
 ## 11. Publish and activate the dependency-backed successor
 
-- [ ] 11.1 Change every current protocol, plugin, preflight, installed-user guidance, standard, and focused-test identity from `v1.5.3` to `v1.5.4`; preserve historical evidence and immutable tags unchanged. Prove candidate-wide source/tag consistency before any external effect.
+- [x] 11.1 Change every current protocol, plugin, preflight, installed-user guidance, standard, and focused-test identity from `v1.5.3` to `v1.5.4`; preserve historical evidence and immutable tags unchanged. Prove candidate-wide source/tag consistency before any external effect.
 - [ ] 11.2 Run the complete existing `osgk-release` qualification at the exact candidate checkpoint. Stop on dirty state, identity mismatch, failed qualification, ambiguous remote, or unexpected destination.
 - [ ] 11.3 Create and push only immutable annotated tag `v1.5.4`; push no branch or other ref, create no GitHub Release or npm publication, and perform no force operation. Verify tag object, commit, tree, package dependency installation, protocol identity, focused regressions, strict OpenSpec, and diff cleanliness from a fresh canonical checkout.
 - [ ] 11.4 Explicitly upgrade the user Pi package to `git:github.com/Domestic0641/openspec-governance-kit@v1.5.4`, run the read-only compatibility preflight, and stop on incompatible or partial state without changing credentials, trust, provider configuration, or Paseo configuration.

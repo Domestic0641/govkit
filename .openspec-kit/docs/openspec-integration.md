@@ -82,7 +82,7 @@ instructions.
 Pi compatibility is separate from OpenSpec source-tool selection. Keep
 `selectedTools: ["codex"]`; do not duplicate generated or Governance Kit
 skills into `.pi/skills`. Qualified automatic Pi Stage 1 and Fresh Reader need
-Pi 0.84.4, explicit project trust, ready `openai-codex` OAuth, and the explicitly user-installed canonical OSGK Git package pinned at `v1.5.3` and compatible project protocol. The read-only Pi compatibility preflight reports missing or incompatible state and the exact `pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.3` instruction. Toolkit Sync installs the project protocol but never installs Pi packages, changes credentials, grants trust, or edits global Pi configuration. Pi Stage 1 accepts the canonical Luna/Terra/Sol ×
+Pi 0.84.4, explicit project trust, ready `openai-codex` OAuth, and the explicitly user-installed canonical OSGK Git package pinned at `v1.5.4` and compatible project protocol. The read-only Pi compatibility preflight reports missing or incompatible state and the exact `pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.4` instruction. Toolkit Sync installs the project protocol but never installs Pi packages, changes credentials, grants trust, or edits global Pi configuration. Pi Stage 1 accepts the canonical Luna/Terra/Sol ×
 low/medium/high/xhigh reviewer choices and uses the same authenticated Codex
 hosted-search route for bounded public research; it never fetches arbitrary
 URLs or falls back to another provider. Fresh Reader consumes the canonical

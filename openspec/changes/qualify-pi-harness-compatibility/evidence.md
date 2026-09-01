@@ -737,3 +737,23 @@ ambiguous destination, failed canonical verification, partial installation, or
 incompatible post-upgrade preflight. No branch push, merge, GitHub Release, npm
 publication, force operation, other ref effect, credential/trust/provider/Paseo
 configuration mutation, acceptance, or completion is included.
+
+## `v1.5.4` identity implementation and release stop
+
+Every current protocol, plugin constant, compatibility-preflight fallback,
+installed-user package instruction, isolated-profile standard, integration
+guide, and focused test now names `v1.5.4`. Repository-wide inspection found no
+remaining current `v1.5.3` identity outside the change's explicitly historical
+records. The exact local and canonical `v1.5.4` tag were absent before work.
+Focused Pi adapter tests passed 16/16, including protocol and missing-package
+instructions.
+
+The combined focused release check then stopped before release qualification:
+`tests/release-command.test.mjs` failed its inventory assertion because existing
+`tests/plan-review-preflight-task.test.mjs` is not scheduled by
+`scripts/test-inventory.mjs`. This is an unrelated release-evidence dependency,
+not a `v1.5.4` identity defect. The reviewed sequence explicitly stops on a
+failed qualification and does not authorize repairing unrelated release
+inventory. No annotated tag was created or pushed, no user package was
+upgraded, and no credential, trust, provider, Paseo, branch, GitHub Release, npm,
+or other external state changed.

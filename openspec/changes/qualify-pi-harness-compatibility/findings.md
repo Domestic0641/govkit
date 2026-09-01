@@ -234,6 +234,13 @@ grants no acceptance or completion authority.
 - **Preserved meaning:** The ten-minute ceiling, parent cancellation, cleanup, web budgets, policy facade, provider/model restrictions, broad-tool exclusion, fallback behavior, standalone outcome, roadmap relationship, and Human Acceptance meaning remain unchanged.
 - **Route:** Change Update -> renewed Plan Review -> Change Execute -> Change Review.
 
+### PI-EXEC-RELEASE-003 — release inventory omits an existing test
+
+- **Source:** Focused pre-publication check after current identity surfaces moved to `v1.5.4`.
+- **Result:** `tests/release-command.test.mjs` failed its exact inventory assertion because existing `tests/plan-review-preflight-task.test.mjs` is absent from `scripts/test-inventory.mjs`.
+- **Disposition:** Blocked outside this correction's exact release-identity effects. The reviewed sequence requires a stop on failed qualification and grants no authority to change unrelated release inventory.
+- **Preserved:** No tag was created or pushed, no user package was upgraded, and no Paseo or global configuration changed. The 16 focused Pi adapter tests passed.
+
 ### PI-EXEC-RELEASE-002 — dependency-backed candidate needs a successor release identity
 
 - **Source:** Execute stop after dependency-backed local implementation and proof at `26096c2`.
