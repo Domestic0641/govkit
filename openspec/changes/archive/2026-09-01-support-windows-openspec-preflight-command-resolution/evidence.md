@@ -162,3 +162,23 @@ supported within its recorded conditions. The owner explicitly approved Human
 Acceptance 1 and Human Acceptance 2 on 2026-09-01. The delivery is accepted and
 eligible for Change Complete; this review does not perform completion or
 archive.
+
+## Completion
+
+- **Owner authority:** “complete and merge” on 2026-09-01, after explicit
+  approval of Human Acceptance 1 and Human Acceptance 2.
+- **OpenSpec admission:** Exact-version 1.8.0 existing-change preflight passed
+  immediately before archive.
+- **Archive result:** Structured archive succeeded as
+  `2026-09-01-support-windows-openspec-preflight-command-resolution` with one
+  modified accepted requirement and no additions, removals, renames, or
+  warnings.
+- **Accepted specification:**
+  `openspec/specs/openspec-runtime-integration/spec.md` received the reviewed
+  complete requirement and all 19 scenarios.
+- **Roadmap effect:** Not applicable; this is a standalone change.
+- **Link result:** Two repository-relative improvement links were adjusted for
+  the archive directory's additional depth. Internal and fragment links remain
+  unchanged.
+- **Limitation:** Completion performs no push or publication. The separately
+  authorized local branch merge is recorded by its resulting Git state.

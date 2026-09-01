@@ -8,7 +8,7 @@ weakening the preflight contract, and its proof must remain smaller than the
 defect it verifies.
 
 The owner confirmed this standalone outcome and the adoption of the advisory
-[`support-windows-openspec-preflight-command-resolution`](../../../improvements/archive/2026-08-31-support-windows-openspec-preflight-command-resolution/improvement.md)
+[`support-windows-openspec-preflight-command-resolution`](../../../../improvements/archive/2026-08-31-support-windows-openspec-preflight-command-resolution/improvement.md)
 packet on 2026-08-31. The confirmed sequence is complete planning, Plan Review,
 separately authorized delivery, focused automated checks, a final managed work
 laptop observation, Change Review, and human acceptance. Planning grants no
