@@ -216,3 +216,11 @@ grants no acceptance or completion authority.
 - **Accepted batch:** Package/distribution ownership was incomplete; install/protocol/recovery facts were undeclared; Route A's probe and rejection threshold were overloaded; Paseo retained an unnamed configuration escape; obsolete proof and acceptance were not fully invalidated.
 - **Correction:** Canonicalize kit-owned `openspec-governance-kit-pi` under `.openspec-kit/pi/package/`; bind exact release/integrity and protocol/preflight contracts; use a finite source/injected/two-live-call table; remove all Paseo correction authority; invalidate every architecture-dependent prior claim and require successful plugin-backed Human Acceptance.
 - **Route:** Change Update and bounded renewed Plan Review. No implementation is authorized by this finding.
+
+### Owner distribution correction — use the canonical Git release tag
+
+- **Source:** Owner Direction during partial execution.
+- **Disposition:** Replace public npm publication with exact immutable Git-tag installation from `Domestic0641/openspec-governance-kit`.
+- **Preserved:** Route B, child semantics, fixed interface, protocol handshake, explicit user installation, preflight, and direct/Paseo proof boundary.
+- **Invalidated:** npm identity/version/integrity/publication, package lock, nested npm manifest, and the npm-publication blocker recorded at `04c1f69`.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute.
