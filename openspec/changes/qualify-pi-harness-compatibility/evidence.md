@@ -772,3 +772,104 @@ installs only the root manifest's exact dependency graph in the disposable
 qualification/verification clone, creates no lock, executes no dependency
 scripts, and changes no canonical release effect. Release documentation and a
 focused release-command assertion record the phase.
+
+## Published `v1.5.4` and completed hosted proof
+
+After checkpoint `58ed647`, the complete release qualification passed OpenSpec
+1.8.0 version, strict accepted specifications, strict active changes, exact Pi
+runtime dependency installation, the full fast suite, the full integration
+suite, and release-delta diff integrity against `v1.5.3`. The first
+non-terminal invocation qualified the same candidate but received no terminal
+publication answer and created no tag. The terminal invocation repeated every
+check, created annotated tag object
+`1d37c2a74afaa00917dff0db7a9079d13d8164f0`, and published only
+`refs/tags/v1.5.4` at commit
+`58ed6476395e1da60b1c905e1cde624e5752691c` and tree
+`51948d9de61ba869486954b57b4fba0bc33afe96`. Its built-in post-push clone lacked
+the local GitHub credential helper and reported immutable partial success; the
+canonical ref comparison nevertheless established the exact published tag.
+No branch, GitHub Release, npm package, force operation, or other ref changed.
+
+Independent canonical verification then used a fresh normal clone with the
+available credential path, detached exact `v1.5.4`, matched commit and tree,
+and repeated the complete release inventory successfully, including dependency
+installation, fast tests, integration tests, strict OpenSpec checks, and diff
+integrity. The user Pi package was explicitly upgraded to
+`git:github.com/Domestic0641/openspec-governance-kit@v1.5.4`; Pi installed the
+runtime dependency, `pi list` reported only that exact OSGK Git pin, and the
+read-only compatibility preflight returned `ready` for Pi 0.84.4, the exact
+plugin source/tag, protocol revision, and qualified cwd. No credentials, trust,
+provider settings, or Paseo configuration changed.
+
+An ordinary installed-package Pi run used `web_search` and result-scoped
+`web_read` and returned
+`INSTALLED_DIRECT_OK https://www.npmjs.com/package/pi-web-access`. A separate
+installed-plugin Stage 1 child used the same bounded route and returned
+`Stage 1 Advisory: INSTALLED_STAGE1_OK https://www.npmjs.com/package/pi-web-access`.
+These replace the local-candidate claims while historical `v1.5.3` evidence
+remains attributed to its copied/adapted implementation.
+
+Fresh Paseo-managed Pi agent `c14460df-f611-4b98-a1ed-be405b044717`, provider
+`pi`, model `openai-codex/gpt-5.6-sol`, reasoning low, started in the ordinary
+repository workspace with no custom provider command or OSGK launch arguments.
+It observed installed `web_search`, `web_read`, and `osgk_isolated_review`, ran
+one bounded Fresh Reader child, returned `PASEO_FRESH_V154_OK`, and reported no
+persistent child or review session. A later message resumed that same Paseo
+agent; it returned `PASEO_RESUMED_V154_OK`, confirmed the installed review tool
+remained available, and confirmed the prior child/review session did not
+persist. Paseo did not suppress ordinary installed packages, so the conditional
+host-suppression stop did not trigger. Previously recorded `pi-subagents`
+lifecycle metadata remains nonblocking only.
+
+The final documentation writing evaluation checked the package README,
+integration guide, profile standard, protocol instructions, and evidence in
+place. The current tag, prerequisite, role boundaries, timeout relation,
+installation owner, failure behavior, and historical-versus-current evidence
+identity are explicit at their points of use without adding a second procedure
+owner. Automated Evidence 6 is supported within the stated Pi 0.84.4,
+`openai-codex`, `v1.5.4`, and Paseo-hosted conditions. Human Acceptance remains
+pending independent Change Review.
+
+## Change Review of `v1.5.4` delivery
+
+Automatic Change Review entered from Execute checkpoint `77c2259`. Coverage is
+bounded to the dependency-backed provider ownership, ten-minute timeout,
+`v1.5.4` identity/release/installation, and reopened direct/Paseo proof. Stage 1
+is context-integrated because child isolation, model/profile selection, Fresh
+Reader semantics, plugin architecture, and unchanged policy-facade behavior
+retain prior reviewed evidence. Commits between the stable plan and delivery
+that remove the separate preflight-task change from `main` are excluded from
+this delivery scope; their removal resolved the earlier release-inventory
+overlap, and complete canonical release checks protect shared evidence
+assumptions.
+
+Stage 1 composed Verify and found all 56 CLI-reported tasks complete. The exact
+published tag contains `pi-web-access: 0.27.0`, only the OSGK extension in the Pi
+manifest, protocol/plugin identity `v1.5.4`, and the reviewed timeout and facade.
+The release tag object, commit, and tree match canonical refs. Fresh canonical
+verification passed dependency installation, fast and integration inventories,
+strict accepted specs, strict active changes, and diff integrity. The installed
+user package and read-only preflight match the same tag and protocol. Direct Pi,
+installed Stage 1, fresh Paseo, and resumed Paseo observations support the
+portability outcome within Pi 0.84.4, `openai-codex`, OSGK `v1.5.4`, and the
+observed host/authentication conditions. No child/review session persisted.
+External npm and hosted-search evidence remains support for upstream identity
+and operation, separate from local package, tool, cleanup, and host proof.
+
+Archive applicability passes independently. The complete governed-review
+`MODIFIED` requirement preserves its accepted scenario set and explicitly adds
+the reviewed Pi behavior. The distribution-boundary, runtime-integration, and
+Toolkit installation additions have no accepted-name collision; the two
+`v1.5.4` successor scenarios state publication success and failure explicitly.
+`skip_specs` remains inapplicable. OpenSpec reports 56/56 tasks, complete
+artifacts, and strict validity. No new review finding or roadmap effect exists.
+
+**Stage 2 decision:** Delivery is stable and acceptance-ready. Automated
+Evidence 1–6 is supported within its recorded conditions; superseded and
+historical claims remain explicitly labeled. Human Acceptance 1 asks the owner
+to confirm that ordinary Pi entry, bounded web tools, isolated review/Fresh
+Reader behavior, fallback, and limitations are understandable and usable.
+Human Acceptance 2 asks the owner to confirm that the delivered architecture
+remains minimum-sufficient, contains no generic orchestration or skill/tool
+selection duplication, and that the exact qualified Pi support boundary is
+acceptable. Acceptance is not inferred.
