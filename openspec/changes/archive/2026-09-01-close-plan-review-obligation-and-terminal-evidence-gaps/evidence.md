@@ -81,8 +81,12 @@ Review Finding 4 is implemented. Earlier Automated Evidence 1 qualification-prom
 
 ## Human Acceptance 1: Maintainer confirms representative semantic behavior
 
-**Result: pending.** After independent Change Review, the owner or delegated maintainer must inspect the aliased-recovery and intermediate-versus-terminal scenarios and confirm that current authority remains separate from historical evidence and that the correction is useful and proportional. Execution performs no acceptance.
+**Result: passed.** After independent Change Review, the owner confirmed: “ha passed. complete.” This accepts the representative aliased-recovery and intermediate-versus-terminal behavior, the separation of current authority from historical evidence, and the proportionality of the correction. The bounded observation does not claim universal interpretation and does not replace Automated Evidence 1–4.
 
 ## Evidence summary
 
-Automated Evidence 1 maps to the qualification manifest, neutral probe, generated projections, and `tests/governance-qualification.test.mjs`. Automated Evidence 2 and 3 map to the two lifecycle skills, their canonical testing-standard link, the reviewed deltas, and `tests/plan-obligation-contracts.test.mjs`. Automated Evidence 4 maps to all delivered paths, strict OpenSpec validation, generated/distribution checks, the affected and Pi suites, and diff inspection. Static and fixture observations remain bounded; independent review is pending, and Human Acceptance 1 remains the post-review owner decision.
+Automated Evidence 1 maps to the qualification manifest, neutral probe, generated projections, and `tests/governance-qualification.test.mjs`. Automated Evidence 2 and 3 map to the two lifecycle skills, their canonical testing-standard link, the reviewed deltas, and `tests/plan-obligation-contracts.test.mjs`. Automated Evidence 4 maps to all delivered paths, strict OpenSpec validation, generated/distribution checks, the affected and Pi suites, and diff inspection. Static and fixture observations remain bounded. Independent review passed, and the owner explicitly passed Human Acceptance 1.
+
+## Completion
+
+**Result: passed.** The owner explicitly passed Human Acceptance 1 and instructed completion. OpenSpec 1.8.0 archived the change as `2026-09-01-close-plan-review-obligation-and-terminal-evidence-gaps`, merging two added governed-work requirements and three modified Plan Review requirements. The active change was removed, the archived copy was verified, all 21 OpenSpec items passed strict validation, focused completion checks passed 10/10, generated qualification projections were clean, archived Markdown contained no repository-relative links requiring rewrites, and `git diff --check` passed. This standalone change had no roadmap effect.

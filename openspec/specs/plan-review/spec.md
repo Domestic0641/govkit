@@ -283,6 +283,8 @@ mutate planning artifacts.
 
 ### Requirement: Plan Review previews planned evidence and acceptance gates
 
+Before assessing the contents of a whole-plan candidate or declaring it stable, Plan Review SHALL verify from the schema-reported artifacts that the plan contains exactly one Documentation Plan in its canonical planning location and exactly one Evidence and Acceptance Plan in the proposal. It SHALL verify the full stable Automated Evidence and Human Acceptance obligations required by accepted evidence policy, including explicit policy-compliant inapplicability. It SHALL NOT satisfy an assessment by iterating over an absent object or empty required set. An incomplete first-plan candidate SHALL return to Change Initiate; a later complete-plan defect SHALL route through Change Update.
+
 For a whole-plan review, Plan Review SHALL assess every planned Automated
 Evidence and Human Acceptance label for a clear claim, proportional and
 feasible method, expected result, timing, stable identity, relationship to
@@ -298,6 +300,22 @@ on the preview SHALL enter Stage 2 directly. When the input requires another
 review pass, Stage 1 SHALL independently inspect only the affected plan and
 evidence and SHALL NOT receive the supplied human input. Plan Review SHALL NOT
 perform, infer, waive, or record Human Acceptance before delivery.
+
+#### Scenario: Documentation Plan is absent
+- **WHEN** every schema-reported artifact exists but the canonical Documentation Plan is absent
+- **THEN** Plan Review records a blocking completeness defect and does not declare stability
+
+#### Scenario: Evidence and Acceptance Plan is absent
+- **WHEN** a proposal has no Evidence and Acceptance Plan
+- **THEN** Plan Review rejects the plan rather than producing an acceptance preview from unlabelled prose
+
+#### Scenario: Required stable label class is empty
+- **WHEN** later proof or owner satisfaction is required but no full stable label exists for that obligation class
+- **THEN** Plan Review records the missing class as a blocking completeness defect
+
+#### Scenario: Explicit inapplicability is reviewed
+- **WHEN** accepted policy permits an obligation to be inapplicable and the plan records the basis and remaining proof
+- **THEN** Plan Review assesses the explicit rationale instead of requiring a ceremonial placeholder
 
 #### Scenario: Evidence and acceptance plan is ready
 - **WHEN** every planned evidence and acceptance label is coherent, proportional, feasible, and sufficient
@@ -489,6 +507,7 @@ execution authority.
 - **THEN** Plan Review may hand off under that exact sequence without another redundant confirmation
 
 ### Requirement: Plan Review challenges evidence and experiment decision value
+
 Plan Review SHALL verify that material planned claims identify evidence capable
 of changing the stated decision, preserve exploratory and confirmatory limits,
 address applicable counterevidence and credible alternatives, and stop at a
@@ -507,6 +526,8 @@ For material external evidence, Plan Review SHALL challenge actual source
 inspection, claim fit, provenance and freshness, warranted independence and
 counterevidence, applicability, retained influence on alternatives, and whether
 local claims have proportionate project proof or an honest unresolved limit.
+
+Before accepting a plan summary that relies on earlier governed-work evidence, Plan Review SHALL start from the cited prerequisite change and its canonical `evidence.md`. It SHALL inspect directly linked `findings.md`, review records, completion and archive entries, and explicitly linked supplements that can change the cited claim. It SHALL preserve the authoritative terminal disposition unless an authorized owning record explicitly changes it, preserve bounded supplements only within their stated scope, and record current owner authority separately from historical evidence. It SHALL stop with an explicit limitation or blocker when links, ownership, chronology, or source precedence are missing or conflicting. It SHALL NOT promote a favorable intermediate state, archive event, waiver, or narrower supplement into a pass or broader conclusion, and SHALL NOT require repository-wide historical search without a concrete contradiction that can affect the claim.
 
 #### Scenario: Planned evidence cannot change the decision
 - **WHEN** a plan proposes research, a prototype, or an experiment whose plausible results do not affect action or material risk
@@ -528,7 +549,24 @@ local claims have proportionate project proof or an honest unresolved limit.
 - **WHEN** a planned measure lacks a defined unit, observation boundary, candidate authoritative source, or decision-relevant interpretation
 - **THEN** Plan Review blocks experiment selection until the measure can distinguish the practical outcomes honestly
 
+#### Scenario: Favorable intermediate state precedes terminal failure
+- **WHEN** a cited prerequisite was provisionally favorable but its canonical evidence history later records terminal failure
+- **THEN** Plan Review blocks the favorable summary until it truthfully preserves that terminal disposition
+
+#### Scenario: Archive waiver did not create a pass
+- **WHEN** an owner waiver permitted archival while explicitly preserving failure or unresolved acceptance
+- **THEN** Plan Review records the waiver and limitation without treating archive as proof of success
+
+#### Scenario: Supplement and current authority remain bounded
+- **WHEN** a directly linked supplement establishes narrower facts or current owner authority permits use despite historical failure
+- **THEN** Plan Review preserves the supplement within its scope, records current authority separately, and leaves the historical terminal disposition unchanged
+
+#### Scenario: Evidence history cannot be reconstructed safely
+- **WHEN** direct records conflict or required ownership, chronology, or links are unavailable
+- **THEN** Plan Review stops with an explicit limitation or blocker instead of selecting a favorable record or searching unrelated history
+
 ### Requirement: Plan Review challenges experiment readiness without adding ceremony
+
 Plan Review SHALL verify that an experiment still justifies its total effort and
 that its plan checks every applicable part of the real scored route that can
 affect the claim, safety, or interpretation. A missing or inapplicable part
@@ -547,11 +585,7 @@ according to the claim they support. It SHALL verify that privacy-safe
 provenance can support each decision-critical derived value and dependent
 claim, and require the comparison to stop when it cannot.
 
-When the plan includes finite recovery, review SHALL challenge each eligible
-failure-and-repair pair, maximum successors, repeated checks, cumulative
-limits, unchanged decisions, result-chasing barrier, and stop rules. A plan may
-authorize no recovery. Review SHALL reject unnecessary platform, transcript,
-schema, or test work that does not protect the claim or an important risk.
+Plan Review SHALL identify every path that can repair, correct, rerun, repeat, replace, continue, redrive, or create a successor after failure or invalidity, regardless of its label. Each such path SHALL either be prohibited or satisfy the canonical finite-recovery envelope. When the plan includes finite recovery, review SHALL challenge each eligible failure-and-repair pair, maximum successors, successor identity, repeated checks, cumulative limits, unchanged decisions and invariants, result-chasing barrier, authority end, and stop rules. A plan may authorize no recovery. Review SHALL assess operational effect rather than rely on keyword matching, and SHALL reject unnecessary platform, transcript, schema, parser, or test work that does not protect the claim or an important risk.
 
 #### Scenario: A simplified check is presented as full qualification
 - **WHEN** a planned canary skips a part of the scored route that can affect the experiment's claim or an important failure
@@ -564,6 +598,14 @@ schema, or test work that does not protect the claim or an important risk.
 #### Scenario: A recovery envelope is open-ended
 - **WHEN** an envelope lacks a finite successor limit, permits result-driven changes, omits cumulative cost or safety limits, or can change an approved decision
 - **THEN** Plan Review blocks the envelope from granting successor authority
+
+#### Scenario: Recovery uses another name
+- **WHEN** a correction, rerun, replacement, continuation, redrive, or successor can repeat decision-bearing work after failure
+- **THEN** Plan Review applies the complete finite-recovery checks regardless of whether the plan calls it a retry
+
+#### Scenario: No recovery is authorized
+- **WHEN** a named failure is terminal and the plan permits no repair, repetition, continuation, or successor
+- **THEN** Plan Review verifies the terminal stop without requiring recovery machinery
 
 #### Scenario: Manual rule sits outside the scorer
 - **WHEN** the terminal assessment plans to apply a decision rule not implemented and checked in the actual scorer and admission path
