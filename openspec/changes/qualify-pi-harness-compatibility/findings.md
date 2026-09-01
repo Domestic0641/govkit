@@ -264,7 +264,15 @@ grants no acceptance or completion authority.
 - **Assessment:** Blocking local implementation defect. Plugin loading, child creation, termination, cleanup, and label routing succeeded, but an empty labeled result does not satisfy the fixed profile's requirement to return one comprehension result and cannot support documentation evidence. The defect is bounded to shared child-output admission and its focused tests; it changes no plan, roadmap, profile, provider/model, web, timeout, dependency, release, or acceptance meaning.
 - **Disposition:** Accept as an implementation-only correction within the stable plan.
 - **Required correction:** Reject a label followed only by whitespace for both Stage 1 and Fresh Reader, preserve the existing maximum-size and exact-label checks, and add focused known-answer coverage for empty and non-empty labeled payloads. Reuse the two session records without rerunning either completed end-to-end change; repeat only the affected child-output admission check.
-- **Route:** Change Execute remediation -> originating Change Review. Current review authority does not authorize implementation.
+- **Route:** Change Execute remediation -> originating Change Review.
+- **Status:** Resolved. The adapter now rejects a required label followed only by whitespace for both profiles while preserving exact-prefix and size checks. Focused known answers admit substantive Stage 1 and Fresh Reader results and reject empty labeled payloads; 16/16 adapter tests pass.
+
+### Originating Change Review of `PI-CHANGE-S1-004`
+
+- **Coverage / mode:** Bounded, context-integrated. Only shared output admission, its focused known answers, and owning records changed; no second isolated reviewer was dispatched.
+- **Verification:** The production check requires the exact profile prefix, non-whitespace content after its colon, and the existing maximum size. Both profiles exercise empty rejection and substantive admission. The complete focused adapter suite passed 16/16 after exact dependency preparation; strict OpenSpec validation and `git diff --check` pass.
+- **Preserved evidence:** The owner-supplied end-to-end sessions remain valid for plugin activation, web behavior, isolation, termination, findings, lifecycle completion, and archive results. The empty Fresh Reader result is excluded from comprehension evidence, and neither completed change requires rerun.
+- **Result:** `PI-CHANGE-S1-004` is closed. No new finding, plan correction, roadmap effect, or additional proof obligation remains. Delivery is stable and acceptance-ready; Human Acceptance 1 and 2 remain pending and are not inferred.
 
 ### PI-EXEC-RELEASE-001 — published patch tag disagrees with plugin identity
 

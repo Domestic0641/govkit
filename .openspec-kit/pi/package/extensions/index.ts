@@ -289,7 +289,7 @@ export function createOsgkIsolatedReview(
 
         const output = assistantText(session.messages);
         if (webState.failed) throw new Error("stage-1-web-failed");
-        if (!output.startsWith(`${fixed.label}:`) || output.length > MAX_PACKET_BYTES) throw new Error("invalid-child-output");
+        if (!output.startsWith(`${fixed.label}:`) || !output.slice(fixed.label.length + 1).trim() || output.length > MAX_PACKET_BYTES) throw new Error("invalid-child-output");
         if (observedProvider !== PROVIDER || observedModel !== params.model) throw new Error("runtime-identity-mismatch");
 
         return {

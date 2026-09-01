@@ -226,6 +226,17 @@ test('adapter aborts and disposes a failed or cancelled child and admits no malf
   const malformed = harness(); malformed.session.messages[0].content[0].text = 'unlabeled';
   await assert.rejects(() => malformed.execute(), /invalid-child-output/u);
   assert.deepEqual(malformed.counts(), { aborts: 0, disposals: 1 });
+
+  for (const [profile, model, reasoning, label] of [
+    ['stage-1-reviewer', 'gpt-5.6-sol', 'medium', 'Stage 1 Advisory'],
+    ['fresh-reader', 'gpt-5.6-terra', 'low', 'Fresh Reader Result'],
+  ]) {
+    const empty = harness(); empty.session.messages[0].content[0].text = `${label}: \n\t`;
+    await assert.rejects(() => empty.invoke({ profile, model, reasoning }), /invalid-child-output/u);
+    const nonempty = harness(); nonempty.session.messages[0].content[0].text = `${label}: complete`;
+    const result = await nonempty.invoke({ profile, model, reasoning });
+    assert.equal(result.details.result, 'complete');
+  }
 });
 
 test('adapter disposes a session that resolves after setup timeout', async () => {

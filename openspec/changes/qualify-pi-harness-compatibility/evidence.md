@@ -842,6 +842,14 @@ One final Fresh Reader call returned only `Fresh Reader Result:` and was admitte
 
 Review diagnostics reconfirmed OpenSpec 1.8.0 health, 56/56 task completion, strict change validity, and archive applicability: the modified governed-review delta preserves all 28 accepted scenario identities and contains 45 reviewed scenarios. A focused local adapter test could not run in the source worktree because ignored `node_modules/` and `pi-web-access/openai-search.ts` were absent; this is the already documented prepared-dependency condition, not contradictory implementation evidence. The immutable `v1.5.4` release and both supplied installed-plugin sessions demonstrate successful dependency loading. No dependency installation was performed during this read-only review.
 
+## `PI-CHANGE-S1-004` remediation evidence
+
+The owner approved the exact bounded implementation correction. Child-output admission now requires non-whitespace content after the exact profile label and retains the existing maximum-size check. The shared rule applies to Stage 1 and Fresh Reader without changing their packets, models, reasoning, tools, timeout, cleanup, or result schema.
+
+After preparing the exact declared runtime dependency with `npm install --ignore-scripts --no-package-lock --no-audit --no-fund`, `node --test tests/pi-isolated-review.test.mjs` passed 16/16. The malformed-output case now rejects whitespace-only `Stage 1 Advisory:` and `Fresh Reader Result:` payloads and admits substantive known answers for both profiles. The same suite preserves selector, web-role, provider/authentication, timeout/cancellation, cleanup, dependency, and preflight checks. Strict OpenSpec validation and `git diff --check` pass. Temporary untracked `node_modules/` was removed after testing. The two completed end-to-end changes remain valid and were not rerun.
+
+The originating bounded Change Review inspected the exact production diff and known answers. Requiring non-whitespace after the profile-owned label is the minimum correction and introduces no parser, scoring, content judgment, retry, or profile-specific mechanism. The focused suite covers the affected shared admission boundary and all existing adapter risks; broader release and end-to-end evidence is reused because its code basis and claims are otherwise unchanged. `PI-CHANGE-S1-004` is closed, and the delivery is acceptance-ready again.
+
 ## Change Review of `v1.5.4` delivery
 
 Automatic Change Review entered from Execute checkpoint `77c2259`. Coverage is
@@ -885,3 +893,15 @@ Human Acceptance 2 asks the owner to confirm that the delivered architecture
 remains minimum-sufficient, contains no generic orchestration or skill/tool
 selection duplication, and that the exact qualified Pi support boundary is
 acceptable. Acceptance is not inferred.
+
+## Human Acceptance
+
+### Human Acceptance 1: Pi compatibility outcome and limitation
+
+**Result: passed.** After the two supplied end-to-end Pi sessions and the reviewed empty-output remediation, the owner explicitly confirmed “both HA pass.” This accepts ordinary Pi entry, bounded main-agent web search/read, isolated Stage 1 and Fresh Reader behavior, fallback, and documented limitations as understandable and usable within the reviewed Pi 0.84.4, `openai-codex`, OSGK `v1.5.4`, and observed host/authentication boundary.
+
+### Human Acceptance 2: Minimum architecture and truthful support claim
+
+**Result: passed.** The same owner confirmation accepts the installed Pi-native plugin, exact pinned upstream dependency/private-import stop, narrow policy facade, no generic orchestration, unchanged OpenSpec source-tool selection, no `.pi/skills` duplication, and exact qualified support boundary as minimum-sufficient. This acceptance grants no completion, archive, roadmap, push, publication, release, or other external authority.
+
+The reviewed delivery is accepted and eligible for Change Complete.
