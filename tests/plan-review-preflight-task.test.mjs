@@ -40,7 +40,8 @@ test('prepare projects each declared input from a fresh report', async()=>{
 test('prepare verifies checkpoint claims with named read-only Git inspection',async()=>{
   const current=spawnSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim();
   const base=spawnSync('git',['rev-parse','HEAD^'],{encoding:'utf8'}).stdout.trim();
-  const mutationHandoff=handoff(); mutationHandoff.baseline={...mutationHandoff.baseline,immutableBase:base,currentCheckpoint:current,workingTreeState:'dirty'};
+  const workingTreeState=spawnSync('git',['status','--short'],{encoding:'utf8'}).stdout.trim()?'dirty':'clean';
+  const mutationHandoff=handoff(); mutationHandoff.baseline={...mutationHandoff.baseline,immutableBase:base,currentCheckpoint:current,workingTreeState};
   const packet=await prepare({change:'example',reviewEntryProvenance:'automatic',mutationHandoff},{loaded,observations:await fixture(),observedAt:clock,root:resolve('.')});
   assert.equal(packet.inputs.checkpointInspection.value.agreement,true);
   assert(packet.inputs.checkpointInspection.value.commands.includes('git status --short'));
