@@ -113,6 +113,15 @@ After independent Change Review, Human Acceptance 1 asks the owner or delegated 
 - **Preserved meaning:** Mandatory non-vacuous checks at both lifecycle boundaries; semantic recovery by effect; bounded truthful terminal-evidence reconciliation; standalone status; no parser, schema, phase, generalized evidence judge, or roadmap effect.
 - **Execution consequence:** After stable Plan Review, Change Execute must revert the report/code/generated-guide changes, replace report-dependent skill instructions and tests with lifecycle-owned checks, refresh evidence, and return to the originating Change Review. Existing execution authority covers that exact remediation after Plan Review stability.
 
+## Bounded Plan Review of advisory-only correction
+
+- **Coverage / mode:** Bounded, context-integrated. The correction changes only the structural-enforcement owner and invalidated delivery tasks/evidence; it preserves the approved outcome, deltas, recovery and terminal-evidence meaning, and standalone relationship.
+- **Accepted-spec alignment:** The corrected plan now agrees with `governance-action-qualification`: the report remains optional Level 1, retains only `plan-review.preflight`, and supplies no mandatory lifecycle gate. Change Initiate and Plan Review own direct inspection of schema-reported artifacts under their existing requirements.
+- **Minimum sufficiency:** Direct lifecycle instructions are sufficient for the mandatory checks and avoid both unapproved report promotion and a generalized production parser. Focused tests prove durable instructions and representative cases only.
+- **Delta applicability:** The two governed-work ADDED requirements and three complete Plan Review MODIFIED requirements remain applicable and unchanged; they require lifecycle behavior without naming the report. `skip_specs` remains absent because governed behavior changes.
+- **Validation:** OpenSpec 1.8.0 preflight and Doctor passed; Status reports complete planning; strict validation passed; Show still reports five coherent deltas; `git diff --check` passed. Unrelated concurrent improvement-work dirt does not affect these plan claims.
+- **Result:** Stable corrected plan. Review Finding 4 is resolved in planning. Existing execution authority covers the exact remediation and the route remains Change Execute → originating Change Review.
+
 ## Stable result
 
 The corrected first plan is complete, coherent, minimum-sufficient, and stable. Review Findings 1–4 are resolved in one correction batch; no newly introduced or exposed defect remains. Planning stability supplies no implementation, execution, acceptance, completion, archive, roadmap, push, or publication authority.
