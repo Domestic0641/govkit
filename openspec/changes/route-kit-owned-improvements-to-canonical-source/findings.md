@@ -55,4 +55,4 @@
 
 ## Stage 2 result
 
-All three findings were corrected in one consolidated bounded remediation. Bounded Plan Review preserved the accepted preview-without-remote-authority scenario and passed strict validation and direct archive-applicability comparison. Bounded Change Review rechecked the affected implementation, documentation, tests, and evidence; all focused checks passed. Human Acceptance 1 and 2 remain pending and are not inferred.
+All three findings were corrected in one consolidated bounded remediation. Bounded Plan Review preserved the accepted preview-without-remote-authority scenario and passed strict validation and direct archive-applicability comparison. Bounded Change Review rechecked the affected implementation, documentation, tests, and evidence; all focused checks passed. The owner subsequently accepted Human Acceptance 1 and 2 explicitly; `evidence.md` records that decision and its reviewed basis.
