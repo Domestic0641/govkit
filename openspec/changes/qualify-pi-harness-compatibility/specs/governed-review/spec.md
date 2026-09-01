@@ -215,8 +215,18 @@ dispatch contracts.
 
 #### Scenario: Pi web search reuses qualified Codex authentication
 
-- **WHEN** qualified Pi Stage 1 requests current public evidence
-- **THEN** trusted adapter code resolves the existing `openai-codex` credential for hosted search without disclosing it to the packet, child result, log, or evidence and without requiring another provider credential
+- **WHEN** the qualified main Pi agent or qualified Pi Stage 1 requests current public evidence
+- **THEN** trusted adapter code resolves the existing `openai-codex` credential for hosted search without disclosing it to the main prompt, packet, child result, tool result, log, or evidence and without requiring another provider credential
+
+#### Scenario: Main Pi agent receives sanctioned web tools
+
+- **WHEN** ordinary Pi loads the exact compatible OSGK plugin in a qualified repository
+- **THEN** the main agent observes bounded `web_search(query)` and result-scoped `web_read(url)`, each request binds to its current supported `openai-codex` model, and no input can select a provider, model, endpoint, credential, header, or direct URL fetch
+
+#### Scenario: Main and Stage 1 web state remain separate
+
+- **WHEN** the main Pi agent and an isolated Stage 1 both use sanctioned web research
+- **THEN** each route has an independent citation allowlist and call budget, main-agent state resets for each agent run, neither route inherits the other's cited URLs or state, and Fresh Reader receives no web tools
 
 #### Scenario: Pi reads a discovered public source
 
@@ -292,7 +302,7 @@ dispatch contracts.
 
 ### Requirement: Pi support remains bounded by plugin and child qualification evidence
 
-OSGK SHALL claim automatic Pi isolated Stage 1 and Fresh Reader support only when one installed Pi-native OSGK plugin exposes the fixed governed interface and validates a compatible project-owned protocol/profile state. The plugin SHALL explicitly select `openai-codex`, preserve profile-owned model/reasoning selection, fixed cwd and packet, read-only containment, Stage 1-only sanctioned web, truthful requested/selected/observable facts, one labeled advisory, termination, timeout, cancellation, failure, cleanup, and manual fallback.
+OSGK SHALL claim automatic Pi isolated Stage 1, ordinary main-agent web research, and Fresh Reader support only when one installed Pi-native OSGK plugin exposes the fixed governed interfaces and validates a compatible project-owned protocol/profile state. The plugin SHALL explicitly select `openai-codex`, preserve profile-owned model/reasoning selection, fixed cwd and packet, read-only containment, separately bounded main-agent and Stage 1 sanctioned web with Fresh Reader excluded, truthful requested/selected/observable facts, one labeled advisory, termination, timeout, cancellation, failure, cleanup, and manual fallback.
 
 The internal child route SHALL be selected by precedence: first bounded qualification of a restricted programmatic `pi-subagents` primitive; automatically fall back to the existing qualified fresh-`AgentSession` implementation on any material rejection condition. Neither route SHALL expose generic subagent behavior to OSGK. Paseo MAY host or later observe Pi children but SHALL NOT enter the governance authority chain.
 
@@ -306,7 +316,7 @@ The internal child route SHALL be selected by precedence: first bounded qualific
 
 #### Scenario: Direct Pi activates the installed plugin
 - **WHEN** compatible OSGK project state and the exact plugin are present for ordinary terminal Pi
-- **THEN** `osgk_isolated_review` registers without OSGK-specific launch arguments and may dispatch exactly one governed child
+- **THEN** `osgk_isolated_review`, bounded `web_search`, and result-scoped `web_read` register without OSGK-specific launch arguments; only `osgk_isolated_review` may dispatch exactly one governed child
 
 #### Scenario: Paseo hosts ordinary Pi plugin loading
 - **WHEN** a fresh or resumed Paseo-managed Pi session uses Pi's ordinary installed package environment

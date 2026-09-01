@@ -628,3 +628,9 @@ Annotated tag `v1.5.2` was published and independently verified with tag object 
 A disposable user home with existing GitHub and Codex authentication linked but not copied ran `pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.2`. Pi cloned the canonical repository, detached exactly at `50d0490`, listed the exact pinned Git source, loaded the root package manifest during ordinary no-session Pi startup, and returned exactly `Fresh Reader Result: v1.5.2 git pin passed`. The disposable home was removed. This proves the production Git installation and direct-Pi activation path. Because the canonical repository requires GitHub authentication, missing Git access remains an explicit installation failure condition.
 
 The real user's Pi settings were not changed. Fresh and resumed Paseo proof remains pending the user's explicit installation of the tag into the ordinary user package environment; no custom provider command or host configuration is authorized.
+
+## Ordinary main-agent web correction
+
+During active Execute, the owner established that sanctioned web search/read must be directly available to the ordinary main Pi agent as well as isolated Stage 1. Inspection confirmed the installed `v1.5.2` plugin registers only `osgk_isolated_review`; its `web_search` and `web_read` definitions are created only inside the isolated child. The earlier ordinary lookup used shell and therefore does not prove the required plugin-provided main-agent capability.
+
+Plan Review Stage 2 accepted the gap and the owner approved the exact correction. Prior shell-based ordinary-web evidence, narrow-public-schema claims, package activation proof, pending direct/Paseo proof, completion, and Human Acceptance are superseded. The corrected plan requires separately stateful main-agent and Stage 1 web tools over the same audited hosted-search boundary, with Fresh Reader web-free. No implementation or replacement release has yet been produced.
