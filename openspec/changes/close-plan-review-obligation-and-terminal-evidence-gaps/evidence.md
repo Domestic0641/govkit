@@ -29,7 +29,7 @@ Static inspection proves the executable contract exists; independent Change Revi
 
 ## Automated Evidence 4: Existing lifecycle contracts remain coherent
 
-**Result: passed.** OpenSpec 1.8.0 strict validation passed. `openspec show ... --json --deltas-only` reported the reviewed five changed requirements, and direct comparison preserved the accepted scenarios recorded by stable Plan Review. Generated qualification projections were regenerated and check clean. Distribution and documentation checks passed. The complete repository test invocation passed 198 tests before encountering three environment/current-change failures: a missing local `pi-web-access` package, the then-new test's two initial assertions, and release inventory omission. The two test defects and inventory were corrected; after `npm install --ignore-scripts --no-package-lock --no-audit --no-fund`, the Pi suite passed 16/16. Focused affected and release checks then passed 38/38. No unrelated test failure remains observed.
+**Result: passed.** OpenSpec 1.8.0 strict validation passed. `openspec show ... --json --deltas-only` reported the reviewed five changed requirements, and direct comparison preserved the accepted scenarios recorded by stable Plan Review. Generated qualification projections were regenerated and check clean. Distribution and documentation checks passed. After the initial review corrections, `npm install --ignore-scripts --no-package-lock --no-audit --no-fund` prepared the repository-owned Pi dependency and `node --test tests/*.test.mjs` passed the complete final-state suite: 216 tests, 216 passed, 0 failed, 0 skipped. The temporary ignored `node_modules/` validation surface was removed afterward.
 
 Commands include:
 
@@ -48,6 +48,14 @@ Commands include:
 ## Change Review — Initial return
 
 **Result: correction required.** Automatic Change Review classified the first delivery as new and dispatched one isolated Stage 1 reviewer using owner-selected/requested `gpt-5.6-sol` with medium reasoning; actual runtime identity was not independently exposed. Review Findings 1–3 in `findings.md` identify two deterministic qualification defects and one final-proof inconsistency. Stage 2 accepted one bounded implementation/evidence correction batch and routed it through Change Execute back to this Change Review. No acceptance was opened.
+
+## Change Review — Correction return
+
+**Result: ready for bounded recheck.** Review Finding 1 was corrected by accepting stable labels at policy-permitted heading levels three through six and restricting label counting to the single canonical Evidence and Acceptance Plan section. Fixtures now cover the canonical level-four template shape, labels outside the object, missing label families, and non-sequential labels. Review Finding 2 was corrected by classifying unreadable required objects as deterministic blockers and testing an unreadable artifact. Review Finding 3 was corrected with one complete final-state suite run: 216/216 passed. The correction preserves all accepted behavior and plan meaning and changes only the qualification probe, its result classification, focused fixtures, and evidence.
+
+## Change Review — Stable result
+
+**Result: passed.** Bounded context-integrated recheck resolved Review Findings 1–3. Focused final checks passed 23/23, strict OpenSpec validation and generated-projection checks passed, exact Git separation was verified, and the complete corrected suite result remains 216/216. Delivery is acceptance-ready; Human Acceptance 1 remains pending.
 
 ## Human Acceptance 1: Maintainer confirms representative semantic behavior
 

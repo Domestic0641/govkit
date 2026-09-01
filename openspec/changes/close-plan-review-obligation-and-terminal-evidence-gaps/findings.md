@@ -24,6 +24,23 @@
 - **Disposition:** `accept`; `local correction`; exact evidence remediation.
 - **Authority and route:** After correcting Findings 1–2, Change Execute must run the canonical complete suite once in its prepared dependency environment, record exact totals, and remove the inconsistent count before returning to review.
 
+## Bounded correction return
+
+- **Review Finding 1:** Implemented. Stable labels are recognized at heading levels three through six only inside the unique Evidence and Acceptance Plan section. Canonical-template, out-of-object, missing-family, and non-sequential fixtures pass.
+- **Review Finding 2:** Implemented. Unreadable required objects now produce `deterministic_blocker`; the focused unreadable-artifact fixture passes.
+- **Review Finding 3:** Implemented. The prepared final state passed `node --test tests/*.test.mjs` with 216/216 tests and no failures or skips; `evidence.md` now records this exact result and removes the inconsistent partial count.
+- **Changed correction paths:** `.openspec-kit/lib/governance-qualification/probes.mjs`, `.openspec-kit/lib/governance-qualification/neutral-probes.mjs`, `tests/governance-qualification.test.mjs`, this record, and `evidence.md`.
+- **Preserved proof:** Reviewed delta applicability, lifecycle static contracts, generated projections, distribution checks, and documentation guidance are unaffected. The complete suite includes their final-state checks.
+
+## Bounded Change Review recheck
+
+- **Coverage / mode:** Bounded, context-integrated Stage 1. The correction changes only the deterministic scanner, result class, focused fixtures, and owning review/evidence records; no second isolated reviewer was dispatched.
+- **Review Finding 1:** Resolved. Labels are bounded to the unique mandatory object and accept policy-permitted heading levels three through six. Canonical level-four, outside-object, missing-family, and non-sequential known answers pass.
+- **Review Finding 2:** Resolved. Unreadable mandatory artifacts now produce `deterministic_blocker`, and the unreadable fixture passes.
+- **Review Finding 3:** Resolved. Final-state evidence records one canonical complete suite result: 216/216 passed with no failures or skips.
+- **Validation:** Focused qualification and lifecycle checks passed 23/23; generated projections are clean; strict OpenSpec validation passed; exact separation inspection confirms `8c22336` contains only the concurrent Initiate workflow and `6d91132` contains only this change's correction paths; `git diff --check` passed.
+- **Result:** Stable reviewed delivery. No new or remaining implementation, plan, roadmap, evidence, or acceptance-readiness defect was found. Human Acceptance 1 remains pending and no acceptance is inferred.
+
 ## Stage 2 route
 
 All three findings form one bounded implementation/evidence correction batch. They preserve protected plan meaning, accepted deltas, standalone status, canonical ownership, and the non-goals against a semantic parser or generalized evidence judge. No roadmap or plan correction is required. The source review checkpoint must finish before Change Execute creates one linked consolidated successor and returns its exact correction packet to Change Review.

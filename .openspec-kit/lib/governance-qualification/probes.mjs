@@ -13,7 +13,11 @@ export async function planningObjects(artifactPaths) {
   const texts = {};
   for (const [id, path] of Object.entries(artifactPaths)) texts[id] = await readFile(path, 'utf8');
   const count = (text, heading) => text.split(/\r?\n/).filter(line => line === heading).length;
-  const labels = [...texts.proposal.matchAll(/^### (Automated Evidence|Human Acceptance) (\d+): (.+)$/gmu)]
+  const proposalLines = texts.proposal.split(/\r?\n/);
+  const evidenceStart = proposalLines.findIndex(line => line === '## Evidence and Acceptance Plan');
+  const evidenceEndOffset = evidenceStart < 0 ? -1 : proposalLines.slice(evidenceStart + 1).findIndex(line => /^#{1,2} /.test(line));
+  const evidenceLines = evidenceStart < 0 ? [] : proposalLines.slice(evidenceStart + 1, evidenceEndOffset < 0 ? proposalLines.length : evidenceStart + 1 + evidenceEndOffset);
+  const labels = evidenceLines.map(line => line.match(/^#{3,6} (Automated Evidence|Human Acceptance) (\d+): (.+)$/u)).filter(Boolean)
     .map(([, kind, number, claim]) => ({ kind, number: Number(number), claim }));
   const automated = labels.filter(label => label.kind === 'Automated Evidence');
   const human = labels.filter(label => label.kind === 'Human Acceptance');

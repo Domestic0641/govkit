@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -38,8 +38,15 @@ test('planning objects fail closed for absent, duplicate, misplaced, and incompl
     [{evidence:false},'planning.evidenceAcceptancePlan'],
     [{duplicateEvidence:true},'planning.evidenceAcceptancePlan'],
     [{misplacedEvidence:true},'planning.evidenceAcceptancePlan'],
-    [{labels:false},'planning.evidenceAcceptancePlan']
+    [{labels:false},'planning.evidenceAcceptancePlan'],
+    [{labelsOutside:true},'planning.evidenceAcceptancePlan'],
+    [{missingHuman:true},'planning.evidenceAcceptancePlan'],
+    [{nonSequential:true},'planning.evidenceAcceptancePlan']
   ]) assert.equal(field(await run(await makeFixture(options)),fieldName).class,'deterministic_blocker',JSON.stringify(options));
+  const canonicalTemplate=await run(await makeFixture({labelLevel:4}));
+  assert.equal(field(canonicalTemplate,'planning.evidenceAcceptancePlan').class,'fact');
+  const unreadable=await makeFixture(); await unlink(unreadable.status.value.artifactPaths.proposal.existingOutputPaths[0]);
+  assert.equal(field(await run(unreadable),'planning.evidenceAcceptancePlan').class,'deterministic_blocker');
   const report=await run(await makeFixture({documentation:false,planningComplete:false}));
   assert.equal(field(report,'plan.isPlanningComplete').class,'deterministic_blocker');
   assert.equal(report.summary.deterministicBlocker,2); assert.equal(report.summary.attentionRequired,true);
@@ -190,7 +197,9 @@ async function makeFixture(options={}){
   const root=await mkdtemp(join(tmpdir(),'osgk-qualification-')); const change=join(root,'change'); await mkdir(change,{recursive:true});
   const design=join(change,'design.md'),proposal=join(change,'proposal.md');
   const documentation=options.documentation===false?'':`## Documentation Plan\n\nPlanned.\n${options.duplicateDocumentation?'\n## Documentation Plan\n\nDuplicate.\n':''}`;
-  const evidence=options.evidence===false?'':`## Evidence and Acceptance Plan\n\n${options.labels===false?'Planned.':'### Automated Evidence 1: structure\n\nCheck.\n\n### Human Acceptance 1: confirmation\n\nDecide.'}\n${options.duplicateEvidence?'\n## Evidence and Acceptance Plan\n\nDuplicate.\n':''}`;
+  const level='#'.repeat(options.labelLevel??3);
+  const insideLabels=options.labels===false||options.labelsOutside?'Planned.':`${level} Automated Evidence ${options.nonSequential?2:1}: structure\n\nCheck.${options.missingHuman?'':`\n\n${level} Human Acceptance 1: confirmation\n\nDecide.`}`;
+  const evidence=options.evidence===false?'':`## Evidence and Acceptance Plan\n\n${insideLabels}\n${options.duplicateEvidence?'\n## Evidence and Acceptance Plan\n\nDuplicate.\n':''}${options.labelsOutside?'\n## Other\n\n### Automated Evidence 1: outside\n\nCheck.\n\n### Human Acceptance 1: outside\n\nDecide.\n':''}`;
   await writeFile(design,`# Design\n\n${documentation}${options.misplacedEvidence?'\n## Evidence and Acceptance Plan\n\nMisplaced.\n':''}${options.reviewer?`\n## Review configuration\n\n${options.reviewer}\n`:''}`);
   await writeFile(proposal,`# Proposal\n\n${evidence}${options.misplacedDocumentation?'\n## Documentation Plan\n\nMisplaced.\n':''}`);
   const preflight={status:'ready',executable:'/bin/openspec',version:'1.8.0',requiredVersion:'1.8.0',packageIdentity:'@fission-ai/openspec@1.8.0',repositoryIdentity:root,doctor:{healthy:true,status:[]},schema:{name:'spec-driven',source:'package'},templates:{proposal:{path:'/templates/proposal.md',source:'package'},design:{path:'/templates/design.md',source:'package'}}};
