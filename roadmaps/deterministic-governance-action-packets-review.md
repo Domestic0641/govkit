@@ -35,12 +35,11 @@ The complete review episode is preserved in the
   runtime extraction are possible later work, not Item 4 requirements.
 - **Engine boundary:** Common machinery remains ineligible until at least two
   activated contracts demonstrate materially similar needs.
-- **Current lifecycle state:** OpenSpec change
-  [`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md)
-  has entered execution but remains incomplete at its recorded checkpoint.
+- **Authority:** No OpenSpec change, implementation, task contract, runtime,
+  automatic consumption, operational shadow, promotion, or Item 5 work was
+  authorized.
 
 ## Next governed action
 
-The exact next action is to resume the separately authorized Change Execute for
-`define-preflight-task-contract` from its recorded incomplete checkpoint. This
-merged review record does not itself authorize additional implementation.
+The exact next action remains owner-authorized Change Initiate for Roadmap Item
+4, “Define and synthetically qualify the first task-contract candidate.”

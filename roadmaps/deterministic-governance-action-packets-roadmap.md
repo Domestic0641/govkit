@@ -602,10 +602,7 @@ demonstrated common behavior; do not pre-model the Governance lifecycle.
 
 ### 4. Define and synthetically qualify the first task-contract candidate
 
-- **Status:** Active; Change Initiate, correction, and stable Plan Review passed.
-  Change Execute began and remains incomplete at its recorded checkpoint.
-- **Change:**
-  [`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md)
+- **Status:** Ready.
 - **Outcome:** Create a shadow `plan-review.preflight` task contract using
   the minimum identity, objective, inputs, owner-readable procedure, and output
   schema. Add only the candidate-specific preparation, packet rendering, and
@@ -721,15 +718,13 @@ Roadmap Review evidence is preserved in the
 
 ## Next governed action
 
-The exact next action is to resume the separately authorized Change Execute for
-[`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md)
-from its recorded incomplete checkpoint. Item 5 remains separately governed
-after Item 4 passes.
+The exact next action is owner-authorized Change Initiate for Item 4, “Define
+and synthetically qualify the first task-contract candidate.” This Roadmap
+Develop action does not authorize or begin it.
 
 The roadmap now defines an incremental task-contract architecture in which the
 minimum task-owned procedure composes selected neutral facts with ordinary
 links to canonically owned shared rules. Shared Governance policy remains
-outside task contracts. Item 3A is complete, and Item 4 has begun only within
-its active change. No rule-binding subsystem, qualified-frame type, generic
-task runtime, Item 5 work, or further behavioral experiment is authorized by
-this roadmap record.
+outside task contracts. No task contract, rule-binding subsystem,
+qualified-frame type, generic task runtime, or further behavioral experiment
+has been implemented or authorized by this Roadmap Develop action.
