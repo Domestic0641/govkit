@@ -606,3 +606,9 @@ Execution is blocked before task 8.6's production activation. `openspec-governan
 ## Git-pin distribution correction
 
 The owner selected the canonical OSGK Git release as the plugin source. Earlier npm tarball facts remain historical implementation evidence only and no longer define production identity or a publication blocker. The local-path Pi installation still proves native package loading but must be repeated with an exact canonical Git tag. The correction requires a minimal root Pi manifest, removal of nested npm metadata, Git source/tag/commit/tree preflight truth, and existing release validation rather than npm publication.
+
+## Git-package implementation evidence
+
+After stable correction review at `f4a6af1`, execution added one minimal root Pi manifest that exposes only `.openspec-kit/pi/package/extensions/index.ts`, removed nested npm manifest/lock metadata, and changed protocol/preflight/documentation to canonical source `git:github.com/Domestic0641/openspec-governance-kit@v1.6.0`. A disposable user home installed the repository root through Pi's native local-package path and ordinary no-session Pi returned exactly `Fresh Reader Result: git package shape passed`. Focused adapter and Toolkit Sync tests passed 25/25. This proves the corrected root manifest and extension path without changing real user settings.
+
+Production Git-pin and Paseo proof remains pending because immutable canonical tag `v1.6.0` does not yet exist. The current highest release is `v1.5.0`, which predates this plugin. Existing release governance must review and publish a successor tag before the user can explicitly install the production source and fresh/resumed Paseo sessions can observe it. No npm publication is needed.

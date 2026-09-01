@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 
 const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
-const packageManifest = JSON.parse(await readFile('.openspec-kit/pi/package/package.json', 'utf8'));
+const packageManifest = JSON.parse(await readFile('package.json', 'utf8'));
 const protocol = JSON.parse(await readFile('.openspec-kit/config/pi-isolated-review-protocol.json', 'utf8'));
 const toolkitSync = await readFile('.openspec-kit/bin/toolkit-sync.mjs', 'utf8');
 const compatibility = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
@@ -100,11 +100,11 @@ test('Pi 0.84.4 AuthCheck uses presence for readiness and absence for failure', 
 });
 
 test('Pi package and project protocol expose one exact native boundary', () => {
-  assert.equal(packageManifest.name, 'openspec-governance-kit-pi');
-  assert.deepEqual(packageManifest.pi.extensions, ['./extensions/index.ts']);
-  assert.equal(protocol.plugin.version, packageManifest.version);
+  assert.equal(packageManifest.name, 'openspec-governance-kit');
+  assert.deepEqual(packageManifest.pi.extensions, ['./.openspec-kit/pi/package/extensions/index.ts']);
+  assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
+  assert.equal(protocol.plugin.tag, 'v1.6.0');
   assert.equal(protocol.piVersion, '0.84.4');
-  assert.match(protocol.plugin.packedIntegrity, /^sha512-/u);
   assert.match(source, /assertCompatibleProject/u);
   assert.doesNotMatch(toolkitSync, /PI_EXTENSION_SOURCE/u);
   assert.deepEqual(compatibility.selectedTools, ['codex']);
@@ -201,12 +201,12 @@ test('Pi compatibility preflight reports exact readiness without global mutation
   const run = (command, args) => {
     calls.push([command, args]);
     if (args[0] === '--version') return { status: 0, stdout: '0.84.4\n' };
-    return { status: 0, stdout: 'npm:openspec-governance-kit-pi@1.6.0\n' };
+    return { status: 0, stdout: 'git:github.com/Domestic0641/openspec-governance-kit@v1.6.0\n' };
   };
   const ready = await inspectPiCompatibility({ cwd: process.cwd(), run });
   assert.equal(ready.status, 'ready');
   assert.deepEqual(calls, [['pi', ['--version']], ['pi', ['list', '--no-approve']]]);
   const missing = await inspectPiCompatibility({ cwd: process.cwd(), run: (command, args) => args[0] === '--version' ? { status: 0, stdout: '0.84.4\n' } : { status: 0, stdout: 'No packages installed.\n' } });
   assert.equal(missing.status, 'missing');
-  assert.equal(missing.instruction, 'pi install npm:openspec-governance-kit-pi@1.6.0');
+  assert.equal(missing.instruction, 'pi install git:github.com/Domestic0641/openspec-governance-kit@v1.6.0');
 });

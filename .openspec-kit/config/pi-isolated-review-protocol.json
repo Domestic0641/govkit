@@ -3,10 +3,9 @@
   "contractRevision": "osgk-isolated-review-v1",
   "kitVersion": "1.6.0",
   "plugin": {
-    "name": "openspec-governance-kit-pi",
-    "version": "1.6.0",
-    "npmSpec": "npm:openspec-governance-kit-pi@1.6.0",
-    "packedIntegrity": "sha512-2QuuWg67Rea3+DNzkEG2Yd9ORGlpd+Uy2oMB5Nx5EQTYxvCUHVrPZ6kFuof0aYO/7qZfyrHoE+FVytbxMfQFrQ=="
+    "source": "git:github.com/Domestic0641/openspec-governance-kit",
+    "tag": "v1.6.0",
+    "installSpec": "git:github.com/Domestic0641/openspec-governance-kit@v1.6.0"
   },
   "piVersion": "0.84.4",
   "provider": "openai-codex",

@@ -33,8 +33,8 @@ import {
 import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
-const PLUGIN_NAME = "openspec-governance-kit-pi";
-const PLUGIN_VERSION = "1.6.0";
+const PLUGIN_SOURCE = "git:github.com/Domestic0641/openspec-governance-kit";
+const PLUGIN_TAG = "v1.6.0";
 const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v1";
 const TIMEOUT_MS = 180_000;
 const MAX_PACKET_BYTES = 96 * 1024;
@@ -89,7 +89,7 @@ function assertCompatibleProject(cwd: string) {
   } catch {
     throw new Error("compatible-osgk-protocol-unavailable");
   }
-  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.plugin?.name !== PLUGIN_NAME || protocol?.plugin?.version !== PLUGIN_VERSION || protocol?.provider !== PROVIDER) {
+  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.plugin?.source !== PLUGIN_SOURCE || protocol?.plugin?.tag !== PLUGIN_TAG || protocol?.provider !== PROVIDER) {
     throw new Error("incompatible-osgk-protocol");
   }
   if (!Array.isArray(protocol.profiles) || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {

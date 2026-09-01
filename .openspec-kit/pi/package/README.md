@@ -8,8 +8,8 @@ Install only the exact version required by that project's Pi compatibility
 preflight:
 
 ```sh
-pi install npm:openspec-governance-kit-pi@1.6.0
+pi install git:github.com/Domestic0641/openspec-governance-kit@v1.6.0
 ```
 
 Pi extensions execute with user permissions. Review this package before
-installing it. Remove it with `pi remove npm:openspec-governance-kit-pi`.
+installing it. Remove it with `pi remove git:github.com/Domestic0641/openspec-governance-kit`.

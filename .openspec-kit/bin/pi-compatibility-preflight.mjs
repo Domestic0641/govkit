@@ -11,7 +11,7 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnS
   } catch {
     return result('incompatible', null, 'compatible-osgk-protocol-unavailable');
   }
-  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v1' || !protocol?.plugin?.npmSpec || !protocol?.plugin?.version) {
+  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v1' || !protocol?.plugin?.installSpec || !protocol?.plugin?.source || !protocol?.plugin?.tag) {
     return result('incompatible', protocol, 'compatible-osgk-protocol-invalid');
   }
   const versionRun = run('pi', ['--version'], { cwd, encoding: 'utf8' });
@@ -21,25 +21,25 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnS
   const listRun = run('pi', ['list', '--no-approve'], { cwd, encoding: 'utf8' });
   if (listRun.status !== 0) return result('incompatible', protocol, 'pi-package-list-unavailable', piVersion);
   const lines = String(listRun.stdout ?? '').split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
-  if (!lines.some((line) => line === protocol.plugin.npmSpec || line.includes(protocol.plugin.npmSpec))) {
+  if (!lines.some((line) => line === protocol.plugin.installSpec || line.includes(protocol.plugin.installSpec))) {
     return result('missing', protocol, 'plugin-missing-or-incompatible', piVersion);
   }
   return result('ready', protocol, null, piVersion);
 }
 
 function result(status, protocol, reason, piVersion = null) {
-  const npmSpec = protocol?.plugin?.npmSpec ?? 'npm:openspec-governance-kit-pi@1.6.0';
+  const installSpec = protocol?.plugin?.installSpec ?? 'git:github.com/Domestic0641/openspec-governance-kit@v1.6.0';
   return {
     schema: 'osgk-pi-compatibility-preflight/v1',
     status,
     reason,
     piVersion,
     requiredPiVersion: protocol?.piVersion ?? null,
-    plugin: protocol?.plugin ? { name: protocol.plugin.name, version: protocol.plugin.version, npmSpec } : null,
+    plugin: protocol?.plugin ? { source: protocol.plugin.source, tag: protocol.plugin.tag, installSpec } : null,
     protocolRevision: protocol?.contractRevision ?? null,
     cwdQualified: Boolean(protocol),
-    instruction: status === 'ready' ? null : `pi install ${npmSpec}`,
-    removeInstruction: `pi remove npm:openspec-governance-kit-pi`,
+    instruction: status === 'ready' ? null : `pi install ${installSpec}`,
+    removeInstruction: `pi remove git:github.com/Domestic0641/openspec-governance-kit`,
   };
 }
 
