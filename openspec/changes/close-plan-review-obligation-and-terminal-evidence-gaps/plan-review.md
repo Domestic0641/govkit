@@ -122,6 +122,14 @@ After independent Change Review, Human Acceptance 1 asks the owner or delegated 
 - **Validation:** OpenSpec 1.8.0 preflight and Doctor passed; Status reports complete planning; strict validation passed; Show still reports five coherent deltas; `git diff --check` passed. Unrelated concurrent improvement-work dirt does not affect these plan claims.
 - **Result:** Stable corrected plan. Review Finding 4 is resolved in planning. Existing execution authority covers the exact remediation and the route remains Change Execute → originating Change Review.
 
+## Shared-rule and plain-language correction
+
+- **Source / authority:** Owner agreed to move duplicated procedures into shared standards and directed that all changed human and agent guidance use simple language.
+- **Plan effect:** Planning owns the combined required-section check; Testing and Evidence owns recovery by effect and evidence reuse; Change Initiate and Plan Review become thin timing/consequence consumers. Governance Qualification remains advisory.
+- **Scope:** `.openspec-kit/standards/planning-and-exploration.md`, `.openspec-kit/standards/testing-and-evidence.md`, both lifecycle skills, focused tests, and owning plan/evidence records.
+- **Preserved meaning:** All mandatory checks, stops, evidence limits, report boundaries, and lifecycle routes remain unchanged.
+- **Review result:** Bounded correction is minimum-sufficient and stable. Shared ownership reduces drift; plain language improves actionability without weakening policy. Existing execution authority covers delivery and return to Change Review.
+
 ## Stable result
 
 The corrected first plan is complete, coherent, minimum-sufficient, and stable. Review Findings 1–4 are resolved in one correction batch; no newly introduced or exposed defect remains. Planning stability supplies no implementation, execution, acceptance, completion, archive, roadmap, push, or publication authority.

@@ -43,7 +43,15 @@ The existing Governance Qualification report remains the accepted optional Level
 
 **Alternative considered:** Add a generalized plan validator. Rejected because it would be proof machinery disproportionate to the observed instruction-consumer defect and would duplicate agent judgment.
 
-### 2. Use bounded semantic inspection, not a universal parser
+### 2. Put shared rules in standards and keep skills short
+
+The planning standard owns the combined required-section check. The testing
+standard owns recovery by effect and truthful reuse of earlier evidence.
+Change Initiate and Plan Review link to those rules and state only when to run
+them and what happens on failure. All new or revised instructions use short,
+direct language and explain internal terms before relying on them.
+
+### 3. Use bounded semantic inspection, not a universal parser
 
 The lifecycle instructions will tell agents to identify recovery by operational effect: another attempt, changed setup, repaired route, replacement, continuation, redrive, or successor after failure or invalidity. Once identified, the existing testing standard remains the sole owner of the finite envelope.
 
@@ -53,7 +61,7 @@ Focused tests should use small representative lifecycle-plan passages or fixture
 
 **Alternative considered:** Add a generalized plan validator. Rejected because it would be proof machinery disproportionate to the observed instruction-consumer defect and would duplicate agent judgment.
 
-### 3. Reconcile a bounded evidence chain instead of selecting one favorable record
+### 4. Reconcile a bounded evidence chain instead of selecting one favorable record
 
 For every reused prerequisite claim, Change Initiate and Plan Review will use this bounded procedure:
 
@@ -71,7 +79,7 @@ The plan summary must therefore preserve the terminal result, later directly lin
 
 **Alternative considered:** Always use the chronologically latest file. Rejected because source ownership and claim scope matter; a later supplement may be intentionally narrower than the terminal disposition.
 
-### 4. Match each proof claim to what its mechanism can observe
+### 5. Match each proof claim to what its mechanism can observe
 
 Add focused lifecycle-contract checks for canonical artifact placement, exact object count, stable-label shape, unreadable objects, missing objects, duplicates, and passing controls. Keep fixtures representative and do not turn them into production parsing logic.
 
@@ -85,7 +93,7 @@ Use the ordinary Plan Review and Change Review records plus Human Acceptance 1 f
 
 **Alternative considered:** Build a broad fixture ecosystem or semantic helper. Rejected because it would either duplicate lifecycle judgment or prove only an artificial structured-input contract.
 
-### 5. Preserve upstream and canonical responsibility boundaries
+### 6. Preserve upstream and canonical responsibility boundaries
 
 - **Upstream OpenSpec:** Continues to own schema artifacts, paths, status, planning completeness mechanics, validation, and archive behavior unchanged.
 - **Documentation and testing standards:** Continue to own Documentation Plan content, Evidence and Acceptance Plan content, terminal-result semantics, waivers, and finite recovery.
