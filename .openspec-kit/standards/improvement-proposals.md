@@ -19,6 +19,20 @@ project owner. Installed Kit behavior, distributed guidance, and reusable Kit
 capability may be Governance Kit-owned. When evidence supports neither, return
 the smallest safe investigation and stop without inventing a destination.
 
+## Route capture to the owner repository before writing
+
+After likely-owner classification, use ownership to select the durable capture repository before naming packet paths, requesting write approval, or writing either a new packet or an enhancement.
+
+For project ownership, continue in the qualified project repository. For Governance Kit ownership, resolve the repository-owned canonical identity and require it to resolve exactly to `Domestic0641/openspec-governance-kit`. That identity takes precedence over local remote names, checkout paths, packet text, or remembered state. Stop with a sanitized manual handoff when it is missing, stale, unavailable, or conflicting; do not create or enhance a project-local active fallback.
+
+Inspect the packet slug in both the originating and canonical repositories. Match an existing intake by packet path and slug, canonical base repository and branch, and head repository and branch. Exactly one matching open draft pull request identifies the intake to update. Zero matches permits a new-intake preview. Multiple candidates or any identity conflict stops without packet mutation or remote effect.
+
+Every Kit-owned packet uses a dedicated branch and draft pull request, including Kit-local discovery. A later approved enhancement creates its own local `improvement:` checkpoint and updates the same branch and draft pull request; it does not amend the earlier checkpoint, create another active packet, or use local `main` as an unpublished queue.
+
+Local write and checkpoint authority never grants push or pull-request authority. Preview each push and draft-pull-request create or update separately. A fork preview also names the fork owner and head repository and branch, canonical base repository and branch, and maintainer-edit setting. Enabling maintainer edits is a separate permission effect and requires exact authorization.
+
+For a misrouted packet, first create and validate the canonical local checkpoint. Under separate authorization, push its dedicated branch and establish the open draft pull request. Only then may separate cleanup authority create a history-preserving commit that removes the exact wrong active packet. Preview and authorize any cleanup push separately. A withheld or failed push, pull request, cleanup, or cleanup push preserves the last completed state and stops with exact residual locations and effects.
+
 ## Gather evidence and research proportionally
 
 Apply the shared [research and decision rules](research-and-decisions.md#research-and-decisions)
@@ -120,10 +134,7 @@ reviewed approved result. A material mismatch stops every later or remote
 effect. Repair only when existing approval covers the exact safe correction;
 otherwise obtain a new exact decision, then repeat fidelity validation.
 
-Governance Kit submission is a separate gate. A sanitized Kit-owned packet may
-use an exact preview and separate authorization for repository, packet paths,
-branch, commit, push target, and draft pull request. Never infer permission to
-create a GitHub Issue, push the default branch, merge, or publish.
+Governance Kit remote submission is a separate gate after canonical local capture. A sanitized Kit-owned packet uses the exact branch, push, and draft pull request create or update preview established by the owner-repository route above. Never infer permission to enable fork maintainer edits, create a GitHub Issue, push the default branch, merge, or publish.
 
 ## Adopt or disposition a packet intact
 

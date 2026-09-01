@@ -60,6 +60,17 @@ test('capture and disposition contracts define intent, collisions, and dating', 
   assert.match(contract, /does not make it approved strategy/);
   assert.match(contract, /material mismatch stops every later or remote\s+effect/);
   assert.match(contract, /separate gate[\s\S]*draft pull request/);
+  assert.ok(contract.indexOf('Route capture to the owner repository before writing') < contract.indexOf('Confirm and checkpoint a capture'));
+  assert.match(contract, /new packet or an enhancement/);
+  assert.match(contract, /Domestic0641\/openspec-governance-kit/);
+  assert.match(contract, /Exactly one matching open draft pull request[\s\S]*Zero matches[\s\S]*Multiple candidates/);
+  assert.match(contract, /maintainer edits[\s\S]*separate permission effect/);
+  assert.match(contract, /create and validate the canonical local checkpoint[\s\S]*open draft pull request[\s\S]*history-preserving commit/);
+  assert.match(contract, /withheld or failed push[\s\S]*exact residual locations and effects/);
+  assert.match(skill, /owner-repository route/);
+  assert.match(skill, /zero, one, or multiple matching branch-and-draft-PR candidates/);
+  assert.match(skill, /create-or-update preview/);
+  assert.match(guide, /New and enhanced Governance Kit-owned proposals/);
 });
 
 test('shared improvement procedure has one owner and thin exact-anchor consumers', async () => {
