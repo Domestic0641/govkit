@@ -32,7 +32,8 @@ A canonical active Governance Kit improvement packet can receive a later enhance
 
 ## Human Acceptance 1: The enhancement route is simple and preserves safeguards
 
-- **Status:** Pending after Change Review.
+- **Status:** Passed.
+- **Authority:** Owner explicitly stated `ha pass & complete` after the stable Change Review result.
 - **Observation or decision:** Review the before/after routing rule as an owner enhancing a packet already merged into canonical `main`.
 - **Expected result:** Exactly one canonical active packet is sufficient; one matching open draft pull request is reused or a new intake is created when none exists; conflicts stop; remote authorization remains separate; no new lifecycle machinery is introduced.
 
@@ -46,3 +47,13 @@ A canonical active Governance Kit improvement packet can receive a later enhance
 ## Remote and lifecycle effects
 
 No branch, push, draft pull request, merge, acceptance, completion, archive, publication, or deployment effect occurred during execution.
+
+## Completion and archive
+
+- **Result:** Completed and archived successfully on 2026-09-01.
+- **Authority:** Owner explicitly stated `ha pass & complete` after stable Change Review.
+- **OpenSpec transaction:** `openspec archive allow-merged-packet-enhancement-intake --json --yes` completed successfully with no warnings.
+- **Specification synchronization:** One modified requirement was synchronized to `openspec/specs/improvement-reporting/spec.md`; no requirements were added, removed, or renamed.
+- **Archive destination:** `openspec/changes/archive/2026-09-01-allow-merged-packet-enhancement-intake/`.
+- **Roadmap effect:** Not applicable because this was a standalone change.
+- **External effects:** No branch, push, pull request, merge, publication, or deployment occurred during completion.
