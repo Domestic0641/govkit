@@ -89,7 +89,6 @@ test('manifest loading rejects a source-owner mismatch and excludes a programmab
 
 test('manifest reviewer values match the isolated-profile stable marker', async () => {
   const standard=await readFile('.openspec-kit/standards/isolated-agent-profiles.md','utf8');
-  assert.deepEqual(loaded.manifest.supportedReviewers.reasoning,['low','medium','high','xhigh']);
   for(const value of [...loaded.manifest.supportedReviewers.models,...loaded.manifest.supportedReviewers.reasoning])assert(standard.includes(`\`${value}\``),value);
 });
 

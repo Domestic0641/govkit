@@ -62,30 +62,6 @@ maintained human-readable artifacts, and confirmed the protected correction.
 A corrected packet with a new identity requires fresh supervision before
 behavioral qualification.
 
-### Corrected YAML packet awaiting supervision
-
-- Packet identity: `plan-review.preflight-translation-v1-2026-08-31`.
-- Task definition:
-  `.openspec-kit/config/governance-tasks/plan-review.preflight.v0.yaml`, SHA-256
-  `7b818213d474956cbdc9cded04b34cd307345b3571c433cb703cd7be1cf37e74`.
-- Translation trace:
-  `tests/fixtures/plan-review-preflight/translation-trace.yaml`, SHA-256
-  `e6c195c066bd7724e2e362289dcff4f9e8efc8a0dd36a34906d6732a810f1564`.
-- Frozen authoritative source remains
-  `.openspec-kit/standards/review-and-response.md#preflight--scope-the-review`,
-  checkpoint `6af5ddf16ff7840972c9ffcbeb5dca824cf18206`, SHA-256
-  `ca625102220338c3f32b1b7a709db7040a9e39415204432f51c06ca71b1dbb64`.
-- `node --test tests/plan-review-preflight-task.test.mjs tests/governance-qualification.test.mjs`
-  passes 30 of 30 focused tests. The corrected checks cover fixed-subset YAML
-  loading, the canonical mutation handoff, all five source classes, source-to-
-  claim mappings, conditional diagnostics, read-only behavior, narrow
-  completion, and actual named Git checkpoint inspection.
-- The static checker exposed and then rejected one missing `qualification`
-  source label in the eligibility mapping before the packet hash was frozen.
-
-**Current supervision status:** Pending for the corrected YAML packet. No
-behavioral qualification has begun.
-
 ## Automated Evidence 3: The fixed synthetic qualification produces the known results
 
 **Current result:** Pending the Automated Evidence 2 human-supervision gate.

@@ -656,7 +656,8 @@
       "low",
       "medium",
       "high",
-      "xhigh"
+      "xhigh",
+      "max"
     ],
     "source": ".openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer"
   }
