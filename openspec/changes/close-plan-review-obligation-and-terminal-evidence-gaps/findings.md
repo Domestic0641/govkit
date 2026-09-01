@@ -47,6 +47,14 @@
 - **Validation:** Complete final-state suite passed 215/215; strict OpenSpec validation, generated-projection check, and `git diff --check` passed.
 - **Status:** Implemented; awaiting bounded originating Change Review.
 
+## Originating Change Review — Review Finding 4
+
+- **Coverage / mode:** Bounded, context-integrated. Remediation paths and effects are exact; no second isolated reviewer was dispatched.
+- **Accepted boundary:** Qualification configuration, generated projections, guide, library, and qualification tests are byte-identical to `5127e87`. The only supported report policy remains optional advisory `plan-review.preflight`; no `change-initiate.preflight` or mandatory report dependency remains.
+- **Lifecycle outcome:** Change Initiate and Plan Review directly inspect schema-reported design/proposal artifacts and preserve the mandatory non-vacuous, recovery-effect, and terminal-evidence duties without a production parser.
+- **Validation:** Focused final checks passed 22/22; complete repository suite passed 215/215; strict OpenSpec validation, generated-projection check, task completion, and `git diff --check` passed.
+- **Result:** Review Finding 4 resolved. Delivery is stable and acceptance-ready again. Human Acceptance 1 remains pending; no acceptance is inferred.
+
 ## Bounded Change Review recheck
 
 - **Coverage / mode:** Bounded, context-integrated Stage 1. The correction changes only the deterministic scanner, result class, focused fixtures, and owning review/evidence records; no second isolated reviewer was dispatched.

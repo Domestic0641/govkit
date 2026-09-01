@@ -67,6 +67,10 @@ Commands include:
 
 Review Finding 4 is implemented. Earlier Automated Evidence 1 qualification-promotion claims are superseded by lifecycle-owned contract evidence; the report's own baseline tests still pass as advisory non-regression evidence. Human Acceptance remains pending until originating Change Review confirms the remediation.
 
+## Originating Change Review — Stable advisory-only result
+
+**Result: passed.** Bounded recheck verified the report is restored exactly to its accepted advisory baseline and lifecycle checks remain mandatory under their own owners. Review Finding 4 is resolved. Delivery is acceptance-ready again; Human Acceptance 1 remains pending.
+
 ## Human Acceptance 1: Maintainer confirms representative semantic behavior
 
 **Result: pending.** After independent Change Review, the owner or delegated maintainer must inspect the aliased-recovery and intermediate-versus-terminal scenarios and confirm that current authority remains separate from historical evidence and that the correction is useful and proportional. Execution performs no acceptance.
