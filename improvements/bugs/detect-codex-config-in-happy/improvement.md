@@ -5,8 +5,8 @@ implementation, or other lifecycle authority.
 
 - **Title:** Detect the active Codex model and reasoning level through Happy
 - **Classification:** bug
-- **Likely owner:** `Governance Kit`
-- **Status:** `active`
+- **Likely owner:** Governance Kit
+- **Status:** active
 
 ## Observation and desired outcome
 
