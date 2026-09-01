@@ -130,6 +130,12 @@ After independent Change Review, Human Acceptance 1 asks the owner or delegated 
 - **Preserved meaning:** All mandatory checks, stops, evidence limits, report boundaries, and lifecycle routes remain unchanged.
 - **Review result:** Bounded correction is minimum-sufficient and stable. Shared ownership reduces drift; plain language improves actionability without weakening policy. Existing execution authority covers delivery and return to Change Review.
 
+## Final clarity correction
+
+- **Owner input:** Move complete-plan checks out of outcome preservation, name OpenSpec's completeness owner and tool, explain recovery plainly, keep experiment recovery experiment-specific, and shorten Change Initiate's review handoff.
+- **Result:** Accepted and applied without changing behavior. `Complete a governed plan` now starts with OpenSpec Status, schema artifacts, paths, dependencies, action context, and `isPlanningComplete`, then adds the Governance Kit sections. Experiment recovery is explicitly scoped to experiments. Change Initiate uses one short shared-review handoff.
+- **Review:** Bounded correction is coherent, uses canonical owners, and removes duplicated lifecycle detail. Existing authority covers delivery and bounded Change Review.
+
 ## Stable result
 
 The corrected first plan is complete, coherent, minimum-sufficient, and stable. Review Findings 1–4 are resolved in one correction batch; no newly introduced or exposed defect remains. Planning stability supplies no implementation, execution, acceptance, completion, archive, roadmap, push, or publication authority.

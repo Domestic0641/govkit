@@ -100,7 +100,7 @@ with these exact values:
 ## Preflight and Stage 1
 
 1. Run Preflight in the presiding context and independently apply the planning
-   standard's [required plan-section check](../../../.openspec-kit/standards/planning-and-exploration.md#check-the-required-plan-sections).
+   standard's [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan).
    Block stability and acceptance preview when it fails. The optional
    Governance Qualification report is advice only; do not require it or use it
    as a gate. Verify the target-specific review baseline and packet, and record
@@ -132,9 +132,10 @@ with these exact values:
    Whenever Stage 1 assesses evidence, alternatives, recommendations, or
    experiment claims, load and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
-   Identify recovery by what a path does and apply the canonical
-   [finite-recovery rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).
-   A plan may instead make the failure terminal and allow no recovery.
+   When the plan includes an experiment, find every path that can try again
+   after failure or invalidity and apply the shared [finite-recovery
+   rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).
+   The experiment may instead make the failure terminal and allow no recovery.
    For reused prerequisite evidence, apply the testing standard's
    [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.

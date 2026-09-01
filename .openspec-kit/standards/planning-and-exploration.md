@@ -216,11 +216,15 @@ pre-mutation state declaration or final lifecycle footer. Those controls report
 the governed frame in a fixed structure; they neither prescribe the
 explanation's presentation nor justify omitting material confirmation content.
 
-## Preserve the confirmed outcome through delivery
+## Complete a governed plan
 
-### Check the required plan sections
+Start with OpenSpec's structured Status result. OpenSpec owns the schema's
+required artifact set, artifact paths and dependencies, action context, and
+`isPlanningComplete`. A complete-plan workflow must use those reported facts;
+it must not guess paths or replace Status with a Markdown parser. Stop when
+OpenSpec reports incomplete planning or a required artifact cannot be resolved.
 
-Every complete plan must have:
+The Governance Kit adds two required sections:
 
 - one Documentation Plan in the schema-reported design artifact; and
 - one Evidence and Acceptance Plan in the schema-reported proposal artifact.
@@ -230,13 +234,17 @@ that the evidence plan uses the stable Automated Evidence and Human Acceptance
 labels required by the testing standard. Then review the content itself; a
 heading or label does not prove that the plan is useful or complete.
 
-The [documentation standard](documentation.md#plan-documentation-during-a-governed-change)
-owns the Documentation Plan. The [testing and evidence
+The [OpenSpec integration guide](../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy)
+explains how to use Status and schema-reported paths. The [documentation
+standard](documentation.md#plan-documentation-during-a-governed-change) owns
+the Documentation Plan. The [testing and evidence
 standard](testing-and-evidence.md#observable-evidence-and-completion) owns the
-Evidence and Acceptance Plan. Change Initiate performs this check before its
-checkpoint. Plan Review repeats it independently before stability or an
+Evidence and Acceptance Plan. Change Initiate performs these checks before its
+checkpoint. Plan Review repeats them independently before stability or an
 acceptance preview. The Governance Qualification report may help as optional
 advice, but neither workflow requires it or treats it as a gate.
+
+## Preserve the confirmed outcome through delivery
 
 ### Preserve the outcome of every change
 

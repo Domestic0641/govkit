@@ -75,6 +75,10 @@ Review Finding 4 is implemented. Earlier Automated Evidence 1 qualification-prom
 
 **Result: passed.** The planning standard now owns the required plan-section check. The testing standard now owns recovery by effect and truthful reuse of earlier evidence. Change Initiate and Plan Review use short links plus their local failure consequence. Focused checks passed 22/22 after correction; strict OpenSpec validation, generated qualification drift check, and `git diff --check` passed. In-context writing review found the new text direct, scannable, and explicit about actions, limits, and stops. No Fresh Reader was needed because the owner directly identified the comprehension defect and the revised sections use ordinary language.
 
+## Final clarity correction
+
+**Result: passed.** The complete-plan rule now names OpenSpec Status and `isPlanningComplete` as the canonical mechanical completeness source and places Governance Kit section checks separately from outcome preservation. Recovery wording now says plainly to find experiment paths that can try again. Change Initiate's duplicated review/checkpoint detail was reduced to one handoff instruction. Focused tests, strict OpenSpec validation, generated-projection check, and `git diff --check` passed.
+
 ## Human Acceptance 1: Maintainer confirms representative semantic behavior
 
 **Result: pending.** After independent Change Review, the owner or delegated maintainer must inspect the aliased-recovery and intermediate-versus-terminal scenarios and confirm that current authority remains separate from historical evidence and that the correction is useful and proportional. Execution performs no acceptance.

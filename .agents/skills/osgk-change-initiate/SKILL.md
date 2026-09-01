@@ -218,8 +218,8 @@ with these exact values:
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
    Record only Initiate's local planning trigger and consequence; link instead
    of duplicating either canonical method.
-4. Before checkpointing, apply the planning standard's [required plan-section
-   check](../../../.openspec-kit/standards/planning-and-exploration.md#check-the-required-plan-sections).
+4. Before checkpointing, apply the planning standard's [complete-plan
+   check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan).
    Return an incomplete plan for correction when the check fails. The optional
    Governance Qualification report is advice only; do not require it or use it
    as a gate.
@@ -228,14 +228,9 @@ with these exact values:
    Stop when the authoritative result cannot be reconstructed safely.
 6. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
-7. Hand the frozen first-plan scope packet automatically to Plan Review
-   Preflight. Initiate does not classify coverage or rigor, choose Stage 1
-   mode, launch a reviewer, disposition findings, edit after handoff, invite
-   execution, or decide that the plan is stable.
-8. Shared Plan Review Stage 2 may add its record to the safe Initiation working
-   commit. Successive Change Update corrections for the same unpublished plan
-   amend that working commit while safe; otherwise they use one linked
-   consolidated successor under Operations.
+7. Checkpoint the complete plan and hand it automatically to Plan Review under
+   the shared review and checkpoint rules. Change Initiate does not decide that
+   the plan is stable.
 
 ## Writes, validation, and checkpoint
 

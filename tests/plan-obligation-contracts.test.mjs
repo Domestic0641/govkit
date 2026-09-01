@@ -13,11 +13,13 @@ const [initiate, review, planning, testing, governedDelta, reviewDelta] = await 
 ]);
 
 test('one shared rule owns plan-section checks while lifecycle consumers stay thin', () => {
-  assert.match(planning, /## Check the required plan sections/u);
+  assert.match(planning, /## Complete a governed plan/u);
+  assert.match(planning, /OpenSpec's structured Status result/u);
+  assert.match(planning, /`isPlanningComplete`/u);
   assert.match(planning, /one Documentation Plan[\s\S]*one Evidence and Acceptance Plan/u);
   assert.match(planning, /missing, duplicate, misplaced, or unreadable/u);
   for (const text of [initiate, review]) {
-    assert.match(text, /check-the-required-plan-sections/u);
+    assert.match(text, /complete-a-governed-plan/u);
     assert.match(text, /Governance Qualification report is advice only/u);
   }
   assert.doesNotMatch(initiate, /--action change-initiate/u);
@@ -25,7 +27,7 @@ test('one shared rule owns plan-section checks while lifecycle consumers stay th
 
 test('recovery is identified by operational effect and routes to the canonical finite envelope', () => {
   for (const term of ['repair','correction','rerun','replacement','continuation','redrive','successor']) assert.match(testing, new RegExp(`\\b${term}\\b`, 'u'));
-  assert.match(review, /finite-recovery rule/u);
+  assert.match(review, /finite-recovery\s+rule/u);
   assert.match(testing, /## 5\. Recover only within approved limits/u);
   assert.doesNotMatch(review, /keyword (?:list|matching) (?:decides|classifies)/u);
   assert.match(reviewDelta, /operational effect/u);
@@ -40,6 +42,6 @@ test('terminal-evidence lookup is bounded, owner-aware, and separates current au
 });
 
 test('static contracts state their bounded evidence meaning', () => {
-  assert.match(testing, /not to a keyword/u);
+  assert.match(testing, /For an experiment, find every path that can try again/u);
   assert.match(governedDelta + reviewDelta, /(unconstrained historical search|repository-wide historical search)/u);
 });

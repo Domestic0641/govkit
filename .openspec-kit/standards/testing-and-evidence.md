@@ -248,11 +248,10 @@ came from.
 
 ### 5. Recover only within approved limits
 
-Treat any new attempt after failure or invalidity as recovery, whatever the
-plan calls it. This includes a repair, correction, rerun, replacement,
-continuation, redrive, or successor. Apply this section to what the path does,
-not to a keyword. A plan may instead make the failure terminal and allow no
-recovery.
+For an experiment, find every path that can try again after failure or
+invalidity. Apply this section even when the plan calls the path a repair,
+correction, rerun, replacement, continuation, redrive, or successor. A plan may
+instead make the failure terminal and allow no recovery.
 
 Never repair or reinterpret a scored generation in place. A repair found
 before scoring creates a new setup identity and repeats every affected check.
