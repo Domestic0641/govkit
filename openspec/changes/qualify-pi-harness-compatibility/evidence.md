@@ -757,3 +757,18 @@ failed qualification and does not authorize repairing unrelated release
 inventory. No annotated tag was created or pushed, no user package was
 upgraded, and no credential, trust, provider, Paseo, branch, GitHub Release, npm,
 or other external state changed.
+
+After the unrelated preflight-task work moved off `main`, the release inventory
+test passed 15/15 and execution retried. The disposable qualification clone
+passed OpenSpec version, accepted-spec, and active-change checks, then failed
+one of 155 fast tests because `pi-web-access/openai-search.ts` was unavailable.
+The clean clone had not installed the root package's declared runtime
+dependency. No tag was created or pushed.
+
+This failure directly exercises the reviewed requirement to verify dependency
+installation. The bounded correction adds one release phase before tests:
+`npm install --ignore-scripts --no-package-lock --no-audit --no-fund`. It
+installs only the root manifest's exact dependency graph in the disposable
+qualification/verification clone, creates no lock, executes no dependency
+scripts, and changes no canonical release effect. Release documentation and a
+focused release-command assertion record the phase.

@@ -27,8 +27,9 @@ README, Getting Started, and Toolkit Setup to retain automatic highest-stable-
 tag selection, so a release never requires version stamping in documentation.
 It validates complete source history and clean state,
 then runs these timed phases: OpenSpec version, strict accepted specifications,
-strict active changes, the complete project test inventory, and release-delta
-diff integrity against the resolved predecessor tag.
+strict active changes, exact Pi package runtime dependency installation without
+scripts or a package lock, the complete project test inventory, and
+release-delta diff integrity against the resolved predecessor tag.
 Each required test file is scheduled once. Successful phases produce concise
 progress and elapsed time; a failure prints the phase, command diagnostics, and
 elapsed time and creates no canonical effect.

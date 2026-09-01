@@ -22,6 +22,11 @@ before(async () => { root = await mkdtemp(join(tmpdir(), 'osgk-release-test-'));
 after(async () => { await rm(root, { recursive: true, force: true }); });
 
 test('inventory contains every test once and rejects duplicate scheduling', async () => {
+  assert.deepEqual(RELEASE_CHECKS.find((phase) => phase.name === 'Pi package runtime dependencies'), {
+    name: 'Pi package runtime dependencies',
+    command: 'npm',
+    args: ['install', '--ignore-scripts', '--no-package-lock', '--no-audit', '--no-fund'],
+  });
   const scheduled = RELEASE_CHECKS.flatMap((phase) => phase.args[0] === '--test' ? phase.args.slice(1) : []);
   assert.deepEqual(scheduled, [...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]); assert.deepEqual(scheduled, REQUIRED_TEST_FILES); assert.equal(new Set(scheduled).size, scheduled.length);
   const repositoryTests = (await readdir(join(process.cwd(), 'tests')))

@@ -18,6 +18,7 @@ export const RELEASE_CHECKS = Object.freeze([
   { name: 'OpenSpec version', command: 'openspec', args: ['--version'], expect: /^1\.8\.0\s*$/u },
   { name: 'accepted specifications', command: 'openspec', args: ['validate', '--specs', '--strict', '--json'] },
   { name: 'active changes', command: 'openspec', args: ['validate', '--changes', '--strict', '--json'] },
+  { name: 'Pi package runtime dependencies', command: 'npm', args: ['install', '--ignore-scripts', '--no-package-lock', '--no-audit', '--no-fund'] },
   { name: 'fast tests', command: process.execPath, args: ['--test', ...FAST_TEST_FILES] },
   { name: 'integration tests', command: process.execPath, args: ['--test', ...INTEGRATION_TEST_FILES] },
   { name: 'release-delta diff integrity', command: 'git', args: ['diff', '--check'], candidateRange: true },

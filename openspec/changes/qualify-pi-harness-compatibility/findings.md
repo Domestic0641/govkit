@@ -241,6 +241,13 @@ grants no acceptance or completion authority.
 - **Disposition:** Blocked outside this correction's exact release-identity effects. The reviewed sequence requires a stop on failed qualification and grants no authority to change unrelated release inventory.
 - **Preserved:** No tag was created or pushed, no user package was upgraded, and no Paseo or global configuration changed. The 16 focused Pi adapter tests passed.
 
+### PI-EXEC-RELEASE-004 — clean release clones lacked the declared runtime dependency
+
+- **Source:** Retried `./osgk-release --patch` after unrelated branch separation.
+- **Result:** Release qualification reached the fast suite but `tests/pi-isolated-review.test.mjs` could not resolve declared runtime dependency `pi-web-access`; the disposable clean clone had not installed root package dependencies.
+- **Disposition:** Apply the reviewed dependency-installation proof directly: add one no-scripts, no-lock, no-audit, no-fund `npm install` release phase before tests and document/test that phase. This changes no release identity, publication destination, dependency, plugin behavior, or external effect.
+- **Preserved:** Qualification created and pushed no tag. All preceding OpenSpec checks and 154 other fast tests passed.
+
 ### PI-EXEC-RELEASE-002 — dependency-backed candidate needs a successor release identity
 
 - **Source:** Execute stop after dependency-backed local implementation and proof at `26096c2`.
