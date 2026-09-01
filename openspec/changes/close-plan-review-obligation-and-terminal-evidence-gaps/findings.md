@@ -41,6 +41,12 @@
 - **Owner decision:** `Keep report advisory`.
 - **Route:** Change Update → Plan Review → Change Execute → originating Change Review. The corrected plan preserves lifecycle-owned mandatory checks and removes report promotion.
 
+## Review Finding 4 remediation return
+
+- **Implementation:** Qualification report/code/configuration/generated guidance and qualification tests restored to `5127e87`; lifecycle skills now own direct schema-artifact checks and preserve the advisory boundary; lifecycle contract tests prohibit `change-initiate` report promotion.
+- **Validation:** Complete final-state suite passed 215/215; strict OpenSpec validation, generated-projection check, and `git diff --check` passed.
+- **Status:** Implemented; awaiting bounded originating Change Review.
+
 ## Bounded Change Review recheck
 
 - **Coverage / mode:** Bounded, context-integrated Stage 1. The correction changes only the deterministic scanner, result class, focused fixtures, and owning review/evidence records; no second isolated reviewer was dispatched.

@@ -11,13 +11,16 @@ const [initiate, review, testing, governedDelta, reviewDelta] = await Promise.al
   read('openspec/changes/close-plan-review-obligation-and-terminal-evidence-gaps/specs/plan-review/spec.md')
 ]);
 
-test('lifecycle consumers use one structural qualification contract without claiming semantic proof', () => {
-  assert.match(initiate, /governance qualification report[\s\S]*--action change-initiate --operation preflight/u);
-  assert.match(review, /governance\s+qualification report[\s\S]*--action plan-review --operation preflight/u);
+test('lifecycle consumers own direct schema-artifact checks while the report stays advisory', () => {
   for (const text of [initiate, review]) {
-    assert.match(text, /missing, duplicate, misplaced, unreadable/u);
-    assert.match(text, /structural (facts|report) do(?:es)?\s+not\s+(establish|prove) quality or readiness/u);
+    assert.match(text, /schema-reported[\s\S]*(design and proposal|design[\s\S]*proposal)/u);
+    assert.match(text, /exactly one Documentation Plan in design/u);
+    assert.match(text, /exactly one\s+Evidence and Acceptance Plan in the proposal/u);
+    assert.match(text, /missing, duplicate,[\s\S]*misplaced, unreadable,[\s\S]*structurally incomplete/u);
+    assert.match(text, /Governance Qualification report remains advisory/u);
+    assert.match(text, /not a\s+required input or lifecycle gate/u);
   }
+  assert.doesNotMatch(initiate, /--action change-initiate/u);
 });
 
 test('recovery is identified by operational effect and routes to the canonical finite envelope', () => {

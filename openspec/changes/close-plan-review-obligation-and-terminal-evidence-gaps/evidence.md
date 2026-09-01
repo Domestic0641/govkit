@@ -61,6 +61,12 @@ Commands include:
 
 **Result: passed.** Bounded context-integrated recheck resolved Review Findings 1–3. Focused final checks passed 23/23, strict OpenSpec validation and generated-projection checks passed, exact Git separation was verified, and the complete corrected suite result remains 216/216. Delivery is acceptance-ready; Human Acceptance 1 remains pending.
 
+## Advisory-only remediation execution
+
+**Result: passed; ready for originating Change Review.** The Governance Qualification source manifest, generated projections, guide, library, and focused qualification tests were restored byte-for-byte to reviewed-plan base `5127e87`, preserving the accepted optional `plan-review.preflight` Level-1 behavior and removing `change-initiate.preflight`. Change Initiate and Plan Review now inspect schema-reported design/proposal artifacts directly and explicitly state that the optional report is neither required input nor lifecycle gate. Focused lifecycle tests preserve recovery-effect and terminal-evidence contracts without a production parser. Strict OpenSpec validation, generated-projection drift check, and `git diff --check` passed. After preparing the repository-owned Pi dependency, `node --test tests/*.test.mjs` passed 215/215 with no failures or skips; temporary `node_modules/` was removed.
+
+Review Finding 4 is implemented. Earlier Automated Evidence 1 qualification-promotion claims are superseded by lifecycle-owned contract evidence; the report's own baseline tests still pass as advisory non-regression evidence. Human Acceptance remains pending until originating Change Review confirms the remediation.
+
 ## Human Acceptance 1: Maintainer confirms representative semantic behavior
 
 **Result: pending.** After independent Change Review, the owner or delegated maintainer must inspect the aliased-recovery and intermediate-versus-terminal scenarios and confirm that current authority remains separate from historical evidence and that the correction is useful and proportional. Execution performs no acceptance.

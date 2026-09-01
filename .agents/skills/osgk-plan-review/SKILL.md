@@ -99,15 +99,18 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context and consume the governance
-   qualification report with `--action plan-review --operation preflight`.
-   Reject the candidate before stability or acceptance preview when its
-   canonical facts report a missing, duplicate, misplaced, unreadable, or
-   structurally incomplete Documentation Plan or Evidence and Acceptance Plan.
-   Independently assess the objects' policy-required semantic content; the
-   structural report does not prove quality or readiness. Verify the target-
-   specific review baseline and packet, and record `automatic` or `human`
-   entry provenance. Missing or conflicting provenance stops without reviewer
+1. Run Preflight in the presiding context and inspect the schema-reported
+   design and proposal artifacts directly. Before stability or acceptance
+   preview, require exactly one Documentation Plan in design and exactly one
+   Evidence and Acceptance Plan in the proposal, no misplaced or duplicate
+   object, readable content, and every policy-required stable Automated
+   Evidence and Human Acceptance label. Reject a missing, duplicate,
+   misplaced, unreadable, or structurally incomplete object and independently
+   assess its semantic content; representative structure does not prove quality
+   or readiness. The optional Governance Qualification report remains advisory
+   and is not a required input or lifecycle gate. Verify the target-specific
+   review baseline and packet, and record `automatic` or `human` entry
+   provenance. Missing or conflicting provenance stops without reviewer
    dispatch.
 2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry

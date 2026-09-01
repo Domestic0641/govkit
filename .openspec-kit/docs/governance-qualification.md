@@ -1,7 +1,7 @@
-# Inspect lifecycle plan structure with an advisory report
+# Inspect Plan Review structure with an advisory report
 
 Use the governance qualification report to inspect deterministic structure
-before Change Initiate checkpoints a first plan and before substantive Plan Review. It reads the current OSGK preflight and
+before substantive Plan Review. It reads the current OSGK preflight and
 OpenSpec Status and Apply Instructions results, then reports their facts and a
 small set of exact structural checks. It does not start Plan Review, approve a
 plan, select a reviewer, or grant authority.
@@ -11,14 +11,14 @@ Run it from an installed project's repository root:
 ```sh
 node .openspec-kit/bin/governance-qualify.mjs \
   --change <change-name> \
-  --action <change-initiate-or-plan-review> \
+  --action plan-review \
   --operation preflight \
   --frame-ref <opaque-qualified-frame-reference>
 ```
 
-`change` names the OpenSpec change. `action` must be `change-initiate` or
-`plan-review`, and `operation` must be `preflight`; unsupported combinations
-fail without selecting a fallback. `frame-ref` is a non-empty opaque reference supplied by the calling
+`change` names the OpenSpec change. `action` and `operation` must be exactly
+`plan-review` and `preflight`; unsupported operations fail without selecting a
+fallback. `frame-ref` is a non-empty opaque reference supplied by the calling
 workflow. The command echoes it but never dereferences it or treats it as
 proof of authority.
 
@@ -35,17 +35,18 @@ key for its stable fact-definition ID is `ruleId`:
 - `deterministic_blocker` identifies a failed exact structural prerequisite.
 
 The process exits zero only when every result is `fact`. A nonzero exit and
-`attentionRequired: true` are advisory command-health signals. The calling lifecycle still owns semantic content, authority, routing, and
-readiness; Plan Review also owns review scope, rigor, reviewer selection,
-findings, corrections, and stability. The report never establishes phase, authority,
+`attentionRequired: true` are advisory command-health signals. Plan Review
+still owns entry, review scope, rigor, reviewer selection, findings,
+corrections, and stability. The report never establishes phase, authority,
 approval, acceptance, plan or evidence quality, protected meaning, strategy,
 or readiness.
 
 For each fact's meaning, provenance, rationale, structural outcomes, and
 limitations, see the generated [governance qualification fact
 catalog](generated/governance-qualification-rules.md). The compatibility
-filename still contains `rules`, but the document defines facts. It does not replace lifecycle instructions. Change Initiate and Plan Review
-consume its structural facts and retain all semantic judgment.
+filename still contains `rules`, but the document defines facts. It does not
+give Plan Review or another lifecycle phase instructions, and no current Plan
+Review procedure consumes the report automatically.
 
 ## Troubleshoot safely
 
@@ -53,9 +54,8 @@ consume its structural facts and retain all semantic judgment.
   integration troubleshooting](openspec-integration.md#troubleshoot-safely).
 - If change, repository, or schema identities conflict, inspect the named
   source observations. The report chooses no winner.
-- If a required planning object is missing, duplicate, misplaced, unreadable,
-  or structurally incomplete, or an explicit reviewer choice is invalid,
-  correct it only through the workflow that owns the plan. The report
+- If a required planning heading is absent or an explicit reviewer choice is
+  invalid, correct it only through the workflow that owns the plan. The report
   performs no mutation.
 - If a structured supplier path changes, treat that as a contract mismatch.
   Do not add a filesystem or prose-derived substitute.

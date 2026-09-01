@@ -218,14 +218,16 @@ with these exact values:
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
    Record only Initiate's local planning trigger and consequence; link instead
    of duplicating either canonical method.
-4. Before checkpointing, run the governance qualification report with
-   `--action change-initiate --operation preflight` and consume its canonical
-   planning-object facts. Stop on a missing, duplicate, misplaced, unreadable,
-   or structurally incomplete Documentation Plan or Evidence and Acceptance
-   Plan. Then assess the full policy-required content and every stable
-   Automated Evidence and Human Acceptance obligation semantically, including
-   an explicit policy-compliant inapplicability rationale; structural facts do
-   not establish quality or readiness.
+4. Before checkpointing, inspect the schema-reported design and proposal
+   artifacts directly. Require exactly one Documentation Plan in design and
+   exactly one Evidence and Acceptance Plan in the proposal, no misplaced or
+   duplicate object, readable content, and every policy-required stable
+   Automated Evidence and Human Acceptance label. Reject a missing, duplicate,
+   misplaced, unreadable, or structurally incomplete object. Assess full
+   semantic content and explicit policy-compliant inapplicability separately;
+   representative structure does not establish quality or readiness. The
+   optional Governance Qualification report remains advisory and is not a
+   required input or lifecycle gate.
 5. When the plan reuses a prerequisite claim, start at the explicitly cited
    prerequisite change's canonical `evidence.md`. Follow only its direct links
    to owning `findings.md`, review, completion or archive records, and explicit
