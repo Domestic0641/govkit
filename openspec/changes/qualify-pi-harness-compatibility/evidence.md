@@ -620,3 +620,11 @@ Under the owner's exact publication override, annotated tag `v1.5.1` was publish
 ## `v1.5.2` corrected candidate validation
 
 The corrected candidate consistently names `v1.5.2` in protocol, plugin constant, preflight fallback and expected command, package guidance, and focused tests. No `v1.6.0`, npm package identity, or packed-integrity production claim remains in implementation or tests. The installed generic setup guide intentionally delegates the exact tag command to the release protocol/preflight so future releases do not hard-code stale tags. Focused adapter, Toolkit Sync, release-command, and documentation checks pass; strict OpenSpec validation and `git diff --check` pass. The candidate is eligible for the owner-authorized superseding annotated tag only at its resulting exact checkpoint.
+
+## Published and activated `v1.5.2` Git pin
+
+Annotated tag `v1.5.2` was published and independently verified with tag object `c4268c9c16299d0163b2f9debafcfa4104057ca7`, commit `50d04901b9af6b5432f8eda43bce15e692d6b5d2`, and tree `beeb866f1874349a0b83b972c8916835be1b2817`. The tag is immutable and supersedes defective `v1.5.1` without moving or deleting it.
+
+A disposable user home with existing GitHub and Codex authentication linked but not copied ran `pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.2`. Pi cloned the canonical repository, detached exactly at `50d0490`, listed the exact pinned Git source, loaded the root package manifest during ordinary no-session Pi startup, and returned exactly `Fresh Reader Result: v1.5.2 git pin passed`. The disposable home was removed. This proves the production Git installation and direct-Pi activation path. Because the canonical repository requires GitHub authentication, missing Git access remains an explicit installation failure condition.
+
+The real user's Pi settings were not changed. Fresh and resumed Paseo proof remains pending the user's explicit installation of the tag into the ordinary user package environment; no custom provider command or host configuration is authorized.
