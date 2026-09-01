@@ -216,7 +216,7 @@ dispatch contracts.
 #### Scenario: Pi web search reuses qualified Codex authentication
 
 - **WHEN** the qualified main Pi agent or qualified Pi Stage 1 requests current public evidence
-- **THEN** trusted adapter code resolves the existing `openai-codex` credential for hosted search without disclosing it to the main prompt, packet, child result, tool result, log, or evidence and without requiring another provider credential
+- **THEN** the exact pinned upstream current-model OpenAI search implementation resolves the existing `openai-codex` credential without disclosure, while OSGK applies only its narrow policy facade and requires no other provider credential
 
 #### Scenario: Main Pi agent receives sanctioned web tools
 
@@ -231,7 +231,7 @@ dispatch contracts.
 #### Scenario: Pi reads a discovered public source
 
 - **WHEN** qualified Pi Stage 1 asks to read a public HTTPS URL returned by its current search invocation
-- **THEN** the adapter uses only the fixed official hosted-search endpoint and exact selected Stage 1 model to retrieve that cited source, opens no direct source connection, and returns bounded same-source citations and excerpts as untrusted external evidence
+- **THEN** OSGK admits the request only through its cited-URL allowlist and exact selected Stage 1 model, delegates provider connectivity and source extraction to the pinned upstream implementation, and returns only bounded corresponding-source evidence as untrusted external evidence
 
 #### Scenario: Pi selects any canonical Stage 1 pair
 
@@ -252,6 +252,16 @@ dispatch contracts.
 
 - **WHEN** Codex-auth hosted search, bounded source reading, provenance, or any network safety check is unavailable
 - **THEN** Pi admits no web result, tries no other provider or endpoint, and returns the complete existing manual Stage 1 fallback
+
+#### Scenario: Upstream web package remains a library-only dependency
+
+- **WHEN** Pi installs and loads the OSGK package with its pinned web dependency
+- **THEN** only OSGK's manifest-listed extension and narrow tools register; no upstream provider selector, fallback, fetch-content, cookie, clone, download, PDF, video, cache, or other broad tool becomes available
+
+#### Scenario: Isolated review reaches its overall deadline
+
+- **WHEN** a child does not return its one terminal result before the provisional ten-minute ceiling
+- **THEN** the adapter aborts and disposes it, admits no partial review, reports only setup-versus-review timeout, elapsed time, and last observable activity, and preserves parent cancellation plus the separately bounded web operations
 
 #### Scenario: Fresh Reader remains packet-bound
 
