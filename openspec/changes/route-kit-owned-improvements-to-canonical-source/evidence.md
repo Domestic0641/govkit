@@ -91,15 +91,17 @@ Because the rewrite materially changed route-heavy passages, Fresh Reader was re
 
 ## Human Acceptance 1: Owner can follow the complete intake journey
 
-- **Status:** pending independent Change Review and owner observation.
-- **Planned observation:** Walk through a new Kit proposal, an enhancement with one matching draft PR, and one unavailable, conflicting, or misroute-correction case.
-- **Expected result:** Repository, head/base branch, draft-PR state, maintainer-edit setting, separate authorities, and residual stop outcomes are clear without hidden context.
+- **Status:** passed.
+- **Actor/source:** Owner direction in the presiding Change Review conversation: “accept ha 1 and 2.”
+- **Accepted observation:** The reviewed new-packet, one-PR enhancement, fork, unavailable/conflicting, and misroute-correction journeys make repository identity, head/base branches, draft-PR state, maintainer-edit setting, separate authorities, and residual stop outcomes clear without hidden context.
+- **Timing:** After isolated Change Review, bounded remediation, succinct-writing correction, focused validation, and Fresh Reader follow-up.
 
 ## Human Acceptance 2: Owner accepts the safety boundary
 
-- **Status:** pending independent Change Review and owner decision.
-- **Planned decision:** Decide whether the route prevents competing active Kit packets and local-main backlog while preserving explicit control over each remote and cleanup effect.
-- **Expected result:** Explicit satisfaction or an honest non-pass disposition; acceptance is not inferred.
+- **Status:** passed.
+- **Actor/source:** Owner direction in the presiding Change Review conversation: “accept ha 1 and 2.”
+- **Accepted decision:** The route prevents competing active Kit packets and local-`main` backlog while preserving explicit owner control over each push, draft-PR create/update, fork maintainer-edit, cleanup commit, and cleanup-push effect.
+- **Timing:** After the complete reviewed evidence and simplified before/after explanation were presented.
 
 ## Delivery limitation
 
