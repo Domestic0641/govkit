@@ -15,6 +15,7 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/openspec-preflight.test.mjs',
   'tests/outcome-preservation.test.mjs',
   'tests/pi-isolated-review.test.mjs',
+  'tests/plan-obligation-contracts.test.mjs',
   'tests/planning-artifact-readability.test.mjs',
   'tests/planning-project-evidence.test.mjs',
   'tests/proof-method-selection.test.mjs',

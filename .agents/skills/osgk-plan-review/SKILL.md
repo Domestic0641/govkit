@@ -99,9 +99,16 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context, verify the target-specific review
-   baseline and packet, and record `automatic` or `human` entry provenance.
-   Missing or conflicting provenance stops without reviewer dispatch.
+1. Run Preflight in the presiding context and consume the governance
+   qualification report with `--action plan-review --operation preflight`.
+   Reject the candidate before stability or acceptance preview when its
+   canonical facts report a missing, duplicate, misplaced, unreadable, or
+   structurally incomplete Documentation Plan or Evidence and Acceptance Plan.
+   Independently assess the objects' policy-required semantic content; the
+   structural report does not prove quality or readiness. Verify the target-
+   specific review baseline and packet, and record `automatic` or `human`
+   entry provenance. Missing or conflicting provenance stops without reviewer
+   dispatch.
 2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
    always stays context-integrated; direct a user seeking fresh context to open
@@ -128,6 +135,21 @@ with these exact values:
    Whenever Stage 1 assesses evidence, alternatives, recommendations, or
    experiment claims, load and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+   Identify recovery by operational effect—another attempt after failure or
+   invalidity, including repair, correction, rerun, replacement, continuation,
+   redrive, or successor—not by the word `retry`. Apply the one canonical
+   [finite-recovery envelope](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits),
+   or verify an explicit terminal no-recovery stop; do not create a local
+   recovery policy or keyword classifier.
+   For each reused prerequisite claim, start at the explicitly cited change's
+   canonical `evidence.md`; follow only direct links to owning `findings.md`,
+   review, completion/archive records, and explicit claim-changing supplements.
+   Preserve the authorized owning terminal disposition unless another
+   authorized owning record explicitly changes it. Keep waiver and supplement
+   effects bounded, separate current authority from historical evidence, and
+   stop on unresolved link, ownership, chronology, or precedence conflict.
+   Never use unconstrained historical search without a concrete contradiction
+   that can change the cited claim.
    Apply the documentation standard's
    [owner-readable planning-artifact rule](../../../.openspec-kit/standards/documentation.md#make-planning-artifacts-understandable-to-their-owner).
    Record a readability finding only for an observable owner-comprehension

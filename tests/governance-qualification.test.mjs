@@ -30,11 +30,26 @@ test('valid known answer exposes the exact public v1 contract deterministically'
   assert.deepEqual(first.results.find(r=>r.field==='plan.schema').value,{preflight:fixture.preflight.value.schema.name,status:fixture.status.value.schemaName,apply:fixture.apply.value.schemaName});
 });
 
-test('missing planning object and incomplete planning are deterministic blockers', async () => {
-  const fixture = await makeFixture({documentation:false,planningComplete:false}); const report=await run(fixture);
-  assert.equal(field(report,'planning.documentationPlan').class,'deterministic_blocker');
+test('planning objects fail closed for absent, duplicate, misplaced, and incomplete structure', async () => {
+  for (const [options, fieldName] of [
+    [{documentation:false},'planning.documentationPlan'],
+    [{duplicateDocumentation:true},'planning.documentationPlan'],
+    [{misplacedDocumentation:true},'planning.documentationPlan'],
+    [{evidence:false},'planning.evidenceAcceptancePlan'],
+    [{duplicateEvidence:true},'planning.evidenceAcceptancePlan'],
+    [{misplacedEvidence:true},'planning.evidenceAcceptancePlan'],
+    [{labels:false},'planning.evidenceAcceptancePlan']
+  ]) assert.equal(field(await run(await makeFixture(options)),fieldName).class,'deterministic_blocker',JSON.stringify(options));
+  const report=await run(await makeFixture({documentation:false,planningComplete:false}));
   assert.equal(field(report,'plan.isPlanningComplete').class,'deterministic_blocker');
   assert.equal(report.summary.deterministicBlocker,2); assert.equal(report.summary.attentionRequired,true);
+});
+
+test('Change Initiate consumes the same deterministic structural facts', async () => {
+  const initiate={...request,action:'change-initiate'};
+  const report=await qualify({manifest:loaded.manifest,manifestSha256:loaded.sha256,request:initiate,observations:await makeFixture(),observedAt:clock});
+  assert.equal(field(report,'planning.documentationPlan').value.canonicalCount,1);
+  assert.deepEqual(field(report,'planning.evidenceAcceptancePlan').value.labels,{automatedCount:1,humanCount:1,sequential:true});
 });
 
 test('supported, unsupported, malformed, and ambiguous reviewer configurations are exact', async () => {
@@ -72,7 +87,7 @@ test('unsupported operations reject before suppliers and never infer a route', a
 
 test('manifest rejects unknown fields, duplicate ids, missing anchors, and unsupported operations', () => {
   for (const mutate of [
-    m=>{m.extra=true;}, m=>{m.rules[1].id=m.rules[0].id;}, m=>{m.rules[0].source='file.md';}, m=>{m.operation.action='change-review';}, m=>{m.contractVersion='2.0.0';}, m=>{m.reportSchema='unsupported/v2';}, m=>{m.rules[0].check='arbitrary';}, m=>{m.rules[0].supplier='arbitrary';}, m=>{m.supportedReviewers.models[0]=42;}, m=>{m.publicFields.extra={valueSchema:'string',inputs:['x']};}
+    m=>{m.extra=true;}, m=>{m.rules[1].id=m.rules[0].id;}, m=>{m.rules[0].source='file.md';}, m=>{m.operations[0].action='change-review';}, m=>{m.contractVersion='2.0.0';}, m=>{m.reportSchema='unsupported/v2';}, m=>{m.rules[0].check='arbitrary';}, m=>{m.rules[0].supplier='arbitrary';}, m=>{m.supportedReviewers.models[0]=42;}, m=>{m.publicFields.extra={valueSchema:'string',inputs:['x']};}
   ]) { const value=structuredClone(loaded.manifest); mutate(value); assert.throws(()=>validateManifest(value)); }
 });
 
@@ -112,7 +127,7 @@ test('human projection is a lifecycle-neutral fact catalog', async () => {
   assert.match(catalog,/\*\*Report field:\*\* `request\.identity`/);
   assert.match(catalog,/\*\*Meaning and rationale:\*\*/);
   assert.match(catalog,/\*\*Provenance:\*\*/);
-  assert.match(catalog,/No current Plan Review procedure consumes this report automatically/);
+  assert.match(catalog,/Change Initiate and Plan Review consume these structural facts/);
   assert.doesNotMatch(catalog,/## Rule catalog|Purpose \/ first-slice use/);
   assert.match(guide,/## How future shadow checks work/);
   assert.match(guide,/report\s+cannot serve as its own verification source/);
@@ -174,8 +189,10 @@ function field(report,name){return report.results.find(r=>r.field===name);}
 async function makeFixture(options={}){
   const root=await mkdtemp(join(tmpdir(),'osgk-qualification-')); const change=join(root,'change'); await mkdir(change,{recursive:true});
   const design=join(change,'design.md'),proposal=join(change,'proposal.md');
-  await writeFile(design,`# Design\n\n${options.documentation===false?'':'## Documentation Plan\n\nPlanned.\n'}${options.reviewer?`\n## Review configuration\n\n${options.reviewer}\n`:''}`);
-  await writeFile(proposal,'# Proposal\n\n## Evidence and Acceptance Plan\n\nPlanned.\n');
+  const documentation=options.documentation===false?'':`## Documentation Plan\n\nPlanned.\n${options.duplicateDocumentation?'\n## Documentation Plan\n\nDuplicate.\n':''}`;
+  const evidence=options.evidence===false?'':`## Evidence and Acceptance Plan\n\n${options.labels===false?'Planned.':'### Automated Evidence 1: structure\n\nCheck.\n\n### Human Acceptance 1: confirmation\n\nDecide.'}\n${options.duplicateEvidence?'\n## Evidence and Acceptance Plan\n\nDuplicate.\n':''}`;
+  await writeFile(design,`# Design\n\n${documentation}${options.misplacedEvidence?'\n## Evidence and Acceptance Plan\n\nMisplaced.\n':''}${options.reviewer?`\n## Review configuration\n\n${options.reviewer}\n`:''}`);
+  await writeFile(proposal,`# Proposal\n\n${evidence}${options.misplacedDocumentation?'\n## Documentation Plan\n\nMisplaced.\n':''}`);
   const preflight={status:'ready',executable:'/bin/openspec',version:'1.8.0',requiredVersion:'1.8.0',packageIdentity:'@fission-ai/openspec@1.8.0',repositoryIdentity:root,doctor:{healthy:true,status:[]},schema:{name:'spec-driven',source:'package'},templates:{proposal:{path:'/templates/proposal.md',source:'package'},design:{path:'/templates/design.md',source:'package'}}};
   const status={changeName:options.statusChange??'example',schemaName:'spec-driven',artifactPaths:{proposal:{existingOutputPaths:[proposal]},design:{existingOutputPaths:[design]},capability:{existingOutputPaths:['/tmp/nested/spec.md']}},artifacts:[{id:'proposal',status:'done'}],isPlanningComplete:options.planningComplete??true,actionContext:{mode:'repo-local'},root:{path:options.statusRoot??root,source:'nearest'}};
   const apply={changeName:'example',schemaName:options.applySchema??'spec-driven',progress:{total:2,complete:0,remaining:2},tasks:[{id:'1',done:false}],state:'ready',root:{path:root,source:'nearest'}};

@@ -1,0 +1,54 @@
+# Execution evidence
+
+## Automated Evidence 1: Mandatory plan structure fails closed
+
+**Result: passed.** `tests/governance-qualification.test.mjs` exercises absent, duplicate, misplaced, and correctly placed Documentation Plan and Evidence and Acceptance Plan objects, plus missing and valid stable-label structure. The production qualification command reported one canonical object of each kind, no misplaced objects, four sequential Automated Evidence labels, and one Human Acceptance label for this change.
+
+Commands:
+
+- `node --test tests/governance-qualification.test.mjs`
+- `node .openspec-kit/bin/governance-qualify.mjs --change close-plan-review-obligation-and-terminal-evidence-gaps --action plan-review --operation preflight --frame-ref execute-5127e87`
+
+This proves deterministic structure only. It does not prove semantic quality or lifecycle readiness.
+
+## Automated Evidence 2: Lifecycle contracts cover recovery by effect
+
+**Result: passed.** `tests/plan-obligation-contracts.test.mjs` verifies that Plan Review identifies repair, correction, rerun, replacement, continuation, redrive, and successor paths by operational effect and routes them to the canonical finite-recovery envelope or an explicit terminal no-recovery stop. The test also checks the requirement and canonical-link contract.
+
+Command: `node --test tests/plan-obligation-contracts.test.mjs`
+
+The static check proves durable instructions and representative terminology, not universal interpretation of arbitrary prose. No classifier or semantic helper was added.
+
+## Automated Evidence 3: Terminal-evidence lookup is bounded and truthful
+
+**Result: passed.** The focused lifecycle-contract test verifies both consumers state the canonical `evidence.md` start, direct owning links, terminal disposition, bounded waiver and supplement effects, separate current authority, conflict stop, and bounded-search rule. Representative review observations remain bounded to an aliased recovery path and an intermediate-versus-terminal conflict; no generalized evidence judge or fake lifecycle was created.
+
+Command: `node --test tests/plan-obligation-contracts.test.mjs`
+
+Static inspection proves the executable contract exists; independent Change Review and Human Acceptance retain responsibility for representative semantic usefulness.
+
+## Automated Evidence 4: Existing lifecycle contracts remain coherent
+
+**Result: passed.** OpenSpec 1.8.0 strict validation passed. `openspec show ... --json --deltas-only` reported the reviewed five changed requirements, and direct comparison preserved the accepted scenarios recorded by stable Plan Review. Generated qualification projections were regenerated and check clean. Distribution and documentation checks passed. The complete repository test invocation passed 198 tests before encountering three environment/current-change failures: a missing local `pi-web-access` package, the then-new test's two initial assertions, and release inventory omission. The two test defects and inventory were corrected; after `npm install --ignore-scripts --no-package-lock --no-audit --no-fund`, the Pi suite passed 16/16. Focused affected and release checks then passed 38/38. No unrelated test failure remains observed.
+
+Commands include:
+
+- `openspec validate close-plan-review-obligation-and-terminal-evidence-gaps --strict --json`
+- `openspec show close-plan-review-obligation-and-terminal-evidence-gaps --json --deltas-only`
+- `node .openspec-kit/bin/generate-governance-qualification.mjs --check`
+- `node --test tests/distribution-boundary.test.mjs tests/toolkit-documentation.test.mjs`
+- `node --test tests/plan-obligation-contracts.test.mjs tests/governance-qualification.test.mjs tests/release-command.test.mjs`
+- `node --test tests/pi-isolated-review.test.mjs`
+- `git diff --check`
+
+## Documentation writing evaluation
+
+**Result: passed; Fresh Reader not warranted during execution.** In-context inspection found the revised lifecycle guidance states purpose, canonical ownership, semantic boundaries, failure routing, and the next action directly. Generated qualification guidance now identifies both consumers without claiming authority or readiness. The changes use existing mechanisms and bounded terminology; independent Change Review remains the appropriate comprehension challenge.
+
+## Human Acceptance 1: Maintainer confirms representative semantic behavior
+
+**Result: pending.** After independent Change Review, the owner or delegated maintainer must inspect the aliased-recovery and intermediate-versus-terminal scenarios and confirm that current authority remains separate from historical evidence and that the correction is useful and proportional. Execution performs no acceptance.
+
+## Evidence summary
+
+Automated Evidence 1 maps to the qualification manifest, neutral probe, generated projections, and `tests/governance-qualification.test.mjs`. Automated Evidence 2 and 3 map to the two lifecycle skills, their canonical testing-standard link, the reviewed deltas, and `tests/plan-obligation-contracts.test.mjs`. Automated Evidence 4 maps to all delivered paths, strict OpenSpec validation, generated/distribution checks, the affected and Pi suites, and diff inspection. Static and fixture observations remain bounded; independent review is pending, and Human Acceptance 1 remains the post-review owner decision.

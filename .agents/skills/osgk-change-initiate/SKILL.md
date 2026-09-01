@@ -218,13 +218,32 @@ with these exact values:
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
    Record only Initiate's local planning trigger and consequence; link instead
    of duplicating either canonical method.
-4. Validate completeness/coherence and create one `initiate:` working commit
+4. Before checkpointing, run the governance qualification report with
+   `--action change-initiate --operation preflight` and consume its canonical
+   planning-object facts. Stop on a missing, duplicate, misplaced, unreadable,
+   or structurally incomplete Documentation Plan or Evidence and Acceptance
+   Plan. Then assess the full policy-required content and every stable
+   Automated Evidence and Human Acceptance obligation semantically, including
+   an explicit policy-compliant inapplicability rationale; structural facts do
+   not establish quality or readiness.
+5. When the plan reuses a prerequisite claim, start at the explicitly cited
+   prerequisite change's canonical `evidence.md`. Follow only its direct links
+   to owning `findings.md`, review, completion or archive records, and explicit
+   supplements that can change that claim. Preserve the authorized owning
+   record's terminal disposition unless another authorized owning record
+   explicitly changes it; chronology alone does not control. Keep waivers and
+   supplements within their stated effects, record current authority
+   separately from historical evidence, and stop on unresolved link,
+   ownership, chronology, or precedence conflict. Do not broaden into
+   repository-wide history without a concrete contradiction that can change
+   the cited claim.
+6. Validate completeness/coherence and create one `initiate:` working commit
    through Operations.
-5. Hand the frozen first-plan scope packet automatically to Plan Review
+7. Hand the frozen first-plan scope packet automatically to Plan Review
    Preflight. Initiate does not classify coverage or rigor, choose Stage 1
    mode, launch a reviewer, disposition findings, edit after handoff, invite
    execution, or decide that the plan is stable.
-6. Shared Plan Review Stage 2 may add its record to the safe Initiation working
+8. Shared Plan Review Stage 2 may add its record to the safe Initiation working
    commit. Successive Change Update corrections for the same unpublished plan
    amend that working commit while safe; otherwise they use one linked
    consolidated successor under Operations.

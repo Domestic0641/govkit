@@ -72,10 +72,16 @@
     "observedAt": "after-supplier-observation",
     "productionPayloadInputs": "rejected"
   },
-  "operation": {
-    "action": "plan-review",
-    "operation": "preflight"
-  },
+  "operations": [
+    {
+      "action": "change-initiate",
+      "operation": "preflight"
+    },
+    {
+      "action": "plan-review",
+      "operation": "preflight"
+    }
+  ],
   "publicFields": {
     "change.identity": {
       "inputs": [
@@ -152,16 +158,18 @@
     "planning.documentationPlan": {
       "inputs": [
         "status.artifactPaths.design",
-        "design exact heading"
+        "status.artifactPaths.proposal",
+        "exact heading counts"
       ],
-      "valueSchema": "{artifactPath:string,heading:\"## Documentation Plan\",present:boolean}"
+      "valueSchema": "{artifactPath:string,heading:\"## Documentation Plan\",canonicalCount:number,misplacedCount:number}"
     },
     "planning.evidenceAcceptancePlan": {
       "inputs": [
-        "status.artifactPaths.proposal or design",
-        "proposal/design exact heading"
+        "status.artifactPaths.proposal",
+        "status.artifactPaths.design",
+        "exact heading and stable-label structure"
       ],
-      "valueSchema": "{artifactPath:string,heading:\"## Evidence and Acceptance Plan\",present:boolean}"
+      "valueSchema": "{artifactPath:string,heading:\"## Evidence and Acceptance Plan\",canonicalCount:number,misplacedCount:number,labels:{automatedCount:number,humanCount:number,sequential:boolean}}"
     },
     "request.identity": {
       "inputs": [
@@ -208,7 +216,7 @@
   ],
   "rules": [
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "validated-request",
       "consequence": "Use these values to confirm that later observations concern the intended request and investigate any mismatch.",
       "contractVersion": "1.0.0",
@@ -236,7 +244,7 @@
       "title": "Requested operation"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "preflight-runtime",
       "consequence": "Compare the observed identity with the required runtime and use the existing OSGK preflight diagnostic to resolve a mismatch.",
       "contractVersion": "1.0.0",
@@ -262,7 +270,7 @@
       "title": "OpenSpec runtime identity"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "preflight-health",
       "consequence": "If health is false or unclear, inspect the preserved Doctor status through the existing OSGK preflight diagnostic before relying on dependent facts.",
       "contractVersion": "1.0.0",
@@ -288,7 +296,7 @@
       "title": "OpenSpec health"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "preflight-schema",
       "consequence": "Use the identity to select the matching schema expectations and resolve any cross-source conflict before relying on the packet.",
       "contractVersion": "1.0.0",
@@ -313,7 +321,7 @@
       "title": "OpenSpec schema"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "preflight-templates",
       "consequence": "Inspect missing or unexpected template provenance before using template-based structural assumptions.",
       "contractVersion": "1.0.0",
@@ -338,7 +346,7 @@
       "title": "OpenSpec templates"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "compare-change-identity",
       "consequence": "Treat any disagreement as an unresolved identity conflict and establish the correct target before relying on the packet.",
       "contractVersion": "1.0.0",
@@ -364,7 +372,7 @@
       "title": "Change identity agreement"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "compare-schema-identity",
       "consequence": "Resolve any disagreement before applying schema-specific expectations or using the packet for navigation.",
       "contractVersion": "1.0.0",
@@ -389,7 +397,7 @@
       "title": "Plan schema agreement"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "status-artifact-paths",
       "consequence": "Use these paths for scoped inspection; if they are absent or malformed, inspect the Status contract diagnostic.",
       "contractVersion": "1.0.0",
@@ -414,7 +422,7 @@
       "title": "Plan artifact paths"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "status-artifacts",
       "consequence": "Use the list to locate incomplete or dependency-blocked planning work and inspect Status when the structure is unavailable.",
       "contractVersion": "1.0.0",
@@ -439,7 +447,7 @@
       "title": "Plan artifacts and dependencies"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "status-planning-complete",
       "consequence": "When false, use the artifact inventory to identify which schema-required planning work remains.",
       "contractVersion": "1.0.0",
@@ -465,7 +473,7 @@
       "title": "Planning completion"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "status-action-context",
       "consequence": "Use the context to bound navigation and edits, and inspect Status if the relationship or constraints are unclear.",
       "contractVersion": "1.0.0",
@@ -490,7 +498,7 @@
       "title": "Plan action context"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "apply-progress",
       "consequence": "Use the counts to orient implementation progress and inspect Apply Instructions when they are unavailable or inconsistent.",
       "contractVersion": "1.0.0",
@@ -515,7 +523,7 @@
       "title": "Task progress"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "apply-tasks",
       "consequence": "Use the records for navigation and progress tracking, and inspect Apply Instructions if the task stream is unavailable.",
       "contractVersion": "1.0.0",
@@ -540,7 +548,7 @@
       "title": "Task items"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "apply-state",
       "consequence": "Use the value to understand upstream task mechanics and inspect the Apply diagnostic when the state is unknown.",
       "contractVersion": "1.0.0",
@@ -565,9 +573,9 @@
       "title": "Apply task state"
     },
     {
-      "applicability": "plan-review.preflight",
-      "check": "exact-documentation-plan-heading",
-      "consequence": "When absent, treat the required heading as missing; this fact does not prescribe how or when to correct it.",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
+      "check": "canonical-documentation-plan-object",
+      "consequence": "A missing, duplicate, misplaced, or unreadable object is a deterministic blocker for the lifecycle consumer.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality",
@@ -576,7 +584,7 @@
       "field": "planning.documentationPlan",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "documentation-plan",
-      "limitation": "Heading presence does not establish that documentation choices are complete, accurate, well written, or approved.",
+      "limitation": "Canonical placement and count do not establish that documentation choices are complete, accurate, well written, or approved.",
       "nextLookup": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
       "order": 15,
       "possibleResults": [
@@ -587,13 +595,13 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
-      "supplier": "schema-reported-design",
-      "title": "Documentation Plan presence"
+      "supplier": "schema-reported-plan",
+      "title": "Documentation Plan structure"
     },
     {
-      "applicability": "plan-review.preflight",
-      "check": "exact-evidence-acceptance-heading",
-      "consequence": "When absent, treat the required heading as missing; this fact does not prescribe how or when to correct it.",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
+      "check": "canonical-evidence-acceptance-object",
+      "consequence": "A missing, duplicate, misplaced, unreadable, or structurally incomplete object is a deterministic blocker for the lifecycle consumer.",
       "contractVersion": "1.0.0",
       "excluded": [
         "quality",
@@ -602,7 +610,7 @@
       "field": "planning.evidenceAcceptancePlan",
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "evidence-acceptance-plan",
-      "limitation": "Heading presence does not establish that evidence is sufficient, feasible, truthful, or accepted.",
+      "limitation": "Canonical placement, count, and stable-label shape do not establish that evidence is sufficient, feasible, truthful, or accepted.",
       "nextLookup": ".openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion",
       "order": 16,
       "possibleResults": [
@@ -613,11 +621,11 @@
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
       "source": ".openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion",
-      "supplier": "schema-reported-proposal-or-design",
-      "title": "Evidence and Acceptance Plan presence"
+      "supplier": "schema-reported-plan",
+      "title": "Evidence and Acceptance Plan structure"
     },
     {
-      "applicability": "plan-review.preflight",
+      "applicability": "change-initiate.preflight | plan-review.preflight",
       "check": "exact-reviewer-configuration",
       "consequence": "Treat a malformed or unsupported explicit choice as invalid; this fact does not prescribe a correction route or dispatch decision.",
       "contractVersion": "1.0.0",

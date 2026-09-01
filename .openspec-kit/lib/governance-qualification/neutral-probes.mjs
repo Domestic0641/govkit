@@ -1,4 +1,4 @@
-import { artifactPath, exactHeading, get, reviewerConfiguration, source } from './probes.mjs';
+import { artifactPath, get, planningObjects, reviewerConfiguration, source } from './probes.mjs';
 
 export async function collectNeutralFacts({manifest, request, observations}) {
   const diagnostics = [];
@@ -44,13 +44,22 @@ export async function collectNeutralFacts({manifest, request, observations}) {
   if(!s.value) add(commandFailure(s,completeRule,'isPlanningComplete')); else try { const value=get(s.value,'isPlanningComplete','boolean'); const cls=value?'fact':'deterministic_blocker'; if(!value)diagnostics.push(diag('planning_incomplete',completeRule,s,'isPlanningComplete','OpenSpec reports planning incomplete.')); add(result(completeRule,cls,value,[source(s.supplier,s.command,'isPlanningComplete',identity(s),value)])); } catch(error){diagnostics.push(diag('invalid_supplier_value',completeRule,s,'isPlanningComplete',error.message));add(result(completeRule,'unknown',null,[source(s.supplier,s.command,'isPlanningComplete',identity(s),null)]));}
   one('plan.actionContext',s,'actionContext','object'); one('tasks.progress',a,'progress','object'); one('tasks.items',a,'tasks','array'); one('tasks.state',a,'state','string');
 
-  await structuralHeading('planning.documentationPlan','design','## Documentation Plan');
-  const evidenceArtifact = s.value?.artifactPaths?.proposal ? 'proposal' : 'design';
-  await structuralHeading('planning.evidenceAcceptancePlan',evidenceArtifact,'## Evidence and Acceptance Plan');
+  try {
+    const paths={design:artifactPath(s.value,'design'),proposal:artifactPath(s.value,'proposal')};
+    const objects=await planningObjects(paths);
+    for (const [field,key] of [['planning.documentationPlan','documentationPlan'],['planning.evidenceAcceptancePlan','evidenceAcceptancePlan']]) {
+      const r=rule(field), value=objects[key];
+      const labelsValid=key==='documentationPlan'||(value.labels.automatedCount>0&&value.labels.humanCount>0&&value.labels.sequential);
+      const valid=value.canonicalCount===1&&value.misplacedCount===0&&labelsValid;
+      if(!valid) diagnostics.push(diag('invalid_required_planning_object',r,{supplier:'schema-reported-plan'},value.artifactPath,`Required object must occur exactly once in its canonical artifact, nowhere else, and include the required stable-label structure.`));
+      add(result(r,valid?'fact':'deterministic_blocker',value,[source('schema-reported-plan','read canonical planning objects and stable labels',value.artifactPath,value.artifactPath,value)]));
+    }
+  } catch(error) {
+    for (const field of ['planning.documentationPlan','planning.evidenceAcceptancePlan']) { const r=rule(field); diagnostics.push(diag('unreadable_required_object',r,{supplier:'schema-reported-plan'},'artifactPaths.design/proposal',error.message)); add(result(r,'unknown',null,[source('schema-reported-plan','read canonical planning objects and stable labels','artifactPaths.design/proposal','plan',null)])); }
+  }
   const reviewerRule=rule('reviewer.configuration');
   try { const path=artifactPath(s.value,'design'); const value=await reviewerConfiguration(path,manifest.supportedReviewers); const cls=value.status==='invalid'?'deterministic_blocker':'fact'; if(cls!=='fact')diagnostics.push(diag('invalid_reviewer_configuration',reviewerRule,{supplier:'schema-reported-design'},path,'Explicit reviewer configuration is malformed, ambiguous, or unsupported.')); add(result(reviewerRule,cls,value,[source('schema-reported-design','read exact Review configuration section',path,path,value)])); } catch(error){diagnostics.push(diag('unreadable_reviewer_configuration',reviewerRule,{supplier:'schema-reported-design'},'artifactPaths.design',error.message));add(result(reviewerRule,'unknown',null,[source('schema-reported-design','read exact Review configuration section','artifactPaths.design','design',null)]));}
 
-  async function structuralHeading(field,id,heading){ const r=rule(field); try{const path=artifactPath(s.value,id);const present=await exactHeading(path,heading);const value={artifactPath:path,heading,present};if(!present)diagnostics.push(diag('missing_required_heading',r,{supplier:`schema-reported-${id}`},path,`Required exact heading ${heading} is absent.`));add(result(r,present?'fact':'deterministic_blocker',value,[source(`schema-reported-${id}`,`read exact heading ${heading}`,path,path,present)]));}catch(error){diagnostics.push(diag('unreadable_required_object',r,{supplier:`schema-reported-${id}`},`artifactPaths.${id}`,error.message));add(result(r,'unknown',null,[source(`schema-reported-${id}`,`read exact heading ${heading}`,`artifactPaths.${id}`,id,null)]));}}
   return {results,diagnostics:diagnostics.sort((x,y)=>manifest.rules.findIndex(r=>r.id===x.ruleId)-manifest.rules.findIndex(r=>r.id===y.ruleId)||x.code.localeCompare(y.code))};
 }
 

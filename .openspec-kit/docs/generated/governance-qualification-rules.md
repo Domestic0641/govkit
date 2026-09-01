@@ -1,7 +1,7 @@
 <!-- Generated from .openspec-kit/config/governance-qualification/rules.json; do not edit. -->
 # Governance qualification fact catalog
 
-This catalog defines the meaning, provenance, rationale, and limits of facts in contract `osgk-governance-qualification-report/v1` version `1.0.0`. It does not tell a lifecycle phase how to act on those facts. A future rule catalog may serve several lifecycle phases, and a lifecycle procedure may own narrower rules. No current Plan Review procedure consumes this report automatically.
+This catalog defines the meaning, provenance, rationale, and limits of facts in contract `osgk-governance-qualification-report/v1` version `1.0.0`. It does not tell a lifecycle phase how to act on those facts. Change Initiate and Plan Review consume these structural facts before checkpointing or substantive review; each lifecycle procedure still owns semantic judgment and routing.
 
 Production observations are current-invocation only. The report is advisory: it does not establish phase, authority, approval, acceptance, quality, strategy, or readiness.
 
@@ -186,29 +186,29 @@ flowchart LR
 - **Limitation:** Apply state governs upstream task mechanics only; it does not establish governance authority, review readiness, or acceptance.
 - **Does not decide:** `readiness`.
 
-### Documentation Plan presence
+### Documentation Plan structure
 
 - **Fact-definition ID:** `documentation-plan` (the v1 report retains this as `ruleId`).
 - **Report field:** `planning.documentationPlan`.
-- **Meaning and rationale:** Show whether the plan contains the exact Documentation Plan heading used to locate its account of durable reader-facing effects.
-- **Provenance:** Read `status.artifactPaths.design`, `design exact heading` through `schema-reported-design`; validate with `exact-documentation-plan-heading`. [Canonical source](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
-- **Value shape:** `{artifactPath:string,heading:"## Documentation Plan",present:boolean}`.
+- **Meaning and rationale:** Report whether exactly one Documentation Plan occurs in the canonical design artifact and none occurs in the proposal.
+- **Provenance:** Read `status.artifactPaths.design`, `status.artifactPaths.proposal`, `exact heading counts` through `schema-reported-plan`; validate with `canonical-documentation-plan-object`. [Canonical source](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
+- **Value shape:** `{artifactPath:string,heading:"## Documentation Plan",canonicalCount:number,misplacedCount:number}`.
 - **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
-- **If attention is required:** When absent, treat the required heading as missing; this fact does not prescribe how or when to correct it.
-- **Limitation:** Heading presence does not establish that documentation choices are complete, accurate, well written, or approved.
+- **If attention is required:** A missing, duplicate, misplaced, or unreadable object is a deterministic blocker for the lifecycle consumer.
+- **Limitation:** Canonical placement and count do not establish that documentation choices are complete, accurate, well written, or approved.
 - **Does not decide:** `quality`, `readiness`.
 - **Safe next lookup:** [canonical guidance](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
 
-### Evidence and Acceptance Plan presence
+### Evidence and Acceptance Plan structure
 
 - **Fact-definition ID:** `evidence-acceptance-plan` (the v1 report retains this as `ruleId`).
 - **Report field:** `planning.evidenceAcceptancePlan`.
-- **Meaning and rationale:** Show whether the plan contains the exact Evidence and Acceptance Plan heading used to locate planned proof and owner-decision obligations.
-- **Provenance:** Read `status.artifactPaths.proposal or design`, `proposal/design exact heading` through `schema-reported-proposal-or-design`; validate with `exact-evidence-acceptance-heading`. [Canonical source](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion).
-- **Value shape:** `{artifactPath:string,heading:"## Evidence and Acceptance Plan",present:boolean}`.
+- **Meaning and rationale:** Report whether exactly one Evidence and Acceptance Plan occurs in the canonical proposal, none occurs in design, and both stable label families are nonempty and sequential.
+- **Provenance:** Read `status.artifactPaths.proposal`, `status.artifactPaths.design`, `exact heading and stable-label structure` through `schema-reported-plan`; validate with `canonical-evidence-acceptance-object`. [Canonical source](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion).
+- **Value shape:** `{artifactPath:string,heading:"## Evidence and Acceptance Plan",canonicalCount:number,misplacedCount:number,labels:{automatedCount:number,humanCount:number,sequential:boolean}}`.
 - **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
-- **If attention is required:** When absent, treat the required heading as missing; this fact does not prescribe how or when to correct it.
-- **Limitation:** Heading presence does not establish that evidence is sufficient, feasible, truthful, or accepted.
+- **If attention is required:** A missing, duplicate, misplaced, unreadable, or structurally incomplete object is a deterministic blocker for the lifecycle consumer.
+- **Limitation:** Canonical placement, count, and stable-label shape do not establish that evidence is sufficient, feasible, truthful, or accepted.
 - **Does not decide:** `quality`, `readiness`.
 - **Safe next lookup:** [canonical guidance](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion).
 

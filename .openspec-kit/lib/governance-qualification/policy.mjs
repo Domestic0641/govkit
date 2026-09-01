@@ -4,7 +4,7 @@ import { collectNeutralFacts } from './neutral-probes.mjs';
 // compatibility, provenance, and exact structural observations remain neutral
 // and reusable behind collectNeutralFacts.
 export async function evaluatePolicy({ manifest, request, observations }) {
-  if (request.action !== manifest.operation.action || request.operation !== manifest.operation.operation) {
+  if (!manifest.operations.some(item => request.action === item.action && request.operation === item.operation)) {
     throw new Error('unsupported policy selection');
   }
   return collectNeutralFacts({ manifest, request, observations });
