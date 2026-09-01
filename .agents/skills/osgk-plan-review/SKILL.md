@@ -73,28 +73,13 @@ Before deciding stability, challenge material evidence against that shared
 standard: actual source inspection and claim fit, provenance and
 freshness, warranted independence and counterevidence, applicability and local
 proof, evidence-reuse limits, source influence on credible alternatives, and
-whether a cheaper faithful method exists. For experiments, challenge practical
-decision value, total effort, escalation signals, stopping, and the separation
-of external support, implementation proof, and outcome value.
-Also apply the shared
+whether a cheaper faithful method exists. Challenge material proof machinery
+through the canonical [evidence-method selection and Proof Method Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method),
+including its parent-relative value and simpler complete alternative. Only if
+controlled scoring is selected, apply the shared
 [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
-Ask:
-
-- Could each measure change a real decision, and does it have a clear meaning,
-  source, and calculation?
-- Does the plan separate what must exist before building from what must pass
-  before scoring?
-- Can one response be followed through validation, any format conversion,
-  calculation, scoring, and the final decision to include or exclude it?
-- Does the plan keep requested, selected, and independently observed runtime
-  settings separate?
-- Is there enough privacy-safe source information to check each calculated
-  result without building an unnecessary platform or keeping unnecessary
-  transcripts?
-- Does every scoring rule run through the checked scorer? A person may not add
-  a missing scoring rule by hand.
-- If retry is allowed, does each named failure have one exact permitted repair
-  and a finite limit?
+Keep Plan Review's text to this review timing and consequence; the linked
+standard owns the specialist checks.
 
 Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is
@@ -129,11 +114,11 @@ with these exact values:
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For automatic isolation apply the shared contained-packet procedure. It
    resolves the applicable owner-selected configuration through the profile
-   standard immediately before packet freeze, then dispatches exactly one
-   internal subagent of the active harness. Never launch another harness or
-   agent CLI. If internal dispatch is unavailable, stop with the frozen manual
-   packet and later validate its returned identity and output contract. The
-   reviewer remains read-only and one-shot.
+   standard immediately before packet freeze, then uses the canonical
+   active-harness mechanism in the shared contained-packet procedure. If the
+   mapped mechanism is unavailable, stop with the frozen manual packet and
+   later validate its returned identity and output contract. The reviewer
+   remains read-only and one-shot.
 4. Apply the shared Stage 1 inspection checklist, including its Plan Review
    roadmap/owner objective-to-change-outcome, change-outcome-to-plan, and credible simpler-complete-
    alternative check. Preserve reviewer and Explore findings with stable

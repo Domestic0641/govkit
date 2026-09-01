@@ -106,11 +106,11 @@ with these exact values:
    provenance or `unbounded` coverage stops without dispatch.
 2. For automatic isolation apply the shared contained-packet procedure. It
    resolves the applicable owner-selected configuration through the profile
-   standard immediately before packet freeze, then dispatches exactly one
-   internal subagent of the active harness. Never launch another harness or
-   agent CLI. If internal dispatch is unavailable, stop with the frozen manual
-   packet and later validate its returned identity and output contract. The
-   reviewer remains read-only and one-shot.
+   standard immediately before packet freeze, then uses the canonical
+   active-harness mechanism in the shared contained-packet procedure. If the
+   mapped mechanism is unavailable, stop with the frozen manual packet and
+   later validate its returned identity and output contract. The reviewer
+   remains read-only and one-shot.
 3. Compose upstream Verify in Stage 1. Preserve Verify output, roadmap
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
@@ -120,21 +120,13 @@ with these exact values:
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
    Do not activate open-ended OpenSpec Explore; route plan-changing
    investigation through Stage 2.
-   For an experiment, apply the shared
+   Reuse prior evidence when its code basis, assumptions, and claims remain
+   unchanged. Require a broader rerun only for a named affected shared risk or
+   invalidated assumption, following the canonical [reset and reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).
+   For a selected controlled scored experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
-   and assess each evidence claim separately. Reject comparisons from invalid,
-   incomplete, safety-failed, unqualified, or unauthorized generations while
-   retaining any bounded technical evidence.
-   Review one result from beginning to end:
-   - Trace every important calculated result back to the smallest privacy-safe
-     source information needed to check it.
-   - Follow a response through validation, any format conversion, calculation,
-     scoring, and the final decision to include or exclude it.
-   - Confirm that runtime claims distinguish what was requested, selected, and
-     independently observed.
-   - Reject a result when a person applied a missing scoring rule by hand.
-   - If the full comparison cannot be used, keep any narrower technical
-     evidence that remains valid.
+   and assess each evidence claim separately. The linked standard owns the
+   specialist procedure; Review owns its local admissibility consequence.
 4. Independently compare delivered behavior with the `skip_specs`
    classification approved by the latest valid Plan Review. If a marked
    change affects an accepted

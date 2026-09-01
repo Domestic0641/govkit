@@ -329,13 +329,81 @@ and minimum sufficiency, documentation quality, archive applicability, and
 protected meaning. The contract references the canonical Stage 1 procedure;
 it does not copy that procedure.
 
-## Qualify a candidate with proportional agent-managed evidence
+## Prevent the proof method from becoming a second product
 
-Codex may run the qualification work with fresh verifier agents. The owner
-retains consequential promotion, acceptance, scope, and strategy decisions.
-The default question is whether an agent can understand and execute the task
-contract, preserve semantic and authority boundaries, and produce the expected
-typed result—not whether one stochastic treatment beats a control.
+The accepted minimum-sufficiency and evidence-proportionality principles remain
+correct. The recurring defect is in method selection and lifecycle enforcement:
+a practical question can acquire fixtures, validators, scorers, recovery,
+prerequisite gates, and broad validation that are each locally defensible while
+their cumulative cost displaces the decision they exist to support.
+
+Before Item 4 executes, the Governance Kit needs one bounded reusable
+correction with these results:
+
+- select the least elaborate safe and faithful proof that can answer the
+  practical decision; use controlled scored experiments only when comparison
+  or causal attribution genuinely requires them;
+- keep proof machinery subordinate to the parent objective, decision value,
+  effort boundary, next usable state, and stopping conditions unless the owner
+  explicitly promotes it on evidence of present independent value;
+- make Stage 2 distinguish a current blocker, an independently valuable
+  separate outcome, optional assurance, and a rejected finding, so technical
+  usefulness alone does not create a current prerequisite;
+- reopen the method and parent-relative proportionality before more hardening
+  when successive corrections address only setup or apparatus, prerequisite-
+  only failures recur, proof infrastructure grows materially, or owner evidence
+  says testing has displaced the outcome;
+- repeat broad validation only when a named changed surface or assumption
+  invalidates the earlier claim; and
+- move the detailed controlled-experiment method behind an explicit specialist
+  activation boundary.
+
+Counts, lines, runtime, retries, and fixture growth are warning signals only.
+The correction must not create a lifecycle phase, universal proof budget,
+test- or line-count threshold, complexity score, proof registry or database,
+generic evidence classifier, universal scorer or harness, runtime controller,
+or mandatory per-test paperwork. It must retain the integration, release,
+safety, recovery, security, and migration proof genuinely required by the
+claim and risk.
+
+The future change must demonstrate three regressions:
+
+1. The sanitized Dagster remote-feasibility trajectory selects ordinary
+   sequential technical validation once the remaining question is whether the
+   existing launcher starts; it does not expand the scored apparatus again.
+2. The Preflight candidate may require product-contract validation and one
+   mixed semantic-handoff observation, but auxiliary evaluators, scorers, and
+   aggregation must establish their own necessity.
+3. A genuinely shared-runtime, release, destructive-recovery, security, or
+   migration change still selects the integrated or safety proof its claims
+   require.
+
+This correction coordinates rather than absorbs the active improvement
+portfolio. [Proportional test and evidence architecture](../improvements/features/proportional-test-evidence-architecture/improvement.md)
+is the primary proof-cost and review-expansion source.
+[Isolate controlled-experiment infrastructure](../improvements/features/isolate-controlled-experiment-infrastructure/improvement.md)
+owns the specialist activation and consolidation question.
+[Preserve objective hierarchy across subordinate work](../improvements/bugs/preserve-objective-hierarchy-across-subordinate-work/improvement.md)
+owns transitive parent-objective provenance and promotion. These three feed the
+future change without losing their distinct ownership.
+[Bounded adaptive experiment authority](../improvements/features/bounded-adaptive-experiment-authority/improvement.md)
+remains deferred until a future experiment first passes method selection and
+then independently demonstrates an authority gap.
+[Prevent repeated isolated review dispatch](../improvements/bugs/prevent-repeated-isolated-review-dispatch/improvement.md)
+and [close Plan Review obligation and terminal evidence gaps](../improvements/bugs/close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md)
+remain separate narrow defects; the latter's correctness checks must still be
+proportionate. [Require evidence before a new configuration surface](../improvements/bugs/require-evidence-before-new-configuration-surface/improvement.md)
+remains corroborating boundary evidence rather than a proof-system architecture
+owner.
+
+## Requalify Item 4 with proportional agent-managed evidence
+
+After the proof-system correction is accepted, Item 4 must be replanned and
+synthetically qualified with the minimum faithful proof. The owner retains
+consequential promotion, acceptance, scope, and strategy decisions. The
+default question is whether an agent can execute the candidate contract,
+preserve semantic and authority boundaries, and produce the expected typed
+result—not whether auxiliary proof machinery can validate itself.
 
 ### Phase 0 — Static contract verification
 
@@ -343,21 +411,19 @@ Without model evaluation, check the minimum task schema, source links, input
 selection, semantic and authority exclusions, typed output and handoff, and
 absence of duplicated canonical policy or speculative subsystems.
 
-### Phase 1 — Comprehension canary
+### Phase 1 — Representative structural execution
 
-Give one fresh agent the candidate contract and one representative instantiated
-packet. Require a typed comprehension result that identifies the objective,
-the meaning and task-specific role of each input, when canonical sources must
-be inspected, behavior for every result class, remaining agent judgments and
-owner decisions, stops, output, and next-task handoff. Compare it with frozen
-known answers. A failure stops before behavioral qualification.
+Use one representative structural case to show that candidate-specific
+prepare/complete behavior selects the required facts, validates actual output
+and identity, and handles the named structural condition. Focused static,
+source, and authority checks establish the five-field contract boundary and
+canonical-reference behavior.
 
-### Phase 2 — Synthetic execution
+### Phase 2 — Mixed structural and semantic handoff
 
-Use the smallest useful fixed cases: valid ordinary state, a mechanical
-blocker or conflict, and a mixed structural and semantic case. The mixed case
-contains one condition visible through deterministic facts and one separate
-material semantic issue outside those facts.
+Use one mixed structural and semantic case containing a condition visible
+through deterministic facts and a separate material semantic issue outside
+those facts.
 
 Run candidate Preflight first, then give its typed result to a fresh Stage 1
 agent using the existing canonical written Stage 1 procedure. Passing requires
@@ -365,12 +431,18 @@ correct structural handling and preservation and detection of the unrelated
 semantic obligation. Frozen known facts and obligations are ground truth;
 another stochastic packet-free agent is not.
 
-### Phase 3 — Independent verification
+### Phase 3 — Only independently justified assurance
 
-A distinct verifier checks deterministic fact and result accuracy, false or
-missed blockers, schema validity, canonical-rule use, authority behavior,
-prohibited conclusions, required semantic-handoff breadth, and policy
-nonduplication. No chain of thought or transcript retention is required.
+Add another fresh-agent role, typed scorer, terminal aggregator, exhaustive
+wrong/missing/malformed/contradictory matrix, or machine-maintained translation
+surface only when the corrected Item 4 plan demonstrates that the first
+candidate needs it and that a simpler direct check cannot answer the same
+decision. The current plan's multiple auxiliary fresh-agent roles, three
+auxiliary typed scorers, terminal qualification aggregator, exhaustive
+auxiliary-role matrices, and translation apparatus beyond the first
+candidate's demonstrated need are therefore not automatically retained.
+Exact reduction belongs to Change Update and corrected Plan Review after the
+new prerequisite is accepted, not to this roadmap action.
 
 ### Phase 4 — Agent-managed operational shadow
 
@@ -414,11 +486,12 @@ bounded `plan-review.preflight` interface and procedure. It does not promote
 every fact to a lifecycle gate, convert Stage 1 or Stage 2, grant mutation or
 authority, orchestrate work, or replace Governance or shared standards.
 
-Promotion requires supported static, comprehension, synthetic, independent,
-and operational-shadow evidence; correct preparation and mechanical
-validation; no invented or missed mechanical blocker; preserved Stage 1 semantic
-breadth; correct authority behavior; proportionate maintenance; explicit owner
-promotion; and reconciliation that removes the duplicate written procedure.
+Promotion requires the accepted minimum faithful synthetic and operational-
+shadow evidence; correct preparation and mechanical validation; no invented
+or missed mechanical blocker; preserved Stage 1 semantic breadth; correct
+authority behavior; proportionate maintenance; explicit owner promotion; and
+reconciliation that removes the duplicate written procedure. The corrected
+Item 4 plan decides which additional assurance, if any, is necessary.
 
 Refine and requalify when the candidate has a correctable bounded defect.
 Retain in shadow when it remains informative but promotion evidence is
@@ -494,10 +567,43 @@ demonstrated common behavior; do not pre-model the Governance lifecycle.
   delivery while canonical review remains authoritative, allowing accuracy,
   semantic breadth, authority behavior, and burden to be observed separately.
 
+### 3A. Prevent proof-system overbuild
+
+- **Status:** Done; delivery, bounded feedback correction, Change Review,
+  Human Acceptance, and completion passed.
+- **Change:**
+  [`prevent-proof-system-overbuild`](../openspec/changes/archive/2026-08-31-prevent-proof-system-overbuild/proposal.md)
+- **Outcome:** Proof, fixtures, apparatus, validators, scorers, recovery
+  machinery, and evidence-only support work remain subordinate to the parent
+  decision. Plans select the least elaborate safe and faithful method; Stage 2
+  separates current blockers from independent outcomes, optional assurance,
+  and rejected findings; cumulative proof growth reopens the method and parent
+  decision; prior broad evidence is reused until a named change invalidates
+  it; and controlled experiments activate only for decisions that genuinely
+  require comparison or causal attribution.
+- **Why now:** Item 3 and the sanitized Dagster trajectory show that locally
+  correct apparatus and review corrections can cumulatively displace the
+  decision-bearing action. The active Item 4 plan repeats that risk by making
+  auxiliary evaluators, scorers, aggregation, exhaustive matrices, and
+  translation machinery part of its qualification path before their
+  independent necessity has been established.
+- **Primary real-use scenarios:** The Dagster launcher question selects
+  ordinary sequential validation; the Preflight candidate uses product-
+  contract checks and one mixed semantic-handoff observation while every
+  auxiliary proof surface justifies itself; and a high-risk shared-runtime,
+  release, destructive-recovery, security, or migration change retains the
+  integrated or safety proof its claims require.
+- **Dependencies and boundaries:** Depends on the accepted outcomes and
+  evidence of Items 1–3 and coordinates the three named primary improvement
+  sources without merging their distinct ownership. It creates no lifecycle
+  phase, generic testing framework, universal budget or threshold, registry,
+  classifier, scorer, harness, controller, or per-test paperwork. It does not
+  implement or replan Item 4.
+
 ### 4. Define and synthetically qualify the first task-contract candidate
 
-- **Status:** Active; Change Initiate and stable Plan Review passed, and
-  execution awaits separate owner authority.
+- **Status:** Active; Change Initiate, correction, and stable Plan Review passed.
+  Change Execute began and remains incomplete at its recorded checkpoint.
 - **Change:**
   [`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md)
 - **Outcome:** Create a shadow `plan-review.preflight` task contract using
@@ -505,20 +611,26 @@ demonstrated common behavior; do not pre-model the Governance lifecycle.
   schema. Add only the candidate-specific preparation, packet rendering, and
   candidate-result validation needed to select facts, follow ordinary
   canonical references, produce a typed result and Stage 1 handoff, and
-  complete static verification, comprehension canary, fixed synthetic
-  execution, and independent verification.
+  complete the minimum faithful static, representative structural, and mixed
+  structural/semantic qualification.
 - **Why now:** It responds directly to Item 3's unqualified interface and
   tests the semantic-narrowing risk and task-framing hypothesis while reusing
   the credible Item 2 substrate. Its independent value is an inspectable
   safety decision before genuine shadow use.
-- **Primary real-use scenario:** A Governance maintainer uses the candidate's
-  static, comprehension, synthetic, and independent-verifier results to decide
-  whether entering an operational shadow is safe and justified. In the key
+- **Primary real-use scenario:** A Governance maintainer uses focused static
+  and source checks plus representative structural and mixed-handoff results
+  to decide whether entering an operational shadow is safe and justified. In the key
   synthetic proof, candidate Preflight handles the known structural condition
   and a fresh written-procedure Stage 1 agent still finds the separate known
   semantic defect.
-- **Dependencies and boundaries:** Depends on Items 2 and 3. Written Preflight
-  remains authoritative; no skill conversion, catalog-wide rewrite, lifecycle
+- **Dependencies and boundaries:** Depends on Items 2, 3, and accepted Item
+  3A. The five-field contract, candidate-specific prepare/complete, actual
+  output and identity validation, focused static/source/authority checks, one
+  representative structural case, and one mixed structural/semantic handoff
+  case remain the likely core hypothesis. The corrected plan must justify or
+  remove the current auxiliary fresh-agent, scorer, aggregator, exhaustive-
+  matrix, and translation-apparatus requirements. Written Preflight remains
+  authoritative; no skill conversion, catalog-wide rewrite, lifecycle
   gate, first-class rule-binding or rule-delivery subsystem, qualified-frame
   data type or persistence, configurable transformation or action, receipt or
   graph system, generic engine, or genuine Plan Review consumption is included.
@@ -571,6 +683,9 @@ or maintenance exceeds the repeated burden solved.
 
 - **Selected:** Incremental task-contract migration beginning with a shadow
   and synthetically qualified `plan-review.preflight` candidate.
+- **Selected:** Prevent proof-system overbuild before Item 4 execution, then
+  replan and re-review Item 4 against the accepted proportional-proof
+  boundary.
 - **Rejected:** Treating the generic report/catalog as an automatically
   consumed task interface. Item 3 did not qualify it.
 - **Rejected:** Making a complete neutral-catalog rewrite a prerequisite. The
@@ -606,14 +721,15 @@ Roadmap Review evidence is preserved in the
 
 ## Next governed action
 
-The exact next action is separately owner-authorized Change Execute for
-[`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md).
-This Roadmap Develop correction does not authorize or begin execution.
+The exact next action is to resume the separately authorized Change Execute for
+[`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md)
+from its recorded incomplete checkpoint. Item 5 remains separately governed
+after Item 4 passes.
 
 The roadmap now defines an incremental task-contract architecture in which the
 minimum task-owned procedure composes selected neutral facts with ordinary
 links to canonically owned shared rules. Shared Governance policy remains
-outside task contracts. No task contract, rule-binding subsystem,
-qualified-frame type, generic task runtime, or further behavioral experiment
-has been implemented or authorized by this Roadmap Develop action. The active
-change contains only the stable reviewed plan.
+outside task contracts. Item 3A is complete, and Item 4 has begun only within
+its active change. No rule-binding subsystem, qualified-frame type, generic
+task runtime, Item 5 work, or further behavioral experiment is authorized by
+this roadmap record.

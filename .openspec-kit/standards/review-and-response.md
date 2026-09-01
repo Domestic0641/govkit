@@ -195,13 +195,17 @@ Exclude the authoring conversation, private reasoning, superseded support
 records, full history, unrelated deltas, and repeated deterministic output
 unless a reviewed claim depends on them.
 
-Validate the packet, then dispatch exactly one internal subagent of the active
-harness. Never launch another
-harness or agent CLI. The subagent writes nothing, returns one labeled advisory
-packet, and terminates; never resume or follow up with it. If internal dispatch
-is unavailable, stop with the frozen manual packet and validate any returned
-response before Stage 2. Bounded Stage 1 runs in the presiding context and
-dispatches no reviewer.
+Validate the packet, then dispatch exactly one sanctioned, validated,
+profile-mapped mechanism of the active harness. For Codex this is one internal
+subagent. For qualified Pi this is the registered `osgk_isolated_review` tool,
+which may create exactly one fresh no-session Pi child. The operating agent
+never directly launches Pi, Codex, another harness, an arbitrary agent
+executable, or an unregistered adapter. The child writes nothing, returns one
+labeled advisory packet, and terminates; never resume or follow up with it. If
+the mapped mechanism, result validation, termination, or cleanup is
+unavailable, reject the result and stop with the complete frozen manual
+packet. Bounded Stage 1 runs in the presiding context and dispatches no
+reviewer.
 
 ## Stage 1 — inspect and challenge
 
@@ -269,6 +273,23 @@ or change work. Deferral alone creates neither a packet nor active scope.
 
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:
+
+Before admitting a finding to current plan scope, classify its parent-relative
+value and express that assessment through the existing disposition and
+response-class fields:
+
+- **blocking now:** `accept` with the applicable local, plan, or strategic
+  correction; record the concrete current claim, safety, permission,
+  correctness, recovery, or terminal-evidence consequence that makes deferral
+  unacceptable;
+- **separate valuable outcome:** `defer` with `separate outcome`;
+- **optional assurance:** `defer` with `no change`; or
+- **reject:** `reject` with `no change`.
+
+These distinctions are an assessment, not a third recorded taxonomy.
+Technical usefulness alone does not make a finding a prerequisite. Existing
+correctness, permission, safety, recovery, and truthful terminal-evidence
+blockers remain blockers when they have a concrete current consequence.
 
 1. state the concern, request, or alternative and verify its material claim;
 2. identify the settled decisions and protected meaning it may affect;

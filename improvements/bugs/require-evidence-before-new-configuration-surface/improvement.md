@@ -5,8 +5,8 @@ implementation, or other lifecycle authority.
 
 - **Title:** Require evidence before introducing a new configuration surface
 - **Classification:** bug
-- **Likely owner:** `Governance Kit`
-- **Status:** `active`
+- **Likely owner:** Governance Kit
+- **Status:** active
 
 ## Observation and desired outcome
 

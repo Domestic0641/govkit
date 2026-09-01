@@ -5,8 +5,8 @@ implementation, or other lifecycle authority.
 
 - **Title:** Preserve objective hierarchy across subordinate work
 - **Classification:** bug
-- **Likely owner:** `Governance Kit`
-- **Status:** `active`
+- **Likely owner:** Governance Kit
+- **Status:** active
 
 ## Observation and desired outcome
 

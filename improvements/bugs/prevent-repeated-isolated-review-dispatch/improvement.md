@@ -4,9 +4,9 @@ This is an advisory preserved packet. Completing it grants no roadmap, change,
 implementation, or other lifecycle authority.
 
 - **Title:** Prevent repeated isolated review dispatch
-- **Classification:** `bug`
-- **Likely owner:** `Governance Kit`
-- **Status:** `active`
+- **Classification:** bug
+- **Likely owner:** Governance Kit
+- **Status:** active
 
 ## Observation and desired outcome
 

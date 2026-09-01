@@ -49,7 +49,7 @@ test('freeze, evidence meaning, stopping, and experiment selection are explicit'
   for (const state of fixtures.resultStates) assert.match(research, new RegExp(state, 'u'));
   assert.match(research, /Without that pre-result basis, label the observation exploratory/u);
   assert.match(research, /Implementation correctness,[\s\S]*do not by\s+themselves establish outcome value/u);
-  assert.match(research, /Select an experiment only when it is the cheapest faithful next method/u);
+  assert.match(research, /If it selects an experiment, continue only when at least one plausible\s+result can change action/u);
   assert.match(research, /total design, execution, infrastructure, scoring, diagnosis, review, and\s+upkeep effort/u);
   assert.match(fixtures.experimentGate.reject, /No plausible result changes action/u);
   assert.match(fixtures.experimentGate.select, /repay total effort/u);

@@ -128,21 +128,13 @@ with these exact values:
    and conditions, provenance, reused evidence, limitations, and declared
    stopping. Keep external support separate from local proof, stop for any new
    authority, and do not infer value or generality beyond observed conditions.
-   For an experiment, apply the shared
-   [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment): use the checked frozen setup, record assignments and run identities before dispatch, preserve the exclusive terminal result, and stop before a repair outside the reviewed recovery envelope.
-   Then apply these gates:
-   - Before building the test, confirm that every prerequisite marked “before
-     build” exists.
-   - Before sending work for scoring, run every check marked “before scoring.”
-   - Accept a comparison only when the checked path validates the response,
-     performs any format conversion, calculates the result, applies every
-     scoring rule, and admits the final summary.
-   - Keep enough privacy-safe source information to check each calculation.
-   - Record requested, selected, and independently observed runtime settings
-     separately.
-   - Stop when the claim depends on a missing fact, a calculation or scoring
-     rule is unchecked, or a proposed repair is not the exact pair approved by
-     the plan.
+   Before further material proof hardening after a warning signal, apply the
+   canonical [parent-relative reset](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).
+   Continue only when the next work remains in the reviewed plan and directly
+   advances a required decision or risk; otherwise simplify or stop, or route
+   a split or independent promotion through existing owner and planning gates.
+   When the selected method is a controlled scored experiment, apply the shared
+   [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
 7. Mark tasks complete only after implementation and required proof exist.
 8. For a roadmap-linked change, verify that the applicable roadmap, selected
    item, current Active status, and target `change-review <change>` pointer are

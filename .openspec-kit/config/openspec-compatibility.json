@@ -24,6 +24,6 @@
   },
   "toolDiscovery": {
     "codex": { "repositoryLocalSkillRoots": [".agents/skills"] },
-    "pi": { "repositoryLocalSkillRoots": [".pi/skills"] }
+    "pi": { "repositoryLocalSkillRoots": [".agents/skills"] }
   }
 }

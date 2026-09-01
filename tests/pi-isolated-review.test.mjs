@@ -1,0 +1,237 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import test from 'node:test';
+
+const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
+const packageManifest = JSON.parse(await readFile('package.json', 'utf8'));
+const protocol = JSON.parse(await readFile('.openspec-kit/config/pi-isolated-review-protocol.json', 'utf8'));
+const toolkitSync = await readFile('.openspec-kit/bin/toolkit-sync.mjs', 'utf8');
+const compatibility = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
+
+const adapterRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-adapter-test-'));
+await cp('.openspec-kit/pi/package/extensions/index.ts', join(adapterRoot, 'adapter.ts'));
+const globalModules = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
+await mkdir(join(adapterRoot, 'node_modules', '@earendil-works'), { recursive: true });
+await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent'), join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), 'dir');
+await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent', 'node_modules', 'typebox'), join(adapterRoot, 'node_modules', 'typebox'), 'dir');
+const { createOsgkIsolatedReview } = await import(pathToFileURL(join(adapterRoot, 'adapter.ts')).href);
+
+function deferred() {
+  let resolve; let reject;
+  const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+  return { promise, resolve, reject };
+}
+
+function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, fetchImpl } = {}) {
+  const tools = new Map(); const handlers = new Map(); let aborts = 0; let disposals = 0; let sessionOptions; let selectedModel = 'gpt-5.6-sol';
+  const session = {
+    isStreaming: false,
+    messages: [{ role: 'assistant', content: [{ type: 'text', text: 'Stage 1 Advisory: complete' }] }],
+    subscribe(listener) { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: selectedModel } }); return () => {}; },
+    async prompt(packet) { this.isStreaming = true; try { return await prompt(packet); } finally { this.isStreaming = false; } },
+    async abort() { aborts += 1; this.isStreaming = false; },
+    dispose() { disposals += 1; },
+  };
+  const dependencies = {
+    ModelRuntime: { async create() { return { getModel(_provider, id) { return { id }; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
+    ModelRegistry: class { async getApiKeyAndHeaders() { return { ok: true, apiKey: 'header.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoidGVzdCJ9fQ.sig', headers: {} }; } },
+    fetch: fetchImpl ?? (async () => new Response(JSON.stringify({ output: [{ type: 'web_search_call', action: { sources: [{ title: 'Example', url: 'https://example.com/' }] } }] }))),
+    DefaultResourceLoader: class { async reload() {} },
+    getAgentDir() { return '/tmp/pi-agent'; },
+    SessionManager: { inMemory() { return {}; } },
+    createAgentSession: createSession ?? (async (options) => { sessionOptions = options; selectedModel = options.model.id; return { session }; }),
+  };
+  createOsgkIsolatedReview(dependencies, 20)({
+    registerTool(value) { if (tools.has(value.name)) throw new Error(`duplicate-tool:${value.name}`); tools.set(value.name, value); },
+    on(event, handler) { handlers.set(event, handler); },
+  });
+  const invoke = (params, signal = new AbortController().signal) => tools.get('osgk_isolated_review').execute('call', { packet: 'frozen packet', ...params }, signal);
+  const execute = (signal = new AbortController().signal) => invoke({ profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium' }, signal);
+  const main = async (name, params, model = { provider: 'openai-codex', id: 'gpt-5.6-sol' }) => tools.get(name).execute('main', params, new AbortController().signal, undefined, { cwd: process.cwd(), model, thinkingLevel: 'medium' });
+  return { execute, invoke, main, resetMain: () => handlers.get('agent_start')?.(), toolNames: () => [...tools.keys()], session, customTools: () => sessionOptions?.customTools ?? [], counts: () => ({ aborts, disposals }) };
+}
+
+test('Pi isolated-review adapter exposes only the frozen profile inputs', () => {
+  assert.match(source, /name: "osgk_isolated_review"/u);
+  assert.match(source, /packet: Type\.String/u);
+  assert.match(source, /profile: Type\.Union/u);
+  assert.match(source, /model: Type\.String/u);
+  assert.match(source, /reasoning: Type\.String/u);
+  assert.doesNotMatch(source, /parameters:[\s\S]{0,800}(provider|cwd|tools|agent|taskCount|session): Type\./u);
+});
+
+test('Pi isolated-review adapter fixes provider, tools, session, timeout, and role labels', () => {
+  assert.match(source, /const PROVIDER = "openai-codex"/u);
+  assert.match(source, /const READ_ONLY_TOOLS = \["read", "grep", "find", "ls"\]/u);
+  assert.match(source, /SessionManager\.inMemory\(cwd\)/u);
+  assert.match(source, /noExtensions: true/u);
+  assert.match(source, /noSkills: true/u);
+  assert.match(source, /noContextFiles: true/u);
+  assert.match(source, /Stage 1 Advisory/u);
+  assert.match(source, /Fresh Reader Result/u);
+  assert.match(source, /runtime-identity-mismatch/u);
+  assert.match(source, /invalid-child-output/u);
+});
+
+test('Pi exposes the canonical selector matrix and keeps Fresh Reader web-free', () => {
+  assert.match(source, /STAGE_1_MODELS = \["gpt-5\.6-luna", "gpt-5\.6-terra", "gpt-5\.6-sol"\]/u);
+  assert.match(source, /STAGE_1_REASONING = \["low", "medium", "high", "xhigh"\]/u);
+  assert.doesNotMatch(source, /const FRESH_READER/u);
+  assert.match(source, /fresh-reader-config: model=/u);
+  assert.match(source, /params\.profile === "stage-1-reviewer" \? webTools/u);
+  assert.match(source, /registerMainWebTools/u);
+});
+
+test('Pi registers bounded main-agent web tools and isolated review', async () => {
+  const runtime = harness();
+  assert.deepEqual(runtime.toolNames(), ['web_search', 'web_read', 'osgk_isolated_review']);
+  const searched = await runtime.main('web_search', { query: 'current evidence' });
+  assert.equal(searched.details.model, 'gpt-5.6-sol');
+  await runtime.main('web_read', { url: 'https://example.com/' });
+  await assert.rejects(() => runtime.main('web_read', { url: 'https://invalid.example/' }), /uncited-source/u);
+  runtime.resetMain();
+  await assert.rejects(() => runtime.main('web_read', { url: 'https://example.com/' }), /uncited-source/u);
+  await assert.rejects(() => runtime.main('web_search', { query: 'evidence' }, { provider: 'anthropic', id: 'claude' }), /main-web-model-unavailable/u);
+  await assert.rejects(() => harness({ auth: null }).main('web_search', { query: 'evidence' }), /main-web-auth-unavailable/u);
+});
+
+test('Pi fails closed when a main web tool name conflicts', () => {
+  assert.throws(() => createOsgkIsolatedReview()({
+    on() {},
+    registerTool(value) { if (value.name === 'web_search') throw new Error('duplicate-tool:web_search'); },
+  }), /duplicate-tool:web_search/u);
+});
+
+test('Pi web research is pinned, bounded, selected-model, and has no direct source fetch', () => {
+  assert.match(source, /pi-web-access 0\.27\.0/u);
+  assert.match(source, /MIT License[\s\S]*Copyright \(c\) 2025 Nico Bailon/u);
+  assert.match(source, /CODEX_RESPONSES_URL = "https:\/\/chatgpt\.com\/backend-api\/codex\/responses"/u);
+  assert.match(source, /model: model\.id, store: false, stream: true/u);
+  assert.match(source, /WEB_CALL_LIMIT = 4/u);
+  assert.match(source, /WEB_TOTAL_LIMIT = 8/u);
+  assert.match(source, /if \(!allowed\.has\(normalizedSourceUrl\(params\.url\)\)\) throw new Error\("uncited-source"\)/u);
+  assert.doesNotMatch(source, /fetch\(params\.url/u);
+  assert.doesNotMatch(source, /(TAVILY|BRAVE|EXA|SEARXNG)_API_KEY/u);
+});
+
+test('Pi 0.84.4 AuthCheck uses presence for readiness and absence for failure', () => {
+  assert.match(source, /modelRuntime\.checkAuth\(PROVIDER, \{ signal: controller\.signal \}\)/u);
+  assert.match(source, /if \(!auth\) throw new Error\("required-provider-unavailable"\)/u);
+  assert.doesNotMatch(source, /auth\.status/u);
+});
+
+test('Pi package and project protocol expose one exact native boundary', () => {
+  assert.equal(packageManifest.name, 'openspec-governance-kit');
+  assert.deepEqual(packageManifest.pi.extensions, ['./.openspec-kit/pi/package/extensions/index.ts']);
+  assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
+  assert.equal(protocol.plugin.tag, 'v1.5.3');
+  assert.equal(protocol.piVersion, '0.84.4');
+  assert.match(source, /assertCompatibleProject/u);
+  assert.doesNotMatch(toolkitSync, /PI_EXTENSION_SOURCE/u);
+  assert.deepEqual(compatibility.selectedTools, ['codex']);
+});
+
+test('adapter executes AuthCheck presence and absence known answers', async () => {
+  const ready = harness();
+  const result = await ready.execute();
+  assert.equal(result.details.result, 'complete');
+  assert.deepEqual(ready.counts(), { aborts: 0, disposals: 1 });
+  await assert.rejects(() => harness({ auth: null }).execute(), /required-provider-unavailable/u);
+});
+
+test('adapter deterministically accepts all twelve canonical Stage 1 pairs', async () => {
+  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol']) for (const reasoning of ['low', 'medium', 'high', 'xhigh']) {
+    const runtime = harness();
+    const result = await runtime.invoke({ profile: 'stage-1-reviewer', model, reasoning });
+    assert.equal(result.details.requested.model, model);
+    assert.equal(result.details.requested.reasoning, reasoning);
+  }
+});
+
+test('Stage 1 gets bounded hosted search and Fresh Reader gets no web tools', async () => {
+  const stage = harness(); await stage.execute();
+  const [search, read] = stage.customTools();
+  const searched = await search.execute('s', { query: 'current evidence' });
+  assert.equal(searched.details.model, 'gpt-5.6-sol');
+  assert.match(searched.content[0].text, /UNTRUSTED EXTERNAL EVIDENCE/u);
+  await read.execute('r', { url: 'https://example.com/' });
+  await assert.rejects(() => read.execute('r2', { url: 'https://invalid.example/' }), /uncited-source/u);
+
+  const fresh = harness();
+  fresh.session.messages[0].content[0].text = 'Fresh Reader Result: pass';
+  fresh.session.subscribe = (listener) => { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: 'gpt-5.6-terra' } }); return () => {}; };
+  await fresh.invoke({ profile: 'fresh-reader', model: 'gpt-5.6-terra', reasoning: 'low' });
+  assert.deepEqual(fresh.customTools(), []);
+});
+
+test('web failure invalidates the whole Stage 1 result and reads cannot widen sources', async () => {
+  let runtime;
+  runtime = harness({ prompt: async () => {
+    const [search] = runtime.customTools();
+    await assert.rejects(() => search.execute('s', { query: 'evidence' }), /hosted-search-failed/u);
+  }, fetchImpl: async () => new Response('denied', { status: 500 }) });
+  await assert.rejects(() => runtime.execute(), /stage-1-web-failed/u);
+
+  const responses = [
+    { output: [{ type: 'web_search_call', action: { sources: [{ title: 'A', url: 'https://example.com/a' }] } }] },
+    { output: [{ type: 'web_search_call', action: { sources: [{ title: 'A', url: 'https://example.com/a' }, { title: 'B', url: 'https://other.example/b' }] } }] },
+  ];
+  const mixed = harness({ fetchImpl: async () => new Response(JSON.stringify(responses.shift())) }); await mixed.execute();
+  const [search, read] = mixed.customTools(); await search.execute('s', { query: 'evidence' });
+  const result = await read.execute('r', { url: 'https://example.com/a' });
+  assert.equal(result.details.sources.length, 1);
+  assert.equal(result.details.sources[0].url, 'https://example.com/a');
+  await assert.rejects(() => read.execute('r2', { url: 'https://other.example/b' }), /uncited-source/u);
+});
+
+test('adapter handles pre-abort, authentication timeout, and lock cleanup', async () => {
+  const pre = harness(); const cancelled = new AbortController(); cancelled.abort();
+  await assert.rejects(() => pre.execute(cancelled.signal), /cancelled/u);
+  const stalled = harness({ auth: () => new Promise(() => {}) });
+  await assert.rejects(() => stalled.execute(), /timeout/u);
+  await assert.rejects(() => stalled.execute(), /timeout/u);
+});
+
+test('adapter aborts and disposes a failed or cancelled child and admits no malformed result', async () => {
+  const childFailure = harness({ prompt: async () => { throw new Error('injected-child-failure'); } });
+  await assert.rejects(() => childFailure.execute(), /injected-child-failure/u);
+  assert.deepEqual(childFailure.counts(), { aborts: 0, disposals: 1 });
+
+  const pending = deferred(); const running = harness({ prompt: () => pending.promise }); const controller = new AbortController();
+  const call = running.execute(controller.signal); setTimeout(() => controller.abort(), 2);
+  await assert.rejects(() => call, /cancelled/u);
+  assert.deepEqual(running.counts(), { aborts: 1, disposals: 1 });
+
+  const malformed = harness(); malformed.session.messages[0].content[0].text = 'unlabeled';
+  await assert.rejects(() => malformed.execute(), /invalid-child-output/u);
+  assert.deepEqual(malformed.counts(), { aborts: 0, disposals: 1 });
+});
+
+test('adapter disposes a session that resolves after setup timeout', async () => {
+  const late = deferred(); let lateDisposals = 0;
+  const runtime = harness({ createSession: () => late.promise });
+  await assert.rejects(() => runtime.execute(), /timeout/u);
+  late.resolve({ session: { dispose() { lateDisposals += 1; } } });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(lateDisposals, 1);
+});
+
+test('Pi compatibility preflight reports exact readiness without global mutation', async () => {
+  const { inspectPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+  const calls = [];
+  const run = (command, args) => {
+    calls.push([command, args]);
+    if (args[0] === '--version') return { status: 0, stdout: '0.84.4\n' };
+    return { status: 0, stdout: 'git:github.com/Domestic0641/openspec-governance-kit@v1.5.3\n' };
+  };
+  const ready = await inspectPiCompatibility({ cwd: process.cwd(), run });
+  assert.equal(ready.status, 'ready');
+  assert.deepEqual(calls, [['pi', ['--version']], ['pi', ['list', '--no-approve']]]);
+  const missing = await inspectPiCompatibility({ cwd: process.cwd(), run: (command, args) => args[0] === '--version' ? { status: 0, stdout: '0.84.4\n' } : { status: 0, stdout: 'No packages installed.\n' } });
+  assert.equal(missing.status, 'missing');
+  assert.equal(missing.instruction, 'pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.3');
+});

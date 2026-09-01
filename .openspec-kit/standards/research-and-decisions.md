@@ -134,10 +134,10 @@ reversal, or material proof limits. Evidence need never grants access,
 collection, retention, human-research, telemetry, worker, prototype,
 experiment, lifecycle, or external-effect authority.
 
-Select an experiment only when it is the cheapest faithful next method for a
-practical decision and at least one plausible result can change action,
-materially reduce risk, or repay the total expected effort. Record
-proportionately:
+Apply the canonical [least-elaborate evidence selection](testing-and-evidence.md#select-the-least-elaborate-faithful-method)
+first. If it selects an experiment, continue only when at least one plausible
+result can change action, materially reduce risk, or justify the experiment's
+total expected effort. Record proportionately:
 
 - the decision or risk the result can change;
 - the likely result and any less likely but consequential result;
@@ -154,6 +154,10 @@ consequence and rationale are explicit. Preserve decisions, rejected paths,
 learning, limits, and reconsideration triggers in the existing artifact or
 lifecycle record that owns them; create no universal evidence record, research
 phase, or automatic promotion.
+
+When cumulative proof work stops advancing the decision, follow the canonical
+[parent-relative reset](testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision)
+instead of adding another experiment stage or apparatus repair here.
 
 Before choosing an experiment, make sure its results could change a real
 decision. For each result the team plans to use, write down:

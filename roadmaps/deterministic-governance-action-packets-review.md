@@ -1,19 +1,21 @@
-# Minimum viable task-contract architecture roadmap review
+# Prevent proof-system overbuild roadmap review
 
 This project-owned record holds the current reviewed baseline for the
 [incremental deterministic Governance automation roadmap](deterministic-governance-action-packets-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 The complete review episode is preserved in the
-[roadmap review archive](reviews/archive/2026-08-31-minimum-viable-task-contract-architecture-review.md).
+[roadmap review archive](reviews/archive/2026-08-31-prevent-proof-system-overbuild-review.md).
 
 ## Current reviewed baseline
 
-- **Result:** Stable after automatic bounded Focused Roadmap Review, no Stage 1
-  findings, scoped validation, and a passing isolated Fresh Reader.
-- **Immutable base:** `0107645d423f6bf1331834aac9d0be7f78ed3eda`.
-- **Frozen authoring checkpoint:**
-  `cb9ec07e10d4c52e1a11b210129ca3e0bf50de5f`; the final `roadmap:`
+- **Result:** Stable after automatic effectively-new Focused Roadmap Review,
+  one accepted canonical-status finding, and bounded recheck.
+- **Immutable base:** `b170222`.
+- **Frozen authoring checkpoint:** `2fe77af`; the final amended `roadmap:`
   checkpoint is reported by the Roadmap Develop handoff.
+- **Sequence:** Items 1–3 and completed Item 3A, “Prevent proof-system
+  overbuild,” are unchanged. Item 4 is Active; Item 5 remains separately
+  governed after Item 4 passes.
 - **Minimum contract:** v0 contains only identity, objective, inputs,
   owner-readable prose or Markdown procedure, and output schema.
 - **Runtime boundary:** Candidate-specific preparation gathers declared inputs
@@ -35,24 +37,10 @@ The complete review episode is preserved in the
   activated contracts demonstrate materially similar needs.
 - **Current lifecycle state:** OpenSpec change
   [`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md)
-  now holds the stable reviewed Item 4 plan. No implementation, task contract,
-  runtime, automatic consumption, operational shadow, promotion, or Item 5
-  work has been authorized or begun.
+  has entered execution but remains incomplete at its recorded checkpoint.
 
 ## Next governed action
 
-The roadmap's Item 4 lifecycle state was later found stale after Change
-Initiate and stable Plan Review completed for
-[`define-preflight-task-contract`](../openspec/changes/define-preflight-task-contract/proposal.md).
-Owner Direction entered this human, bounded, context-integrated roadmap review.
-Stage 2 confirmed a mechanical roadmap-layer correction only: Item 4 is
-`Active`, its active-change link is explicit, and the next-action pointer is
-separately owner-authorized Change Execute for that change. The objective,
-item outcome, sequence, dependencies, boundaries, qualification proof, Item 5
-gate, and execution authority are unchanged. Focused link/status inspection
-and `git diff --check` passed; no isolated reviewer was dispatched for this
-clerical lifecycle synchronization.
-
-The exact next action is separately owner-authorized Change Execute for
-`define-preflight-task-contract`. This review and correction do not authorize
-or begin it.
+The exact next action is to resume the separately authorized Change Execute for
+`define-preflight-task-contract` from its recorded incomplete checkpoint. This
+merged review record does not itself authorize additional implementation.

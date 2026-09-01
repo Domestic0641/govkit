@@ -17,6 +17,65 @@ or deciding whether work is complete.
   runtime observations, or human confirmation when they provide stronger or
   cheaper evidence for the claim.
 
+### Select the least elaborate faithful method
+
+Select evidence by the parent decision it must resolve. Use this as the default
+escalation order. Choose the least elaborate safe method that can answer the
+claim faithfully:
+
+1. accepted evidence or current-state inspection;
+2. a focused deterministic or static check;
+3. a bounded real-use or operator smoke observation;
+4. an affected integration check;
+5. a synthetic fixture or harness; and
+6. a controlled scored experiment.
+
+This order never permits omission of prerequisite safety, permission, privacy,
+correctness, recovery, release, or integration checks. A named shared-runtime,
+release, destructive-recovery, migration, security, or permission risk still
+receives the broader proof required by its contract. Controlled scoring is
+appropriate only when a practical decision requires comparison or causal
+attribution that cheaper faithful methods cannot answer. Uncertainty, agent
+involvement, reproducibility, available apparatus, or the ability to write a
+scorer does not independently justify it.
+
+When a plan proposes material proof machinery—a fixture system, validator or
+scorer infrastructure, controlled protocol, dedicated proof venue, broad
+integration or release validation, or an evidence-specific persistent,
+configuration, privileged, build, backup, or recovery surface—its existing
+Evidence and Acceptance Plan includes a **Proof Method Gate**. Record:
+
+- the decision-bearing claim and selected method;
+- cheaper faithful alternatives considered;
+- proof-owned surfaces introduced;
+- prior evidence and assumptions actually invalidated; and
+- the condition to stop or reframe the method.
+
+Ordinary focused tests do not require this expanded explanation, and the gate
+is not a new artifact or lifecycle phase.
+
+### Reset proof work when it stops advancing the parent decision
+
+Before further hardening, reassess the method when material evidence shows
+that proof has become a workstream without producing new decision-bearing
+evidence. Warning evidence includes repeated setup-only corrections, repeated
+failure before the decision-bearing action, material proof-specific code or
+fixtures, durable proof support, broad reruns without a newly exposed shared
+risk, review findings that keep enlarging the mechanism, substantial effort
+without new evidence, or owner feedback that proof displaced the outcome.
+
+Identify the unresolved parent decision, evidence actually gained, whether the
+next correction directly approaches the decision-bearing action, whether a
+cheaper direct, sequential, diagnostic, or integration observation is now more
+faithful, and whether to continue, simplify, stop, split, or seek explicit
+promotion. These are semantic warning signals, never numeric quotas. Sunk
+effort supplies no authority to continue.
+
+Reuse broader evidence while its code basis, assumptions, and covered claims
+remain unchanged. Rerun it only for a named affected shared risk or an
+invalidated assumption, and record the reuse or invalidation rationale in the
+ordinary evidence record; do not create an evidence-lease system.
+
 ## Automated checks
 
 - Test deterministic logic when a real failure mode, edge case, state
@@ -43,8 +102,10 @@ canary.
 
 ## Prepare a worthwhile experiment
 
-Use this method only after the experiment-value decision says an experiment is
-worth doing. The method helps produce trustworthy evidence. It does not grant
+Use this specialist method only after evidence selection establishes a
+practical comparison or causal-attribution need that cheaper faithful evidence
+cannot answer and the experiment-value decision says the experiment is worth
+doing. The method helps produce trustworthy evidence. It does not grant
 permission to run the experiment or collect data.
 
 Three terms are useful:
