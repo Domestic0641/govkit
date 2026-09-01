@@ -110,6 +110,19 @@ Current measurements and their limitations are preserved in
   reconciliation correctly omitted another broad run because no production,
   shared-runtime, definition, integration, or test-infrastructure surface had
   changed.
+- A bounded family-level inventory at canonical main commit `ab36ab7` measured
+  the materially significant OSGK families separately. Most policy and
+  documentation files completed in less than one second. OpenSpec preflight
+  took about 13.5 seconds, Toolkit Sync about 25.8 seconds, and bootstrap about
+  84.1 seconds. The results show that the current `fast` and `integration`
+  labels do not by themselves express dependency needs, recurring cost, or
+  the reason a family should run.
+- That inventory found credible distinct protection in bootstrap, Toolkit
+  Sync, archive transaction, release, preflight, and Pi qualification. It also
+  identified bounded overlap questions between wrapper-level and engine-level
+  installation journeys, dependency-sensitive Pi execution inside the default
+  tier, and accepted experiment-readiness contracts mixed with a synthetic
+  experiment runtime.
 
 ## Decision-apparatus promotion
 
@@ -132,10 +145,10 @@ other apparatus behavior may merit retention when it satisfies the criteria.
 
 ## Recommendation and residual scope
 
-Before normative implementation, complete a bounded family-level forensic
-inventory of the materially expensive, fixture-heavy, overlapping, or
-frequently invoked OSGK verification families. For each relevant family,
-identify:
+The bounded family-level forensic inventory is complete. It supports a narrow
+future Change Initiate for durable product-verification responsibility, but it
+does not authorize or predetermine any test deletion, consolidation, or tier
+movement. Planning should preserve the inventory's family-level account:
 
 - the accepted product claim or contract protected;
 - the credible failure or regression risk;
@@ -146,11 +159,13 @@ identify:
 - the condition for narrowing, consolidation, slower placement, release-only
   use, or retirement.
 
-Use that inventory to determine whether the missing reusable correction is
-only a short planning and review responsibility. The likely minimum is to make
-durable verification portfolios and explicit apparatus promotion observable
-within existing Evidence and Acceptance planning and review, without creating
-a new artifact, phase, registry, database, score, or universal quota.
+The evidence supports a short planning and review responsibility as the likely
+minimum reusable correction: make durable verification portfolios and explicit
+apparatus promotion observable within existing Evidence and Acceptance
+planning and review, without creating a new artifact, phase, registry,
+database, score, or universal quota. Any project-local portfolio repair should
+remain separately justified by the protected claim and recurring risk of each
+affected family.
 
 Candidate execution tiers are fast default verification, affected-surface
 verification, intentional integration verification, release qualification,
@@ -181,9 +196,10 @@ belongs to this packet. Human acceptance remains governed by the existing
 testing-and-evidence and lifecycle review rules rather than being absorbed into
 this proposal.
 
-No active roadmap adopts this packet. Any Change Initiate requires separate
-authority after the bounded inventory resolves the remaining family-level
-uncertainty.
+No active roadmap adopts this packet. The bounded inventory has resolved the
+prerequisite uncertainty sufficiently for a narrowly scoped Change Initiate,
+but initiation still requires separate owner authority and must leave exact
+test outcomes open to planning and delivery evidence.
 
 ## Optional supporting material
 
@@ -201,8 +217,8 @@ tests-per-line ratio, runtime cap, central registry, per-test form, test
 database, semantic classifier, or orchestration platform.
 
 The measurements do not establish that high test counts, large families,
-mocks, fixtures, or integration tests are inherently wasteful. They do not yet
-identify exact duplicated claims or exact checks to retire. Dagster supplies
-cross-project evidence, not authority to modify that project. The bounded OSGK
-family inventory remains necessary before exact normative or portfolio repair
-can be planned safely.
+mocks, fixtures, or integration tests are inherently wasteful. The completed
+inventory does not identify exact checks to retire or prove every suspected
+overlap. Dagster supplies cross-project evidence, not authority to modify that
+project. Targeted history and affected-family inspection remain necessary
+before any exact retirement, consolidation, or tier decision.

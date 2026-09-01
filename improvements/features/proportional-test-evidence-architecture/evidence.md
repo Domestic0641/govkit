@@ -218,6 +218,106 @@ evidence. It does not prove the earlier broad runs were unnecessary: the
 apparatus initially touched Python and test infrastructure, and some privacy,
 cleanup, binding, and terminal-state risks were material.
 
+## Bounded OSGK family-level forensic inventory
+
+A follow-up read-only inventory used canonical main commit
+`ab36ab7d906ef00d387a317ea2c87c01a21b133d`. It executed each file declared by
+`scripts/test-inventory.mjs` separately so one costly family could not obscure
+another. Timings are approximate observations from one Linux environment, not
+universal budgets.
+
+Most policy, documentation, and structural families completed in approximately
+0.11 to 0.66 seconds each. The materially slower observations were:
+
+| Family | Approximate wall time | Direct evidence |
+| --- | ---: | --- |
+| `openspec-feature-policy` | 3.3 seconds | generated OpenSpec feature policy and lifecycle projection |
+| `release-command` | 4.6 seconds | version selection, preparation, publication containment, and partial-success reconciliation |
+| `openspec-archive-transaction` | 5.2 seconds | archive success, blocking, rollback, collision, and cross-device recovery |
+| `openspec-preflight` | 13.5 seconds | executable identity, version and command contracts, Windows launch resolution, and diagnostics |
+| `toolkit-sync` | 25.8 seconds | install and upgrade engine, managed content, state, drift, worktree, and failure containment |
+| `osgk-bootstrap` | 84.1 seconds | source qualification, operator disclosure, checkpointing, and complete install/upgrade journeys |
+
+The Pi isolated-review file did not reach its 16 cases because the detached
+worktree lacked `pi-web-access/openai-search.ts`. The failure is a prepared-
+dependency limitation, not evidence that the accepted Pi behavior regressed.
+The experiment-readiness family passed all 15 cases in approximately 0.16
+seconds.
+
+### Family claims, costs, and overlap
+
+- Bootstrap and Toolkit Sync both protect supported installation and upgrade
+  behavior. Toolkit Sync exercises the underlying engine, state classifier,
+  managed-content preservation, drift rejection, recovery, and worktree
+  boundary. Bootstrap adds canonical-source qualification, public disclosure,
+  checkpoint behavior, the actual root command, and complete user-facing
+  journeys. Their layers have credible unique value, while repeated AGENTS
+  preservation and install/upgrade paths remain candidates for bounded overlap
+  comparison rather than wholesale removal.
+- OpenSpec preflight protects a real mutation-admission and supported-Windows
+  contract. Its subprocess and temporary-executable cost makes an affected-
+  surface or intentional-integration trigger worth assessing; the current
+  `fast` label alone does not establish that it should run for every focused
+  documentation or packet edit.
+- Archive transaction protects destructive accepted-spec synchronization and
+  rollback. Release command protects publication selection, containment,
+  diagnostics, and immutable partial-success reconciliation. Their costs are
+  proportionate candidates for intentional integration or release execution,
+  not evidence of redundancy.
+- The Pi family protects a supported package/runtime route but requires its
+  declared dependency to be prepared. Its appropriate trigger should name
+  Pi/package changes or release qualification rather than assume an
+  environment-independent default.
+- Cheap policy and documentation families protect distinct lifecycle rules,
+  but some use repeated phrases or broad topology fixtures. Prior unrelated
+  failures justify preferring ownership, link, and observable-behavior checks
+  over duplicated wording when a separately authorized correction touches
+  them.
+
+The repository currently exposes only `fast` and `integration` invocations.
+The release process installs runtime dependencies and then intentionally runs
+all 26 declared files. That is credible release qualification, but it does not
+make the same breadth necessary after every local correction. A future plan
+may consider fast default, affected-surface, intentional integration, and
+release qualification as project-owned triggers; this inventory does not fix
+their names or membership.
+
+### Experiment-readiness promotion assessment
+
+The 15-case family combines three concerns:
+
+- direct source and projection checks for one canonical experiment method,
+  thin lifecycle consumers, proportional guidance, distribution, and bounded
+  authority;
+- plausible durable contracts including malformed-response rejection,
+  checked-scorer authority, raw-to-derived provenance, requested/selected/
+  observed runtime truth, terminal exclusivity, privacy and redaction,
+  assignment timing, and finite immutable recovery; and
+- synthetic decision apparatus including fake control/treatment execution,
+  generic aggregation, the `Generation` state machine, adapters, scoring, and
+  recovery simulation for a runtime experiment product OSGK does not ship.
+
+The source and projection checks have a direct durable owner. The accepted
+contracts may justify narrower retained protection when their credible
+recurrence and cheapest faithful check are established. Construction effort
+and low execution time do not by themselves promote the synthetic runtime
+model into permanent product verification. Exact retain, simplify,
+consolidate, remove, or re-tier decisions remain open.
+
+### Inventory conclusion and remaining uncertainty
+
+The inventory supports a narrow future planning responsibility for materially
+significant verification families and explicit decision-apparatus promotion.
+It also supports project-local assessment of the family candidates above. It
+does not prove an exact duplicate test, authorize deletion, or establish a
+universal tier model.
+
+No additional broad inventory is necessary before a bounded Change Initiate.
+Targeted history or source inspection remains necessary during planning or
+delivery for any family proposed for consolidation, retirement, or tier
+movement. Invocation frequency from hosted CI, reliable cross-platform timing,
+and exact maintenance cost remain unmeasured.
+
 ## Counterevidence and limits
 
 - OSGK bootstrap, Toolkit Sync, release, archive, and preflight families protect
