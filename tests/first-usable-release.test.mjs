@@ -151,7 +151,8 @@ test('improvement capture develops proposals conversationally with exact effect 
   const proposal = await read('.openspec-kit/docs/templates/improvement-proposal.md');
   const evidence = await read('.openspec-kit/docs/templates/improvement-evidence.md');
   const support = await read('.openspec-kit/docs/templates/improvement-support-brief.md');
-  assert.match(skill, /Domestic0641\/openspec-governance-kit/u);
+  assert.match(standard, /Domestic0641\/openspec-governance-kit/u);
+  assert.match(skill, /repository-selection rule/u);
   for (const heading of [
     '1. Qualify the request',
     '2. Gather evidence and research',
@@ -201,7 +202,7 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(planning, /proposed protected meaning and intended outcome/u);
   assert.match(planning, /exact planning effects and proposed lifecycle sequence/u);
   assert.match(planning, /grants no\n+implementation/u);
-  assert.match(skill, /branch, commit message,[\s\S]*push target, and draft-PR/u);
+  assert.match(standard, /branch, commit message,[\s\S]*push target, and pull-request title and body/u);
   assert.match(skill, /Never create a GitHub Issue/u);
   assert.match(standard, /credentials, personal data, private repository paths and identity/u);
   assert.match(standard, /`project`, `Governance Kit`, or `unresolved`/u);

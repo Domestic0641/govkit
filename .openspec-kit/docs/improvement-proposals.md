@@ -23,7 +23,7 @@ further, or defer. It then makes a separate same-context quality pass.
 Improvement Capture does not
 dispatch an isolated reviewer or claim independent assurance.
 
-Ownership selects the repository before any write path or approval request is named. Project-owned proposals stay in the project. New and enhanced Governance Kit-owned proposals use the Kit's recorded source identity, `Domestic0641/openspec-governance-kit`, its current default branch, a dedicated head branch, and one draft pull request—even when discovered in the Kit checkout. For a new proposal, zero matching packets and PRs permits a new-intake preview. An enhancement requires exactly one canonical packet and matching open draft PR; zero matches stops instead of creating another intake. The agent stops with a sanitized manual handoff instead of creating a local fallback when repository or packet identity is unavailable, or when duplicate, branch, or pull-request evidence is conflicting or identifies multiple candidates.
+Ownership selects the repository before capture. Project proposals stay in the project. New and enhanced Kit proposals use `Domestic0641/openspec-governance-kit`, a dedicated branch, and one draft pull request—even when found in the Kit repository. A new packet needs no existing match; an enhancement needs exactly one matching packet and open draft PR. Missing or conflicting facts produce a sanitized manual handoff, not a local fallback.
 
 Before any write, the agent explains the reviewed recommendation and asks for
 exact capture approval. The summary names the scope, owner, classification,
@@ -44,11 +44,9 @@ Documentation and usability follow that intent test. The packet always uses
 `support-brief.md` for extended thinking. Active packet names are date-free and
 unique across both classes.
 
-After writing, the agent checks the packet against the approved result and
-creates the disclosed local `improvement:` checkpoint. A material mismatch
-stops later effects. A Governance Kit branch push and draft-PR create or update each need exact remote authorization. A fork preview names its head and canonical base plus the maintainer-edit setting; enabling maintainer edits is separately authorized.
+After writing, the agent checks the packet and creates the approved local `improvement:` commit. That approval does not cover a push or draft-PR create or update. A fork preview also shows its head, canonical base, and maintainer-edit setting; enabling maintainer edits needs approval.
 
-If a packet was captured in the wrong repository, the canonical checkpoint, authorized push, and open draft PR come first. Removing the wrong active copy then requires separate cleanup authority and creates a history-preserving commit. Any cleanup push is previewed and authorized separately. A failed or withheld step leaves the last completed state intact and reports where each copy remains.
+For a misrouted packet, establish the canonical commit, push, and open draft PR before separately approving removal of the wrong copy. Approve a cleanup push separately. If a step fails or is declined, keep the last completed state and report every remaining copy.
 
 ## What capture does not authorize
 
@@ -58,7 +56,7 @@ does not create a GitHub Issue, start Roadmap Develop, or select a roadmap.
 
 ## What can happen later
 
-- **Enhance:** add approved evidence or ideas to the canonical active packet in a new local checkpoint, then separately authorize updating its existing branch and draft PR.
+- **Enhance:** commit the approved update to the canonical packet, then separately approve its branch push and draft-PR update.
 - **Defer:** leave the packet active and unchanged.
 - **Adopt into a roadmap:** Roadmap Develop decides fit and, with exact owner
   authority, moves the intact packet to the archive, records the disposition,

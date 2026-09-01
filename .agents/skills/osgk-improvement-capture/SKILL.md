@@ -57,10 +57,10 @@ checkpoint, and optional Kit draft-PR route.
 - Apply the shared standard's
   [classification and ownership rules](../../../.openspec-kit/standards/improvement-proposals.md#classify-the-proposal-and-likely-owner).
 - Immediately after classification, apply the shared
-  [owner-repository route](../../../.openspec-kit/standards/improvement-proposals.md#route-capture-to-the-owner-repository-before-writing) before naming paths, requesting write approval, or writing a new or enhanced packet.
+  [repository-selection rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). It owns destination identity, duplicate and pull-request matching, creation versus enhancement, remote approvals, and misroute correction.
 - Apply its
-  [active identity and topology rules](../../../.openspec-kit/standards/improvement-proposals.md#use-one-active-identity-and-topology) in the qualified destination.
-- For Kit ownership, read `SOURCE_IDENTITY` from `.openspec-kit/bin/osgk.mjs`, require exactly `Domestic0641/openspec-governance-kit`, resolve its current default branch through the qualified GitHub route, verify the checkout remote, inspect originating and canonical repositories for the slug, and apply the shared creation-versus-enhancement zero/one/multiple candidate rules. Stop with a sanitized manual handoff on unavailable, stale, ambiguous, or conflicting identity; create no active fallback.
+  [active identity and topology rules](../../../.openspec-kit/standards/improvement-proposals.md#use-one-active-identity-and-topology) in the selected repository.
+- Stop with the shared sanitized manual handoff when the route cannot be resolved. Create no active fallback.
 - Stop without a packet write or invented destination when ownership remains
   unresolved.
 
@@ -168,15 +168,7 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 ## 11. Use the separate Governance Kit draft-PR gate
 
-For a sanitized Kit-owned packet already routed to its qualified canonical intake:
-
-- return an exact create-or-update preview naming packet paths, dedicated branch, commit message, push target, and draft-PR title and body;
-- for an enhancement, require exactly one canonical packet and matching open draft PR before writing, then use a new local checkpoint and that resolved existing branch and PR; zero or multiple matches stop with a sanitized manual handoff;
-- require separate owner authorization for the exact push and draft-PR create or update effects;
-- when a fork is authorized, preview its owner, head repository and branch, canonical base repository and branch, and maintainer-edit setting; enabling maintainer edits requires separate exact authorization; and
-- return a sanitized manual handoff and stop when canonical identity, duplicate state, or the zero/one/multiple intake-candidate result cannot be qualified.
-
-For an already misrouted packet, require the validated canonical checkpoint, separately authorized successful push, and open draft PR before requesting separate authority for a history-preserving commit that removes only the wrong active packet. Preview any cleanup push separately. Preserve and report the last completed state when any authority is withheld or any effect fails.
+Apply the shared [repository-selection and remote-effect rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). Return its exact create-or-update preview and request only the separate remote or cleanup approvals it identifies. Stop with its manual handoff and residual-state report when the route or an effect cannot complete.
 
 Never create a GitHub Issue, push to the default branch, merge, assume
 credentials or write access, or activate roadmap/change scope. Proposal

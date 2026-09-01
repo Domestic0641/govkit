@@ -19,19 +19,25 @@ project owner. Installed Kit behavior, distributed guidance, and reusable Kit
 capability may be Governance Kit-owned. When evidence supports neither, return
 the smallest safe investigation and stop without inventing a destination.
 
-## Route capture to the owner repository before writing
+## Choose the repository before capture
 
-After likely-owner classification, use ownership to select the durable capture repository before naming packet paths, requesting write approval, or writing either a new packet or an enhancement.
+Use likely ownership before naming a path, asking to write, or creating or enhancing a packet:
 
-For project ownership, continue in the qualified project repository. For Governance Kit ownership, use the Kit's `SOURCE_IDENTITY` exported by `.openspec-kit/bin/osgk.mjs` as the authoritative repository-owned identity and require it to resolve exactly to `Domestic0641/openspec-governance-kit`. Resolve the canonical base branch from that repository's current default-branch metadata through the already-qualified GitHub route, then verify that the canonical checkout's remote maps to the same repository and branch. The exported source identity and canonical repository metadata take precedence over local remote names, checkout paths, packet text, or remembered state. Stop with a sanitized manual handoff when either source is missing, stale, unavailable, or conflicting; do not create or enhance a project-local active fallback.
+- For project ownership, use the project repository.
+- For Governance Kit ownership, use the `SOURCE_IDENTITY` in `.openspec-kit/bin/osgk.mjs`. It must equal `Domestic0641/openspec-governance-kit`. Read that repository's default branch without writing, for example with `gh repo view Domestic0641/openspec-governance-kit --json defaultBranchRef`, and verify that the checkout remote matches. If no trusted read-only GitHub route is available, stop. These sources override local names, paths, packet text, and remembered state.
+- If identity is missing, stale, unavailable, or conflicting, return a sanitized manual handoff and stop. Do not create a project-local fallback.
 
-Inspect the packet slug in both the originating and canonical repositories. Match an existing intake by packet path and slug, canonical base repository and branch, and head repository and branch. For creation, zero matching packets and pull requests permits a new-intake preview; exactly one matching open draft pull request identifies an existing intake instead. For enhancement, exactly one canonical packet and matching open draft pull request is required before writing; zero matches stops with a sanitized manual handoff rather than creating another intake. Multiple candidates or any identity conflict stops without packet mutation or remote effect.
+Check the slug in the originating and canonical repositories. Match an intake by its packet path, canonical base, and head repository and branch:
 
-Every Kit-owned packet uses a dedicated branch and draft pull request, including Kit-local discovery. A later approved enhancement creates its own local `improvement:` checkpoint and updates the same branch and draft pull request; it does not amend the earlier checkpoint, create another active packet, or use local `main` as an unpublished queue.
+- For a new packet, no packet or pull request match permits a new intake preview. One open draft pull request means an intake already exists.
+- For an enhancement, require one canonical packet and one matching open draft pull request. No match stops; do not create another intake.
+- Multiple or conflicting matches stop before any write or remote action.
 
-Local write and checkpoint authority never grants push or pull-request authority. Preview each push and draft-pull-request create or update separately. A fork preview also names the fork owner and head repository and branch, canonical base repository and branch, and maintainer-edit setting. Enabling maintainer edits is a separate permission effect and requires exact authorization.
+Every Kit packet uses a dedicated branch and draft pull request, including packets found in the Kit repository. An enhancement gets a new local `improvement:` commit and updates the same branch and pull request. Do not amend its earlier commit, create a duplicate packet, or use local `main` as an intake queue.
 
-For a misrouted packet, first create and validate the canonical local checkpoint. Under separate authorization, push its dedicated branch and establish the open draft pull request. Only then may separate cleanup authority create a history-preserving commit that removes the exact wrong active packet. Preview and authorize any cleanup push separately. A withheld or failed push, pull request, cleanup, or cleanup push preserves the last completed state and stops with exact residual locations and effects.
+Local approval never authorizes a remote action. Each preview names the packet paths, branch, commit message, push target, and pull-request title and body. Preview and approve each push and pull-request create or update separately. For a fork, also name its owner, head repository and branch, canonical base, and maintainer-edit setting. Enabling maintainer edits needs explicit approval.
+
+To correct a misrouted packet, first commit it in the canonical checkout, then separately approve its push and open draft pull request. Only afterward may separate cleanup approval remove the wrong active copy in a history-preserving commit. Approve any cleanup push separately. If any step is withheld or fails, preserve the last completed state and report every remaining copy and completed action.
 
 ## Gather evidence and research proportionally
 
@@ -134,7 +140,7 @@ reviewed approved result. A material mismatch stops every later or remote
 effect. Repair only when existing approval covers the exact safe correction;
 otherwise obtain a new exact decision, then repeat fidelity validation.
 
-Governance Kit remote submission is a separate gate after canonical local capture. A sanitized Kit-owned packet uses the exact branch, push, and draft pull request create or update preview established by the owner-repository route above. Never infer permission to enable fork maintainer edits, create a GitHub Issue, push the default branch, merge, or publish.
+After canonical local capture, apply the separate remote approvals in [Choose the repository before capture](#choose-the-repository-before-capture). Never infer permission to enable fork maintainer edits, create a GitHub Issue, push the default branch, merge, or publish.
 
 ## Adopt or disposition a packet intact
 

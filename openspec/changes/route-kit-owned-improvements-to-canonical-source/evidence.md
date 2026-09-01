@@ -83,6 +83,12 @@ Isolated Change Review Stage 1 (`gpt-5.6-sol`, medium; actual runtime identity u
 
 Post-correction `openspec validate --strict`, direct accepted-to-delta archive-applicability comparison, the 27-test focused suite, and exact-path `git diff --check` all passed. Review Findings 1–3 are resolved within tested conditions. The broad-suite limitation recorded above remains unrelated and does not become a repository-wide pass claim.
 
+## Succinct-writing correction
+
+Owner feedback identified unnecessary repetition and dense wording. The correction keeps one complete rule in `.openspec-kit/standards/improvement-proposals.md`, reduces the Capture skill to when to invoke that rule and how to return its result, and keeps only the owner-facing journey and approval consequences in the guide. Repetition that remains is limited to pre-action facts each reader needs at that point: the exact Kit destination, the separation of local and remote approval, and the stop instead of fallback. Focused tests verify that shortening preserved identity, creation/enhancement cardinality, Kit-local routing, remote permissions, and misroute safety.
+
+Because the rewrite materially changed route-heavy passages, Fresh Reader was rerun with the shortened standard, skill sections 3 and 11, and owner-guide journey. It initially found one material gap: “qualified GitHub route” did not tell a fresh agent how to read the default branch. The standard now names the read-only `gh repo view Domestic0641/openspec-governance-kit --json defaultBranchRef` example and stops when no trusted read route exists. A follow-up Fresh Reader returned no finding. Requested profile/model/reasoning remained `fresh-reader`, `gpt-5.6-terra`, low; actual runtime identity remained unavailable independently.
+
 ## Human Acceptance 1: Owner can follow the complete intake journey
 
 - **Status:** pending independent Change Review and owner observation.

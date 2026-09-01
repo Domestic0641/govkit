@@ -42,6 +42,17 @@
 - **Route:** bounded Change Execute remediation -> originating Change Review
 - **Status:** resolved — the durable evidence now preserves the audience, reader task, passages, scope, questions, representative cases, stable-packet basis, requested settings, result, disposition, rerun decision, and limitation
 
+## Feedback Item 1: Delivered guidance is repetitive and too dense
+
+- **Source:** owner feedback after reviewed delivery
+- **Concern:** The new standard section used long sentences, the remote-gate sentence was unclear, and the Capture skill repeated rules already owned by the standard.
+- **Assessment:** Blocking acceptance clarity, but not protected behavior. The standard must remain complete; the skill needs only timing, local action, and a link; the owner guide needs a short journey summary.
+- **Disposition:** accept
+- **Response:** implementation-only documentation correction
+- **Affected paths:** shared standard, Capture skill, owner guide, focused tests, findings, and evidence
+- **Resolution:** Renamed and rewrote the standard in shorter ordered rules. Reduced both skill passages to local actions and canonical links. Kept a short owner-guide summary because owners need the permission boundary without reading agent procedure. No routing, identity, permission, stop, or correction rule was removed.
+- **Status:** resolved — focused tests and strict validation passed; Fresh Reader follow-up found no remaining material or optional finding after the default-branch lookup was made executable
+
 ## Stage 2 result
 
 All three findings were corrected in one consolidated bounded remediation. Bounded Plan Review preserved the accepted preview-without-remote-authority scenario and passed strict validation and direct archive-applicability comparison. Bounded Change Review rechecked the affected implementation, documentation, tests, and evidence; all focused checks passed. Human Acceptance 1 and 2 remain pending and are not inferred.
