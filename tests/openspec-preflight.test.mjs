@@ -4,9 +4,116 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
+import { resolveExecutable, run, serializeWindowsCommand } from '../.openspec-kit/bin/openspec-preflight.mjs';
 
 const script = resolve('.openspec-kit/bin/openspec-preflight.mjs');
 const realConfig = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
+
+test('Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launcher', async () => {
+  const attempts = [];
+  const resolved = await resolveExecutable('openspec', {
+    platform: 'win32',
+    env: { Path: 'C:\\npm;D:\\tools', PATHEXT: '.EXE;.CMD' },
+    accessFn: async candidate => {
+      attempts.push(candidate);
+      if (candidate.toLowerCase() !== 'c:\\npm\\openspec.cmd') throw Object.assign(new Error('missing'), { code: 'ENOENT' });
+    },
+  });
+  assert.equal(resolved, 'C:\\npm\\openspec.CMD');
+  assert.deepEqual(attempts, ['C:\\npm\\openspec.EXE', 'C:\\npm\\openspec.CMD']);
+  assert.doesNotMatch(attempts.join('\n'), /\\openspec$/m);
+});
+
+test('Windows absolute and backslash paths are explicit, including spaces', async () => {
+  for (const requested of ['C:\\Program Files\\npm\\openspec.cmd', '.\\local tools\\openspec.cmd']) {
+    const attempts = [];
+    const resolved = await resolveExecutable(requested, {
+      platform: 'win32',
+      env: { PATH: 'Z:\\ignored', PATHEXT: '.CMD;.EXE' },
+      accessFn: async candidate => { attempts.push(candidate); },
+    });
+    assert.equal(resolved, requested);
+    assert.deepEqual(attempts, [requested]);
+  }
+});
+
+test('missing Windows targets fail after ordered native candidates', async () => {
+  const attempts = [];
+  const failure = await captureReportedFailureAsync(() => resolveExecutable('openspec', {
+    platform: 'win32',
+    env: { PATH: 'C:\\npm', PATHEXT: '.EXE;.CMD' },
+    accessFn: async candidate => {
+      attempts.push(candidate);
+      throw Object.assign(new Error('missing'), { code: 'ENOENT' });
+    },
+  }));
+  assert.equal(failure.code, 'command_missing');
+  assert.deepEqual(attempts, ['C:\\npm\\openspec.EXE', 'C:\\npm\\openspec.CMD']);
+});
+
+test('Windows cmd invocation uses the restricted deterministic command contract', () => {
+  let observed;
+  const result = run('C:\\Program Files\\npm\\openspec.cmd', ['status', '--change', 'valid-name', '--json'], true, {
+    platform: 'win32',
+    env: { ComSpec: 'C:\\Windows\\System32\\cmd.exe' },
+    cwd: 'C:\\project',
+    spawnSyncFn: (command, args, options) => {
+      observed = { command, args, options };
+      return { status: 0, signal: null, stdout: '{}', stderr: '' };
+    },
+  });
+  assert.equal(result.status, 0);
+  assert.equal(observed.command, 'C:\\Windows\\System32\\cmd.exe');
+  assert.deepEqual(observed.args, [
+    '/d', '/s', '/v:off', '/c',
+    '""C:\\Program Files\\npm\\openspec.cmd" status --change valid-name --json"',
+  ]);
+  assert.equal(observed.options.env.ComSpec, 'C:\\Windows\\System32\\cmd.exe');
+  assert.equal(observed.options.windowsVerbatimArguments, true);
+});
+
+test('Windows cmd serialization rejects unsupported paths and dynamic tokens', () => {
+  const pathFailure = captureReportedFailure(() => serializeWindowsCommand('C:\\bad%path\\openspec.cmd', ['--version']));
+  assert.equal(pathFailure.code, 'unsafe_command_path');
+  const tokenFailure = captureReportedFailure(() => serializeWindowsCommand('C:\\npm\\openspec.cmd', ['status', '--change', 'bad&name']));
+  assert.equal(tokenFailure.code, 'unsafe_command_argument');
+  assert.equal(tokenFailure.token, 'bad&name');
+});
+
+test('launch failures without output retain process facts in one diagnostic', () => {
+  const failure = captureReportedFailure(() => run('C:\\npm\\openspec.cmd', ['--version'], true, {
+    platform: 'win32',
+    env: {},
+    spawnSyncFn: () => ({
+      status: null,
+      signal: null,
+      error: Object.assign(new Error('spawn failed'), { code: 'ENOENT' }),
+      stdout: undefined,
+      stderr: undefined,
+    }),
+  }));
+  assert.equal(failure.code, 'command_failed');
+  assert.equal(failure.errorCode, 'ENOENT');
+  assert.equal(failure.status, null);
+  assert.equal(failure.commandType, 'cmd');
+  assert.equal('stdout' in failure, false);
+  assert.equal('stderr' in failure, false);
+});
+
+test('non-Windows execution stays on the direct path', () => {
+  let observed;
+  run('/usr/bin/openspec', ['--version'], true, {
+    platform: 'linux',
+    env: {},
+    spawnSyncFn: (command, args, options) => {
+      observed = { command, args, options };
+      return { status: 0, signal: null, stdout: '1.8.0\n', stderr: '' };
+    },
+  });
+  assert.equal(observed.command, '/usr/bin/openspec');
+  assert.deepEqual(observed.args, ['--version']);
+  assert.equal('windowsVerbatimArguments' in observed.options, false);
+});
 
 test('exact required version passes after contracts pass', async () => {
   const fixture = await createFixture('1.8.0');
@@ -283,4 +390,28 @@ function assertFailure(result, code, options = {}) {
   if (options.failedContract) assert.equal(failure.failedContract, options.failedContract);
   assert.equal(typeof failure.remediation.action, 'string');
   assert.match(failure.remediation.rerun, /openspec-preflight\.mjs --change x/);
+}
+
+function captureReportedFailure(callback) {
+  const originalWrite = process.stderr.write;
+  let output = '';
+  process.stderr.write = chunk => { output += String(chunk); return true; };
+  try {
+    assert.throws(callback, error => error?.osgkReported === true);
+  } finally {
+    process.stderr.write = originalWrite;
+  }
+  return JSON.parse(output);
+}
+
+async function captureReportedFailureAsync(callback) {
+  const originalWrite = process.stderr.write;
+  let output = '';
+  process.stderr.write = chunk => { output += String(chunk); return true; };
+  try {
+    await assert.rejects(callback, error => error?.osgkReported === true);
+  } finally {
+    process.stderr.write = originalWrite;
+  }
+  return JSON.parse(output);
 }
