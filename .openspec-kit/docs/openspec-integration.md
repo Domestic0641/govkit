@@ -30,6 +30,9 @@ node .openspec-kit/bin/openspec-preflight.mjs --change <change-name> --bootstrap
 The preflight resolves the command, requires exact version `1.8.0`, checks the
 command and structured-output contract recorded in
 `.openspec-kit/config/openspec-compatibility.json`, and consumes Doctor health.
+On Windows, it follows native executable-suffix lookup and invokes a standard
+npm `openspec.cmd` launcher through `cmd.exe`; operators do not need to change
+PowerShell execution policy or machine configuration.
 Existing-change admission uses Status for the selected root and action context,
 and calls Context only when that relationship is missing, ambiguous, or
 inconsistent. Bootstrap admission uses Doctor's root plus read-only List,
