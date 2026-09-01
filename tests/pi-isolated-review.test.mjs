@@ -103,7 +103,7 @@ test('Pi package and project protocol expose one exact native boundary', () => {
   assert.equal(packageManifest.name, 'openspec-governance-kit');
   assert.deepEqual(packageManifest.pi.extensions, ['./.openspec-kit/pi/package/extensions/index.ts']);
   assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
-  assert.equal(protocol.plugin.tag, 'v1.6.0');
+  assert.equal(protocol.plugin.tag, 'v1.5.2');
   assert.equal(protocol.piVersion, '0.84.4');
   assert.match(source, /assertCompatibleProject/u);
   assert.doesNotMatch(toolkitSync, /PI_EXTENSION_SOURCE/u);
@@ -201,12 +201,12 @@ test('Pi compatibility preflight reports exact readiness without global mutation
   const run = (command, args) => {
     calls.push([command, args]);
     if (args[0] === '--version') return { status: 0, stdout: '0.84.4\n' };
-    return { status: 0, stdout: 'git:github.com/Domestic0641/openspec-governance-kit@v1.6.0\n' };
+    return { status: 0, stdout: 'git:github.com/Domestic0641/openspec-governance-kit@v1.5.2\n' };
   };
   const ready = await inspectPiCompatibility({ cwd: process.cwd(), run });
   assert.equal(ready.status, 'ready');
   assert.deepEqual(calls, [['pi', ['--version']], ['pi', ['list', '--no-approve']]]);
   const missing = await inspectPiCompatibility({ cwd: process.cwd(), run: (command, args) => args[0] === '--version' ? { status: 0, stdout: '0.84.4\n' } : { status: 0, stdout: 'No packages installed.\n' } });
   assert.equal(missing.status, 'missing');
-  assert.equal(missing.instruction, 'pi install git:github.com/Domestic0641/openspec-governance-kit@v1.6.0');
+  assert.equal(missing.instruction, 'pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.2');
 });

@@ -616,3 +616,7 @@ Production Git-pin and Paseo proof remains pending because immutable canonical t
 ## Defective `v1.5.1` publication
 
 Under the owner's exact publication override, annotated tag `v1.5.1` was published and verified with tag object `97c37bbbd85c760ead05cb22ec40a6b67adfff4b`, commit `b3a13c15ebb60530342063ec85233f2bd3867fe4`, and tree `0da13dbd77127c0c6b6972de17fe2d096f67591d`. The tag is immutable and remains available, but its candidate files name `v1.6.0`; it is therefore a known unusable production compatibility release. The owner authorized a consistent superseding `v1.5.2` repair. No prior activation or acceptance evidence is restored by the defective tag.
+
+## `v1.5.2` corrected candidate validation
+
+The corrected candidate consistently names `v1.5.2` in protocol, plugin constant, preflight fallback and expected command, package guidance, and focused tests. No `v1.6.0`, npm package identity, or packed-integrity production claim remains in implementation or tests. The installed generic setup guide intentionally delegates the exact tag command to the release protocol/preflight so future releases do not hard-code stale tags. Focused adapter, Toolkit Sync, release-command, and documentation checks pass; strict OpenSpec validation and `git diff --check` pass. The candidate is eligible for the owner-authorized superseding annotated tag only at its resulting exact checkpoint.

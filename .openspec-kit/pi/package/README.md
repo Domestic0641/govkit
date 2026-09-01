@@ -8,7 +8,7 @@ Install only the exact version required by that project's Pi compatibility
 preflight:
 
 ```sh
-pi install git:github.com/Domestic0641/openspec-governance-kit@v1.6.0
+pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.2
 ```
 
 Pi extensions execute with user permissions. Review this package before
