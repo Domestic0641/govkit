@@ -1,7 +1,7 @@
 # Proportional test and evidence architecture
 
 This is an advisory preserved packet. Completing it grants no roadmap, change,
-implementation, or other lifecycle authority.
+implementation, test-removal, or other lifecycle authority.
 
 - **Classification:** feature
 - **Likely owner:** Governance Kit
@@ -9,232 +9,197 @@ implementation, or other lifecycle authority.
 
 ## Observation and desired outcome
 
-The Governance Kit applies minimum sufficiency to development scope, and its
-testing standard already says that automated checks must earn their cost,
-fixtures must be cheaper than the risks they protect, and the narrowest useful
-check should run first. Despite those principles, this source repository's
-ordinary repository-wide suite grew to 115 tests and approximately 207–215
-seconds on the reference environment. Much of that time is associated with
-integration-style work: repeated repository clones, bootstrap, installation,
-upgrade, worktree, OpenSpec preflight, recovery, subprocess, and process-cleanup
-scenarios.
+The remaining problem is durable product verification architecture: after a
+behavior has been approved, a project needs the smallest coherent body of
+tests and other retained checks that proves the implementation and protects
+credible regressions at justified recurring cost.
 
-That cost is disproportionate for routine feedback in a project of this size.
-The problem is broader than one slow command: tests and evidence machinery can
-become a second implementation whose runtime, fixtures, duplication, and
-maintenance burden escape the same minimum-viability discipline applied to
-product scope.
+Current Governance Kit rules already say that tests must protect a named risk,
+earn their implementation and maintenance cost, use the least elaborate
+faithful method, and receive no permanent entitlement merely because they
+exist. Current repository evidence nevertheless shows expensive integration
+families, fixture-coupled structural checks, broad-suite failures unrelated to
+focused changes, and decision apparatus whose permanent regression value has
+not been assessed separately from the experiment that created it. An installed
+project shows the same operational gap at a larger scale: written unit-suite
+and marker policies no longer describe the measured portfolio.
 
-The desired outcome is a proportional test and evidence architecture in which
-every material check protects a named risk at justified cost, fast feedback is
-the default, expensive integration proof is deliberately selected, and
-planning and review can detect cumulative suite sprawl before it becomes an
-accepted operating cost.
+The desired outcome is a proportional product-verification portfolio in which
+material families can be explained by the product claim, recurring risk,
+unique value, cheapest faithful level, recurring cost, execution trigger, and
+retirement condition. Ordinary cheap checks need only short planning and
+review reasoning. Materially expensive families warrant deeper justification.
 
-## Current understanding and evidence
+## Three different evidence questions
 
-Direct observation during the `streamline-release-readiness` delivery found:
+### Decision investigation
 
-- a repository-wide run of 115 tests took approximately 207–215 seconds;
-- OpenSpec structural checks accounted for less than two seconds combined,
-  while project tests dominated elapsed time;
-- integration fixtures repeatedly exercised real Git repositories and
-  subprocess workflows for bootstrap, installation, upgrade, worktree,
-  checkpoint, recovery, and release behavior; and
-- removing fixed sleeps improved individual interaction handling but did not
-  remove the dominant integration workload.
+Decision investigation asks: **What should we build, choose, or continue?** It
+includes repository and external research, spikes, prototypes, option
+comparisons, pilots, and controlled experiments. Its evidence changes a
+development or product decision.
 
-Direct observation during the
-`remove-empty-improvement-disposition-folders` acceptance pass found a smaller
-maintenance-cost example in `tests/improvement-organization.test.mjs`. A test
-that needed to protect one cleanup regression also carried exhaustive active
-packet names, former migration names, and unrelated archive packet file lists.
-Ordinary proposal creation and disposition therefore made the suite fail even
-when the improvement-folder contract remained correct. Git history confirmed
-that most of this inventory predated the cleanup change; the change itself
-needed only the generic disposition contract and the known former-source
-absence check. This is direct evidence that fast structural tests can become
-disproportionate through fixture coupling and maintenance churn even when
-runtime is negligible.
+This work remains owned primarily by the canonical research-and-decisions
+method and the specialist proof-method and experiment-readiness rules. The
+accepted `prevent-proof-system-overbuild` change already delivered least-
+elaborate evidence selection, the Proof Method Gate for material apparatus,
+parent-relative proof reset, broad-evidence reuse, and controlled-experiment
+activation and recovery boundaries. This packet does not propose another
+experiment method, proof gate, or decision-evidence classifier.
 
-The earlier test-tiering repair is now accepted. A current direct measurement
-found the fast tier passing 93 of 93 tests in about 23 seconds and the
-integration tier passing 37 of 37 tests in 86.17 seconds. Tiering materially
-improved routine feedback, but the remaining integration cost still requires a
-claim, risk, frequency, and cheapest-faithful-alternative account; tier
-placement alone does not establish proportionality.
+### Durable product verification
 
-A later sanitized project trace supplies direct evidence about disposable
-experiment apparatus. A change-local runner grew from 423 to 1,634 lines and
-its dedicated test module from 224 to 1,012 lines; executed focused cases grew
-from 24 to 66. The apparatus handled generation state, packet binding,
-prerequisite orchestration, evidence admission, scoring, cleanup, and protected
-attendance for a practical question that no generation ultimately reached.
+Product verification asks: **Did we correctly implement the approved behavior,
+and what evidence should remain to protect it against regression?** Unit,
+contract, component, integration, end-to-end, and release checks belong here
+when they protect accepted behavior. Test-driven development also belongs here
+once the intended behavior has been selected; writing a test first does not
+establish that the feature or architecture was the right choice.
 
-The same trace records the ordinary project unit suite of approximately 749
-tests passing three times during apparatus development. A later broad rerun was
-stopped at the owner's direction after 268 passes, five skips, and no failures.
-Final record-only reconciliation deliberately reused relevant earlier evidence
-and omitted the broad suite because no production, shared-runtime, definition,
-integration, or test-infrastructure surface had changed. These observations do
-not retroactively invalidate the safety decisions or broad results. They show
-that proof scope, proof maintenance, and validation frequency can become
-detached from the risk introduced by the current delta.
+This is the packet's unresolved primary scope. It concerns the complete
+retained portfolio, not only proof apparatus or one slow command.
 
-A second sanitized installed-project trace shows the same failure arising
-during Plan Review rather than implementation. The practical correction was
-three bounded Windows behaviors: discover an already installed VPN client from
-its normal installation location on a work laptop, recognize a managed RDP
-session so it does not inherit the laptop's VPN prerequisite, and repair a
-nonfatal batch-label lookup. Review then made plan stability depend on five
-broader obligations, including removal of an unrelated console registry write,
-a separately qualified Windows proof venue, a new evidence validator/scorer,
-stronger executable-path threat controls, and revised acceptance terminology.
-Some findings were independently useful, but the combined correction packet
-displaced the immediate outcome and prompted explicit owner feedback that
-testing had become overcomplicated. This evidence does not show that the
-findings were technically false or that security boundaries may be ignored. It
-shows that review needs to distinguish outcome-blocking proof from separable
-assurance improvements before making every useful observation a prerequisite.
+### Human acceptance
 
-The current normative standard is not silent. It already requires tests to
-reduce named risks and earn implementation and maintenance cost; rejects tests
-for count, coverage, ceremony, or apparent rigor; prefers the narrowest useful
-check; limits fixtures; and permits lower-cost inspection, static checks,
-runtime observations, or human confirmation. The change-boundary and review
-standards also require minimum sufficiency and assessment of routine
-operational overhead and maintenance burden.
+Human acceptance asks: **Is the delivered outcome understandable, usable,
+operationally acceptable, and satisfactory where automation cannot establish
+that?** It remains separate from both decision investigation and automated
+product verification. A passing test cannot prove comprehension or owner
+satisfaction, and a favorable human observation does not replace deterministic
+or integration proof for a material regression risk.
 
-The strongest supported diagnosis is therefore an application and enforcement
-failure, with a possible operational-guidance gap. The evidence does not yet
-show whether individual tests were unjustified when introduced, whether
-reasonable local decisions accumulated into an unreasonable whole, whether
-release proof was allowed to become the development default, or which checks
-are redundant. A reliable per-file timing profile and change-by-change causal
-history have not yet been collected.
+## Current evidence
 
-## Exploration, ideas, and options
+Current measurements and their limitations are preserved in
+[`evidence.md`](evidence.md). The principal observations are:
 
-The response should distinguish four related questions:
+- OSGK declares 22 fast and 4 integration test files. The measured fast
+  invocation completed in about 20 seconds with 165 passing checks and one
+  file-level Pi adapter load failure caused by an unavailable
+  `pi-web-access` dependency. The integration invocation passed 41 of 41 in
+  about 146 seconds.
+- Integration cost is concentrated in bootstrap, Toolkit Sync, temporary Git
+  repositories, subprocesses, installation, upgrade, release, and archive
+  fixtures. These families protect material distribution and lifecycle
+  contracts; cost alone does not make them wasteful.
+- The experiment-readiness maintenance harness cheaply executes 15 cases but
+  contains a synthetic validator, scorer, generation state machine, recovery,
+  aggregation, redaction, and runtime-truth model. Some assertions protect
+  accepted experiment-readiness contracts. Other machinery simulates a runtime
+  product OSGK does not ship. Retention therefore needs a product-verification
+  decision rather than automatic preservation or wholesale deletion.
+- Recent focused OSGK changes encountered unrelated Pi dependency, assertion,
+  and improvement-inventory failures during broad runs. Focused evidence still
+  proved the changed surfaces.
+- Current Dagster collection is 948 cases across 70 test modules: 806 selected
+  as unit, 9 as integration, 6 as functional, and 133 selected by neither unit
+  nor integration. The measured unit invocation took about 138 seconds against
+  a written target below 30 seconds.
+- That Dagster run reported 792 passes, 5 skips, and 9 failures, but the
+  research worktree reused an editable environment that resolved some imports
+  from the original checkout. The failures are therefore not reliable evidence
+  of nine current product defects. The elapsed cost and marker-policy mismatch
+  remain valid portfolio observations.
+- Dagster has 45 test modules using temporary-path fixtures, 48 using mocks or
+  monkeypatching, and 17 mentioning subprocess or process execution. Several
+  large families contain 46 to 68 declared test functions. These counts locate
+  candidates for family-level assessment; they do not establish low value.
+- The archived RDP experiment repeatedly ran an approximately 749-case unit
+  suite while its change-local apparatus expanded. A later broad run was
+  stopped after 268 passes, 5 skips, and no failures. Terminal record-only
+  reconciliation correctly omitted another broad run because no production,
+  shared-runtime, definition, integration, or test-infrastructure surface had
+  changed.
 
-1. Which claims and risks genuinely require automation?
-2. Which automated claims require expensive integration rather than a focused
-   deterministic check or bounded real-use observation?
-3. When should each class run: ordinary development, affected-surface checks,
-   explicit integration qualification, or release qualification?
-4. How will planning and review account for cumulative runtime, fixture, and
-   maintenance cost rather than assessing each addition in isolation?
+## Decision-apparatus promotion
 
-A one-off fast/integration split would improve feedback immediately, but it
-could merely hide an unjustified integration suite. Adding universal time
-budgets would make cost visible, but arbitrary thresholds could reward shallow
-proof or shift work between commands. Deleting slow tests without a claim and
-risk inventory could remove necessary safety evidence. The preferred approach
-combines measured project-local repair with a small reusable governance rule:
-minimum viability applies to tests, fixtures, and the complete verification
-portfolio too.
+**Decision apparatus is disposable by default. It becomes permanent product
+verification only through an explicit justified promotion decision.**
 
-See the [support brief](support-brief.md) for the proposed forensic assessment,
-test classes, decision requirements, consolidation criteria, options, and
-suggested phasing.
+Promotion proportionately establishes:
 
-## Recommendation and likely value
+- an accepted product behavior or contract that the retained check protects;
+- a credible recurring regression risk;
+- that the retained automation is the cheapest faithful verification;
+- justified recurring runtime, fixture, operator, and maintenance burden;
+- an intentional execution trigger; and
+- a reconsideration or retirement condition.
 
-First perform a bounded forensic inventory in this repository. For each costly
-test family, identify the protected claim, demonstrated failure risk,
-incremental coverage, execution frequency, elapsed cost, fixture burden, and
-cheapest credible evidence alternative. Use the inventory to retain, narrow,
-consolidate, reclassify, or remove tests. Treat removal of duplicated or
-obsolete proof as a successful outcome.
+Expensive construction, successful use in one investigation, or the ability to
+test an apparatus does not supply this promotion. Nor does disposable-by-
+default mean automatic deletion: safety, privacy, parser, state-transition, or
+other apparatus behavior may merit retention when it satisfies the criteria.
 
-Then strengthen Governance Kit planning and review only where the retrospective
-shows that current principles fail operationally. The smallest likely reusable
-addition is an explicit instruction that minimum sufficiency applies to the
-proof system itself, together with proportional review questions for expensive
-fixtures, repeated end-to-end paths, default-suite placement, cumulative cost,
-and cheaper credible evidence. Planning should classify proof as
-deterministic-contract, synthetic-boundary, intentional-integration,
-release-qualification, or human acceptance; map each material claim about
-developed functionality to a class capable of proving it; and state the limits of
-every fixture. Plan Review should reject elaborate fixture machinery when a
-smaller faithful check protects the same risk, and Change Review should prevent
-a passing fixture from being promoted beyond its declared scope. Fixture cost
-includes setup, data construction, agent or tool execution, calibration,
-scoring, and maintenance as well as test runtime. Exact commands, thresholds,
-markers, and tier membership remain project-owned.
+## Recommendation and residual scope
 
-Disposable evidence apparatus is not entitled to production-grade regression
-coverage merely because it has become complicated. Each material apparatus
-test should protect a decision-changing misclassification risk, a material
-privacy or safety risk, or a demonstrated apparatus defect credible enough to
-recur. Otherwise prefer focused inspection, a dry run, or the real observation.
-Do not unit-test governance ceremony merely because the ceremony accumulated
-complexity; first ask whether the ceremony should be simplified or removed.
-This does not exclude justified tests of scorers, redaction, destructive
-cleanup, permissions, or irreversible safety boundaries.
+Before normative implementation, complete a bounded family-level forensic
+inventory of the materially expensive, fixture-heavy, overlapping, or
+frequently invoked OSGK verification families. For each relevant family,
+identify:
 
-Before accepting a review-driven expansion, Stage 2 should state the minimum
-safe correction that answers the owner's decision, identify which findings
-actually block it, and route independently valuable findings as follow-up work
-unless deferral would create a material safety, permission, or correctness
-risk. A validator, scorer, experiment framework, or dedicated proof venue
-should not become mandatory when a bounded real-platform smoke observation can
-faithfully answer the decision at lower cost. Explicit owner feedback that the
-proof process has overwhelmed the outcome is evidence requiring scope
-reassessment, not by itself a request to weaken rigor.
+- the accepted product claim or contract protected;
+- the credible failure or regression risk;
+- unique value beyond other checks;
+- the cheapest faithful verification level;
+- fixture, setup, runtime, debugging, operator, and maintenance burden;
+- the intended execution trigger; and
+- the condition for narrowing, consolidation, slower placement, release-only
+  use, or retirement.
 
-A broader suite should require a named shared-surface or integration risk
-introduced since the last relevant broader-suite pass. Prior broad evidence may
-be reused while its code basis, affected assumptions, and claimed coverage
-remain unchanged. A delta confined to change-local apparatus does not by itself
-invalidate unrelated production tests, and a full or release suite normally
-belongs at the applicable integration or release boundary unless shared
-production behavior changed.
+Use that inventory to determine whether the missing reusable correction is
+only a short planning and review responsibility. The likely minimum is to make
+durable verification portfolios and explicit apparatus promotion observable
+within existing Evidence and Acceptance planning and review, without creating
+a new artifact, phase, registry, database, score, or universal quota.
 
-This should produce faster routine feedback, clearer release qualification,
-less fixture maintenance, and more trustworthy verification claims. Its value
-is not a smaller test count by itself. The value is the minimum-cost body of
-proof that still protects the project's real contracts and material risks.
+Candidate execution tiers are fast default verification, affected-surface
+verification, intentional integration verification, release qualification,
+and human or real-use acceptance where necessary. The inventory may support a
+simpler project-owned arrangement. A broad suite should run when a named
+changed assumption, shared component, integration boundary, release contract,
+migration risk, or comparable surface makes narrower or earlier evidence
+insufficient; it should not be repeatedly rerun merely because a local
+correction occurred.
+
+Existing checks have no permanent entitlement. Separately authorized work may
+retain, narrow, consolidate, remove, or move them to a slower or release-only
+tier when incremental risk reduction no longer earns recurring cost. This
+packet decides none of those outcomes in advance.
 
 ## Related proposals and roadmap fit
 
-This proposal complements
-[`evidence-led-development`](../../archive/2026-08-12-evidence-led-development/improvement.md), which
-addresses how evidence should guide development decisions. This packet asks
-how to keep the evidence infrastructure itself proportional. It also shares
-the stable-contract testing concern in
-[`operational-documentation-architecture`](../operational-documentation-architecture/improvement.md),
-but applies it across the complete test and evidence system rather than only
-documentation structure.
+The completed `prevent-proof-system-overbuild` roadmap work owns decision-
+oriented proof selection and reset. This packet begins after behavior has been
+selected and asks what verification should remain as a product asset.
 
-No active roadmap applies. If adopted, the proposal should enter Roadmap
-Develop or another separately authorized planning route. This packet neither
-selects that route nor promotes the current repository repair.
+[`isolate-controlled-experiment-infrastructure`](../isolate-controlled-experiment-infrastructure/improvement.md)
+concerns experiment-specific isolation. It does not decide permanent product
+verification promotion. Human acceptance remains governed by the existing
+testing-and-evidence and lifecycle review rules rather than being absorbed into
+this proposal.
 
-Portfolio recommendation: prioritize this after, or in one coherent bounded
-plan with, the controlled-experiment activation boundary. Coordinate one proof
-inventory and one set of canonical rules rather than creating parallel test
-and experiment governance systems.
+No active roadmap adopts this packet. Any Change Initiate requires separate
+authority after the bounded inventory resolves the remaining family-level
+uncertainty.
 
 ## Optional supporting material
 
-- Detailed evidence: inline above
-- Extended rationale, forensic method, options, and phasing:
-  [support-brief.md](support-brief.md)
-- Optional sanitized references: none
+- Current measurements and forensic traces: [`evidence.md`](evidence.md)
+- Proposed principles, options, and phasing:
+  [`support-brief.md`](support-brief.md)
 
 ## Boundaries and limitations
 
-This proposal does not authorize deleting or rewriting tests, changing current
-tier membership, changing Governance Kit standards, defining a universal
-runtime target, weakening release proof, or substituting test speed for
-correctness. It does not claim that all integration tests are wasteful or that
-project size alone determines adequate evidence.
+This proposal does not authorize deleting or rewriting tests, changing tier
+membership, modifying Dagster, changing standards, initiating a change, or
+weakening safety, permission, privacy, migration, recovery, integration, or
+release proof. It recommends no universal coverage percentage, test count,
+tests-per-line ratio, runtime cap, central registry, per-test form, test
+database, semantic classifier, or orchestration platform.
 
-The aggregate runtime and broad cost sources are direct observations. Exact
-per-test attribution, historical cause, duplication, and retained-risk
-judgments remain to be established. Any later implementation must preserve
-security, permission, recovery, compatibility, publication, and other material
-risks that genuinely need integrated proof. Research and future-idea
-experiments are related evidence activities but remain outside this packet's
-developed-functionality verification scope.
+The measurements do not establish that high test counts, large families,
+mocks, fixtures, or integration tests are inherently wasteful. They do not yet
+identify exact duplicated claims or exact checks to retire. Dagster supplies
+cross-project evidence, not authority to modify that project. The bounded OSGK
+family inventory remains necessary before exact normative or portfolio repair
+can be planned safely.
