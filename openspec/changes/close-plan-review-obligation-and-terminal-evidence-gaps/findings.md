@@ -55,6 +55,11 @@
 - **Validation:** Focused final checks passed 22/22; complete repository suite passed 215/215; strict OpenSpec validation, generated-projection check, task completion, and `git diff --check` passed.
 - **Result:** Review Finding 4 resolved. Delivery is stable and acceptance-ready again. Human Acceptance 1 remains pending; no acceptance is inferred.
 
+## Shared-rule and plain-language Change Review
+
+- **Coverage / mode:** Bounded, context-integrated. Only shared ownership, links, and wording changed; behavior and advisory boundaries did not.
+- **Result:** Passed. One planning rule now owns required sections; one testing standard now owns recovery and evidence reuse; lifecycle skills are short consumers. The revised text uses direct steps and plain explanations. Focused checks passed 22/22 and strict validation passed. No remaining duplication or comprehension defect was found.
+
 ## Bounded Change Review recheck
 
 - **Coverage / mode:** Bounded, context-integrated Stage 1. The correction changes only the deterministic scanner, result class, focused fixtures, and owning review/evidence records; no second isolated reviewer was dispatched.

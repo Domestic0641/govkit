@@ -71,6 +71,10 @@ Review Finding 4 is implemented. Earlier Automated Evidence 1 qualification-prom
 
 **Result: passed.** Bounded recheck verified the report is restored exactly to its accepted advisory baseline and lifecycle checks remain mandatory under their own owners. Review Finding 4 is resolved. Delivery is acceptance-ready again; Human Acceptance 1 remains pending.
 
+## Shared-rule and plain-language correction
+
+**Result: passed.** The planning standard now owns the required plan-section check. The testing standard now owns recovery by effect and truthful reuse of earlier evidence. Change Initiate and Plan Review use short links plus their local failure consequence. Focused checks passed 22/22 after correction; strict OpenSpec validation, generated qualification drift check, and `git diff --check` passed. In-context writing review found the new text direct, scannable, and explicit about actions, limits, and stops. No Fresh Reader was needed because the owner directly identified the comprehension defect and the revised sections use ordinary language.
+
 ## Human Acceptance 1: Maintainer confirms representative semantic behavior
 
 **Result: pending.** After independent Change Review, the owner or delegated maintainer must inspect the aliased-recovery and intermediate-versus-terminal scenarios and confirm that current authority remains separate from historical evidence and that the correction is useful and proportional. Execution performs no acceptance.
