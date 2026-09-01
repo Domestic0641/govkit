@@ -1,0 +1,14 @@
+{
+  "schema": "osgk-pi-isolated-review-protocol/v1",
+  "contractRevision": "osgk-isolated-review-v1",
+  "kitVersion": "1.6.0",
+  "plugin": {
+    "name": "openspec-governance-kit-pi",
+    "version": "1.6.0",
+    "npmSpec": "npm:openspec-governance-kit-pi@1.6.0",
+    "packedIntegrity": "sha512-2QuuWg67Rea3+DNzkEG2Yd9ORGlpd+Uy2oMB5Nx5EQTYxvCUHVrPZ6kFuof0aYO/7qZfyrHoE+FVytbxMfQFrQ=="
+  },
+  "piVersion": "0.84.4",
+  "provider": "openai-codex",
+  "profiles": ["stage-1-reviewer", "fresh-reader"]
+}

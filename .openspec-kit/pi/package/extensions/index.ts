@@ -33,6 +33,9 @@ import {
 import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
+const PLUGIN_NAME = "openspec-governance-kit-pi";
+const PLUGIN_VERSION = "1.6.0";
+const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v1";
 const TIMEOUT_MS = 180_000;
 const MAX_PACKET_BYTES = 96 * 1024;
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
@@ -78,6 +81,22 @@ const PROFILES = {
 } as const;
 
 type Profile = keyof typeof PROFILES;
+
+function assertCompatibleProject(cwd: string) {
+  let protocol: any;
+  try {
+    protocol = JSON.parse(readFileSync(resolve(cwd, ".openspec-kit/config/pi-isolated-review-protocol.json"), "utf8"));
+  } catch {
+    throw new Error("compatible-osgk-protocol-unavailable");
+  }
+  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.plugin?.name !== PLUGIN_NAME || protocol?.plugin?.version !== PLUGIN_VERSION || protocol?.provider !== PROVIDER) {
+    throw new Error("incompatible-osgk-protocol");
+  }
+  if (!Array.isArray(protocol.profiles) || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {
+    throw new Error("incompatible-osgk-profiles");
+  }
+  return protocol;
+}
 
 function assertInput(packet: string, profile: Profile, model: string, reasoning: string) {
   const fixed = PROFILES[profile];
@@ -223,6 +242,7 @@ export function createOsgkIsolatedReview(
     }),
     async execute(_toolCallId, params, signal) {
       if (active) throw new Error("isolated-review-already-active");
+      assertCompatibleProject(process.cwd());
       const fixed = assertInput(params.packet, params.profile as Profile, params.model, params.reasoning);
       active = true;
 

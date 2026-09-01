@@ -6,13 +6,14 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 
-const source = await readFile('.openspec-kit/pi/extensions/osgk-isolated-review.ts', 'utf8');
-const projection = await readFile('.pi/extensions/osgk-isolated-review.ts', 'utf8');
+const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
+const packageManifest = JSON.parse(await readFile('.openspec-kit/pi/package/package.json', 'utf8'));
+const protocol = JSON.parse(await readFile('.openspec-kit/config/pi-isolated-review-protocol.json', 'utf8'));
 const toolkitSync = await readFile('.openspec-kit/bin/toolkit-sync.mjs', 'utf8');
 const compatibility = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
 
 const adapterRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-adapter-test-'));
-await cp('.openspec-kit/pi/extensions/osgk-isolated-review.ts', join(adapterRoot, 'adapter.ts'));
+await cp('.openspec-kit/pi/package/extensions/index.ts', join(adapterRoot, 'adapter.ts'));
 const globalModules = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
 await mkdir(join(adapterRoot, 'node_modules', '@earendil-works'), { recursive: true });
 await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent'), join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), 'dir');
@@ -98,16 +99,15 @@ test('Pi 0.84.4 AuthCheck uses presence for readiness and absence for failure', 
   assert.doesNotMatch(source, /auth\.status/u);
 });
 
-test('project projection delegates to the canonical distributed asset', () => {
-  assert.equal(projection, 'export { default } from "../../.openspec-kit/pi/extensions/osgk-isolated-review.ts";\n');
-});
-
-test('Toolkit Sync owns the Pi adapter projection without selecting Pi generation', () => {
+test('Pi package and project protocol expose one exact native boundary', () => {
+  assert.equal(packageManifest.name, 'openspec-governance-kit-pi');
+  assert.deepEqual(packageManifest.pi.extensions, ['./extensions/index.ts']);
+  assert.equal(protocol.plugin.version, packageManifest.version);
+  assert.equal(protocol.piVersion, '0.84.4');
+  assert.match(protocol.plugin.packedIntegrity, /^sha512-/u);
+  assert.match(source, /assertCompatibleProject/u);
+  assert.doesNotMatch(toolkitSync, /PI_EXTENSION_SOURCE/u);
   assert.deepEqual(compatibility.selectedTools, ['codex']);
-  assert.deepEqual(compatibility.toolDiscovery.pi.repositoryLocalSkillRoots, ['.agents/skills']);
-  assert.match(toolkitSync, /PI_EXTENSION_SOURCE/u);
-  assert.match(toolkitSync, /PI_EXTENSION_TARGET/u);
-  assert.match(toolkitSync, /projection-collision/u);
 });
 
 test('adapter executes AuthCheck presence and absence known answers', async () => {
@@ -193,4 +193,20 @@ test('adapter disposes a session that resolves after setup timeout', async () =>
   late.resolve({ session: { dispose() { lateDisposals += 1; } } });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(lateDisposals, 1);
+});
+
+test('Pi compatibility preflight reports exact readiness without global mutation', async () => {
+  const { inspectPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+  const calls = [];
+  const run = (command, args) => {
+    calls.push([command, args]);
+    if (args[0] === '--version') return { status: 0, stdout: '0.84.4\n' };
+    return { status: 0, stdout: 'npm:openspec-governance-kit-pi@1.6.0\n' };
+  };
+  const ready = await inspectPiCompatibility({ cwd: process.cwd(), run });
+  assert.equal(ready.status, 'ready');
+  assert.deepEqual(calls, [['pi', ['--version']], ['pi', ['list', '--no-approve']]]);
+  const missing = await inspectPiCompatibility({ cwd: process.cwd(), run: (command, args) => args[0] === '--version' ? { status: 0, stdout: '0.84.4\n' } : { status: 0, stdout: 'No packages installed.\n' } });
+  assert.equal(missing.status, 'missing');
+  assert.equal(missing.instruction, 'pi install npm:openspec-governance-kit-pi@1.6.0');
 });

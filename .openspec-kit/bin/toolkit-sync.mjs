@@ -20,8 +20,7 @@ export const UPGRADE_PLAN_SCHEMA = 'toolkit-upgrade-plan/v2';
 export const STATE_SCHEMA = 'toolkit-installation-state/v2';
 export const PUBLIC_PLAN_PATH = '.openspec-kit/install-public-plan.json';
 const STATE_PATH = '.openspec-kit/install-state.json';
-const PI_EXTENSION_SOURCE = '.openspec-kit/pi/extensions/osgk-isolated-review.ts';
-const PI_EXTENSION_TARGET = '.pi/extensions/osgk-isolated-review.ts';
+const LEGACY_PI_EXTENSION_TARGET = '.pi/extensions/osgk-isolated-review.ts';
 const MAX_MANAGED_BYTES = 2 * 1024 * 1024;
 const RECOVERY = ['retain-and-inspect', 'approved-exact-revert'];
 const VALIDATION = ['runtime-preflight', 'generated-shape', 'projection-hashes', 'scoped-diff', 'checkpoint-at-head'];
@@ -210,8 +209,7 @@ async function loadSourceContract(sourceRoot) {
   const tracked = git(sourceRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean);
   const generatedPaths = tracked.filter((path) => path === '.agents/skills/.openspec-target' || path.startsWith('.agents/skills/openspec-'));
   const customPaths = tracked.filter((path) => path.startsWith('.agents/skills/osgk-'));
-  const piExtensionPaths = tracked.includes(PI_EXTENSION_SOURCE) ? [PI_EXTENSION_TARGET] : [];
-  return { compatibility, selectedTools: [...selectedTools].sort(), repositoryRoots, customSkillNames, generatedSkillNames, generatedPaths, customPaths, piExtensionPaths };
+  return { compatibility, selectedTools: [...selectedTools].sort(), repositoryRoots, customSkillNames, generatedSkillNames, generatedPaths, customPaths };
 }
 
 async function baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology }) {
@@ -232,11 +230,11 @@ export async function installAssess({ sourceRoot, targetRoot, assessedAt = new D
   const classifier = classify(fingerprint, { ...(await observeTarget(targetRoot, fingerprint)), clean: true });
   if (classifier.class !== 'clean-install') throw coded(classifier.class === 'current-installation' ? 'target-requires-upgrade' : 'unsupported-target-state', { classifier });
   const managedBlockInput = await assessInstallAgentsInput(sourceRoot, targetRoot);
-  const payloadPaths = await distributionPaths(sourceRoot); const plannedPaths = assertUniquePaths([...payloadPaths, ...base.generatedSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`), ...base.piExtensionPaths, 'AGENTS.md', 'openspec/config.yaml', PUBLIC_PLAN_PATH, STATE_PATH]);
+  const payloadPaths = await distributionPaths(sourceRoot); const plannedPaths = assertUniquePaths([...payloadPaths, ...base.generatedSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`), 'AGENTS.md', 'openspec/config.yaml', PUBLIC_PLAN_PATH, STATE_PATH]);
   assertSafeGit(sourceRoot, payloadPaths); assertSafeGit(targetRoot, plannedPaths);
   await assertNoInstallCollisions(targetRoot, plannedPaths);
   const operations = installOperations(base, payloadPaths, managedBlockInput);
-  return makePlan({ schema: INSTALL_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, classifier, managedBlockInput, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, piExtensionPaths: base.piExtensionPaths, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: assertUniquePaths([...new Set(operations.flatMap(operationPaths))]), requiredAtHead: true }, recovery: RECOVERY });
+  return makePlan({ schema: INSTALL_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, classifier, managedBlockInput, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: assertUniquePaths([...new Set(operations.flatMap(operationPaths))]), requiredAtHead: true }, recovery: RECOVERY });
 }
 
 export async function upgradeAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
@@ -252,16 +250,16 @@ export async function upgradeAssess({ sourceRoot, targetRoot, assessedAt = new D
   }
   const operations = upgradeOperations(base, incomingPaths, predecessor.managedPaths);
   const exactCheckpointPaths = await expectedUpgradeCheckpointPaths(sourceRoot, targetRoot, operations);
-  return makePlan({ schema: UPGRADE_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, predecessor, assessmentManifest, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, piExtensionPaths: base.piExtensionPaths, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: exactCheckpointPaths, requiredAtHead: true }, recovery: RECOVERY });
+  return makePlan({ schema: UPGRADE_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, predecessor, assessmentManifest, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: exactCheckpointPaths, requiredAtHead: true }, recovery: RECOVERY });
 }
 
 function installOperations(base, payloadPaths, managedBlockInput) {
-  return [{ id: 'payload', paths: payloadPaths.filter((path) => path.startsWith('.openspec-kit/')) }, { id: 'managed-block', paths: ['AGENTS.md'], privateInput: managedBlockInput }, { id: 'openspec-setup', paths: [...base.generatedPaths, 'openspec/config.yaml'] }, { id: 'skill-projection', paths: [...projectedCustomPaths(base), ...base.piExtensionPaths] }, { id: 'public-plan', paths: [PUBLIC_PLAN_PATH] }, { id: 'installed-state', paths: [STATE_PATH] }];
+  return [{ id: 'payload', paths: payloadPaths.filter((path) => path.startsWith('.openspec-kit/')) }, { id: 'managed-block', paths: ['AGENTS.md'], privateInput: managedBlockInput }, { id: 'openspec-setup', paths: [...base.generatedPaths, 'openspec/config.yaml'] }, { id: 'skill-projection', paths: projectedCustomPaths(base) }, { id: 'public-plan', paths: [PUBLIC_PLAN_PATH] }, { id: 'installed-state', paths: [STATE_PATH] }];
 }
 
 function upgradeOperations(base, incomingPaths, predecessorPaths) {
   const incoming = new Set(incomingPaths); const removed = predecessorPaths.filter((path) => isDistributionManaged(path) && !incoming.has(path));
-  return [{ id: 'payload-update', paths: incomingPaths.filter((path) => path.startsWith('.openspec-kit/')), remove: removed }, { id: 'managed-block-update', paths: ['AGENTS.md'] }, { id: 'openspec-update', paths: base.generatedPaths }, { id: 'skill-projection-update', paths: [...projectedCustomPaths(base), ...base.piExtensionPaths] }, { id: 'public-plan', paths: [PUBLIC_PLAN_PATH] }, { id: 'installed-state', paths: [STATE_PATH] }];
+  return [{ id: 'payload-update', paths: incomingPaths.filter((path) => path.startsWith('.openspec-kit/')), remove: removed }, { id: 'managed-block-update', paths: ['AGENTS.md'] }, { id: 'openspec-update', paths: base.generatedPaths }, { id: 'skill-projection-update', paths: projectedCustomPaths(base) }, { id: 'public-plan', paths: [PUBLIC_PLAN_PATH] }, { id: 'installed-state', paths: [STATE_PATH] }];
 }
 
 function projectedCustomPaths(base) { return base.repositoryRoots.flatMap((root) => base.customPaths.map((path) => posix.join(root, path.slice('.agents/skills/'.length)))); }
@@ -282,10 +280,10 @@ async function expectedUpgradeCheckpointPaths(sourceRoot, targetRoot, operations
   return assertUniquePaths(changed);
 }
 
-function sourcePathForTarget(path) { if (path === PI_EXTENSION_TARGET) return PI_EXTENSION_SOURCE; return path.startsWith('.pi/skills/osgk-') ? path.replace(/^\.pi\/skills/u, '.agents/skills') : path; }
+function sourcePathForTarget(path) { return path.startsWith('.pi/skills/osgk-') ? path.replace(/^\.pi\/skills/u, '.agents/skills') : path; }
 
 function operationPaths(operation) { return [...(operation.paths ?? []), ...(operation.remove ?? [])]; }
-function isDistributionManaged(path) { return path.startsWith('.openspec-kit/') || path.startsWith('.agents/skills/osgk-') || path.startsWith('.pi/skills/osgk-') || path === PI_EXTENSION_TARGET; }
+function isDistributionManaged(path) { return path.startsWith('.openspec-kit/') || path.startsWith('.agents/skills/osgk-') || path.startsWith('.pi/skills/osgk-') || path === LEGACY_PI_EXTENSION_TARGET; }
 
 async function verifyV1Predecessor(sourceRoot, targetRoot, state) {
   const evidence = await readJsonManaged(sourceRoot, '.openspec-kit/config/toolkit-release-evidence.json');
@@ -490,11 +488,7 @@ async function projectSkills(sourceRoot, targetRoot, plan, operation, changed) {
     else await rm(to, { recursive: true, force: true });
     await cp(from, to, { recursive: true, force: false, errorOnExist: true }); changed.push(posix.join(root, skill));
   }
-  if (plan.executionPayload.piExtensionPaths?.includes(PI_EXTENSION_TARGET)) {
-    const to = resolve(targetRoot, PI_EXTENSION_TARGET); await mkdir(dirname(to), { recursive: true });
-    if (operation === 'install') { try { await lstat(to); throw coded('projection-collision', { path: PI_EXTENSION_TARGET }); } catch (error) { if (error.code !== 'ENOENT') throw error; } }
-    await cp(resolve(sourceRoot, PI_EXTENSION_SOURCE), to, { force: operation === 'upgrade', errorOnExist: operation === 'install' }); changed.push(PI_EXTENSION_TARGET);
-  }
+
 }
 
 async function verifyGeneratedAndProjected(sourceRoot, targetRoot, plan) {
@@ -505,10 +499,7 @@ async function verifyGeneratedAndProjected(sourceRoot, targetRoot, plan) {
   if (await isRegularFile(sourceRoot, '.agents/skills/.openspec-target')) await assertFileEqual(sourceRoot, targetRoot, '.agents/skills/.openspec-target');
   else if (await pathExists(resolve(targetRoot, '.agents/skills/.openspec-target'))) throw coded('generated-shape-mismatch');
   for (const root of plan.executionPayload.repositoryRoots) for (const skill of await canonicalSkills(sourceRoot)) await assertTreeEqual(sourceRoot, targetRoot, posix.join(root, skill), `.agents/skills/${skill}`);
-  if (plan.executionPayload.piExtensionPaths?.includes(PI_EXTENSION_TARGET)) {
-    const source = await lstat(resolve(sourceRoot, PI_EXTENSION_SOURCE)); const target = await lstat(resolve(targetRoot, PI_EXTENSION_TARGET));
-    if (!source.isFile() || !target.isFile() || hashBytes(await readFile(resolve(sourceRoot, PI_EXTENSION_SOURCE))) !== hashBytes(await readFile(resolve(targetRoot, PI_EXTENSION_TARGET)))) throw coded('managed-inventory-mismatch', { path: PI_EXTENSION_TARGET });
-  }
+
 }
 
 async function assertTreeEqual(sourceRoot, targetRoot, targetPrefix, sourcePrefix = targetPrefix) {
@@ -622,7 +613,7 @@ export async function canonicalGeneratedSkills(sourceRoot) { return git(sourceRo
 function statusPaths(root) { return parseStatusPaths(git(root, ['status', '--porcelain=v1', '--untracked-files=all'])); }
 function safeStatusPaths(root) { try { return statusPaths(root); } catch { return []; } }
 function parseStatusPaths(output) { return output.split(/\r?\n/u).filter(Boolean).map((line) => line.slice(3).split(' -> ').at(-1)).sort(); }
-function assertScoped(paths) { const allowed = ['.openspec-kit/', '.agents/skills/.openspec-target', '.agents/skills/openspec-', '.agents/skills/osgk-', '.pi/skills/osgk-', PI_EXTENSION_TARGET, 'AGENTS.md', 'openspec/config.yaml']; if (paths.some((path) => !allowed.some((item) => item.endsWith('/') || item.endsWith('-') ? path.startsWith(item) : path === item))) throw coded('scoped-diff-mismatch', { changedPaths: paths }); }
+function assertScoped(paths) { const allowed = ['.openspec-kit/', '.agents/skills/.openspec-target', '.agents/skills/openspec-', '.agents/skills/osgk-', '.pi/skills/osgk-', LEGACY_PI_EXTENSION_TARGET, 'AGENTS.md', 'openspec/config.yaml']; if (paths.some((path) => !allowed.some((item) => item.endsWith('/') || item.endsWith('-') ? path.startsWith(item) : path === item))) throw coded('scoped-diff-mismatch', { changedPaths: paths }); }
 function userConfigFiles() { const userRoot = process.env.HOME ?? ''; return [resolve(process.env.XDG_CONFIG_HOME ?? resolve(userRoot, '.config'), 'openspec/config.json'), resolve(process.env.CODEX_HOME ?? resolve(userRoot, '.codex'), 'config.toml')]; }
 async function optionalHash(path) { try { return hashBytes(await readFile(path)); } catch (error) { if (error.code === 'ENOENT') return null; throw error; } }
 
