@@ -361,3 +361,17 @@ The correction is coherent and simpler than npm publication. Pi's documented Git
 Npm publication, package-lock, packed-integrity, and second-version claims are removed from the plan. Historical npm evidence remains clearly superseded. The correction changes no accepted roadmap strategy, Route A rejection, Route B child contract, provider/model/profile behavior, or Human Acceptance outcome. Delta archive applicability and `skip_specs` classification remain unchanged. Strict validation and `git diff --check` pass.
 
 **Stability decision:** Stable and Apply-ready. Change Execute may resume by replacing the nested npm metadata with the minimal root Pi manifest, revising protocol/preflight/tests/docs to Git tag identity, and proving direct then fresh/resumed Paseo activation from an exact reviewed Git tag. No publication beyond the existing separately governed OSGK release tag is introduced.
+
+## Superseding `v1.5.2` release-identity correction
+
+The owner authorized repair after overridden publication created immutable `v1.5.1` from `b3a13c1` while the candidate protocol, preflight, documentation, and plugin constant named `v1.6.0`. The tag publication itself succeeded, but the release is internally inconsistent and cannot satisfy its production compatibility preflight.
+
+The exact correction changes the intended canonical Git tag from `v1.6.0` to `v1.5.2` across proposal, distribution/toolkit deltas, design, tasks, protocol, plugin, preflight fallbacks, documentation, tests, and evidence. `v1.5.1` remains immutable and must not move or be deleted. Before publishing `v1.5.2`, one focused identity check must prove every production and guidance surface names the same source/tag, then the ordinary package-shape and regression checks must pass. Publication must bind the superseding tag to the reviewed corrected checkpoint and independently verify tag object, commit, and tree.
+
+This is a bounded release-identity correction. It changes no Route A/B decision, plugin interface, child semantics, Pi provider/model/profile contract, Paseo architecture, roadmap effect, or acceptance meaning. It returns automatically to bounded Plan Review before Execute resumes.
+
+### Bounded Plan Review of `v1.5.2` correction
+
+The correction is stable and Apply-ready. It preserves immutable `v1.5.1` and its exact failure evidence, chooses one later patch identity, requires candidate-wide source/tag consistency before publication, and leaves every runtime and governance contract unchanged. The correction has no roadmap effect, no new external destination, and no npm path. Strict OpenSpec validation and `git diff --check` pass; delta archive applicability and `skip_specs` remain unchanged.
+
+Execute may resume under the owner's repair sequence. Publication authority applies only after the corrected implementation checkpoint passes the focused identity and package checks; it covers only annotated tag `v1.5.2` at that exact checkpoint and no branch, npm, GitHub Release, or other ref.

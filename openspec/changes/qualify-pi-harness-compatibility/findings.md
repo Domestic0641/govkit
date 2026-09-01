@@ -224,3 +224,11 @@ grants no acceptance or completion authority.
 - **Preserved:** Route B, child semantics, fixed interface, protocol handshake, explicit user installation, preflight, and direct/Paseo proof boundary.
 - **Invalidated:** npm identity/version/integrity/publication, package lock, nested npm manifest, and the npm-publication blocker recorded at `04c1f69`.
 - **Route:** Change Update -> bounded Plan Review -> Change Execute.
+
+### PI-EXEC-RELEASE-001 — published patch tag disagrees with plugin identity
+
+- **Observed:** Immutable `v1.5.1` points to `b3a13c1`, while its protocol, preflight, documentation, and plugin constant name `v1.6.0`.
+- **Cause:** The publication override waived lifecycle prerequisites, but execution failed to run the essential candidate-identity consistency check before tagging.
+- **Effect:** The package is present but production preflight cannot recognize installation from the published tag. No compatibility or completion claim is valid from `v1.5.1`.
+- **Correction:** Preserve `v1.5.1`; consistently bind the corrected candidate to `v1.5.2`; validate all identity surfaces before publishing the superseding tag.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute -> Change Review. The owner authorized the complete repair sequence.
