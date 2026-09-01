@@ -1,11 +1,11 @@
 {
   "schema": "osgk-pi-isolated-review-protocol/v1",
   "contractRevision": "osgk-isolated-review-v1",
-  "kitVersion": "1.5.2",
+  "kitVersion": "1.5.3",
   "plugin": {
     "source": "git:github.com/Domestic0641/openspec-governance-kit",
-    "tag": "v1.5.2",
-    "installSpec": "git:github.com/Domestic0641/openspec-governance-kit@v1.5.2"
+    "tag": "v1.5.3",
+    "installSpec": "git:github.com/Domestic0641/openspec-governance-kit@v1.5.3"
   },
   "piVersion": "0.84.4",
   "provider": "openai-codex",

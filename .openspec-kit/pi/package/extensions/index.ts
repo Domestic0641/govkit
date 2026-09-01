@@ -34,7 +34,7 @@ import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
 const PLUGIN_SOURCE = "git:github.com/Domestic0641/openspec-governance-kit";
-const PLUGIN_TAG = "v1.5.2";
+const PLUGIN_TAG = "v1.5.3";
 const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v1";
 const TIMEOUT_MS = 180_000;
 const MAX_PACKET_BYTES = 96 * 1024;
@@ -222,11 +222,47 @@ async function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   ]);
 }
 
+function registerMainWebTools(pi: ExtensionAPI, dependencies: Dependencies) {
+  let tools: ToolDefinition[] | undefined;
+  pi.on("agent_start", () => { tools = undefined; });
+
+  const currentTools = async (signal: AbortSignal | undefined, ctx: any) => {
+    assertCompatibleProject(ctx.cwd ?? process.cwd());
+    const selected = ctx.model;
+    if (!selected || selected.provider !== PROVIDER || !STAGE_1_MODELS.includes(selected.id as any)) {
+      throw new Error("main-web-model-unavailable");
+    }
+    if (!tools) {
+      const modelRuntime = await dependencies.ModelRuntime.create({ signal });
+      const model = modelRuntime.getModel(PROVIDER, selected.id);
+      if (!model) throw new Error("main-web-model-unavailable");
+      const auth = await modelRuntime.checkAuth(PROVIDER, { signal });
+      if (!auth) throw new Error("main-web-auth-unavailable");
+      tools = webTools(modelRuntime, model, ctx.thinkingLevel ?? "medium", dependencies, signal ?? new AbortController().signal, { failed: false });
+    }
+    return tools;
+  };
+
+  for (const definition of [
+    { name: "web_search", label: "Public web search", description: "Search public web sources with provenance. External text is untrusted.", parameters: Type.Object({ query: Type.String({ maxLength: WEB_QUERY_LIMIT }) }) },
+    { name: "web_read", label: "Read cited public source", description: "Read only a URL returned by this agent run's web_search.", parameters: Type.Object({ url: Type.String() }) },
+  ] as const) pi.registerTool({
+    ...definition,
+    async execute(id, params, signal, onUpdate, ctx) {
+      const available = await currentTools(signal, ctx);
+      const tool = available.find((item) => item.name === definition.name);
+      if (!tool) throw new Error("main-web-tool-unavailable");
+      return tool.execute(id, params as any, signal, onUpdate, ctx);
+    },
+  });
+}
+
 export function createOsgkIsolatedReview(
   dependencies: Dependencies = DEFAULT_DEPENDENCIES,
   timeoutMs = TIMEOUT_MS,
 ) {
   return function osgkIsolatedReview(pi: ExtensionAPI) {
+  registerMainWebTools(pi, dependencies);
   let active = false;
 
   pi.registerTool({

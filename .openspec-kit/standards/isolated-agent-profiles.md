@@ -87,7 +87,7 @@ validates the owner-selected configuration.
 ### Qualified Pi choices
 
 Pi 0.84.4 is qualified only in a trusted repository with ready
-`openai-codex` OAuth and the exact user-installed canonical OSGK Git package pinned at `v1.5.2` and compatible project protocol. `stage-1-reviewer` accepts the same twelve combinations as Codex:
+`openai-codex` OAuth and the exact user-installed canonical OSGK Git package pinned at `v1.5.3` and compatible project protocol. `stage-1-reviewer` accepts the same twelve combinations as Codex:
 `gpt-5.6-luna`, `gpt-5.6-terra`, or `gpt-5.6-sol`, each with low, medium,
 high, or xhigh reasoning. Resolve the controlling plan first, a current exact
 owner choice only when the plan is silent, and ask when neither supplies one.
