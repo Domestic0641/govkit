@@ -30,10 +30,10 @@ Use likely ownership before naming a path, asking to write, or creating or enhan
 Check the slug in the originating and canonical repositories. Match an intake by its packet path, canonical base, and head repository and branch:
 
 - For a new packet, no packet or pull request match permits a new intake preview. One open draft pull request means an intake already exists.
-- For an enhancement, require one canonical packet and one matching open draft pull request. No match stops; do not create another intake.
+- For an enhancement, require exactly one canonical active packet. Reuse exactly one matching open draft pull request when it exists. When the packet is on the canonical default branch and no matching open draft pull request exists, use a new dedicated enhancement branch and draft pull request based on the current default branch.
 - Multiple or conflicting matches stop before any write or remote action.
 
-Every Kit packet uses a dedicated branch and draft pull request, including packets found in the Kit repository. An enhancement gets a new local `improvement:` commit and updates the same branch and pull request. Do not amend its earlier commit, create a duplicate packet, or use local `main` as an intake queue.
+Every Kit packet uses a dedicated branch and draft pull request, including packets found in the Kit repository. An enhancement gets a new local `improvement:` commit and either updates its matching open intake or starts the new intake described above. Do not amend its earlier commit, create a duplicate packet, or use local `main` as an intake queue.
 
 Local approval never authorizes a remote action. Each preview names the packet paths, branch, commit message, push target, and pull-request title and body. Preview and approve each push and pull-request create or update separately. For a fork, also name its owner, head repository and branch, canonical base, and maintainer-edit setting. Enabling maintainer edits needs explicit approval.
 

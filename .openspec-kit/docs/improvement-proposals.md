@@ -23,7 +23,7 @@ further, or defer. It then makes a separate same-context quality pass.
 Improvement Capture does not
 dispatch an isolated reviewer or claim independent assurance.
 
-Ownership selects the repository before capture. Project proposals stay in the project. New and enhanced Kit proposals use `Domestic0641/openspec-governance-kit`, a dedicated branch, and one draft pull request—even when found in the Kit repository. A new packet needs no existing match; an enhancement needs exactly one matching packet and open draft PR. Missing or conflicting facts produce a sanitized manual handoff, not a local fallback.
+Ownership selects the repository before capture. Project proposals stay in the project. New and enhanced Kit proposals use `Domestic0641/openspec-governance-kit`, a dedicated branch, and one draft pull request—even when found in the Kit repository. A new packet needs no existing match. An enhancement needs exactly one canonical active packet: it reuses one matching open draft pull request, or starts a new dedicated enhancement intake when no matching open draft pull request exists. Missing or conflicting facts produce a sanitized manual handoff, not a local fallback.
 
 Before any write, the agent explains the reviewed recommendation and asks for
 exact capture approval. The summary names the scope, owner, classification,
@@ -56,7 +56,7 @@ does not create a GitHub Issue, start Roadmap Develop, or select a roadmap.
 
 ## What can happen later
 
-- **Enhance:** commit the approved update to the canonical packet, then separately approve its branch push and draft-PR update.
+- **Enhance:** commit the approved update to the canonical packet on a dedicated branch, then separately approve its branch push and either update the one matching open draft pull request or create a new one when no match exists.
 - **Defer:** leave the packet active and unchanged.
 - **Adopt into a roadmap:** Roadmap Develop decides fit and, with exact owner
   authority, moves the intact packet to the archive, records the disposition,

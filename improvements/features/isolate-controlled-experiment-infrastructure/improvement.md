@@ -250,12 +250,12 @@ neighborhood rules. This proposal supplies a bounded subject where those rules
 apply, but also includes accepted behavioral contracts and maintenance-only
 test apparatus that documentation architecture does not own.
 
-[`close-plan-review-obligation-and-terminal-evidence-gaps`](../../bugs/close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md)
+[`close-plan-review-obligation-and-terminal-evidence-gaps`](../../archive/2026-09-01-close-plan-review-obligation-and-terminal-evidence-gaps/improvement.md)
 owns non-vacuous required-object checks, semantic recovery coverage, and
 terminal prerequisite fidelity. Those generally useful Plan Review
 corrections must not be removed merely because experiments exposed them.
 
-[`bounded-adaptive-experiment-authority`](../bounded-adaptive-experiment-authority/improvement.md)
+[`bounded-adaptive-experiment-authority`](../../archive/2026-09-01-bounded-adaptive-experiment-authority/improvement.md)
 addresses recovery authority inside a selected experiment. The refreshed
 roadmap concludes that more recovery did not make the old proof-first route
 proportionate and recommends deferring that proposal unless a later worthwhile

@@ -191,7 +191,7 @@ checkpoint `9edaaef34db53de2bf2516e3b3ed99040baaa0cc`.
 The durable review record demonstrates that substantive Stage 2 work remained
 after the Stage 1 packet:
 
-- [`plan-review.md`](../../../openspec/changes/experiment-governable-checkpoint-interpreter/plan-review.md)
+- [`plan-review.md`](../../../openspec/changes/archive/2026-08-18-experiment-governable-checkpoint-interpreter/plan-review.md)
 
 Therefore the child's assignment was complete, but the authorized Plan Review
 was not.

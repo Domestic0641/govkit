@@ -1,45 +1,23 @@
-# Prevent proof-system overbuild roadmap review
+# Improvement portfolio reconciliation roadmap review
 
 This project-owned record holds the current reviewed baseline for the
 [incremental deterministic Governance automation roadmap](deterministic-governance-action-packets-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 The complete review episode is preserved in the
-[roadmap review archive](reviews/archive/2026-08-31-prevent-proof-system-overbuild-review.md).
+[roadmap review archive](reviews/archive/2026-09-01-improvement-portfolio-reconciliation-review.md).
 
 ## Current reviewed baseline
 
-- **Result:** Stable after automatic effectively-new Focused Roadmap Review,
-  one accepted canonical-status finding, and bounded recheck.
-- **Immutable base:** `b170222`.
-- **Frozen authoring checkpoint:** `2fe77af`; the final amended `roadmap:`
-  checkpoint is reported by the Roadmap Develop handoff.
-- **Sequence:** Items 1–3 and completed Item 3A, “Prevent proof-system
-  overbuild,” are unchanged. Item 4 is Active; Item 5 remains separately
-  governed after Item 4 passes.
-- **Minimum contract:** v0 contains only identity, objective, inputs,
-  owner-readable prose or Markdown procedure, and output schema.
-- **Runtime boundary:** Candidate-specific preparation gathers declared inputs
-  and renders the packet; completion validates candidate-result identity and
-  schema/integrity and returns the validated task result.
-- **Rule use:** The procedure uses ordinary Markdown links or source anchors to
-  canonical owners. Item 4 adds no binding or mechanically resolved rule-
-  delivery subsystem.
-- **Governed frame:** Governance remains responsible for the visible reliable
-  frame. Existing `--frame-ref` is opaque provenance/correlation plumbing, not
-  a dereferenceable authority-bearing frame artifact.
-- **Migration and qualification:** Candidate/shadow authority, complete bounded
-  Preflight ownership, Stage 1 semantic breadth, proportional synthetic
-  qualification, and Item 4 then Item 5 sequencing remain unchanged.
-- **Deferred architecture:** Richer gates, rule identities and delivery, typed
-  frame interfaces, transformations, actions, receipts, graphs, and common
-  runtime extraction are possible later work, not Item 4 requirements.
-- **Engine boundary:** Common machinery remains ineligible until at least two
-  activated contracts demonstrate materially similar needs.
-- **Authority:** No OpenSpec change, implementation, task contract, runtime,
-  automatic consumption, operational shadow, promotion, or Item 5 work was
-  authorized.
+- **Result:** Stable after automatic bounded Focused Roadmap Review with no finding.
+- **Immutable base:** `c75178d`.
+- **Frozen authoring checkpoint:** `2474dfb`; the final amended `roadmap:` checkpoint is reported by the Roadmap Develop handoff.
+- **Portfolio result:** Seven named packets are archived with accurate dispositions. Six unrelated packets remain active and unchanged except for one directly invalidated link correction in `isolate-controlled-experiment-infrastructure`.
+- **Strategy effect:** The prior deferral of `bounded-adaptive-experiment-authority` is replaced by the owner's explicit rejection under the current product strategy and its narrow evidence-backed recapture condition. No other roadmap outcome, item, sequence, dependency, status, or next action changed.
+- **Historical accuracy:** Three dispositions rely on previously verified repository evidence. Four records identify their rejection as new owner portfolio decisions and do not claim historical resolution, adoption, obsolescence, or supersession.
+- **Authority:** No OpenSpec change, implementation, replacement proposal, surviving-packet adoption, release, publication, or external effect was authorized.
 
 ## Next governed action
 
-The exact next action remains owner-authorized Change Initiate for Roadmap Item
-4, “Define and synthetically qualify the first task-contract candidate.”
+The roadmap's next governed action remains owner-authorized Change Initiate for
+Roadmap Item 4, “Define and synthetically qualify the first task-contract
+candidate.” This portfolio reconciliation does not initiate it.

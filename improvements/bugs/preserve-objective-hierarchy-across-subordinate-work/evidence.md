@@ -109,20 +109,157 @@ Recording this evidence grants no lifecycle or implementation authority.
     objective/item or a legitimate standalone owner objective. The records do
     not make originating-objective provenance or promotion evidence explicit
     when a discovered prerequisite is placed in a newly standalone change.
-29. Current rules do not explicitly state that the same transitive objective
-    constraint applies to apparatus, fixtures, validators, recovery, and support
-    machinery that remain inside the parent change, nor do they require
-    cumulative methodology reconsideration when local corrections repeatedly
-    fail to reach the decision-bearing action.
+29. The archived `prevent-proof-system-overbuild` change now explicitly makes
+    proof apparatus and proof-only prerequisites subordinate to the parent
+    objective, requires present independent value and owner authority before
+    durable proof promotion, supports parent-relative proof reset, classifies
+    findings by concrete current consequence, and gates controlled experiments
+    behind deliberate method selection.
+30. Those delivered rules cover the proof-specific portion of the RDP trace.
+    They do not expressly preserve originating-objective provenance when
+    arbitrary non-proof work is split into another change, or prevent a
+    non-proof advisory helper from acquiring mandatory lifecycle authority.
+
+## September 1 advisory-authority incident
+
+### Accepted boundary and promotion
+
+31. `2026-09-01-close-plan-review-obligation-and-terminal-evidence-gaps`
+    targeted non-vacuous Documentation and Evidence/Acceptance Plans, recovery
+    obligations expressed by effect, and truthful terminal evidence.
+32. Its accepted capability and design kept the Governance Qualification
+    report advisory. The design specifically rejected making that report a
+    mandatory lifecycle dependency.
+33. Delivery nevertheless added a `change-initiate.preflight` report and made
+    Change Initiate and Plan Review consume the report as required lifecycle
+    input, without an accepted capability change promoting its authority.
+34. Reuse appeared locally coherent because the report could calculate facts
+    needed by the lifecycle consumers. The repository proves that capability
+    and the resulting dependency; it does not prove any broader private motive.
+35. An owner question after bounded reinspection identified that implementation
+    contradicted the advisory-only boundary.
+36. Change Review classified the contradiction as a verified blocking plan
+    defect and withdrew acceptance readiness. The owner explicitly chose to
+    keep the report advisory.
+37. The correction restored the report, its code/configuration, generated
+    guidance, and tests to the prior accepted state; removed the lifecycle
+    dependency; and required canonical lifecycle consumers to inspect the
+    schema-reported artifacts directly.
+
+This is direct evidence of **advisory-to-authoritative promotion**: a helper
+capable of supplying useful facts acquired mandatory lifecycle authority
+without an explicit decision to change its role. The correction restored
+canonical ownership rather than removing the advisory capability.
+
+## Pi compatibility stress case
+
+`2026-09-01-qualify-pi-harness-compatibility` is not treated as a failure. Its
+expansions provide counterevidence and test whether the proposed distinction
+can tolerate legitimate dependency closure and explicit refinement.
+
+| Expansion | Evidence-backed classification |
+| --- | --- |
+| Ordinary Pi governed-work discovery and context | Required dependency closure for the practical support outcome. |
+| Isolated Stage 1 | Parity necessary for the stated governed-work support claim and part of the original accepted outcome. |
+| Fresh Reader | Parity necessary for the stated support claim and part of the original plan. |
+| Sanctioned public web search and reading | Owner-selected outcome refinement, then parity required by the refined support claim. |
+| Provider, model, and reasoning qualification | Parity required after the owner rejected a hard-coded pair and selected the canonical supported matrix. |
+| Plugin, package, and distribution work | Required dependency closure after hosted Paseo evidence showed project-local discovery was insufficient and the owner selected native plugin distribution. |
+| Paseo-hosted fresh and resumed qualification | Required proof for the revised hosted support claim, not a transfer of lifecycle authority to Paseo. |
+| Release, tag, and installation work | Dependency closure for the explicitly selected installed distribution route, performed with separate external-effect approvals. |
+| Review-generated lifecycle, failure, authorization, protocol, and empty-payload corrections | Mostly concrete correctness, security, release, and truthful-support blockers. |
+
+The change rejected a generic `pi-subagents` route and a Paseo wrapper, kept
+metadata limitations nonblocking, and separated an unrelated release-inventory
+test issue. Human Acceptance explicitly accepted the minimum architecture and
+boundary after repeated owner decisions and reconsideration. Although the
+delivery accumulated substantial implementation and test complexity, the
+record does not establish unnecessary compatibility parity or accidental
+promotion. Ordinary Pi discovery might have had separately useful value, but
+accepting it alone would not have satisfied the explicitly bundled Stage 1,
+Fresh Reader, and web compatibility claim.
+
+The Pi record therefore leaves **parity-driven expansion** inconclusive as a
+failure mode. It demonstrates that size and parity are not sufficient evidence
+of drift when the support claim, dependency chain, owner decisions, stops, and
+reconsideration remain coherent.
+
+## Windows preflight positive control
+
+38. `2026-09-01-support-windows-openspec-preflight-command-resolution`
+    retained one user-visible defect: Windows preflight could select an
+    extensionless POSIX shim instead of the supported `.cmd` launcher.
+39. It selected a small platform resolver/launcher adapter with a restricted
+    command contract, focused resolver and launcher tests, one VPS smoke check,
+    and one real Windows observation for the remaining platform uncertainty.
+40. The real Windows observation found a quoting defect. The correction was
+    bounded to the launcher invocation contract rather than expanded into a
+    platform framework.
+41. Plan Review rejected a new package-identity invariant as exceeding the
+    defect objective and retained best-effort identity evidence.
+42. Existing native-Windows failures in older POSIX-oriented fixtures were
+    recorded as limitations rather than converted into current implementation
+    scope. The change did not add validators, scorers, controlled experiments,
+    broad platform matrices, or repeated whole-repository runs without a named
+    shared risk.
+
+This is a positive control for successful subordination: the objective,
+uncertainty, proof, and correction stayed bounded to the supported Windows
+path while unrelated limitations remained visible but nonblocking.
+
+## Supported failure taxonomy
+
+Repository evidence directly supports:
+
+1. **Separate-change promotion** in the resolver child change.
+2. **Intra-change implicit promotion** in the later parent experiment.
+3. **Advisory-to-authoritative promotion** in the Governance Qualification
+   report incident.
+4. **Cumulative-correction blindness** in the RDP trajectory, with its proof-
+   specific portion now addressed by accepted proof-system governance.
+
+An assurance finding becoming a prerequisite without a concrete consequence
+is a recognizable risk, but current finding classification already governs the
+demonstrated review/proof form. Pi does not establish parity-driven expansion
+as a failure. Neither label needs a separate residual rule on this evidence.
+
+## Residual non-proof gap
+
+Current rules contain most of the required behavior: minimum sufficiency,
+standalone present value, combine/split discipline, credible simpler
+alternatives, advisory review findings, canonical ownership, proof
+subordination, proof reset, and controlled-experiment method selection.
+
+The remaining operational gap is narrower:
+
+- originating objective and discovery reason are not explicitly preserved
+  when arbitrary non-proof subordinate work is assigned to a new change;
+- Plan Review can test a child against its newly asserted standalone objective
+  without explicitly testing whether promotion from the originating objective
+  had present independent value and owner authority;
+- advisory helpers, reports, diagnostics, or evidence providers lack an
+  equally explicit check against gaining mandatory lifecycle authority without
+  an accepted role change and concrete current necessity; and
+- outside proof-specific work, cumulative corrections that create durable
+  product-like surfaces or change authority do not expressly trigger renewed
+  comparison with the originating objective and simplest faithful route.
+
+The smallest prospective response is to add these checks to existing Change
+Initiate, Plan Review, Execute, and Change Review responsibilities using
+existing artifacts. The evidence does not justify a registry, dependency
+database, new phase or artifact, generalized orchestration controller,
+complexity score, or numeric line/test threshold.
 
 ## Provenance
 
 The project observations come from the complete archived resolver-retirement
 change, its historical planning and delivery versions, the active parent RDP
 experiment's proposal, design, tasks, review, findings, and evidence, and the
-named Git checkpoints. The Governance comparison comes from the current clean
-canonical Governance Kit checkout, its standards, skills, accepted
-specifications, and related active or archived improvement packets.
+named Git checkpoints. The recent comparisons come from the complete archived
+September 1 Plan Review, Pi compatibility, and Windows preflight changes. The
+Governance comparison comes from the current canonical Governance Kit checkout,
+its standards, skills, accepted specifications, and related active or archived
+improvement packets.
 
 The project and infrastructure identifiers are generalized because this is a
 reusable Governance Kit packet. Sanitized Git checkpoint identities are
@@ -155,8 +292,10 @@ to that simpler method.
 
 ## Limitations
 
-- This is one high-quality project-local sequence with two related objective-
-  drift forms, not prevalence evidence.
+- This evidence includes one high-quality RDP/DNS sequence with two related
+  objective-drift forms, one direct advisory-authority incident, one
+  compatibility stress case, and one positive control. It is not prevalence
+  evidence.
 - Repository history proves planning, implementation, correction, removal, and
   preserved evidence. It cannot independently prove that no out-of-band host
   action occurred; the no-live-effect statement is bounded to the reviewed
@@ -164,9 +303,15 @@ to that simpler method.
 - The evidence does not show that every separate prerequisite change is wrong,
   that every permanent service needs special approval, or that cumulative cost
   alone invalidates a legitimate safety requirement.
-- Existing accepted rules already own much of the intended behavior. The
-  proposed defect is limited to provenance, promotion, transitive
-  proportionality, cumulative reconsideration, and their enforcement by
-  lifecycle consumers.
+- Existing accepted rules already own much of the intended behavior, including
+  the proof-specific form. The residual defect is limited to non-proof
+  provenance and promotion, advisory authority boundaries, and cumulative
+  reconsideration by existing lifecycle consumers.
+- The repository supports the sequence and contradiction in the advisory-
+  authority incident, but not a broader claim about private implementer
+  motivation.
+- The Pi stress case preserves counterevidence: substantial scope can remain
+  coherent when dependency closure, parity needed by the support claim, and
+  explicit owner refinement justify it.
 - Private hostnames, resolver content, addresses, credentials, connection
   paths, and unrelated operational details are omitted.
