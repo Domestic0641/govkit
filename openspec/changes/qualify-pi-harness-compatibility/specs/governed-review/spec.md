@@ -258,10 +258,15 @@ dispatch contracts.
 - **WHEN** Pi installs and loads the OSGK package with its pinned web dependency
 - **THEN** only OSGK's manifest-listed extension and narrow tools register; no upstream provider selector, fallback, fetch-content, cookie, clone, download, PDF, video, cache, or other broad tool becomes available
 
+#### Scenario: Private web import is unavailable
+
+- **WHEN** the exact pinned private upstream import cannot load or preserve the narrow facade contract
+- **THEN** implementation stops without restoring, recreating, adapting, or vendoring the copied web implementation and without adding a compatibility shim
+
 #### Scenario: Isolated review reaches its overall deadline
 
 - **WHEN** a child does not return its one terminal result before the provisional ten-minute ceiling
-- **THEN** the adapter aborts and disposes it, admits no partial review, reports only setup-versus-review timeout, elapsed time, and last observable activity, and preserves parent cancellation plus the separately bounded web operations
+- **THEN** the adapter aborts and disposes it, admits no partial review, reports only setup-versus-review timeout, elapsed time, and a coarse last-activity category derived from events Pi already emits during normal execution, adds no polling or deeper progress instrumentation, and preserves parent cancellation plus the separately bounded web operations
 
 #### Scenario: Fresh Reader remains packet-bound
 

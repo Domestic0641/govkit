@@ -225,6 +225,15 @@ grants no acceptance or completion authority.
 - **Invalidated:** npm identity/version/integrity/publication, package lock, nested npm manifest, and the npm-publication blocker recorded at `04c1f69`.
 - **Route:** Change Update -> bounded Plan Review -> Change Execute.
 
+## Owner correction: coarse timeout observation and no copied-web recovery
+
+- **Source:** Owner Direction during active Execute, confirmed after disclosure of the exact protected-planning effects and lifecycle sequence.
+- **Disposition:** Accepted as a blocking bounded plan correction within the existing Pi compatibility outcome.
+- **Timeout boundary:** Diagnostics may report only setup-versus-review timeout, elapsed time, and a coarse last-activity category derived from events Pi already emits during normal execution. Polling, new progress instrumentation, transcript capture, partial-output admission, and deeper child-stage tracing remain excluded.
+- **Deep-import boundary:** Failure of the exact pinned `pi-web-access@0.27.0` private import or its narrow facade contract is a stop. OSGK must not restore, recreate, adapt, or vendor the copied web implementation or add a compatibility shim.
+- **Preserved meaning:** The ten-minute ceiling, parent cancellation, cleanup, web budgets, policy facade, provider/model restrictions, broad-tool exclusion, fallback behavior, standalone outcome, roadmap relationship, and Human Acceptance meaning remain unchanged.
+- **Route:** Change Update -> renewed Plan Review -> Change Execute -> Change Review.
+
 ### PI-EXEC-RELEASE-001 — published patch tag disagrees with plugin identity
 
 - **Observed:** Immutable `v1.5.1` points to `b3a13c1`, while its protocol, preflight, documentation, and plugin constant name `v1.6.0`.
