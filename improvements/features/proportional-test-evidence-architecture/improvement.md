@@ -172,9 +172,12 @@ The completed `prevent-proof-system-overbuild` roadmap work owns decision-
 oriented proof selection and reset. This packet begins after behavior has been
 selected and asks what verification should remain as a product asset.
 
-[`isolate-controlled-experiment-infrastructure`](../isolate-controlled-experiment-infrastructure/improvement.md)
-concerns experiment-specific isolation. It does not decide permanent product
-verification promotion. Human acceptance remains governed by the existing
+The archived
+[`isolate-controlled-experiment-infrastructure`](../../archive/2026-09-01-isolate-controlled-experiment-infrastructure/improvement.md)
+packet supplied the experiment-harness provenance preserved here. Its
+specialist activation and canonical-ownership outcome was delivered by
+`prevent-proof-system-overbuild`; its undelivered permanent-test concern now
+belongs to this packet. Human acceptance remains governed by the existing
 testing-and-evidence and lifecycle review rules rather than being absorbed into
 this proposal.
 

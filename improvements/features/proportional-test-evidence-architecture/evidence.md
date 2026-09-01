@@ -80,6 +80,12 @@ ignoring broad failures or never running the full suite.
 
 ## Experiment-readiness harness
 
+This evidence was transferred from the archived
+[`isolate-controlled-experiment-infrastructure`](../../archive/2026-09-01-isolate-controlled-experiment-infrastructure/improvement.md)
+packet after its method-architecture outcome was verified as delivered. The
+transfer preserves the remaining maintenance concern without reopening the
+controlled-experiment method.
+
 `tests/experiment-readiness.test.mjs` currently executes 15 inexpensive cases
 against `tests/experiment-readiness-fixtures.json`. Runtime is only
 milliseconds, but the harness models a substantial synthetic system:
