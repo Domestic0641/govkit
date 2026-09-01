@@ -18,7 +18,11 @@ const globalModules = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).
 await mkdir(join(adapterRoot, 'node_modules', '@earendil-works'), { recursive: true });
 await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent'), join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), 'dir');
 await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent', 'node_modules', 'typebox'), join(adapterRoot, 'node_modules', 'typebox'), 'dir');
-const { createOsgkIsolatedReview } = await import(pathToFileURL(join(adapterRoot, 'adapter.ts')).href);
+await symlink(join(process.cwd(), 'node_modules', 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), 'dir');
+await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent', 'node_modules', 'jiti'), join(adapterRoot, 'node_modules', 'jiti'), 'dir');
+const { createJiti } = await import(pathToFileURL(join(adapterRoot, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
+const jiti = createJiti(import.meta.url);
+const { createOsgkIsolatedReview } = await jiti.import(join(adapterRoot, 'adapter.ts'));
 
 function deferred() {
   let resolve; let reject;
@@ -38,8 +42,16 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
   };
   const dependencies = {
     ModelRuntime: { async create() { return { getModel(_provider, id) { return { id }; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
-    ModelRegistry: class { async getApiKeyAndHeaders() { return { ok: true, apiKey: 'header.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoidGVzdCJ9fQ.sig', headers: {} }; } },
-    fetch: fetchImpl ?? (async () => new Response(JSON.stringify({ output: [{ type: 'web_search_call', action: { sources: [{ title: 'Example', url: 'https://example.com/' }] } }] }))),
+    ModelRegistry: class { async getApiKeyAndHeaders() { return { ok: true, apiKey: 'private-test-value', headers: {} }; } },
+    searchWithCurrentModelOpenAI: async (query, _options, ctx) => {
+      assert.equal(ctx.model.id, selectedModel);
+      if (!fetchImpl) return { answer: '', results: [{ title: 'Example', url: 'https://example.com/', snippet: query }] };
+      const response = await fetchImpl();
+      if (!response.ok) throw new Error(`hosted-search-failed:${response.status}`);
+      const payload = JSON.parse(await response.text());
+      const sources = (payload.output ?? []).flatMap((item) => item.action?.sources ?? []);
+      return { answer: '', results: sources.map((item) => ({ title: item.title, url: item.url, snippet: '' })) };
+    },
     DefaultResourceLoader: class { async reload() {} },
     getAgentDir() { return '/tmp/pi-agent'; },
     SessionManager: { inMemory() { return {}; } },
@@ -106,11 +118,11 @@ test('Pi fails closed when a main web tool name conflicts', () => {
   }), /duplicate-tool:web_search/u);
 });
 
-test('Pi web research is pinned, bounded, selected-model, and has no direct source fetch', () => {
-  assert.match(source, /pi-web-access 0\.27\.0/u);
-  assert.match(source, /MIT License[\s\S]*Copyright \(c\) 2025 Nico Bailon/u);
-  assert.match(source, /CODEX_RESPONSES_URL = "https:\/\/chatgpt\.com\/backend-api\/codex\/responses"/u);
-  assert.match(source, /model: model\.id, store: false, stream: true/u);
+test('Pi web research is pinned, bounded, selected-model, and has no copied provider implementation', () => {
+  assert.equal(packageManifest.dependencies['pi-web-access'], '0.27.0');
+  assert.match(source, /from "pi-web-access\/openai-search\.ts"/u);
+  assert.match(source, /searchWithCurrentModelOpenAI\(query/u);
+  assert.doesNotMatch(source, /CODEX_RESPONSES_URL|decodeJwt|Authorization:|responses=experimental/u);
   assert.match(source, /WEB_CALL_LIMIT = 4/u);
   assert.match(source, /WEB_TOTAL_LIMIT = 8/u);
   assert.match(source, /if \(!allowed\.has\(normalizedSourceUrl\(params\.url\)\)\) throw new Error\("uncited-source"\)/u);
@@ -127,6 +139,8 @@ test('Pi 0.84.4 AuthCheck uses presence for readiness and absence for failure', 
 test('Pi package and project protocol expose one exact native boundary', () => {
   assert.equal(packageManifest.name, 'openspec-governance-kit');
   assert.deepEqual(packageManifest.pi.extensions, ['./.openspec-kit/pi/package/extensions/index.ts']);
+  assert.deepEqual(Object.keys(packageManifest.pi), ['extensions']);
+  assert.equal(packageManifest.dependencies['pi-web-access'], '0.27.0');
   assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
   assert.equal(protocol.plugin.tag, 'v1.5.3');
   assert.equal(protocol.piVersion, '0.84.4');
@@ -188,12 +202,15 @@ test('web failure invalidates the whole Stage 1 result and reads cannot widen so
   await assert.rejects(() => read.execute('r2', { url: 'https://other.example/b' }), /uncited-source/u);
 });
 
-test('adapter handles pre-abort, authentication timeout, and lock cleanup', async () => {
+test('adapter reports only coarse existing-event timeout state and cleans up', async () => {
   const pre = harness(); const cancelled = new AbortController(); cancelled.abort();
   await assert.rejects(() => pre.execute(cancelled.signal), /cancelled/u);
   const stalled = harness({ auth: () => new Promise(() => {}) });
-  await assert.rejects(() => stalled.execute(), /timeout/u);
-  await assert.rejects(() => stalled.execute(), /timeout/u);
+  await assert.rejects(() => stalled.execute(), /timeout:setup:elapsed-ms=\d+:last-activity=setup/u);
+  await assert.rejects(() => stalled.execute(), /timeout:setup:elapsed-ms=\d+:last-activity=setup/u);
+  const reviewing = harness({ prompt: () => new Promise(() => {}) });
+  await assert.rejects(() => reviewing.execute(), /timeout:review:elapsed-ms=\d+:last-activity=assistant-message/u);
+  assert.deepEqual(reviewing.counts(), { aborts: 1, disposals: 1 });
 });
 
 test('adapter aborts and disposes a failed or cancelled child and admits no malformed result', async () => {
@@ -214,7 +231,7 @@ test('adapter aborts and disposes a failed or cancelled child and admits no malf
 test('adapter disposes a session that resolves after setup timeout', async () => {
   const late = deferred(); let lateDisposals = 0;
   const runtime = harness({ createSession: () => late.promise });
-  await assert.rejects(() => runtime.execute(), /timeout/u);
+  await assert.rejects(() => runtime.execute(), /timeout:setup:elapsed-ms=\d+:last-activity=setup/u);
   late.resolve({ session: { dispose() { lateDisposals += 1; } } });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(lateDisposals, 1);

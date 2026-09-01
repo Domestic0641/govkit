@@ -658,3 +658,61 @@ The v1.5.3 ordinary-web result remains valid historical evidence for the copied/
 The failed installed-plugin isolated review began and terminated almost exactly 180 seconds apart, matching the adapter's hard overall deadline. Cleanup evidence found no persistent child session or orphan process. Because the in-memory session was disposed without progress diagnostics, the stage that consumed the interval is unknown. The prior record therefore supports timeout and cleanup, not a claim that web use, model reasoning, or any particular operation caused the failure.
 
 Implementation-dependent current claims are superseded pending correction: local provider/auth/search ownership, package activation with the new dependency graph, direct-Pi web over the upstream route, installed-plugin Stage 1 completion, and deadline adequacy. Reusable evidence includes the narrow facade semantics, main/Stage 1 state separation tests insofar as policy remains unchanged, child isolation and cleanup, provider/model/profile selection, Fresh Reader exclusion, immutable v1.5.3 identity, ordinary discovery, and unrelated OpenSpec/Toolkit/release proof. Minimum renewed evidence is dependency installation without broad resource registration, focused OSGK policy tests, one direct-Pi search/read, one installed-plugin Stage 1 search/read or justified no-web completion, deadline/cancellation cleanup, and the already-pending resumed-session check.
+
+## Dependency-backed implementation and focused proof
+
+On 2026-08-31, registry metadata and the exact npm tarball reconfirmed
+`pi-web-access@0.27.0`, integrity
+`sha512-D/z7ILwbnJeDjzFPC1j3G1OvO+j2vl2H13ByYcH5FLbrJ1yBdbBwTBcl96Bbt2NEqH5vdmoZ/EpbDG8BTF9W7Q==`, shipped
+`openai-search.ts`, and the exported
+`searchWithCurrentModelOpenAI(query, options = {}, ctx?)` function. The package
+metadata has no `main`, `module`, or `exports` field. The selected Route 2
+boundary is therefore the exact `pi-web-access/openai-search.ts` private import.
+A public provider/library export remains a nonblocking upstream opportunity;
+any package, integrity, path, signature, or behavior change requires reviewed
+requalification.
+
+The root OSGK Pi package now declares exact runtime dependency
+`pi-web-access: 0.27.0`; its Pi manifest still lists only
+`.openspec-kit/pi/package/extensions/index.ts`. The extension imports the
+upstream current-model function and no longer contains credential decoding,
+endpoint or header construction, hosted fetch, streamed Responses parsing,
+source extraction, or provider-owned URL normalization. OSGK retains the
+bounded facade, independent main/Stage 1 state and budgets, cited-source
+allowlist, provenance warning, role failures, model admission, and web-free
+Fresh Reader. Pi's own extension loader successfully loaded the private import.
+No dependency extension or broad dependency tool registered.
+
+The overall isolated-review ceiling is now 600,000 ms. Parent cancellation,
+60-second web-operation deadlines, the 180-second aggregate web budget, abort,
+disposal, and one terminal result remain. Timeout errors expose only setup or
+review phase, elapsed milliseconds, and a coarse last-activity category from
+normal Pi events. No polling, transcript, partial output, progress protocol, or
+deeper child tracing was added.
+
+Focused executable tests passed 16/16. They cover the exact manifest and import,
+facade and role separation, main/Stage 1 model binding, state reset and
+separation, cited reads, failure consequences, no copied provider fallback,
+Fresh Reader exclusion, setup/review timeout observations, cancellation, late
+setup disposal, and cleanup. A direct fresh no-session Pi load returned
+`PLUGIN_LOAD_OK`. A direct plugin web journey searched and read a cited npm
+source and returned `DIRECT_WEB_OK https://www.npmjs.com/package/pi-web-access`.
+One isolated Stage 1 child used the dependency-backed web tools, searched and
+read a cited source, and returned
+`Stage 1 Advisory: STAGE1_WEB_OK https://www.npmjs.com/package/pi-web-access`.
+These are local candidate proofs, not a new immutable release or installed
+`v1.5.3` claim.
+
+Historical `v1.5.3` evidence remains attributed to its copied/adapted
+implementation. Current provider/auth/search ownership, dependency-backed
+package activation, corrected-deadline completion, direct-Pi web, and Stage 1
+claims are supported only for this local candidate. Task 10.6 and the reopened
+8.6–8.8/9.4 claims remain pending the already-required installed-package
+fresh/resumed Paseo evidence; no publication or user-package upgrade is
+authorized by this Execute run.
+
+The package README writing evaluation checked the instructions in place. It
+states the dependency ownership, loaded-resource boundary, policy ownership,
+and timeout relationship in the reader's decision order without duplicating
+the canonical review procedure. No further Fresh Reader trigger applies to
+this bounded package note.

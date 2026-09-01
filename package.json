@@ -4,6 +4,9 @@
   "description": "OpenSpec Governance Kit source and Pi package entry",
   "license": "MIT",
   "type": "module",
+  "dependencies": {
+    "pi-web-access": "0.27.0"
+  },
   "keywords": ["pi-package", "openspec", "governance"],
   "pi": {
     "extensions": ["./.openspec-kit/pi/package/extensions/index.ts"]
