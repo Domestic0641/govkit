@@ -22,6 +22,20 @@ This is direct user evidence of comparative experience. It does not by itself
 identify the responsible model, prompt, extension, Pi runtime, host, or
 transport layer, and it does not establish a universal frequency threshold.
 
+On 2026-09-02 the owner additionally reported that this temporary runtime
+instruction was effective in eliciting appropriate progress updates from Pi:
+
+> During longer tool work, briefly update the user on meaningful progress and
+> what comes next. Do not narrate routine tool calls. These updates are
+> informational and do not return control.
+
+This is direct empirical user evidence for the exact wording under an
+otherwise unspecified runtime, model, host, task, and observation procedure.
+Because the expected observation and support criteria were not durably frozen
+before the result, it is exploratory rather than confirmatory evidence. It
+supports the prompt-level minimum and all three behavioral properties, but it
+does not prove causality, universal compliance, or a reliable update frequency.
+
 ## Current OSGK and Pi evidence
 
 Inspected in canonical repository state
