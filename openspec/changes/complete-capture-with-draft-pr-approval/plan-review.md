@@ -43,3 +43,36 @@ A later exact Plan Review invocation may review the unchanged plan using:
 - the owner-selected `gpt-5.6-sol`, reasoning `medium` profile only if a later eligible automatic review still selects isolation.
 
 The plan remains complete but is not stable. Implementation is not authorized.
+
+## Human-invoked retry
+
+- **Entry provenance:** Human Direction, `retry review`.
+- **Reviewed checkpoint:** `05255aff7dc025d2b0bc6aa31834a3f847a850dc`.
+- **Coverage:** New substantive review of the unchanged plan; the earlier attempt produced no substantive result.
+- **Rigor and mode:** Focused, context-integrated Stage 1 as required for human review entry.
+- **Validation:** OpenSpec 1.8.0 admission, structured Status, and strict validation passed before review.
+
+### Review Finding 1: Publication approval is optional rather than sufficient
+
+- **Source:** Context-integrated Stage 1.
+- **Claim:** The confirmed outcome requires one exact approval to be sufficient for the unchanged previewed ordered push-and-draft-PR sequence.
+- **Affected surfaces:** `improvement-reporting` delta, proposal wording, design decision, and task 1.1.
+- **Evidence:** The delta says one authorization `MAY cover` the sequence. That permits a conforming workflow to continue requiring separate approvals and therefore does not guarantee the intended reduction in owner round trips.
+- **Confidence:** High; this follows directly from the normative modal and confirmed outcome.
+- **Suggested remedy:** Require the workflow to treat one exact authorization as sufficient for the unchanged previewed ordered sequence, while preserving revised-preview and separate-effect gates.
+
+### Review Finding 2: Packet adoption did not close the active intake source
+
+- **Source:** Context-integrated Stage 1.
+- **Claim:** Standalone adoption must move the selected active packet intact and close its exact active source.
+- **Affected surfaces:** Archived packet and disposition, proposal impact, design context, plan authority, and packet topology.
+- **Evidence:** The selected packet exists at commit `368a1cc21db038e051a1efceb3555fb7273ceaab` on `improvement/complete-capture-with-draft-pr-approval`, but it was never present as an active source in the reviewed default-branch tree. Initiation copied its content into the archive and recorded adoption while the dedicated intake branch remains. This does not establish the required intact move or exact-source closure and leaves two durable representations with different lifecycle meanings.
+- **Confidence:** High for the reviewed Git topology; remote pull-request disposition was not needed to establish that the default-branch plan did not perform a move.
+- **Suggested remedy:** Choose one protected route: complete canonical packet intake before a later intact adoption, or remove formal adoption/disposition from this change and reference the intake commit only as advisory evidence.
+
+## Stage 2 disposition
+
+- **Review Finding 1:** `accept`; blocking now; `plan correction`. The current wording fails to require the confirmed owner outcome. Its correction preserves rather than changes that outcome but should be applied only with the complete correction batch after Finding 2 is resolved.
+- **Review Finding 2:** `pending owner decision`; blocking now; `plan correction`. The current archive claims a disposition the reviewed topology cannot support. The two safe routes have different planning and packet-lifecycle effects, so Plan Review cannot choose between them.
+
+No roadmap impact is identified. The plan remains complete but unstable, and no Automated Evidence or Human Acceptance obligation is accepted or waived. Implementation remains unauthorized. The correction route is Change Update followed by Plan Review.
