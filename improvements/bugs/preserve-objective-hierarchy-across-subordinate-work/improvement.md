@@ -111,6 +111,19 @@ Three September 1 changes sharpen and bound that conclusion:
   remaining uncertainty, and recorded unrelated native-Windows limitations
   without promoting them into implementation scope.
 
+The later `install-or-upgrade-without-checkout` review adds qualified adjacent
+evidence. The change kept its production outcome and security boundaries, but
+its subordinate Evidence Plan interpreted completeness as replaying every
+unchanged installer terminal outcome through a new wrapper. Plan Review found
+the minimum production route while leaving that verification standard intact;
+owner review later restored one install handoff, one upgrade/`already-current`
+handoff, and engine-level ownership of unchanged semantics. This corroborates
+intra-change implicit promotion and the value of comparing subordinate
+completeness with the parent outcome. It is not another separate-change
+promotion, does not establish disproportionate production architecture, and
+primarily supports `proportional-test-evidence-architecture` because the
+promoted machinery was product verification.
+
 The evidence therefore supports four reusable forms:
 
 1. **Separate-change promotion:** discovered enabling work receives a new
@@ -270,9 +283,10 @@ complexity can override required safety. It does not prescribe one universal
 hierarchy artifact, automatic promotion rule, or complexity quota.
 
 The evidence contains one detailed RDP/DNS trajectory with two related forms,
-one direct advisory-authority incident, one compatibility stress case, and one
-positive control. It supports a narrow residual check but not broad frequency
-or causality claims. Private hostnames, resolver values, addresses,
-credentials, connection paths, and unrelated operational details are
-intentionally omitted. Capture grants no roadmap adoption, OpenSpec change,
-implementation, remote submission, publication, or deployment authority.
+one direct advisory-authority incident, one compatibility stress case, one
+positive control, and one qualified product-verification correction trace. It
+supports a narrow residual check but not broad frequency or causality claims.
+Private hostnames, resolver values, addresses, credentials, connection paths,
+and unrelated operational details are intentionally omitted. Capture grants
+no roadmap adoption, OpenSpec change, implementation, remote submission,
+publication, or deployment authority.
