@@ -455,3 +455,21 @@ acceptance remain pending and are not execution claims.
 - **Disposition:** Supported within observed Linux/private-access conditions.
   Together with the disposable `already-current` result, HA2 has complete live
   observations and is ready for eventual explicit owner acceptance.
+
+## Human Acceptance 2 live installed-launcher confirmation: Dagster
+
+- **Source and authority:** Owner-authorized invocation of the installed
+  repository-bound launcher from `/home/ubuntu/Dev/dagster-etl` after the
+  successful recognized upgrade to `v1.8.2`.
+- **Observed result:** Without a target argument, the launcher bound the
+  Dagster repository, froze exact published tag `v1.8.2`, commit
+  `daa3818140cf1ec2d84bc5eef94b1cec4c269aac`, and tree
+  `f7305b0718ff2cd98588690c103d16b48e7659a2`; selected
+  `already-current`; requested no approval; and reported `cleanup: removed`.
+- **Write check:** HEAD remained
+  `e410defe0b471d88615711a59e464263eeb3fe55` before and after, and the final
+  `git status --short` output was empty.
+- **Disposition:** Supported within observed Linux/private-access conditions.
+  This directly confirms the planned Dagster baseline: the launcher is
+  repository-bound and the current-release path is noninteractive and
+  write-free. HA2 is ready for explicit owner acceptance.
