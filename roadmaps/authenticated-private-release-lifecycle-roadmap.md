@@ -57,7 +57,7 @@ or installer qualification merely to avoid a clone.
 
 ### Item 1 — Make release authentication reliable
 
-- **Status:** Active
+- **Status:** Done
 - **Outcome:** The project-owned release command requires a credential-free
   HTTPS canonical endpoint, resolves the active GitHub CLI account before
   expensive qualification, offers a confirmed attended web login when needed,
@@ -93,7 +93,7 @@ or installer qualification merely to avoid a clone.
 
 ### Item 2 — Install or upgrade without a Governance Kit checkout
 
-- **Status:** Proposed
+- **Status:** Active
 - **Outcome:** One external bootstrap entry point and one installed-repository
   upgrade entry point acquire a verified private stable release into owned
   temporary storage, invoke only the incoming release's installer for target
@@ -128,11 +128,9 @@ or installer qualification merely to avoid a clone.
 
 ## Dependency and activation rule
 
-Item 1 is the only Ready item and the roadmap's next action. Item 2 remains
-Proposed until Item 1 is accepted and archived, its GitHub CLI identity contract
-is available as an accepted dependency, and no new evidence requires the
-private acquisition or release-artifact strategy to return to Roadmap Develop.
-Completing Item 1 does not automatically authorize or initiate Item 2.
+Item 1 is accepted and archived, and its GitHub CLI identity contract is now an
+accepted dependency. Item 2 is Active and is the roadmap's next action. This
+status does not authorize or initiate its change plan.
 
 ## Evidence and acceptance strategy
 
@@ -185,7 +183,6 @@ instructions where release-specific details belong.
 
 ## Next governed action
 
-Return the corrected Item 1 boundary through Change Update and Plan Review for
-`make-release-authentication-reliable`, then resume Change Execute only after
-the corrected plan is stable. Independent Change Review and Human Acceptance
-remain required before completion.
+Initiate `install-or-upgrade-without-checkout` from the accepted Item 1 identity
+contract and Item 2 boundaries. This pointer grants no planning,
+implementation, private-download, installation, or publication authority.

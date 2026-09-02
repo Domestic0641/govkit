@@ -18,9 +18,8 @@ The complete review episode is preserved in the
   with GitHub CLI, including a confirmed protected persistent login when needed.
   Each installer or upgrader authenticates independently through a
   read-qualified route and needs no persistent Governance Kit checkout.
-- **Sequence:** Item 1, `make-release-authentication-reliable`, is Active. Item
-  2, `install-or-upgrade-without-checkout`, remains Proposed until Item 1 is
-  accepted and archived.
+- **Sequence:** Item 1, `make-release-authentication-reliable`, is Done and
+  archived. Item 2, `install-or-upgrade-without-checkout`, is Active.
 - **Boundaries:** Item 1 supports only HTTPS with GitHub CLI and permits an
   explicitly confirmed attended login stored in the operating system
   credential store or GitHub CLI's current-user-owned, mode-protected
@@ -41,6 +40,5 @@ The complete review episode is preserved in the
 
 ## Next governed action
 
-Return the corrected Item 1 boundary through Change Update and Plan Review for
-`make-release-authentication-reliable`; resume implementation only after that
-plan is stable.
+Invoke Change Initiate for `install-or-upgrade-without-checkout` when the owner
+authorizes planning. No successor work is started by Item 1 completion.

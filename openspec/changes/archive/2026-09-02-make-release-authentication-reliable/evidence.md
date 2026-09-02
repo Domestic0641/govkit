@@ -95,3 +95,14 @@ No live GitHub login or account mutation was performed during implementation. Te
   effective-user ownership, mode-bit enforcement, secret-safe errors, and no
   change to tag-only publication or immutable-effect recovery. Strict OpenSpec
   validation and `git diff --check` pass.
+
+## Completion evidence
+
+- **Acceptance:** The owner explicitly accepted the delivery after canonical
+  `v1.7.0` publication and verification.
+- **Specification:** OpenSpec archive synchronized one modified
+  `release-readiness` capability with no additions, removals, or renames.
+- **Archive:** The active change moved transactionally to
+  `openspec/changes/archive/2026-09-02-make-release-authentication-reliable`.
+- **Roadmap:** Item 1 is Done and Item 2 is Active. No successor planning or
+  implementation was initiated.
