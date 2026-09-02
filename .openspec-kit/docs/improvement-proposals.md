@@ -44,7 +44,9 @@ Documentation and usability follow that intent test. The packet always uses
 `support-brief.md` for extended thinking. Active packet names are date-free and
 unique across both classes.
 
-After writing, the agent checks the packet and creates the approved local `improvement:` commit. That approval does not cover a push or draft-PR create or update. A fork preview also shows its head, canonical base, and maintainer-edit setting; enabling maintainer edits needs approval.
+After writing, the agent checks the packet and creates the approved local `improvement:` commit. For a Governance Kit packet, that checkpoint completes the first decision but is not the end of the capture journey. The agent immediately presents the exact publication preview and returns `Approval required` until you make the second decision.
+
+The preview covers the ordered branch push followed by draft-PR creation or update. One exact approval is sufficient for that complete sequence when its repository, branch, push target, create-or-update effect, title, body, and other disclosed details remain unchanged. If a detail changes, the agent stops for a revised preview and approval. Fork maintainer edits, cleanup, merge, and lifecycle effects remain separate decisions.
 
 For a misrouted packet, establish the canonical commit, push, and open draft PR before separately approving removal of the wrong copy. Approve a cleanup push separately. If a step fails or is declined, keep the last completed state and report every remaining copy.
 

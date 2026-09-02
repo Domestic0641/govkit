@@ -157,6 +157,9 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
   amendment of the earlier packet checkpoint.
 - Grant no branch, push, draft pull request, merge, promotion, lifecycle,
   implementation, or other external effect from this checkpoint.
+- For a Governance Kit packet, treat the checkpoint as intermediate and
+  continue immediately to Step 11. Do not return `Complete` while its remote
+  publication decision remains unresolved.
 
 ## 10. Handle later packet state only when authorized
 
@@ -168,7 +171,7 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 ## 11. Use the separate Governance Kit draft-PR gate
 
-Apply the shared [repository-selection and remote-effect rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). Return its exact create-or-update preview and request only the separate remote or cleanup approvals it identifies. Stop with its manual handoff and residual-state report when the route or an effect cannot complete.
+Apply the shared [repository-selection and remote-effect rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). Immediately after a successful Governance Kit packet checkpoint, return its exact ordered push-and-draft-pull-request create-or-update preview and request the publication decision. One exact approval is sufficient for the complete unchanged previewed sequence. While that approval is absent, perform no remote mutation and return `Approval required`; if any previewed detail changes, stop and request approval for the revised preview. Request separate approval for maintainer edits, cleanup, merge, or another separately governed effect. Stop with the shared manual handoff and residual-state report when the route or an effect cannot complete.
 
 Never create a GitHub Issue, push to the default branch, merge, assume
 credentials or write access, or activate roadmap/change scope. Proposal

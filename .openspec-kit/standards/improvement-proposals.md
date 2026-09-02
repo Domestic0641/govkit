@@ -35,7 +35,7 @@ Check the slug in the originating and canonical repositories. Match an intake by
 
 Every Kit packet uses a dedicated branch and draft pull request, including packets found in the Kit repository. An enhancement gets a new local `improvement:` commit and either updates its matching open intake or starts the new intake described above. Do not amend its earlier commit, create a duplicate packet, or use local `main` as an intake queue.
 
-Local approval never authorizes a remote action. Each preview names the packet paths, branch, commit message, push target, and pull-request title and body. Preview and approve each push and pull-request create or update separately. For a fork, also name its owner, head repository and branch, canonical base, and maintainer-edit setting. Enabling maintainer edits needs explicit approval.
+Local approval never authorizes a remote action. Each preview names the packet paths, branch, commit message, push target, pull-request title and body, create-or-update effect, and the ordered branch-push then draft-pull-request sequence. One separate exact owner approval is sufficient for that complete sequence when every previewed detail remains unchanged. If the push target, branch, create-or-update effect, title, body, or another disclosed remote detail changes, stop before the changed effect and request approval for a revised preview. For a fork, also name its owner, head repository and branch, canonical base, and maintainer-edit setting. Enabling maintainer edits needs explicit approval as a separate effect. Cleanup, merge, and lifecycle effects also retain their own qualification and approval.
 
 To correct a misrouted packet, first commit it in the canonical checkout, then separately approve its push and open draft pull request. Only afterward may separate cleanup approval remove the wrong active copy in a history-preserving commit. Approve any cleanup push separately. If any step is withheld or fails, preserve the last completed state and report every remaining copy and completed action.
 
@@ -132,6 +132,10 @@ exact approval, write only the agreed packet and stage only its paths. A later
 approved enhancement is a new write and commit, not an amendment of the prior
 packet checkpoint. Missing Git or identity, a failed check or commit,
 inseparable overlap, or unresolved mismatch stops with exact local state.
+For a Governance Kit packet, a successful local checkpoint is intermediate:
+continue directly to the exact remote preview and request the publication
+decision. Until that separate decision is made, perform no remote mutation and
+return `Approval required` rather than `Complete`.
 
 ## Verify fidelity and contain external effects
 
@@ -140,7 +144,7 @@ reviewed approved result. A material mismatch stops every later or remote
 effect. Repair only when existing approval covers the exact safe correction;
 otherwise obtain a new exact decision, then repeat fidelity validation.
 
-After canonical local capture, apply the separate remote approvals in [Choose the repository before capture](#choose-the-repository-before-capture). Never infer permission to enable fork maintainer edits, create a GitHub Issue, push the default branch, merge, or publish.
+After canonical local capture, apply the separate remote authorization in [Choose the repository before capture](#choose-the-repository-before-capture). Never infer permission to enable fork maintainer edits, create a GitHub Issue, push the default branch, merge, or publish.
 
 ## Adopt or disposition a packet intact
 
