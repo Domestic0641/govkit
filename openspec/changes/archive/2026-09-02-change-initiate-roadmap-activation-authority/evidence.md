@@ -58,6 +58,41 @@ amended safely. The owner expressly authorized one new, explicitly linked
 successor checkpoint for this review record. It preserves the delivery commit
 and excludes all concurrent-change paths.
 
+## Human Acceptance 1 — passed
+
+On 2026-09-02, after reviewing the exact delivered edits and discussing the
+roadmap pointer ownership, the owner stated: “I approve the change as is.
+please complete.” This explicitly accepts the reviewed result that an ordinary
+eligible roadmap-linked initiation carries its already-owned selected-item
+activation without a second activation approval, while Change Execute still
+requires separate owner direction.
+
+The confirmed outcome is achieved: the Initiate skill now carries that bounded
+authority consistently through confirmation, declaration, plan completion,
+permitted writes, and checkpointing, and direct tests cover those surfaces.
+No work was shifted to the owner, no blocking finding remains, and the static-
+instruction limitation recorded by Change Review remains unchanged.
+
+## Completion — passed
+
+`openspec archive change-initiate-roadmap-activation-authority --json --yes`
+completed successfully on 2026-09-02. OpenSpec archived the change as
+`2026-09-02-change-initiate-roadmap-activation-authority` and reported
+`specsUpdated: false`, as required by the reviewed `skip_specs: true`
+classification. The active change was removed, the complete artifact set is
+present at the reported archive path, and no accepted specification or roadmap
+was changed. No archive-link rewrite was applicable because the change
+contained no Markdown link destinations.
+
+Post-archive validation passed for strict OpenSpec validation, the target's
+`roadmap lifecycle synchronization belongs to the causing phase` test, the two
+distribution-boundary tests, and `git diff --check`. The complete
+`first-usable-release` file had one unrelated failure while concurrent,
+uncommitted improvement-capture changes altered its expected text. That failure
+does not touch this archived change's implementation, assertions, accepted
+specification, or archive state; those concurrent paths remain excluded from
+the completion checkpoint.
+
 ## Not applicable
 
 Broader documentation updates, migration testing, runtime integration testing,
