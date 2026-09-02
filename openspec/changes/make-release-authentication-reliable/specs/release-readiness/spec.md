@@ -15,13 +15,15 @@ terminal, it SHALL explain that GitHub CLI will start a web login and save the
 token for later releases, then require explicit confirmation before invoking
 `gh auth login` for HTTPS. It SHALL continue only when GitHub CLI confirms the
 authenticated actor and the token is stored in the operating system credential
-store. It SHALL reject plaintext fallback, `--insecure-storage`, unattended
-login, automatic account switching, and automatic scope expansion. In a
+store or GitHub CLI's exact `hosts.yml` owned by the current user with no group
+or other permission bits. It SHALL reject arbitrary or permission-exposed token
+files, environment-token overrides, unattended login, automatic account
+switching, and automatic scope expansion. In a
 headless session it SHALL stop with an actionable login instruction instead of
 starting an interactive flow.
 
 The command SHALL fail before publication when GitHub CLI is missing, login is
-declined, secure storage is unavailable, authentication is expired or
+declined, protected storage is unavailable, authentication is expired or
 mismatched, or account selection is ambiguous. It SHALL NOT display or place a
 raw credential in a URL or argument, retain it in diagnostics or evidence, or
 claim that a read-only access probe proves permission to create a tag. The
@@ -71,11 +73,11 @@ without transferring or publishing the disposable tag.
 
 #### Scenario: An attended maintainer needs to log in
 - **WHEN** no usable GitHub CLI account exists and the command is running in an attended terminal
-- **THEN** the command explains that the web login will persist in the system credential store, obtains explicit confirmation, invokes GitHub CLI login for HTTPS, verifies the authenticated actor and secure storage, and then continues through the same release invocation
+- **THEN** the command explains that the web login will persist in the operating system credential store or GitHub CLI's protected current-user file, obtains explicit confirmation, invokes GitHub CLI login for HTTPS, verifies the authenticated actor and protected storage, and then continues through the same release invocation
 
-#### Scenario: Secure credential storage is unavailable
-- **WHEN** GitHub CLI cannot save or confirm the new token in the operating system credential store
-- **THEN** the command rejects plaintext fallback, stops before expensive qualification and publication, and explains how to make secure credential storage available before retrying
+#### Scenario: Protected credential storage is unavailable
+- **WHEN** GitHub CLI cannot save or confirm the token in the operating system credential store or its exact current-user-owned `hosts.yml` with no group or other permission bits
+- **THEN** the command rejects the unsafe or unrelated source, stops before expensive qualification and publication, and explains how to protect GitHub CLI credential storage before retrying
 
 #### Scenario: The canonical endpoint or authentication tool is unsupported
 - **WHEN** the canonical endpoint is not credential-free HTTPS or authentication would require SSH, a generic Git helper, direct token discovery, or another tool
@@ -83,7 +85,7 @@ without transferring or publishing the disposable tag.
 
 #### Scenario: Authentication is unavailable or unsafe
 - **WHEN** GitHub CLI is missing, login is declined, authentication is expired or mismatched, account selection is ambiguous, or login is required in a headless environment
-- **THEN** the command stops before expensive qualification and publication, reports an actionable next step without a secret, and performs no account switch, scope change, plaintext credential persistence, or canonical effect
+- **THEN** the command stops before expensive qualification and publication, reports an actionable next step without a secret, and performs no account switch, scope change, unsafe credential persistence, or canonical effect
 
 #### Scenario: A validation or test phase fails
 - **WHEN** any required release-readiness phase returns a failure or produces an unexplained inconsistent result

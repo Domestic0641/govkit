@@ -16,8 +16,9 @@ Authentication must fit inside those constraints rather than relax them.
 GitHub CLI tracks an active account for each host, can start an HTTPS web login,
 and can return the active account's token to a bounded caller. Its normal login
 stores the token in the operating system credential store but can fall back to
-plaintext storage when no secure store is available. The release command must
-therefore verify secure persistence before using a newly created login.
+its `hosts.yml` file. The release command must therefore verify that persistence
+uses either the credential store or GitHub CLI's exact current-user-owned file
+with no group or other permission bits.
 
 ## Goals / Non-Goals
 
@@ -30,7 +31,7 @@ therefore verify secure persistence before using a newly created login.
   before push, and reuse it without rediscovery for every authenticated
   publication and verification operation.
 - Give attended maintainers a confirmed GitHub CLI web-login path that persists
-  securely for future releases, while missing tools, insecure storage,
+  in protected storage for future releases, while missing tools, unsafe storage,
   headless sessions, expired credentials, and ambiguous accounts stop safely.
 - Keep authentication evidence honest about the difference between repository
   access and tag-write permission.
@@ -39,8 +40,9 @@ therefore verify secure persistence before using a newly created login.
 
 - A general authentication framework, credential store, token broker, or new
   transport abstraction.
-- Unattended login, automatic account switching, scope changes, plaintext
-  credential storage, SSH support, generic Git helpers, or direct token routes.
+- Unattended login, automatic account switching, scope changes, arbitrary or
+  permission-exposed token files, SSH support, generic Git helpers, or direct
+  token routes.
 - A pre-publication write probe. Exact publication confirmation remains the
   only authority for the real tag effect.
 - Moving private installation or acquisition behavior from Roadmap Item 2 into
@@ -86,12 +88,14 @@ for later invocations. Continue only after exact confirmation, then invoke
 `gh auth login --hostname <host> --git-protocol https --web`. Verify the actor
 through `gh api user`, then run `gh auth status --active --hostname <host>
 --json hosts` without `--show-token`. Require one successful active entry whose
-`tokenSource` identifies the operating system credential store. A config-file
-path or environment-variable source is not secure persisted-login evidence. If
-GitHub CLI falls back to plaintext storage, use the newly verified login name
-to remove only that login, report the stop, and require secure storage before
-retry. In a headless session, do not invoke login; print the exact preparation
-command for an attended terminal.
+`tokenSource` identifies either the operating system credential store or a
+config-file path. Accept a file path only when its resolved path is GitHub
+CLI's active `hosts.yml`, the file is owned by the current effective user, and
+no group or other permission bits are set. Reject environment-variable and
+arbitrary file sources. If a newly created login uses an unsafe file, use the
+newly verified login name to remove only that login, report the stop, and
+require protected storage before retry. In a headless session, do not invoke
+login; print the exact preparation command for an attended terminal.
 
 After qualification, obtain the active credential through GitHub CLI and keep
 it in the parent process. Network Git receives one fixed project responder over
@@ -105,8 +109,8 @@ Alternatives rejected:
 - SSH, generic helpers, and direct token discovery add routes the owner does
   not use and multiply identity, containment, platform, and troubleshooting
   paths.
-- GitHub CLI plaintext fallback conflicts with the approved secure-persistence
-  boundary.
+- Arbitrary or permission-exposed token files conflict with the approved
+  protected-persistence boundary.
 - Parsing human-oriented login output alone is too brittle to prove storage;
   GitHub CLI's structured auth-status entry supplies the active login, state,
   host, protocol, and token source without disclosing the token.
@@ -155,9 +159,9 @@ captured output cannot reliably identify every credential form.
 
 ## Risks / Trade-offs
 
-- **GitHub CLI may fall back to plaintext token storage** → Verify secure
-  persistence after a new login, remove only that newly created unsafe login,
-  and stop with setup guidance.
+- **GitHub CLI may fall back to file token storage** → Accept only its exact
+  current-user-owned `hosts.yml` with no group or other permission bits; remove
+  only a newly created unsafe login and stop with setup guidance.
 - **A read check can pass while tag creation is forbidden** → State the limit
   at qualification and confirmation, retain exact authority, and classify a
   rejected push through existing no-effect/ambiguous-effect comparison.
@@ -168,7 +172,7 @@ captured output cannot reliably identify every credential form.
 - **Strict ambiguity handling can require a maintainer choice** → Report the
   host and non-secret account/route candidates and an attended corrective
   command, then require a fresh invocation; never switch automatically.
-- **Secure-store behavior differs by platform** → Cover observable login and
+- **Protected-storage behavior differs by platform** → Cover observable login and
   storage outcomes with deterministic fixtures and claim real platform support
   only from observed evidence.
 
@@ -176,7 +180,7 @@ captured output cannot reliably identify every credential form.
 
 1. Remove SSH, generic-helper, and direct-token route admission; accept HTTPS
    with GitHub CLI only.
-2. Add confirmed attended login, secure-store verification, and unsafe-login
+2. Add confirmed attended login, protected-storage verification, and unsafe-login
    cleanup before threading the sealed context through remote Git operations.
 3. Replace broad route fixtures with focused GitHub CLI login, reuse, failure,
    redaction, and persistence tests.
@@ -192,7 +196,7 @@ the order a maintainer encounters the workflow:
 - state the only prerequisite: an installed GitHub CLI and an HTTPS canonical
   remote;
 - explain the attended login prompt, secure credential persistence, later
-  reuse, and the safe stop for headless or insecure-storage conditions;
+  reuse, and the safe stop for headless or unsafe-storage conditions;
 - explain how the command reports its host, account, and endpoint fingerprint,
   and how ambiguity is resolved outside the release invocation;
 - distinguish authentication/access checks from tag-write permission and

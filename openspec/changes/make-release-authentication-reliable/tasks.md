@@ -7,7 +7,7 @@
 ## 2. Add safe attended login and persistence
 
 - [x] 2.1 When no usable account exists in an attended terminal, explain the persistent login effect, require exact confirmation, and invoke GitHub CLI's HTTPS web login without automatic account switching or scope expansion.
-- [x] 2.2 Verify a new login with `gh auth status --active --hostname <host> --json hosts` without exposing the token; require one successful active entry whose `tokenSource` identifies the operating system credential store, reject file or environment sources, remove only the newly created unsafe login, and stop with actionable secure-storage guidance.
+- [ ] 2.2 Verify a login without exposing the token; accept an operating system credential-store source or GitHub CLI's exact current-user-owned `hosts.yml` with no group or other permission bits, reject environment and arbitrary or permission-exposed file sources, remove only a newly created unsafe login, and stop with actionable protected-storage guidance.
 - [x] 2.3 In headless execution, missing-tool, declined-login, expired, mismatched, and multiple-account states, stop before heavyweight checks and publication with concise secret-safe guidance.
 - [x] 2.4 Reuse a valid saved GitHub CLI login on later invocations without another login prompt.
 
@@ -19,13 +19,13 @@
 
 ## 4. Rewrite maintainer documentation
 
-- [x] 4.1 Rewrite `docs/release-readiness.md` in short, ordered steps covering GitHub CLI installation, attended login, secure persistence, saved-login reuse, identity checking, publication approval, and recovery.
+- [ ] 4.1 Update `docs/release-readiness.md` in short, ordered steps covering GitHub CLI installation, attended login, credential-store or protected `hosts.yml` persistence, saved-login reuse, identity checking, publication approval, and recovery.
 - [x] 4.2 Remove SSH, generic-helper, direct-token, and `GITHUB_ACTOR` guidance; keep read-access versus tag-write authority and private-endpoint redaction explicit.
-- [x] 4.3 Update focused documentation-contract assertions without coupling tests to incidental prose; keep installed Kit documentation unchanged.
+- [ ] 4.3 Update focused documentation-contract assertions without coupling tests to incidental prose; keep installed Kit documentation unchanged.
 
 ## 5. Replace invalidated evidence
 
-- [x] 5.1 Add deterministic tests for HTTPS-only admission, saved GitHub CLI reuse, attended login confirmation, secure-store verification, unsafe fallback cleanup, headless refusal, account ambiguity, and authentication drift.
+- [ ] 5.1 Add deterministic tests for credential-store and protected `hosts.yml` admission, ownership and permission rejection, unsafe new-login cleanup, saved-login reuse, and the preserved authentication failures.
 - [x] 5.2 Use sentinel credentials and private endpoint fixtures to verify that secrets never reach URLs, argv, logs, errors, or durable evidence and that only the exact transient Git boundary can receive the credential.
-- [x] 5.3 Run focused release and documentation tests, strict OpenSpec validation, and the affected fast and integration inventories; replace superseded multi-route evidence with exact results and limitations.
-- [x] 5.4 Prepare Human Acceptance for first-run attended login, second-run saved-login reuse, and secret-safe failure states without performing a tag push absent separate publication authority.
+- [ ] 5.3 Run focused release and documentation tests and strict OpenSpec validation; replace invalidated secure-store-only evidence with exact results and limitations.
+- [ ] 5.4 Resume Human Acceptance using the observed protected GitHub CLI file, verify saved-login reuse, and stop before a tag push absent separate publication authority.

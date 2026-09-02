@@ -298,3 +298,45 @@ publication, acceptance, completion, archive, push, or deployment authority.
   at checkpoint `5cd1db3`.
 - **Status:** Roadmap conflict resolved; returned to Plan Review for independent
   alignment and applicability recheck.
+
+## Trusted single-user VPS storage correction
+
+- **Source:** Human Acceptance observed the upgraded GitHub CLI account stored
+  in `/home/ubuntu/.config/gh/hosts.yml`; the owner confirmed that this is a
+  trusted single-user VPS whose other secrets use the same file boundary.
+- **Owner decision:** Accept the operating system credential store or GitHub
+  CLI's exact current-user-owned `hosts.yml` with no group or other permission
+  bits. Continue rejecting environment tokens, arbitrary token files, and
+  permission-exposed files.
+- **Roadmap:** Item 1 was corrected at `e85422a`; Item 2 remains unchanged.
+- **Plan effect:** Proposal, delta requirement, design, tasks, evidence, and
+  Human Acceptance now use the protected-storage boundary. Six affected tasks
+  are reopened for delivery and proof.
+- **Security consequence:** Root, same-user processes, and unencrypted backups
+  remain able to read a file-backed token; that is explicit and consistent
+  with the owner's existing VPS secret boundary. No broader plaintext-token
+  route is approved.
+- **Route:** Automatic bounded Plan Review, then Change Execute and return to
+  the originating Change Review under the owner's approved sequence.
+
+### Trusted single-user VPS bounded Plan Review result
+
+- **Coverage and rigor:** Bounded, Verification, context-integrated Stage 1.
+- **Outcome preservation:** The plan still provides one reusable GitHub CLI
+  login over HTTPS. It now works with the owner's actual VPS secret boundary
+  without enabling environment tokens or generic credential files.
+- **File admission:** Delivery must resolve GitHub CLI's active `hosts.yml`,
+  follow filesystem metadata to the stored file, require current effective-user
+  ownership, and reject every group or other permission bit. The token and
+  token-source path remain excluded from diagnostics and evidence.
+- **Roadmap alignment:** Corrected Item 1 at `e85422a` matches the plan. Item 2,
+  sequence, permissions, publication authority, and immutable recovery remain
+  unchanged.
+- **Archive applicability:** The complete `MODIFIED` `release-readiness`
+  requirement remains present with all accepted release scenarios and the
+  corrected protected-storage scenarios. `skip_specs` remains absent.
+- **Evidence preview:** Focused ownership/mode fixtures and the observed VPS
+  metadata are sufficient for this correction. HA must confirm reuse and stop
+  at publication approval; no tag push is authorized.
+- **Result:** Stable and Apply-ready with six tasks open. The owner's approved
+  sequence supplies execution authority for this exact correction.

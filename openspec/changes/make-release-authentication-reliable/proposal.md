@@ -18,11 +18,11 @@ sequence in the 2026-09-02 Change Initiate conversation.
   the only supported authentication tool.
 - When no usable GitHub CLI account exists in an attended terminal, explain
   the effect, obtain confirmation, and run GitHub CLI's HTTPS web login. Allow
-  the resulting token to persist only in a system credential store so later
-  releases can reuse it.
+  the resulting token to persist in a system credential store or GitHub CLI's
+  current-user-owned `hosts.yml` when no group or other permission bits are set.
 - Fail before publication with secret-safe, actionable guidance when GitHub
   CLI is missing, authentication is expired or mismatched, more than one
-  account needs resolution, the session is headless, or secure credential
+  account needs resolution, the session is headless, or protected credential
   storage cannot be confirmed.
 - Revalidate the selected route immediately before publication and use the
   same route for private tag inspection, the exact tag push, canonical ref
@@ -52,16 +52,17 @@ None.
   with documentation assertions where needed.
 - Project-owned maintainer guidance in `docs/release-readiness.md`.
 - GitHub CLI may start one attended web login after explicit confirmation and
-  save its token in the operating system credential store. The command never
-  permits plaintext fallback, automatic account switching, unattended login,
-  scope expansion, or a new publication effect.
+  save its token in the operating system credential store or its protected
+  current-user `hosts.yml`. The command never permits arbitrary token files,
+  unsafe file permissions, environment-token overrides, automatic account
+  switching, unattended login, scope expansion, or a new publication effect.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence 1: GitHub CLI authentication is selected and contained
 
 Deterministic command fixtures will prove HTTPS-only endpoint admission,
-GitHub CLI account discovery, attended login confirmation, secure-storage
+GitHub CLI account discovery, attended login confirmation, protected-storage
 verification, multiple-account handling, and identical credential reuse for
 tag inspection, push, ref comparison, and fresh verification. Assertions will
 also prove that SSH, generic helpers, direct token discovery, unrestricted Git
@@ -71,7 +72,7 @@ unavailable.
 ### Automated Evidence 2: Failures are early, actionable, and secret-safe
 
 Focused tests will cover a missing GitHub CLI, declined login, successful
-attended login, unavailable secure storage, expired authentication,
+attended login, unsafe file storage, expired authentication,
 host/account mismatch, ambiguous accounts, headless operation, push rejection,
 ambiguous push outcome, and post-push verification failure. They will verify
 publication timing, accurate effect reporting, redaction, cleanup, and the
@@ -94,12 +95,12 @@ Starting with a clean private-repository checkout and no saved GitHub CLI
 account, a maintainer invokes `./osgk-release`, approves the explained web
 login, completes it, sees the selected non-secret account and endpoint
 fingerprint, and reaches the unchanged exact publication confirmation. A
-second invocation reuses the securely stored login. Neither observation
+second invocation reuses the protected stored login. Neither observation
 performs a tag push unless separately authorized.
 
 ### Human Acceptance 2: Authentication trouble stops before publication
 
-Using sanitized missing-tool, declined-login, insecure-storage, expired,
+Using sanitized missing-tool, declined-login, unsafe-storage, expired,
 mismatched, headless, and multiple-account states, a maintainer receives an
 actionable next step before any canonical publication effect and no secret
 enters displayed or retained evidence. A fixture proves only its modeled
