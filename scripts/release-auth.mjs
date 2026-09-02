@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
-import { access, chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdtemp, rm } from 'node:fs/promises';
+import { createServer } from 'node:net';
 import { delimiter, isAbsolute, join, win32 } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -84,16 +85,38 @@ export function publicAuthenticationIdentity(context) {
 
 export async function sealAuthenticationContext(endpointIdentity, selected, { responderPath = join(import.meta.dirname, 'release-credential-responder.mjs') } = {}) {
   const context = { ...endpointIdentity, account: selected.account, route: selected.route, responderPath, sshCommand: selected.sshCommand ?? null, cleanup: async () => {} };
-  Object.defineProperty(context, 'secret', { value: selected.secret ?? null, enumerable: false });
   if (selected.secret) {
     const root = await mkdtemp(join(tmpdir(), 'osgk-release-auth-'));
-    const statePath = join(root, 'credential.json');
-    await writeFile(statePath, JSON.stringify({ protocol: context.protocol, host: context.host, repository: context.repository, username: context.account, password: selected.secret }), { mode: 0o600 });
-    await chmod(statePath, 0o600);
-    context.statePath = statePath;
-    context.cleanup = async () => { await rm(root, { recursive: true, force: true }); };
+    const socketPath = process.platform === 'win32' ? `\\\\.\\pipe\\osgk-release-${createHash('sha256').update(root).digest('hex').slice(0, 20)}` : join(root, 'credential.sock');
+    const secret = selected.secret;
+    const server = createServer((socket) => {
+      let input = '';
+      socket.setEncoding('utf8');
+      socket.on('data', (chunk) => { input += chunk; });
+      socket.on('end', () => {
+        let request;
+        try { request = JSON.parse(input); } catch { socket.end(); return; }
+        if (request.operation !== 'get' || request.protocol !== context.protocol || request.host !== context.host || normalizeRepository(request.path) !== normalizeRepository(context.repository)) { socket.end(); return; }
+        socket.end(`username=${context.account}\npassword=${secret}\n\n`);
+      });
+    });
+    try {
+      await new Promise((resolveReady, reject) => { server.once('error', reject); server.listen(socketPath, resolveReady); });
+    } catch (error) { await rm(root, { recursive: true, force: true }); throw error; }
+    context.socketPath = socketPath;
+    let cleaned = false;
+    context.cleanup = async () => {
+      if (cleaned) return;
+      cleaned = true;
+      await new Promise((resolveClosed) => server.close(resolveClosed));
+      await rm(root, { recursive: true, force: true });
+    };
   }
   return Object.seal(context);
+}
+
+function normalizeRepository(value) {
+  return typeof value === 'string' && value ? value.replace(/^\/+|\/+$/gu, '') : null;
 }
 
 export function authenticationGitOptions(context) {
@@ -101,18 +124,13 @@ export function authenticationGitOptions(context) {
   for (const key of ['GH_TOKEN', 'GITHUB_TOKEN', 'GIT_ASKPASS', 'SSH_ASKPASS']) delete env[key];
   const config = ['-c', 'core.hooksPath=/dev/null'];
   if (context.protocol === 'ssh') env.GIT_SSH_COMMAND = context.sshCommand ?? 'ssh -o BatchMode=yes -o NumberOfPasswordPrompts=0';
-  if (context.statePath) {
-    env.OSGK_RELEASE_CREDENTIAL_STATE = context.statePath;
+  if (context.socketPath) {
+    env.OSGK_RELEASE_CREDENTIAL_SOCKET = context.socketPath;
     env.OSGK_RELEASE_NODE = process.execPath;
     env.OSGK_RELEASE_RESPONDER = context.responderPath;
-    config.push('-c', 'credential.helper=', '-c', 'credential.helper=!"$OSGK_RELEASE_NODE" "$OSGK_RELEASE_RESPONDER"');
+    config.push('-c', 'credential.helper=', '-c', 'credential.useHttpPath=true', '-c', 'credential.helper=!"$OSGK_RELEASE_NODE" "$OSGK_RELEASE_RESPONDER"');
   }
   return { env, config };
-}
-
-export async function readCredentialState(path) {
-  const value = JSON.parse(await readFile(path, 'utf8'));
-  return value;
 }
 
 export function assertAuthenticationStable(original, current) {
@@ -122,19 +140,36 @@ export function assertAuthenticationStable(original, current) {
   return true;
 }
 
+export async function revalidateAuthentication(original, createCurrent) {
+  const current = await createCurrent();
+  try { assertAuthenticationStable(original, current); return true; }
+  finally { await current.cleanup(); }
+}
+
 function parseCredentialOutput(text) {
   const values = Object.fromEntries(text.split('\n').filter(Boolean).map((line) => { const index = line.indexOf('='); return index < 1 ? ['', ''] : [line.slice(0, index), line.slice(index + 1)]; }));
   if (!values.username || !values.password) throw authError('authentication-helper-invalid-output');
   return { account: values.username, secret: values.password };
 }
 
-export async function discoverAuthenticationCandidates(endpointIdentity, { cwd, env = process.env, run, helperSpecifications } = {}) {
+export async function discoverAuthenticationCandidates(endpointIdentity, { cwd, env = process.env, run, helperSpecifications, actorLookup = githubActor } = {}) {
   if (endpointIdentity.protocol === 'file') return [{ protocol: 'file', host: 'local', account: 'local', route: 'local' }];
-  if (endpointIdentity.protocol === 'ssh') return [{ protocol: 'ssh', host: endpointIdentity.host, account: endpointIdentity.accountHint ?? 'git', route: 'ssh', sshCommand: 'ssh -o BatchMode=yes -o NumberOfPasswordPrompts=0' }];
+  if (endpointIdentity.protocol === 'ssh') {
+    if (endpointIdentity.host !== 'github.com' || !run) throw authError('authentication-ssh-identity-unsupported', { host: endpointIdentity.host, protocol: 'ssh' });
+    const sshCommand = 'ssh -o BatchMode=yes -o NumberOfPasswordPrompts=0';
+    const identity = await run('ssh', ['-T', '-o', 'BatchMode=yes', '-o', 'NumberOfPasswordPrompts=0', `${endpointIdentity.accountHint ?? 'git'}@${endpointIdentity.host}`], { cwd, env });
+    const account = /Hi\s+([^!\s]+)!\s+You've successfully authenticated/iu.exec(`${identity.stdout}\n${identity.stderr}`)?.[1];
+    if (!account) throw authError('authentication-ssh-identity-failed', { host: endpointIdentity.host, protocol: 'ssh', guidance: 'Prepare one GitHub SSH identity for this host and retry.' });
+    return [{ protocol: 'ssh', host: endpointIdentity.host, account, route: 'ssh', sshCommand }];
+  }
   const candidates = [];
   const tokens = [...new Set([env.GH_TOKEN, env.GITHUB_TOKEN].filter(Boolean))];
   if (tokens.length > 1) throw authError('authentication-ambiguous', { host: endpointIdentity.host, protocol: 'https', guidance: 'Leave one matching environment token active, then retry.' });
-  if (tokens.length === 1 && env.GITHUB_ACTOR) candidates.push({ protocol: 'https', host: endpointIdentity.host, account: env.GITHUB_ACTOR, route: 'environment-token', secret: tokens[0] });
+  if (tokens.length === 1) {
+    if (endpointIdentity.host !== 'github.com') throw authError('authentication-environment-host-unsupported', { host: endpointIdentity.host, protocol: 'https' });
+    const account = await actorLookup(tokens[0], endpointIdentity.host);
+    candidates.push({ protocol: 'https', host: endpointIdentity.host, account, route: 'environment-token', secret: tokens[0] });
+  }
 
   let specifications = helperSpecifications;
   if (!specifications && run) {
@@ -153,7 +188,10 @@ export async function discoverAuthenticationCandidates(endpointIdentity, { cwd, 
     const request = `protocol=https\nhost=${endpointIdentity.host}\npath=${endpointIdentity.repository}\n\n`;
     const result = await run(helper.executable, [...helper.args, 'get'], { cwd, env, input: request });
     if (result.status !== 0) throw authError('authentication-helper-failed', { origin: helper.origin });
-    candidates.push({ protocol: 'https', host: endpointIdentity.host, route: 'git-helper', origin: helper.origin, ...parseCredentialOutput(result.stdout) });
+    const credential = parseCredentialOutput(result.stdout);
+    if (endpointIdentity.host !== 'github.com') throw authError('authentication-helper-identity-unsupported', { host: endpointIdentity.host, route: 'git-helper', origin: helper.origin });
+    const account = await actorLookup(credential.secret, endpointIdentity.host);
+    candidates.push({ protocol: 'https', host: endpointIdentity.host, account, route: 'git-helper', origin: helper.origin, secret: credential.secret });
   }
 
   if (run && tokens.length === 0) {
@@ -173,6 +211,20 @@ export async function discoverAuthenticationCandidates(endpointIdentity, { cwd, 
     }
   }
   return candidates;
+}
+
+async function githubActor(token, host = "github.com", fetchImpl = globalThis.fetch) {
+  if (host !== "github.com") {
+    throw new Error("Environment-token actor lookup is supported only for github.com.");
+  }
+  let response;
+  try { response = await fetchImpl('https://api.github.com/user', { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'User-Agent': 'openspec-governance-kit-release' }, redirect: 'error' }); }
+  catch { throw authError('authentication-actor-lookup-failed', { host: 'github.com', guidance: 'Restore this credential and retry.' }); }
+  if (!response.ok) throw authError('authentication-actor-lookup-failed', { host: 'github.com', guidance: 'Restore this credential and retry.' });
+  let body;
+  try { body = await response.json(); } catch { throw authError('authentication-actor-lookup-failed', { host: 'github.com' }); }
+  if (!body?.login || !SAFE_ACCOUNT.test(body.login)) throw authError('authentication-account-unsupported', { host: 'github.com' });
+  return body.login;
 }
 
 export async function qualifyReleaseAuthentication(exactEndpoint, options = {}) {

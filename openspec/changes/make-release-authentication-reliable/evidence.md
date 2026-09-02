@@ -2,10 +2,9 @@
 
 ## Automated Evidence 1: Credential routes are selected and contained
 
-- **Review result:** `inconclusive` for authenticated actor identity and route
-  reuse, and `contradicted` for the reviewed no-persistence and repository-
-  scoped responder claims at delivery `a0ab7f5`. Review Finding 1–3 require
-  correction and replacement proof.
+- **Review result:** `supported within repository test conditions` after the
+  consolidated correction. This replaces the contradicted and inconclusive
+  evidence recorded for delivery `a0ab7f5` and resolves Review Findings 1–3.
 - **Behavior exercised:** `tests/release-command.test.mjs` covers credential-free
   HTTPS, SSH URL, and SSH scp-form parsing; stable endpoint fingerprints;
   incompatible and ambiguous route selection; environment-token, helper, CLI,
@@ -15,44 +14,44 @@
   responder's `get`, ignored `store`/`erase`, and cleanup; and Git's actual
   invocation of the fixed responder.
 - **Observed commands:**
-  - `node --test tests/release-command.test.mjs tests/toolkit-documentation.test.mjs`
-    passed 22 of 22 tests before the final focused additions.
-  - `node --test tests/release-command.test.mjs` passed 19 of 19 tests after
-    the final helper-origin, Windows-shape, direct-`get`, and hostile-output
-    additions.
+  - `node --test tests/release-command.test.mjs` passed 22 of 22 tests after
+    the review corrections.
   - `./osgk-test` passed 181 of 181 fast tests after installing the declared
     runtime dependencies with `npm install --ignore-scripts --no-package-lock
     --no-audit --no-fund`.
 - **Containment observation:** Network Git receives system/global configuration
   suppression, terminal-prompt suppression, hooks suppression, and only the
   sealed route. Ambient token and askpass variables are removed. HTTPS
-  credentials are served from a mode-0600 transient state file through one
-  constant project responder command; credentials do not enter Git argv.
+  credentials remain in the parent process and are served through one
+  mode-restricted local IPC endpoint to the constant project responder;
+  credentials do not enter Git argv or a plaintext state file. Git requests
+  must include the exact normalized repository path.
 - **Limitation:** Fixtures establish the implemented route contracts on this
   Linux environment. They do not establish production account permissions,
   cross-platform credential-manager behavior, or tag-write access.
 
 ## Automated Evidence 2: Failures are early, actionable, and secret-safe
 
-- **Review result:** `contradicted` for private-endpoint disclosure and drift-
-  failure cleanup, and otherwise `inconclusive` for production authentication
-  failures at delivery `a0ab7f5`. Review Finding 1, 4, and 5 require correction
-  and replacement proof.
+- **Review result:** `supported within repository test conditions` after the
+  consolidated correction. This replaces the contradicted and inconclusive
+  evidence recorded for delivery `a0ab7f5` and resolves Review Findings 1, 4,
+  and 5.
 - **Behavior exercised:** Sentinel credentials and a private repository locator
   were used against route ambiguity, rejected credential-bearing endpoints,
   hostile helper output, drift, responder cleanup, rejected push, ambiguous
   accepted push, and post-push verification failure paths. Public identity and
   error objects retained only allowlisted host, account, protocol, route,
   endpoint fingerprint, stable failure class, guidance, and effect facts.
-- **Subprocess inspection:** The environment-token or helper secret is stored
-  only in the transient responder file and responder output consumed by Git.
+- **Subprocess inspection:** The environment-token or helper secret is retained
+  only in the parent process and responder output consumed by Git.
   The exact credential-free endpoint is transient in Git argv/config and exact
   publication disclosure. Credential-bearing URLs, helper stdout/stderr, raw
   secrets, and private repository URLs are absent from disclosed errors and
   this durable record.
-- **Cleanup:** The fixture observed responder-state removal after invocation.
-  Validation-only `node_modules/` was moved to the desktop trash after the
-  broad inventories; it remains recoverable there and is not repository state.
+- **Cleanup:** Fixtures observed idempotent IPC cleanup after normal use and
+  after authentication drift. Validation-only `node_modules/` was moved to the
+  desktop trash after the broad inventories; it remains recoverable there and
+  is not repository state.
 - **Limitation:** No live private endpoint, real credential, login, account
   mutation, or real tag push was used. A fixture cannot prove GitHub token
   expiry behavior or a production helper's platform integration beyond the
@@ -64,7 +63,7 @@
   local-release guarantees only. It does not establish HTTPS or SSH
   authentication behavior.
 - **Observed commands:**
-  - `./osgk-test --integration` passed 45 of 45 integration tests, including
+  - `./osgk-test --integration` passed 48 of 48 integration tests, including
     release-command publication, post-attempt comparison, callback containment,
     fresh-clone, installation, upgrade, and recovery journeys.
   - `openspec validate make-release-authentication-reliable --strict --json`

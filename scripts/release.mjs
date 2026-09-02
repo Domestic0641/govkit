@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { ALL_TEST_FILES, FAST_TEST_FILES, INTEGRATION_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
-import { assertAuthenticationStable, authenticationGitOptions, publicAuthenticationIdentity, qualifyReleaseAuthentication } from './release-auth.mjs';
+import { authenticationGitOptions, publicAuthenticationIdentity, qualifyReleaseAuthentication, revalidateAuthentication } from './release-auth.mjs';
 
 export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
 const AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
@@ -39,7 +39,7 @@ export async function runCommand(command, args, { cwd, env = gitEnv(), input } =
     child.stderr.on('data', (chunk) => { stderr += chunk; });
     child.on('error', reject);
     child.on('close', (status, signal) => resolveResult({ status, signal, stdout, stderr }));
-    if (input !== undefined) child.stdin.end(input);
+    if (input !== undefined) { child.stdin.on('error', (error) => { if (error.code !== 'EPIPE') reject(error); }); child.stdin.end(input); }
   });
 }
 
@@ -204,7 +204,7 @@ export async function qualifyCandidate(state, { output = console.log, checks = R
     await git(clone, 'checkout', '--quiet', '--detach', state.commit);
     if (await git(clone, 'rev-parse', 'HEAD') !== state.commit || await git(clone, 'rev-parse', 'HEAD^{tree}') !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('candidate-clone-qualification-failed');
     const timings = await runChecks(clone, { output, checks, baseline });
-    output(`Qualified ${state.tag}\ncommit ${state.commit}\ntree ${state.tree}\nendpoint ${state.remoteUrl}\nCandidate clone cleanup: removed\nNo tag created. Next gate: independent Change Review and exact owner publication authority.`);
+    output(`Qualified ${state.tag}\ncommit ${state.commit}\ntree ${state.tree}\nhost ${state.authentication.host}\nendpoint ${state.authentication.endpointFingerprint}\nCandidate clone cleanup: removed\nNo tag created. Next gate: independent Change Review and exact owner publication authority.`);
     return { ...state, timings };
   } finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
@@ -217,9 +217,7 @@ export async function publishCandidate(state, { confirm, confirmed = false, outp
     output(disclosure);
     if (await confirm(disclosure) !== 'yes') throw releaseError('publication-not-confirmed');
   }
-  const revalidatedAuthentication = await qualifyReleaseAuthentication(state.remoteUrl, { cwd: state.cwd, run: runCommand });
-  assertAuthenticationStable(state.authentication, revalidatedAuthentication);
-  await revalidatedAuthentication.cleanup();
+  await revalidateAuthentication(state.authentication, async () => await qualifyReleaseAuthentication(state.remoteUrl, { cwd: state.cwd, run: runCommand }));
   const verified = await inspectSource(state.cwd, state.tag, { remote: state.remote, authentication: state.authentication });
   for (const key of ['tag', 'tagRef', 'commit', 'tree', 'localObject', 'remoteUrl']) if (verified[key] !== state[key]) throw releaseError('publication-identity-drift', { field: key });
   if (verified.remoteLines.length) throw releaseError('publication-state-ineligible');

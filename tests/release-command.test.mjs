@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { access, chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
-import { assertAuthenticationStable, authenticationGitOptions, discoverAuthenticationCandidates, parseCanonicalEndpoint, parseCredentialHelper, publicAuthenticationIdentity, sanitizeAuthenticationDetails, sealAuthenticationContext, selectAuthenticationRoute } from '../scripts/release-auth.mjs';
+import { assertAuthenticationStable, authenticationGitOptions, discoverAuthenticationCandidates, parseCanonicalEndpoint, parseCredentialHelper, publicAuthenticationIdentity, revalidateAuthentication, sanitizeAuthenticationDetails, sealAuthenticationContext, selectAuthenticationRoute } from '../scripts/release-auth.mjs';
 
 let root;
 function run(cwd, command, ...args) { return execFileSync(command, args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' } }).trim(); }
@@ -74,13 +74,47 @@ test('direct helper discovery performs one get and sanitizes hostile output fail
     if (command === helper) return { status: 0, stdout: 'username=owner\npassword=SENTINEL_HELPER_SECRET\n', stderr: '' };
     return { status: 1, stdout: '', stderr: '' };
   };
-  const candidates = await discoverAuthenticationCandidates(endpoint, { cwd: root, run: runHelper, helperSpecifications: [{ value: helper, origin: 'user' }], env: { PATH: process.env.PATH } });
+  const candidates = await discoverAuthenticationCandidates(endpoint, { cwd: root, run: runHelper, helperSpecifications: [{ value: helper, origin: 'user' }], env: { PATH: process.env.PATH }, actorLookup: async () => 'owner' });
   assert.deepEqual(candidates.map(({ account, route, origin }) => ({ account, route, origin })), [{ account: 'owner', route: 'git-helper', origin: 'user' }]);
   assert.deepEqual(calls[0].args, ['get']); assert.match(calls[0].input, /^protocol=https\nhost=github\.com\npath=Owner\/private\.git/u);
   await assert.rejects(
-    () => discoverAuthenticationCandidates(endpoint, { cwd: root, run: async (command) => command === helper ? { status: 0, stdout: 'hostile=SENTINEL_HELPER_SECRET\n', stderr: 'SENTINEL_HELPER_SECRET' } : { status: 1, stdout: '', stderr: '' }, helperSpecifications: [{ value: helper, origin: 'user' }], env: { PATH: process.env.PATH } }),
+    () => discoverAuthenticationCandidates(endpoint, { cwd: root, run: async (command) => command === helper ? { status: 0, stdout: 'hostile=SENTINEL_HELPER_SECRET\n', stderr: 'SENTINEL_HELPER_SECRET' } : { status: 1, stdout: '', stderr: '' }, helperSpecifications: [{ value: helper, origin: 'user' }], env: { PATH: process.env.PATH }, actorLookup: async () => 'owner' }),
     (error) => error.code === 'authentication-helper-invalid-output' && !JSON.stringify(error).includes('SENTINEL_HELPER_SECRET'),
   );
+});
+
+test('production helper discovery ignores includes and invokes only the direct helper get', async () => {
+  const home = join(root, 'helper-home'); await mkdir(home);
+  const helper = join(home, 'git-credential-direct');
+  await writeFile(helper, '#!/bin/sh\n[ "$1" = get ] || exit 91\nprintf "username=transport\\npassword=SENTINEL_DIRECT_HELPER\\n"\n'); await chmod(helper, 0o755);
+  const included = join(home, 'included.gitconfig');
+  await writeFile(included, '[credential]\n\thelper = !exit 92\n');
+  await writeFile(join(home, '.gitconfig'), `[include]\n\tpath = ${included}\n[credential]\n\thelper = ${helper}\n`);
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
+  const candidates = await discoverAuthenticationCandidates(endpoint, { cwd: root, run: runCommand, env: { ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, 'xdg'), PATH: process.env.PATH }, actorLookup: async (token) => { assert.equal(token, 'SENTINEL_DIRECT_HELPER'); return 'verified-owner'; } });
+  assert.deepEqual(candidates.map(({ account, route, origin }) => ({ account, route, origin })), [{ account: 'verified-owner', route: 'git-helper', origin: 'user' }]);
+});
+
+test('GitHub CLI discovery uses its authenticated actor and rejects multiple accounts', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
+  const runOne = async (command, args) => {
+    if (command === 'gh' && args[0] === 'auth') return args[1] === 'status' ? { status: 0, stdout: '', stderr: 'Logged in to github.com account verified-owner (keyring)\n' } : { status: 0, stdout: 'SENTINEL_GH_TOKEN\n', stderr: '' };
+    if (command === 'gh') return { status: 0, stdout: 'verified-owner\n', stderr: '' };
+    return { status: 1, stdout: '', stderr: '' };
+  };
+  const candidates = await discoverAuthenticationCandidates(endpoint, { cwd: root, run: runOne, env: { PATH: process.env.PATH }, helperSpecifications: [] });
+  assert.deepEqual(candidates.map(({ account, route }) => ({ account, route })), [{ account: 'verified-owner', route: 'github-cli' }]);
+  await assert.rejects(() => discoverAuthenticationCandidates(endpoint, { cwd: root, run: async (command, args) => command === 'gh' && args[1] === 'status' ? { status: 0, stdout: '', stderr: 'Logged in to github.com account one (keyring)\nLogged in to github.com account two (keyring)\n' } : { status: 1, stdout: '', stderr: '' }, env: { PATH: process.env.PATH }, helperSpecifications: [] }), /authentication-ambiguous/u);
+});
+
+test('route adapters derive authenticated actors instead of trusting transport usernames', async () => {
+  const https = parseCanonicalEndpoint('https://github.com/Owner/private.git');
+  const environment = await discoverAuthenticationCandidates(https, { env: { GH_TOKEN: 'SENTINEL_ENV_TOKEN', GITHUB_ACTOR: 'spoofed' }, actorLookup: async (token, host) => { assert.equal(token, 'SENTINEL_ENV_TOKEN'); assert.equal(host, 'github.com'); return 'verified-owner'; } });
+  assert.deepEqual(environment.map(({ account, route }) => ({ account, route })), [{ account: 'verified-owner', route: 'environment-token' }]);
+  const ssh = parseCanonicalEndpoint('git@github.com:Owner/private.git');
+  const sshCandidates = await discoverAuthenticationCandidates(ssh, { cwd: root, run: async (command, args) => { assert.equal(command, 'ssh'); assert.deepEqual(args.slice(0, 2), ['-T', '-o']); return { status: 1, stdout: '', stderr: "Hi verified-owner! You've successfully authenticated, but GitHub does not provide shell access.\n" }; } });
+  assert.deepEqual(sshCandidates.map(({ account, route }) => ({ account, route })), [{ account: 'verified-owner', route: 'ssh' }]);
+  await assert.rejects(() => discoverAuthenticationCandidates(parseCanonicalEndpoint('https://git.example.test/Owner/private.git'), { env: { GH_TOKEN: 'SENTINEL_ENV_TOKEN' } }), /authentication-environment-host-unsupported/u);
 });
 
 test('sealed credential responder state is transient and never enters argv or durable details', async () => {
@@ -88,22 +122,31 @@ test('sealed credential responder state is transient and never enters argv or du
   const secret = 'SENTINEL_RELEASE_SECRET';
   const context = await sealAuthenticationContext(endpoint, { protocol: 'https', host: 'github.com', account: 'owner', route: 'environment-token', secret });
   const options = authenticationGitOptions(context);
-  assert.ok(context.statePath); assert.doesNotMatch(JSON.stringify(options.config), new RegExp(secret, 'u')); assert.doesNotMatch(JSON.stringify(publicAuthenticationIdentity(context)), /private\.git|SENTINEL/u);
+  assert.ok(context.socketPath); assert.doesNotMatch(JSON.stringify(options.config), new RegExp(secret, 'u')); assert.doesNotMatch(JSON.stringify(publicAuthenticationIdentity(context)), /private\.git|SENTINEL/u);
+  assert.ok(options.config.includes('credential.useHttpPath=true'));
   assert.deepEqual(sanitizeAuthenticationDetails({ host: 'github.com', endpoint: endpoint.exactEndpoint, endpointFingerprint: endpoint.endpointFingerprint, stderr: secret, credential: secret, route: 'environment-token' }), { host: 'github.com', endpointFingerprint: endpoint.endpointFingerprint, route: 'environment-token' });
   for (const key of ['GH_TOKEN', 'GITHUB_TOKEN', 'GIT_ASKPASS', 'SSH_ASKPASS']) assert.equal(options.env[key], undefined);
   assertAuthenticationStable(context, { ...context });
   assert.throws(() => assertAuthenticationStable(context, { ...context, account: 'other' }), (error) => error.code === 'authentication-drift' && !JSON.stringify(error).includes(secret));
+  const drifted = await sealAuthenticationContext(endpoint, { protocol: 'https', host: 'github.com', account: 'other', route: 'environment-token', secret });
+  const driftedSocket = drifted.socketPath;
+  await assert.rejects(() => revalidateAuthentication(context, async () => drifted), /authentication-drift/u);
+  await assert.rejects(() => access(driftedSocket), /ENOENT/u);
   const responder = join(process.cwd(), 'scripts/release-credential-responder.mjs');
-  const get = await runCommand(process.execPath, [responder, 'get'], { cwd: process.cwd(), env: { ...process.env, OSGK_RELEASE_CREDENTIAL_STATE: context.statePath }, input: 'protocol=https\nhost=github.com\npath=Owner/private.git\n\n' });
+  const get = await runCommand(process.execPath, [responder, 'get'], { cwd: process.cwd(), env: options.env, input: 'protocol=https\nhost=github.com\npath=Owner/private.git\n\n' });
   assert.equal(get.status, 0); assert.match(get.stdout, /username=owner/u); assert.match(get.stdout, /password=SENTINEL_RELEASE_SECRET/u);
   const filled = await runCommand('git', [...options.config, 'credential', 'fill'], { cwd: process.cwd(), env: options.env, input: 'protocol=https\nhost=github.com\npath=Owner/private.git\n\n' });
   assert.equal(filled.status, 0); assert.match(filled.stdout, /username=owner/u); assert.match(filled.stdout, /password=SENTINEL_RELEASE_SECRET/u);
+  for (const input of ['protocol=https\nhost=github.com\n\n', 'protocol=https\nhost=github.com\npath=Other/private.git\n\n']) {
+    const rejected = await runCommand(process.execPath, [responder, 'get'], { cwd: process.cwd(), env: options.env, input }); assert.equal(rejected.status, 1); assert.equal(rejected.stdout, '');
+  }
   for (const operation of ['store', 'erase']) {
-    const ignored = await runCommand(process.execPath, [responder, operation], { cwd: process.cwd(), env: { ...process.env, OSGK_RELEASE_CREDENTIAL_STATE: context.statePath }, input: `password=${secret}\n` });
+    const ignored = await runCommand(process.execPath, [responder, operation], { cwd: process.cwd(), env: options.env, input: `password=${secret}\n` });
     assert.equal(ignored.status, 0); assert.equal(ignored.stdout, '');
   }
   await context.cleanup();
-  await assert.rejects(() => readFile(context.statePath), /ENOENT/u);
+  await context.cleanup();
+  await assert.rejects(() => access(context.socketPath), /ENOENT/u);
 });
 
 test('canonical version selection defaults to minor and supports explicit bump policies', async () => {
@@ -162,6 +205,7 @@ test('preparation validates source without creating a tag and stops at review', 
   const fixture = await repo('prepare'); const output = [];
   const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', checks: fastChecks, output: (line) => output.push(line) });
   assert.equal(result.phase, 'qualified'); assert.equal(run(fixture.path, 'git', 'tag', '--list'), ''); assert.match(output.join('\n'), /No tag created/u); assert.match(output.join('\n'), /Next gate: independent Change Review/u);
+  assert.match(output.join('\n'), /endpoint sha256:/u); assert.doesNotMatch(output.join('\n'), new RegExp(fixture.remote.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'), 'u'));
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
 });
 
