@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rename, rm, symlink, writeFile } fro
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { acquirePrivateRelease, createGitHubReadAdapter, highestStableTag, runSourceFreeSetup } from '../.openspec-kit/bin/private-release-acquisition.mjs';
+import { acquirePrivateRelease, appendPiCompatibility, createGitHubReadAdapter, highestStableTag, runSourceFreeSetup } from '../.openspec-kit/bin/private-release-acquisition.mjs';
 import { publicFailureDiagnostic } from '../.openspec-kit/bin/osgk.mjs';
 import { createTargetLease, validateTargetLease } from '../.openspec-kit/bin/osgk.mjs';
 import { resolveInstalledTarget } from '../.openspec-kit/bin/osgk-upgrade.mjs';
@@ -29,6 +29,27 @@ before(async () => {
 after(async () => { await rm(fixtureRoot, { recursive: true, force: true }); });
 
 test('stable selection is deterministic', () => { assert.equal(highestStableTag(['v1.2.0', 'v2.0.0-rc1', 'v1.10.0', 'noise']), 'v1.10.0'); });
+
+test('one post-operation hook presents Pi advice without repeating or mutating Kit journeys', async () => {
+  for (const item of [
+    { route: 'install', status: 'success', recommendation: 'install' },
+    { route: 'upgrade', status: 'success', recommendation: 'upgrade' },
+    { route: 'already-current', status: 'already-current', recommendation: 'none' },
+    { route: 'install', status: 'success', recommendation: null, piStatus: 'skipped' },
+    { route: 'upgrade', status: 'success', recommendation: 'indeterminate', piStatus: 'indeterminate' },
+  ]) {
+    const checkpoint = { checkpoint: 'unchanged' }; const output = []; let inspections = 0;
+    const result = await appendPiCompatibility({
+      result: { status: item.status, route: item.route, checkpoint }, sourceRoot: '/unused', target: '/target', output: (line) => output.push(line),
+      compatibility: {
+        async inspectPiCompatibility() { inspections += 1; return { status: item.piStatus ?? (item.recommendation === 'none' ? 'ready' : 'action-required'), recommendation: item.recommendation, instruction: ['install', 'upgrade'].includes(item.recommendation) ? 'pi install exact-source@tag' : null }; },
+        renderPiCompatibility(value) { return `Pi recommendation: ${value.recommendation ?? 'skipped'}`; },
+      },
+    });
+    assert.equal(inspections, 1); assert.equal(result.checkpoint, checkpoint); assert.equal(result.piCompatibility.recommendation, item.recommendation);
+    assert.deepEqual(output, [`Pi recommendation: ${item.recommendation ?? 'skipped'}`]);
+  }
+});
 
 test('bounded acquisition preserves tag and predecessor truth without unrelated history', async () => {
   const adapter = Object.freeze({ endpoint: 'https://github.com/Domestic0641/openspec-governance-kit.git', async identify() { return { host: 'github.com', account: 'fixture', endpoint: this.endpoint, fingerprint: 'fixture-fingerprint' }; }, advertise() { return run(fixtureRoot, 'git', 'ls-remote', '--tags', remote); }, fetch(root, refspecs) { run(root, 'git', 'fetch', '--no-write-fetch-head', '--no-tags', remote, ...refspecs); } });

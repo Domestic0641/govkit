@@ -4,7 +4,7 @@ import { access, chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, terminalLoginConfirmation, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
+import { assessPiReleaseBinding, calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, terminalLoginConfirmation, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
 import { assertAuthenticationStable, authenticationGitOptions, discoverGitHubCliAuthentication, parseCanonicalEndpoint, publicAuthenticationIdentity, qualifyReleaseAuthentication, revalidateAuthentication, sanitizeAuthenticationDetails, sealAuthenticationContext } from '../scripts/release-auth.mjs';
@@ -211,6 +211,35 @@ test('source-facing setup documents retain automatic release selection', async (
 test('release command passes its resolved predecessor to qualification', async () => {
   const command = await readFile(join(process.cwd(), 'osgk-release'), 'utf8');
   assert.match(command, /runRelease\(\{ tag: choices\[bump\], bump, baseline: base, publish: true/u);
+});
+
+test('Pi release binding rejects the stale-extension regression without publication fixtures', () => {
+  const source = 'git:github.com/Domestic0641/openspec-governance-kit'; const candidateTag = 'v9.8.7';
+  const protocol = { plugin: { source, tag: candidateTag, installSpec: `${source}@${candidateTag}` } };
+  assert.deepEqual(assessPiReleaseBinding({ changedPaths: ['README.md'], candidateTag, protocol }), { changed: false });
+  assert.deepEqual(assessPiReleaseBinding({ changedPaths: ['.openspec-kit/pi/package/extensions/index.ts'], candidateTag, protocol, extensionTag: candidateTag }), { changed: true, candidateTag });
+  assert.throws(() => assessPiReleaseBinding({ changedPaths: ['package.json'], candidateTag, protocol: { plugin: { ...protocol.plugin, tag: 'v9.8.6', installSpec: `${source}@v9.8.6` } }, extensionTag: candidateTag }), (error) => error.code === 'pi-release-binding-mismatch');
+  assert.throws(() => assessPiReleaseBinding({ changedPaths: ['package.json'], candidateTag, protocol: { plugin: { ...protocol.plugin, installSpec: `${source}@v9.8.6` } }, extensionTag: candidateTag }), (error) => error.code === 'pi-release-binding-mismatch');
+  assert.throws(() => assessPiReleaseBinding({ changedPaths: ['package.json'], candidateTag, protocol, extensionTag: 'v9.8.6' }), (error) => error.code === 'pi-release-binding-mismatch');
+});
+
+test('Pi release mismatch refuses before candidate tag creation', async () => {
+  const fixture = await repo('pi-binding-refusal');
+  run(fixture.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'published');
+  run(fixture.path, 'git', 'push', '-q', 'origin', 'refs/tags/v1.0.0:refs/tags/v1.0.0');
+  await mkdir(join(fixture.path, '.openspec-kit/config'), { recursive: true });
+  await mkdir(join(fixture.path, '.openspec-kit/pi/package/extensions'), { recursive: true });
+  const source = 'git:github.com/Domestic0641/openspec-governance-kit';
+  await writeFile(join(fixture.path, '.openspec-kit/config/pi-isolated-review-protocol.json'), JSON.stringify({ plugin: { source, tag: 'v1.0.0', installSpec: `${source}@v1.0.0` } }));
+  await writeFile(join(fixture.path, '.openspec-kit/pi/package/extensions/index.ts'), 'const PLUGIN_TAG = "v1.0.0";\n');
+  run(fixture.path, 'git', 'add', '.');
+  run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'change Pi extension');
+  await assert.rejects(
+    () => runRelease({ cwd: fixture.path, tag: 'v1.1.0', baseline: 'v1.0.0', publish: true, checks: fastChecks, authentication: fixture.authentication, confirm: async () => assert.fail('must refuse before confirmation'), output() {} }),
+    (error) => error.code === 'pi-release-binding-mismatch',
+  );
+  assert.equal(run(fixture.path, 'git', 'tag', '--list', 'v1.1.0'), '');
+  assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list', 'v1.1.0'), '');
 });
 
 test('documented selector chooses the highest stable annotated tag automatically', async () => {

@@ -110,6 +110,39 @@ export function versionChoices(base) {
   return Object.fromEntries(['patch', 'minor', 'major'].map((bump) => [bump, calculateVersion(base, bump)]));
 }
 
+const PI_RELEASE_PATHS = Object.freeze(['package.json', '.openspec-kit/pi/package/extensions']);
+
+export function assessPiReleaseBinding({ changedPaths, candidateTag, protocol, extensionTag }) {
+  const changed = changedPaths.some((path) => path === 'package.json' || path.startsWith('.openspec-kit/pi/package/extensions/'));
+  if (!changed) return { changed: false };
+  const expectedInstallSpec = protocol?.plugin?.source && candidateTag ? `${protocol.plugin.source}@${candidateTag}` : null;
+  if (protocol?.plugin?.tag !== candidateTag || protocol?.plugin?.installSpec !== expectedInstallSpec || extensionTag !== candidateTag) {
+    throw releaseError('pi-release-binding-mismatch', {
+      candidateTag, protocolTag: protocol?.plugin?.tag ?? null, extensionTag: extensionTag ?? null, phase: 'Pi release binding',
+      guidance: `Set the Pi compatibility protocol and extension self-tag to ${candidateTag}, then rerun release qualification.`,
+    });
+  }
+  return { changed: true, candidateTag };
+}
+
+export async function validatePiReleaseBinding(cwd, { baseline, candidateTag }) {
+  if (!baseline) throw releaseError('release-baseline-required');
+  validateTag(candidateTag);
+  const changedText = await git(cwd, 'diff', '--name-only', baseline, '--', ...PI_RELEASE_PATHS);
+  const changedPaths = changedText.split('\n').filter(Boolean);
+  if (!changedPaths.length) return { changed: false };
+  let protocol;
+  try { protocol = JSON.parse(await readFile(join(cwd, '.openspec-kit/config/pi-isolated-review-protocol.json'), 'utf8')); }
+  catch { throw releaseError('pi-release-binding-invalid', { phase: 'Pi release binding', guidance: 'Restore the valid Pi compatibility protocol, then rerun release qualification.' }); }
+  let extensionTag;
+  try {
+    const extension = await readFile(join(cwd, '.openspec-kit/pi/package/extensions/index.ts'), 'utf8');
+    extensionTag = /const PLUGIN_TAG = "(v[0-9]+\.[0-9]+\.[0-9]+)";/u.exec(extension)?.[1];
+  } catch {}
+  if (!extensionTag) throw releaseError('pi-release-binding-invalid', { phase: 'Pi release binding', guidance: 'Restore the Pi extension self-tag, then rerun release qualification.' });
+  return assessPiReleaseBinding({ changedPaths, candidateTag, protocol, extensionTag });
+}
+
 export async function selectReleaseTag(cwd, { bump = 'minor', remote = 'origin', output = console.log, authentication } = {}) {
   if (!['patch', 'minor', 'major'].includes(bump)) throw releaseError('invalid-version-selection');
   const base = await discoverCanonicalVersion(cwd, { remote, authentication }); const tag = calculateVersion(base, bump);
@@ -259,6 +292,7 @@ export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', pub
     const selection = tag ? null : await selectReleaseTag(resolvedCwd, { bump, remote, output, authentication: authContext });
     const selectedTag = tag ?? selection.tag;
     const selectedBaseline = baseline ?? selection?.base;
+    if (selectedBaseline) await validatePiReleaseBinding(resolvedCwd, { baseline: selectedBaseline, candidateTag: selectedTag });
     let state = await inspectSource(resolvedCwd, selectedTag, { remote, allowLocalConflict: publish, authentication: authContext });
     if (!publish) return { phase: 'qualified', state: await qualifyCandidate(state, { output, checks, baseline: selectedBaseline }) };
     if (!confirm) throw releaseError('publication-authority-required');

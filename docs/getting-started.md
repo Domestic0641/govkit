@@ -71,6 +71,21 @@ upgrade, `already-current`, or unsupported. `Already-current` asks for no
 approval and writes nothing. If the launcher cannot bind one containing root,
 use external bootstrap instead.
 
+## Install or upgrade the optional Pi extension
+
+After installation or upgrade, setup checks Pi when it is available and prints
+one human-readable result: install, upgrade, no action, or an honest
+indeterminate state. It never changes the user-level Pi package automatically.
+Run the exact `pi install` command it recommends, then verify from the project:
+
+```sh
+node .openspec-kit/bin/pi-compatibility-preflight.mjs
+```
+
+Use `--json` only when another tool needs the structured result. Pi users also
+need the required Pi version and an authenticated `openai-codex` provider; the
+preflight reports version incompatibility without changing global state.
+
 ## If setup stops
 
 Authentication, immutable selection, acquisition, verification, target

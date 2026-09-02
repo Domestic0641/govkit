@@ -20,6 +20,8 @@ authority, lifecycle, and handoff rules.
 Prerequisites are Git, GitHub CLI access to the private canonical repository,
 Node.js 22 or newer, and exact OpenSpec 1.8.0. The Kit is not published to an
 npm registry, and installation does not require a retained source checkout.
+Pi is optional. If you use Pi, setup checks whether the separately installed
+OSGK extension is absent, outdated, or current and prints the exact action.
 
 Choose the option that matches your project:
 

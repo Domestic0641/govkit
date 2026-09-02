@@ -69,6 +69,14 @@ affected integration family while delivering a change that alters its named
 risk boundary, or run `./osgk-test --integration` deliberately. No tag is
 created locally or remotely during qualification.
 
+If root `package.json` or `.openspec-kit/pi/package/extensions/**` changed from
+the canonical predecessor, qualification also requires the Pi compatibility
+protocol requirement and extension self-tag to identify the candidate, with
+the exact install command derived from that tag. This check runs before
+candidate-tag creation. Documentation and tests own no additional version; a
+release with no Pi runtime/package change retains the previously reviewed Pi
+tag.
+
 If qualification fails, fix the reported problem through its governed workflow
 and rerun the command. Do not publish evidence from a failed or stale candidate.
 

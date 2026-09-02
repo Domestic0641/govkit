@@ -23,6 +23,11 @@ upgrade plan and requires `approve` before mutation. An exact current release
 returns `already-current` without approval or writes. If binding or recognition
 fails, follow the installed [upgrade and recovery orientation](docs/getting-started.md).
 
+After `upgrade` or `already-current`, the launcher checks the optional Pi
+extension when Pi is available. It prints a human-readable install, upgrade, or
+no-action result and any exact command you must run separately; it never changes
+your user-level Pi package.
+
 The supported source release is the newest canonical stable annotated tag, selected automatically.
 The project does not need a retained Governance Kit source checkout, package,
 or registry identity.

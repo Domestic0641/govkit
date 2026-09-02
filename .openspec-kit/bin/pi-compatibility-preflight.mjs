@@ -9,42 +9,60 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnS
   try {
     protocol = JSON.parse(await readFile(resolve(cwd, '.openspec-kit/config/pi-isolated-review-protocol.json'), 'utf8'));
   } catch {
-    return result('incompatible', null, 'compatible-osgk-protocol-unavailable');
+    return result('indeterminate', null, 'compatible-osgk-protocol-unavailable');
   }
   if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v1' || !protocol?.plugin?.installSpec || !protocol?.plugin?.source || !protocol?.plugin?.tag) {
-    return result('incompatible', protocol, 'compatible-osgk-protocol-invalid');
+    return result('indeterminate', protocol, 'compatible-osgk-protocol-invalid');
   }
   const versionRun = run('pi', ['--version'], { cwd, encoding: 'utf8' });
-  if (versionRun.status !== 0) return result('missing', protocol, 'pi-unavailable');
+  if (versionRun.error?.code === 'ENOENT') return result('skipped', protocol, 'pi-unavailable');
+  if (versionRun.status !== 0) return result('indeterminate', protocol, 'pi-version-unavailable');
   const piVersion = String(versionRun.stdout ?? '').trim();
-  if (piVersion !== protocol.piVersion) return result('incompatible', protocol, 'pi-version-mismatch', piVersion);
+  if (piVersion !== protocol.piVersion) return result('indeterminate', protocol, 'pi-version-mismatch', piVersion);
   const listRun = run('pi', ['list', '--no-approve'], { cwd, encoding: 'utf8' });
-  if (listRun.status !== 0) return result('incompatible', protocol, 'pi-package-list-unavailable', piVersion);
+  if (listRun.status !== 0) return result('indeterminate', protocol, 'pi-package-list-unavailable', piVersion);
   const lines = String(listRun.stdout ?? '').split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
-  if (!lines.some((line) => line === protocol.plugin.installSpec || line.includes(protocol.plugin.installSpec))) {
-    return result('missing', protocol, 'plugin-missing-or-incompatible', piVersion);
-  }
-  return result('ready', protocol, null, piVersion);
+  const canonical = lines.filter((line) => line.includes(protocol.plugin.source));
+  if (!canonical.length) return result('action-required', protocol, 'plugin-absent', piVersion, 'install');
+  if (canonical.length !== 1 || !canonical[0].startsWith(`${protocol.plugin.source}@`)) return result('indeterminate', protocol, 'plugin-state-ambiguous', piVersion);
+  if (!/^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(canonical[0].slice(protocol.plugin.source.length + 1))) return result('indeterminate', protocol, 'plugin-state-invalid', piVersion);
+  if (canonical[0] === protocol.plugin.installSpec) return result('ready', protocol, null, piVersion, 'none');
+  return result('action-required', protocol, 'plugin-version-mismatch', piVersion, 'upgrade');
 }
 
-function result(status, protocol, reason, piVersion = null) {
-  const installSpec = protocol?.plugin?.installSpec ?? 'git:github.com/Domestic0641/openspec-governance-kit@v1.5.4';
+function result(status, protocol, reason, piVersion = null, recommendation = 'indeterminate') {
+  if (status === 'skipped') recommendation = null;
+  const installSpec = protocol?.plugin?.installSpec ?? null;
   return {
     schema: 'osgk-pi-compatibility-preflight/v1',
     status,
     reason,
+    recommendation,
     piVersion,
     requiredPiVersion: protocol?.piVersion ?? null,
     plugin: protocol?.plugin ? { source: protocol.plugin.source, tag: protocol.plugin.tag, installSpec } : null,
     protocolRevision: protocol?.contractRevision ?? null,
     cwdQualified: Boolean(protocol),
-    instruction: status === 'ready' ? null : `pi install ${installSpec}`,
+    instruction: ['install', 'upgrade'].includes(recommendation) && installSpec ? `pi install ${installSpec}` : null,
     removeInstruction: `pi remove git:github.com/Domestic0641/openspec-governance-kit`,
   };
 }
 
+export function renderPiCompatibility(value) {
+  if (value.recommendation === 'install') return `Pi extension installation recommended.\nRun:\n${value.instruction}`;
+  if (value.recommendation === 'upgrade') return `Pi extension upgrade recommended.\nInstalled package does not match required ${value.plugin?.tag ?? 'version'}.\nRun:\n${value.instruction}`;
+  if (value.recommendation === 'none') return 'Pi extension is current.\nNo action required.';
+  if (value.status === 'skipped') return 'Pi extension check skipped: Pi is not installed or unavailable.';
+  return `Pi extension compatibility could not be determined${value.reason ? `: ${value.reason}` : '.'}`;
+}
+
+export function formatPiCompatibility(value, { structured = false } = {}) {
+  return structured ? JSON.stringify(value, null, 2) : renderPiCompatibility(value);
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
   const value = await inspectPiCompatibility();
-  process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
-  process.exitCode = value.status === 'ready' ? 0 : 1;
+  if (process.argv.length > 3 || (process.argv[2] && process.argv[2] !== '--json')) throw new Error('usage: pi-compatibility-preflight.mjs [--json]');
+  process.stdout.write(`${formatPiCompatibility(value, { structured: process.argv[2] === '--json' })}\n`);
+  process.exitCode = ['ready', 'skipped'].includes(value.status) ? 0 : 1;
 }

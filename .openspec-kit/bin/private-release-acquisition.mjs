@@ -168,7 +168,11 @@ export async function runSourceFreeSetup({ target, adapter, temporaryParent, exp
   output(`Frozen release: ${acquired.identity.selectedTag} (${acquired.identity.commit}, tree ${acquired.identity.tree})`);
   output(`Authenticated identity: ${acquired.identity.host}/${acquired.identity.account}`);
   let result;
-  try { await validateTargetLease(targetLease); result = await runBootstrap({ target: targetLease.root, targetLease, sourceRoot: acquired.root, topology: { kind: 'direct' }, interaction, output }); }
+  try {
+    await validateTargetLease(targetLease);
+    result = await runBootstrap({ target: targetLease.root, targetLease, sourceRoot: acquired.root, topology: { kind: 'direct' }, interaction, output });
+    result = await appendPiCompatibility({ result, sourceRoot: acquired.root, target: result.target ?? targetLease.root, output });
+  }
   catch (error) { result = { error }; }
   const cleanup = await acquired.cleanup();
   if (!cleanup.removed) {
@@ -176,6 +180,21 @@ export async function runSourceFreeSetup({ target, adapter, temporaryParent, exp
   }
   if (result.error) throw result.error;
   return { ...result, acquisition: acquired.identity, cleanup: 'removed' };
+}
+
+export async function appendPiCompatibility({ result, sourceRoot, target, output = () => {}, compatibility } = {}) {
+  if (!['success', 'already-current'].includes(result?.status)) return result;
+  let api = compatibility;
+  try {
+    api ??= await import(pathToFileURL(join(sourceRoot, '.openspec-kit/bin/pi-compatibility-preflight.mjs')).href);
+    const value = await api.inspectPiCompatibility({ cwd: target });
+    output(api.renderPiCompatibility(value));
+    return { ...result, piCompatibility: value };
+  } catch {
+    const value = { schema: 'osgk-pi-compatibility-preflight/v1', status: 'indeterminate', reason: 'pi-compatibility-check-unavailable', recommendation: 'indeterminate', instruction: null };
+    output('Pi extension compatibility could not be determined: pi-compatibility-check-unavailable');
+    return { ...result, piCompatibility: value };
+  }
 }
 
 async function main() {

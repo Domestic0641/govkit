@@ -22,6 +22,9 @@ files to perform setup or repair.
 
 For qualified Pi support, install the required Pi runtime separately and
 authenticate the `openai-codex` provider. Run
-`node .openspec-kit/bin/pi-compatibility-preflight.mjs` in the project; Toolkit
-Sync does not install Pi packages, authenticate providers, grant trust, or
-change global Pi settings.
+`node .openspec-kit/bin/pi-compatibility-preflight.mjs` in the project. Its
+normal output says whether to install, upgrade, or take no action and prints an
+exact command when needed. Use `--json` for structured output. The repository
+upgrade launcher runs this same read-only check after `upgrade` and
+`already-current`; it does not install Pi packages, authenticate providers,
+grant trust, or change global Pi settings.

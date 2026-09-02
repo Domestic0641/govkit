@@ -20,12 +20,16 @@ qualitative model guidance, not a timer or frequency guarantee. Isolated Stage
 1 and Fresh Reader sessions disable extensions and retain only their fixed
 role prompts, so they do not inherit this guidance.
 
-Install only the exact version required by that project's Pi compatibility
-preflight:
+From the compatible OSGK project, ask its preflight whether this user-level
+package needs installation or upgrade:
 
 ```sh
-pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.4
+node .openspec-kit/bin/pi-compatibility-preflight.mjs
 ```
+
+Run the exact `pi install` command only when the human-readable result
+recommends it. The compatibility protocol—not this README—owns the required
+immutable tag.
 
 Pi extensions execute with user permissions. Review this package before
 installing it. Remove it with `pi remove git:github.com/Domestic0641/openspec-governance-kit`.

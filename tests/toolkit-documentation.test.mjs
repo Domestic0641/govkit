@@ -33,13 +33,19 @@ test('root docs own complete guides and one installed page links to GitHub', asy
   }
   for (const pattern of [/## Understand how it works/u, /## Install or upgrade/u, /Prerequisites are Git/u, /Create a project and install/u, /Install into an existing project/u, /Upgrade an installed project/u, /## Find the right guide/u]) assert.match(rootReadme, pattern);
   assert.match(rootReadme, /source-free commands/u);
+  assert.match(rootReadme, /Pi is optional/u);
   for (const pattern of [/## Upgrade or confirm this project/u, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u, /`already-current` without approval or writes/u, /five actions/u, /## Install the Kit in another project/u]) assert.match(installedReadme, pattern);
   for (const pattern of [/contained\ngeneration canary/u, /No\nsecond target-read approval/u, /v1 record/u, /v2 record/u, /current branch is normal/u, /verified checkpoint/u, /`already-current`/u, /without a mutation plan/u, /acquisition-cleanup-uncertain/u]) assert.match(setup, pattern);
   assert.match(installedGuide, /https:\/\/github\.com\/Domestic0641\/openspec-governance-kit/u);
   assert.match(installedGuide, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u);
+  assert.match(installedGuide, /normal output says whether to install, upgrade, or take no action/u);
+  assert.match(guide, /## Install or upgrade the optional Pi extension/u);
+  assert.match(guide, /pi-compatibility-preflight\.mjs/u);
+  assert.match(await readFile('.openspec-kit/pi/package/README.md', 'utf8'), /compatibility protocol—not this README—owns/u);
   assert.doesNotMatch(installedGuide, /git clone|git checkout|for-each-ref|release-selection procedure/isu);
   await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-setup.md', 'utf8'), /ENOENT/u);
   assert.match(await readFile('docs/release-readiness.md', 'utf8'), /\.\/osgk-release\n/u);
+  assert.match(await readFile('docs/release-readiness.md', 'utf8'), /protocol requirement and extension self-tag/u);
 });
 
 test('release ownership and automatic supported selector stay coherent', async () => {

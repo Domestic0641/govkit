@@ -159,7 +159,7 @@ test('Pi package and project protocol expose one exact native boundary', () => {
   assert.deepEqual(Object.keys(packageManifest.pi), ['extensions']);
   assert.equal(packageManifest.dependencies['pi-web-access'], '0.27.0');
   assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
-  assert.equal(protocol.plugin.tag, 'v1.5.4');
+  assert.match(source, new RegExp(`const PLUGIN_TAG = "${protocol.plugin.tag.replaceAll('.', '\\.')}";`, 'u'));
   assert.equal(protocol.piVersion, '0.84.4');
   assert.match(source, /assertCompatibleProject/u);
   assert.doesNotMatch(toolkitSync, /PI_EXTENSION_SOURCE/u);
@@ -267,18 +267,34 @@ test('adapter disposes a session that resolves after setup timeout', async () =>
   assert.equal(lateDisposals, 1);
 });
 
-test('Pi compatibility preflight reports exact readiness without global mutation', async () => {
-  const { inspectPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
-  const calls = [];
-  const run = (command, args) => {
-    calls.push([command, args]);
-    if (args[0] === '--version') return { status: 0, stdout: '0.84.4\n' };
-    return { status: 0, stdout: 'git:github.com/Domestic0641/openspec-governance-kit@v1.5.4\n' };
-  };
-  const ready = await inspectPiCompatibility({ cwd: process.cwd(), run });
-  assert.equal(ready.status, 'ready');
-  assert.deepEqual(calls, [['pi', ['--version']], ['pi', ['list', '--no-approve']]]);
-  const missing = await inspectPiCompatibility({ cwd: process.cwd(), run: (command, args) => args[0] === '--version' ? { status: 0, stdout: '0.84.4\n' } : { status: 0, stdout: 'No packages installed.\n' } });
-  assert.equal(missing.status, 'missing');
-  assert.equal(missing.instruction, 'pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.4');
+test('Pi compatibility preflight reports one human-readable action without global mutation', async () => {
+  const { formatPiCompatibility, inspectPiCompatibility, renderPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+  const source = 'git:github.com/Domestic0641/openspec-governance-kit';
+  const cases = [
+    { name: 'absent', list: 'No packages installed.\n', status: 'action-required', recommendation: 'install', text: /installation recommended/u },
+    { name: 'outdated', list: `${source}@v1.5.4\n`, status: 'action-required', recommendation: 'upgrade', text: /upgrade recommended/u },
+    { name: 'current', list: `${source}@${protocol.plugin.tag}\n`, status: 'ready', recommendation: 'none', text: /No action required/u },
+    { name: 'unavailable', versionError: Object.assign(new Error('spawn pi ENOENT'), { code: 'ENOENT' }), versionStatus: null, status: 'skipped', recommendation: null, text: /check skipped/u },
+    { name: 'broken Pi', versionStatus: 2, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
+    { name: 'unreadable', listStatus: 1, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
+    { name: 'prefixed', list: `prefix ${source}@${protocol.plugin.tag} suffix\n`, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
+    { name: 'malformed', list: `${source}@not-a-tag\n`, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
+    { name: 'duplicate', list: `${source}@${protocol.plugin.tag}\n${source}@${protocol.plugin.tag}\n`, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
+  ];
+  for (const item of cases) {
+    const calls = [];
+    const run = (command, args) => {
+      calls.push([command, args]);
+      if (args[0] === '--version') return { status: item.versionStatus ?? 0, stdout: '0.84.4\n', error: item.versionError };
+      return { status: item.listStatus ?? 0, stdout: item.list ?? '' };
+    };
+    const value = await inspectPiCompatibility({ cwd: process.cwd(), run });
+    assert.equal(value.status, item.status, item.name);
+    assert.equal(value.recommendation, item.recommendation, item.name);
+    assert.match(renderPiCompatibility(value), item.text, item.name);
+    assert.equal(value.instruction !== null, ['install', 'upgrade'].includes(item.recommendation), item.name);
+    assert.deepEqual(calls.map((call) => call[0]), calls.map(() => 'pi'), item.name);
+    assert.equal(formatPiCompatibility(value), renderPiCompatibility(value), item.name);
+    assert.deepEqual(JSON.parse(formatPiCompatibility(value, { structured: true })), value, item.name);
+  }
 });
