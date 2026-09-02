@@ -2,7 +2,10 @@
 
 ## Automated Evidence 1: Credential routes are selected and contained
 
-- **Result:** `passed` within deterministic fixture conditions.
+- **Review result:** `inconclusive` for authenticated actor identity and route
+  reuse, and `contradicted` for the reviewed no-persistence and repository-
+  scoped responder claims at delivery `a0ab7f5`. Review Finding 1–3 require
+  correction and replacement proof.
 - **Behavior exercised:** `tests/release-command.test.mjs` covers credential-free
   HTTPS, SSH URL, and SSH scp-form parsing; stable endpoint fingerprints;
   incompatible and ambiguous route selection; environment-token, helper, CLI,
@@ -31,7 +34,10 @@
 
 ## Automated Evidence 2: Failures are early, actionable, and secret-safe
 
-- **Result:** `passed` within deterministic fixture and inspection conditions.
+- **Review result:** `contradicted` for private-endpoint disclosure and drift-
+  failure cleanup, and otherwise `inconclusive` for production authentication
+  failures at delivery `a0ab7f5`. Review Finding 1, 4, and 5 require correction
+  and replacement proof.
 - **Behavior exercised:** Sentinel credentials and a private repository locator
   were used against route ambiguity, rejected credential-bearing endpoints,
   hostile helper output, drift, responder cleanup, rejected push, ambiguous
@@ -54,7 +60,9 @@
 
 ## Automated Evidence 3: Existing release guarantees remain coherent
 
-- **Result:** `passed` within repository test conditions.
+- **Review result:** `supported within repository test conditions` for legacy
+  local-release guarantees only. It does not establish HTTPS or SSH
+  authentication behavior.
 - **Observed commands:**
   - `./osgk-test --integration` passed 45 of 45 integration tests, including
     release-command publication, post-attempt comparison, callback containment,
