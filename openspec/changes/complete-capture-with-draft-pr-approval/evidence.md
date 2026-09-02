@@ -50,3 +50,11 @@ Stage 2 received no supplied Feedback Item and no Stage 1 Review Finding, so no 
 ## Review checkpoint
 
 Concurrent commits made the `execute:` delivery checkpoint immutable before its review record could be amended. Owner Direction `make a new commit` authorized this record-only `review:` successor. The delivery and intervening unrelated commits remain unchanged.
+
+## Bounded wording correction
+
+- **Authority:** Owner Direction `rewrite all those changes in simple, succinct language`.
+- **Scope:** Simplified only the wording added by this change in the shared standard, Capture skill, owner guide, and their existing focused assertions. The two-decision workflow, preview fields, ordered publication sequence, unchanged-preview approval, changed-detail stop, `Approval required` handoff, and separate-effect gates are unchanged.
+- **Documentation evaluation:** The revised text uses shorter sentences and direct verbs, keeps the owner journey in chronological order, and leaves detailed rules with the shared standard. No new concept, mechanism, or document was added.
+- **Observed checks:** The 11 focused improvement/adaptive tests and 2 distribution tests passed. OpenSpec 1.8.0 preflight and strict validation passed, and `git diff --check` passed.
+- **Review effect:** This correction invalidates the prior review only for the changed wording and matching assertions. The plan, delta applicability, implementation structure, and other evidence remain unchanged. A bounded Change Review recheck remains required.

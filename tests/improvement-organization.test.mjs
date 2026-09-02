@@ -66,7 +66,7 @@ test('capture and disposition contracts define intent, collisions, and dating', 
   assert.match(contract, /Interest, deferral, or agreement to revisit is not capture approval/);
   assert.match(contract, /does not make it approved strategy/);
   assert.match(contract, /material mismatch stops every later or remote\s+effect/);
-  assert.match(contract, /separate remote authorization[\s\S]*Never infer permission/);
+  assert.match(contract, /remote authorization rules[\s\S]*Never infer permission/);
   assert.ok(contract.indexOf('Choose the repository before capture') < contract.indexOf('Confirm and checkpoint a capture'));
   assert.match(contract, /creating or enhancing a packet/);
   assert.match(contract, /Domestic0641\/openspec-governance-kit/);
@@ -78,7 +78,7 @@ test('capture and disposition contracts define intent, collisions, and dating', 
   assert.match(ownerRoute, /including packets found in the Kit repository[\s\S]*local `main`/);
   assert.match(ownerRoute, /Local approval never authorizes a remote action/);
   assert.match(ownerRoute, /fork[\s\S]*owner[\s\S]*head repository and branch[\s\S]*canonical base[\s\S]*maintainer-edit setting/);
-  assert.match(ownerRoute, /Enabling maintainer edits needs explicit approval/);
+  assert.match(ownerRoute, /Maintainer edits, cleanup, merge, and lifecycle effects need separate approval/);
   assert.match(ownerRoute, /commit it in the canonical checkout[\s\S]*open draft pull request[\s\S]*history-preserving commit/);
   assert.match(ownerRoute, /withheld or fails[\s\S]*remaining copy and completed action/);
   assert.match(skill, /repository-selection rule/);
@@ -149,18 +149,18 @@ test('Governance Kit capture continues from its checkpoint to one exact publicat
   const checkpoint = markdownSection(standard, 'Confirm and checkpoint a capture');
   const remoteRoute = markdownSection(standard, 'Choose the repository before capture');
 
-  assert.match(checkpoint, /successful local checkpoint is intermediate:[\s\S]*continue directly to the exact remote preview/);
-  assert.match(checkpoint, /perform no remote mutation[\s\S]*`Approval required` rather than `Complete`/);
-  assert.match(remoteRoute, /ordered branch-push then draft-pull-request sequence/);
-  assert.match(remoteRoute, /One separate exact owner approval is sufficient[\s\S]*every previewed detail remains unchanged/);
-  assert.match(remoteRoute, /detail changes[\s\S]*stop before the changed effect[\s\S]*revised preview/);
-  assert.match(remoteRoute, /maintainer edits[\s\S]*Cleanup, merge, and lifecycle effects[\s\S]*retain their own/);
+  assert.match(checkpoint, /continue from the local checkpoint to the exact\s+remote preview/);
+  assert.match(checkpoint, /make\s+no remote change[\s\S]*`Approval required`, not `Complete`/);
+  assert.match(remoteRoute, /order: push the branch, then create or update the draft pull request/);
+  assert.match(remoteRoute, /One exact owner approval covers this sequence if the preview does not change/);
+  assert.match(remoteRoute, /detail changes[\s\S]*stop before the remote effect[\s\S]*revised preview/);
+  assert.match(remoteRoute, /Maintainer edits, cleanup, merge, and lifecycle effects need separate approval/);
 
-  assert.match(skill, /checkpoint as intermediate[\s\S]*continue immediately to Step 11/);
-  assert.match(skill, /One exact approval is sufficient[\s\S]*complete unchanged previewed sequence/);
-  assert.match(skill, /approval is absent[\s\S]*perform no remote mutation[\s\S]*`Approval required`/);
-  assert.match(guide, /checkpoint completes the first decision[\s\S]*second decision/);
-  assert.match(guide, /One exact approval is sufficient[\s\S]*details remain unchanged/);
+  assert.match(skill, /continue to Step 11 after the checkpoint/);
+  assert.match(skill, /One exact approval covers this sequence if the preview does not change/);
+  assert.match(skill, /Without approval, make no remote change and return `Approval required`/);
+  assert.match(guide, /this completes the first decision[\s\S]*second decision/);
+  assert.match(guide, /One exact approval covers both steps if the preview does not change/);
 });
 
 test('known disposition cleanup leaves its archived packet intact and linked', async () => {
