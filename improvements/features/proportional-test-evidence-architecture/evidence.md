@@ -318,6 +318,77 @@ delivery for any family proposed for consolidation, retirement, or tier
 movement. Invocation frequency from hosted CI, reliable cross-platform timing,
 and exact maintenance cost remain unmeasured.
 
+## Bounded family decision pass
+
+This follow-up used the merged inventory rather than recounting the suite. The
+selected tests and implementation owners are unchanged between its `ab36ab7`
+baseline and canonical main `d0425ba`, so its focused timings remain
+decision-sufficient. Accepted specifications, source, operator documentation,
+and targeted history were inspected only for the families below.
+
+The principal accepted-contract traces are the Toolkit setup and release
+guides, the OpenSpec runtime-integration and experiment-readiness
+specifications, and the Change Complete archive procedure. Test source was
+used to establish what each family actually executes; commit history was used
+only where it distinguished demonstrated recurrence or prior consolidation
+from an imaginable edge case.
+
+| Family | Protected claim | Credible recurring risk | Unique value | Cheapest faithful level | Recurring-cost signal | Execution trigger | Reconsideration / retirement | Recommendation |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bootstrap: qualification and clean install | The public root command accepts only a qualified canonical full source, obtains exact approval, installs the complete payload into a clean Git project, preserves project-owned `AGENTS.md`, and checkpoints the disclosed result. | Source identity/history, unsafe topology, prompt, payload, or checkpoint defects can make the supported journey unsafe; these boundaries have repeated corrective history. | Toolkit Sync does not prove root-command arguments, canonical-source qualification, disclosure/approval, or the final checkpointed journey. | Intentional integration; deterministic checks remain suitable for pure qualification and rendering helpers. | About 84 seconds for bootstrap overall; clones, Git object/history checks, subprocess/package setup, target repositories, and cleanup. | Changes to bootstrap, source qualification, approval/checkpoint wrappers, distribution payload, or the install engine; release qualification. | Narrow wrapper setup when one complete root-command install remains; retire only with this supported entry path. | **Retain but re-tier; candidate to simplify.** |
+| Bootstrap: recognized upgrade | A supported installation upgrades from qualified source while preserving project-owned surrounding bytes, remotes, approval, and checkpoint state; an exact repeat is already-current. | Upgrade regressions have overwritten or threatened project instructions and can misclassify state or create false checkpoints. | Toolkit Sync proves deeper state and drift rules; bootstrap proves their composition into the supported public upgrade journey. | Intentional integration, retaining one wrapper-level upgrade journey. | The prior isolated journey was about 72 seconds because it installs and then upgrades across repositories and subprocess setup. | Changes to public upgrade routing, managed-block composition, installed-state compatibility, checkpointing, or sync upgrade behavior; release qualification. | Share setup or use a faithful prequalified installed fixture; retire only with the upgrade path. | **Retain but re-tier; candidate to simplify.** |
+| Toolkit Sync: install/distribution | The engine produces exact managed surfaces and tool projections, preserves the allowed project prefix, contains Git/OpenSpec state, and respects the explicit worktree boundary. | Shared manifest, path, projection, containment, and partial-failure defects affect every installer caller and have a long correction history. | It exercises engine plans, hashes, canaries, worktrees, containment, and failure ledgers beyond one happy bootstrap journey. | Affected-surface for pure rules; intentional integration for filesystem, Git, OpenSpec, and recovery boundaries. | About 26 seconds; temporary repositories/worktrees, fake OpenSpec processes, projection, commits, drift, and failure fixtures. | Changes to Toolkit Sync, manifests/fingerprints, projections, state schemas, containment, or bootstrap's engine contract; release qualification. | Narrow a scenario when a deterministic contract fully replaces it; consolidate setup, not distinct drift/worktree/recovery claims. | **Retain; candidate to simplify setup.** |
+| Toolkit Sync: recognized upgrade and recovery | A recognized predecessor upgrades only through authoritative ancestry and unchanged managed state, preserves surrounding project bytes, rejects drift/replay, and reports partial failure truthfully. | Migration and recovery are destructive and stateful; historical upgrade and managed-content corrections demonstrate recurrence. | Bootstrap does not cover predecessor graphs, exact managed surfaces, replay, drift classes, or engine failure containment. A prior change already removed duplicated full journeys here. | Intentional integration, with deterministic classification and plan checks. | Included in the roughly 26-second family; consequential state fixtures dominate maintenance and diagnosis. | Changes to schemas, predecessor evidence, managed surfaces, upgrade/recovery, or supported source history; release qualification. | Move legacy compatibility to release-only when it leaves the supported window; retire with the corresponding route/schema. | **Retain.** Existing consolidation is proportionate. |
+| Release command | Release selects the intended stable predecessor/version, validates the candidate and inventory before mutation, requires exact publication confirmation, contains Git effects, and reconciles immutable remote success truthfully. | Tag selection, range, hook/follow-tag, partial-success, and prompt/process defects can publish or report the wrong artifact; multiple corrections show recurrence. | Installer/distribution tests do not prove publication authority, local/remote tag containment, or immutable partial-success reconciliation. | Release qualification; fast deterministic checks can cover selection and inventory shape while local bare-remote/process cases stay integrated. | About 5 seconds, plus repositories/remotes, prompts, children, failure injection, and release dependency preparation. | Deterministic portions after release/inventory changes; publication integration at release and after Git, prompt, or reconciliation changes. | Narrow behind a smaller stable Git boundary; retire only when a publication mode becomes unsupported. | **Retain but re-tier.** |
+| OpenSpec archive transaction | Completion delegates one guarded OpenSpec transaction: success synchronizes applicable specs and archives; warnings, blockers, collisions, partial state, rollback, and cross-device failure preserve truthful recoverable state. | Archive crosses accepted specs, active changes, process behavior, and filesystem moves. Collision and recovery failures are realistic and destructive. | Lifecycle/topology checks prove rules and links, not upstream mutation, rollback, or filesystem recovery; installers do not synchronize accepted specs. | Intentional integration, also run at release qualification. | About 5 seconds; temporary OpenSpec roots, real CLI processes, snapshots, failure injection, and cleanup. | Changes to Change Complete, OpenSpec compatibility, archive applicability/layout, move/rollback behavior, or supported OpenSpec version; release qualification. | Re-tier failure modes if upstream supplies equivalent stable guarantees; retire only with the delegated archive contract. | **Retain.** |
+| Improvement/topology fixtures | Active packets retain two-class topology and classification; capture/disposition ownership, unique identity, link integrity, and one known historical cleanup remain coherent. | A demonstrated hard-coded packet inventory failed during valid proposal/disposition activity. Topology, exact-source cleanup, owner anchors, and links can still regress. | Dynamic traversal cheaply catches malformed active packets and broken links; one historical identity protects a specific cleanup regression without freezing the full inventory. | Fast deterministic/static. | Under one second; cost is mainly fixture churn and unrelated diagnosis when incidental contents or wording are encoded. | Packet topology/procedure changes and ordinary fast verification. | Replace exact prose with stable anchors/structure; remove a historical identity when its regression becomes impossible or generic proof covers it. | **Retain.** Current inventory is generic; incidental phrase checks are simplify candidates. |
+| OpenSpec preflight | Every governed mutation admits only the exact healthy compatible runtime/root/commands/schema, preserves diagnostics, and supports Windows launcher resolution without identity drift. | Executable drift, malformed output, root ambiguity, Windows `.cmd` launching, and version/command incompatibility have demonstrated correction history. | Static checks cannot prove PATH resolution, executable stability, Windows serialization, subprocess diagnostics, or the real probe sequence. | Affected-surface for pure validators; intentional integration for processes and Windows launch behavior. | About 13.5 seconds; temporary executables, many process probes, and platform-specific fixtures. | Changes to preflight, compatibility config, OpenSpec support, generated integration, mutation owners, or Windows processing; release qualification. | Split pure checks only while one complete process route remains; retire version/platform cases when support is removed. | **Retain but re-tier.** |
+| Experiment readiness: accepted contracts | The method rejects malformed/unqualified evidence, preserves provenance and privacy, distinguishes runtime identities, records assignments first, enforces one terminal state, admits only complete safe checked comparisons, and bounds immutable recovery. | These are accepted experiment-integrity and truthful-evidence contracts; guidance regression can admit invalid evidence although OSGK ships no experiment runtime. | Structural checks prove ownership/projection; focused known answers prove rejection behavior that prose presence alone does not. | Fast structural and focused deterministic examples, not a generic experiment model. | About 0.16 seconds, but 506 test/fixture lines create conceptual drift and maintenance burden. | Changes to readiness standards, walkthrough, lifecycle projection, or accepted examples. | Replace synthetic mechanisms as focused checks cover each contract; retire examples no longer accepted or uniquely protective. | **Candidate to replace with cheaper verification.** |
+| Experiment readiness: generic synthetic runtime | The fake `Generation`, control/treatment aggregation, adapters, scorer pipeline, and broad recovery simulation primarily qualified the apparatus used to develop the rules. | No shipped runtime imports them; an internal synthetic defect can fail without falsifying OSGK product behavior. | It once integrated the proposed protocol, but promoted subclaims can now be protected more directly. | Decision investigation by default; no recurring tier without explicit promotion. | Low elapsed time but material synthetic code, fixture coupling, semantic drift, and diagnosis burden. | Only while a live decision or accepted walkthrough mechanism uniquely depends on it. | Move out of default after focused replacements; retire when no live decision depends on it; requalify if OSGK ships a runtime. | **Candidate to consolidate/simplify, then retire.** |
+
+### Experiment-readiness promotion mapping
+
+The current file interleaves durable structural checks, focused deterministic
+examples, and an end-to-end synthetic experiment. This split is provisional
+and makes no deletion decision.
+
+| Cases or mechanism | Group | Cheapest faithful durable protection | Recommendation |
+| --- | --- | --- | --- |
+| Malformed/missing/mistyped/extra/contradictory response rejection and checked scorer/admission authority | Durable contract | Small table-driven validator/admission known answers tied to the documented example. | Retain but simplify. |
+| Raw-to-derived provenance and claimed-count mismatch | Durable contract | Focused deterministic record-validator cases. | Replace with focused check. |
+| Requested, selected, and observed runtime identity; permission is not observation or waiver | Durable contract | Small truth table plus structural lifecycle-projection check. | Retain but simplify. |
+| Assignment-before-dispatch, schedule completeness, terminal exclusivity, and quarantine | Durable contract | Compact transition-table examples without generic aggregation or a reusable `Generation` product. | Replace broad simulation with focused checks. |
+| Privacy/redaction, containment, and safe incomplete diagnostics | Durable contract | Focused sanitizer and terminal-report known answers plus structural requirements. | Retain but simplify. |
+| Finite immutable recovery, unchanged decisions, predecessor preservation, and envelope escapes | Durable contract | Table-driven recovery-eligibility boundary cases. | Retain but simplify. |
+| Timing gates, partial-adapter boundary, and exact formatting recovery | Durable only while accepted examples retain them | Focused table-driven checks; no composed runtime is necessary. | Retain but simplify; reconsider with the owning example. |
+| Canonical method ownership, lifecycle projection, distribution, proportionality, and bounded authority | Durable contract | Source/link/anchor checks, limiting exact prose to protected meaning. | Retain structural checks; simplify phrase matching. |
+| Fake `Generation`, generic control/treatment comparison, aggregation, adapter/scorer pipeline, and combined route | Synthetic decision apparatus | No ordinary retained substitute beyond the focused promoted contracts above. | Move out of default during replacement; candidate to retire. |
+| Generic measurement selection and decision-changing-result fixtures | Primarily decision apparatus | Static ownership plus one small example unless a live decision needs more. | Consolidate; candidate to retire from this harness. |
+
+### Decision supported by the family evidence
+
+There is now enough evidence to initiate a small reusable Governance Kit
+correction. The exact minimum normative gap is:
+
+> Existing planning and review rules select evidence proportionately while a
+> change is proved, but do not explicitly require a materially expensive
+> retained verification family—or promotion of decision apparatus into
+> permanent product verification—to be justified by its accepted claim,
+> credible recurring risk, unique value, cheapest faithful level, intentional
+> trigger, and reconsideration condition.
+
+The same evidence demonstrates one directly related execution rule: broader
+verification should be required only when a named changed shared assumption,
+component, integration or release boundary, migration risk, test
+infrastructure surface, or comparable risk makes narrower or earlier evidence
+insufficient. Commands, markers, thresholds, and family membership remain
+project-owned.
+
+No registry, quota, score, manifest, per-test form, phase, classifier, or
+orchestration framework is needed. The correction must not preselect test
+removal or weaken installation, upgrade, archive, release, privacy, recovery,
+or platform proof.
+
 ## Counterevidence and limits
 
 - OSGK bootstrap, Toolkit Sync, release, archive, and preflight families protect
@@ -330,12 +401,20 @@ and exact maintenance cost remain unmeasured.
 - Integration and release checks may be necessary despite recurring cost.
 - Test count, file size, runtime, mocking, fixture use, or one unrelated failure
   cannot independently establish duplication or low marginal value.
-- Current research did not produce an exact claim-to-family overlap inventory,
-  reliable isolated timings for every family, coverage provenance, invocation
-  frequency from CI records, or historical cause for every test addition.
+- Current research did not produce coverage provenance, hosted-CI invocation
+  frequency, reliable cross-platform timing, exact maintenance cost, or the
+  historical cause for every individual test addition. Those facts are not
+  needed for the family-level normative decision but may matter to a later
+  project-local implementation choice.
+- Focused validation on `d0425ba` reproduced an unrelated
+  `improvement-organization` failure: its dynamic active-packet scan requires
+  an unquoted classification value, while a separately added active packet
+  uses backticks. The other three topology subtests passed. This is further
+  fixture-coupling evidence, not a failure of this packet enhancement, and no
+  unrelated packet or test was changed.
 - Dagster was inspected read-only as cross-project evidence. No Dagster
   portfolio decision is authorized by this packet.
 
-These limits make the bounded OSGK family inventory necessary before exact
-test retirement, consolidation, or tiering rules can safely enter Change
-Initiate.
+These limits leave exact test retirement, consolidation, and tier membership
+open. They no longer block Change Initiate for the minimum reusable planning
+and review correction above.
