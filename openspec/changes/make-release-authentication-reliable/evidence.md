@@ -28,19 +28,31 @@
 
 ## Human Acceptance 1: First login and secure persistence
 
-- **Status:** Pending separately authorized Human Acceptance.
+- **Status:** Accepted with an explicit observation limitation.
 - On a machine with a working operating-system credential store or protected GitHub CLI `hosts.yml`, run `./osgk-release` in an attended terminal. Confirm login if needed, verify the reported actor, and answer `no` at `Publish now? [yes/no]:`.
 - Confirm that GitHub CLI reports the active login from the accepted source. Do not publish a tag without separate publication authority.
+- **Observed:** The owner upgraded GitHub CLI and established account
+  `Domestic0641`; the release command did not itself initiate that first login.
+  Automated coverage proves the confirmed first-login branch. The owner
+  explicitly accepted the delivery with this manual-observation limitation.
 
 ## Human Acceptance 2: Saved-login reuse and safe failures
 
-- **Status:** Pending separately authorized Human Acceptance.
+- **Status:** Passed and explicitly accepted.
 - Run `./osgk-release` again and verify that it reuses the saved account without another login prompt, then answer `no` at publication approval.
 - Separately observe that headless, declined, expired, ambiguous, and unsafe storage states stop with secret-safe guidance before publication.
+- **Observed:** `./osgk-release` reused `Domestic0641` without a login prompt,
+  completed every fast and integration check, published only `v1.7.0` after
+  exact `yes`, and passed fresh canonical verification. The canonical tag
+  object is `f689876d795d1b64eb1a78ae969503cba164d206`, commit is
+  `17b2e98f590e5ed217767415c3b40fcd35893d64`, and tree is
+  `c73510e28c148abe4082bca47631dcabdbbf584a`. Independent read-only comparison
+  confirmed matching local and canonical tag identities. The owner then
+  explicitly accepted the delivery. No token was displayed or retained.
 
 ## Limitations
 
-No live GitHub login, account mutation, or tag push was performed during the corrected implementation. Tests model the Git credential boundary on Linux; they do not prove real macOS or Windows credential-store behavior or production tag-write permission. Human Acceptance therefore remains pending at the full release-command journey.
+No live GitHub login or account mutation was performed during implementation. Tests model the Git credential boundary on Linux; they do not prove real macOS or Windows credential-store behavior. Human Acceptance later proved production tag-write permission and fresh canonical verification on the accepted VPS journey.
 
 ## Human Acceptance correction: installed but incompatible GitHub CLI
 
@@ -57,8 +69,8 @@ No live GitHub login, account mutation, or tag push was performed during the cor
   deterministic test reproduces the observed Ubuntu 2.45.0 error shape
   separately from a missing executable. Running `./osgk-release` locally now
   reports `authentication-github-cli-unsupported` with the capability-based
-  upgrade instruction. HA 1 remains pending after the maintainer upgrades
-  GitHub CLI.
+  upgrade instruction. The maintainer later upgraded GitHub CLI and completed
+  the accepted release journey.
 - **Bounded review:** Reinspection found the observed failure classified
   without exposing stderr, the documentation aligned with runtime guidance,
   and the existing authentication and publication guarantees unaffected.
@@ -77,8 +89,8 @@ No live GitHub login, account mutation, or tag push was performed during the cor
   protocol `https`, route `github-cli`, and endpoint fingerprint. The transient
   credential responder was cleaned up immediately. No tag or account changed.
 - **Result:** Protected file admission is supported within the observed VPS
-  conditions. The full `./osgk-release` HA journey and publication decline
-  remain for the maintainer to observe.
+  conditions. The full `./osgk-release` journey was later observed through the
+  successful `v1.7.0` publication and canonical verification.
 - **Bounded review:** Reinspection confirmed exact-path resolution,
   effective-user ownership, mode-bit enforcement, secret-safe errors, and no
   change to tag-only publication or immutable-effect recovery. Strict OpenSpec

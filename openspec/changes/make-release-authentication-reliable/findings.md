@@ -224,8 +224,8 @@ plan to Plan Review before implementation resumes.
 - **Delivery:** Corrected storage validation, documentation, fixtures, and
   evidence pass 27 of 27 focused tests. Live authentication qualification
   accepts `Domestic0641` without exposing the token.
-- **Status:** Resolved within observed VPS conditions. Full Human Acceptance
-  remains pending at the release command's publication-decline boundary.
+- **Status:** Resolved within observed VPS conditions. Human Acceptance later
+  passed through the successful `v1.7.0` release journey.
 
 ### HA Finding 2 bounded review result
 
@@ -236,5 +236,18 @@ plan to Plan Review before implementation resumes.
   rejects every group or other permission bit, and does not disclose the path
   or token. Keyring behavior and all publication controls are unchanged.
 - **Result:** Stable within tested and observed VPS conditions. No new finding,
-  plan change, or roadmap change. Human Acceptance can resume with
-  `./osgk-release` and must decline publication.
+  plan change, or roadmap change. Human Acceptance later completed through the
+  successful `v1.7.0` publication and canonical verification.
+
+## Final Human Acceptance
+
+- **Owner decision:** `accept` after the successful `v1.7.0` publication and
+  fresh canonical verification.
+- **Accepted result:** Protected saved-login reuse, correct account and HTTPS
+  route, complete qualification, exact tag-only publication, post-attempt ref
+  comparison, and canonical verification all passed.
+- **Limitation:** The release command's first-login prompt was covered by
+  deterministic tests but not manually observed; the owner established the
+  login outside the release command and explicitly accepted this limitation.
+- **Readiness:** All blocking findings are resolved and reviewed. The delivery
+  is acceptance-complete and eligible for Change Complete.
