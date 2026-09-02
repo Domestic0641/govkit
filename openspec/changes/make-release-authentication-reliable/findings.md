@@ -116,3 +116,14 @@ conditions. Delta applicability, omission of `skip_specs`, tag-only non-force
 push structure, post-attempt comparison, immutable-effect reporting,
 documentation placement, and roadmap routing remain preserved. Human
 Acceptance remains pending.
+
+## Owner correction after delivery
+
+The owner narrowed the supported result after checkpoint `ebbedcc`: HTTPS with
+GitHub CLI is now the only approved release-authentication path, and an
+attended invocation must offer a confirmed web login with secure persistence
+when no usable account exists. SSH, generic-helper, and direct-token delivery
+claims are superseded. All five review findings above remain historically
+resolved for the delivery they reviewed, but that delivery is no longer
+acceptance-ready against the corrected plan. Change Update returns the revised
+plan to Plan Review before implementation resumes.

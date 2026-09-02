@@ -4,27 +4,30 @@
 
 After the preceding Git-native release architecture is accepted and archived,
 release maintainers and agents SHALL use one project-owned root command to
-perform the supported release-readiness journey. Before expensive candidate
-qualification, the command SHALL resolve the canonical repository's one
-unambiguous credential-free endpoint, host, protocol, account, and supported
-authentication route. It SHALL support contained SSH, a narrowly selected Git
-credential helper, an applicable environment-provided GitHub token, or the
-active GitHub CLI account without inheriting unrestricted global or system Git
-configuration. A Git-helper route SHALL inspect only direct system or user
-helper keys with configuration includes disabled; reject shell snippets,
-unresolved or ambiguous executables, and unsafe argument forms; invoke one
-admitted helper directly and only for credential `get`; seal its result in the
-invocation; and use a fixed project-owned transient responder that ignores
-`store` and `erase` for later network Git operations. It SHALL fail before
-publication with actionable attended or headless guidance when the route is
-absent, expired, mismatched, unsupported, or ambiguous. It SHALL NOT display,
-place in a URL or argument, persist, or retain a raw credential in diagnostics
-or evidence; perform login or account switching without attended approval;
-broaden credential scope; or claim that a read-only access probe proves
-permission to create a tag. The exact credential-free endpoint MAY be supplied
-transiently to Git and displayed for immediate publication approval, but
-durable diagnostics and evidence SHALL retain only a sanitized host and stable
-endpoint fingerprint rather than a private repository URL.
+perform the supported release-readiness journey. The canonical repository
+endpoint SHALL be credential-free HTTPS. Before expensive candidate
+qualification, the command SHALL resolve that endpoint, its host, the active
+GitHub CLI account, and a stable endpoint fingerprint. GitHub CLI SHALL be the
+only supported authentication tool.
+
+When no usable account exists and the command is running in an attended
+terminal, it SHALL explain that GitHub CLI will start a web login and save the
+token for later releases, then require explicit confirmation before invoking
+`gh auth login` for HTTPS. It SHALL continue only when GitHub CLI confirms the
+authenticated actor and the token is stored in the operating system credential
+store. It SHALL reject plaintext fallback, `--insecure-storage`, unattended
+login, automatic account switching, and automatic scope expansion. In a
+headless session it SHALL stop with an actionable login instruction instead of
+starting an interactive flow.
+
+The command SHALL fail before publication when GitHub CLI is missing, login is
+declined, secure storage is unavailable, authentication is expired or
+mismatched, or account selection is ambiguous. It SHALL NOT display or place a
+raw credential in a URL or argument, retain it in diagnostics or evidence, or
+claim that a read-only access probe proves permission to create a tag. The
+exact credential-free endpoint MAY be supplied transiently to Git and displayed
+for immediate publication approval, but routine diagnostics and durable
+evidence SHALL retain only the sanitized host and endpoint fingerprint.
 
 The command SHALL discover the latest unambiguous canonical stable
 semantic-version tag, display the exact patch, minor, and major candidates,
@@ -62,21 +65,25 @@ without transferring or publishing the disposable tag.
 - **WHEN** canonical version state is missing, malformed, ambiguous, or the selected calculated candidate conflicts locally or canonically
 - **THEN** the command exits nonzero with exact version diagnostics and performs no candidate or publication mutation
 
-#### Scenario: Existing SSH authentication is supported
-- **WHEN** the canonical endpoint uses the supported SSH form and the exact host and account are available through a contained non-interactive SSH route
-- **THEN** the command qualifies and reuses that route without reading HTTPS credentials, enabling terminal prompts, uploading or creating keys, or inheriting ambient Git callbacks
+#### Scenario: A saved GitHub CLI login is reused
+- **WHEN** the canonical endpoint uses HTTPS and GitHub CLI reports one active authenticated account for that host
+- **THEN** the command reports the non-secret account and endpoint fingerprint and reuses the GitHub CLI credential for every authenticated Git subprocess without prompting for login, printing the credential, embedding it in the endpoint or argv, or restoring unrelated Git configuration
 
-#### Scenario: Existing HTTPS authentication is supported
-- **WHEN** the canonical endpoint uses HTTPS and exactly one supported environment-token, selected Git-helper, or active GitHub CLI account route qualifies for that host and repository
-- **THEN** the command seals the credential in memory and supplies it to every authenticated Git subprocess through the fixed project-owned transient responder without printing the credential, embedding it in the remote URL or argv, invoking persistent GitHub CLI setup, or restoring unrelated Git configuration
+#### Scenario: An attended maintainer needs to log in
+- **WHEN** no usable GitHub CLI account exists and the command is running in an attended terminal
+- **THEN** the command explains that the web login will persist in the system credential store, obtains explicit confirmation, invokes GitHub CLI login for HTTPS, verifies the authenticated actor and secure storage, and then continues through the same release invocation
 
-#### Scenario: Ambient Git helper is unsafe
-- **WHEN** a discovered helper comes from an included configuration file, uses a shell snippet, has an unresolved or ambiguous executable or unsafe argument form, or attempts an operation other than bounded credential `get`
-- **THEN** the command rejects that route before expensive qualification, does not execute or reconstruct it in network Git subprocesses, and performs no helper-store mutation or canonical effect
+#### Scenario: Secure credential storage is unavailable
+- **WHEN** GitHub CLI cannot save or confirm the new token in the operating system credential store
+- **THEN** the command rejects plaintext fallback, stops before expensive qualification and publication, and explains how to make secure credential storage available before retrying
+
+#### Scenario: The canonical endpoint or authentication tool is unsupported
+- **WHEN** the canonical endpoint is not credential-free HTTPS or authentication would require SSH, a generic Git helper, direct token discovery, or another tool
+- **THEN** the command stops before authentication and publication and reports that HTTPS with GitHub CLI is the only supported release route
 
 #### Scenario: Authentication is unavailable or unsafe
-- **WHEN** authentication is missing, expired, mismatched to the canonical host or account, ambiguous across accounts or routes, unsupported, or cannot complete in the current attended or headless environment
-- **THEN** the command stops before expensive qualification and publication, reports the non-secret failed route and an actionable attended or manual next step, and performs no login, account switch, scope change, credential persistence, or canonical effect
+- **WHEN** GitHub CLI is missing, login is declined, authentication is expired or mismatched, account selection is ambiguous, or login is required in a headless environment
+- **THEN** the command stops before expensive qualification and publication, reports an actionable next step without a secret, and performs no account switch, scope change, plaintext credential persistence, or canonical effect
 
 #### Scenario: A validation or test phase fails
 - **WHEN** any required release-readiness phase returns a failure or produces an unexplained inconsistent result

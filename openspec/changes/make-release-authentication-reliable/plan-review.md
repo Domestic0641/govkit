@@ -188,3 +188,105 @@
 The corrected plan is coherent, Apply-ready, aligned with Roadmap Item 1, and
 stable under Plan Review. Review grants no implementation, authentication,
 publication, acceptance, completion, archive, push, or deployment authority.
+
+## Owner correction after delivery
+
+- **Source:** Owner feedback after delivery checkpoint `ebbedcc`.
+- **Problem:** The delivered four-route design is broader than the owner's real
+  release practice, and its maintainer guide is harder to follow than needed.
+- **Confirmed changed meaning:** Release authentication supports only a
+  credential-free HTTPS canonical endpoint and GitHub CLI. When no usable
+  account exists, an attended `./osgk-release` invocation explains the effect,
+  obtains confirmation, starts GitHub CLI's HTTPS web login, verifies the
+  authenticated actor, and permits persistence only in the operating system
+  credential store. Plaintext fallback, unattended login, automatic account
+  switching, and automatic scope expansion are rejected. The maintainer guide
+  is rewritten as a short ordered procedure.
+- **Confirmed preserved meaning:** Early authentication, exact actor and
+  endpoint identity, secret redaction, contained network Git, repository-path
+  scoping, immediate revalidation, read-versus-write limits, exact publication
+  authority, tag-only effects, post-attempt comparison, immutable recovery,
+  independent review, and Human Acceptance remain required.
+- **Removed meaning:** SSH, generic Git-helper, and direct environment-token
+  release routes; the prohibition on every attended login and every credential
+  persistence effect.
+- **Authority:** The owner selected GitHub CLI as the approved tool, directed
+  the release command to perform login and save the token for future runs, and
+  approved the recommended secure-storage-only boundary.
+- **Affected paths:** Existing `proposal.md`, `design.md`, `tasks.md`,
+  `specs/release-readiness/spec.md`, `plan-review.md`, `findings.md`, and
+  `evidence.md`. Runtime code, tests, and `docs/release-readiness.md` are later
+  Change Execute surfaces, not Change Update writes.
+- **Consequences:** The implementation and prior multi-route evidence no
+  longer match the corrected plan. Secure login introduces an attended
+  user-approved external authentication and persistence effect; unsafe fallback
+  cleanup may remove only the login created by the current failed attempt.
+- **Validation and evidence dependencies:** Strict OpenSpec validation, delta
+  archive applicability, focused GitHub CLI login/storage/account fixtures,
+  secret and endpoint sentinels, affected fast and integration inventories,
+  concise-documentation checks, first-run login Human Acceptance, and
+  second-run saved-login Human Acceptance.
+- **Authorized sequence:** Change Update -> Plan Review -> Change Execute ->
+  originating Change Review. No login, private access, publication, or other
+  operational effect is authorized by this planning correction.
+- **Feature policy:** The prior plan changed accepted release behavior and the
+  corrected plan still changes accepted release behavior. `skip_specs` remains
+  absent and the `release-readiness` delta remains required.
+- **Change Update archive-applicability result:** OpenSpec 1.8.0 reports one
+  `MODIFIED` requirement. Direct comparison confirms that all seven accepted
+  release scenarios remain represented with their version selection,
+  validation failure, authority, tag-only publication, canonical verification,
+  immutable recovery, and confirmation meaning intact. The corrected delta
+  replaces only change-added multi-route authentication scenarios with HTTPS,
+  GitHub CLI login, secure persistence, unsupported-route, and failure
+  scenarios. Plan Review must repeat this comparison independently.
+
+## Bounded Plan Review finding: Secure-storage proof was underspecified
+
+- **Source:** Context-integrated Stage 1 against update checkpoint `903a4ff`,
+  checked against the current official GitHub CLI manual and source.
+- **Severity:** High.
+- **Concern:** GitHub CLI can write the token to plaintext before warning about
+  fallback. The plan required secure-storage verification and cleanup but did
+  not identify a stable non-secret signal for either decision.
+- **Evidence:** `gh auth status --active --hostname <host> --json hosts`
+  reports the active entry's state, login, host, protocol, and `tokenSource`
+  without requiring `--show-token`. GitHub CLI maps plaintext `oauth_token`
+  storage to the config-file path; environment sources remain distinguishable.
+- **Consequence:** Parsing prose alone could accept plaintext storage or remove
+  the wrong account.
+- **Stage 2 assessment:** `accept`; blocking now; bounded plan correction; no
+  roadmap or owner-choice change.
+- **Correction:** Require the structured auth-status query, accept only one
+  successful active entry whose `tokenSource` identifies the operating system
+  credential store, reject file and environment sources as persisted-login
+  proof, and bind unsafe-login cleanup to that new login name.
+- **Authority and route:** This implements the already approved secure-storage-
+  only boundary without changing its effects. Change Update corrects
+  `design.md` and `tasks.md`, then returns to this Plan Review.
+- **Status:** Applied for bounded recheck.
+
+## Bounded Plan Review finding: Corrected plan conflicts with the roadmap
+
+- **Source:** Context-integrated roadmap-alignment recheck against the active
+  authenticated private release lifecycle roadmap.
+- **Severity:** High.
+- **Concern:** Roadmap Item 1 requires compatible SSH and Git credential-helper
+  routes and prohibits credential persistence. The corrected plan supports
+  HTTPS with GitHub CLI only and permits an attended login to persist in the
+  operating system credential store.
+- **Consequence:** The corrected change cannot claim roadmap alignment or
+  advance the active item while those protected boundaries disagree.
+- **Stage 2 assessment:** `accept`; blocking now; `roadmap-layer effect`.
+- **Recommended end state:** Update Item 1 to require credential-free HTTPS,
+  GitHub CLI as the single authentication tool, an explicitly confirmed
+  attended web login when needed, secure credential-store persistence for
+  reuse, and rejection of plaintext fallback, unattended login, automatic
+  account switching, and automatic scope expansion. Preserve the item's
+  sequence, dependency on authentication/redaction for Item 2, exact
+  publication authority, containment, and immutable recovery.
+- **Required owner decision:** `update now` routes Roadmap Develop -> Change
+  Update -> Plan Review -> Change Execute -> Change Review. `defer/skip` makes
+  this a standalone change, removes claims of current roadmap fit, and grants
+  no Item 1 lifecycle effect.
+- **Status:** Awaiting owner decision; the plan is not stable.

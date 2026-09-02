@@ -4,7 +4,7 @@ See [proposal.md](proposal.md) for the confirmed outcome. Today
 `scripts/release.mjs` constructs one contained Git environment with system and
 global configuration disabled and terminal prompting off. That environment
 protects endpoint and callback integrity, but it also hides ordinary GitHub
-CLI and Git credential-helper configuration. Endpoint discovery, remote tag
+CLI configuration. Endpoint discovery, remote tag
 inspection, push-result comparison, and fresh verification all call Git
 through that environment.
 
@@ -13,25 +13,25 @@ fetch/push URL, an explicit tag-only publication decision, callback-neutral
 Git execution, post-attempt effect detection, and fresh canonical verification.
 Authentication must fit inside those constraints rather than relax them.
 
-Current primary documentation establishes that Git accepts one or more
-explicit `credential.helper` entries, an empty helper clears lower-priority
-helpers, GitHub CLI tracks an active account for each host, and `gh auth token`
-can select a host and user. Those interfaces support a narrow in-memory bridge;
-they do not justify running persistent `gh auth setup-git`, inheriting a whole
-config file, or exposing the returned credential.
+GitHub CLI tracks an active account for each host, can start an HTTPS web login,
+and can return the active account's token to a bounded caller. Its normal login
+stores the token in the operating system credential store but can fall back to
+plaintext storage when no secure store is available. The release command must
+therefore verify secure persistence before using a newly created login.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Build one immutable authentication context containing non-secret canonical
-  host, account, endpoint, protocol, route type, and the exact contained Git
-  environment/config additions needed by that route.
+- Build one immutable authentication context containing the non-secret
+  canonical host, account, HTTPS endpoint, endpoint fingerprint, and the exact
+  contained Git configuration needed to reuse GitHub CLI authentication.
 - Qualify the route before heavyweight checks, revalidate it immediately
   before push, and reuse it without rediscovery for every authenticated
   publication and verification operation.
-- Give maintainers a useful, secret-safe route to correct missing, expired,
-  mismatched, headless, and multiple-account states before publication.
+- Give attended maintainers a confirmed GitHub CLI web-login path that persists
+  securely for future releases, while missing tools, insecure storage,
+  headless sessions, expired credentials, and ambiguous accounts stop safely.
 - Keep authentication evidence honest about the difference between repository
   access and tag-write permission.
 
@@ -39,8 +39,8 @@ config file, or exposing the returned credential.
 
 - A general authentication framework, credential store, token broker, or new
   transport abstraction.
-- Automatic login, browser or device-flow completion, account switching,
-  scope changes, SSH key creation/upload, or persistent Git configuration.
+- Unattended login, automatic account switching, scope changes, plaintext
+  credential storage, SSH support, generic Git helpers, or direct token routes.
 - A pre-publication write probe. Exact publication confirmation remains the
   only authority for the real tag effect.
 - Moving private installation or acquisition behavior from Roadmap Item 2 into
@@ -67,55 +67,53 @@ invocation.
 
 Alternatives rejected:
 
-- Per-command discovery could select different active accounts or helpers
-  between preparation and publication.
+- Per-command discovery could select a different active account between
+  preparation and publication.
 - Embedding credentials in URLs or argv makes disclosure through errors,
   process inspection, or evidence too easy.
 
-### Select only endpoint-compatible routes
+### Use HTTPS and GitHub CLI only
 
-Parse and validate the already required single canonical fetch/push URL before
-route discovery. SSH endpoints use only a contained, batch/non-interactive SSH
-route. HTTPS endpoints consider applicable environment-provided GitHub
-credentials, a narrowly discovered existing Git credential helper, and the
-active GitHub CLI host/account. Route adapters must establish a non-secret
-account identity and demonstrate access to the exact private repository. If
-selection or identity is ambiguous, stop and name the conflicting non-secret
-choices rather than silently applying a precedence rule that could publish as
-the wrong actor.
+Parse the required single canonical fetch/push URL before authentication and
+accept only a credential-free HTTPS endpoint. Query GitHub CLI for the active
+account on that host and confirm the actor through `gh api user`. Do not inspect
+SSH identities, generic Git credential helpers, or token environment variables
+as separate release routes.
 
-Environment variables are allowlisted by supported host semantics; the command
-does not forward an arbitrary credential-shaped environment. Helper discovery
-reads only the direct system and user helper keys with includes disabled and
-records their configuration origin. It accepts exactly one specification that
-can be parsed without a shell into either a resolvable helper name or an
-absolute executable plus literal safe arguments. It rejects `!` shell
-snippets, substitutions, metacharacters, unresolved or ambiguous executables,
-unsafe argument forms, included configuration, and multiple eligible helpers.
+If no usable account exists, distinguish attended from headless execution. In
+an attended terminal, explain that login will open a web flow and save a token
+for later invocations. Continue only after exact confirmation, then invoke
+`gh auth login --hostname <host> --git-protocol https --web`. Verify the actor
+through `gh api user`, then run `gh auth status --active --hostname <host>
+--json hosts` without `--show-token`. Require one successful active entry whose
+`tokenSource` identifies the operating system credential store. A config-file
+path or environment-variable source is not secure persisted-login evidence. If
+GitHub CLI falls back to plaintext storage, use the newly verified login name
+to remove only that login, report the stop, and require secure storage before
+retry. In a headless session, do not invoke login; print the exact preparation
+command for an attended terminal.
 
-The adapter invokes an admitted helper directly with an argv array and only
-the `get` operation, using the exact protocol, host, and repository path on
-stdin. It never sends `store` or `erase`. The returned credential is sealed in
-memory with the other supported HTTPS sources. Network Git subprocesses do not
-receive the ambient helper at all: they receive one fixed, audited project-
-owned transient responder, configured through a constant helper command, that
-answers `get` from the sealed invocation state and ignores `store` and `erase`.
-The responder and sealed state are removed at invocation cleanup. A GitHub CLI
-route invokes the supported credential interface transiently for the selected
-host/account; it does not call `gh auth setup-git`.
+After qualification, obtain the active credential through GitHub CLI and keep
+it in the parent process. Network Git receives one fixed project responder over
+a mode-restricted local IPC channel. The responder serves only exact HTTPS
+host and repository-path `get` requests and ignores `store` and `erase`. It and
+its invocation state are removed during cleanup. Do not call `gh auth setup-git`
+or restore ambient Git configuration.
 
 Alternatives rejected:
 
-- Restoring the global config would also restore hooks, filters, URL rewrites,
-  includes, and other endpoint-changing callbacks.
-- Reconstructing an ambient helper for every Git subprocess would retain Git's
-  shell-executed callback and credential-store mutation surface. One direct
-  `get` followed by a fixed responder is smaller and keeps later operations on
-  the sealed route.
-- Always preferring GitHub CLI would break working SSH and independent Git
-  helper routes and could hide a multiple-account mistake.
-- Running `gh auth switch` would mutate user state and cannot be inferred from
-  a release invocation.
+- SSH, generic helpers, and direct token discovery add routes the owner does
+  not use and multiply identity, containment, platform, and troubleshooting
+  paths.
+- GitHub CLI plaintext fallback conflicts with the approved secure-persistence
+  boundary.
+- Parsing human-oriented login output alone is too brittle to prove storage;
+  GitHub CLI's structured auth-status entry supplies the active login, state,
+  host, protocol, and token source without disclosing the token.
+- Running `gh auth switch` would mutate an existing account choice without the
+  owner selecting it.
+- Restoring global Git configuration would also restore hooks, filters, URL
+  rewrites, includes, and endpoint-changing callbacks.
 
 ### Separate availability, access, and write authority
 
@@ -141,13 +139,13 @@ Authentication adapters return classified outcomes rather than raw child
 results. Only allowlisted non-secret fields may reach release output or error
 details. Routine diagnostics and durable evidence use the sanitized host and
 endpoint fingerprint; the exact credential-free endpoint appears only in the
-transient Git input and immediate publication disclosure. Errors from Git,
-SSH, helpers, and GitHub CLI are converted to stable failure classes with
+transient Git input and immediate publication disclosure. Errors from Git and
+GitHub CLI are converted to stable failure classes with
 actionable guidance; raw output is retained only inside the smallest scope
 needed to classify the result and is never attached to a thrown release error
 when it could contain a credential or private repository URL.
 
-Tests use sentinel secrets, private repository locators, and hostile helper
+Tests use sentinel secrets, private repository locators, and hostile GitHub CLI
 output to prove that argv, normal progress, failures, durable evidence,
 ambiguous push recovery, and cleanup diagnostics preserve these distinct
 disclosure boundaries.
@@ -157,55 +155,50 @@ captured output cannot reliably identify every credential form.
 
 ## Risks / Trade-offs
 
-- **A generic helper may not expose a trustworthy account identity** → Require
-  the selected adapter to establish one non-secret actor identity or stop as
-  unsupported; do not weaken the roadmap's account-selection outcome.
+- **GitHub CLI may fall back to plaintext token storage** → Verify secure
+  persistence after a new login, remove only that newly created unsafe login,
+  and stop with setup guidance.
 - **A read check can pass while tag creation is forbidden** → State the limit
   at qualification and confirmation, retain exact authority, and classify a
   rejected push through existing no-effect/ambiguous-effect comparison.
 - **Authentication can change during long qualification** → Seal the chosen
   identity and route, then revalidate it immediately before publication.
-- **Helper or CLI stderr can contain sensitive material** → Classify inside
-  the adapter and expose only allowlisted fields and stable guidance.
-- **An ambient helper can be an arbitrary shell callback or mutate storage** →
-  Admit only direct, non-shell, unambiguous helper forms for one argv-based
-  `get`; use the fixed project responder for network Git and ignore later
-  mutation operations.
+- **GitHub CLI output can contain sensitive material** → Classify inside the
+  adapter and expose only allowlisted fields and stable guidance.
 - **Strict ambiguity handling can require a maintainer choice** → Report the
   host and non-secret account/route candidates and an attended corrective
   command, then require a fresh invocation; never switch automatically.
-- **Platform-specific SSH and credential managers differ** → Keep the contract
-  adapter-based and cover Linux, macOS, and Windows-relevant command shapes
-  with deterministic fixtures; claim real platform support only from observed
-  evidence.
+- **Secure-store behavior differs by platform** → Cover observable login and
+  storage outcomes with deterministic fixtures and claim real platform support
+  only from observed evidence.
 
 ## Migration Plan
 
-1. Add deterministic parsing, route adapters, redaction, and drift checks
-   behind the existing release entry point; introduce no persistent state.
-2. Thread the sealed context through all remote Git operations while retaining
-   their existing endpoint/ref and callback controls.
-3. Extend focused fixtures and run the affected release and documentation
-   suites before any real private-repository observation.
-4. Update maintainer guidance, then use the unchanged governed release process
-   for a later release. Rollback before acceptance is ordinary Git restoration
-   to the reviewed-plan base; no credential or account state needs reversal.
+1. Remove SSH, generic-helper, and direct-token route admission; accept HTTPS
+   with GitHub CLI only.
+2. Add confirmed attended login, secure-store verification, and unsafe-login
+   cleanup before threading the sealed context through remote Git operations.
+3. Replace broad route fixtures with focused GitHub CLI login, reuse, failure,
+   redaction, and persistence tests.
+4. Rewrite maintainer guidance and rerun the release and documentation suites.
+   Code rollback does not remove a valid login the owner chose to persist;
+   unsafe login cleanup is part of the failed invocation.
 
 ## Documentation Plan
 
 Update `docs/release-readiness.md`, the project-owned maintainer procedure, in
 the order a maintainer encounters the workflow:
 
-- list the supported SSH, selected Git-helper, environment-token, and GitHub
-  CLI prerequisites without displaying credential values;
-- explain how the command reports its chosen host, account, protocol, and
-  route, how immediate approval shows the exact credential-free endpoint,
-  which sanitized endpoint identity enters durable evidence, and how
-  ambiguity is resolved outside the release invocation;
+- state the only prerequisite: an installed GitHub CLI and an HTTPS canonical
+  remote;
+- explain the attended login prompt, secure credential persistence, later
+  reuse, and the safe stop for headless or insecure-storage conditions;
+- explain how the command reports its host, account, and endpoint fingerprint,
+  and how ambiguity is resolved outside the release invocation;
 - distinguish authentication/access checks from tag-write permission and
   retain the exact publication authority and confirmation steps;
-- provide attended and headless guidance for missing or expired
-  authentication without promising automatic login; and
+- use short sentences and ordered steps, with commands next to the action they
+  perform; and
 - explain safe failure handling when authentication changes before push or
   fresh verification fails after a successful immutable effect.
 

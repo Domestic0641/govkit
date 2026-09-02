@@ -110,3 +110,13 @@ documentation comprehension. It does not establish real private-repository
 access, tag-write permission, macOS or Windows credential-manager execution,
 or Human Acceptance. Independent Change Review and both Human Acceptance
 observations remain pending.
+
+## Evidence invalidated by the owner correction
+
+The owner-approved HTTPS-and-GitHub-CLI-only correction supersedes the
+multi-route implementation and evidence above. The existing results remain an
+accurate historical record of what was tested, but they do not prove the new
+attended login, secure persistence, plaintext-fallback rejection, saved-login
+reuse, or simplified documentation contract. Tasks are reopened and Change
+Execute must replace this evidence before the originating Change Review can
+resume.
