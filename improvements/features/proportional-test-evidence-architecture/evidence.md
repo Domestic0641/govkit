@@ -318,6 +318,45 @@ delivery for any family proposed for consolidation, retirement, or tier
 movement. Invocation frequency from hosted CI, reliable cross-platform timing,
 and exact maintenance cost remain unmeasured.
 
+## Source-free wrapper correction trace
+
+The `install-or-upgrade-without-checkout` change provides later direct evidence
+for the wrapper/engine overlap identified by the family inventory. Its reviewed
+plan required the source-free wrapper to reproduce absent-path creation, clean
+installation, upgrade, `already-current`, unsupported state, cancellation,
+noninteractive refusal, interruption, and incoming-installer failure in
+disposable repositories. The plan called this the minimum acquisition route,
+but did not separately justify that complete wrapper-level verification family
+by protected claim, incremental risk, or cheapest faithful level.
+
+At delivery commit `201b46f`, focused acquisition tests protected new release
+identity, predecessor closure, read-operation containment, target leasing,
+diagnostic redaction, adapter binding, interruption, and cleanup boundaries.
+One composed bootstrap test also exercised multiple installer outcomes through
+the source-free handoff. Existing incoming-installer integration tests already
+covered the deeper unchanged classification, post-write failure, checkpoint,
+replay, and recovery contracts. Initial Change Review nevertheless treated the
+missing source-free terminal journeys as incomplete because the reviewed
+Evidence Plan required exhaustive wrapper replay.
+
+Owner review then classified that replay as broader than the cheapest faithful
+proof of the two new public handoffs. The proportionality correction at
+`225eb68` retained one complete external installation journey, one installed
+upgrade followed by `already-current`, and focused acquisition and adapter
+checks. It returned unchanged installer semantics to their engine-level family
+and required a named changed shared, integration, platform, release, or test-
+infrastructure boundary before broader execution. The change records are
+available in
+[`openspec/changes/install-or-upgrade-without-checkout/`](../../../openspec/changes/install-or-upgrade-without-checkout/).
+
+This is direct corroboration, not a prevalence claim. It shows that an
+internally coherent Evidence Plan can make exhaustive wrapper composition look
+mandatory without a family-level unique-value decision, and that the proposed
+account can guide a bounded correction without weakening product or security
+claims. It does not establish that test count, fixture use, or integration
+testing is wasteful. The focused security checks protect distinct new risks,
+and native platform and Human Acceptance limitations remain open.
+
 ## Bounded family decision pass
 
 This follow-up used the merged inventory rather than recounting the suite. The

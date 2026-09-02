@@ -123,6 +123,17 @@ Current measurements and their limitations are preserved in
   installation journeys, dependency-sensitive Pi execution inside the default
   tier, and accepted experiment-readiness contracts mixed with a synthetic
   experiment runtime.
+- The later `install-or-upgrade-without-checkout` change supplied a direct
+  correction trace for that bootstrap/engine overlap. Its reviewed Evidence
+  Plan required every installer terminal result to be replayed through the new
+  source-free wrapper. Delivery added focused acquisition checks and a broad
+  composed wrapper journey even though unchanged incoming-installer tests
+  already protected most classification, cancellation, failure, checkpoint,
+  and recovery semantics. Owner review then narrowed retention to the two new
+  public handoffs plus focused acquisition risks and reused the engine family
+  for unchanged behavior. This corroborates the proposed family-level account;
+  it does not make the focused identity, containment, redaction, target-lease,
+  platform, or cleanup checks disproportionate.
 
 ## Decision-apparatus promotion
 
