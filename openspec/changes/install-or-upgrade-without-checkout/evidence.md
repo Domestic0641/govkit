@@ -418,3 +418,18 @@ acceptance remain pending and are not execution claims.
   ready for the owner's eventual explicit acceptance. This observation does
   not establish native macOS or Windows behavior and does not accept HA2, HA3,
   or the complete change.
+
+## Human Acceptance 2 live `already-current`: `v1.8.2`
+
+- **Source and authority:** Owner-authorized invocation of the installed
+  repository-bound launcher from the disposable HA1 target.
+- **Observed result:** The launcher bound
+  `/tmp/osgk-ha-v181.s1oyzUZD/absent-project` without a target argument, froze
+  exact published `v1.8.2`, selected `already-current`, requested no approval,
+  and reported `cleanup: removed`.
+- **Write check:** HEAD remained
+  `413eba8d615c650856825efe46d3f2f6f02c558d` before and after, and the final
+  `git status --short` output was empty.
+- **Disposition:** Supported within observed Linux/private-access conditions
+  for target binding and `already-current`. HA2 still requires the planned
+  recognized-upgrade observation before eventual explicit acceptance.
