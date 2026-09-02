@@ -51,7 +51,7 @@ inconsistent identities and secret exposure.
 The roadmap therefore selects a narrow middle boundary:
 
 ```text
-supported GitHub CLI identity
+shared GitHub identity boundary
             |
        host + account
   least-privilege intent + redaction
@@ -64,13 +64,14 @@ supported GitHub CLI identity
  push + clone   download + verify
 ```
 
-The shared result supplies host/account selection, GitHub CLI identity checks,
-containment, failure, and redaction behavior. Actual credentials remain scoped
-to the actor who supplied them. The consumer supplies the exact endpoint,
-operation, and required permission. An installer cannot receive a maintainer's
-credential, ask for write authority, or derive its read authority from a
-release credential. Item 1's HTTPS bridge does not dictate how a later GitHub
-asset client supplies an authorization header.
+The shared result supplies host/account selection, non-secret identity
+reporting, containment, failure, and redaction behavior. Actual credentials
+remain scoped to the actor who supplied them. Item 1 implements that boundary
+with GitHub CLI. Item 2 still selects its own transport and supplies the exact
+endpoint, operation, and required permission. An installer cannot receive a
+maintainer's credential, ask for write authority, or derive its read authority
+from a release credential. Item 1's HTTPS bridge does not dictate how a later
+GitHub asset client supplies an authorization header.
 
 Item 1 owns this boundary because it has a current release consumer, an observed
 failure, and standalone operational value. It should implement no acquisition
@@ -144,7 +145,8 @@ format. Disposable fixtures should drive early design; separately authorized
 sanitized private-repository observations are required only when local evidence
 cannot resolve a material compatibility or permission question.
 
-Revisit this strategy if GitHub CLI cannot provide a reliable non-secret
-identity boundary, if private acquisition needs write authority, if the minimum verified bundle
+Revisit this strategy if Item 1 cannot provide a reliable non-secret identity
+boundary without constraining Item 2's transport, if private acquisition needs
+write authority, if the minimum verified bundle
 becomes independently useful enough to deserve its own change, or if a
 supported GitHub mechanism eliminates a material part of the planned work.

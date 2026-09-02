@@ -28,10 +28,11 @@ packets remain advisory support.
 ## Strategic boundary
 
 The roadmap shares only non-secret behavior needed by both items: canonical
-host and account selection, GitHub CLI identity checks, least-privilege intent,
-contained subprocess injection, redaction, and actionable authentication
-failure. Credentials remain bound to the actor who supplied them. Each item
-still qualifies its own endpoint, operation, permission, and credential use.
+host and account selection, identity reporting, least-privilege intent,
+containment, redaction, and actionable authentication failure. Credentials
+remain bound to the actor who supplied them. Item 1 uses GitHub CLI; Item 2
+still chooses and qualifies its own transport, endpoint, operation, permission,
+and credential use.
 
 Publication may use write-capable Git authentication. Each user performing
 private acquisition supplies an independently qualified read credential; the
@@ -63,7 +64,7 @@ or installer qualification merely to avoid a clone.
   and uses that same contained account and endpoint for private tag inspection,
   the exact tag push, and fresh canonical verification. A securely stored login
   is reused on later invocations.
-- **Why first:** Item 2 needs a reviewed GitHub CLI identity and redaction
+- **Why first:** Item 2 needs a reviewed host, account, failure, and redaction
   contract. This item also provides immediate independent value by preventing
   an ordinary credential failure from appearing only after an immutable tag
   has been published.
@@ -98,8 +99,8 @@ or installer qualification merely to avoid a clone.
   assessment and mutation, and complete supported install, upgrade, and
   `already-current` journeys without a retained source checkout on Linux,
   macOS, and Windows.
-- **Why second:** Safe private acquisition depends on Item 1's reviewed GitHub
-  CLI identity, account-selection, containment, failure, and redaction
+- **Why second:** Safe private acquisition depends on Item 1's reviewed host,
+  account-selection, containment, failure, and redaction
   contract. Bundle and installer decisions remain here because they have no
   honest standalone value outside the source-free setup journey.
 - **Dependencies:** Item 1 Done; accepted installation and upgrade contracts;
@@ -168,8 +169,9 @@ instructions where release-specific details belong.
 
 ## Risks and reconsideration conditions
 
-- Reconsider the shared boundary if Item 1 cannot expose GitHub CLI identity
-  without coupling Item 2 to write authority or the release transport.
+- Reconsider the shared boundary if Item 1 cannot expose non-secret host and
+  account identity without coupling Item 2 to GitHub CLI, write authority, or
+  the release transport.
 - Return to Roadmap Develop if private acquisition requires a publication
   channel, trust root, compatibility protocol, or predecessor-evidence model
   that materially changes this objective or needs another independently useful
