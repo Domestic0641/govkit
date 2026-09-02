@@ -42,6 +42,13 @@ After reviewed publication, a Pi user must follow the canonical install or insta
 
 After separately authorized `v1.9.1` publication, an older installed package must be reported as requiring upgrade. The owner separately runs the disclosed command, reruns compatibility to observe no action, and starts a fresh Pi session to observe progress visibility. Execution authorizes none of those effects.
 
+### Publication prerequisite — passed
+
+- The owner ran `./osgk-release --patch`, reviewed the exact disclosure, and explicitly published `v1.9.1`.
+- Release qualification passed OpenSpec version, accepted specifications, active changes, Pi runtime dependencies, the fast tier, release-delta integrity, and the Pi binding guard before candidate-tag creation. The automatic integration tier did not run.
+- Canonical verification and an independent `git ls-remote`/local-object check agree on annotated tag object `7a6d1e03acac089f622c75d0a6bb847492863fa4`, reviewed commit `a057eadc47f29d2f4502589ddb38395446dd9900`, and tree `b43cda571371ec5c249cfa6641d3b0a5463f9a3d`.
+- Dagster remained clean at pre-upgrade checkpoint `634d3898f700205f7250c1e11257dba978ce43f5`, and its installed repository-bound launcher was present. No Dagster or Pi mutation occurred during publication verification.
+
 ## Change Review Stage 1: isolated advisory — correction required
 
 - **Selected reviewer:** `gpt-5.6-sol`, medium reasoning, selected by the owner for the automatic isolated Stage 1 review.
