@@ -213,7 +213,7 @@ The workflow SHALL inspect both the originating and canonical repositories for t
 
 Each approved enhancement SHALL create a new local `improvement:` checkpoint rather than amend an earlier packet checkpoint. Neither a new packet nor an enhancement SHALL use local default-branch history as an unpublished intake queue.
 
-For each new packet or enhancement, the workflow SHALL prepare an exact preview of repository, classified date-free packet paths, branch, commit, push target, and draft-pull-request title, body, and create-or-update effect. Local packet write and checkpoint authority SHALL remain distinct from remote authorization. Only separate exact owner authorization for the previewed push and draft-pull-request effects may perform those effects. The route SHALL NOT use GitHub Issues, push directly to the default branch, merge the pull request, activate roadmap or change scope, or assume credentials, integration availability, source identity, or write access. When direct repository write access is unavailable, an authorized fork branch and draft pull request MAY provide the same intake route. Its preview SHALL name the fork owner and head repository and branch, the canonical base repository and branch, and whether maintainer edits are enabled. Enabling maintainer edits SHALL be a separate explicit authorization because it can expand who may modify the fork branch and its workflows.
+For each new packet or enhancement, the workflow SHALL prepare an exact preview of repository, classified date-free packet paths, branch, commit, push target, and draft-pull-request title, body, and create-or-update effect. A successful local packet checkpoint for a Governance Kit packet SHALL be an intermediate capture state: the workflow SHALL proceed directly to the exact remote preview and SHALL NOT report the capture workflow as complete while the publication decision remains unresolved. Local packet write and checkpoint authority SHALL remain distinct from remote authorization. The workflow SHALL treat one separate exact owner authorization as sufficient for the unchanged, already-previewed ordered sequence of branch push followed by draft-pull-request creation or update. If that authorization is absent, the workflow SHALL return `Approval required` with the exact preview. Changed remote details, fork maintainer edits, cleanup, merge, and lifecycle effects SHALL retain their own applicable qualification and approval. The route SHALL NOT use GitHub Issues, push directly to the default branch, merge the pull request, activate roadmap or change scope, or assume credentials, integration availability, source identity, or write access. When direct repository write access is unavailable, an authorized fork branch and draft pull request MAY provide the same intake route. Its preview SHALL name the fork owner and head repository and branch, the canonical base repository and branch, and whether maintainer edits are enabled. Enabling maintainer edits SHALL be a separate explicit authorization because it can expand who may modify the fork branch and its workflows.
 
 When the canonical checkout, packet identity, branch relationship, duplicate state, or authorized remote route is unavailable, ambiguous, or conflicting, the workflow SHALL return a sanitized manual handoff and stop without creating or enhancing a competing active packet in the originating project. When a Kit-owned packet is already active in the wrong repository, correction SHALL first establish the canonical copy through a validated canonical local checkpoint and, under separate remote authorization, a successful branch push and open draft pull request. Only then may separate exact cleanup authority create a history-preserving commit removing the wrong active packet path; any cleanup push SHALL receive another exact preview and authorization. Withheld or failed canonical push, draft-pull-request, cleanup, or cleanup-push authority or effect SHALL leave the completed earlier state intact and stop with the exact residual locations and effects.
 
@@ -233,13 +233,21 @@ When the canonical checkout, packet identity, branch relationship, duplicate sta
 - **WHEN** a Governance Kit-owned proposal is discovered while working in the canonical Kit repository
 - **THEN** the workflow uses a dedicated intake branch and draft pull request rather than committing the active packet to the local default branch
 
+#### Scenario: Local capture continues to publication approval
+- **WHEN** a Governance Kit packet has received its approved local checkpoint and its remote publication decision remains unresolved
+- **THEN** the workflow immediately presents the exact remote preview and returns `Approval required` rather than `Complete`
+
 #### Scenario: Kit proposal is previewed without submission authority
-- **WHEN** a sanitized Kit-owned packet is ready for preview but exact authorization for the push or draft-pull-request create or update is absent, whether or not separately authorized local capture has completed
-- **THEN** the workflow returns the destination, files, branch, commit, and draft-pull-request preview, performs at most the separately authorized local effects, and stops without a GitHub write
+- **WHEN** a sanitized Kit-owned packet is ready for preview but exact authorization for the push-and-draft-pull-request sequence is absent, whether or not separately authorized local capture has completed
+- **THEN** the workflow returns the destination, files, branch, commit, and draft-pull-request preview, performs at most the separately authorized local effects, reports `Approval required`, and stops without a GitHub write
 
 #### Scenario: Exact draft-PR submission is authorized
-- **WHEN** the owner separately authorizes the previewed branch push and draft-pull-request create or update effects
-- **THEN** the workflow performs only those effects, returns the draft-pull-request link, and does not merge or activate lifecycle scope
+- **WHEN** the owner authorizes the unchanged previewed ordered branch-push and draft-pull-request create-or-update sequence
+- **THEN** the workflow performs only that ordered sequence, returns the draft-pull-request link, and does not merge or activate lifecycle scope
+
+#### Scenario: Publication details change after approval
+- **WHEN** the push target, branch, draft-pull-request create-or-update effect, title, body, or another disclosed remote detail changes after authorization
+- **THEN** the workflow stops before the changed effect and requests exact authorization for a revised preview
 
 #### Scenario: Direct write access is unavailable
 - **WHEN** the canonical repository is known but direct branch write permission is unavailable

@@ -25,10 +25,10 @@
 
 The revised owner guidance was evaluated in context for logical order, audience fit, canonical ownership, and preservation of approved meaning. It presents the first local decision, the immediate exact publication preview and second decision, the sufficient unchanged-sequence approval, and the separately retained gates in that order. Detailed repository qualification remains owned by the shared standard and is not duplicated in the guide. No independent Fresh Reader is required because this is a narrow clarification with no unresolved comprehension risk after the in-context pass.
 
-## Human Acceptance 1: Owner-visible two-decision journey — pending
+## Human Acceptance 1: Owner-visible two-decision journey — passed
 
-- **Status:** Pending independent Change Review and later owner confirmation.
-- **Prepared decision:** Confirm that the documented and exercised workflow makes local capture and remote publication two clear decisions, makes the outstanding publication action unmistakable, and introduces neither a new framework nor an extra approval round trip.
+- **Owner decision:** `complete` after independent Change Review, the bounded wording recheck, and the exact before-and-after walkthrough.
+- **Accepted result:** The documented and exercised workflow makes local capture and remote publication two clear decisions, makes the outstanding publication action unmistakable, and introduces neither a new framework nor an extra approval round trip.
 
 ## Execution limitations
 
@@ -58,3 +58,16 @@ Concurrent commits made the `execute:` delivery checkpoint immutable before its 
 - **Documentation evaluation:** The revised text uses shorter sentences and direct verbs, keeps the owner journey in chronological order, and leaves detailed rules with the shared standard. No new concept, mechanism, or document was added.
 - **Observed checks:** The 11 focused improvement/adaptive tests and 2 distribution tests passed. OpenSpec 1.8.0 preflight and strict validation passed, and `git diff --check` passed.
 - **Review effect:** This correction invalidates the prior review only for the changed wording and matching assertions. The plan, delta applicability, implementation structure, and other evidence remain unchanged. A bounded Change Review recheck remains required.
+
+## Bounded Change Review — passed
+
+Context-integrated Stage 1 compared finalized correction `abcf7b72378ebc316d8dde938b6a85ed195f04e5` with prior stable review record `73d698d9f43c7e29a4c65571a86c70dfda939693`. No material Review Finding remains. The simpler wording preserves every required preview field, the push-then-draft-PR order, one exact approval for an unchanged preview, the changed-detail stop, the `Approval required` handoff, and separate approval for maintainer edits, cleanup, merge, and lifecycle effects. The focused assertions cover those same claims. Stage 2 requires no correction or roadmap effect. Automated Evidence 1–3 remain supported within their recorded conditions. Human Acceptance 1 later passed through the owner's `complete` instruction.
+
+## Completion — passed
+
+- **Authority:** Owner instruction `complete` supplied explicit Human Acceptance 1 and completion Direction.
+- **Archive transaction:** `openspec archive complete-capture-with-draft-pr-approval --json --yes` succeeded once. It modified two accepted specifications, removed no capability, and archived the change as `2026-09-02-complete-capture-with-draft-pr-approval`.
+- **Synchronized capabilities:** `governed-review` and `improvement-reporting` contain the reviewed requirements and scenarios. The active change path is absent and the archived path is present.
+- **Validation:** The 11 focused improvement/adaptive tests and 2 distribution tests passed after synchronization. `openspec validate --all --strict --json` passed all 20 reported items. Informational long-requirement notices are pre-existing style advice, not validation failures. Final link, formatting, and exact-scope checks passed after removing one archive-generated trailing blank line from each synchronized spec.
+- **Roadmap effect:** Not applicable; this was a standalone change.
+- **Limitations:** Completion performed no push, publication, draft-pull-request mutation, merge, deployment, or successor work.
