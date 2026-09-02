@@ -52,7 +52,7 @@
   owned temporary root and leaves the target absent. Descendant drift retains
   and reports only the escaped `file:` path.
 
-## Automated Evidence 3: all installer journeys remain incoming-owned
+## Automated Evidence 3: public handoffs remain incoming-owned
 
 - **Stage 1 disposition:** Inconclusive for the new composed entry points.
   Accepted direct-source suites preserve unchanged installer claims, but the
@@ -223,3 +223,32 @@ No live private download, credential mutation, non-disposable installation,
 publication, push, or deployment occurred. Linux fixture evidence does not
 prove native macOS or Windows behavior. Human Acceptance and explicit final
 acceptance remain pending and are not execution claims.
+
+## Proportionality correction disposition
+
+- **Owner decision:** Consolidate retained tests according to the active
+  `proportional-test-evidence-architecture` improvement.
+- **Invalidated retention claim:** The corrected delivery proved multiple
+  unchanged installer terminal outcomes through one source-free composition,
+  but that does not justify retaining exhaustive wrapper-level replay. The
+  earlier 195/195 and 50/50 results remain historical evidence for their exact
+  checkpoint; they do not require the same breadth after every local change.
+- **Required retained protection:** focused immutable-release, predecessor,
+  target-lease, allowlist, diagnostic, adapter-binding, and cleanup checks; one
+  complete external install journey; and one installed upgrade followed by
+  `already-current`.
+- **Reused protection:** existing incoming-installer tests remain authoritative
+  for unchanged unsupported-state, cancellation, interruption, post-write
+  failure, checkpoint, replay, and recovery behavior.
+- **Execution trigger and retirement:** focused checks run for their owning
+  component. The composed journeys run for public handoff, acquisition,
+  installer-contract, or release-boundary changes. Wrapper cases should be
+  narrowed or retired when a cheaper deterministic contract supplies the same
+  protection; broader suites run only when a named shared assumption becomes
+  stale.
+- **Plan Review:** Bounded context-integrated Verification found the correction
+  stable. Strict OpenSpec validation passes; delta files are unchanged from the
+  reviewed behavior plan, so the previously verified 16-delta archive-
+  applicability result remains valid. The reopened Task 4.3 accurately marks
+  the required implementation consolidation; Human Acceptance remains closed
+  until that task returns through Change Execute and Change Review.

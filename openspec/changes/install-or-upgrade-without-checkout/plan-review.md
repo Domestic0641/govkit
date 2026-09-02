@@ -74,3 +74,27 @@ feasibility stop remains the preferred boundary.
 - **Acceptance preview:** Automated Evidence 1–4 and Human Acceptance 1–3 are
   coherent and outstanding. Plan stability supplies no implementation or
   acceptance authority.
+
+## Owner-directed proportionality correction
+
+- **Source:** During Change Review, the owner accepted the verification finding
+  that exhaustive wrapper-level replay had displaced the smallest complete
+  result and explicitly approved consolidation under the active
+  `proportional-test-evidence-architecture` improvement.
+- **Before:** Automated Evidence 3 required every installer terminal result to
+  be replayed through the new source-free wrapper, and Automated Evidence 4
+  implied broad affected-suite reruns without a named invalidated assumption.
+- **After:** The plan retains one complete external install journey, one
+  installed upgrade followed by `already-current`, and focused acquisition and
+  adapter checks. Existing engine tests own unchanged classification,
+  cancellation, interruption, post-write failure, checkpoint, and recovery
+  contracts. Broader suites require a named changed shared, integration,
+  platform, release, or test-infrastructure boundary.
+- **Preserved meaning:** Product behavior, immutable release and target
+  binding, predecessor closure, diagnostics, cleanup, supported platforms,
+  specifications, roadmap outcome, and all Human Acceptance gates are
+  unchanged. No safety or release proof is waived.
+- **Route:** Change Update revises only existing planning and review records,
+  then returns automatically to bounded Plan Review. If stable, Change Execute
+  may consolidate the retained test family under the same owner direction and
+  return to the originating Change Review.

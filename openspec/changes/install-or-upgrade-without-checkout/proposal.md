@@ -80,15 +80,19 @@ installer's existing trust and approval contracts.
   hostile Git callback refusal, target drift refusal, credential and private-URL
   redaction, no available write operation, and identity-bound safe or retained
   cleanup.
-- **Automated Evidence 3: all installer journeys remain incoming-owned.**
-  Disposable repositories must cover absent-path creation, clean installation,
-  repository-bound upgrade, `already-current`, unsupported states,
-  cancellation, noninteractive refusal, interruption, and incoming-installer
-  failure with the existing approval, checkpoint, and recovery outcomes.
+- **Automated Evidence 3: public handoffs remain incoming-owned.** Retain one
+  complete external install journey and one installed-repository upgrade
+  journey followed by `already-current`. Reuse the existing incoming-installer
+  family for unchanged classification, cancellation, interruption,
+  post-write-failure, checkpoint, and recovery behavior; add wrapper-level
+  cases only when the acquisition or launcher boundary changes that behavior.
 - **Automated Evidence 4: supported platforms and existing contracts remain
-  compatible.** Platform-native or honestly labeled emulated checks must cover
-  Linux, macOS, and Windows adapters, followed by affected source, release,
-  installation, upgrade, distribution, documentation, and runtime suites.
+  compatible.** Platform-native or honestly labeled emulated checks cover the
+  distinct Linux, macOS, and Windows adapter risks. Run focused and affected-
+  surface checks by default. Run broader integration or release qualification
+  only when a named shared component, integration boundary, platform contract,
+  release contract, or test-infrastructure assumption changed; reuse earlier
+  broad evidence while its code basis and assumptions remain unchanged.
 - **Human Acceptance 1: external bootstrap removes checkout burden.** After
   Automated Evidence 1–4 pass and any necessary private-download observation
   is separately authorized, a user starting outside a Kit checkout must

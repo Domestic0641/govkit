@@ -133,20 +133,32 @@ ledger and are never rolled back as acquisition cleanup.
 
 ### Preserve evidence labels and user starting points
 
-Automated Evidence covers deterministic release discovery, object closure,
-offline verification, hostile Git configuration, redaction, target binding,
-all target classes, frozen-release drift, interruption, installer failure, and
-cleanup. Platform-native CI or available platform fixtures cover distinct
-Linux, macOS, and Windows launcher/path behavior. Human Acceptance begins at
-the documented external and installed commands and assesses whether the actor
-can identify the account, release, target, effect, and actionable failure
-without maintaining a source checkout.
+Automated Evidence uses focused deterministic checks for release discovery,
+object closure, offline verification, hostile Git configuration, redaction,
+target binding, frozen-release drift, and cleanup. One complete external
+install journey and one installed upgrade followed by `already-current` prove
+the two new public handoffs. Existing incoming-installer tests remain the
+owner of unchanged target classes, cancellation, interruption, post-write
+failure, checkpoint, and recovery behavior. Platform-native CI or honestly
+labeled emulation covers only distinct Linux, macOS, and Windows launcher/path
+risks. Broader suites run when a named shared or release boundary changes, not
+after every local correction. Human Acceptance begins at the documented
+external and installed commands and assesses whether the actor can identify
+the account, release, target, effect, and actionable failure without
+maintaining a source checkout.
 
 Real private downloads or credential changes are separately authorized
 operational observations. Fixture results prove modeled behavior only; they do
 not prove production access or permission scope. Earlier accepted installer,
 upgrade, and Item 1 evidence may be reused only for unchanged claims with its
 original conditions and limitations.
+
+Retained verification follows the family-level account in the active
+`proportional-test-evidence-architecture` improvement: every material family
+must protect an accepted claim and credible recurring risk, add unique value,
+use the cheapest faithful level, have an intentional trigger, and state when
+it should be narrowed or retired. Test construction effort does not give a
+fixture permanent product scope.
 
 ## Risks / Trade-offs
 

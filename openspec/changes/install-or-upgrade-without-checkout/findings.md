@@ -91,3 +91,35 @@ the full 195-test fast suite, all 50 integration tests, strict OpenSpec
 validation, launcher syntax/module checks, and `git diff --check` pass. The
 five-item batch is stable for acceptance presentation, subject to the recorded
 native-platform and real-private-access limitations.
+
+## Owner proportionality finding
+
+6. **Review Finding 6 — accepted, plan and evidence correction.** The source-
+   free composition test replayed unchanged installer outcomes beyond the
+   cheapest faithful proof of the two new public handoffs. The original
+   Automated Evidence 3 matrix caused this expansion, while the active
+   `proportional-test-evidence-architecture` improvement recommends one
+   wrapper-level install journey, one wrapper-level upgrade journey, engine-
+   level ownership of deeper state and recovery rules, and broad execution only
+   for a named invalidated assumption. The owner approved consolidation. No
+   product behavior, security boundary, platform claim, or Human Acceptance
+   gate changes; implementation must narrow the wrapper family and preserve the
+   focused acquisition checks that uniquely protect immutable identity, target
+   leasing, containment, redaction, and cleanup.
+
+## Proportionality Plan Review disposition
+
+- **Coverage and rigor:** Bounded, context-integrated Verification. The six
+  changed artifacts and records alter only retained proof breadth and triggers;
+  all delta specifications and production behavior remain unchanged.
+- **Stage 1:** The corrected plan preserves every unique acquisition, security,
+  cleanup, adapter, and public-handoff risk while removing duplicate wrapper-
+  level replay of engine-owned outcomes. One complete external install and one
+  installed upgrade followed by `already-current` are the cheapest faithful
+  composed checks supported by the family evidence.
+- **Stage 2:** Stable. Finding 6 is fully reflected in proposal, design, tasks,
+  findings, and evidence. No roadmap, requirement, platform, permission,
+  recovery, or Human Acceptance consequence changes.
+- **Route:** Owner direction already authorizes implementation of the stable
+  consolidation. Change Execute may narrow the retained wrapper family and
+  return automatically to this Change Review.
