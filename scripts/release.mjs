@@ -209,7 +209,7 @@ export async function qualifyCandidate(state, { output = console.log, checks = R
   } finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
-export async function publishCandidate(state, { confirm, confirmed = false, output = console.log, verify = true, checks = RELEASE_CHECKS, baseline, runPush = runCommand } = {}) {
+export async function publishCandidate(state, { confirm, confirmed = false, output = console.log, verify = true, runPush = runCommand } = {}) {
   if (!state.localObject || state.remoteLines.length) throw releaseError('publication-state-ineligible');
   const before = await canonicalRefs(state.cwd, state.remoteUrl, state.authentication);
   const disclosure = [`Publish exactly ${state.tag}`, `tag-object ${state.localObject}`, `commit ${state.commit}`, `tree ${state.tree}`, `endpoint ${state.remoteUrl}`, `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${state.remoteUrl} ${state.tagRef}:${state.tagRef}`, 'This creates an immutable canonical tag. Confirm only if stable review and exact owner authority exist.'].join('\n');
@@ -239,11 +239,10 @@ export async function publishCandidate(state, { confirm, confirmed = false, outp
     const cloned = await runCommand('git', [...cloneOptions.config, 'clone', '--quiet', state.remoteUrl, clone], { cwd: cloneRoot, env: cloneOptions.env });
     if (cloned.status !== 0) throw releaseError('post-push-authentication-failed', { ...publicAuthenticationIdentity(state.authentication), published: true, immutableTag: state.tag });
     await git(clone, 'checkout', '--quiet', '--detach', state.tagRef);
-    const commit = await git(clone, 'rev-parse', 'HEAD'); const tree = await git(clone, 'rev-parse', 'HEAD^{tree}');
-    if (commit !== state.commit || tree !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('post-push-verification-failed', { commit, tree, published: true });
-    await runChecks(clone, { output, checks, baseline });
+    const tagObject = await ref(clone, state.tagRef); const commit = await git(clone, 'rev-parse', 'HEAD'); const tree = await git(clone, 'rev-parse', 'HEAD^{tree}');
+    if (tagObject !== state.localObject || await git(clone, 'cat-file', '-t', state.tagRef) !== 'tag' || commit !== state.commit || tree !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('post-push-verification-failed', { tagObject, commit, tree, published: true });
     output(`Canonical verification passed for ${state.tag}\ncommit ${commit}\ntree ${tree}\nNext gate: final Human Acceptance.`);
-    return { changed, published: true, commit, tree };
+    return { changed, published: true, tagObject, commit, tree };
   } catch (error) { error.details = { ...(error.details ?? {}), published: true, immutableTag: state.tag }; throw error; }
   finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
@@ -270,7 +269,7 @@ export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', pub
       return await confirm(disclosure) === 'yes';
     } });
     if (state.declined) return { phase: 'qualified', state };
-    return { phase: 'published', state, result: await publishCandidate(state, { confirmed: true, output, verify, checks, baseline: selectedBaseline }) };
+    return { phase: 'published', state, result: await publishCandidate(state, { confirmed: true, output, verify }) };
   } finally { await authContext.cleanup(); }
 }
 

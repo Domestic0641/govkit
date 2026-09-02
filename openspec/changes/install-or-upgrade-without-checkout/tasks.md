@@ -26,7 +26,7 @@
 - [x] 4.3 Complete **Automated Evidence 3: public handoffs remain incoming-owned** with one complete external install journey and one installed upgrade followed by `already-current`; reuse existing incoming-installer evidence for unchanged classification, cancellation, interruption, failure, checkpoint, and recovery behavior.
 - [x] 4.4 Complete **Automated Evidence 4: supported platforms and existing contracts remain compatible**, labeling native and emulated results, using focused and affected-surface checks by default, and running broader integration or release checks only for a named changed shared assumption or boundary.
 - [x] 4.5 Run strict OpenSpec validation, archive-applicability checks for all four delta capabilities, distribution-boundary validation, focused link/structure checks, and `git diff --check`.
-- [ ] 4.6 Make release publication execute the complete readiness suite once before push while retaining post-push fresh-clone proof of the exact canonical annotated tag, commit, tree, complete history, clean checkout, and sole expected ref effect; update focused release-command evidence without adding another broad run.
+- [x] 4.6 Make release publication execute the complete readiness suite once before push while retaining post-push fresh-clone proof of the exact canonical annotated tag, commit, tree, complete history, clean checkout, and sole expected ref effect; update focused release-command evidence without adding another broad run.
 
 ## 5. Update user and maintainer documentation
 

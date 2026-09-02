@@ -269,3 +269,31 @@ acceptance remain pending and are not execution claims.
   cheapest faithful protection of the two new handoffs. The removed branches
   are covered by unchanged engine/acquisition families; no product claim or
   acceptance observation was weakened.
+
+## Publication verification correction evidence
+
+- **Live observation:** The owner-authorized `v1.8.0` publication ran the full
+  readiness sequence before the push and began the same sequence again from
+  the post-push canonical clone. The tag was already immutably published at
+  tag object `dc33fd96db055e534835423ad581590ce02f38fa`, commit
+  `31e04270b54cd4b4196dc033d7d0379dd530485e`, and tree
+  `bfbc151a01eedefdbc538b7468fe48a4e7ce70fc`; this correction does not alter
+  that release.
+- **Implementation:** `publishCandidate` no longer calls `runChecks` after the
+  fresh canonical clone. It still compares canonical refs, clones through the
+  qualified authentication route, checks out the published tag, and verifies
+  the exact annotated tag object, commit, tree, non-shallow history, and clean
+  status before reporting canonical success.
+- **Focused result:** Three publication tests passed, including exact
+  confirmation/effect containment, single readiness execution plus canonical
+  identity verification, and ambiguous push reconciliation. The focused
+  release-documentation test passed.
+- **Execution boundary:** No real publication or broad readiness suite was run
+  for this correction. Those actions would add no unique proof: the fixture
+  exercises the changed control flow, while the unchanged pre-push suite and
+  post-push identity checks retain their existing evidence and contracts.
+- **Bounded Change Review:** Supported within tested conditions. All 23 focused
+  release-command tests passed after explicit fresh-clone annotated-tag
+  comparison was added; all four release-documentation tests, test inventory,
+  strict OpenSpec validation, and `git diff --check` passed. Human Acceptance
+  remains pending and this correction does not claim acceptance.

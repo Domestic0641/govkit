@@ -88,8 +88,10 @@ only the selected tag, never a branch or another tag.
 ## After publication
 
 The command compares the canonical refs after every push attempt. It then uses
-the same GitHub CLI account to verify the published tag from a fresh full clone.
-Final Human Acceptance is still required.
+the same GitHub CLI account to verify the published tag, commit, and tree from
+a fresh full clone. The complete readiness suite has already run against those
+exact qualified tree bytes before publication and is not repeated after the
+push. Final Human Acceptance is still required.
 
 If the push succeeded but verification failed, do not move or delete the tag.
 Preserve the reported tag and failure details. Restore the same account without

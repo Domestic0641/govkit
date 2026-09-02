@@ -279,10 +279,15 @@ test('publication requires exact confirmation, contains Git effects, suppresses 
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v2.0.0'); await assert.rejects(() => readFile(marker), /ENOENT/u);
 });
 
-test('post-push verification failure reports immutable partial success', async () => {
-  const fixture = await repo('post-push'); let state = await inspectSource(fixture.path, 'v3.0.0', { authentication: fixture.authentication }); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
-  const failingVerification = [{ name: 'post-push fixture', command: process.execPath, args: ['-e', 'process.exit(9)'] }];
-  await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes', verify: true, checks: failingVerification, output() {} }), (error) => error.code === 'release-check-failed' && error.details.published === true && error.details.immutableTag === 'v3.0.0');
+test('publication runs readiness once and verifies canonical identity from a fresh clone', async () => {
+  const fixture = await repo('post-push'); const marker = join(root, 'readiness-runs'); const output = [];
+  const checks = [{ name: 'counted readiness', command: process.execPath, args: ['-e', `require('node:fs').appendFileSync(${JSON.stringify(marker)}, 'run\\n')`] }];
+  const result = await runRelease({ cwd: fixture.path, tag: 'v3.0.0', publish: true, checks, authentication: fixture.authentication, confirm: async () => 'yes', output: (line) => output.push(line) });
+  assert.equal(await readFile(marker, 'utf8'), 'run\n');
+  assert.equal(result.result.tagObject, run(root, 'git', '--git-dir', fixture.remote, 'rev-parse', 'refs/tags/v3.0.0'));
+  assert.equal(result.result.commit, run(fixture.path, 'git', 'rev-parse', 'HEAD'));
+  assert.equal(result.result.tree, run(fixture.path, 'git', 'rev-parse', 'HEAD^{tree}'));
+  assert.match(output.join('\n'), /Canonical verification passed for v3\.0\.0/u);
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v3.0.0');
 });
 

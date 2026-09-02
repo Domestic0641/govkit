@@ -147,3 +147,33 @@ native-platform and real-private-access limitations.
   assumption justified a broader rerun.
 - **Disposition:** Delivery is stable for the already-pending Human Acceptance
   gate. No new correction is required.
+
+## Publication verification execution resolution
+
+- **Resolved.** Release publication now runs the complete readiness suite only
+  in the clean detached candidate before the irreversible push. Post-push
+  verification still uses a fresh authenticated canonical clone and retains
+  the exact canonical ref-effect, annotated-tag object, peeled commit, tree,
+  complete-history, and clean-checkout checks.
+- The obsolete post-push behavioral-failure test was replaced with a focused
+  fixture that counts readiness executions, requires exactly one, and also
+  proves successful canonical identity verification. No acquisition,
+  installation, upgrade, authentication, confirmation, publication, or
+  immutable partial-success behavior changed.
+- **Bounded review remediation:** Initial review found that canonical ref
+  comparison established the remote tag object while the fresh clone checked
+  only its peeled commit and tree. The clone now explicitly requires the exact
+  authorized tag object and annotated `tag` type before canonical success.
+
+## Publication verification bounded Change Review
+
+- **Stage 1:** Context-integrated review compared the delivery with stable plan
+  `de3b43c`. The changed control flow schedules readiness only during candidate
+  preparation. Post-push verification independently proves the sole canonical
+  ref effect and fresh-clone tag object, annotated type, commit, tree, complete
+  history, and clean checkout.
+- **Stage 2:** Stable after the one bounded remediation above. The complete
+  focused release-command family passes, the documentation remains accurate,
+  and no changed shared assumption warrants a broad suite or real publication.
+- **Disposition:** Task 4.6 is complete. The delivery returns to the existing
+  Human Acceptance gate; no additional correction is required.
