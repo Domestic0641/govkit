@@ -1,10 +1,10 @@
-# Authenticated private-release lifecycle roadmap review
+# Authenticated private-release lifecycle final roadmap review
 
-This project-owned record holds the current reviewed baseline for the
+This project-owned record holds the final reviewed baseline for the
 [authenticated private-release lifecycle roadmap](authenticated-private-release-lifecycle-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 The complete review episode is preserved in the
-[roadmap review archive](reviews/archive/2026-09-02-authenticated-private-release-lifecycle-review.md).
+[roadmap review archive](../../reviews/archive/2026-09-02-authenticated-private-release-lifecycle-review.md).
 
 ## Current reviewed baseline
 
@@ -19,8 +19,8 @@ The complete review episode is preserved in the
   with GitHub CLI, including a confirmed protected persistent login when needed.
   Each installer or upgrader authenticates independently through a contained
   read-operation route and needs no persistent Governance Kit checkout.
-- **Sequence:** Item 1, `make-release-authentication-reliable`, is Done and
-  archived. Item 2, `install-or-upgrade-without-checkout`, is Active.
+- **Sequence:** Item 1, `make-release-authentication-reliable`, and Item 2,
+  `install-or-upgrade-without-checkout`, are Done and archived.
 - **Boundaries:** Item 1 supports only HTTPS with GitHub CLI and permits an
   explicitly confirmed attended login stored in the operating system
   credential store or GitHub CLI's current-user-owned, mode-protected
@@ -34,13 +34,15 @@ The complete review episode is preserved in the
   authority.
 - **Platform result:** Item 2 must support Linux, macOS, and Windows with
   proportional real-entry-point evidence.
-- **Evidence limitation:** Human Acceptance observed the upgraded GitHub CLI
-  reporting `Domestic0641` from the VPS `hosts.yml`; it did not expose the
-  token or perform publication. Ownership and permission enforcement remains
-  for the corrected change delivery to prove.
-- **Authority:** No change initiation, implementation, authentication, private
-  download, publication, installation, push, deployment, acceptance, or
-  completion was authorized.
+- **Evidence limitation:** Live source-free setup and upgrade were observed on
+  Linux against the private repository. Native macOS and Windows launcher
+  behavior remains supported by deterministic and emulated evidence rather
+  than live Human Acceptance.
+- **Completion boundary:** The owner explicitly accepted Item 2 after the live
+  absent-target, Dagster upgrade, and installed-launcher observations. Change
+  Complete synchronized accepted specifications and archived both the change
+  and realized roadmap. No successor, push, publication, deployment, or later
+  project upgrade is authorized by completion.
 - **2026-09-02 correction:** During Plan Review for
   `install-or-upgrade-without-checkout`, the owner selected operation-level
   read containment instead of requiring proof that the authenticated GitHub
@@ -57,5 +59,5 @@ The complete review episode is preserved in the
 
 ## Next governed action
 
-Invoke Change Initiate for `install-or-upgrade-without-checkout` when the owner
-authorizes planning. No successor work is started by Item 1 completion.
+None. The objective is realized and both items are Done. Later distribution or
+release work requires its own qualified route and authority.

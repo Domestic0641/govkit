@@ -5,15 +5,17 @@ Define a safe, approval-bound way to install one exact Governance Kit release an
 ## Requirements
 ### Requirement: Installation begins with an exact trusted source and read-only target assessment
 The kit SHALL provide one repository-root interactive bootstrap utility and
-documented command-first quickstart paths. Assessment SHALL run from a full,
-clean, committed source checkout whose sanitized canonical repository identity
-is exactly `Domestic0641/openspec-governance-kit`, bind its commit and tree,
-require every predecessor object named by the supported release-evidence graph,
+documented command-first quickstart paths. Assessment SHALL run from either a
+qualified direct clean checkout or a complete bounded temporary Git repository
+acquired under the private-release-acquisition contract. It SHALL verify the
+sanitized canonical identity `Domestic0641/openspec-governance-kit`, bind the
+exact incoming commit and tree, require every predecessor object named by the
+supported release-evidence graph,
 and inspect one distinct owner-selected target Git repository without writing
 either Git repository. The utility SHALL reject a dirty, shallow or incomplete,
 partial/promisor, wrong-identity, submodule-bearing, callback-unsafe,
 source-equals-target, or unsafely nested source before target inspection.
-Missing predecessor objects SHALL stop with actionable full-clone guidance and
+Missing predecessor objects SHALL stop with actionable acquisition guidance and
 SHALL NOT weaken recognized-current validation. It SHALL detect
 partial/promisor configuration before predecessor or tree traversal, prevent
 lazy object acquisition, make no remote contact, and leave the source object
@@ -52,7 +54,7 @@ reverified unchanged owned tree, and refuse cleanup on root or descendant
 identity/type/device uncertainty.
 
 #### Scenario: Trusted source and target are assessed
-- **WHEN** an owner invokes installation through the repository-root command from a canonical clean full source checkout and names one distinct clean target Git repository with one safe GitHub identity
+- **WHEN** an owner invokes installation through the repository-root command from a qualified direct or bounded temporary source and names one distinct clean target Git repository with one safe GitHub identity
 - **THEN** assessment reports the sanitized exact source-bound target plan, writes neither Git repository, and requests no authority broader than the listed later effects
 
 #### Scenario: Trusted source and local-only target are assessed
@@ -61,7 +63,7 @@ identity/type/device uncertainty.
 
 #### Scenario: Source clone is incomplete or unsafe
 - **WHEN** source qualification finds dirt, a wrong or ambiguous identity, a submodule, unsafe Git callbacks, an unsafe source/target relationship, or a missing required predecessor object
-- **THEN** the utility stops before target inspection or mutation, reports a privacy-safe reason and full-clone remedy when applicable, and does not broaden the accepted source contract
+- **THEN** the utility stops before target inspection or mutation, reports a privacy-safe reason and bounded-acquisition remedy when applicable, and does not broaden the accepted source contract
 
 #### Scenario: Canary cleanup identity changes
 - **WHEN** the approved temporary root becomes a link, changes filesystem identity or type, or cannot be verified without following a link
@@ -560,17 +562,19 @@ coordinator and Toolkit Sync engine.
 - **THEN** evidence matches source qualification, target selection, Git state, assessment class, recommendation, topology, approval stop, and result without constructing or consuming a package artifact
 
 ### Requirement: One bootstrap utility coordinates source, route, approval, and completion
-The Governance Kit source repository SHALL expose one executable root `osgk`
-entry point backed by the existing bootstrap coordinator. The supported root
-command SHALL require exactly one explicit target argument. It SHALL resolve
+The Governance Kit SHALL expose one executable incoming root `osgk` entry point
+backed by the existing bootstrap coordinator. External bootstrap SHALL require
+exactly one explicit target argument, while the installed launcher SHALL bind
+only its own containing Git root and pass that target unchanged. It SHALL resolve
 the target to one
 canonical absolute Git root or one genuinely absent local-project path without
 requiring an environment variable. It SHALL reject an ambiguous,
 missing-parent, source-equal, nested-source, or unsafe target before repository
 mutation.
 
-The entry point SHALL resolve its source from its own canonical repository
-rather than a caller-selected path or installed target helper. Before target
+The incoming entry point SHALL resolve its source from its own qualified direct
+checkout or bounded temporary Git repository rather than from caller-selected
+bytes or target-installed mutation logic. Before target
 inspection it SHALL establish the contained Git environment, verify the
 source's canonical remote identity, exact committed `HEAD` and tree, clean
 tracked and untracked status, distribution boundary, release-evidence graph,
@@ -580,10 +584,12 @@ credentials/prompts, hooks, filters/transforms, and checkout callbacks. It
 SHALL reject shallow and partial/promisor configuration before object
 traversal, prevent lazy object acquisition, and verify refusal without remote
 contact or source object growth. It SHALL never select a different moving
-branch, modify source, fetch automatically, execute the target's installed
-helper, or relax qualification when history is incomplete. A normal full clone
-is the supported acquisition contract; package construction, embedded bundles,
-npm execution, and registry distribution are not supported setup paths.
+branch, modify source, contact the network after acquisition freeze, execute
+target-installed mutation logic, or relax qualification when the declared
+object closure is incomplete. Minimal authenticated Git acquisition is the
+supported external contract; a direct full clone remains a maintainer-compatible
+input but is not required from the user. Package construction, embedded
+bundles, npm execution, and registry distribution are not supported setup paths.
 
 After source qualification, the utility SHALL classify the target and display
 one recommendation: create-and-install, install, recognized-current upgrade,
@@ -643,11 +649,11 @@ fields alongside the error code and SHALL expose no arbitrary error data,
 stack, command, environment, credential, or product content.
 
 #### Scenario: One command recommends the route
-- **WHEN** an owner invokes `./osgk` from a qualified clone and identifies a new, clean existing, older valid current, exact-source valid v2, or unsupported target
+- **WHEN** an owner invokes the incoming `osgk` from a qualified source and identifies a new, clean existing, older valid current, exact-source valid v2, or unsupported target
 - **THEN** the utility reports respectively create-and-install, install, recognized-current upgrade, already-current, or unsupported without package preparation, environment variables, or helper orchestration
 
 #### Scenario: Exact incoming release is already installed
-- **WHEN** the target is a fully valid recognized v2 installation whose recorded source commit and tree equal the qualified clone
+- **WHEN** the target is a fully valid recognized v2 installation whose recorded source commit and tree equal the qualified incoming release
 - **THEN** the utility reports `already-current`, exits successfully without a mutation disclosure or approval prompt, leaves branch, `HEAD`, index, status, refs, remotes, worktrees, and all target bytes unchanged, and creates no checkpoint
 
 #### Scenario: Owner creates a project based on the kit
@@ -675,33 +681,46 @@ stack, command, environment, credential, or product content.
 - **THEN** the utility performs no target mutation and reports that exact interactive confirmation is required
 
 #### Scenario: Packed input or terminal text is hostile
-- **WHEN** a caller attempts the retired packed-input route, the clone fails source qualification, or owner-controlled text contains terminal controls
+- **WHEN** a caller attempts the retired packed-input route, the acquired or direct source fails qualification, or owner-controlled text contains terminal controls
 - **THEN** the utility rejects unsupported packaged execution, fails closed before target mutation, or renders a visibly escaped canonical disclosure whose fresh approval remains bound to the recomputed plan
 
 #### Scenario: Every terminal outcome is covered
 - **WHEN** bootstrap acceptance evidence is completed
-- **THEN** automated tests exercise successful create-and-install, install, and upgrade; already-current; unsupported; source refusal; cancellation at project-creation and helper-mutation gates; one preflight failure; and one post-approval failure, while owner observation covers the primary clone-and-run routes plus representative cancellation and safe failure behavior
+- **THEN** automated tests exercise successful create-and-install, install, and upgrade; already-current; unsupported; source refusal; cancellation at project-creation and helper-mutation gates; one preflight failure; and one post-approval failure, while owner observation covers the primary source-free entry routes plus representative cancellation and safe failure behavior
 
 ### Requirement: Command-first setup selects a supported source release
+The ordinary command-first setup path SHALL provide one external bootstrap
+entry point that authenticates with read intent, freezes the highest supported
+stable annotated release, verifies minimally acquired release material under
+the private-release-acquisition contract, and invokes the verified incoming
+root `osgk` command for an absent target or existing clean Git project. The
+user SHALL NOT need to prepare or retain a Governance Kit source checkout.
+Selection SHALL NOT weaken existing source identity, target, approval, replay,
+staging, checkpoint, failure, or cleanup checks.
 
-The ordinary command-first setup path SHALL tell an owner to create a normal
-full clone from the canonical repository, select the documented exact supported
-release tag, verify the resulting clean checkout, and only then invoke the root
-`osgk` command. Selecting the tag SHALL NOT substitute for or weaken the
-existing source remote, commit, tree, history, object-closure, callback,
-nesting, target, approval, replay, staging, checkpoint, or cleanup checks.
+#### Scenario: Owner installs from the supported private release
+- **WHEN** an authenticated owner invokes external bootstrap for an absent path or existing clean Git project
+- **THEN** setup freezes and verifies one stable release, invokes only its incoming installer, and completes the existing create-and-install or install journey without a retained source checkout
 
 #### Scenario: Owner installs from the supported release
-- **WHEN** an owner follows Getting Started for a new or clean existing target
-- **THEN** the source checkout is the exact commit selected by the documented supported tag and `osgk` independently qualifies that commit, tree, and complete required history before recommending a target operation
+- **WHEN** an owner uses the documented external bootstrap and authenticates to the private canonical repository
+- **THEN** bootstrap selects the documented supported tag and independently qualifies its exact commit, tree, bounded object closure, and payload before recommending a target operation
+
+#### Scenario: Moving development source is not a release
+- **WHEN** current development `main` differs from the highest supported stable tag
+- **THEN** bootstrap selects the immutable supported release and does not represent or execute arbitrary moving development content as the released product
 
 #### Scenario: Owner remains on moving development
-- **WHEN** an owner clones the canonical repository but does not select the documented supported release and current `main` differs from it
-- **THEN** the documentation does not represent that arbitrary development checkout as the supported released product
+- **WHEN** an owner inspects current `main` without invoking the supported stable bootstrap
+- **THEN** documentation does not represent that arbitrary development state as the supported released product
 
 #### Scenario: Detached tagged checkout is qualified
-- **WHEN** a clean canonical full clone is detached at the supported release tag
-- **THEN** source qualification accepts it when every existing exact-source safety invariant passes and does not require a mutable local branch
+- **WHEN** the bounded temporary repository materializes the selected annotated tag at its exact commit with every declared object present
+- **THEN** qualification accepts its detached clean tree under the same identity and callback safeguards without requiring unrelated history
+
+#### Scenario: Acquisition fails before installer handoff
+- **WHEN** authentication, release discovery, bounded object acquisition, identity verification, or temporary containment fails
+- **THEN** setup stops before target inspection or mutation with an actionable secret-safe result
 
 ### Requirement: Clean installation accepts one qualified tracked root instruction file
 
@@ -757,3 +776,33 @@ Toolkit Sync SHALL project the protocol marker as an ordinary `.openspec-kit/` p
 #### Scenario: Executable projection is obsolete
 - **WHEN** the installed plugin provides the selected runtime implementation and no separate project-local executable purpose exists
 - **THEN** Toolkit Sync no longer projects `.pi/extensions/osgk-isolated-review.ts` and preserves only required project-owned protocol/profile material
+
+### Requirement: Source-free setup preserves incoming-installer authority
+The external bootstrap SHALL limit acquisition code to authentication,
+immutable release selection, verified temporary materialization, exact target
+handoff, and safe cleanup. Only the incoming release's existing installer SHALL
+classify the target, disclose effects, obtain interactive approval, mutate,
+validate, checkpoint, and report failure or recovery.
+
+#### Scenario: Target is eligible for installation
+- **WHEN** verified acquisition hands an absent path or clean existing repository to the incoming installer
+- **THEN** the installer performs the accepted assessment and approval flow and acquisition code makes no independent target decision or write
+
+#### Scenario: Target is unsupported
+- **WHEN** the incoming installer classifies the target as damaged, partial, ambiguous, divergent, legacy, or otherwise unsupported
+- **THEN** setup returns that safe-stop result without guessing a repair, selecting another target, or granting the older launcher mutation authority
+
+### Requirement: Source-free bootstrap preserves exact target disclosure
+External bootstrap SHALL require one explicit target, resolve it to one
+canonical absolute Git root or one genuinely absent safe path, and pass that
+same frozen target to the incoming installer. It SHALL reject unsafe,
+source-equal, nested-source, missing-parent, or ambiguous targets before target
+mutation.
+
+#### Scenario: Explicit target remains stable
+- **WHEN** acquisition and incoming assessment resolve the same safe target
+- **THEN** the user receives the existing exact mutation disclosure and approval gate for that target
+
+#### Scenario: Target identity drifts
+- **WHEN** the supplied target resolves differently between bootstrap, assessment, or apply
+- **THEN** setup stops before writes and requires a fresh invocation rather than guessing or replaying approval

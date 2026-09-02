@@ -21,9 +21,9 @@
 The [support brief](authenticated-private-release-lifecycle-brief.md) records
 the evidence, architecture boundary, alternatives, and decisions behind this
 sequence. The adopted
-[release-authentication](../improvements/archive/2026-09-02-reliable-release-authentication/improvement.md)
+[release-authentication](../../../improvements/archive/2026-09-02-reliable-release-authentication/improvement.md)
 and
-[source-free setup](../improvements/archive/2026-09-02-source-free-install-and-upgrade/improvement.md)
+[source-free setup](../../../improvements/archive/2026-09-02-source-free-install-and-upgrade/improvement.md)
 packets remain advisory support.
 
 ## Strategic boundary
@@ -98,7 +98,8 @@ or installer qualification merely to avoid a clone.
 
 ### Item 2 — Install or upgrade without a Governance Kit checkout
 
-- **Status:** Active
+- **Status:** Done. The accepted change is archived at
+  [`2026-09-02-install-or-upgrade-without-checkout`](../../../openspec/changes/archive/2026-09-02-install-or-upgrade-without-checkout/).
 - **Outcome:** One external bootstrap entry point and one installed-repository
   upgrade entry point acquire a verified private stable release into owned
   temporary storage, invoke only the incoming release's installer for target
@@ -136,9 +137,9 @@ or installer qualification merely to avoid a clone.
 
 ## Dependency and activation rule
 
-Item 1 is accepted and archived, and its GitHub CLI identity contract is now an
-accepted dependency. Item 2 is Active and is the roadmap's next action. This
-status does not authorize or initiate its change plan.
+Items 1 and 2 are accepted and archived. Their release-authentication and
+source-free acquisition contracts jointly realize the roadmap objective. No
+successor is implied or authorized.
 
 ## Evidence and acceptance strategy
 
@@ -191,6 +192,7 @@ instructions where release-specific details belong.
 
 ## Next governed action
 
-Review `install-or-upgrade-without-checkout` from its execution checkpoint and
-the accepted Item 1 identity contract. This pointer grants no private-download,
-installation, publication, acceptance, completion, or archive authority.
+None. Both items are Done and the authenticated private-release lifecycle
+objective is realized. Any one-command distribution mechanism or later
+release, installation, upgrade, or publication requires separate qualification
+and authority.

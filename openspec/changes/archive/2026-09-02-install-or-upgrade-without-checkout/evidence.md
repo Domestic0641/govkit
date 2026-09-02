@@ -528,3 +528,38 @@ acceptance remain pending and are not execution claims.
   5.5 seconds. Strict OpenSpec validation, inventory validation, and
   `git diff --check` passed. Broader runtime and integration evidence was reused
   because neither its code basis nor any supporting assumption changed.
+
+## Owner acceptance
+
+The owner directed “complete” after the final bounded Change Review. This is
+explicit acceptance of Human Acceptance 1–3 and the complete change, including
+the recorded distinction between disposable fixtures and authorized live
+private Linux observations and the limitation that native macOS and Windows
+behavior was not observed live. The owner previously completed the absent
+create-and-install, Dagster recognized-upgrade, and Dagster installed-launcher
+`already-current` journeys and reviewed the representative refusal, failure,
+and cleanup evidence. Human Acceptance tasks 6.1–6.4 are therefore terminal
+and accepted. This acceptance grants completion and archive authority only; it
+does not grant publication, push, installation, upgrade, or successor-execution
+authority.
+
+## Completion
+
+- **Owner authority:** “complete” after stable bounded Change Review, recorded
+  as explicit acceptance of Human Acceptance 1–3 and the native-platform
+  limitation.
+- **OpenSpec archive:** Exact OpenSpec 1.8.0 archived the change once as
+  `2026-09-02-install-or-upgrade-without-checkout`, adding 11 requirements and
+  modifying 5 across `private-release-acquisition`, `release-readiness`,
+  `toolkit-installation`, and `toolkit-upgrade`; it reported no removal, rename,
+  or warning.
+- **Roadmap effect:** Item 2 is Done. With Item 1 already Done, the authenticated
+  private-release lifecycle objective is realized; its roadmap, support brief,
+  and final review record are archived together under
+  `roadmaps/archive/2026-09-02-authenticated-private-release-lifecycle/`.
+- **Link result:** The active change had only a same-directory planning link,
+  which remains valid after archive. Roadmap and adopted-improvement links were
+  rewritten only where their archived relative destinations changed.
+- **Excluded effects:** Completion performed no successor initiation, release,
+  tag, push, publication, installation, upgrade, deployment, or external
+  mutation.

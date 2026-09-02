@@ -38,7 +38,7 @@
 
 ## 6. Observe the real user journey and close evidence
 
-- [ ] 6.1 Complete **Human Acceptance 1: external bootstrap removes checkout burden** after Automated Evidence 1–4, recording observation source, expected result, identity, authorization, and limitations.
-- [ ] 6.2 Complete **Human Acceptance 2: installed upgrade is repository-bound** after Automated Evidence 1–4 for recognized upgrade and `already-current`, without target-path selection or old-launcher classification.
-- [ ] 6.3 Complete **Human Acceptance 3: refusal and cleanup remain actionable** before final acceptance through representative authentication/integrity refusal, incoming-installer failure, and cleanup uncertainty.
-- [ ] 6.4 Record which Human Acceptance observations used fixtures versus a separately authorized private download or native platform, preserve limitations, and obtain explicit acceptance only after all required journeys and retained stops are understandable and complete.
+- [x] 6.1 Complete **Human Acceptance 1: external bootstrap removes checkout burden** after Automated Evidence 1–4, recording observation source, expected result, identity, authorization, and limitations.
+- [x] 6.2 Complete **Human Acceptance 2: installed upgrade is repository-bound** after Automated Evidence 1–4 for recognized upgrade and `already-current`, without target-path selection or old-launcher classification.
+- [x] 6.3 Complete **Human Acceptance 3: refusal and cleanup remain actionable** before final acceptance through representative authentication/integrity refusal, incoming-installer failure, and cleanup uncertainty.
+- [x] 6.4 Record which Human Acceptance observations used fixtures versus a separately authorized private download or native platform, preserve limitations, and obtain explicit acceptance only after all required journeys and retained stops are understandable and complete.

@@ -3,7 +3,7 @@
 - **Date:** 2026-09-02
 - **Authority:** The owner approved the authenticated private-release lifecycle roadmap and adoption of this packet on 2026-09-02.
 - **Result:** Adopted as advisory support for Roadmap Item 1, “Make release authentication reliable.”
-- **Roadmap:** [Authenticated private-release lifecycle](../../../roadmaps/authenticated-private-release-lifecycle-roadmap.md)
+- **Roadmap:** [Authenticated private-release lifecycle](../../../roadmaps/archive/2026-09-02-authenticated-private-release-lifecycle/authenticated-private-release-lifecycle-roadmap.md)
 
 The packet remains advisory evidence. The roadmap owns strategy, and a later
 OpenSpec change will own detailed requirements, design, tasks, and delivery.
