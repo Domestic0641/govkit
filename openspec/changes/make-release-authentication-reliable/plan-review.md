@@ -289,4 +289,12 @@ publication, acceptance, completion, archive, push, or deployment authority.
   Update -> Plan Review -> Change Execute -> Change Review. `defer/skip` makes
   this a standalone change, removes claims of current roadmap fit, and grants
   no Item 1 lifecycle effect.
-- **Status:** Awaiting owner decision; the plan is not stable.
+- **Owner decision:** `update now`.
+- **Roadmap Develop result:** Item 1 now requires credential-free HTTPS,
+  GitHub CLI, confirmed attended login, operating-system credential-store
+  persistence, and plaintext-fallback rejection. The shared boundary preserves
+  only non-secret host/account identity, containment, failure, and redaction so
+  Item 2 retains its independent transport decision. Roadmap Review is stable
+  at checkpoint `5cd1db3`.
+- **Status:** Roadmap conflict resolved; returned to Plan Review for independent
+  alignment and applicability recheck.
