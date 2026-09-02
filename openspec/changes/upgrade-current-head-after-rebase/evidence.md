@@ -25,13 +25,13 @@
 - The modified requirement preserves every accepted clause and scenario and adds only linear rebase recognition and bounded refusal scenarios; it is archive-applicable and does not conflict with the active Pi delta.
 - No new test file, source-free acquisition journey, release fixture, integration tier, publication, Dagster mutation, state rewrite, or repair mechanism was added.
 
-## Human Acceptance 1: Real Dagster current-HEAD upgrade — pending
+## Human Acceptance 1: Real Dagster current-HEAD upgrade — passed
 
-After reviewed publication, the owner runs Dagster's installed launcher from its latest clean commit. It must recognize the rebased v2 state, present the ordinary upgrade plan, and write nothing before explicit approval.
+The owner published `v1.9.2` at delivery commit `e46bc837b55767640939916fc1d0a3d828dd83dc` and ran Dagster's installed launcher from its latest clean project commit. It recognized rebased checkpoint `23c96c190d80971afedfc8a5f6719fd46140478e`, disclosed the ordinary 78-path upgrade plan, wrote nothing before explicit `approve`, and created verified checkpoint `d2ecf7926a4f95f31243e51b1fd0f40f16e82695` with acquisition cleanup removed. A subsequent invocation returned `already-current` at the same source commit/tree without approval or mutation. This supports the confirmed rebase-upgrade outcome.
 
-## Human Acceptance 2: Downstream Pi handoff — pending
+## Human Acceptance 2: Downstream Pi handoff — contradicted on first upgrade
 
-After the approved Kit upgrade, the same invocation must print the separate Pi extension recommendation without executing it. This resumes the published Pi change's pending HA.
+The approved upgrade invocation did not print the separate Pi extension recommendation. The invocation began with Dagster's previously installed acquisition coordinator, which predates `appendPiCompatibility`; installing the incoming payload cannot retroactively add post-upgrade behavior to that already-running module. The owner then manually installed the recommended immutable Pi package `v1.9.1`. A subsequent `already-current` invocation used the newly installed coordinator and correctly printed `Pi extension is current. No action required.` with recommendation `none`, Pi `0.84.4`, compatible protocol, and cleanup removed. This proves current-state classification but does not satisfy the promised same-invocation first-upgrade handoff; that downstream Pi delivery requires a bounded correction.
 
 ## Change Review
 
