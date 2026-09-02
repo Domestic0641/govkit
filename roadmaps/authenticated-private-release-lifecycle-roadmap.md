@@ -176,6 +176,7 @@ instructions where release-specific details belong.
 
 ## Next governed action
 
-Execute active Item 1 through
-`osgk-change-execute make-release-authentication-reliable`. That action needs
-separate owner direction and does not begin automatically.
+Review the delivered active Item 1 through
+`osgk-change-review make-release-authentication-reliable`. Change Execute
+enters that review's Preflight automatically; independent review and Human
+Acceptance remain required before completion.

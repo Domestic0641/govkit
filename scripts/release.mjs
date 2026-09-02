@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { ALL_TEST_FILES, FAST_TEST_FILES, INTEGRATION_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
+import { assertAuthenticationStable, authenticationGitOptions, publicAuthenticationIdentity, qualifyReleaseAuthentication } from './release-auth.mjs';
 
 export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
 const AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
@@ -26,15 +27,19 @@ export const RELEASE_CHECKS = Object.freeze([
 
 function releaseError(code, details = {}) { return Object.assign(new Error(code), { code, details }); }
 function gitEnv() { return { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' }; }
+function authenticationFailure(context, code = 'authentication-access-failed') {
+  return releaseError(code, { ...publicAuthenticationIdentity(context), guidance: 'Restore access for this same account and route, then rerun the release command.' });
+}
 
-export async function runCommand(command, args, { cwd, env = gitEnv() } = {}) {
+export async function runCommand(command, args, { cwd, env = gitEnv(), input } = {}) {
   return await new Promise((resolveResult, reject) => {
-    const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(command, args, { cwd, env, stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
     let stdout = ''; let stderr = '';
     child.stdout.on('data', (chunk) => { stdout += chunk; });
     child.stderr.on('data', (chunk) => { stderr += chunk; });
     child.on('error', reject);
     child.on('close', (status, signal) => resolveResult({ status, signal, stdout, stderr }));
+    if (input !== undefined) child.stdin.end(input);
   });
 }
 
@@ -45,6 +50,10 @@ async function checked(command, args, options = {}) {
 }
 
 async function git(cwd, ...args) { return checked('git', args, { cwd }); }
+async function networkGit(cwd, context, args) {
+  const options = authenticationGitOptions(context);
+  return await runCommand('git', [...options.config, ...args], { cwd, env: options.env });
+}
 async function ref(cwd, name) {
   const result = await runCommand('git', ['show-ref', '--verify', '--hash', name], { cwd });
   if ([1, 128].includes(result.status) && /not a valid ref|not found|unable to resolve reference/iu.test(result.stderr)) return null;
@@ -77,35 +86,39 @@ export function calculateVersion(base, bump = 'minor') {
   return `v${major}.${minor}.${patch}`;
 }
 
-export async function discoverCanonicalVersion(cwd, { remote = 'origin' } = {}) {
+export async function discoverCanonicalVersion(cwd, { remote = 'origin', authentication } = {}) {
   const fetchUrls = (await git(cwd, 'remote', 'get-url', '--all', remote)).split('\n').filter(Boolean);
   const pushUrls = (await git(cwd, 'remote', 'get-url', '--all', '--push', remote)).split('\n').filter(Boolean);
   if (fetchUrls.length !== 1 || pushUrls.length !== 1 || fetchUrls[0] !== pushUrls[0]) throw releaseError('canonical-endpoint-ambiguous');
-  const result = await runCommand('git', ['ls-remote', '--tags', '--refs', pushUrls[0]], { cwd });
-  if (result.status !== 0) throw releaseError('canonical-version-inspection-failed', result);
-  const names = result.stdout.split('\n').filter(Boolean).map((line) => line.split(/\s+/u)[1]?.replace('refs/tags/', '')).filter(Boolean);
-  if (names.some((name) => name.startsWith('v') && !/^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name))) throw releaseError('canonical-version-malformed');
-  const versions = names.filter((name) => /^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name));
-  if (!versions.length) throw releaseError('canonical-version-missing');
-  versions.sort((left, right) => {
-    const a = left.slice(1).split('.').map(Number); const b = right.slice(1).split('.').map(Number);
-    return b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
-  });
-  return versions[0];
+  const ownedContext = !authentication;
+  const context = authentication ?? await qualifyReleaseAuthentication(pushUrls[0], { cwd, run: runCommand });
+  try {
+    const result = await networkGit(cwd, context, ['ls-remote', '--tags', '--refs', pushUrls[0]]);
+    if (result.status !== 0) throw authenticationFailure(context);
+    const names = result.stdout.split('\n').filter(Boolean).map((line) => line.split(/\s+/u)[1]?.replace('refs/tags/', '')).filter(Boolean);
+    if (names.some((name) => name.startsWith('v') && !/^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name))) throw releaseError('canonical-version-malformed');
+    const versions = names.filter((name) => /^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name));
+    if (!versions.length) throw releaseError('canonical-version-missing');
+    versions.sort((left, right) => {
+      const a = left.slice(1).split('.').map(Number); const b = right.slice(1).split('.').map(Number);
+      return b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
+    });
+    return versions[0];
+  } finally { if (ownedContext) await context.cleanup(); }
 }
 
 export function versionChoices(base) {
   return Object.fromEntries(['patch', 'minor', 'major'].map((bump) => [bump, calculateVersion(base, bump)]));
 }
 
-export async function selectReleaseTag(cwd, { bump = 'minor', remote = 'origin', output = console.log } = {}) {
+export async function selectReleaseTag(cwd, { bump = 'minor', remote = 'origin', output = console.log, authentication } = {}) {
   if (!['patch', 'minor', 'major'].includes(bump)) throw releaseError('invalid-version-selection');
-  const base = await discoverCanonicalVersion(cwd, { remote }); const tag = calculateVersion(base, bump);
+  const base = await discoverCanonicalVersion(cwd, { remote, authentication }); const tag = calculateVersion(base, bump);
   output(`Version selection\ncanonical ${base}\npolicy ${bump}\ncandidate ${tag}`);
   return { base, bump, tag };
 }
 
-export async function inspectSource(cwd, tag, { remote = 'origin', allowLocalConflict = false } = {}) {
+export async function inspectSource(cwd, tag, { remote = 'origin', allowLocalConflict = false, authentication } = {}) {
   validateTag(tag);
   if (await git(cwd, 'rev-parse', '--is-shallow-repository') !== 'false') throw releaseError('source-history-incomplete');
   if ((await git(cwd, 'status', '--porcelain=v1')) !== '') throw releaseError('source-not-clean');
@@ -125,10 +138,11 @@ export async function inspectSource(cwd, tag, { remote = 'origin', allowLocalCon
   const pushUrls = (await git(cwd, 'remote', 'get-url', '--all', '--push', remote)).split('\n').filter(Boolean);
   if (fetchUrls.length !== 1 || pushUrls.length !== 1 || fetchUrls[0] !== pushUrls[0]) throw releaseError('canonical-endpoint-ambiguous');
   const remoteUrl = pushUrls[0];
-  const remoteResult = await runCommand('git', ['ls-remote', '--exit-code', '--tags', remoteUrl, tagRef, `${tagRef}^{}`], { cwd });
-  if (![0, 2].includes(remoteResult.status)) throw releaseError('canonical-ref-inspection-failed', { ...remoteResult });
+  const authContext = authentication ?? await qualifyReleaseAuthentication(remoteUrl, { cwd, run: runCommand });
+  const remoteResult = await networkGit(cwd, authContext, ['ls-remote', '--exit-code', '--tags', remoteUrl, tagRef, `${tagRef}^{}`]);
+  if (![0, 2].includes(remoteResult.status)) throw authenticationFailure(authContext);
   const remoteLines = remoteResult.status === 0 ? remoteResult.stdout.trim().split('\n').filter(Boolean) : [];
-  return { cwd, tag, tagRef, commit, tree, localObject, localCommit, remote, remoteUrl, remoteLines };
+  return { cwd, tag, tagRef, commit, tree, localObject, localCommit, remote, remoteUrl, remoteLines, authentication: authContext };
 }
 
 export async function runChecks(cwd, { checks = RELEASE_CHECKS, baseline, output = console.log } = {}) {
@@ -151,8 +165,10 @@ export async function runChecks(cwd, { checks = RELEASE_CHECKS, baseline, output
   return timings;
 }
 
-async function canonicalRefs(cwd, remoteUrl) {
-  const text = await checked('git', ['ls-remote', '--refs', remoteUrl], { cwd });
+async function canonicalRefs(cwd, remoteUrl, authentication) {
+  const result = await networkGit(cwd, authentication, ['ls-remote', '--refs', remoteUrl]);
+  if (result.status !== 0) throw authenticationFailure(authentication);
+  const text = result.stdout.trim();
   return new Map(text.split('\n').filter(Boolean).map((line) => line.split(/\s+/u).reverse()));
 }
 
@@ -172,7 +188,7 @@ export async function prepareCandidate(state, { output = console.log, checks = R
     if (beforeTransfer && !await beforeTransfer(candidate)) return { ...candidate, declined: true };
     if (state.localObject) await git(state.cwd, 'update-ref', '-d', state.tagRef, state.localObject);
     await git(state.cwd, 'fetch', '--quiet', '--no-tags', clone, `${state.tagRef}:${state.tagRef}`);
-    const verified = await inspectSource(state.cwd, state.tag, { remote: state.remote });
+    const verified = await inspectSource(state.cwd, state.tag, { remote: state.remote, authentication: state.authentication });
     if (verified.localObject !== candidateObject) throw releaseError('candidate-object-transfer-failed');
     output(`Prepared ${state.tag}\ncommit ${verified.commit}\ntree ${verified.tree}\ntag-object ${verified.localObject}\nCandidate clone cleanup: removed\nNext gate: independent Change Review and exact owner publication authority.`);
     return { ...verified, timings };
@@ -195,29 +211,35 @@ export async function qualifyCandidate(state, { output = console.log, checks = R
 
 export async function publishCandidate(state, { confirm, confirmed = false, output = console.log, verify = true, checks = RELEASE_CHECKS, baseline, runPush = runCommand } = {}) {
   if (!state.localObject || state.remoteLines.length) throw releaseError('publication-state-ineligible');
-  const before = await canonicalRefs(state.cwd, state.remoteUrl);
+  const before = await canonicalRefs(state.cwd, state.remoteUrl, state.authentication);
   const disclosure = [`Publish exactly ${state.tag}`, `tag-object ${state.localObject}`, `commit ${state.commit}`, `tree ${state.tree}`, `endpoint ${state.remoteUrl}`, `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${state.remoteUrl} ${state.tagRef}:${state.tagRef}`, 'This creates an immutable canonical tag. Confirm only if stable review and exact owner authority exist.'].join('\n');
   if (!confirmed) {
     output(disclosure);
     if (await confirm(disclosure) !== 'yes') throw releaseError('publication-not-confirmed');
   }
-  const verified = await inspectSource(state.cwd, state.tag, { remote: state.remote });
+  const revalidatedAuthentication = await qualifyReleaseAuthentication(state.remoteUrl, { cwd: state.cwd, run: runCommand });
+  assertAuthenticationStable(state.authentication, revalidatedAuthentication);
+  await revalidatedAuthentication.cleanup();
+  const verified = await inspectSource(state.cwd, state.tag, { remote: state.remote, authentication: state.authentication });
   for (const key of ['tag', 'tagRef', 'commit', 'tree', 'localObject', 'remoteUrl']) if (verified[key] !== state[key]) throw releaseError('publication-identity-drift', { field: key });
   if (verified.remoteLines.length) throw releaseError('publication-state-ineligible');
-  const pushed = await runPush('git', ['--no-pager', '-c', 'core.hooksPath=/dev/null', 'push', '--no-follow-tags', state.remoteUrl, `${verified.localObject}:${state.tagRef}`], { cwd: state.cwd });
+  const authOptions = authenticationGitOptions(state.authentication);
+  const pushed = await runPush('git', ['--no-pager', ...authOptions.config, 'push', '--no-follow-tags', state.remoteUrl, `${verified.localObject}:${state.tagRef}`], { cwd: state.cwd, env: authOptions.env });
   let after;
-  try { after = await canonicalRefs(state.cwd, state.remoteUrl); }
-  catch (error) { throw releaseError('publication-outcome-unknown', { cause: error.code ?? error.message, published: 'unknown', immutableTag: state.tag, stdout: pushed.stdout, stderr: pushed.stderr }); }
+  try { after = await canonicalRefs(state.cwd, state.remoteUrl, state.authentication); }
+  catch { throw releaseError('publication-outcome-unknown', { published: 'unknown', immutableTag: state.tag }); }
   const changed = [...new Set([...before.keys(), ...after.keys()])].filter((key) => before.get(key) !== after.get(key));
   const actualObject = after.get(state.tagRef) ?? null;
-  if (pushed.status !== 0 && actualObject === state.localObject) throw releaseError('publication-result-ambiguous', { ...pushed, published: true, immutableTag: state.tag, actualObject });
-  if (pushed.status !== 0 && actualObject === null) throw releaseError('publication-failed', { ...pushed, published: false });
+  if (pushed.status !== 0 && actualObject === state.localObject) throw releaseError('publication-result-ambiguous', { published: true, immutableTag: state.tag, actualObject });
+  if (pushed.status !== 0 && actualObject === null) throw releaseError('publication-failed', { published: false });
   if (changed.length !== 1 || changed[0] !== state.tagRef || actualObject !== state.localObject) throw releaseError('canonical-ref-comparison-failed', { changed, actualObject, published: actualObject !== null, immutableTag: actualObject === null ? undefined : state.tag });
   if (!verify) return { changed, published: true };
   const cloneRoot = await mkdtemp(join(tmpdir(), 'osgk-release-verify-'));
   try {
     const clone = join(cloneRoot, 'source');
-    await checked('git', ['clone', '--quiet', state.remoteUrl, clone], { cwd: cloneRoot });
+    const cloneOptions = authenticationGitOptions(state.authentication);
+    const cloned = await runCommand('git', [...cloneOptions.config, 'clone', '--quiet', state.remoteUrl, clone], { cwd: cloneRoot, env: cloneOptions.env });
+    if (cloned.status !== 0) throw releaseError('post-push-authentication-failed', { ...publicAuthenticationIdentity(state.authentication), published: true, immutableTag: state.tag });
     await git(clone, 'checkout', '--quiet', '--detach', state.tagRef);
     const commit = await git(clone, 'rev-parse', 'HEAD'); const tree = await git(clone, 'rev-parse', 'HEAD^{tree}');
     if (commit !== state.commit || tree !== state.tree || await git(clone, 'rev-parse', '--is-shallow-repository') !== 'false' || await git(clone, 'status', '--porcelain=v1') !== '') throw releaseError('post-push-verification-failed', { commit, tree, published: true });
@@ -228,21 +250,30 @@ export async function publishCandidate(state, { confirm, confirmed = false, outp
   finally { await rm(cloneRoot, { recursive: true, force: true }); }
 }
 
-export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', publish = false, checks = RELEASE_CHECKS, baseline, confirm, output = console.log, remote = 'origin', verify = true } = {}) {
+export async function runRelease({ cwd = process.cwd(), tag, bump = 'minor', publish = false, checks = RELEASE_CHECKS, baseline, confirm, output = console.log, remote = 'origin', verify = true, authentication } = {}) {
   const resolvedCwd = resolve(cwd);
-  const selection = tag ? null : await selectReleaseTag(resolvedCwd, { bump, remote, output });
-  const selectedTag = tag ?? selection.tag;
-  const selectedBaseline = baseline ?? selection?.base;
-  let state = await inspectSource(resolvedCwd, selectedTag, { remote, allowLocalConflict: publish });
-  if (!publish) return { phase: 'qualified', state: await qualifyCandidate(state, { output, checks, baseline: selectedBaseline }) };
-  if (!confirm) throw releaseError('publication-authority-required');
-  state = await prepareCandidate(state, { output, checks, baseline: selectedBaseline, beforeTransfer: async (candidate) => {
-    const disclosure = [`Publish exactly ${candidate.tag}`, `tag-object ${candidate.localObject}`, `commit ${candidate.commit}`, `tree ${candidate.tree}`, `endpoint ${candidate.remoteUrl}`, state.localObject ? `replace stale unpublished local tag-object ${state.localObject}` : 'create local annotated tag', `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${candidate.remoteUrl} ${candidate.tagRef}:${candidate.tagRef}`, 'This creates an immutable canonical tag. Answer yes only if review and authority are complete.'].join('\n');
-    output(disclosure);
-    return await confirm(disclosure) === 'yes';
-  } });
-  if (state.declined) return { phase: 'qualified', state };
-  return { phase: 'published', state, result: await publishCandidate(state, { confirmed: true, output, verify, checks, baseline: selectedBaseline }) };
+  let authContext = authentication;
+  if (!authContext) {
+    const urls = (await git(resolvedCwd, 'remote', 'get-url', '--all', '--push', remote)).split('\n').filter(Boolean);
+    if (urls.length !== 1) throw releaseError('canonical-endpoint-ambiguous');
+    authContext = await qualifyReleaseAuthentication(urls[0], { cwd: resolvedCwd, run: runCommand });
+  }
+  try {
+    output(`Authentication selected\nhost ${authContext.host}\naccount ${authContext.account}\nprotocol ${authContext.protocol}\nroute ${authContext.route}\nendpoint ${authContext.endpointFingerprint}\nRead access does not prove tag-write permission.`);
+    const selection = tag ? null : await selectReleaseTag(resolvedCwd, { bump, remote, output, authentication: authContext });
+    const selectedTag = tag ?? selection.tag;
+    const selectedBaseline = baseline ?? selection?.base;
+    let state = await inspectSource(resolvedCwd, selectedTag, { remote, allowLocalConflict: publish, authentication: authContext });
+    if (!publish) return { phase: 'qualified', state: await qualifyCandidate(state, { output, checks, baseline: selectedBaseline }) };
+    if (!confirm) throw releaseError('publication-authority-required');
+    state = await prepareCandidate(state, { output, checks, baseline: selectedBaseline, beforeTransfer: async (candidate) => {
+      const disclosure = [`Publish exactly ${candidate.tag}`, `tag-object ${candidate.localObject}`, `commit ${candidate.commit}`, `tree ${candidate.tree}`, `endpoint ${candidate.remoteUrl}`, state.localObject ? `replace stale unpublished local tag-object ${state.localObject}` : 'create local annotated tag', `command git --no-pager -c core.hooksPath=/dev/null push --no-follow-tags ${candidate.remoteUrl} ${candidate.tagRef}:${candidate.tagRef}`, 'This creates an immutable canonical tag. Answer yes only if review and authority are complete.'].join('\n');
+      output(disclosure);
+      return await confirm(disclosure) === 'yes';
+    } });
+    if (state.declined) return { phase: 'qualified', state };
+    return { phase: 'published', state, result: await publishCandidate(state, { confirmed: true, output, verify, checks, baseline: selectedBaseline }) };
+  } finally { await authContext.cleanup(); }
 }
 
 export async function terminalVersionSelection() {

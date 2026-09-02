@@ -11,6 +11,32 @@ From a normal clean full clone with exact OpenSpec 1.8.0, run one command:
 ./osgk-release
 ```
 
+## Prepare authentication first
+
+Before expensive qualification, the command resolves the canonical remote and
+selects exactly one contained authentication route. Supported routes are a
+non-interactive SSH identity, one directly configured non-shell Git credential
+helper, one applicable `GH_TOKEN` or `GITHUB_TOKEN` paired with
+`GITHUB_ACTOR`, or the active GitHub CLI account for the canonical host. The
+command never logs in, switches accounts, creates or uploads an SSH key,
+changes token scopes, runs `gh auth setup-git`, or persists Git configuration.
+
+Prepare only the intended route before invoking the command. In an attended
+terminal, use the route's ordinary login or account-selection command outside
+the release invocation, then retry. In headless automation, supply one
+least-privilege environment token and its non-secret `GITHUB_ACTOR` identity,
+or a preconfigured batch-capable SSH identity. Multiple matching helpers,
+tokens, accounts, or route types fail closed; remove the unintended choices
+instead of relying on precedence or automatic account switching.
+
+The command reports only the selected host, account, protocol, route type, and
+a stable endpoint fingerprint. It uses the exact credential-free repository
+endpoint transiently for Git and displays it again only at immediate
+publication approval. Credentials, helper output, and private repository URLs
+do not enter routine diagnostics or durable evidence. A successful read-only
+access check proves repository access, not permission to create a tag; stable
+review, exact owner authority, and `Publish now? [yes/no]:` remain mandatory.
+
 For ordinary development feedback, run `./osgk-test`; it excludes repeated
 clone/install/upgrade/worktree/recovery journeys and targets under 30 seconds
 on the reference environment. Run `./osgk-test --integration` when changing
@@ -86,4 +112,8 @@ when necessary.
 If the exact push succeeds but fresh canonical verification fails, the command
 reports the successful canonical effect and failing phase. Never move or
 delete the published tag. Preserve its identity and diagnostics, stop before
-final acceptance, and govern a later superseding release tag.
+final acceptance, and govern a later superseding release tag. The same rule
+applies if authentication expires after the push: preserve the immutable
+effect, restore the already selected account and route without switching to a
+replacement identity, and perform verification through a governed superseding
+release if the original result cannot be established safely.
