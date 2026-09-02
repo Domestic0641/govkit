@@ -35,8 +35,11 @@ uses GitHub CLI's mode-protected `hosts.yml` fallback, like its other
 file-backed secrets. The owner therefore approved that GitHub CLI-owned file
 when it is owned by the current user and inaccessible to group and other users;
 the operating system credential store remains accepted where available.
-The exact future private artifact transport and its minimum GitHub permissions
-remain planning questions for Item 2.
+The exact future private artifact transport remains a planning question for
+Item 2. The owner later selected operation-level containment: an independently
+authenticated GitHub CLI account may have broader repository permission, but
+acquisition exposes and authorizes only the allowlisted read operations needed
+for discovery and download.
 
 Only the packets' private-repository-relevant evidence and reasoning are
 adopted. Their source-free architecture, target binding, integrity,
@@ -57,13 +60,13 @@ The roadmap therefore selects a narrow middle boundary:
 ```text
 shared GitHub identity boundary
             |
-       host + account
-  least-privilege intent + redaction
+        host + account
+ read-only operations + redaction
             |
       +-----+-----+
       |           |
- write-capable  read-only
- release Git    private acquisition
+ write-capable   read-only operations
+ release Git     private acquisition
       |           |
  push + clone   download + verify
 ```
@@ -72,9 +75,11 @@ The shared result supplies host/account selection, non-secret identity
 reporting, containment, failure, and redaction behavior. Actual credentials
 remain scoped to the actor who supplied them. Item 1 implements that boundary
 with GitHub CLI. Item 2 still selects its own transport and supplies the exact
-endpoint, operation, and required permission. An installer cannot receive a
-maintainer's credential, ask for write authority, or derive its read authority
-from a release credential. Item 1's HTTPS bridge does not dictate how a later
+endpoint and operation. Its acquisition process exposes only allowlisted reads
+and cannot treat broader account permission as publication approval; it does
+not claim the account itself lacks write permission. An installer cannot
+receive a maintainer's credential, ask for write authority, or derive
+publication authority from an acquisition credential. Item 1's HTTPS bridge does not dictate how a later
 GitHub asset client supplies an authorization header.
 
 Item 1 owns this boundary because it has a current release consumer, an observed
@@ -133,7 +138,9 @@ routes against the accepted trust claims. At minimum it must settle:
 
 - how an unauthenticated user is directed through attended or headless login;
 - how the selected host and account remain frozen through download;
-- which read permission is necessary and how excess permission is avoided;
+- which read operations are necessary and how acquisition prevents broader
+  account permission from becoming an available write operation or publication
+  authority;
 - how tag, commit, tree, payload, compatibility, and predecessor identities are
   represented and verified without complete source history;
 - whether release preparation must create a bundle or metadata asset and how

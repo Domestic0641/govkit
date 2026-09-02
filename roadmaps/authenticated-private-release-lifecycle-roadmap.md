@@ -6,9 +6,10 @@
   install, or upgrade the Kit through its private canonical GitHub repository.
 - **Functional outcome:** A maintainer authenticates through GitHub CLI over
   contained HTTPS and publishes an immutable private
-  Governance Kit release. Each installer or upgrader authenticates independently
-  through a read-qualified route and installs or upgrades that verified release
-  without retaining a Governance Kit source checkout.
+  Governance Kit release. Each installer or upgrader authenticates
+  independently through a route confined to read operations and installs or
+  upgrades that verified release without retaining a Governance Kit source
+  checkout.
 - **Next usable state:** The release command validates or, with attended
   approval, creates one protected GitHub CLI login before irreversible
   publication, then uses that same qualified account, host, and HTTPS endpoint
@@ -28,16 +29,20 @@ packets remain advisory support.
 ## Strategic boundary
 
 The roadmap shares only non-secret behavior needed by both items: canonical
-host and account selection, identity reporting, least-privilege intent,
+host and account selection, identity reporting, read-operation intent,
 containment, redaction, and actionable authentication failure. Credentials
 remain bound to the actor who supplied them. Item 1 uses GitHub CLI; Item 2
-still chooses and qualifies its own transport, endpoint, operation, permission,
-and credential use.
+still chooses and qualifies its own transport, endpoint, operation, and
+credential use. Item 2 qualifies an allowlisted read-only operation boundary,
+not a claim that the user's GitHub account has no broader repository permission.
 
 Publication may use write-capable Git authentication. Each user performing
-private acquisition supplies an independently qualified read credential; the
-system does not transfer a maintainer credential or derive read authority from
-a write credential. Private acquisition must never inherit publication
+private acquisition authenticates independently through a qualified GitHub CLI
+identity. Acquisition receives only the allowlisted read operations needed to
+discover and obtain the release; it exposes no write operation and does not
+treat broader account permission as publication approval. The system does not
+transfer a maintainer credential or derive publication authority from an
+acquisition credential. Private acquisition must never inherit publication
 authority merely because it uses the same host or account-selection behavior.
 Anonymous public
 distribution, a general authentication framework, automatic token-scope
@@ -108,7 +113,10 @@ or installer qualification merely to avoid a clone.
   an immutable private acquisition mechanism that preserves release identity,
   distribution inventory, compatibility metadata, and the predecessor
   evidence required by recognized upgrades.
-- **Boundaries:** Acquisition receives only read authority. Keep the older
+- **Boundaries:** Acquisition receives only allowlisted read-operation authority,
+  even when the independently authenticated user's GitHub account has broader
+  repository permission; expose no write operation and never treat account
+  privilege as publication approval. Keep the older
   installed launcher limited to target discovery and verified incoming-source
   acquisition; the incoming installer retains classification, disclosure,
   approval, apply, validation, checkpoint, and failure ownership. Do not use
