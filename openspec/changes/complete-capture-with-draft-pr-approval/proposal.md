@@ -6,7 +6,7 @@ Improvement Capture can currently describe a Governance Kit packet intake as com
 
 - Make the local packet checkpoint an explicit intermediate state in the Governance Kit capture journey.
 - Require Capture to proceed directly to the existing exact remote preview and request publication approval instead of returning `Complete` while publication remains undecided.
-- Allow one exact authorization to cover the already-previewed ordered branch-push and draft-pull-request create-or-update sequence.
+- Make one exact authorization sufficient for the already-previewed ordered branch-push and draft-pull-request create-or-update sequence.
 - Preserve separate gates for local capture, changed remote details, maintainer edits, cleanup, merge, and lifecycle effects.
 - Extend only the nearest existing focused contract tests and owner guidance; introduce no new command, configuration, state model, publication mechanism, or test harness.
 
@@ -26,7 +26,7 @@ None.
 - Affects the Improvement Capture skill, the shared improvement-proposal procedure, and the owner-facing improvement proposal guide.
 - Modifies the accepted `improvement-reporting` and `governed-review` behavior contracts.
 - Extends existing focused tests for capture handoff and publication authorization; no new proof infrastructure is planned.
-- Adopts the advisory source packet from commit `368a1cc21db038e051a1efceb3555fb7273ceaab` into `improvements/archive/2026-09-02-complete-capture-with-draft-pr-approval/`; the packet remains advisory support.
+- Uses the unmerged intake packet at commit `368a1cc21db038e051a1efceb3555fb7273ceaab` only as advisory evidence; this change does not adopt, disposition, merge, or otherwise alter that packet or its intake route.
 - Does not authorize implementation, push, pull-request mutation, merge, roadmap effects, acceptance, or completion.
 
 ## Evidence and Acceptance Plan

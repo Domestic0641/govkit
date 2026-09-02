@@ -2,7 +2,7 @@
 
 See [proposal.md](proposal.md) for motivation and the delta specifications for the required behavior. The current Capture procedure already separates local and remote authority and already owns the remote preview; the defect is the handoff between those existing steps and inconsistent wording about whether the ordered remote effects need one or multiple approvals.
 
-The source improvement packet is preserved intact at [the archived packet](../../../improvements/archive/2026-09-02-complete-capture-with-draft-pr-approval/improvement.md). It is advisory evidence, not the plan's authority or canonical meaning.
+The source improvement packet at commit `368a1cc21db038e051a1efceb3555fb7273ceaab` is advisory evidence, not the plan's authority or canonical meaning. This change leaves its unmerged intake route unchanged and claims no adoption or disposition.
 
 ## Goals / Non-Goals
 

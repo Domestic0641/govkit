@@ -76,3 +76,34 @@ The plan remains complete but is not stable. Implementation is not authorized.
 - **Review Finding 2:** `pending owner decision`; blocking now; `plan correction`. The current archive claims a disposition the reviewed topology cannot support. The two safe routes have different planning and packet-lifecycle effects, so Plan Review cannot choose between them.
 
 No roadmap impact is identified. The plan remains complete but unstable, and no Automated Evidence or Human Acceptance obligation is accepted or waived. Implementation remains unauthorized. The correction route is Change Update followed by Plan Review.
+
+## Approved correction packet
+
+- **Confirmation source:** Owner response `approve` to the retry review's recommended smallest correction.
+- **Implemented findings:** `Review Finding 1` and `Review Finding 2`.
+- **Changed meaning:** One exact authorization is normatively sufficient for the unchanged previewed ordered publication sequence. The plan no longer claims packet adoption or disposition and uses intake commit `368a1cc21db038e051a1efceb3555fb7273ceaab` only as advisory evidence.
+- **Preserved meaning:** The two-decision journey, immediate exact remote preview, `Approval required` handoff, changed-detail stop, and separate maintainer-edit, cleanup, merge, and lifecycle gates remain unchanged.
+- **Return route:** Change Update returns the complete corrected plan automatically to Plan Review.
+
+## Bounded correction recheck
+
+- **Entry provenance:** Automatic return from Change Update.
+- **Update checkpoint:** `14c406285ed3783d1bcdc539c761bde8ddec4511`.
+- **Predecessor review checkpoint:** `92b7bc7eb7df1253f6216d34526726f1190e2aea`.
+- **Coverage and mode:** Bounded, context-integrated Focused recheck of `Review Finding 1` and `Review Finding 2`.
+- **Result:** Both findings are resolved. The delta now requires one exact authorization to be sufficient for the unchanged previewed ordered publication sequence. The proposal and design use the intake commit only as advisory evidence, claim no disposition, and leave its intake route unchanged. The invalid archive copy and disposition are absent.
+- **Archive applicability:** OpenSpec Show still reports the same two `MODIFIED` requirements; direct scenario comparison preserves every accepted scenario, and strict validation passes under OpenSpec 1.8.0.
+- **Outcome and minimum sufficiency:** The correction preserves the confirmed two-decision journey and uses the existing checkpoint and remote-preview mechanisms. No smaller complete alternative closes both the premature terminal handoff and redundant-approval ambiguity; no new mechanism or proof surface is introduced.
+- **Documentation and evidence:** The Documentation Plan covers every enduring guidance owner and its focused proof. Automated Evidence 1–3 are feasible, stable, and limited to the closest affected contract checks. Human Acceptance 1 remains necessary only for the owner-visible two-decision journey after independent Change Review.
+- **Limitations:** This review establishes plan coherence and proportionality, not implementation, test results, remote effects, or acceptance.
+
+No material finding remains. Stage 2 returns the corrected plan **stable** and Apply-ready. Execution still requires separate owner Direction.
+
+## Acceptance preview
+
+- **Automated Evidence 1:** Demonstrate post-checkpoint continuation to the exact preview and truthful `Approval required` without remote authority.
+- **Automated Evidence 2:** Demonstrate one exact approval for the unchanged ordered publication sequence and fail-closed handling of changed or separately governed effects.
+- **Automated Evidence 3:** Pass strict OpenSpec validation, directly affected workflow/documentation contract tests, and `git diff --check`; broaden only for a specifically invalidated contract.
+- **Human Acceptance 1:** After Change Review, confirm that the exercised and documented journey presents exactly two clear decisions, makes the outstanding action unmistakable, and adds neither a framework nor an extra approval round trip.
+
+No acceptance is inferred or recorded by Plan Review.

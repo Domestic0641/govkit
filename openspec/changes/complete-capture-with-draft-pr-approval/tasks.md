@@ -1,6 +1,6 @@
 ## 1. Align the Capture contract and procedure
 
-- [ ] 1.1 Update the shared improvement-proposal procedure so a successful Governance Kit packet checkpoint continues directly to the existing exact remote preview, one approval may cover the unchanged ordered push-and-draft-PR sequence, and changed details or separately governed effects retain their gates.
+- [ ] 1.1 Update the shared improvement-proposal procedure so a successful Governance Kit packet checkpoint continues directly to the existing exact remote preview, one exact approval is sufficient for the unchanged ordered push-and-draft-PR sequence, and changed details or separately governed effects retain their gates.
 - [ ] 1.2 Update the Improvement Capture skill to treat local capture as intermediate, request the exact publication decision immediately, and return `Approval required` while it is unresolved.
 
 ## 2. Update owner guidance
