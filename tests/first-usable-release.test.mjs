@@ -373,8 +373,15 @@ test('execution sufficiency implements the stable plan without re-scoping it', (
 
 test('roadmap lifecycle synchronization belongs to the causing phase', async () => {
   const standard = await read('.openspec-kit/standards/roadmaps.md');
+  const initiate = await read('.agents/skills/osgk-change-initiate/SKILL.md');
   const execute = await read('.agents/skills/osgk-change-execute/SKILL.md');
   assert.match(standard, /phase-caused transitions do not require a separate Roadmap Develop/u);
+  assert.match(initiate, /normally eligible selected roadmap item[\s\S]*Ready` to `Active[\s\S]*change-execute <change>/u);
+  assert.match(initiate, /Approved scope:[\s\S]*selected normally eligible roadmap item[\s\S]*Ready-to-Active[\s\S]*change-execute pointer/u);
+  assert.match(initiate, /roadmap-linked plan is complete[\s\S]*only that item[\s\S]*same planning checkpoint/u);
+  assert.match(initiate, /`initiate:` working commit[\s\S]*same checkpoint/u);
+  assert.match(initiate, /Write only qualified first-plan artifacts[\s\S]*selected normally eligible roadmap[\s\S]*change-execute <change>/u);
+  assert.match(initiate, /Do not change\n+   another item, choose a successor, alter roadmap strategy, accept or complete[\s\S]*grant execution authority/u);
   assert.match(execute, /same delivery checkpoint/u);
   assert.match(execute, /standalone change receives no roadmap mutation/u);
   for (const fixture of fixtures.lifecycleSync) assert.deepEqual(decideRoute(fixture.input), fixture.expected, fixture.name);
