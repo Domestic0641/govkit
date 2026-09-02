@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { checkpoint, escapeTerminal, makeDisclosure, publicFailureDiagnostic, qualifySource, renderDisclosure, renderFailureDiagnostic, renderResult, runBootstrap } from '../.openspec-kit/bin/osgk.mjs';
+import { acquirePrivateRelease, runSourceFreeSetup } from '../.openspec-kit/bin/private-release-acquisition.mjs';
 
 let root; let source;
 const canonicalRemote = 'https://github.com/Domestic0641/openspec-governance-kit.git';
@@ -13,6 +14,7 @@ function commit(path, message) { run(path, 'git', 'add', '-A'); run(path, 'git',
 async function initTarget(path, content = 'product\n') { await mkdir(path); run(path, 'git', 'init', '-q', '--initial-branch=main'); await writeFile(join(path, 'README.md'), content); commit(path, 'baseline'); }
 function approving() { let count = 0; return { get count(){ return count; }, isTTY: true, async approve(){ count += 1; return 'approve'; } }; }
 async function sourceClone(name) { const path = join(root, name); run(root, 'git', 'clone', '-q', '--no-hardlinks', source, path); run(path, 'git', 'remote', 'set-url', 'origin', canonicalRemote); return path; }
+function acquisitionAdapter(repository) { return Object.freeze({ endpoint: canonicalRemote, async identify() { return { host: 'github.com', account: 'fixture-owner', endpoint: canonicalRemote, fingerprint: 'fixture-private-endpoint' }; }, advertise() { return run(root, 'git', 'ls-remote', '--tags', repository); }, fetch(target, refspecs) { run(target, 'git', 'fetch', '--no-write-fetch-head', '--no-tags', repository, ...refspecs); }, async cleanup() {} }); }
 
 before(async () => {
   root = await mkdtemp(join(tmpdir(), 'osgk-bootstrap-test-'));
@@ -26,6 +28,29 @@ test('direct source qualification accepts one canonical clean full clone without
   const target = join(root, 'qualification-target'); const before = run(source, 'git', 'count-objects', '-v');
   const qualified = await qualifySource(source, target); assert.equal(qualified.manifest.sourceCommit, run(source, 'git', 'rev-parse', 'HEAD')); assert.equal(qualified.manifest.sourceTree, run(source, 'git', 'rev-parse', 'HEAD^{tree}'));
   assert.equal(run(source, 'git', 'count-objects', '-v'), before); assert.equal(run(source, 'git', 'status', '--porcelain=v1'), ''); assert.equal(spawnSync('test', ['-e', target]).status, 1);
+});
+
+test('verified bounded source composes create, install, upgrade, and already-current through the incoming installer', async () => {
+  const tagged = await sourceClone('bounded-release-source'); run(tagged, 'git', '-c', 'user.name=Bootstrap Test', '-c', 'user.email=bootstrap@example.invalid', 'tag', '-a', 'v99.0.0', '-m', 'bounded fixture');
+  const acquired = await acquirePrivateRelease({ target: join(root, 'bounded-target'), adapter: acquisitionAdapter(tagged), temporaryParent: root });
+  const qualified = await qualifySource(acquired.root, join(root, 'bounded-target')); assert.equal(qualified.manifest.acquisition.schema, 'osgk-private-release-acquisition/v1'); await acquired.cleanup();
+  const target = join(root, 'source-free-target'); await initTarget(target); const interaction = approving(); const output = [];
+  const result = await runSourceFreeSetup({ target, adapter: acquisitionAdapter(tagged), temporaryParent: root, interaction, output(line) { output.push(line); } });
+  assert.equal(result.status, 'success'); assert.equal(result.route, 'install'); assert.equal(interaction.count, 1); assert.equal(result.cleanup, 'removed'); assert.match(output.join('\n'), /Frozen release: v99\.0\.0/u);
+  const current = approving(); const currentResult = await runSourceFreeSetup({ target, adapter: acquisitionAdapter(tagged), temporaryParent: root, interaction: current, output() {} });
+  assert.equal(currentResult.status, 'already-current'); assert.equal(current.count, 0); assert.equal(currentResult.cleanup, 'removed');
+  await writeFile(join(tagged, 'SOURCE_FREE_UPGRADE'), 'next release\n'); commit(tagged, 'source-free upgrade fixture'); run(tagged, 'git', '-c', 'user.name=Bootstrap Test', '-c', 'user.email=bootstrap@example.invalid', 'tag', '-a', 'v99.1.0', '-m', 'bounded upgrade fixture');
+  const upgrade = approving(); const upgradeResult = await runSourceFreeSetup({ target, adapter: acquisitionAdapter(tagged), temporaryParent: root, interaction: upgrade, output() {} });
+  assert.equal(upgradeResult.status, 'success'); assert.equal(upgradeResult.route, 'upgrade'); assert.equal(upgrade.count, 1); assert.equal(upgradeResult.cleanup, 'removed');
+  const absent = join(root, 'source-free-absent'); const create = approving(); const createResult = await runSourceFreeSetup({ target: absent, adapter: acquisitionAdapter(tagged), temporaryParent: root, interaction: create, output() {} });
+  assert.equal(createResult.status, 'success'); assert.equal(createResult.route, 'create-and-install'); assert.equal(create.count, 2); assert.equal(createResult.cleanup, 'removed');
+  const unsupported = join(root, 'source-free-unsupported'); await initTarget(unsupported); await writeFile(join(unsupported, 'DIRT'), 'unsupported\n'); const unsupportedResult = await runSourceFreeSetup({ target: unsupported, adapter: acquisitionAdapter(tagged), temporaryParent: root, interaction: approving(), output() {} });
+  assert.equal(unsupportedResult.status, 'unsupported'); assert.equal(unsupportedResult.cleanup, 'removed');
+  const cancelled = join(root, 'source-free-cancelled'); await initTarget(cancelled); const cancelledResult = await runSourceFreeSetup({ target: cancelled, adapter: acquisitionAdapter(tagged), temporaryParent: root, interaction: { isTTY: true, async approve() { return 'no'; } }, output() {} });
+  assert.equal(cancelledResult.status, 'cancelled'); assert.equal(cancelledResult.cleanup, 'removed');
+  const uncertain = join(root, 'source-free-cleanup-uncertain'); await initTarget(uncertain); let retained;
+  await assert.rejects(() => runSourceFreeSetup({ target: uncertain, adapter: acquisitionAdapter(tagged), temporaryParent: root, interaction: { isTTY: true, async approve() { retained = (await readdir(root)).find((name) => name.startsWith('osgk-acquire-')); await writeFile(join(root, retained, 'DRIFT'), 'retain\n'); return 'no'; } }, output() {} }), (error) => error.code === 'acquisition-cleanup-uncertain' && error.retainedPath.startsWith('file:'));
+  await rm(join(root, retained), { recursive: true, force: true });
 });
 
 test('detached annotated tag remains fixed as main advances and qualification trusts commit and tree', async () => {

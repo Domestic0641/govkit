@@ -191,7 +191,6 @@ instructions where release-specific details belong.
 
 ## Next governed action
 
-Execute `install-or-upgrade-without-checkout` from its stable reviewed plan and
-the accepted Item 1 identity contract. This pointer grants no implementation,
-private-download, installation, publication, acceptance, completion, or archive
-authority.
+Review `install-or-upgrade-without-checkout` from its execution checkpoint and
+the accepted Item 1 identity contract. This pointer grants no private-download,
+installation, publication, acceptance, completion, or archive authority.

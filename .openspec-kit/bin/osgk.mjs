@@ -113,6 +113,24 @@ async function resolveTarget(value) {
   const parent = await realpath(dirname(candidate)); const name = basename(candidate); if (!name || name === '.' || name === '..') throw coded('unsafe-target');
   return { kind: 'absent', root: join(parent, name), parent, name };
 }
+export async function createTargetLease(value) {
+  const target = await resolveTarget(value);
+  const boundPath = target.kind === 'existing' ? target.root : target.parent;
+  const identity = await lstat(boundPath);
+  return Object.freeze({ schema: 'osgk-target-lease/v1', kind: target.kind, root: target.root, parent: target.parent ?? null, dev: identity.dev, ino: identity.ino });
+}
+export async function validateTargetLease(lease) {
+  if (!lease || lease.schema !== 'osgk-target-lease/v1' || !['existing', 'absent'].includes(lease.kind)) throw coded('target-lease-invalid');
+  const boundPath = lease.kind === 'existing' ? lease.root : lease.parent;
+  let current;
+  try { current = await lstat(boundPath); } catch { throw coded('target-identity-drift'); }
+  if (!current.isDirectory() || current.isSymbolicLink() || current.dev !== lease.dev || current.ino !== lease.ino || await realpath(boundPath) !== boundPath) throw coded('target-identity-drift');
+  if (lease.kind === 'existing') {
+    const target = await resolveTarget(lease.root);
+    if (target.kind !== 'existing' || target.root !== lease.root) throw coded('target-identity-drift');
+  } else if (!await absent(lstat(lease.root))) throw coded('target-identity-drift');
+  return true;
+}
 export async function safeOwnedCleanup(root, identity) {
   const retained = () => ({ removed: false, retainedPath: pathToFileURL(root).href });
   try {
@@ -149,14 +167,28 @@ export async function qualifySource(sourceRoot, targetRoot) {
   if (!await absent(lstat(join(common, 'info/grafts')))) throw coded('source-callback-config-rejected');
   if (!await absent(lstat(join(common, 'objects/info/alternates')))) throw coded('source-callback-config-rejected');
   const commit = git(sourceRoot, ['rev-parse', 'HEAD']).trim(); const tree = git(sourceRoot, ['rev-parse', 'HEAD^{tree}']).trim();
+  let bounded = null;
+  try { bounded = JSON.parse(await readFile(join(common, 'osgk-bounded-source.json'), 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw coded('bounded-source-proof-invalid'); }
+  if (bounded) {
+    if (bounded.schema !== 'osgk-private-release-acquisition/v1' || bounded.sourceIdentity !== SOURCE_IDENTITY || bounded.commit !== commit || bounded.tree !== tree || !/^v\d+\.\d+\.\d+$/u.test(bounded.selectedTag ?? '') || !Array.isArray(bounded.predecessorCommits) || !Array.isArray(bounded.predecessorTags) || !Array.isArray(bounded.predecessorTagIdentities)) throw coded('bounded-source-proof-invalid');
+    if (git(sourceRoot, ['rev-parse', `refs/tags/${bounded.selectedTag}`]).trim() !== bounded.tagObject || git(sourceRoot, ['rev-parse', `refs/tags/${bounded.selectedTag}^{commit}`]).trim() !== commit) throw coded('bounded-source-proof-invalid');
+    const allowedTags = new Set([bounded.selectedTag, ...bounded.predecessorTags]);
+    const actualTags = git(sourceRoot, ['for-each-ref', '--format=%(refname:strip=2)', 'refs/tags']).trim().split(/\r?\n/u).filter(Boolean);
+    if (actualTags.some((tag) => !allowedTags.has(tag)) || git(sourceRoot, ['for-each-ref', '--format=%(refname)', 'refs/heads', 'refs/remotes']).trim()) throw coded('bounded-source-proof-invalid');
+    for (const predecessor of bounded.predecessorTagIdentities) {
+      if (!bounded.predecessorTags.includes(predecessor?.tag) || !/^[0-9a-f]{40}$/u.test(predecessor?.tagObject ?? '') || !bounded.predecessorCommits.includes(predecessor?.commit) || git(sourceRoot, ['rev-parse', `refs/tags/${predecessor.tag}`]).trim() !== predecessor.tagObject || git(sourceRoot, ['rev-parse', `refs/tags/${predecessor.tag}^{commit}`]).trim() !== predecessor.commit) throw coded('bounded-source-proof-invalid');
+    }
+    const closure = spawnSync('git', ['-C', sourceRoot, 'fsck', '--unreachable', '--no-reflogs'], { encoding: 'utf8', env: containedEnv() });
+    if (closure.status !== 0 || closure.stdout.trim()) throw coded('bounded-source-proof-invalid');
+  }
   const evidence = JSON.parse(await readFile(join(sourceRoot, '.openspec-kit/config/toolkit-release-evidence.json'), 'utf8'));
   if (evidence.schema !== 'toolkit-release-evidence/v1' || !Array.isArray(evidence.v1)) throw coded('release-evidence-invalid');
   for (const item of evidence.v1) if (!item || !/^[0-9a-f]{64}$/u.test(item.publicPlanId) || !['sourceCommit', 'baseline', 'resultCheckpoint', 'resultTree'].every((field) => /^[0-9a-f]{40}$/u.test(item[field])) || item.pathSetContract !== 'v1-distribution-plus-generated-and-state' || typeof item.evidence !== 'string' || !item.evidence) throw coded('release-evidence-invalid');
   const predecessors = [...new Set(evidence.v1.map(({ sourceCommit }) => sourceCommit))];
-  for (const predecessor of predecessors) if (!/^[0-9a-f]{40}$/u.test(predecessor) || spawnSync('git', ['-C', sourceRoot, 'cat-file', '-e', `${predecessor}^{commit}`], { env: containedEnv() }).status !== 0) throw coded('predecessor-object-missing', { remediation: 'Use a normal full clone containing the recorded predecessor; do not fetch automatically.' });
+  for (const predecessor of predecessors) if (!/^[0-9a-f]{40}$/u.test(predecessor) || spawnSync('git', ['-C', sourceRoot, 'cat-file', '-e', `${predecessor}^{commit}`], { env: containedEnv() }).status !== 0) throw coded('predecessor-object-missing', { remediation: bounded ? 'Repeat bounded acquisition; do not widen the fetch.' : 'Use a normal full clone containing the recorded predecessor; do not fetch automatically.' });
   assertNoSubmodules(sourceRoot, [commit, ...predecessors]);
   const paths = await distributionPaths(sourceRoot);
-  return { source: sourceRoot, manifest: { sourceIdentity: SOURCE_IDENTITY, sourceCommit: commit, sourceTree: tree }, predecessors, paths };
+  return { source: sourceRoot, manifest: { sourceIdentity: SOURCE_IDENTITY, sourceCommit: commit, sourceTree: tree, acquisition: bounded }, predecessors, paths };
 }
 
 async function treeDigest(root) {
@@ -218,10 +250,13 @@ export async function checkpoint(engine, targetRoot, route, result) {
   }
 }
 
-export async function runBootstrap({ target: requestedTarget, sourceRoot, topology = { kind: 'direct' }, interaction, output = (line) => process.stdout.write(`${line}\n`) }) {
+export async function runBootstrap({ target: requestedTarget, targetLease = null, sourceRoot, topology = { kind: 'direct' }, interaction, output = (line) => process.stdout.write(`${line}\n`) }) {
   if (!interaction) throw coded('interaction-required');
   if (typeof requestedTarget !== 'string' || !requestedTarget || /[\0\r\n]/u.test(requestedTarget)) throw coded('explicit-target-required');
-  const targetCandidate = resolve(requestedTarget); output('Qualifying the canonical clean source checkout.'); const sourceLease = await qualifySource(sourceRoot, targetCandidate); const target = await resolveTarget(requestedTarget);
+  let entryLease = targetLease; const targetCandidate = entryLease?.root ?? resolve(requestedTarget);
+  if (entryLease) await validateTargetLease(entryLease);
+  output('Qualifying the canonical clean source checkout.'); const sourceLease = await qualifySource(sourceRoot, targetCandidate);
+  entryLease ??= await createTargetLease(requestedTarget); await validateTargetLease(entryLease); const target = await resolveTarget(entryLease.root);
   const engine = await import(pathToFileURL(join(sourceLease.source, '.openspec-kit/bin/toolkit-sync.mjs')).href); output('Validating OpenSpec generation in the contained canary.'); const canary = await runCanary(sourceLease.source); output('Assessing the selected target.');
     let targetRoot;
     if (target.kind === 'absent') { const created = await createProject(target, interaction, output); if (created.cancelled) return { status: 'cancelled', route: 'create-and-install' }; targetRoot = created.root; }
@@ -236,8 +271,10 @@ export async function runBootstrap({ target: requestedTarget, sourceRoot, topolo
     }
     output(`Recommended pathway: ${target.kind === 'absent' ? 'create-and-install' : route}`); const disclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, plan)); output(renderDisclosure(disclosure));
     if (!interaction.isTTY || await interaction.approve(disclosure) !== 'approve') return { status: 'cancelled', route: target.kind === 'absent' ? 'create-and-install' : route };
+    if (entryLease.kind === 'existing') await validateTargetLease(entryLease);
     const fresh = await assess({ sourceRoot: sourceLease.source, targetRoot, assessedAt, canary, topology }); const freshDisclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, fresh));
     if (freshDisclosure.planId !== disclosure.planId) throw coded('approval-plan-drift');
+    if (entryLease.kind === 'existing') await validateTargetLease(entryLease);
     const result = await apply({ sourceRoot: sourceLease.source, targetRoot, canary, topology, assessedAt: fresh.executionPayload.assessedAt, executionPlanId: fresh.executionPlanId, publicPlanId: fresh.publicPlanId }); const verified = await checkpoint(engine, topology.kind === 'worktree' ? topology.root : targetRoot, route, result);
     return { status: 'success', route: target.kind === 'absent' ? 'create-and-install' : route, target: targetRoot, source: { identity: SOURCE_IDENTITY, commit: sourceLease.manifest.sourceCommit, tree: sourceLease.manifest.sourceTree }, checkpoint: verified };
 }
@@ -261,6 +298,8 @@ async function main() {
 async function invokedAsMain() { try { return process.argv[1] && await realpath(process.argv[1]) === await realpath(fileURLToPath(import.meta.url)); } catch { return false; } }
 export function publicFailureDiagnostic(error) {
   const base = { ok: false, code: typeof error?.code === 'string' ? escapeTerminal(error.code) : 'osgk-failed' };
+  const guidance = error?.details?.guidance ?? error?.guidance;
+  if (typeof guidance === 'string' && guidance.length <= 500 && !/[\0\r\n]/u.test(guidance)) base.guidance = escapeTerminal(guidance);
   const arrayFields = ['completedOperations', 'changedPaths', 'recoveryChoices'];
   const hasLedger = arrayFields.some((field) => error?.[field] !== undefined) || error?.missingSuccessfulCheckpoint !== undefined;
   if (hasLedger) {
@@ -284,6 +323,7 @@ export function renderResult(result) {
 }
 export function renderFailureDiagnostic(diagnostic) {
   const lines = [`Failed safely: ${diagnostic.code}.`];
+  if (diagnostic.guidance) lines.push(`Next step: ${diagnostic.guidance}`);
   if (diagnostic.missingSuccessfulCheckpoint) {
     lines.push('No successful checkpoint was created. The changed target state was retained for inspection; do not rerun over it.');
     if (diagnostic.changedPaths?.length) lines.push(`Changed paths: ${diagnostic.changedPaths.join(', ')}`);

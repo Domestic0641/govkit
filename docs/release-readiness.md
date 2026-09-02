@@ -96,6 +96,24 @@ Preserve the reported tag and failure details. Restore the same account without
 switching identities. If the result cannot be verified safely, govern a later
 superseding release.
 
+## Qualify source-free setup
+
+Before representing a candidate as supporting source-free setup, run the
+focused acquisition and incoming-installer suites:
+
+```sh
+node --test tests/private-release-acquisition.test.mjs tests/osgk-bootstrap.test.mjs
+```
+
+Record whether Linux/macOS and Windows launcher observations were native or
+emulated. The evidence must cover stable discovery, exact tag/commit/tree and
+predecessor closure, unrelated-history exclusion, authentication and integrity
+refusal, absent and clean installation, repository-bound upgrade,
+`already-current`, incoming-installer failure, and safe and uncertain cleanup.
+Fixture results prove the modeled protocol, not production private access or
+credential scope. A private download, credential change, non-disposable
+installation, push, publication, or deployment needs separate authority.
+
 For ordinary development feedback, run `./osgk-test`. Run
 `./osgk-test --integration` after changing clone, installation, upgrade,
 worktree, recovery, or release paths.

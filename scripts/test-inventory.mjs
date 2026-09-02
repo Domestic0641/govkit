@@ -18,6 +18,7 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/plan-obligation-contracts.test.mjs',
   'tests/planning-artifact-readability.test.mjs',
   'tests/planning-project-evidence.test.mjs',
+  'tests/private-release-acquisition.test.mjs',
   'tests/proof-method-selection.test.mjs',
   'tests/review-evidence-traces.test.mjs',
   'tests/toolkit-documentation.test.mjs',

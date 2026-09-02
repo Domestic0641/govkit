@@ -10,21 +10,18 @@ function section(heading, nextHeading) {
   const start = guide.indexOf(heading); assert.notEqual(start, -1, `missing heading: ${heading}`); const end = nextHeading ? guide.indexOf(nextHeading, start + heading.length) : guide.length; return guide.slice(start, end < 0 ? guide.length : end);
 }
 
-test('three pathways use one explicit clone-and-run command', () => {
-  const paths = [
-    section('## Path 1: Create a local Git project and install', '## Path 2:'),
-    section('## Path 2: Install into an existing clean project', '## Path 3:'),
-    section('## Path 3: Upgrade or confirm a recognized current installation', '## If the utility stops'),
-  ];
-  for (const passage of paths) {
-    assert.match(passage, /\.\/osgk '\/absolute\/path\/to\//u);
-    assert.doesNotMatch(passage, /OSGK_SOURCE|OSGK_TARGET|npm exec/u);
-  }
-  assert.match(paths[0], /two clean local commits/u); assert.match(paths[0], /no remote/u); assert.match(paths[1], /one verified local installation commit/u); assert.match(paths[1], /worktree clean/u); assert.match(paths[2], /`already-current`/u); assert.match(paths[2], /asks for no approval/u); assert.match(paths[2], /writes nothing/u);
+test('external and installed starting points require no source checkout', () => {
+  const external = section('## Linux or macOS:', '## Windows PowerShell:');
+  const windows = section('## Windows PowerShell:', '## Upgrade the repository');
+  const installed = section('## Upgrade the repository', '## If setup stops');
+  assert.match(external, /git\/tags\/\$OSGK_TAG_OBJECT[\s\S]*osgk-bootstrap\?ref=\$OSGK_COMMIT[\s\S]*git hash-object/u); assert.match(external, /openssl dgst -sha256/u);
+  assert.match(windows, /git\/tags\/\$TagObject[\s\S]*osgk-bootstrap\.ps1\?ref=\$Commit[\s\S]*git hash-object/u); assert.match(windows, /Get-FileHash -Algorithm SHA256/u);
+  assert.match(installed, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u); assert.match(installed, /`already-current`/u); assert.match(installed, /writes nothing/u);
+  assert.doesNotMatch(guide, /git clone|curl[^\n]*\|[^\n]*(?:sh|node)|npm exec/u);
 });
 
 test('concise source selection and approval route are explicit', () => {
-  for (const pattern of [/canonical Governance Kit repository normally/u, /git for-each-ref --sort=-version:refname/u, /git checkout --detach "\$OSGK_TAG"/u, /moving development line/u, /target is mandatory/iu, /type `approve`/u, /consolidated \[setup reference\]/u]) assert.match(guide, pattern);
+  for (const pattern of [/highest stable annotated release/u, /non-secret GitHub account/u, /inspectable launcher digest/u, /one explicit absolute target/u, /type `approve`/u, /consolidated\n\[setup reference\]/u]) assert.match(guide, pattern);
   assert.doesNotMatch(guide, /source-partial-clone-rejected|predecessor-object-missing|contained generation canary/u);
 });
 
@@ -32,13 +29,11 @@ test('root docs own complete guides and one installed page links to GitHub', asy
   for (const path of ['README.md', 'docs/README.md']) {
     const content = await readFile(path, 'utf8'); assert.match(content, /getting-started\.md/u, `${path} does not link getting started`);
   }
-  assert.match(await readFile('README.md', 'utf8'), /single root `osgk` command/u); assert.match(await readFile('.openspec-kit/README.md', 'utf8'), /five actions/u);
-  for (const pattern of [/contained\ngeneration canary/u, /No\nsecond target-read approval/u, /v1 record/u, /v2 record/u, /current branch is normal/u, /verified checkpoint/u, /`already-current`/u, /without a mutation plan/u]) assert.match(setup, pattern);
-  assert.match(guide, /git clone https:\/\/github\.com\/Domestic0641\/openspec-governance-kit\.git/u);
-  for (const phrase of ['Create a local Git project', 'Install into an existing clean project', 'recognized current installation']) assert.match(guide, new RegExp(phrase, 'u'));
+  assert.match(await readFile('README.md', 'utf8'), /source-free commands/u); assert.match(await readFile('.openspec-kit/README.md', 'utf8'), /five actions/u);
+  for (const pattern of [/contained\ngeneration canary/u, /No\nsecond target-read approval/u, /v1 record/u, /v2 record/u, /current branch is normal/u, /verified checkpoint/u, /`already-current`/u, /without a mutation plan/u, /acquisition-cleanup-uncertain/u]) assert.match(setup, pattern);
   assert.match(installedGuide, /https:\/\/github\.com\/Domestic0641\/openspec-governance-kit/u);
-  assert.doesNotMatch(installedGuide, /git clone|git checkout|for-each-ref|## Path 1:|## Path 2:|## Path 3:|qualification.*recovery/isu);
-  assert.doesNotMatch(installedGuide, /## Path 1:|## Path 2:|## Path 3:/u);
+  assert.match(installedGuide, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u);
+  assert.doesNotMatch(installedGuide, /git clone|git checkout|for-each-ref|release-selection procedure/isu);
   await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-setup.md', 'utf8'), /ENOENT/u);
   assert.match(await readFile('docs/release-readiness.md', 'utf8'), /\.\/osgk-release\n/u);
 });
@@ -55,9 +50,9 @@ test('release ownership and automatic supported selector stay coherent', async (
   assert.match(release, /does not show the token or private repository URL/u);
   for (const pattern of [/release maintainers/u, /\.\/osgk-release\n/u, /defaults to minor/u, /next patch, minor, and major versions/u, /Independent review and exact\s+owner publication authority/u, /Publish now\? \[yes\/no\]/u, /pushes\s+only the selected tag, never a branch or another tag/u, /later\s+superseding release/u]) assert.match(release, pattern);
   for (const path of ['README.md', '.openspec-kit/README.md', 'docs/getting-started.md', 'docs/toolkit-setup.md', '.openspec-kit/docs/getting-started.md']) assert.doesNotMatch(await readFile(path, 'utf8'), /v[0-9]+\.[0-9]+\.[0-9]+/u, `${path} hard-codes a release tag`);
-  assert.match(setup, /not a latest-version resolver/u); assert.match(setup, /predecessor evidence/u); assert.match(setup, /`already-current`/u); assert.match(setup, /specifications remain the normative/u);
+  assert.match(setup, /highest stable SemVer annotated tag/u); assert.match(setup, /predecessor evidence/u); assert.match(setup, /`already-current`/u); assert.match(setup, /specifications remain the normative/u);
   assert.match(setup, /only its one marked\nGovernance Kit block is a managed surface/u); assert.match(setup, /presence or absence of a final newline/u);
-  assert.match(guide, /preserves every surrounding project-owned byte/u);
+  assert.match(installedGuide, /incoming installer retains target classification/u);
   await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-installation.md', 'utf8'), /ENOENT/u); await assert.rejects(() => readFile('.openspec-kit/docs/toolkit-upgrade.md', 'utf8'), /ENOENT/u);
   assert.doesNotMatch(guide, /(?:npm pack|GitHub Release|package registry)/iu);
 });

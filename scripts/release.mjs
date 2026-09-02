@@ -8,10 +8,10 @@ import { authenticationGitOptions, publicAuthenticationIdentity, qualifyReleaseA
 
 export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
 const AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
-  { path: 'README.md', texts: ['select the newest canonical stable annotated tag automatically'] },
+  { path: 'README.md', texts: ['authenticated source-free commands'] },
   { path: '.openspec-kit/README.md', texts: ['newest canonical stable annotated tag, selected automatically'] },
-  { path: 'docs/getting-started.md', texts: ['git for-each-ref --sort=-version:refname', 'git checkout --detach "$OSGK_TAG"'] },
-  { path: 'docs/toolkit-setup.md', texts: ['resolve the highest stable annotated version automatically'] },
+  { path: 'docs/getting-started.md', texts: ['git/matching-refs/tags/v', 'osgk-bootstrap?ref=$OSGK_COMMIT', 'git hash-object'] },
+  { path: 'docs/toolkit-setup.md', texts: ['highest stable SemVer annotated tag once'] },
 ]);
 export const AUTOMATIC_RELEASE_SELECTOR_FILES = Object.freeze(AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS.map(({ path }) => path));
 

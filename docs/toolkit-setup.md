@@ -1,27 +1,42 @@
 # Set up or update the Governance Kit
 
-This guide is the detailed reference for the repository-root `osgk` command.
+This guide is the detailed reference for source-free bootstrap, the installed
+upgrade launcher, and the incoming repository-root `osgk` command.
 For the short journey, start with [Get started with the Governance
 Kit](getting-started.md). Accepted OpenSpec specifications remain the normative
 behavior contracts; this guide explains the supported setup paths.
 
-## Select and qualify the source
+## Authenticate and freeze the release
 
-Use a normal full clone of the canonical repository, let Getting Started
-resolve the highest stable annotated version automatically, detach at that
-exact tag, and invoke `./osgk` with one absolute target path. `main` is moving
-development, not a supported release selector.
+The supported external commands in Getting Started use GitHub CLI and one
+explicit absolute target. GitHub CLI must have exactly one active, secure login
+for `github.com` that can read the private canonical repository. Setup never
+switches accounts, broadens scopes, exposes the token or private URL, offers a
+write operation, or treats broader account permissions as publication
+approval.
 
-```sh
-./osgk '/absolute/path/to/project'
-```
+Bootstrap resolves the highest stable SemVer annotated tag once. It displays
+the non-secret host/account, tag, commit, tree, endpoint fingerprint, and local
+launcher SHA-256 before incoming execution. Moving `main`, a lightweight tag,
+tag drift, a missing digest, and mutable streamed content are refused.
 
-The tag helps a person select the release. It does not establish trust,
-compatibility, or authority. Source qualification independently requires one
-safe canonical remote, a clean exact commit and tree, full non-promisor history
-and predecessor objects, no submodule or callback-capable Git mechanism, and no
-source/target equality or nesting. Shallow, partial, dirty, ambiguous, unsafe,
-or incomplete sources are refused. The command does not fetch or repair them.
+The launcher creates an unpredictable single-owner temporary Git repository
+outside the target. It fetches only the selected tag and any advertised stable
+predecessor tag needed by release evidence. It rejects shallow or promisor
+state, extra refs, unreachable objects, submodules, hooks, filters, includes,
+URL rewrites, replacements, alternates, and lazy network access. Verification
+then runs offline over the exact tag, commit, tree, distribution, compatibility,
+and predecessor closure.
+
+Before acquisition, bootstrap leases the canonical existing Git root or the
+canonical absent target and its parent filesystem identity. It rechecks that
+lease before target inspection and, for an existing target, again before the
+approved mutation. Resolution or filesystem-identity drift stops instead of
+handing a different target to the incoming installer.
+
+The bounded repository, not a source archive, package, or retained checkout,
+preserves Git identity. A normal canonical full clone remains accepted for
+source maintenance, but it is no longer required for ordinary setup.
 
 The exact runtime prerequisite is `@fission-ai/openspec@1.8.0`. A contained
 generation canary verifies OpenSpec and selected-agent integration without
@@ -87,6 +102,12 @@ tree. It is not a latest-version resolver and does not prove predecessor
 compatibility. Upgrade still requires committed predecessor evidence and
 object closure.
 
+The installed command is `node .openspec-kit/bin/osgk-upgrade.mjs`. It resolves
+exactly the Git root structurally containing that launcher and passes only that
+candidate to the same acquisition path. It never interprets installed state or
+uses old installed mutation logic. Failure to bind one root directs the user
+to external bootstrap.
+
 If complete v2 recognition records the same incoming commit and tree, setup
 returns `already-current` without a mutation plan, approval, write, or
 checkpoint. Malformed or future records, missing or uncommitted state, absent
@@ -137,6 +158,14 @@ pushes, or publishes.
 Do not delete governance files merely to make an unsupported target pass. A
 manual cleanup is a separate governed project change, followed by a clean
 checkpoint and a fresh setup invocation.
+
+Acquisition cleanup is separate from target recovery. It rechecks the owned
+temporary root, device, type, links, and descendant inventory. An unchanged
+tree is removed. Any mismatch retains only that `file:` path and reports
+`acquisition-cleanup-uncertain`; setup never recursively deletes an uncertain
+path or discards the incoming installer's target result. Authentication,
+discovery, fetch, integrity, incoming-installer, interruption, and cleanup
+failures expose only their stable code and allowlisted recovery fields.
 
 For runtime and generated-workflow ownership, read [Use OpenSpec with the
 Governance Kit](../.openspec-kit/docs/openspec-integration.md). For permission

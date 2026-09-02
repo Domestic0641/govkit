@@ -8,9 +8,10 @@ authority, judgment, or acceptance is required.
 
 The first usable product state is V0.1 and its supported source release is the
 newest canonical stable annotated tag, selected automatically. Setup uses a
-canonical clean full clone, an exact checkout of that resolved tag, and the
-repository-root `osgk` command. V0.1 is not a second version, and no package or
-registry identity is required.
+GitHub CLI-authenticated, immutable, bounded acquisition path and the verified
+incoming repository-root `osgk` command; it requires no retained source
+checkout. V0.1 is not a second version, and no package or registry identity is
+required.
 
 ## Install or upgrade
 

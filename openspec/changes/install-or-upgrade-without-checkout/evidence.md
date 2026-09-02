@@ -1,0 +1,225 @@
+# Execution evidence
+
+## Automated Evidence 1: bounded Git acquisition preserves release truth
+
+- **Stage 1 disposition:** Supported within tested conditions; correction must
+  add predecessor-ref movement proof before acceptance readiness.
+- **Result:** Passed in the canonical-shaped local fixture on Linux.
+- **Method:** `tests/private-release-acquisition.test.mjs` creates a disposable
+  private bare remote with annotated incoming `v1.1.0`, supported predecessor
+  `v1.0.0`, release evidence naming the predecessor commit, and an unrelated
+  orphan branch. Acquisition advertises tags, freezes the highest stable
+  annotated tag, fetches that exact ref, reads predecessor evidence from the
+  frozen commit, and fetches an advertised predecessor ref only when its object
+  is not already present in the incoming closure.
+- **Expected and observed closure:** the resulting repository is non-shallow,
+  non-promisor, detached and clean; exact tag object, commit, tree, release
+  evidence, and predecessor commit are available offline; only approved tag
+  refs exist; `git fsck --unreachable --no-reflogs` is empty; the unrelated
+  orphan commit is absent. Forced post-advertisement tag drift stops with
+  `release-identity-drift`.
+- **Stop criterion:** missing/ambiguous tags or predecessor refs, shallow or
+  promisor state, extra refs, unreachable objects, dirty materialization, or
+  identity drift stops before source handoff. The feasibility gate passed, so
+  no artifact fallback, full-history terminal route, or publication surface
+  was introduced.
+- **Limitations:** the fixture proves local Git protocol and closure behavior,
+  not production GitHub private access, account permissions, or every server
+  packing strategy.
+
+## Automated Evidence 2: acquisition is contained and secret-safe
+
+- **Stage 1 disposition:** Contradicted for the delivered checkpoint. Immutable
+  outer-bootstrap binding, target leasing, outer diagnostic containment, and
+  their drift/refusal tests require correction.
+- **Result:** The narrower adapter allowlist, inner diagnostic redaction, and
+  conservative cleanup checks passed in deterministic Linux tests.
+- The distributable adapter composes the accepted Item 1 GitHub CLI identity,
+  secure-storage, account, endpoint-fingerprint, transient credential responder,
+  drift, and redaction implementation from
+  `openspec/changes/archive/2026-09-02-make-release-authentication-reliable/evidence.md`.
+  That delegated evidence remains valid because the implementation moved into
+  the distributable library without behavior change and its complete tests pass.
+- The acquisition adapter exposes only `identify`, tag advertisement, allowlisted
+  stable-tag fetch, and cleanup; it exposes no remote write or publication
+  operation. Branch and arbitrary refspecs are rejected.
+- Ambient Git configuration, credentials, askpass variables, prompts, lazy
+  fetch, replacement objects, attributes, pagers, and editors are excluded.
+  Source qualification rejects callback configuration, submodules, alternates,
+  grafts, partial/promisor sources, and unapproved refs or unreachable objects.
+- Sentinel secret, URL, stderr, stack, and unrelated error data do not survive
+  public diagnostic allowlisting. Fetch interruption removes the unchanged
+  owned temporary root and leaves the target absent. Descendant drift retains
+  and reports only the escaped `file:` path.
+
+## Automated Evidence 3: all installer journeys remain incoming-owned
+
+- **Stage 1 disposition:** Inconclusive for the new composed entry points.
+  Accepted direct-source suites preserve unchanged installer claims, but the
+  missing source-free terminal journeys require correction.
+- **Result:** One composed clean-install path passed in a disposable Git
+  repository on Linux.
+- The new source-free test acquires and qualifies a bounded tagged source, then
+  completes clean-project installation through `runBootstrap`; only the
+  incoming installer assesses, discloses, receives one injected exact approval,
+  applies, and verifies the checkpoint.
+- `./osgk-test --integration` passed 50 of 50 checks. Existing unchanged tests
+  cover create-and-install, install, recognized-current upgrade,
+  `already-current`, cancellation/noninteractive refusal, unsupported and
+  callback states, source/target drift, post-write failure ledgers, validation,
+  checkpoint verification, worktrees, and v1/v2 predecessor recognition.
+- Acquisition failure and interruption stop before target inspection or write.
+  Cleanup is performed after the incoming result and never rolls back or
+  rewrites installer-owned target evidence.
+
+## Automated Evidence 4: supported platforms and existing contracts remain compatible
+
+- **Stage 1 disposition:** Supported within tested conditions, with native
+  Windows and macOS behavior still explicitly unproved.
+- **Result:** Passed with platform limitations.
+- Linux-native: POSIX launcher syntax check, Node acquisition and installed
+  launcher execution, temporary filesystem behavior, source-free installation,
+  focused suites, and all integration tests.
+- Windows-emulated: PowerShell adapter structure, stable-version ordering,
+  immutable `gh api` file acquisition, SHA-256 display, exact target forwarding,
+  non-streaming execution, and conservative cleanup were inspected and tested
+  as text. No `pwsh` or native Windows environment was available, so quoting,
+  ACL, filesystem, interruption, and live GitHub CLI behavior remain Human
+  Acceptance limitations.
+- `npm install --ignore-scripts --no-package-lock --no-audit --no-fund`
+  restored the declared Pi test dependency without changing tracked files.
+  `./osgk-test` then passed 189 of 189 fast checks. The first run's sole failure
+  was the absent local `pi-web-access` dependency and did not exercise this
+  change; it passed after the declared dependency installation.
+- `./osgk-test --integration` passed 50 of 50 checks. Earlier Item 1 evidence
+  is reused only for the unchanged GitHub CLI identity and credential boundary.
+
+## Documentation writing evaluation
+
+- **Passages and audience:** `docs/getting-started.md` for new/existing users,
+  `docs/toolkit-setup.md` for troubleshooting operators, and
+  `.openspec-kit/docs/getting-started.md` for installed users.
+- **In-context result:** Commands proceed from prerequisites to external
+  platform entry, installed upgrade, and stops. Getting Started owns copyable
+  commands; Toolkit Setup owns detailed authentication, acquisition,
+  installer, failure, and cleanup explanation; installed guidance stays
+  project-neutral and links to the canonical source guide. Link, command,
+  neighborhood, progressive-disclosure, audience, and three-lens checks pass.
+- **Fresh Reader:** Documentation-owned `fresh-reader`, requested
+  `gpt-5.6-terra` reasoning `low`, read only the three guides. Actual runtime
+  identity was unavailable independently. It understood both platform starts,
+  repository-bound upgrade, frozen public identity, acquisition versus incoming
+  installer authority, and every stop/retained-path action. Its suggestion to
+  disclose model identity was rejected as inapplicable: setup invokes no model;
+  the required OpenSpec runtime is separately verified by the contained canary.
+- **Rerun:** Not required because no material documentation correction followed
+  the reader result.
+
+## Validation
+
+- Focused acquisition, release, distribution, and documentation tests pass.
+- `./osgk-test` passes 189 of 189 after declared dependency installation.
+- `./osgk-test --integration` passes 50 of 50.
+- Strict OpenSpec validation, four-capability archive applicability, distribution
+  boundary inspection, link/structure checks, and `git diff --check` are recorded
+  at the delivery checkpoint after final task-ledger mutation.
+
+## Change Review Stage 1
+
+- **Mode and source:** Automatic first-delivery review; effectively new
+  whole-target coverage; one-shot isolated read-only reviewer selected by the
+  current owner Direction as `gpt-5.6-sol`, reasoning `medium`.
+- **Runtime truth:** The harness received the selected pair. Actual model and
+  reasoning identity were not independently observable.
+- **Independent checks:** Strict validation and `git diff --check` passed;
+  focused acquisition, distribution, and documentation tests passed 14 of 14.
+  A broader integration rerun exceeded the isolated review window and was not
+  treated as independent confirmation of the execution-owned 50-of-50 result.
+- **Result:** Review Findings 1–5 in `findings.md` are accepted. Automated
+  Evidence 1 and 4 remain supported only within their recorded conditions,
+  Evidence 2 is contradicted, and Evidence 3 is inconclusive until the bounded
+  correction batch returns.
+- **Archive applicability:** Direct comparison of all 16 delta operations with
+  accepted specifications passed. The five modified requirements preserve
+  their accepted scenario sets and explicitly replace obsolete full-checkout
+  assumptions. Applicability does not imply delivery correctness.
+
+## Bounded correction evidence
+
+- **Automated Evidence 1:** Supported within tested conditions. The fixture now
+  makes the supported predecessor non-ancestral so its annotated ref must be
+  fetched, verifies its frozen tag object and peeled commit, and proves moved
+  predecessor-ref refusal. Selected-release drift and unrelated-history
+  exclusion continue to pass.
+- **Automated Evidence 2:** Supported within tested conditions after correction.
+  Git blob verification binds external launcher bytes to the peeled release
+  commit; the same tag object, commit, and tree are passed into acquisition.
+  Existing-root and absent-parent lease drift, drift during fetch,
+  authentication-before-target ordering, mixed/mismatched content, raw-output
+  containment, allowlisting, redaction, and conservative cleanup pass.
+- **Automated Evidence 3:** Supported within tested conditions after correction.
+  One bounded-source composition now exercises create-and-install, install,
+  upgrade, `already-current`, unsupported, cancellation, safe cleanup, and
+  cleanup uncertainty through source-free coordination. The unchanged incoming
+  installer integration suite supplies post-write failure, checkpoint, replay,
+  and recovery proof at the same handoff boundary.
+- **Automated Evidence 4:** Supported within tested conditions. `./osgk-test`
+  passes 195 of 195 and `./osgk-test --integration` passes 50 of 50 after the
+  correction. POSIX syntax and Node module checks pass. PowerShell remains
+  structurally tested without `pwsh`; native Windows and macOS remain Human
+  Acceptance limitations.
+- **Validation:** OpenSpec 1.8.0 strict validation, direct archive-applicability
+  comparison for all 16 deltas, focused documentation/release/distribution
+  checks, and `git diff --check` pass at the correction checkpoint.
+
+## Human Acceptance 1: external bootstrap removes checkout burden
+
+- **Status:** Ready for explicit Human Acceptance; not yet accepted.
+- **Evidence:** Linux disposable fixtures cover absent create-and-install and
+  clean install through the source-free coordinator. The documented POSIX and
+  PowerShell starts expose the frozen account, tag object, commit, tree,
+  launcher blob and SHA-256 before execution.
+- **Requested observation and expected result:** Starting outside a Kit
+  checkout, confirm that the account, immutable release, exact target, approval
+  effect, result, and failure route are understandable without preparing or
+  retaining source. A live private download requires separate read authority.
+- **Safe alternative:** Accept the fixture and text-emulated platform evidence
+  with the recorded live-access and native-platform limitations, or defer and
+  authorize exact disposable observations later.
+
+## Human Acceptance 2: installed upgrade is repository-bound
+
+- **Status:** Ready for explicit Human Acceptance; not yet accepted.
+- **Evidence:** Disposable Linux composition covers recognized upgrade and
+  `already-current`; structural tests prove that the installed launcher accepts
+  only the Git root containing its installed path and delegates semantic state
+  to the incoming release.
+- **Requested observation and expected result:** Confirm that invoking
+  `node .openspec-kit/bin/osgk-upgrade.mjs` needs no target choice, that only
+  the incoming installer offers mutation, and that `already-current` writes
+  nothing and asks for no approval.
+- **Safe alternative:** Accept the deterministic disposable observation with
+  its no-live-private-download limitation, or defer for an authorized installed
+  repository observation.
+
+## Human Acceptance 3: refusal and cleanup remain actionable
+
+- **Status:** Ready for explicit Human Acceptance; not yet accepted.
+- **Evidence:** Sentinel-bearing authentication/content failure, selected and
+  predecessor identity drift, target drift, unsupported state, cancellation,
+  incoming post-write failure ledgers, safe cleanup, and retained cleanup
+  uncertainty have deterministic coverage.
+- **Requested observation and expected result:** Confirm that each refusal says
+  what stopped, exposes no secret or raw private output, distinguishes target
+  recovery from acquisition cleanup, and makes a retained `file:` path an
+  inspect-before-removal decision.
+- **Safe alternative:** Accept the deterministic failure samples with the
+  PowerShell/native-platform limitation, or defer for separately authorized
+  representative live observations.
+
+## Limitations
+
+No live private download, credential mutation, non-disposable installation,
+publication, push, or deployment occurred. Linux fixture evidence does not
+prove native macOS or Windows behavior. Human Acceptance and explicit final
+acceptance remain pending and are not execution claims.

@@ -194,10 +194,10 @@ test('source-facing setup documents retain automatic release selection', async (
   await validateAutomaticReleaseSelector(process.cwd());
   const fixture = join(root, 'selector-missing');
   const selectors = new Map([
-    ['README.md', 'select the newest canonical stable annotated tag automatically\n'],
+    ['README.md', 'authenticated source-free commands\n'],
     ['.openspec-kit/README.md', 'newest canonical stable annotated tag, selected automatically\n'],
-    ['docs/getting-started.md', 'git for-each-ref --sort=-version:refname\ngit checkout --detach "$OSGK_TAG"\n'],
-    ['docs/toolkit-setup.md', 'resolve the highest stable annotated version automatically\n'],
+    ['docs/getting-started.md', 'git/matching-refs/tags/v\nosgk-bootstrap?ref=$OSGK_COMMIT\ngit hash-object\n'],
+    ['docs/toolkit-setup.md', 'highest stable SemVer annotated tag once\n'],
   ]);
   for (const [path, content] of selectors) {
     await mkdir(join(fixture, path, '..'), { recursive: true }); await writeFile(join(fixture, path), content);

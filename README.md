@@ -32,11 +32,9 @@ namespace. Before maintaining the integration, read the reusable
 preflight and source-generation boundaries are mandatory.
 
 To create a local Git project and install, install into an existing clean
-project, or upgrade a recognized current installation, clone the canonical
-repository, select the newest canonical stable annotated tag automatically
-rather than moving `main`, and use
-the single root `osgk` command in [Get started with the
-Governance Kit](docs/getting-started.md). For broader installed-kit guidance,
+project, or upgrade a recognized current installation without retaining a
+source checkout, use the authenticated source-free commands in [Get started
+with the Governance Kit](docs/getting-started.md). For broader installed-kit guidance,
 start with the [kit README](.openspec-kit/README.md). To maintain this repository, read
 [`AGENTS.md`](AGENTS.md) and the project
 [documentation index](docs/README.md). The index links the local placement
