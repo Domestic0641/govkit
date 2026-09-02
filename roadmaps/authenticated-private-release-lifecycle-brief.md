@@ -1,0 +1,149 @@
+# Authenticated private-release lifecycle — support brief
+
+This brief supports the
+[authenticated private-release lifecycle roadmap](authenticated-private-release-lifecycle-roadmap.md).
+It preserves the reasoning that would overload the roadmap. The roadmap is the
+sole canonical source of objective, sequence, item status, dependencies, and
+next action.
+
+## Problem and direct project evidence
+
+The owner confirmed that the canonical Governance Kit repository is private.
+Authentication is therefore required on both sides of the supported lifecycle:
+maintainers publish and verify private immutable tags, while users must
+authenticate to acquire a private stable release before installation or
+upgrade.
+
+The existing release command deliberately runs Git with system and global
+configuration disabled and terminal prompting suppressed. This protects the
+release from ambient hooks, filters, URL rewriting, and other callbacks, but it
+also hides a GitHub CLI credential helper configured through global Git state.
+The preserved release-authentication packet records an observed tag publication
+followed by a failed fresh HTTPS verification clone because credentials were
+not available inside that environment.
+
+The existing setup command has a different limitation. It qualifies a complete
+clean canonical source clone, including predecessor objects used to validate
+recognized installations, before invoking the incoming installer. Its target
+classification and mutation behavior are already established; acquisition and
+safe disposal of the incoming source are missing.
+
+These are direct repository and owner facts. The exact future private artifact
+transport, its minimum GitHub permissions, and whether one credential source
+can serve every compatible SSH, Git HTTPS, and asset-download route remain
+planning questions for the applicable item.
+
+Only the packets' private-repository-relevant evidence and reasoning are
+adopted. Their source-free architecture, target binding, integrity,
+compatibility, cleanup, containment, and credential-handling observations
+remain useful. References to public acquisition or public distribution are
+superseded for this roadmap by the owner's confirmed private canonical
+repository and do not create a public-release requirement.
+
+## Decision: share identity and secret handling, not authority
+
+One authentication framework spanning arbitrary providers and transports would
+be unnecessary generality. Duplicating account selection, credential discovery,
+redaction, and failure behavior in release and setup paths would instead risk
+inconsistent identities and secret exposure.
+
+The roadmap therefore selects a narrow middle boundary:
+
+```text
+supported GitHub authentication
+            |
+  host + account + credential source
+  least-privilege intent + redaction
+            |
+      +-----+-----+
+      |           |
+ write-capable  read-only
+ release Git    private acquisition
+      |           |
+ push + clone   download + verify
+```
+
+The shared result supplies host/account selection, credential-source discovery,
+containment, failure, and redaction behavior. Actual credentials remain scoped
+to the actor and session that supplied them. The consumer supplies the exact
+endpoint, protocol, operation, and required permission. An installer cannot
+receive a maintainer's credential, ask for write authority, or derive its read
+authority from a release credential. A Git credential-helper bridge need not
+dictate how a later GitHub asset client supplies an authorization header.
+
+Item 1 owns this boundary because it has a current release consumer, an observed
+failure, and standalone operational value. It should implement no acquisition
+transport merely for possible reuse. Item 2 reuses the accepted parts that fit
+its selected transport and adds only the read-side adapter it actually needs.
+
+## Alternatives considered
+
+### Combine publication and source-free setup in one change
+
+Rejected. Publication authentication can be delivered and proved independently.
+Source-free setup also needs bundle identity, predecessor evidence, temporary
+ownership, target binding, cross-platform entry points, and complete installer
+journeys. Their permission, failure, rollback, documentation, and acceptance
+surfaces are materially different enough to require separate governed changes.
+
+### Build a general authentication subsystem first
+
+Rejected. The evidence supports GitHub release and acquisition consumers, not
+an extensible provider, token-store, scope-management, or transport framework.
+The smallest stable security boundary is sufficient.
+
+### Duplicate credentials logic in both items
+
+Rejected. The private repository makes host/account consistency and secret-safe
+handling a real shared dependency. Independent implementations would increase
+the chance that installation selects a different account or exposes credentials
+that release publication contains.
+
+### Inherit unrestricted global Git configuration
+
+Rejected. It restores some credential helpers by also restoring unrelated
+callbacks and endpoint-changing behavior that release containment intentionally
+excludes.
+
+### Require a persistent or temporary full clone for setup
+
+Rejected as the terminal design. A temporary full clone could reuse current
+qualification but would not satisfy the confirmed source-free outcome. It may
+remain a diagnostic fallback only if Item 2 planning proves that fallback
+preserves the user promise and does not silently become the supported path.
+
+## Private acquisition questions reserved for Item 2
+
+Item 2 planning must compare credible immutable GitHub-backed acquisition
+routes against the accepted trust claims. At minimum it must settle:
+
+- how an unauthenticated user is directed through attended or headless login;
+- how the selected host and account remain frozen through download;
+- which read permission is necessary and how excess permission is avoided;
+- how tag, commit, tree, payload, compatibility, and predecessor identities are
+  represented and verified without complete source history;
+- whether release preparation must create a bundle or metadata asset and how
+  that effect is governed separately from tag publication;
+- how bootstrap obtains an inspectable launcher without mutable remote
+  execution;
+- how Linux, macOS, and Windows entry points preserve the same trust and
+  approval model; and
+- what remains after interruption or an unsafe cleanup decision.
+
+The final design should use the simplest route that answers those questions.
+The roadmap does not assume that a GitHub source archive, release asset, Git
+partial fetch, or package registry already satisfies them.
+
+## Evidence limits and revisit triggers
+
+Local code and preserved operator evidence establish the current containment
+and checkout failures. They do not establish production permission scopes,
+all GitHub account configurations, or the correctness of a future artifact
+format. Disposable fixtures should drive early design; separately authorized
+sanitized private-repository observations are required only when local evidence
+cannot resolve a material compatibility or permission question.
+
+Revisit this strategy if credential discovery cannot remain transport-neutral,
+if private acquisition needs write authority, if the minimum verified bundle
+becomes independently useful enough to deserve its own change, or if a
+supported GitHub mechanism eliminates a material part of the planned work.
