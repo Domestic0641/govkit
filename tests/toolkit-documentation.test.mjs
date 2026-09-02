@@ -45,11 +45,12 @@ test('root docs own complete guides and one installed page links to GitHub', asy
 
 test('release ownership and automatic supported selector stay coherent', async () => {
   const release = await readFile('docs/release-readiness.md', 'utf8');
-  assert.match(release, /selects exactly one contained authentication route/u);
-  assert.match(release, /never logs in, switches accounts/u);
-  assert.match(release, /successful read-only\s+access check proves repository access, not permission to create a tag/u);
-  assert.match(release, /Credentials, helper output, and private repository URLs\s+do not enter routine diagnostics or durable evidence/u);
-  for (const pattern of [/project-owned procedure/u, /\.\/osgk-release\n/u, /defaults to minor/u, /patch `v0\.3\.1`, minor `v0\.4\.0`, and major `v1\.0\.0`/u, /Each required test file is scheduled once/u, /external authority facts/u, /Publish now\? \[yes\/no\]/u, /never force-pushes, pushes a branch,\nfollows another tag/u, /later superseding release tag/u]) assert.match(release, pattern);
+  assert.match(release, /uses GitHub CLI for authentication/u);
+  assert.match(release, /Sign in now\? \[yes\/no\]/u);
+  assert.match(release, /operating system credential store/u);
+  assert.match(release, /Read access does not prove permission to create a tag/u);
+  assert.match(release, /does not show the token or private repository URL/u);
+  for (const pattern of [/release maintainers/u, /\.\/osgk-release\n/u, /defaults to minor/u, /next patch, minor, and major versions/u, /Independent review and exact\s+owner publication authority/u, /Publish now\? \[yes\/no\]/u, /pushes\s+only the selected tag, never a branch or another tag/u, /later\s+superseding release/u]) assert.match(release, pattern);
   for (const path of ['README.md', '.openspec-kit/README.md', 'docs/getting-started.md', 'docs/toolkit-setup.md', '.openspec-kit/docs/getting-started.md']) assert.doesNotMatch(await readFile(path, 'utf8'), /v[0-9]+\.[0-9]+\.[0-9]+/u, `${path} hard-codes a release tag`);
   assert.match(setup, /not a latest-version resolver/u); assert.match(setup, /predecessor evidence/u); assert.match(setup, /`already-current`/u); assert.match(setup, /specifications remain the normative/u);
   assert.match(setup, /only its one marked\nGovernance Kit block is a managed surface/u); assert.match(setup, /presence or absence of a final newline/u);

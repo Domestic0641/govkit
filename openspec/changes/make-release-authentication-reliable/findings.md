@@ -165,3 +165,19 @@ plan to Plan Review before implementation resumes.
 - **Result:** The corrected plan is stable and Apply-ready. Review grants no
   login, private access, publication, acceptance, completion, or archive
   authority.
+
+## Corrected delivery
+
+- **Baseline:** Stable corrected plan `d41bef5`.
+- **Scope:** HTTPS-only release endpoints, GitHub CLI-only authentication,
+  confirmed attended web login, operating-system-credential-store persistence,
+  saved-login reuse, contained Git credentials, and concise maintainer guidance.
+- **Verification:** Focused tests pass 25 of 25; integration tests pass 47 of
+  47; strict OpenSpec validation passes. The fast inventory passes 165 of 167,
+  with two unrelated infrastructure/content failures recorded in `evidence.md`.
+- **Documentation review:** Fresh Reader found no remaining comprehension
+  failure after the multiple-account stop was made explicit.
+- **External effects:** None. No live login, private access, account mutation,
+  or publication was authorized or performed.
+- **Remaining acceptance:** Human Acceptance must observe first login with
+  secure persistence and a second invocation that reuses the saved login.

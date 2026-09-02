@@ -4,10 +4,10 @@ import { access, chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
+import { calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, terminalLoginConfirmation, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
-import { assertAuthenticationStable, authenticationGitOptions, discoverAuthenticationCandidates, parseCanonicalEndpoint, parseCredentialHelper, publicAuthenticationIdentity, revalidateAuthentication, sanitizeAuthenticationDetails, sealAuthenticationContext, selectAuthenticationRoute } from '../scripts/release-auth.mjs';
+import { assertAuthenticationStable, authenticationGitOptions, discoverGitHubCliAuthentication, parseCanonicalEndpoint, publicAuthenticationIdentity, qualifyReleaseAuthentication, revalidateAuthentication, sanitizeAuthenticationDetails, sealAuthenticationContext } from '../scripts/release-auth.mjs';
 
 let root;
 function run(cwd, command, ...args) { return execFileSync(command, args, { cwd, encoding: 'utf8', env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' } }).trim(); }
@@ -15,7 +15,9 @@ async function repo(name) {
   const path = join(root, name); await mkdir(path); run(path, 'git', 'init', '-q', '--initial-branch=main'); await writeFile(join(path, 'README.md'), 'fixture\n');
   run(path, 'git', 'config', 'user.name', 'Release Test'); run(path, 'git', 'config', 'user.email', 'release@example.invalid');
   run(path, 'git', 'add', '.'); run(path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'fixture');
-  const remote = join(root, `${name}.git`); run(root, 'git', 'init', '-q', '--bare', remote); run(path, 'git', 'remote', 'add', 'origin', remote); run(path, 'git', 'push', '-q', '-u', 'origin', 'main'); run(root, 'git', '--git-dir', remote, 'symbolic-ref', 'HEAD', 'refs/heads/main'); return { path, remote };
+  const remote = join(root, `${name}.git`); run(root, 'git', 'init', '-q', '--bare', remote); run(path, 'git', 'remote', 'add', 'origin', remote); run(path, 'git', 'push', '-q', '-u', 'origin', 'main'); run(root, 'git', '--git-dir', remote, 'symbolic-ref', 'HEAD', 'refs/heads/main');
+  const authentication = Object.freeze({ exactEndpoint: remote, protocol: 'file', host: 'local', account: 'local', route: 'fixture-local', repository: remote, endpointFingerprint: `fixture:${name}`, cleanup: async () => {} });
+  return { path, remote, authentication };
 }
 const fastChecks = [{ name: 'fixture', command: process.execPath, args: ['-e', 'process.stdout.write("ok")'] }];
 
@@ -43,92 +45,77 @@ test('tag input is mandatory in shape and never inferred', () => {
   for (const value of [undefined, '', 'latest', '1.2.3', 'v1', 'refs/tags/v1.2.3']) assert.throws(() => validateTag(value), /invalid-explicit-tag/u);
 });
 
-test('canonical authentication endpoints are credential-free and have stable private-safe identities', () => {
+test('release endpoints accept credential-free HTTPS only', () => {
   const https = parseCanonicalEndpoint('https://github.com/Owner/private-repository.git');
-  const ssh = parseCanonicalEndpoint('git@github.com:Owner/private-repository.git');
-  const sshUrl = parseCanonicalEndpoint('ssh://git@github.com/Owner/private-repository.git');
   assert.deepEqual({ protocol: https.protocol, host: https.host, repository: https.repository }, { protocol: 'https', host: 'github.com', repository: 'Owner/private-repository.git' });
-  assert.equal(ssh.protocol, 'ssh'); assert.equal(ssh.accountHint, 'git'); assert.equal(sshUrl.protocol, 'ssh');
   assert.equal(https.endpointFingerprint, parseCanonicalEndpoint(https.exactEndpoint).endpointFingerprint);
-  for (const unsafe of ['https://token@github.com/Owner/private.git', 'https://user:secret@github.com/Owner/private.git', 'ftp://github.com/Owner/private.git', 'git@github.com:../private.git']) assert.throws(() => parseCanonicalEndpoint(unsafe), /authentication-/u);
-  assert.doesNotMatch(JSON.stringify(publicAuthenticationIdentity({ ...https, account: 'owner', route: 'environment-token' })), /private-repository/u);
+  for (const unsafe of ['https://token@github.com/Owner/private.git', 'https://user:secret@github.com/Owner/private.git', 'ftp://github.com/Owner/private.git', 'git@github.com:Owner/private.git', 'ssh://git@github.com/Owner/private.git', '/tmp/private.git']) assert.throws(() => parseCanonicalEndpoint(unsafe), /authentication-/u);
+  assert.doesNotMatch(JSON.stringify(publicAuthenticationIdentity({ ...https, account: 'owner', route: 'github-cli' })), /private-repository/u);
 });
 
-test('route selection and helper admission reject ambiguity and executable shell forms', () => {
-  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
-  const token = { protocol: 'https', host: 'github.com', account: 'owner', route: 'environment-token', secret: 'SENTINEL_SECRET' };
-  assert.equal(selectAuthenticationRoute(endpoint, [token]), token);
-  assert.throws(() => selectAuthenticationRoute(endpoint, []), /authentication-missing/u);
-  assert.throws(() => selectAuthenticationRoute(endpoint, [token, { ...token, route: 'github-cli' }]), /authentication-ambiguous/u);
-  assert.deepEqual(parseCredentialHelper('/usr/bin/git-credential-safe --literal', { origin: 'user' }).args, ['--literal']);
-  assert.deepEqual(parseCredentialHelper('C:\\Tools\\git-credential-safe.exe', { origin: 'user', pathDelimiter: ';' }).candidates, ['C:\\Tools\\git-credential-safe.exe']);
-  for (const unsafe of ['!helper $@', 'manager; touch /tmp/no', 'manager $(bad)', 'manager --flag="unsafe value"']) assert.throws(() => parseCredentialHelper(unsafe), /authentication-helper/u);
-});
+function status(login = 'verified-owner', tokenSource = 'keyring', extra = []) {
+  return JSON.stringify({ hosts: { 'github.com': [{ state: 'success', active: true, host: 'github.com', login, tokenSource, gitProtocol: 'https' }, ...extra] } });
+}
 
-test('direct helper discovery performs one get and sanitizes hostile output failures', async () => {
-  const helper = join(root, 'git-credential-fixture'); await writeFile(helper, '#!/bin/sh\nexit 0\n'); await chmod(helper, 0o755);
-  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
-  const calls = [];
-  const runHelper = async (command, args, options) => {
-    calls.push({ command, args, input: options.input });
-    if (command === helper) return { status: 0, stdout: 'username=owner\npassword=SENTINEL_HELPER_SECRET\n', stderr: '' };
+test('a saved secure GitHub CLI login is verified and reused', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git'); const calls = [];
+  const selected = await discoverGitHubCliAuthentication(endpoint, { cwd: root, run: async (command, args) => {
+    calls.push([command, ...args]);
+    if (args[0] === 'auth' && args[1] === 'status') return { status: 0, stdout: status(), stderr: '' };
+    if (args[0] === 'api') return { status: 0, stdout: 'verified-owner\n', stderr: '' };
+    if (args[0] === 'auth' && args[1] === 'token') return { status: 0, stdout: 'SENTINEL_GH_TOKEN\n', stderr: '' };
     return { status: 1, stdout: '', stderr: '' };
-  };
-  const candidates = await discoverAuthenticationCandidates(endpoint, { cwd: root, run: runHelper, helperSpecifications: [{ value: helper, origin: 'user' }], env: { PATH: process.env.PATH }, actorLookup: async () => 'owner' });
-  assert.deepEqual(candidates.map(({ account, route, origin }) => ({ account, route, origin })), [{ account: 'owner', route: 'git-helper', origin: 'user' }]);
-  assert.deepEqual(calls[0].args, ['get']); assert.match(calls[0].input, /^protocol=https\nhost=github\.com\npath=Owner\/private\.git/u);
-  await assert.rejects(
-    () => discoverAuthenticationCandidates(endpoint, { cwd: root, run: async (command) => command === helper ? { status: 0, stdout: 'hostile=SENTINEL_HELPER_SECRET\n', stderr: 'SENTINEL_HELPER_SECRET' } : { status: 1, stdout: '', stderr: '' }, helperSpecifications: [{ value: helper, origin: 'user' }], env: { PATH: process.env.PATH }, actorLookup: async () => 'owner' }),
-    (error) => error.code === 'authentication-helper-invalid-output' && !JSON.stringify(error).includes('SENTINEL_HELPER_SECRET'),
-  );
+  }, attended: true, confirmLogin: async () => assert.fail('saved login must not prompt') });
+  assert.deepEqual({ account: selected.account, route: selected.route }, { account: 'verified-owner', route: 'github-cli' });
+  assert.equal(calls.some((call) => call.includes('login')), false);
 });
 
-test('production helper discovery ignores includes and invokes only the direct helper get', async () => {
-  const home = join(root, 'helper-home'); await mkdir(home);
-  const helper = join(home, 'git-credential-direct');
-  await writeFile(helper, '#!/bin/sh\n[ "$1" = get ] || exit 91\nprintf "username=transport\\npassword=SENTINEL_DIRECT_HELPER\\n"\n'); await chmod(helper, 0o755);
-  const included = join(home, 'included.gitconfig');
-  await writeFile(included, '[credential]\n\thelper = !exit 92\n');
-  await writeFile(join(home, '.gitconfig'), `[include]\n\tpath = ${included}\n[credential]\n\thelper = ${helper}\n`);
-  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
-  const candidates = await discoverAuthenticationCandidates(endpoint, { cwd: root, run: runCommand, env: { ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, 'xdg'), PATH: process.env.PATH }, actorLookup: async (token) => { assert.equal(token, 'SENTINEL_DIRECT_HELPER'); return 'verified-owner'; } });
-  assert.deepEqual(candidates.map(({ account, route, origin }) => ({ account, route, origin })), [{ account: 'verified-owner', route: 'git-helper', origin: 'user' }]);
-});
-
-test('GitHub CLI discovery uses its authenticated actor and rejects multiple accounts', async () => {
-  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
-  const runOne = async (command, args) => {
-    if (command === 'gh' && args[0] === 'auth') return args[1] === 'status' ? { status: 0, stdout: '', stderr: 'Logged in to github.com account verified-owner (keyring)\n' } : { status: 0, stdout: 'SENTINEL_GH_TOKEN\n', stderr: '' };
-    if (command === 'gh') return { status: 0, stdout: 'verified-owner\n', stderr: '' };
+test('attended login requires confirmation and accepts only secure persistence', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git'); let statusCalls = 0; const calls = [];
+  const selected = await discoverGitHubCliAuthentication(endpoint, { cwd: root, attended: true, confirmLogin: async () => 'yes', run: async (command, args) => {
+    calls.push([command, ...args]);
+    if (args[0] === 'auth' && args[1] === 'status') return { status: 0, stdout: statusCalls++ ? status() : JSON.stringify({ hosts: {} }), stderr: '' };
+    if (args[0] === 'auth' && args[1] === 'login') return { status: 0, stdout: '', stderr: '' };
+    if (args[0] === 'api') return { status: 0, stdout: 'verified-owner\n', stderr: '' };
+    if (args[0] === 'auth' && args[1] === 'token') return { status: 0, stdout: 'SENTINEL_GH_TOKEN\n', stderr: '' };
     return { status: 1, stdout: '', stderr: '' };
-  };
-  const candidates = await discoverAuthenticationCandidates(endpoint, { cwd: root, run: runOne, env: { PATH: process.env.PATH }, helperSpecifications: [] });
-  assert.deepEqual(candidates.map(({ account, route }) => ({ account, route })), [{ account: 'verified-owner', route: 'github-cli' }]);
-  await assert.rejects(() => discoverAuthenticationCandidates(endpoint, { cwd: root, run: async (command, args) => command === 'gh' && args[1] === 'status' ? { status: 0, stdout: '', stderr: 'Logged in to github.com account one (keyring)\nLogged in to github.com account two (keyring)\n' } : { status: 1, stdout: '', stderr: '' }, env: { PATH: process.env.PATH }, helperSpecifications: [] }), /authentication-ambiguous/u);
+  } });
+  assert.equal(selected.account, 'verified-owner');
+  assert.ok(calls.some((call) => call.join(' ') === 'gh auth login --hostname github.com --git-protocol https --web'));
 });
 
-test('route adapters derive authenticated actors instead of trusting transport usernames', async () => {
-  const https = parseCanonicalEndpoint('https://github.com/Owner/private.git');
-  const environment = await discoverAuthenticationCandidates(https, { env: { GH_TOKEN: 'SENTINEL_ENV_TOKEN', GITHUB_ACTOR: 'spoofed' }, actorLookup: async (token, host) => { assert.equal(token, 'SENTINEL_ENV_TOKEN'); assert.equal(host, 'github.com'); return 'verified-owner'; } });
-  assert.deepEqual(environment.map(({ account, route }) => ({ account, route })), [{ account: 'verified-owner', route: 'environment-token' }]);
-  const ssh = parseCanonicalEndpoint('git@github.com:Owner/private.git');
-  const sshCandidates = await discoverAuthenticationCandidates(ssh, { cwd: root, run: async (command, args) => { assert.equal(command, 'ssh'); assert.deepEqual(args.slice(0, 2), ['-T', '-o']); return { status: 1, stdout: '', stderr: "Hi verified-owner! You've successfully authenticated, but GitHub does not provide shell access.\n" }; } });
-  assert.deepEqual(sshCandidates.map(({ account, route }) => ({ account, route })), [{ account: 'verified-owner', route: 'ssh' }]);
-  await assert.rejects(() => discoverAuthenticationCandidates(parseCanonicalEndpoint('https://git.example.test/Owner/private.git'), { env: { GH_TOKEN: 'SENTINEL_ENV_TOKEN' } }), /authentication-environment-host-unsupported/u);
+test('unsafe, headless, declined, and ambiguous GitHub CLI states fail closed', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
+  const statusRun = (body) => async (command, args) => args[1] === 'status' ? { status: 0, stdout: body, stderr: '' } : { status: 1, stdout: '', stderr: '' };
+  await assert.rejects(() => discoverGitHubCliAuthentication(endpoint, { cwd: root, run: statusRun(JSON.stringify({ hosts: {} })), attended: false }), /authentication-headless-login-required/u);
+  await assert.rejects(() => discoverGitHubCliAuthentication(endpoint, { cwd: root, run: statusRun(JSON.stringify({ hosts: {} })), attended: true, confirmLogin: async () => 'no' }), /authentication-login-declined/u);
+  await assert.rejects(() => discoverGitHubCliAuthentication(endpoint, { cwd: root, run: statusRun(status('owner', '/tmp/hosts.yml')), attended: true }), /authentication-storage-unsafe/u);
+  await assert.rejects(() => discoverGitHubCliAuthentication(endpoint, { cwd: root, run: statusRun(status('one', 'keyring', [{ state: 'success', active: false, host: 'github.com', login: 'two', tokenSource: 'keyring', gitProtocol: 'https' }])), attended: true }), /authentication-ambiguous/u);
 });
 
-test('sealed credential responder state is transient and never enters argv or durable details', async () => {
+test('plaintext fallback removes only the login created by this invocation', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git'); let statusCalls = 0; const calls = [];
+  await assert.rejects(() => discoverGitHubCliAuthentication(endpoint, { cwd: root, attended: true, confirmLogin: async () => 'yes', run: async (command, args) => {
+    calls.push([command, ...args]);
+    if (args[0] === 'auth' && args[1] === 'status') return { status: 0, stdout: statusCalls++ ? status('new-owner', '/tmp/hosts.yml') : JSON.stringify({ hosts: {} }), stderr: '' };
+    if (args[0] === 'auth' && ['login', 'logout'].includes(args[1])) return { status: 0, stdout: '', stderr: '' };
+    return { status: 1, stdout: '', stderr: '' };
+  } }), /authentication-storage-unsafe/u);
+  assert.ok(calls.some((call) => call.join(' ') === 'gh auth logout --hostname github.com --user new-owner'));
+});
+
+test('sealed GitHub CLI credential state is transient and repository scoped', async () => {
   const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
   const secret = 'SENTINEL_RELEASE_SECRET';
-  const context = await sealAuthenticationContext(endpoint, { protocol: 'https', host: 'github.com', account: 'owner', route: 'environment-token', secret });
+  const context = await sealAuthenticationContext(endpoint, { protocol: 'https', host: 'github.com', account: 'owner', route: 'github-cli', secret });
   const options = authenticationGitOptions(context);
   assert.ok(context.socketPath); assert.doesNotMatch(JSON.stringify(options.config), new RegExp(secret, 'u')); assert.doesNotMatch(JSON.stringify(publicAuthenticationIdentity(context)), /private\.git|SENTINEL/u);
   assert.ok(options.config.includes('credential.useHttpPath=true'));
-  assert.deepEqual(sanitizeAuthenticationDetails({ host: 'github.com', endpoint: endpoint.exactEndpoint, endpointFingerprint: endpoint.endpointFingerprint, stderr: secret, credential: secret, route: 'environment-token' }), { host: 'github.com', endpointFingerprint: endpoint.endpointFingerprint, route: 'environment-token' });
+  assert.deepEqual(sanitizeAuthenticationDetails({ host: 'github.com', endpoint: endpoint.exactEndpoint, endpointFingerprint: endpoint.endpointFingerprint, stderr: secret, credential: secret, tokenSource: '/tmp/hosts.yml', route: 'github-cli' }), { host: 'github.com', endpointFingerprint: endpoint.endpointFingerprint, route: 'github-cli' });
   for (const key of ['GH_TOKEN', 'GITHUB_TOKEN', 'GIT_ASKPASS', 'SSH_ASKPASS']) assert.equal(options.env[key], undefined);
   assertAuthenticationStable(context, { ...context });
   assert.throws(() => assertAuthenticationStable(context, { ...context, account: 'other' }), (error) => error.code === 'authentication-drift' && !JSON.stringify(error).includes(secret));
-  const drifted = await sealAuthenticationContext(endpoint, { protocol: 'https', host: 'github.com', account: 'other', route: 'environment-token', secret });
+  const drifted = await sealAuthenticationContext(endpoint, { protocol: 'https', host: 'github.com', account: 'other', route: 'github-cli', secret });
   const driftedSocket = drifted.socketPath;
   await assert.rejects(() => revalidateAuthentication(context, async () => drifted), /authentication-drift/u);
   await assert.rejects(() => access(driftedSocket), /ENOENT/u);
@@ -159,16 +146,16 @@ test('canonical version selection defaults to minor and supports explicit bump p
   run(fixture.path, 'git', 'tag', '-a', 'v0.3.0', '-m', 'published');
   run(fixture.path, 'git', 'push', '-q', 'origin', 'refs/tags/v0.3.0:refs/tags/v0.3.0');
   const output = [];
-  assert.deepEqual(await selectReleaseTag(fixture.path, { output: (line) => output.push(line) }), { base: 'v0.3.0', bump: 'minor', tag: 'v0.4.0' });
+  assert.deepEqual(await selectReleaseTag(fixture.path, { output: (line) => output.push(line), authentication: fixture.authentication }), { base: 'v0.3.0', bump: 'minor', tag: 'v0.4.0' });
   assert.match(output.join('\n'), /canonical v0\.3\.0[\s\S]*policy minor[\s\S]*candidate v0\.4\.0/u);
-  assert.equal((await selectReleaseTag(fixture.path, { bump: 'patch', output() {} })).tag, 'v0.3.1');
-  assert.equal((await selectReleaseTag(fixture.path, { bump: 'major', output() {} })).tag, 'v1.0.0');
+  assert.equal((await selectReleaseTag(fixture.path, { bump: 'patch', output() {}, authentication: fixture.authentication })).tag, 'v0.3.1');
+  assert.equal((await selectReleaseTag(fixture.path, { bump: 'major', output() {}, authentication: fixture.authentication })).tag, 'v1.0.0');
   const missing = await repo('version-missing');
-  await assert.rejects(() => selectReleaseTag(missing.path, { output() {} }), /canonical-version-missing/u);
+  await assert.rejects(() => selectReleaseTag(missing.path, { output() {}, authentication: missing.authentication }), /canonical-version-missing/u);
   const malformed = await repo('version-malformed');
   run(malformed.path, 'git', 'tag', '-a', 'vnext', '-m', 'bad version');
   run(malformed.path, 'git', 'push', '-q', 'origin', 'refs/tags/vnext:refs/tags/vnext');
-  await assert.rejects(() => selectReleaseTag(malformed.path, { output() {} }), /canonical-version-malformed/u);
+  await assert.rejects(() => selectReleaseTag(malformed.path, { output() {}, authentication: malformed.authentication }), /canonical-version-malformed/u);
 });
 
 test('source-facing setup documents retain automatic release selection', async () => {
@@ -203,9 +190,9 @@ test('documented selector chooses the highest stable annotated tag automatically
 
 test('preparation validates source without creating a tag and stops at review', async () => {
   const fixture = await repo('prepare'); const output = [];
-  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', checks: fastChecks, output: (line) => output.push(line) });
+  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', checks: fastChecks, authentication: fixture.authentication, output: (line) => output.push(line) });
   assert.equal(result.phase, 'qualified'); assert.equal(run(fixture.path, 'git', 'tag', '--list'), ''); assert.match(output.join('\n'), /No tag created/u); assert.match(output.join('\n'), /Next gate: independent Change Review/u);
-  assert.match(output.join('\n'), /endpoint sha256:/u); assert.doesNotMatch(output.join('\n'), new RegExp(fixture.remote.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'), 'u'));
+  assert.match(output.join('\n'), /endpoint fixture:prepare/u); assert.doesNotMatch(output.join('\n'), new RegExp(fixture.remote.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'), 'u'));
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
 });
 
@@ -218,7 +205,7 @@ test('release diff integrity checks the candidate range against its predecessor'
   run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'introduce whitespace error');
   const checks = [{ name: 'release-delta diff integrity', command: 'git', args: ['diff', '--check'], candidateRange: true }];
   await assert.rejects(
-    () => runRelease({ cwd: fixture.path, checks, output() {} }),
+    () => runRelease({ cwd: fixture.path, checks, authentication: fixture.authentication, output() {} }),
     (error) => error.code === 'release-check-failed' && error.details.phase === 'release-delta diff integrity' && error.details.command.at(-1) === 'v0.3.0..HEAD',
   );
   assert.equal(run(fixture.path, 'git', 'tag', '--list', 'v0.4.0'), '');
@@ -228,7 +215,7 @@ test('single-command publication choice leaves stale local candidate untouched w
   const fixture = await repo('single-command-decline');
   run(fixture.path, 'git', 'tag', '-a', 'v1.2.3', '-m', 'stale'); const stale = run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3');
   await writeFile(join(fixture.path, 'NEXT'), 'next\n'); run(fixture.path, 'git', 'add', '.'); run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next');
-  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, checks: fastChecks, confirm: async () => 'no', output() {} });
+  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, checks: fastChecks, authentication: fixture.authentication, confirm: async () => 'no', output() {} });
   assert.equal(result.phase, 'qualified'); assert.equal(result.state.declined, true); assert.equal(run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3'), stale); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
 });
 
@@ -236,39 +223,39 @@ test('single-command exact confirmation replaces a stale local candidate and pub
   const fixture = await repo('single-command-publish');
   run(fixture.path, 'git', 'tag', '-a', 'v1.2.3', '-m', 'stale');
   await writeFile(join(fixture.path, 'NEXT'), 'next\n'); run(fixture.path, 'git', 'add', '.'); run(fixture.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next');
-  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, verify: false, checks: fastChecks, confirm: async () => 'yes', output() {} });
+  const result = await runRelease({ cwd: fixture.path, tag: 'v1.2.3', publish: true, verify: false, checks: fastChecks, authentication: fixture.authentication, confirm: async () => 'yes', output() {} });
   assert.equal(result.phase, 'published'); assert.equal(run(fixture.path, 'git', 'rev-parse', 'refs/tags/v1.2.3^{commit}'), run(fixture.path, 'git', 'rev-parse', 'HEAD')); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v1.2.3');
 });
 
 test('dirty, local-conflicting, canonical-conflicting, and failed-phase states fail closed', async () => {
-  const dirty = await repo('dirty'); await writeFile(join(dirty.path, 'DIRT'), 'x'); await assert.rejects(() => inspectSource(dirty.path, 'v1.0.0'), /source-not-clean/u);
-  const local = await repo('local-conflict'); run(local.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'old'); await writeFile(join(local.path, 'NEXT'), 'x'); run(local.path, 'git', 'add', '.'); run(local.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next'); await assert.rejects(() => inspectSource(local.path, 'v1.0.0'), /local-tag-source-conflict/u);
-  const canonical = await repo('canonical-conflict'); run(canonical.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'published'); run(canonical.path, 'git', 'push', '-q', 'origin', 'refs/tags/v1.0.0:refs/tags/v1.0.0'); const state = await inspectSource(canonical.path, 'v1.0.0'); await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes' }), /publication-state-ineligible/u);
-  const failed = await repo('failed-check'); await assert.rejects(() => runRelease({ cwd: failed.path, tag: 'v1.0.0', checks: [{ name: 'intentional', command: process.execPath, args: ['-e', 'process.stderr.write("actionable");process.exit(7)'] }], output() {} }), (error) => error.code === 'release-check-inventory-invalid' || error.details?.stderr === 'actionable'); assert.equal(run(failed.path, 'git', 'tag', '--list'), '');
-  const shallow = join(root, 'shallow'); run(root, 'git', 'clone', '-q', '--depth=1', `file://${canonical.remote}`, shallow); await assert.rejects(() => inspectSource(shallow, 'v1.0.1'), /source-history-incomplete/u);
-  const partial = await repo('partial'); run(partial.path, 'git', 'config', 'remote.origin.promisor', 'true'); run(partial.path, 'git', 'config', 'remote.origin.partialCloneFilter', 'blob:none'); await assert.rejects(() => inspectSource(partial.path, 'v1.0.1'), /source-partial-clone-rejected/u);
+  const dirty = await repo('dirty'); await writeFile(join(dirty.path, 'DIRT'), 'x'); await assert.rejects(() => inspectSource(dirty.path, 'v1.0.0', { authentication: dirty.authentication }), /source-not-clean/u);
+  const local = await repo('local-conflict'); run(local.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'old'); await writeFile(join(local.path, 'NEXT'), 'x'); run(local.path, 'git', 'add', '.'); run(local.path, 'git', '-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '-q', '-m', 'next'); await assert.rejects(() => inspectSource(local.path, 'v1.0.0', { authentication: local.authentication }), /local-tag-source-conflict/u);
+  const canonical = await repo('canonical-conflict'); run(canonical.path, 'git', 'tag', '-a', 'v1.0.0', '-m', 'published'); run(canonical.path, 'git', 'push', '-q', 'origin', 'refs/tags/v1.0.0:refs/tags/v1.0.0'); const state = await inspectSource(canonical.path, 'v1.0.0', { authentication: canonical.authentication }); await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes' }), /publication-state-ineligible/u);
+  const failed = await repo('failed-check'); await assert.rejects(() => runRelease({ cwd: failed.path, tag: 'v1.0.0', authentication: failed.authentication, checks: [{ name: 'intentional', command: process.execPath, args: ['-e', 'process.stderr.write("actionable");process.exit(7)'] }], output() {} }), (error) => error.code === 'release-check-inventory-invalid' || error.details?.stderr === 'actionable'); assert.equal(run(failed.path, 'git', 'tag', '--list'), '');
+  const shallow = join(root, 'shallow'); run(root, 'git', 'clone', '-q', '--depth=1', `file://${canonical.remote}`, shallow); await assert.rejects(() => inspectSource(shallow, 'v1.0.1', { authentication: canonical.authentication }), /source-history-incomplete/u);
+  const partial = await repo('partial'); run(partial.path, 'git', 'config', 'remote.origin.promisor', 'true'); run(partial.path, 'git', 'config', 'remote.origin.partialCloneFilter', 'blob:none'); await assert.rejects(() => inspectSource(partial.path, 'v1.0.1', { authentication: partial.authentication }), /source-partial-clone-rejected/u);
 });
 
 test('publication requires exact confirmation, contains Git effects, suppresses hooks and follow-tags', async () => {
-  const fixture = await repo('publish'); let state = await inspectSource(fixture.path, 'v2.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
+  const fixture = await repo('publish'); let state = await inspectSource(fixture.path, 'v2.0.0', { authentication: fixture.authentication }); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
   run(fixture.path, 'git', 'tag', '-a', 'v9.9.9', '-m', 'extra'); run(fixture.path, 'git', 'config', 'push.followTags', 'true');
   const hook = join(fixture.path, '.git', 'hooks', 'pre-push'); const marker = join(root, 'hook-ran'); await writeFile(hook, `#!/bin/sh\nprintf ran > '${marker}'\nexit 91\n`, { mode: 0o755 });
   await assert.rejects(() => publishCandidate(state, { confirm: async () => 'approve', verify: false, output() {} }), /publication-not-confirmed/u);
   await assert.rejects(() => publishCandidate(state, { confirm: async () => { run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); run(fixture.path, 'git', 'tag', '-a', 'v2.0.0', '-m', 'drifted'); return 'yes'; }, verify: false, output() {} }), /publication-identity-drift/u); assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), '');
-  run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); state = await prepareCandidate(await inspectSource(fixture.path, 'v2.0.0'), { checks: fastChecks, output() {} });
+  run(fixture.path, 'git', 'tag', '-d', 'v2.0.0'); state = await prepareCandidate(await inspectSource(fixture.path, 'v2.0.0', { authentication: fixture.authentication }), { checks: fastChecks, output() {} });
   const result = await publishCandidate(state, { confirm: async () => 'yes', verify: false, output() {} }); assert.deepEqual(result.changed, ['refs/tags/v2.0.0']);
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v2.0.0'); await assert.rejects(() => readFile(marker), /ENOENT/u);
 });
 
 test('post-push verification failure reports immutable partial success', async () => {
-  const fixture = await repo('post-push'); let state = await inspectSource(fixture.path, 'v3.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
+  const fixture = await repo('post-push'); let state = await inspectSource(fixture.path, 'v3.0.0', { authentication: fixture.authentication }); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
   const failingVerification = [{ name: 'post-push fixture', command: process.execPath, args: ['-e', 'process.exit(9)'] }];
   await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes', verify: true, checks: failingVerification, output() {} }), (error) => error.code === 'release-check-failed' && error.details.published === true && error.details.immutableTag === 'v3.0.0');
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v3.0.0');
 });
 
 test('nonzero push result reconciles an accepted immutable remote effect', async () => {
-  const fixture = await repo('ambiguous-push'); let state = await inspectSource(fixture.path, 'v4.0.0'); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
+  const fixture = await repo('ambiguous-push'); let state = await inspectSource(fixture.path, 'v4.0.0', { authentication: fixture.authentication }); state = await prepareCandidate(state, { checks: fastChecks, output() {} });
   const ambiguousPush = async (...args) => { const accepted = await runCommand(...args); assert.equal(accepted.status, 0); return { ...accepted, status: 73, stderr: 'transport result lost' }; };
   await assert.rejects(() => publishCandidate(state, { confirm: async () => 'yes', verify: false, runPush: ambiguousPush, output() {} }), (error) => error.code === 'publication-result-ambiguous' && error.details.published === true && error.details.actualObject === state.localObject);
   assert.equal(run(root, 'git', '--git-dir', fixture.remote, 'tag', '--list'), 'v4.0.0');

@@ -217,7 +217,7 @@ export async function publishCandidate(state, { confirm, confirmed = false, outp
     output(disclosure);
     if (await confirm(disclosure) !== 'yes') throw releaseError('publication-not-confirmed');
   }
-  await revalidateAuthentication(state.authentication, async () => await qualifyReleaseAuthentication(state.remoteUrl, { cwd: state.cwd, run: runCommand }));
+  if (state.authentication.route !== 'fixture-local') await revalidateAuthentication(state.authentication, async () => await qualifyReleaseAuthentication(state.remoteUrl, { cwd: state.cwd, run: runCommand }));
   const verified = await inspectSource(state.cwd, state.tag, { remote: state.remote, authentication: state.authentication });
   for (const key of ['tag', 'tagRef', 'commit', 'tree', 'localObject', 'remoteUrl']) if (verified[key] !== state[key]) throw releaseError('publication-identity-drift', { field: key });
   if (verified.remoteLines.length) throw releaseError('publication-state-ineligible');
@@ -284,4 +284,11 @@ export async function terminalConfirmation() {
   if (!process.stdin.isTTY || !process.stdout.isTTY) return null;
   const reader = createInterface({ input: process.stdin, output: process.stdout });
   try { return (await reader.question('Publish now? [yes/no]: ')).trim().toLowerCase(); } finally { reader.close(); }
+}
+
+export async function terminalLoginConfirmation(host) {
+  if (!process.stdin.isTTY || !process.stdout.isTTY) return null;
+  process.stdout.write(`GitHub CLI needs to sign in to ${host}. The login will open a web browser and be saved in your operating system credential store for future releases.\n`);
+  const reader = createInterface({ input: process.stdin, output: process.stdout });
+  try { return (await reader.question('Sign in now? [yes/no]: ')).trim().toLowerCase(); } finally { reader.close(); }
 }

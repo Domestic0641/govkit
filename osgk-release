@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { discoverCanonicalVersion, runCommand, runRelease, terminalConfirmation, terminalVersionSelection, validateAutomaticReleaseSelector, versionChoices } from './scripts/release.mjs';
+import { discoverCanonicalVersion, runCommand, runRelease, terminalConfirmation, terminalLoginConfirmation, terminalVersionSelection, validateAutomaticReleaseSelector, versionChoices } from './scripts/release.mjs';
 import { qualifyReleaseAuthentication } from './scripts/release-auth.mjs';
 
 const args = process.argv.slice(2);
@@ -11,7 +11,7 @@ else {
   try {
     const remote = await runCommand('git', ['remote', 'get-url', '--push', 'origin'], { cwd: process.cwd() });
     if (remote.status !== 0 || !remote.stdout.trim()) throw Object.assign(new Error('canonical-endpoint-ambiguous'), { code: 'canonical-endpoint-ambiguous' });
-    authentication = await qualifyReleaseAuthentication(remote.stdout.trim(), { cwd: process.cwd(), run: runCommand });
+    authentication = await qualifyReleaseAuthentication(remote.stdout.trim(), { cwd: process.cwd(), run: runCommand, confirmLogin: terminalLoginConfirmation });
     const base = await discoverCanonicalVersion(process.cwd(), { authentication });
     const choices = versionChoices(base);
     process.stdout.write(`Version choices\ncanonical ${base}\npatch ${choices.patch}\nminor ${choices.minor}\nmajor ${choices.major}\n`);
