@@ -93,8 +93,13 @@ installer's existing trust and approval contracts.
   only when a named shared component, integration boundary, platform contract,
   release contract, or test-infrastructure assumption changed; reuse earlier
   broad evidence while its code basis and assumptions remain unchanged. A
-  release publication runs the complete readiness suite once against the clean
-  detached candidate before the irreversible push. Its post-push fresh clone
+  release publication runs a focused release-critical profile against the
+  clean detached candidate before the irreversible push: OpenSpec and accepted-
+  specification checks, runtime-dependency verification, the fast tier, and
+  release-delta integrity. It does not automatically schedule the four-file
+  integration tier; those families run during affected delivery or a
+  deliberate integration qualification under their retained triggers. Its
+  post-push fresh clone
   proves only the distinct canonical boundary: exact annotated tag object,
   commit, tree, completeness, and clean checkout. It does not rerun behavioral
   checks against bytes already bound to that qualified tree.

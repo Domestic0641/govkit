@@ -142,8 +142,12 @@ owner of unchanged target classes, cancellation, interruption, post-write
 failure, checkpoint, and recovery behavior. Platform-native CI or honestly
 labeled emulation covers only distinct Linux, macOS, and Windows launcher/path
 risks. Broader suites run when a named shared or release boundary changes, not
-after every local correction. Release publication therefore runs the complete
-readiness suite once in the detached candidate clone before the push. The
+after every local correction or automatically during every publication.
+Release publication therefore runs only the focused release-critical profile
+in the detached candidate clone before the push: OpenSpec and accepted-
+specification checks, runtime-dependency verification, the fast tier, and
+release-delta integrity. The four integration files remain available under
+their affected-change and deliberate-run triggers. The
 post-push fresh canonical clone retains exact annotated-tag, commit, tree,
 history-completeness, and clean-checkout verification but does not rerun the
 same behavioral suite against the identical qualified tree. Human Acceptance

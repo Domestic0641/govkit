@@ -147,3 +147,32 @@ feasibility stop remains the preferred boundary.
   focused release-command evidence without performing another real push.
 - **Route:** Existing owner direction authorizes Change Execute immediately for
   Task 4.6, followed by bounded Change Review.
+
+## Automatic integration-gate correction
+
+- **Source:** During the owner-authorized `v1.8.1` qualification attempt, the
+  automatic four-file integration tier again took roughly three minutes. The
+  owner approved removing all four files from automatic release qualification,
+  retaining them for affected-change and deliberate integration runs, and
+  defining a focused release-critical profile.
+- **Before:** Every publication candidate ran OpenSpec and accepted-
+  specification checks, runtime-dependency verification, the fast tier, all
+  four integration files, and release-delta integrity regardless of which risk
+  boundary changed.
+- **After:** Every publication candidate retains OpenSpec and accepted-
+  specification checks, runtime-dependency verification, the fast tier, and
+  release-delta integrity. It does not schedule
+  `openspec-archive-transaction`, `osgk-bootstrap`, `release-command`, or
+  `toolkit-sync` automatically. Those files remain intact and retain their
+  affected-change and deliberate-run triggers.
+- **Preserved meaning:** Publication still qualifies the exact detached
+  candidate before push and verifies the immutable canonical identity after
+  push. Existing integration claims, test ownership, Human Acceptance, product
+  behavior, specifications, security boundaries, and roadmap meaning remain
+  unchanged. Historical integration evidence is not converted into evidence
+  for later changed assumptions.
+- **Route:** Change Update corrects the existing plan and records, then returns
+  automatically to bounded Plan Review. If stable, the existing owner direction
+  authorizes Change Execute to narrow release scheduling, update focused
+  release-command evidence and maintainer documentation, and return to the
+  originating Change Review.

@@ -297,3 +297,31 @@ acceptance remain pending and are not execution claims.
   comparison was added; all four release-documentation tests, test inventory,
   strict OpenSpec validation, and `git diff --check` passed. Human Acceptance
   remains pending and this correction does not claim acceptance.
+
+## Automatic integration-gate correction evidence
+
+- **Live observation:** The owner-authorized `v1.8.1` qualification reached the
+  automatic integration phase after OpenSpec, accepted-specification, runtime-
+  dependency, and fast checks passed. The integration runner scheduled
+  `openspec-archive-transaction`, `osgk-bootstrap`, `release-command`, and
+  `toolkit-sync`; the same tier took about 205 seconds in the preceding
+  `v1.8.0` publication.
+- **Family evidence:** The proportional-test improvement measures bootstrap at
+  about 84 seconds, Toolkit Sync at about 26 seconds, and archive transaction
+  at about 5 seconds, with stateful Git repositories, worktrees, subprocesses,
+  and cleanup as their principal costs. It retains those protections but gives
+  them affected-change or intentional-integration triggers.
+- **Invalidated claim:** The prior plan's requirement to run the complete
+  readiness suite before every push is superseded. Prior passing integration
+  results remain historical evidence for their unchanged code bases; they no
+  longer justify automatic scheduling on every publication.
+- **Preserved evidence:** No integration test is deleted or reclassified.
+  Focused checks, affected-family runs, deliberate `./osgk-test --integration`,
+  and the post-push canonical tag/commit/tree/history/cleanliness proof remain
+  available under their existing purposes. Human Acceptance remains pending.
+- **Bounded Plan Review:** Supported within inspected conditions. The change is
+  reversible, affects only release scheduling and its maintainer explanation,
+  and changes no delta specification. The fast tier already contains focused
+  private-acquisition protection; exact release-command scheduling behavior
+  will be proved at execution without invoking a broad suite or real
+  publication. Task 4.6 remains the sole reopened delivery task.

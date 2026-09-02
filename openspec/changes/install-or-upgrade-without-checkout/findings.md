@@ -177,3 +177,26 @@ native-platform and real-private-access limitations.
   and no changed shared assumption warrants a broad suite or real publication.
 - **Disposition:** Task 4.6 is complete. The delivery returns to the existing
   Human Acceptance gate; no additional correction is required.
+
+## Finding 7: blanket integration scheduling makes routine publication disproportionate
+
+- **Status:** Accepted correction; implementation pending.
+- **Observation:** The `v1.8.1` qualification attempt automatically scheduled
+  all four integration files and repeated the established roughly three-minute
+  cost even though publication itself did not newly invalidate every archive,
+  bootstrap, release-command, and Toolkit Sync assumption.
+- **Consequence:** The automatic release gate contradicts the plan's family-
+  level trigger rule and makes a routine patch publication pay for unrelated
+  stateful fixtures.
+- **Correction:** Remove the four-file integration tier from automatic release
+  qualification. Retain the files and their explicit affected-change and
+  deliberate-run triggers. Keep the focused release-critical profile and
+  canonical identity checks.
+- **Limit:** This finding does not authorize deleting tests, weakening unique
+  integration claims, publishing a tag, or treating old evidence as current
+  after a relevant implementation or infrastructure change.
+- **Plan Review disposition:** Stable. The focused automatic profile preserves
+  the checks that qualify candidate state and identity. The retained affected-
+  family triggers preserve unique stateful protection where it can change a
+  delivery decision. Moving the same four files to another automatic tier
+  would retain the cost without adding distinct release proof.
