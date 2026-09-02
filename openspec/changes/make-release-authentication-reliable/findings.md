@@ -127,3 +127,41 @@ claims are superseded. All five review findings above remain historically
 resolved for the delivery they reviewed, but that delivery is no longer
 acceptance-ready against the corrected plan. Change Update returns the revised
 plan to Plan Review before implementation resumes.
+
+## Corrected Plan Review result
+
+- **Entry:** Automatic return from Change Update after stable Roadmap Review.
+- **Plan checkpoint:** `5b5ce58` on corrected-plan predecessor `5acc584`.
+- **Roadmap checkpoint:** Stable correction `5cd1db3`.
+- **Coverage and mode:** `bounded`, Focused, context-integrated Stage 1. The
+  owner resolved HTTPS, GitHub CLI, attended login, persistence, and secure
+  storage; no isolated reviewer or Fresh Reader was needed to repeat those
+  choices.
+- **Roadmap alignment:** Item 1 now matches the plan. GitHub CLI remains an
+  Item 1 tool; Item 2 retains its independent transport decision.
+- **Secure-storage proof:** The design uses `gh auth status --active --hostname
+  <host> --json hosts` without `--show-token` and requires one successful
+  active operating-system credential-store source. File and environment
+  sources are rejected as persisted-login proof, and cleanup is bound to the
+  newly created login.
+- **Archive applicability:** OpenSpec 1.8.0 reports one complete `MODIFIED`
+  `release-readiness` requirement. Direct comparison preserves all seven
+  accepted scenarios and replaces only change-added multi-route scenarios.
+- **Feature policy:** Accepted behavior changes, the delta remains required,
+  and `skip_specs` remains absent.
+- **Evidence and acceptance preview:** The three Automated Evidence labels and
+  two Human Acceptance labels remain feasible. Existing multi-route evidence
+  is historical; implementation must replace it with HTTPS-only, login,
+  secure-persistence, saved-login reuse, failure, and concise-documentation
+  proof.
+- **Validation:** Structured Status reports all four artifacts complete;
+  Apply reports 17 of 17 tasks remaining; strict validation passes. Scoped
+  `git diff --check` passes. Repository-wide `git diff --check` is temporarily
+  affected only by unrelated concurrent accepted-spec/archive work.
+- **Documentation evaluation:** The corrected planning artifacts state the
+  user journey, persistence effect, security boundary, proof, and next action
+  in a logical order. No unresolved comprehension risk warrants a Fresh Reader
+  before the planned maintainer-guide rewrite.
+- **Result:** The corrected plan is stable and Apply-ready. Review grants no
+  login, private access, publication, acceptance, completion, or archive
+  authority.
