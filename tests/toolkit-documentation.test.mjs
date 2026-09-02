@@ -36,9 +36,11 @@ test('root docs own complete guides and one installed page links to GitHub', asy
   assert.match(rootReadme, /Pi is optional/u);
   for (const pattern of [/## Upgrade or confirm this project/u, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u, /`already-current` without approval or writes/u, /five actions/u, /## Install the Kit in another project/u]) assert.match(installedReadme, pattern);
   for (const pattern of [/contained\ngeneration canary/u, /No\nsecond target-read approval/u, /v1 record/u, /v2 record/u, /current branch is normal/u, /verified checkpoint/u, /`already-current`/u, /without a mutation plan/u, /acquisition-cleanup-uncertain/u]) assert.match(setup, pattern);
+  assert.match(setup, /ordinary linear rebase/u);
   assert.match(installedGuide, /https:\/\/github\.com\/Domestic0641\/openspec-governance-kit/u);
   assert.match(installedGuide, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u);
   assert.match(installedGuide, /normal output says whether to install, upgrade, or take no action/u);
+  assert.match(installedGuide, /latest clean commit remains upgradeable/u);
   assert.match(guide, /## Install or upgrade the optional Pi extension/u);
   assert.match(guide, /pi-compatibility-preflight\.mjs/u);
   assert.match(await readFile('.openspec-kit/pi/package/README.md', 'utf8'), /compatibility protocol—not this README—owns/u);

@@ -319,20 +319,42 @@ async function verifyV2Predecessor(sourceRoot, targetRoot, state) {
   const sourceTree = git(sourceRoot, ['rev-parse', `${state.source.commit}^{tree}`], false);
   if (sourceTree.status !== 0 || plan.source?.commit !== state.source.commit || plan.source?.tree !== state.source.tree || sourceTree.stdout.trim() !== state.source.tree || plan.target?.commit !== state.appliedFrom || plan.checkpoint?.parent !== state.appliedFrom || canonicalize(plannedPaths) !== canonicalize(assertUniquePaths(state.operationPaths))) throw coded('public-plan-state-mismatch');
   const stateBlob = git(targetRoot, ['rev-parse', `HEAD:${STATE_PATH}`]).trim();
-  const ancestry = git(targetRoot, ['rev-list', '--max-count=10001', 'HEAD']).trim().split(/\r?\n/u).filter(Boolean);
+  const ancestry = git(targetRoot, ['rev-list', '--first-parent', '--max-count=10001', 'HEAD']).trim().split(/\r?\n/u).filter(Boolean);
   if (ancestry.length > 10000) throw coded('assessment-manifest-overflow');
-  const candidates = ancestry.filter((commit) => {
-    const parent = git(targetRoot, ['rev-parse', `${commit}^`], false); if (parent.status !== 0 || parent.stdout.trim() !== state.appliedFrom) return false;
-    const paths = checkpointPaths(targetRoot, commit); return canonicalize(paths) === canonicalize(assertUniquePaths(state.operationPaths)) && git(targetRoot, ['rev-parse', `${commit}:${STATE_PATH}`], false).status === 0;
-  });
-  if (candidates.length !== 1) throw coded(candidates.length ? 'ambiguous-v2-checkpoint' : 'v2-checkpoint-missing');
-  const checkpoint = candidates[0]; assertAncestor(targetRoot, checkpoint, 'HEAD');
-  if (git(targetRoot, ['rev-parse', `${checkpoint}:${STATE_PATH}`]).trim() !== stateBlob) throw coded('managed-state-drift');
   const managedPaths = Object.keys(state.managedIdentities).sort();
+  const rebaseGuardPaths = [...new Set([...managedPaths, ...plannedPaths.filter(isManagedPath)])].sort();
+  const appliedIndex = ancestry.indexOf(state.appliedFrom);
+  if (appliedIndex < 0) throw coded('v2-applied-from-outside-bound');
+  const boundCandidates = ancestry.flatMap((commit, index) => {
+    const parents = git(targetRoot, ['rev-list', '--parents', '--max-count=1', commit]).trim().split(/\s+/u).slice(1);
+    if (parents.length !== 1 || canonicalize(checkpointPaths(targetRoot, commit)) !== canonicalize(plannedPaths)) return [];
+    if (git(targetRoot, ['rev-parse', `${commit}:${STATE_PATH}`], false).stdout.trim() !== stateBlob) return [];
+    for (const [path, blob] of Object.entries(state.managedIdentities)) if (git(targetRoot, ['rev-parse', `${commit}:${path}`], false).stdout.trim() !== blob) return [];
+    return [{ commit, parent: parents[0], index }];
+  });
+  const exact = boundCandidates.filter(({ parent }) => parent === state.appliedFrom);
+  if (exact.length > 1) throw coded('ambiguous-v2-checkpoint');
+  let checkpoint;
+  if (exact.length === 1) checkpoint = exact[0].commit;
+  else {
+    const equivalent = boundCandidates.filter(({ parent, index }) => parent !== state.appliedFrom && index < appliedIndex && ancestry.indexOf(parent) >= 0 && ancestry.indexOf(parent) < appliedIndex && v2RebaseGapIsClean(targetRoot, ancestry, ancestry.indexOf(parent), appliedIndex, rebaseGuardPaths));
+    if (equivalent.length !== 1) throw coded(equivalent.length ? 'ambiguous-v2-checkpoint' : 'v2-checkpoint-missing');
+    checkpoint = equivalent[0].commit;
+  }
+  assertAncestor(targetRoot, checkpoint, 'HEAD');
   assertManagedUnchanged(targetRoot, checkpoint, managedPaths.filter((path) => path !== 'AGENTS.md'));
-  for (const [path, blob] of Object.entries(state.managedIdentities)) if (git(targetRoot, ['rev-parse', `${checkpoint}:${path}`], false).stdout.trim() !== blob) throw coded('managed-identity-mismatch', { path });
   await verifyPredecessorSource(sourceRoot, targetRoot, state.source.commit, checkpoint, managedPaths);
   return { schema: 'recognized-predecessor/v2', stateSchema: state.schema, publicIdentity: { schema: state.schema, publicPlanId: state.publicPlanId, sourceCommit: state.source.commit, resultCheckpoint: checkpoint }, appliedFrom: state.appliedFrom, resultCheckpoint: checkpoint, stateBlob, managedPaths };
+}
+
+function v2RebaseGapIsClean(root, ancestry, parentIndex, appliedIndex, managedPaths) {
+  for (const commit of ancestry.slice(parentIndex, appliedIndex)) {
+    const parents = git(root, ['rev-list', '--parents', '--max-count=1', commit]).trim().split(/\s+/u).slice(1);
+    if (parents.length !== 1) throw coded('v2-rebase-gap-nonlinear');
+    const changed = checkpointPaths(root, commit);
+    if (changed.some((path) => managedPaths.includes(path))) throw coded('v2-rebase-gap-managed-drift');
+  }
+  return true;
 }
 
 function checkpointPaths(root, checkpoint) { return assertUniquePaths(git(root, ['diff-tree', '--no-commit-id', '--name-only', '-r', checkpoint]).trim().split(/\r?\n/u).filter(Boolean)); }

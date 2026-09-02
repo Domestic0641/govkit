@@ -87,6 +87,14 @@ Recognized-current setup accepts only verified predecessor state:
   operation paths, state blob, and managed identities to exactly one result
   checkpoint in target ancestry.
 
+For v2, an ordinary linear rebase of that checkpoint remains recognizable when
+the latest repository is clean, the recorded applied-from commit remains in the
+bounded first-parent history, every intervening commit changes only
+project-owned paths, and the replayed checkpoint reproduces every recorded
+managed identity. A merge gap, ambiguous replay, or any intervening managed
+change—including one later restored—stops unsupported. Do not restore obsolete
+ancestry or edit installed state to make an upgrade pass.
+
 For both formats, the complete root `AGENTS.md` identity proves the exact
 historical result checkpoint. After that checkpoint, only its one marked
 Governance Kit block is a managed surface. Later project commits may change

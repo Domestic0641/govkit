@@ -266,6 +266,84 @@ test('v2 upgrade preserves surrounding AGENTS bytes and rejects boundary or repl
   } finally { await rm(base, { recursive: true, force: true }); }
 });
 
+test('v2 recognition accepts one linear rebased checkpoint and rejects unsafe equivalence', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-upgrade-v2-rebase-'));
+  async function rebased(name, prepareGap = async () => {}) {
+    const fixture = await makeFixture(join(base, name));
+    await withFakeOpenSpec(fixture, async () => {
+      const plan = await installAssess(input(fixture));
+      checkpoint(fixture.target, await installApply({ ...input(fixture), executionPlanId: plan.executionPlanId, publicPlanId: plan.publicPlanId }), 'install v2 checkpoint');
+    });
+    const original = run(fixture.target, 'git', 'rev-parse', 'HEAD').trim();
+    const appliedFrom = run(fixture.target, 'git', 'rev-parse', 'HEAD^').trim();
+    run(fixture.target, 'git', 'reset', '--hard', '-q', appliedFrom);
+    await prepareGap(fixture, original);
+    run(fixture.target, 'git', 'cherry-pick', original);
+    await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release after rebase\n');
+    commitAll(fixture.source, 'release after rebase');
+    return { fixture, original, appliedFrom, rebased: run(fixture.target, 'git', 'rev-parse', 'HEAD').trim() };
+  }
+  async function rebasedRemoval(name) {
+    const fixture = await makeFixture(join(base, name));
+    await writeFile(join(fixture.source, '.openspec-kit/REMOVED.md'), 'managed before removal\n'); commitAll(fixture.source, 'source with managed removal candidate');
+    await withFakeOpenSpec(fixture, async () => {
+      const installPlan = await installAssess(input(fixture));
+      checkpoint(fixture.target, await installApply({ ...input(fixture), executionPlanId: installPlan.executionPlanId, publicPlanId: installPlan.publicPlanId }), 'install before managed removal');
+      await rm(join(fixture.source, '.openspec-kit/REMOVED.md')); await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release removes managed path\n'); commitAll(fixture.source, 'source removes managed path');
+      const upgradePlan = await upgradeAssess(input(fixture));
+      checkpoint(fixture.target, await upgradeApply({ ...input(fixture), executionPlanId: upgradePlan.executionPlanId, publicPlanId: upgradePlan.publicPlanId }), 'upgrade removes managed path');
+    });
+    const original = run(fixture.target, 'git', 'rev-parse', 'HEAD').trim();
+    const appliedFrom = run(fixture.target, 'git', 'rev-parse', 'HEAD^').trim();
+    run(fixture.target, 'git', 'reset', '--hard', '-q', appliedFrom);
+    await writeFile(join(fixture.target, '.openspec-kit/REMOVED.md'), 'intervening managed rewrite\n'); commitAll(fixture.target, 'rewrite path scheduled for removal');
+    await writeFile(join(fixture.target, '.openspec-kit/REMOVED.md'), 'managed before removal\n'); commitAll(fixture.target, 'restore path scheduled for removal');
+    run(fixture.target, 'git', 'cherry-pick', original);
+    await writeFile(join(fixture.source, '.openspec-kit/GOVERNANCE.md'), 'release after removal replay\n'); commitAll(fixture.source, 'release after removal replay');
+    return fixture;
+  }
+  try {
+    const valid = await rebased('valid', async ({ target }) => { await writeFile(join(target, 'PRODUCT.md'), 'project\n'); commitAll(target, 'project work'); });
+    await withFakeOpenSpec(valid.fixture, async () => {
+      const plan = await upgradeAssess(input(valid.fixture));
+      assert.equal(plan.executionPayload.predecessor.resultCheckpoint, valid.rebased);
+    });
+
+    const restored = await rebased('restored', async ({ target }) => {
+      await mkdir(join(target, '.openspec-kit'), { recursive: true });
+      await writeFile(join(target, '.openspec-kit/GOVERNANCE.md'), 'temporary managed change\n'); commitAll(target, 'change managed path');
+      await rm(join(target, '.openspec-kit'), { recursive: true }); commitAll(target, 'restore managed absence');
+    });
+    await withFakeOpenSpec(restored.fixture, async () => assert.rejects(() => upgradeAssess(input(restored.fixture)), /v2-rebase-gap-managed-drift/));
+
+    const removed = await rebasedRemoval('removed');
+    await withFakeOpenSpec(removed, async () => assert.rejects(() => upgradeAssess(input(removed)), /v2-rebase-gap-managed-drift/));
+
+    const nonlinear = await rebased('nonlinear', async ({ target }) => {
+      run(target, 'git', 'checkout', '-q', '-b', 'side'); await writeFile(join(target, 'SIDE.md'), 'side\n'); commitAll(target, 'side work');
+      run(target, 'git', 'checkout', '-q', 'master'); await writeFile(join(target, 'MAIN.md'), 'main\n'); commitAll(target, 'main work');
+      run(target, 'git', 'merge', '-q', '--no-ff', 'side', '-m', 'merge project work');
+    });
+    await withFakeOpenSpec(nonlinear.fixture, async () => assert.rejects(() => upgradeAssess(input(nonlinear.fixture)), /v2-rebase-gap-nonlinear/));
+
+    const wrongIdentity = await rebased('wrong-identity', async ({ target }) => { await writeFile(join(target, 'PRODUCT.md'), 'project\n'); commitAll(target, 'project work'); });
+    await writeFile(join(wrongIdentity.fixture.target, '.openspec-kit/GOVERNANCE.md'), 'wrong managed identity\n');
+    run(wrongIdentity.fixture.target, 'git', 'add', '.openspec-kit/GOVERNANCE.md'); run(wrongIdentity.fixture.target, 'git', 'commit', '--amend', '-q', '--no-edit');
+    await withFakeOpenSpec(wrongIdentity.fixture, async () => assert.rejects(() => upgradeAssess(input(wrongIdentity.fixture)), /v2-checkpoint-missing/));
+
+    const multiple = await rebased('multiple', async ({ target }) => { await writeFile(join(target, 'PRODUCT.md'), 'project\n'); commitAll(target, 'project work'); });
+    run(multiple.fixture.target, 'git', 'revert', '--no-edit', multiple.rebased);
+    run(multiple.fixture.target, 'git', 'cherry-pick', multiple.original);
+    await withFakeOpenSpec(multiple.fixture, async () => assert.rejects(() => upgradeAssess(input(multiple.fixture)), /v2-rebase-gap-managed-drift/));
+
+    const outside = await rebased('outside', async ({ target }) => {
+      run(target, 'git', 'checkout', '--orphan', 'rewritten'); run(target, 'git', 'rm', '-q', '-rf', '.');
+      await writeFile(join(target, 'PRODUCT.md'), 'unrelated root\n'); commitAll(target, 'unrelated history');
+    });
+    await withFakeOpenSpec(outside.fixture, async () => assert.rejects(() => upgradeAssess(input(outside.fixture)), /v2-applied-from-outside-bound/));
+  } finally { await rm(base, { recursive: true, force: true }); }
+});
+
 test('assessment and apply fail closed for unsupported state, drift, unsafe remotes, callbacks, and partial failure', async () => {
   const base = await mkdtemp(join(tmpdir(), 'osgk-refusal-'));
   try {

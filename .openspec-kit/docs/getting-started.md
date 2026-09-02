@@ -11,6 +11,9 @@ node .openspec-kit/bin/osgk-upgrade.mjs
 The launcher only binds the containing Git root and obtains a verified incoming
 stable release. The incoming installer retains target classification,
 disclosure, approval, mutation, validation, checkpoint, and failure ownership.
+The latest clean commit remains upgradeable after an ordinary linear rebase of
+the Kit checkpoint when all recorded managed content is unchanged. Ambiguous,
+merge-based, or managed-content rewrites still stop unsupported.
 If structural root binding fails, start from the [canonical Governance Kit
 setup instructions on GitHub](https://github.com/Domestic0641/openspec-governance-kit/blob/main/docs/getting-started.md).
 
