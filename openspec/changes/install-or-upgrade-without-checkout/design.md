@@ -222,8 +222,18 @@ refs, or an unverified temporary path.
 | Authentication, immutable acquisition, target approval, failure, and cleanup details | Operators troubleshooting setup need one complete secret-safe reference | Root `docs/toolkit-setup.md` | UPDATE | Root Getting Started links and any renamed command references | Link/command checks, focused documentation tests, and representative failure observation |
 | Installed repository launcher | Installed users need project-neutral orientation to find the canonical current procedure | Existing `.openspec-kit/docs/getting-started.md` | UPDATE | Distribution inventory and canonical root guidance link | Distribution-boundary tests and inspection of an installed disposable target |
 | Candidate qualification for source-free setup | Release maintainers need to know which entry-point evidence is required and which external effects remain separately authorized | Existing project-owned release-readiness guidance under `docs/` as resolved from the documentation neighborhood | UPDATE | Release checklist links and focused test commands | Release documentation tests, link checks, and strict agreement with accepted specs |
+| Source-repository orientation | Prospective users need a concise explanation of what the Kit is, where to understand its operation, prerequisites, and the three supported setup choices before entering detailed commands | Root `README.md` | UPDATE | Canonical Getting Started, Toolkit Setup, installed Kit orientation, and maintainer documentation | In-context writing evaluation, link checks, and focused documentation assertions |
+| Installed-project orientation | Existing users need upgrade and `already-current` as the primary operational entry point, with fresh installation delegated to the canonical repository guide | `.openspec-kit/README.md` | UPDATE | Installed Getting Started and primary owner-action references | In-context writing evaluation, distribution validation, and focused documentation assertions |
 
 No new standalone guide is planned: the existing progressive-disclosure path
 already separates the concise starting journey from detailed setup mechanics.
 Execution must inspect the documentation neighborhood before editing and may
 narrow reference updates when direct links show they are unaffected.
+
+The long platform bootstrap blocks remain canonical in root Getting Started
+because they visibly establish initial launcher identity before execution. The
+READMEs summarize prerequisites and installation choices but do not duplicate
+those blocks. A shorter command that streams downloaded content, omits blob
+binding, or hides the same ceremony is not an improvement. A true one-command
+entry point requires a separately planned trusted distribution mechanism and
+is not part of this correction.

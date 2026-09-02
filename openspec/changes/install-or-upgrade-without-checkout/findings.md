@@ -241,3 +241,29 @@ native-platform and real-private-access limitations.
   header, and exercises the same blob comparison as the public launcher.
   Documentation, implementation, and evidence agree; no broader installer or
   acquisition assumption changed.
+
+## Finding 9: README hierarchy obscures entry points and bootstrap complexity
+
+- **Status:** Accepted documentation-plan correction; Plan Review stable.
+- **Observation:** Root `README.md` does not give prospective users a clear
+  progression from what the Kit is through prerequisites and installation
+  options, while the installed `.openspec-kit/README.md` gives fresh setup too
+  much prominence instead of leading with repository-bound upgrade. The full
+  bootstrap command is appropriately explicit about trust establishment but is
+  too elaborate to duplicate or imply as a simple README entry point.
+- **Disposition:** Make the root README the concise source-repository front
+  door and make the installed README upgrade-first. Keep exact platform
+  commands in root Getting Started and detailed boundaries in Toolkit Setup.
+  Do not replace the command with mutable streaming, remove byte binding, or
+  claim a one-command installer.
+- **Boundary:** A true one-command experience requires a separately trusted
+  package, GitHub CLI extension, or equivalent distribution mechanism and is
+  outside this change. No specification, runtime behavior, security guarantee,
+  publication route, or roadmap meaning changes.
+- **Plan Review disposition:** Stable, bounded Verification. The root README is
+  correctly assigned essential human orientation, prerequisite and option
+  summaries, and links rather than full procedures. The installed README is
+  correctly assigned the existing user's upgrade-first path. Root Getting
+  Started and Toolkit Setup retain complete commands and operational detail.
+  Task 5.5 names both edits and their focused proof without adding a new guide,
+  runtime, test family, distribution channel, or duplicated command block.

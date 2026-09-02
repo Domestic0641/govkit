@@ -473,3 +473,31 @@ acceptance remain pending and are not execution claims.
   This directly confirms the planned Dagster baseline: the launcher is
   repository-bound and the current-release path is noninteractive and
   write-free. HA2 is ready for explicit owner acceptance.
+
+## README hierarchy correction decision
+
+- **Owner feedback:** Root orientation should explain what the Kit is, where to
+  understand it, prerequisites, and installation options. Installed
+  orientation should focus on upgrading the repository that already contains
+  the Kit. The full external bootstrap block is not a satisfactory simple
+  installation interface.
+- **Selected correction:** Reorganize the two existing READMEs without
+  duplicating the complete platform commands. Root Getting Started continues
+  to own the exact byte-bound bootstrap ceremony; Toolkit Setup continues to
+  own detailed trust and recovery explanation.
+- **Rejected alternative:** Compressing the same ceremony into a pinned seed
+  block was rejected because it remained materially long. Streaming a remote
+  script or omitting independent blob binding would weaken accepted behavior.
+  A package, GitHub CLI extension, or other true one-command distribution
+  mechanism remains separate future scope.
+- **Proof impact:** Documentation structure, link, audience, and focused text
+  assertions must be rerun. Existing runtime, acquisition, release,
+  integration, private-access, and HA observations remain valid because their
+  code basis and claims do not change.
+- **Bounded Plan Review:** Stable. The correction follows the documentation
+  standard's progressive-disclosure path: root README as human front door,
+  focused guides as procedure and reference owners, and installed README as
+  the local operational entry point. The least elaborate faithful proof is
+  direct inspection, in-context writing evaluation, focused documentation and
+  distribution assertions, link checks, strict OpenSpec validation, and
+  `git diff --check`. No broader runtime or integration rerun is justified.

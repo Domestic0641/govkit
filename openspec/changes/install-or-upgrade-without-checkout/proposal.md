@@ -22,6 +22,12 @@ installer's existing trust and approval contracts.
 - Replace the persistent full-checkout prerequisite in the supported Linux,
   macOS, and Windows setup guidance and prove the complete user journeys from
   their real entry points.
+- Reorganize the source-repository README as the concise front door for what
+  the Kit is, how to understand it, prerequisite and installation-option
+  summaries, and links to the canonical detailed guides. Reorganize the
+  installed Kit README around the repository-bound upgrade path and installed
+  owner workflow. Keep the complete byte-binding bootstrap ceremony in Getting
+  Started rather than presenting it as a deceptively short command.
 - Treat a new release artifact or publication channel as a rejected default.
   Introduce the minimum private release artifact only if an early focused
   feasibility check proves that minimal authenticated Git acquisition cannot
@@ -61,6 +67,10 @@ installer's existing trust and approval contracts.
 - Mutable remote execution, full-history acquisition as the supported path,
   package registries, public distribution, unattended target mutation,
   damaged-installation repair, and automatic publication remain out of scope.
+- A genuinely one-command installer remains out of scope because it requires a
+  separately trusted package, GitHub CLI extension, or equivalent distribution
+  mechanism. Documentation must not imply that formatting or partial command
+  compression removes the initial launcher-verification boundary.
 - This plan is roadmap-driven by Authenticated private-release lifecycle Item
   2. The owner confirmed the minimal Git-acquisition baseline and the
   Initiate-to-Plan-Review sequence in conversation on 2026-09-02. Planning
