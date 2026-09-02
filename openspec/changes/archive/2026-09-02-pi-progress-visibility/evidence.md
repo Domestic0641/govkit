@@ -193,3 +193,18 @@ Reader was dispatched because this is a short package-reference addition with
 no unresolved route, permission, or safety density. A later wording-only edit
 would not require a rerun unless it materially changes the reader task or
 boundary.
+
+## Completion
+
+The owner explicitly directed completion after stable Change Review on
+2026-09-02. OpenSpec 1.8.0 archived the change exactly once as
+`2026-09-02-pi-progress-visibility`, synchronized one added requirement and
+four scenarios into the accepted `openspec-runtime-integration` specification,
+and reported no modification, removal, rename, or warning. The active change
+was removed and the complete record is present at this archive path.
+
+The proposal's one outbound repository-relative improvement link was adjusted
+for the additional archive-directory depth and resolves to the preserved
+adopted improvement packet. The change is standalone, so no roadmap effect or
+successor activation applies. Local untracked `node_modules/`, restored for the
+authorized Pi trials, remained outside the archive and checkpoint scope.

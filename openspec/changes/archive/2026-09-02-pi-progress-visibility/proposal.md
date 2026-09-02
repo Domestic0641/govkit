@@ -43,7 +43,7 @@ None.
   the behavior or troubleshooting boundary must be explained; shared
   `AGENTS.md`, Governance, and direct Codex behavior remain unchanged.
 - The adopted advisory source is
-  [`improvements/archive/2026-09-02-pi-progress-visibility/improvement.md`](../../../improvements/archive/2026-09-02-pi-progress-visibility/improvement.md).
+  [`improvements/archive/2026-09-02-pi-progress-visibility/improvement.md`](../../../../improvements/archive/2026-09-02-pi-progress-visibility/improvement.md).
 
 ## Evidence and Acceptance Plan
 
