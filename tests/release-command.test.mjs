@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { access, chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -167,6 +168,30 @@ test('sealed GitHub CLI credential state is transient and repository scoped', as
   await context.cleanup();
   await context.cleanup();
   await assert.rejects(() => access(context.socketPath), /ENOENT/u);
+});
+
+test('credential server preserves half-open responses and contains client EPIPE', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
+  let serverOptions; let response;
+  class FakeSocket extends EventEmitter {
+    setEncoding() {}
+    end(value) { response = value; this.emit('error', Object.assign(new Error('broken pipe'), { code: 'EPIPE' })); }
+  }
+  class FakeServer extends EventEmitter {
+    constructor(listener) { super(); this.listener = listener; }
+    listen(_path, ready) {
+      const socket = new FakeSocket(); this.listener(socket);
+      socket.emit('data', JSON.stringify({ operation: 'get', protocol: 'https', host: 'github.com', path: 'Owner/private.git' }));
+      socket.emit('end'); ready();
+    }
+    close(done) { done(); }
+  }
+  const context = await sealAuthenticationContext(endpoint, { protocol: 'https', host: 'github.com', account: 'owner', route: 'github-cli', secret: 'SENTINEL_RELEASE_SECRET' }, {
+    createServerImpl(options, listener) { serverOptions = options; return new FakeServer(listener); },
+  });
+  assert.deepEqual(serverOptions, { allowHalfOpen: true });
+  assert.equal(response, 'username=owner\npassword=SENTINEL_RELEASE_SECRET\n\n');
+  await context.cleanup();
 });
 
 test('canonical version selection defaults to minor and supports explicit bump policies', async () => {

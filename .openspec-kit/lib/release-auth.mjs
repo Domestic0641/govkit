@@ -38,14 +38,15 @@ export function publicAuthenticationIdentity(context) {
   return Object.freeze({ host: context.host, account: context.account, protocol: context.protocol, route: context.route, endpointFingerprint: context.endpointFingerprint });
 }
 
-export async function sealAuthenticationContext(endpointIdentity, selected, { responderPath = join(import.meta.dirname, 'release-credential-responder.mjs') } = {}) {
+export async function sealAuthenticationContext(endpointIdentity, selected, { responderPath = join(import.meta.dirname, 'release-credential-responder.mjs'), createServerImpl = createServer } = {}) {
   if (!selected.account || !SAFE_ACCOUNT.test(selected.account) || selected.route !== 'github-cli' || !selected.secret) throw authError('authentication-account-unsupported', { host: endpointIdentity.host, route: selected.route });
   const context = { ...endpointIdentity, account: selected.account, route: 'github-cli', responderPath, cleanup: async () => {} };
   const root = await mkdtemp(join(tmpdir(), 'osgk-release-auth-'));
   const socketPath = process.platform === 'win32' ? `\\\\.\\pipe\\osgk-release-${createHash('sha256').update(root).digest('hex').slice(0, 20)}` : join(root, 'credential.sock');
-  const secret = selected.secret;
-  const server = createServer((socket) => {
+  let secret = selected.secret;
+  const server = createServerImpl({ allowHalfOpen: true }, (socket) => {
     let input = '';
+    socket.on('error', () => {});
     socket.setEncoding('utf8');
     socket.on('data', (chunk) => { input += chunk; });
     socket.on('end', () => {
@@ -63,6 +64,7 @@ export async function sealAuthenticationContext(endpointIdentity, selected, { re
     if (cleaned) return;
     cleaned = true;
     await new Promise((resolveClosed) => server.close(resolveClosed));
+    secret = undefined;
     await rm(root, { recursive: true, force: true });
   };
   return Object.seal(context);

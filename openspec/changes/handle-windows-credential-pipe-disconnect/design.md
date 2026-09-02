@@ -35,7 +35,7 @@ Allow the existing internal sealing function to receive a server factory for foc
 
 ## Migration Plan
 
-Publish only after review. Existing installations receive the correction through the normal Kit upgrade; rollback is a superseding immutable release, not mutation of a published tag.
+Publish only after review. Existing Windows installations whose old launcher crashes cannot acquire this correction through that launcher. Use the existing canonical external PowerShell bootstrap once; the resulting installation returns to the normal repository-bound upgrade path. Rollback is a superseding immutable release, not mutation of a published tag.
 
 ## Documentation Plan
 
