@@ -56,7 +56,7 @@ or installer qualification merely to avoid a clone.
 
 ### Item 1 — Make release authentication reliable
 
-- **Status:** Ready
+- **Status:** Active
 - **Outcome:** The project-owned release command resolves the canonical host,
   account, protocol, and supported credential route before expensive
   qualification; fails with actionable login guidance before publication when
@@ -176,6 +176,6 @@ instructions where release-specific details belong.
 
 ## Next governed action
 
-After this roadmap is reviewed as stable, initiate Item 1 through
-`osgk-change-initiate make-release-authentication-reliable`. That action needs
+Execute active Item 1 through
+`osgk-change-execute make-release-authentication-reliable`. That action needs
 separate owner direction and does not begin automatically.
