@@ -14,7 +14,7 @@
 
 ## 3. Add the two user entry points
 
-- [x] 3.1 Add thin Linux/macOS and Windows external bootstrap adapters that obtain an inspectable launcher through GitHub CLI, freeze and display its non-secret release identity and digest before execution, and never stream mutable network content into an interpreter.
+- [ ] 3.1 Add thin Linux/macOS and Windows external bootstrap adapters that obtain an inspectable launcher through GitHub CLI, preserve exact Git-blob bytes across platform-specific retrieval, freeze and display its non-secret release identity and digest before execution, and never stream mutable network content into an interpreter.
 - [x] 3.2 Add one small versioned installed launcher to the distributable payload that structurally resolves exactly one containing Git root, freezes it as the candidate target, and delegates recognition, acquisition, and every semantic target decision to the incoming installer.
 - [x] 3.3 Preserve existing external target qualification and incoming installer flows for create-and-install, clean install, recognized-current upgrade, `already-current`, cancellation, unsupported state, post-write failure, validation, and checkpoint verification.
 - [x] 3.4 Make failure to bind one structurally containing Git root stop and route clearly to external bootstrap without interpreting installed state, guessing a target, or acquiring mutation authority.
@@ -22,7 +22,7 @@
 ## 4. Verify behavior and compatibility
 
 - [x] 4.1 Complete **Automated Evidence 1: bounded Git acquisition preserves release truth** with the exact method, expected closure, stop criteria, fixture identity, and limitations from the proposal.
-- [x] 4.2 Complete **Automated Evidence 2: acquisition is contained and secret-safe** through focused operation allowlist, callback, drift, redaction, no-write-operation, and cleanup tests.
+- [ ] 4.2 Complete **Automated Evidence 2: acquisition is contained and secret-safe** through focused operation allowlist, callback, drift, redaction, no-write-operation, cleanup, and transformation-sensitive exact-blob tests.
 - [x] 4.3 Complete **Automated Evidence 3: public handoffs remain incoming-owned** with one complete external install journey and one installed upgrade followed by `already-current`; reuse existing incoming-installer evidence for unchanged classification, cancellation, interruption, failure, checkpoint, and recovery behavior.
 - [x] 4.4 Complete **Automated Evidence 4: supported platforms and existing contracts remain compatible**, labeling native and emulated results, using focused and affected-surface checks by default, and running broader integration or release checks only for a named changed shared assumption or boundary.
 - [x] 4.5 Run strict OpenSpec validation, archive-applicability checks for all four delta capabilities, distribution-boundary validation, focused link/structure checks, and `git diff --check`.
@@ -30,7 +30,7 @@
 
 ## 5. Update user and maintainer documentation
 
-- [x] 5.1 Rewrite `.openspec-kit/docs/getting-started.md` around the external bootstrap and repository-bound upgrade starting points, with frozen release/account/target disclosure and no persistent-checkout prerequisite.
+- [ ] 5.1 Rewrite `.openspec-kit/docs/getting-started.md` around the external bootstrap and repository-bound upgrade starting points, with byte-preserving platform retrieval, frozen release/account/target disclosure, and no persistent-checkout prerequisite.
 - [x] 5.2 Update root `docs/toolkit-setup.md` with authentication, immutable selection, bounded acquisition, install/upgrade/`already-current`, refusal, interruption, incoming failure, cleanup, and actionable secret-safe recovery details without duplicating installer internals.
 - [x] 5.3 Update the distribution inventory and any project-owned release-readiness guidance required by the installed launcher and source-free candidate proof; keep installed Kit reference project-neutral and link to canonical release-specific instructions.
 - [x] 5.4 Apply the documentation neighborhood, audience, progressive-disclosure, three-lens, link, command, and in-context writing checks to every materially revised guide.

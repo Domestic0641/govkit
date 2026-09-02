@@ -176,3 +176,28 @@ feasibility stop remains the preferred boundary.
   authorizes Change Execute to narrow release scheduling, update focused
   release-command evidence and maintainer documentation, and return to the
   originating Change Review.
+
+## Published raw-download correction
+
+- **Source:** Live HA1 against `v1.8.1` stopped before mutation because the
+  POSIX bootstrap's `raw+json` helper download transformed a source sequence
+  and failed exact Git-blob binding. The owner authorized correction and
+  preparation for review.
+- **Before:** POSIX outer and inner downloads requested
+  `application/vnd.github.raw+json`, assuming GitHub CLI would preserve every
+  response byte. Existing structural tests asserted the header and rejection
+  path but did not exercise a transformation-sensitive successful download.
+- **After:** POSIX downloads use `application/vnd.github.raw`; PowerShell keeps
+  explicit Contents API base64 decoding. Both verify the downloaded Git blob.
+  Focused evidence must include content containing `\\u001b` or an equivalent
+  transformation-sensitive sequence, and the canonical POSIX command must use
+  the same byte-preserving route.
+- **Preserved meaning:** Exact immutable content binding is strengthened, not
+  bypassed. Stable selection, authentication, target classification, approval,
+  cleanup, Windows behavior, specifications, roadmap meaning, and Human
+  Acceptance criteria remain unchanged. The failed `v1.8.1` observation stays
+  contradicted and only a later reviewed release may restart HA1.
+- **Route:** Change Update revises the existing plan and records, returns to
+  bounded Plan Review, then the owner's correction direction authorizes Change
+  Execute remediation and automatic return to the originating Change Review.
+  Publication remains separately authorized.

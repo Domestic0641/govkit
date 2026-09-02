@@ -86,16 +86,21 @@ Getting Started supplies platform-appropriate bootstrap commands that use
 GitHub CLI to resolve the private repository and frozen stable tag, write a
 small launcher to an owned local temporary file, display the selected
 non-secret identity and launcher digest, and execute it only after its content
-is bound to that immutable tag. The launcher contains acquisition coordination,
-not installation policy. Linux/macOS and PowerShell syntax may differ, but
-their identity, consent, redaction, and cleanup states share one protocol and
-fixture model.
+is bound to that immutable tag. POSIX retrieval uses the non-JSON raw media
+type so GitHub CLI writes response bytes without JSON escape processing;
+PowerShell continues to decode the Contents API base64 field. Both paths verify
+the resulting Git blob before execution. The launcher contains acquisition
+coordination, not installation policy. Linux/macOS and PowerShell syntax may
+differ, but their identity, consent, redaction, and cleanup states share one
+protocol and fixture model.
 
 Mutable `curl | sh`, GitHub CLI extensions, globally installed packages, and
 package-manager bootstraps are rejected: they either execute unfrozen content
 or create a second installation lifecycle. Implementation must prefer a GitHub
 CLI API/download operation whose output is written and verified before local
-execution. If current GitHub behavior cannot make that binding trustworthy,
+execution. Focused evidence includes content whose source spelling is changed
+by JSON-aware raw output but preserved by the selected byte path. If current
+GitHub behavior cannot make that binding trustworthy,
 the feasibility gate stops for plan reconciliation.
 
 ### Install one repository-bound launcher

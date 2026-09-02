@@ -365,3 +365,8 @@ acceptance remain pending and are not execution claims.
   Dagster, and `v1.8.1` must not be represented as a working source-free
   bootstrap release. The immutable tag remains untouched; a corrected reviewed
   successor release is required.
+- **Bounded Plan Review:** The corrected plan preserves all accepted behavior
+  and exact blob verification while replacing only the byte retrieval method
+  disproved by HA. The direct `raw` response reproduced the expected blob;
+  base64 decoding was rejected for POSIX as a more elaborate route with no
+  additional protection. Specifications and roadmap meaning remain unchanged.

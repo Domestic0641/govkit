@@ -78,8 +78,9 @@ installer's existing trust and approval contracts.
 - **Automated Evidence 2: acquisition is contained and secret-safe.** Focused
   tests must show frozen stable selection, allowlisted read-only operations,
   hostile Git callback refusal, target drift refusal, credential and private-URL
-  redaction, no available write operation, and identity-bound safe or retained
-  cleanup.
+  redaction, no available write operation, identity-bound safe or retained
+  cleanup, and exact Git-blob preservation for helper content containing byte
+  sequences that JSON-aware output handling could transform.
 - **Automated Evidence 3: public handoffs remain incoming-owned.** Retain one
   complete external install journey and one installed-repository upgrade
   journey followed by `already-current`. Reuse the existing incoming-installer

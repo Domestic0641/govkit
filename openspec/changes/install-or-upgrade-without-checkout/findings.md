@@ -226,3 +226,8 @@ native-platform and real-private-access limitations.
   fixture containing a transformation-sensitive byte sequence, reconcile the
   documented POSIX command, and publish a superseding patch only after focused
   review. Do not weaken or bypass blob binding.
+- **Plan Review disposition:** Stable. The non-JSON raw media type is the
+  smallest byte-preserving correction verified by the live diagnosis. One
+  transformation-sensitive behavioral fixture protects the failed boundary;
+  broader bootstrap and installer scenarios remain reusable because their code
+  basis and assumptions are unchanged.
