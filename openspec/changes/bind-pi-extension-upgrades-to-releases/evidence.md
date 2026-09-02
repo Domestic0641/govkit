@@ -49,6 +49,13 @@ After separately authorized `v1.9.1` publication, an older installed package mus
 - Canonical verification and an independent `git ls-remote`/local-object check agree on annotated tag object `7a6d1e03acac089f622c75d0a6bb847492863fa4`, reviewed commit `a057eadc47f29d2f4502589ddb38395446dd9900`, and tree `b43cda571371ec5c249cfa6641d3b0a5463f9a3d`.
 - Dagster remained clean at pre-upgrade checkpoint `634d3898f700205f7250c1e11257dba978ce43f5`, and its installed repository-bound launcher was present. No Dagster or Pi mutation occurred during publication verification.
 
+### Dagster upgrade observation 1 — blocked before Pi handoff
+
+- The owner ran the installed launcher from `/home/ubuntu/Dev/dagster-etl`. It selected canonical `v1.9.1` at the reviewed commit/tree but refused before approval or mutation with `v2-checkpoint-missing`; acquisition cleanup reported `removed`.
+- Diagnosis: Dagster's prior verified Kit checkpoint `634d3898f700205f7250c1e11257dba978ce43f5` originally had recorded `appliedFrom` commit `e410defe0b471d88615711a59e464263eeb3fe55` as its direct parent. A later `git pull --rebase` recreated that checkpoint as `23c96c190d80971afedfc8a5f6719fd46140478e` with parent `d8c1f72562d7cf119e400955ed3fbd1a7a1433a3`; the immutable installation record still correctly names the original relationship, and the original checkpoint is no longer an ancestor of current `HEAD`.
+- The original and rebased commits have no difference across Kit-managed paths. Their full-tree difference consists of intervening Dagster product work. A no-content merge that restores the original checkpoint to ancestry is a technically sufficient recovery, but it requires separate owner authority because it creates a Dagster history effect.
+- **Acceptance effect:** Human Acceptance remains inconclusive. The new Pi post-operation hook was not reached, so this observation neither supports nor contradicts its classifier or guidance behavior.
+
 ## Change Review Stage 1: isolated advisory — correction required
 
 - **Selected reviewer:** `gpt-5.6-sol`, medium reasoning, selected by the owner for the automatic isolated Stage 1 review.
