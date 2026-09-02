@@ -25,6 +25,7 @@ const WEB_CALL_LIMIT = 4;
 const WEB_TOTAL_LIMIT = 8;
 const WEB_QUERY_LIMIT = 2_000;
 const WEB_EXCERPT_LIMIT = 20_000;
+const MAIN_PROGRESS_GUIDANCE = "During longer tool work, briefly update the user on meaningful progress and what comes next. Do not narrate routine tool calls. These updates are informational and do not return control.";
 
 type Dependencies = {
   createAgentSession: typeof createAgentSession;
@@ -191,12 +192,20 @@ function registerMainWebTools(pi: ExtensionAPI, dependencies: Dependencies) {
   });
 }
 
+function registerMainProgressGuidance(pi: ExtensionAPI) {
+  pi.on("before_agent_start", (event, ctx) => {
+    assertCompatibleProject(ctx.cwd ?? process.cwd());
+    return { systemPrompt: `${event.systemPrompt}\n\n${MAIN_PROGRESS_GUIDANCE}` };
+  });
+}
+
 export function createOsgkIsolatedReview(
   dependencies: Dependencies = DEFAULT_DEPENDENCIES,
   timeoutMs = TIMEOUT_MS,
 ) {
   return function osgkIsolatedReview(pi: ExtensionAPI) {
   registerMainWebTools(pi, dependencies);
+  registerMainProgressGuidance(pi);
   let active = false;
 
   pi.registerTool({

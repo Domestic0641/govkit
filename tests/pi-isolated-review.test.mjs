@@ -31,7 +31,7 @@ function deferred() {
 }
 
 function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, fetchImpl } = {}) {
-  const tools = new Map(); const handlers = new Map(); let aborts = 0; let disposals = 0; let sessionOptions; let selectedModel = 'gpt-5.6-sol';
+  const tools = new Map(); const handlers = new Map(); let aborts = 0; let disposals = 0; let sessionOptions; let resourceOptions; let selectedModel = 'gpt-5.6-sol';
   const session = {
     isStreaming: false,
     messages: [{ role: 'assistant', content: [{ type: 'text', text: 'Stage 1 Advisory: complete' }] }],
@@ -52,7 +52,7 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
       const sources = (payload.output ?? []).flatMap((item) => item.action?.sources ?? []);
       return { answer: '', results: sources.map((item) => ({ title: item.title, url: item.url, snippet: '' })) };
     },
-    DefaultResourceLoader: class { async reload() {} },
+    DefaultResourceLoader: class { constructor(options) { resourceOptions = options; } async reload() {} },
     getAgentDir() { return '/tmp/pi-agent'; },
     SessionManager: { inMemory() { return {}; } },
     createAgentSession: createSession ?? (async (options) => { sessionOptions = options; selectedModel = options.model.id; return { session }; }),
@@ -64,7 +64,8 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
   const invoke = (params, signal = new AbortController().signal) => tools.get('osgk_isolated_review').execute('call', { packet: 'frozen packet', ...params }, signal);
   const execute = (signal = new AbortController().signal) => invoke({ profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium' }, signal);
   const main = async (name, params, model = { provider: 'openai-codex', id: 'gpt-5.6-sol' }) => tools.get(name).execute('main', params, new AbortController().signal, undefined, { cwd: process.cwd(), model, thinkingLevel: 'medium' });
-  return { execute, invoke, main, resetMain: () => handlers.get('agent_start')?.(), toolNames: () => [...tools.keys()], session, customTools: () => sessionOptions?.customTools ?? [], counts: () => ({ aborts, disposals }) };
+  const beforeStart = (systemPrompt, cwd = process.cwd()) => handlers.get('before_agent_start')?.({ systemPrompt }, { cwd });
+  return { execute, invoke, main, beforeStart, resetMain: () => handlers.get('agent_start')?.(), toolNames: () => [...tools.keys()], session, customTools: () => sessionOptions?.customTools ?? [], resourceOptions: () => resourceOptions, counts: () => ({ aborts, disposals }) };
 }
 
 test('Pi isolated-review adapter exposes only the frozen profile inputs', () => {
@@ -109,6 +110,22 @@ test('Pi registers bounded main-agent web tools and isolated review', async () =
   await assert.rejects(() => runtime.main('web_read', { url: 'https://example.com/' }), /uncited-source/u);
   await assert.rejects(() => runtime.main('web_search', { query: 'evidence' }, { provider: 'anthropic', id: 'claude' }), /main-web-model-unavailable/u);
   await assert.rejects(() => harness({ auth: null }).main('web_search', { query: 'evidence' }), /main-web-auth-unavailable/u);
+});
+
+test('Pi appends progress guidance once for a compatible ordinary main-agent turn', () => {
+  const runtime = harness();
+  const original = 'existing chained system prompt';
+  const result = runtime.beforeStart(original);
+  assert.ok(result.systemPrompt.startsWith(`${original}\n\n`));
+  assert.equal(result.systemPrompt.match(/During longer tool work/gu)?.length, 1);
+  assert.match(result.systemPrompt, /meaningful progress and what comes next/u);
+  assert.match(result.systemPrompt, /Do not narrate routine tool calls/u);
+  assert.match(result.systemPrompt, /informational and do not return control/u);
+});
+
+test('Pi progress guidance fails closed outside a compatible project', () => {
+  const runtime = harness();
+  assert.throws(() => runtime.beforeStart('existing prompt', adapterRoot), /compatible-osgk-protocol-unavailable/u);
 });
 
 test('Pi fails closed when a main web tool name conflicts', () => {
@@ -168,6 +185,7 @@ test('adapter deterministically accepts all twelve canonical Stage 1 pairs', asy
 
 test('Stage 1 gets bounded hosted search and Fresh Reader gets no web tools', async () => {
   const stage = harness(); await stage.execute();
+  assert.equal(stage.resourceOptions().systemPrompt, 'Review only the frozen packet and referenced repository files. Challenge correctness, completeness, safety, evidence, and simpler alternatives. Do not mutate anything. Return exactly one advisory result beginning with \'Stage 1 Advisory:\'.');
   const [search, read] = stage.customTools();
   const searched = await search.execute('s', { query: 'current evidence' });
   assert.equal(searched.details.model, 'gpt-5.6-sol');
@@ -180,6 +198,7 @@ test('Stage 1 gets bounded hosted search and Fresh Reader gets no web tools', as
   fresh.session.subscribe = (listener) => { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: 'gpt-5.6-terra' } }); return () => {}; };
   await fresh.invoke({ profile: 'fresh-reader', model: 'gpt-5.6-terra', reasoning: 'low' });
   assert.deepEqual(fresh.customTools(), []);
+  assert.equal(fresh.resourceOptions().systemPrompt, 'Use only the restricted documentation packet and referenced repository files. Report comprehension problems, missing prerequisites, or ambiguities without editing. Return exactly one result beginning with \'Fresh Reader Result:\'.');
 });
 
 test('web failure invalidates the whole Stage 1 result and reads cannot widen sources', async () => {
