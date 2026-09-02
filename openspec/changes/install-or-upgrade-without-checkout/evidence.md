@@ -252,3 +252,20 @@ acceptance remain pending and are not execution claims.
   applicability result remains valid. The reopened Task 4.3 accurately marks
   the required implementation consolidation; Human Acceptance remains closed
   until that task returns through Change Execute and Change Review.
+- **Execution result:** The wrapper composition was narrowed from seven terminal
+  branches to the three observations needed for the two retained journeys:
+  clean install, upgrade, and post-upgrade `already-current`. Four duplicate
+  branches and one unused fixture import were removed; no new test, helper, or
+  harness was introduced.
+- **Focused validation:**
+  `node --test --test-name-pattern='verified bounded source composes' tests/osgk-bootstrap.test.mjs`
+  passed 1 of 1 in about 88 seconds. This intentionally expensive composed
+  check remains in the integration family and runs only for the triggers named
+  above. No broader suite was rerun because production code, shared components,
+  integration contracts, release contracts, and test infrastructure were
+  unchanged by the consolidation.
+- **Bounded Change Review:** Supported within tested conditions. Review found
+  the remaining integration plus the focused installed-root test to be the
+  cheapest faithful protection of the two new handoffs. The removed branches
+  are covered by unchanged engine/acquisition families; no product claim or
+  acceptance observation was weakened.

@@ -23,7 +23,7 @@
 
 - [x] 4.1 Complete **Automated Evidence 1: bounded Git acquisition preserves release truth** with the exact method, expected closure, stop criteria, fixture identity, and limitations from the proposal.
 - [x] 4.2 Complete **Automated Evidence 2: acquisition is contained and secret-safe** through focused operation allowlist, callback, drift, redaction, no-write-operation, and cleanup tests.
-- [ ] 4.3 Complete **Automated Evidence 3: public handoffs remain incoming-owned** with one complete external install journey and one installed upgrade followed by `already-current`; reuse existing incoming-installer evidence for unchanged classification, cancellation, interruption, failure, checkpoint, and recovery behavior.
+- [x] 4.3 Complete **Automated Evidence 3: public handoffs remain incoming-owned** with one complete external install journey and one installed upgrade followed by `already-current`; reuse existing incoming-installer evidence for unchanged classification, cancellation, interruption, failure, checkpoint, and recovery behavior.
 - [x] 4.4 Complete **Automated Evidence 4: supported platforms and existing contracts remain compatible**, labeling native and emulated results, using focused and affected-surface checks by default, and running broader integration or release checks only for a named changed shared assumption or boundary.
 - [x] 4.5 Run strict OpenSpec validation, archive-applicability checks for all four delta capabilities, distribution-boundary validation, focused link/structure checks, and `git diff --check`.
 

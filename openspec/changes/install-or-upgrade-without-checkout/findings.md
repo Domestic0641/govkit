@@ -123,3 +123,27 @@ native-platform and real-private-access limitations.
 - **Route:** Owner direction already authorizes implementation of the stable
   consolidation. Change Execute may narrow the retained wrapper family and
   return automatically to this Change Review.
+
+## Finding 6 execution resolution
+
+- **Resolved.** The single composed wrapper test now retains only clean install,
+  recognized upgrade, and post-upgrade `already-current`. Duplicate absent-
+  target, unsupported-state, cancellation, and cleanup-uncertainty wrapper
+  branches were removed. Their unchanged semantics remain protected by the
+  incoming-installer family and focused acquisition cleanup checks.
+- No production, specification, documentation, platform, permission, recovery,
+  or Human Acceptance surface changed.
+
+## Finding 6 bounded Change Review
+
+- **Stage 1:** Context-integrated review compared the four-path delivery with
+  stable plan `225eb68`. The retained composed check crosses bounded
+  acquisition and incoming-installer handoff for install, upgrade, and post-
+  upgrade `already-current`. The installed launcher's only additional behavior,
+  containing-root binding, remains covered by its focused deterministic test.
+- **Stage 2:** Finding 6 is resolved. Removed branches add no unique protection
+  beyond the unchanged installer and focused cleanup families. The affected
+  test passes, inventory and strict OpenSpec validation pass, and no shared
+  assumption justified a broader rerun.
+- **Disposition:** Delivery is stable for the already-pending Human Acceptance
+  gate. No new correction is required.
