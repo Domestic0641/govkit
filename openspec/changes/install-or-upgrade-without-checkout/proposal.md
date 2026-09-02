@@ -92,7 +92,12 @@ installer's existing trust and approval contracts.
   surface checks by default. Run broader integration or release qualification
   only when a named shared component, integration boundary, platform contract,
   release contract, or test-infrastructure assumption changed; reuse earlier
-  broad evidence while its code basis and assumptions remain unchanged.
+  broad evidence while its code basis and assumptions remain unchanged. A
+  release publication runs the complete readiness suite once against the clean
+  detached candidate before the irreversible push. Its post-push fresh clone
+  proves only the distinct canonical boundary: exact annotated tag object,
+  commit, tree, completeness, and clean checkout. It does not rerun behavioral
+  checks against bytes already bound to that qualified tree.
 - **Human Acceptance 1: external bootstrap removes checkout burden.** After
   Automated Evidence 1–4 pass and any necessary private-download observation
   is separately authorized, a user starting outside a Kit checkout must

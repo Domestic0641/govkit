@@ -142,10 +142,14 @@ owner of unchanged target classes, cancellation, interruption, post-write
 failure, checkpoint, and recovery behavior. Platform-native CI or honestly
 labeled emulation covers only distinct Linux, macOS, and Windows launcher/path
 risks. Broader suites run when a named shared or release boundary changes, not
-after every local correction. Human Acceptance begins at the documented
-external and installed commands and assesses whether the actor can identify
-the account, release, target, effect, and actionable failure without
-maintaining a source checkout.
+after every local correction. Release publication therefore runs the complete
+readiness suite once in the detached candidate clone before the push. The
+post-push fresh canonical clone retains exact annotated-tag, commit, tree,
+history-completeness, and clean-checkout verification but does not rerun the
+same behavioral suite against the identical qualified tree. Human Acceptance
+begins at the documented external and installed commands and assesses whether
+the actor can identify the account, release, target, effect, and actionable
+failure without maintaining a source checkout.
 
 Real private downloads or credential changes are separately authorized
 operational observations. Fixture results prove modeled behavior only; they do

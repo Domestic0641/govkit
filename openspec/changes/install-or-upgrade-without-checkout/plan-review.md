@@ -98,3 +98,52 @@ feasibility stop remains the preferred boundary.
   then returns automatically to bounded Plan Review. If stable, Change Execute
   may consolidate the retained test family under the same owner direction and
   return to the originating Change Review.
+
+## Publication verification correction
+
+- **Source:** During the first live `v1.8.0` publication observation, the owner
+  identified that the release command ran the complete readiness suite both
+  before and after the immutable tag push, then approved immediate correction
+  and execution.
+- **Before:** Candidate qualification and post-push canonical verification both
+  installed dependencies and ran OpenSpec validation, fast tests, integration
+  tests, and release-delta integrity against the same exact commit and tree.
+- **After:** Candidate qualification retains the complete readiness suite once
+  before publication. Post-push verification retains a fresh authenticated
+  canonical clone and proves the authorized tag object, peeled commit, tree,
+  complete history, clean checkout, and sole expected canonical ref effect,
+  without repeating behavioral checks against identical bytes.
+- **Preserved meaning:** The immutable publication contract, pre-push release
+  gate, canonical fresh-clone proof, authentication, exact owner confirmation,
+  partial-success handling, and all source-free installation and upgrade
+  behavior remain unchanged. No delta specification or roadmap meaning changes.
+- **Route:** Change Update revises the existing plan and records, returns to
+  bounded Plan Review, then owner-authorized Change Execute may update the
+  release implementation, focused tests, documentation where needed, and
+  evidence before returning to the originating Change Review.
+
+## Publication verification Plan Review disposition
+
+- **Coverage and rigor:** Bounded, context-integrated Verification. One release
+  proof-selection decision changed; the implementation surface and every direct
+  effect are known, reversible before the next publication, and directly
+  inspectable.
+- **Stage 1:** The accepted release-readiness contract requires the published
+  annotated tag to resolve from a fresh canonical clone to the qualified commit
+  and tree. It does not require a second behavioral run. The pre-push detached
+  candidate and post-push canonical clone are bound to identical tree bytes, so
+  repeating dependency installation and all tests adds cost without unique
+  protection. Identity-only canonical verification is the cheaper faithful
+  method.
+- **Stage 2:** Stable. The corrected proposal, design, and Task 4.6 preserve the
+  complete pre-push readiness gate, exact publication authority, sole-ref
+  comparison, fresh authenticated clone, exact tag/commit/tree proof, clean and
+  complete checkout checks, and immutable partial-success handling. Delta
+  specifications are unchanged, so the prior 16-delta archive-applicability
+  result remains valid.
+- **Acceptance preview:** This correction neither satisfies nor changes Human
+  Acceptance 1–3. The completed `v1.8.0` run is a live observation of the
+  redundant execution; future publication behavior must be proved through
+  focused release-command evidence without performing another real push.
+- **Route:** Existing owner direction authorizes Change Execute immediately for
+  Task 4.6, followed by bounded Change Review.
