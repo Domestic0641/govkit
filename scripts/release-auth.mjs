@@ -111,7 +111,13 @@ async function statusEntries(endpointIdentity, run, cwd, env, active = false) {
   let result;
   try { result = await run('gh', args, { cwd, env }); }
   catch { throw authError('authentication-github-cli-missing', { host: endpointIdentity.host, guidance: 'Install GitHub CLI, then rerun ./osgk-release.' }); }
-  if (result.status !== 0 && !result.stdout.trim()) throw authError('authentication-github-cli-missing', { host: endpointIdentity.host, guidance: 'Install GitHub CLI, then rerun ./osgk-release.' });
+  if (result.status !== 0 && /unknown flag:[^\n]*--(?:json|active)/iu.test(result.stderr)) {
+    throw authError('authentication-github-cli-unsupported', {
+      host: endpointIdentity.host,
+      guidance: 'Upgrade GitHub CLI until gh auth status --help lists both --json and --active, then rerun ./osgk-release.',
+    });
+  }
+  if (result.status !== 0 && !result.stdout.trim()) throw authError('authentication-status-failed', { host: endpointIdentity.host, guidance: 'Run gh auth status for this host, correct the reported problem, and retry.' });
   return parseStatus(result, endpointIdentity.host);
 }
 

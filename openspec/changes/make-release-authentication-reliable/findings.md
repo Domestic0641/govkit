@@ -181,3 +181,31 @@ plan to Plan Review before implementation resumes.
   or publication was authorized or performed.
 - **Remaining acceptance:** Human Acceptance must observe first login with
   secure persistence and a second invocation that reuses the saved login.
+
+## HA Finding 1: Installed GitHub CLI misreported as missing
+
+- **Source:** Human Acceptance 1 on Ubuntu with GitHub CLI 2.45.0.
+- **Severity:** Medium.
+- **Concern:** This CLI does not support the structured `auth status` flags,
+  but the release command reported that GitHub CLI was not installed.
+- **Consequence:** The operator received false and non-actionable recovery
+  guidance and could not reach the attended login prompt.
+- **Disposition:** Accepted as a bounded implementation, documentation, and
+  test correction within the stable plan. Capability-based detection preserves
+  the approved secure-storage proof boundary.
+- **Status:** Corrected. Focused tests pass 26 of 26, and the local HA command
+  reports the intended unsupported-version guidance. Human Acceptance 1
+  remains pending on an upgraded GitHub CLI.
+
+## HA Finding 1 bounded review
+
+- **Coverage:** Bounded, context-integrated review of the six correction
+  surfaces and dependent authentication proof.
+- **Assessment:** The correction preserves the reviewed secure-storage design.
+  It distinguishes process-spawn failure from the observed unsupported-flag
+  result, keeps raw GitHub CLI stderr out of diagnostics, and gives an exact
+  capability check instead of asserting an unverified minimum version.
+- **Documentation:** The prerequisite and recovery text are concise, occur
+  before login instructions, and identify the next safe action.
+- **Result:** Stable within tested conditions; no new finding, plan change, or
+  roadmap change. HA 1 may resume after GitHub CLI is upgraded.

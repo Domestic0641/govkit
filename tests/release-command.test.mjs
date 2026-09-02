@@ -70,6 +70,18 @@ test('a saved secure GitHub CLI login is verified and reused', async () => {
   assert.equal(calls.some((call) => call.includes('login')), false);
 });
 
+test('missing and incompatible GitHub CLI installations have distinct guidance', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
+  await assert.rejects(
+    () => discoverGitHubCliAuthentication(endpoint, { cwd: root, run: async () => { throw Object.assign(new Error('spawn gh ENOENT'), { code: 'ENOENT' }); } }),
+    (error) => error.code === 'authentication-github-cli-missing' && /Install GitHub CLI/u.test(error.details.guidance),
+  );
+  await assert.rejects(
+    () => discoverGitHubCliAuthentication(endpoint, { cwd: root, run: async () => ({ status: 1, stdout: '', stderr: 'unknown flag: --json\n\nUsage: gh auth status [flags]\n' }) }),
+    (error) => error.code === 'authentication-github-cli-unsupported' && /--json and --active/u.test(error.details.guidance),
+  );
+});
+
 test('attended login requires confirmation and accepts only secure persistence', async () => {
   const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git'); let statusCalls = 0; const calls = [];
   const selected = await discoverGitHubCliAuthentication(endpoint, { cwd: root, attended: true, confirmLogin: async () => 'yes', run: async (command, args) => {

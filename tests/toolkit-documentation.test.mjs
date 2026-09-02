@@ -46,6 +46,7 @@ test('root docs own complete guides and one installed page links to GitHub', asy
 test('release ownership and automatic supported selector stay coherent', async () => {
   const release = await readFile('docs/release-readiness.md', 'utf8');
   assert.match(release, /uses GitHub CLI for authentication/u);
+  assert.match(release, /gh auth status --help` lists both `--json` and `--active`/u);
   assert.match(release, /Sign in now\? \[yes\/no\]/u);
   assert.match(release, /operating system credential store/u);
   assert.match(release, /Read access does not prove permission to create a tag/u);

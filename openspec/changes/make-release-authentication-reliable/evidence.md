@@ -41,3 +41,25 @@
 ## Limitations
 
 No live GitHub login, private-repository access, account mutation, or tag push was performed during implementation. Tests model GitHub CLI responses and the Git credential boundary on Linux; they do not prove real macOS or Windows credential-store behavior or production tag-write permission. Human Acceptance therefore remains pending.
+
+## Human Acceptance correction: installed but incompatible GitHub CLI
+
+- **Observation:** HA 1 on Ubuntu found `gh 2.45.0` installed, but
+  `gh auth status --hostname github.com --json hosts` exited 1 with
+  `unknown flag: --json`. The release command incorrectly reported
+  `authentication-github-cli-missing`. No login or private access occurred.
+- **Correction:** An unavailable executable remains
+  `authentication-github-cli-missing`. An installed CLI that rejects required
+  `--json` or `--active` status flags now reports
+  `authentication-github-cli-unsupported` with capability-based upgrade
+  guidance. Other fatal status failures use `authentication-status-failed`.
+- **Proof:** The focused release and documentation suite passes 26 of 26. A
+  deterministic test reproduces the observed Ubuntu 2.45.0 error shape
+  separately from a missing executable. Running `./osgk-release` locally now
+  reports `authentication-github-cli-unsupported` with the capability-based
+  upgrade instruction. HA 1 remains pending after the maintainer upgrades
+  GitHub CLI.
+- **Bounded review:** Reinspection found the observed failure classified
+  without exposing stderr, the documentation aligned with runtime guidance,
+  and the existing authentication and publication guarantees unaffected.
+  Strict OpenSpec validation and `git diff --check` pass.

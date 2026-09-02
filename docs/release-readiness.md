@@ -8,7 +8,8 @@ release uses a new tag calculated by the release command.
 Use a normal, clean, full clone with:
 
 - an HTTPS `origin` URL with no credential in it;
-- GitHub CLI (`gh`) installed; and
+- GitHub CLI (`gh`) installed with `--json` and `--active` listed by
+  `gh auth status --help`; and
 - OpenSpec 1.8.0.
 
 Run:
@@ -21,6 +22,11 @@ Run:
 
 The command uses GitHub CLI for authentication. It does not support SSH, a Git
 credential helper, or a token supplied directly to the release command.
+
+Some operating-system packages contain an older GitHub CLI without the status
+features this check needs. If the command reports
+`authentication-github-cli-unsupported`, upgrade GitHub CLI and verify that
+`gh auth status --help` lists both `--json` and `--active` before retrying.
 
 If you are already signed in with one valid GitHub CLI account, the command
 reuses that login. If you are not signed in, it explains that login will open a
