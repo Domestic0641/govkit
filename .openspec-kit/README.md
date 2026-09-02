@@ -6,27 +6,26 @@ and remaining decisions. The owner normally asks for an outcome; the kit
 selects and continues the applicable lifecycle while stopping whenever human
 authority, judgment, or acceptance is required.
 
-The first usable product state is V0.1 and its supported source release is the
-newest canonical stable annotated tag, selected automatically. Setup uses a
-GitHub CLI-authenticated, immutable, bounded acquisition path and the verified
-incoming repository-root `osgk` command; it requires no retained source
-checkout. V0.1 is not a second version, and no package or registry identity is
-required.
+This copy is already installed in the current project. Its first operational
+entry point is the repository-bound upgrade launcher.
 
-## Install or upgrade
+## Upgrade or confirm this project
 
-Use the installed [install and upgrade
-page](docs/getting-started.md) to open the canonical GitHub repository, which
-owns current instructions for three supported journeys:
+From the repository root, run:
 
-1. create a local Git project and install;
-2. install into an existing clean Git project; or
-3. upgrade a recognized current installation.
+```sh
+node .openspec-kit/bin/osgk-upgrade.mjs
+```
 
-The package is not published to an npm registry. Installation and upgrade are
-read-only until the utility displays an exact plan and asks you to type
-`approve`. The canonical repository also owns complete qualification,
-`already-current`, refusal, recovery, and predecessor-evidence guidance.
+The launcher binds this containing Git repository and asks the verified
+incoming release to classify it. A supported newer release displays one exact
+upgrade plan and requires `approve` before mutation. An exact current release
+returns `already-current` without approval or writes. If binding or recognition
+fails, follow the installed [upgrade and recovery orientation](docs/getting-started.md).
+
+The supported source release is the newest canonical stable annotated tag, selected automatically.
+The project does not need a retained Governance Kit source checkout, package,
+or registry identity.
 
 ## How the agent activates the kit
 
@@ -89,30 +88,24 @@ change, or external scope by themselves.
 
 ## Capture a possible Kit improvement
 
-Ask the agent to use
-[Improvement Capture](../.agents/skills/osgk-improvement-capture/SKILL.md) when
-project use reveals a defect or an opportunity to improve documentation,
-usability, features, or capability. It investigates proportionally, develops
-evidence, research, ideas, and a recommendation conversationally, removes
-sensitive information that does not belong in the packet, and reviews the
-result proportionally in the same context before proposing a **packet**: one
-date-free active folder containing the durable proposal and any supporting
-files. It
-discloses the exact local effects—creating or enhancing those named files
-under `improvements/`—and requires an unambiguous instruction to capture them
-before writing. Interest, deferral, or agreement to revisit is not capture
-approval. Complete pre-write file content is not required, and capture never
-activates roadmap or change scope. Improvement Capture never dispatches an
-isolated reviewer or claims independent assurance. After writing it verifies
-the packet against the reviewed approval and stops later effects on a material
-mismatch. Kit submission has a separate exact draft-PR
-gate. See [Develop and preserve an improvement
-proposal](docs/improvement-proposals.md).
+When project use reveals a defect or improvement opportunity, ask the agent to
+use [Improvement Capture](../.agents/skills/osgk-improvement-capture/SKILL.md).
+The agent investigates it with you, removes sensitive information, and proposes
+the exact files to preserve under `improvements/`. Nothing is written until you
+explicitly approve that capture.
 
-The owner guide explains the end-to-end human journey. The canonical shared
-agent rules for classification, topology, privacy, capture, adoption,
-disposition, cleanup, and validation live in the
-[improvement-proposal standard](standards/improvement-proposals.md).
+Capturing an improvement records the opportunity; it does not add roadmap or
+change scope. Submitting it outside the repository is a separate decision. See
+the [owner improvement guide](docs/improvement-proposals.md) for that journey
+and the [improvement-proposal standard](standards/improvement-proposals.md) for
+the complete governing rules.
+
+## Install the Kit in another project
+
+This installed copy is not an installation source. Use the [canonical source
+repository Getting Started guide](https://github.com/Domestic0641/openspec-governance-kit/blob/main/docs/getting-started.md)
+to create and install into a new project or install into an existing clean
+repository. Do not edit installed Kit files to perform setup or repair.
 
 ## Use focused reference material
 

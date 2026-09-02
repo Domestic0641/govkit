@@ -34,7 +34,7 @@
 - [x] 5.2 Update root `docs/toolkit-setup.md` with authentication, immutable selection, bounded acquisition, install/upgrade/`already-current`, refusal, interruption, incoming failure, cleanup, and actionable secret-safe recovery details without duplicating installer internals.
 - [x] 5.3 Update the distribution inventory and any project-owned release-readiness guidance required by the installed launcher and source-free candidate proof; keep installed Kit reference project-neutral and link to canonical release-specific instructions.
 - [x] 5.4 Apply the documentation neighborhood, audience, progressive-disclosure, three-lens, link, command, and in-context writing checks to every materially revised guide.
-- [ ] 5.5 Reorganize root `README.md` into a concise front door covering what the Kit is, how to understand it, prerequisite and installation-option summaries, and links to canonical detailed guidance; reorganize `.openspec-kit/README.md` around installed upgrade and owner use; retain the full verified bootstrap commands only in root Getting Started and add no one-command distribution claim.
+- [x] 5.5 Reorganize root `README.md` into a concise front door covering what the Kit is, how to understand it, prerequisite and installation-option summaries, and links to canonical detailed guidance; reorganize `.openspec-kit/README.md` around installed upgrade and owner use; retain the full verified bootstrap commands only in root Getting Started and add no one-command distribution claim.
 
 ## 6. Observe the real user journey and close evidence
 

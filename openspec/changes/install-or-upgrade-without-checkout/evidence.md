@@ -501,3 +501,30 @@ acceptance remain pending and are not execution claims.
   direct inspection, in-context writing evaluation, focused documentation and
   distribution assertions, link checks, strict OpenSpec validation, and
   `git diff --check`. No broader runtime or integration rerun is justified.
+- **Execution:** Root `README.md` now progresses from purpose through operating
+  model, prerequisites, three setup options, canonical guides, and source
+  maintenance. Installed `.openspec-kit/README.md` now leads with the
+  repository-bound upgrade command, explains upgrade versus
+  `already-current`, retains the five owner actions, and delegates fresh setup
+  to the canonical repository guide. Root Getting Started and every bootstrap
+  implementation remain unchanged.
+- **In-context writing evaluation:** Both documents name their audience's
+  practical result first, retain prerequisites and approval before action, and
+  keep complete procedures with their existing owners. One focused existing
+  test family now asserts the new hierarchy; no new test file or family was
+  added.
+- **Fresh Reader:** A read-only isolated reader found all three intended tasks
+  supported: prospective setup orientation, installed-project upgrade and
+  owner use, and source-maintainer routing. It identified one dense existing
+  Improvement Capture passage in the installed README; execution accepted the
+  finding and replaced it with the same capture-versus-submission decision in
+  ordinary language. No other comprehension failure was found. Linked target
+  content was outside the reader packet, so repository checks retain ownership
+  of link accuracy.
+- **Bounded Change Review:** Supported. The final documents satisfy the stable
+  hierarchy and retain the exact upgrade command, automatic release selector,
+  prerequisites, approval boundary, canonical detailed links, and maintenance
+  routing. The affected three-file test command passed 29 of 29 checks in about
+  5.5 seconds. Strict OpenSpec validation, inventory validation, and
+  `git diff --check` passed. Broader runtime and integration evidence was reused
+  because neither its code basis nor any supporting assumption changed.

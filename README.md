@@ -1,44 +1,62 @@
 # OpenSpec Governance Kit
 
-This repository is the source and maintenance home for the OpenSpec Governance
-Kit: a lightweight set of governance guidance, templates, and agent workflows
-for managing AI-assisted software work.
+The OpenSpec Governance Kit is a lightweight set of governance guidance,
+templates, and agent workflows for planning, delivering, reviewing, and
+completing AI-assisted software changes. It keeps scope, authority, evidence,
+and remaining owner decisions visible while letting you ask for outcomes in
+ordinary language.
 
-The distributable kit lives in two repository namespaces:
+## Understand how it works
 
-- [`.openspec-kit/`](.openspec-kit/) contains the governance contract, shared
-  standards, installed-user documentation, and blank templates.
-- [Kit-delivered `osgk-*` workflows](.openspec-kit/README.md#use-the-primary-actions)
-  are selected structurally by the distribution contract. Other skill
-  namespaces in `.agents/skills/` are project-owned and are not distributed by
-  the kit.
+The Kit separates strategy, change planning, execution, review, Human
+Acceptance, and completion. The agent selects the applicable workflow and
+stops when your authority or judgment is required. Start with the installed
+[Kit overview](.openspec-kit/README.md) for the owner workflow and primary
+actions. Read the [Governance contract](.openspec-kit/GOVERNANCE.md) for exact
+authority, lifecycle, and handoff rules.
 
-The exact distribution boundary is declared in
-[`.openspec-kit/distribution.txt`](.openspec-kit/distribution.txt). Everything
-outside those payload roots is project-owned maintenance material, including
-roadmaps, OpenSpec plans and evidence, source-repository documentation, and
-archived work. Source-owned improvement proposals live under
-[`improvements/`](improvements/) and are not distributed.
+## Install or upgrade
 
-## Generated OpenSpec integration
+Prerequisites are Git, GitHub CLI access to the private canonical repository,
+Node.js 22 or newer, and exact OpenSpec 1.8.0. The Kit is not published to an
+npm registry, and installation does not require a retained source checkout.
 
-This repository also tracks OpenSpec-generated integration workflows in
-`.agents/skills/openspec-*/`. They support OpenSpec in this source worktree
-and are generated directly by the globally resolved, exact required
-`@fission-ai/openspec@1.8.0`. They are outside the distributable payload. The
-kit's custom distributable workflows use the distinct `.agents/skills/osgk-*/`
-namespace. Before maintaining the integration, read the reusable
-[OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md); its
-preflight and source-generation boundaries are mandatory.
+Choose the option that matches your project:
 
-To create a local Git project and install, install into an existing clean
-project, or upgrade a recognized current installation without retaining a
-source checkout, use the authenticated source-free commands in [Get started
-with the Governance Kit](docs/getting-started.md). For broader installed-kit guidance,
-start with the [kit README](.openspec-kit/README.md). To maintain this repository, read
-[`AGENTS.md`](AGENTS.md) and the project
-[documentation index](docs/README.md). The index links the local placement
-map, active strategy, reusable kit documentation, and current or archived
-OpenSpec records. The project-owned introduction in `AGENTS.md` explains this
-source repository; its marked managed block is the reusable governance entry
-point used in every project that installs the kit.
+1. **Create a project and install.** Start with an absent target path.
+2. **Install into an existing project.** Start with a clean Git repository.
+3. **Upgrade an installed project.** From that repository, run:
+
+   ```sh
+   node .openspec-kit/bin/osgk-upgrade.mjs
+   ```
+
+The first two options use the authenticated source-free commands in [Get
+started with the Governance Kit](docs/getting-started.md). That guide owns the
+complete Linux/macOS and Windows commands. Setup remains read-only until it
+displays an exact mutation plan and asks you to type `approve`.
+
+## Find the right guide
+
+- [Getting Started](docs/getting-started.md) — prerequisites and exact install
+  or upgrade commands.
+- [Toolkit Setup](docs/toolkit-setup.md) — authentication, release verification,
+  target classification, approval, failure, cleanup, and recovery.
+- [Installed Kit README](.openspec-kit/README.md) — use and upgrade the Kit in
+  a project that already contains it.
+- [Documentation index](docs/README.md) — maintain this source repository or
+  find specifications, roadmaps, standards, and evidence.
+
+## Maintain this repository
+
+Read [AGENTS.md](AGENTS.md) before changing the Kit. The distributable payload
+is selected by [`.openspec-kit/distribution.txt`](.openspec-kit/distribution.txt).
+Roadmaps, active OpenSpec changes, tests, and source-maintenance documentation
+remain project-owned.
+
+This repository also tracks OpenSpec-generated integration in
+`.agents/skills/openspec-*/`. Those workflows are generated from exact
+`@fission-ai/openspec@1.8.0`, are outside the distributable payload, and are
+distinct from the Kit-owned `.agents/skills/osgk-*/` workflows. Read the
+[OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md) before
+maintaining them.

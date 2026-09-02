@@ -267,3 +267,16 @@ native-platform and real-private-access limitations.
   Started and Toolkit Setup retain complete commands and operational detail.
   Task 5.5 names both edits and their focused proof without adding a new guide,
   runtime, test family, distribution channel, or duplicated command block.
+- **Execution resolution:** Root `README.md` now provides purpose, operating
+  model, prerequisites, three setup choices, guide routing, and maintenance
+  orientation. Installed `.openspec-kit/README.md` now leads with the bound
+  upgrade command and `already-current`, retains owner actions, and places
+  fresh installation last as a canonical external link. The existing focused
+  documentation test owns the new structural assertions.
+- **Bounded Change Review:** Stable. Direct inspection and the Fresh Reader
+  confirm the intended prospective-user, installed-user, and maintainer paths.
+  The accepted Fresh Reader correction simplified an existing Improvement
+  Capture passage without changing its capture or submission boundaries. All
+  29 affected documentation, distribution, and release-command checks pass;
+  strict OpenSpec validation, test inventory, and `git diff --check` pass. No
+  runtime, bootstrap, specification, roadmap, release, or HA evidence changed.

@@ -5,6 +5,8 @@ import test from 'node:test';
 const guide = await readFile('docs/getting-started.md', 'utf8');
 const setup = await readFile('docs/toolkit-setup.md', 'utf8');
 const installedGuide = await readFile('.openspec-kit/docs/getting-started.md', 'utf8');
+const rootReadme = await readFile('README.md', 'utf8');
+const installedReadme = await readFile('.openspec-kit/README.md', 'utf8');
 
 function section(heading, nextHeading) {
   const start = guide.indexOf(heading); assert.notEqual(start, -1, `missing heading: ${heading}`); const end = nextHeading ? guide.indexOf(nextHeading, start + heading.length) : guide.length; return guide.slice(start, end < 0 ? guide.length : end);
@@ -29,7 +31,9 @@ test('root docs own complete guides and one installed page links to GitHub', asy
   for (const path of ['README.md', 'docs/README.md']) {
     const content = await readFile(path, 'utf8'); assert.match(content, /getting-started\.md/u, `${path} does not link getting started`);
   }
-  assert.match(await readFile('README.md', 'utf8'), /source-free commands/u); assert.match(await readFile('.openspec-kit/README.md', 'utf8'), /five actions/u);
+  for (const pattern of [/## Understand how it works/u, /## Install or upgrade/u, /Prerequisites are Git/u, /Create a project and install/u, /Install into an existing project/u, /Upgrade an installed project/u, /## Find the right guide/u]) assert.match(rootReadme, pattern);
+  assert.match(rootReadme, /source-free commands/u);
+  for (const pattern of [/## Upgrade or confirm this project/u, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u, /`already-current` without approval or writes/u, /five actions/u, /## Install the Kit in another project/u]) assert.match(installedReadme, pattern);
   for (const pattern of [/contained\ngeneration canary/u, /No\nsecond target-read approval/u, /v1 record/u, /v2 record/u, /current branch is normal/u, /verified checkpoint/u, /`already-current`/u, /without a mutation plan/u, /acquisition-cleanup-uncertain/u]) assert.match(setup, pattern);
   assert.match(installedGuide, /https:\/\/github\.com\/Domestic0641\/openspec-governance-kit/u);
   assert.match(installedGuide, /node \.openspec-kit\/bin\/osgk-upgrade\.mjs/u);
