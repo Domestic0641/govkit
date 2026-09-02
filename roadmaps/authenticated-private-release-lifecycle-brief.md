@@ -17,7 +17,7 @@ upgrade.
 The existing release command deliberately runs Git with system and global
 configuration disabled and terminal prompting suppressed. This protects the
 release from ambient hooks, filters, URL rewriting, and other callbacks, but it
-also hides a GitHub CLI credential helper configured through global Git state.
+also hides ordinary GitHub CLI authentication from contained Git operations.
 The preserved release-authentication packet records an observed tag publication
 followed by a failed fresh HTTPS verification clone because credentials were
 not available inside that environment.
@@ -28,10 +28,11 @@ recognized installations, before invoking the incoming installer. Its target
 classification and mutation behavior are already established; acquisition and
 safe disposal of the incoming source are missing.
 
-These are direct repository and owner facts. The exact future private artifact
-transport, its minimum GitHub permissions, and whether one credential source
-can serve every compatible SSH, Git HTTPS, and asset-download route remain
-planning questions for the applicable item.
+These are direct repository and owner facts. The owner later selected HTTPS
+with GitHub CLI as the only release-authentication route and approved an
+attended web login that persists only in the operating system credential store.
+The exact future private artifact transport and its minimum GitHub permissions
+remain planning questions for Item 2.
 
 Only the packets' private-repository-relevant evidence and reasoning are
 adopted. Their source-free architecture, target binding, integrity,
@@ -50,9 +51,9 @@ inconsistent identities and secret exposure.
 The roadmap therefore selects a narrow middle boundary:
 
 ```text
-supported GitHub authentication
+supported GitHub CLI identity
             |
-  host + account + credential source
+       host + account
   least-privilege intent + redaction
             |
       +-----+-----+
@@ -63,13 +64,13 @@ supported GitHub authentication
  push + clone   download + verify
 ```
 
-The shared result supplies host/account selection, credential-source discovery,
+The shared result supplies host/account selection, GitHub CLI identity checks,
 containment, failure, and redaction behavior. Actual credentials remain scoped
-to the actor and session that supplied them. The consumer supplies the exact
-endpoint, protocol, operation, and required permission. An installer cannot
-receive a maintainer's credential, ask for write authority, or derive its read
-authority from a release credential. A Git credential-helper bridge need not
-dictate how a later GitHub asset client supplies an authorization header.
+to the actor who supplied them. The consumer supplies the exact endpoint,
+operation, and required permission. An installer cannot receive a maintainer's
+credential, ask for write authority, or derive its read authority from a
+release credential. Item 1's HTTPS bridge does not dictate how a later GitHub
+asset client supplies an authorization header.
 
 Item 1 owns this boundary because it has a current release consumer, an observed
 failure, and standalone operational value. It should implement no acquisition
@@ -92,7 +93,7 @@ Rejected. The evidence supports GitHub release and acquisition consumers, not
 an extensible provider, token-store, scope-management, or transport framework.
 The smallest stable security boundary is sufficient.
 
-### Duplicate credentials logic in both items
+### Duplicate authentication identity logic in both items
 
 Rejected. The private repository makes host/account consistency and secret-safe
 handling a real shared dependency. Independent implementations would increase
@@ -143,7 +144,7 @@ format. Disposable fixtures should drive early design; separately authorized
 sanitized private-repository observations are required only when local evidence
 cannot resolve a material compatibility or permission question.
 
-Revisit this strategy if credential discovery cannot remain transport-neutral,
-if private acquisition needs write authority, if the minimum verified bundle
+Revisit this strategy if GitHub CLI cannot provide a reliable non-secret
+identity boundary, if private acquisition needs write authority, if the minimum verified bundle
 becomes independently useful enough to deserve its own change, or if a
 supported GitHub mechanism eliminates a material part of the planned work.

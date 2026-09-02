@@ -4,15 +4,15 @@
 
 - **Audience:** Governance Kit release maintainers and users who publish,
   install, or upgrade the Kit through its private canonical GitHub repository.
-- **Functional outcome:** A maintainer authenticates through a supported
-  contained write-qualified route and publishes an immutable private
+- **Functional outcome:** A maintainer authenticates through GitHub CLI over
+  contained HTTPS and publishes an immutable private
   Governance Kit release. Each installer or upgrader authenticates independently
   through a read-qualified route and installs or upgrades that verified release
   without retaining a Governance Kit source checkout.
-- **Next usable state:** The release command discovers and validates one
-  supported credential route before irreversible publication, then uses that
-  same qualified account, host, endpoint, and mechanism for the tag push and
-  fresh canonical verification.
+- **Next usable state:** The release command validates or, with attended
+  approval, creates one securely stored GitHub CLI login before irreversible
+  publication, then uses that same qualified account, host, and HTTPS endpoint
+  for the tag push and fresh canonical verification.
 - **Terminal truth:** A private stable release can be published, acquired,
   verified, installed, and upgraded through supported commands without secret
   disclosure, implicit write authority, or a persistent source checkout.
@@ -28,20 +28,20 @@ packets remain advisory support.
 ## Strategic boundary
 
 The roadmap shares only non-secret behavior needed by both items: canonical
-host and account selection, supported credential-source discovery,
-least-privilege intent, contained subprocess injection, redaction, and
-actionable authentication failure. Credentials remain bound to the actor and
-session that supplied them. Each transport still qualifies its own endpoint,
-operation, permission, and credential use.
+host and account selection, GitHub CLI identity checks, least-privilege intent,
+contained subprocess injection, redaction, and actionable authentication
+failure. Credentials remain bound to the actor who supplied them. Each item
+still qualifies its own endpoint, operation, permission, and credential use.
 
 Publication may use write-capable Git authentication. Each user performing
 private acquisition supplies an independently qualified read credential; the
 system does not transfer a maintainer credential or derive read authority from
 a write credential. Private acquisition must never inherit publication
-authority merely because it uses the same host, account-selection behavior, or
-credential-source type. Anonymous public
+authority merely because it uses the same host or account-selection behavior.
+Anonymous public
 distribution, a general authentication framework, automatic token-scope
-changes, credential storage, account mutation, unattended target mutation,
+changes, plaintext credential storage, automatic account switching,
+unattended target mutation,
 package-registry publication, deployment, and damaged-installation repair are
 outside this objective.
 
@@ -57,31 +57,36 @@ or installer qualification merely to avoid a clone.
 ### Item 1 — Make release authentication reliable
 
 - **Status:** Active
-- **Outcome:** The project-owned release command resolves the canonical host,
-  account, protocol, and supported credential route before expensive
-  qualification; fails with actionable login guidance before publication when
-  authentication is unavailable; and uses the same contained route for
-  private tag inspection, the exact tag push, and fresh canonical verification.
-- **Why first:** Item 2 needs a reviewed credential-source and redaction
+- **Outcome:** The project-owned release command requires a credential-free
+  HTTPS canonical endpoint, resolves the active GitHub CLI account before
+  expensive qualification, offers a confirmed attended web login when needed,
+  and uses that same contained account and endpoint for private tag inspection,
+  the exact tag push, and fresh canonical verification. A securely stored login
+  is reused on later invocations.
+- **Why first:** Item 2 needs a reviewed GitHub CLI identity and redaction
   contract. This item also provides immediate independent value by preventing
   an ordinary credential failure from appearing only after an immutable tag
   has been published.
 - **Dependencies:** Existing release-readiness, immutable tag, publication
   confirmation, endpoint identity, callback containment, and ambiguous-effect
   recovery contracts. No other roadmap item must complete first.
-- **Boundaries:** Support compatible SSH and Git credential-helper routes and
-  GitHub CLI authentication without inheriting unrestricted global Git
-  configuration. Do not embed secrets in URLs or arguments, print or persist
-  them, broaden scopes, perform login without attended approval, weaken hooks
-  or callback controls, or claim that a read-only probe proves tag-write
-  permission.
+- **Boundaries:** Support only HTTPS with GitHub CLI. Do not inherit
+  unrestricted global Git configuration, embed secrets in URLs or arguments,
+  print credentials, accept plaintext fallback, start login without attended
+  approval, switch accounts automatically, broaden scopes, weaken hooks or
+  callback controls, or claim that a read-only probe proves tag-write
+  permission. Permit GitHub CLI to persist a new login only in the operating
+  system credential store after the command explains that effect and the
+  maintainer confirms it.
 - **Primary real-use proof:** From a clean private-repository fixture or a
-  separately authorized sanitized private GitHub journey, an already
-  authenticated maintainer reaches exact publication confirmation and the
-  same qualified identity can perform contained push and fresh verification;
-  missing, expired, mismatched, headless, and multiple-account states stop
-  before publication with no credential disclosure. Any real tag effect
-  requires separate publication authority.
+  separately authorized sanitized private GitHub journey, a maintainer can
+  complete the command's attended GitHub CLI login, reach exact publication
+  confirmation, and reuse the securely stored login on a second invocation.
+  The same qualified identity can perform contained push and fresh
+  verification; missing-tool, declined-login, plaintext-fallback, expired,
+  mismatched, headless, and multiple-account states stop before publication
+  with no credential disclosure. Any real tag effect requires separate
+  publication authority.
 - **Candidate change:** `make-release-authentication-reliable`
 
 ### Item 2 — Install or upgrade without a Governance Kit checkout
@@ -93,8 +98,8 @@ or installer qualification merely to avoid a clone.
   assessment and mutation, and complete supported install, upgrade, and
   `already-current` journeys without a retained source checkout on Linux,
   macOS, and Windows.
-- **Why second:** Safe private acquisition depends on Item 1's reviewed
-  credential-source, account-selection, containment, failure, and redaction
+- **Why second:** Safe private acquisition depends on Item 1's reviewed GitHub
+  CLI identity, account-selection, containment, failure, and redaction
   contract. Bundle and installer decisions remain here because they have no
   honest standalone value outside the source-free setup journey.
 - **Dependencies:** Item 1 Done; accepted installation and upgrade contracts;
@@ -122,7 +127,7 @@ or installer qualification merely to avoid a clone.
 ## Dependency and activation rule
 
 Item 1 is the only Ready item and the roadmap's next action. Item 2 remains
-Proposed until Item 1 is accepted and archived, its credential-source contract
+Proposed until Item 1 is accepted and archived, its GitHub CLI identity contract
 is available as an accepted dependency, and no new evidence requires the
 private acquisition or release-artifact strategy to return to Roadmap Develop.
 Completing Item 1 does not automatically authorize or initiate Item 2.
@@ -138,7 +143,7 @@ and install/upgrade integration suites whose claims are affected.
 Real GitHub authentication, private downloads, tag publication, or installation
 are operational observations with separate access and external-effect
 authority. When authorized and necessary, record only sanitized identities,
-commands, outcomes, and limitations; never retain tokens, credential-helper
+commands, outcomes, and limitations; never retain tokens, raw GitHub CLI
 output, private URLs, or account-sensitive diagnostics. A fixture proves its
 modeled contract, not production account permissions. A read-only probe proves
 repository access, not permission to create a tag.
@@ -147,14 +152,15 @@ Human acceptance for Item 1 starts where a maintainer authenticates and invokes
 the release command. Human acceptance for Item 2 starts where a user without a
 Kit checkout invokes bootstrap or runs upgrade from the target repository.
 Neither item is complete if reproducible discovery, selection, verification,
-or cleanup work is shifted back to the user beyond authentication, exact
-effect approval, and unavailable institutional decisions.
+or cleanup work is shifted back to the user beyond the command's attended
+authentication prompt, exact effect approval, and unavailable institutional
+decisions.
 
 ## Documentation consequences
 
-Item 1 updates the project-owned release-readiness procedure with supported
-authentication routes, early failure, headless guidance, permission limits,
-and secret-safe diagnostics. Item 2 updates Getting Started and Toolkit Setup
+Item 1 rewrites the project-owned release-readiness procedure with the single
+GitHub CLI route, attended login, secure reuse, early failure, headless
+guidance, permission limits, and secret-safe diagnostics. Item 2 updates Getting Started and Toolkit Setup
 so the supported private bootstrap and in-repository upgrade journeys replace
 the source-checkout prerequisite without duplicating installer internals.
 Installed Kit reference remains project-neutral and links to canonical source
@@ -162,13 +168,13 @@ instructions where release-specific details belong.
 
 ## Risks and reconsideration conditions
 
-- Reconsider the shared boundary if Item 1 cannot expose credential discovery
-  without coupling consumers to write authority or a specific transport.
+- Reconsider the shared boundary if Item 1 cannot expose GitHub CLI identity
+  without coupling Item 2 to write authority or the release transport.
 - Return to Roadmap Develop if private acquisition requires a publication
   channel, trust root, compatibility protocol, or predecessor-evidence model
   that materially changes this objective or needs another independently useful
   change.
-- Stop rather than relax containment if a supported helper requires ambient
+- Stop rather than relax containment if GitHub CLI reuse would require ambient
   hooks, filters, URL rewrites, or uncontrolled callbacks.
 - Revisit the two-item sequence if Item 1 cannot be independently useful and
   safely delivered, or if Item 2 can no longer preserve the accepted installer
@@ -176,7 +182,7 @@ instructions where release-specific details belong.
 
 ## Next governed action
 
-Review the delivered active Item 1 through
-`osgk-change-review make-release-authentication-reliable`. Change Execute
-enters that review's Preflight automatically; independent review and Human
-Acceptance remain required before completion.
+Return the corrected Item 1 boundary through Change Update and Plan Review for
+`make-release-authentication-reliable`, then resume Change Execute only after
+the corrected plan is stable. Independent Change Review and Human Acceptance
+remain required before completion.
