@@ -7,12 +7,14 @@ minimum private Governance Kit release material needed by setup.
 
 ### Requirement: Acquisition freezes one authenticated stable release
 The acquisition entry point SHALL use the accepted GitHub CLI identity boundary
-with read intent, resolve the highest supported stable annotated tag once, and
-freeze its tag, commit, tree, canonical endpoint fingerprint, and authenticated
+through an allowlist that exposes only the read operations needed for private
+release discovery and acquisition, resolve the highest supported stable
+annotated tag once, and freeze its tag, commit, tree, canonical endpoint fingerprint, and authenticated
 non-secret account before obtaining or executing release content. It SHALL use
 credential-free displayed endpoints, SHALL NOT expose credentials in URLs,
-arguments, diagnostics, plans, or evidence, and SHALL NOT request publication
-or other write authority.
+arguments, diagnostics, plans, or evidence. A broader permission held by the
+authenticated account SHALL NOT become an available write operation or
+publication approval.
 
 #### Scenario: Stable release is frozen before acquisition
 - **WHEN** an authenticated user invokes setup and the private canonical repository exposes a supported stable tag
@@ -20,7 +22,7 @@ or other write authority.
 
 #### Scenario: Authentication cannot be qualified
 - **WHEN** GitHub CLI is missing, login is declined, storage is unsafe, the account or host is ambiguous, or read access fails
-- **THEN** acquisition stops before release execution or target inspection with an actionable secret-free diagnostic and performs no account switch, scope change, target mutation, or publication effect
+- **THEN** acquisition stops before release execution or target inspection with an actionable secret-free diagnostic and performs no account switch, scope change, target mutation, write operation, or publication effect
 
 ### Requirement: Minimal Git acquisition preserves accepted source evidence
 The supported baseline SHALL create an unpredictable owned temporary Git

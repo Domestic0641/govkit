@@ -46,7 +46,8 @@ and advisory bases respectively.
 
 The acquisition layer creates an unpredictable single-owner directory outside
 the target, initializes a callback-neutral Git repository, and uses contained
-GitHub CLI authentication to discover and fetch the selected annotated tag plus
+GitHub CLI identity through a process exposing only allowlisted read operations
+to discover and fetch the selected annotated tag plus
 only the supported predecessor refs and objects declared by release evidence.
 It disables prompts, hooks, includes, URL rewrites, filters, replacement and
 alternate objects, submodules, and lazy network access. After fetch, it proves
@@ -99,11 +100,13 @@ the feasibility gate stops for plan reconciliation.
 
 ### Install one repository-bound launcher
 
-The distributable payload adds a small launcher whose target is the exact Git
-root containing its recognized installation. It performs no classification or
-target writes. It calls the shared acquisition layer, passes the frozen target,
-and invokes the acquired release's root installer. Invocation outside exactly
-one recognized containing installation fails and points to external bootstrap.
+The distributable payload adds a small launcher whose candidate target is the
+exact Git root structurally containing that launcher. It performs no semantic
+installed-state classification or target writes. It calls the shared
+acquisition layer, passes the frozen candidate target, and invokes the acquired
+release's root installer, which alone decides whether state is recognized,
+current, damaged, or unsupported. Failure to bind one containing Git root points
+to external bootstrap without interpreting installed state.
 
 The installed launcher may be old, so its acquisition protocol is deliberately
 small and versioned. The incoming release validates compatibility before using
@@ -191,8 +194,8 @@ refs, or an unverified temporary path.
 | Scope element | Audience and lasting need | Document and location | Action | References to update | Proof |
 | --- | --- | --- | --- | --- | --- |
 | External bootstrap and repository-bound upgrade entry points | New and existing Kit users need copyable commands and a clear choice based on where they start | `.openspec-kit/docs/getting-started.md` | UPDATE | Root `README.md`, `docs/README.md`, and installed setup orientation only where they link to or summarize the entry path | Documentation command tests plus Human Acceptance starting outside and inside a recognized repository |
-| Authentication, immutable acquisition, target approval, failure, and cleanup details | Operators troubleshooting setup need one complete secret-safe reference | `.openspec-kit/docs/toolkit-setup.md` | UPDATE | Getting Started links and any renamed command references | Link/command checks, focused documentation tests, and representative failure observation |
-| Installed repository launcher | Installed users need project-neutral orientation to find the canonical current procedure | `.openspec-kit/docs/toolkit-setup.md` and the existing installed setup reference named by the distribution map | UPDATE | Distribution inventory and generated/projected copies if reported by the existing distribution tooling | Distribution-boundary tests and inspection of an installed disposable target |
+| Authentication, immutable acquisition, target approval, failure, and cleanup details | Operators troubleshooting setup need one complete secret-safe reference | Root `docs/toolkit-setup.md` | UPDATE | Root Getting Started links and any renamed command references | Link/command checks, focused documentation tests, and representative failure observation |
+| Installed repository launcher | Installed users need project-neutral orientation to find the canonical current procedure | Existing `.openspec-kit/docs/getting-started.md` | UPDATE | Distribution inventory and canonical root guidance link | Distribution-boundary tests and inspection of an installed disposable target |
 | Candidate qualification for source-free setup | Release maintainers need to know which entry-point evidence is required and which external effects remain separately authorized | Existing project-owned release-readiness guidance under `docs/` as resolved from the documentation neighborhood | UPDATE | Release checklist links and focused test commands | Release documentation tests, link checks, and strict agreement with accepted specs |
 
 No new standalone guide is planned: the existing progressive-disclosure path

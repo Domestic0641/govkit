@@ -51,11 +51,13 @@ installer's existing trust and approval contracts.
 - Expected implementation surfaces include the root `osgk` coordinator and
   its helpers, the distributable installed launcher, release/source
   qualification, temporary-storage cleanup, focused setup and release tests,
-  `.openspec-kit/docs/getting-started.md`, and
-  `.openspec-kit/docs/toolkit-setup.md`.
+  `.openspec-kit/docs/getting-started.md`, and root
+  `docs/toolkit-setup.md`.
 - The design reuses Item 1's accepted non-secret GitHub host/account,
-  containment, failure, and redaction behavior with acquisition-only read
-  authority. It does not transfer publication credentials or add write access.
+  containment, failure, and redaction behavior. Acquisition exposes only
+  allowlisted read operations and treats no broader account permission as
+  publication approval. It does not transfer publication credentials or expose
+  a write operation.
 - Mutable remote execution, full-history acquisition as the supported path,
   package registries, public distribution, unattended target mutation,
   damaged-installation repair, and automatic publication remain out of scope.
@@ -67,21 +69,39 @@ installer's existing trust and approval contracts.
 
 ## Evidence and Acceptance Plan
 
-- **Automated Evidence:** First prove that an explicitly bounded authenticated
-  Git fetch can reproduce the complete accepted incoming and predecessor
-  identity graph offline without unrelated history. Then exercise immutable
-  selection, callback containment, secret redaction, target binding, every
-  supported and refused target class, incoming-installer failure, interruption,
-  and safe or uncertain cleanup in disposable repositories. Use native or
-  faithfully labeled platform evidence for Linux, macOS, and Windows entry
-  points, and rerun affected release, installation, upgrade, distribution,
-  documentation, and runtime suites.
-- **Human Acceptance:** Begin where real users begin: outside a Kit checkout for
-  absent and clean-existing installation, and inside a recognized repository
-  for upgrade and `already-current`. Confirm that the actor can understand the
-  non-secret account, frozen release, exact target, requested effect, result,
-  and actionable failures without maintaining source or interpreting internal
-  protocol data.
+- **Automated Evidence 1: bounded Git acquisition preserves release truth.**
+  Before public command changes, a disposable canonical-shaped repository with
+  supported predecessor tags and unrelated history must produce an exact,
+  non-shallow, non-promisor, offline-verifiable object/ref closure without
+  fetching unrelated history. Contradiction or inconclusive evidence stops for
+  plan reconciliation.
+- **Automated Evidence 2: acquisition is contained and secret-safe.** Focused
+  tests must show frozen stable selection, allowlisted read-only operations,
+  hostile Git callback refusal, target drift refusal, credential and private-URL
+  redaction, no available write operation, and identity-bound safe or retained
+  cleanup.
+- **Automated Evidence 3: all installer journeys remain incoming-owned.**
+  Disposable repositories must cover absent-path creation, clean installation,
+  repository-bound upgrade, `already-current`, unsupported states,
+  cancellation, noninteractive refusal, interruption, and incoming-installer
+  failure with the existing approval, checkpoint, and recovery outcomes.
+- **Automated Evidence 4: supported platforms and existing contracts remain
+  compatible.** Platform-native or honestly labeled emulated checks must cover
+  Linux, macOS, and Windows adapters, followed by affected source, release,
+  installation, upgrade, distribution, documentation, and runtime suites.
+- **Human Acceptance 1: external bootstrap removes checkout burden.** After
+  Automated Evidence 1–4 pass and any necessary private-download observation
+  is separately authorized, a user starting outside a Kit checkout must
+  understand the account, immutable release, exact target, requested effect,
+  result, and failure path for absent and clean-existing installation.
+- **Human Acceptance 2: installed upgrade is repository-bound.** At the same
+  timing, a user starting inside a recognized repository must complete upgrade
+  and `already-current` without choosing another target or trusting old
+  installed mutation logic.
+- **Human Acceptance 3: refusal and cleanup remain actionable.** Before final
+  acceptance, representative authentication/integrity refusal,
+  incoming-installer failure, and cleanup uncertainty must leave the user able
+  to act without secrets or internal protocol knowledge.
 - Fixture evidence proves modeled behavior, not production private access,
   credential scope, or every native platform. Any real authentication change,
   private download, non-disposable installation, publication, push, or

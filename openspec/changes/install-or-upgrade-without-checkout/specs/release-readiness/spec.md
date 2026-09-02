@@ -2,8 +2,9 @@
 
 ### Requirement: Release qualification proves source-free private setup
 Release readiness SHALL prove that the supported immutable candidate can be
-discovered and minimally acquired through the private authenticated entry
-points with exact release, distribution, compatibility, and predecessor
+discovered and minimally acquired through private authenticated entry points
+whose acquisition surface exposes only allowlisted read operations, with exact
+release, distribution, compatibility, and predecessor
 identity intact. Qualification SHALL exercise external absent-path and clean
 project installation, repository-bound recognized upgrade, `already-current`,
 authentication and integrity refusal, frozen-release drift, incoming-installer
@@ -33,7 +34,8 @@ absence of a persistent Governance Kit checkout. Detailed runtime,
 qualification, installation, upgrade, refusal, recovery, and cleanup mechanics
 SHALL remain in one consolidated Toolkit Setup guide. The installed Kit
 reference SHALL remain project-neutral and link to canonical source guidance
-instead of duplicating release-specific commands.
+instead of duplicating release-specific commands. Accepted OpenSpec
+specifications SHALL remain the normative behavior contracts.
 
 #### Scenario: Owner starts without a prepared source checkout
 - **WHEN** an authenticated owner follows Getting Started outside a Governance Kit checkout
