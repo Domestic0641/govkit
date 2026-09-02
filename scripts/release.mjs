@@ -3,10 +3,10 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
-import { ALL_TEST_FILES, FAST_TEST_FILES, INTEGRATION_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
+import { FAST_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
 import { authenticationGitOptions, publicAuthenticationIdentity, qualifyReleaseAuthentication, revalidateAuthentication } from './release-auth.mjs';
 
-export const REQUIRED_TEST_FILES = ALL_TEST_FILES;
+export const REQUIRED_TEST_FILES = FAST_TEST_FILES;
 const AUTOMATIC_RELEASE_SELECTOR_EXPECTATIONS = Object.freeze([
   { path: 'README.md', texts: ['authenticated source-free commands'] },
   { path: '.openspec-kit/README.md', texts: ['newest canonical stable annotated tag, selected automatically'] },
@@ -21,7 +21,6 @@ export const RELEASE_CHECKS = Object.freeze([
   { name: 'active changes', command: 'openspec', args: ['validate', '--changes', '--strict', '--json'] },
   { name: 'Pi package runtime dependencies', command: 'npm', args: ['install', '--ignore-scripts', '--no-package-lock', '--no-audit', '--no-fund'] },
   { name: 'fast tests', command: process.execPath, args: ['--test', ...FAST_TEST_FILES] },
-  { name: 'integration tests', command: process.execPath, args: ['--test', ...INTEGRATION_TEST_FILES] },
   { name: 'release-delta diff integrity', command: 'git', args: ['diff', '--check'], candidateRange: true },
 ]);
 

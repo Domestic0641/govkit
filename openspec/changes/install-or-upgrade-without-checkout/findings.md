@@ -180,7 +180,7 @@ native-platform and real-private-access limitations.
 
 ## Finding 7: blanket integration scheduling makes routine publication disproportionate
 
-- **Status:** Accepted correction; implementation pending.
+- **Status:** Resolved and reviewed.
 - **Observation:** The `v1.8.1` qualification attempt automatically scheduled
   all four integration files and repeated the established roughly three-minute
   cost even though publication itself did not newly invalidate every archive,
@@ -200,3 +200,11 @@ native-platform and real-private-access limitations.
   family triggers preserve unique stateful protection where it can change a
   delivery decision. Moving the same four files to another automatic tier
   would retain the cost without adding distinct release proof.
+- **Execution resolution:** `RELEASE_CHECKS` now schedules only the fast test
+  tier. The test inventory still owns and validates both disjoint tiers, and
+  the maintainer guide directs changed integration boundaries to their affected
+  file or a deliberate full integration run.
+- **Bounded Change Review:** Stable. Direct inspection confirms that automatic
+  scheduling contains no integration file, while the unchanged inventory and
+  command retain deliberate access to every integration family. No behavior,
+  security, recovery, acceptance, or canonical-publication claim was removed.

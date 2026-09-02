@@ -24,19 +24,20 @@ const fastChecks = [{ name: 'fixture', command: process.execPath, args: ['-e', '
 before(async () => { root = await mkdtemp(join(tmpdir(), 'osgk-release-test-')); });
 after(async () => { await rm(root, { recursive: true, force: true }); });
 
-test('inventory contains every test once and rejects duplicate scheduling', async () => {
+test('release profile schedules the fast tier once and retains a complete disjoint inventory', async () => {
   assert.deepEqual(RELEASE_CHECKS.find((phase) => phase.name === 'Pi package runtime dependencies'), {
     name: 'Pi package runtime dependencies',
     command: 'npm',
     args: ['install', '--ignore-scripts', '--no-package-lock', '--no-audit', '--no-fund'],
   });
   const scheduled = RELEASE_CHECKS.flatMap((phase) => phase.args[0] === '--test' ? phase.args.slice(1) : []);
-  assert.deepEqual(scheduled, [...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]); assert.deepEqual(scheduled, REQUIRED_TEST_FILES); assert.equal(new Set(scheduled).size, scheduled.length);
+  assert.deepEqual(scheduled, FAST_TEST_FILES); assert.deepEqual(scheduled, REQUIRED_TEST_FILES); assert.equal(new Set(scheduled).size, scheduled.length);
+  assert.equal(scheduled.some((path) => INTEGRATION_TEST_FILES.includes(path)), false);
   const repositoryTests = (await readdir(join(process.cwd(), 'tests')))
     .filter((name) => name.endsWith('.test.mjs'))
     .map((name) => `tests/${name}`)
     .sort();
-  assert.deepEqual([...scheduled].sort(), repositoryTests);
+  assert.deepEqual([...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES].sort(), repositoryTests);
   await assert.rejects(() => runChecks(process.cwd(), { checks: [{ name: 'duplicate', command: process.execPath, args: ['--test', ...REQUIRED_TEST_FILES, REQUIRED_TEST_FILES[0]] }], output() {} }), /release-check-inventory-invalid/u);
 });
 

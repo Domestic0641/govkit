@@ -62,9 +62,12 @@ choose one and defaults to minor. You may preselect the choice:
 ./osgk-release --major
 ```
 
-The command checks the source, OpenSpec state, dependencies, project tests, and
-release diff. It creates and checks the candidate tag in a disposable clone.
-No tag is created locally or remotely during qualification.
+The command checks the source, OpenSpec state, dependencies, the fast test
+tier, and the release diff. It creates and checks the candidate tag in a
+disposable clone. It does not automatically run the integration tier; run the
+affected integration family while delivering a change that alters its named
+risk boundary, or run `./osgk-test --integration` deliberately. No tag is
+created locally or remotely during qualification.
 
 If qualification fails, fix the reported problem through its governed workflow
 and rerun the command. Do not publish evidence from a failed or stale candidate.
@@ -89,9 +92,9 @@ only the selected tag, never a branch or another tag.
 
 The command compares the canonical refs after every push attempt. It then uses
 the same GitHub CLI account to verify the published tag, commit, and tree from
-a fresh full clone. The complete readiness suite has already run against those
-exact qualified tree bytes before publication and is not repeated after the
-push. Final Human Acceptance is still required.
+a fresh full clone. The focused release-critical profile has already run
+against those exact qualified tree bytes before publication and is not
+repeated after the push. Final Human Acceptance is still required.
 
 If the push succeeded but verification failed, do not move or delete the tag.
 Preserve the reported tag and failure details. Restore the same account without
@@ -116,6 +119,8 @@ Fixture results prove the modeled protocol, not production private access or
 credential scope. A private download, credential change, non-disposable
 installation, push, publication, or deployment needs separate authority.
 
-For ordinary development feedback, run `./osgk-test`. Run
-`./osgk-test --integration` after changing clone, installation, upgrade,
-worktree, recovery, or release paths.
+For ordinary development feedback, run `./osgk-test`. Run the affected
+integration file after changing its clone, installation, upgrade, worktree,
+recovery, archive, or release boundary. Run `./osgk-test --integration` when a
+change spans those families or when you deliberately need complete integration
+qualification.

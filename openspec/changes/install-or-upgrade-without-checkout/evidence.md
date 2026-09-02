@@ -325,3 +325,18 @@ acceptance remain pending and are not execution claims.
   private-acquisition protection; exact release-command scheduling behavior
   will be proved at execution without invoking a broad suite or real
   publication. Task 4.6 remains the sole reopened delivery task.
+- **Execution:** Removed the `integration tests` phase from `RELEASE_CHECKS`
+  without changing `INTEGRATION_TEST_FILES` or `./osgk-test --integration`.
+  The release-profile scheduling test passed in about 90 ms and proved that
+  only the fast tier is automatic while the complete repository inventory
+  remains disjoint and exhaustive. The focused release-documentation check
+  passed in about 83 ms.
+- **Validation boundary:** No integration family ran. The implementation did
+  not change archive, bootstrap, installation, upgrade, recovery, or their test
+  infrastructure; only release scheduling and its direct explanation changed.
+  Strict OpenSpec, inventory, and diff validation remain execution checks.
+- **Bounded Change Review:** Supported within tested conditions. Review
+  rechecked the exact scheduler and inventory, the focused scheduling and
+  documentation results, strict OpenSpec validation, test inventory, and
+  `git diff --check`. The four integration files remain unchanged and callable;
+  prior evidence remains limited to its recorded code basis and assumptions.
