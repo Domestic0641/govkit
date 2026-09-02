@@ -433,3 +433,25 @@ acceptance remain pending and are not execution claims.
 - **Disposition:** Supported within observed Linux/private-access conditions
   for target binding and `already-current`. HA2 still requires the planned
   recognized-upgrade observation before eventual explicit acceptance.
+
+## Human Acceptance 2 live recognized upgrade: Dagster
+
+- **Source and authority:** Owner-authorized external bootstrap of clean
+  `/home/ubuntu/Dev/dagster-etl`, a recognized v2 installation that did not
+  contain the repository-bound upgrade launcher.
+- **Starting state:** The owner captured clean predecessor
+  `5dd90188e55f07405e78d9ffa327efcd7e4b8400`. Its intervening history from the
+  earlier inspection was independently reconciled as ordinary project commits;
+  both the installer plan and final installation state bind this exact parent.
+- **Observed result:** The external launcher used the corrected canonical raw
+  download, froze exact `v1.8.2`, selected `upgrade`, disclosed 78 managed
+  paths, requested one approval, preserved product-owned paths, and created
+  verified checkpoint `e410defe0b471d88615711a59e464263eeb3fe55` with the
+  captured predecessor as its sole parent.
+- **Independent result check:** Dagster is clean, its installed state names
+  exact source commit `daa3818140cf1ec2d84bc5eef94b1cec4c269aac` and tree
+  `f7305b0718ff2cd98588690c103d16b48e7659a2`, the repository-bound launcher is
+  present, and acquisition reported `cleanup: removed`.
+- **Disposition:** Supported within observed Linux/private-access conditions.
+  Together with the disposable `already-current` result, HA2 has complete live
+  observations and is ready for eventual explicit owner acceptance.
