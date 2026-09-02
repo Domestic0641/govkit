@@ -30,7 +30,11 @@ safe disposal of the incoming source are missing.
 
 These are direct repository and owner facts. The owner later selected HTTPS
 with GitHub CLI as the only release-authentication route and approved an
-attended web login that persists only in the operating system credential store.
+attended web login. Human Acceptance showed that the trusted single-user VPS
+uses GitHub CLI's mode-protected `hosts.yml` fallback, like its other
+file-backed secrets. The owner therefore approved that GitHub CLI-owned file
+when it is owned by the current user and inaccessible to group and other users;
+the operating system credential store remains accepted where available.
 The exact future private artifact transport and its minimum GitHub permissions
 remain planning questions for Item 2.
 
@@ -93,6 +97,14 @@ surfaces are materially different enough to require separate governed changes.
 Rejected. The evidence supports GitHub release and acquisition consumers, not
 an extensible provider, token-store, scope-management, or transport framework.
 The smallest stable security boundary is sufficient.
+
+### Require an operating system credential store everywhere
+
+Rejected. It is appropriate on desktop systems but makes the release unusable
+on the owner's trusted single-user VPS. Accepting only GitHub CLI's own
+current-user-owned, mode-protected file matches that environment's existing
+secret boundary without permitting arbitrary token files or environment-token
+overrides.
 
 ### Duplicate authentication identity logic in both items
 

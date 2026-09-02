@@ -10,7 +10,7 @@
   through a read-qualified route and installs or upgrades that verified release
   without retaining a Governance Kit source checkout.
 - **Next usable state:** The release command validates or, with attended
-  approval, creates one securely stored GitHub CLI login before irreversible
+  approval, creates one protected GitHub CLI login before irreversible
   publication, then uses that same qualified account, host, and HTTPS endpoint
   for the tag push and fresh canonical verification.
 - **Terminal truth:** A private stable release can be published, acquired,
@@ -41,7 +41,7 @@ a write credential. Private acquisition must never inherit publication
 authority merely because it uses the same host or account-selection behavior.
 Anonymous public
 distribution, a general authentication framework, automatic token-scope
-changes, plaintext credential storage, automatic account switching,
+changes, arbitrary or permission-exposed credential storage, automatic account switching,
 unattended target mutation,
 package-registry publication, deployment, and damaged-installation repair are
 outside this objective.
@@ -62,7 +62,7 @@ or installer qualification merely to avoid a clone.
   HTTPS canonical endpoint, resolves the active GitHub CLI account before
   expensive qualification, offers a confirmed attended web login when needed,
   and uses that same contained account and endpoint for private tag inspection,
-  the exact tag push, and fresh canonical verification. A securely stored login
+  the exact tag push, and fresh canonical verification. A protected login
   is reused on later invocations.
 - **Why first:** Item 2 needs a reviewed host, account, failure, and redaction
   contract. This item also provides immediate independent value by preventing
@@ -73,18 +73,19 @@ or installer qualification merely to avoid a clone.
   recovery contracts. No other roadmap item must complete first.
 - **Boundaries:** Support only HTTPS with GitHub CLI. Do not inherit
   unrestricted global Git configuration, embed secrets in URLs or arguments,
-  print credentials, accept plaintext fallback, start login without attended
+  print credentials, accept arbitrary or permission-exposed token files, start login without attended
   approval, switch accounts automatically, broaden scopes, weaken hooks or
   callback controls, or claim that a read-only probe proves tag-write
-  permission. Permit GitHub CLI to persist a new login only in the operating
-  system credential store after the command explains that effect and the
-  maintainer confirms it.
+  permission. Permit GitHub CLI to persist a new login in the operating system
+  credential store or its own current-user-owned, non-group-accessible,
+  non-world-accessible `hosts.yml` file after the command explains that effect
+  and the maintainer confirms it. Reject environment-token overrides.
 - **Primary real-use proof:** From a clean private-repository fixture or a
   separately authorized sanitized private GitHub journey, a maintainer can
   complete the command's attended GitHub CLI login, reach exact publication
   confirmation, and reuse the securely stored login on a second invocation.
   The same qualified identity can perform contained push and fresh
-  verification; missing-tool, declined-login, plaintext-fallback, expired,
+  verification; missing-tool, declined-login, unsafe file permissions, expired,
   mismatched, headless, and multiple-account states stop before publication
   with no credential disclosure. Any real tag effect requires separate
   publication authority.
