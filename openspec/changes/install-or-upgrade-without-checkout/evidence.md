@@ -385,3 +385,36 @@ acceptance remain pending and are not execution claims.
   documentation checks, and `git diff --check` passed. HA1 remains contradicted
   for `v1.8.1` and must restart only after a separately authorized successor
   publication.
+
+## Human Acceptance 1 live success: `v1.8.2`
+
+- **Source and authority:** Owner-authorized Linux observation from outside a
+  Kit checkout against absent disposable target
+  `/tmp/osgk-ha-v181.s1oyzUZD/absent-project`.
+- **Frozen identity:** Stable tag `v1.8.2`, tag object
+  `d22fe1b87e519f0c00960ba6941b1d63bb1475d8`, commit
+  `daa3818140cf1ec2d84bc5eef94b1cec4c269aac`, tree
+  `f7305b0718ff2cd98588690c103d16b48e7659a2`, account
+  `github.com/Domestic0641`, and launcher SHA-256
+  `b5492c8b7d52bfd74f7c553f9d1ad5744d9ee193c932dda059f152fdd8e6da98`
+  were disclosed before target mutation.
+- **Observed result:** The route separately disclosed and received approval for
+  creation of the absent Git project and installation of 79 Kit-managed paths.
+  It created initialization checkpoint
+  `a38e543401bb3bdeb01cf85501ee804d8edc59d4` and verified installation
+  checkpoint `413eba8d615c650856825efe46d3f2f6f02c558d`.
+- **Independent result check:** The target worktree is clean, its installation
+  state names the exact published commit and tree, the installed repository-
+  bound launcher exists, the disclosed creation staging path is absent, and
+  acquisition reported `cleanup: removed`.
+- **Limitation:** The copied outer command still requested `raw+json`; its blob
+  bound because the outer launcher contained no transformation-sensitive
+  sequence. The published launcher's corrected internal helper requests used
+  `raw` and succeeded across the exact boundary that failed in `v1.8.1`.
+  Focused automated evidence separately protects transformation-sensitive raw
+  retrieval. Future live observations should use the corrected canonical
+  `raw` command.
+- **Disposition:** Supported within observed Linux/private-access conditions;
+  ready for the owner's eventual explicit acceptance. This observation does
+  not establish native macOS or Windows behavior and does not accept HA2, HA3,
+  or the complete change.
