@@ -145,10 +145,29 @@ other apparatus behavior may merit retention when it satisfies the criteria.
 
 ## Recommendation and residual scope
 
-The bounded family-level forensic inventory is complete. It supports a narrow
-future Change Initiate for durable product-verification responsibility, but it
-does not authorize or predetermine any test deletion, consolidation, or tier
-movement. Planning should preserve the inventory's family-level account:
+The bounded family-level forensic decision pass is complete. Its family table
+and experiment-readiness promotion mapping are preserved in
+[`evidence.md`](evidence.md#bounded-family-decision-pass). The pass preserves
+bootstrap, Toolkit Sync upgrade, archive, release, privacy, recovery, and
+platform proof while identifying narrower re-tiering and simplification
+candidates.
+
+There is enough evidence for a narrow future Change Initiate, but this packet
+does not authorize it or predetermine any test deletion, consolidation, or tier
+movement. The exact minimum reusable gap is that existing planning and review
+rules do not explicitly require a materially expensive retained verification
+family—or promotion of decision apparatus into permanent product
+verification—to be justified by its accepted claim, credible recurring risk,
+unique value, cheapest faithful level, intentional trigger, and
+reconsideration condition.
+
+The same correction should require broader verification only when a named
+changed shared assumption, component, integration or release boundary,
+migration risk, test-infrastructure surface, or comparable risk makes narrower
+or earlier evidence insufficient. Exact commands, markers, thresholds, and
+tier membership remain project-owned.
+
+Planning should preserve the inventory's family-level account:
 
 - the accepted product claim or contract protected;
 - the credible failure or regression risk;
@@ -159,13 +178,11 @@ movement. Planning should preserve the inventory's family-level account:
 - the condition for narrowing, consolidation, slower placement, release-only
   use, or retirement.
 
-The evidence supports a short planning and review responsibility as the likely
-minimum reusable correction: make durable verification portfolios and explicit
-apparatus promotion observable within existing Evidence and Acceptance
-planning and review, without creating a new artifact, phase, registry,
-database, score, or universal quota. Any project-local portfolio repair should
-remain separately justified by the protected claim and recurring risk of each
-affected family.
+The evidence supports only this short responsibility within existing Evidence
+and Acceptance planning and review. It needs no new artifact, phase, registry,
+database, score, quota, or orchestration framework. Any project-local
+portfolio repair remains separately authorized and justified by the protected
+claim and recurring risk of each affected family.
 
 Candidate execution tiers are fast default verification, affected-surface
 verification, intentional integration verification, release qualification,
