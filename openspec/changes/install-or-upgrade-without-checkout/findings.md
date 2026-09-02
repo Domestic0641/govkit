@@ -211,7 +211,7 @@ native-platform and real-private-access limitations.
 
 ## Finding 8: the published POSIX bootstrap cannot preserve every helper blob
 
-- **Status:** Blocking Human Acceptance; correction required.
+- **Status:** Corrected and reviewed; superseding publication remains separate.
 - **Observation:** Live HA against published `v1.8.1` selected and externally
   bound the expected tag, commit, tree, and bootstrap launcher, then stopped
   with `bootstrap-content-binding-failed` before target creation or approval.
@@ -231,3 +231,13 @@ native-platform and real-private-access limitations.
   transformation-sensitive behavioral fixture protects the failed boundary;
   broader bootstrap and installer scenarios remain reusable because their code
   basis and assumptions are unchanged.
+- **Execution resolution:** The POSIX bootstrap and canonical POSIX setup
+  command now request `application/vnd.github.raw`. A focused fake-GitHub
+  fixture returns helper content containing literal `\\u001b`, requires the
+  exact raw header, and proves successful blob binding; the existing mismatch
+  fixture continues to prove refusal before handoff.
+- **Bounded Change Review:** Stable. The regression fixture rejects the old
+  header, preserves the transformation-sensitive bytes under the corrected
+  header, and exercises the same blob comparison as the public launcher.
+  Documentation, implementation, and evidence agree; no broader installer or
+  acquisition assumption changed.

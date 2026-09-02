@@ -25,7 +25,7 @@ OSGK_COMMIT="$(gh api --hostname github.com "repos/$OSGK_REPOSITORY/git/tags/$OS
 OSGK_TREE="$(gh api --hostname github.com "repos/$OSGK_REPOSITORY/git/commits/$OSGK_COMMIT" --jq .tree.sha)"
 OSGK_BLOB="$(gh api --hostname github.com "repos/$OSGK_REPOSITORY/contents/osgk-bootstrap?ref=$OSGK_COMMIT" --jq .sha)"
 OSGK_LAUNCHER="$(mktemp "${TMPDIR:-/tmp}/osgk-bootstrap.XXXXXXXX")"
-gh api --hostname github.com "repos/$OSGK_REPOSITORY/contents/osgk-bootstrap?ref=$OSGK_COMMIT" -H 'Accept: application/vnd.github.raw+json' > "$OSGK_LAUNCHER"
+gh api --hostname github.com "repos/$OSGK_REPOSITORY/contents/osgk-bootstrap?ref=$OSGK_COMMIT" -H 'Accept: application/vnd.github.raw' > "$OSGK_LAUNCHER"
 [ "$(git hash-object -- "$OSGK_LAUNCHER")" = "$OSGK_BLOB" ] || { echo 'bootstrap-content-binding-failed' >&2; exit 1; }
 printf 'Frozen release: %s (tag %s, commit %s, tree %s)\n' "$OSGK_TAG" "$OSGK_TAG_OBJECT" "$OSGK_COMMIT" "$OSGK_TREE"
 openssl dgst -sha256 "$OSGK_LAUNCHER"

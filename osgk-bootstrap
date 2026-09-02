@@ -42,7 +42,7 @@ trap cleanup EXIT HUP INT TERM
 mkdir -p "$bootstrap_root/.openspec-kit/bin" "$bootstrap_root/.openspec-kit/lib"
 for path in .openspec-kit/bin/private-release-acquisition.mjs .openspec-kit/bin/osgk.mjs .openspec-kit/bin/toolkit-sync.mjs .openspec-kit/lib/release-auth.mjs .openspec-kit/lib/release-credential-responder.mjs; do
   expected_blob=$(api "repos/$repository/contents/$path?ref=$commit" --jq .sha)
-  api "repos/$repository/contents/$path?ref=$commit" -H 'Accept: application/vnd.github.raw+json' > "$bootstrap_root/$path"
+  api "repos/$repository/contents/$path?ref=$commit" -H 'Accept: application/vnd.github.raw' > "$bootstrap_root/$path"
   actual_blob=$(git hash-object -- "$bootstrap_root/$path")
   [ "$actual_blob" = "$expected_blob" ] || { echo 'bootstrap-content-binding-failed' >&2; exit 1; }
 done

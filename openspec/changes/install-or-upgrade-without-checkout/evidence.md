@@ -370,3 +370,18 @@ acceptance remain pending and are not execution claims.
   disproved by HA. The direct `raw` response reproduced the expected blob;
   base64 decoding was rejected for POSIX as a more elaborate route with no
   additional protection. Specifications and roadmap meaning remain unchanged.
+- **Correction execution:** `osgk-bootstrap` and the canonical Linux/macOS
+  command use `Accept: application/vnd.github.raw`; the PowerShell base64 route
+  is unchanged. Three focused adapter tests passed: structural containment,
+  mismatch refusal, and transformation-sensitive successful binding. The new
+  fixture completed in about 91 ms and required literal `\\u001b` content to
+  retain its expected Git blob. The focused release-documentation check also
+  passed. No live target, private publication, or Dagster repository changed.
+- **Bounded Change Review:** Supported within tested conditions. Direct source
+  inspection confirmed the old header is absent from active product and
+  canonical documentation, the new success fixture rejects any request not
+  carrying the exact raw header, and the unchanged refusal fixture still stops
+  mismatched content. Strict OpenSpec validation, test inventory, focused
+  documentation checks, and `git diff --check` passed. HA1 remains contradicted
+  for `v1.8.1` and must restart only after a separately authorized successor
+  publication.

@@ -68,6 +68,7 @@ test('target leases reject existing-root and absent-parent identity drift', asyn
 test('platform bootstrap adapters freeze files before execution and never stream into interpreters', async () => {
   const shell = await readFile(join(process.cwd(), 'osgk-bootstrap'), 'utf8'); const powershell = await readFile(join(process.cwd(), 'osgk-bootstrap.ps1'), 'utf8');
   for (const content of [shell, powershell]) { assert.match(content, /matching-refs\/tags\/v/u); assert.match(content, /private-release-acquisition\.mjs/u); assert.match(content, /git\/tags/u); assert.match(content, /git\/commits/u); assert.match(content, /ref=\$commit/iu); assert.match(content, /hash-object/u); assert.match(content, /--hostname github\.com/u); assert.doesNotMatch(content, /gh api[^\n]*\|[^\n]*(?:sh|node|powershell)/iu); }
+  assert.match(shell, /Accept: application\/vnd\.github\.raw'/u); assert.doesNotMatch(shell, /raw\+json/u);
   assert.match(shell, /openssl dgst -sha256/u); assert.match(powershell, /Get-FileHash -Algorithm SHA256/u);
 });
 
@@ -76,6 +77,15 @@ test('POSIX bootstrap contains subprocess output and refuses content not bound t
   await writeFile(fakeGh, `#!/bin/sh\ncase "$*" in\n  *' user '*|*' user --jq '*) echo fixture-owner;;\n  *matching-refs*) echo refs/tags/v1.0.0;;\n  *git/ref/tags*v1.0.0*'.object.type'*) echo tag;;\n  *git/ref/tags*v1.0.0*'.object.sha'*) printf '%040d\\n' 1;;\n  *git/tags/*'.object.type'*) echo commit;;\n  *git/tags/*'.object.sha'*) printf '%040d\\n' 2;;\n  *git/commits/*) printf '%040d\\n' 3;;\n  *contents*'--jq .sha'*) printf '%040d\\n' 4;;\n  *contents*) echo 'not the frozen blob';;\n  *) echo SENTINEL_PRIVATE_OUTPUT >&2; exit 1;;\nesac\n`, { mode: 0o755 });
   const result = spawnSync(join(process.cwd(), 'osgk-bootstrap'), [join(fixtureRoot, 'unused-target')], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
   assert.notEqual(result.status, 0); assert.match(result.stderr, /bootstrap-content-binding-failed/u); assert.doesNotMatch(`${result.stdout}${result.stderr}`, /SENTINEL|not the frozen blob/u);
+});
+
+test('POSIX bootstrap preserves a transformation-sensitive helper blob', async () => {
+  const bin = join(fixtureRoot, 'byte-safe-bin'); await mkdir(bin); const fakeGh = join(bin, 'gh'); const fakeNode = join(bin, 'node');
+  const payload = 'const escapedControl = "\\\\u001b";\n'; const payloadPath = join(fixtureRoot, 'byte-sensitive.mjs'); await writeFile(payloadPath, payload); const blob = run(fixtureRoot, 'git', 'hash-object', payloadPath);
+  await writeFile(fakeGh, `#!/bin/sh\ncase "$*" in\n  *' user '*|*' user --jq '*) echo fixture-owner;;\n  *matching-refs*) echo refs/tags/v1.0.0;;\n  *git/ref/tags*v1.0.0*'.object.type'*) echo tag;;\n  *git/ref/tags*v1.0.0*'.object.sha'*) printf '%040d\\n' 1;;\n  *git/tags/*'.object.type'*) echo commit;;\n  *git/tags/*'.object.sha'*) printf '%040d\\n' 2;;\n  *git/commits/*) printf '%040d\\n' 3;;\n  *contents*'--jq .sha'*) echo '${blob}';;\n  *contents*'Accept: application/vnd.github.raw'*) printf '%s' '${payload.replaceAll("'", "'\\''")}';;\n  *) echo unexpected-request >&2; exit 1;;\nesac\n`, { mode: 0o755 });
+  await writeFile(fakeNode, '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+  const result = spawnSync(join(process.cwd(), 'osgk-bootstrap'), [join(fixtureRoot, 'byte-safe-unused-target')], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+  assert.equal(result.status, 0, result.stderr); assert.match(result.stdout, /Frozen release: v1\.0\.0/u); assert.doesNotMatch(`${result.stdout}${result.stderr}`, /unexpected-request|cleanup-uncertain/u);
 });
 
 test('source-free handoff rejects target drift introduced during acquisition', async () => {

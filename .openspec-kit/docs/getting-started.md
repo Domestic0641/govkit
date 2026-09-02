@@ -16,7 +16,9 @@ setup instructions on GitHub](https://github.com/Domestic0641/openspec-governanc
 
 Use that canonical guide to install elsewhere or troubleshoot authentication,
 immutable release selection, bounded acquisition, refusal, recovery, and
-temporary cleanup. Do not edit installed kit files to perform setup or repair.
+temporary cleanup. Its platform-specific download steps preserve response bytes
+and verify each downloaded Git blob before execution. Do not edit installed kit
+files to perform setup or repair.
 
 For qualified Pi support, install the required Pi runtime separately and
 authenticate the `openai-codex` provider. Run
