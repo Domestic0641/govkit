@@ -49,6 +49,8 @@ test('release ownership and automatic supported selector stay coherent', async (
   assert.match(release, /gh auth status --help` lists both `--json` and `--active`/u);
   assert.match(release, /Sign in now\? \[yes\/no\]/u);
   assert.match(release, /operating system credential store/u);
+  assert.match(release, /GitHub CLI's own `hosts\.yml`/u);
+  assert.match(release, /mode\s+`600`/u);
   assert.match(release, /Read access does not prove permission to create a tag/u);
   assert.match(release, /does not show the token or private repository URL/u);
   for (const pattern of [/release maintainers/u, /\.\/osgk-release\n/u, /defaults to minor/u, /next patch, minor, and major versions/u, /Independent review and exact\s+owner publication authority/u, /Publish now\? \[yes\/no\]/u, /pushes\s+only the selected tag, never a branch or another tag/u, /later\s+superseding release/u]) assert.match(release, pattern);

@@ -70,6 +70,26 @@ test('a saved secure GitHub CLI login is verified and reused', async () => {
   assert.equal(calls.some((call) => call.includes('login')), false);
 });
 
+test('GitHub CLI protected hosts file is accepted and unsafe file sources are rejected', async () => {
+  const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
+  const config = join(root, 'gh-config'); const hosts = join(config, 'hosts.yml');
+  const runStatus = (tokenSource) => async (command, args) => {
+    if (args[0] === 'auth' && args[1] === 'status') return { status: 0, stdout: status('verified-owner', tokenSource), stderr: '' };
+    if (args[0] === 'api') return { status: 0, stdout: 'verified-owner\n', stderr: '' };
+    if (args[0] === 'auth' && args[1] === 'token') return { status: 0, stdout: 'SENTINEL_GH_TOKEN\n', stderr: '' };
+    return { status: 1, stdout: '', stderr: '' };
+  };
+  const common = { cwd: root, env: { ...process.env, GH_CONFIG_DIR: config }, resolveFile: async (path) => path, effectiveUserId: 1001 };
+  const selected = await discoverGitHubCliAuthentication(endpoint, { ...common, run: runStatus(hosts), inspectFile: async () => ({ uid: 1001, mode: 0o100600 }) });
+  assert.equal(selected.account, 'verified-owner');
+  for (const [tokenSource, metadata] of [[hosts, { uid: 1002, mode: 0o100600 }], [hosts, { uid: 1001, mode: 0o100640 }], [join(root, 'other', 'hosts.yml'), { uid: 1001, mode: 0o100600 }]]) {
+    await assert.rejects(
+      () => discoverGitHubCliAuthentication(endpoint, { ...common, run: runStatus(tokenSource), inspectFile: async () => metadata }),
+      /authentication-storage-unsafe/u,
+    );
+  }
+});
+
 test('missing and incompatible GitHub CLI installations have distinct guidance', async () => {
   const endpoint = parseCanonicalEndpoint('https://github.com/Owner/private.git');
   await assert.rejects(

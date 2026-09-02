@@ -4,10 +4,10 @@
 
 - **Result:** Supported within deterministic repository tests.
 - `tests/release-command.test.mjs` accepts credential-free HTTPS endpoints and rejects SSH, scp-form, file, credential-bearing, and unsupported endpoints.
-- Authentication discovery uses only GitHub CLI. It verifies one active account for the exact host, checks the authenticated actor, and rejects ambiguous, expired, mismatched, file-backed, and environment-backed states.
+- Authentication discovery uses only GitHub CLI. It verifies one active account for the exact host, checks the authenticated actor, accepts the operating system credential store or GitHub CLI's exact protected current-user `hosts.yml`, and rejects ambiguous, expired, mismatched, environment-backed, unrelated-file, wrong-owner, and permission-exposed states.
 - A valid operating-system-credential-store login is reused without prompting.
 - An attended missing-login state requires exact confirmation before running `gh auth login --hostname <host> --git-protocol https --web`. Headless and declined states stop before private access or publication.
-- If a newly created login falls back to plaintext storage, the flow removes only that login and stops. Cleanup failure is reported as unresolved unsafe state.
+- If a newly created login uses an unsafe file, the flow removes only that login and stops. Cleanup failure is reported as unresolved unsafe state.
 
 ## Automated Evidence 2: Credentials remain contained
 
@@ -19,7 +19,7 @@
 
 ## Automated Evidence 3: Release behavior and documentation remain coherent
 
-- `node --test tests/release-command.test.mjs tests/toolkit-documentation.test.mjs` passed **25 of 25** tests.
+- `node --test tests/release-command.test.mjs tests/toolkit-documentation.test.mjs` passed **27 of 27** tests after the trusted-single-user correction.
 - `./osgk-test --integration` passed **47 of 47** tests.
 - `./osgk-test` passed **165 of 167** tests. The two failures are outside this change: one concurrent improvement-guidance wording assertion and one missing optional Pi isolated-review adapter (`MODULE_NOT_FOUND`). Neither failure exercises release authentication.
 - `openspec validate make-release-authentication-reliable --strict --json` passed under OpenSpec 1.8.0.
@@ -29,8 +29,8 @@
 ## Human Acceptance 1: First login and secure persistence
 
 - **Status:** Pending separately authorized Human Acceptance.
-- On a machine with a working operating-system credential store and no saved account for the canonical host, run `./osgk-release` in an attended terminal. Confirm the login, complete GitHub CLI's browser flow, verify the reported actor, and answer `no` at `Publish now? [yes/no]:`.
-- Confirm that GitHub CLI reports the active login from the operating-system credential store. Do not publish a tag without separate publication authority.
+- On a machine with a working operating-system credential store or protected GitHub CLI `hosts.yml`, run `./osgk-release` in an attended terminal. Confirm login if needed, verify the reported actor, and answer `no` at `Publish now? [yes/no]:`.
+- Confirm that GitHub CLI reports the active login from the accepted source. Do not publish a tag without separate publication authority.
 
 ## Human Acceptance 2: Saved-login reuse and safe failures
 
@@ -40,7 +40,7 @@
 
 ## Limitations
 
-No live GitHub login, private-repository access, account mutation, or tag push was performed during implementation. Tests model GitHub CLI responses and the Git credential boundary on Linux; they do not prove real macOS or Windows credential-store behavior or production tag-write permission. Human Acceptance therefore remains pending.
+No live GitHub login, account mutation, or tag push was performed during the corrected implementation. Tests model the Git credential boundary on Linux; they do not prove real macOS or Windows credential-store behavior or production tag-write permission. Human Acceptance therefore remains pending at the full release-command journey.
 
 ## Human Acceptance correction: installed but incompatible GitHub CLI
 
@@ -63,3 +63,23 @@ No live GitHub login, private-repository access, account mutation, or tag push w
   without exposing stderr, the documentation aligned with runtime guidance,
   and the existing authentication and publication guarantees unaffected.
   Strict OpenSpec validation and `git diff --check` pass.
+
+## Trusted single-user VPS protected-file correction
+
+- **Observed source:** GitHub CLI reports account `Domestic0641` from its
+  active `/home/ubuntu/.config/gh/hosts.yml`. Filesystem inspection reports
+  owner UID 1001 and mode `600`. No token value was read or retained.
+- **Automated proof:** Focused tests pass 27 of 27 and cover accepted keyring,
+  accepted exact protected file, wrong owner, group-readable mode, unrelated
+  file, environment source, saved-login reuse, and unsafe-new-login cleanup.
+- **Live qualification:** The corrected authentication boundary accepted the
+  existing account and reported only host `github.com`, account `Domestic0641`,
+  protocol `https`, route `github-cli`, and endpoint fingerprint. The transient
+  credential responder was cleaned up immediately. No tag or account changed.
+- **Result:** Protected file admission is supported within the observed VPS
+  conditions. The full `./osgk-release` HA journey and publication decline
+  remain for the maintainer to observe.
+- **Bounded review:** Reinspection confirmed exact-path resolution,
+  effective-user ownership, mode-bit enforcement, secret-safe errors, and no
+  change to tag-only publication or immutable-effect recovery. Strict OpenSpec
+  validation and `git diff --check` pass.

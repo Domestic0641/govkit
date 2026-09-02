@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, realpath, rm, stat } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 
 const SAFE_ACCOUNT = /^[A-Za-z0-9_.@+-]+$/u;
 const SECRET_KEYS = new Set(['password', 'oauth_token', 'token']);
@@ -121,16 +121,34 @@ async function statusEntries(endpointIdentity, run, cwd, env, active = false) {
   return parseStatus(result, endpointIdentity.host);
 }
 
-function secureActiveEntry(entries, endpointIdentity) {
+function githubCliHostsPath(env) {
+  if (env.GH_CONFIG_DIR) return join(env.GH_CONFIG_DIR, 'hosts.yml');
+  if (env.XDG_CONFIG_HOME) return join(env.XDG_CONFIG_HOME, 'gh', 'hosts.yml');
+  if (process.platform === 'win32' && env.APPDATA) return join(env.APPDATA, 'GitHub CLI', 'hosts.yml');
+  return join(homedir(), '.config', 'gh', 'hosts.yml');
+}
+
+async function protectedTokenSource(entry, endpointIdentity, { env, inspectFile = stat, resolveFile = realpath, effectiveUserId = process.geteuid?.() }) {
+  if (entry.tokenSource === 'keyring') return true;
+  if (typeof entry.tokenSource !== 'string' || !entry.tokenSource.includes('/')) return false;
+  try {
+    const [source, expected] = await Promise.all([resolveFile(entry.tokenSource), resolveFile(githubCliHostsPath(env))]);
+    if (source !== expected || effectiveUserId === undefined) return false;
+    const metadata = await inspectFile(source);
+    return metadata.uid === effectiveUserId && (metadata.mode & 0o077) === 0;
+  } catch { return false; }
+}
+
+async function secureActiveEntry(entries, endpointIdentity, options) {
   const successful = entries.filter((entry) => entry.active && entry.state === 'success');
   if (successful.length !== 1) throw authError('authentication-missing', { host: endpointIdentity.host, protocol: 'https', guidance: 'Run ./osgk-release in an attended terminal to sign in with GitHub CLI.' });
   const entry = successful[0];
-  if (entry.tokenSource !== 'keyring') throw authError('authentication-storage-unsafe', { host: endpointIdentity.host, account: entry.login, guidance: 'Enable the operating system credential store, remove plaintext or environment token overrides, and retry.' });
+  if (!await protectedTokenSource(entry, endpointIdentity, options)) throw authError('authentication-storage-unsafe', { host: endpointIdentity.host, account: entry.login, guidance: 'Use the operating system credential store or protect GitHub CLI hosts.yml with current-user ownership and mode 600, remove environment token overrides, and retry.' });
   if (!entry.login || !SAFE_ACCOUNT.test(entry.login)) throw authError('authentication-account-unsupported', { host: endpointIdentity.host, route: 'github-cli' });
   return entry;
 }
 
-export async function discoverGitHubCliAuthentication(endpointIdentity, { cwd, env = process.env, run, attended = Boolean(process.stdin.isTTY && process.stdout.isTTY), confirmLogin } = {}) {
+export async function discoverGitHubCliAuthentication(endpointIdentity, { cwd, env = process.env, run, attended = Boolean(process.stdin.isTTY && process.stdout.isTTY), confirmLogin, inspectFile, resolveFile, effectiveUserId } = {}) {
   if (!run) throw authError('authentication-github-cli-missing', { host: endpointIdentity.host });
   let entries = await statusEntries(endpointIdentity, run, cwd, env);
   if (entries.length > 1) throw authError('authentication-ambiguous', { host: endpointIdentity.host, protocol: 'https', guidance: `Use gh auth switch --hostname ${endpointIdentity.host} outside the release command, leave one account active, and retry.` });
@@ -145,7 +163,7 @@ export async function discoverGitHubCliAuthentication(endpointIdentity, { cwd, e
     entries = await statusEntries(endpointIdentity, run, cwd, env, true);
   }
   let entry;
-  try { entry = secureActiveEntry(entries, endpointIdentity); }
+  try { entry = await secureActiveEntry(entries, endpointIdentity, { env, inspectFile, resolveFile, effectiveUserId }); }
   catch (error) {
     const unsafe = entries.find((candidate) => candidate.active && candidate.login);
     if (createdLogin && unsafe?.login) {

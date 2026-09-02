@@ -209,3 +209,32 @@ plan to Plan Review before implementation resumes.
   before login instructions, and identify the next safe action.
 - **Result:** Stable within tested conditions; no new finding, plan change, or
   roadmap change. HA 1 may resume after GitHub CLI is upgraded.
+
+## HA Finding 2: Secure-store-only policy mismatched the trusted VPS
+
+- **Source:** Human Acceptance after the GitHub CLI upgrade.
+- **Severity:** High for usability; explicit owner security decision.
+- **Observation:** GitHub CLI used its standard `hosts.yml` fallback on a
+  trusted single-user VPS. The file is owned by UID 1001 with mode `600`, and
+  the owner confirmed that comparable VPS secrets use the same boundary.
+- **Disposition:** Accepted roadmap-and-plan correction. Permit the operating
+  system credential store or GitHub CLI's exact current-user-owned protected
+  file; reject all group/other permission bits, arbitrary files, and environment
+  token sources.
+- **Delivery:** Corrected storage validation, documentation, fixtures, and
+  evidence pass 27 of 27 focused tests. Live authentication qualification
+  accepts `Domestic0641` without exposing the token.
+- **Status:** Resolved within observed VPS conditions. Full Human Acceptance
+  remains pending at the release command's publication-decline boundary.
+
+### HA Finding 2 bounded review result
+
+- **Coverage:** Bounded context-integrated review of protected-file admission,
+  documentation, focused fixtures, live qualification, and affected evidence.
+- **Assessment:** The implementation resolves both the reported token-source
+  path and GitHub CLI's active config path, requires effective-user ownership,
+  rejects every group or other permission bit, and does not disclose the path
+  or token. Keyring behavior and all publication controls are unchanged.
+- **Result:** Stable within tested and observed VPS conditions. No new finding,
+  plan change, or roadmap change. Human Acceptance can resume with
+  `./osgk-release` and must decline publication.

@@ -29,19 +29,23 @@ features this check needs. If the command reports
 `gh auth status --help` lists both `--json` and `--active` before retrying.
 
 If you are already signed in with one valid GitHub CLI account, the command
-reuses that login. If you are not signed in, it explains that login will open a
-web browser and save the token for future releases. It asks:
+reuses that login. It accepts a token in your operating system credential store
+or GitHub CLI's own `hosts.yml` when that file belongs to you and has mode
+`600`. It rejects environment tokens, unrelated token files, and files that
+another user can access.
+
+If you are not signed in, the command explains that login will open a web
+browser and save the token for future releases. It asks:
 
 ```text
 Sign in now? [yes/no]:
 ```
 
 Only `yes` starts `gh auth login`. The command continues only when GitHub CLI
-stores the token in your operating system credential store. It rejects a token
-stored in a plaintext file or supplied by an environment variable. It also
-stops if the terminal is not interactive or GitHub CLI has more than one saved
-account for the canonical host. Follow the displayed instruction and rerun the
-command.
+uses the operating system credential store or its protected `hosts.yml`. It
+also stops if the terminal is not interactive or GitHub CLI has more than one
+saved account for the canonical host. Follow the displayed instruction and
+rerun the command.
 
 The command shows the selected host, account, HTTPS protocol, GitHub CLI route,
 and endpoint fingerprint. It does not show the token or private repository URL.
