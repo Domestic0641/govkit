@@ -340,3 +340,28 @@ acceptance remain pending and are not execution claims.
   documentation results, strict OpenSpec validation, test inventory, and
   `git diff --check`. The four integration files remain unchanged and callable;
   prior evidence remains limited to its recorded code basis and assumptions.
+
+## Human Acceptance 1 live failure: `v1.8.1`
+
+- **Source and authority:** Owner-authorized Linux observation using the
+  documented external bootstrap against absent disposable target
+  `/tmp/osgk-ha-v181.OuloeaHe/absent-project`.
+- **Frozen identity:** Stable tag `v1.8.1`, tag object
+  `59ce0e4c81fe225199e8d39ccd3507acbb4baa25`, commit
+  `54d562a3b04fbfb6b504488d883c9847f4d33a79`, and tree
+  `cbc0403107c36eea584f75869b97a74f6fa74b63` matched the canonical
+  publication. The outer launcher matched its Contents API blob.
+- **Observed result:** The launcher stopped with
+  `bootstrap-content-binding-failed` before displaying the internal frozen-
+  identity disclosure, creating the target, or requesting approval. No
+  retained cleanup path was reported.
+- **Diagnosis:** Four of five internal helper downloads matched their expected
+  blob. `.openspec-kit/bin/osgk.mjs` expected
+  `0ea53cd77a46a587e5669b1ad89dec3694575fdc`; the `raw+json` response hashed to
+  `b0608aef1461c15400ecd9a9ef929fc8592c1c4d`. A direct diff showed only the
+  transformation of source text `\\u001b` to `\\^[`. Repeating the request with
+  `Accept: application/vnd.github.raw` produced the exact expected blob.
+- **Disposition:** Contradicted. HA1 is not accepted, HA2 must not proceed on
+  Dagster, and `v1.8.1` must not be represented as a working source-free
+  bootstrap release. The immutable tag remains untouched; a corrected reviewed
+  successor release is required.

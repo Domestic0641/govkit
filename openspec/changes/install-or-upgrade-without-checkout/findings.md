@@ -208,3 +208,21 @@ native-platform and real-private-access limitations.
   scheduling contains no integration file, while the unchanged inventory and
   command retain deliberate access to every integration family. No behavior,
   security, recovery, acceptance, or canonical-publication claim was removed.
+
+## Finding 8: the published POSIX bootstrap cannot preserve every helper blob
+
+- **Status:** Blocking Human Acceptance; correction required.
+- **Observation:** Live HA against published `v1.8.1` selected and externally
+  bound the expected tag, commit, tree, and bootstrap launcher, then stopped
+  with `bootstrap-content-binding-failed` before target creation or approval.
+- **Cause:** The bootstrap requests helper bytes with
+  `Accept: application/vnd.github.raw+json`. GitHub CLI transforms the source
+  sequence `\\u001b` in `.openspec-kit/bin/osgk.mjs` to `\\^[`, changing three
+  bytes and producing a blob hash different from the Contents API `sha`.
+  `Accept: application/vnd.github.raw` returns the exact expected Git blob.
+- **Safety result:** The absent target was not created, no mutation approval
+  was requested, and no uncertain cleanup path was reported.
+- **Required correction:** Change the POSIX raw-download media type, add a
+  fixture containing a transformation-sensitive byte sequence, reconcile the
+  documented POSIX command, and publish a superseding patch only after focused
+  review. Do not weaken or bypass blob binding.
