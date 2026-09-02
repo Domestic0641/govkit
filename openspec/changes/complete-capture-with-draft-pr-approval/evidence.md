@@ -33,3 +33,20 @@ The revised owner guidance was evaluated in context for logical order, audience 
 ## Execution limitations
 
 Execution establishes the repository's durable instruction and documentation contracts under focused static tests. It does not perform a branch push, create or update a draft pull request, prove universal agent compliance, or complete Human Acceptance.
+
+## Change Review Stage 1 — passed
+
+- **Entry and scope:** Automatic `new` delivery review of checkpoint `9ca9445b1b44fb6389bf6cf89fb6316f218b0da8` against stable reviewed-plan baseline `c6e749fd90a22dfe3eb01f07214b29bf3c52dc07`.
+- **Reviewer selection:** The controlling review record selected and the harness requested `gpt-5.6-sol`, reasoning `medium`. Actual runtime model and reasoning were not independently exposed.
+- **Result:** The isolated read-only reviewer found no material Review Finding. Completeness passed with 5/5 tasks and all six delivery paths; correctness passed for 2/2 requirements and all 19 delta scenarios; coherence passed against the reviewed design and minimum-surface decision.
+- **Independent checks:** The reviewer reran the 11 focused improvement/adaptive tests, 2 distribution tests, OpenSpec 1.8.0 preflight, strict validation, and delivery-diff whitespace check; all passed.
+- **Archive applicability:** Direct comparison preserved all 6 accepted `governed-review` scenarios and all 11 accepted `improvement-reporting` scenarios. The deltas add only the planned post-checkpoint-continuation and changed-publication-detail scenarios. Omitting `skip_specs` remains correct because accepted behavior changes.
+- **Limitations:** Static contracts do not prove universal agent interpretation, credentials, repository permissions, or live GitHub effects. Broader tests were not required because no executable, configuration, schema, command, or shared runtime changed.
+
+## Change Review Stage 2 — stable
+
+Stage 2 received no supplied Feedback Item and no Stage 1 Review Finding, so no correction or roadmap effect requires disposition. The delivery preserves the confirmed outcome: local capture and remote publication remain two decisions; the exact publication action is presented immediately; one unchanged-sequence approval is sufficient; and changed details, maintainer edits, cleanup, merge, and lifecycle effects retain separate gates. Automated Evidence 1–3 are independently verified as supported within their recorded conditions. The standalone delivery is stable and ready for Human Acceptance 1.
+
+## Review checkpoint
+
+Concurrent commits made the `execute:` delivery checkpoint immutable before its review record could be amended. Owner Direction `make a new commit` authorized this record-only `review:` successor. The delivery and intervening unrelated commits remain unchanged.
