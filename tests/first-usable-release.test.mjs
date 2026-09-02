@@ -202,7 +202,7 @@ test('improvement capture develops proposals conversationally with exact effect 
   assert.match(planning, /proposed protected meaning and intended outcome/u);
   assert.match(planning, /exact planning effects and proposed lifecycle sequence/u);
   assert.match(planning, /grants no\n+implementation/u);
-  assert.match(standard, /branch, commit message,[\s\S]*push target, and pull-request title and body/u);
+  assert.match(standard, /branch, commit message,[\s\S]*push target, pull-request create-or-update effect, title, body/u);
   assert.match(skill, /Never create a GitHub Issue/u);
   assert.match(standard, /credentials, personal data, private repository paths and identity/u);
   assert.match(standard, /`project`, `Governance Kit`, or `unresolved`/u);
