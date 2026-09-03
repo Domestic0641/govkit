@@ -197,6 +197,18 @@ manifest entries from the same exact file bytes, with a regression assertion
 that their digests are equal. Immutable `v1.9.9` remains preserved as invalid
 acceptance evidence and requires a superseding release after review.
 
+The superseding `v1.9.10` archive passed source-file verification but Dagster
+post-transformation recognition stopped with `proposed-state-invalid` for
+`AGENTS.md` managed-block content. This isolated the complete boundary defect:
+the template file owns a final newline outside the end marker, while installed
+state intentionally hashes only the marked block returned by
+`splitManagedBlock`. The corrected builder again hashes that canonical marked
+block; the updater now parses, verifies, and installs the marked block from the
+archived template rather than treating the whole template file as the block.
+Transformation, installation, and platform-journey fixtures now include the
+real trailing newline and pass post-write recognition. Immutable `v1.9.10`
+also remains preserved as invalid acceptance evidence and must be superseded.
+
 The owner subsequently confirmed that the restored interaction must continue
 through the former separate publication question. After an interactive release
 type is selected and the candidate is built, both native wrappers now disclose

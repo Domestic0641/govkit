@@ -71,6 +71,16 @@ export function splitManagedBlock(text) {
   return { prefix: text.slice(0, begin[0]), block: text.slice(begin[0], blockEnd), suffix: text.slice(blockEnd) };
 }
 
+async function verifiedIncomingBlock(bundleRoot, manifest) {
+  const source = await noFollowFile(bundleRoot, manifest.agentsBlock.source);
+  if (!source) throw coded('bundle-block-invalid');
+  let block;
+  try { block = splitManagedBlock(source.bytes.toString('utf8')).block; }
+  catch { throw coded('bundle-block-invalid'); }
+  if (sha256(Buffer.from(block, 'utf8')) !== manifest.agentsBlock.sha256) throw coded('bundle-block-invalid');
+  return block;
+}
+
 function validateFileEntry(entry, release = false) {
   if (!entry || entry.type !== 'regular-file' || !/^[0-9a-f]{64}$/u.test(entry.sha256 ?? '')) throw coded('manifest-entry-invalid');
   normalizeRepoPath(entry.path);
@@ -203,10 +213,9 @@ export async function applyTransformation({ targetRoot, bundleRoot, oldState, ma
     await writeFile(resolve(targetRoot, entry.path), source.bytes);
     if (entry.executable) await chmod(resolve(targetRoot, entry.path), 0o755);
   }
-  const incomingBlock = await noFollowFile(bundleRoot, manifest.agentsBlock.source);
-  if (!incomingBlock || sha256(incomingBlock.bytes) !== manifest.agentsBlock.sha256) throw coded('bundle-block-invalid');
+  const incomingBlock = await verifiedIncomingBlock(bundleRoot, manifest);
   const existing = splitManagedBlock(await readFile(resolve(targetRoot, 'AGENTS.md'), 'utf8'));
-  await writeFile(resolve(targetRoot, 'AGENTS.md'), `${existing.prefix}${incomingBlock.bytes.toString('utf8')}${existing.suffix}`);
+  await writeFile(resolve(targetRoot, 'AGENTS.md'), `${existing.prefix}${incomingBlock}${existing.suffix}`);
   if (operation.integrationChanged) {
     if (typeof runIntegration !== 'function') throw coded('openspec-integration-required');
     await runIntegration(targetRoot, manifest.compatibilityContract);
@@ -229,14 +238,13 @@ export async function applyInstallation({ targetRoot, bundleRoot, manifest, bund
     await writeFile(resolve(targetRoot, entry.path), source.bytes);
     if (entry.executable) await chmod(resolve(targetRoot, entry.path), 0o755);
   }
-  const incomingBlock = await noFollowFile(bundleRoot, manifest.agentsBlock.source);
-  if (!incomingBlock || sha256(incomingBlock.bytes) !== manifest.agentsBlock.sha256) throw coded('bundle-block-invalid');
+  const incomingBlock = await verifiedIncomingBlock(bundleRoot, manifest);
   const agentsPath = resolve(targetRoot, 'AGENTS.md');
   let existing = '';
   try { existing = await readFile(agentsPath, 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (existing.includes(BEGIN_MARKER) || existing.includes(END_MARKER)) throw coded('managed-block-ambiguous');
   const separator = existing === '' || existing.endsWith('\n') ? '' : '\n';
-  await writeFile(agentsPath, `${existing}${separator}${incomingBlock.bytes.toString('utf8')}\n`);
+  await writeFile(agentsPath, `${existing}${separator}${incomingBlock}\n`);
   if (typeof runIntegration !== 'function') throw coded('openspec-integration-required');
   await runIntegration(targetRoot, manifest.compatibilityContract, 'install');
   const state = stateFromRelease(manifest, bundleSha256, manifestSha256);

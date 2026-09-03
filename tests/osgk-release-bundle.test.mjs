@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { compatibilityManifest, currentReleaseManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog } from '../scripts/osgk-release-bundle.mjs';
 import { calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
+import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
   const first = supportedCompatibilityCatalog(process.cwd());
@@ -26,11 +28,13 @@ test('historical manifest uses current bytes, modes, block, and no ancestry meta
   assert.equal('checkpoint' in value, false);
 });
 
-test('current manifest hashes the exact archived managed block bytes', async () => {
+test('current manifest hashes the canonical marked block inside the archived template', async () => {
   const manifest = await currentReleaseManifest(process.cwd(), { tag: 'v1.9.10' });
   const block = manifest.managedFiles.find(({ path }) => path === manifest.agentsBlock.source);
   assert.ok(block);
-  assert.equal(manifest.agentsBlock.sha256, block.sha256);
+  assert.notEqual(manifest.agentsBlock.sha256, block.sha256, 'the template file includes a trailing newline outside the managed block');
+  const canonical = splitManagedBlock(readFileSync(manifest.agentsBlock.source, 'utf8')).block;
+  assert.equal(manifest.agentsBlock.sha256, createHash('sha256').update(canonical).digest('hex'));
 });
 
 test('release publication uses one platform-neutral immutable GitHub sequence', () => {

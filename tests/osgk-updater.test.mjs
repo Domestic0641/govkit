@@ -140,7 +140,7 @@ test('deterministic transform removes old paths, installs exact files, preserves
   const target = await mkdtemp(join(tmpdir(), 'osgk-transform-')); const bundle = await mkdtemp(join(tmpdir(), 'osgk-bundle-'));
   t.after(() => Promise.all([rm(target, { recursive: true, force: true }), rm(bundle, { recursive: true, force: true })]));
   await put(target, '.openspec-kit/a.txt', 'old'); await put(target, '.openspec-kit/retired.txt', 'retired'); await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`);
-  await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
   const old = state([{ path: '.openspec-kit/a.txt', type: 'regular-file', sha256: digest('old'), executable: false }, { path: '.openspec-kit/retired.txt', type: 'regular-file', sha256: digest('retired'), executable: false }]);
   assert.deepEqual(planTransformation(old, manifest()).remove, ['.openspec-kit/retired.txt']);
   let integrations = 0;
@@ -152,7 +152,7 @@ test('deterministic transform removes old paths, installs exact files, preserves
 test('installation refuses collisions and adds only the managed block to project AGENTS', async (t) => {
   const target = await mkdtemp(join(tmpdir(), 'osgk-install-')); const bundle = await mkdtemp(join(tmpdir(), 'osgk-bundle-'));
   t.after(() => Promise.all([rm(target, { recursive: true, force: true }), rm(bundle, { recursive: true, force: true })]));
-  await put(target, 'AGENTS.md', 'project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  await put(target, 'AGENTS.md', 'project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
   await applyInstallation({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });
   assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `project\n${block}\n`);
   await assert.rejects(applyInstallation({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} }), /install-managed-collision/);
@@ -164,7 +164,7 @@ test('platform journey prepares an isolated committed upgrade without touching d
   execFileSync('git', ['init', target]);
   await put(target, '.openspec-kit/a.txt', 'old'); await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`); await put(target, 'project.txt', 'committed'); await put(target, '.openspec-kit/install-state.json', `${JSON.stringify(state(), null, 2)}\n`);
   execFileSync('git', ['-C', target, 'add', '.']); execFileSync('git', ['-C', target, '-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']);
-  await writeFile(join(target, 'project.txt'), 'dirty project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  await writeFile(join(target, 'project.txt'), 'dirty project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
   await writeFile(join(target, '.openspec-kit/install-state.json'), '{}\n');
   await assert.rejects(prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/reject-dirty-state' }), /active-managed-overlap/);
   execFileSync('git', ['-C', target, 'restore', '.openspec-kit/install-state.json']);
