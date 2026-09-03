@@ -80,7 +80,7 @@ test('installed launcher binds only its structurally containing Git root', async
 
 test('target leases reject existing-root and absent-parent identity drift', async () => {
   const existing = join(fixtureRoot, 'leased-existing'); await mkdir(existing); run(existing, 'git', 'init', '-q');
-  const existingLease = await createTargetLease(existing); const displaced = `${existing}-old`; await rename(existing, displaced); await symlink(displaced, existing);
+  const existingLease = await createTargetLease(existing); const displaced = `${existing}-old`; await rename(existing, displaced); await symlink(displaced, existing, process.platform === 'win32' ? 'junction' : 'dir');
   await assert.rejects(() => validateTargetLease(existingLease), /target-identity-drift/u); await rm(existing); await rename(displaced, existing);
   const parent = join(fixtureRoot, 'leased-parent'); await mkdir(parent); const absentLease = await createTargetLease(join(parent, 'target')); const oldParent = `${parent}-old`; await rename(parent, oldParent); await mkdir(parent);
   await assert.rejects(() => validateTargetLease(absentLease), /target-identity-drift/u); await rm(parent, { recursive: true }); await rename(oldParent, parent);
@@ -93,14 +93,14 @@ test('platform bootstrap adapters freeze files before execution and never stream
   assert.match(shell, /openssl dgst -sha256/u); assert.match(powershell, /Get-FileHash -Algorithm SHA256/u);
 });
 
-test('POSIX bootstrap contains subprocess output and refuses content not bound to the frozen tree', async () => {
+test('POSIX bootstrap contains subprocess output and refuses content not bound to the frozen tree', { skip: process.platform === 'win32' }, async () => {
   const bin = join(fixtureRoot, 'fake-bin'); await mkdir(bin); const fakeGh = join(bin, 'gh');
   await writeFile(fakeGh, `#!/bin/sh\ncase "$*" in\n  *' user '*|*' user --jq '*) echo fixture-owner;;\n  *matching-refs*) echo refs/tags/v1.0.0;;\n  *git/ref/tags*v1.0.0*'.object.type'*) echo tag;;\n  *git/ref/tags*v1.0.0*'.object.sha'*) printf '%040d\\n' 1;;\n  *git/tags/*'.object.type'*) echo commit;;\n  *git/tags/*'.object.sha'*) printf '%040d\\n' 2;;\n  *git/commits/*) printf '%040d\\n' 3;;\n  *contents*'--jq .sha'*) printf '%040d\\n' 4;;\n  *contents*) echo 'not the frozen blob';;\n  *) echo SENTINEL_PRIVATE_OUTPUT >&2; exit 1;;\nesac\n`, { mode: 0o755 });
   const result = spawnSync(join(process.cwd(), 'osgk-bootstrap'), [join(fixtureRoot, 'unused-target')], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
   assert.notEqual(result.status, 0); assert.match(result.stderr, /bootstrap-content-binding-failed/u); assert.doesNotMatch(`${result.stdout}${result.stderr}`, /SENTINEL|not the frozen blob/u);
 });
 
-test('POSIX bootstrap preserves a transformation-sensitive helper blob', async () => {
+test('POSIX bootstrap preserves a transformation-sensitive helper blob', { skip: process.platform === 'win32' }, async () => {
   const bin = join(fixtureRoot, 'byte-safe-bin'); await mkdir(bin); const fakeGh = join(bin, 'gh'); const fakeNode = join(bin, 'node');
   const payload = 'const escapedControl = "\\\\u001b";\n'; const payloadPath = join(fixtureRoot, 'byte-sensitive.mjs'); await writeFile(payloadPath, payload); const blob = run(fixtureRoot, 'git', 'hash-object', payloadPath);
   await writeFile(fakeGh, `#!/bin/sh\ncase "$*" in\n  *' user '*|*' user --jq '*) echo fixture-owner;;\n  *matching-refs*) echo refs/tags/v1.0.0;;\n  *git/ref/tags*v1.0.0*'.object.type'*) echo tag;;\n  *git/ref/tags*v1.0.0*'.object.sha'*) printf '%040d\\n' 1;;\n  *git/tags/*'.object.type'*) echo commit;;\n  *git/tags/*'.object.sha'*) printf '%040d\\n' 2;;\n  *git/commits/*) printf '%040d\\n' 3;;\n  *contents*'--jq .sha'*) echo '${blob}';;\n  *contents*'Accept: application/vnd.github.raw'*) printf '%s' '${payload.replaceAll("'", "'\\''")}';;\n  *) echo unexpected-request >&2; exit 1;;\nesac\n`, { mode: 0o755 });
@@ -111,7 +111,7 @@ test('POSIX bootstrap preserves a transformation-sensitive helper blob', async (
 
 test('source-free handoff rejects target drift introduced during acquisition', async () => {
   const target = join(fixtureRoot, 'handoff-target'); await mkdir(target); run(target, 'git', 'init', '-q'); const displaced = `${target}-old`;
-  let drifted = false; const adapter = Object.freeze({ endpoint: 'https://github.com/Domestic0641/openspec-governance-kit.git', async identify() { return { host: 'github.com', account: 'fixture', endpoint: this.endpoint, fingerprint: 'fixture-fingerprint' }; }, advertise() { return run(fixtureRoot, 'git', 'ls-remote', '--tags', remote); }, async fetch(root, refspecs) { run(root, 'git', 'fetch', '--no-write-fetch-head', '--no-tags', remote, ...refspecs); if (!drifted) { drifted = true; await rename(target, displaced); await symlink(displaced, target); } }, async cleanup() {} });
+  let drifted = false; const adapter = Object.freeze({ endpoint: 'https://github.com/Domestic0641/openspec-governance-kit.git', async identify() { return { host: 'github.com', account: 'fixture', endpoint: this.endpoint, fingerprint: 'fixture-fingerprint' }; }, advertise() { return run(fixtureRoot, 'git', 'ls-remote', '--tags', remote); }, async fetch(root, refspecs) { run(root, 'git', 'fetch', '--no-write-fetch-head', '--no-tags', remote, ...refspecs); if (!drifted) { drifted = true; await rename(target, displaced); await symlink(displaced, target, process.platform === 'win32' ? 'junction' : 'dir'); } }, async cleanup() {} });
   await assert.rejects(() => runSourceFreeSetup({ target, adapter, temporaryParent: fixtureRoot, interaction: { isTTY: true, async approve() { return 'approve'; } }, output() {} }), /target-identity-drift/u);
   await rm(target); await rename(displaced, target);
 });

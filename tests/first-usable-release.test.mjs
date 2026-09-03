@@ -418,7 +418,7 @@ test('improvement effect fixtures require conversational confirmation and distin
         }
       }
       const written = await readdir(project, { recursive: true });
-      const files = written.filter((path) => path.endsWith('.md')).sort();
+      const files = written.filter((path) => path.endsWith('.md')).map((path) => path.replaceAll('\\', '/')).sort();
       const expected = result.localWrite ? result.writtenPaths.map((path) => path.replaceAll('/', '/')).sort() : [];
       assert.deepEqual(files, expected, `${fixture.name} writes only disclosed packet paths`);
       await rm(join(project, 'improvements'), { recursive: true, force: true });

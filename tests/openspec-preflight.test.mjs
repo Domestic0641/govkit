@@ -183,12 +183,12 @@ test('upstream scaffold remains the name authority and ordinary admission follow
   const bootstrap = invokeBootstrap(fixture);
   assert.equal(bootstrap.status, 0, bootstrap.stderr);
 
-  const invalid = spawnSync(join(fixture, 'bin', 'openspec'), ['new', 'change', 'invalid!'], { encoding: 'utf8' });
+  const invalid = spawnFixture(fixture, ['new', 'change', 'invalid!']);
   assert.notEqual(invalid.status, 0);
   assert.doesNotMatch(invalid.stderr, /renamed/i);
   await assert.rejects(readFile(join(fixture, 'scaffold-name')), { code: 'ENOENT' });
 
-  const scaffold = spawnSync(join(fixture, 'bin', 'openspec'), ['new', 'change', 'x'], { encoding: 'utf8' });
+  const scaffold = spawnFixture(fixture, ['new', 'change', 'x']);
   assert.equal(scaffold.status, 0, scaffold.stderr);
   const ordinary = invoke(fixture);
   assert.equal(ordinary.status, 0, ordinary.stderr);
@@ -357,12 +357,21 @@ const values = {
 };
 if (command === 'templates' && ${JSON.stringify(options.driftExecutable ?? false)}) {
   const fs = require('node:fs');
-  fs.unlinkSync(${JSON.stringify(join(root, 'bin', 'openspec'))});
-  fs.symlinkSync('openspec-b', ${JSON.stringify(join(root, 'bin', 'openspec'))});
+  const active = ${JSON.stringify(join(root, 'bin', 'openspec'))};
+  fs.rmSync(active, { recursive: true, force: true });
+  fs.symlinkSync(${JSON.stringify(process.platform === 'win32' ? join(root, 'bin', 'openspec-b') : 'openspec-b')}, active, ${JSON.stringify(process.platform === 'win32' ? 'junction' : 'file')});
 }
 console.log(JSON.stringify(values[command] ?? values.instructions));
 `;
-  if (options.driftExecutable) {
+  if (process.platform === 'win32') {
+    const names = options.driftExecutable ? ['openspec-a', 'openspec-b'] : ['openspec-a'];
+    for (const name of names) {
+      const directory = join(root, 'bin', name); await mkdir(directory);
+      await writeFile(join(directory, 'openspec.cjs'), program);
+      await writeFile(join(directory, 'openspec.cmd'), '@echo off\r\nnode "%~dp0openspec.cjs" %*\r\n');
+    }
+    await symlink(join(root, 'bin', 'openspec-a'), join(root, 'bin', 'openspec'), 'junction');
+  } else if (options.driftExecutable) {
     await writeFile(join(root, 'bin', 'openspec-a'), program, { mode: 0o755 });
     await writeFile(join(root, 'bin', 'openspec-b'), program, { mode: 0o755 });
     await symlink('openspec-a', join(root, 'bin', 'openspec'));
@@ -373,12 +382,20 @@ console.log(JSON.stringify(values[command] ?? values.instructions));
 }
 
 function invoke(root) {
-  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', join(root, 'bin', 'openspec')], { encoding: 'utf8' });
+  const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', executable], { encoding: 'utf8' });
+}
+
+function spawnFixture(root, args) {
+  const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
+  if (process.platform !== 'win32') return spawnSync(executable, args, { encoding: 'utf8' });
+  return spawnSync(process.env.COMSPEC ?? 'cmd.exe', ['/d', '/s', '/v:off', '/c', `""${executable}" ${args.join(' ')}"`], { encoding: 'utf8', windowsVerbatimArguments: true });
 }
 
 function invokeBootstrap(root, options = {}) {
   const schema = options.schema === false ? [] : ['--schema', 'spec-driven'];
-  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', join(root, 'bin', 'openspec')], { encoding: 'utf8' });
+  const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', executable], { encoding: 'utf8' });
 }
 
 function assertFailure(result, code, options = {}) {

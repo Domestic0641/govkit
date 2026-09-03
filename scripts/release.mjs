@@ -220,7 +220,7 @@ export async function prepareCandidate(state, { output = console.log, checks = R
   const cloneRoot = await mkdtemp(join(tmpdir(), 'osgk-release-prepare-'));
   try {
     const clone = join(cloneRoot, 'source');
-    await checked('git', ['clone', '--quiet', '--no-local', state.cwd, clone], { cwd: cloneRoot });
+    await checked('git', ['-c', 'core.autocrlf=false', 'clone', '--quiet', '--no-local', state.cwd, clone], { cwd: cloneRoot });
     await git(clone, 'checkout', '--quiet', '--detach', state.commit);
     if (state.localObject) await git(clone, 'update-ref', '-d', state.tagRef);
     await git(clone, '-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=release@openspec.invalid', 'tag', '-a', state.tag, state.commit, '-m', `OpenSpec Governance Kit ${state.tag}`);

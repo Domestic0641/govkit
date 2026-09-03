@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readFile, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -14,12 +13,13 @@ const compatibility = JSON.parse(await readFile('.openspec-kit/config/openspec-c
 
 const adapterRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-adapter-test-'));
 await cp('.openspec-kit/pi/package/extensions/index.ts', join(adapterRoot, 'adapter.ts'));
-const globalModules = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
 await mkdir(join(adapterRoot, 'node_modules', '@earendil-works'), { recursive: true });
-await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent'), join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), 'dir');
-await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent', 'node_modules', 'typebox'), join(adapterRoot, 'node_modules', 'typebox'), 'dir');
-await symlink(join(process.cwd(), 'node_modules', 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), 'dir');
-await symlink(join(globalModules, '@earendil-works', 'pi-coding-agent', 'node_modules', 'jiti'), join(adapterRoot, 'node_modules', 'jiti'), 'dir');
+const directoryLinkType = process.platform === 'win32' ? 'junction' : 'dir';
+const localPi = join(process.cwd(), 'node_modules', '@earendil-works', 'pi-coding-agent');
+await symlink(localPi, join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), directoryLinkType);
+await symlink(join(localPi, 'node_modules', 'typebox'), join(adapterRoot, 'node_modules', 'typebox'), directoryLinkType);
+await symlink(join(process.cwd(), 'node_modules', 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), directoryLinkType);
+await symlink(join(localPi, 'node_modules', 'jiti'), join(adapterRoot, 'node_modules', 'jiti'), directoryLinkType);
 const { createJiti } = await import(pathToFileURL(join(adapterRoot, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
 const jiti = createJiti(import.meta.url);
 const { createOsgkIsolatedReview } = await jiti.import(join(adapterRoot, 'adapter.ts'));
