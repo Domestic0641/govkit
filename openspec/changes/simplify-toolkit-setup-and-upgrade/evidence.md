@@ -209,6 +209,21 @@ Transformation, installation, and platform-journey fixtures now include the
 real trailing newline and pass post-write recognition. Immutable `v1.9.10`
 also remains preserved as invalid acceptance evidence and must be superseded.
 
+Dagster preparation with `v1.9.11` then succeeded at base
+`a74d86d49d584ef82a724a0baf7f3db2ba076dfd`, producing isolated branch
+`osgk/upgrade-1.9.11-9ca781`, worktree
+`C:\Users\millard1\AppData\Local\Temp\osgk-upgrade-QPV8b3`, and commit
+`5aa2a8fdf1691c43ffb5acc25db93c9b693abf2e`. The active checkout remained on
+`master` with no local file changes. Independent diff inspection nevertheless
+found 50 additional whole-file changes disappear under
+`--ignore-space-at-eol`: the Windows-built bundle had copied CRLF-smudged
+worktree bytes rather than the committed Git bytes. The builder now derives
+the distribution declaration, inventory digests, managed block, and staged
+payload from the exact selected commit tree. This preserves canonical bytes
+across Windows and Linux and extends dirty-scope checking to both managed root
+launchers. `v1.9.11` remains valid for block transformation but is not accepted
+because of the cross-platform line-ending churn; it must be superseded.
+
 The owner subsequently confirmed that the restored interaction must continue
 through the former separate publication question. After an interactive release
 type is selected and the candidate is built, both native wrappers now disclose

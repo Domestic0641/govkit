@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -33,7 +34,9 @@ test('current manifest hashes the canonical marked block inside the archived tem
   const block = manifest.managedFiles.find(({ path }) => path === manifest.agentsBlock.source);
   assert.ok(block);
   assert.notEqual(manifest.agentsBlock.sha256, block.sha256, 'the template file includes a trailing newline outside the managed block');
-  const canonical = splitManagedBlock(readFileSync(manifest.agentsBlock.source, 'utf8')).block;
+  const committedTemplate = execFileSync('git', ['show', `HEAD:${manifest.agentsBlock.source}`]);
+  assert.equal(block.sha256, createHash('sha256').update(committedTemplate).digest('hex'));
+  const canonical = splitManagedBlock(committedTemplate.toString('utf8')).block;
   assert.equal(manifest.agentsBlock.sha256, createHash('sha256').update(canonical).digest('hex'));
 });
 

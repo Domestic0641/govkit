@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -100,20 +100,17 @@ export function supportedCompatibilityCatalog(root) {
   return catalogCache.get(key);
 }
 
-async function fileManifest(root, path) {
-  const info = await lstat(resolve(root, path));
-  if (!info.isFile() || info.isSymbolicLink()) throw coded('release-source-entry-invalid', { path });
-  return { path, source: path, type: 'regular-file', sha256: sha256(await readFile(resolve(root, path))), executable: Boolean(info.mode & 0o111) };
-}
-
 export async function currentReleaseManifest(root, { tag, sourceCommit } = {}) {
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
-  const declaration = (await readFile(resolve(root, '.openspec-kit/distribution.txt'), 'utf8')).trim().split(/\r?\n/u);
+  const declaration = blob(root, commit, '.openspec-kit/distribution.txt').toString('utf8').trim().split(/\r?\n/u);
   if (declaration.join('\n') !== '.openspec-kit/\n.agents/skills/osgk-*/\nosgk\nosgk.cmd') throw coded('distribution-declaration-unsupported');
-  const paths = text(root, ['ls-files', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).split(/\r?\n/u).filter(Boolean).filter((path) => path !== '.openspec-kit/install-state.json').sort();
-  const managedFiles = [];
-  for (const path of paths) managedFiles.push(await fileManifest(root, path));
-  const blockBytes = Buffer.from((await readFile(resolve(root, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd(), 'utf8');
+  const entries = treeEntries(root, commit).filter(({ path }) => (path.startsWith('.openspec-kit/') || /^\.agents\/skills\/osgk-[^/]+\//u.test(path) || path === 'osgk' || path === 'osgk.cmd') && path !== '.openspec-kit/install-state.json').sort((a, b) => a.path.localeCompare(b.path, 'en'));
+  const blobs = batchBlobs(root, entries);
+  const managedFiles = entries.map(({ path, object, mode }) => {
+    if (!['100644', '100755'].includes(mode)) throw coded('unsupported-source-entry', { commit, path, mode });
+    return { path, source: path, type: 'regular-file', sha256: sha256(blobs.get(object)), executable: mode === '100755' };
+  });
+  const blockBytes = Buffer.from(blob(root, commit, '.openspec-kit/templates/agents-block.md').toString('utf8').trimEnd(), 'utf8');
   const catalog = supportedCompatibilityCatalog(root);
   return validateReleaseManifest({
     schema: MANIFEST_SCHEMA,
@@ -126,9 +123,9 @@ export async function currentReleaseManifest(root, { tag, sourceCommit } = {}) {
   });
 }
 
-async function copyPath(root, staging, path) {
+async function copyCommittedPath(root, commit, staging, path) {
   await mkdir(dirname(resolve(staging, path)), { recursive: true });
-  await cp(resolve(root, path), resolve(staging, path), { force: false, errorOnExist: true });
+  await writeFile(resolve(staging, path), blob(root, commit, path), { flag: 'wx' });
 }
 
 async function archivePaths(root, directory = '') {
@@ -146,12 +143,12 @@ async function archivePaths(root, directory = '') {
 export async function buildReleaseBundle(root, output, { tag, sourceCommit } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(tag ?? '')) throw coded('release-tag-required');
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
-  const dirty = run(root, ['status', '--porcelain=v1', '--', '.openspec-kit', '.agents/skills/osgk-*']).stdout.toString('utf8').trim();
+  const dirty = run(root, ['status', '--porcelain=v1', '--', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).stdout.toString('utf8').trim();
   if (dirty) throw coded('release-source-dirty');
   const staging = await mkdtemp(join(tmpdir(), 'osgk-release-staging-'));
   try {
     const manifest = await currentReleaseManifest(root, { tag, sourceCommit: commit });
-    for (const entry of manifest.managedFiles) await copyPath(root, staging, entry.source);
+    for (const entry of manifest.managedFiles) await copyCommittedPath(root, commit, staging, entry.source);
     const catalog = supportedCompatibilityCatalog(root);
     for (const item of catalog.manifests) {
       const path = resolve(staging, `.openspec-kit/compatibility/${item.sourceCommit}.json`);
