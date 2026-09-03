@@ -164,6 +164,17 @@ minor as the Enter-key default. The selected version prepares a candidate but
 does not create a tag or publish a release. Explicit tags and non-interactive
 `--patch`, `--minor`, and `--major` selection remain supported.
 
+The first authorized publication attempt exposed that an unpushed candidate
+source was reported only as `release-command-failed`. Read-only reconciliation
+found no remote `v1.9.8` tag or release and confirmed valid GitHub CLI
+authentication. The coordinator now queries the canonical GitHub repository
+for the exact candidate source commit before presenting interactive
+publication confirmation and again inside direct publication unless that same
+check was already completed. A missing source stops before `gh release create`
+with the commit, repository, and `git push` recovery instruction. Other GitHub
+CLI failures retain stderr for actionable diagnosis. Focused tests prove the
+missing-source path performs only one read-only API call and no release call.
+
 Focused Node tests passed 5 of 5 on native Windows. They prove numeric semantic
 version ordering, patch/minor/major calculation, prerelease exclusion, missing
 and malformed baseline rejection, and unchanged launcher/publication behavior.

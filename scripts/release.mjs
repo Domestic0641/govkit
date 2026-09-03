@@ -9,7 +9,7 @@ import { REPOSITORY } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 function execute(args) {
   const result = spawnSync('gh', args, { encoding: 'utf8', windowsHide: true });
-  if (result.status !== 0) throw Object.assign(new Error('release-command-failed'), { code: 'release-command-failed', args: args.slice(0, 3), status: result.status });
+  if (result.status !== 0) throw Object.assign(new Error('release-command-failed'), { code: 'release-command-failed', args: args.slice(0, 3), status: result.status, stderr: result.stderr?.trim() });
   return result.stdout;
 }
 
@@ -78,7 +78,16 @@ export function publicationConfirmed(tag, response) {
   return typeof tag === 'string' && response?.trim().toLowerCase() === 'yes';
 }
 
-export function publishCandidate(candidate, { gh = execute } = {}) {
+export function ensureRemoteSource(candidate, { gh = execute } = {}) {
+  try {
+    gh(['api', `repos/${REPOSITORY}/commits/${candidate.sourceCommit}`, '--silent']);
+  } catch (cause) {
+    throw Object.assign(new Error('release-source-not-pushed'), { code: 'release-source-not-pushed', sourceCommit: candidate.sourceCommit, cause });
+  }
+}
+
+export function publishCandidate(candidate, { gh = execute, sourceVerified = false } = {}) {
+  if (!sourceVerified) ensureRemoteSource(candidate, { gh });
   const asset = resolve(candidate.output);
   gh(['release', 'create', candidate.tag, asset, '--repo', REPOSITORY, '--draft', '--target', candidate.sourceCommit, '--title', candidate.tag, '--notes', `OSGK ${candidate.tag}`]);
   const draft = JSON.parse(gh(['release', 'view', candidate.tag, '--repo', REPOSITORY, '--json', 'tagName,isDraft,isPrerelease,isImmutable,assets,targetCommitish']));
@@ -109,15 +118,22 @@ async function main() {
   }
   const { bundleSha256, manifestSha256, compatibilityCount, manifest } = await buildReleaseBundle(process.cwd(), resolve(output), { tag });
   const candidate = { status: 'candidate-built', repository: REPOSITORY, tag, sourceCommit: manifest.release.sourceCommit, output: resolve(output), bundleSha256, manifestSha256, compatibilityCount, published: false };
+  let sourceVerified = false;
   if (!args.includes('--publish')) {
     if (!tagWasSuggested || !process.stdin.isTTY || !process.stdout.isTTY) return candidate;
+    ensureRemoteSource(candidate);
+    sourceVerified = true;
     process.stdout.write(`Candidate ready\ntag ${candidate.tag}\nsource ${candidate.sourceCommit}\nbundle SHA-256 ${candidate.bundleSha256}\nmanifest SHA-256 ${candidate.manifestSha256}\n`);
     if (!publicationConfirmed(candidate.tag, await terminalPublicationConfirmation(candidate.tag))) return candidate;
   } else if (!args.includes('--yes')) {
     throw Object.assign(new Error('publication-confirmation-required'), { code: 'publication-confirmation-required' });
   }
-  return publishCandidate(candidate);
+  return publishCandidate(candidate, { sourceVerified });
 }
 
 const invoked = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
-if (invoked) main().then((result) => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)).catch((error) => { process.stderr.write(`${error.code ?? error.message}\n`); process.exitCode = 1; });
+if (invoked) main().then((result) => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)).catch((error) => {
+  if (error.code === 'release-source-not-pushed') process.stderr.write(`release-source-not-pushed: push commit ${error.sourceCommit} to ${REPOSITORY}, then retry\n`);
+  else process.stderr.write(`${error.code ?? error.message}${error.stderr ? `: ${error.stderr}` : ''}\n`);
+  process.exitCode = 1;
+});

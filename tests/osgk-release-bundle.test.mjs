@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { compatibilityManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog } from '../scripts/osgk-release-bundle.mjs';
-import { calculateReleaseSuggestions, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
+import { calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
   const first = supportedCompatibilityCatalog(process.cwd());
@@ -30,18 +30,28 @@ test('release publication uses one platform-neutral immutable GitHub sequence', 
   const calls = [];
   const gh = (args) => {
     calls.push(args);
+    if (args[0] === 'api') return '';
     if (args[1] === 'view' && calls.filter((call) => call[1] === 'view').length === 1) return JSON.stringify({ tagName: 'v2.0.0', isDraft: true, isPrerelease: false, isImmutable: false, assets: [{ name: 'osgk-release.tar.gz' }], targetCommitish: 'a'.repeat(40) });
     if (args[1] === 'view') return JSON.stringify({ tagName: 'v2.0.0', isDraft: false, isPrerelease: false, isImmutable: true, targetCommitish: 'a'.repeat(40) });
     return '{}';
   };
   const result = publishCandidate({ output: 'osgk-release.tar.gz', tag: 'v2.0.0', sourceCommit: 'a'.repeat(40), bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) }, { gh });
   assert.equal(result.immutable, true);
-  assert.deepEqual(calls.map((args) => args.slice(0, 2).join(' ')), ['release create', 'release view', 'release edit', 'release view', 'release verify', 'release verify-asset']);
-  assert.deepEqual(calls[0].slice(0, 10), ['release', 'create', 'v2.0.0', calls[0][3], '--repo', 'Domestic0641/openspec-governance-kit', '--draft', '--target', 'a'.repeat(40), '--title']);
+  assert.deepEqual(calls.map((args) => args.slice(0, 2).join(' ')), ['api repos/Domestic0641/openspec-governance-kit/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'release create', 'release view', 'release edit', 'release view', 'release verify', 'release verify-asset']);
+  assert.deepEqual(calls[1].slice(0, 10), ['release', 'create', 'v2.0.0', calls[1][3], '--repo', 'Domestic0641/openspec-governance-kit', '--draft', '--target', 'a'.repeat(40), '--title']);
   assert.equal(publicationConfirmed('v2.0.0', 'yes'), true);
   assert.equal(publicationConfirmed('v2.0.0', 'YES'), true);
   assert.equal(publicationConfirmed('v2.0.0', ''), false);
   assert.equal(publicationConfirmed('v2.0.0', 'publish v2.0.0'), false);
+});
+
+test('publication stops before creating a release when its source commit is not pushed', () => {
+  const candidate = { sourceCommit: 'd'.repeat(40) };
+  assert.throws(() => ensureRemoteSource(candidate, { gh: () => { throw new Error('HTTP 422'); } }), (error) => error.code === 'release-source-not-pushed' && error.sourceCommit === candidate.sourceCommit);
+  const calls = [];
+  assert.throws(() => publishCandidate({ ...candidate, output: 'osgk-release.tar.gz', tag: 'v2.0.0' }, { gh: (args) => { calls.push(args); throw new Error('not found'); } }), /release-source-not-pushed/u);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], 'api');
 });
 
 test('release command suggests patch minor and major tags from the latest canonical tag', () => {
