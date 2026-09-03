@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { createInterface } from 'node:readline/promises';
 import { distributionPaths, parseGithubIdentity } from './toolkit-sync.mjs';
+import { resolveExecutable } from './openspec-preflight.mjs';
 
 export const DISCLOSURE_SCHEMA = 'osgk-disclosure/v1';
 export const SOURCE_IDENTITY = 'Domestic0641/openspec-governance-kit';
@@ -76,6 +77,15 @@ function containedEnv(extra = {}) {
 }
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, { encoding: 'utf8', env: containedEnv(options.env), cwd: options.cwd });
+  if (result.status !== 0) throw coded(options.code ?? 'command-failed', { status: result.status, operation: options.operation ?? command });
+  return result.stdout;
+}
+function runPortable(command, args, options = {}) {
+  if (process.platform !== 'win32' || !/\.cmd$/iu.test(command)) return run(command, args, options);
+  const tokens = [command, ...args];
+  if (tokens.some((token) => /["%!^&|<>\r\n]/u.test(token))) throw coded(options.code ?? 'command-failed', { status: null, operation: options.operation ?? command });
+  const line = `""${command}" ${args.map((token) => `"${token}"`).join(' ')}"`;
+  const result = spawnSync(process.env.COMSPEC ?? 'cmd.exe', ['/d', '/s', '/v:off', '/c', line], { encoding: 'utf8', env: containedEnv(options.env), cwd: options.cwd, windowsVerbatimArguments: true });
   if (result.status !== 0) throw coded(options.code ?? 'command-failed', { status: result.status, operation: options.operation ?? command });
   return result.stdout;
 }
@@ -151,7 +161,8 @@ function configValues(root, pattern) {
 }
 export async function qualifySource(sourceRoot, targetRoot) {
   sourceRoot = await realpath(resolve(sourceRoot));
-  if (git(sourceRoot, ['rev-parse', '--show-toplevel']).trim() !== sourceRoot) throw coded('source-not-canonical-git-root');
+  const gitTopLevel = await realpath(git(sourceRoot, ['rev-parse', '--show-toplevel']).trim());
+  if (gitTopLevel !== sourceRoot) throw coded('source-not-canonical-git-root');
   if (isWithin(sourceRoot, targetRoot) || isWithin(targetRoot, sourceRoot)) throw coded('unsafe-source-target-layout');
   const remoteNames = git(sourceRoot, ['remote']).trim().split(/\r?\n/u).filter(Boolean);
   const remoteUrls = remoteNames.flatMap((name) => [git(sourceRoot, ['remote', 'get-url', '--all', name]), git(sourceRoot, ['remote', 'get-url', '--push', '--all', name])].flatMap((value) => value.trim().split(/\r?\n/u).filter(Boolean)));
@@ -203,7 +214,8 @@ async function runCanary(sourceRoot) {
     const xdg = join(root, 'xdg'); const codex = join(root, 'codex'); const project = join(root, 'project'); await mkdir(join(xdg, 'openspec'), { recursive: true }); await mkdir(codex); await mkdir(project);
     await cp(join(sourceRoot, '.openspec-kit/config/openspec-generation/openspec/config.json'), join(xdg, 'openspec/config.json'));
     const env = { XDG_CONFIG_HOME: xdg, CODEX_HOME: codex, OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' };
-    run('openspec', ['init', project, '--tools', 'codex', '--profile', 'custom', '--no-animation', '--no-copilot-cloud'], { env, code: 'canary-init-failed' });
+    const openspec = await resolveExecutable('openspec');
+    runPortable(openspec, ['init', project, '--tools', 'codex', '--profile', 'custom', '--no-animation', '--no-copilot-cloud'], { env, code: 'canary-init-failed' });
     const expectedRoot = join(sourceRoot, '.agents/skills'); const actualRoot = join(project, '.agents/skills');
     const expected = (await readdir(expectedRoot)).filter((name)=>name.startsWith('openspec-')).sort(); const actual = (await readdir(actualRoot)).filter((name)=>name.startsWith('openspec-')).sort();
     if (JSON.stringify(actual) !== JSON.stringify(expected)) throw coded('canary-shape-mismatch');

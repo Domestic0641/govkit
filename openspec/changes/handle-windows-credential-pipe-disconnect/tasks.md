@@ -32,5 +32,5 @@
 
 ## 6. Correct Windows canonical source-root comparison
 
-- [ ] 6.1 Canonicalize Git's reported top-level path before strict source-root identity comparison, preserving every subsequent source qualification check.
-- [ ] 6.2 Extend the existing source qualification tests with equivalent Windows path spelling and distinct-root rejection, run focused validation, and return through Change Review before any superseding publication.
+- [x] 6.1 Canonicalize Git's reported top-level path before strict source-root identity comparison, preserving every subsequent source qualification check.
+- [x] 6.2 Extend the existing source qualification tests with equivalent Windows path spelling and distinct-root rejection, run focused validation, and return through Change Review before any superseding publication.

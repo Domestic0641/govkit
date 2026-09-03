@@ -6,6 +6,7 @@ import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'n
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
+import { resolveExecutable } from './openspec-preflight.mjs';
 
 export const SOURCE_IDENTITY = 'Domestic0641/openspec-governance-kit';
 export const RUNTIME_HELP = 'npm install --global @fission-ai/openspec@1.8.0';
@@ -498,9 +499,18 @@ async function runOpenSpec(sourceRoot, targetRoot, plan, operation) {
     await mkdir(resolve(env.XDG_CONFIG_HOME, 'openspec'), { recursive: true }); await mkdir(env.CODEX_HOME, { recursive: true });
     await cp(resolve(sourceRoot, '.openspec-kit/config/openspec-generation/openspec/config.json'), resolve(env.XDG_CONFIG_HOME, 'openspec/config.json'), { force: false, errorOnExist: true });
     const args = operation === 'upgrade' ? ['update', '--force', targetRoot] : ['init', targetRoot, '--tools', plan.executionPayload.selectedTools.join(','), '--profile', 'custom', '--no-animation', '--no-copilot-cloud'];
-    const result = spawnSync('openspec', args, { encoding: 'utf8', env }); if (result.status !== 0) throw coded(operation === 'upgrade' ? 'openspec-update-failed' : 'openspec-setup-failed');
+    const openspec = await resolveExecutable('openspec');
+    const result = spawnPortable(openspec, args, { encoding: 'utf8', env }); if (result.status !== 0) throw coded(operation === 'upgrade' ? 'openspec-update-failed' : 'openspec-setup-failed');
   } finally { await rm(generationHome, { recursive: true, force: true }); }
   if (canonicalize(await Promise.all(userConfigPaths.map(optionalHash))) !== canonicalize(before)) throw coded('user-configuration-changed');
+}
+
+function spawnPortable(command, args, options) {
+  if (process.platform !== 'win32' || !/\.cmd$/iu.test(command)) return spawnSync(command, args, options);
+  const tokens = [command, ...args];
+  if (tokens.some((token) => /["%!^&|<>\r\n]/u.test(token))) return { status: null, stdout: '', stderr: '' };
+  const line = `""${command}" ${args.map((token) => `"${token}"`).join(' ')}"`;
+  return spawnSync(process.env.COMSPEC ?? 'cmd.exe', ['/d', '/s', '/v:off', '/c', line], { ...options, windowsVerbatimArguments: true });
 }
 
 async function projectSkills(sourceRoot, targetRoot, plan, operation, changed) {

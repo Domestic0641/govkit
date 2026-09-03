@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
@@ -27,7 +27,7 @@ after(async () => { await rm(root, { recursive: true, force: true }); });
 test('direct source qualification accepts one canonical clean full clone without mutation', async () => {
   const target = join(root, 'qualification-target'); const before = run(source, 'git', 'count-objects', '-v');
   const qualified = await qualifySource(source, target); assert.equal(qualified.manifest.sourceCommit, run(source, 'git', 'rev-parse', 'HEAD')); assert.equal(qualified.manifest.sourceTree, run(source, 'git', 'rev-parse', 'HEAD^{tree}'));
-  assert.equal(run(source, 'git', 'count-objects', '-v'), before); assert.equal(run(source, 'git', 'status', '--porcelain=v1'), ''); assert.equal(spawnSync('test', ['-e', target]).status, 1);
+  assert.equal(run(source, 'git', 'count-objects', '-v'), before); assert.equal(run(source, 'git', 'status', '--porcelain=v1'), ''); await assert.rejects(() => lstat(target), { code: 'ENOENT' });
 });
 
 test('verified bounded source composes install, upgrade, and already-current through the incoming installer', async () => {
