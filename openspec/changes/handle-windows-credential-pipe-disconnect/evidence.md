@@ -55,3 +55,7 @@ The failed release attempt selected `v1.9.4` and completed authentication withou
 Bounded Change Review re-ran the affected four-case release slice, strict selected-change validation, and diff checks at `30d526b`; all passed. The correction is reviewed but remains local and unpublished.
 
 A non-interactive release qualification then passed all three OpenSpec phases and stopped with `ENOENT` at the npm dependency phase without publication. The generalized resolver correction is covered by focused real `openspec --version` and `npm --version` checks on Windows.
+
+## Automated Evidence 7: Native Windows fast inventory - contradicted
+
+A fresh native Windows release candidate passed all OpenSpec phases and the npm dependency phase, then failed the canonical fast-test inventory. Sanitized failures show extensionless fixture executables reported as `command_missing`, direct `npm` spawn `ENOENT`, symbolic-link creation rejected with `EPERM`, POSIX bootstrap fixtures executing without a suitable POSIX runtime, and LF-only assertions receiving CRLF text. No candidate tag was transferred or published and no external target was mutated. This evidence invalidates native Windows release readiness and opens Tasks 5.1-5.4.

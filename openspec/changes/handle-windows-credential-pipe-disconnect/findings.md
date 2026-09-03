@@ -41,3 +41,15 @@ Stage 2 finds Tasks 4.1–4.4 complete with no blocking implementation finding. 
 Bounded Change Review found no blocking issue. The correction composes the already-tested resolver and serializer rather than adding another Windows command path, preserves exact-version enforcement, and passes the affected release and authentication checks. It is stable for a fresh `v1.9.4` qualification attempt after `main` is pushed.
 
 The next qualification proved OpenSpec resolution but exposed the same `.cmd` requirement for the subsequent npm phase. The bounded correction now resolves every release-check executable, preserving direct execution for native binaries and safe serialization for Windows command scripts.
+
+## HA prerequisite finding: canonical fast inventory is not Windows-portable - blocking correction
+
+- **Observation:** A fresh native Windows release candidate passed OpenSpec, accepted-specification, active-change, and npm dependency phases, then failed the canonical fast inventory. Failures include extensionless fake OpenSpec executables resolving as `command_missing`, direct bare `npm` spawning, privileged file/directory symlink creation, POSIX launcher fixtures executed without a POSIX runtime, and LF-only documentation assertions against a CRLF checkout.
+- **Assessment:** These are test-fixture portability defects reached by the real Windows release path. Moving qualification to Linux or omitting the affected Windows-relevant tests would not satisfy the confirmed outcome.
+- **Disposition:** Same-change correction. Preserve production checks and test meaning while supplying platform-faithful Windows fixtures, explicit POSIX applicability, native command resolution, and semantic newline handling. Re-run the complete fast inventory in the fresh Windows candidate clone before publication.
+
+## Bounded Plan Review: native Windows release qualification - stable
+
+Preflight verified the complete spec-driven plan, strict validation, synchronized baseline `aa810bc`, and correction checkpoint `54a1482`. Context-integrated Stage 1 found the correction outcome-preserving and smaller than a separate change because the canonical Windows release gate is a direct prerequisite of Task 3.4. The plan retains every Windows-relevant assertion, limits platform gating to explicitly POSIX launcher cases, requires privilege-free fixtures to preserve the same identity-drift observations, and does not relax production binding or release checks.
+
+Stage 2 finds Tasks 5.1-5.4 complete and Apply-ready. Execution may change only the affected test harnesses and any shared native command-resolution seam required by them, must run focused families before the complete Windows candidate-clone inventory, and must return through Change Review. Publication, persistent execution-policy changes, and Dagster mutation remain outside this correction.

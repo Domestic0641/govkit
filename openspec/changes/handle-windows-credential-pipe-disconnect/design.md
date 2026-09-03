@@ -34,12 +34,17 @@ The real Windows `git credential fill` and release `git ls-remote` observations 
 
 An attended release may offer one explicit re-login only after evidence identifies rejection of the selected GitHub CLI credential rather than responder transport failure or general Git failure. The prompt names the same host and account route. If approved, GitHub CLI performs the login, the workflow re-discovers and requalifies the resulting identity once, and proceeds only if host and account remain stable and canonical access succeeds. Decline, unattended execution, identity drift, repeated rejection, or indeterminate failure stops. This is finite recovery, not an automatic retry or alternate authentication path.
 
+### Keep release qualification platform-faithful
+
+The release candidate clone must run the same safety inventory on native Windows. Test executables must use the repository's Windows PATH/PATHEXT and restricted command-script launch contract instead of extensionless POSIX fixtures or direct bare npm spawning. Identity-drift fixtures must retain their observable filesystem-identity change without requiring Windows symbolic-link privilege; POSIX launcher behavior remains covered only where a POSIX runtime is actually available. Text-contract assertions compare semantic line boundaries across LF and CRLF. These are fixture and harness corrections, not skips of Windows-relevant behavior or relaxations of production validation.
+
 ## Risks / Trade-offs
 
 - **Containing a disconnect could hide the immediate socket symptom:** Git still receives no credential and returns the existing controlled acquisition failure; only the unhandled process crash is suppressed.
 - **Linux cannot reproduce every named-pipe detail:** injected transport-policy proof plus the existing real round trip is proportional, and native Windows HA closes the platform-specific gap.
 - **Re-login could conceal a transport defect:** it is offered only for classified credential rejection. Named-pipe/helper failure remains a distinct terminal error and must never trigger login.
 - **A repaired login could select another identity:** rediscovery must preserve the same host/account and reject drift before any release access or publication step.
+- **Platform adaptations could hide a real failure:** retain every Windows-relevant assertion and gate only tests whose subject is explicitly the POSIX launcher; require the complete canonical fast inventory to pass in the fresh Windows candidate clone.
 
 ## Migration Plan
 

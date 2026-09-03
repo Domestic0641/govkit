@@ -22,3 +22,10 @@
 - [x] 4.2 Classify credential rejection separately from responder transport and general Git failures; in an attended release offer one explicit same-host/account re-login, then rediscover and requalify once while refusing decline, unattended use, identity drift, repeated rejection, and indeterminate failure.
 - [x] 4.3 Extend the existing authentication and release-command tests for native-safe helper invocation, finite re-login recovery, distinct terminal failures, cleanup, and secret-safe output; run only the affected focused cases plus strict structural checks.
 - [x] 4.4 Return the corrected delivery through Change Review before any superseding publication or Task 3.4 Human Acceptance.
+
+## 5. Correct native Windows release qualification
+
+- [ ] 5.1 Make OpenSpec and npm test executables use native Windows-resolvable command launchers while preserving exact executable-identity and diagnostic assertions.
+- [ ] 5.2 Replace privilege-dependent Windows symbolic-link fixtures with platform-faithful, privilege-free identity-drift fixtures; run POSIX-bootstrap cases only with an actual POSIX runtime and preserve their Linux/macOS coverage.
+- [ ] 5.3 Make documentation and policy text assertions treat LF and CRLF as equivalent semantic line boundaries without weakening their required-content checks.
+- [ ] 5.4 Run focused corrected families and the complete canonical fast-test inventory from a fresh Windows candidate clone, record sanitized evidence, and return through Change Review before publication.
