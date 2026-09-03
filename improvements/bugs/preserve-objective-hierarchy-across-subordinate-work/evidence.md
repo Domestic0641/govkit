@@ -207,6 +207,45 @@ This is a positive control for successful subordination: the objective,
 uncertainty, proof, and correction stayed bounded to the supported Windows
 path while unrelated limitations remained visible but nonblocking.
 
+## Source-free verification correction
+
+The `install-or-upgrade-without-checkout` change provides a qualified later
+comparison. Its owner-confirmed production direction was minimal authenticated
+Git acquisition with two public entry points and preservation of the existing
+incoming installer's authority. Plan Review compared full-clone, archive, and
+new-release-artifact alternatives and retained the smallest complete
+production route.
+
+The subordinate Evidence Plan nevertheless required every supported,
+refused, cancellation, interruption, and post-write-failure result to be
+replayed through disposable source-free repositories. Delivery commit
+`201b46f` therefore added a broad composed wrapper journey while existing
+incoming-installer integration tests already protected most unchanged target
+classification, failure, checkpoint, replay, and recovery semantics. The
+reviewed plan, rather than execution invention, supplied that completeness
+standard.
+
+Owner review identified the mismatch and the proportionality correction at
+`225eb68` retained focused acquisition and adapter risks, one complete external
+install handoff, and one installed upgrade followed by `already-current`.
+Unchanged semantic coverage returned to the installer-engine family, and
+broader execution now requires a named changed shared or release boundary. The
+change records are available in
+[`openspec/changes/install-or-upgrade-without-checkout/`](../../../openspec/changes/install-or-upgrade-without-checkout/).
+
+This trace corroborates **intra-change implicit promotion**: subordinate proof
+acquired a locally complete objective after the production route had been
+minimized. It also shows a successful owner-directed reset before Human
+Acceptance. Its applicability to this packet is deliberately limited. No
+separate child objective, independent production capability, persistent
+service, expanded mutation authority, or cumulative series of implementation
+corrections was created. The trace therefore does not strengthen the packet's
+non-proof provenance claim as directly as the resolver or advisory-authority
+incidents. Its primary durable owner is the
+`proportional-test-evidence-architecture` packet; here it supplies adjacent
+evidence that objective comparison must include subordinate completeness, not
+only production architecture.
+
 ## Supported failure taxonomy
 
 Repository evidence directly supports:
@@ -294,8 +333,8 @@ to that simpler method.
 
 - This evidence includes one high-quality RDP/DNS sequence with two related
   objective-drift forms, one direct advisory-authority incident, one
-  compatibility stress case, and one positive control. It is not prevalence
-  evidence.
+  compatibility stress case, one positive control, and one qualified product-
+  verification correction trace. It is not prevalence evidence.
 - Repository history proves planning, implementation, correction, removal, and
   preserved evidence. It cannot independently prove that no out-of-band host
   action occurred; the no-live-effect statement is bounded to the reviewed
