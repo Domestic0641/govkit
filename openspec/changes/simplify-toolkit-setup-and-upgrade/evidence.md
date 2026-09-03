@@ -400,3 +400,56 @@ and the observed harness/extension confusion. Strict OpenSpec validation and
 `git diff --check` pass; the unchanged delta specifications and prior archive-
 applicability result remain valid. The owner's `go` also authorizes execution
 of this exact corrected plan and its return to the originating Change Review.
+
+## Canonical installation-guide execution
+
+Execution adds `.openspec-kit/docs/install-or-upgrade.md` as the single user
+procedure. It starts with the Git, Node, GitHub CLI, authentication, OpenSpec,
+repository, Codex, and Pi prerequisites, then routes five visible target
+states: new project, existing uninstalled project, ordinary installed upgrade,
+missing/obsolete-launcher recovery, and refusal. Fresh targets use `install`;
+existing installations use `upgrade`, including the exact external-bundle
+command whose absence caused the Dagster failure. Bash and PowerShell examples
+share the same verified release, `--prepare`, disclosure, remote-effect, and
+recovery boundaries.
+
+The root README is now a short user/maintainer router. Installed Getting
+Started begins after installation; the installed README, Pi package guide, and
+OpenSpec integration guide link to the canonical procedure. Maintainer
+`docs/README.md` and `docs/toolkit-setup.md` state their source-maintenance
+audience, and the competing `docs/getting-started.md` is removed. The existing
+`.openspec-kit/` distribution declaration includes the new guide without a new
+special-case entry.
+
+The producer evaluated the complete path in context from the root README to a
+chosen scenario and from an installed repository to first use. The audience,
+prerequisites, decision points, commands, expected results, refusal boundaries,
+and next actions are explicit without requiring knowledge from the prior
+discussion. Focused documentation/distribution tests pass 6 of 6; repository
+search finds release-download and updater install/upgrade commands only in the
+canonical guide and no stale procedural link to the removed maintainer path.
+The test inventory, strict OpenSpec validation, and `git diff --check` pass.
+
+Automatic Change Review used execution checkpoint `14ccca4` and the stable
+corrected plan at `b9d6157` as its baseline. Preflight classified the return as
+bounded and context-integrated because it changes documentation organization,
+links, one focused test owner, and evidence only; runtime behavior,
+specifications, permissions, and external effects remain unchanged.
+
+Stage 1 found no critical issue, warning, or suggestion. The canonical guide
+contains the complete prerequisites and each distinct user scenario, including
+the exact missing-launcher recovery that the Dagster observation disproved in
+the former page. The root and installed READMEs route rather than duplicate;
+installed Getting Started begins after installation; maintainer pages identify
+their audience; the Pi and OpenSpec references resolve to the canonical user
+owner; and the release bundle includes the new guide through the existing
+distribution boundary. All 56 tasks are complete, 13 focused documentation,
+distribution, and bundle checks pass, and strict OpenSpec validation and `git
+diff --check` pass.
+
+Stage 2 accepts the correction with no further change. Prior implementation,
+platform, publication, and Human Acceptance evidence remains applicable. The
+owner's documented information architecture and the real missing-launcher
+recovery path are now satisfied, so the change is again technically stable and
+acceptance-ready for Change Complete. No push, publication, external repository
+mutation, package operation, or archive occurred.

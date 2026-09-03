@@ -1,5 +1,9 @@
 # OSGK setup and recovery
 
+This is a maintainer explanation of the updater's architecture, ownership, and
+failure boundaries. It is not a user procedure. Users should follow the
+canonical [installed install-or-upgrade guide](../.openspec-kit/docs/install-or-upgrade.md).
+
 One release bundle and one Node updater own installation, recovery, and
 upgrade on Windows and Linux. GitHub CLI selects and authenticates the exact
 stable immutable release and verifies the downloaded asset. The bundle's
@@ -52,7 +56,8 @@ writes v3 state as part of the proposed upgrade. No ancestry reconstruction is
 used. Unknown development sources and divergent installations require manual
 migration.
 
-If an installed launcher is missing or obsolete, use the short external
-release-bundle route in [Getting Started](getting-started.md). Temporary
-download material is updater-owned and removed after success; a retained
-worktree path is intentional recovery evidence after failure.
+When an installed launcher is missing or obsolete, the canonical user guide
+routes the verified release bundle to the updater's `upgrade` action. The
+`install` action remains limited to targets without managed OSGK content.
+Temporary download material is updater-owned and removed after success; a
+retained worktree path is intentional recovery evidence after failure.

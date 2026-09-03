@@ -6,6 +6,10 @@ OpenSpec Governance Kit source repository. The
 different kinds of documentation belong in this unusual project-and-kit
 worktree.
 
+Documentation under `docs/` is for maintainers of this source repository.
+Documentation for people using OSGK in their projects belongs under
+`.openspec-kit/`; begin with the [installed Kit overview](../.openspec-kit/README.md).
+
 ## Maintain this repository
 
 | Need | Start here |
@@ -34,8 +38,9 @@ worktree.
 | Configure isolated Stage 1 reviewers and documentation fresh readers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Inspect deterministic Plan Review structure without granting authority | [Governance qualification guide](../.openspec-kit/docs/governance-qualification.md) |
-| Follow exact commands for local creation/install, existing install, or current upgrade | [Governance Kit getting-started guide](getting-started.md) |
-| Diagnose installation, upgrade, already-current, refusal, or recovery | [Toolkit setup reference](toolkit-setup.md) |
+| Install, upgrade, or recover OSGK as a user | [Canonical installed guide](../.openspec-kit/docs/install-or-upgrade.md) |
+| Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |
+| Maintain installation, upgrade, and recovery architecture | [Toolkit setup reference](toolkit-setup.md) |
 | Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
 | Find closed roadmap-review episodes | [Roadmap review archive index](../roadmaps/reviews/README.md) |
 

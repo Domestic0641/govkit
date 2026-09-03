@@ -85,7 +85,7 @@
 
 ## 12. Establish one canonical user installation route
 
-- [ ] 12.1 Add `.openspec-kit/docs/install-or-upgrade.md` as the complete user-owned decision guide for prerequisites, compatible Codex/Pi harnesses, Pi extension setup, new and existing installation, ordinary upgrade, missing-launcher recovery, refusal, and paired platform commands.
-- [ ] 12.2 Make the root README a concise audience router, make installed Getting Started a post-install usage guide, remove `docs/getting-started.md`, and update every directly related README, Pi, setup, and index reference to the canonical guide without duplicating its procedure.
-- [ ] 12.3 Keep `docs/` maintainer-only, add the canonical guide to the distribution, and update focused documentation tests to prove ownership, links, scenario separation, and the external-bundle `upgrade` recovery command.
-- [ ] 12.4 Apply the in-context writing evaluation and run focused documentation/distribution tests, link and retired-route checks, test inventory validation, strict OpenSpec validation, and `git diff --check`.
+- [x] 12.1 Add `.openspec-kit/docs/install-or-upgrade.md` as the complete user-owned decision guide for prerequisites, compatible Codex/Pi harnesses, Pi extension setup, new and existing installation, ordinary upgrade, missing-launcher recovery, refusal, and paired platform commands.
+- [x] 12.2 Make the root README a concise audience router, make installed Getting Started a post-install usage guide, remove `docs/getting-started.md`, and update every directly related README, Pi, setup, and index reference to the canonical guide without duplicating its procedure.
+- [x] 12.3 Keep `docs/` maintainer-only, add the canonical guide to the distribution, and update focused documentation tests to prove ownership, links, scenario separation, and the external-bundle `upgrade` recovery command.
+- [x] 12.4 Apply the in-context writing evaluation and run focused documentation/distribution tests, link and retired-route checks, test inventory validation, strict OpenSpec validation, and `git diff --check`.

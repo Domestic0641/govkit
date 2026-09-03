@@ -6,51 +6,20 @@ and remaining decisions. The owner normally asks for an outcome; the kit
 selects and continues the applicable lifecycle while stopping whenever human
 authority, judgment, or acceptance is required.
 
-This copy is already installed in the current project. Its first operational
-entry point is the repository-bound upgrade launcher.
+This copy is already installed in the current project.
 
-## Use Codex or Pi
+## Choose what you need
 
-OSGK supports Codex and Pi. Codex uses the installed repository-local
-workflows under `.agents/skills/`. Pi additionally requires the separately
-installed, user-level OSGK Pi extension. Installing or upgrading this project
-does not install or upgrade that extension.
+- [Install, upgrade, or recover OSGK](docs/install-or-upgrade.md) — check every
+  prerequisite, choose Codex or Pi, and follow the procedure for your target's
+  current state.
+- [Get started using OSGK](docs/getting-started.md) — begin governed work after
+  installation.
+- [Pi package guide](pi/package/README.md) — understand the separately
+  installed Pi extension and its bounded tools.
 
-If you use Pi, run the compatibility preflight from this repository and follow
-the exact version-pinned instruction it prints:
-
-```sh
-node .openspec-kit/bin/pi-compatibility-preflight.mjs
-```
-
-The check reports when Pi is unavailable, the extension is current, or an
-explicit install or upgrade is required. Pi also requires project trust and an
-authenticated `openai-codex` provider. See the [Pi package guide](pi/package/README.md)
-before installing the extension.
-
-## Upgrade or confirm this project
-
-From the repository root, run:
-
-```sh
-./osgk upgrade
-```
-
-On Windows:
-
-```powershell
-.\osgk.cmd upgrade
-```
-
-The updater verifies current OSGK-managed bytes, prepares the deterministic
-change in an isolated worktree, and asks once before pushing its exact branch
-and opening a pull request. `--prepare` guarantees no remote effect. An exact
-current release returns `already-current` without writes. If recognition fails,
-follow the installed [upgrade and recovery orientation](docs/getting-started.md).
-
-The supported source release is the newest canonical stable immutable GitHub Release, selected automatically.
-The project does not need a retained Governance Kit source checkout, package,
-or registry identity.
+This README is an overview. The linked install-or-upgrade guide is the single
+canonical user procedure and owns its commands and recovery paths.
 
 ## How the agent activates the kit
 
@@ -127,11 +96,10 @@ the complete governing rules.
 
 ## Install the Kit in another project
 
-This installed copy is not an installation source. Use the [canonical source
-repository Getting Started guide](https://github.com/Domestic0641/openspec-governance-kit/blob/main/docs/getting-started.md)
-to create and install into a new project or install into an existing
-repository. Unrelated uncommitted project work may remain; managed overlap
-still stops. Do not edit installed Kit files to perform setup or repair.
+This installed copy is not an installation source. Use the canonical
+[install-or-upgrade guide](docs/install-or-upgrade.md) to select and verify a
+release bundle for another project. Do not edit installed Kit files to perform
+setup or repair.
 
 ## Use focused reference material
 

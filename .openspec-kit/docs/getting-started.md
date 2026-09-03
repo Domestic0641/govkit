@@ -1,41 +1,56 @@
-# Upgrade this installed Governance Kit
+# Get started using OSGK
 
-From the repository root, run the platform-native launcher:
+This guide begins after OSGK is installed in your project. For prerequisites,
+compatible Codex and Pi harnesses, installation, upgrade, or recovery, use the
+canonical [install-or-upgrade guide](install-or-upgrade.md).
 
-```sh
-./osgk upgrade
-```
+## Ask for the outcome you need
 
-```powershell
-.\osgk.cmd upgrade
-```
+Describe the result in ordinary language. The agent first decides whether you
+are asking a question, providing feedback, operating an accepted project
+capability, or changing the project.
 
-Add `--prepare` to guarantee no remote effect. The updater verifies current
-OSGK-managed bytes, creates an isolated branch and worktree, validates and
-commits the deterministic upgrade, then asks once before pushing and opening a
-pull request. It does not require a clean active checkout unless uncommitted
-work changes an OSGK-managed path or the managed `AGENTS.md` block.
+Questions and ordinary operations do not create an OSGK development phase.
+Work that changes source, architecture, specifications, governing policy,
+workflows, or deployment contracts enters the governed lifecycle.
 
-Managed drift is reported by exact path and is never silently repaired.
-Project-owned files and the content around the marked `AGENTS.md` block remain
-owned by the project. Rewritten Git history does not invalidate matching
-current state.
+## Follow the lifecycle
 
-If this launcher is missing or unusable, follow the canonical
-[install/recovery route](https://github.com/Domestic0641/openspec-governance-kit/blob/main/docs/getting-started.md).
+For a project change, OSGK keeps the target, authority, scope, evidence,
+checkpoint, and next decision visible. Most work uses these owner actions:
 
-## Use the installed project with Pi
+1. **Change Initiate** turns one authorized outcome into a complete plan.
+2. **Plan Review** challenges that plan before implementation.
+3. **Change Execute** implements and proves the stable plan.
+4. **Change Review** checks delivery and presents any Human Acceptance items.
+5. **Change Complete** synchronizes specifications and archives an accepted
+   change.
 
-Codex uses the repository-local workflows installed under `.agents/skills/`.
-Pi additionally requires the user-level OSGK Pi extension; project install and
-upgrade never change that package automatically. From the repository root,
-check the exact compatible version and follow the command printed when action
-is required:
+Use **Roadmap Develop** first when one strategic objective genuinely requires
+multiple sequenced changes. Use **Improvement Capture** when you want to
+preserve an evidence-backed opportunity without authorizing implementation.
 
-```sh
-node .openspec-kit/bin/pi-compatibility-preflight.mjs
-```
+The agent continues through automatic review handoffs. It returns control when
+the requested result is complete, one exact approval or human judgment remains,
+or a concrete blocker prevents safe progress.
 
-Before review, trust the project in Pi and authenticate the `openai-codex`
-provider. The [Pi package guide](../pi/package/README.md) explains the
-extension's tools, installation boundary, and removal command.
+## Know what you control
+
+Planning approval does not authorize implementation. Passing tests does not
+substitute for Human Acceptance. Acceptance does not authorize completion,
+publication, deployment, or another external effect unless you grant that
+authority explicitly.
+
+Each final handoff states the current lifecycle position, checkpoint, and one
+eligible next action. You can ask a question at any time without changing the
+active phase or granting new authority.
+
+## Find detailed guidance
+
+- [Kit overview](../README.md) — owner workflow and primary references.
+- [Governance](../GOVERNANCE.md) — authority, routing, declarations, stops, and
+  handoffs.
+- [Install or upgrade](install-or-upgrade.md) — the single user procedure for
+  setup, upgrade, recovery, compatible harnesses, and the Pi extension.
+- [Improvement proposals](improvement-proposals.md) — capture and disposition
+  an opportunity without silently creating roadmap or change scope.

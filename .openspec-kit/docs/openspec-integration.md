@@ -78,7 +78,7 @@ The current `osgk` install and recognized-current upgrade paths project the
 canonical `osgk-*` skills into qualified selected-tool roots. They deduplicate
 shared roots, verify projection hashes, and remove only a verified managed
 projection. They do not mutate global tool configuration. Use the installed
-[install and upgrade page](getting-started.md) to reach the canonical
+[install and upgrade page](install-or-upgrade.md) to reach the canonical
 repository's complete target qualification, approval, checkpoint, and recovery
 instructions.
 

@@ -20,8 +20,9 @@ qualitative model guidance, not a timer or frequency guarantee. Isolated Stage
 1 and Fresh Reader sessions disable extensions and retain only their fixed
 role prompts, so they do not inherit this guidance.
 
-From the compatible OSGK project, ask its preflight whether this user-level
-package needs installation or upgrade:
+Follow the project's canonical [install-or-upgrade guide](../../docs/install-or-upgrade.md)
+for harness prerequisites and project setup. From the compatible OSGK project,
+ask its preflight whether this user-level package needs installation or upgrade:
 
 ```sh
 node .openspec-kit/bin/pi-compatibility-preflight.mjs

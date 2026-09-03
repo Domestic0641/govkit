@@ -6,61 +6,32 @@ completing AI-assisted software changes. It keeps scope, authority, evidence,
 and remaining owner decisions visible while letting you ask for outcomes in
 ordinary language.
 
-## Understand how it works
-
 The Kit separates strategy, change planning, execution, review, Human
 Acceptance, and completion. The agent selects the applicable workflow and
-stops when your authority or judgment is required. Start with the installed
-[Kit overview](.openspec-kit/README.md) for the owner workflow and primary
-actions. Read the [Governance contract](.openspec-kit/GOVERNANCE.md) for exact
-authority, lifecycle, and handoff rules.
+stops when your authority or judgment is required. OSGK supports Codex and Pi.
 
-## Use a compatible agent harness
+## Use OSGK in a project
 
-OSGK supports Codex and Pi. Codex uses the repository-local workflows under
-`.agents/skills/`. Pi requires the separately installed, user-level OSGK Pi
-extension in addition to the files installed in each project; project setup
-checks compatibility but does not install or upgrade that extension.
+- [Install or upgrade OSGK](.openspec-kit/docs/install-or-upgrade.md) — check
+  prerequisites and choose the exact fresh-install, ordinary-upgrade, or
+  recovery procedure for Codex or Pi.
+- [Get started using OSGK](.openspec-kit/docs/getting-started.md) — begin work
+  after installation.
+- [Installed Kit overview](.openspec-kit/README.md) — understand the owner
+  workflow and primary actions.
 
-After installing OSGK in a project, follow the [Pi extension installation
-steps](docs/getting-started.md#install-the-pi-extension) if you use Pi. Codex
-users do not need the Pi extension.
+User documentation belongs under `.openspec-kit/` because that directory is
+distributed into projects that use OSGK.
 
-## Install or upgrade
+## Maintain OSGK
 
-Prerequisites are Git, GitHub CLI access to the private canonical repository,
-Node.js 20 or newer, and exact OpenSpec 1.8.0. The Kit is not published to an
-npm registry, and installation does not require a retained source checkout.
+- [Maintainer documentation index](docs/README.md) — find source architecture,
+  release, testing, and maintenance guidance.
+- [Governance contract](.openspec-kit/GOVERNANCE.md) — understand authority,
+  lifecycle, and handoff rules shared with installed projects.
 
-Choose the option that matches your project:
-
-1. **Create a project and install.** Create and commit the project baseline.
-2. **Install into an existing project.** Use its existing committed base; unrelated uncommitted work may remain.
-3. **Upgrade an installed project.** From that repository, run:
-
-   ```sh
-   ./osgk upgrade
-   ```
-
-   On Windows, run `.\osgk.cmd upgrade`.
-
-Installation and launcher recovery use the same verified GitHub Release bundle
-described in [Get started with the Governance Kit](docs/getting-started.md).
-Setup prepares an isolated branch and asks once before the branch push and pull
-request; it does not mutate the active branch.
-
-## Find the right guide
-
-- [Getting Started](docs/getting-started.md) — prerequisites and exact install
-  or upgrade commands.
-- [Toolkit Setup](docs/toolkit-setup.md) — authentication, release verification,
-  target classification, approval, failure, cleanup, and recovery.
-- [Installed Kit README](.openspec-kit/README.md) — use and upgrade the Kit in
-  a project that already contains it.
-- [Documentation index](docs/README.md) — maintain this source repository or
-  find specifications, roadmaps, standards, and evidence.
-
-## Maintain this repository
+Maintainer documentation belongs under `docs/`. It explains this source
+repository and is not a second installation manual.
 
 Read [AGENTS.md](AGENTS.md) before changing the Kit. The distributable payload
 is selected by [`.openspec-kit/distribution.txt`](.openspec-kit/distribution.txt).
