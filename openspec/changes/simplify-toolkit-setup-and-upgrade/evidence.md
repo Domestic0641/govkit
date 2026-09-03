@@ -333,3 +333,37 @@ authorized immutable Windows publication route. The final `v1.9.14` candidate
 is intentionally unpublished; publication, merge, repository-setting changes,
 and further external mutation remain outside this review. The change is
 technically stable and acceptance-ready for Change Complete.
+
+## Review Finding 2: compatible-harness installation guidance
+
+After acceptance, the owner identified that the root README mentioned Pi only
+as optional and the installation guide did not tell users that Codex and Pi are
+the compatible harnesses or how a Pi user installs the required separate
+extension. Stage 2 accepted this as a blocking documentation omission within
+the existing setup outcome and documentation plan. The correction adds concise
+Codex/Pi orientation to the root and installed READMEs, adds an explicit Pi
+extension section to canonical Getting Started, and mirrors the operational
+check in installed upgrade guidance. It preserves the accepted boundary: the
+project protocol owns the exact compatible versions, the read-only preflight
+prints the pinned command, and OSGK never changes user-level Pi packages,
+credentials, or trust automatically.
+
+The producer evaluated the revised documentation in context from the human
+front door through installation and installed use. A reader can identify the
+two supported harnesses, distinguish Codex's repository-local workflow from
+Pi's user-level extension, find the compatibility command before acting, and
+see the package, credential, and trust boundaries. Focused documentation and
+distribution tests passed 5 of 5, the test inventory and strict OpenSpec
+validation passed, and `git diff --check` reported no error.
+
+Automatic bounded Change Review inspected the four documentation entry points
+and this evidence record against the accepted Pi distribution requirement and
+documentation plan. Stage 1 found no critical issue, warning, or suggestion:
+the root README identifies both compatible harnesses before setup, canonical
+Getting Started owns the complete Pi extension installation sequence, and the
+installed pages provide the local action and link without copying the
+protocol-owned version. Stage 2 accepts the correction with no further change.
+The prior automated evidence and Human Acceptance remain applicable because
+the correction changes guidance only and introduces no runtime, package, trust,
+credential, publication, or external-target effect. The delivery is again
+technically stable and acceptance-ready for Change Complete.

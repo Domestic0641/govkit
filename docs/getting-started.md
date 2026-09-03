@@ -4,6 +4,11 @@ OSGK uses Git, Node.js 20 or newer, GitHub CLI 2.99 or newer, and OpenSpec
 1.8.0. Authenticate `gh` with access to
 `Domestic0641/openspec-governance-kit` before setup.
 
+OSGK supports Codex and Pi as agent harnesses. Codex discovers the installed
+repository-local workflows under `.agents/skills/`. Pi users must also install
+the OSGK Pi extension at user scope; installing OSGK into a project does not
+install or upgrade that extension.
+
 ## Upgrade an installed repository
 
 Run this from the repository:
@@ -81,5 +86,32 @@ An existing target must be a Git repository with a commit and one unambiguous
 GitHub remote. For a new target, initialize and commit its project baseline
 first. Installation is also prepared as a pull request; the active branch is
 not mutated.
+
+## Install the Pi extension
+
+Skip this section when using Codex only. To use Pi with an installed OSGK
+project, first install the project change and then run this compatibility check
+from the repository root:
+
+```sh
+node .openspec-kit/bin/pi-compatibility-preflight.mjs
+```
+
+The project protocol owns the required Pi and extension versions. When the
+extension is absent or outdated, the check prints the exact version-pinned
+command to run, such as `pi install <canonical-source>@<required-tag>`. Run
+that printed command explicitly; OSGK never changes user-level Pi packages,
+credentials, or project trust automatically. A current extension needs no
+action.
+
+Before a Pi review, also ensure the project is trusted in Pi and the
+`openai-codex` provider is authenticated. To remove the extension later, run:
+
+```sh
+pi remove git:github.com/Domestic0641/openspec-governance-kit
+```
+
+See the [Pi package guide](../.openspec-kit/pi/package/README.md) for the
+extension's bounded tools and security model.
 
 See [setup and recovery](toolkit-setup.md) for ownership and failure behavior.

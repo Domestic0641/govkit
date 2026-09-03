@@ -15,13 +15,22 @@ stops when your authority or judgment is required. Start with the installed
 actions. Read the [Governance contract](.openspec-kit/GOVERNANCE.md) for exact
 authority, lifecycle, and handoff rules.
 
+## Use a compatible agent harness
+
+OSGK supports Codex and Pi. Codex uses the repository-local workflows under
+`.agents/skills/`. Pi requires the separately installed, user-level OSGK Pi
+extension in addition to the files installed in each project; project setup
+checks compatibility but does not install or upgrade that extension.
+
+After installing OSGK in a project, follow the [Pi extension installation
+steps](docs/getting-started.md#install-the-pi-extension) if you use Pi. Codex
+users do not need the Pi extension.
+
 ## Install or upgrade
 
 Prerequisites are Git, GitHub CLI access to the private canonical repository,
 Node.js 20 or newer, and exact OpenSpec 1.8.0. The Kit is not published to an
 npm registry, and installation does not require a retained source checkout.
-Pi is optional. If you use Pi, setup checks whether the separately installed
-OSGK extension is absent, outdated, or current and prints the exact action.
 
 Choose the option that matches your project:
 

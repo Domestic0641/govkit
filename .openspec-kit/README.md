@@ -9,6 +9,25 @@ authority, judgment, or acceptance is required.
 This copy is already installed in the current project. Its first operational
 entry point is the repository-bound upgrade launcher.
 
+## Use Codex or Pi
+
+OSGK supports Codex and Pi. Codex uses the installed repository-local
+workflows under `.agents/skills/`. Pi additionally requires the separately
+installed, user-level OSGK Pi extension. Installing or upgrading this project
+does not install or upgrade that extension.
+
+If you use Pi, run the compatibility preflight from this repository and follow
+the exact version-pinned instruction it prints:
+
+```sh
+node .openspec-kit/bin/pi-compatibility-preflight.mjs
+```
+
+The check reports when Pi is unavailable, the extension is current, or an
+explicit install or upgrade is required. Pi also requires project trust and an
+authenticated `openai-codex` provider. See the [Pi package guide](pi/package/README.md)
+before installing the extension.
+
 ## Upgrade or confirm this project
 
 From the repository root, run:
