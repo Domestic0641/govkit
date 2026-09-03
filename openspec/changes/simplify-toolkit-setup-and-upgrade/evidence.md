@@ -224,6 +224,18 @@ across Windows and Linux and extends dirty-scope checking to both managed root
 launchers. `v1.9.11` remains valid for block transformation but is not accepted
 because of the cross-platform line-ending churn; it must be superseded.
 
+Dagster preparation with immutable `v1.9.12` succeeded from committed base
+`a74d86d49d584ef82a724a0baf7f3db2ba076dfd`. It produced isolated branch
+`osgk/upgrade-1.9.12-eb578a`, worktree
+`C:\Users\millard1\AppData\Local\Temp\osgk-upgrade-Fd6Cs1`, and commit
+`486ab5afc9c44bf63905afb65ea38cf6d1401133`, with exactly the 17 intended
+changed paths. Independent comparison showed identical ordinary and
+`--ignore-space-at-eol` numstats, proving no hidden line-ending-only churn.
+The active Dagster checkout remained clean on `master`; no branch was pushed
+and no pull request was created. This passes the objective Dagster preparation
+observation. Explicit owner acceptance of the prepared result, the new-repo
+installation observation, and affected native Linux proof remain pending.
+
 The owner subsequently confirmed that the restored interaction must continue
 through the former separate publication question. After an interactive release
 type is selected and the candidate is built, both native wrappers now disclose
