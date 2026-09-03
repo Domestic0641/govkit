@@ -357,6 +357,43 @@ claims. It does not establish that test count, fixture use, or integration
 testing is wasteful. The focused security checks protect distinct new risks,
 and native platform and Human Acceptance limitations remain open.
 
+## Native Windows verification-cost trace
+
+A later native Windows release and installation trace materially strengthens
+the cost and trigger evidence for the same bootstrap and Toolkit Sync family.
+Two release qualifications spent about 24 to 28 seconds preparing the Pi
+runtime dependencies and about 107 to 113 seconds running the declared fast
+tests. These timings describe one Windows environment and include dependency
+and process cost; they are not cross-platform benchmarks.
+
+The owner then exercised the released bootstrap against a clean, substantial
+installed project. Target assessment remained behind one broad progress
+message for several minutes before the approval prompt. The owner terminated
+the process, and read-only verification confirmed that the target remained
+clean and at its original commit. Diagnosis found that predecessor
+verification could examine up to 10,000 commits while launching several Git
+processes for each candidate, followed by separate Git comparisons for managed
+files. This was a product-path defect discovered through Human Acceptance, not
+proof that repository safety or predecessor validation should be removed.
+
+The correction trace also exposes the verification trade-off. The composed
+bootstrap install, upgrade, and `already-current` fixture ran twice at about
+451 and 455 seconds. A clean-install bootstrap case took about 114 seconds; a
+repeat measured about 14.2 seconds in target assessment alone and failed its
+new timing expectation. By comparison, a focused structural regression check
+for the 10,000-commit and per-file subprocess pattern completed in about 0.3
+milliseconds. The focused result shows that the pathological mechanism can be
+protected cheaply, while the complete journey retains separate value for the
+real wrapper, installation, approval, and checkpoint contract.
+
+This is exploratory correction evidence rather than final comparative proof.
+The correction was still in progress when captured, so it does not establish
+the final assessment or end-to-end runtime. It supports three narrower
+conclusions: recurring cost must include setup and subprocess work; an
+expensive complete journey needs an intentional integration or release
+trigger; and a focused check should protect a localized regression when it can
+do so without displacing the complete supported-path check.
+
 ## Bounded family decision pass
 
 This follow-up used the merged inventory rather than recounting the suite. The

@@ -134,6 +134,17 @@ Current measurements and their limitations are preserved in
   for unchanged behavior. This corroborates the proposed family-level account;
   it does not make the focused identity, containment, redaction, target-lease,
   platform, or cleanup checks disproportionate.
+- A later native Windows release and installation trace made the recurring
+  cost concrete. Release qualification spent about 24 to 28 seconds preparing
+  Pi dependencies and about 107 to 113 seconds in the declared fast tier. A
+  composed bootstrap journey ran twice at about 451 and 455 seconds, while a
+  clean-install case took about 114 seconds. Human Acceptance then exposed
+  several minutes of silent pre-approval target assessment caused by a broad
+  history walk and repeated Git subprocesses. During the unfinished
+  correction, a focused structural check for that pathological mechanism ran
+  in about 0.3 milliseconds. This one-environment trace does not decide test
+  removal or final tier membership; it strengthens the case for separating
+  cheap regression protection from intentionally triggered end-to-end proof.
 
 ## Decision-apparatus promotion
 
