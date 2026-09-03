@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compatibilityManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog } from '../scripts/osgk-release-bundle.mjs';
+import { compatibilityManifest, currentReleaseManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog } from '../scripts/osgk-release-bundle.mjs';
 import { calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
@@ -24,6 +24,13 @@ test('historical manifest uses current bytes, modes, block, and no ancestry meta
   assert.match(value.agentsBlock.sha256, /^[0-9a-f]{64}$/);
   assert.ok(value.managedFiles.every(({ type, sha256 }) => type === 'regular-file' && /^[0-9a-f]{64}$/.test(sha256)));
   assert.equal('checkpoint' in value, false);
+});
+
+test('current manifest hashes the exact archived managed block bytes', async () => {
+  const manifest = await currentReleaseManifest(process.cwd(), { tag: 'v1.9.10' });
+  const block = manifest.managedFiles.find(({ path }) => path === manifest.agentsBlock.source);
+  assert.ok(block);
+  assert.equal(manifest.agentsBlock.sha256, block.sha256);
 });
 
 test('release publication uses one platform-neutral immutable GitHub sequence', () => {

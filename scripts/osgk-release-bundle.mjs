@@ -113,7 +113,7 @@ export async function currentReleaseManifest(root, { tag, sourceCommit } = {}) {
   const paths = text(root, ['ls-files', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).split(/\r?\n/u).filter(Boolean).filter((path) => path !== '.openspec-kit/install-state.json').sort();
   const managedFiles = [];
   for (const path of paths) managedFiles.push(await fileManifest(root, path));
-  const blockBytes = Buffer.from((await readFile(resolve(root, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd(), 'utf8');
+  const blockBytes = await readFile(resolve(root, '.openspec-kit/templates/agents-block.md'));
   const catalog = supportedCompatibilityCatalog(root);
   return validateReleaseManifest({
     schema: MANIFEST_SCHEMA,

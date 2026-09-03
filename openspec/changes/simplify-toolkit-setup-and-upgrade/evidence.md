@@ -184,6 +184,19 @@ patch `v1.9.8`, minor `v1.10.0`, and major `v2.0.0`, and displayed the exact
 cancelled at the prompt, so it created no candidate, tag, or release effect.
 Affected Linux proof and Human Acceptance remain pending under task 11.5.
 
+Dagster Human Acceptance verified the `v1.9.9` release and asset attestations,
+recognized the existing installation, and retained an isolated upgrade branch
+and worktree without changing the active checkout. Transformation then stopped
+with `bundle-block-invalid`. The published archive's managed block hashes to
+`c94f2e308752febbf45c1790a00056b3429f615a1e99c37a70f022ce380b570a`,
+while its manifest declares
+`e254ae370484f9bd02ed727d6bcd7bb9fed5915ab0b2572a20194cfe047c4634`.
+The builder had trimmed the final newline only for the specialized block hash
+while archiving and inventorying the original bytes. It now derives both
+manifest entries from the same exact file bytes, with a regression assertion
+that their digests are equal. Immutable `v1.9.9` remains preserved as invalid
+acceptance evidence and requires a superseding release after review.
+
 The owner subsequently confirmed that the restored interaction must continue
 through the former separate publication question. After an interactive release
 type is selected and the candidate is built, both native wrappers now disclose
