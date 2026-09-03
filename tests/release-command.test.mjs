@@ -5,7 +5,7 @@ import { access, chmod, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
-import { assessPiReleaseBinding, calculateVersion, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, terminalLoginConfirmation, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
+import { assessPiReleaseBinding, calculateVersion, classifyAuthenticationFailure, inspectSource, prepareCandidate, publishCandidate, REQUIRED_TEST_FILES, RELEASE_CHECKS, runChecks, runCommand, runRelease, selectReleaseTag, terminalLoginConfirmation, validateAutomaticReleaseSelector, validateTag, versionChoices } from '../scripts/release.mjs';
 import { runAtPrompt } from './pty-interaction.mjs';
 import { FAST_TEST_FILES, INTEGRATION_TEST_FILES } from '../scripts/test-inventory.mjs';
 import { assertAuthenticationStable, authenticationGitOptions, discoverGitHubCliAuthentication, parseCanonicalEndpoint, publicAuthenticationIdentity, qualifyReleaseAuthentication, revalidateAuthentication, sanitizeAuthenticationDetails, sealAuthenticationContext } from '../scripts/release-auth.mjs';
@@ -53,6 +53,11 @@ test('release endpoints accept credential-free HTTPS only', () => {
   assert.equal(https.endpointFingerprint, parseCanonicalEndpoint(https.exactEndpoint).endpointFingerprint);
   for (const unsafe of ['https://token@github.com/Owner/private.git', 'https://user:secret@github.com/Owner/private.git', 'ftp://github.com/Owner/private.git', 'git@github.com:Owner/private.git', 'ssh://git@github.com/Owner/private.git', '/tmp/private.git']) assert.throws(() => parseCanonicalEndpoint(unsafe), /authentication-/u);
   assert.doesNotMatch(JSON.stringify(publicAuthenticationIdentity({ ...https, account: 'owner', route: 'github-cli' })), /private-repository/u);
+});
+
+test('credential rejection is distinct from transport and access failure', () => {
+  for (const stderr of ['remote: Invalid username or token.', 'fatal: Authentication failed', 'HTTP 401 Bad credentials']) assert.equal(classifyAuthenticationFailure({ stderr }), 'authentication-credential-rejected');
+  for (const stderr of ['', 'unable to connect to named pipe', 'repository not found', 'permission denied']) assert.equal(classifyAuthenticationFailure({ stderr }), 'authentication-access-failed');
 });
 
 function status(login = 'verified-owner', tokenSource = 'keyring', extra = []) {
@@ -236,6 +241,7 @@ test('source-facing setup documents retain automatic release selection', async (
 test('release command passes its resolved predecessor to qualification', async () => {
   const command = await readFile(join(process.cwd(), 'osgk-release'), 'utf8');
   assert.match(command, /runRelease\(\{ tag: choices\[bump\], bump, baseline: base, publish: true/u);
+  assert.match(command, /error\.code !== 'authentication-credential-rejected'[\s\S]*terminalLoginConfirmation[\s\S]*gh', \['auth', 'login'[\s\S]*assertAuthenticationStable[\s\S]*discoverCanonicalVersion/u);
 });
 
 test('Pi release binding rejects the stale-extension regression without publication fixtures', () => {

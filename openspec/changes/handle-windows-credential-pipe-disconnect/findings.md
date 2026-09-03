@@ -19,3 +19,15 @@ No implementation finding changed the reviewed plan. The fix required only Node'
 Context-integrated Stage 1 found no implementation defect in Tasks 3.1–3.3. The command validates the annotated-tag reference and peeled commit as PowerShell objects, resolves the immutable commit/tree/content identities, decodes the Contents API response, and performs the independent Git-blob comparison before identity display or child-process execution. The execution-policy bypass is confined to the child process; no persistent policy command or alternate content path exists. Cleanup remains in `finally`.
 
 Stage 2 accepted the PowerShell command correction, but later native release qualification changed the authentication finding above from inconclusive to blocking. The complete change is not acceptance-ready; Tasks 4.1–4.4 must be delivered and reviewed before publication, and Task 3.4 remains pending afterward.
+
+## Delivery Finding 3: Client half-close discards native pipe response — corrected
+
+- **Observation:** The native server received and accepted the exact scoped request and wrote the credential response, but the responder client received no data after `socket.end(request)`.
+- **Cause:** On this native Windows named-pipe path, client half-close ended the readable response path despite the server's `allowHalfOpen` policy.
+- **Disposition:** Use one newline-framed request written without client half-close; respond once after the complete frame. Preserve the existing end handler as a compatibility trigger and keep connection errors contained.
+
+## Native authentication Change Review — stable
+
+Context-integrated Stage 1 found the newline-framed exchange faithful to the transient repository-scoped protocol and strictly smaller than adding another helper or credential channel. The duplicate-response guard preserves compatibility with an end event without allowing two credential writes. Credential rejection classification is narrow; transport, repository permission, and unknown failures cannot trigger login.
+
+Stage 2 finds Tasks 4.1–4.4 complete with no blocking implementation finding. The same-account check, one-prompt/one-requalification control flow, cleanup, and secret-safe result boundary preserve the reviewed plan. The delivery is ready for separately authorized superseding publication, after which Task 3.4 native bootstrap and installed-launcher Human Acceptance remains required.

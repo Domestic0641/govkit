@@ -30,6 +30,12 @@ function authenticationFailure(context, code = 'authentication-access-failed') {
   return releaseError(code, { ...publicAuthenticationIdentity(context), guidance: 'Restore access for this same account and route, then rerun the release command.' });
 }
 
+export function classifyAuthenticationFailure(result) {
+  return /(?:authentication failed|invalid username or token|bad credentials|http 401)/iu.test(result?.stderr ?? '')
+    ? 'authentication-credential-rejected'
+    : 'authentication-access-failed';
+}
+
 export async function runCommand(command, args, { cwd, env = gitEnv(), input } = {}) {
   return await new Promise((resolveResult, reject) => {
     const child = spawn(command, args, { cwd, env, stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
@@ -93,7 +99,7 @@ export async function discoverCanonicalVersion(cwd, { remote = 'origin', authent
   const context = authentication ?? await qualifyReleaseAuthentication(pushUrls[0], { cwd, run: runCommand });
   try {
     const result = await networkGit(cwd, context, ['ls-remote', '--tags', '--refs', pushUrls[0]]);
-    if (result.status !== 0) throw authenticationFailure(context);
+    if (result.status !== 0) throw authenticationFailure(context, classifyAuthenticationFailure(result));
     const names = result.stdout.split('\n').filter(Boolean).map((line) => line.split(/\s+/u)[1]?.replace('refs/tags/', '')).filter(Boolean);
     if (names.some((name) => name.startsWith('v') && !/^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name))) throw releaseError('canonical-version-malformed');
     const versions = names.filter((name) => /^v[0-9]+\.[0-9]+\.[0-9]+$/u.test(name));

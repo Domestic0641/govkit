@@ -46,15 +46,19 @@ export async function sealAuthenticationContext(endpointIdentity, selected, { re
   let secret = selected.secret;
   const server = createServerImpl({ allowHalfOpen: true }, (socket) => {
     let input = '';
-    socket.on('error', () => {});
-    socket.setEncoding('utf8');
-    socket.on('data', (chunk) => { input += chunk; });
-    socket.on('end', () => {
+    let handled = false;
+    const respond = () => {
+      if (handled) return;
+      handled = true;
       let request;
-      try { request = JSON.parse(input); } catch { socket.end(); return; }
+      try { request = JSON.parse(input.trimEnd()); } catch { socket.end(); return; }
       if (request.operation !== 'get' || request.protocol !== 'https' || request.host !== context.host || normalizeRepository(request.path) !== normalizeRepository(context.repository)) { socket.end(); return; }
       socket.end(`username=${context.account}\npassword=${secret}\n\n`);
-    });
+    };
+    socket.on('error', () => {});
+    socket.setEncoding('utf8');
+    socket.on('data', (chunk) => { input += chunk; if (input.endsWith('\n')) respond(); });
+    socket.on('end', respond);
   });
   try { await new Promise((resolveReady, reject) => { server.once('error', reject); server.listen(socketPath, resolveReady); }); }
   catch (error) { await rm(root, { recursive: true, force: true }); throw error; }

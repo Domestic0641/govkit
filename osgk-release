@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { discoverCanonicalVersion, runCommand, runRelease, terminalConfirmation, terminalLoginConfirmation, terminalVersionSelection, validateAutomaticReleaseSelector, versionChoices } from './scripts/release.mjs';
-import { qualifyReleaseAuthentication } from './scripts/release-auth.mjs';
+import { assertAuthenticationStable, qualifyReleaseAuthentication } from './scripts/release-auth.mjs';
 
 const args = process.argv.slice(2);
 const allowed = new Set(['--patch', '--minor', '--major']);
@@ -12,7 +12,20 @@ else {
     const remote = await runCommand('git', ['remote', 'get-url', '--push', 'origin'], { cwd: process.cwd() });
     if (remote.status !== 0 || !remote.stdout.trim()) throw Object.assign(new Error('canonical-endpoint-ambiguous'), { code: 'canonical-endpoint-ambiguous' });
     authentication = await qualifyReleaseAuthentication(remote.stdout.trim(), { cwd: process.cwd(), run: runCommand, confirmLogin: terminalLoginConfirmation });
-    const base = await discoverCanonicalVersion(process.cwd(), { authentication });
+    let base;
+    try { base = await discoverCanonicalVersion(process.cwd(), { authentication }); }
+    catch (error) {
+      if (error.code !== 'authentication-credential-rejected') throw error;
+      if (await terminalLoginConfirmation(authentication.host) !== 'yes') throw Object.assign(new Error('authentication-login-declined'), { code: 'authentication-login-declined' });
+      const login = await runCommand('gh', ['auth', 'login', '--hostname', authentication.host, '--git-protocol', 'https', '--web'], { cwd: process.cwd() });
+      if (login.status !== 0) throw Object.assign(new Error('authentication-login-failed'), { code: 'authentication-login-failed' });
+      const refreshed = await qualifyReleaseAuthentication(remote.stdout.trim(), { cwd: process.cwd(), run: runCommand });
+      try { assertAuthenticationStable(authentication, refreshed); }
+      catch (error) { await refreshed.cleanup(); throw error; }
+      await authentication.cleanup();
+      authentication = refreshed;
+      base = await discoverCanonicalVersion(process.cwd(), { authentication });
+    }
     const choices = versionChoices(base);
     process.stdout.write(`Version choices\ncanonical ${base}\npatch ${choices.patch}\nminor ${choices.minor}\nmajor ${choices.major}\n`);
     const bump = bumpArgs[0]?.slice(2) ?? await terminalVersionSelection();

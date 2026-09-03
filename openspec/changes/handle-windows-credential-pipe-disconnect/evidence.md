@@ -37,3 +37,13 @@ The earlier three-case authentication result remains valid for its original envi
 - Final recovery-path review corrected HA sequencing: first acquisition must use the external PowerShell bootstrap, followed by the installed-launcher baseline. This changes no implementation, command contract, or automated evidence.
 - Live HA invalidated the claim that the existing canonical PowerShell command was usable. The corrected plan now owns PowerShell-native parsing, verified process-scoped execution, focused command checks, a superseding release, and repeat native HA.
 - Bounded correction review re-ran strict selected-change validation, all four focused documentation tests, PowerShell parser validation of the extracted command, `git diff --check`, and commit-integrity inspection at delivery checkpoint `8298d8a`; all passed. OpenSpec reports 8/9 tasks complete. Task 3.4 is intentionally pending and prevents full acceptance readiness.
+
+## Automated Evidence 5: Native Windows release authentication — passed
+
+Secret-safe lifecycle diagnostics established that native Git invoked the responder with `get`, the server accepted the scoped request and wrote a response, and the client received `end` without data after it had half-closed the named pipe. The retained correction uses newline framing: the client writes one complete JSON frame without half-closing, and the server responds on that frame while retaining end-triggered parsing and a duplicate-response guard.
+
+The four focused cases for credential rejection classification, saved GitHub CLI login, real transient credential state, and half-open/error containment passed on native Windows. Syntax checks passed. A read-only authenticated `git ls-remote` through the corrected transient responder resolved canonical version `v1.9.3`. No credential, private endpoint, pipe name, or temporary path was retained.
+
+The release entry point now treats only explicit authentication-rejection diagnostics as recoverable. It asks once, runs GitHub CLI login for the same host, requalifies the credential, rejects identity drift, cleans the replaced context, and performs one subsequent canonical-version access. Other access, transport, decline, login, and repeated-rejection results remain terminal and secret-safe.
+
+Bounded Change Review re-ran the five affected release-authentication cases, all four focused documentation cases, syntax checks, strict selected-change validation, and `git diff --check`; all passed. OpenSpec reports 12/13 tasks complete. Only Task 3.4 remains, correctly gated on a superseding publication and exact authority to operate on the Dagster target.
