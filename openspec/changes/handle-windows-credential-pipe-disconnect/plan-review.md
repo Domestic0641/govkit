@@ -29,3 +29,17 @@ The owner's exact resume direction entered Plan Review as human input. Coverage 
 Context-integrated Stage 1 found the corrected plan complete and proportionate. PowerShell-native `ConvertFrom-Json` plus explicit annotated-tag and commit object checks is the smallest credible complete replacement for the quote-sensitive `gh --jq` filters. Starting a child `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` only after exact Git-blob verification addresses the observed host policy without changing persistent policy or weakening content binding. Focused semantic assertions in the existing documentation test are sufficient automated proof; native execution remains Human Acceptance after a separately authorized superseding publication.
 
 Stage 2 accepts the supplied correction with no further plan or roadmap change. The plan is stable for Tasks 3.1–3.3 under the preserved owner authority. Task 3.4, publication, tag mutation, and any access to `C:\Dev\dagster-etl` remain outside this execution scope.
+
+## Reopened native authentication correction
+
+Native release qualification reproduced the real Windows Git credential failure after GitHub CLI independently proved the selected account and canonical repository access. The owner confirmed that Windows is a required operating environment and that genuine credential rejection must offer an attended opportunity to sign in again. This invalidates the prior nonblocking disposition and reopens the plan for Tasks 4.1–4.4.
+
+The correction preserves one GitHub CLI source, repository scoping, transient secret handling, explicit identity, and fail-closed publication. It adds no automatic account selection or general retry: only classified credential rejection may offer one explicit same-account re-login and one requalification. Transport or indeterminate failures remain terminal. The revised plan returns through bounded Plan Review before execution.
+
+## Native authentication correction review
+
+Automatic Preflight classified the Update return as bounded with Focused rigor. The affected surfaces are the existing transient responder/helper boundary, release authentication recovery, their focused tests, and dependent publication/acceptance ordering. The PowerShell bootstrap correction, immutable `v1.9.3`, target approval, secret boundary, repository scope, and roadmap status remain unchanged.
+
+Context-integrated Stage 1 found the plan complete and the alternatives proportionate. Re-login alone cannot repair the observed Windows helper transport failure, so the plan correctly requires a native transport fix and proof first. Conversely, terminating every genuinely rejected saved credential would fail the owner's attended recovery outcome. One explicit same-host/account re-login followed by one rediscovery and access requalification is the smallest finite recovery path. Persisted helpers, environment tokens, automatic account switching, general retry, and ambiguous failure recovery remain excluded.
+
+Stage 2 finds the corrected delta archive-applicable and the plan stable for Tasks 4.1–4.4. Execution authority is preserved by the owner's direction to make the workflow operate on Windows with attended re-login for unusable credentials. Publication, Task 3.4, and mutation of `C:\Dev\dagster-etl` remain outside execution authority and blocked until the corrected delivery passes Change Review.

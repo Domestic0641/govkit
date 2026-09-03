@@ -34,6 +34,10 @@ Do not persist the observed user-specific `%TEMP%` path or any credential materi
 - Extend `tests/toolkit-documentation.test.mjs` rather than creating another test family. Run only the focused documentation test and named authentication cases plus strict structural checks.
 - Return through Change Review. Do not move/delete `v1.9.3`, publish a superseding tag, or mutate Dagster without exact authority.
 
+## Reopened release-authentication correction
+
+Native Windows release qualification later failed at authenticated `git ls-remote` even though GitHub CLI API checks proved the same account and canonical repository permissions. Treat the real Windows credential-fill result as contradicted, not inconclusive. Before publication, complete and review Tasks 4.1–4.4: repair the transient native Git helper route, distinguish credential rejection from transport/general failure, and offer at most one explicit attended same-host/account re-login followed by one identity requalification. Preserve secret safety, cleanup, repository scope, and terminal stops for decline, unattended use, drift, repeated rejection, or indeterminate failure.
+
 ## Native Human Acceptance after superseding publication
 
 1. Confirm Dagster is clean and capture its starting `HEAD`.

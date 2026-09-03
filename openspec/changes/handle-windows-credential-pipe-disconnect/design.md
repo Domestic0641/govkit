@@ -12,7 +12,7 @@ The credential responder sends a JSON request and then half-closes its writable 
 
 **Non-Goals:**
 
-- Add retries, another credential helper, token discovery, or Windows-specific shell logic.
+- Add open-ended retries, another credential helper or source, environment-token discovery, or account switching.
 - Suppress server-listen, authentication, or Git-operation failures.
 - Change installation classification, approval, mutation, or release selection.
 
@@ -28,10 +28,18 @@ This is smaller than changing message framing, keeping clients open with timers,
 
 Allow the existing internal sealing function to receive a server factory for focused tests. A minimal fake server/socket records `allowHalfOpen`, exercises one valid request, and emits `EPIPE` to prove it is handled. Retain the existing real Git credential-fill round trip as integration evidence. Native Windows remains the required Human Acceptance environment.
 
+### Separate transport failure from rejected credentials
+
+The real Windows `git credential fill` and release `git ls-remote` observations supersede the earlier assumption that the injected socket case was sufficient native proof. Correct the transient responder or its Git helper invocation so native Windows Git can complete the existing repository-scoped exchange without persistence or shell-dependent quoting. Preserve one protocol and one credential source across platforms; do not fall back to a global helper or embed the credential in a URL, argument, file, or diagnostic.
+
+An attended release may offer one explicit re-login only after evidence identifies rejection of the selected GitHub CLI credential rather than responder transport failure or general Git failure. The prompt names the same host and account route. If approved, GitHub CLI performs the login, the workflow re-discovers and requalifies the resulting identity once, and proceeds only if host and account remain stable and canonical access succeeds. Decline, unattended execution, identity drift, repeated rejection, or indeterminate failure stops. This is finite recovery, not an automatic retry or alternate authentication path.
+
 ## Risks / Trade-offs
 
 - **Containing a disconnect could hide the immediate socket symptom:** Git still receives no credential and returns the existing controlled acquisition failure; only the unhandled process crash is suppressed.
 - **Linux cannot reproduce every named-pipe detail:** injected transport-policy proof plus the existing real round trip is proportional, and native Windows HA closes the platform-specific gap.
+- **Re-login could conceal a transport defect:** it is offered only for classified credential rejection. Named-pipe/helper failure remains a distinct terminal error and must never trigger login.
+- **A repaired login could select another identity:** rediscovery must preserve the same host/account and reject drift before any release access or publication step.
 
 ## Migration Plan
 

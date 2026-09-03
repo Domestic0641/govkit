@@ -2,7 +2,7 @@
 
 ### Requirement: Credential-safe private acquisition
 
-Private release acquisition SHALL reuse only the qualified GitHub CLI identity and credential through one transient repository-scoped Git credential responder. The responder SHALL preserve bidirectional response capability when a supported client finishes sending its request, tolerate a client disconnect before or during response without an unhandled process error, erase its in-memory secret reference and owned transport during cleanup, and expose no credential in endpoint, argument, output, diagnostic, evidence, or retained file. It SHALL introduce no persisted helper, alternate authentication source, retry route, or account selection.
+Private release acquisition SHALL reuse only the qualified GitHub CLI identity and credential through one transient repository-scoped Git credential responder. The responder SHALL preserve bidirectional response capability when a supported client finishes sending its request, including native Windows Git, tolerate a client disconnect before or during response without an unhandled process error, erase its in-memory secret reference and owned transport during cleanup, and expose no credential in endpoint, argument, output, diagnostic, evidence, or retained file. It SHALL introduce no persisted helper, alternate authentication source, open-ended retry route, or automatic account selection. When an attended operation proves that the selected credential was rejected, it SHALL offer at most one explicit re-login for the same host and account, requalify the resulting identity once, and stop on decline, unattended execution, identity drift, repeated rejection, or an indeterminate failure.
 
 #### Scenario: Credential client half-closes after its request
 
@@ -18,6 +18,21 @@ Private release acquisition SHALL reuse only the qualified GitHub CLI identity a
 
 - **WHEN** the authenticated operation succeeds or fails
 - **THEN** the transient server, transport, temporary directory, environment binding, and in-memory credential context are released through the existing idempotent cleanup contract
+
+#### Scenario: Native Windows Git consumes the transient credential
+
+- **WHEN** the qualified operation invokes native Windows Git for credential fill or canonical repository access
+- **THEN** Git receives the repository-scoped credential through the transient responder and the operation continues without a persisted helper, shell-quoting dependency, or secret-bearing argument or diagnostic
+
+#### Scenario: Selected credential is rejected in an attended operation
+
+- **WHEN** canonical access specifically rejects the selected GitHub CLI credential and the owner is present
+- **THEN** the operation identifies the same host and account, asks once whether to sign in again, requalifies the resulting GitHub CLI identity once after approval, and continues only when the same identity has canonical access
+
+#### Scenario: Credential recovery is unavailable or unsuccessful
+
+- **WHEN** the operation is unattended, the owner declines, login fails, identity changes, the credential is rejected again, or the failure cannot be classified as credential rejection
+- **THEN** the operation stops with a distinct secret-safe result and performs no publication, target mutation, account switch, alternate authentication, or further retry
 
 ## MODIFIED Requirements
 

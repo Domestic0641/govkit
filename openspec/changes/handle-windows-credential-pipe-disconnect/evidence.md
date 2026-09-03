@@ -26,7 +26,7 @@ The recorded console evidence is sanitized: the user-specific temporary path is 
 
 PowerShell's parser accepted the extracted canonical Windows block with no syntax errors. Strict selected-change validation and `git diff --check` passed. No command fetched or executed the launcher, changed execution policy, published a tag, or accessed the Dagster repository.
 
-The earlier three-case authentication result remains reusable because Tasks 3.1–3.3 do not change its source or assumptions. A fresh native-Windows diagnostic passed the saved-login and injected half-open cases; the unchanged real `git credential fill` assertion returned status 1 without a diagnostic. This observation is inconclusive for the documentation correction and does not replace the earlier passing result or the pending native launcher acceptance. No credential, endpoint, or temporary path was retained.
+The earlier three-case authentication result remains valid for its original environment but is not sufficient native Windows proof. A native-Windows diagnostic passed the saved-login and injected half-open cases while the real `git credential fill` assertion returned status 1 without a diagnostic. A later release attempt returned `authentication-access-failed` at authenticated `git ls-remote`, while independent GitHub CLI API checks proved the same account had private-repository admin and push access. Together these observations contradict native helper usability and require correction before publication. No credential, private endpoint, or temporary path was retained.
 
 ## Change Review
 
