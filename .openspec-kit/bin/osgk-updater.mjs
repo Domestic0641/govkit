@@ -249,7 +249,7 @@ export async function applyInstallation({ targetRoot, bundleRoot, manifest, bund
 
 export function containedGitEnv(extra = {}) {
   const inherited = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
-  const forced = [['core.hooksPath', process.platform === 'win32' ? 'NUL' : '/dev/null'], ['core.fsmonitor', 'false'], ['maintenance.auto', 'false'], ['commit.gpgSign', 'false']];
+  const forced = [['core.hooksPath', process.platform === 'win32' ? 'NUL' : '/dev/null'], ['core.fsmonitor', 'false'], ['core.autocrlf', process.platform === 'win32' ? 'true' : 'false'], ['maintenance.auto', 'false'], ['commit.gpgSign', 'false']];
   const env = { ...inherited, ...extra, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null', GIT_ATTR_NOSYSTEM: '1', GIT_ATTRIBUTES_FILE: process.platform === 'win32' ? 'NUL' : '/dev/null', GIT_NO_REPLACE_OBJECTS: '1', GIT_TERMINAL_PROMPT: '0', GIT_PAGER: 'cat', GIT_EDITOR: ':', GIT_OPTIONAL_LOCKS: '0', GIT_CONFIG_COUNT: String(forced.length) };
   forced.forEach(([key, value], index) => { env[`GIT_CONFIG_KEY_${index}`] = key; env[`GIT_CONFIG_VALUE_${index}`] = value; });
   return env;
@@ -329,10 +329,11 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
   try {
     const applied = await applyTransformation({ targetRoot: worktree, bundleRoot, oldState: recognition.state, manifest, bundleSha256, manifestSha256, runIntegration });
-    const changedPaths = statusPaths(worktree);
-    git(worktree, ['add', '--', ...changedPaths]);
+    const proposedPaths = statusPaths(worktree);
+    git(worktree, ['add', '--', ...proposedPaths]);
     const staged = git(worktree, ['diff', '--cached', '--name-only']).stdout.trim().split(/\r?\n/u).filter(Boolean).sort();
-    if (canonicalize(staged) !== canonicalize(changedPaths)) throw coded('staged-path-mismatch');
+    if (staged.some((path) => !proposedPaths.includes(path)) || canonicalize(statusPaths(worktree)) !== canonicalize(staged)) throw coded('staged-path-mismatch');
+    const changedPaths = staged;
     git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`]);
     const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
     return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, operation: applied.operation };

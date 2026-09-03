@@ -55,33 +55,42 @@ the execution worktree. After a local `npm install --ignore-scripts`, the full
 tier passed. The generated dependency tree and lock file were removed and are
 not delivery content.
 
-## Native Windows gate
+## Native Windows result
 
-Native Windows remains unobserved for this delivery. Modeled Windows command
-resolution and restricted `.cmd` execution continue to pass through the shared
-OpenSpec process boundary, and the updater adds no PowerShell, credential-pipe,
-symlink, or source-canonicalization subsystem. These facts do not substitute
-for the planned native journey.
+Native Windows 11 Pro 10.0.26100 (build 26100) at the execution successor to
+`5c9e81c` used Node 24.20.0, Git for Windows 2.55.0, bsdtar 3.8.4, GitHub CLI
+2.99.0, and OpenSpec 1.8.0. The exact
+focused command passed 13 of 13 tests with no skips in 20.58 seconds. Current-
+state recognition completed in about 17 milliseconds, and the representative
+local-only platform journey completed in about 6.75 seconds. It created the
+upgrade in a linked worktree at the committed base, preserved the dirty
+project-owned file, refused a genuinely dirty installed-state record, and
+committed only the proposed managed update.
 
-The representative updater journey is now platform-neutral and local-only; it
-has no Windows skip and performs no network operation. The exact prerequisites,
-commands, expected results, evidence fields, prohibitions, and return ownership
-are frozen in [windows-handoff.md](windows-handoff.md). Tasks 4.3, 8.3, 8.4,
-and 10.1 remain open until that native result is incorporated.
+The first native run exposed three bounded platform defects. The checkout
+lacked the promised `v1.5.0` tag until a read-only tag refresh; contained Git
+ignored the checkout's Windows line-ending policy and falsely reported managed
+overlap; and BSD tar rejected GNU-only archive flags and produced variable gzip
+headers. The delivery now resolves all tag commits in one Git process, caches
+only an identical resolved compatibility catalog, fixes contained
+`core.autocrlf` by platform, discloses the normalized staged set, supplies
+platform-specific deterministic tar ownership flags with a sorted file list,
+and applies zero-timestamp gzip compression through Node. The final focused
+rerun passed all 13 tests in 17.12 seconds.
 
-On a clean native Windows candidate checkout with Node 20+, Git, tar, GitHub
-CLI 2.99+, OpenSpec 1.8.0, and installed development dependencies, run:
+Two final `v2.0.0` candidate builds each contained 31 compatibility manifests,
+shared manifest digest
+`e71cfb1d5f2fb6e05202702879aa8a944a51d3f5e7a978c4dae46d37f7642f09`,
+and shared bundle SHA-256
+`e86d197fdbefca5547f22a72a943721054d580411e6af957d39642ae50fd283c`.
+The two named temporary archives and locally installed development dependency
+artifacts were removed after observation. No release, remote branch, pull
+request, repository setting, or external target changed.
 
-```powershell
-node --test tests/osgk-updater.test.mjs tests/osgk-release-bundle.test.mjs
-node scripts/osgk-release-bundle.mjs v2.0.0 "$env:TEMP\osgk-candidate.tar.gz"
-```
-
-Then exercise the documented external install against a disposable GitHub
-repository and run `node .openspec-kit/bin/osgk-updater.mjs upgrade --prepare`
-from the installed repository. Record recognition time, exact branch/worktree
-result, unchanged active checkout, and any Windows-specific failure. Do not
-publish a stable OSGK release or use a non-disposable target under this gate.
+The execution evidence was evaluated in context for logical order, clear
+claims, stable command meaning, and separation of observed results from limits.
+No correction remained. A Fresh Reader was not warranted because this is a
+bounded evidence record, not new owner guidance or a permission-heavy route.
 
 ## Human acceptance after review
 

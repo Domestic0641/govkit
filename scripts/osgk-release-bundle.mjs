@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-import { cp, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { BEGIN_MARKER, COMPATIBILITY_SCHEMA, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, sha256, validateReleaseManifest } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 export const SUPPORTED_TAGS = [
@@ -17,6 +18,7 @@ export const SUPPORTED_PRETAG_SOURCES = [
   '92e7de84c4ecc36d3c4f617346e5fbc816edc1e8',
   'ea1847e349ae540bc2b724ea8c759840e93134f6',
 ];
+const catalogCache = new Map();
 
 function coded(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); return error; }
 function run(root, args, allowFailure = false) {
@@ -90,9 +92,12 @@ export function compatibilityManifest(root, sourceCommit) {
 }
 
 export function supportedCompatibilityCatalog(root) {
-  const tagged = SUPPORTED_TAGS.map((tag) => ({ tag, sourceCommit: text(root, ['rev-parse', `${tag}^{commit}`]) }));
+  const sourceCommits = text(root, ['rev-parse', ...SUPPORTED_TAGS.map((tag) => `${tag}^{commit}`)]).split(/\r?\n/u);
+  const tagged = SUPPORTED_TAGS.map((tag, index) => ({ tag, sourceCommit: sourceCommits[index] }));
   const identities = [...new Set([...tagged.map(({ sourceCommit }) => sourceCommit), ...SUPPORTED_PRETAG_SOURCES])];
-  return { tagged, manifests: identities.map((commit) => compatibilityManifest(root, commit)) };
+  const key = `${resolve(root)}\0${identities.join('\0')}`;
+  if (!catalogCache.has(key)) catalogCache.set(key, { tagged, manifests: identities.map((commit) => compatibilityManifest(root, commit)) });
+  return catalogCache.get(key);
 }
 
 async function fileManifest(root, path) {
@@ -124,6 +129,18 @@ async function copyPath(root, staging, path) {
   await cp(resolve(root, path), resolve(staging, path), { force: false, errorOnExist: true });
 }
 
+async function archivePaths(root, directory = '') {
+  const entries = await readdir(resolve(root, directory), { withFileTypes: true });
+  const paths = [];
+  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
+    const path = posix.join(directory, entry.name);
+    if (entry.isDirectory()) paths.push(...await archivePaths(root, path));
+    else if (entry.isFile()) paths.push(path);
+    else throw coded('release-source-entry-invalid', { path });
+  }
+  return paths;
+}
+
 export async function buildReleaseBundle(root, output, { tag, sourceCommit } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(tag ?? '')) throw coded('release-tag-required');
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
@@ -141,8 +158,13 @@ export async function buildReleaseBundle(root, output, { tag, sourceCommit } = {
     }
     await writeFile(resolve(staging, 'release-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
     await mkdir(dirname(resolve(output)), { recursive: true });
-    const tar = spawnSync('tar', ['--sort=name', '--mtime=UTC 1970-01-01', '--owner=0', '--group=0', '--numeric-owner', '-czf', resolve(output), '-C', staging, '.'], { encoding: 'utf8' });
+    const ownership = process.platform === 'win32'
+      ? ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root']
+      : ['--owner=0', '--group=0', '--numeric-owner'];
+    const uncompressed = resolve(staging, '.bundle.tar');
+    const tar = spawnSync('tar', ['--format=ustar', '--mtime=1970-01-01', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)], { encoding: 'utf8' });
     if (tar.status !== 0) throw coded('bundle-build-failed', { stderr: tar.stderr.trim() });
+    await writeFile(resolve(output), gzipSync(await readFile(uncompressed), { level: 9, mtime: 0 }));
     return { output: resolve(output), bundleSha256: sha256(await readFile(resolve(output))), manifestSha256: sha256(Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, 'utf8')), manifest, compatibilityCount: catalog.manifests.length };
   } finally { await rm(staging, { recursive: true, force: true }); }
 }

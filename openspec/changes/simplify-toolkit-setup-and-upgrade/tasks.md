@@ -23,7 +23,7 @@
 
 - [x] 4.1 Define and build one deterministic cross-platform release archive containing the Node updater, canonical payload, current manifest, finite compatibility manifests, and only the compatibility metadata needed at runtime.
 - [x] 4.2 Implement the GitHub CLI adapter that freezes the credential-free canonical repository and one exact stable immutable release, downloads the one named asset to owned temporary storage, verifies native release/asset evidence against the approved repository/tag/source/bundle/manifest tuple, validates archive containment, and cleans owned temporary material.
-- [ ] 4.3 Determine and enforce the minimum supported GitHub CLI version and select ZIP or tar-compatible packaging from the smallest reliable Windows/Linux extraction proof.
+- [x] 4.3 Determine and enforce the minimum supported GitHub CLI version and select ZIP or tar-compatible packaging from the smallest reliable Windows/Linux extraction proof.
 - [x] 4.4 Replace release qualification logic with an independently reviewed source/tag/bundle/manifest tuple, draft bundle upload, native post-publication verification against that tuple, and separately authorized immutable publication; do not publish a stable release or change repository settings during Change Execute.
 - [x] 4.5 Add focused acquisition, verification, archive-safety, compatibility, cleanup, and non-publishing release tests under Automated Evidence 3.
 
@@ -56,8 +56,8 @@
 
 - [x] 8.1 Assign every retained guarantee to one focused test family or platform journey and delete duplicate complete-lifecycle coverage across bootstrap, acquisition, release, Toolkit Sync, and first-usable-release suites.
 - [x] 8.2 Remove obsolete history, credential-pipe, active-mutation, source-free, Copier-spike, and composed-journey fixtures and harness code after their replacement evidence passes.
-- [ ] 8.3 Implement one representative Linux end-to-end install/upgrade/PR-preparation journey and one native Windows journey only where platform behavior matters, satisfying Automated Evidence 5 without a generalized harness.
-- [ ] 8.4 Measure the focused tier and both recognition paths, prove no ancestry subprocess is launched, and record the under-30-second focused tier, under-2-second Linux recognition, and under-5-second Windows recognition targets under Automated Evidence 6.
+- [x] 8.3 Implement one representative Linux end-to-end install/upgrade/PR-preparation journey and one native Windows journey only where platform behavior matters, satisfying Automated Evidence 5 without a generalized harness.
+- [x] 8.4 Measure the focused tier and both recognition paths, prove no ancestry subprocess is launched, and record the under-30-second focused tier, under-2-second Linux recognition, and under-5-second Windows recognition targets under Automated Evidence 6.
 - [x] 8.5 Prove at least a 40% line reduction across the five baseline integration families and no more than two complete platform journey implementations.
 
 ## 9. Replace user and maintainer guidance
@@ -70,7 +70,7 @@
 
 ## 10. Complete delivery evidence without publishing
 
-- [ ] 10.1 Run the focused automated portfolio and the Linux and native Windows journeys, record stable Automated Evidence 1–6 results and timings, and investigate failures only at their owning proof level.
+- [x] 10.1 Run the focused automated portfolio and the Linux and native Windows journeys, record stable Automated Evidence 1–6 results and timings, and investigate failures only at their owning proof level.
 - [x] 10.2 Demonstrate the exact before/after file and test inventories, one updater/bundle/state/transformer architecture, compatibility support set, and explicit retirement results in the change evidence.
 - [x] 10.3 Prepare the reviewed commands and prerequisites for Human Acceptance 1–3, clearly separating local/controlled evidence from later real remote effects and immutable release publication.
 - [x] 10.4 Verify the implementation, specifications, documentation, and evidence remain one coherent setup/upgrade outcome and stop before stable publication, external target mutation, or repository-setting changes that lack separate authority.
