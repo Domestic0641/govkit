@@ -38,6 +38,10 @@ An attended release may offer one explicit re-login only after evidence identifi
 
 The release candidate clone must run the same safety inventory on native Windows. Test executables must use the repository's Windows PATH/PATHEXT and restricted command-script launch contract instead of extensionless POSIX fixtures or direct bare npm spawning. Identity-drift fixtures must retain their observable filesystem-identity change without requiring Windows symbolic-link privilege; POSIX launcher behavior remains covered only where a POSIX runtime is actually available. Text-contract assertions compare semantic line boundaries across LF and CRLF. These are fixture and harness corrections, not skips of Windows-relevant behavior or relaxations of production validation.
 
+### Compare canonical filesystem identities
+
+Source qualification must canonicalize Git's reported top-level path through `realpath` before comparing it with the already-canonical source root. This preserves the strict same-directory check while treating Windows slash representation and equivalent filesystem spelling as one identity. It does not permit a parent, child, symlink, or different checkout.
+
 ## Risks / Trade-offs
 
 - **Containing a disconnect could hide the immediate socket symptom:** Git still receives no credential and returns the existing controlled acquisition failure; only the unhandled process crash is suppressed.

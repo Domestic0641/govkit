@@ -29,3 +29,8 @@
 - [x] 5.2 Replace privilege-dependent Windows symbolic-link fixtures with platform-faithful, privilege-free identity-drift fixtures; run POSIX-bootstrap cases only with an actual POSIX runtime and preserve their Linux/macOS coverage.
 - [x] 5.3 Make documentation and policy text assertions treat LF and CRLF as equivalent semantic line boundaries without weakening their required-content checks.
 - [x] 5.4 Run focused corrected families and the complete canonical fast-test inventory from a fresh Windows candidate clone, record sanitized evidence, and return through Change Review before publication.
+
+## 6. Correct Windows canonical source-root comparison
+
+- [ ] 6.1 Canonicalize Git's reported top-level path before strict source-root identity comparison, preserving every subsequent source qualification check.
+- [ ] 6.2 Extend the existing source qualification tests with equivalent Windows path spelling and distinct-root rejection, run focused validation, and return through Change Review before any superseding publication.
