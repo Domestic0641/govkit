@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { compatibilityManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog } from '../scripts/osgk-release-bundle.mjs';
-import { publishCandidate } from '../scripts/release.mjs';
+import { calculateReleaseSuggestions, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
   const first = supportedCompatibilityCatalog(process.cwd());
@@ -37,6 +37,32 @@ test('release publication uses one platform-neutral immutable GitHub sequence', 
   const result = publishCandidate({ output: 'osgk-release.tar.gz', tag: 'v2.0.0', sourceCommit: 'a'.repeat(40), bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) }, { gh });
   assert.equal(result.immutable, true);
   assert.deepEqual(calls.map((args) => args.slice(0, 2).join(' ')), ['release create', 'release view', 'release edit', 'release view', 'release verify', 'release verify-asset']);
+});
+
+test('release command suggests patch minor and major tags from the latest canonical tag', () => {
+  assert.deepEqual(calculateReleaseSuggestions('v1.9.7'), {
+    patch: 'v1.9.8',
+    minor: 'v1.10.0',
+    major: 'v2.0.0',
+  });
+  assert.deepEqual(suggestReleaseTags({ git: () => [
+    `${'a'.repeat(40)}\trefs/tags/v1.9.7`,
+    `${'b'.repeat(40)}\trefs/tags/v2.0.0-beta.1`,
+    `${'c'.repeat(40)}\trefs/tags/v1.10.0`,
+    '',
+  ].join('\n') }), {
+    status: 'release-tag-suggestions',
+    repository: 'Domestic0641/openspec-governance-kit',
+    base: 'v1.10.0',
+    suggestions: { patch: 'v1.10.1', minor: 'v1.11.0', major: 'v2.0.0' },
+    published: false,
+  });
+  assert.throws(() => calculateReleaseSuggestions('latest'), /canonical-release-tag-invalid/u);
+  assert.throws(() => suggestReleaseTags({ git: () => '' }), /canonical-release-tag-missing/u);
+  assert.equal(selectSuggestedTag({ patch: 'v1.9.8', minor: 'v1.10.0', major: 'v2.0.0' }, 'patch'), 'v1.9.8');
+  assert.equal(selectSuggestedTag({ patch: 'v1.9.8', minor: 'v1.10.0', major: 'v2.0.0' }, 'minor'), 'v1.10.0');
+  assert.equal(selectSuggestedTag({ patch: 'v1.9.8', minor: 'v1.10.0', major: 'v2.0.0' }, 'major'), 'v2.0.0');
+  assert.throws(() => selectSuggestedTag({}, 'other'), /invalid-release-type/u);
 });
 
 test('Linux and Windows launchers forward to the same Node entry points', () => {

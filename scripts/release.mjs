@@ -2,6 +2,7 @@
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
+import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { buildReleaseBundle } from './osgk-release-bundle.mjs';
 import { REPOSITORY } from '../.openspec-kit/bin/osgk-updater.mjs';
@@ -10,6 +11,57 @@ function execute(args) {
   const result = spawnSync('gh', args, { encoding: 'utf8', windowsHide: true });
   if (result.status !== 0) throw Object.assign(new Error('release-command-failed'), { code: 'release-command-failed', args: args.slice(0, 3), status: result.status });
   return result.stdout;
+}
+
+function executeGit(args) {
+  const result = spawnSync('git', args, { encoding: 'utf8', windowsHide: true });
+  if (result.status !== 0) throw Object.assign(new Error('release-version-inspection-failed'), { code: 'release-version-inspection-failed', status: result.status });
+  return result.stdout;
+}
+
+export function calculateReleaseSuggestions(base) {
+  const match = /^v(\d+)\.(\d+)\.(\d+)$/u.exec(base ?? '');
+  if (!match) throw Object.assign(new Error('canonical-release-tag-invalid'), { code: 'canonical-release-tag-invalid' });
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
+  const patch = Number(match[3]);
+  return {
+    patch: `v${major}.${minor}.${patch + 1}`,
+    minor: `v${major}.${minor + 1}.0`,
+    major: `v${major + 1}.0.0`,
+  };
+}
+
+export function suggestReleaseTags({ git = executeGit } = {}) {
+  const remote = `https://github.com/${REPOSITORY}.git`;
+  const output = git(['ls-remote', '--tags', '--refs', remote]);
+  const tags = output.split(/\r?\n/u)
+    .map((line) => line.trim().split(/\s+/u)[1]?.replace('refs/tags/', ''))
+    .filter((tag) => /^v\d+\.\d+\.\d+$/u.test(tag));
+  if (!tags.length) throw Object.assign(new Error('canonical-release-tag-missing'), { code: 'canonical-release-tag-missing' });
+  tags.sort((left, right) => {
+    const a = left.slice(1).split('.').map(Number);
+    const b = right.slice(1).split('.').map(Number);
+    return b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
+  });
+  return { status: 'release-tag-suggestions', repository: REPOSITORY, base: tags[0], suggestions: calculateReleaseSuggestions(tags[0]), published: false };
+}
+
+export function selectSuggestedTag(suggestions, releaseType) {
+  if (!['patch', 'minor', 'major'].includes(releaseType) || !suggestions?.[releaseType]) {
+    throw Object.assign(new Error('invalid-release-type'), { code: 'invalid-release-type' });
+  }
+  return suggestions[releaseType];
+}
+
+export async function terminalReleaseType() {
+  if (!process.stdin.isTTY || !process.stdout.isTTY) return null;
+  const reader = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return (await reader.question('Release type [patch/minor/major] (minor): ')).trim().toLowerCase() || 'minor';
+  } finally {
+    reader.close();
+  }
 }
 
 export function publishCandidate(candidate, { gh = execute } = {}) {
@@ -27,10 +79,19 @@ export function publishCandidate(candidate, { gh = execute } = {}) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const tag = args.find((value) => /^v\d+\.\d+\.\d+$/u.test(value));
+  let tag = args.find((value) => /^v\d+\.\d+\.\d+$/u.test(value));
+  const releaseTypes = ['patch', 'minor', 'major'].filter((value) => args.includes(`--${value}`));
   const outputIndex = args.indexOf('--output');
   const output = outputIndex >= 0 ? args[outputIndex + 1] : 'dist/osgk-release.tar.gz';
-  if (!tag) throw Object.assign(new Error('usage: osgk-release vMAJOR.MINOR.PATCH [--output PATH] [--publish --yes]'), { code: 'release-tag-required' });
+  if (releaseTypes.length > 1 || (tag && releaseTypes.length)) throw Object.assign(new Error('ambiguous-release-selection'), { code: 'ambiguous-release-selection' });
+  if (!tag) {
+    const selection = suggestReleaseTags();
+    process.stdout.write(`Version choices\ncanonical ${selection.base}\npatch ${selection.suggestions.patch}\nminor ${selection.suggestions.minor}\nmajor ${selection.suggestions.major}\n`);
+    const releaseType = releaseTypes[0] ?? await terminalReleaseType();
+    if (!releaseType) throw Object.assign(new Error('release-type-required'), { code: 'release-type-required' });
+    tag = selectSuggestedTag(selection.suggestions, releaseType);
+    process.stdout.write(`Selected ${releaseType}: ${tag}\n`);
+  }
   const { bundleSha256, manifestSha256, compatibilityCount, manifest } = await buildReleaseBundle(process.cwd(), resolve(output), { tag });
   const candidate = { status: 'candidate-built', repository: REPOSITORY, tag, sourceCommit: manifest.release.sourceCommit, output: resolve(output), bundleSha256, manifestSha256, compatibilityCount, published: false };
   if (!args.includes('--publish')) return candidate;

@@ -1,13 +1,24 @@
 # Prepare an OSGK release
 
 Release publication is deliberately separate from candidate construction.
-From a clean reviewed source commit, build one deterministic candidate:
+With no arguments, the command inspects canonical stable tags, prints the next
+patch, minor, and major candidates, and asks which release type to prepare:
+
+```sh
+./osgk-release
+```
+
+On Windows, use `\.\osgk-release.cmd`. Press Enter to select the displayed
+minor version, or enter `patch`, `minor`, or `major`. For automation, pass
+`--patch`, `--minor`, or `--major`; an explicit tag remains supported. From a
+clean reviewed source commit, the selected version builds one deterministic
+candidate:
 
 ```sh
 ./osgk-release v2.0.0
 ```
 
-On Windows, run the equivalent wrapper:
+On Windows, run the equivalent build wrapper:
 
 ```powershell
 .\osgk-release.cmd v2.0.0

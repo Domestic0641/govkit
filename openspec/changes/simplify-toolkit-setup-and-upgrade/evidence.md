@@ -153,3 +153,22 @@ a native Linux observation. Task 11.5 remains open until the same focused tests
 and release candidate build pass on Linux. No release, repository setting,
 remote branch, pull request, Dagster ETL repository, or new acceptance
 repository changed.
+
+## Release-tag suggestion correction
+
+Owner direction restored the earlier semantic-version interaction within the
+cross-platform release command. Invoking `osgk-release` or
+`osgk-release.cmd` without a tag now reads canonical stable tags, reports the
+next patch, minor, and major candidates, and prompts for one release type with
+minor as the Enter-key default. The selected version prepares a candidate but
+does not create a tag or publish a release. Explicit tags and non-interactive
+`--patch`, `--minor`, and `--major` selection remain supported.
+
+Focused Node tests passed 5 of 5 on native Windows. They prove numeric semantic
+version ordering, patch/minor/major calculation, prerelease exclusion, missing
+and malformed baseline rejection, and unchanged launcher/publication behavior.
+The native Windows wrapper observation resolved canonical `v1.9.7`, reported
+patch `v1.9.8`, minor `v1.10.0`, and major `v2.0.0`, and displayed the exact
+`Release type [patch/minor/major] (minor):` prompt. The observation was
+cancelled at the prompt, so it created no candidate, tag, or release effect.
+Affected Linux proof and Human Acceptance remain pending under task 11.5.
