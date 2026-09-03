@@ -101,7 +101,7 @@ test('v2 plans are canonical and public plans exclude roots, refs, and local-onl
 
 test('target assessment batches history and blob checks and bounds Git subprocesses', () => {
   assert.match(toolkitSyncSource, /git\(targetRoot, \['log', '--first-parent', '--format=%H',[\s\S]*?STATE_PATH\]\)/u);
-  assert.match(toolkitSyncSource, /function treeBlobMap[\s\S]*?ls-tree[\s\S]*?-r[\s\S]*?-z/u);
+  assert.match(toolkitSyncSource, /function treeBlobMap\(root, commit, paths\)[\s\S]*?ls-tree[\s\S]*?assertUniquePaths\(paths\)/u);
   assert.match(toolkitSyncSource, /timeout: GIT_TIMEOUT_MS/u);
   assert.match(toolkitSyncSource, /git-operation-timeout/u);
   assert.doesNotMatch(toolkitSyncSource, /for \(const path of managedPaths[\s\S]*?rev-parse`, `\$\{checkpoint\}:\$\{path\}`/u);

@@ -74,7 +74,7 @@ The verified `v1.9.5` bootstrap passed immutable binding and authentication, the
 
 - **Observation:** Immutable `v1.9.6` remained at `Assessing the selected target.` for several minutes on native Windows. The coordinator stayed responsive and repeatedly spawned Git children; termination occurred before approval and Dagster remained clean at its starting commit.
 - **Cause:** v2 predecessor recognition inspected as many as 10,000 first-parent commits and launched multiple Git subprocesses for every candidate, including commits older than the recorded installation baseline. Managed-source and incoming-tree comparisons also launched Git once or twice per path.
-- **Correction:** Discover candidate checkpoints only among first-parent commits that changed the installation-state path after the recorded baseline, compare full source and target trees through batched `ls-tree -r -z` maps, reuse identical Git observations within one assessment, expose exact progress steps, and terminate an individual Git operation after ten seconds with `git-operation-timeout`. The distinct post-approval assessment builds a fresh cache.
+- **Correction:** Discover candidate checkpoints only among first-parent commits that changed the installation-state path after the recorded baseline, compare only the disclosed managed paths through batched `ls-tree -r -z` maps, reuse identical Git observations within one assessment, expose exact progress steps, and terminate an individual Git operation after ten seconds with `git-operation-timeout`. The distinct post-approval assessment builds a fresh cache.
 
 ## Bounded Change Review: target-assessment performance - stable
 

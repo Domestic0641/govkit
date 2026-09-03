@@ -283,7 +283,7 @@ function projectedCustomPaths(base) { return base.repositoryRoots.flatMap((root)
 async function expectedUpgradeCheckpointPaths(sourceRoot, targetRoot, operations) {
   const removed = new Set(operations.flatMap(({ remove = [] }) => remove));
   const candidates = assertUniquePaths([...new Set(operations.flatMap(operationPaths))]); const changed = [];
-  const sourceBlobs = treeBlobMap(sourceRoot, 'HEAD'); const targetBlobs = treeBlobMap(targetRoot, 'HEAD');
+  const sourcePaths = candidates.map(sourcePathForTarget); const sourceBlobs = treeBlobMap(sourceRoot, 'HEAD', sourcePaths); const targetBlobs = treeBlobMap(targetRoot, 'HEAD', candidates);
   for (const path of candidates) {
     if ([STATE_PATH, PUBLIC_PLAN_PATH].includes(path) || removed.has(path) && !sourceBlobs.has(sourcePathForTarget(path))) { changed.push(path); continue; }
     if (path === 'AGENTS.md') {
@@ -385,8 +385,9 @@ function assertManagedUnchanged(root, checkpoint, paths) { if (paths.length && g
 
 async function verifyPredecessorSource(sourceRoot, targetRoot, sourceCommit, checkpoint, managedPaths) {
   if (git(sourceRoot, ['cat-file', '-e', `${sourceCommit}^{commit}`], false).status !== 0) throw coded('predecessor-source-object-missing');
-  const sourceBlobs = treeBlobMap(sourceRoot, sourceCommit); const targetBlobs = treeBlobMap(targetRoot, checkpoint);
-  for (const path of managedPaths.filter((path) => isDistributionManaged(path) || path.startsWith('.agents/skills/openspec-')).filter((path) => path !== STATE_PATH && path !== PUBLIC_PLAN_PATH)) {
+  const comparable = managedPaths.filter((path) => isDistributionManaged(path) || path.startsWith('.agents/skills/openspec-')).filter((path) => path !== STATE_PATH && path !== PUBLIC_PLAN_PATH);
+  const sourceBlobs = treeBlobMap(sourceRoot, sourceCommit, comparable.map(sourcePathForTarget)); const targetBlobs = treeBlobMap(targetRoot, checkpoint, comparable);
+  for (const path of comparable) {
     const sourcePath = sourcePathForTarget(path);
     if (!sourceBlobs.has(sourcePath) || sourceBlobs.get(sourcePath) !== targetBlobs.get(path)) throw coded('predecessor-source-mismatch', { path });
   }
@@ -414,8 +415,8 @@ async function makeAssessmentManifest(sourceRoot, targetRoot, state, predecessor
 }
 
 function isTextPath(path) { return /(?:\.md|\.json|\.ya?ml|\.txt|SKILL\.md)$/u.test(path); }
-function treeBlobMap(root, commit) {
-  const entries = git(root, ['ls-tree', '-r', '-z', commit]).split('\0').filter(Boolean); const blobs = new Map();
+function treeBlobMap(root, commit, paths) {
+  const entries = git(root, ['ls-tree', '-r', '-z', commit, '--', ...assertUniquePaths(paths)]).split('\0').filter(Boolean); const blobs = new Map();
   for (const entry of entries) { const tab = entry.indexOf('\t'); if (tab < 0) continue; const header = entry.slice(0, tab).split(' '); if (header[1] === 'blob') blobs.set(entry.slice(tab + 1), header[2]); }
   return blobs;
 }
