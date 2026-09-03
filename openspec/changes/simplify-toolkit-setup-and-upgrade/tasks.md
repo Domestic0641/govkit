@@ -77,8 +77,8 @@
 
 ## 11. Restore Windows parity and pre-publication acceptance
 
-- [ ] 11.1 Add and distribute managed root `osgk` and `osgk.cmd` launchers for installed upgrade, plus source `osgk-release` and `osgk-release.cmd` maintainer launchers, backed by the same Node implementations, options, approval boundaries, result schema, and recovery behavior.
-- [ ] 11.2 Add an exact reviewed local-candidate input to installation and upgrade, bound to canonical repository, proposed tag, source commit, bundle digest, and manifest digest with no mismatch fallback, so Human Acceptance 1 and 2 can run before stable publication without weakening ordinary immutable-release acquisition.
-- [ ] 11.3 Update release, setup, recovery, and upgrade documentation with paired Bash and PowerShell commands, including Windows draft upload, publication, verification, ambiguous-result recovery, and the boundary between candidate acceptance and stable publication.
-- [ ] 11.4 Add focused parity tests for Bash and Windows launchers, candidate binding, install/upgrade behavior, publication command construction, and failure/recovery results without adding another generalized journey harness.
+- [x] 11.1 Add and distribute managed root `osgk` and `osgk.cmd` launchers for installed upgrade, plus source `osgk-release` and `osgk-release.cmd` maintainer launchers, backed by the same Node implementations, options, approval boundaries, result schema, and recovery behavior.
+- [x] 11.2 Add an exact reviewed local-candidate input to installation and upgrade, bound to canonical repository, proposed tag, source commit, bundle digest, and manifest digest with no mismatch fallback, so Human Acceptance 1 and 2 can run before stable publication without weakening ordinary immutable-release acquisition.
+- [x] 11.3 Update release, setup, recovery, and upgrade documentation with paired Bash and PowerShell commands, including Windows draft upload, publication, verification, ambiguous-result recovery, and the boundary between candidate acceptance and stable publication.
+- [x] 11.4 Add focused parity tests for Bash and Windows launchers, candidate binding, install/upgrade behavior, publication command construction, and failure/recovery results without adding another generalized journey harness.
 - [ ] 11.5 Repeat native Windows and affected Linux checks, record Human Acceptance prerequisites for the new and Dagster ETL repositories, and preserve stable publication as a separately authorized effect.

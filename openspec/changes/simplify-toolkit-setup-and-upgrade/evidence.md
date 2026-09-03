@@ -112,3 +112,44 @@ The plan is stable and Apply-ready. Change Execute is authorized only for tasks
 candidate admission, documentation, focused parity tests, and evidence; it may
 not publish a release, alter repository settings, push, open a pull request, or
 mutate the Dagster ETL or new acceptance repositories.
+
+## Windows parity execution
+
+Execution checkpoint `c976103` adds managed root `osgk` and `osgk.cmd`
+launchers, source-maintainer `osgk-release` and `osgk-release.cmd` launchers,
+exact tuple-bound local-candidate admission, and one shared Node release
+publication coordinator. The coordinator requires `--publish --yes` before any
+release effect, uses GitHub CLI draft creation and publication, and then
+requires immutable release status plus native release and asset verification.
+No publication command was invoked during execution.
+
+The focused native Windows portfolio passed 16 of 16 tests with no skips in
+17.20 seconds, then passed again in 16.05 seconds after admitting only the two
+managed root launcher exceptions. The tests cover launcher forwarding, full
+candidate tuple validation, mismatch refusal before absent-target creation,
+unchanged immutable-release acquisition, and the shared draft/publish/verify
+command sequence. Strict path validation continues to reject every other root
+path.
+
+The real `.\osgk-release.cmd v2.0.0` entry point built a local unpublished
+candidate from `c9761034460b3190649484f3cee2ae8b5a223765`. Its bundle SHA-256
+is `a41f615b537df11e51933da8940a75889908ecc0161a63bdb99db9898480a464`;
+its manifest SHA-256 is
+`f5249a687cd6aef39a524764115c38d2bad944590649d86e26b4bb72c290c2c2`;
+and it contains 31 compatibility manifests plus both managed root launchers.
+The candidate remains at `dist/osgk-release.tar.gz` solely for the owner's
+authorized Human Acceptance preparation. It has not been uploaded or
+published.
+
+Documentation was evaluated in context for platform symmetry, command order,
+authority boundaries, mismatch behavior, and recovery. The Bash and PowerShell
+paths now identify the same engine and separate local candidate acceptance from
+stable publication. No Fresh Reader was selected because the remaining reader
+risk is the planned real acceptance journey itself.
+
+Affected Linux runtime proof remains pending. This Windows host has neither WSL
+nor Docker, so execution did not represent Git for Windows or modeled tests as
+a native Linux observation. Task 11.5 remains open until the same focused tests
+and release candidate build pass on Linux. No release, repository setting,
+remote branch, pull request, Dagster ETL repository, or new acceptance
+repository changed.
