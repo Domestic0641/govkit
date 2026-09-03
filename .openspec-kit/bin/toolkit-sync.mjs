@@ -6,7 +6,6 @@ import { basename, dirname, isAbsolute, join, posix, relative, resolve } from 'n
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
-import { resolveExecutable } from './openspec-preflight.mjs';
 
 export const SOURCE_IDENTITY = 'Domestic0641/openspec-governance-kit';
 export const RUNTIME_HELP = 'npm install --global @fission-ai/openspec@1.8.0';
@@ -14,6 +13,14 @@ export const ASSESSMENT_SCHEMA = 'recognized-current-assessment/v1';
 export const ALREADY_CURRENT_SCHEMA = 'toolkit-already-current/v1';
 export const INSTALL_EXECUTION_SCHEMA = 'toolkit-installation-execution-payload/v2';
 export const INSTALL_PUBLIC_SCHEMA = 'toolkit-installation-public-payload/v2';
+
+export function resolveOpenSpecExecutable() {
+  if (process.platform !== 'win32') return 'openspec';
+  const result = spawnSync('where.exe', ['openspec.cmd'], { encoding: 'utf8', env: process.env });
+  const executable = result.status === 0 ? result.stdout.split(/\r?\n/u).find(Boolean) : null;
+  if (!executable) throw coded('openspec-command-missing');
+  return executable;
+}
 export const INSTALL_PLAN_SCHEMA = 'toolkit-installation-plan/v2';
 export const UPGRADE_EXECUTION_SCHEMA = 'toolkit-upgrade-execution-payload/v2';
 export const UPGRADE_PUBLIC_SCHEMA = 'toolkit-upgrade-public-payload/v2';
@@ -499,7 +506,7 @@ async function runOpenSpec(sourceRoot, targetRoot, plan, operation) {
     await mkdir(resolve(env.XDG_CONFIG_HOME, 'openspec'), { recursive: true }); await mkdir(env.CODEX_HOME, { recursive: true });
     await cp(resolve(sourceRoot, '.openspec-kit/config/openspec-generation/openspec/config.json'), resolve(env.XDG_CONFIG_HOME, 'openspec/config.json'), { force: false, errorOnExist: true });
     const args = operation === 'upgrade' ? ['update', '--force', targetRoot] : ['init', targetRoot, '--tools', plan.executionPayload.selectedTools.join(','), '--profile', 'custom', '--no-animation', '--no-copilot-cloud'];
-    const openspec = await resolveExecutable('openspec');
+    const openspec = resolveOpenSpecExecutable();
     const result = spawnPortable(openspec, args, { encoding: 'utf8', env }); if (result.status !== 0) throw coded(operation === 'upgrade' ? 'openspec-update-failed' : 'openspec-setup-failed');
   } finally { await rm(generationHome, { recursive: true, force: true }); }
   if (canonicalize(await Promise.all(userConfigPaths.map(optionalHash))) !== canonicalize(before)) throw coded('user-configuration-changed');

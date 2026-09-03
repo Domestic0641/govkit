@@ -34,3 +34,8 @@
 
 - [x] 6.1 Canonicalize Git's reported top-level path before strict source-root identity comparison, preserving every subsequent source qualification check.
 - [x] 6.2 Extend the existing source qualification tests with equivalent Windows path spelling and distinct-root rejection, run focused validation, and return through Change Review before any superseding publication.
+
+## 7. Preserve the minimal bootstrap module boundary
+
+- [x] 7.1 Remove the unavailable preflight-module dependency from the source-free bootstrap path and resolve the native OpenSpec command within the already-fetched early module set.
+- [x] 7.2 Re-run direct qualification and the complete bounded-source install, upgrade, and already-current fixture; record the contradicted `v1.9.5` HA and return through Change Review before another superseding release.
