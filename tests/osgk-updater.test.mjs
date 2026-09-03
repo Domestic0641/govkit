@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { copyFileSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
-  applyInstallation, applyTransformation, canonicalize, normalizeRepoPath,
-  planTransformation, prepareUpgrade, recognizeCurrentState, recognizeInstallation,
-  sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
+  acquireRelease, applyInstallation, applyTransformation, canonicalize, normalizeRepoPath,
+  planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation,
+  requireGitHubCliVersion, sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 const digest = (value) => sha256(Buffer.from(value));
@@ -64,6 +65,44 @@ test('archive validation rejects traversal and link entries before extraction', 
   assert.throws(() => validateArchiveListing(['safe'], ['lrwxrwxrwx safe -> ..\/x']), /bundle-entry-type-unsafe/);
 });
 
+test('GitHub CLI minimum is explicit', () => {
+  assert.deepEqual(requireGitHubCliVersion('gh version 2.99.0 (test)'), [2, 99, 0]);
+  assert.throws(() => requireGitHubCliVersion('gh version 2.98.9 (test)'), /github-cli-unsupported/);
+});
+
+test('acquisition freezes one immutable release and requires native release and asset verification', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-acquire-')); const staging = join(root, 'staging'); const destination = join(root, 'download');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await put(staging, '.openspec-kit/a.txt', 'new'); await put(staging, '.openspec-kit/templates/agents-block.md', block);
+  await put(staging, 'release-manifest.json', `${JSON.stringify(manifest(), null, 2)}\n`);
+  const archive = join(root, 'source.tar.gz'); execFileSync('tar', ['-czf', archive, '-C', staging, '.']);
+  const calls = [];
+  const gh = (args) => {
+    calls.push(args.slice(0, 3).join(' '));
+    if (args[0] === '--version') return { status: 0, stdout: 'gh version 2.99.0 (test)' };
+    if (args[1] === 'view') return { status: 0, stdout: JSON.stringify({ tagName: 'v2.0.0', isDraft: false, isPrerelease: false, isImmutable: true }) };
+    if (args[1] === 'download') { copyFileSync(archive, join(destination, 'osgk-release.tar.gz')); return { status: 0, stdout: '' }; }
+    return { status: 0, stdout: '{}' };
+  };
+  const acquired = await acquireRelease({ destination, gh });
+  assert.equal(acquired.selectedTag, 'v2.0.0');
+  assert.deepEqual(calls, ['--version', 'release view --repo', 'release download v2.0.0', 'release verify-asset v2.0.0', 'release verify v2.0.0']);
+});
+
+test('publication uses one exact non-force refspec and reconciles the PR result', async () => {
+  const commit = '1'.repeat(40); const calls = [];
+  const execute = (command, args) => {
+    calls.push([command, ...args]);
+    if (command === 'git' && args[0] === 'ls-remote') return { status: 0, stdout: `${commit}\trefs/heads/osgk/test\n` };
+    if (command === 'gh' && args[1] === 'view') return { status: 0, stdout: JSON.stringify({ url: 'https://github.com/example/project/pull/1', headRefOid: commit, baseRefName: 'main' }) };
+    return { status: 0, stdout: '' };
+  };
+  const result = await publishPrepared({ status: 'prepared', topology: { remote: 'origin', repository: 'example/project', base: 'main' }, branch: 'osgk/test', commit, release: 'v2.0.0', base: '2'.repeat(40), worktree: '/tmp/work' }, { execute });
+  assert.equal(result.url, 'https://github.com/example/project/pull/1');
+  assert.deepEqual(calls[0].slice(0, 5), ['git', 'push', '--porcelain', 'origin', `${commit}:refs/heads/osgk/test`]);
+  assert.ok(calls.some((call) => call[0] === 'gh' && call.includes('--base') && call.includes('--head')));
+});
+
 test('recognition is bounded to current managed bytes and reports exact drift', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-recognize-')); t.after(() => rm(root, { recursive: true, force: true }));
   await put(root, '.openspec-kit/a.txt', 'old'); await put(root, 'AGENTS.md', `project\n${block}\n`); await put(root, 'unrelated.txt', 'dirty');
@@ -111,6 +150,9 @@ test('Linux journey prepares an isolated committed upgrade without touching dirt
   await put(target, '.openspec-kit/a.txt', 'old'); await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`); await put(target, 'project.txt', 'committed'); await put(target, '.openspec-kit/install-state.json', `${JSON.stringify(state(), null, 2)}\n`);
   execFileSync('git', ['-C', target, 'add', '.']); execFileSync('git', ['-C', target, '-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']); execFileSync('git', ['-C', target, 'remote', 'add', 'origin', 'git@github.com:example/project.git']);
   await writeFile(join(target, 'project.txt'), 'dirty project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  await writeFile(join(target, '.openspec-kit/install-state.json'), '{}\n');
+  await assert.rejects(prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/reject-dirty-state' }), /active-managed-overlap/);
+  execFileSync('git', ['-C', target, 'restore', '.openspec-kit/install-state.json']);
   const prepared = await prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/test-upgrade' });
   assert.equal(prepared.status, 'prepared'); assert.equal(await readFile(join(target, 'project.txt'), 'utf8'), 'dirty project'); assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'master');
 });

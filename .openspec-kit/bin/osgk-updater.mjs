@@ -147,8 +147,8 @@ function projectedCompatibilityFiles(manifest, legacyState) {
   return projected;
 }
 
-export async function recognizeInstallation(targetRoot, compatibilityCatalog = []) {
-  const raw = JSON.parse(await readFile(resolve(targetRoot, STATE_PATH), 'utf8'));
+export async function recognizeInstallation(targetRoot, compatibilityCatalog = [], stateInput) {
+  const raw = stateInput ?? JSON.parse(await readFile(resolve(targetRoot, STATE_PATH), 'utf8'));
   if (raw.schema === STATE_SCHEMA) return recognizeCurrentState(targetRoot, raw);
   if (!['toolkit-installation-state/v1', 'toolkit-installation-state/v2'].includes(raw.schema) || !/^[0-9a-f]{40}$/u.test(raw.source?.commit ?? '')) throw coded('installed-state-unsupported');
   const compatibility = compatibilityCatalog.map(validateCompatibilityManifest).find(({ sourceCommit }) => sourceCommit === raw.source.commit);
@@ -264,7 +264,13 @@ function run(command, args, { cwd, code = 'command-failed', env = {}, allowFailu
 function git(root, args, options = {}) { return run('git', ['-C', root, ...args], { ...options, code: options.code ?? 'git-failed' }); }
 
 function statusPaths(root) {
-  return git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).stdout.split('\0').filter(Boolean).map((record) => record.slice(3)).sort();
+  const records = git(root, ['status', '--porcelain=v1', '-z', '--untracked-files=all']).stdout.split('\0').filter(Boolean);
+  const paths = [];
+  for (let index = 0; index < records.length; index += 1) {
+    const record = records[index]; paths.push(record.slice(3));
+    if (/[RC]/u.test(record.slice(0, 2))) { index += 1; paths.push(records[index]); }
+  }
+  return [...new Set(paths)].sort();
 }
 
 export function resolveGitHubTopology(targetRoot) {
@@ -283,7 +289,7 @@ export function resolveGitHubTopology(targetRoot) {
 
 async function activeManagedOverlap(targetRoot, state) {
   const dirty = new Set(statusPaths(targetRoot));
-  const overlap = state.managedFiles.map(({ path }) => path).filter((path) => dirty.has(path));
+  const overlap = [STATE_PATH, ...state.managedFiles.map(({ path }) => path)].filter((path) => dirty.has(path));
   if (dirty.has('AGENTS.md')) {
     const head = git(targetRoot, ['show', 'HEAD:AGENTS.md'], { allowFailure: true });
     if (head.status !== 0) overlap.push('AGENTS.md');
@@ -306,7 +312,8 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
     normalizeRepoPath(pointer.path);
     compatibilityCatalog.push(JSON.parse(await readFile(resolve(bundleRoot, pointer.path), 'utf8')));
   }
-  const recognition = await recognizeInstallation(targetRoot, compatibilityCatalog);
+  const committedState = JSON.parse(git(targetRoot, ['show', `HEAD:${STATE_PATH}`], { code: 'installed-state-missing-at-base' }).stdout);
+  const recognition = await recognizeInstallation(targetRoot, compatibilityCatalog, committedState);
   if (recognition.status !== 'recognized') throw coded('managed-drift', { drift: recognition.drift });
   if (recognition.state.release.tag === manifest.release.tag && recognition.state.release.manifestSha256 === manifestSha256) return { status: 'already-current', release: manifest.release.tag, base };
   const overlap = await activeManagedOverlap(targetRoot, recognition.state);
@@ -356,17 +363,17 @@ export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleS
   } catch (error) { error.worktree = pathToFileURL(worktree).href; error.branch = branch; throw error; }
 }
 
-export async function publishPrepared(prepared) {
+export async function publishPrepared(prepared, { execute = run } = {}) {
   if (prepared.status !== 'prepared') throw coded('prepared-upgrade-required');
   if (!prepared.topology) throw coded('github-remote-required');
   const { topology, branch, commit } = prepared;
   const refspec = `${commit}:refs/heads/${branch}`;
-  const push = run('git', ['push', '--porcelain', topology.remote, refspec], { cwd: prepared.worktree, allowFailure: true });
-  const remote = run('git', ['ls-remote', '--heads', topology.remote, `refs/heads/${branch}`], { cwd: prepared.worktree, allowFailure: true });
+  const push = execute('git', ['push', '--porcelain', topology.remote, refspec], { cwd: prepared.worktree, allowFailure: true });
+  const remote = execute('git', ['ls-remote', '--heads', topology.remote, `refs/heads/${branch}`], { cwd: prepared.worktree, allowFailure: true });
   const remoteCommit = remote.stdout.trim().split(/\s+/u)[0] || null;
   if (remoteCommit !== commit) throw coded(push.status === 0 ? 'remote-branch-mismatch' : 'push-result-ambiguous', { remoteCommit });
-  const created = run('gh', ['pr', 'create', '--repo', topology.repository, '--base', topology.base, '--head', branch, '--title', `Upgrade OSGK to ${prepared.release}`, '--body', `Automated OSGK managed-state upgrade to ${prepared.release}.\n\nBase: ${prepared.base}\nCommit: ${commit}`], { cwd: prepared.worktree, allowFailure: true });
-  const viewed = run('gh', ['pr', 'view', branch, '--repo', topology.repository, '--json', 'url,headRefOid,baseRefName'], { cwd: prepared.worktree, allowFailure: true });
+  const created = execute('gh', ['pr', 'create', '--repo', topology.repository, '--base', topology.base, '--head', branch, '--title', `Upgrade OSGK to ${prepared.release}`, '--body', `Automated OSGK managed-state upgrade to ${prepared.release}.\n\nBase: ${prepared.base}\nCommit: ${commit}`], { cwd: prepared.worktree, allowFailure: true });
+  const viewed = execute('gh', ['pr', 'view', branch, '--repo', topology.repository, '--json', 'url,headRefOid,baseRefName'], { cwd: prepared.worktree, allowFailure: true });
   let pr = null;
   try { pr = JSON.parse(viewed.stdout); } catch {}
   if (!pr || pr.headRefOid !== commit || pr.baseRefName !== topology.base) throw coded(created.status === 0 ? 'pull-request-mismatch' : 'pull-request-result-ambiguous', { remoteBranch: branch });
@@ -383,16 +390,24 @@ export function validateArchiveListing(listing, verbose) {
   return true;
 }
 
-export async function acquireRelease({ tag, destination, asset = DEFAULT_ASSET } = {}) {
+export function requireGitHubCliVersion(output) {
+  const match = String(output).match(/gh version (\d+)\.(\d+)\.(\d+)/u);
+  const version = match?.slice(1).map(Number);
+  if (!version || version[0] < 2 || (version[0] === 2 && version[1] < 99)) throw coded('github-cli-unsupported');
+  return version;
+}
+
+export async function acquireRelease({ tag, destination, asset = DEFAULT_ASSET, gh = (args, options) => run('gh', args, options) } = {}) {
   const root = destination ?? await mkdtemp(join(tmpdir(), 'osgk-release-'));
   await mkdir(root, { recursive: true });
+  requireGitHubCliVersion(gh(['--version'], { code: 'github-cli-unsupported' }).stdout);
   const viewArgs = ['release', 'view', ...(tag ? [tag] : []), '--repo', REPOSITORY, '--json', 'tagName,isDraft,isPrerelease,isImmutable'];
-  const selected = JSON.parse(run('gh', viewArgs, { code: 'release-selection-failed' }).stdout);
+  const selected = JSON.parse(gh(viewArgs, { code: 'release-selection-failed' }).stdout);
   if (selected.isDraft || selected.isPrerelease || selected.isImmutable !== true) throw coded('release-not-immutable');
-  run('gh', ['release', 'download', selected.tagName, '--repo', REPOSITORY, '--pattern', asset, '--dir', root, '--clobber'], { code: 'release-download-failed' });
+  gh(['release', 'download', selected.tagName, '--repo', REPOSITORY, '--pattern', asset, '--dir', root, '--clobber'], { code: 'release-download-failed' });
   const archive = resolve(root, asset);
-  run('gh', ['release', 'verify-asset', selected.tagName, archive, '--repo', REPOSITORY], { code: 'release-asset-verification-failed' });
-  run('gh', ['release', 'verify', selected.tagName, '--repo', REPOSITORY, '--format', 'json'], { code: 'release-verification-failed' });
+  gh(['release', 'verify-asset', selected.tagName, archive, '--repo', REPOSITORY], { code: 'release-asset-verification-failed' });
+  gh(['release', 'verify', selected.tagName, '--repo', REPOSITORY, '--format', 'json'], { code: 'release-verification-failed' });
   const bundleSha256 = sha256(await readFile(archive));
   const extracted = resolve(root, 'bundle');
   await mkdir(extracted);
