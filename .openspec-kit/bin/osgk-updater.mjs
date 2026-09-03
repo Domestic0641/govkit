@@ -377,10 +377,10 @@ export async function publishPrepared(prepared, { execute = run } = {}) {
   if (!prepared.topology) throw coded('github-remote-required');
   const { topology, branch, commit } = prepared;
   const refspec = `${commit}:refs/heads/${branch}`;
-  const push = execute('git', ['push', '--porcelain', topology.remote, refspec], { cwd: prepared.worktree, allowFailure: true });
+  const push = execute('git', ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true', 'push', '--porcelain', topology.remote, refspec], { cwd: prepared.worktree, allowFailure: true });
   const remote = execute('git', ['ls-remote', '--heads', topology.remote, `refs/heads/${branch}`], { cwd: prepared.worktree, allowFailure: true });
   const remoteCommit = remote.stdout.trim().split(/\s+/u)[0] || null;
-  if (remoteCommit !== commit) throw coded(push.status === 0 ? 'remote-branch-mismatch' : 'push-result-ambiguous', { remoteCommit });
+  if (remoteCommit !== commit) throw coded(push.status === 0 ? 'remote-branch-mismatch' : 'push-result-ambiguous', { remoteCommit, stderr: push.stderr?.trim() });
   const created = execute('gh', ['pr', 'create', '--repo', topology.repository, '--base', topology.base, '--head', branch, '--title', `Upgrade OSGK to ${prepared.release}`, '--body', `Automated OSGK managed-state upgrade to ${prepared.release}.\n\nBase: ${prepared.base}\nCommit: ${commit}`], { cwd: prepared.worktree, allowFailure: true });
   const viewed = execute('gh', ['pr', 'view', branch, '--repo', topology.repository, '--json', 'url,headRefOid,baseRefName'], { cwd: prepared.worktree, allowFailure: true });
   let pr = null;
@@ -503,4 +503,4 @@ export async function main() {
 }
 
 const invoked = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
-if (invoked) main().catch((error) => { process.stderr.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'unexpected-error', paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree, remoteCommit: error.remoteCommit }, null, 2)}\n`); process.exitCode = 1; });
+if (invoked) main().catch((error) => { process.stderr.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'unexpected-error', paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree, remoteCommit: error.remoteCommit, stderr: error.stderr }, null, 2)}\n`); process.exitCode = 1; });

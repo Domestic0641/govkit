@@ -236,6 +236,20 @@ and no pull request was created. This passes the objective Dagster preparation
 observation. Explicit owner acceptance of the prepared result, the new-repo
 installation observation, and affected native Linux proof remain pending.
 
+The owner accepted the prepared Dagster result and authorized a real PR run.
+The updater produced local commit
+`0959f1e370712e44bebe41d436df72bebf5a669d` on branch
+`osgk/upgrade-1.9.12-a5beef`, but stopped with `push-result-ambiguous` and a
+null remote commit. Reconciliation confirmed that neither the remote branch
+nor a PR existed. A dry-run using ordinary Git configuration succeeded; the
+contained updater environment had intentionally removed global configuration
+and therefore also removed GitHub CLI's registered credential helper. The
+push now supplies only the narrow in-process `gh auth git-credential` helper,
+retaining contained configuration, hook suppression, and the exact non-force
+refspec. A second dry-run with those exact arguments succeeded, and failure
+output now preserves push stderr for diagnosis. The real PR effect remains
+pending and requires a superseding release containing this correction.
+
 The owner subsequently confirmed that the restored interaction must continue
 through the former separate publication question. After an interactive release
 type is selected and the candidate is built, both native wrappers now disclose

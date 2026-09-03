@@ -114,7 +114,7 @@ test('publication uses one exact non-force refspec and reconciles the PR result'
   };
   const result = await publishPrepared({ status: 'prepared', topology: { remote: 'origin', repository: 'example/project', base: 'main' }, branch: 'osgk/test', commit, release: 'v2.0.0', base: '2'.repeat(40), worktree: '/tmp/work' }, { execute });
   assert.equal(result.url, 'https://github.com/example/project/pull/1');
-  assert.deepEqual(calls[0].slice(0, 5), ['git', 'push', '--porcelain', 'origin', `${commit}:refs/heads/osgk/test`]);
+  assert.deepEqual(calls[0], ['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true', 'push', '--porcelain', 'origin', `${commit}:refs/heads/osgk/test`]);
   assert.ok(calls.some((call) => call[0] === 'gh' && call.includes('--base') && call.includes('--head')));
 });
 
