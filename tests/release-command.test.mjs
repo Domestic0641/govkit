@@ -42,6 +42,16 @@ test('release profile schedules the fast tier once and retains a complete disjoi
   await assert.rejects(() => runChecks(process.cwd(), { checks: [{ name: 'duplicate', command: process.execPath, args: ['--test', ...REQUIRED_TEST_FILES, REQUIRED_TEST_FILES[0]] }], output() {} }), /release-check-inventory-invalid/u);
 });
 
+test('release checks resolve Windows command launchers before spawning them', async () => {
+  const observed = [];
+  await runChecks(process.cwd(), { checks: [
+    { name: 'OpenSpec probe', command: 'openspec', args: ['--version'], expect: /^1\.8\.0\s*$/u },
+    { name: 'npm probe', command: 'npm', args: ['--version'], expect: /^\d+\.\d+\.\d+\s*$/u },
+  ], output(value) { observed.push(value); } });
+  assert.match(observed[0], /^\[start\] OpenSpec probe/u); assert.match(observed[1], /^\[pass\] OpenSpec probe/u);
+  assert.match(observed[2], /^\[start\] npm probe/u); assert.match(observed[3], /^\[pass\] npm probe/u);
+});
+
 test('tag input is mandatory in shape and never inferred', () => {
   assert.equal(validateTag('v1.2.3'), 'v1.2.3');
   for (const value of [undefined, '', 'latest', '1.2.3', 'v1', 'refs/tags/v1.2.3']) assert.throws(() => validateTag(value), /invalid-explicit-tag/u);

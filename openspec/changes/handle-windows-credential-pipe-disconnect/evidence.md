@@ -47,3 +47,11 @@ The four focused cases for credential rejection classification, saved GitHub CLI
 The release entry point now treats only explicit authentication-rejection diagnostics as recoverable. It asks once, runs GitHub CLI login for the same host, requalifies the credential, rejects identity drift, cleans the replaced context, and performs one subsequent canonical-version access. Other access, transport, decline, login, and repeated-rejection results remain terminal and secret-safe.
 
 Bounded Change Review re-ran the five affected release-authentication cases, all four focused documentation cases, syntax checks, strict selected-change validation, and `git diff --check`; all passed. OpenSpec reports 12/13 tasks complete. Only Task 3.4 remains, correctly gated on a superseding publication and exact authority to operate on the Dagster target.
+
+## Automated Evidence 6: Windows OpenSpec release check — passed
+
+The failed release attempt selected `v1.9.4` and completed authentication without creating or publishing a tag, then stopped at `OpenSpec version` with `ENOENT`. The bounded correction resolves `openspec.cmd` through the preflight's tested Windows PATH/PATHEXT mechanism and uses its allowlisted `cmd.exe` serialization. The focused release check executed exact OpenSpec 1.8.0 successfully; affected authentication, release structure, syntax, strict selected-change, and diff checks passed.
+
+Bounded Change Review re-ran the affected four-case release slice, strict selected-change validation, and diff checks at `30d526b`; all passed. The correction is reviewed but remains local and unpublished.
+
+A non-interactive release qualification then passed all three OpenSpec phases and stopped with `ENOENT` at the npm dependency phase without publication. The generalized resolver correction is covered by focused real `openspec --version` and `npm --version` checks on Windows.
