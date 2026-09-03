@@ -143,12 +143,12 @@ test('installation refuses collisions and adds only the managed block to project
   await assert.rejects(applyInstallation({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} }), /install-managed-collision/);
 });
 
-test('Linux journey prepares an isolated committed upgrade without touching dirty project files', { skip: process.platform === 'win32' }, async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-e2e-')); const remote = join(root, 'remote.git'); const target = join(root, 'target'); const bundle = join(root, 'bundle');
+test('platform journey prepares an isolated committed upgrade without touching dirty project files', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-e2e-')); const target = join(root, 'target'); const bundle = join(root, 'bundle');
   t.after(() => rm(root, { recursive: true, force: true }));
-  execFileSync('git', ['init', '--bare', remote]); execFileSync('git', ['init', target]);
+  execFileSync('git', ['init', target]);
   await put(target, '.openspec-kit/a.txt', 'old'); await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`); await put(target, 'project.txt', 'committed'); await put(target, '.openspec-kit/install-state.json', `${JSON.stringify(state(), null, 2)}\n`);
-  execFileSync('git', ['-C', target, 'add', '.']); execFileSync('git', ['-C', target, '-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']); execFileSync('git', ['-C', target, 'remote', 'add', 'origin', 'git@github.com:example/project.git']);
+  execFileSync('git', ['-C', target, 'add', '.']); execFileSync('git', ['-C', target, '-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']);
   await writeFile(join(target, 'project.txt'), 'dirty project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
   await writeFile(join(target, '.openspec-kit/install-state.json'), '{}\n');
   await assert.rejects(prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/reject-dirty-state' }), /active-managed-overlap/);

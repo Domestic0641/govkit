@@ -63,6 +63,12 @@ OpenSpec process boundary, and the updater adds no PowerShell, credential-pipe,
 symlink, or source-canonicalization subsystem. These facts do not substitute
 for the planned native journey.
 
+The representative updater journey is now platform-neutral and local-only; it
+has no Windows skip and performs no network operation. The exact prerequisites,
+commands, expected results, evidence fields, prohibitions, and return ownership
+are frozen in [windows-handoff.md](windows-handoff.md). Tasks 4.3, 8.3, 8.4,
+and 10.1 remain open until that native result is incorporated.
+
 On a clean native Windows candidate checkout with Node 20+, Git, tar, GitHub
 CLI 2.99+, OpenSpec 1.8.0, and installed development dependencies, run:
 
