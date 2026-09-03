@@ -82,3 +82,10 @@
 - [x] 11.3 Update release, setup, recovery, and upgrade documentation with paired Bash and PowerShell commands, including Windows draft upload, publication, verification, ambiguous-result recovery, and the boundary between candidate acceptance and stable publication.
 - [x] 11.4 Add focused parity tests for Bash and Windows launchers, candidate binding, install/upgrade behavior, publication command construction, and failure/recovery results without adding another generalized journey harness.
 - [x] 11.5 Repeat native Windows and affected Linux checks, record Human Acceptance prerequisites for the new and Dagster ETL repositories, and preserve stable publication as a separately authorized effect.
+
+## 12. Establish one canonical user installation route
+
+- [ ] 12.1 Add `.openspec-kit/docs/install-or-upgrade.md` as the complete user-owned decision guide for prerequisites, compatible Codex/Pi harnesses, Pi extension setup, new and existing installation, ordinary upgrade, missing-launcher recovery, refusal, and paired platform commands.
+- [ ] 12.2 Make the root README a concise audience router, make installed Getting Started a post-install usage guide, remove `docs/getting-started.md`, and update every directly related README, Pi, setup, and index reference to the canonical guide without duplicating its procedure.
+- [ ] 12.3 Keep `docs/` maintainer-only, add the canonical guide to the distribution, and update focused documentation tests to prove ownership, links, scenario separation, and the external-bundle `upgrade` recovery command.
+- [ ] 12.4 Apply the in-context writing evaluation and run focused documentation/distribution tests, link and retired-route checks, test inventory validation, strict OpenSpec validation, and `git diff --check`.

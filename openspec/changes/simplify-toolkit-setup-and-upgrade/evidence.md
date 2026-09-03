@@ -367,3 +367,36 @@ The prior automated evidence and Human Acceptance remain applicable because
 the correction changes guidance only and introduces no runtime, package, trust,
 credential, publication, or external-target effect. The delivery is again
 technically stable and acceptance-ready for Change Complete.
+
+## Review Finding 3: one canonical user installation route
+
+A real Dagster missing-launcher recovery followed the canonical source Getting
+Started page and invoked the downloaded updater with `install`. Because Dagster
+already contained an older managed OSGK state, the updater correctly stopped
+with `install-managed-collision`; the documented route had conflated fresh
+installation with recovery of an existing installation. The owner also found
+the split user procedures, compatible-harness orientation, and Pi extension
+placement confusing.
+
+Stage 2 accepts this as a blocking documentation-plan defect. The owner
+directed one canonical user guide at
+`.openspec-kit/docs/install-or-upgrade.md`, all prerequisites and Codex/Pi
+compatibility in that guide, distinct install and upgrade/recovery scenarios,
+post-install Getting Started guidance, maintainer-only `docs/`, and a concise
+root README that routes each audience. The owner confirmed the complete
+planning correction and Change Update → Plan Review → Change Execute → Change
+Review sequence with `go`. Runtime behavior, specifications, prior platform
+evidence, Human Acceptance, publication authority, and roadmap meaning remain
+unchanged.
+
+Bounded Plan Review at update checkpoint `ae41b3c` found no critical issue,
+warning, or suggestion. The corrected plan is complete and Apply-ready with
+four exact documentation tasks. It preserves the standalone setup/upgrade
+outcome and accepted behavior while assigning one user audience and one job to
+the canonical guide, keeping maintainer documentation separate, and making the
+root README a router only. Correcting only the failed Dagster command was
+rejected as insufficient because it would retain competing procedural owners
+and the observed harness/extension confusion. Strict OpenSpec validation and
+`git diff --check` pass; the unchanged delta specifications and prior archive-
+applicability result remain valid. The owner's `go` also authorizes execution
+of this exact corrected plan and its return to the originating Change Review.
