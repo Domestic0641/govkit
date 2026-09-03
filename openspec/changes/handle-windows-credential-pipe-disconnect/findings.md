@@ -31,3 +31,11 @@ Stage 2 accepted the PowerShell command correction, but later native release qua
 Context-integrated Stage 1 found the newline-framed exchange faithful to the transient repository-scoped protocol and strictly smaller than adding another helper or credential channel. The duplicate-response guard preserves compatibility with an end event without allowing two credential writes. Credential rejection classification is narrow; transport, repository permission, and unknown failures cannot trigger login.
 
 Stage 2 finds Tasks 4.1–4.4 complete with no blocking implementation finding. The same-account check, one-prompt/one-requalification control flow, cleanup, and secret-safe result boundary preserve the reviewed plan. The delivery is ready for separately authorized superseding publication, after which Task 3.4 native bootstrap and installed-launcher Human Acceptance remains required.
+
+## HA prerequisite finding: Windows cannot spawn bare OpenSpec — corrected
+
+- **Observation:** Release authentication and canonical version discovery succeeded, then the first `OpenSpec version` check failed with `ENOENT` before any candidate or publication effect.
+- **Cause:** Node's direct spawn did not resolve the Windows npm `.cmd` launcher for the bare `openspec` command.
+- **Disposition:** Resolve OpenSpec through the existing exact PATH/PATHEXT mechanism and invoke a resolved `.cmd` only through the existing safe Windows serializer. Other release commands retain direct spawning.
+
+Bounded Change Review found no blocking issue. The correction composes the already-tested resolver and serializer rather than adding another Windows command path, preserves exact-version enforcement, and passes the affected release and authentication checks. It is stable for a fresh `v1.9.4` qualification attempt after `main` is pushed.

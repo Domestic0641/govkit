@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
+import { resolveExecutable, serializeWindowsCommand } from '../.openspec-kit/bin/openspec-preflight.mjs';
 import { FAST_TEST_FILES, validateTestInventory } from './test-inventory.mjs';
 import { authenticationGitOptions, publicAuthenticationIdentity, qualifyReleaseAuthentication, revalidateAuthentication } from './release-auth.mjs';
 
@@ -38,7 +39,10 @@ export function classifyAuthenticationFailure(result) {
 
 export async function runCommand(command, args, { cwd, env = gitEnv(), input } = {}) {
   return await new Promise((resolveResult, reject) => {
-    const child = spawn(command, args, { cwd, env, stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
+    const commandScript = process.platform === 'win32' && /\.cmd$/iu.test(command);
+    const executable = commandScript ? env.ComSpec ?? env.COMSPEC ?? 'cmd.exe' : command;
+    const executableArgs = commandScript ? ['/d', '/s', '/v:off', '/c', serializeWindowsCommand(command, args)] : args;
+    const child = spawn(executable, executableArgs, { cwd, env, windowsVerbatimArguments: commandScript, stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] });
     let stdout = ''; let stderr = '';
     child.stdout.on('data', (chunk) => { stdout += chunk; });
     child.stderr.on('data', (chunk) => { stderr += chunk; });
@@ -192,7 +196,8 @@ export async function runChecks(cwd, { checks = RELEASE_CHECKS, baseline, output
     if (phase.candidateRange && !baseline) throw releaseError('release-baseline-required', { phase: phase.name });
     const args = phase.candidateRange ? [...phase.args, `${baseline}..HEAD`] : phase.args;
     const started = process.hrtime.bigint(); output(`[start] ${phase.name}`);
-    const result = await runCommand(phase.command, args, { cwd });
+    const command = phase.command === 'openspec' ? await resolveExecutable('openspec') : phase.command;
+    const result = await runCommand(command, args, { cwd });
     const elapsedMs = Number(process.hrtime.bigint() - started) / 1e6;
     if (result.status !== 0 || (phase.expect && !phase.expect.test(result.stdout))) {
       output(`[fail] ${phase.name} ${elapsedMs.toFixed(0)}ms`);
