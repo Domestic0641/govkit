@@ -58,7 +58,7 @@ function batchBlobs(root, entries) {
 
 function distributionAt(root, commit) {
   const declaration = blob(root, commit, '.openspec-kit/distribution.txt').toString('utf8').split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
-  if (declaration.join('\n') !== '.openspec-kit/\n.agents/skills/osgk-*/') throw coded('distribution-declaration-unsupported', { commit });
+  if (!['.openspec-kit/\n.agents/skills/osgk-*/', '.openspec-kit/\n.agents/skills/osgk-*/\nosgk\nosgk.cmd'].includes(declaration.join('\n'))) throw coded('distribution-declaration-unsupported', { commit });
   return listedAt(root, commit).filter((path) => path.startsWith('.openspec-kit/') || /^\.agents\/skills\/osgk-[^/]+\//u.test(path)).sort();
 }
 
@@ -108,7 +108,9 @@ async function fileManifest(root, path) {
 
 export async function currentReleaseManifest(root, { tag, sourceCommit } = {}) {
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
-  const paths = text(root, ['ls-files', '.openspec-kit', '.agents/skills/osgk-*']).split(/\r?\n/u).filter(Boolean).filter((path) => path !== '.openspec-kit/install-state.json').sort();
+  const declaration = (await readFile(resolve(root, '.openspec-kit/distribution.txt'), 'utf8')).trim().split(/\r?\n/u);
+  if (declaration.join('\n') !== '.openspec-kit/\n.agents/skills/osgk-*/\nosgk\nosgk.cmd') throw coded('distribution-declaration-unsupported');
+  const paths = text(root, ['ls-files', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).split(/\r?\n/u).filter(Boolean).filter((path) => path !== '.openspec-kit/install-state.json').sort();
   const managedFiles = [];
   for (const path of paths) managedFiles.push(await fileManifest(root, path));
   const blockBytes = Buffer.from((await readFile(resolve(root, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd(), 'utf8');

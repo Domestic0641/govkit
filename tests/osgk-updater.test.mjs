@@ -7,8 +7,8 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
-  acquireRelease, applyInstallation, applyTransformation, canonicalize, normalizeRepoPath,
-  planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation,
+  acquireCandidate, acquireRelease, applyInstallation, applyTransformation, canonicalize, normalizeRepoPath,
+  planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runUpgradeCli,
   requireGitHubCliVersion, sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
 
@@ -87,6 +87,21 @@ test('acquisition freezes one immutable release and requires native release and 
   const acquired = await acquireRelease({ destination, gh });
   assert.equal(acquired.selectedTag, 'v2.0.0');
   assert.deepEqual(calls, ['--version', 'release view --repo', 'release download v2.0.0', 'release verify-asset v2.0.0', 'release verify v2.0.0']);
+});
+
+test('reviewed local candidate requires the complete tuple and never falls back', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-candidate-test-')); const staging = join(root, 'staging');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await put(staging, '.openspec-kit/a.txt', 'new'); await put(staging, '.openspec-kit/templates/agents-block.md', block);
+  const manifestBytes = Buffer.from(`${JSON.stringify(manifest(), null, 2)}\n`); await put(staging, 'release-manifest.json', manifestBytes);
+  const archive = join(root, 'candidate.tar.gz'); execFileSync('tar', ['-czf', archive, '-C', staging, '.']);
+  const tuple = { archive, repository: REPOSITORY, tag: 'v2.0.0', sourceCommit: 'a'.repeat(40), bundleSha256: sha256(await readFile(archive)), manifestSha256: sha256(manifestBytes) };
+  const acquired = await acquireCandidate(tuple); t.after(() => rm(acquired.root, { recursive: true, force: true }));
+  assert.equal(acquired.candidate, true); assert.equal(acquired.manifest.release.sourceCommit, tuple.sourceCommit);
+  await assert.rejects(acquireCandidate({ ...tuple, bundleSha256: 'f'.repeat(64) }), /candidate-tuple-mismatch/);
+  const absent = join(root, 'absent-target');
+  await assert.rejects(runUpgradeCli({ targetRoot: absent, action: 'install', prepareOnly: true, candidate: { ...tuple, bundleSha256: 'f'.repeat(64) } }), /candidate-tuple-mismatch/);
+  await assert.rejects(readFile(absent), /ENOENT/);
 });
 
 test('publication uses one exact non-force refspec and reconciles the PR result', async () => {

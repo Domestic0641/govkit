@@ -37,6 +37,11 @@ or PR command reports an ambiguous result, the updater queries the exact
 remote branch and PR and reports either the verified outcome or a retained
 branch requiring manual recovery.
 
+Linux uses `./osgk`; Windows uses `.\osgk.cmd`. Both are managed release files
+and forward to the same updater. Maintainer release construction and
+publication similarly use `./osgk-release` or `.\osgk-release.cmd` over the
+same Node coordinator.
+
 ## Compatibility and recovery
 
 Supported v1/v2 states identify their installed source commit. The release

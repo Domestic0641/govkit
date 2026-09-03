@@ -12,6 +12,12 @@ Run this from the repository:
 ./osgk upgrade
 ```
 
+On Windows:
+
+```powershell
+.\osgk.cmd upgrade
+```
+
 If the root wrapper is absent, use:
 
 ```sh
@@ -27,6 +33,20 @@ An interactive run displays the exact base, branch, commit, and repository and
 asks once before pushing the branch and opening a pull request. A headless run
 stops with the prepared local branch unless `--publish` and usable credentials
 were supplied. Use `--prepare` to require no remote effects.
+
+Before the first stable release, acceptance uses the exact local candidate
+tuple reported by `osgk-release` or `osgk-release.cmd`:
+
+```powershell
+.\osgk.cmd install --prepare --target 'C:\absolute\path\to\project' `
+  --candidate 'C:\absolute\path\to\osgk-release.tar.gz' `
+  --repository Domestic0641/openspec-governance-kit --tag v2.0.0 `
+  --source '<commit>' --bundle-sha256 '<sha256>' --manifest-sha256 '<sha256>'
+```
+
+Candidate mismatch stops before target inspection and never falls back to a
+published release. Ordinary installation and upgrade omit these candidate
+arguments and retain immutable GitHub Release verification.
 
 ## Install or recover without a launcher
 

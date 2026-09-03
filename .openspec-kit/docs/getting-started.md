@@ -1,9 +1,13 @@
 # Upgrade this installed Governance Kit
 
-From the repository root, run:
+From the repository root, run the platform-native launcher:
 
 ```sh
-node .openspec-kit/bin/osgk-updater.mjs upgrade
+./osgk upgrade
+```
+
+```powershell
+.\osgk.cmd upgrade
 ```
 
 Add `--prepare` to guarantee no remote effect. The updater verifies current

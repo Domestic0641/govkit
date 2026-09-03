@@ -14,7 +14,13 @@ entry point is the repository-bound upgrade launcher.
 From the repository root, run:
 
 ```sh
-node .openspec-kit/bin/osgk-updater.mjs upgrade
+./osgk upgrade
+```
+
+On Windows:
+
+```powershell
+.\osgk.cmd upgrade
 ```
 
 The updater verifies current OSGK-managed bytes, prepares the deterministic

@@ -30,8 +30,10 @@ Choose the option that matches your project:
 3. **Upgrade an installed project.** From that repository, run:
 
    ```sh
-   node .openspec-kit/bin/osgk-updater.mjs upgrade
+   ./osgk upgrade
    ```
+
+   On Windows, run `.\osgk.cmd upgrade`.
 
 Installation and launcher recovery use the same verified GitHub Release bundle
 described in [Get started with the Governance Kit](docs/getting-started.md).

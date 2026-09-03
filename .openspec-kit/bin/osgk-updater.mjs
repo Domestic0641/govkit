@@ -42,7 +42,7 @@ export function normalizeRepoPath(value) {
   if (typeof value !== 'string' || value === '' || isAbsolute(value) || value.includes('\\') || value.includes('\0')) throw coded('unsafe-managed-path', { path: value });
   const normalized = value.normalize('NFC');
   if (normalized !== value || posix.normalize(value) !== value || value === '..' || value.startsWith('../')) throw coded('unsafe-managed-path', { path: value });
-  const allowed = value === STATE_PATH || value === 'AGENTS.md' || value.startsWith('.openspec-kit/') || /^\.[A-Za-z0-9_.-]+\/skills\/osgk-[^/]+\/.+/u.test(value) || /^\.agents\/skills\/osgk-[^/]+\/.+/u.test(value);
+  const allowed = value === STATE_PATH || value === 'AGENTS.md' || value === 'osgk' || value === 'osgk.cmd' || value.startsWith('.openspec-kit/') || /^\.[A-Za-z0-9_.-]+\/skills\/osgk-[^/]+\/.+/u.test(value) || /^\.agents\/skills\/osgk-[^/]+\/.+/u.test(value);
   if (!allowed) throw coded('managed-path-outside-namespace', { path: value });
   return value;
 }
@@ -398,6 +398,28 @@ export function requireGitHubCliVersion(output) {
   return version;
 }
 
+async function extractBundle(archive, root) {
+  const extracted = resolve(root, 'bundle');
+  await mkdir(extracted);
+  const listing = run('tar', ['-tzf', archive], { code: 'bundle-list-failed' }).stdout.split(/\r?\n/u).filter(Boolean);
+  const verbose = run('tar', ['-tvzf', archive], { code: 'bundle-list-failed' }).stdout.split(/\r?\n/u).filter(Boolean);
+  validateArchiveListing(listing, verbose);
+  run('tar', ['-xzf', archive, '-C', extracted], { code: 'bundle-extraction-failed' });
+  const manifestBytes = await readFile(resolve(extracted, 'release-manifest.json'));
+  return { bundleRoot: extracted, manifestBytes, manifest: validateReleaseManifest(JSON.parse(manifestBytes)) };
+}
+
+export async function acquireCandidate({ archive, repository, tag, sourceCommit, bundleSha256, manifestSha256 } = {}) {
+  if (!archive || repository !== REPOSITORY || !tag || !sourceCommit || !/^[0-9a-f]{64}$/u.test(bundleSha256 ?? '') || !/^[0-9a-f]{64}$/u.test(manifestSha256 ?? '')) throw coded('candidate-tuple-required');
+  const root = await mkdtemp(join(tmpdir(), 'osgk-candidate-'));
+  try {
+    if (sha256(await readFile(resolve(archive))) !== bundleSha256) throw coded('candidate-tuple-mismatch');
+    const extracted = await extractBundle(resolve(archive), root);
+    if (sha256(extracted.manifestBytes) !== manifestSha256 || extracted.manifest.repository !== repository || extracted.manifest.release.tag !== tag || extracted.manifest.release.sourceCommit !== sourceCommit) throw coded('candidate-tuple-mismatch');
+    return { root, ...extracted, manifestSha256, bundleSha256, selectedTag: tag, candidate: true };
+  } catch (error) { await rm(root, { recursive: true, force: true }); throw error; }
+}
+
 export async function acquireRelease({ tag, destination, asset = DEFAULT_ASSET, gh = (args, options) => run('gh', args, options) } = {}) {
   const root = destination ?? await mkdtemp(join(tmpdir(), 'osgk-release-'));
   await mkdir(root, { recursive: true });
@@ -410,17 +432,10 @@ export async function acquireRelease({ tag, destination, asset = DEFAULT_ASSET, 
   gh(['release', 'verify-asset', selected.tagName, archive, '--repo', REPOSITORY], { code: 'release-asset-verification-failed' });
   gh(['release', 'verify', selected.tagName, '--repo', REPOSITORY, '--format', 'json'], { code: 'release-verification-failed' });
   const bundleSha256 = sha256(await readFile(archive));
-  const extracted = resolve(root, 'bundle');
-  await mkdir(extracted);
-  const listing = run('tar', ['-tzf', archive], { code: 'bundle-list-failed' }).stdout.split(/\r?\n/u).filter(Boolean);
-  const verbose = run('tar', ['-tvzf', archive], { code: 'bundle-list-failed' }).stdout.split(/\r?\n/u).filter(Boolean);
-  validateArchiveListing(listing, verbose);
-  run('tar', ['-xzf', archive, '-C', extracted], { code: 'bundle-extraction-failed' });
-  const manifestPath = resolve(extracted, 'release-manifest.json');
-  const manifestBytes = await readFile(manifestPath);
-  const manifest = validateReleaseManifest(JSON.parse(manifestBytes));
+  const extracted = await extractBundle(archive, root);
+  const { manifestBytes, manifest } = extracted;
   if (manifest.release.tag !== selected.tagName) throw coded('release-tuple-mismatch');
-  return { root, bundleRoot: extracted, manifest, manifestSha256: sha256(manifestBytes), bundleSha256, selectedTag: selected.tagName };
+  return { root, ...extracted, manifest, manifestSha256: sha256(manifestBytes), bundleSha256, selectedTag: selected.tagName, candidate: false };
 }
 
 async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') {
@@ -430,19 +445,19 @@ async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') 
   catch (error) { throw coded('openspec-update-failed', { required: contract.openSpec, cause: error.code }); }
 }
 
-export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction } = {}) {
-  if (action === 'install') {
-    try { targetRoot = await realpath(targetRoot); }
-    catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-      await mkdir(targetRoot, { recursive: true });
-      git(targetRoot, ['init', '-b', 'main']);
-      git(targetRoot, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '--allow-empty', '-m', 'Initial project baseline']);
-      targetRoot = await realpath(targetRoot);
-    }
-  }
-  const acquired = await acquireRelease();
+export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate } = {}) {
+  const acquired = candidate ? await acquireCandidate(candidate) : await acquireRelease();
   try {
+    if (action === 'install') {
+      try { targetRoot = await realpath(targetRoot); }
+      catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        await mkdir(targetRoot, { recursive: true });
+        git(targetRoot, ['init', '-b', 'main']);
+        git(targetRoot, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '--allow-empty', '-m', 'Initial project baseline']);
+        targetRoot = await realpath(targetRoot);
+      }
+    }
     const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration }) : await prepareUpgrade({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration });
     if (prepared.status === 'already-current') return prepared;
     if (prepareOnly || !prepared.topology || (!publish && !interaction?.isTTY)) return prepared;
@@ -462,6 +477,9 @@ export async function main() {
   const publish = args.includes('--publish');
   const targetIndex = args.indexOf('--target');
   const targetRoot = targetIndex >= 0 ? args[targetIndex + 1] : process.cwd();
+  const value = (name) => { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; };
+  const candidateArchive = value('--candidate');
+  const candidate = candidateArchive ? { archive: candidateArchive, repository: value('--repository'), tag: value('--tag'), sourceCommit: value('--source'), bundleSha256: value('--bundle-sha256'), manifestSha256: value('--manifest-sha256') } : undefined;
   const reader = createInterface({ input: process.stdin, output: process.stdout });
   const interaction = {
     isTTY: process.stdin.isTTY === true && process.stdout.isTTY === true,
@@ -471,7 +489,7 @@ export async function main() {
     },
   };
   try {
-    const result = await runUpgradeCli({ targetRoot, action, prepareOnly, publish, interaction });
+    const result = await runUpgradeCli({ targetRoot, action, prepareOnly, publish, interaction, candidate });
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   } finally { reader.close(); }
 }

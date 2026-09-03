@@ -7,6 +7,12 @@ From a clean reviewed source commit, build one deterministic candidate:
 ./osgk-release v2.0.0
 ```
 
+On Windows, run the equivalent wrapper:
+
+```powershell
+.\osgk-release.cmd v2.0.0
+```
+
 The result contains the updater, canonical distribution, current manifest,
 and finite historical compatibility manifests. Record the reported canonical
 repository, tag, source commit, bundle SHA-256, and manifest SHA-256 as the
@@ -17,11 +23,13 @@ when release, acquisition, extraction, launcher, Git worktree, or process
 execution behavior changed; ordinary content-only releases do not require a
 new manual Windows acceptance journey.
 
-Publication requires separate explicit authority. Create a draft GitHub
-Release for the reviewed tag, upload only the reviewed
-`osgk-release.tar.gz`, verify the asset and release with GitHub CLI, and enable
-immutable release status. Compare the published tag and digests to the
-reviewed tuple. Never replace or move a published release; correct a failed
-release with a superseding version.
+Publication requires separate explicit authority. After recording and
+approving the reported tuple, either platform uses its same wrapper with
+`--publish --yes`. The shared Node coordinator creates the draft, uploads only
+the reviewed `osgk-release.tar.gz`, publishes it, requires immutable status,
+and verifies the release and asset with GitHub CLI. A missing `--yes` performs
+no release effect. Compare the published tag and digests to the reviewed tuple.
+Never replace or move a published release; correct a failed or ambiguous
+publication with a separately governed superseding version.
 
 Change Execute does not publish a stable release or modify repository settings.
