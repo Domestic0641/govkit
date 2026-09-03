@@ -8,7 +8,7 @@ test('distribution declares only the kit root and custom skill namespace', async
     .filter(Boolean);
 
   assert.deepEqual(entries, ['.openspec-kit/', '.agents/skills/osgk-*/']);
-  for (const path of ['.openspec-kit/bin/private-release-acquisition.mjs', '.openspec-kit/bin/osgk-upgrade.mjs']) assert.match(await readFile(path, 'utf8'), /osgk/u);
+  assert.match(await readFile('.openspec-kit/bin/osgk-updater.mjs', 'utf8'), /osgk/u);
 });
 
 test('custom namespace contains every kit skill once and no aliases', async () => {

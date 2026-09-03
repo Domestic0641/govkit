@@ -18,25 +18,25 @@ authority, lifecycle, and handoff rules.
 ## Install or upgrade
 
 Prerequisites are Git, GitHub CLI access to the private canonical repository,
-Node.js 22 or newer, and exact OpenSpec 1.8.0. The Kit is not published to an
+Node.js 20 or newer, and exact OpenSpec 1.8.0. The Kit is not published to an
 npm registry, and installation does not require a retained source checkout.
 Pi is optional. If you use Pi, setup checks whether the separately installed
 OSGK extension is absent, outdated, or current and prints the exact action.
 
 Choose the option that matches your project:
 
-1. **Create a project and install.** Start with an absent target path.
-2. **Install into an existing project.** Start with a clean Git repository.
+1. **Create a project and install.** Create and commit the project baseline.
+2. **Install into an existing project.** Use its existing committed base; unrelated uncommitted work may remain.
 3. **Upgrade an installed project.** From that repository, run:
 
    ```sh
-   node .openspec-kit/bin/osgk-upgrade.mjs
+   node .openspec-kit/bin/osgk-updater.mjs upgrade
    ```
 
-The first two options use the authenticated source-free commands in [Get
-started with the Governance Kit](docs/getting-started.md). That guide owns the
-complete Linux/macOS and Windows commands. Setup remains read-only until it
-displays an exact mutation plan and asks you to type `approve`.
+Installation and launcher recovery use the same verified GitHub Release bundle
+described in [Get started with the Governance Kit](docs/getting-started.md).
+Setup prepares an isolated branch and asks once before the branch push and pull
+request; it does not mutate the active branch.
 
 ## Find the right guide
 

@@ -4,7 +4,6 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/distribution-boundary.test.mjs',
   'tests/evidence-driven-exploration.test.mjs',
   'tests/experiment-readiness.test.mjs',
-  'tests/first-usable-release.test.mjs',
   'tests/fresh-reader-conditional.test.mjs',
   'tests/governance-qualification.test.mjs',
   'tests/governed-review-selection.test.mjs',
@@ -18,7 +17,6 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/plan-obligation-contracts.test.mjs',
   'tests/planning-artifact-readability.test.mjs',
   'tests/planning-project-evidence.test.mjs',
-  'tests/private-release-acquisition.test.mjs',
   'tests/proof-method-selection.test.mjs',
   'tests/review-evidence-traces.test.mjs',
   'tests/toolkit-documentation.test.mjs',
@@ -26,9 +24,8 @@ export const FAST_TEST_FILES = Object.freeze([
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/openspec-archive-transaction.test.mjs',
-  'tests/osgk-bootstrap.test.mjs',
-  'tests/release-command.test.mjs',
-  'tests/toolkit-sync.test.mjs',
+  'tests/osgk-updater.test.mjs',
+  'tests/osgk-release-bundle.test.mjs',
 ]);
 
 export const ALL_TEST_FILES = Object.freeze([...FAST_TEST_FILES, ...INTEGRATION_TEST_FILES]);

@@ -8,7 +8,7 @@ import test from 'node:test';
 const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
 const packageManifest = JSON.parse(await readFile('package.json', 'utf8'));
 const protocol = JSON.parse(await readFile('.openspec-kit/config/pi-isolated-review-protocol.json', 'utf8'));
-const toolkitSync = await readFile('.openspec-kit/bin/toolkit-sync.mjs', 'utf8');
+const toolkitSync = await readFile('.openspec-kit/bin/osgk-updater.mjs', 'utf8');
 const compatibility = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
 
 const adapterRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-adapter-test-'));

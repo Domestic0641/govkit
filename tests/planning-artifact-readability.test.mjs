@@ -6,7 +6,7 @@ const standard = await readFile('.openspec-kit/standards/documentation.md', 'utf
 const initiate = await readFile('.agents/skills/osgk-change-initiate/SKILL.md', 'utf8');
 const review = await readFile('.agents/skills/osgk-plan-review/SKILL.md', 'utf8');
 const distribution = await readFile('.openspec-kit/distribution.txt', 'utf8');
-const installer = await readFile('.openspec-kit/bin/toolkit-sync.mjs', 'utf8');
+const installer = await readFile('.openspec-kit/bin/osgk-updater.mjs', 'utf8');
 const fixtures = JSON.parse(await readFile('tests/planning-artifact-readability-fixtures.json', 'utf8'));
 const normalizedStandard = standard.replace(/\s+/g, ' ');
 
@@ -62,8 +62,8 @@ test('fixtures cover the opaque, technical, and proportional classifications', (
 
 test('distribution projects custom skills without a second source mirror', () => {
   assert.match(distribution, /^\.agents\/skills\/osgk-\*\/$/m);
-  assert.match(installer, /skill-projection/);
-  assert.match(installer, /canonicalSkills/);
+  assert.match(installer, /projectedCompatibilityFiles/);
+  assert.match(installer, /managedFiles/);
 });
 
 test('generated OpenSpec skills do not acquire the Governance Kit rule', async () => {

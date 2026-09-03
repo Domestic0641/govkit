@@ -14,21 +14,16 @@ entry point is the repository-bound upgrade launcher.
 From the repository root, run:
 
 ```sh
-node .openspec-kit/bin/osgk-upgrade.mjs
+node .openspec-kit/bin/osgk-updater.mjs upgrade
 ```
 
-The launcher binds this containing Git repository and asks the verified
-incoming release to classify it. A supported newer release displays one exact
-upgrade plan and requires `approve` before mutation. An exact current release
-returns `already-current` without approval or writes. If binding or recognition
-fails, follow the installed [upgrade and recovery orientation](docs/getting-started.md).
+The updater verifies current OSGK-managed bytes, prepares the deterministic
+change in an isolated worktree, and asks once before pushing its exact branch
+and opening a pull request. `--prepare` guarantees no remote effect. An exact
+current release returns `already-current` without writes. If recognition fails,
+follow the installed [upgrade and recovery orientation](docs/getting-started.md).
 
-After `upgrade` or `already-current`, the launcher checks the optional Pi
-extension when Pi is available. It prints a human-readable install, upgrade, or
-no-action result and any exact command you must run separately; it never changes
-your user-level Pi package.
-
-The supported source release is the newest canonical stable annotated tag, selected automatically.
+The supported source release is the newest canonical stable immutable GitHub Release, selected automatically.
 The project does not need a retained Governance Kit source checkout, package,
 or registry identity.
 
@@ -109,8 +104,9 @@ the complete governing rules.
 
 This installed copy is not an installation source. Use the [canonical source
 repository Getting Started guide](https://github.com/Domestic0641/openspec-governance-kit/blob/main/docs/getting-started.md)
-to create and install into a new project or install into an existing clean
-repository. Do not edit installed Kit files to perform setup or repair.
+to create and install into a new project or install into an existing
+repository. Unrelated uncommitted project work may remain; managed overlap
+still stops. Do not edit installed Kit files to perform setup or repair.
 
 ## Use focused reference material
 

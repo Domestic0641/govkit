@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import test from 'node:test';
+import {
+  BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
+  applyInstallation, applyTransformation, canonicalize, normalizeRepoPath,
+  planTransformation, prepareUpgrade, recognizeCurrentState, recognizeInstallation,
+  sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
+} from '../.openspec-kit/bin/osgk-updater.mjs';
+
+const digest = (value) => sha256(Buffer.from(value));
+const block = `${BEGIN_MARKER}\nmanaged\n${END_MARKER}`;
+
+function manifest(files = [{ path: '.openspec-kit/a.txt', source: '.openspec-kit/a.txt', type: 'regular-file', sha256: digest('new'), executable: false }]) {
+  return {
+    schema: MANIFEST_SCHEMA, repository: REPOSITORY,
+    release: { tag: 'v2.0.0', sourceCommit: 'a'.repeat(40) },
+    compatibilityContract: { stateProtocol: 3, integrationRevision: 'r2', node: '>=20', git: '>=2.27', gh: '>=2.99.0', openSpec: '1.8.0' },
+    managedFiles: files,
+    agentsBlock: { revision: 'markers/v1', source: '.openspec-kit/templates/agents-block.md', sha256: digest(block) },
+    compatibility: [],
+  };
+}
+
+function state(files = [{ path: '.openspec-kit/a.txt', type: 'regular-file', sha256: digest('old'), executable: false }]) {
+  return {
+    schema: STATE_SCHEMA, result: 'success',
+    release: { repository: REPOSITORY, tag: 'v1.0.0', bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) },
+    compatibility: { stateProtocol: 3, integrationRevision: 'r1' }, managedFiles: files,
+    agentsBlock: { revision: 'markers/v1', sha256: digest(block) },
+  };
+}
+
+async function put(root, path, value, executable = false) {
+  await mkdir(dirname(join(root, path)), { recursive: true });
+  await writeFile(join(root, path), value);
+  if (executable) await chmod(join(root, path), 0o755);
+}
+
+test('canonical schemas reject unsafe, colliding, and installed source paths', () => {
+  assert.equal(canonicalize({ b: 1, a: 2 }), '{"a":2,"b":1}');
+  for (const path of ['../x', '/x', '.openspec-kit\\x', 'project.txt']) assert.throws(() => normalizeRepoPath(path));
+  assert.throws(() => validateReleaseManifest(manifest([
+    { path: '.openspec-kit/A', source: 'x', type: 'regular-file', sha256: 'a'.repeat(64) },
+    { path: '.openspec-kit/a', source: 'y', type: 'regular-file', sha256: 'b'.repeat(64) },
+  ])), /managed-path-collision/);
+  const invalid = state(); invalid.managedFiles[0].source = 'canonical';
+  assert.throws(() => validateInstalledState(invalid), /installed-source-mapping-forbidden/);
+});
+
+test('managed block has exact cardinality and preserves surrounding bytes', () => {
+  const value = `prefix\n${block}\nsuffix\n`;
+  assert.deepEqual(splitManagedBlock(value), { prefix: 'prefix\n', block, suffix: '\nsuffix\n' });
+  assert.throws(() => splitManagedBlock(`x${BEGIN_MARKER}y`), /managed-block-ambiguous/);
+  assert.throws(() => splitManagedBlock(`${block}\n${block}`), /managed-block-ambiguous/);
+});
+
+test('archive validation rejects traversal and link entries before extraction', () => {
+  assert.equal(validateArchiveListing(['./', './.openspec-kit/a'], ['drwxr-xr-x root root 0 ./', '-rw-r--r-- root root 1 ./a']), true);
+  assert.throws(() => validateArchiveListing(['../escape'], ['-rw-r--r-- x']), /bundle-entry-unsafe/);
+  assert.throws(() => validateArchiveListing(['safe'], ['lrwxrwxrwx safe -> ..\/x']), /bundle-entry-type-unsafe/);
+});
+
+test('recognition is bounded to current managed bytes and reports exact drift', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-recognize-')); t.after(() => rm(root, { recursive: true, force: true }));
+  await put(root, '.openspec-kit/a.txt', 'old'); await put(root, 'AGENTS.md', `project\n${block}\n`); await put(root, 'unrelated.txt', 'dirty');
+  assert.equal((await recognizeCurrentState(root, state())).status, 'recognized');
+  await writeFile(join(root, '.openspec-kit/a.txt'), 'drift');
+  assert.deepEqual((await recognizeCurrentState(root, state())).drift, [{ path: '.openspec-kit/a.txt', reason: 'content' }]);
+});
+
+test('legacy v1/v2 recognition uses source compatibility and projected roots', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-legacy-')); t.after(() => rm(root, { recursive: true, force: true }));
+  const sourceCommit = 'd'.repeat(40);
+  await put(root, '.agents/skills/osgk-x/SKILL.md', 'skill'); await put(root, 'AGENTS.md', block);
+  await put(root, '.openspec-kit/install-state.json', JSON.stringify({ schema: 'toolkit-installation-state/v2', source: { commit: sourceCommit }, repositoryRoots: ['.agents/skills'] }));
+  const compatibility = { schema: 'osgk-compatibility-manifest/v1', sourceCommit, managedFiles: [{ path: '.agents/skills/osgk-x/SKILL.md', source: '.agents/skills/osgk-x/SKILL.md', type: 'regular-file', sha256: digest('skill') }], agentsBlock: { revision: 'markers/v1', source: '.openspec-kit/templates/agents-block.md', sha256: digest(block) } };
+  const result = await recognizeInstallation(root, [compatibility]);
+  assert.equal(result.status, 'recognized'); assert.equal(result.compatibility, true);
+});
+
+test('deterministic transform removes old paths, installs exact files, preserves AGENTS content, and re-recognizes', async (t) => {
+  const target = await mkdtemp(join(tmpdir(), 'osgk-transform-')); const bundle = await mkdtemp(join(tmpdir(), 'osgk-bundle-'));
+  t.after(() => Promise.all([rm(target, { recursive: true, force: true }), rm(bundle, { recursive: true, force: true })]));
+  await put(target, '.openspec-kit/a.txt', 'old'); await put(target, '.openspec-kit/retired.txt', 'retired'); await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`);
+  await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  const old = state([{ path: '.openspec-kit/a.txt', type: 'regular-file', sha256: digest('old'), executable: false }, { path: '.openspec-kit/retired.txt', type: 'regular-file', sha256: digest('retired'), executable: false }]);
+  assert.deepEqual(planTransformation(old, manifest()).remove, ['.openspec-kit/retired.txt']);
+  let integrations = 0;
+  await applyTransformation({ targetRoot: target, bundleRoot: bundle, oldState: old, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => { integrations += 1; } });
+  assert.equal(integrations, 1); assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `prefix\n${block}\nsuffix\n`);
+  await assert.rejects(readFile(join(target, '.openspec-kit/retired.txt'))); assert.equal((await recognizeCurrentState(target)).status, 'recognized');
+});
+
+test('installation refuses collisions and adds only the managed block to project AGENTS', async (t) => {
+  const target = await mkdtemp(join(tmpdir(), 'osgk-install-')); const bundle = await mkdtemp(join(tmpdir(), 'osgk-bundle-'));
+  t.after(() => Promise.all([rm(target, { recursive: true, force: true }), rm(bundle, { recursive: true, force: true })]));
+  await put(target, 'AGENTS.md', 'project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  await applyInstallation({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });
+  assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `project\n${block}\n`);
+  await assert.rejects(applyInstallation({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} }), /install-managed-collision/);
+});
+
+test('Linux journey prepares an isolated committed upgrade without touching dirty project files', { skip: process.platform === 'win32' }, async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-e2e-')); const remote = join(root, 'remote.git'); const target = join(root, 'target'); const bundle = join(root, 'bundle');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  execFileSync('git', ['init', '--bare', remote]); execFileSync('git', ['init', target]);
+  await put(target, '.openspec-kit/a.txt', 'old'); await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`); await put(target, 'project.txt', 'committed'); await put(target, '.openspec-kit/install-state.json', `${JSON.stringify(state(), null, 2)}\n`);
+  execFileSync('git', ['-C', target, 'add', '.']); execFileSync('git', ['-C', target, '-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']); execFileSync('git', ['-C', target, 'remote', 'add', 'origin', 'git@github.com:example/project.git']);
+  await writeFile(join(target, 'project.txt'), 'dirty project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  const prepared = await prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/test-upgrade' });
+  assert.equal(prepared.status, 'prepared'); assert.equal(await readFile(join(target, 'project.txt'), 'utf8'), 'dirty project'); assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'master');
+});
