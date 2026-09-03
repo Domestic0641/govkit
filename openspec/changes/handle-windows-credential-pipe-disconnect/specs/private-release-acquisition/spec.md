@@ -36,6 +36,25 @@ Private release acquisition SHALL reuse only the qualified GitHub CLI identity a
 
 ## MODIFIED Requirements
 
+### Requirement: Target assessment is bounded and reusable
+
+Before requesting installation or upgrade approval, the launcher SHALL assess the selected target without mutation or network access, SHALL reuse one repository observation within that assessment instead of repeating whole-repository status or tracked-file scans, SHALL identify the active assessment step, and SHALL stop with an operation-specific secret-safe result when a Git subprocess exceeds its finite time bound. A fresh post-approval assessment SHALL obtain a new observation so caching cannot conceal approval-plan drift. Supported-platform behavior and every existing repository safety decision SHALL remain equivalent.
+
+#### Scenario: Clean target is assessed
+
+- **WHEN** a clean supported Git repository is selected for install or upgrade
+- **THEN** target assessment completes on a seconds-scale path using one status scan and one tracked-file inventory and presents the existing approval disclosure without prior target mutation
+
+#### Scenario: Target Git operation does not complete
+
+- **WHEN** a target-assessment Git subprocess exceeds its finite bound
+- **THEN** assessment stops with the exact operation identified, no secret-bearing diagnostic, no approval, and no target mutation
+
+#### Scenario: Target changes after approval
+
+- **WHEN** the owner approves and the target changes before application
+- **THEN** a new bounded assessment observes the changed state and the existing approval-plan-drift protection stops mutation
+
 ### Requirement: Bootstrap code is immutable and inspectable before execution
 
 The external Linux, macOS, and Windows bootstrap instructions SHALL obtain or construct only a small inspectable launcher whose immutable identity is bound to the selected release before it executes acquisition logic. They SHALL NOT pipe mutable network content directly to a shell or interpreter. The Windows instructions SHALL use PowerShell-native response parsing that preserves GitHub object-type checks under native argument handling and SHALL permit only a process-scoped execution-policy override after successful launcher content binding, without changing machine or user policy.

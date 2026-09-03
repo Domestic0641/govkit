@@ -42,6 +42,10 @@ The release candidate clone must run the same safety inventory on native Windows
 
 Source qualification must canonicalize Git's reported top-level path through `realpath` before comparing it with the already-canonical source root. This preserves the strict same-directory check while treating Windows slash representation and equivalent filesystem spelling as one identity. It does not permit a parent, child, symlink, or different checkout.
 
+### Reuse one bounded target assessment snapshot
+
+Build one target repository snapshot containing identity, commit, tree, branch, status, tracked paths, topology, and safe local Git configuration, then reuse it through route classification, collision checks, and plan construction. Do not repeat full `status --untracked-files=all` or `ls-files` scans during one assessment. Run Git subprocesses with a finite timeout and return an operation-specific, secret-safe timeout code. Report the exact assessment step before potentially material work. Preserve the established Linux decisions and all callback, attribute, cleanliness, topology, collision, drift, and approval gates; this is a performance and observability correction, not a trust relaxation.
+
 ## Risks / Trade-offs
 
 - **Containing a disconnect could hide the immediate socket symptom:** Git still receives no credential and returns the existing controlled acquisition failure; only the unhandled process crash is suppressed.
@@ -49,6 +53,8 @@ Source qualification must canonicalize Git's reported top-level path through `re
 - **Re-login could conceal a transport defect:** it is offered only for classified credential rejection. Named-pipe/helper failure remains a distinct terminal error and must never trigger login.
 - **A repaired login could select another identity:** rediscovery must preserve the same host/account and reject drift before any release access or publication step.
 - **Platform adaptations could hide a real failure:** retain every Windows-relevant assertion and gate only tests whose subject is explicitly the POSIX launcher; require the complete canonical fast inventory to pass in the fresh Windows candidate clone.
+- **Caching could conceal target drift:** the cached snapshot is valid only for one pre-approval assessment. The existing fresh post-approval assessment remains authoritative and must build a new snapshot before mutation.
+- **A timeout could reject a valid but unusually slow repository:** fail closed with the exact Git operation and no mutation; do not silently continue or increase the bound indefinitely.
 
 ## Migration Plan
 

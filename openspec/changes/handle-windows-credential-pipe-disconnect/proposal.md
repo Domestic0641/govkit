@@ -10,6 +10,7 @@ On native Windows, the transient Git credential named-pipe server crashes with a
 - Correct the canonical PowerShell bootstrap so GitHub API object parsing survives Windows native argument handling and a verified temporary launcher can run under a process-scoped execution-policy override without changing machine or user policy.
 - Make the transient Git credential exchange work with native Windows Git, and offer one attended same-account GitHub CLI re-login when the selected credential is genuinely rejected.
 - Make the canonical release qualification suite platform-faithful on native Windows without skipping Windows-relevant safety claims or requiring privileged symbolic-link creation.
+- Keep clean-target install and upgrade assessment fast on every supported platform by reusing bounded repository observations instead of repeating whole-repository Git work, with exact progress and controlled timeout failure.
 - Add focused platform-faithful socket-policy and credential round-trip evidence, followed by one native Windows Human Acceptance retry.
 
 ## Capabilities
