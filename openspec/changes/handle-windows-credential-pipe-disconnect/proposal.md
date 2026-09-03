@@ -7,6 +7,7 @@ On native Windows, the transient Git credential named-pipe server crashes with a
 - Keep the server side of each credential connection writable after the request side ends so the response can be returned on Windows named pipes.
 - Contain connection-level disconnect errors so they cannot crash the launcher or expose credentials.
 - Preserve the existing transient, repository-scoped credential route and Linux/macOS behavior.
+- Correct the canonical PowerShell bootstrap so GitHub API object parsing survives Windows native argument handling and a verified temporary launcher can run under a process-scoped execution-policy override without changing machine or user policy.
 - Add focused platform-faithful socket-policy and credential round-trip evidence, followed by one native Windows Human Acceptance retry.
 
 ## Capabilities
@@ -21,11 +22,11 @@ None.
 
 ## Impact
 
-The change is standalone and affects only `.openspec-kit/lib/release-auth.mjs`, its existing release-authentication test family, and change evidence. It adds no dependency, credential persistence, fallback authentication route, installation mutation, publication, or Linux/macOS workflow change. The active rebase and Pi changes remain independent.
+The change is standalone and affects `.openspec-kit/lib/release-auth.mjs`, `docs/getting-started.md`, their existing focused test families, and change evidence. It adds no dependency, credential persistence, fallback authentication route, installation mutation, or Linux/macOS workflow change. The active rebase and Pi changes remain independent.
 
 ## Evidence and Acceptance Plan
 
 - **Automated Evidence 1 — connection policy:** The existing authentication test proves a successful secret-bearing credential round trip, while a focused injected socket proves the server requests half-open behavior and contains an `EPIPE` disconnect without an uncaught error or secret-bearing diagnostic.
 - **Automated Evidence 2 — retained authentication safety:** Existing authentication tests remain authoritative for repository scope, secret redaction, cleanup, drift, and Git credential-fill integration; run only the named authentication cases in their existing release-command file.
-- **Automated Evidence 3 — structure:** Syntax, strict OpenSpec, inventory, and `git diff --check` pass. No documentation edit is planned because the user command and supported behavior do not change.
-- **Human Acceptance 1 — native Windows recovery and installed baseline:** After separately authorized publication, use the canonical external PowerShell bootstrap so the broken installed coordinator is not asked to acquire its own fix. Expected: it upgrades `C:\Dev\dagster-etl` without an unhandled `EPIPE`; then the newly installed launcher returns `already-current` or another controlled secret-safe result.
+- **Automated Evidence 3 — PowerShell command and structure:** Focused documentation behavior proves PowerShell-native JSON parsing, immutable blob verification before execution, the exact target argument, and process-scoped execution-policy handling. Syntax, strict OpenSpec, inventory, and `git diff --check` pass.
+- **Human Acceptance 1 — native Windows recovery and installed baseline:** `v1.9.3` is published, but its documented PowerShell bootstrap failed before execution. After a separately reviewed superseding release, use the corrected canonical external PowerShell bootstrap so the broken installed coordinator is not asked to acquire its own fix. Expected: it upgrades `C:\Dev\dagster-etl` without an unhandled `EPIPE`; then the newly installed launcher returns `already-current` or another controlled secret-safe result.
