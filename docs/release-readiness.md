@@ -28,8 +28,8 @@ The result contains the updater, canonical distribution, current manifest,
 and finite historical compatibility manifests. Record the reported canonical
 repository, tag, source commit, bundle SHA-256, and manifest SHA-256 as the
 reviewed release tuple. After interactive version selection, the command shows
-that tuple and asks for the exact phrase `publish vX.Y.Z`; press Enter to keep
-the candidate local. Rebuild and compare bytes before upload.
+that tuple and asks you to type `yes`; press Enter or type anything else to
+keep the candidate local. Rebuild and compare bytes before upload.
 
 Run the focused test tier and the updater tests. Run native Windows evidence
 when release, acquisition, extraction, launcher, Git worktree, or process

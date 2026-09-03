@@ -38,9 +38,10 @@ test('release publication uses one platform-neutral immutable GitHub sequence', 
   assert.equal(result.immutable, true);
   assert.deepEqual(calls.map((args) => args.slice(0, 2).join(' ')), ['release create', 'release view', 'release edit', 'release view', 'release verify', 'release verify-asset']);
   assert.deepEqual(calls[0].slice(0, 10), ['release', 'create', 'v2.0.0', calls[0][3], '--repo', 'Domestic0641/openspec-governance-kit', '--draft', '--target', 'a'.repeat(40), '--title']);
-  assert.equal(publicationConfirmed('v2.0.0', 'publish v2.0.0'), true);
+  assert.equal(publicationConfirmed('v2.0.0', 'yes'), true);
+  assert.equal(publicationConfirmed('v2.0.0', 'YES'), true);
   assert.equal(publicationConfirmed('v2.0.0', ''), false);
-  assert.equal(publicationConfirmed('v2.0.0', 'yes'), false);
+  assert.equal(publicationConfirmed('v2.0.0', 'publish v2.0.0'), false);
 });
 
 test('release command suggests patch minor and major tags from the latest canonical tag', () => {

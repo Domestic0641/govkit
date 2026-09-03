@@ -68,14 +68,14 @@ export async function terminalPublicationConfirmation(tag) {
   if (!process.stdin.isTTY || !process.stdout.isTTY) return null;
   const reader = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    return (await reader.question(`Publication confirmation (type "publish ${tag}" or press Enter to keep local): `)).trim();
+    return (await reader.question(`Publish ${tag}? Type yes (Enter keeps it local): `)).trim();
   } finally {
     reader.close();
   }
 }
 
 export function publicationConfirmed(tag, response) {
-  return response === `publish ${tag}`;
+  return typeof tag === 'string' && response?.trim().toLowerCase() === 'yes';
 }
 
 export function publishCandidate(candidate, { gh = execute } = {}) {
