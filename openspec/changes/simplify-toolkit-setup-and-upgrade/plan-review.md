@@ -84,3 +84,27 @@ Preflight classified the owner-approved Change Update return as bounded with Dee
 - **Review Finding 7:** Resolved. The support policy freezes all canonical stable tags `v0.3.0`–`v1.9.7`, their exact peeled commits recorded in research, and the three accepted pre-tag installed sources. All contain the canonical distribution declaration. Mechanical compatibility generation remains implementation proof; failure for a promised class stops for a future owner decision rather than narrowing support or enabling generic archaeology.
 
 No newly introduced or exposed material defect remains. Automated Evidence 1–6 are coherent with the corrected requirements and each has one owning proof. Human Acceptance 1–3 remain explicitly unperformed and separately authorized where they require real remote or publication effects. The plan is stable and Apply-ready, but Plan Review grants no execution authority.
+
+## Windows parity Change Update return
+
+After delivery review, native Windows use exposed `Review Finding 1`: release
+guidance offered only a Bash wrapper, Windows lacked a first-class publication
+entry point, and Human Acceptance depended on a stable release that completion
+did not yet permit publishing. The owner required Windows parity with Linux for
+release publication, installation, and upgrade machinery.
+
+Change Update preserves the one-Node-engine, one-bundle architecture and exact
+external-effect gates. It adds platform-native Bash and Windows entry points
+with equivalent options, disclosure, approval, result, reconciliation, and
+recovery contracts; permits the exact reviewed local candidate for pre-
+publication Human Acceptance 1 and 2 without weakening normal immutable-release
+acquisition; and retains stable publication plus post-publication verification
+as Human Acceptance 3 under separate authority. Tasks 11.1–11.5 implement and
+prove only this correction. The corrected plan returns automatically to bounded
+Plan Review before execution resumes.
+
+OpenSpec 1.8.0 still reports 20 explicit additions and 41 explicit removals
+across the same five delta capabilities. Direct comparison confirms that this
+correction changes only three existing added requirements and adds scenarios;
+it neither weakens nor omits any accepted scenario or prior explicit removal.
+`skip_specs` remains absent because the correction changes accepted behavior.

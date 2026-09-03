@@ -1,7 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: One release-bundled updater performs supported installation
-OSGK SHALL provide one cross-platform updater in the exact selected GitHub Release bundle. An external install or recovery invocation SHALL use GitHub CLI to acquire and verify that bundle into owned temporary storage, then invoke the same updater used by installed repositories. The updater SHALL support an absent target and an existing eligible Git repository without requiring a source checkout, copied release-object traversal, a package registry, or execution of unverified network bytes.
+OSGK SHALL provide one cross-platform updater in the exact selected GitHub Release bundle and platform-native Bash and PowerShell entry points with equivalent options, disclosures, results, and recovery. An external install or recovery invocation SHALL use GitHub CLI to acquire and verify that bundle into owned temporary storage, then invoke the same updater used by installed repositories. The updater SHALL support an absent target and an existing eligible Git repository without requiring a source checkout, copied release-object traversal, another platform's shell, a package registry, or execution of unverified network bytes. Before the first stable publication, the same entry points SHALL accept an exact reviewed local candidate bundle plus its canonical repository, proposed tag, source commit, bundle digest, and internal manifest digest for Human Acceptance. They SHALL verify the complete tuple and archive containment before target inspection, label it unpublished, and perform no fallback to published acquisition after a candidate mismatch.
+
+#### Scenario: Reviewed local candidate is accepted before publication
+- **WHEN** an authorized owner supplies the exact reviewed repository, tag, source, bundle digest, manifest digest, and candidate archive through the documented Bash or PowerShell acceptance entry point
+- **THEN** installation performs the ordinary target disclosure, isolation, transformation, validation, and local branch result without selecting or claiming a published release
 
 #### Scenario: Owner installs without a launcher or source checkout
 - **WHEN** an authenticated owner invokes the documented short install command with an absent path or eligible existing Git repository

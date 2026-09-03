@@ -66,3 +66,49 @@ The delivery is implementation-complete and technically review-stable. It is
 not acceptance-ready for Change Complete until the owner explicitly performs
 or accepts Human Acceptance 1–3 from `implementation-evidence.md`. Publication
 and repository-setting effects remain separately governed.
+
+## Owner Windows-parity correction
+
+After the initial review checkpoint, the owner attempted the documented release
+command on native Windows. `node .\osgk-release` produced a JavaScript syntax
+error because `osgk-release` is a Bash wrapper. Repository inspection confirmed
+there is no Windows release wrapper and `gh release view` confirmed there is no
+published release for the documented acquisition path. The owner then required
+Windows parity with Linux across release publication, upgrade, and installation.
+
+Stage 2 classified this as `Review Finding 1`, a blocking plan defect rather
+than an implementation-only correction. It invalidates the prior acceptance-
+ready statement but preserves the completed current-state engine, deterministic
+bundle, compatibility catalog, Linux and Windows automated observations, and
+all unrelated proof. Change Update corrected proposal, design, affected deltas,
+tasks, and lifecycle records; no external effect occurred.
+
+## Windows parity bounded Plan Review
+
+Preflight compared published delivery/review checkpoint `35676e4` with forward
+`update:` successor `641eb7b`. Coverage is bounded and Stage 1 is context-
+integrated: the correction changes only platform entry points, exact local-
+candidate admission, acceptance sequencing, documentation, and dependent proof.
+The existing updater architecture, compatibility policy, transformation,
+security boundaries, and publication authority are preserved.
+
+Stage 1 found that a candidate path alone would be under-specified. The same
+authorized correction was tightened before stability so candidate admission
+requires the canonical repository, proposed tag, source commit, bundle digest,
+and manifest digest, verifies containment before target inspection, labels the
+source unpublished, and never falls back after mismatch. No further critical
+issue, warning, or suggestion remains.
+
+OpenSpec 1.8.0 reports every schema artifact complete, 47 of 52 nested tasks
+complete, and five explicit parity tasks ready for Apply. Strict validation and
+`git diff --check` pass. Direct archive-applicability comparison still reports
+20 explicit additions and 41 explicit removals across the same five capability
+deltas. Only existing added requirements and scenarios changed; no accepted
+scenario or explicit removal was omitted, and `skip_specs` remains correctly
+absent.
+
+The plan is stable and Apply-ready. Change Execute is authorized only for tasks
+11.1–11.5 under the owner's exact parity direction. It may add thin launchers,
+candidate admission, documentation, focused parity tests, and evidence; it may
+not publish a release, alter repository settings, push, open a pull request, or
+mutate the Dagster ETL or new acceptance repositories.

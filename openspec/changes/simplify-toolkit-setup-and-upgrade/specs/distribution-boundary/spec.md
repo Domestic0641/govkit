@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: One release bundle is the install and upgrade distribution unit
-The published OSGK GitHub Release SHALL contain one deterministic updater bundle whose internal manifest enumerates the updater, every distributable OSGK-owned file, relevant file mode and digest, managed `AGENTS.md` block, compatibility/runtime declaration, and finite historical compatibility manifests. The bundle SHALL exclude maintenance OpenSpec state, roadmaps, improvements, generated `openspec-*` integration, project-owned OpenSpec configuration, tests, fixtures, and source-only release machinery. Its manifest SHALL be generated from and agree with the human-auditable `.openspec-kit/distribution.txt` ownership boundary and canonical `osgk-*` skill namespace.
+The published OSGK GitHub Release SHALL contain one deterministic updater bundle whose internal manifest enumerates the updater, every distributable OSGK-owned file, the managed root `osgk` and `osgk.cmd` launchers, relevant file mode and digest, managed `AGENTS.md` block, compatibility/runtime declaration, and finite historical compatibility manifests. The bundle SHALL exclude maintenance OpenSpec state, roadmaps, improvements, generated `openspec-*` integration, project-owned OpenSpec configuration, tests, fixtures, and source-only release machinery. Its manifest SHALL be generated from and agree with the human-auditable `.openspec-kit/distribution.txt` ownership boundary, its two named launcher exceptions, and canonical `osgk-*` skill namespace.
 
 #### Scenario: Release bundle is assembled
 - **WHEN** release readiness builds the candidate asset
@@ -10,6 +10,10 @@ The published OSGK GitHub Release SHALL contain one deterministic updater bundle
 #### Scenario: Project-owned or maintenance content enters the bundle
 - **WHEN** generated upstream integration, project configuration, maintenance records, tests, fixtures, or unrelated source content appears in the bundle
 - **THEN** release qualification fails and identifies the unexpected surface
+
+#### Scenario: Current launchers are installed
+- **WHEN** the current release is installed or upgraded on Linux or Windows
+- **THEN** its manifest and installed state manage the root `osgk` and `osgk.cmd` launchers and both invoke the same bundled updater
 
 ### Requirement: Installed projections are ordinary managed paths
 Every installed copy of a canonical OSGK-owned file, including `osgk-*` skill projections into qualified repository-local tool roots, SHALL appear once in the installed current-state manifest as an ordinary destination path with type, digest, and relevant mode. Canonical source-to-destination mapping SHALL remain in the release and compatibility manifests rather than installed state. The state model SHALL NOT require a separate generated/projection ownership schema. Generated upstream `openspec-*` workflows SHALL remain project-owned and outside this inventory.

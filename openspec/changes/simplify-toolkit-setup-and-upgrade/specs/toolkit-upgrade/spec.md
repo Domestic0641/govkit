@@ -57,7 +57,7 @@ Upgrade SHALL support valid v1/v2 state whose recorded source commit is the peel
 - **THEN** upgrade refuses automatic migration with exact drift or manual-migration guidance and does not invoke generic history archaeology
 
 ### Requirement: Local preparation uses the same engine
-The installed command SHALL support a local preparation mode such as `osgk upgrade --prepare`. It SHALL use the same release selection, recognition, transformation, isolation, and validation implementation as normal upgrade, create no remote effect, and report the prepared branch and commit. No active-branch mutation or bespoke rollback implementation SHALL remain as a supported route.
+The installed Bash and Windows commands SHALL support equivalent local preparation such as `osgk upgrade --prepare` and `osgk.cmd upgrade --prepare`. They SHALL use the same release selection, reviewed local-candidate option, recognition, transformation, isolation, and validation implementation as normal upgrade, create no remote effect, and report the prepared branch and commit. Neither platform SHALL require another platform's shell or an undocumented Node command. No active-branch mutation or bespoke rollback implementation SHALL remain as a supported route.
 
 #### Scenario: Owner requests local preparation
 - **WHEN** the owner invokes the supported prepare-only mode
