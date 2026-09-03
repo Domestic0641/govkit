@@ -453,3 +453,44 @@ owner's documented information architecture and the real missing-launcher
 recovery path are now satisfied, so the change is again technically stable and
 acceptance-ready for Change Complete. No push, publication, external repository
 mutation, package operation, or archive occurred.
+
+## Review Finding 4: scenario-first installation structure
+
+After the canonical-guide correction, the owner identified two remaining
+usability defects: the prerequisites named exact OpenSpec 1.8.0 without giving
+its installation command, and the procedure presented install and upgrade
+steps as a flat sequence rather than grouping them by the reader's situation.
+Stage 2 accepts this as a bounded implementation-only documentation correction
+within the reviewed setup outcome and existing documentation plan.
+
+The guide now gives the exact command
+`npm install --global @fission-ai/openspec@1.8.0` and verifies the resulting
+version. Its procedure has two primary branches: **Fresh or new installation**
+for new or existing repositories without OSGK, and **Upgrade an existing
+installation** for installed repositories. The upgrade branch puts the normal
+installed-launcher route first because it is the expected path for most users,
+then provides a clearly subordinate recovery route for a missing or obsolete
+launcher. Shared bundle acquisition remains canonical in one place rather than
+being copied.
+
+The producer's in-context writing evaluation confirms that a reader can start
+from their repository state, see the common upgrade path before the exceptional
+one, install the exact prerequisite without outside knowledge, and avoid using
+`install` against an existing managed installation. The focused documentation
+test now fixes the command and hierarchy as observable requirements.
+
+Automatic Change Review used execution checkpoint `b15af27` and classified
+the return as bounded and context-integrated. Stage 1 found no critical issue,
+warning, or suggestion. The preflight confirms package identity
+`@fission-ai/openspec@1.8.0`; the guide gives that exact npm installation
+command and requires the reported version to be `1.8.0`. The fresh/new and
+existing-upgrade branches are visibly separate, while the upgrade branch puts
+the installed launcher before the missing-launcher recovery path. All 56 tasks
+remain complete, all 13 focused documentation, distribution, and release-bundle
+checks pass, and strict OpenSpec validation and `git diff --check` pass.
+
+Stage 2 accepts the correction with no further change. It changes documentation
+structure and proof only, so prior runtime, Linux, Windows, release-publication,
+and Human Acceptance evidence remains applicable. No package was installed and
+no push, publication, external-target mutation, or archive occurred. The change
+is technically stable and acceptance-ready for Change Complete.

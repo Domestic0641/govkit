@@ -16,6 +16,15 @@ configure:
   `Domestic0641/openspec-governance-kit`; and
 - exact OpenSpec 1.8.0, available as the `openspec` command.
 
+Install the required OpenSpec version with npm:
+
+```sh
+npm install --global @fission-ai/openspec@1.8.0
+openspec --version
+```
+
+The version command must report `1.8.0`.
+
 The target must have a committed baseline and one unambiguous GitHub remote.
 Uncommitted project-owned work may remain, but a change to an OSGK-managed file
 or the managed `AGENTS.md` block stops the operation.
@@ -26,22 +35,16 @@ trust, an authenticated `openai-codex` provider, and the separately installed
 user-level OSGK Pi extension. [Install the Pi extension](#install-the-pi-extension)
 after the project installation is applied.
 
-## Choose your situation
+## Fresh or new installation
 
-- **New project:** create and commit its baseline, add its GitHub remote, then
-  follow [Install OSGK](#install-osgk).
-- **Existing project without OSGK:** confirm it has a commit and GitHub remote,
-  then follow [Install OSGK](#install-osgk).
-- **Installed OSGK with a working launcher:** follow
-  [Upgrade with the installed launcher](#upgrade-with-the-installed-launcher).
-- **Installed OSGK with a missing or obsolete launcher:** follow
-  [Recover and upgrade with a release bundle](#recover-and-upgrade-with-a-release-bundle).
-- **A command refuses to continue:** do not switch between `install` and
-  `upgrade` blindly. Follow [Understand refusals](#understand-refusals).
+Use this section when the target has no OSGK-managed installation. This covers
+both a new project and an existing Git repository that has never had OSGK
+installed.
 
-## Prepare a new project
+### Prepare the target repository
 
-Create the repository and its first commit before installing OSGK. For example:
+The target must have a committed baseline and GitHub remote. If you are
+starting a new project, create them before installing OSGK. For example:
 
 ```sh
 mkdir my-project
@@ -54,10 +57,12 @@ git commit --allow-empty -m "Initial commit"
 Use the equivalent Git commands in PowerShell on Windows. The remote repository
 must already exist and your GitHub authentication must be able to access it.
 
-## Download and verify the release bundle
+For an existing repository, use its current committed baseline and existing
+GitHub remote instead.
 
-Fresh installation and missing-launcher recovery use the same verified release
-bundle. In Bash:
+### Download and verify the release bundle
+
+Download the verified release bundle. In Bash:
 
 ```sh
 tmp="$(mktemp -d)"
@@ -80,7 +85,7 @@ tar -xzf (Join-Path $tmp 'osgk-release.tar.gz') -C $tmp
 
 Continue only after GitHub reports that asset verification succeeded.
 
-## Install OSGK
+### Install OSGK
 
 Use `install` only when the target has no OSGK-managed installation. After
 downloading the bundle, run this in Bash:
@@ -103,7 +108,14 @@ The result identifies the prepared branch, worktree, commit, and changed paths.
 Inspect that worktree. Merge or otherwise apply the prepared change through
 your normal Git process before using OSGK from the active branch.
 
-## Upgrade with the installed launcher
+## Upgrade an existing installation
+
+Use this section whenever the target already contains OSGK. Most users should
+upgrade with the installed launcher. Use the release-bundle recovery route
+only when that launcher is missing or obsolete. Do not use `install` for an
+existing installation.
+
+### Upgrade with the installed launcher
 
 From an installed repository with a working launcher, run:
 
@@ -120,11 +132,13 @@ On Windows, run:
 An exact current release returns `already-current`. Otherwise, inspect the
 reported isolated branch, worktree, commit, and changed paths.
 
-## Recover and upgrade with a release bundle
+### Upgrade without a working launcher
 
 When OSGK is already installed but `osgk` or `osgk.cmd` is missing or obsolete,
-first [download and verify the release bundle](#download-and-verify-the-release-bundle).
-Then invoke its `upgrade` action—not `install`.
+download and verify the same release bundle used for a fresh installation. Use
+the commands under
+[Download and verify the release bundle](#download-and-verify-the-release-bundle),
+then invoke its `upgrade` action—not `install`.
 
 In Bash:
 

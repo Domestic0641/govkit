@@ -13,9 +13,14 @@ const release = await readFile('docs/release-readiness.md', 'utf8');
 test('one installed guide owns install upgrade and missing-launcher recovery', async () => {
   assert.match(install, /## Check the prerequisites/);
   assert.match(install, /Codex and Pi/);
+  assert.match(install, /npm install --global @fission-ai\/openspec@1\.8\.0/);
+  assert.match(install, /## Fresh or new installation/);
+  assert.match(install, /## Upgrade an existing installation/);
+  assert.match(install, /### Upgrade with the installed launcher/);
+  assert.match(install, /### Upgrade without a working launcher/);
   assert.match(install, /osgk-updater\.mjs" install[\s\S]*--target/);
   assert.match(install, /osgk-updater\.mjs" upgrade[\s\S]*--target/);
-  assert.match(install, /missing or obsolete launcher/);
+  assert.match(install, /missing or obsolete/i);
   assert.match(install, /verify-asset/);
   assert.match(install, /--prepare/);
   assert.doesNotMatch(install, /git\/tags\/|credential pipe|osgk-bootstrap/);
