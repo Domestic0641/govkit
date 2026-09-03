@@ -270,3 +270,66 @@ local candidate and performs no release effect. Non-interactive publication reta
 the explicit `--publish --yes` contract. GitHub Release creation binds a newly
 created tag to the candidate source commit through `--target`, rather than
 requiring an already-published tag that the command itself never created.
+
+## Final Linux and installation acceptance evidence
+
+On native Linux at source commit
+`d997ca8dd3cac35d63fecb5532ffcb4d3b385d8c`, the focused command
+`node --test tests/osgk-updater.test.mjs tests/osgk-release-bundle.test.mjs`
+passed 19 of 19 checks with no skips in about 1.02 seconds. This includes the
+corrected contract that both the exact non-force push and its post-push
+`ls-remote` reconciliation use the same contained GitHub CLI credential
+helper. Two `./osgk-release v1.9.14` candidate builds were byte-identical with
+31 compatibility manifests, bundle SHA-256
+`ffc0f2d70224e3a8f3547d046125fdd1c9ceb541821e7f29af1d173ed47f236c`,
+and manifest SHA-256
+`a55287fe82da652760db5140d4ded99e184cbdf524d9537f902e0f21c619625a`.
+No publication or remote mutation occurred during this Linux proof.
+
+Human Acceptance 1 used a new representative Linux Git repository with one
+empty committed baseline and no launcher. GitHub's native asset verification
+accepted immutable `v1.9.13`, and its bundled updater prepared installation
+commit `f328b4b4eb573e3da26365213508e59382eb523d` on isolated branch
+`osgk/install-1.9.13-fda92d`. From that installed worktree, the managed
+`./osgk` launcher accepted the exact reviewed `v1.9.14` candidate tuple and
+prepared upgrade commit `91e0ab8969322672840e0d987cc2a9266817b8a0` on isolated branch
+`osgk/upgrade-1.9.14-90c15a`. The upgrade changed only
+`.openspec-kit/bin/osgk-updater.mjs` and `.openspec-kit/install-state.json`;
+the representative repository's active `main` branch remained clean and
+unchanged, and `--prepare` created no remote branch or pull request. The owner
+explicitly accepted the target/release disclosure, branch result, and recovery
+guidance as understandable and sufficient.
+
+Together with the recorded native Windows checks, immutable release
+publication, and accepted Dagster pull-request result, this completes task
+11.5 within the tested conditions. Temporary Linux repositories and retained
+worktrees are local observation material, not delivery content. Human
+Acceptance does not authorize merge, further publication, repository-setting
+changes, or mutation of another external target.
+
+## Final bounded Change Review
+
+Automatic Change Review used delivery checkpoint `eec52bc` and the prior
+review-stable delivery as its baseline. Preflight classified the return as
+bounded and context-integrated: only final Linux and Human Acceptance evidence
+plus task 11.5 completion changed; implementation, specifications, design,
+documentation, permissions, and protected plan meaning did not.
+
+Stage 1 found no critical issue, warning, or suggestion. OpenSpec 1.8.0 reports
+52 of 52 nested tasks complete, and strict validation passes. Direct
+archive-applicability inspection still reports the previously reviewed 61
+delta requirements—20 explicit additions and 41 explicit removals—with no
+changed delta or accepted-spec assumption. The final evidence was independently
+reconciled against immutable GitHub release `v1.9.13`, open Dagster pull request
+3 at exact head `cfe591242aaa60afcec26f11baf87a9aa784668d`, the clean
+representative repository, its retained installation and upgrade worktrees,
+and the two-path Git diff. The recorded Linux focused test and deterministic
+candidate results remain supported within their tested conditions.
+
+Stage 2 accepts the bounded delivery with no correction. Human Acceptance 1–3
+is explicit and supported by the representative install/upgrade journey, the
+accepted Dagster result and ordinary pull request, and the separately
+authorized immutable Windows publication route. The final `v1.9.14` candidate
+is intentionally unpublished; publication, merge, repository-setting changes,
+and further external mutation remain outside this review. The change is
+technically stable and acceptance-ready for Change Complete.
