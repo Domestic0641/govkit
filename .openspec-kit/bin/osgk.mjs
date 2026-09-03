@@ -274,7 +274,7 @@ export async function runBootstrap({ target: requestedTarget, targetLease = null
     else targetRoot = target.root;
     const hasState = !await absent(lstat(join(targetRoot, '.openspec-kit/install-state.json'))); const route = hasState ? 'upgrade' : 'install'; const assess = route === 'upgrade' ? engine.upgradeAssess : engine.installAssess; const apply = route === 'upgrade' ? engine.upgradeApply : engine.installApply; const assessedAt = new Date().toISOString();
     let plan;
-    try { plan = await assess({ sourceRoot: sourceLease.source, targetRoot, assessedAt, canary, topology }); }
+    try { plan = await assess({ sourceRoot: sourceLease.source, targetRoot, assessedAt, canary, topology, progress: output }); }
     catch (error) { return { status: 'unsupported', route: 'unsupported', reason: error.code ?? 'assessment-failed' }; }
     if (plan.status === 'already-current') {
       output('Recommended pathway: already-current');
@@ -283,7 +283,7 @@ export async function runBootstrap({ target: requestedTarget, targetLease = null
     output(`Recommended pathway: ${target.kind === 'absent' ? 'create-and-install' : route}`); const disclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, plan)); output(renderDisclosure(disclosure));
     if (!interaction.isTTY || await interaction.approve(disclosure) !== 'approve') return { status: 'cancelled', route: target.kind === 'absent' ? 'create-and-install' : route };
     if (entryLease.kind === 'existing') await validateTargetLease(entryLease);
-    const fresh = await assess({ sourceRoot: sourceLease.source, targetRoot, assessedAt, canary, topology }); const freshDisclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, fresh));
+    const fresh = await assess({ sourceRoot: sourceLease.source, targetRoot, assessedAt, canary, topology, progress: output }); const freshDisclosure = makeDisclosure('apply-toolkit', planFacts(route, targetRoot, fresh));
     if (freshDisclosure.planId !== disclosure.planId) throw coded('approval-plan-drift');
     if (entryLease.kind === 'existing') await validateTargetLease(entryLease);
     const result = await apply({ sourceRoot: sourceLease.source, targetRoot, canary, topology, assessedAt: fresh.executionPayload.assessedAt, executionPlanId: fresh.executionPlanId, publicPlanId: fresh.publicPlanId }); const verified = await checkpoint(engine, topology.kind === 'worktree' ? topology.root : targetRoot, route, result);

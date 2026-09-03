@@ -13,6 +13,7 @@ import {
 } from '../.openspec-kit/bin/toolkit-sync.mjs';
 
 const contract = JSON.parse(await readFile('.openspec-kit/config/toolkit-fingerprints.json', 'utf8'));
+const toolkitSyncSource = await readFile('.openspec-kit/bin/toolkit-sync.mjs', 'utf8');
 const generatedSkills = ['openspec-apply-change', 'openspec-archive-change', 'openspec-continue-change', 'openspec-explore', 'openspec-ff-change', 'openspec-new-change', 'openspec-propose', 'openspec-sync-specs', 'openspec-update-change', 'openspec-verify-change'];
 const customSkills = (await readdir('.agents/skills')).filter((name) => name.startsWith('osgk-')).sort();
 const canary = { schema: 'toolkit-generation-canary/v1', result: 'passed', generatedSkills, userConfigurationUnchanged: true, cleanup: 'removed' };
@@ -96,6 +97,24 @@ test('v2 plans are canonical and public plans exclude roots, refs, and local-onl
   assert.equal(first.executionPlanId, second.executionPlanId); assert.equal(first.publicPlanId, second.publicPlanId); assert.equal(first.publicPayload.target.identityClass, 'local-only');
   assert.equal(first.publicPayload.target.privateRoot, undefined); assert.equal(first.publicPayload.operations[0].privateRef, undefined); assert.deepEqual(first.publicPayload.topology, { kind: 'worktree' });
   assert.equal(canonicalize({ b: 1, a: 2 }), '{"a":2,"b":1}');
+});
+
+test('target assessment batches history and blob checks and bounds Git subprocesses', () => {
+  assert.match(toolkitSyncSource, /git\(targetRoot, \['log', '--first-parent', '--format=%H',[\s\S]*?STATE_PATH\]\)/u);
+  assert.match(toolkitSyncSource, /function treeBlobMap[\s\S]*?ls-tree[\s\S]*?-r[\s\S]*?-z/u);
+  assert.match(toolkitSyncSource, /timeout: GIT_TIMEOUT_MS/u);
+  assert.match(toolkitSyncSource, /git-operation-timeout/u);
+  assert.doesNotMatch(toolkitSyncSource, /for \(const path of managedPaths[\s\S]*?rev-parse`, `\$\{checkpoint\}:\$\{path\}`/u);
+});
+
+test('clean install assessment exposes seconds-scale step timings', async () => {
+  const base = await mkdtemp(join(tmpdir(), 'osgk-assessment-timing-')); const fixture = await makeFixture(base); const events = [];
+  try {
+    await installAssess(input(fixture, { progress(message) { events.push({ message, at: Date.now() }); } }));
+    const gaps = events.slice(1).map((event, index) => ({ step: event.message, ms: event.at - events[index].at }));
+    const elapsed = events.at(-1).at - events[0].at;
+    assert.ok(elapsed < 10_000, `target assessment took ${elapsed}ms: ${JSON.stringify(gaps)}`);
+  } finally { await rm(base, { recursive: true, force: true }); }
 });
 
 test('paths, canary cleanup, runtime help, and inherited Git containment fail closed', async () => {

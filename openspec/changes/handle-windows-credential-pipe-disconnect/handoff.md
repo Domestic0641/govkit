@@ -1,5 +1,11 @@
 # Windows-native handoff
 
+## Current handoff - target-assessment correction
+
+Immutable `v1.9.6` is contradicted by native Windows HA: after binding, authentication, source qualification, and canary success, target assessment ran for several minutes before the owner terminated the terminal. Dagster remained clean at `869c7cc92b610fdf7718d30e4e63d69220a1525b`. Tasks 8.1-8.3 remove the history-wide and per-path Git subprocess loops, reuse one assessment-local observation cache, report exact steps, and enforce a ten-second per-Git-operation timeout. The post-approval assessment remains fresh.
+
+Return the delivery through Change Review. Do not publish, alter persistent execution policy, weaken binding, or mutate `C:\Dev\dagster-etl`. After reviewed publication under separate exact authority, repeat Task 3.4 using the canonical PowerShell block and require the assessment disclosure within seconds rather than minutes.
+
 ## Current handoff - Task 3.4 only
 
 Published `v1.9.4` is immutable at annotated tag object `d7ed64d7b8173ed16057c012142d901534071bc1`, peeled commit `6f644d6787ebeb3bf8ca8aa9cdfb87428aed4b11`, and tree `75de0d959f151d33b264f1ae578dd5364b534d64`. Native Windows release qualification passed OpenSpec, exact local dependency installation, 197 applicable fast tests with two declared POSIX-only skips, and release-delta integrity before publication. Tasks 3.1-3.3, 4.1-4.4, and 5.1-5.4 are reviewed and complete.

@@ -132,6 +132,7 @@ function sanitizedPreflight(value) {
 }
 
 const BOOTSTRAP_PROBE = 'osgk-bootstrap-admission-probe';
+const GIT_TIMEOUT_MS = 10_000;
 
 function runPreflight(sourceRoot) {
   const result = spawnSync(process.execPath, [resolve(sourceRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--change', BOOTSTRAP_PROBE, '--bootstrap', '--schema', 'spec-driven'], { encoding: 'utf8', cwd: sourceRoot, env: containedGitEnv({ NO_UPDATE_NOTIFIER: '1', OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1' }) });
@@ -146,16 +147,16 @@ function validateCanary(canary, generatedSkills) {
   return { schema: canary.schema, result: canary.result, generatedSkills, userConfigurationUnchanged: true, cleanup: 'removed' };
 }
 
-function assertSafeGit(root, plannedPaths = []) {
-  const config = git(root, ['config', '--local', '--no-includes', '--name-only', '--get-regexp', '.*'], false);
+function assertSafeGit(root, plannedPaths = [], runGit = git) {
+  const config = runGit(root, ['config', '--local', '--no-includes', '--name-only', '--get-regexp', '.*'], false);
   const names = config.status === 0 ? config.stdout.split(/\r?\n/u).filter(Boolean) : [];
   const dangerous = names.filter((name) => /^(include\.|core\.(hooksPath|fsmonitor|attributesFile|autocrlf|safecrlf)|filter\.|maintenance\.|commit\.gpgsign|tag\.gpgsign)/iu.test(name));
   if (dangerous.length) throw coded('git-callback-config', { keys: dangerous.sort() });
-  if (git(root, ['for-each-ref', '--format=%(refname)', 'refs/replace']).trim()) throw coded('git-replacement-active');
-  const common = git(root, ['rev-parse', '--git-common-dir']).trim();
+  if (runGit(root, ['for-each-ref', '--format=%(refname)', 'refs/replace']).trim()) throw coded('git-replacement-active');
+  const common = runGit(root, ['rev-parse', '--git-common-dir']).trim();
   if (spawnSync('test', ['-f', resolve(root, common, 'info/grafts')]).status === 0) throw coded('git-grafts-active');
   if (plannedPaths.length) {
-    const attributes = git(root, ['check-attr', '-a', '--', ...plannedPaths]);
+    const attributes = runGit(root, ['check-attr', '-a', '--', ...plannedPaths]);
     if (attributes.split(/\r?\n/u).some((line) => /: (filter|eol|text|working-tree-encoding|ident): (?!unspecified|unset)/u.test(line))) throw coded('git-transform-attribute');
   }
 }
@@ -170,21 +171,21 @@ export async function withOwnedCanary(parent, action) {
   }
 }
 
-async function repositoryIdentity(root, role) {
-  const names = git(root, ['remote']).trim().split(/\r?\n/u).filter(Boolean);
+async function repositoryIdentity(root, role, runGit = git) {
+  const names = runGit(root, ['remote']).trim().split(/\r?\n/u).filter(Boolean);
   const identities = [];
-  for (const name of names) for (const url of git(root, ['remote', 'get-url', '--all', name]).trim().split(/\r?\n/u).filter(Boolean)) identities.push(parseGithubIdentity(url, role));
+  for (const name of names) for (const url of runGit(root, ['remote', 'get-url', '--all', name]).trim().split(/\r?\n/u).filter(Boolean)) identities.push(parseGithubIdentity(url, role));
   const unique = [...new Set(identities)];
   if (role === 'source' && (unique.length !== 1 || unique[0] !== SOURCE_IDENTITY)) throw coded('untrusted-source');
   if (role === 'target' && unique.length > 1) throw coded('ambiguous-remotes');
-  const run = (args) => git(root, args).trim();
+  const run = (args) => runGit(root, args).trim();
   return { identityClass: unique.length ? 'github' : 'local-only', ...(unique.length ? { identity: unique[0] } : {}), commit: run(['rev-parse', 'HEAD']), tree: run(['rev-parse', 'HEAD^{tree}']), privateBranch: run(['branch', '--show-current']), status: run(['status', '--porcelain=v1', '--untracked-files=all']).split(/\r?\n/u).filter(Boolean), privateRoot: pathToFileURL(await realpath(root)).href };
 }
 
-async function topologySnapshot(targetRoot, selection = { kind: 'direct' }) {
+async function topologySnapshot(targetRoot, selection = { kind: 'direct' }, runGit = git) {
   if (!selection || !['direct', 'worktree'].includes(selection.kind)) throw coded('unsupported-topology');
-  const commonPath = await realpath(resolve(targetRoot, git(targetRoot, ['rev-parse', '--git-common-dir']).trim()));
-  const registrations = parseWorktrees(git(targetRoot, ['worktree', 'list', '--porcelain']));
+  const commonPath = await realpath(resolve(targetRoot, runGit(targetRoot, ['rev-parse', '--git-common-dir']).trim()));
+  const registrations = parseWorktrees(runGit(targetRoot, ['worktree', 'list', '--porcelain']));
   if (selection.kind === 'direct') return { kind: 'direct', privateRoot: pathToFileURL(await realpath(targetRoot)).href, commonGitDirectory: pathToFileURL(commonPath).href, existingWorktrees: registrations };
   if (!selection.root || !selection.branch || !selection.branch.startsWith('refs/heads/')) throw coded('unsafe-worktree-selection');
   const worktreePath = resolve(selection.root); const branch = selection.branch.slice('refs/heads/'.length);
@@ -207,52 +208,59 @@ function parseWorktrees(output) {
   return result;
 }
 
-async function loadSourceContract(sourceRoot) {
+async function loadSourceContract(sourceRoot, runGit = git) {
   const compatibility = await readJsonManaged(sourceRoot, '.openspec-kit/config/openspec-compatibility.json');
   const selectedTools = compatibility.selectedTools;
   if (!Array.isArray(selectedTools) || !selectedTools.length || selectedTools.some((id) => !compatibility.supportedTools.includes(id))) throw coded('unsupported-selected-tool');
   const repositoryRoots = assertUniquePaths(selectedTools.flatMap((id) => compatibility.toolDiscovery[id]?.repositoryLocalSkillRoots ?? []));
   const customSkillNames = await canonicalSkills(sourceRoot); const generatedSkillNames = await canonicalGeneratedSkills(sourceRoot);
   if (!customSkillNames.length || !generatedSkillNames.length) throw coded('skill-inventory-mismatch');
-  const tracked = git(sourceRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean);
+  const tracked = runGit(sourceRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean);
   const generatedPaths = tracked.filter((path) => path === '.agents/skills/.openspec-target' || path.startsWith('.agents/skills/openspec-'));
   const customPaths = tracked.filter((path) => path.startsWith('.agents/skills/osgk-'));
-  return { compatibility, selectedTools: [...selectedTools].sort(), repositoryRoots, customSkillNames, generatedSkillNames, generatedPaths, customPaths };
+  return { compatibility, selectedTools: [...selectedTools].sort(), repositoryRoots, customSkillNames, generatedSkillNames, generatedPaths, customPaths, sourceTracked: tracked };
 }
 
-async function baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology }) {
-  assertSafeGit(sourceRoot); assertSafeGit(targetRoot);
-  const source = await repositoryIdentity(sourceRoot, 'source'); const target = await repositoryIdentity(targetRoot, 'target');
+async function baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology, progress = () => {} }) {
+  const cache = new Map();
+  const runGit = (root, args, checked = true) => {
+    const key = `${root}\0${checked}\0${args.join('\0')}`;
+    if (!cache.has(key)) cache.set(key, git(root, args, checked));
+    return cache.get(key);
+  };
+  progress('Checking repository safety.'); assertSafeGit(sourceRoot, [], runGit); assertSafeGit(targetRoot, [], runGit);
+  progress('Reading repository identity and cleanliness.');
+  const source = await repositoryIdentity(sourceRoot, 'source', runGit); const target = await repositoryIdentity(targetRoot, 'target', runGit);
   if (await realpath(sourceRoot) === await realpath(targetRoot) || source.status.length || target.status.length) throw coded('repository-not-clean');
-  const contract = await loadSourceContract(sourceRoot);
-  const preflight = runPreflight(sourceRoot);
+  progress('Reading the toolkit contract.'); const contract = await loadSourceContract(sourceRoot, runGit);
+  progress('Checking the OpenSpec runtime.'); const preflight = runPreflight(sourceRoot);
   const canarySummary = validateCanary(canary, contract.generatedSkillNames);
-  const topologyFacts = await topologySnapshot(targetRoot, topology);
+  progress('Reading target worktree topology.'); const topologyFacts = await topologySnapshot(targetRoot, topology, runGit);
   if (topologyFacts.kind === 'direct' && !target.privateBranch) throw coded('detached-target-head');
-  return { source, target, ...contract, runtime: { requiredVersion: contract.compatibility.requiredOpenSpecVersion, compatibilityRevision: contract.compatibility.contractRevision, preflight }, canary: canarySummary, topology: topologyFacts, assessedAt };
+  return { source, target, ...contract, runtime: { requiredVersion: contract.compatibility.requiredOpenSpecVersion, compatibilityRevision: contract.compatibility.contractRevision, preflight }, canary: canarySummary, topology: topologyFacts, assessedAt, assessmentGit: runGit, progress };
 }
 
-export async function installAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
-  const base = await baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology });
+export async function installAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' }, progress = () => {} }) {
+  const base = await baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology, progress });
   const fingerprint = await readJsonManaged(sourceRoot, '.openspec-kit/config/toolkit-fingerprints.json');
-  const classifier = classify(fingerprint, { ...(await observeTarget(targetRoot, fingerprint)), clean: true });
+  progress('Classifying the target installation.'); const classifier = classify(fingerprint, { ...(await observeTarget(targetRoot, fingerprint, base.assessmentGit)), clean: true });
   if (classifier.class !== 'clean-install') throw coded(classifier.class === 'current-installation' ? 'target-requires-upgrade' : 'unsupported-target-state', { classifier });
   const managedBlockInput = await assessInstallAgentsInput(sourceRoot, targetRoot);
   const payloadPaths = await distributionPaths(sourceRoot); const plannedPaths = assertUniquePaths([...payloadPaths, ...base.generatedSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`), 'AGENTS.md', 'openspec/config.yaml', PUBLIC_PLAN_PATH, STATE_PATH]);
-  assertSafeGit(sourceRoot, payloadPaths); assertSafeGit(targetRoot, plannedPaths);
-  await assertNoInstallCollisions(targetRoot, plannedPaths);
+  progress('Checking managed-path safety.'); assertSafeGit(sourceRoot, payloadPaths, base.assessmentGit); assertSafeGit(targetRoot, plannedPaths, base.assessmentGit);
+  await assertNoInstallCollisions(targetRoot, plannedPaths, base.assessmentGit);
   const operations = installOperations(base, payloadPaths, managedBlockInput);
   return makePlan({ schema: INSTALL_EXECUTION_SCHEMA, assessedAt, source: base.source, target: base.target, classifier, managedBlockInput, operations, runtime: base.runtime, canary: base.canary, selectedTools: base.selectedTools, repositoryRoots: base.repositoryRoots, customSkillNames: base.customSkillNames, generatedSkillNames: base.generatedSkillNames, topology: base.topology, validation: VALIDATION, checkpoint: { parent: base.target.commit, exactPaths: assertUniquePaths([...new Set(operations.flatMap(operationPaths))]), requiredAtHead: true }, recovery: RECOVERY });
 }
 
-export async function upgradeAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' } }) {
-  const base = await baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology });
+export async function upgradeAssess({ sourceRoot, targetRoot, assessedAt = new Date().toISOString(), canary, topology = { kind: 'direct' }, progress = () => {} }) {
+  const base = await baseAssessment({ sourceRoot, targetRoot, assessedAt, canary, topology, progress });
   const state = await readJsonManaged(targetRoot, STATE_PATH);
   if (!['toolkit-installation-state/v1', STATE_SCHEMA].includes(state.schema)) throw coded('unsupported-installed-state');
-  const incomingPaths = await distributionPaths(sourceRoot); const predecessor = state.schema === 'toolkit-installation-state/v1' ? await verifyV1Predecessor(sourceRoot, targetRoot, state) : await verifyV2Predecessor(sourceRoot, targetRoot, state);
+  progress('Verifying the installed predecessor.'); const incomingPaths = await distributionPaths(sourceRoot); const predecessor = state.schema === 'toolkit-installation-state/v1' ? await verifyV1Predecessor(sourceRoot, targetRoot, state) : await verifyV2Predecessor(sourceRoot, targetRoot, state);
   const assessmentManifest = await makeAssessmentManifest(sourceRoot, targetRoot, state, predecessor, incomingPaths, base);
-  assertSafeGit(sourceRoot, assessmentManifest.content.filter(({ source }) => source === 'incoming-source').map(({ path }) => path));
-  assertSafeGit(targetRoot, assessmentManifest.content.filter(({ source }) => source === 'target').map(({ path }) => path));
+  progress('Checking managed-path safety.'); assertSafeGit(sourceRoot, assessmentManifest.content.filter(({ source }) => source === 'incoming-source').map(({ path }) => path), base.assessmentGit);
+  assertSafeGit(targetRoot, assessmentManifest.content.filter(({ source }) => source === 'target').map(({ path }) => path), base.assessmentGit);
   if (state.schema === STATE_SCHEMA && state.source.commit === base.source.commit && state.source.tree === base.source.tree) {
     return { schema: ALREADY_CURRENT_SCHEMA, status: 'already-current', source: safeIdentity(base.source), target: safeIdentity(base.target), predecessor: predecessor.publicIdentity, assessmentManifest };
   }
@@ -275,15 +283,16 @@ function projectedCustomPaths(base) { return base.repositoryRoots.flatMap((root)
 async function expectedUpgradeCheckpointPaths(sourceRoot, targetRoot, operations) {
   const removed = new Set(operations.flatMap(({ remove = [] }) => remove));
   const candidates = assertUniquePaths([...new Set(operations.flatMap(operationPaths))]); const changed = [];
+  const sourceBlobs = treeBlobMap(sourceRoot, 'HEAD'); const targetBlobs = treeBlobMap(targetRoot, 'HEAD');
   for (const path of candidates) {
-    if ([STATE_PATH, PUBLIC_PLAN_PATH].includes(path) || removed.has(path) && git(sourceRoot, ['cat-file', '-e', `HEAD:${sourcePathForTarget(path)}`], false).status !== 0) { changed.push(path); continue; }
+    if ([STATE_PATH, PUBLIC_PLAN_PATH].includes(path) || removed.has(path) && !sourceBlobs.has(sourcePathForTarget(path))) { changed.push(path); continue; }
     if (path === 'AGENTS.md') {
       const incoming = (await gitText(sourceRoot, 'HEAD', '.openspec-kit/templates/agents-block.md')).trimEnd(); const current = await gitText(targetRoot, 'HEAD', 'AGENTS.md');
       if (extractManagedBlock(current) !== incoming) changed.push(path);
       continue;
     }
-    const sourcePath = sourcePathForTarget(path); const sourceBlob = git(sourceRoot, ['rev-parse', `HEAD:${sourcePath}`], false); const targetBlob = git(targetRoot, ['rev-parse', `HEAD:${path}`], false);
-    if (sourceBlob.status !== 0 || targetBlob.status !== 0 || sourceBlob.stdout.trim() !== targetBlob.stdout.trim()) changed.push(path);
+    const sourcePath = sourcePathForTarget(path);
+    if (!sourceBlobs.has(sourcePath) || !targetBlobs.has(path) || sourceBlobs.get(sourcePath) !== targetBlobs.get(path)) changed.push(path);
   }
   return assertUniquePaths(changed);
 }
@@ -333,7 +342,9 @@ async function verifyV2Predecessor(sourceRoot, targetRoot, state) {
   const rebaseGuardPaths = [...new Set([...managedPaths, ...plannedPaths.filter(isManagedPath)])].sort();
   const appliedIndex = ancestry.indexOf(state.appliedFrom);
   if (appliedIndex < 0) throw coded('v2-applied-from-outside-bound');
-  const boundCandidates = ancestry.flatMap((commit, index) => {
+  const stateCandidates = git(targetRoot, ['log', '--first-parent', '--format=%H', `${state.appliedFrom}..HEAD`, '--', STATE_PATH]).trim().split(/\r?\n/u).filter(Boolean);
+  const boundCandidates = stateCandidates.flatMap((commit) => {
+    const index = ancestry.indexOf(commit); if (index < 0 || index >= appliedIndex) return [];
     const parents = git(targetRoot, ['rev-list', '--parents', '--max-count=1', commit]).trim().split(/\s+/u).slice(1);
     if (parents.length !== 1 || canonicalize(checkpointPaths(targetRoot, commit)) !== canonicalize(plannedPaths)) return [];
     if (git(targetRoot, ['rev-parse', `${commit}:${STATE_PATH}`], false).stdout.trim() !== stateBlob) return [];
@@ -374,10 +385,10 @@ function assertManagedUnchanged(root, checkpoint, paths) { if (paths.length && g
 
 async function verifyPredecessorSource(sourceRoot, targetRoot, sourceCommit, checkpoint, managedPaths) {
   if (git(sourceRoot, ['cat-file', '-e', `${sourceCommit}^{commit}`], false).status !== 0) throw coded('predecessor-source-object-missing');
+  const sourceBlobs = treeBlobMap(sourceRoot, sourceCommit); const targetBlobs = treeBlobMap(targetRoot, checkpoint);
   for (const path of managedPaths.filter((path) => isDistributionManaged(path) || path.startsWith('.agents/skills/openspec-')).filter((path) => path !== STATE_PATH && path !== PUBLIC_PLAN_PATH)) {
     const sourcePath = sourcePathForTarget(path);
-    const expected = git(sourceRoot, ['rev-parse', `${sourceCommit}:${sourcePath}`], false);
-    if (expected.status !== 0 || expected.stdout.trim() !== git(targetRoot, ['rev-parse', `${checkpoint}:${path}`], false).stdout.trim()) throw coded('predecessor-source-mismatch', { path });
+    if (!sourceBlobs.has(sourcePath) || sourceBlobs.get(sourcePath) !== targetBlobs.get(path)) throw coded('predecessor-source-mismatch', { path });
   }
   const block = await gitText(sourceRoot, sourceCommit, '.openspec-kit/templates/agents-block.md');
   const canonical = requireManagedBlock(block).block;
@@ -388,12 +399,13 @@ async function verifyPredecessorSource(sourceRoot, targetRoot, sourceCommit, che
 }
 
 async function makeAssessmentManifest(sourceRoot, targetRoot, state, predecessor, incomingPaths, base) {
-  const targetTracked = new Set(git(targetRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean));
+  const targetTracked = new Set(base.assessmentGit(targetRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean));
+  const sourceTracked = new Set(base.sourceTracked);
   const targetPaths = assertUniquePaths([...new Set([STATE_PATH, ...(state.schema === STATE_SCHEMA ? [PUBLIC_PLAN_PATH] : []), ...predecessor.managedPaths, 'AGENTS.md', 'openspec/config.yaml'])]);
   const sourcePaths = assertUniquePaths([...new Set([...incomingPaths, '.openspec-kit/config/openspec-compatibility.json', '.openspec-kit/config/toolkit-fingerprints.json', '.openspec-kit/config/toolkit-release-evidence.json', '.openspec-kit/distribution.txt', '.openspec-kit/templates/agents-block.md', ...base.generatedPaths, ...base.customSkillNames.map((name) => `.agents/skills/${name}/SKILL.md`)])]);
   const content = [];
   for (const [source, paths] of [['target', targetPaths], ['incoming-source', sourcePaths]]) for (const path of paths) {
-    const exists = source === 'target' ? targetTracked.has(path) : git(sourceRoot, ['cat-file', '-e', `HEAD:${path}`], false).status === 0;
+    const exists = source === 'target' ? targetTracked.has(path) : sourceTracked.has(path);
     if (!exists) throw coded('assessment-manifest-path-missing', { source, path });
     const entry = { path, source, type: 'regular-file', noFollow: true, maxBytes: MAX_MANAGED_BYTES, treatment: isTextPath(path) ? 'utf8' : 'binary' };
     await validateManifestEntry(source === 'target' ? targetRoot : sourceRoot, entry); content.push(entry);
@@ -402,6 +414,11 @@ async function makeAssessmentManifest(sourceRoot, targetRoot, state, predecessor
 }
 
 function isTextPath(path) { return /(?:\.md|\.json|\.ya?ml|\.txt|SKILL\.md)$/u.test(path); }
+function treeBlobMap(root, commit) {
+  const entries = git(root, ['ls-tree', '-r', '-z', commit]).split('\0').filter(Boolean); const blobs = new Map();
+  for (const entry of entries) { const tab = entry.indexOf('\t'); if (tab < 0) continue; const header = entry.slice(0, tab).split(' '); if (header[1] === 'blob') blobs.set(entry.slice(tab + 1), header[2]); }
+  return blobs;
+}
 async function validateManifestEntry(root, entry) {
   const info = await lstat(resolve(root, entry.path));
   if (!info.isFile() || info.isSymbolicLink() || info.size > entry.maxBytes) throw coded('unsafe-assessment-entry', { path: entry.path });
@@ -591,8 +608,8 @@ export async function distributionPaths(sourceRoot, commit = 'HEAD') {
   return assertUniquePaths(tracked.filter((path) => path.startsWith('.openspec-kit/') || /^\.agents\/skills\/osgk-[^/]+\//u.test(path)).filter((path) => path !== STATE_PATH && path !== PUBLIC_PLAN_PATH));
 }
 
-async function assertNoInstallCollisions(targetRoot, paths) {
-  const tracked = new Set(git(targetRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean));
+async function assertNoInstallCollisions(targetRoot, paths, runGit = git) {
+  const tracked = new Set(runGit(targetRoot, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean));
   for (const path of paths) if (path !== 'AGENTS.md' && (tracked.has(path) || isGovernanceCollision(path, tracked))) throw coded('install-collision', { path });
 }
 function isGovernanceCollision(path, tracked) { return [...tracked].some((item) => item === path || item.startsWith(`${path}/`) || path.startsWith(`${item}/`)); }
@@ -609,8 +626,8 @@ async function assessInstallAgentsInput(sourceRoot, targetRoot) {
   return { status: 'tracked-project-input', blob: git(targetRoot, ['rev-parse', 'HEAD:AGENTS.md']).trim(), resultSha256: hashBytes(Buffer.from(result, 'utf8')) };
 }
 
-async function observeTarget(root, contract) {
-  const tracked = new Set(git(root, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean)); const result = {};
+async function observeTarget(root, contract, runGit = git) {
+  const tracked = new Set(runGit(root, ['ls-files']).trim().split(/\r?\n/u).filter(Boolean)); const result = {};
   for (const predicate of contract.predicates) {
     result[predicate.id] = tracked.has(predicate.path);
     if (result[predicate.id] && predicate.evidence === 'managed-marker') result[predicate.id] = extractManagedBlock(await readManagedText(root, predicate.path)) !== null;
@@ -656,7 +673,7 @@ function assertScoped(paths) { const allowed = ['.openspec-kit/', '.agents/skill
 function userConfigFiles() { const userRoot = process.env.HOME ?? ''; return [resolve(process.env.XDG_CONFIG_HOME ?? resolve(userRoot, '.config'), 'openspec/config.json'), resolve(process.env.CODEX_HOME ?? resolve(userRoot, '.codex'), 'config.toml')]; }
 async function optionalHash(path) { try { return hashBytes(await readFile(path)); } catch (error) { if (error.code === 'ENOENT') return null; throw error; } }
 
-function git(root, args, checked = true) { const result = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', env: containedGitEnv() }); if (checked && result.status !== 0) throw coded('git-failed', { operation: args[0] }); return checked ? result.stdout : result; }
+function git(root, args, checked = true) { const result = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', env: containedGitEnv(), timeout: GIT_TIMEOUT_MS, killSignal: 'SIGKILL' }); if (result.error?.code === 'ETIMEDOUT') throw coded('git-operation-timeout', { operation: args[0], timeoutMs: GIT_TIMEOUT_MS }); if (checked && result.status !== 0) throw coded('git-failed', { operation: args[0] }); return checked ? result.stdout : result; }
 function coded(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); return error; }
 
 function parseArgs(tokens) { const result = {}; for (let index = 0; index < tokens.length; index += 1) if (tokens[index].startsWith('--')) result[tokens[index].slice(2)] = tokens[index + 1] && !tokens[index + 1].startsWith('--') ? tokens[++index] : true; return result; }

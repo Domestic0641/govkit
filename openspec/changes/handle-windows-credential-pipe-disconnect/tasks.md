@@ -42,6 +42,6 @@
 
 ## 8. Restore immediate cross-platform target assessment
 
-- [ ] 8.1 Refactor install and upgrade assessment to collect and reuse one bounded target Git snapshot per assessment while preserving every cleanliness, identity, callback, attribute, topology, collision, and drift decision.
-- [ ] 8.2 Give assessment Git subprocesses a finite timeout and operation-specific secret-safe failure, and emit exact progress for the active target-assessment step without adding network access or pre-approval mutation.
-- [ ] 8.3 Extend existing toolkit-sync/bootstrap tests to prove full status and tracked-file scans are not repeated, timeout is controlled, Linux behavior is preserved, and a clean representative Windows assessment completes within a practical seconds-scale ceiling; run focused and strict validation and return through Change Review.
+- [x] 8.1 Refactor install and upgrade assessment to collect and reuse one bounded target Git snapshot per assessment while preserving every cleanliness, identity, callback, attribute, topology, collision, and drift decision.
+- [x] 8.2 Give assessment Git subprocesses a finite timeout and operation-specific secret-safe failure, and emit exact progress for the active target-assessment step without adding network access or pre-approval mutation.
+- [x] 8.3 Extend existing toolkit-sync/bootstrap tests to prove full status and tracked-file scans are not repeated, timeout is controlled, Linux behavior is preserved, and a clean representative Windows assessment completes within a practical seconds-scale ceiling; run focused and strict validation and return through Change Review.

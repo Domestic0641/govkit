@@ -103,13 +103,15 @@ test('actual root command requires an explicit target and rejects blanket approv
 test('repository-root bootstrap installs into a clean project with tracked AGENTS.md', async () => {
   const target = join(root, 'existing-agents-target'); await initTarget(target);
   const original = '# Existing project\n\nKeep café guidance.\n'; await writeFile(join(target, 'AGENTS.md'), original); commit(target, 'add project instructions');
-  const interaction = approving(); const output = [];
-  const result = await runBootstrap({ target, sourceRoot: source, interaction, output(line){ output.push(line); } });
+  const interaction = approving(); const output = []; let assessmentStarted; let disclosureAt;
+  const result = await runBootstrap({ target, sourceRoot: source, interaction, output(line){ output.push(line); if (line === 'Assessing the selected target.') assessmentStarted = Date.now(); if (line.startsWith('Recommended pathway:')) disclosureAt = Date.now(); } });
   assert.equal(result.status, 'success'); assert.equal(result.route, 'install'); assert.equal(interaction.count, 1);
   const block = (await readFile(join(source, '.openspec-kit/templates/agents-block.md'), 'utf8')).trimEnd();
   assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `${original}${block}\n`);
   assert.equal(run(target, 'git', 'status', '--porcelain=v1'), ''); assert.equal(run(target, 'git', 'rev-parse', 'HEAD'), result.checkpoint.checkpoint);
   assert.match(output.join('\n'), /Type "approve"/u);
+  assert.match(output.join('\n'), /Checking repository safety\.[\s\S]*Reading repository identity and cleanliness\.[\s\S]*Reading target worktree topology\./u);
+  assert.ok(Number.isFinite(assessmentStarted) && Number.isFinite(disclosureAt) && disclosureAt - assessmentStarted < 20_000, `target assessment took ${disclosureAt - assessmentStarted}ms`);
 });
 
 test('repository-root bootstrap upgrades while preserving project-owned AGENTS content', async () => {

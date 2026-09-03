@@ -69,3 +69,15 @@ Bounded Change Review found no broader identity relaxation. The native Windows i
 ## Human Acceptance Finding 5: early bootstrap dependency is unavailable - blocking correction
 
 The verified `v1.9.5` bootstrap passed immutable binding and authentication, then Node rejected `toolkit-sync.mjs` because it imported `openspec-preflight.mjs`, which is intentionally absent from the five-file early source-free bootstrap set. No approval or Dagster mutation occurred. Stage 2 accepts the same-change correction: keep command discovery in the already-fetched `toolkit-sync.mjs` boundary and share it with `osgk.mjs`; do not broaden the bootstrap download or weaken verification.
+
+## Human Acceptance Finding 6: target assessment performs history-wide subprocess work - corrected
+
+- **Observation:** Immutable `v1.9.6` remained at `Assessing the selected target.` for several minutes on native Windows. The coordinator stayed responsive and repeatedly spawned Git children; termination occurred before approval and Dagster remained clean at its starting commit.
+- **Cause:** v2 predecessor recognition inspected as many as 10,000 first-parent commits and launched multiple Git subprocesses for every candidate, including commits older than the recorded installation baseline. Managed-source and incoming-tree comparisons also launched Git once or twice per path.
+- **Correction:** Discover candidate checkpoints only among first-parent commits that changed the installation-state path after the recorded baseline, compare full source and target trees through batched `ls-tree -r -z` maps, reuse identical Git observations within one assessment, expose exact progress steps, and terminate an individual Git operation after ten seconds with `git-operation-timeout`. The distinct post-approval assessment builds a fresh cache.
+
+## Bounded Change Review: target-assessment performance - stable
+
+Context-integrated Stage 1 verified the exact regression path and found no trust-boundary relaxation. Candidate discovery is tied to the managed installation-state path and recorded baseline; blob equality still proves the same managed identities, and rebase-gap inspection remains active only when normal parent identity does not match. Assessment-local caching cannot cross the approval boundary because `runBootstrap` invokes assessment again after approval. Tree batching replaces equivalent per-path object queries with Git's canonical tree object listing.
+
+Stage 2 finds Tasks 8.1-8.3 complete and the correction stable. The focused structural and timing checks, syntax, strict OpenSpec validation, and successful end-to-end bootstrap case support the delivered claim. The unrelated complete-suite Windows fixture failures remain recorded limitations and are not reclassified as passing. Native Dagster HA and publication remain pending under separate authority.
