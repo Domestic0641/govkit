@@ -20,6 +20,9 @@ test('one installed guide owns install upgrade and missing-launcher recovery', a
   assert.match(install, /### Upgrade without a working launcher/);
   assert.match(install, /osgk-updater\.mjs" install[\s\S]*--target/);
   assert.match(install, /osgk-updater\.mjs" upgrade[\s\S]*--target/);
+  assert.match(install, /## Preview without creating a pull request/);
+  assert.match(install, /Add `--prepare`[\s\S]*only want to preview/);
+  assert.match(install, /asks once before (?:it\s+)?pushes|asks once before pushing/);
   assert.match(install, /missing or obsolete/i);
   assert.match(install, /verify-asset/);
   assert.match(install, /--prepare/);

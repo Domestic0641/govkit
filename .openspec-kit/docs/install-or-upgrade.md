@@ -92,21 +92,19 @@ downloading the bundle, run this in Bash:
 
 ```sh
 node "$tmp/.openspec-kit/bin/osgk-updater.mjs" install \
-  --target /absolute/path/to/project \
-  --prepare
+  --target /absolute/path/to/project
 ```
 
 Or in PowerShell:
 
 ```powershell
 node (Join-Path $tmp '.openspec-kit/bin/osgk-updater.mjs') install `
-  --target 'C:\absolute\path\to\project' `
-  --prepare
+  --target 'C:\absolute\path\to\project'
 ```
 
-The result identifies the prepared branch, worktree, commit, and changed paths.
-Inspect that worktree. Merge or otherwise apply the prepared change through
-your normal Git process before using OSGK from the active branch.
+The updater prepares an isolated branch and worktree, discloses the exact
+branch, commit, remote, and proposed pull request, then asks once before it
+pushes the branch and creates the pull request.
 
 ## Upgrade an existing installation
 
@@ -120,17 +118,19 @@ existing installation.
 From an installed repository with a working launcher, run:
 
 ```sh
-./osgk upgrade --prepare
+./osgk upgrade
 ```
 
 On Windows, run:
 
 ```powershell
-.\osgk.cmd upgrade --prepare
+.\osgk.cmd upgrade
 ```
 
-An exact current release returns `already-current`. Otherwise, inspect the
-reported isolated branch, worktree, commit, and changed paths.
+An exact current release returns `already-current`. Otherwise, the updater
+prepares an isolated branch and worktree, discloses the exact branch, commit,
+remote, and proposed pull request, then asks once before it pushes the branch
+and creates the pull request.
 
 ### Upgrade without a working launcher
 
@@ -144,29 +144,32 @@ In Bash:
 
 ```sh
 node "$tmp/.openspec-kit/bin/osgk-updater.mjs" upgrade \
-  --target /absolute/path/to/project \
-  --prepare
+  --target /absolute/path/to/project
 ```
 
 In PowerShell:
 
 ```powershell
 node (Join-Path $tmp '.openspec-kit/bin/osgk-updater.mjs') upgrade `
-  --target 'C:\absolute\path\to\project' `
-  --prepare
+  --target 'C:\absolute\path\to\project'
 ```
 
 This route recognizes supported older state and prepares the same deterministic
 upgrade as the installed launcher. It does not repair arbitrary or divergent
 managed content.
 
-## Decide whether to create a pull request
+## Preview without creating a pull request
 
-The examples use `--prepare`, which guarantees no push or pull-request effect.
-Omit `--prepare` only when you want an interactive run to disclose the exact
-remote, branch, commit, and pull request and ask once before pushing the branch
-and opening the pull request. A headless run remains preparation-only unless
-explicit publication options and usable credentials are supplied.
+Add `--prepare` to any install or upgrade command when you only want to preview
+the operation. Preview mode prepares the isolated branch, worktree, and commit
+and reports the changed paths, but it never pushes or creates a pull request.
+Inspect the reported worktree and keep it until you are finished with the
+preview.
+
+Without `--prepare`, an interactive terminal follows the normal workflow and
+asks once before pushing and creating the pull request. A headless run remains
+preparation-only unless explicit publication options and usable credentials
+are supplied.
 
 If a push or pull-request command has an ambiguous result, keep the reported
 branch and worktree. Check the exact remote branch and pull request before

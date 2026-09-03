@@ -494,3 +494,37 @@ structure and proof only, so prior runtime, Linux, Windows, release-publication,
 and Human Acceptance evidence remains applicable. No package was installed and
 no push, publication, external-target mutation, or archive occurred. The change
 is technically stable and acceptance-ready for Change Complete.
+
+## Review Finding 5: preview is optional
+
+During the Dagster upgrade journey, the owner followed the primary documented
+command and received a prepared result without a pull-request prompt. The
+command included `--prepare`, whose contract intentionally prohibits push and
+pull-request effects. Stage 2 accepts the resulting confusion as a blocking
+documentation defect within the reviewed installation and upgrade outcome.
+
+The guide now presents the normal interactive install and upgrade commands
+without `--prepare`. Each primary path explains that the updater prepares the
+isolated result, discloses the exact proposed remote effect, and asks once
+before pushing and creating the pull request. A separate **Preview without
+creating a pull request** section presents `--prepare` only for users who want
+a local preview and explicitly states that preview mode never pushes or creates
+a pull request. The headless safety boundary remains unchanged.
+
+The producer's in-context writing evaluation confirms that the default path
+now matches the ordinary end-to-end user goal, while the optional preview flag
+and its stopping point are visible before use. No updater behavior, permission,
+or external state changed.
+
+Automatic Change Review used execution checkpoint `a069047` and classified
+the return as bounded and context-integrated. Stage 1 found no critical issue,
+warning, or suggestion: all three primary install/upgrade routes omit
+`--prepare`, the common preview section defines the flag's no-push/no-PR
+effect, and the interactive and headless boundaries remain explicit. All 56
+tasks remain complete, all 13 focused documentation, distribution, and
+release-bundle checks pass, and strict OpenSpec validation and `git diff
+--check` pass.
+
+Stage 2 accepts the correction with no further change. Prior implementation,
+platform, publication, and Human Acceptance evidence remains applicable. The
+change is technically stable and acceptance-ready for Change Complete.
