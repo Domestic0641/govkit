@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { compatibilityManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog } from '../scripts/osgk-release-bundle.mjs';
-import { calculateReleaseSuggestions, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
+import { calculateReleaseSuggestions, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
   const first = supportedCompatibilityCatalog(process.cwd());
@@ -37,6 +37,10 @@ test('release publication uses one platform-neutral immutable GitHub sequence', 
   const result = publishCandidate({ output: 'osgk-release.tar.gz', tag: 'v2.0.0', sourceCommit: 'a'.repeat(40), bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) }, { gh });
   assert.equal(result.immutable, true);
   assert.deepEqual(calls.map((args) => args.slice(0, 2).join(' ')), ['release create', 'release view', 'release edit', 'release view', 'release verify', 'release verify-asset']);
+  assert.deepEqual(calls[0].slice(0, 10), ['release', 'create', 'v2.0.0', calls[0][3], '--repo', 'Domestic0641/openspec-governance-kit', '--draft', '--target', 'a'.repeat(40), '--title']);
+  assert.equal(publicationConfirmed('v2.0.0', 'publish v2.0.0'), true);
+  assert.equal(publicationConfirmed('v2.0.0', ''), false);
+  assert.equal(publicationConfirmed('v2.0.0', 'yes'), false);
 });
 
 test('release command suggests patch minor and major tags from the latest canonical tag', () => {

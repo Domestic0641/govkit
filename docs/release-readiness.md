@@ -8,7 +8,7 @@ patch, minor, and major candidates, and asks which release type to prepare:
 ./osgk-release
 ```
 
-On Windows, use `\.\osgk-release.cmd`. Press Enter to select the displayed
+On Windows, use `.\osgk-release.cmd`. Press Enter to select the displayed
 minor version, or enter `patch`, `minor`, or `major`. For automation, pass
 `--patch`, `--minor`, or `--major`; an explicit tag remains supported. From a
 clean reviewed source commit, the selected version builds one deterministic
@@ -27,7 +27,9 @@ On Windows, run the equivalent build wrapper:
 The result contains the updater, canonical distribution, current manifest,
 and finite historical compatibility manifests. Record the reported canonical
 repository, tag, source commit, bundle SHA-256, and manifest SHA-256 as the
-reviewed release tuple. Rebuild and compare bytes before upload.
+reviewed release tuple. After interactive version selection, the command shows
+that tuple and asks for the exact phrase `publish vX.Y.Z`; press Enter to keep
+the candidate local. Rebuild and compare bytes before upload.
 
 Run the focused test tier and the updater tests. Run native Windows evidence
 when release, acquisition, extraction, launcher, Git worktree, or process

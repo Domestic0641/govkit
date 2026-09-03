@@ -172,3 +172,13 @@ patch `v1.9.8`, minor `v1.10.0`, and major `v2.0.0`, and displayed the exact
 `Release type [patch/minor/major] (minor):` prompt. The observation was
 cancelled at the prompt, so it created no candidate, tag, or release effect.
 Affected Linux proof and Human Acceptance remain pending under task 11.5.
+
+The owner subsequently confirmed that the restored interaction must continue
+through the former separate publication question. After an interactive release
+type is selected and the candidate is built, both native wrappers now disclose
+the exact tag, source commit, bundle digest, and manifest digest and require the
+exact phrase `publish vX.Y.Z`. Empty or different input preserves the local
+candidate and performs no release effect. Non-interactive publication retains
+the explicit `--publish --yes` contract. GitHub Release creation binds a newly
+created tag to the candidate source commit through `--target`, rather than
+requiring an already-published tag that the command itself never created.

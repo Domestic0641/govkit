@@ -64,9 +64,23 @@ export async function terminalReleaseType() {
   }
 }
 
+export async function terminalPublicationConfirmation(tag) {
+  if (!process.stdin.isTTY || !process.stdout.isTTY) return null;
+  const reader = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return (await reader.question(`Publication confirmation (type "publish ${tag}" or press Enter to keep local): `)).trim();
+  } finally {
+    reader.close();
+  }
+}
+
+export function publicationConfirmed(tag, response) {
+  return response === `publish ${tag}`;
+}
+
 export function publishCandidate(candidate, { gh = execute } = {}) {
   const asset = resolve(candidate.output);
-  gh(['release', 'create', candidate.tag, asset, '--repo', REPOSITORY, '--draft', '--verify-tag', '--title', candidate.tag, '--notes', `OSGK ${candidate.tag}`]);
+  gh(['release', 'create', candidate.tag, asset, '--repo', REPOSITORY, '--draft', '--target', candidate.sourceCommit, '--title', candidate.tag, '--notes', `OSGK ${candidate.tag}`]);
   const draft = JSON.parse(gh(['release', 'view', candidate.tag, '--repo', REPOSITORY, '--json', 'tagName,isDraft,isPrerelease,isImmutable,assets,targetCommitish']));
   if (!draft.isDraft || draft.isPrerelease || draft.tagName !== candidate.tag || !draft.assets?.some(({ name }) => name === 'osgk-release.tar.gz')) throw Object.assign(new Error('draft-release-mismatch'), { code: 'draft-release-mismatch' });
   gh(['release', 'edit', candidate.tag, '--repo', REPOSITORY, '--draft=false', '--latest']);
@@ -80,6 +94,7 @@ export function publishCandidate(candidate, { gh = execute } = {}) {
 async function main() {
   const args = process.argv.slice(2);
   let tag = args.find((value) => /^v\d+\.\d+\.\d+$/u.test(value));
+  const tagWasSuggested = !tag;
   const releaseTypes = ['patch', 'minor', 'major'].filter((value) => args.includes(`--${value}`));
   const outputIndex = args.indexOf('--output');
   const output = outputIndex >= 0 ? args[outputIndex + 1] : 'dist/osgk-release.tar.gz';
@@ -94,8 +109,13 @@ async function main() {
   }
   const { bundleSha256, manifestSha256, compatibilityCount, manifest } = await buildReleaseBundle(process.cwd(), resolve(output), { tag });
   const candidate = { status: 'candidate-built', repository: REPOSITORY, tag, sourceCommit: manifest.release.sourceCommit, output: resolve(output), bundleSha256, manifestSha256, compatibilityCount, published: false };
-  if (!args.includes('--publish')) return candidate;
-  if (!args.includes('--yes')) throw Object.assign(new Error('publication-confirmation-required'), { code: 'publication-confirmation-required' });
+  if (!args.includes('--publish')) {
+    if (!tagWasSuggested || !process.stdin.isTTY || !process.stdout.isTTY) return candidate;
+    process.stdout.write(`Candidate ready\ntag ${candidate.tag}\nsource ${candidate.sourceCommit}\nbundle SHA-256 ${candidate.bundleSha256}\nmanifest SHA-256 ${candidate.manifestSha256}\n`);
+    if (!publicationConfirmed(candidate.tag, await terminalPublicationConfirmation(candidate.tag))) return candidate;
+  } else if (!args.includes('--yes')) {
+    throw Object.assign(new Error('publication-confirmation-required'), { code: 'publication-confirmation-required' });
+  }
   return publishCandidate(candidate);
 }
 
