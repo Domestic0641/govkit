@@ -12,9 +12,13 @@ The same focused invocation retained the existing real responder and Git credent
 
 `node --check .openspec-kit/lib/release-auth.mjs`, strict selected-change OpenSpec validation, test inventory validation, and `git diff --check` passed. The added requirement is archive-applicable and does not overlap active deltas. No documentation changed because the command and operator decision remain unchanged.
 
-## Human Acceptance 1: Native Windows recovery and installed baseline — pending
+## Human Acceptance 1: Native Windows recovery and installed baseline — contradicted, correction pending
 
-After reviewed publication, use the canonical external PowerShell bootstrap against `C:\Dev\dagster-etl`, because the currently installed coordinator contains the defect and cannot acquire its own correction. The bootstrap must upgrade without an unhandled `EPIPE`; a subsequent `node .openspec-kit/bin/osgk-upgrade.mjs` must return `already-current` or another controlled secret-safe result.
+Canonical verification published `v1.9.3` with tag object `29f432e80f8407bafd470e93e38f9355f716206b`, commit `19afc21de9aa8b18481ea2523ef9f429a8394966`, and tree `f05ef424386f31a52b25fc38561de6f62c39b503`.
+
+On native Windows PowerShell in the intended Dagster repository, stable-tag selection returned `v1.9.3`. The next documented command failed with `function not defined: tag/0`; subsequent requests had no valid tag object/commit and failed. The content file was empty, its SHA-256 was the standard empty-file digest, and the independent Git-blob comparison stopped with `bootstrap-content-binding-failed`. A later direct invocation was blocked by the host execution policy. The temporary launcher was removed. No verified launcher executed, no approval was requested, no target mutation occurred, and the socket correction itself was not exercised.
+
+The recorded console evidence is sanitized: the user-specific temporary path is omitted, and no credential or raw authenticated output is retained.
 
 ## Change Review
 
@@ -23,3 +27,4 @@ After reviewed publication, use the canonical external PowerShell bootstrap agai
 - Limitation: the injected socket emits `EPIPE` synchronously and does not reproduce native Windows scheduling. The persistent listener provides the same containment for later asynchronous emission, but native Windows Human Acceptance remains required.
 - Stage 2 finds the delivery faithful, proportional, archive-applicable, and ready for Human Acceptance after separately authorized publication.
 - Final recovery-path review corrected HA sequencing: first acquisition must use the external PowerShell bootstrap, followed by the installed-launcher baseline. This changes no implementation, command contract, or automated evidence.
+- Live HA invalidated the claim that the existing canonical PowerShell command was usable. The corrected plan now owns PowerShell-native parsing, verified process-scoped execution, focused command checks, a superseding release, and repeat native HA.

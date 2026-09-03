@@ -1,0 +1,48 @@
+# Windows-native handoff
+
+## Objective
+
+Resume `handle-windows-credential-pipe-disconnect` from its contradicted native Windows Human Acceptance result. Correct the canonical PowerShell bootstrap, review it, publish only under separate exact authority, and then prove both external recovery and the installed launcher in native Windows.
+
+## Trusted release and delivery
+
+- Published immutable release: `v1.9.3`
+- Tag object: `29f432e80f8407bafd470e93e38f9355f716206b`
+- Commit: `19afc21de9aa8b18481ea2523ef9f429a8394966`
+- Tree: `f05ef424386f31a52b25fc38561de6f62c39b503`
+- Socket correction: `createServer({ allowHalfOpen: true }, ...)` plus connection-local error containment in `.openspec-kit/lib/release-auth.mjs`
+- Automated status: three named authentication cases, syntax, inventory, strict selected-change validation, and diff checks passed; native named-pipe proof remains pending.
+
+## Native Windows observation
+
+From PowerShell in `C:\Dev\dagster-etl`:
+
+1. The canonical stable selector found `v1.9.3`.
+2. The documented `gh --jq` tag-object filter failed with `function not defined: tag/0` because the quoted string literal did not survive native argument handling.
+3. Dependent commit, tree, and contents calls consequently failed.
+4. The temporary file was empty; Git blob comparison stopped with `bootstrap-content-binding-failed`.
+5. Direct `.ps1` invocation was blocked by the host's execution policy.
+6. The temporary launcher was removed. No verified code ran, no approval appeared, and no Dagster mutation occurred.
+
+Do not persist the observed user-specific `%TEMP%` path or any credential material.
+
+## Required correction
+
+- In `docs/getting-started.md`, replace quoted `gh --jq` object-type filters with `gh api ... | ConvertFrom-Json`, then explicitly require `.object.type -eq 'tag'` and `.object.type -eq 'commit'` before using their SHAs.
+- Preserve highest stable annotated-tag selection, immutable commit/tree resolution, Contents API base64 decoding, Git blob verification, identity display, and fail-closed ordering.
+- After blob verification only, run the temporary launcher using a child `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...` process with the explicit target `C:\Dev\dagster-etl`. Do not call `Set-ExecutionPolicy`, alter user/machine policy, or pipe network content into PowerShell.
+- Extend `tests/toolkit-documentation.test.mjs` rather than creating another test family. Run only the focused documentation test and named authentication cases plus strict structural checks.
+- Return through Change Review. Do not move/delete `v1.9.3`, publish a superseding tag, or mutate Dagster without exact authority.
+
+## Native Human Acceptance after superseding publication
+
+1. Confirm Dagster is clean and capture its starting `HEAD`.
+2. Run the corrected external PowerShell bootstrap against `C:\Dev\dagster-etl`.
+3. Confirm exact release identity, target, managed paths, and one approval before approving.
+4. Require a verified upgrade checkpoint and clean status.
+5. Run `node .openspec-kit/bin/osgk-upgrade.mjs` from Dagster.
+6. Expect `already-current` (or another controlled secret-safe result), no unhandled `EPIPE`, no approval for no-op, and unchanged `HEAD` on the second run.
+
+## Resume prompt
+
+> Resume the active OpenSpec change `handle-windows-credential-pipe-disconnect` from `openspec/changes/handle-windows-credential-pipe-disconnect/handoff.md`. Treat `v1.9.3` as immutable and its native Windows HA as contradicted before launcher execution. Use `osgk-plan-review` on the reopened PowerShell-bootstrap correction, then—only under the preserved owner authority—execute Tasks 3.1–3.3 and return through Change Review. Use PowerShell-native `ConvertFrom-Json` object validation and process-scoped execution-policy bypass only after exact Git-blob verification. Do not change persistent execution policy, weaken binding, publish, or mutate `C:\Dev\dagster-etl` without separate exact authority. Preserve sanitized evidence and stop with the corrected reviewed command and exact HA instructions.

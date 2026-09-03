@@ -35,8 +35,14 @@ Allow the existing internal sealing function to receive a server factory for foc
 
 ## Migration Plan
 
-Publish only after review. Existing Windows installations whose old launcher crashes cannot acquire this correction through that launcher. Use the existing canonical external PowerShell bootstrap once; the resulting installation returns to the normal repository-bound upgrade path. Rollback is a superseding immutable release, not mutation of a published tag.
+`v1.9.3` contains the socket correction but its canonical PowerShell bootstrap instructions failed live before execution. Preserve that immutable tag. After the documentation/command correction is reviewed, publish a superseding release. Existing Windows installations whose old launcher crashes then use the corrected external PowerShell bootstrap once; the resulting installation returns to the normal repository-bound upgrade path. Rollback is another superseding immutable release, never mutation of a published tag.
+
+### Keep the PowerShell bootstrap native and verified
+
+Replace `gh --jq` expressions containing quoted string literals with `ConvertFrom-Json` and explicit PowerShell property checks. This avoids Windows native-argument quote loss while preserving annotated-tag type validation. Invoke the already blob-verified temporary `.ps1` through `powershell.exe -NoProfile -ExecutionPolicy Bypass -File`; this override applies only to that child process and must occur after content binding. Do not change machine/user execution policy or pipe network content directly to PowerShell.
 
 ## Documentation Plan
 
-No durable user documentation changes. The command, prerequisite, authentication choice, and recovery instruction are unchanged. Record the Windows observation, automated proof, and HA result in this change's evidence only.
+- Update only the Windows block in `docs/getting-started.md`; Linux/macOS and installed-launcher instructions remain unchanged.
+- Extend `tests/toolkit-documentation.test.mjs` with semantic checks for `ConvertFrom-Json`, absence of the fragile quoted `--jq` type filters, blob verification before execution, the real target placeholder, and process-scoped policy bypass.
+- A Windows-native session must inspect the rendered command and run it only after a superseding release contains the correction.
