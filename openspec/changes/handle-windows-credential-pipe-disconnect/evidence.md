@@ -20,6 +20,14 @@ On native Windows PowerShell in the intended Dagster repository, stable-tag sele
 
 The recorded console evidence is sanitized: the user-specific temporary path is omitted, and no credential or raw authenticated output is retained.
 
+## Automated Evidence 4: Corrected PowerShell bootstrap — passed
+
+`node --test tests/toolkit-documentation.test.mjs` passed all four focused documentation cases. The Windows assertions require PowerShell-native `ConvertFrom-Json`, explicit `tag` and `commit` object validation, absence of quoted object-type `--jq` filters, the explicit target placeholder, and blob verification before `powershell.exe -NoProfile -ExecutionPolicy Bypass -File`. The same test now treats CRLF and LF as equivalent where its cross-platform documentation assertions depend on a line boundary.
+
+PowerShell's parser accepted the extracted canonical Windows block with no syntax errors. Strict selected-change validation and `git diff --check` passed. No command fetched or executed the launcher, changed execution policy, published a tag, or accessed the Dagster repository.
+
+The earlier three-case authentication result remains reusable because Tasks 3.1–3.3 do not change its source or assumptions. A fresh native-Windows diagnostic passed the saved-login and injected half-open cases; the unchanged real `git credential fill` assertion returned status 1 without a diagnostic. This observation is inconclusive for the documentation correction and does not replace the earlier passing result or the pending native launcher acceptance. No credential, endpoint, or temporary path was retained.
+
 ## Change Review
 
 - Isolated Stage 1 found no blocking or material implementation issue. `allowHalfOpen: true` directly preserves the response side after request EOF, and the connection error listener is registered before parsing or response writes without intercepting server-listen or downstream Git failures.
@@ -28,3 +36,4 @@ The recorded console evidence is sanitized: the user-specific temporary path is 
 - Stage 2 finds the delivery faithful, proportional, archive-applicable, and ready for Human Acceptance after separately authorized publication.
 - Final recovery-path review corrected HA sequencing: first acquisition must use the external PowerShell bootstrap, followed by the installed-launcher baseline. This changes no implementation, command contract, or automated evidence.
 - Live HA invalidated the claim that the existing canonical PowerShell command was usable. The corrected plan now owns PowerShell-native parsing, verified process-scoped execution, focused command checks, a superseding release, and repeat native HA.
+- Bounded correction review re-ran strict selected-change validation, all four focused documentation tests, PowerShell parser validation of the extracted command, `git diff --check`, and commit-integrity inspection at delivery checkpoint `8298d8a`; all passed. OpenSpec reports 8/9 tasks complete. Task 3.4 is intentionally pending and prevents full acceptance readiness.

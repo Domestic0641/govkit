@@ -45,16 +45,28 @@ $Tag = gh api --hostname github.com "repos/$Repository/git/matching-refs/tags/v"
   ForEach-Object { if ($_ -match '/(v\d+\.\d+\.\d+)$') { [pscustomobject]@{ Tag=$Matches[1]; Version=[version]$Matches[1].Substring(1) } } } |
   Sort-Object Version -Descending | Select-Object -First 1
 $Launcher = Join-Path ([System.IO.Path]::GetTempPath()) ("osgk-bootstrap-" + [guid]::NewGuid().ToString('N') + '.ps1')
-$TagObject = gh api --hostname github.com "repos/$Repository/git/ref/tags/$($Tag.Tag)" --jq 'select(.object.type == "tag") | .object.sha'
-$Commit = gh api --hostname github.com "repos/$Repository/git/tags/$TagObject" --jq 'select(.object.type == "commit") | .object.sha'
-$Tree = gh api --hostname github.com "repos/$Repository/git/commits/$Commit" --jq .tree.sha
-$Entry = (gh api --hostname github.com "repos/$Repository/contents/osgk-bootstrap.ps1?ref=$Commit" | Out-String | ConvertFrom-Json)
-[IO.File]::WriteAllBytes($Launcher, [Convert]::FromBase64String(($Entry.content -replace '\s', '')))
-if ((git hash-object -- $Launcher) -ne $Entry.sha) { throw 'bootstrap-content-binding-failed' }
-Write-Output "Frozen release: $($Tag.Tag) (tag $TagObject, commit $Commit, tree $Tree)"
-Get-FileHash -Algorithm SHA256 $Launcher
-& $Launcher 'C:\absolute\path\to\project'
-Remove-Item -LiteralPath $Launcher
+if ($LASTEXITCODE -ne 0 -or -not $Tag) { throw 'stable-annotated-tag-selection-failed' }
+try {
+  $TagReference = gh api --hostname github.com "repos/$Repository/git/ref/tags/$($Tag.Tag)" | Out-String | ConvertFrom-Json -ErrorAction Stop
+  if ($LASTEXITCODE -ne 0 -or $TagReference.object.type -ne 'tag') { throw 'annotated-tag-object-validation-failed' }
+  $TagObject = $TagReference.object.sha
+  $AnnotatedTag = gh api --hostname github.com "repos/$Repository/git/tags/$TagObject" | Out-String | ConvertFrom-Json -ErrorAction Stop
+  if ($LASTEXITCODE -ne 0 -or $AnnotatedTag.object.type -ne 'commit') { throw 'annotated-tag-commit-validation-failed' }
+  $Commit = $AnnotatedTag.object.sha
+  $CommitObject = gh api --hostname github.com "repos/$Repository/git/commits/$Commit" | Out-String | ConvertFrom-Json -ErrorAction Stop
+  if ($LASTEXITCODE -ne 0 -or -not $CommitObject.tree.sha) { throw 'commit-tree-resolution-failed' }
+  $Tree = $CommitObject.tree.sha
+  $Entry = gh api --hostname github.com "repos/$Repository/contents/osgk-bootstrap.ps1?ref=$Commit" | Out-String | ConvertFrom-Json -ErrorAction Stop
+  if ($LASTEXITCODE -ne 0 -or -not $Entry.sha -or -not $Entry.content) { throw 'bootstrap-content-resolution-failed' }
+  [IO.File]::WriteAllBytes($Launcher, [Convert]::FromBase64String(($Entry.content -replace '\s', '')))
+  if ((git hash-object -- $Launcher) -ne $Entry.sha) { throw 'bootstrap-content-binding-failed' }
+  Write-Output "Frozen release: $($Tag.Tag) (tag $TagObject, commit $Commit, tree $Tree)"
+  Get-FileHash -Algorithm SHA256 $Launcher
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Launcher 'C:\absolute\path\to\project'
+  if ($LASTEXITCODE -ne 0) { throw "bootstrap-launcher-failed-$LASTEXITCODE" }
+} finally {
+  if (Test-Path -LiteralPath $Launcher) { Remove-Item -LiteralPath $Launcher }
+}
 ```
 
 ## Upgrade the repository that contains an installed Kit
