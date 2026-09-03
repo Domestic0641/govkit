@@ -377,8 +377,9 @@ export async function publishPrepared(prepared, { execute = run } = {}) {
   if (!prepared.topology) throw coded('github-remote-required');
   const { topology, branch, commit } = prepared;
   const refspec = `${commit}:refs/heads/${branch}`;
-  const push = execute('git', ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true', 'push', '--porcelain', topology.remote, refspec], { cwd: prepared.worktree, allowFailure: true });
-  const remote = execute('git', ['ls-remote', '--heads', topology.remote, `refs/heads/${branch}`], { cwd: prepared.worktree, allowFailure: true });
+  const authentication = ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true'];
+  const push = execute('git', [...authentication, 'push', '--porcelain', topology.remote, refspec], { cwd: prepared.worktree, allowFailure: true });
+  const remote = execute('git', [...authentication, 'ls-remote', '--heads', topology.remote, `refs/heads/${branch}`], { cwd: prepared.worktree, allowFailure: true });
   const remoteCommit = remote.stdout.trim().split(/\s+/u)[0] || null;
   if (remoteCommit !== commit) throw coded(push.status === 0 ? 'remote-branch-mismatch' : 'push-result-ambiguous', { remoteCommit, stderr: push.stderr?.trim() });
   const created = execute('gh', ['pr', 'create', '--repo', topology.repository, '--base', topology.base, '--head', branch, '--title', `Upgrade OSGK to ${prepared.release}`, '--body', `Automated OSGK managed-state upgrade to ${prepared.release}.\n\nBase: ${prepared.base}\nCommit: ${commit}`], { cwd: prepared.worktree, allowFailure: true });

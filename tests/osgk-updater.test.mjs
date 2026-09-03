@@ -108,13 +108,14 @@ test('publication uses one exact non-force refspec and reconciles the PR result'
   const commit = '1'.repeat(40); const calls = [];
   const execute = (command, args) => {
     calls.push([command, ...args]);
-    if (command === 'git' && args[0] === 'ls-remote') return { status: 0, stdout: `${commit}\trefs/heads/osgk/test\n` };
+    if (command === 'git' && args.includes('ls-remote')) return { status: 0, stdout: `${commit}\trefs/heads/osgk/test\n` };
     if (command === 'gh' && args[1] === 'view') return { status: 0, stdout: JSON.stringify({ url: 'https://github.com/example/project/pull/1', headRefOid: commit, baseRefName: 'main' }) };
     return { status: 0, stdout: '' };
   };
   const result = await publishPrepared({ status: 'prepared', topology: { remote: 'origin', repository: 'example/project', base: 'main' }, branch: 'osgk/test', commit, release: 'v2.0.0', base: '2'.repeat(40), worktree: '/tmp/work' }, { execute });
   assert.equal(result.url, 'https://github.com/example/project/pull/1');
   assert.deepEqual(calls[0], ['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true', 'push', '--porcelain', 'origin', `${commit}:refs/heads/osgk/test`]);
+  assert.deepEqual(calls[1], ['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true', 'ls-remote', '--heads', 'origin', 'refs/heads/osgk/test']);
   assert.ok(calls.some((call) => call[0] === 'gh' && call.includes('--base') && call.includes('--head')));
 });
 

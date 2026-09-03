@@ -250,6 +250,17 @@ refspec. A second dry-run with those exact arguments succeeded, and failure
 output now preserves push stderr for diagnosis. The real PR effect remains
 pending and requires a superseding release containing this correction.
 
+The `v1.9.13` real-PR retry pushed branch
+`osgk/upgrade-1.9.13-81858e` at exact prepared commit
+`cfe591242aaa60afcec26f11baf87a9aa784668d`, then falsely stopped with
+`remote-branch-mismatch`: the push used the narrow credential helper, but the
+contained `ls-remote` reconciliation did not. Read-only reconciliation proved
+the exact remote branch existed and no PR did. Under the owner's existing
+explicit `yes` authorization, recovery created and verified
+`https://github.com/Domestic0641/dagster-etl/pull/3` with that head, open state,
+and `master` base. The updater now supplies the same narrow helper to both push
+and post-push inspection; focused tests require both exact command shapes.
+
 The owner subsequently confirmed that the restored interaction must continue
 through the former separate publication question. After an interactive release
 type is selected and the candidate is built, both native wrappers now disclose
