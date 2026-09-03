@@ -123,6 +123,28 @@ Current measurements and their limitations are preserved in
   installation journeys, dependency-sensitive Pi execution inside the default
   tier, and accepted experiment-readiness contracts mixed with a synthetic
   experiment runtime.
+- The later `install-or-upgrade-without-checkout` change supplied a direct
+  correction trace for that bootstrap/engine overlap. Its reviewed Evidence
+  Plan required every installer terminal result to be replayed through the new
+  source-free wrapper. Delivery added focused acquisition checks and a broad
+  composed wrapper journey even though unchanged incoming-installer tests
+  already protected most classification, cancellation, failure, checkpoint,
+  and recovery semantics. Owner review then narrowed retention to the two new
+  public handoffs plus focused acquisition risks and reused the engine family
+  for unchanged behavior. This corroborates the proposed family-level account;
+  it does not make the focused identity, containment, redaction, target-lease,
+  platform, or cleanup checks disproportionate.
+- A later native Windows release and installation trace made the recurring
+  cost concrete. Release qualification spent about 24 to 28 seconds preparing
+  Pi dependencies and about 107 to 113 seconds in the declared fast tier. A
+  composed bootstrap journey ran twice at about 451 and 455 seconds, while a
+  clean-install case took about 114 seconds. Human Acceptance then exposed
+  several minutes of silent pre-approval target assessment caused by a broad
+  history walk and repeated Git subprocesses. During the unfinished
+  correction, a focused structural check for that pathological mechanism ran
+  in about 0.3 milliseconds. This one-environment trace does not decide test
+  removal or final tier membership; it strengthens the case for separating
+  cheap regression protection from intentionally triggered end-to-end proof.
 
 ## Decision-apparatus promotion
 
