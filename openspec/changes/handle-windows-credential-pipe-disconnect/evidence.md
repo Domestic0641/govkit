@@ -113,3 +113,32 @@ in the proposal, design, tasks, evidence, and handoff: Task 3.4 is closed by
 supersession without execution, historical results remain honest, and the
 accepted replacement owner is named. No Fresh Reader is warranted for this
 internal lifecycle-only record.
+
+## Supersession Change Review
+
+Human-entry Change Review inspected the stable supersession plan at
+`0fe2d44`, the accepted acquisition, installation, upgrade, and release
+specifications, current updater implementation, historical evidence, and the
+archived simplification review. Coverage is bounded and context-integrated.
+
+Stage 1 found no critical issue, warning, or suggestion. The former production
+owners `release-auth.mjs` and `toolkit-sync.mjs` are absent. The accepted
+acquisition contract explicitly rejects a custom credential responder and
+copied release-discovery bootstrap; the accepted replacement owns release
+bundles, native Windows entry points, current-state recognition, and
+proportional Windows acceptance. No delivery correction is required and no
+accepted spec or implementation was changed.
+
+Stage 2 accepts the supersession disposition. Automated Evidence 1–9 retain
+their exact historical passed, contradicted, and limited results and are
+`superseded` for current production ownership. Human Acceptance 1 and revised
+Task 3.4 are terminal as `superseded`; the old bootstrap was not run, and no
+pass is claimed. Extensive native Windows and real Dagster evidence from the
+accepted replacement establishes the current journey instead.
+
+The owner explicitly directed this exact terminal treatment and closure. The
+confirmed Windows usability outcome is preserved by the accepted replacement,
+all historical blocking findings are either resolved or superseded with their
+limitations intact, and another old-route acceptance would provide no valid
+current evidence. The change is acceptance-ready for Change Complete with
+`--skip-specs`. Strict selected-change validation and `git diff --check` pass.
