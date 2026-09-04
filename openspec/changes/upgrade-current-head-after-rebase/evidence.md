@@ -66,3 +66,36 @@ can distinguish successful historical proof, the contradicted Pi observation,
 the current architecture owner, and the required archive-without-spec-update
 route. No Fresh Reader is warranted because this is an internal lifecycle
 record with no new user route, permission, or safety instruction.
+
+## Supersession Change Review
+
+Human-entry Change Review inspected the stable supersession plan at
+`31860ca`, the accepted `toolkit-upgrade` specification, current updater
+implementation, historical evidence, and surviving Pi change. Coverage is
+bounded and context-integrated. The retired `toolkit-sync.mjs` owner is absent;
+the accepted requirement explicitly recognizes unchanged managed state after
+rebase, squash, cherry-pick, or unrelated history rewrite without locating a
+checkpoint or walking ancestry.
+
+Stage 1 found no critical issue, warning, or suggestion. No delivery correction
+is required: the current implementation and accepted specification already
+own the confirmed outcome, while this change's update touches only its own
+records and removes its delta. Stage 2 accepts the supersession disposition.
+
+Terminal evidence results are:
+
+- Automated Evidence 1–3: `passed` for the historical bounded implementation;
+  `superseded` for current production ownership.
+- Human Acceptance 1: `passed` for the real historical Dagster rebase journey;
+  `superseded` for current production ownership.
+- Human Acceptance 2: the first-upgrade observation remains `contradicted` and
+  is `superseded` in this change by the separately active Pi change. It is not
+  represented as passed.
+
+The owner explicitly directed this exact terminal disposition and closure.
+The confirmed outcome is preserved by the accepted replacement architecture,
+no remaining work is shifted to the user, all blocking review findings remain
+resolved, and no new Human Acceptance is useful or applicable here. The change
+is acceptance-ready for Change Complete using archive-without-spec-update.
+Strict selected-change validation and `git diff --check` pass; accepted specs,
+implementation, and current documentation remain untouched by this review.
