@@ -2,27 +2,6 @@
 
 Define the human-auditable boundary between the distributable governance kit and repository maintenance content.
 ## Requirements
-### Requirement: Include-only distributable payload
-The kit SHALL define its complete bootstrap payload in
-`.openspec-kit/distribution.txt` as a short, human-written namespace list
-containing exactly `.openspec-kit/` and the
-`.agents/skills/osgk-*/` custom-skill namespace. The declaration SHALL exclude
-the source repository's generated `.agents/skills/openspec-*/` integration and
-all other project-owned agent skills without requiring a generated manifest,
-per-file inventory, ownership database, or hash ledger.
-
-#### Scenario: Human audits the bootstrap payload
-- **WHEN** a human reads `.openspec-kit/distribution.txt`
-- **THEN** the complete payload and custom-skill namespace are evident from the two approved entries without consulting generated state or a per-file inventory
-
-#### Scenario: Generated upstream integration is excluded
-- **WHEN** the source repository contains version-matched `.agents/skills/openspec-*` workflows
-- **THEN** they remain project-owned source integration and are not part of the distributable bootstrap payload
-
-#### Scenario: Undelivered capability is absent
-- **WHEN** the distributable `osgk-*` skill namespace is enumerated
-- **THEN** it contains only implemented custom skills and no placeholder directory for an absent future skill
-
 ### Requirement: Maintenance content remains outside distribution
 The repository SHALL keep its maintenance `openspec/`, `roadmaps/`, `maintenance/`, root `README.md`, root `AGENTS.md`, and `docs/` outside the distributable payload.
 
@@ -71,74 +50,39 @@ not additional source trees, and shared qualified roots SHALL be deduplicated.
 - **WHEN** installation completes supported OpenSpec setup for an approved selected tool and projects the canonical custom namespace into its qualified repository-local root
 - **THEN** that tool discovers the nine verified `osgk-*` skills alongside its unchanged generated `openspec-*` workflows without adding either generated integration or another source root to the distributable payload
 
-### Requirement: Release-candidate distribution surfaces are internally consistent
+### Requirement: One release bundle is the install and upgrade distribution unit
+The published OSGK GitHub Release SHALL contain one deterministic updater bundle whose internal manifest enumerates the updater, every distributable OSGK-owned file, the managed root `osgk` and `osgk.cmd` launchers, relevant file mode and digest, managed `AGENTS.md` block, compatibility/runtime declaration, and finite historical compatibility manifests. The bundle SHALL exclude maintenance OpenSpec state, roadmaps, improvements, generated `openspec-*` integration, project-owned OpenSpec configuration, tests, fixtures, and source-only release machinery. Its manifest SHALL be generated from and agree with the human-auditable `.openspec-kit/distribution.txt` ownership boundary, its two named launcher exceptions, and canonical `osgk-*` skill namespace.
 
-The canonical include-only distribution inventory SHALL enumerate every
-kit-owned source surface required by the supported package and installed
-product and SHALL exclude maintenance-only content. The packed payload,
-package metadata, installed custom skill set, managed agent block, product
-documentation, compatibility declaration, release evidence, and source tree
-at the candidate commit SHALL agree with that inventory and with one package
-identity and version.
+#### Scenario: Release bundle is assembled
+- **WHEN** release readiness builds the candidate asset
+- **THEN** the asset contains exactly the OSGK-owned updater and managed payload needed for install, recognition, transformation, migration, and validation
 
-Validation SHALL fail when a required distributed surface is absent,
-unexpected content enters the payload, a delivered skill or document claims a
-capability not present in the payload, or package-facing identity differs
-across supported release surfaces.
+#### Scenario: Project-owned or maintenance content enters the bundle
+- **WHEN** generated upstream integration, project configuration, maintenance records, tests, fixtures, or unrelated source content appears in the bundle
+- **THEN** release qualification fails and identifies the unexpected surface
 
-The distributed product SHALL include the canonical dated improvement-packet
-guidance and templates and SHALL NOT include the retired Future Ideas template
-or advertise Future Ideas as a supported intake. Maintenance-only migrated
-project packets and archives SHALL remain outside the distributable payload.
+#### Scenario: Current launchers are installed
+- **WHEN** the current release is installed or upgraded on Linux or Windows
+- **THEN** its manifest and installed state manage the root `osgk` and `osgk.cmd` launchers and both invoke the same bundled updater
 
-#### Scenario: Candidate payload agrees with its inventory
-- **WHEN** the supported package is built from the release-candidate commit
-- **THEN** its verified inventory, package metadata, installed surfaces, documentation, compatibility inputs, and release evidence agree exactly with the canonical distribution boundary
+### Requirement: Installed projections are ordinary managed paths
+Every installed copy of a canonical OSGK-owned file, including `osgk-*` skill projections into qualified repository-local tool roots, SHALL appear once in the installed current-state manifest as an ordinary destination path with type, digest, and relevant mode. Canonical source-to-destination mapping SHALL remain in the release and compatibility manifests rather than installed state. The state model SHALL NOT require a separate generated/projection ownership schema. Generated upstream `openspec-*` workflows SHALL remain project-owned and outside this inventory.
 
-#### Scenario: Distribution surface drifts
-- **WHEN** a required file is missing, maintenance content is included, or package identity differs across a supported surface
-- **THEN** release-candidate validation fails with the mismatched surface identified
+#### Scenario: OSGK skill is projected
+- **WHEN** installation places one canonical `osgk-*` skill into a qualified repository-local tool root
+- **THEN** the installed manifest records that destination as an ordinary OSGK-managed file while the verified release manifest owns its canonical source mapping
 
-#### Scenario: Retired Future Ideas intake remains in the payload
-- **WHEN** the package contains the Future Ideas template or current installed guidance links to Future Ideas as an intake
-- **THEN** release-candidate validation fails until the retired surface is removed and the canonical improvement-packet route is present
+#### Scenario: Upstream workflow is generated
+- **WHEN** the narrow OpenSpec integration creates or updates an `openspec-*` workflow
+- **THEN** the file may appear in the proposed Git diff but not in the OSGK-managed state inventory
 
-### Requirement: Pi isolated review is one explicitly installed narrow plugin
+### Requirement: Pi review support remains one separately installed narrow plugin
+Qualified Pi review SHALL remain an explicit user-scoped Git installation of the exact supported canonical OSGK release tag with its narrow protocol and fail-closed interface. The updater bundle SHALL include project protocol/configuration that belongs to OSGK but SHALL NOT install, update, register, or treat the user-scoped Pi package as a repository-managed file. Release qualification SHALL verify compatibility between the bundle's protocol declaration and the separately installed plugin without retaining the old source-bootstrap or tag-only release command as distribution machinery.
 
-Qualified Pi support SHALL use the canonical `Domestic0641/openspec-governance-kit` Git repository pinned to the exact immutable supported annotated release tag and explicitly installed once at user scope, currently `pi install git:github.com/Domestic0641/openspec-governance-kit@v1.5.4` for the dependency-backed implementation. Immutable `v1.5.3` and its historical implementation evidence SHALL remain unchanged. Before publication, every current protocol, plugin, preflight, guidance, test, commit, and tree identity SHALL agree on `v1.5.4`; only that annotated tag SHALL be pushed after complete release qualification and fresh canonical verification. No branch, GitHub Release, npm publication, force operation, or other ref effect is authorized. A minimal root `package.json` SHALL declare only the Pi extension at `.openspec-kit/pi/package/extensions/index.ts` and MAY declare the exact pinned upstream web package as a runtime dependency consumed only as library code. Dependency resources SHALL NOT be added to the Pi manifest or registered as extensions, skills, prompts, themes, or tools. Canonical OSGK policy implementation, notices, tests, and protocol SHALL remain under the existing `.openspec-kit/` payload. Release validation SHALL bind the Git source identity, tag, commit, tree, kit version, root manifest, and protocol revision through the existing `osgk-release` mechanism. Removal SHALL use `pi remove git:github.com/Domestic0641/openspec-governance-kit`; update SHALL install a newly reviewed immutable tag. No npm publication, package lock, packed integrity, second version, or parallel release channel SHALL be introduced. The plugin SHALL register `osgk_isolated_review(packet, profile, model, reasoning)` plus bounded `web_search(query)` and result-scoped `web_read(url)` through Pi's native extension mechanism and SHALL fail closed outside a compatible OSGK-managed repository. The web tools SHALL expose no provider, model, endpoint, credential, header, direct-fetch, or arbitrary-URL controls and SHALL fail closed rather than replace a conflicting registered tool. Its review route SHALL NOT expose arbitrary agents, tools, cwd, multiple tasks, chain, parallel, resume, follow-up, persistent sessions, or cross-harness dispatch.
+#### Scenario: Compatible Pi plugin is already installed
+- **WHEN** the project protocol and exact user-scoped package satisfy the supported compatibility declaration
+- **THEN** governed isolated review may use the narrow plugin without updater mutation of user scope
 
-The plugin MAY use a pinned compatible `pi-subagents` programmatic primitive internally only after bounded qualification proves prohibited generic capabilities are unavailable to the admitted route and every isolation/runtime contract passes without a fork, broad modification, large compatibility layer, or material complexity increase. Otherwise it SHALL contain the already-qualified narrow fresh-`AgentSession` implementation. The internal choice SHALL remain replaceable and SHALL NOT become the governance contract.
-
-Project-owned `.openspec-kit/config/pi-isolated-review-protocol.json` SHALL establish a narrow version handshake containing its schema, exact compatible kit/plugin versions, profile IDs, and contract revision. A duplicate executable project-local extension projection SHALL NOT remain unless it has a separately proved purpose. Paseo or another host MAY observe ordinary Pi lifecycle but SHALL NOT own creation, authority, isolation, or correctness.
-
-#### Scenario: Restricted pi-subagents delegation passes
-- **WHEN** the pinned programmatic primitive structurally enforces every bounded qualification contract
-- **THEN** the installed OSGK plugin uses it internally while exposing only the fixed OSGK interface
-
-#### Scenario: Route A boundary fails
-- **WHEN** any prohibited capability remains available, a consequential contract fails, or adoption requires disproportionate modification or machinery
-- **THEN** qualification records the reason, stops work on pi-subagents, and packages the existing narrow adapter implementation instead
-
-#### Scenario: Successor release is qualified and installed
-- **WHEN** the dependency-backed candidate passes complete release qualification and fresh canonical tag, commit, tree, package, and protocol verification
-- **THEN** only annotated tag `v1.5.4` is published and the user package is explicitly upgraded to that exact Git pin before hosted qualification
-
-#### Scenario: Successor release or upgrade fails
-- **WHEN** identity, qualification, publication destination, canonical verification, dependency installation, upgrade, or post-upgrade compatibility fails
-- **THEN** the sequence stops without another ref effect or acceptance claim and retains the prior package state or manual fallback
-
-#### Scenario: Plugin is absent or incompatible
-- **WHEN** the exact installed package or project protocol relationship cannot be established
-- **THEN** governed automatic review fails closed, reports one exact user-run installation or update instruction, and retains manual fallback
-
-#### Scenario: Project is not compatible OSGK
-- **WHEN** the plugin starts outside an OSGK-managed repository or cannot validate its protocol/profile state
-- **THEN** it remains inactive or refuses governed use
-
-#### Scenario: Ordinary Pi host loads plugin
-- **WHEN** terminal Pi or Pi hosted through RPC starts with its ordinary installed package environment
-- **THEN** the same narrow capability registers without per-launch OSGK arguments or a custom host command wrapper
-
-#### Scenario: Duplicate project executable has no purpose
-- **WHEN** the installed plugin owns runtime execution and no separate project-local executable need is proved
-- **THEN** the canonical/projected adapter executable surfaces and their projection operations are removed while project protocol/profile material remains
+#### Scenario: Pi plugin is absent or incompatible
+- **WHEN** the exact separately installed package cannot be established
+- **THEN** governed review fails closed with the supported explicit installation/update instruction and the updater performs no user-scoped package effect

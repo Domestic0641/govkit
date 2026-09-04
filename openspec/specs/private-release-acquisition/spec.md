@@ -4,56 +4,6 @@
 Provide one credential-safe, immutable, and disposable path for acquiring the
 minimum private Governance Kit release material needed by setup.
 ## Requirements
-### Requirement: Acquisition freezes one authenticated stable release
-The acquisition entry point SHALL use the accepted GitHub CLI identity boundary
-through an allowlist that exposes only the read operations needed for private
-release discovery and acquisition, resolve the highest supported stable
-annotated tag once, and freeze its tag, commit, tree, canonical endpoint fingerprint, and authenticated
-non-secret account before obtaining or executing release content. It SHALL use
-credential-free displayed endpoints, SHALL NOT expose credentials in URLs,
-arguments, diagnostics, plans, or evidence. A broader permission held by the
-authenticated account SHALL NOT become an available write operation or
-publication approval.
-
-#### Scenario: Stable release is frozen before acquisition
-- **WHEN** an authenticated user invokes setup and the private canonical repository exposes a supported stable tag
-- **THEN** acquisition reports the non-secret selected identity and all later verification and installer work uses those exact frozen bytes even if a newer tag appears
-
-#### Scenario: Authentication cannot be qualified
-- **WHEN** GitHub CLI is missing, login is declined, storage is unsafe, the account or host is ambiguous, or read access fails
-- **THEN** acquisition stops before release execution or target inspection with an actionable secret-free diagnostic and performs no account switch, scope change, target mutation, write operation, or publication effect
-
-### Requirement: Minimal Git acquisition preserves accepted source evidence
-The supported baseline SHALL create an unpredictable owned temporary Git
-repository outside the target, fetch only the selected annotated release and
-the explicitly supported predecessor objects and refs needed by the accepted
-release and upgrade contracts, disable lazy acquisition and ambient Git
-callbacks, and verify exact tag, commit, tree, distribution, compatibility,
-object-closure, and predecessor identities before invoking incoming code. A
-normal full-history clone SHALL NOT be the supported path.
-
-#### Scenario: Minimum object closure verifies
-- **WHEN** the selected release and every declared supported predecessor object can be acquired and the resulting bounded object graph satisfies existing release evidence
-- **THEN** acquisition materializes the verified incoming release in owned temporary storage and passes its exact identity to the incoming installer
-
-#### Scenario: Minimum object closure is incomplete
-- **WHEN** any required tag, commit, tree, blob, predecessor, ref, or compatibility fact is missing, extra, ambiguous, shallow, promisor-backed, or lazily obtainable
-- **THEN** acquisition stops before incoming code or target inspection and does not relax verification, silently fetch full history, or substitute a source archive
-
-### Requirement: Bootstrap code is immutable and inspectable before execution
-The external Linux, macOS, and Windows bootstrap instructions SHALL obtain or
-construct only a small inspectable launcher whose immutable identity is bound
-to the selected release before it executes acquisition logic. They SHALL NOT
-pipe mutable network content directly to a shell or interpreter.
-
-#### Scenario: User starts outside a Kit checkout
-- **WHEN** a user follows the supported external bootstrap instruction
-- **THEN** the user can identify the frozen release and launcher before execution and continue without cloning or retaining the Governance Kit source repository
-
-#### Scenario: Bootstrap identity cannot be established
-- **WHEN** the launcher source, selected version, digest, or canonical release binding cannot be verified
-- **THEN** bootstrap stops before execution and reports the failed public identity without exposing credentials
-
 ### Requirement: Temporary cleanup is identity-bound and conservative
 Acquisition SHALL retain the exact identity and containment facts for every
 temporary path, reverify them without following links after the incoming
@@ -69,18 +19,31 @@ disposable acquisition material.
 - **WHEN** any temporary ownership, containment, type, link, device, mount, or descendant fact differs or cannot be proven
 - **THEN** acquisition retains and reports only the uncertain temporary path, performs no recursive deletion, and preserves the incoming installer's honest target result
 
-### Requirement: Artifact fallback requires failed minimal-route evidence
-Release preparation and acquisition SHALL introduce no GitHub Release, package,
-registry, duplicate release identity, or new publication effect while minimal
-authenticated Git acquisition can preserve the accepted contracts. If a
-focused implementation feasibility check contradicts that premise, execution
-SHALL stop for plan reconciliation before adding the smallest necessary private
-artifact and its separately governed publication effect.
+### Requirement: Acquisition selects and verifies one immutable GitHub Release bundle
+Acquisition SHALL bind the credential-free canonical GitHub host/repository before using authenticated GitHub CLI release commands to select one exact stable release, require it to be non-draft, non-prerelease, and immutable, download one named updater bundle into newly owned temporary storage, and verify that local asset against the release's native signed release attestation before execution. It SHALL require the release tag, source commit, attested bundle digest, and internal manifest digest to equal the supported approved release tuple. It SHALL NOT recreate tag-object, commit, tree, or blob traversal; expose a raw credential; use a custom Git credential responder; fetch predecessor objects; or contact another package registry.
 
-#### Scenario: Minimal Git acquisition remains feasible
-- **WHEN** focused tests can reconstruct and verify the bounded incoming and predecessor evidence without full history
-- **THEN** implementation retains the Git-only acquisition route and creates no release artifact or publication channel
+#### Scenario: Exact release bundle verifies
+- **WHEN** `gh release view`, `gh release download`, `gh release verify`, and `gh release verify-asset` establish the canonical repository and same exact approved immutable release tuple
+- **THEN** acquisition returns the frozen repository/release identity, verified local bundle and manifest, and owned cleanup identity to the updater
 
-#### Scenario: Minimal Git acquisition is disproved
-- **WHEN** focused tests demonstrate that a required accepted identity or predecessor claim cannot be preserved through the bounded Git route
-- **THEN** implementation records the contradiction and stops for governed plan reconciliation without weakening the claim or creating an unplanned artifact
+#### Scenario: Native release verification is unavailable or inconsistent
+- **WHEN** the release is mutable, missing its release attestation, ambiguous, unauthenticated, or the downloaded asset does not verify
+- **THEN** acquisition stops before executing bundle content or inspecting the target
+
+### Requirement: External recovery remains short and shares the installed path
+Getting Started SHALL provide one short platform-appropriate command sequence that downloads and verifies the release-bundled updater and invokes it with an explicit target. It SHALL be suitable when no installed launcher exists and SHALL converge immediately on the same updater, state model, transformation, validation, and PR behavior as installed use. It SHALL NOT require users to copy a release-discovery program expressed in Bash or PowerShell.
+
+#### Scenario: Installed launcher is absent or obsolete
+- **WHEN** a repository cannot invoke a compatible installed updater
+- **THEN** the owner can use the short external release command to install or prepare its upgrade without a source checkout or separate migration utility
+
+### Requirement: Acquisition cleanup remains identity-bound
+Acquisition SHALL create temporary storage outside the target, record its exact identity and expected entries, and remove only that owned unchanged storage. Uncertain cleanup SHALL report the retained path without recursive action against an unresolved location. Target branches and worktrees SHALL be governed separately from disposable acquisition storage.
+
+#### Scenario: Download storage remains owned and unchanged
+- **WHEN** updater execution returns and temporary storage still matches its recorded ownership boundary
+- **THEN** acquisition removes that storage and reports cleanup complete
+
+#### Scenario: Download storage identity changes
+- **WHEN** containment, entry type, or identity no longer matches
+- **THEN** acquisition retains the exact storage, reports it, and does not remove another path

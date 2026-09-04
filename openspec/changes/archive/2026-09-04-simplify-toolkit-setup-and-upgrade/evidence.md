@@ -528,3 +528,32 @@ release-bundle checks pass, and strict OpenSpec validation and `git diff
 Stage 2 accepts the correction with no further change. Prior implementation,
 platform, publication, and Human Acceptance evidence remains applicable. The
 change is technically stable and acceptance-ready for Change Complete.
+
+## Change Complete
+
+The owner explicitly accepted the latest review-stable delivery and directed
+completion on 2026-09-04. Fresh OpenSpec 1.8.0 admission, Status, Apply and
+Archive instructions, strict selected-change validation, direct delta
+applicability comparison, overlap assessment, link inspection, and Git safety
+checks passed. The latest scenario-first and preview-mode reviews preserve the
+earlier Windows, Dagster, Linux, release-publication, and Human Acceptance
+results without changing their behavior or risk.
+
+The canonical OpenSpec archive transaction synchronized 20 added and 41
+removed requirements across `distribution-boundary`,
+`private-release-acquisition`, `release-readiness`, `toolkit-installation`, and
+`toolkit-upgrade`, then moved the change to
+`openspec/changes/archive/2026-09-04-simplify-toolkit-setup-and-upgrade`.
+Post-archive strict validation passed for all active changes and accepted
+specifications. The archive's relative and external links remain valid. The
+five accepted specifications required only removal of the archive command's
+extra trailing blank line so `git diff --check` could pass; no requirement or
+scenario meaning changed. The change has no roadmap relationship or
+completion-owned roadmap/link effect.
+
+The owner's overlap disposition makes this accepted current-state architecture
+canonical. The older rebase and Windows credential/bootstrap changes remain
+active only for their separately authorized supersession dispositions and may
+not overwrite these accepted specifications. The Pi change remains a separate
+follow-up for reconciliation against this architecture. The untracked
+`dist/osgk-release.tar.gz` was pre-existing unrelated dirt and was not staged.
