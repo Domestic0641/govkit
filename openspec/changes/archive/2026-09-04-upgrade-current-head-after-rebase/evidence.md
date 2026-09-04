@@ -99,3 +99,18 @@ resolved, and no new Human Acceptance is useful or applicable here. The change
 is acceptance-ready for Change Complete using archive-without-spec-update.
 Strict selected-change validation and `git diff --check` pass; accepted specs,
 implementation, and current documentation remain untouched by this review.
+
+## Change Complete
+
+Fresh OpenSpec 1.8.0 completion diagnostics confirmed complete planning, seven
+completed tasks, a skipped specs artifact, zero deltas, strict validity, and
+the accepted supersession review. The owner-authorized canonical archive
+transaction ran once with `--skip-specs` and moved the change to
+`openspec/changes/archive/2026-09-04-upgrade-current-head-after-rebase` with
+`specsUpdated: false`.
+
+The accepted-spec tree remained byte-identical to pre-archive tree
+`10cecec11c17c49f529d5165b61abe94c6c31a83`. No implementation,
+documentation, roadmap, link, publication, external repository, or Pi package
+effect occurred. Post-archive strict validation and `git diff --check` passed.
+The pre-existing untracked `dist/osgk-release.tar.gz` remained unstaged.
