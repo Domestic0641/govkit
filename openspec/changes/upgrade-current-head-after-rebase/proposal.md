@@ -6,11 +6,10 @@ The live Dagster `v1.9.1` Human Acceptance attempt reproduced this after an ordi
 
 ## What Changes
 
-- Recognize one verifiably equivalent rebased v2 checkpoint when the original exact checkpoint is absent from current ancestry.
-- Require the recorded applied-from commit to remain an ancestor, intervening commits to leave managed surfaces unchanged, and the rebased checkpoint to reproduce the exact operation path set, state blob, and managed identities.
-- Preserve exact-checkpoint precedence and every dirty, malformed, ambiguous, source-mismatch, state-drift, and managed-drift refusal.
-- Explain that ordinary product commits and rebases remain upgradeable when Kit-managed state is unchanged.
-- Add focused Toolkit Sync regression evidence and resume the real Dagster upgrade only after reviewed publication.
+- Preserve the successful bounded rebase implementation and its real Dagster acceptance as historical delivery evidence.
+- Record that `simplify-toolkit-setup-and-upgrade` superseded the checkpoint-specific mechanism with current-state manifest recognition, which satisfies the same user outcome without ancestry reconstruction.
+- Close the contradicted same-invocation Pi recommendation as superseded here and retain it only under `bind-pi-extension-upgrades-to-releases`.
+- Archive this change without applying its obsolete delta to the current accepted specifications.
 
 ## Capabilities
 
@@ -20,13 +19,13 @@ None.
 
 ### Modified Capabilities
 
-- `toolkit-upgrade`: Recognize a clean current repository after its valid v2 Kit checkpoint was rebased without managed-content change.
+None. The historical `toolkit-upgrade` delta is superseded by the accepted current-state architecture and must not update the current specification.
 
 ## Impact
 
-The change is standalone; the active deterministic-action-packets roadmap is unrelated and receives no lifecycle effect. It affects v2 predecessor recognition in `.openspec-kit/bin/toolkit-sync.mjs`, its existing focused tests, installed upgrade/recovery guidance, and the accepted `toolkit-upgrade` contract. It does not alter installation writes, approval, checkpoint creation, source acquisition, Pi mutation, publication, or Dagster until later Human Acceptance.
+The change remains standalone; the active deterministic-action-packets roadmap is unrelated and receives no lifecycle effect. Its delivered v2 predecessor recognizer, focused tests, and old guidance are historical rather than current production owners. Completion changes no implementation or accepted behavior.
 
-The published `bind-pi-extension-upgrades-to-releases` change remains independently reviewed; only its Dagster Human Acceptance is blocked on this prerequisite correction.
+`bind-pi-extension-upgrades-to-releases` remains the sole active owner of the separate Pi recommendation outcome.
 
 ## Evidence and Acceptance Plan
 
@@ -34,4 +33,8 @@ The published `bind-pi-extension-upgrades-to-releases` change remains independen
 - **Automated Evidence 2 — retained upgrade safety:** Existing focused Toolkit Sync cases remain authoritative for current managed drift, malformed/public-plan mismatch, source mismatch, assessment/apply replay, approval, checkpoint creation, and `already-current`; rerun the owning test file because recognizer composition changes.
 - **Automated Evidence 3 — documentation and structure:** Existing documentation/distribution checks confirm canonical and installed guidance describe latest-clean-HEAD upgrade after content-preserving rebase without implying automatic repair or weakened drift refusal. Strict OpenSpec, inventory, syntax, and diff checks pass.
 - **Human Acceptance 1 — real Dagster current-HEAD upgrade:** After separately authorized reviewed publication, the owner runs Dagster's installed launcher at the latest clean commit. Expected: `v1.9.1` or its superseding patch recognizes the rebased v2 installation, presents one ordinary upgrade plan, and changes nothing before explicit `approve`. Limitation: this proves the observed linear Git history and managed state, not arbitrary rewrite shapes.
-- **Human Acceptance 2 — downstream Pi handoff:** After the approved Dagster Kit upgrade, the same invocation prints the separately actionable Pi extension recommendation without executing it. This resumes, but does not infer, the paused Pi change acceptance.
+- **Human Acceptance 2 — downstream Pi handoff:** Preserve the contradicted first-upgrade observation, then record it as superseded in this change because the surviving Pi change owns recommendation composition with the accepted updater architecture.
+
+## Supersession disposition
+
+The confirmed user outcome—ordinary project-history rewriting must not make an unchanged OSGK installation unupgradeable—is now owned more generally by the accepted `simplify-toolkit-setup-and-upgrade` architecture. That architecture compares current managed bytes and manifests and deliberately removed checkpoint ancestry reconstruction. This change therefore has no remaining implementation or specification effect. Its archive uses `skip_specs: true`; the historical delta is removed rather than merged over the accepted replacement contract.

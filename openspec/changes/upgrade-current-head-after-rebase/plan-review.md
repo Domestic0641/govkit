@@ -47,3 +47,44 @@ The corrected proposal now owns stable Automated Evidence 1–3 and Human Accept
 - **Archive applicability:** The complete modified requirement preserves every accepted clause and seven existing scenarios, adds three coherent rebase scenarios, and conflicts with no active delta.
 - **Simpler alternative:** Trusting only current managed hashes cannot prove provenance; requiring original ancestry reproduces the defect. The selected bounded linear-gap fallback is the smallest safe middle path.
 - **Result:** Stable and Apply-ready. Execution remains limited to the existing recognizer, owning tests, two documentation pages, semantic assertions, records, and focused evidence.
+
+## Supersession correction packet
+
+The owner's 2026-09-04 direction supplies a qualified protected-meaning
+correction after completion of `simplify-toolkit-setup-and-upgrade`. Preserve
+the historically successful bounded rebase implementation and real Dagster
+acceptance, but make the accepted current-state architecture the sole
+production owner. Preserve the first-upgrade Pi handoff as contradicted and
+terminate it here as superseded under the surviving Pi change.
+
+The correction changes only this change's planning and lifecycle records,
+sets `skip_specs: true`, and removes the obsolete `toolkit-upgrade` delta. It
+authorizes no implementation, documentation, publication, external mutation,
+or accepted-spec edit. The return route is bounded Plan Review, followed by
+Change Complete with explicit `--skip-specs` if the feature-policy and archive
+guards pass.
+
+## Supersession bounded Plan Review
+
+Preflight admitted OpenSpec 1.8.0 at update checkpoint `bb341c5` and confirmed
+the complete spec-driven plan, seven completed tasks, skipped specs artifact,
+zero delta files, and repository-local action context. Coverage is bounded and
+Focused; the human-origin disposition and exact successor architecture are
+already fixed, so Stage 1 remained context-integrated.
+
+Stage 1 found no critical issue, warning, or suggestion. The corrected plan
+keeps the successful rebase implementation and Dagster observation as history,
+does not misstate the contradicted Pi handoff, and names the accepted
+current-state architecture as the sole current owner. `skip_specs: true` is
+coherent because completion changes no accepted behavior and the schema reports
+no delta artifact. Direct Git comparison confirms no accepted specification,
+implementation, or documentation changed in this update.
+
+Stage 2 finds the plan stable for disposition without another Execute run:
+there is no implementation or documentation task to perform, and executing the
+historical design would conflict with the accepted architecture. Automated
+Evidence 1–3 and Human Acceptance 1 retain their historical passed results;
+Human Acceptance 2 retains its contradicted observation and is terminal as
+superseded under `bind-pi-extension-upgrades-to-releases`. Strict validation
+and `git diff --check` pass. The next eligible action is Change Review of the
+terminal evidence disposition, then Change Complete with `--skip-specs`.

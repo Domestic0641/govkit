@@ -4,6 +4,8 @@ V2 recognition currently searches current ancestry for exactly one commit whose 
 
 Live Dagster evidence provides the representative case: original checkpoint `634d389` had recorded parent `e410def`; rebase produced `23c96c1` on a later product commit; the two checkpoints have no managed-path difference; current state and public plan remain coherent; recognition returns `v2-checkpoint-missing`.
 
+This section describes the historical implementation context. The accepted `simplify-toolkit-setup-and-upgrade` change later removed checkpoint ancestry recognition and replaced it with current-state manifest comparison.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -21,6 +23,12 @@ Live Dagster evidence provides the representative case: original checkpoint `634
 - Change installation/apply behavior, approval, recovery, source acquisition, release publication, or Pi package behavior.
 
 ## Decisions
+
+### Retire this design as a production owner
+
+Preserve the bounded rebase design and its successful evidence as history, but do not restore or synchronize it. Current-state recognition satisfies the confirmed outcome without the checkpoint, public-plan, ancestry-walk, or rebase-gap mechanisms below. Archive this change without specification updates. The contradicted Pi handoff is independent and remains with `bind-pi-extension-upgrades-to-releases`.
+
+The remaining sections document the implementation that was delivered and accepted before supersession; they are not current architecture instructions.
 
 ### Extend the existing bounded candidate search
 
@@ -62,14 +70,13 @@ Extend the existing Toolkit Sync test family with a compact matrix or focused ca
 
 ## Migration Plan
 
-No repository migration is required. After reviewed publication, rerun Dagster's existing installed launcher from its latest clean commit. Successful upgrade creates a fresh ordinary checkpoint. If the proof cannot uniquely establish equivalent managed state, the target remains unsupported.
+No further repository migration or runtime work is required. The accepted current-state updater already replaces this mechanism. Archive with specification synchronization disabled so the obsolete delta cannot overwrite the replacement architecture.
 
 ## Documentation Plan
 
-- **Canonical operator:** Update `docs/toolkit-setup.md` in the recognized-upgrade/recovery explanation to say a latest clean commit remains eligible after a linear content-preserving checkpoint rebase, while merge gaps or managed changes still refuse. This page owns trust and recovery detail.
-- **Installed project owner:** Update `.openspec-kit/docs/getting-started.md` beside the repository-bound launcher instructions with the same concise usability rule and a link to canonical troubleshooting; do not add repair commands.
-- **Entry points and mirrors:** Root `README.md`, installed `.openspec-kit/README.md`, and bootstrap commands remain unchanged because their existing upgrade links already route to these owners.
-- **Proof:** Extend existing semantic documentation assertions only for the two new claims. Apply the in-context writing evaluation; no Fresh Reader is planned because the route and command remain unchanged.
+- Preserve the historical documentation evidence in this change record.
+- Make no current documentation edit: `.openspec-kit/docs/install-or-upgrade.md` is the accepted user-owned journey, and the current updater architecture owns its behavior.
+- Recreate no removed Getting Started or checkpoint-recovery procedure.
 
 ## Open Questions
 

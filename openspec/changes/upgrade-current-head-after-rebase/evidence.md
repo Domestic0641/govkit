@@ -38,3 +38,31 @@ The approved upgrade invocation did not print the separate Pi extension recommen
 - Isolated Stage 1 found one blocking omission: removed managed operation paths were not included in the rebase-gap guard. The bounded correction and its exact change-restore-remove fixture passed.
 - Stage 1 also found that the repeated replay assertion allowed two refusal classes. It now proves the graph is rejected specifically as managed-gap drift; the ambiguity branch remains a defensive fail-closed guard because two admissible equivalent replays cannot be formed on the permitted linear, managed-clean history.
 - Stage 2 rechecked the corrected classifier against the plan and modified requirement. Exact checkpoint precedence is unchanged; one fully bound equivalent replay is accepted; all unsafe or unprovable graphs remain unsupported. The delivery is stable and ready for Human Acceptance after publication.
+
+## Supersession disposition
+
+The owner directed this change to close as superseded after
+`simplify-toolkit-setup-and-upgrade` completed. Automated Evidence 1–3 and
+Human Acceptance 1 remain `passed` as historical results: the bounded
+rebase-specific implementation worked and the real Dagster journey proved its
+intended outcome. They do not describe current production ownership.
+
+Human Acceptance 2 remains factually `contradicted` for the historical first
+upgrade and is terminal here as `superseded`. Its unmet Pi recommendation is
+owned only by the surviving `bind-pi-extension-upgrades-to-releases` change;
+supersession does not convert that observation into a pass.
+
+The accepted current-state updater compares managed bytes and manifests
+without reconstructing checkpoints, ancestry, or rebase gaps. It therefore
+owns the same confirmed user outcome more generally and has removed the old
+mechanism from production. No further implementation, publication, Dagster
+mutation, or rebase-specific acceptance is applicable. The corrected plan is
+behavior-preserving against the current accepted specifications, uses
+`skip_specs: true`, and removes its obsolete delta so completion cannot regress
+the accepted architecture.
+
+The in-context writing evaluation found the disposition explicit: the reader
+can distinguish successful historical proof, the contradicted Pi observation,
+the current architecture owner, and the required archive-without-spec-update
+route. No Fresh Reader is warranted because this is an internal lifecycle
+record with no new user route, permission, or safety instruction.

@@ -12,4 +12,4 @@
 
 - [x] 3.1 Update `docs/toolkit-setup.md` and `.openspec-kit/docs/getting-started.md` to state that latest clean `HEAD` after a linear content-preserving checkpoint rebase remains upgradeable while merge gaps or managed drift refuse; extend existing semantic documentation assertions.
 - [x] 3.2 Create findings/evidence records, apply the in-context writing evaluation, reconcile the modified requirement against every accepted scenario, checkpoint delivery, and hand it to Change Review.
-- [x] 3.3 Keep Dagster mutation, publication, and the paused Pi Human Acceptance outside execution; after reviewed publication, retry the real latest-HEAD Dagster upgrade as Human Acceptance.
+- [x] 3.3 Preserve the successful real Dagster rebase acceptance, record the contradicted same-invocation Pi handoff under its surviving Pi owner, and perform no further publication, Dagster mutation, or obsolete checkpoint work.
