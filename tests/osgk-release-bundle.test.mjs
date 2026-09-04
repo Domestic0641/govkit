@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compatibilityManifest, currentReleaseManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog } from '../scripts/osgk-release-bundle.mjs';
+import { compatibilityManifest, currentReleaseManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
 import { calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
@@ -92,6 +92,12 @@ test('release command suggests patch minor and major tags from the latest canoni
   assert.equal(selectSuggestedTag({ patch: 'v1.9.8', minor: 'v1.10.0', major: 'v2.0.0' }, 'minor'), 'v1.10.0');
   assert.equal(selectSuggestedTag({ patch: 'v1.9.8', minor: 'v1.10.0', major: 'v2.0.0' }, 'major'), 'v2.0.0');
   assert.throws(() => selectSuggestedTag({}, 'other'), /invalid-release-type/u);
+});
+
+test('current release builder enforces Pi surface identity only when that surface changed', () => {
+  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessor: 'HEAD', candidateTag: 'v2.0.0' }).changed, false);
+  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessor: 'v1.9.3', candidateTag: 'v1.9.4' }).changed, true);
+  assert.throws(() => validatePiReleaseBinding(process.cwd(), { predecessor: 'v1.9.3', candidateTag: 'v2.0.0' }), /pi-release-binding-mismatch/u);
 });
 
 test('Linux and Windows launchers forward to the same Node entry points', () => {

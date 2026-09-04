@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
 import process from 'node:process';
 import { resolveExecutable, run as runPortableCommand } from './openspec-preflight.mjs';
+import { inspectPiCompatibility, renderPiCompatibility } from './pi-compatibility-preflight.mjs';
 
 export const REPOSITORY = 'Domestic0641/openspec-governance-kit';
 export const STATE_SCHEMA = 'osgk-install-state/v3';
@@ -454,7 +455,12 @@ async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') 
   catch (error) { throw coded('openspec-update-failed', { required: contract.openSpec, cause: error.code }); }
 }
 
-export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate } = {}) {
+export async function attachPiCompatibility(operation, { targetRoot, inspect = inspectPiCompatibility } = {}) {
+  const piCompatibility = await inspect({ cwd: targetRoot });
+  return { ...operation, piCompatibility, piCompatibilityMessage: renderPiCompatibility(piCompatibility) };
+}
+
+export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility } = {}) {
   const acquired = candidate ? await acquireCandidate(candidate) : await acquireRelease();
   try {
     if (action === 'install') {
@@ -468,12 +474,12 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
       }
     }
     const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration }) : await prepareUpgrade({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration });
-    if (prepared.status === 'already-current') return prepared;
-    if (prepareOnly || !prepared.topology || (!publish && !interaction?.isTTY)) return prepared;
+    if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot, inspect: inspectPi });
+    if (prepareOnly || !prepared.topology || (!publish && !interaction?.isTTY)) return attachPiCompatibility(prepared, { targetRoot, inspect: inspectPi });
     let approved = publish;
     if (!approved) approved = (await interaction.confirm(prepared)) === 'yes';
-    if (!approved) return prepared;
-    return publishPrepared(prepared);
+    if (!approved) return attachPiCompatibility(prepared, { targetRoot, inspect: inspectPi });
+    return attachPiCompatibility(await publishPrepared(prepared), { targetRoot, inspect: inspectPi });
   } finally {
     await rm(acquired.root, { recursive: true, force: true });
   }

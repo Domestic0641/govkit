@@ -18,4 +18,4 @@
 ## 4. Evidence and review
 
 - [x] 4.1 Record current focused classifier, updater composition, release binding, documentation, validation, and non-mutation evidence.
-- [ ] 4.2 Complete bounded Plan Review and Change Review, leaving every Human Acceptance item honest and terminal.
+- [x] 4.2 Complete bounded Plan Review and Change Review, leaving Human Acceptance 1 honestly pending owner observation.

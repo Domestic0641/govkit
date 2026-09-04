@@ -29,6 +29,22 @@ function run(root, args, allowFailure = false) {
 function text(root, args) { return run(root, args).stdout.toString('utf8').trim(); }
 function blob(root, commit, path) { return run(root, ['show', `${commit}:${path}`]).stdout; }
 
+const PI_SURFACES = ['package.json', '.openspec-kit/pi/package/extensions'];
+
+export function validatePiReleaseBinding(root, { predecessor = SUPPORTED_TAGS.at(-1), candidateTag, sourceCommit = 'HEAD' } = {}) {
+  if (!/^v\d+\.\d+\.\d+$/u.test(candidateTag ?? '')) throw coded('release-tag-required');
+  const changed = text(root, ['diff', '--name-only', predecessor, sourceCommit, '--', ...PI_SURFACES]).split(/\r?\n/u).filter(Boolean);
+  if (!changed.length) return { changed: false, candidateTag, predecessor };
+  const protocol = JSON.parse(blob(root, sourceCommit, '.openspec-kit/config/pi-isolated-review-protocol.json').toString('utf8'));
+  const extension = blob(root, sourceCommit, '.openspec-kit/pi/package/extensions/index.ts').toString('utf8');
+  const selfTag = /const PLUGIN_TAG = "(v\d+\.\d+\.\d+)";/u.exec(extension)?.[1];
+  const expectedInstallSpec = `${protocol?.plugin?.source}@${candidateTag}`;
+  if (protocol?.plugin?.tag !== candidateTag || protocol?.plugin?.installSpec !== expectedInstallSpec || selfTag !== candidateTag) {
+    throw coded('pi-release-binding-mismatch', { candidateTag, predecessor, protocolTag: protocol?.plugin?.tag, selfTag });
+  }
+  return { changed: true, candidateTag, predecessor };
+}
+
 function listedAt(root, commit) {
   return text(root, ['ls-tree', '-r', '--name-only', commit]).split(/\r?\n/u).filter(Boolean);
 }
@@ -143,6 +159,7 @@ async function archivePaths(root, directory = '') {
 export async function buildReleaseBundle(root, output, { tag, sourceCommit } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(tag ?? '')) throw coded('release-tag-required');
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
+  validatePiReleaseBinding(root, { candidateTag: tag, sourceCommit: commit });
   const dirty = run(root, ['status', '--porcelain=v1', '--', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).stdout.toString('utf8').trim();
   if (dirty) throw coded('release-source-dirty');
   const staging = await mkdtemp(join(tmpdir(), 'osgk-release-staging-'));

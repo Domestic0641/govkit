@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
-  acquireCandidate, acquireRelease, applyInstallation, applyTransformation, canonicalize, normalizeRepoPath,
+  acquireCandidate, acquireRelease, applyInstallation, applyTransformation, attachPiCompatibility, canonicalize, normalizeRepoPath,
   planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runUpgradeCli,
   requireGitHubCliVersion, sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
@@ -34,6 +34,19 @@ function state(files = [{ path: '.openspec-kit/a.txt', type: 'regular-file', sha
     agentsBlock: { revision: 'markers/v1', sha256: digest(block) },
   };
 }
+
+test('updater attaches one read-only Pi compatibility result to every safe outcome', async () => {
+  const calls = [];
+  const inspect = async ({ cwd }) => {
+    calls.push(cwd);
+    return { status: 'action-required', recommendation: 'upgrade', plugin: { tag: 'v2.0.0' }, instruction: 'pi install source@v2.0.0' };
+  };
+  const value = await attachPiCompatibility({ status: 'already-current', checkpoint: 'unchanged' }, { targetRoot: '/project', inspect });
+  assert.deepEqual(calls, ['/project']);
+  assert.equal(value.checkpoint, 'unchanged');
+  assert.equal(value.piCompatibility.recommendation, 'upgrade');
+  assert.match(value.piCompatibilityMessage, /upgrade recommended/u);
+});
 
 async function put(root, path, value, executable = false) {
   await mkdir(dirname(join(root, path)), { recursive: true });

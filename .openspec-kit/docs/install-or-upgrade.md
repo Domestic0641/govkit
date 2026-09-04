@@ -197,8 +197,10 @@ user installation procedure.
 
 ## Install the Pi extension
 
-Skip this section when using Codex only. After the OSGK project change is
-applied, run this from the installed repository:
+Skip this section when using Codex only. The supported installer/updater runs
+this read-only check after install, upgrade, and an already-current result and
+includes its recommendation in the operation result. To repeat it directly,
+run this from the installed repository:
 
 ```sh
 node .openspec-kit/bin/pi-compatibility-preflight.mjs

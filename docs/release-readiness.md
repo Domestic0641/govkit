@@ -47,4 +47,10 @@ no release effect. Compare the published tag and digests to the reviewed tuple.
 Never replace or move a published release; correct a failed or ambiguous
 publication with a separately governed superseding version.
 
+Candidate construction also compares the Pi-owned package/runtime surface with
+the canonical predecessor. If that surface changed, construction stops unless
+both the project compatibility protocol and the extension's self-identity name
+the candidate tag. A release with no Pi-owned change keeps the prior reviewed
+Pi package identity.
+
 Change Execute does not publish a stable release or modify repository settings.
