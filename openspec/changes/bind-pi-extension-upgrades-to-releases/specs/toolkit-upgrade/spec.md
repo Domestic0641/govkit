@@ -2,8 +2,7 @@
 
 ### Requirement: Installed upgrade reports Pi extension compatibility
 
-The repository-bound upgrade entry point SHALL use the shared source-free
-post-operation hook to run the incoming read-only Pi compatibility check after
+The repository-bound release-bundled updater SHALL run the incoming read-only Pi compatibility check after
 successful upgrade and on `already-current` when Pi is available. Its
 human-readable result SHALL distinguish extension install, upgrade, no action,
 and indeterminate outcomes without executing a Pi package command or changing

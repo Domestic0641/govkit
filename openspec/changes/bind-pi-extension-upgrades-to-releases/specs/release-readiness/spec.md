@@ -2,12 +2,12 @@
 
 ### Requirement: Releases bind changed Pi surfaces to the candidate tag
 
-Release qualification SHALL compare root `package.json` and
+The current release-bundle builder SHALL compare root `package.json` and
 `.openspec-kit/pi/package/extensions/**` with the canonical predecessor. When
 that fixed Pi runtime/package surface changes, qualification MUST refuse
 before tag creation or publication unless the compatibility protocol's
 required tag and the installed extension's self-tag both identify the candidate
-release. Documentation SHALL refer to the compatibility check and tests SHALL
+release before constructing a candidate bundle or permitting later publication. Documentation SHALL refer to the compatibility check and tests SHALL
 inspect those handshake identities rather than owning another tag. A candidate without a Pi
 runtime/package change SHALL NOT be required to advance the independently
 pinned Pi package tag.

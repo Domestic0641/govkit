@@ -127,3 +127,12 @@ effect remains in the plan.
 **Stable.** The corrected identity handshake is Apply-ready and the prior
 execution authority resumes. Stability grants no publication or user-level Pi
 package authority.
+
+## Current-architecture requalification — stable
+
+- **Entry:** Owner-authorized Change Update after `simplify-toolkit-setup-and-upgrade` became accepted architecture.
+- **Scope:** Bounded correction of the same confirmed Pi outcomes at two current integration points: release-bundled updater results and release-bundle candidate construction.
+- **Findings:** The classifier remains correct and current. Updater composition and release-binding behavior were absent. Earlier source-free-hook and old release-command evidence is historical only.
+- **Plan disposition:** The proposal, design, deltas, and tasks now name only current production machinery. The obsolete distribution delta was removed because the accepted distribution requirement already preserves separately user-managed Pi.
+- **Evidence disposition:** Focused current-code tests are sufficient for classifier, composition, binding, documentation, and non-mutation. One current-journey usability observation remains Human Acceptance; the old publication-coupled item is superseded.
+- **Result:** Stable and Apply-ready. No architecture choice, external effect, publication authority, or Pi mutation is introduced.

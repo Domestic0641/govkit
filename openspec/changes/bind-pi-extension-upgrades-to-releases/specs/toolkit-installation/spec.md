@@ -4,7 +4,7 @@
 
 Canonical installation guidance SHALL tell Pi users how to install or verify
 the separately user-managed OSGK Pi extension. After successful installation,
-one shared source-free post-operation hook SHALL run the incoming read-only Pi
+the release-bundled updater SHALL run the incoming read-only Pi
 compatibility check when Pi is available and report human-readable install,
 upgrade, no-action, or indeterminate guidance without changing global Pi state
 or the verified project checkpoint.

@@ -1,113 +1,33 @@
 ## Context
 
-The Pi extension is distributed from the repository root through an immutable
-OSGK Git tag, while installed projects carry an exact compatibility contract.
-`v1.9.0` changed the extension but retained `v1.5.4`, proving that ordinary
-release qualification did not close that dependency. The preflight currently
-collapses absent and mismatched packages into one status and emits no guidance
-when its configured state is ready.
+The simplification change removed the source-free coordinator and old release orchestration. The exact classifier remains production code and tested, but the current updater does not call it and the current bundle builder does not enforce its release identity invariant.
 
 ## Goals / Non-Goals
 
-**Goals:**
+**Goals:** compose the retained classifier once at the current updater result boundary; preserve its human and structured forms; enforce the two authoritative Pi identities in current candidate construction.
 
-- Make the project-required Pi action explicit at every relevant user entry point.
-- Bind Pi-owned source changes to the ordinary candidate release.
-- Preserve separate consent for repository changes and global Pi package changes.
-
-**Non-Goals:**
-
-- Automatically execute `pi install`, introduce a second release channel, or
-  redesign Pi trust/authentication.
-- Change Pi runtime/provider/model support or extension behavior.
-- Publish `v1.9.1` during implementation.
+**Non-Goals:** publish a release, run `pi install`, restore retired bootstrap/history machinery, add another user procedure, or change the Pi runtime package.
 
 ## Decisions
 
-### Use one shared compatibility result contract and human CLI renderer
+### Attach compatibility to completed updater results
 
-The preflight will return a stable recommendation (`install`, `upgrade`,
-`none`, or `indeterminate`) plus detected/required identities and an optional
-exact instruction. Its normal CLI presentation is concise human-readable text;
-an explicit structured-output mode and imported callers use the same result
-object. This is preferred to raw JSON as the normal user interface or
-caller-specific inference, which caused the current mismatch.
+One helper enriches every safe install, upgrade, declined-publication, published-PR, and `already-current` result with the classifier object and its human rendering. The classifier remains advisory: unavailable or indeterminate Pi never reverses a successful Kit result. Calling Pi package mutation automatically was rejected because Pi is user-scoped.
 
-### Check once after Kit outcomes, without coupling success
+### Gate candidate construction in the current bundle builder
 
-One shared source-free post-operation hook will invoke the same read-only check
-after `install`, `upgrade`, and `already-current`. Missing Pi is an explicit
-skip; unreadable Pi state is an advisory limitation. The verified Kit outcome
-is not rolled back because an optional separate user-level prerequisite is
-absent. The check is not copied into the bootstrap adapters, installer engine,
-and installed launcher.
+The builder compares root `package.json` and `.openspec-kit/pi/package/extensions/**` with the latest supported predecessor. If either changed, the protocol tag, derived install specification, and extension self-tag must equal the candidate. The check runs before bundle construction and therefore before the separate publication path. Restoring the deleted release command was rejected.
 
-### Gate changed Pi surfaces in release qualification
+### Preserve one canonical journey
 
-The release candidate already knows its canonical predecessor and candidate
-tag. A focused check will diff only root `package.json` and
-`.openspec-kit/pi/package/extensions/**`, the files that change the installed
-Pi package runtime or its dependency declaration, then
-require both the compatibility protocol's required tag and the extension's
-embedded self-tag to equal the candidate only when that set changed. These are
-the minimum independent values needed for a real handshake: an old installed
-extension must not be allowed to trust a newer project's claimed requirement
-as its own identity. Docs refer users to the preflight and tests inspect the two
-authoritative values rather than owning copied release strings. Always forcing
-the Pi pin to every OSGK tag was rejected because it creates meaningless
-package upgrades; checking version text across documentation and fixtures was
-rejected as brittle structural coupling that cannot add release truth.
-
-### Correct through v1.9.1
-
-The implementation will prepare protocol and guidance for candidate `v1.9.1`.
-The release command must prove that identity dynamically against its selected
-candidate. Publication and subsequent live Pi installation remain explicit
-later gates.
+`.openspec-kit/docs/install-or-upgrade.md` explains that the updater reports Pi compatibility and retains the direct read-only command for repetition. No competing Getting Started flow is added.
 
 ## Risks / Trade-offs
 
-- **`pi list` output may not distinguish source variants reliably** → parse only
-  the supported exact canonical source forms and report `indeterminate` rather
-  than guessing.
-- **Post-operation advice could be mistaken for completed mutation** → label it
-  as a recommendation and never invoke the command.
-- **Either handshake identity can become stale if another tag wins the race** →
-  release qualification compares both the protocol requirement and extension
-  self-tag with its calculated candidate and refuses mismatch.
+- **Optional Pi inspection can fail** → return `indeterminate` advice without changing the successful Kit result.
+- **A changed surface can retain stale identity** → fail candidate construction with `pi-release-binding-mismatch`.
+- **Tests can prove only retired paths** → test the exported current updater helper and current bundle-builder guard directly.
 
 ## Migration Plan
 
-Implement and review the contract, publish `v1.9.1` only under separate owner
-authority, upgrade a real older Pi package explicitly, then rerun compatibility
-and a fresh Pi session. Rollback before publication is ordinary code revert;
-after immutable publication, a defect requires a new patch tag.
-
-## Verification Plan
-
-- Extend the existing Pi preflight test with one table covering absent,
-  mismatched, exact, unavailable, and unreadable observations plus aligned
-  human/structured rendering.
-- Extend the existing acquisition test with one injected shared-hook matrix;
-  do not repeat full install, upgrade, and already-current Git journeys.
-- Extend the existing release test with a named, table-driven candidate-binding
-  check and run that focused pattern. Run the full release integration family
-  only if publication, tag, push, or fresh-clone behavior changes.
-- Extend existing documentation assertions semantically; do not bind prose or
-  fixtures to copied release-version strings. Add no test file, tier, fixture
-  framework, registry, score, or broad integration campaign.
-
-## Documentation Plan
-
-- `README.md` summarizes the optional Pi step and links to canonical details.
-- `docs/getting-started.md` owns exact fresh-install Pi checking and action.
-- `.openspec-kit/README.md` and `.openspec-kit/docs/getting-started.md` own the
-  installed upgrade/check journey.
-- `.openspec-kit/pi/package/README.md` explains install, upgrade, current, and
-  removal semantics through the compatibility preflight without owning a
-  duplicate release identity.
-- `docs/release-readiness.md` explains the Pi-owned delta publication gate.
-
-Each surface will name its audience and link rather than duplicate the complete
-procedure. Materially revised instructions receive in-context writing review;
-a Fresh Reader is required only if that review leaves journey ambiguity.
+Apply these changes to the accepted current architecture. Publication remains a separately governed future operation. Revert the local code changes if review finds a defect.
