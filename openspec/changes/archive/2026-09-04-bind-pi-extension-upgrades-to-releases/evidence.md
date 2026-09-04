@@ -35,7 +35,7 @@ The owner reviewed the corrected disposable candidate install and `already-curre
 
 ## Historical Human Acceptance 2: published v1.9.1 package identity — superseded
 
-The old item depended on the retired v1.9.1 source-free journey and combined publication, explicit Pi upgrade, and progress visibility. Its same-invocation recommendation was contradicted. The surviving compatibility outcome is represented by Automated Evidence 1–3 and pending Human Acceptance 1 against the current release-bundled journey. No repeat publication or Pi mutation is required or authorized.
+The old item depended on the retired v1.9.1 source-free journey and combined publication, explicit Pi upgrade, and progress visibility. Its same-invocation recommendation was contradicted. The surviving compatibility outcome is represented by Automated Evidence 1–3 and accepted Human Acceptance 1 against the current release-bundled journey. No repeat publication or Pi mutation is required or authorized.
 
 ## Acceptance status
 
@@ -55,3 +55,16 @@ Implementation, automated evidence, and Human Acceptance are complete. The chang
 - **Correction:** Prepared install/upgrade outcomes now inspect their incoming worktree; `already-current` continues to inspect the installed target. The same selection applies before and after optional PR publication without changing Pi.
 - **Focused proof:** `node --test tests/osgk-updater.test.mjs` passed all 14 tests, including explicit prepared-worktree and already-current target selection. Syntax, strict selected-change validation, and `git diff --check` passed.
 - **Reset:** The disposable HA observation must be repeated from a candidate containing the correction. All unrelated evidence remains applicable.
+
+## Corrected Human Acceptance observation — passed
+
+- A fresh local `v1.9.8` candidate was built from accepted-delivery commit `748982742f90cbf70090cff201f43e7d65dc8b20` and exercised in disposable repository `/tmp/osgk-pi-ha-corrected-p5Xn8k`.
+- Both prepared install and `already-current` returned `Pi extension is current. No action required.` with structured `ready`/`none` state, matching Pi 0.84.4, and no installation instruction.
+- The owner explicitly replied `Accept`. No publication, push, external-project mutation, or Pi package mutation occurred.
+
+## Change Complete — passed
+
+- Exact OpenSpec 1.8.0 preflight, status, Apply/Archive instructions, task completeness, terminal evidence, explicit acceptance, overlap, and archive-applicability guards passed.
+- The canonical archive transaction synchronized four additive requirements into `openspec-runtime-integration`, `release-readiness`, `toolkit-installation`, and `toolkit-upgrade`, with no modification, removal, rename, or retired-architecture requirement.
+- The change archived as `openspec/changes/archive/2026-09-04-bind-pi-extension-upgrades-to-releases`.
+- All 20 accepted specifications validate strictly and the active-change inventory is empty. No roadmap or link effect applied.
