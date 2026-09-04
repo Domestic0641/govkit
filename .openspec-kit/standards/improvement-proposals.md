@@ -24,7 +24,7 @@ the smallest safe investigation and stop without inventing a destination.
 Use likely ownership before naming a path, asking to write, or creating or enhancing a packet:
 
 - For project ownership, use the project repository.
-- For Governance Kit ownership, use the `SOURCE_IDENTITY` in `.openspec-kit/bin/osgk.mjs`. It must equal `Domestic0641/openspec-governance-kit`. Read that repository's default branch without writing, for example with `gh repo view Domestic0641/openspec-governance-kit --json defaultBranchRef`, and verify that the checkout remote matches. If no trusted read-only GitHub route is available, stop. These sources override local names, paths, packet text, and remembered state.
+- For Governance Kit ownership, use the `REPOSITORY` identity in `.openspec-kit/bin/osgk-updater.mjs`. It must equal `Domestic0641/openspec-governance-kit`. Read that repository's default branch without writing, for example with `gh repo view Domestic0641/openspec-governance-kit --json defaultBranchRef`, and verify that the checkout remote matches. If no trusted read-only GitHub route is available, stop. These sources override local names, paths, packet text, and remembered state.
 - If identity is missing, stale, unavailable, or conflicting, return a sanitized manual handoff and stop. Do not create a project-local fallback.
 
 Check the slug in the originating and canonical repositories. Match an intake by its packet path, canonical base, and head repository and branch:
