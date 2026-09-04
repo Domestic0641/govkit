@@ -2,6 +2,8 @@
 
 The credential responder sends a JSON request and then half-closes its writable side. The server currently uses Node's default `allowHalfOpen: false` and writes from the socket `end` event. Native Windows named-pipe behavior can close the server's writable side before that response, producing the observed unhandled `EPIPE` at `socket.end(...)`.
 
+This is historical context. The accepted `simplify-toolkit-setup-and-upgrade` architecture later removed the custom credential responder and copied bootstrap path entirely.
+
 ## Goals / Non-Goals
 
 **Goals:**
@@ -17,6 +19,10 @@ The credential responder sends a JSON request and then half-closes its writable 
 - Change installation classification, approval, mutation, or release selection.
 
 ## Decisions
+
+### Retire this design as a production owner
+
+Preserve the corrections and their evidence, but do not restore or synchronize this design. Current acquisition uses a verified release bundle and GitHub CLI directly; current recognition uses manifests rather than the history-heavy assessment below. Archive without specification updates. The remaining sections document the retired implementation and are not current architecture instructions.
 
 ### Use Node's bidirectional socket contract directly
 
@@ -58,7 +64,7 @@ Build one target repository snapshot containing identity, commit, tree, branch, 
 
 ## Migration Plan
 
-`v1.9.3` contains the socket correction but its canonical PowerShell bootstrap instructions failed live before execution. Preserve that immutable tag. After the documentation/command correction is reviewed, publish a superseding release. Existing Windows installations whose old launcher crashes then use the corrected external PowerShell bootstrap once; the resulting installation returns to the normal repository-bound upgrade path. Rollback is another superseding immutable release, never mutation of a published tag.
+No further publication, bootstrap retry, or repository migration is required for this change. The accepted updater architecture replaces the old route. Archive with specification synchronization disabled so the obsolete acquisition requirements cannot regress the current contract.
 
 ### Keep the PowerShell bootstrap native and verified
 
@@ -66,6 +72,6 @@ Replace `gh --jq` expressions containing quoted string literals with `ConvertFro
 
 ## Documentation Plan
 
-- Update only the Windows block in `docs/getting-started.md`; Linux/macOS and installed-launcher instructions remain unchanged.
-- Extend `tests/toolkit-documentation.test.mjs` with semantic checks for `ConvertFrom-Json`, absence of the fragile quoted `--jq` type filters, blob verification before execution, the real target placeholder, and process-scoped policy bypass.
-- A Windows-native session must inspect the rendered command and run it only after a superseding release contains the correction.
+- Preserve the historical documentation evidence in this change record.
+- Make no current documentation edit: `.openspec-kit/docs/install-or-upgrade.md` owns the accepted user journey.
+- Recreate no copied PowerShell bootstrap, Getting Started procedure, credential responder, or history-based recovery guidance.

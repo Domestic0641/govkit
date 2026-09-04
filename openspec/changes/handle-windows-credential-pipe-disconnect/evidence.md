@@ -85,3 +85,31 @@ Syntax checks passed for `toolkit-sync.mjs`, `osgk.mjs`, and the focused tests. 
 The complete `toolkit-sync.test.mjs` family is not reusable as clean delivery proof in this working checkout: unrelated existing Windows fixture failures include privileged `AGENTS.md` symlink creation and generated-shape/inventory mismatches during apply. Those failures occur outside the new assessment assertions. Strict selected-change validation and `git diff --check` pass. Native release HA remains required after review and separately authorized publication; no command was run against Dagster during this correction.
 
 After `v1.9.7` exposed the whole-target-tree `ENOBUFS` failure, the path-limited successor was exercised read-only against clean Dagster `d1f558137130191e28877dee3c77be1209068e3d`. It completed every reported assessment step and returned `toolkit-upgrade-plan/v2` in 18,630 ms without target mutation. This proves the generic `git-failed` correction but does not yet satisfy the owner's preferred few-second experience; that remaining performance objective is preserved for the proposed upgrade-workflow redesign rather than misstated as complete.
+
+## Supersession disposition
+
+The owner directed this change to close as superseded after
+`simplify-toolkit-setup-and-upgrade` completed. Automated Evidence 1–9 retain
+their recorded historical results and limitations: the socket, native Git
+credential, PowerShell, Windows qualification, source-root, early-bootstrap,
+and target-assessment corrections were real and useful in the architecture
+that existed at the time.
+
+Human Acceptance 1 and its Task 3.4 remain factually unperformed after the last
+correction. They are terminal here as `superseded`, not failed, waived, or
+passed. Running the old external PowerShell bootstrap now would test a deleted
+path and could not establish the current user outcome.
+
+The accepted replacement architecture removed the custom credential responder,
+copied PowerShell bootstrap, early-bootstrap module graph, old release
+orchestration, and history-heavy target assessment. Its reviewed native
+Windows journeys and real Dagster evidence establish the replacement route.
+No further implementation, publication, external target mutation, or old-route
+acceptance is applicable. The corrected plan uses `skip_specs: true` and has
+zero deltas so its archive cannot regress the current acquisition contract.
+
+The in-context writing evaluation found the controlling disposition explicit
+in the proposal, design, tasks, evidence, and handoff: Task 3.4 is closed by
+supersession without execution, historical results remain honest, and the
+accepted replacement owner is named. No Fresh Reader is warranted for this
+internal lifecycle-only record.

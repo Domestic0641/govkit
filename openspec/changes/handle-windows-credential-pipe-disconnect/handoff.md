@@ -1,5 +1,20 @@
 # Windows-native handoff
 
+## Supersession disposition — controlling state
+
+The owner directed this change to close as superseded after completion of
+`simplify-toolkit-setup-and-upgrade`. Do not resume any instruction below. The
+accepted architecture removed the custom credential pipe, copied external
+PowerShell bootstrap, early-bootstrap module graph, old release orchestration,
+and history-heavy target assessment. It replaces them with one verified
+release-bundled updater and native cross-platform install/release commands.
+
+Task 3.4 is terminal as superseded and must not be run against
+`C:\Dev\dagster-etl`. Preserve all prior observations as history; archive this
+change with `--skip-specs` only after bounded Plan Review and Change Review
+confirm zero current behavior or specification effect. The sections below are
+historical handoffs and grant no resume authority.
+
 ## Current handoff - target-assessment correction
 
 Immutable `v1.9.6` is contradicted by native Windows HA: after binding, authentication, source qualification, and canary success, target assessment ran for several minutes before the owner terminated the terminal. Dagster remained clean at `869c7cc92b610fdf7718d30e4e63d69220a1525b`. Tasks 8.1-8.3 remove the history-wide and per-path Git subprocess loops, reuse one assessment-local observation cache, report exact steps, and enforce a ten-second per-Git-operation timeout. The post-approval assessment remains fresh.

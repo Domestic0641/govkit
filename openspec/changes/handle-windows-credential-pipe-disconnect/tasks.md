@@ -14,7 +14,7 @@
 - [x] 3.1 Replace fragile quoted `gh --jq` object parsing in the canonical Windows block with PowerShell-native JSON parsing and explicit annotated-tag/commit checks; preserve immutable commit/tree/blob disclosure and fail-closed ordering.
 - [x] 3.2 Invoke only the successfully blob-verified launcher through a child `powershell.exe` process with `-NoProfile -ExecutionPolicy Bypass -File`, pass the explicit target, and leave machine/user execution policy unchanged.
 - [x] 3.3 Extend the existing documentation test with semantic command/order assertions, run only focused documentation/authentication/strict checks, and return through Change Review before any superseding publication.
-- [ ] 3.4 In a Windows-native session after superseding publication, run the corrected external bootstrap against `C:\Dev\dagster-etl`, record its normal upgrade or controlled failure, then run the installed launcher to prove the final baseline.
+- [x] 3.4 Record the old external-bootstrap Human Acceptance as superseded without running it, because the accepted release-bundled updater removed that architecture and its native Windows and Dagster evidence covers the replacement journey.
 
 ## 4. Correct native Windows release authentication
 

@@ -57,3 +57,46 @@ Preflight verified a complete spec-driven correction at successor checkpoint `2c
 Stage 1 finds one reusable per-assessment repository snapshot to be the simplest complete correction. It removes redundant full status and tracked-file scans without weakening their results; the separately invoked post-approval assessment obtains a new snapshot and therefore preserves drift detection. A finite Git subprocess timeout is a fail-closed availability bound, not a bypass. Exact step reporting addresses the observed opaque wait without exposing paths beyond the already-approved disclosure or any credential material. Existing focused toolkit-sync and bootstrap tests can prove scan counts, timeout classification, and a practical seconds-scale path without constructing a privileged or production-sized fixture.
 
 Stage 2 finds the corrected delta archive-applicable and the plan stable for Tasks 8.1–8.3. Execution authority follows from the owner’s exact direction to fix the confirmed regression now. Preserve Linux semantics, all existing safety checks, no-network pre-approval behavior, and no target mutation before approval. Delivery returns to the originating Change Review; publication and `C:\Dev\dagster-etl` mutation remain outside authority.
+
+## Supersession correction packet
+
+The owner's 2026-09-04 direction supplies a qualified protected-meaning
+correction after completion of `simplify-toolkit-setup-and-upgrade`. Preserve
+all genuine historical corrections and observations, but make the accepted
+release-bundled updater architecture the sole current owner. Replace the sole
+unchecked old-bootstrap Task 3.4 with an explicit supersession disposition;
+do not execute it or represent its Human Acceptance as passed.
+
+The correction changes only this change's existing planning and lifecycle
+records, sets `skip_specs: true`, and removes the obsolete
+`private-release-acquisition` delta. It authorizes no implementation,
+documentation, publication, Pi installation, external mutation, or
+accepted-spec edit. The return route is bounded Plan Review, Change Review of
+the terminal evidence disposition, then Change Complete with `--skip-specs` if
+every guard passes.
+
+## Supersession bounded Plan Review
+
+Preflight admitted OpenSpec 1.8.0 at update checkpoint `855d2e3` and confirmed
+the complete spec-driven plan, 24 completed tasks, skipped specs artifact, zero
+deltas, and repository-local action context. Coverage is bounded and Focused;
+the human-origin disposition and replacement architecture are fixed, so Stage
+1 remained context-integrated.
+
+Stage 1 found no critical issue, warning, or suggestion. Repository inspection
+confirms `release-auth.mjs` and `toolkit-sync.mjs` are absent. The accepted
+acquisition contract forbids a custom credential responder and copied release
+discovery, while the accepted updater/release contracts own native Windows,
+bundle verification, current-state recognition, and proportional platform
+evidence. No accepted specification, implementation, or current documentation
+changed in this update.
+
+Stage 2 finds the corrected plan stable without another Execute run. Task 3.4
+is truthfully complete as a supersession disposition and was not performed;
+performing it would exercise deleted behavior and conflict with the accepted
+architecture. Historical Automated Evidence retains its recorded results and
+limitations; Human Acceptance 1 is terminal as superseded, not passed. The
+`skip_specs: true` classification is coherent because the schema reports zero
+deltas and closure changes no accepted behavior. Strict validation and `git
+diff --check` pass. The next eligible action is Change Review, then Change
+Complete with `--skip-specs`.
