@@ -8,7 +8,7 @@ import test from 'node:test';
 import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
   acquireCandidate, acquireRelease, applyInstallation, applyTransformation, attachPiCompatibility, canonicalize, normalizeRepoPath,
-  planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runUpgradeCli,
+  piCompatibilityRoot, planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runUpgradeCli,
   requireGitHubCliVersion, sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
 
@@ -46,6 +46,11 @@ test('updater attaches one read-only Pi compatibility result to every safe outco
   assert.equal(value.checkpoint, 'unchanged');
   assert.equal(value.piCompatibility.recommendation, 'upgrade');
   assert.match(value.piCompatibilityMessage, /upgrade recommended/u);
+});
+
+test('prepared outcomes inspect incoming state while already-current inspects the target', () => {
+  assert.equal(piCompatibilityRoot({ status: 'prepared', worktree: '/incoming' }, '/target'), '/incoming');
+  assert.equal(piCompatibilityRoot({ status: 'already-current', worktree: '/stale' }, '/target'), '/target');
 });
 
 async function put(root, path, value, executable = false) {

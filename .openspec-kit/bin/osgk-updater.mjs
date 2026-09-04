@@ -460,6 +460,10 @@ export async function attachPiCompatibility(operation, { targetRoot, inspect = i
   return { ...operation, piCompatibility, piCompatibilityMessage: renderPiCompatibility(piCompatibility) };
 }
 
+export function piCompatibilityRoot(operation, targetRoot) {
+  return operation.status === 'already-current' ? targetRoot : operation.worktree ?? targetRoot;
+}
+
 export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility } = {}) {
   const acquired = candidate ? await acquireCandidate(candidate) : await acquireRelease();
   try {
@@ -474,12 +478,13 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
       }
     }
     const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration }) : await prepareUpgrade({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration });
-    if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot, inspect: inspectPi });
-    if (prepareOnly || !prepared.topology || (!publish && !interaction?.isTTY)) return attachPiCompatibility(prepared, { targetRoot, inspect: inspectPi });
+    if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
+    const compatibilityRoot = piCompatibilityRoot(prepared, targetRoot);
+    if (prepareOnly || !prepared.topology || (!publish && !interaction?.isTTY)) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
     let approved = publish;
     if (!approved) approved = (await interaction.confirm(prepared)) === 'yes';
-    if (!approved) return attachPiCompatibility(prepared, { targetRoot, inspect: inspectPi });
-    return attachPiCompatibility(await publishPrepared(prepared), { targetRoot, inspect: inspectPi });
+    if (!approved) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
+    return attachPiCompatibility(await publishPrepared(prepared), { targetRoot: compatibilityRoot, inspect: inspectPi });
   } finally {
     await rm(acquired.root, { recursive: true, force: true });
   }

@@ -29,9 +29,9 @@
 - Strict selected-change validation and `git diff --check` passed.
 - In-context writing evaluation found the additions direct and consistent with the existing journey; no separate Fresh Reader run is warranted.
 
-## Human Acceptance 1: current Pi-user journey — pending owner observation
+## Human Acceptance 1: current Pi-user journey — passed
 
-A Pi user must run one current candidate install, upgrade, or `already-current` journey and confirm that the returned human message makes the separately user-run action or no-action result clear. Automated proof establishes composition and wording but cannot substitute for the owner's usability observation. No publication or Pi installation is required; this run did not mutate Dagster or another external target.
+The owner reviewed the corrected disposable candidate install and `already-current` results. Both returned `Pi extension is current. No action required.` with structured `status: ready`, `recommendation: none`, matching Pi/runtime versions, and no instruction. The owner explicitly replied `Accept`. The run published nothing, pushed nothing, changed no external project, and performed no Pi package mutation.
 
 ## Historical Human Acceptance 2: published v1.9.1 package identity — superseded
 
@@ -39,11 +39,19 @@ The old item depended on the retired v1.9.1 source-free journey and combined pub
 
 ## Acceptance status
 
-Implementation and automated evidence are complete. The change is acceptance-ready but not completion-eligible until Human Acceptance 1 receives an honest terminal result.
+Implementation, automated evidence, and Human Acceptance are complete. The change is accepted and completion-eligible.
 
 ## Change Review: acceptance-ready
 
 - **Stage 1:** Bounded context-integrated review found the implementation aligned with the corrected plan. Current production code owns both integration points; neither path can invoke Pi mutation or publication.
 - **Stage 2:** Presiding review accepts Automated Evidence 1–3 and the documentation/validation evidence. The four additive deltas add only the surviving Pi contract and do not restore acquisition, checkpoint, credential, or old release requirements.
-- **Limit:** Human Acceptance 1 remains pending. This acceptance gate, rather than an implementation defect, blocks Change Complete and archive synchronization.
-- **Disposition:** Acceptance-ready; return to the owner for one non-mutating current-journey observation.
+- **Acceptance:** Human Acceptance 1 passed through the owner's explicit review of the corrected disposable current journey. Historical Human Acceptance 2 remains terminal as superseded.
+- **Disposition:** Accepted and ready for Change Complete.
+
+## Human Acceptance observation 1: prepared-install root defect — corrected
+
+- **Observation:** The first approved disposable candidate install returned `compatible-osgk-protocol-unavailable` because post-operation inspection used the untouched target checkout while the incoming protocol existed in the prepared worktree.
+- **Disposition:** This contradicted the planned post-install recommendation and was not presented for acceptance.
+- **Correction:** Prepared install/upgrade outcomes now inspect their incoming worktree; `already-current` continues to inspect the installed target. The same selection applies before and after optional PR publication without changing Pi.
+- **Focused proof:** `node --test tests/osgk-updater.test.mjs` passed all 14 tests, including explicit prepared-worktree and already-current target selection. Syntax, strict selected-change validation, and `git diff --check` passed.
+- **Reset:** The disposable HA observation must be repeated from a candidate containing the correction. All unrelated evidence remains applicable.
