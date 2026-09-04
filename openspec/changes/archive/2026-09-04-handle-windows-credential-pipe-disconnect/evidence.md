@@ -142,3 +142,19 @@ all historical blocking findings are either resolved or superseded with their
 limitations intact, and another old-route acceptance would provide no valid
 current evidence. The change is acceptance-ready for Change Complete with
 `--skip-specs`. Strict selected-change validation and `git diff --check` pass.
+
+## Change Complete
+
+Fresh OpenSpec 1.8.0 completion diagnostics confirmed complete planning, 24
+completed tasks, a skipped specs artifact, zero deltas, strict validity, and
+the accepted supersession review. The owner-authorized canonical archive
+transaction ran once with `--skip-specs` and moved the change to
+`openspec/changes/archive/2026-09-04-handle-windows-credential-pipe-disconnect`
+with `specsUpdated: false`.
+
+The accepted-spec tree remained byte-identical to pre-archive tree
+`10cecec11c17c49f529d5165b61abe94c6c31a83`. Old Task 3.4 was not run; no
+implementation, documentation, roadmap, link, publication, Dagster, credential,
+or Pi package effect occurred. Post-archive strict validation and `git diff
+--check` passed. The pre-existing untracked `dist/osgk-release.tar.gz`
+remained unstaged.
