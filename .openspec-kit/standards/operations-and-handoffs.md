@@ -141,6 +141,29 @@ claim; or a materially incomplete or contradictory packet.
 Preserve the packet's unaffected work. A determination that the governing
 workflow requires to be independent or local remains local.
 
+When external work is incorporated into a durable governed result, preserve
+its material conclusions, reasons, credible alternatives and trade-offs,
+boundaries, deferrals, limitations, applicable owner decisions, and revisit
+conditions to the extent needed for the current decision and reasonably
+foreseeable reuse. Simplify and summarize freely when meaning survives. Do not
+silently change or discard material source reasoning merely because the owning
+artifact should be concise. When current facts, Governance, or an owner
+decision changes an external conclusion, preserve useful unaffected reasoning
+and make the material divergence visible.
+
+Put every current constraint in its normal canonical owner. Separately, before
+finishing durable incorporation, decide proportionately whether those owning
+records preserve the packet's useful source reasoning. If they do, the normal
+records are sufficient and no separate packet needs to be retained. If
+substantial original reasoning would otherwise be expensive to reconstruct,
+or would make the canonical artifact difficult to use if included there,
+preserve the complete curated External Governed Work Packet as a linked,
+attributed, checkpoint-bound, noncanonical source in an existing support or
+reference boundary appropriate to the workflow. Record this lightweight
+choice in the workflow's existing record or support-material decision. Do not
+create a universal packet store, registry, completeness matrix, semantic-diff
+process, fidelity score, transcript archive, or raw chain-of-thought record.
+
 ## Use structured OpenSpec diagnostics
 
 Workflow operators use these commands to establish whether a selected change

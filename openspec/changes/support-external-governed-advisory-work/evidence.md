@@ -306,15 +306,15 @@ Focused evidence:
 **Status:** Pending Change Review stability and explicit owner observation.
 Execution prepared these two short observations but did not run or infer them.
 
-### Codex-first observation
+### Governed-agent-first observation
 
-Ask Codex to use an external owner-operated advisory agent for one eligible
-workflow. Confirm that Codex's entire response is the brief handoff, with no
+Ask the presiding governed agent to use an external owner-operated advisory
+agent for one eligible workflow. Confirm that its entire response is the brief handoff, with no
 owner-only introduction, trailing commentary, Governance footer, or extraction
 instruction. Give that response directly to the external agent. Confirm that
 the agent follows the named skill, self-checks, and returns a valid packet.
-Return it to Codex and observe that Codex checks current and local gaps and
-continues without repeating unaffected reasoning.
+Return it to the presiding governed agent and observe that it checks current
+and local gaps and continues without repeating unaffected reasoning.
 
 ### External-first observation
 
@@ -332,6 +332,16 @@ decisions, local checks, authority boundary, unresolved matters, and
 limitations. Confirm that no prompt file, commit, special publication, lock,
 cleanup, transcript analysis, scorer, or evaluator is required. Record the
 owner's usability and acceptance decision separately; it remains pending.
+
+Also confirm incorporation fidelity proportionately. For substantial external
+work, important conclusions, reasons, alternatives, boundaries, deferrals,
+limitations, applicable owner decisions, and revisit conditions remain
+recoverable. When concise canonical artifacts cannot preserve that useful
+thinking without becoming difficult to use, the complete packet is retained
+as a linked, attributed, checkpoint-bound, noncanonical source while current
+constraints remain in their canonical owners. For one simple result whose
+useful content is fully represented in normal records, confirm that no
+redundant permanent packet is created.
 
 ## External two-route delivery Change Review
 
@@ -598,3 +608,54 @@ OpenSpec 1.8.0 admission, strict validation, 31 focused tests, and
 The planned real-use record does not infer Human Acceptance, and the governed-
 agent-first observation remains pending. No Plan Review finding requires
 another correction.
+
+## External reasoning-preservation delivery evidence
+
+**Result:** Implementation complete within the reviewed scope; Human
+Acceptance remains pending.
+
+Operations now requires faithful incorporation of material external
+conclusions, reasons, alternatives, boundaries, deferrals, limitations,
+applicable owner decisions, and revisit conditions. It separates canonical
+constraints from the proportional source-preservation decision: normal records
+are sufficient for fully incorporated routine work, while substantial source
+reasoning is retained as a linked, attributed, checkpoint-bound,
+noncanonical packet when it would otherwise be costly to reconstruct or would
+overload the canonical owner. The same section prohibits a universal store,
+registry, matrix, semantic comparison, score, transcript archive, or raw
+chain-of-thought record. None of the five workflow skills copies this rule.
+
+The first external-agent-first Roadmap Develop journey is actual real-use
+evidence. The owner began directly with the external advisory agent; it
+inspected exact checkpoint `c6a82de`, performed the eligible architecture and
+portfolio work, and returned a packet. The presiding Roadmap Develop workflow
+qualified current facts, reused the result, and explicitly avoided repeating
+the architecture research, improvement comparison, and strategic reasoning.
+The durable roadmap and architecture brief retained the governing strategy and
+selected deferred ideas. Because substantial additional source thinking would
+otherwise be lost, the complete returned packet is already preserved at
+`roadmaps/references/2026-09-06-cli-experiment-preparation-external-advisory.md`.
+That file identifies its source and checkpoint, is marked noncanonical and
+advisory, and states that the roadmap, approved plans, accepted specifications,
+current owner decisions, and later evidence control.
+
+This episode supports transfer, applicability, incorporation, conditional
+preservation, and non-repetition within its observed conditions. It does not
+infer Human Acceptance or satisfy the separately pending governed-agent-first
+observation. Human Acceptance 1 must also confirm that a simple fully
+incorporated result creates no redundant permanent packet.
+
+The integrated ownership and in-context writing pass found the new rule in one
+place, immediately after applicability and non-repetition. Its two-layer
+decision is explicit without a matrix: canonical constraints always stay with
+their owner; source retention is conditional. The five skills remain thin and
+the owner-facing acceptance language asks for observable recovery and one
+opposite simple case rather than a score or semantic comparison.
+
+Fresh OpenSpec 1.8.0 admission reports healthy Doctor state and passing Apply
+and Archive instruction contracts. Direct delta comparison confirms the
+revised governed-work requirement remains a valid addition with no same-named
+accepted requirement or omitted accepted scenario. Strict validation passes.
+The seven focused files pass 32 of 32 tests, including the new shared-owner,
+conditional-retention, non-retention, and source-reference relationships.
+`git diff --check` passes. Untracked `dist/` remains unrelated and excluded.

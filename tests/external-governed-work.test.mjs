@@ -106,3 +106,25 @@ test('both entry routes avoid prompt transport machinery', async () => {
     /cleanup checkpoint/,
   ]) assert.doesNotMatch(`${operations}\n${gettingStarted}`, retired);
 });
+
+test('Operations owns faithful incorporation and conditional source preservation', async () => {
+  const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  const packetSource = await readFile(
+    'roadmaps/references/2026-09-06-cli-experiment-preparation-external-advisory.md',
+    'utf8',
+  );
+
+  assert.match(operations, /preserve[\s\S]*material conclusions[\s\S]*credible alternatives/);
+  assert.match(operations, /normal\s+records are sufficient[\s\S]*no separate packet needs to be retained/);
+  assert.match(operations, /complete curated External Governed Work Packet[\s\S]*noncanonical source/);
+  assert.match(operations, /Put every current constraint in its normal canonical owner/);
+  assert.doesNotMatch(operations, /fidelity score[\s\S]*SHALL calculate/i);
+
+  assert.match(packetSource, /noncanonical and advisory/);
+  assert.match(packetSource, /Original inspected repository checkpoint/);
+  assert.match(packetSource, /current roadmap owns strategy/);
+  for (const name of eligible) {
+    const skill = await readFile(`.agents/skills/${name}/SKILL.md`, 'utf8');
+    assert.doesNotMatch(skill, /normal records are sufficient/);
+  }
+});
