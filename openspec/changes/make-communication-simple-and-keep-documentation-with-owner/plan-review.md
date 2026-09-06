@@ -105,3 +105,98 @@ Review Finding 1 is **accepted as a blocking plan correction**. The current word
 ## Updated stable result
 
 **Ready.** Feedback Item 1 is implemented and verified. The corrected plan is complete, coherent, owner-readable, roadmap-aligned, and Apply-ready. Execution remains separately authorized and must still satisfy the recorded `make-roadmaps-self-contained` overlap and applicability prerequisite.
+
+## Change Update return: Owner Feedback 4 documentation architecture
+
+- **Source review:** Change Review Stage 2 at successor `ef54ad0`, based on
+  reviewed checkpoint `aaf546c` and unrelated release successor `2589c1b`.
+- **Authority:** The owner directed the bounded correction sequence and
+  explicitly authorized the exception allowing creation of
+  `specs/change-initiation/spec.md` after planning was complete.
+- **Changed protected meaning:** Retire the three-lens taxonomy; organize
+  Documentation by responsibility, requirements, and work; keep universal
+  communication in Governance; move planning-specific owner-readable meaning
+  to Planning; and apply general procedural-writing requirements to humans
+  while reserving state-source machinery for agent or stateful procedures.
+- **Preserved protected meaning:** Correctness/completeness, reader
+  effectiveness, organization/relationships, one reusable owner, justified
+  local consumer material, mandatory producer evaluation, conditional Fresh
+  Reader, assessment-only Feedback, lifecycle/authority boundaries, and Human
+  Acceptance 1 and 2.
+- **Corrected plan paths:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/documentation-management/spec.md`, and the authorized
+  `specs/change-initiation/spec.md`.
+- **Archive applicability:** OpenSpec 1.8.0 reports nine deltas across four
+  capabilities. The three modified documentation-management requirements
+  preserve their complete accepted scenario sets: 17/17, 12/12, and 4/4. The
+  accepted change-initiation requirement cannot retire its obsolete scenario
+  name through `MODIFIED`, so supported `REMOVED` plus `ADDED` operations
+  preserve its six unaffected scenarios and replace only the taxonomy-bound
+  scenario. Strict validation passes.
+- **Evidence effects:** Prior Documentation/Fresh Reader usability evidence is
+  invalidated for reorganized surfaces and changed consumers. Unchanged
+  runtime, roadmap alignment, unrelated Pi limitation, and unaffected behavior
+  evidence remain reusable only where their bases do not change.
+- **Roadmap and risk:** No roadmap-layer effect, external effect, permission
+  change, migration risk, or destructive action. `dist/` remains excluded.
+- **Required review:** Plan Review must independently inspect the whole
+  corrected plan, consumer coverage, minimum-sufficiency alternatives, delta
+  applicability, proof completeness, and the Execute-to-originating-Change-
+  Review return route.
+
+## Plan Review of Owner Feedback 4 correction
+
+- **Entry and coverage:** Automatic return from Change Update checkpoint
+  `94dde35`; bounded, Focused, context-integrated review of the corrected plan
+  and its direct accepted-spec applicability.
+- **Delta result:** OpenSpec 1.8.0 strict validation passes. Direct comparison
+  confirms the three modified documentation-management requirements preserve
+  17/17, 12/12, and 4/4 accepted scenarios. A temporary-copy Archive succeeds
+  with five additions, three modifications, and one removal and leaves neither
+  the retired change-initiation requirement nor the “three lenses” term in the
+  resulting live accepted specifications.
+- **Finding 1 — blocking plan completeness:** The design identifies broad
+  consumer categories and Task 8.1 defers the exhaustive inventory to
+  execution. The owner required the current-worktree search, classification,
+  and explicit per-live-consumer owner/link/local-duty/copied-method/proof
+  decisions before the corrected plan is finalized. The current plan therefore
+  does not yet supply a complete execution contract for the migration.
+- **Disposition and route:** Accept as a bounded plan correction. Change Update
+  must add the proven exhaustive inventory and dispositions to the design,
+  reconcile the task if necessary, and return to this Plan Review. No roadmap,
+  delta, implementation, acceptance, external, permission, or risk meaning
+  changes.
+
+## Bounded Plan Review recheck after inventory correction
+
+- **Correction result:** Finding 1 is resolved. The design now records every
+  live current-worktree consumer found by the required path, heading, anchor,
+  and concept search; classifies canonical owners, distributable consumers,
+  accepted specs, active records/deltas, generated/configured references,
+  tests/fixtures, human guides/indexes, historical evidence, and unrelated
+  text; and gives each live file its canonical target, local duty, removed or
+  changed material, and proof.
+- **Plan coherence:** Proposal, four capability deltas, design, and 30-task
+  ledger agree on the three-part Documentation model, retired taxonomy,
+  Governance and Planning ownership, procedural-writing split, consumer
+  migration, generated synchronization, and acceptance preservation. Twelve
+  correction tasks remain for execution; no planning artifact is missing.
+- **Minimum sufficiency:** Heading-only reordering fails because it leaves
+  duplicated ownership and the extra taxonomy. Splitting Documentation adds
+  navigation and ownership cost without an independent result. The single
+  reorganized standard with one narrow Planning-owned extension is the least
+  elaborate complete result.
+- **Delta applicability:** OpenSpec 1.8.0 reports nine deltas across four
+  capabilities. Direct accepted-scenario comparison and the successful
+  temporary-copy Archive establish that every still-valid scenario survives,
+  the taxonomy-bound change-initiation requirement is explicitly replaced,
+  and no obsolete three-lens term remains in the resulting live accepted specs.
+- **Evidence and acceptance:** The planned structural and fixture checks are
+  proportionate to the ownership, navigation, procedure, and preserved-risk
+  claims. Producer and Fresh Reader evidence must be repeated only for changed
+  surfaces. Human Acceptance 1 and 2 remain pending and cannot be inferred.
+- **Roadmap and route:** Item 4 remains aligned with no roadmap-layer effect.
+  The corrected plan is stable and Apply-ready. The owner's exact sequence
+  authorizes Change Execute, followed by automatic return to the originating
+  Change Review; execution grants no acceptance, archive, push, publication,
+  or unrelated `dist/` authority.

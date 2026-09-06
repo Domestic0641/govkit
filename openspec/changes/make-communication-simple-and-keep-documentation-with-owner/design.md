@@ -102,7 +102,121 @@ The two adopted improvement packets remain the canonical advisory evidence for t
 
 1. Recheck the settled `make-roadmaps-self-contained` result and accepted Roadmap Develop specification before editing shared surfaces.
 2. Update canonical owners first, then thin triggers and directly affected consumers.
-3. Synchronize the managed root copy and update the three accepted behavior deltas through normal completion later.
+3. Synchronize the managed root copy and update the accepted behavior deltas through normal completion later.
 4. Validate focused contracts and apply the new producer check to this change's own substantial writing.
+
+## Owner Feedback 4 correction
+
+### 6. Organize Documentation by responsibility, requirements, and work
+
+Keep one Documentation standard and make its top-level flow recognizable as:
+
+1. decide what durable documentation is required, for whom, and where it belongs;
+2. apply the requirements for correct, usable, well-related durable documents;
+3. plan, produce, evaluate, correct, and verify the result.
+
+Retire “three lenses” as a named intermediate taxonomy. Planning and assessment
+invoke all applicable Documentation requirements directly, which must still
+cover factual completeness, reader effectiveness, and organization and
+relationships. Governance remains the sole owner of universal clear
+communication; Documentation references it and owns only durable-document
+selection, structure, relationships, production, and evaluation consequences.
+
+Move the complete planning-specific owner-readable contract to
+`planning-and-exploration.md`. Plan Review links there for practical outcome,
+boundaries, authority, risk, acceptance, decision, protected meaning, and
+correction-route comprehension, while applying Documentation for general
+durable-document quality. Replace the agent-only procedure rule with a general
+followable-procedure rule covering ordered actions, decisions, criteria,
+outcomes, and stops. Keep authoritative state source, precedence,
+reconstruction/requalification, and missing/conflicting/stale-state behavior
+as a narrow extension for agent or stateful procedures.
+
+The complete live-consumer inventory covers the managed kernel and Governance;
+Documentation, Planning, review, and map standards; human entry points; the
+eight named lifecycle/support skills; governance-qualification source and
+generated outputs; accepted specifications and active deltas; and the focused
+documentation, Fresh Reader, planning-readability, ownership, link, and
+generation tests. Historical archived evidence remains immutable unless a link
+is an active navigation dependency. Each live consumer keeps only its trigger,
+action, consequence, timing, evidence location, or stop and links to the
+correct owner.
+
+Alternatives rejected: heading-only reordering leaves conflicting ownership
+and the obsolete taxonomy; splitting Documentation into several standards adds
+navigation and ownership cost without an independent outcome.
+
+### Corrected Documentation Plan
+
+- **Canonical standards — `UPDATE`:** Reorganize `documentation.md`; move the
+  planning-specific contract to `planning-and-exploration.md`; retain
+  Governance's complete communication rule without a second clarity checklist.
+- **Live consumers — `UPDATE`:** Repair every live anchor and ownership link in
+  the managed kernel, standards, eight skills, human guides/indexes, and
+  governance-qualification source. Regenerate derived qualification outputs.
+- **Accepted behavior — `UPDATE`:** Modify the complete affected accepted
+  requirements through `documentation-management` and `change-initiation`
+  deltas, preserving every still-valid scenario.
+- **Tests — `UPDATE`:** Add live-reference, canonical-owner, retired-concept,
+  planning-owner migration, human-versus-stateful procedure, thin Manage
+  Documentation, reusable-owner, producer/Fresh Reader, generation, link, and
+  three-part organization checks. Prefer structural behavior over exact prose.
+- **Archives and `dist/` — `NONE`:** Preserve historical evidence and the
+  unrelated release archive unless active-link evidence requires a narrow
+  compatibility action.
+
+The producer evaluation remains mandatory for covered substantial writing;
+Fresh Reader remains conditional; later owner counterevidence can invalidate
+an affected usability result; Feedback alone grants no edit authority; Human
+Acceptance 1 and 2 remain pending.
+
+### Exhaustive current-worktree consumer inventory
+
+Repository search covered the Documentation path, every current heading and
+anchor, and all named concepts being removed or relocated. The following is
+the complete live disposition. “Remove” means copied generic method or obsolete
+taxonomy only; every listed local duty remains.
+
+| File | Classification | Canonical target and local responsibility | Remove or change | Proof |
+| --- | --- | --- | --- | --- |
+| `.openspec-kit/standards/documentation.md` | Canonical owner | Own the three-part durable-document contract, reusable ownership, followable procedures, and production/evaluation | Remove three-lens taxonomy, universal clarity restatement, and second planning contract | Organization, owner, retired-term, procedure, and link tests |
+| `.openspec-kit/GOVERNANCE.md` | Canonical owner and consumer | Own universal clear communication; link durable work to Documentation requirements | Replace removed writing anchor; copy no Documentation method | Canonical-owner and Markdown-anchor tests |
+| `.openspec-kit/standards/planning-and-exploration.md` | Canonical owner and consumer | Own planning-specific owner-readable meaning and correction route; invoke general Documentation requirements | Add the moved contract; avoid a second writing method | Planning-readability fixtures and owner test |
+| `.openspec-kit/standards/review-and-response.md` | Active distributable consumer | Apply Documentation requirements to review/acceptance scope | Point broad references to the current requirements/evaluation owner | Live-reference and link tests |
+| `.openspec-kit/standards/documentation-map.md` | Active distributable consumer | Supply concrete placement defaults to the responsibility decision | Update terminology/anchors only; copy no decision method | Map and link tests |
+| `.openspec-kit/templates/agents-block.md` | Active distributable consumer | Keep the always-loaded substantial-communication trigger and durable-document invocation | Replace the removed writing anchor; no copied checklist | Managed synchronization, size, owner, and link tests |
+| `AGENTS.md` | Synchronized active consumer | Match the managed template exactly for the same trigger/invocation | Same synchronized anchor-only change | Managed synchronization and size tests |
+| `.openspec-kit/README.md` | Human guide/index | Orient installed users and link the whole Documentation standard or human guide | Update stale terminology only | Human-readability and link tests |
+| `docs/README.md` | Human guide/index | Route source maintainers to the complete Documentation standard | Keep whole-standard link unless navigation evidence needs a focused section | Index and link tests |
+| `.openspec-kit/docs/documentation-management.md` | Human guide | Explain the two routes, approval boundary, and project-versus-Kit ownership | Remove any operational taxonomy or method copied from the standard | Human-readability, route, and thin-guide tests |
+| `.agents/skills/osgk-manage-documentation/SKILL.md` | Active distributable consumer | Retain standalone eligibility, read-only start, scope/authority gates, stable-packet timing, comments, batching, writes, validation, checkpoint, and stops; invoke responsibility, requirements, and evaluation owners | Remove three-lens language and copied neighborhood/reader methodology | Thin-consumer and Fresh Reader tests |
+| `.agents/skills/osgk-change-initiate/SKILL.md` | Active distributable consumer | Invoke documentation responsibility planning and producer evaluation; retain initiation timing/task consequence | Replace old plan/evaluation anchors and taxonomy | Change-initiation fixtures and live-reference test |
+| `.agents/skills/osgk-change-update/SKILL.md` | Active distributable consumer | Invoke the same planning/evaluation rules for corrected plans; retain Update authority and return route | Replace old anchors only | Update/reference and planning-readability tests |
+| `.agents/skills/osgk-change-execute/SKILL.md` | Active distributable consumer | Apply the Documentation Plan and producer evaluation during delivery | Replace old anchors; keep execution timing/evidence consequence | Execution/reference and producer tests |
+| `.agents/skills/osgk-plan-review/SKILL.md` | Active distributable consumer | Apply general Documentation requirements and the Planning-owned owner-readable contract | Remove lens and Documentation planning-owner references | Planning-owner migration fixtures and link tests |
+| `.agents/skills/osgk-change-review/SKILL.md` | Active distributable consumer | Assess delivered documentation against all applicable requirements | Remove lens taxonomy and use the evaluation owner | Retired-concept, review, and live-reference tests |
+| `.agents/skills/osgk-roadmap-develop/SKILL.md` | Active distributable consumer | Invoke producer evaluation before handoff and currentness when needed | Replace evaluation/currentness anchors; retain local stop | Roadmap authoring and link tests |
+| `.agents/skills/osgk-change-complete/SKILL.md` | Active distributable consumer | Check accuracy/currentness before synchronization/archive | Point to the stable requirement subsection | Completion/reference tests |
+| `.openspec-kit/config/governance-qualification/rules.json` | Generated/configured source | Keep the Documentation Plan lookup at the new canonical planning subsection | Update `source` and `nextLookup`; no independent policy edit | Canonical generator/check plus locator resolution |
+| `.openspec-kit/config/governance-qualification/rules.generated.json` | Generated output | Reflect `rules.json` exactly | Regenerate; never hand-maintain policy | Generated synchronization and locator tests |
+| `.openspec-kit/docs/generated/governance-qualification-rules.md` | Generated human output | Present the regenerated lookup | Regenerate from source | Generated synchronization and Markdown-link tests |
+| `openspec/specs/documentation-management/spec.md` | Accepted specification | Own durable-document behavior, standalone assessment, producer/Fresh Reader separation, and Planning ownership boundary | Retire lens dependency and duplicate clarity/planning ownership through active delta | Strict validation and direct archive comparison |
+| `openspec/specs/change-initiation/spec.md` | Accepted specification | Require planning to apply all relevant Documentation requirements and preserve documentation-plan task flow | Replace the taxonomy-bound requirement/scenario through supported remove/add operations | Strict validation, temporary Archive, and scenario comparison |
+| Active `specs/documentation-management/spec.md` | Active change delta | Modify all affected accepted requirements with complete still-valid scenarios | Replace taxonomy and duplicated owners | Strict validation and 17/17, 12/12, 4/4 comparison |
+| Active `specs/change-initiation/spec.md` | Active change delta | Replace the taxonomy-bound requirement while preserving six unaffected scenarios | Authorized new delta; remove old requirement and add current contract | Strict validation and temporary Archive result |
+| Active `proposal.md`, `design.md`, and `tasks.md` | Active change planning record | Preserve the corrected outcome, decisions, inventory, delivery work, proof, and acceptance | Reconcile prior preserve-by-default assumptions | Plan coherence and task-progress checks |
+| Active `plan-review.md`, `findings.md`, and `evidence.md` | Active change review/evidence record | Preserve historical observations plus current correction, applicability, evidence invalidation, and route | Do not rewrite prior history as current truth | Record inspection and checkpoint history |
+| `tests/documentation-human-readability.test.mjs` | Automated test | Prove three-part organization, durable-document clarity application, and human guide usability | Replace old heading/prose assumptions | Focused test run |
+| `tests/fresh-reader-conditional.test.mjs` | Automated test | Preserve mandatory producer evaluation, conditional reader, rerun/counterevidence, and authority boundaries | Point to the reorganized evaluation section | Focused test run |
+| `tests/planning-artifact-readability.test.mjs` | Automated test | Prove one Planning-owned contract and preserve opaque/technical/small-edit fixtures and correction routing | Remove Documentation as the planning-specific owner | Focused test run |
+| `tests/simple-communication-ownership.test.mjs` | Automated test | Prove Governance/Documentation/Planning ownership and consumer/task behavior | Replace old anchor and taxonomy assertions | Focused test run |
+| `tests/simple-communication-ownership-fixtures.json` | Automated fixture | Preserve distinct consumer, reference-only, local duty, prerequisite, synchronized-copy, and unrelated-edit cases | Update owner/target labels only where changed | Fixture-driven test run |
+
+The search also found the term or path in archived OpenSpec changes, archived
+roadmap references, and archived improvement evidence. Those are historical
+records, not live consumers, and remain immutable by default. Incidental prose
+that merely names `documentation.md` without depending on its rules or anchors
+is unrelated/non-consumer text and receives no migration task. `dist/` remains
+excluded as unrelated release output.
 
 Rollback is a normal source revert before acceptance. No data, external system, credential, deployment, or irreversible migration is involved.

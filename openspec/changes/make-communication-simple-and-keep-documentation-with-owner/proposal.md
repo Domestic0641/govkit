@@ -10,6 +10,8 @@ OSGK's existing clarity and documentation-ownership rules can still allow substa
 - Add the missing Roadmap Develop authoring trigger before a new or materially revised roadmap result enters review; reuse existing producer and reviewer hooks elsewhere.
 - Improve conditional Fresh Reader questions for practical comprehension while preserving conditional dispatch, advisory scope, existing profiles, and distinct Human Acceptance.
 - Treat later owner evidence that the same passage was materially hard to understand as counterevidence to its earlier usability pass without invalidating unrelated technical or governance evidence.
+- Reorganize the Documentation standard around deciding documentation responsibility, applying durable-document requirements, and producing and verifying the result.
+- Retire the separate “three lenses” taxonomy while preserving its correctness, reader-effectiveness, and document-relationship coverage; move planning-specific owner-readable meaning to Planning and generalize procedural-writing requirements without imposing agent-state machinery on human procedures.
 
 ## Capabilities
 
@@ -22,13 +24,15 @@ None.
 - `governed-work`: Strengthen the canonical substantial-communication behavior and keep the managed root trigger thin and always available.
 - `documentation-management`: Operationalize the simpler-faithful producer challenge, canonical-owner and directly affected consumer decisions, delivery-task flow, conditional reader questions, review diagnostics, and later owner counterevidence.
 - `roadmap-development`: Require Roadmap Develop Authoring to apply the canonical in-context writing check before review handoff while preserving protected strategy and existing correction routes.
+- `change-initiation`: Make documentation planning apply all relevant Documentation requirements directly instead of the retired three-lens taxonomy.
 
 ## Impact
 
 - **Governance and entry point:** `.openspec-kit/GOVERNANCE.md`, `.openspec-kit/templates/agents-block.md`, and its synchronized root `AGENTS.md` copy.
 - **Documentation behavior:** `.openspec-kit/standards/documentation.md` and, only if current owner guidance would otherwise become inaccurate, `.openspec-kit/docs/documentation-management.md`.
 - **Workflow behavior:** `.agents/skills/osgk-roadmap-develop/SKILL.md`; other lifecycle skills change only if direct inspection proves an actual stale restatement or missing local duty.
-- **Specifications and tests:** The three modified accepted capabilities and focused communication, documentation, managed-copy, distribution, link, and Fresh Reader contract checks.
+- **Specifications and tests:** The four modified accepted capabilities and focused communication, documentation, managed-copy, distribution, link, and Fresh Reader contract checks.
+- **Correction expansion:** The accepted `change-initiation` documentation-planning contract, Planning's owner-readable contract, all live Documentation anchors and consumers, governance-qualification source/generated outputs, and structural ownership/procedure tests.
 - **Dependency:** `make-roadmaps-self-contained` currently awaits Change Review and touches Roadmap Develop. Before execution changes that shared surface, recheck its settled result and refresh only affected applicability and overlap evidence.
 - **Compatibility:** No lifecycle authority, Explore stance, Fresh Reader profile, approval, acceptance, or justified local repetition semantics change.
 
