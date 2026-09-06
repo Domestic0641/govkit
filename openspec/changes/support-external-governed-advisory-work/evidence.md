@@ -71,6 +71,10 @@ repeated semantic review.
 Roadmap Develop Review. Execution prepared this material but did not run or
 claim the observation.
 
+The earlier delivery evidence is preserved for unaffected surfaces. Review
+Finding 1 invalidates only the checkpoint-publication and ready-handoff claim;
+the corrected tasks must update and recheck that behavior before acceptance.
+
 ### Representative request
 
 `Review roadmap X using an external owner-operated advisory agent.`
@@ -83,8 +87,10 @@ claim the observation.
 - Exact inspected Git checkpoint: commit containing the qualified target.
 - Required reading: root `AGENTS.md`, the shared Operations procedure, the
   actual Roadmap Develop skill, and its triggered sources.
-- Boundaries: read-only advice; no repository mutation, lifecycle claim,
-  Stage 2 decision, acceptance, checkpoint, push, or publication authority.
+- Boundaries: the external agent has read-only advice authority and no
+  repository mutation, lifecycle, Stage 2, acceptance, checkpoint, push, or
+  publication authority. Codex may publish only through an exact approved or
+  preauthorized route.
 - Return: completed External Governed Work Packet.
 
 ### Packet-return checklist

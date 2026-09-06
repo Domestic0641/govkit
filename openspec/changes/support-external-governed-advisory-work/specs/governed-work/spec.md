@@ -59,9 +59,16 @@ same decision when current Governance accepts the decision source and the
 owner directs continuation using the packet. Codex SHALL NOT ask the owner to
 repeat an unchanged decision solely because it occurred externally. The
 packet alone SHALL NOT manufacture authority. Formal reliance SHALL require an
-identifiable externally visible checkpoint; local-only relevant state SHALL
-use an already-supported frozen snapshot route when applicable or wait for an
-externally inspectable checkpoint, without automatic push or publication.
+identifiable externally visible checkpoint. When the governed checkpoint is
+not yet visible, Codex SHALL either request owner permission for the exact
+push or reuse an explicit owner-preauthorized commit, push, verify, and handoff
+sequence. It SHALL qualify the remote and ref, apply existing Git and
+external-effect safeguards, push only the exact governed checkpoint, verify
+that commit is externally inspectable, and only then provide the final
+handoff. Failure or mismatch SHALL stop before handoff. The external advisory
+agent SHALL receive no mutation or publication authority. Local-only relevant
+state SHALL otherwise use an already-supported frozen snapshot route when
+applicable or wait for an externally inspectable checkpoint.
 
 #### Scenario: Owner selects the external route
 - **WHEN** an eligible governed workflow has substantial read-only cognitive work and the owner selects an external owner-operated advisory agent
@@ -77,7 +84,15 @@ externally inspectable checkpoint, without automatic push or publication.
 
 #### Scenario: Relevant state is not externally inspectable
 - **WHEN** material target state exists only in an unpushed or dirty local worktree and no supported frozen snapshot exposes it safely
-- **THEN** formal external reliance waits without granting automatic publication authority
+- **THEN** Codex requests exact publication authority or uses an applicable preauthorized sequence, and otherwise formal external reliance waits
+
+#### Scenario: Owner separately approves the push
+- **WHEN** Codex has prepared the handoff but the qualified governed checkpoint is not externally visible and no push authority exists
+- **THEN** Codex presents the exact remote, ref, checkpoint, and publication effect, then pushes, verifies, and provides the handoff only after owner approval
+
+#### Scenario: Owner preauthorizes publication and handoff
+- **WHEN** the owner directs the exact commit, push, verify, and handoff sequence against a qualified remote and ref
+- **THEN** Codex performs that sequence without another confirmation and stops before handoff if the push or visibility check fails
 
 #### Scenario: Packet is mistaken for authority
 - **WHEN** a returned packet records advice or an alleged owner decision but current Governance cannot establish applicable authority

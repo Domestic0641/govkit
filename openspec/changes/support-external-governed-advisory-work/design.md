@@ -41,12 +41,13 @@ than representing it as an internally isolated reviewer run.
 - No invocation automation, API, provider or model routing, subscription or
   pricing logic, orchestration, registry, lifecycle database, generic task
   contract, typed result schema, copied skill, workflow graph, CLI command,
-  branch management, push, telemetry, transcript capture, evaluation platform,
+  branch management, automatic or force-push behavior, telemetry, transcript capture, evaluation platform,
   broad test refactor, or sixth eligible workflow.
 - No promise that private, dirty, unpushed, runtime-only, or otherwise local
   evidence is externally visible.
 - No transfer of Governance qualification, mutation authority, Stage 2,
-  acceptance, checkpointing, publication, or another governed effect.
+  acceptance, checkpointing, publication, or another governed effect to the
+  external advisory agent.
 
 ## Decisions
 
@@ -71,6 +72,16 @@ checkpoint, and target; tell the agent to read root `AGENTS.md`, the shared
 rule, the actual skill, and that skill's triggered sources; perform the
 eligible read-only work; avoid mutation and authority claims; and return the
 packet. The prompt does not summarize the skill.
+
+If the checkpoint is not externally visible, use one of two authority routes.
+By default, prepare the handoff and ask the owner for the exact push. When the
+owner already authorized the exact commit, push, verify, and handoff sequence,
+continue without another prompt. In both routes, qualify the existing remote
+and ref, apply current Git and external-effect safeguards, push only the
+governed checkpoint, verify that exact commit is externally inspectable, and
+then provide the final handoff. A failed or mismatched push stops before
+handoff. This is an owner-controlled publication effect, not push automation or
+authority for the external agent.
 
 ### Use one Markdown packet with a fixed envelope and free-form result
 
@@ -155,8 +166,9 @@ contradiction reopens the affected conclusion only. Private state is not
 published merely to make the external view complete.
 
 This mechanism is necessary because an exact GitHub checkpoint cannot contain
-uncommitted, unpublished, private, or runtime-only evidence. Automatic push
-was rejected because external publication is a separate owner effect.
+uncommitted, unpublished, private, or runtime-only evidence. Unapproved push
+remains prohibited because publication is a separate owner effect; the two
+explicit authority routes avoid an unusable handoff without hiding that effect.
 
 ## Risks / Trade-offs
 
@@ -168,6 +180,9 @@ was rejected because external publication is a separate owner effect.
   shared owner and require the real-use observation to detect repetition.
 - **The external agent may miss local-only facts** -> Require the proportional
   local gap check and preserve private-state boundaries.
+- **Publication could target the wrong state or ref** -> Require exact owner
+  authority, remote and ref qualification, exact-checkpoint push, and a
+  visibility check before handoff; stop on mismatch or failure.
 - **Review terminology could imply a new isolated-review mode** -> Keep human
   entry presided locally, describe external work as prior work, reuse contained
   inputs where applicable, and record the source truthfully.

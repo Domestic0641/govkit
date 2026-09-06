@@ -15,6 +15,10 @@ pay for Codex to reconstruct the same investigation, planning, or review.
   read-only and no-authority boundary, returned work packet, local gap checks,
   preserved owner decisions, and the rule against repeating unaffected
   cognitive work.
+- Let Codex publish the exact governed checkpoint before the handoff when the
+  owner approves that push separately or preauthorizes the exact
+  commit-to-handoff sequence; verify external visibility before returning the
+  handoff.
 - Add one simple Markdown packet template with a fixed provenance and
   responsibility envelope and a free-form workflow result.
 - Amend the canonical review-mode rule narrowly so an applicable returned
@@ -61,7 +65,8 @@ The change affects the shared operations/handoff and review standards, five
 OSGK skills, one installed Markdown template, the existing Getting Started
 guide, and the accepted behavior specifications named above. It adds no
 runtime dependency, executable interface, automatic external effect, or
-roadmap lifecycle effect. The active deterministic Governance automation
+roadmap lifecycle effect. It adds one owner-controlled publication effect
+through existing Git and remote-safety rules. The active deterministic Governance automation
 roadmap remains unchanged: its typed `plan-review.preflight` contract and CLI
 experiments are related future work, not prerequisites or scope for this
 manual protocol.
@@ -84,6 +89,8 @@ distribution-boundary checks, repository tests only where a changed source or
 ownership contract makes them applicable, and `git diff --check`. Expected:
 the change remains Apply-ready, all links resolve, distributed files stay
 inside the existing payload boundary, and no unrelated files are included.
+Focused checks also confirm that publication requires exact authority and that
+the handoff follows successful external-visibility verification.
 
 ### Automated Evidence 3: Producer self-correction is recorded
 
@@ -110,6 +117,13 @@ truthfully, performs only necessary local-gap inspection, does not redispatch
 or repeat the semantic review, and carries the result through presiding Stage
 2. Any review-record effect, overlap, and checkpoint must pass that workflow's
 existing authority and safety gates.
+
+When the checkpoint is not yet externally visible, observe one of the two
+approved routes: Codex requests permission for the exact push, or reuses an
+owner-preauthorized commit, push, verify, and handoff sequence. In either
+case, Codex qualifies the remote and ref, pushes only the governed checkpoint,
+verifies that exact commit is externally inspectable, and then provides the
+handoff. The external agent receives no mutation or publication authority.
 
 Acceptance observes whether the handoff stayed brief, the external agent could
 follow the canonical skill, the packet was sufficient, Codex checked material

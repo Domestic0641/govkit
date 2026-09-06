@@ -149,3 +149,20 @@ The corrected plan is complete, coherent, Apply-ready, and stable. Plan Review
 authorizes no implementation, roadmap mutation, external agent use,
 acceptance, push, publication, or completion. Change Execute requires a new
 qualified owner invocation.
+
+## Post-delivery correction return
+
+Change Review Finding 1 identified a checkpoint-visibility contradiction in
+the delivered route. The owner confirmed this protected-meaning correction:
+Codex either asks for the exact push after preparing a handoff or reuses an
+explicitly preauthorized commit, push, verify, and handoff sequence. Existing
+remote/ref qualification, Git and external-effect safeguards, exact-checkpoint
+scope, and failure stops remain. The external advisory agent remains read-only
+and receives no publication authority.
+
+Change Update revised `proposal.md`, `design.md`, the `governed-work` delta,
+`tasks.md`, `findings.md`, and `evidence.md`. It preserved the five-workflow
+boundary, shared ownership, packet, review composition, non-repetition rules,
+and prior evidence outside the affected publication claim. The correction
+adds three bounded implementation tasks and returns automatically to Plan
+Review; this section does not declare the corrected plan stable.

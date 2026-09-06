@@ -30,3 +30,9 @@
 - [x] 5.2 Run the focused documentation, review-selection, distribution, and any directly affected governance contract tests; run the complete existing suite only if changed shared surfaces or test dependencies make it necessary. Record commands, claims, results, and limitations in `evidence.md`.
 - [x] 5.3 Run fresh exact-version OpenSpec admission, direct delta-to-accepted-spec applicability comparison, strict change validation, focused link and structure checks, and `git diff --check`; record the results and any unchanged unrelated `dist/` dirt.
 - [x] 5.4 Prepare the representative Roadmap Develop Review acceptance materials in `evidence.md`: the brief prompt, exact-checkpoint fields, packet-return checklist, local-gap questions, truthful source-recording check, Preflight and Stage 2 observation points, no-redispatch/non-repetition check, authority and overlap prerequisites, and result placeholders. Do not run or record the observation in the task ledger; after implementation review is stable, Change Review presents Human Acceptance 1 and the separately qualified Roadmap Develop Review supplies the actual observation.
+
+## 6. Publish an externally inspectable checkpoint only with exact authority
+
+- [ ] 6.1 Update the shared Operations procedure so an unavailable checkpoint uses either a separate exact push approval or an already-authorized commit, push, verify, and handoff sequence; retain remote/ref qualification, exact-path and Git safeguards, failure stops, and the external agent's read-only boundary.
+- [ ] 6.2 Update only the focused source test and owner example needed to protect and explain the two authority routes, successful visibility check before handoff, and no external-agent publication authority.
+- [ ] 6.3 Re-run the affected focused checks and update delivery evidence without repeating unchanged proof.
