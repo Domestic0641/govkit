@@ -737,3 +737,48 @@ obligations remain valid.
 - Automated Evidence 1–6 is supported within the recorded conditions. Human
   Acceptance 1 and 2 remain accepted. No acceptance or proof gap remains for
   this change.
+
+## Completion partial-failure evidence
+
+- `openspec archive make-communication-simple-and-keep-documentation-with-owner
+  --json --yes` succeeded exactly once without warnings. It archived the change
+  as `2026-09-06-make-communication-simple-and-keep-documentation-with-owner`
+  and synchronized eight accepted capability specifications with 10 additions,
+  3 modifications, and 1 removal.
+- The active change is absent and the dated archive is present. The authorized
+  roadmap effect was applied: Item 4 is Done, Item 5 is Ready, and the next
+  action points to owner-authorized Change Initiate for Item 5 without starting
+  it.
+- Post-archive strict validation passed for all 20 accepted specifications.
+- Post-archive focused validation failed 28/31 because three assertions in
+  `tests/documentation-target-review.test.mjs` still read delta specifications
+  from the now-absent active-change path. The exact failing groups are Plan
+  Review, Change Review, and Roadmap Review. This invalidates the completion
+  checkpoint even though those assertions passed before archive.
+- `git diff --check` also reports a new blank line at EOF in each of the eight
+  accepted specifications written by the archive transaction.
+- Completion stopped after recording this partial state. No test-path repair,
+  accepted-spec formatting edit, destructive archive rollback, commit, push,
+  publication, or Item 5 initiation was performed.
+
+## Authorized completion recovery and final result
+
+- **Authority:** The owner explicitly approved the bounded post-archive
+  recovery, then directed completion after an interrupted turn.
+- **Recovery:** Retargeted the three scenario groups in
+  `tests/documentation-target-review.test.mjs` from the retired active-delta
+  paths to their permanent accepted specifications. Removed only the extra EOF
+  blank line introduced by Archive in each of the eight synchronized accepted
+  specs; no normative text changed.
+- **Focused result:** The requested producer, Plan Review, Change Review,
+  Roadmap Review, Improvement Capture, and shared Review & Response proof passed
+  8/8 from permanent post-archive sources.
+- **Complete-suite result:** 189/190 passed after archive. The sole failure is
+  the previously accepted, unrelated Pi temporary-fixture inability to resolve
+  `node_modules/jiti/lib/jiti.mjs`.
+- **Archive result:** OpenSpec archived the change successfully with 10
+  additions, 3 modifications, and 1 removal across eight accepted capability
+  specifications. The active change is absent and the dated archive is present.
+- **Roadmap result:** Item 4 is Done and links to this archive. Dependent Item 5
+  is Ready, and the next-action pointer names owner-authorized Change Initiate
+  without initiating it.

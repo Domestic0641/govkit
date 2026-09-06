@@ -40,7 +40,7 @@ test('shared Stage 1 owns target-sensitive documentation review and role separat
 
 test('Plan Review rejects each requested prospective and artifact defect', async () => {
   const [spec, skill] = await Promise.all([
-    read('openspec/changes/make-communication-simple-and-keep-documentation-with-owner/specs/plan-review/spec.md'),
+    read('openspec/specs/plan-review/spec.md'),
     read('.agents/skills/osgk-plan-review/SKILL.md'),
   ]);
   assert.match(spec, /plan materially changes reusable knowledge but omits one directly affected consumer[\s\S]+rejects the Documentation Plan as incomplete/);
@@ -51,7 +51,7 @@ test('Plan Review rejects each requested prospective and artifact defect', async
 
 test('Change Review rejects each requested delivery and conformity defect', async () => {
   const [spec, skill] = await Promise.all([
-    read('openspec/changes/make-communication-simple-and-keep-documentation-with-owner/specs/change-review/spec.md'),
+    read('openspec/specs/change-review/spec.md'),
     read('.agents/skills/osgk-change-review/SKILL.md'),
   ]);
   assert.match(spec, /all planned documentation tasks are checked but one consumer repeats most of its canonical owner's procedure[\s\S]+fails the normative delivered-documentation assessment/);
@@ -62,7 +62,7 @@ test('Change Review rejects each requested delivery and conformity defect', asyn
 
 test('Roadmap Review rejects copied support reasoning and owner-opaque strategy', async () => {
   const [spec, skill] = await Promise.all([
-    read('openspec/changes/make-communication-simple-and-keep-documentation-with-owner/specs/roadmap-development/spec.md'),
+    read('openspec/specs/roadmap-development/spec.md'),
     read('.agents/skills/osgk-roadmap-develop/SKILL.md'),
   ]);
   assert.match(spec, /reasoning is copied into roadmap or support surfaces despite a complete canonical owner elsewhere[\s\S]+relationship defect/);

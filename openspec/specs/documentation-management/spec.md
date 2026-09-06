@@ -197,53 +197,43 @@ and effectiveness of project documentation without starting a change
 lifecycle. It SHALL support one document, one topic or feature across related
 documents, one bounded documentation area, or a named whole-repository
 assessment. Every invocation SHALL begin with read-only discovery, assessment,
-and recommendation. For every substantial assessment, including a
-whole-repository sweep, the governing agent SHALL use one ordered “Evaluating
-and correcting writing” procedure: apply the three lenses and a same-context
-pass; use that result to decide whether independent reading is necessary; run
-one selected Fresh Reader or record a skip; and disposition findings through
-the governing workflow. It SHALL dispatch one context-isolated Fresh Reader
-only when the stable documentation packet contains materially new or rewritten
-owner guidance, route- or permission-heavy agent instructions, a bounded
-journey through supplied passages and links whose navigation is itself the
-comprehension risk, or unresolved high-risk density. When selected, the reader
-SHALL run after the packet is stable and before the recommendation report.
-Comment disposition, recommendation and pathway, and exact owner
-approval when implementation is selected SHALL follow. Approved prompt-driven
-implementation then proceeds through validation and checkpoint without a
-second reader call unless a material-change rerun condition is met.
+and recommendation. For every substantial assessment, the governing agent
+SHALL apply all relevant Documentation requirements and the canonical
+production/evaluation process to the smallest complete related-document set.
+It SHALL use the producer result to decide whether independent reading is
+necessary, run one selected Fresh Reader or record a skip, and disposition
+findings through the governing workflow.
 
-Assessment SHALL apply all three lenses together unless an explicit owner
-constraint narrows them: completeness and correctness; writing quality and
-audience effectiveness; and organization and document relationships. The
-standard SHALL link each lens to its owning guidance. A narrowed assessment
-SHALL still report a material safety, permission, or factual defect as outside
-scope.
+The skill SHALL dispatch one context-isolated Fresh Reader only when the stable
+packet contains materially new or rewritten owner guidance, route- or
+permission-heavy agent instructions, a bounded journey through supplied
+passages and links whose navigation is itself the comprehension risk, or
+unresolved high-risk density. When selected, the reader SHALL run after the
+packet is stable and before the recommendation report. Comment disposition,
+recommendation and pathway, and exact owner approval when implementation is
+selected SHALL follow. Approved prompt-driven implementation then proceeds
+through validation and checkpoint without a second reader call unless a
+material-change rerun condition is met.
 
-Stopping after assessment and recommendation SHALL remain the normal read-only
-outcome, not a separate mode. The assessment SHALL retain passage-specific
-observations for every document or skill claimed as deeply reviewed and SHALL
-NOT substitute generic writing qualities for observations on actual passages.
-
-For every document or skill claimed as deeply reviewed, the assessment SHALL
-record either an actionable writing finding or a concise passage-specific pass
-observation naming the intended reader, purpose, actor, action, next step,
-terminology, and relevant document relationship. A generic list of writing
-qualities SHALL NOT establish that the lens was applied. The same-context
-editorial pass SHALL address observable clarity and organization defects using
-the governing context before isolated reading is considered.
+An explicit owner constraint MAY narrow the applicable requirements. A
+narrowed assessment SHALL still report a material safety, permission, or
+factual defect as outside scope. Stopping after assessment and recommendation
+SHALL remain the normal read-only outcome. For every document or skill claimed
+as deeply reviewed, the assessment SHALL record either an actionable finding
+or a concise passage-specific pass observation naming the intended reader,
+purpose, actor, action, next step, terminology, and relevant document
+relationship. Generic quality labels SHALL NOT substitute for observations on
+actual passages.
 
 When a Fresh Reader is selected, its restricted packet SHALL contain only the
-intended audience and task, risk-specific comprehension questions prepared by
-the governing agent, actual stable passages and directly necessary links,
-explicit scope constraints, and references to applicable writing rules plus
-any reader-specific criteria. The governing
-agent SHALL evaluate every comment against the passages, standards, project
-facts, and owner scope. A finding is material only when it identifies an
-observable comprehension failure or violated writing rule. If an isolated
-reader is unavailable, the governing agent SHALL record that the independent
-check was skipped and state the limitation; it SHALL NOT substitute another
-same-context reread as Fresh Reader evidence.
+intended audience and task, risk-specific questions, stable passages and
+directly necessary links, explicit scope constraints, and references to
+applicable requirements plus reader-specific criteria. The governing agent
+SHALL evaluate every comment against the passages, standards, project facts,
+and owner scope. A finding is material only when it identifies an observable
+comprehension failure or violated requirement. If the reader is unavailable,
+the governing agent SHALL record the skipped check and limitation without
+substituting another same-context reread as Fresh Reader evidence.
 
 The reader SHALL remain advisory. The governing agent SHALL reject or properly
 route any recommendation that would change approved intent, requirements,
@@ -255,13 +245,12 @@ The recommendation report SHALL identify each deficiency's evidence,
 applicable standard, consequence, exact improvement, affected relationships,
 and proof; group work into the smallest coherent batches; and identify exact
 scope, dependencies, safe sequence, and one implementation pathway. It SHALL
-remain the complete proposed change set, preserve deficiency proof, and need
-not expose execution-facing validation. It SHALL be presented once for owner
-selection. The owner may select any independent batch or none. Bounded behavior-preserving
-documentation may proceed prompt-driven; behavior, workflow, permission,
-architecture, accepted-decision, taxonomy, or migration changes SHALL route to
-their lifecycle owner. Without approval, no mutation or checkpoint is allowed
-unless the owner separately approves a durable report.
+remain the complete proposed change set and be presented once for owner
+selection. The owner may select any independent batch or none. Bounded
+behavior-preserving documentation may proceed prompt-driven; behavior,
+workflow, permission, architecture, accepted-decision, taxonomy, or migration
+changes SHALL route to their lifecycle owner. Without approval, no mutation or
+checkpoint is allowed unless the owner separately approves a durable report.
 
 A selected prompt-driven batch SHALL declare `Phase: None`, change only its
 approved scope, and use explicit-path checkpointing. A governed batch SHALL be
@@ -294,7 +283,7 @@ become a redesign or wholesale migration.
 
 #### Scenario: Owner requests a focused sweep
 - **WHEN** the owner names one bounded documentation area
-- **THEN** the skill applies all three lenses unless narrowed, performs the same-context editorial pass, reports exact batches and pathways once, and follows only selected batches
+- **THEN** the skill applies all relevant Documentation requirements, performs the producer evaluation, reports exact batches and pathways once, and follows only selected batches
 
 #### Scenario: Recommendations use mixed pathways
 - **WHEN** one assessment produces independent prompt-driven and governed batches
@@ -306,22 +295,22 @@ become a redesign or wholesale migration.
 
 #### Scenario: Owner limits the assessment
 - **WHEN** the owner requests clarity-only assessment and forbids reorganization
-- **THEN** writing quality controls recommendations and material out-of-scope safety, permission, or factual defects are reported without expansion
+- **THEN** reader-effectiveness requirements control recommendations and material out-of-scope safety, permission, or factual defects are reported without expansion
 
 #### Scenario: Owner requests a whole-repository assessment
 - **WHEN** the owner requests a whole-repository assessment
-- **THEN** the skill declares coverage and limitations, reconciles counts, applies all lenses and the editorial pass, records passage-specific observations, and grants no edit authority
+- **THEN** the skill declares coverage and limitations, reconciles counts, applies all relevant requirements and the producer evaluation, records passage-specific observations, and grants no edit authority
 
 #### Scenario: Conditional standalone reader dispatches
-- **WHEN** a stable substantial-assessment packet contains a qualifying trigger after the editorial pass
-- **THEN** one context-isolated read-only Fresh Reader answers the governing agent's risk-specific comprehension questions against the restricted packet before recommendations and its material comments are dispositioned
+- **WHEN** a stable substantial-assessment packet contains a qualifying Fresh Reader trigger after producer evaluation
+- **THEN** one context-isolated read-only Fresh Reader answers risk-specific comprehension questions against the restricted packet before recommendations and its material comments are dispositioned
 
 #### Scenario: Substantial standalone assessment needs an independent reader
-- **WHEN** `manage-documentation` substantially assesses one or more documents and the stable packet meets a qualifying Fresh Reader trigger after the same-context editorial pass
+- **WHEN** `manage-documentation` substantially assesses one or more documents and the stable packet meets a qualifying Fresh Reader trigger after producer evaluation
 - **THEN** one context-isolated read-only Fresh Reader examines the restricted packet before the recommendation report and the governing agent incorporates only material useful comments
 
 #### Scenario: Conditional standalone reader does not dispatch
-- **WHEN** the editorial pass resolves ordinary writing defects and no qualifying trigger or unresolved high-risk density remains
+- **WHEN** producer evaluation resolves ordinary writing defects and no qualifying trigger or unresolved high-risk density remains
 - **THEN** the assessment records the no-dispatch rationale and proceeds without a Fresh Reader
 
 #### Scenario: Selected independent reader is unavailable
@@ -357,96 +346,89 @@ become a redesign or wholesale migration.
 - **THEN** the governing agent performs the normal self-check without dispatching a Fresh Reader
 
 ### Requirement: Effective documentation system
-The documentation standard SHALL separately govern documentation authority,
-lasting knowledge, audience and purpose, completeness and currency, placement,
-progressive disclosure, document relationships, effective writing, and
-unnecessary repetition. Documentation SHALL lead with the reader's goal, use
-ordinary direct language, define necessary terms, avoid compressed or
-ambiguous prose, provide examples where rules can be misread, and state
-approval, permission, prerequisite, safety, scope, and stop boundaries at the
-point of action.
+The documentation standard SHALL organize its complete contract in this order:
+decide what documentation is required, why, for whom, and where it belongs;
+define the requirements that durable documentation must satisfy; then define
+how governed work plans, produces, evaluates, corrects, and verifies it.
+Governance SHALL remain the complete owner of universal clear communication.
+Documentation SHALL reference that rule and define only its durable-document
+consequences and additional documentation-specific requirements.
 
-Documentation SHALL name the actor, action, object, and next step directly;
-avoid unexplained jargon, unnecessary technical terms, coined compounds, long
-noun chains, and ambiguous references; put purpose and essential constraints
-before support detail; and use headings and examples that help the intended
-audience act safely.
+Documentation requirements SHALL cover completeness, factual accuracy,
+currency, reader and audience effectiveness, progressive disclosure,
+organization, navigation, useful links, canonical ownership, justified local
+consumer information, avoidance of unnecessary duplication, proportionality,
+and preservation of necessary technical meaning. Reusable rules SHALL have one
+canonical owner. Consumers SHALL state only their needed local instruction and
+link, while retaining any safety, permission, prerequisite, scope, timing,
+recovery, stop, navigation, or orientation needed before following the link.
 
-Reusable rules SHALL have one canonical owner. Other surfaces SHALL state only
-the needed local instruction and link to it, while repeating any pre-action
-safety, permission, prerequisite, scope, or stop constraint needed at that
-surface. Writing review SHALL check whether the owner is clear, complete rules
-are unnecessarily duplicated, summaries conflict, or references omit the local
-action or constraint. Documentation SHALL organize instructions in the order
-readers need them and keep each decision with its criteria, action, and outcome.
-Link text SHALL state what its destination provides. When the destination is
-part of the evaluated packet, it SHALL contain the information the link
-promises.
+Procedures for any audience SHALL identify followable actions, decisions,
+criteria, outcomes, next routes, and stops in the order readers need them.
+Agent or stateful procedures SHALL additionally identify authoritative sources
+for decision-bearing state, source precedence, reconstruction or
+requalification, and behavior for missing, conflicting, or stale state when
+those facts cannot safely be inferred.
 
-Every substantial documentation assessment and every workflow that creates or
-materially revises documentation covered by the prospective documentation
-contract SHALL apply the same-context editorial pass before the producing
-workflow first presents the document as ready for use, decision, review,
-handoff, or acceptance. A separate Fresh Reader SHALL remain conditional on
-materially new or rewritten owner guidance, route- or permission-heavy agent
-instructions, a bounded journey through supplied passages and links whose
-navigation is itself the comprehension risk, or unresolved high-risk density.
-It SHALL be a later independent check and SHALL NOT replace or duplicate the
-producer's same-context editorial pass. Independent review SHALL verify
-delivered writing and its evidence without delegating another reader.
-Automated scores SHALL NOT replace reader judgment.
+Every workflow that creates or materially revises documentation covered by the
+prospective documentation contract SHALL apply the same producer evaluation
+before first presenting the document as ready for use, decision, review,
+handoff, or acceptance. The evaluation SHALL be proportional; a small,
+already-clear change needs only the smallest useful check. Size or complexity
+SHALL NOT determine whether the evaluation exists. Assessment
+SHALL apply all relevant Documentation requirements directly; it SHALL NOT
+require a separate lens taxonomy. A Fresh Reader SHALL remain conditional on
+the existing risk triggers, SHALL occur only after producer correction and
+stabilization, and SHALL NOT replace the producer evaluation. Independent
+review SHALL verify delivered writing and evidence without delegating another
+reader. Automated scores SHALL NOT replace reader judgment.
 
-Change Initiate and Change Update SHALL apply the same-context editorial step
-when substantially writing or revising planning artifacts. They SHALL correct
-wording and organization only while protected meaning remains unchanged. Any
-possible change to protected meaning SHALL remain explicit and follow the
-existing confirmation, correction, and Plan Review route. Applying this step
-SHALL NOT by itself require or authorize Fresh Reader dispatch.
+Change Initiate and Change Update SHALL apply producer evaluation when
+substantially writing or revising planning artifacts. Planning's canonical
+owner-readable contract SHALL define the practical outcome, boundaries,
+authority, risk, acceptance, decision, protected meaning, and correction route
+that a planning owner must understand. Documentation SHALL supply the general
+durable-document requirements without maintaining a second planning-specific
+contract. Meaning-preserving wording and organization corrections may be made
+directly; possible protected-meaning changes SHALL follow the existing
+confirmation, correction, and Plan Review route. Applying the evaluation SHALL
+NOT by itself require or authorize Fresh Reader dispatch.
 
-Planning, assessment, execution, and review SHALL use the related-document
-method. Documentation SHALL split and link by distinct audience, task,
-responsibility, independently useful detail, or lost cohesion rather than a
-universal size quota.
+Planning, assessment, execution, and review SHALL inspect the smallest complete
+related-document set. Documentation SHALL split and link by distinct audience,
+task, responsibility, independently useful detail, or lost cohesion rather
+than a universal size quota. Progressive disclosure SHALL orient first and
+defer focused detail without hiding required action or constraints. The
+related-document method SHALL cover the complete explanation, human and agent
+entry points, guides, references, inbound and outbound links, and intentional
+summaries or synchronized copies.
 
-Progressive discovery SHALL help people find knowledge efficiently and agents
-load the smallest relevant set. Progressive disclosure SHALL orient first and
-defer focused detail without hiding required action, safety, permission,
-prerequisite, scope, or stop rules. The related-document method SHALL cover the
-complete explanation, human and agent entry points, guides, references, inbound
-and outbound links, and intentional summaries or synchronized copies.
+A selected Fresh Reader SHALL receive the intended audience, task,
+risk-specific questions, stable actual passages and necessary links, scope
+constraints, and applicable requirements plus reader-specific criteria. Its
+observations are limited to visible comprehension and navigation signals.
+Repository discoverability, inbound links, canonical ownership, hierarchy,
+facts outside the packet, and governed meaning remain the governing agent's
+responsibility.
 
-A selected Fresh Reader SHALL receive the intended audience, reader task,
-risk-specific comprehension questions, stable actual passage and necessary
-links, explicit scope constraints, and references to applicable writing rules
-plus reader-specific criteria, excluding planning and implementation rationale,
-evidence, and unrelated context. Its observations are limited to visible
-signals: orientation and constraints before detail, required rules not hidden
-behind links, descriptive link text, and supplied destinations containing what
-their links promise. Repository discoverability, inbound links, canonical ownership,
-hierarchy, facts outside the packet, and governed meaning remain the governing
-agent's responsibility.
-
-The documentation standard SHALL own the writing-evaluation sequence, packet,
-dispatch triggers, material rerun criteria, advisory boundary, skip behavior,
-limitations, and generic evidence fields. It SHALL NOT prescribe a model.
-Standalone assessment and execution SHALL own exact stable-packet timing,
-comment disposition, correction handling, and evidence location. The shared
-profile interface SHALL continue to select the configured Fresh Reader when
-dispatch occurs, preferring the fastest, lowest-cost suitable profile under its
-own mapping and routing consequential uncertainty rather than escalating the
-reader into lifecycle review.
+Documentation SHALL own the evaluation sequence, packet, dispatch triggers,
+material rerun criteria, advisory boundary, skip behavior, limitations, and
+generic evidence fields. It SHALL NOT prescribe a model. Standalone assessment
+and execution SHALL own exact timing, comment disposition, correction
+handling, and evidence location. The shared profile interface SHALL continue
+to select the configured Fresh Reader when dispatch occurs.
 
 #### Scenario: Instruction begins with internal procedure
 - **WHEN** guidance describes internal artifacts or phases before the reader's outcome
-- **THEN** it is rewritten to lead with the outcome and moves procedure to the point of need
+- **THEN** it applies Governance's clear-communication rule and the applicable Documentation structure requirements before presenting the procedure
 
 #### Scenario: Necessary term is unfamiliar
 - **WHEN** guidance must distinguish a kit consumer from kit source maintenance
-- **THEN** it explains the distinction in ordinary language at first use and links to the full rule
+- **THEN** it makes the distinction understandable at first use and links to the full rule
 
 #### Scenario: Shared rule is referenced from a consumer
 - **WHEN** more than one surface needs the same rule
-- **THEN** writing review identifies one complete canonical owner, keeps only the local action and reference in consumers, and repeats any constraint needed before action
+- **THEN** documentation review identifies one complete canonical owner, keeps only the local action and reference in consumers, and retains any constraint needed before action
 
 #### Scenario: Link promises focused guidance
 - **WHEN** an evaluated passage links to a supplied destination
@@ -454,23 +436,27 @@ reader into lifecycle review.
 
 #### Scenario: Covered document is first presented
 - **WHEN** a workflow creates or materially revises a document covered by the prospective documentation contract
-- **THEN** the producing workflow applies and corrects the same-context writing evaluation before first presenting the document as ready for use, decision, review, handoff, or acceptance
+- **THEN** the producing workflow applies and corrects the producer evaluation before first presenting the document as ready for use, decision, review, handoff, or acceptance
+
+#### Scenario: Small covered document receives the smallest useful check
+- **WHEN** a new or materially revised covered durable document is short and already clear
+- **THEN** the producer performs the smallest useful proportional evaluation without adding a ceremonial task or dispatching a Fresh Reader solely because the document is new
 
 #### Scenario: Later reading cannot substitute for the producer check
 - **WHEN** a covered document could receive owner feedback, lifecycle review, or a conditional Fresh Reader after its first presentation
-- **THEN** the producing workflow still completes the same-context editorial pass before first presentation and treats later independent reading as additional evidence rather than the writing method
+- **THEN** the producing workflow still completes producer evaluation before first presentation and treats later independent reading as additional evidence
 
 #### Scenario: Protected planning artifacts receive editorial correction
 - **WHEN** Change Initiate or Change Update substantially writes or revises planning artifacts
-- **THEN** it applies the same-context editorial step, preserves protected meaning, and routes any possible meaning change through existing confirmation and Plan Review controls without automatically dispatching a Fresh Reader
+- **THEN** it applies producer evaluation and Planning's owner-readable contract, preserves protected meaning, and routes any possible meaning change through existing confirmation and Plan Review controls without automatically dispatching a Fresh Reader
 
 #### Scenario: Writing quality is reviewed
 - **WHEN** execution adds or materially rewrites documentation instructions
-- **THEN** it evaluates and corrects the writing in context, uses that result to decide whether a qualifying trigger remains, and dispatches only with risk-specific comprehension questions after stabilization
+- **THEN** it evaluates the result against all applicable Documentation requirements, uses that result to decide whether a qualifying trigger remains, and dispatches only after stabilization
 
 #### Scenario: Standalone assessment reader comments on documentation
 - **WHEN** a conditionally dispatched Fresh Reader reports a comprehension or editorial problem during a substantial `manage-documentation` assessment
-- **THEN** the governing agent assesses the comment against the passage, writing rules, project facts, and owner scope and incorporates it only when it demonstrates a material comprehension failure or violated rule
+- **THEN** the governing agent assesses the comment against the passage, applicable requirements, project facts, and owner scope and incorporates it only when it demonstrates a material failure
 
 #### Scenario: Reader recommendation changes governed intent
 - **WHEN** a reader recommends changing a requirement, permission, workflow, behavior, architecture, or other governed boundary
@@ -579,35 +565,32 @@ infer a selector.
 - **THEN** the workflow reports the configuration gap rather than inferring a model
 
 ### Requirement: Protected planning artifacts are owner-readable
+The Planning standard SHALL own one canonical contract requiring substantial
+protected planning artifacts to make their practical outcome, boundaries,
+authority, risks, acceptance basis, owner decision, protected meaning, and
+correction route understandable to the intended decision owner. Documentation
+SHALL supply the general durable-document requirements and producer evaluation
+without retaining a second complete planning-specific rule.
 
-Substantial protected planning artifacts SHALL make their practical meaning
-understandable to the intended decision owner without requiring prior knowledge
-of Governance Kit internal vocabulary. They SHALL:
-
-- introduce the practical problem and intended result before internal
-  machinery when that order helps understanding;
-- define unavoidable specialist terms before relying on them;
-- use a concrete example when abstraction would otherwise hide an important
-  decision, boundary, failure, or consequence;
-- distinguish decisions the owner must assess from implementation detail; and
-- keep a detailed safeguard with its canonical owner while giving each
-  consumer only the local context needed to act safely.
-
-The requirement SHALL be applied proportionately. It SHALL NOT require a
-universal template or vocabulary, reject necessary technical language merely
-because it is technical, or use a readability score as proof of comprehension.
+The planning contract SHALL allow necessary technical language when it is
+explained and connected to the owner's decision, require a concrete example
+when abstraction would otherwise hide an important decision or consequence,
+distinguish owner decisions from implementation detail, and keep reusable
+safeguards with one canonical owner. It SHALL apply proportionately and SHALL
+NOT impose a universal template, vocabulary, readability score, or rejection
+of necessary technical meaning.
 
 #### Scenario: Abstract machinery hides the proposed result
 - **WHEN** a proposal or design introduces internal mechanisms and specialist terms before an owner can identify the practical problem, intended result, and decision
-- **THEN** the artifact is corrected with practical framing, definitions, or a useful example before it is treated as owner-readable
+- **THEN** the Planning-owned contract requires practical framing, definitions, or a useful example before the artifact is treated as owner-readable
 
 #### Scenario: Technical language is necessary and explained
 - **WHEN** a plan uses precise technical language that is defined, connected to the owner's decision, and supported by a concrete example where needed
-- **THEN** the language satisfies this requirement without being replaced merely to reduce technical vocabulary
+- **THEN** the language satisfies the Planning-owned requirement without being replaced merely to reduce technical vocabulary
 
 #### Scenario: Minor edit needs no expanded explanation
 - **WHEN** a small planning edit is already clear in context and adds no unfamiliar concept, consequential decision, or hidden boundary
-- **THEN** the author applies the smallest useful clarity check without adding ceremonial explanation
+- **THEN** the author applies the smallest useful evaluation without adding ceremonial explanation
 
 #### Scenario: Safeguard has one complete owner
 - **WHEN** several planning artifacts need the same safeguard
@@ -643,3 +626,61 @@ mandatory isolated reader.
 #### Scenario: Technical precision is necessary
 - **WHEN** a document uses necessary technical terms that are defined where needed and connected to the reader's task or decision
 - **THEN** it satisfies the contract without replacing those terms merely to simplify vocabulary
+
+### Requirement: Reusable documentation has one complete owner and deliberate consumers
+
+During the existing in-context evaluation, the documentation producer SHALL ask, “Can this be rewritten in simpler language without losing necessary meaning?”, apply the rest of the universal simpler-faithful communication rule, and separately decide whether reusable content remains with one complete canonical owner. The terminology check SHALL apply to specialist, technical, domain, project-specific, and internal governance language across installed projects and kit maintenance. When materially changed reusable knowledge has directly affected consumers, its Documentation Plan SHALL identify the complete canonical owner, the directly affected consumer set, and the intended treatment of each consumer. Closely related consumers MAY be grouped only when their treatment is genuinely identical.
+
+Each affected consumer SHALL use whichever treatment its audience and task require: canonical reference only; local action and consequence; a necessary pre-action invariant; audience-specific orientation or summary; a deliberately synchronized or self-contained copy with an observable reason and maintenance mechanism; or removal of unnecessary copied content. A correct link SHALL NOT justify retaining most of the complete shared rule in a consumer. Safety, permission, prerequisite, scope, timing, recovery, stop, navigation, local action, and necessary audience orientation SHALL remain locally visible when needed before the reader follows the canonical reference.
+
+Every resulting non-`NONE` documentation action and its proof SHALL flow into the existing delivery task ledger. The producer readiness check itself SHALL remain a workflow gate and SHALL NOT become a generic task required in every change. A small local edit with no shared-content relationship SHALL remain lightweight.
+
+Plan Review SHALL independently assess whether the complete owner, affected consumer set, consumer treatments, and resulting non-`NONE` tasks are sufficient. Change Review SHALL inspect the delivered result and treat copied shared content as a documentation-architecture defect when deleting it and retaining only the canonical reference plus justified local duty would lose no necessary audience-specific action, safety information, prerequisite, permission, scope, recovery, stop, or understanding.
+
+#### Scenario: One shared rule has several consumers
+- **WHEN** a plan materially changes one reusable rule used by several directly affected consumers
+- **THEN** it identifies the complete owner, dispositions the affected consumers sufficiently, and turns every resulting non-`NONE` owner or consumer change and proof into delivery work
+
+#### Scenario: Linked consumer repeats the complete rule
+- **WHEN** a consumer links to the canonical owner but still repeats most of the complete shared procedure without an observable local reason
+- **THEN** review treats the repeated content as an architecture defect and retains only the justified local material and useful reference
+
+#### Scenario: Consumer needs a pre-action invariant
+- **WHEN** a reader must know a safety, permission, prerequisite, scope, timing, recovery, or stop condition before following the canonical reference
+- **THEN** the consumer keeps that necessary invariant locally while the complete procedure remains with its owner
+
+#### Scenario: Audience-specific summary has a separate purpose
+- **WHEN** a consumer serves a distinct audience that needs a shorter orientation or deliberately self-contained presentation
+- **THEN** the plan may retain adapted content when it records the reason, local purpose, and any required synchronization mechanism
+
+#### Scenario: Local edit has no shared-content relationship
+- **WHEN** a small documentation edit affects no reusable content owner or directly affected consumer
+- **THEN** its Documentation Plan remains proportionate and performs no consumer sweep or generic writing task
+
+### Requirement: Comprehension evidence remains proportional and honest
+
+Fresh Reader SHALL remain conditional additional evidence selected through the existing triggers, isolation rules, and profiles after producer correction and stabilization. When selected for substantial communication or shared-document journeys, its risk-specific questions SHALL first test whether the text could be rewritten in simpler language without losing necessary meaning; whether the reader can state the central practical point, action, or decision in ordinary language; whether important distinctions, consequences, and stops remain clear; whether specialist, technical, domain, project-specific, or internal governance terminology is necessary and understandable for that audience; and, for supplied links and passages, what is owned elsewhere and what local action remains.
+
+The governing agent SHALL remain responsible for repository relationships and canonical ownership. A Fresh Reader result SHALL NOT prove hidden producer process, repository-wide architecture, canonical truth, or Human Acceptance, and no substantial response SHALL require a Fresh Reader merely because it is substantial.
+
+When the owner later demonstrates that the same presented passage was materially difficult to understand, the earlier usability pass for that passage SHALL no longer be treated as valid evidence and the input SHALL enter the owning assessment and correction route. Assessment and evidence invalidation require no inferred mutation authority. Wording correction and repetition of affected evidence SHALL occur only after existing authority checks qualify those actions. This counterevidence SHALL NOT automatically invalidate correct routing, technical correctness, behavior, architecture, unrelated passages, or other unaffected evidence, and a stylistic preference without practical comprehension impact SHALL NOT count as failure.
+
+#### Scenario: Conditional reader tests practical comprehension
+- **WHEN** the existing risk-based triggers select a Fresh Reader for a stable substantial passage
+- **THEN** the reader tests practical meaning and consequential distinctions before detailed reconstruction while remaining bounded to its supplied packet
+
+#### Scenario: Substantial response does not require a reader by default
+- **WHEN** producer correction resolves ordinary writing defects and no existing dispatch trigger remains
+- **THEN** the workflow records the existing justified skip and presents the result without a mandatory second agent
+
+#### Scenario: Later owner evidence contradicts an earlier pass
+- **WHEN** the owner shows that the same presented passage was materially difficult to understand in practice
+- **THEN** the workflow invalidates that passage's earlier usability pass and routes the correction through existing authority checks before changing wording or repeating only evidence affected by an authorized correction
+
+#### Scenario: Comprehension feedback grants assessment only
+- **WHEN** the owner's comprehension observation is Feedback rather than qualified correction Direction
+- **THEN** the workflow assesses the counterevidence and preserves the invalidated usability claim without mutating the passage until the existing route supplies exact correction authority
+
+#### Scenario: Owner expresses a stylistic preference
+- **WHEN** the owner prefers another style but could understand the practical meaning and consequential distinctions
+- **THEN** the preference does not by itself invalidate the earlier comprehension evidence
