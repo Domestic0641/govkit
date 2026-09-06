@@ -100,3 +100,22 @@
 - **Unaffected meaning:** Both entry routes, exactly five workflows, manual
   packet reuse, target-checkpoint identity, observable admission, local gap
   checks, external owner decisions, and removal of prompt-transport machinery.
+
+## Review Finding 9: Final delivery evidence understated the modified-requirement count
+
+- **Source:** External owner-operated Change Review Stage 1 at delivery
+  `9729e74640205fb6f3593cd2d7a0b29d7c29f926`.
+- **Finding:** The final two-route delivery evidence said three `MODIFIED`
+  requirements were compared, but structured Show and the delta files contain
+  five: governed work, governed review, roadmap development, Plan Review, and
+  Change Review.
+- **Assessment:** Material record inaccuracy, confined to `evidence.md`. No
+  delta changed between stable plan `ea86c91` and delivery, and the earlier
+  five-requirement comparison remains applicable.
+- **Disposition:** Accepted and corrected by Change Review Stage 2. Preserve
+  the earlier comparison and replace only the incorrect count. No plan,
+  implementation, roadmap, acceptance, or broader proof correction is needed.
+- **Limitations:** The external reviewer inspected repository-visible state and
+  ran no local commands. Presiding local verification independently confirmed
+  the count, unchanged delta files, OpenSpec health and validation, focused
+  tests, and unrelated `dist/` boundary.

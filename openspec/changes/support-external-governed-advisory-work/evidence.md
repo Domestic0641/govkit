@@ -285,7 +285,7 @@ Focused evidence:
   repo-local root and `spec-driven` schema, and passing Apply and Archive
   instruction contracts.
 - `openspec show support-external-governed-advisory-work --json --deltas-only`
-  reported 12 delta operations. Direct comparison confirmed the three
+  reported 12 delta operations. Direct comparison confirmed the five
   `MODIFIED` requirements preserve their accepted scenario sets; the remaining
   requirements are explicit additions. No omission-based replacement or
   archive-applicability conflict was found.
@@ -332,3 +332,41 @@ decisions, local checks, authority boundary, unresolved matters, and
 limitations. Confirm that no prompt file, commit, special publication, lock,
 cleanup, transcript analysis, scorer, or evaluator is required. Record the
 owner's usability and acceptance decision separately; it remains pending.
+
+## External two-route delivery Change Review
+
+**Result:** Supported within tested conditions; stable for Human Acceptance.
+
+Preflight admitted the owner-supplied External Governed Work Packet as
+applicable prior Stage 1 work. It names Change Review, this repository, change,
+and exact published delivery `9729e74`; current local `HEAD` and `origin/main`
+match that checkpoint. The external source is an owner-operated advisory agent,
+not an internally isolated OSGK reviewer. Its repository-visible assessment
+found the implementation aligned, simple, non-duplicative, and authority-
+preserving, with one evidence-count defect. Its limitations were no local
+commands, runtime checks, untracked `dist/` inspection, Stage 2, acceptance, or
+mutation authority.
+
+Local verification confirmed all 24 tasks complete and no delta-spec drift
+between stable plan `ea86c91` and delivery `9729e74`. OpenSpec 1.8.0 admission
+reported healthy Doctor, the expected root and schema, and passing Apply and
+Archive instruction contracts. Structured Show reports 12 delta operations,
+including five `MODIFIED` requirements. Their accepted scenario sets were
+directly compared during stable Plan Review and did not change during
+execution. Strict validation passed one of one changes with no issues. The
+seven focused test files passed 30 of 30 tests, and `git diff --check` passed.
+Only unrelated untracked `dist/` remains; it affects no reviewed claim.
+
+Stage 2 accepts Review Finding 9. The final execution evidence understated the
+modified-requirement count as three; this record now says five and reuses the
+still-applicable five-requirement comparison. The correction changes no plan,
+delta, implementation, roadmap, acceptance, or proof method. No other material
+review finding was identified.
+
+The delivery achieves the static and locally testable part of the confirmed
+outcome: both entry routes exist, prompt transport machinery is absent, exact
+target checkpoints remain meaningful, observable packet admission preserves
+local duties and authority, and applicable external work need not be repeated.
+The two real owner journeys remain unobserved. Human Acceptance 1 therefore
+remains pending and must determine whole-response transfer, external-first
+discovery, valid packet return, non-repetition, and practical usability.
