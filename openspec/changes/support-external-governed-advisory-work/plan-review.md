@@ -166,3 +166,85 @@ boundary, shared ownership, packet, review composition, non-repetition rules,
 and prior evidence outside the affected publication claim. The correction
 adds three bounded implementation tasks and returns automatically to Plan
 Review; this section does not declare the corrected plan stable.
+
+### File-backed handoff correction
+
+The owner then reported that Paseo cannot reliably copy a paragraph or the
+whole response and confirmed one cross-workflow file-backed route. Change
+Update added temporary project-root `EXTERNAL_AGENT_HANDOFF.md`, active-handoff
+overlap protection, externally visible link delivery, workflow-owned
+preservation of the returned result, and authorized cleanup. This preserves
+the five eligible workflows and avoids separate placement rules, a handoff
+directory, registry, or permanent documentation family. Review Finding 2 and
+the affected evidence and pending tasks record the correction. Plan Review
+must assess it together with the publication correction before stability.
+
+## Publication and file-handoff Plan Review
+
+### Preflight
+
+- **Entry:** Automatic Change Update return.
+- **Target:** Publication and universal file-backed handoff correction at
+  `4546bc6`.
+- **Baseline:** Previously stable plan at `d74e593`; published delivery and
+  first correction through `fe6947f`.
+- **Coverage:** Effectively new because the correction adds publication and
+  temporary-file effects.
+- **Rigor and mode:** Focused, isolated read-only Stage 1.
+- **Owner selection source:** Current owner Direction.
+- **Selected/requested configuration:** `gpt-5.6-sol`, reasoning `medium`.
+- **Actual configuration:** Unavailable from an independent runtime report.
+- **Overlap:** Untracked `dist/` is unrelated and excluded.
+
+### Stage 1
+
+#### Review Finding 3: No complete push-safety procedure exists
+
+The correction refers to existing Git and external-effect safeguards, but the
+current Operations procedure only checks whether amendment is safe. It does
+not own destination-ref selection, non-overwriting publication, approval bound
+to freshly observed remote state, exact checkpoint/ref binding, post-push
+verification, or failure state. High confidence from direct contract
+comparison.
+
+#### Review Finding 4: Checkpoint topology is unresolved
+
+The plan does not distinguish the advisory target checkpoint, later commit
+containing `EXTERNAL_AGENT_HANDOFF.md`, immutable file link, and result-
+preservation/cleanup checkpoint. It therefore leaves the executor to invent
+commit ownership and could conflict with the published-commit and one-run
+checkpoint rules. High confidence from direct contract comparison.
+
+#### Review Finding 5: Abandonment can block the shared path indefinitely
+
+Cleanup occurs only after a returned packet is preserved. The plan does not
+cover cancellation, failed publication or verification, a missing or unusable
+return, or inability to preserve the result. One unresolved file could block
+all five workflows. High confidence from the missing negative route.
+
+The reviewer found no archive-applicability defect. All seven deltas remain
+uniquely named `ADDED` requirements, and the changed `governed-work` block
+contains its complete scenario set. OpenSpec 1.8.0 admission and strict
+validation passed. Implementation tasks 6.1-6.3 remain intentionally pending.
+
+### Stage 2
+
+All three findings are accepted and blocking. The corrected plan cannot become
+stable until it owns a complete publication algorithm, separates target,
+transport, and cleanup checkpoints, and provides a finite owner-controlled
+failure/cancellation route. These are protected authority, publication,
+recovery, and history decisions rather than implementation detail.
+
+The five-workflow boundary, one fixed root handoff path, external-agent
+read-only role, file-link goal, workflow-owned durable result, and absence of
+automation remain preserved. The owner then confirmed this exact correction:
+keep the advisory target immutable; create the handoff in a separate child
+transport checkpoint; bind publication authority to a freshly qualified
+remote/ref and the exact target and transport commits; allow only a non-
+overwriting push from the expected remote ancestor; verify both commits
+externally before providing the immutable link; preserve a usable return in the
+workflow-owned record; remove the file in that record's next authorized
+checkpoint; and, on cancellation or failure, stop and require an exact cleanup
+checkpoint that removes only the stale file. Change Update applies that packet
+and returns it to Plan Review; implementation remains unauthorized until that
+review declares the corrected plan stable.

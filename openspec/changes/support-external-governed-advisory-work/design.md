@@ -35,6 +35,7 @@ than representing it as an internally isolated reviewer run.
   packet, current/local gap checks, and affected-part-only reopening.
 - Keep the owner journey simple enough to perform manually today and useful as
   evidence for any later transport automation.
+- Make the handoff usable from interfaces that cannot copy response text.
 
 **Non-Goals:**
 
@@ -76,12 +77,40 @@ packet. The prompt does not summarize the skill.
 If the checkpoint is not externally visible, use one of two authority routes.
 By default, prepare the handoff and ask the owner for the exact push. When the
 owner already authorized the exact commit, push, verify, and handoff sequence,
-continue without another prompt. In both routes, qualify the existing remote
-and ref, apply current Git and external-effect safeguards, push only the
-governed checkpoint, verify that exact commit is externally inspectable, and
-then provide the final handoff. A failed or mismatched push stops before
-handoff. This is an owner-controlled publication effect, not push automation or
-authority for the external agent.
+continue without another prompt. In both routes, freshly fetch and qualify one
+remote and branch ref, then bind authority to that destination and the exact
+target and transport commits. Require the observed remote tip to be the
+expected ancestor and allow only a non-overwriting push. Stop on ambiguous
+destination facts, unexpected remote movement, unrelated content, or any need
+to rewrite history. Push only the transport checkpoint, then verify both exact
+commits through the externally reachable ref before providing the handoff.
+Failure preserves the observed state and stops before handoff; it grants no
+force-push, deletion, or alternate-destination authority. This is an owner-
+controlled publication effect, not push automation or authority for the
+external agent.
+
+### Use one temporary file across all five workflows
+
+Write the outbound prompt to project-root `EXTERNAL_AGENT_HANDOFF.md`. One
+fixed path is the smallest file-backed route that works before an improvement,
+roadmap, or OpenSpec change necessarily has its own directory. It avoids five
+placement rules, a handoff directory, registry, or durable documentation
+family. Refuse to replace the file when it represents another active handoff.
+
+Keep the advisory target checkpoint immutable. Commit the file in a separate
+child transport checkpoint through the qualified route above. Name the target
+identity in the file and use the immutable file URL for the transport identity;
+give the owner that link only after both commits are externally verified. When a usable returned packet has been
+preserved, remove the temporary file in that record's next authorized
+checkpoint. If the owner cancels, publication or verification fails, no usable
+packet returns, or result preservation cannot complete, stop the advisory
+route. The owner may authorize an exact cleanup checkpoint that removes only
+the stale handoff file without treating the external work as completed. Until
+preservation or cleanup completes, the path remains owned and another handoff
+must not replace it. The substantive result continues to use its existing
+owner: an improvement packet, roadmap support or review record, or OpenSpec
+change record. The temporary file is transport, not a second source of
+workflow state or evidence.
 
 ### Use one Markdown packet with a fixed envelope and free-form result
 
@@ -183,6 +212,10 @@ explicit authority routes avoid an unusable handoff without hiding that effect.
 - **Publication could target the wrong state or ref** -> Require exact owner
   authority, remote and ref qualification, exact-checkpoint push, and a
   visibility check before handoff; stop on mismatch or failure.
+- **A shared temporary path could overwrite concurrent work or become stale**
+  -> Refuse overlap with another active handoff, bind the file to its exact
+  workflow and checkpoints, remove it after result preservation, and use an
+  exact owner-authorized cleanup-only checkpoint after cancellation or failure.
 - **Review terminology could imply a new isolated-review mode** -> Keep human
   entry presided locally, describe external work as prior work, reuse contained
   inputs where applicable, and record the source truthfully.

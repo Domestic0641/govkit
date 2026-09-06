@@ -74,6 +74,9 @@ claim the observation.
 The earlier delivery evidence is preserved for unaffected surfaces. Review
 Finding 1 invalidates only the checkpoint-publication and ready-handoff claim;
 the corrected tasks must update and recheck that behavior before acceptance.
+Review Finding 2 also invalidates the chat-copy delivery assumption. Acceptance
+must use the externally visible `EXTERNAL_AGENT_HANDOFF.md` link and observe
+its later authorized cleanup.
 
 ### Representative request
 
@@ -126,6 +129,8 @@ the corrected tasks must update and recheck that behavior before acceptance.
   checkpoint; the packet itself grants none.
 - The owner judges whether the route was understandable and materially easier
   or less costly than the improvised workflow.
+- The owner can open the published root handoff file without copying response
+  text, and the temporary path has no conflicting active handoff.
 
 ### Observation result
 

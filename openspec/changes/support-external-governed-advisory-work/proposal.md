@@ -19,6 +19,10 @@ pay for Codex to reconstruct the same investigation, planning, or review.
   owner approves that push separately or preauthorizes the exact
   commit-to-handoff sequence; verify external visibility before returning the
   handoff.
+- Deliver the outbound prompt through one temporary project-root
+  `EXTERNAL_AGENT_HANDOFF.md` that works across all five workflows, refuses
+  overlap with another active handoff, and is removed after the returned work
+  is preserved in its normal owning location.
 - Add one simple Markdown packet template with a fixed provenance and
   responsibility envelope and a free-form workflow result.
 - Amend the canonical review-mode rule narrowly so an applicable returned
@@ -87,8 +91,9 @@ or copied skill exists.
 Run exact-version OpenSpec admission, strict validation, focused link and
 distribution-boundary checks, repository tests only where a changed source or
 ownership contract makes them applicable, and `git diff --check`. Expected:
-the change remains Apply-ready, all links resolve, distributed files stay
-inside the existing payload boundary, and no unrelated files are included.
+the change remains Apply-ready, all links resolve, distributed kit files stay
+inside the existing payload boundary, and the project-root handoff remains a
+temporary workflow record rather than kit payload or durable guidance.
 Focused checks also confirm that publication requires exact authority and that
 the handoff follows successful external-visibility verification.
 
@@ -124,6 +129,16 @@ owner-preauthorized commit, push, verify, and handoff sequence. In either
 case, Codex qualifies the remote and ref, pushes only the governed checkpoint,
 verifies that exact commit is externally inspectable, and then provides the
 handoff. The external agent receives no mutation or publication authority.
+The handoff is supplied as a link to the committed project-root
+`EXTERNAL_AGENT_HANDOFF.md`, avoiding dependence on chat-copy behavior. The
+review target stays immutable; a separate child transport checkpoint contains
+only the handoff. Only a freshly qualified non-overwriting push may publish it,
+and Codex verifies both exact commits externally before providing the link.
+After the packet returns, Codex preserves it in the workflow's existing record
+location and removes the temporary file through that record's next authorized
+checkpoint. Cancellation or failure stops the route; an exact owner-authorized
+cleanup checkpoint may remove only the stale file so it cannot block future
+handoffs indefinitely.
 
 Acceptance observes whether the handoff stayed brief, the external agent could
 follow the canonical skill, the packet was sufficient, Codex checked material
