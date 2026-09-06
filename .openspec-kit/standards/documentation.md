@@ -54,6 +54,22 @@ For each changed behavior, interface, workflow, decision, or removal, record:
 - **Proof:** The focused check or human observation that will establish the
   result.
 
+When materially changed reusable content has directly affected consumers,
+also name its one complete canonical owner, the directly affected consumers,
+and the intended treatment of each consumer. Closely related consumers may be
+grouped only when their treatment is genuinely identical. Choose the treatment
+the audience and task require: canonical reference only; local action and
+consequence; a necessary pre-action invariant; audience-specific orientation;
+a deliberately synchronized or self-contained copy with an observable reason
+and maintenance mechanism; or removal of unnecessary copied content. A link
+does not justify repeating most of the complete shared rule.
+
+Keep safety, permission, prerequisite, scope, timing, recovery, stop,
+navigation, local action, and necessary audience orientation visible where the
+reader needs them before following a reference. Put every resulting non-`NONE`
+owner or consumer action and its proof in the delivery task ledger. Do not turn
+a small local edit with no shared-content relationship into a consumer sweep.
+
 Use `NONE` only with a short reason why no enduring knowledge changes. Closely
 related scope elements may share an entry when every field is the same. A
 deferral records the reason, remaining risk, and follow-up owner.
@@ -201,6 +217,15 @@ the owner explicitly narrows the work:
 Stopping after recommendations does not change what the assessment considers.
 Report any material safety, permission, or factual defect noticed outside an
 explicit narrow scope without expanding the authorized work.
+
+For materially changed reusable content, Plan Review checks whether the plan
+identifies the complete owner, the directly affected consumers, each intended
+treatment, and every resulting non-`NONE` delivery task. Change Review inspects
+the delivered relationship. Copied shared content is a documentation-
+architecture defect when deleting it and retaining the canonical reference
+plus justified local duty would lose no necessary audience-specific action,
+safety information, prerequisite, permission, scope, recovery, stop, or
+understanding.
 
 ### Inspect the documentation neighborhood
 
@@ -356,12 +381,17 @@ decision is separate and conditional.
 
 #### Step 1: Evaluate and correct in context
 
-Apply [Write clearly and effectively](#write-clearly-and-effectively), the
-applicable audience rules, and the related-document method while the governing
-context is available. Correct observable writing and organization problems
-without changing approved meaning. Check especially that instructions follow a
-logical order and that shared rules have one clear owner with useful local
-references.
+First apply Governance's
+[simpler-faithful communication rule](../GOVERNANCE.md#clear-communication):
+ask whether the material can be rewritten in simpler language without losing
+necessary meaning, compare it with its practical point in ordinary language,
+and correct avoidable difficulty. Apply [Write clearly and
+effectively](#write-clearly-and-effectively), the applicable audience rules,
+and the related-document method while the governing context is available.
+Separately check that reusable content remains with one complete canonical
+owner and that consumers keep only justified local material and useful
+references. Correct observable writing and organization problems without
+changing approved meaning.
 
 #### Step 2: Decide whether independent reading is necessary
 
@@ -396,7 +426,14 @@ scope constraints are stable. Give the reader:
 For route-heavy instructions, include representative compatible and
 incompatible requests and ask for the reconstructed state, criterion, route,
 or stop. For shared rules, ask whether the reader can identify the canonical
-owner and the action required at each consumer.
+owner and the action required at each consumer. For substantial communication
+or shared-document journeys, first ask whether the passage could be rewritten
+more simply without losing necessary meaning; whether the reader can state its
+central practical point, action, or decision in ordinary language; whether
+important distinctions, consequences, and stops remain clear; whether each
+specialist, technical, domain, project-specific, or internal governance term
+is necessary and understandable; and what is owned elsewhere versus what
+local action remains.
 
 Exclude planning rationale, implementation rationale, evidence, and unrelated
 repository context. Select `fresh-reader` through the
@@ -432,6 +469,15 @@ requested and actual settings when known, elapsed effort when available,
 findings and dispositions, overlap, resulting action, rerun decision, final
 result, and limitations. Automated tools may find mechanical issues but do not
 replace writing judgment.
+
+If the owner later demonstrates that the same presented passage was materially
+difficult to understand, invalidate the earlier usability result for that
+passage and assess the counterevidence through the owning workflow. Feedback
+authorizes assessment only. Correct wording and repeat affected evidence only
+after existing authority checks qualify that Direction. Preserve unrelated
+technical, routing, architecture, and evidence results unless their
+dependencies changed; a style preference without a practical comprehension
+failure is not counterevidence.
 
 ## Avoid unnecessary repetition and conflicting guidance
 

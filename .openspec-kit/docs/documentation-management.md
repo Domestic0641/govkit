@@ -12,6 +12,15 @@ while it still has the authoring context. A conditional Fresh Reader may later
 test stable, consequential guidance without that context, but it does not
 replace the producer's check.
 
+Start by asking, “Can this be rewritten in simpler language without losing
+necessary meaning?” Compare the draft with its practical point in ordinary
+language and remove avoidable abstraction or specialist terminology while
+keeping every important condition, responsibility, consequence, permission,
+uncertainty, safety rule, authority boundary, and stop. Separately check that
+reusable content has one complete owner and that directly affected consumers
+retain only the references, local actions, and pre-action information their
+readers need.
+
 For example, “approve the semantic delta under the retained authority
 boundary” is administratively compact but opaque. Prefer: “Approve expanding
 the rule from plans to all new or materially revised documents. Existing
@@ -31,8 +40,10 @@ implementation:
 
 1. [osgk-change-initiate](../../.agents/skills/osgk-change-initiate/SKILL.md) decides
    what future people or agents need to know, where that knowledge should be
-   documented, and how the result will be checked. Each documentation action
-   becomes a delivery task.
+   documented, which directly affected consumers need a change, and how the
+   result will be checked. Each non-`NONE` owner or consumer action becomes a
+   delivery task; a local edit with no shared-content relationship stays
+   lightweight.
 2. [osgk-change-execute](../../.agents/skills/osgk-change-execute/SKILL.md) completes
    those tasks alongside implementation and applies the shared writing-
    evaluation procedure.

@@ -132,4 +132,4 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is owner-authorized `osgk-change-execute make-communication-simple-and-keep-documentation-with-owner` for Item 4, “Make substantial communication simple and keep documentation with its owner.” The completed plan and its Plan Review determine execution eligibility; Active status does not authorize implementation.
+The exact next action is `osgk-change-review make-communication-simple-and-keep-documentation-with-owner` for Item 4, “Make substantial communication simple and keep documentation with its owner.” The completed delivery and its evidence determine review scope; Active status does not establish review stability or acceptance.

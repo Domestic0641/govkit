@@ -48,10 +48,10 @@ reliable governed frame.
 - Before mutation, emit the complete state declaration, including lifecycle
   position and approved scope. If it or its authority is unreliable, read
   Governance. Change only qualified scope; start no unapproved action.
-- Use plain language and the [documentation writing
-  rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively).
-  Before first presenting new or materially revised durable documentation as
-  ready, apply its in-context writing evaluation.
+- Before presenting substantial communication, apply Governance's
+  [clear communication rule](.openspec-kit/GOVERNANCE.md#clear-communication).
+  Apply the [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively)
+  and in-context evaluation to new or materially revised durable documents.
 - Return control only when the authorized action is complete, one exact owner
   decision remains, or a concrete blocker prevents safe progress. End every
   final response with the governance footer; preserve reliable fields, omit

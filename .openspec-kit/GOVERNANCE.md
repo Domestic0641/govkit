@@ -425,6 +425,23 @@ points state only their local trigger, value, or consequence.
 
 ## Clear communication
 
+- Before first presenting substantial reasoning, a recommendation, decision,
+  review, plan or roadmap preview, handoff, Explore conclusion, or other
+  consequential communication, ask: “Can this be rewritten in simpler
+  language without losing necessary meaning?” State its practical point,
+  action, recommendation, or decision in ordinary language, compare the draft
+  with that simpler statement, and revise when the same necessary meaning can
+  be expressed materially more simply.
+- Ask whether avoidable conceptual layers, reasoning history, or specialist,
+  technical, domain, project-specific, or internal governance terms make the
+  reader translate the producer's mental model before acting. Keep a
+  specialist term when precision requires it and the intended reader can
+  understand it; otherwise state the concrete action, condition, consequence,
+  or decision more directly.
+- Preserve every important condition, distinction, responsibility,
+  consequence, permission, uncertainty, safety rule, authority boundary, and
+  stop. If simpler wording might change that protected meaning, leave it
+  unapplied and use the existing confirmation or correction route.
 - Lead every consequential recommendation, decision, approval request, or
   handoff with the practical result: what the owner can decide or do, what
   would change, and the important consequence or boundary. Explain necessary
@@ -435,6 +452,10 @@ points state only their local trigger, value, or consequence.
 - Use familiar words, direct sentences, and short, scannable paragraphs or
   lists. Omit context and routine narration that does not help someone act,
   decide, or verify.
+
+Apply this check proportionately. When the communication is already direct and
+faithful, add no worksheet, score, log, hidden draft, controlled vocabulary, or
+fixed response format; the corrected communication is the result.
 
 Use the [documentation writing rules](standards/documentation.md#write-clearly-and-effectively)
 for durable instructions and human guidance.
