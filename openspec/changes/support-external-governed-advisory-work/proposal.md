@@ -28,7 +28,10 @@ owner repeat decisions or making the presiding governed agent reconstruct unchan
   handoff file, transport commit, special publication, locking, and cleanup
   design and its transport-only tests and acceptance steps.
 - Preserve the existing five thin skills, review composition, owner-decision
-  handling, affected-part reopening, and non-repetition behavior.
+  handling, affected-part reopening, and non-repetition behavior. Add faithful
+  incorporation and a proportional choice to retain the returned packet as a
+  noncanonical source reference when substantial useful reasoning would
+  otherwise be lost.
 - Exclude invocation automation, APIs, provider or model routing, registries,
   typed schemas, copied skills, CLI commands, orchestration, transcripts,
   evaluation infrastructure, and broad test changes.
@@ -42,7 +45,8 @@ None.
 ### Modified Capabilities
 
 - `governed-work`: Define both manual entry routes, discovery, return
-  self-check, packet admissibility, and transport/state separation.
+  self-check, packet admissibility, incorporation fidelity, conditional source
+  preservation, and transport/state separation.
 - `improvement-reporting`: Accept externally developed Improvement Capture
   work, including a new candidate opportunity, while retaining local capture
   ownership.
@@ -119,6 +123,11 @@ current/local, authority, routing, and remaining-work checks.
 Acceptance observes direct transfer, reliable discovery, correct workflow
 output, packet completeness, careful owner-decision reuse, local-gap-only
 inspection, no improper authority claim, no unnecessary repeated reasoning,
-and a materially easier manual journey. It requires no prompt commit,
+and a materially easier manual journey. For substantial work, it also observes
+that important conclusions and reasoning remain recoverable after durable
+incorporation and that the complete returned packet is retained as a linked,
+noncanonical source when a concise owning artifact cannot preserve that useful
+thinking. For one simple result whose useful content is fully incorporated, it
+observes that no redundant permanent packet is created. It requires no prompt commit,
 publication trace, transcript analysis, experiment harness, scoring mechanism,
 or behavioral evaluator. Human Acceptance remains explicit.

@@ -446,3 +446,29 @@ OpenSpec 1.8.0 admission, strict validation, and `git diff --check` pass. Local
 commit `b83994e` changes only separate roadmap files and does not overlap this
 change. The corrected plan is stable and Apply-ready for tasks 8.1-8.4 under
 the owner's confirmed execution direction. Human Acceptance 1 remains pending.
+
+## External reasoning-preservation correction return
+
+Change Review Finding 10 established that the delivered procedure prevents
+unnecessary repeated reasoning but does not yet protect useful external
+reasoning from loss during synthesis. The owner confirmed the bounded
+correction and the Change Update -> Plan Review -> Change Execute -> originating
+Change Review sequence.
+
+Change Update makes Operations the owner of both non-repetition and
+incorporation fidelity. Canonical artifacts retain every current constraint.
+When their concise form would otherwise lose substantial useful conclusions,
+reasons, alternatives, boundaries, deferrals, limitations, owner decisions,
+or revisit conditions, the complete curated packet is retained as a linked,
+attributed, checkpoint-bound, noncanonical source in an existing appropriate
+reference boundary. Routine fully incorporated packets are not retained.
+
+Both manual entry routes, five-workflow eligibility, observable admission,
+current/local gap checks, authority boundaries, affected-part reopening,
+target/prompt separation, and all transport and evaluation non-goals remain
+unchanged. The correction has no roadmap-layer effect. The first external-
+agent-first Roadmap Develop use becomes positive real-use and non-repetition
+evidence, while governed-agent-first use and Human Acceptance remain pending.
+Tasks 9.1-9.6 carry the bounded implementation and proof. This correction
+returns automatically to Plan Review and declares no stability,
+implementation, acceptance, completion, or publication authority.

@@ -542,3 +542,36 @@ No plan, implementation, roadmap, acceptance, or completion mutation was
 performed. The next eligible route is Change Update only after exact owner
 confirmation of the protected meaning and full return sequence recorded in
 Review Finding 10.
+
+## External reasoning-preservation plan correction
+
+**Result:** Owner-confirmed protected meaning incorporated into the complete
+plan; Plan Review remains the stability gate.
+
+The correction updates the proposal outcome and Human Acceptance, adds the
+canonical design decision and risks, modifies the governed-work delta, and
+adds tasks 9.1-9.6. It keeps Operations as the only shared implementation
+owner and adds no rule to the five workflow skills. Canonical constraints and
+noncanonical source reasoning remain separate layers. Packet preservation is
+conditional rather than universal, and no registry, score, comparison engine,
+transcript archive, new lifecycle phase, or roadmap effect is introduced.
+
+The `skip_specs` classification remains absent because the correction changes
+accepted governed-work behavior and the schema reports a delta artifact. The
+existing delta is therefore retained and revised rather than replaced or
+removed. Prior delivery proof remains applicable to unchanged entry,
+admission, authority, local-gap, and non-repetition behavior. Proof and Human
+Acceptance for incorporation fidelity, conditional preservation, the real-use
+Roadmap Develop record, and the simple-result non-retention case are newly
+required.
+
+Fresh OpenSpec 1.8.0 admission reports healthy Doctor state, the expected
+repository root and schema, and passing Apply and Archive instruction
+contracts. Structured Show remains valid. Direct comparison with
+`openspec/specs/governed-work/spec.md` confirms that `Owner-operated external
+advisory work is reusable prior work` has no same-named accepted requirement,
+so the revised `ADDED` classification remains applicable and no accepted
+scenario is omitted. Strict validation passes one of one changes. The seven
+focused documentation, review-selection, distribution, readability, trace,
+and plan-contract files pass 31 of 31 tests. `git diff --check` passes;
+untracked `dist/` remains unrelated and excluded.

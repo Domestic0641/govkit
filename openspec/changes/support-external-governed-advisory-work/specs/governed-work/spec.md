@@ -74,6 +74,27 @@ environmental evidence; a missing required output; improper authority claim;
 or a materially incomplete or contradictory packet. A determination required
 to be independent or local remains local.
 
+When incorporating external work into a durable governed result, the presiding
+governed agent SHALL preserve material conclusions, supporting reasons,
+credible alternatives and trade-offs, boundaries, deferrals, limitations,
+applicable owner decisions, and revisit conditions to the extent needed for
+the current decision and reasonably foreseeable reuse. It MAY simplify or
+summarize when meaning is preserved. When current evidence, Governance, or an
+owner decision changes an external conclusion, it SHALL preserve useful
+unaffected reasoning and make the material divergence visible.
+
+Every current governing constraint SHALL remain in its canonical owning
+artifact. Separately, before completing durable incorporation, the presiding
+governed agent SHALL decide proportionately whether normal owning records
+preserve the packet's useful source reasoning. When they do, no separate packet
+retention SHALL be required. When substantial original reasoning would
+otherwise be expensive to reconstruct, or would overload the canonical
+artifact if included there, the complete curated packet SHALL be retained as a
+linked, attributed, checkpoint-bound, noncanonical source in an existing
+workflow-appropriate support or reference boundary. This decision SHALL NOT
+create a universal packet store, registry, completeness matrix, semantic-diff
+process, fidelity score, transcript archive, or raw chain-of-thought record.
+
 The presiding governed agent SHALL proportionately inspect relevant local HEAD, branch or worktree,
 dirty or untracked state, unpublished commits, installed versions, harness or
 provider configuration, platform or runtime constraints, dependencies, private
@@ -121,6 +142,18 @@ for the prompt.
 #### Scenario: One packet element is defective
 - **WHEN** one required element is missing or contradicts current evidence in an otherwise applicable packet
 - **THEN** the presiding governed agent reopens only that element and preserves unaffected work
+
+#### Scenario: Concise incorporation would lose substantial source reasoning
+- **WHEN** a durable canonical result cannot retain substantial useful packet reasoning without becoming difficult to use
+- **THEN** the presiding governed agent puts current constraints in their canonical owner and retains the complete packet as a linked noncanonical source in an existing appropriate reference boundary
+
+#### Scenario: Normal records fully preserve a simple result
+- **WHEN** the useful content of a routine external result is fully represented in its owning records
+- **THEN** the presiding governed agent completes incorporation without creating a redundant permanent packet
+
+#### Scenario: Current evidence changes one external conclusion
+- **WHEN** current evidence, Governance, or an owner decision changes one conclusion in an otherwise useful packet
+- **THEN** the presiding governed agent makes that divergence visible and preserves unaffected reasoning
 
 #### Scenario: Packet claims unavailable authority
 - **WHEN** the packet claims Stage 2, lifecycle, mutation, acceptance, publication, or another authority the external role does not have

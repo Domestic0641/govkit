@@ -24,6 +24,9 @@ publication, locking, or cleanup lifecycle.
 - Reuse a returned packet through observable procedure identity, evidence,
   applicability, current/local gaps, careful owner-decision preservation, and
   affected-part-only reopening.
+- Preserve material external conclusions, reasoning, alternatives, boundaries,
+  deferrals, limitations, and applicable owner decisions through faithful
+  incorporation and conditional noncanonical source retention.
 - Let new improvement, roadmap, or change ideas begin externally without a
   pre-existing canonical target artifact.
 - Keep the manual owner journey small and avoid repeating unchanged reasoning.
@@ -40,6 +43,9 @@ publication, locking, or cleanup lifecycle.
   external advisory agent.
 - No claim about hidden model reasoning or requirement to prove that the model
   internally followed a particular thought process.
+- No mandatory packet retention, universal packet store, registry, semantic
+  comparison, fidelity score, transcript archive, or raw chain-of-thought
+  retention.
 
 ## Decisions
 
@@ -128,6 +134,29 @@ and transport-specific remote/ref behavior. If an actual review target is not
 externally visible, use existing owner-controlled repository publication rules
 as needed; do not add an external-advisory publication subsystem.
 
+### Preserve useful reasoning without overloading canonical artifacts
+
+When external work becomes a durable governed result, the presiding governed
+agent preserves its material conclusions, reasons, credible alternatives and
+trade-offs, boundaries, deferrals, limitations, applicable owner decisions,
+and revisit conditions to the extent needed for the current decision and
+reasonably foreseeable reuse. It may summarize freely when meaning survives.
+When current evidence, Governance, or an owner decision changes a conclusion,
+it preserves useful unaffected reasoning and makes the material divergence
+visible.
+
+Current constraints still belong in their normal canonical owner. Separately,
+the presiding governed agent decides proportionately whether those owning
+records retain the full useful texture of the source work. Normal records are
+sufficient when they do. When substantial original reasoning would otherwise
+be expensive to reconstruct, or would make the canonical artifact difficult
+to use if included there, preserve the complete curated External Governed Work
+Packet as a linked, attributed, checkpoint-bound, noncanonical source in an
+existing support or reference boundary. Routine fully incorporated packets are
+not retained merely because the external route was used. This choice uses the
+workflow's existing record or support-material decision, not a new matrix,
+registry, or permanent decision artifact.
+
 ### Preserve review composition and local responsibility
 
 Returned external Plan Review or Change Review Stage 1 work remains prior work
@@ -176,6 +205,11 @@ automation justifies no current mechanism.
   self-check and admit only observable packet content.
 - **The presiding governed agent may redo the work to establish confidence** -> Reopen only a named
   missing, contradictory, local, or non-delegable element.
+- **A concise synthesis may discard expensive source thinking** -> Preserve
+  material meaning during incorporation and conditionally retain the complete
+  curated packet as a noncanonical source when normal records are insufficient.
+- **Packet preservation may create redundant archives** -> Keep no separate
+  packet when its useful content is fully represented in the owning records.
 - **The external agent may miss local-only facts** -> Preserve the
   proportional current/local gap check and private-state boundary.
 - **Root discovery may duplicate policy** -> Keep one short link and action in
@@ -195,12 +229,14 @@ usable. No data migration is required.
 ### Shared external-advisory procedure
 
 - **Scope element:** Both entry routes, return self-check, observable packet
-  admission, target/prompt distinction, and removal of Git prompt transport.
+  admission, faithful incorporation, conditional source-packet preservation,
+  target/prompt distinction, and removal of Git prompt transport.
 - **Audience and lasting need:** Agents and maintainers need one executable
   rule for preparing or independently discovering reusable external work.
 - **Location:** `.openspec-kit/standards/operations-and-handoffs.md`.
 - **Action:** UPDATE for both entry routes, self-check, observable admission,
-  target/prompt distinction, and removal of Git prompt transport.
+  incorporation fidelity, proportional source preservation, target/prompt
+  distinction, and removal of Git prompt transport.
 - **References to update:** Managed discovery, packet template, Getting
   Started, five consumer skills where needed, and Review composition.
 - **Proof:** Integrated ownership and simplicity pass plus focused source
@@ -259,7 +295,8 @@ usable. No data migration is required.
 ### Accepted behavior
 
 - **Scope element:** Both entry routes, discovery, packet identity and
-  self-check, observable admission, review composition, and footer exception.
+  self-check, observable admission, incorporation fidelity, conditional source
+  preservation, review composition, and footer exception.
 - **Audience and lasting need:** Maintainers and later changes need the
   corrected behavior to remain explicit after archive.
 - **Location:** The seven existing delta specifications.
