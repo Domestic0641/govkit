@@ -53,7 +53,7 @@ A separate post-stabilization Fresh Reader was requested through the internal ha
 
 ### Human acceptance
 
-- Human Acceptance 1, predictable roadmap filing: pending owner inspection.
+- Human Acceptance 1, predictable roadmap filing: accepted by the owner after inspection and the lineage clarification recorded below.
 
 The former Human Acceptance 2 duplicated Automated Evidence 5 and required the
 owner to observe a transient filesystem operation unavailable to them. The
@@ -82,3 +82,11 @@ Acceptance 1 as the only owner-facing gate. The correction changes no delta,
 implementation, migration, or test assumption. Strict OpenSpec validation,
 the four focused roadmap-organization tests, local link validation, and `git
 diff --check` pass on the unchanged delivered behavior.
+
+### Human Acceptance 1 result
+
+The owner inspected the filing model, questioned the inherited review-history
+placement, reviewed the repository-lineage explanation and its collection-
+local clarification, and then explicitly accepted the result. Human Acceptance
+1 therefore passes. The former Human Acceptance 2 is not a human gate; its
+system-observable result remains Automated Evidence 5.

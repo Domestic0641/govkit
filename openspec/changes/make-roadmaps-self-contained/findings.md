@@ -75,3 +75,12 @@ acceptance plan stable. Change Execute required no implementation mutation;
 the existing automated observation was revalidated and returned to this
 Change Review. The former Human Acceptance 2 is resolved by Automated Evidence
 5 and is no longer a completion gate.
+
+## Acceptance result
+
+After the collection-local lineage clarification and the approved removal of
+the duplicative Human Acceptance 2 gate, the owner explicitly accepted Human
+Acceptance 1. All planned automated evidence is supported within its recorded
+conditions, no review finding remains open, and no unresolved human acceptance
+label remains. The reviewed delivery is acceptance-ready for separately
+authorized Change Complete.
