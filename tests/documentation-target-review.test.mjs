@@ -4,6 +4,13 @@ import test from 'node:test';
 
 const read = path => readFile(path, 'utf8');
 
+test('small durable documents receive proportional producer proof only', async () => {
+  const standard = await read('.openspec-kit/standards/documentation.md');
+  assert.match(standard, /small, already-clear change needs\s+only the smallest useful check/);
+  assert.match(standard, /evaluation does not by\s+itself dispatch a Fresh Reader/);
+  assert.match(standard, /Do not add a generic “perform writing process”\s+task/);
+});
+
 test('Documentation Plan exposes material result shape without ceremonial work', async () => {
   const standard = await read('.openspec-kit/standards/documentation.md');
   for (const phrase of [
@@ -29,6 +36,38 @@ test('shared Stage 1 owns target-sensitive documentation review and role separat
   assert.match(shared, /dispatch a Fresh Reader merely because documentation is affected/);
   assert.match(shared, /infer Human Acceptance/);
   assert.doesNotMatch(shared, /documentation lens|three lenses/i);
+});
+
+test('Plan Review rejects each requested prospective and artifact defect', async () => {
+  const [spec, skill] = await Promise.all([
+    read('openspec/changes/make-communication-simple-and-keep-documentation-with-owner/specs/plan-review/spec.md'),
+    read('.agents/skills/osgk-plan-review/SKILL.md'),
+  ]);
+  assert.match(spec, /plan materially changes reusable knowledge but omits one directly affected consumer[\s\S]+rejects the Documentation Plan as incomplete/);
+  assert.match(spec, /structure that hides prerequisites, duplicates the canonical procedure, or makes the procedure materially difficult to follow[\s\S]+prospective documentation-design defect/);
+  assert.match(spec, /Documentation Plan is substantively correct but its planning artifacts are materially opaque[\s\S]+planning-artifact readability or documentation defect separately/);
+  assert.match(skill, /Block stability for a material\s+defect in either target and route correction through Change Update/);
+});
+
+test('Change Review rejects each requested delivery and conformity defect', async () => {
+  const [spec, skill] = await Promise.all([
+    read('openspec/changes/make-communication-simple-and-keep-documentation-with-owner/specs/change-review/spec.md'),
+    read('.agents/skills/osgk-change-review/SKILL.md'),
+  ]);
+  assert.match(spec, /all planned documentation tasks are checked but one consumer repeats most of its canonical owner's procedure[\s\S]+fails the normative delivered-documentation assessment/);
+  assert.match(spec, /delivery exactly matches the approved plan but the resulting procedure materially violates[\s\S]+routes it as a plan or implementation-only correction/);
+  assert.match(spec, /individual changed documents are sound but one approved Documentation Plan action was not delivered[\s\S]+fails approved-plan conformity/);
+  assert.match(skill, /implementation\s+defect uses the existing Execute correction route[\s\S]+plan defect uses\s+Change Update/);
+});
+
+test('Roadmap Review rejects copied support reasoning and owner-opaque strategy', async () => {
+  const [spec, skill] = await Promise.all([
+    read('openspec/changes/make-communication-simple-and-keep-documentation-with-owner/specs/roadmap-development/spec.md'),
+    read('.agents/skills/osgk-roadmap-develop/SKILL.md'),
+  ]);
+  assert.match(spec, /reasoning is copied into roadmap or support surfaces despite a complete canonical owner elsewhere[\s\S]+relationship defect/);
+  assert.match(spec, /correct strategy but presents internal machinery before the practical objective and sequence[\s\S]+Planning's owner-readable contract and routes the material correction to Authoring/);
+  assert.match(skill, /roadmap-developed reasoning belongs in `roadmap\.md` or[\s\S]+returns to Authoring/);
 });
 
 test('review wrappers name concrete targets and existing consequences', async () => {
