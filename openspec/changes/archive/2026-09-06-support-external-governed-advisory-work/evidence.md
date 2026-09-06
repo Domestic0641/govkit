@@ -586,6 +586,44 @@ focused documentation, review-selection, distribution, readability, trace,
 and plan-contract files pass 31 of 31 tests. `git diff --check` passes;
 untracked `dist/` remains unrelated and excluded.
 
+## Change completion
+
+**Result:** Complete.
+
+The owner explicitly instructed completion after Human Acceptance 1 passed.
+Fresh exact-version admission resolved `@fission-ai/openspec@1.8.0`, reported a
+healthy Doctor result, and passed the Status, Apply-instructions, and
+Archive-instructions contracts. Status reported complete planning and all 38
+nested tasks complete; strict validation passed before mutation.
+
+Direct archive-applicability comparison found seven genuinely new requirements
+with no same-named accepted requirement. Each of the five modified requirements
+preserved every accepted scenario and added only its reviewed external-advisory
+scenario. No requirement or scenario was removed, renamed, retired, or lost.
+The reviewed `skip_specs` classification remained absent and consistent with
+the seven delta-bearing capabilities.
+
+`openspec archive support-external-governed-advisory-work --json --yes` ran
+exactly once and succeeded without warnings. OpenSpec synchronized seven added
+and five modified requirements, with zero removals and zero renames, then moved
+the change to
+`openspec/changes/archive/2026-09-06-support-external-governed-advisory-work/`.
+The active change no longer exists. The archive contained no Markdown links or
+image destinations requiring relocation edits.
+
+The change is standalone and its accepted plan and review record specify no
+roadmap effect, so completion changed no roadmap. Untracked `dist/` remained
+unrelated and excluded.
+
+Post-archive verification confirmed that every archived delta requirement and
+scenario is present in its accepted capability. Strict validation passed for
+all 20 accepted specifications, with only pre-existing informational
+long-requirement notices. The seven focused external-advisory, documentation,
+review, distribution, readability, trace, and plan-contract test files passed
+all 32 tests. The archive transaction left one trailing blank line in each
+synchronized capability; completion removed only those mechanical whitespace
+defects. Final `git diff --check` passed.
+
 ### External reasoning-preservation bounded Plan Review
 
 **Result:** Stable and Apply-ready for tasks 9.1-9.6.
