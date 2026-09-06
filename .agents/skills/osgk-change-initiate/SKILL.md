@@ -23,6 +23,13 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
+- The owner may use Operations' [external-advisory
+  procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
+  for read-only outcome, repository, architecture, alternatives, boundaries,
+  dependencies, evidence, acceptance, owner-choice, protected-meaning, and
+  candidate-artifact work. Initiate retains local OpenSpec admission, schema
+  paths, roadmap or improvement effects, writes, validation, checkpointing,
+  and the Plan Review handoff.
 
 ## Consult when applicable
 

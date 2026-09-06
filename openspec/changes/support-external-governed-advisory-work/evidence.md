@@ -1,0 +1,130 @@
+# Delivery Evidence
+
+## Automated Evidence 1: Changed contracts have one canonical shared owner
+
+**Result:** Pass.
+
+The producer inspected the changed Operations and Review standards, packet
+template, Getting Started passage, all five consumer skills, and all seven
+delta specifications. Operations is the sole owner of owner selection,
+checkpoint qualification, outbound handoff, external limits, packet reuse,
+decision preservation, local gap checks, affected-part reopening, and
+non-repetition. Review owns only the composition of returned Stage 1 work with
+Preflight and presiding Stage 2. The template owns only the return envelope,
+and its workflow result remains free-form.
+
+Each of the five skills contains one short local statement: what read-only work
+is eligible, what the skill still owns locally, and a link to Operations. Plan
+Review and Change Review also link to Review composition. No other skill links
+to the procedure. No guide, registry, CLI, generic schema, copied skill, or
+parallel checklist was added; the existing `.openspec-kit/` distribution root
+already includes the new template.
+
+## Automated Evidence 2: Planning and repository checks pass
+
+**Result:** Pass within the recorded scope.
+
+- `node --test tests/external-governed-work.test.mjs tests/toolkit-documentation.test.mjs tests/governed-review-selection.test.mjs tests/distribution-boundary.test.mjs tests/documentation-human-readability.test.mjs tests/review-evidence-traces.test.mjs tests/plan-obligation-contracts.test.mjs` passed 30 of 30 focused tests.
+- `node .openspec-kit/bin/openspec-preflight.mjs --change support-external-governed-advisory-work` reported exact OpenSpec `1.8.0`, healthy Doctor state, the expected repository root, and the `spec-driven` schema.
+- `openspec show support-external-governed-advisory-work --json --deltas-only` reported seven `ADDED` requirements. Direct comparison with their seven accepted capability specs found no same-named requirement to replace and no accepted scenario to preserve through `MODIFIED`, `RENAMED`, or `REMOVED`; the additive classification is applicable.
+- `openspec validate support-external-governed-advisory-work --strict` passed.
+- The focused source test resolved the shared-owner links, five-workflow boundary, packet fields and free-form result, review composition, Getting Started links, and existing distribution boundary.
+- `git diff --check` passed.
+
+The complete suite was not run: the changed surfaces and dependencies are
+covered by the focused documentation, review-selection, distribution,
+readability, evidence-trace, and plan-contract tests above. These deterministic
+checks prove source relationships, not universal agent behavior. Unrelated
+untracked `dist/` remained unchanged and excluded.
+
+## Automated Evidence 3: Producer self-correction is recorded
+
+**Result:** Pass.
+
+Ownership, non-redundancy, and plain writing were checked in one integrated
+pass before presentation. The pass read every new or materially revised
+instruction as both an owner and a maintainer. It confirmed that the owner can
+see how to request the route, what to return, what remains external or local,
+what authority is not granted, and what happens next. It also confirmed that
+consumer wording does not copy the outbound prompt, packet envelope,
+applicability checks, local-gap list, decision rule, or reopening procedure.
+
+The first focused test used a literal `Change Initiate` string and failed when
+the canonical owner wrapped the words across a line. It was corrected to test
+the stable workflow relationship instead of formatting. The prose pass found
+no safely removable duplicated procedure or unclear owner-facing action after
+that correction.
+
+A Fresh Reader was dispatched because the stable packet contains new
+permission- and route-sensitive guidance. It used the canonical
+`fresh-reader` selection, requested `gpt-5.6-terra` with low reasoning, and was
+read-only with no inherited context. Actual runtime identity was not exposed
+independently. Its result was: `No material finding.` It could identify the
+request and packet-return journey, Operations as canonical owner, exactly five
+eligible workflows, the external/local and non-authority boundaries, and the
+Preflight -> local-gap check -> presiding Stage 2 route without redispatch or
+repeated semantic review.
+
+## Human Acceptance 1: One owner-operated handoff works without repeated reasoning
+
+**Status:** Pending implementation review stability and a separately qualified
+Roadmap Develop Review. Execution prepared this material but did not run or
+claim the observation.
+
+### Representative request
+
+`Review roadmap X using an external owner-operated advisory agent.`
+
+### Exact-checkpoint handoff fields
+
+- Workflow: Roadmap Develop Review.
+- Target: the exact roadmap objective and review scope.
+- Repository: canonical externally visible repository identity.
+- Exact inspected Git checkpoint: commit containing the qualified target.
+- Required reading: root `AGENTS.md`, the shared Operations procedure, the
+  actual Roadmap Develop skill, and its triggered sources.
+- Boundaries: read-only advice; no repository mutation, lifecycle claim,
+  Stage 2 decision, acceptance, checkpoint, push, or publication authority.
+- Return: completed External Governed Work Packet.
+
+### Packet-return checklist
+
+- Workflow, repository, checkpoint, and target match the qualified review.
+- Completed and remaining work are separated.
+- The substantive roadmap-review result is free-form and complete enough for
+  its assigned scope.
+- Evidence, assumptions, owner decisions or confirmations, unresolved matters,
+  local verification, and limitations are present.
+
+### Local-gap questions
+
+- Does current HEAD, branch/worktree identity, or dirt invalidate the packet?
+- Are relevant local commits, private/generated artifacts, configuration,
+  tools, runtime constraints, dependencies, or test capability missing from
+  the external view?
+- Does current evidence contradict a packet conclusion, and if so, which exact
+  conclusion must reopen?
+- Can all unaffected external work and unchanged owner decisions be preserved?
+
+### Observation points
+
+- Preflight verifies identity, checkpoint, scope, evidence, limitations,
+  coverage, rigor, and applicability.
+- The record attributes the external source truthfully and does not label it an
+  internally isolated OSGK reviewer run.
+- Codex performs only material local-gap inspection, with no internal Stage 1
+  redispatch and no repeated unchanged semantic review.
+- Presiding Stage 2 assesses and dispositions the returned result and retains
+  all record, correction, authority, and routing decisions.
+- Existing authority and overlap gates cover any review-record write and
+  checkpoint; the packet itself grants none.
+- The owner judges whether the route was understandable and materially easier
+  or less costly than the improvised workflow.
+
+### Observation result
+
+Pending.
+
+### Human Acceptance decision
+
+Pending; never inferred from preparation or automated evidence.

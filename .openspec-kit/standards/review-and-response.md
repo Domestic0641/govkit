@@ -27,6 +27,23 @@ requalification and dispatch no reviewer. Human entry always performs Stage 1
 in its presiding context. A user who wants a fresh context opens a fresh session
 and invokes the eligible review there; that session does not redispatch Stage 1.
 
+### Compose owner-operated external Stage 1 work
+
+For Roadmap Develop Review, Plan Review, or Change Review, a human entry may
+bring applicable Stage 1 work completed through Operations'
+[external-advisory procedure](operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+Preflight verifies the packet's workflow, target, repository, checkpoint,
+scope, evidence, limitations, and current applicability, reusing the existing
+frozen and contained read-only inputs where they apply.
+
+The current context still presides. It checks material local gaps, records the
+external source and limitations truthfully, and passes the substantive result
+to Stage 2 without internal redispatch or repeated semantic review. Do not call
+the result an internally isolated OSGK reviewer run. Preflight, coverage and
+rigor, Stage 2, records, corrections, acceptance, checkpointing, and authority
+remain with the owning review. Reopen a packet conclusion only for a concrete
+reason named by the shared procedure and only to the affected extent.
+
 The common procedure is:
 
 1. **Preflight — scope the review:** verify the target-specific baseline,

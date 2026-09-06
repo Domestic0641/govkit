@@ -1,0 +1,31 @@
+# External Governed Work Packet
+
+Use this Markdown packet to return owner-operated external advisory work under
+the [shared procedure](../../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+Keep the workflow result in its native form; do not turn this packet into a
+generic task, roadmap, plan, or finding schema.
+
+## Provenance
+
+- **Workflow:**
+- **Repository:**
+- **Exact inspected Git checkpoint:**
+- **Target:**
+
+## Responsibility
+
+- **Work completed externally:**
+- **Work remaining locally:**
+- **Local or Codex verification required:**
+- **Limitations:**
+
+## Evidence and decisions
+
+- **Important evidence and assumptions:**
+- **Owner decisions or confirmations:**
+- **Unresolved matters:**
+
+## Workflow result
+
+Provide the substantive result as free-form Markdown shaped by the named skill
+and the assigned work.

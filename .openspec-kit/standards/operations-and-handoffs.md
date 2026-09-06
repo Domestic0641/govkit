@@ -41,6 +41,54 @@ unreliable, repeat only the affected check. If work cannot be separated safely,
 sequence it or return one owner decision. Do not create a repository-wide lock,
 inventory, hidden state file, controller, or default managed worktree.
 
+## Reuse owner-operated external advisory work
+
+An owner may ask an external, owner-operated advisory agent to perform the
+read-only thinking owned by Improvement Capture, Roadmap Develop, Change
+Initiate, Plan Review, or Change Review. No other workflow is eligible under
+this procedure. The named skill remains the procedure, and the presiding Codex
+agent retains its local duties and every authority or mutation decision.
+
+Before the owner starts that session, Codex prepares a brief handoff that:
+
+- names the workflow, target, repository, and exact externally inspectable Git
+  checkpoint;
+- tells the external agent to read root `AGENTS.md`, this section, the named
+  `osgk-*` skill, and the sources that skill requires for the assigned work;
+- asks it to perform only the skill's eligible read-only work, discuss needed
+  clarifications or confirmations with the owner, make no repository change or
+  unavailable local effect, and claim no lifecycle or mutation authority; and
+- asks it to return the
+  [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
+
+Do not restate the skill in the handoff. Use this route only when the checkpoint
+actually exposes the assigned repository state. Material dirty, unpublished,
+private, generated, or runtime-only state stays local unless an existing safe
+snapshot route exposes it; this procedure grants no push or publication.
+
+When the owner returns the packet and directs continuation, verify its workflow,
+target, repository, checkpoint, completed and remaining work, evidence,
+assumptions, decisions, required local checks, and limitations. The packet is
+advice, not approval, acceptance, lifecycle state, or mutation authority. An
+owner decision recorded in it may be reused only when Governance accepts its
+source and scope and the owner's continuation direction covers the same
+unchanged decision.
+
+Check current local facts only where they can materially change the result:
+relevant HEAD, branch or worktree identity, dirt, local commits, tool and
+harness versions, platform or runtime constraints, dependencies, private or
+generated artifacts, test capability, and project configuration. Do not expose
+private state to make the external view complete. If these checks agree, treat
+the applicable external reasoning as completed prior work. Do not repeat it
+merely because another agent performed it.
+
+Reopen only the affected conclusion when there is a concrete mismatch: wrong
+workflow, target, repository, or checkpoint; relevant drift; unavailable
+required evidence; conflicting current evidence; material local or
+environmental evidence; or a materially incomplete or contradictory packet.
+Preserve the packet's unaffected work. A determination that the governing
+workflow requires to be independent or local remains local.
+
 ## Use structured OpenSpec diagnostics
 
 Workflow operators use these commands to establish whether a selected change
