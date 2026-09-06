@@ -356,3 +356,62 @@ Review compared checkpoint `a5f3f5f` with the stable corrected plan at
 No material implementation, specification-applicability, ownership, link, or
 evidence defect remains. The reorganized delivery is technically stable.
 Human Acceptance 1 and 2 remain pending as separate owner observations.
+
+## Owner Direction 5: Complete the target-sensitive documentation contract
+
+- **Source and basis:** Exact owner Direction, with external review basis
+  `ef5a9977e6de1f9973559cb6967091ab02605490`, which local Preflight confirmed
+  is the clean current `HEAD` and `origin/main` checkpoint.
+- **Finding:** The Item 4 delivery remains incomplete in several connected
+  contracts. Documentation describes producer evaluation as mandatory only
+  for `covered substantial writing`; the Documentation Plan does not require
+  enough material result-and-relationship shape for prospective review;
+  Review & Response does not own an explicit planning-target versus
+  delivered-target documentation method; Plan Review, Change Review, and
+  Roadmap Review do not identify both their documentation decision/baseline
+  and actual-artifact targets with local consequences; Improvement Capture
+  does not explicitly evaluate the written packet before checkpoint; and the
+  human guide still presents the retired concerns as an operative three-part
+  assessment model.
+- **Response class and disposition:** Accepted as one blocking plan defect.
+  These corrections change shared review behavior, Documentation Plan
+  semantics, wrapper obligations, Improvement Capture behavior, and possibly
+  accepted specification applicability. They cannot be treated as an
+  implementation-only rewording or repaired during Change Review.
+- **Changed protected meaning:** Every new or materially revised covered
+  durable document receives proportional producer evaluation before first
+  readiness presentation, regardless of size. Material Documentation Plans
+  describe enough intended result and relationship shape for prospective
+  assessment. Shared Stage 1 distinguishes documentation review for planning
+  and delivered targets. The three lifecycle wrappers name their concrete
+  documentation targets and correction consequences. Improvement Capture
+  evaluates its actual approved packet writing before checkpoint.
+- **Preserved protected meaning:** Governance remains the only universal clear-
+  communication owner; Documentation retains the settled three-part
+  architecture; Planning remains the only owner of planning-specific owner-
+  readable meaning; actual non-`NONE` documentation work and proof enter the
+  ordinary task ledger without generic writing-process tasks; lifecycle
+  review evaluates results rather than rerunning producer evaluation; Fresh
+  Reader remains conditional, isolated, advisory, and absent from Improvement
+  Capture; Human Acceptance remains separate; no new lifecycle, stage,
+  taxonomy, score, checklist artifact, registry, reader mandate, or writing
+  service is introduced.
+- **Boundary:** This is a bounded correction to the still-active Item 4 result.
+  It has no independent outcome or acceptance path and does not reopen the
+  settled Documentation architecture or begin Item 5.
+- **Roadmap effect:** No roadmap-layer effect. Item 4's objective, sequence,
+  status, and acceptance intent remain unchanged.
+- **Required applicability work:** Change Update must compare the exact current
+  accepted specifications and add or revise deltas only where this correction
+  changes accepted behavior, preserving every still-valid scenario and using
+  supported replacement operations where necessary.
+- **Evidence effects:** The prior technical-stability conclusion is invalid for
+  the corrected planning, review, Capture, guide, specification, and directly
+  dependent test surfaces. Unchanged communication, ownership, Fresh Reader,
+  roadmap alignment, and Pi-limitation evidence may be reused only for claims
+  whose exact basis remains unchanged. Fresh Reader repeats only if the final
+  authorized correction changes a canonical trigger surface.
+- **Route:** Change Update -> Plan Review -> Change Execute -> this originating
+  Change Review. The owner explicitly authorizes this sequence. Human
+  Acceptance 1 and 2 remain paused until the corrected delivery is technically
+  stable.

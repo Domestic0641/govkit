@@ -476,3 +476,21 @@ obligations remain valid.
   and producer/Fresh Reader behavior are technically stable.
 - **Acceptance boundary:** This recheck establishes no Human Acceptance.
   Human Acceptance 1 and 2 remain pending under their existing definitions.
+
+## Owner Direction 5 review-entry evidence
+
+- The worktree was clean at `ef5a9977e6de1f9973559cb6967091ab02605490`,
+  identical to `origin/main` and to the supplied external review basis.
+- Exact-version admission passed with `@fission-ai/openspec@1.8.0`, a healthy
+  repository, schema `spec-driven`, and valid Status, Apply, and Archive
+  contracts. Structured Status reports a complete plan and Apply reports
+  33/33 tasks complete.
+- Direct current-tree evidence confirms the producer trigger says `covered
+  substantial writing` in Documentation and its focused test; the shared
+  review standard lacks the requested target-sensitive documentation method;
+  and the requested wrapper, Capture, guide, and applicability changes affect
+  protected plan meaning rather than only implementation wording.
+- The owner's prompt supplies concrete before-and-after meaning, affected
+  surfaces, preserved architecture and non-goals, validation expectations,
+  and the exact retained-gate route. No unresolved strategic choice or roadmap
+  effect remains for Change Update.
