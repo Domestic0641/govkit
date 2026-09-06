@@ -1,0 +1,151 @@
+# Plan Review
+
+## Preflight
+
+- **Entry:** Automatic from Change Initiate.
+- **Target:** Complete Apply-ready plan for
+  `support-external-governed-advisory-work`.
+- **Mode:** Change-driven; no roadmap lifecycle relationship or effect.
+- **Immutable run base:** `534df092257265b64011bf3e4e0665236a2a9f2a`.
+- **Initial working checkpoint:** `5fac513`; tree
+  `ece9e2108342b7c717001deb1be2692ff32054fb`.
+- **Initial review baseline:** None; this was the first review of the target.
+- **Changed scope:** The new proposal, design, tasks, and seven behavior deltas
+  under the change directory.
+- **Evidence dependencies:** Current accepted specifications and canonical
+  Governance, Operations, Review, planning, roadmap, improvement,
+  documentation, and evidence rules; five affected skills; active roadmap and
+  improvement state; exact OpenSpec 1.8.0 diagnostics.
+- **Overlap:** Untracked `dist/` is unrelated and excluded. The fetched active
+  Git-lineage improvement and active deterministic Governance automation
+  roadmap have separate outcomes and write sets; their relevant relationship
+  is recorded in the plan without adoption or lifecycle effects.
+- **Coverage:** `new`.
+- **Rigor:** Deep. The plan is documentation-only and reversible, but it
+  changes authority-sensitive handoff and review composition across five
+  workflows and has a credible risk of duplicated or ambiguous ownership.
+- **Stage 1 mode:** One isolated read-only reviewer.
+- **Reviewer selection source:** Owner Direction in the active review.
+- **Selected/requested configuration:** `gpt-5.6-sol`, reasoning `medium`.
+- **Actual configuration:** Unavailable from an independent runtime report;
+  the dispatch request recorded the selected pair.
+- **Packet:** Root instructions, the committed plan and diff from the immutable
+  base, the owner outcome and exclusions, directly necessary canonical sources
+  and accepted specs, and the requested Plan Review challenge.
+- **Limitations:** No implementation existed to inspect. The isolated reviewer
+  excluded unrelated untracked `dist/` and assessed only repository-visible
+  state at the initial checkpoint.
+
+## Stage 1
+
+### Review Finding 1: Evidence timing was ambiguous
+
+- **Source:** Isolated Stage 1 at `5fac513`.
+- **Finding:** Human Acceptance required the real owner-operated handoff after
+  implementation review, while task 5.4 appeared to require execution to
+  record the completed observation before Change Review. The producer could
+  not tell whether the task prepared the observation or performed it.
+- **Affected surfaces:** `proposal.md`, `tasks.md`, evidence sequencing, and
+  the Change Execute-to-Change Review handoff.
+- **Evidence and confidence:** Direct conflict between the planned timing and
+  task wording; high confidence.
+- **Suggested remedy:** Make execution prepare the exact handoff and checklist
+  only, then run and record the observation through Human Acceptance after
+  implementation review is stable.
+
+### Review Finding 2: The real-use case could miss review composition
+
+- **Source:** Isolated Stage 1 at `5fac513`.
+- **Finding:** A generic Roadmap Develop authoring example could satisfy the
+  planned observation without exercising returned external Stage 1 work
+  entering Preflight and presiding Stage 2 without redispatch or repeated
+  semantic review.
+- **Affected surfaces:** `proposal.md`, `design.md`, `tasks.md`, governed
+  review composition, and Human Acceptance 1.
+- **Evidence and confidence:** The accepted behavior makes review composition
+  a distinct consequential role that static ownership inspection cannot prove;
+  medium-high confidence.
+- **Suggested remedy:** Use Roadmap Develop Review as the representative
+  scenario and observe Preflight applicability, truthful source recording,
+  local-gap-only inspection, Stage 2 consumption, and no internal redispatch.
+
+## Stage 2
+
+### Review Finding 1 disposition
+
+- **Assessment:** Blocking now. Ambiguous evidence timing could leave an
+  execution task impossible to complete truthfully or record post-review
+  acceptance as execution evidence.
+- **Disposition and response:** Accepted; plan correction.
+- **Authority and route:** The owner's requested evidence and task-ledger
+  boundaries already authorize the exact clarification. Route Change Update
+  to revise `proposal.md` and `tasks.md`, then return to Plan Review.
+
+### Review Finding 2 disposition
+
+- **Assessment:** Blocking now. The only real-use observation must cover the
+  new review-composition risk rather than prove only the easier authoring path.
+- **Disposition and response:** Accepted; plan correction.
+- **Authority and route:** The Roadmap Develop addendum expressly authorizes a
+  roadmap development or review use case and proportional evidence. Route the
+  exact `proposal.md`, `design.md`, and `tasks.md` clarification through the
+  same Change Update and Plan Review return.
+
+## Correction and bounded recheck
+
+Change Update preserved the confirmed five-workflow outcome and changed only:
+
+- `proposal.md`: made the real-use case a post-implementation-review Roadmap
+  Develop Review under separately qualified review-only authority, with
+  Preflight, truthful source attribution, local-gap-only inspection, no
+  redispatch, Stage 2, and the formal acceptance decision explicit;
+- `design.md`: aligned the decisive observation and proof references with
+  Roadmap Develop Review; and
+- `tasks.md`: limited execution to preparing the handoff, checklist,
+  prerequisites, observation points, and placeholders, leaving the actual
+  observation and acceptance to the post-review route.
+
+The safe unpublished working commit was amended to `140c73f`, tree
+`51c784aea733a0f3d9c84a7d455f3ff8e7573cd6`; the immutable base is unchanged.
+Fresh fetch of the sole publishing remote found the predecessor on no mapped
+remote-tracking branch, no dependent commit existed, and only the exact plan
+paths were staged. Untracked `dist/` remained excluded.
+
+Bounded Stage 1 rechecked only evidence timing and review-composition coverage
+in the presiding context. Both findings are resolved. The execution ledger now
+has a completable preparation task, while Human Acceptance 1 supplies the
+actual post-review observation. The single observation covers the distinct
+external Stage 1, Preflight, local-gap, attribution, no-redispatch,
+non-repetition, Stage 2, authority, and owner-usability claims without adding
+another experiment or test suite. No new finding was introduced.
+
+## Completeness, writing, and acceptance preview
+
+- Structured Status reports every required artifact complete and
+  `isPlanningComplete: true`.
+- The seven added requirements have unique names and preserve existing
+  accepted behavior; direct delta inspection found no replacement or removed
+  scenario, so archive applicability is coherent.
+- The documentation plan names each audience, location, action, reference, and
+  proof. The ordinary task ledger includes every non-`NONE` action and the
+  required canonical-ownership, non-redundancy, plain-writing producer pass.
+- The plan compares the credible simpler prompt-plus-skill-notes and
+  no-template alternatives and retains only mechanisms required by current
+  provenance, reuse, authority, and discoverability needs.
+- The plan's in-context writing pass corrected the Roadmap Develop addendum
+  across proposal, design, specs, and tasks and found no unexplained owner
+  decision. A separate Fresh Reader was not selected for the plan itself:
+  Plan Review provided the required independent semantic challenge, while the
+  implementation ledger conditionally evaluates the stable delivered
+  instructions before they are presented as ready.
+- Automated Evidence 1–3 are clear, proportional, and feasible. Human
+  Acceptance 1 states the requested action, prerequisites, observed behavior,
+  expected result, authority boundary, and timing. It remains an unperformed
+  delivery obligation; this preview records no acceptance.
+
+## Result
+
+The corrected plan is complete, coherent, Apply-ready, and stable. Plan Review
+authorizes no implementation, roadmap mutation, external agent use,
+acceptance, push, publication, or completion. Change Execute requires a new
+qualified owner invocation.
