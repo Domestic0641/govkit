@@ -135,3 +135,46 @@
   compositions without creating a third entry point.
 - **Route:** Change Update -> Plan Review -> Change Execute -> originating
   Change Review. Human Acceptance remains pending.
+
+## Review Finding 10: Synthesis can preserve non-repetition while losing useful reasoning
+
+- **Source:** Owner-supplied External Governed Work Packet for Change Review
+  Stage 1, inspected at published checkpoint `5d705e0` and admitted against
+  local delivery `031476d`.
+- **Finding:** The shared procedure successfully prevents unnecessary repeated
+  external reasoning, but it does not require faithful incorporation or a
+  proportional decision to preserve the curated source packet when a concise
+  governed result would otherwise lose substantial conclusions, rationale,
+  alternatives, boundaries, deferrals, limitations, owner decisions, or
+  revisit conditions. The first substantial external-first Roadmap Develop
+  use demonstrated both the non-repetition benefit and this preservation gap.
+- **Assessment:** Accepted and blocking before Human Acceptance. This is one
+  bounded protected-plan correction within the existing external-advisory
+  outcome. Without it, acceptance could validate transfer while allowing
+  useful project knowledge to disappear during synthesis.
+- **Required meaning:** Operations remains the sole shared owner. Require
+  faithful incorporation into canonical owning artifacts and a lightweight
+  choice between normal records being sufficient and retaining the complete
+  returned packet as a linked, attributed, checkpoint-bound, noncanonical
+  source reference. Preserve packets only when substantial useful reasoning
+  would otherwise be costly to reconstruct or would overload the canonical
+  artifact. Preserve unaffected reasoning and expose material divergence when
+  current evidence, Governance, or an owner decision changes a conclusion.
+- **Acceptance and evidence:** Extend Human Acceptance 1 to observe both that
+  substantial reasoning remains recoverable, with conditional packet
+  retention when needed, and that simple external results do not create
+  redundant permanent packets. Record the demonstrated external-agent-first
+  Roadmap Develop journey and its non-repetition result as real-use evidence;
+  keep governed-agent-first use and explicit Human Acceptance pending.
+- **Boundaries:** Do not require verbatim wording, raw reasoning or transcript
+  retention, universal packet storage, a registry, scoring, semantic diffing,
+  another evaluator, transport mechanism, lifecycle phase, or copied rules in
+  the five workflow skills. Source preservation never substitutes for placing
+  current constraints in their canonical owner.
+- **Roadmap impact:** No roadmap change. The correction governs preservation
+  within the existing standalone change and does not alter the CLI roadmap's
+  objective, sequence, or boundaries.
+- **Authority and route:** The supplied packet is Feedback and grants review-
+  record authority only. Exact owner confirmation is required for Change
+  Update -> Plan Review -> Change Execute -> originating Change Review.
+  Human Acceptance remains pending.

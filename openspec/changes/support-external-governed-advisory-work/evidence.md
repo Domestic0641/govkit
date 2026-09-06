@@ -498,3 +498,47 @@ focused test files pass 30 of 30 tests; and `git diff --check` passes. The new
 Fresh Reader found no material comprehension failure. Human Acceptance remains
 pending because this correction changes terminology and explanation, not the
 unperformed external-first owner observation.
+
+## External reasoning-preservation review qualification
+
+**Result:** Applicable external Stage 1 work accepted into Stage 2; protected-
+plan correction requires owner confirmation.
+
+The owner supplied an External Governed Work Packet naming Change Review Stage
+1, this repository, this change, the shared Operations procedure,
+`osgk-change-review`, and exact published checkpoint `5d705e0`. That checkpoint
+is current `origin/main`. Local `HEAD` is the one later `execute:` delivery
+commit `031476d`, limited to the already planned clear Review wording and
+marked external handoff. All 32 nested tasks are complete. Untracked `dist/`
+remains unrelated and excluded.
+
+The local delivery delta does not contradict the packet. It changes handoff
+presentation and Review explanation, not incorporation fidelity, source-
+reasoning preservation, or the acceptance observation at issue. The packet's
+unaffected assessment was therefore reused without redispatch or repetition.
+The packet supplied no mutation, Stage 2, acceptance, or completion authority.
+
+Stage 2 verified the material claim against the current shared procedure,
+change plan, evidence, and roadmap support records. Operations requires
+affected-part preservation and non-repetition, while the active plan and Human
+Acceptance do not yet require faithful incorporation or a proportional choice
+to retain a curated packet when synthesis would lose substantial useful
+reasoning. The existing CLI roadmap and architecture brief preserve some
+deferred ideas, and the roadmap review explicitly records reuse of the
+external architecture research, improvement comparison, and strategic
+reasoning. Those records support the packet's positive non-repetition claim
+but do not make the complete source analysis recoverable.
+
+The finding is accepted as one bounded plan correction with no roadmap-layer
+effect. Operations should own incorporation fidelity and the lightweight
+normal-records-versus-noncanonical-source decision. Canonical artifacts must
+still own every current governing constraint. Human Acceptance should observe
+both proportional retention for substantial work and non-retention for a
+simple fully incorporated result. The external-agent-first Roadmap Develop
+episode is actual real-use evidence, but explicit owner acceptance and the
+governed-agent-first observation remain pending.
+
+No plan, implementation, roadmap, acceptance, or completion mutation was
+performed. The next eligible route is Change Update only after exact owner
+confirmation of the protected meaning and full return sequence recorded in
+Review Finding 10.
