@@ -75,7 +75,7 @@ than presenting a difficult account followed by a translation. The producer
 solution challenge found no optional preparatory item or CLI subsystem that is
 needed only by an imagined later architecture.
 
-## Stage 2 and result
+## Initial Stage 2 and result
 
 There is no Stage 1 finding to disposition and no conflicting human input.
 Stage 2 accepts the authored result as faithful to the confirmed protected
@@ -97,6 +97,68 @@ automation, CLI work, external publication, Human Acceptance, or completion.
 - The focused improvement-organization and evidence/exploration tests passed
   14 of 14 checks.
 - `git diff --check` passed. Untracked `dist/` remains unrelated and unchanged.
+
+## External Stage 1 recheck
+
+The owner returned an External Governed Work Packet for Roadmap Develop Review
+at canonical checkpoint `7e2ee4407fab1bd47dca24ebd13ab6334822a120`.
+It reviewed roadmap authoring commit
+`c3282d46bae9508b36faeffef69bbfed4291f3b0` against the confirmed objective,
+sequence, parked Preflight evidence, adopted packets, and current repository
+state. The external agent performed read-only Stage 1 work and claimed no
+mutation, Stage 2, approval, or lifecycle authority.
+
+Local admission confirmed that `HEAD` and `origin/main` matched the packet's
+checkpoint. The intervening harness-neutral external-advisory correction was
+the exact current drift behind one finding and did not change the roadmap or
+other reviewed claims. The packet's completed strategic review was not
+repeated.
+
+### Finding 1: Deferred architecture was compressed too far
+
+- **Disposition:** Accept as a bounded support-brief correction.
+- **Response:** Preserve the already-considered ownership, single-active-task,
+  frame reconstruction, durable-boundary receipt, decision suspension/resume,
+  graduated enforcement, harness re-anchoring, decomposition, and graph
+  boundaries with their evidence-based revisit condition. Do not restore the
+  old long brief or select any deferred mechanism.
+
+### Finding 2: Simple-language scope was too implicit
+
+- **Disposition:** Accept as a bounded roadmap correction.
+- **Response:** State directly that Item 4 covers owner-facing conversation and
+  Explore work as well as durable Kit or project records and human- or
+  agent-facing documentation produced under OSGK. Leave detailed requirements
+  to Change Initiate.
+
+### Finding 3: External-agent responsibilities duplicated stale procedure
+
+- **Disposition:** Accept as a factual roadmap correction.
+- **Response:** Remove the duplicated responsibility list and link the current
+  method to its canonical external-advisory procedure. The harness-neutral
+  change at `7e2ee44` owns the current responsibility wording.
+
+### Finding 4: Preserve bounded rechecks with successor commits
+
+- **Disposition:** Accept the nonblocking clarification.
+- **Response:** State in Item 7 that a successor correction commit does not by
+  itself require complete re-review or broad verification; repeat only checks
+  invalidated by the correction. Add no machinery.
+
+## Bounded correction and recheck
+
+The owner-confirmed protected meaning and its bounded correction sequence
+already covered these fidelity corrections. Authoring changed only the roadmap
+and support brief. It did not reopen the strategic sequence, CLI boundary,
+packet dispositions, Git-policy authority, or next action.
+
+The bounded recheck confirms that all four accepted findings are resolved:
+Item 4's scope is explicit without copying the detailed future plan; Operations
+remains the sole owner of the external responsibility split; Item 7 preserves
+evidence reuse; and the support brief retains deferred reasoning without
+turning it into selected architecture. The corrections do not delay Item 4.
+
+The roadmap is stable after this recheck.
 
 ## Next governed action
 

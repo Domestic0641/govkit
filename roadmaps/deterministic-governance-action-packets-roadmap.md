@@ -51,6 +51,9 @@ The linked [architecture brief](deterministic-governance-task-contract-architect
 
 - **Status:** Ready.
 - **Outcome:** OSGK producers rewrite substantial reasoning, recommendations, decisions, previews, reviews, plans, and documentation into the simplest form that preserves necessary meaning before presenting them. Reusable rules and explanations have one proper canonical owner and consumers do not copy them unnecessarily.
+- **Scope:** This applies both to owner-facing conversation and Explore work,
+  and to durable Kit or project records and human- or agent-facing
+  documentation produced under OSGK.
 - **Why now:** Every later plan, review, correction, and CLI design benefits immediately when the owner does not first need to request a plain-language rewrite.
 - **Dependencies and boundaries:** Adopts [`strengthen-writing-evaluation-for-human-usability`](../improvements/archive/2026-09-06-strengthen-writing-evaluation-for-human-usability/improvement.md) and [`operational-documentation-architecture`](../improvements/archive/2026-09-06-operational-documentation-architecture/improvement.md). Understandability and canonical ownership remain separate acceptance responsibilities. Use the smallest existing Governance, standards, and workflow-owner surfaces. Do not create a readability score, vocabulary, rewriting service, writing judge, mandatory reader, writing lifecycle, or repository-wide rewrite. Retain the conditional Fresh Reader for its current risk-based purpose.
 - **Primary real-use proof:** The owner can understand and decide on the next substantial OSGK proposal without asking for the usual simpler rewrite, and directly affected consumers do not duplicate their canonical owner.
@@ -77,6 +80,9 @@ The linked [architecture brief](deterministic-governance-task-contract-architect
 - **Outcome:** Decide and implement a checkpoint policy under which a governed checkpoint that has become a meaningful review or later-reliance boundary remains inspectable, with coherent corrections in successor commits. Trial one change in an ordinary linked worktree so unrelated active work is not silently included.
 - **Why here:** Durable CLI results should bind to stable, understandable reviewed states instead of compensating for a checkpoint convention likely to change.
 - **Dependencies and boundaries:** Depends on Item 4 and may proceed alongside Items 5 and 6 when overlap permits. The active [`governed-change-git-lineage`](../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
+- **Recheck boundary:** A successor correction commit does not by itself
+  require complete re-review or broad verification. Repeat only the checks
+  that the correction invalidates.
 - **Primary real-use proof:** A reviewed checkpoint remains inspectable after a coherent correction batch; a later agent can identify what was reviewed; commands run in the intended checkout; and unrelated active work is absent.
 
 ### 8. Wrap the existing Plan Review workflow in the first CLI experiment
@@ -93,7 +99,8 @@ Item 4 comes first. After it is available, Items 5 and 6 may proceed together. I
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
-The implemented external owner-operated advisory process is a current method, not a roadmap item. Use it through its canonical procedure after local qualification. Codex retains local checks, authority decisions, mutation, Stage 2, validation, checkpointing, and lifecycle routing.
+The implemented external owner-operated advisory process is a current method,
+not a roadmap item. Use it through its canonical external-advisory procedure.
 
 ## CLI experiment limits and stop conditions
 

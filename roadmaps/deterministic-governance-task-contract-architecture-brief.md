@@ -70,6 +70,40 @@ The first experiment does not need a lifecycle database, event sourcing, workflo
 
 A later proposal may revisit task contracts or decomposition only when actual use shows a specific burden that the coarse wrapper cannot solve. It must preserve canonical ownership, semantic breadth, authority separation, and the roadmap's minimum-sufficiency rule.
 
+## Deferred architecture already considered
+
+Earlier review considered several coherent extensions that this experiment
+deliberately does not implement. They are deferred, not selected or rejected:
+
+- A workflow remains the overall lifecycle owner. A task may own one bounded
+  procedure only after real use shows a stable boundary and the owner
+  explicitly promotes it.
+- One executing context should have one unambiguous active task. Add internal
+  task decomposition only when the coarse boundary causes a demonstrated
+  handoff or context problem.
+- Reconstruct the governed frame from authoritative context and records. Do
+  not add hidden lifecycle state or typed frame persistence unless repeated
+  reconstruction failures justify it.
+- Make an exact result durable only at a boundary where later independent work
+  cannot safely rely on ordinary context. Generalized receipts need repeated
+  consumers, not hypothetical reuse.
+- Suspension and resume around owner decisions become candidates only if real
+  CLI use repeatedly loses a task's exact state. They must preserve current
+  owner authority rather than deriving it from stored state.
+- Enforcement should grow from informative output to validation or stronger
+  controls only where observed failures and proportionate proof justify each
+  step.
+- Harness-specific Governance re-anchoring may help when a supported harness
+  repeatedly loses required context. It remains optional and must not become
+  shared policy merely because one harness needs it.
+- Workflow graphs become useful only when several working boundaries expose a
+  navigation or dependency problem that prose and direct links cannot solve.
+
+Reconsider only the affected idea when real CLI use exposes a concrete burden
+that the coarse Plan Review boundary cannot solve. Reuse this reasoning and
+the earlier reviewed history rather than restarting the architecture question
+from scratch.
+
 ## Relationship to the preparatory items
 
 The communication item should make the CLI proposal and output understandable. The objective-preservation item should remove machinery that serves no current CLI need. The testing item should keep wrapper proof proportional. The checkpoint item should give durable results a stable state to name.
