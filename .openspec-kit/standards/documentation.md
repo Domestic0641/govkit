@@ -169,6 +169,17 @@ design exists. For each affected scope element, record the audience and need,
 canonical owner and location, consumer treatment, required action or reasoned
 `NONE`, and proof.
 
+For a material documentation result, make the intended result and relationship
+shape clear enough for Plan Review to assess before delivery. Identify where
+the complete explanation will live, what directly affected consumers retain,
+and whether material content is added, moved, split, combined, removed,
+summarized, linked, or intentionally synchronized. Include important entry-
+point or navigation effects, followability after the proposed organization,
+meaningful progressive-disclosure or audience-separation decisions, and proof
+of the resulting structure when applicable. A trivial entry needs no extra
+field when the existing plan fields already make those facts unambiguous. Do
+not prewrite the documentation or turn the plan into a repository inventory.
+
 Every non-`NONE` documentation action and its proof must become delivery work
 in the ordinary task ledger. Do not add a generic “perform writing process”
 task to every change. A small local edit with no reusable-content relationship
@@ -197,8 +208,12 @@ revised document as ready for use, decision, review, handoff, or acceptance.
 The producer must evaluate the actual result in context, correct observable
 factual, comprehension, structural, navigation, or ownership defects, and
 verify that reusable knowledge remains with one complete owner. This evaluation
-is mandatory for covered substantial writing and cannot be replaced by later
-owner feedback, lifecycle review, automated scores, or a Fresh Reader.
+is mandatory for every new or materially revised document covered by this
+contract and is applied proportionately. A small, already-clear change needs
+only the smallest useful check. Size or complexity does not determine whether
+the evaluation exists. Later owner feedback, lifecycle review, automated
+scores, and Fresh Reader cannot replace it, and the evaluation does not by
+itself dispatch a Fresh Reader.
 
 Meaning-preserving wording and organization corrections may follow the owning
 workflow's authority. A possible change to protected meaning, behavior,

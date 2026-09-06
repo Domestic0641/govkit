@@ -104,6 +104,11 @@ decisions.
   pass in the current context.
 - Apply the shared review standard's
   [material assessment](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge).
+- Assess the intended proposal presentation against applicable
+  [Documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements)
+  where material. The Improvement Proposal standard remains the owner of
+  packet need, classification, ownership, privacy, proportionality, advisory
+  status, roadmap relationship, and capture boundaries.
 - Check Capture-specific concerns: evidence and assumptions, recommendation and
   value, alternatives and costs, sensitive information, ownership, related
   packets, roadmap fit, boundaries, unresolved points, and intended files.
@@ -144,6 +149,19 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 - Author only the agreed packet from the settled conversation.
 - Apply the shared
   [packet content rules](../../../.openspec-kit/standards/improvement-proposals.md#protect-sensitive-information-and-keep-packets-proportional).
+- Before representing the written packet as ready for checkpoint, apply
+  Documentation's
+  [producer evaluation](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation)
+  to the actual new or materially revised `improvement.md`, `evidence.md`,
+  `support-brief.md`, and other approved durable packet writing. Correct
+  factual, comprehension, organization, relationship, navigation, or
+  unnecessary-duplication defects only within approved proposal meaning and
+  Capture authority. This step dispatches no Fresh Reader.
+- If a proposed correction could materially change the recommendation,
+  evidence meaning, intended outcome, ownership, classification, boundaries,
+  roadmap fit, intended files or effects, or another approved proposal
+  decision, stop through Capture's existing exact owner-decision route before
+  applying it.
 - Report whether the packet was created or enhanced, its written paths, result,
   and limitations.
 - Apply the shared

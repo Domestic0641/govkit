@@ -8,9 +8,11 @@ records, roadmaps, findings, and evidence. It does not trigger an audit or
 rewrite of unrelated existing documents.
 
 The authoring workflow applies the relevant writing requirements to changed
-passages. For covered substantial writing, it completes the standard's
+passages. For every new or materially revised covered durable document, it
+completes the standard's proportional
 [producer evaluation](../standards/documentation.md#produce-and-evaluate-the-documentation)
-before presenting the result as ready. An independent reader may later test
+before presenting the result as ready. A small, already-clear change needs only
+the smallest useful check. An independent reader may later test
 important guidance without the authoring context, but does not replace that
 evaluation.
 
@@ -94,9 +96,10 @@ selection when independent reading is needed.
 
 The recommendation report is the complete proposed change set. You may select
 one independent batch, several batches, all batches, or none; the agent does
-not present the recommendations a second time. It checks completeness and
-correctness, writing quality and audience effectiveness, and organization and
-document relationships together unless you explicitly narrow the request.
+not present the recommendations a second time. The assessment applies all
+relevant Documentation requirements together unless you explicitly narrow the
+request. A narrowed assessment still reports any material factual, permission,
+or safety defect outside its requested scope.
 
 For a bounded documentation-only correction that preserves project behavior,
 agent workflow, permissions, architecture, and recorded decisions, the batch

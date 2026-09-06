@@ -32,7 +32,9 @@ test('human guide remains route orientation rather than a second standard', asyn
   assert.match(guide, /## Manage documentation as standalone work/);
   assert.match(guide, /approval/);
   assert.match(guide, /project|Kit/);
-  assert.doesNotMatch(guide, /three lenses|Step 1:|Step 2:/);
+  assert.match(guide, /assessment applies all\s+relevant Documentation requirements together unless you explicitly narrow/);
+  assert.match(guide, /narrowed assessment still reports any material factual, permission,\s+or safety defect outside its requested scope/);
+  assert.doesNotMatch(guide, /three lenses|Step 1:|Step 2:|checks completeness and\s+correctness, writing quality and audience effectiveness, and organization/);
 });
 
 test('managed kernel remains synchronized, bounded, and linked', async () => {

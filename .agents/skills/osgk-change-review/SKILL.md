@@ -123,6 +123,17 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
+   When documentation is material, apply the shared
+   [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
+   Establish conformity with the approved Documentation Plan, tasks, proof,
+   accepted requirements, and reviewed corrections. Then independently inspect
+   every new or materially revised document, directly affected consumer,
+   changed human or agent entry point, guide, reference, navigation surface,
+   summary, intentional synchronized copy, required generated documentation,
+   and the smallest complete related-document set. A material implementation
+   defect uses the existing Execute correction route; a plan defect uses
+   Change Update -> Plan Review -> Execute -> this originating Review; a
+   strategic defect uses the existing roadmap route. Review remains read-only.
    Whenever Stage 1 evaluates delivered evidence against frozen claims, load
    and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).

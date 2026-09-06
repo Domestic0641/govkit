@@ -181,19 +181,32 @@ with exact values:
    procedure. If the mapped mechanism is unavailable, stop with the frozen
    manual packet and later validate its returned identity and output contract.
    The reviewer remains read-only and one-shot.
-4. Stage 2 receives eligible supplied human input directly, dispositions every
+4. When documentation is material, apply the shared
+   [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
+   Review whether roadmap-developed reasoning belongs in `roadmap.md` or
+   roadmap-owned support, optional support is needed, externally owned material
+   is linked rather than copied, and ownership, navigation, references, review
+   history, and the smallest useful strategy surface are coherent. Separately
+   inspect the actual `roadmap.md`, new or materially revised roadmap-owned
+   support, directly affected local references and navigation, and other frozen
+   roadmap artifacts. Apply Planning's owner-readable contract to protected
+   roadmap meaning and Documentation requirements to the durable artifacts. A
+   material documentation or readability defect returns to Authoring through
+   the existing correction route; style preference or necessary terminology
+   understandable in context is not a finding.
+5. Stage 2 receives eligible supplied human input directly, dispositions every
    item, writes the dedicated review record, routes an exact authorized local
    correction to Authoring, and performs bounded rechecks of Authoring's
    returned impact. If no item requires correction, record supplied
    nonblocking input, validate scoped strategy, and return stable.
-5. Allow one newly introduced/exposed-defect batch, then stop.
-6. When the roadmap-review episode closes, move its complete text without
+6. Allow one newly introduced/exposed-defect batch, then stop.
+7. When the roadmap-review episode closes, move its complete text without
    semantic rewriting to one stable file under the selected collection's
    `review-history/`, add a direct collection-local pointer with its immutable
    checkpoint, and keep `review.md` focused on the current target-specific
    baseline. Apply this only to roadmap-review episodes, not other lifecycle
    records.
-7. For an owner-authorized abandonment or supersession, apply the roadmap
+8. For an owner-authorized abandonment or supersession, apply the roadmap
    standard's complete intact-collection archive procedure. Do not restate or
    replace that procedure here.
 

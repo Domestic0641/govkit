@@ -518,3 +518,200 @@ obligations remain valid.
   action and proof into Tasks 10.1–10.9, and avoid prewriting implementation.
   The small-document rule requires only the smallest useful check. No generic
   writing-process task or Fresh Reader dispatch was added.
+
+## Owner Direction 5 delivery evidence
+
+- Documentation now makes producer evaluation mandatory for every new or
+  materially revised covered durable document and proportional down to the
+  smallest useful check. Its existing task-ledger rule still maps real
+  non-`NONE` actions and proof, not a generic writing-process task.
+- The Documentation Plan now adds result-and-relationship detail only when
+  material. Review & Response owns the target-sensitive planning/delivered
+  method once. Plan Review, Change Review, and Roadmap Review name their
+  concrete targets and existing consequences without copying the generic
+  criteria.
+- Improvement Capture retains context-integrated proposal review and now
+  evaluates actual approved packet writing before checkpoint. It dispatches no
+  Fresh Reader and stops through its existing exact owner-decision route for a
+  correction that could change approved meaning. The human guide invokes all
+  relevant Documentation requirements together unless narrowed.
+- The initial focused affected run passed 72/72 after correcting one test-only
+  case-sensitive assertion. It covers small durable documents, material plan
+  shape, separate prospective and actual planning-artifact review, delivered
+  conformity and normative surfaces, roadmap ownership/readability, Capture
+  ordering and stops, shared ownership, wrapper thinness, guide behavior,
+  existing Fresh Reader semantics, links, generated checks, distribution, and
+  roadmap organization.
+
+### Conditional Fresh Reader decision
+
+- **Trigger:** Required. The stable correction materially revises owner
+  guidance in Documentation and Review & Response and route-heavy instructions
+  in four workflow wrappers.
+- **Stable packet:** `.openspec-kit/standards/documentation.md` sections
+  `Record the Documentation Plan` and `Produce and evaluate the documentation`;
+  `.openspec-kit/standards/review-and-response.md` section `Apply Documentation
+  according to the review target`; the Documentation passages in Plan Review,
+  Change Review, Roadmap Develop Review, and Improvement Capture; and the
+  changed paragraphs in `.openspec-kit/docs/documentation-management.md`.
+- **Audience and task:** A maintainer or governed agent must distinguish the
+  producer obligation, prospective planning review, actual-artifact review,
+  delivered conformity, normative surface review, wrapper consequences, and
+  Fresh Reader/Human Acceptance boundaries and identify the next action in
+  each wrapper.
+- **Questions:** Is the small-document producer obligation unmistakable? Can
+  the reader distinguish planning decisions from actual planning artifacts and
+  approved-plan conformity from delivered quality? Are wrapper targets and
+  correction routes clear without duplicating the shared method? Does Capture
+  evaluate actual packet writing without adding a reviewer? Are Fresh Reader
+  and Human Acceptance visibly separate and conditional?
+- **Profile and limits:** Canonical `fresh-reader`, requested
+  `gpt-5.6-terra`, low reasoning, comprehension and supplied navigation only;
+  no repository-wide ownership, technical correctness, lifecycle authority,
+  or Human Acceptance claim.
+- **Result:** Skipped. The active Codex harness exposes no internal fresh-
+  context dispatch mechanism in this session, so no request was sent and
+  actual model/reasoning are unavailable. No same-context reread substitutes
+  for Fresh Reader evidence. This limitation does not replace producer
+  evaluation or the originating Change Review's normative assessment.
+
+### Final execution validation
+
+- `node --test` over the focused documentation, review, Capture, roadmap,
+  link, generation, kernel, distribution, planning, and evidence set passed
+  77/77.
+- `node --test tests/*.test.mjs` passed 185/186. The sole failure remains the
+  pre-existing Pi temporary fixture's inability to resolve
+  `node_modules/jiti/lib/jiti.mjs`; this correction does not touch the Pi
+  adapter, protocol, dependency setup, or fixture mechanism. All changed
+  review, Documentation, Capture, and wrapper tests passed in that run.
+- `node .openspec-kit/bin/generate-governance-qualification.mjs --check`,
+  Markdown link/fragment coverage, managed-kernel synchronization and size,
+  distribution checks, strict change validation, and `git diff --check`
+  passed. No generated source changed.
+- The exact final candidate archived successfully in a temporary copy with 10
+  additions, 3 modifications, and 1 removal. All 20 resulting accepted
+  specifications passed strict validation. Direct search found no live
+  normative dependency on `covered substantial writing` or the retired three-
+  lens taxonomy; the only remaining search matches are negative test
+  assertions.
+
+## Owner Direction 5 Change Review evidence
+
+- Review admission at delivery `741e91e` passed with exact OpenSpec 1.8.0,
+  healthy Doctor status, complete schema artifacts, 43/43 tasks, and the same
+  repository action context as the stable plan. The bounded return remained
+  context-integrated.
+- Upstream Verify composition found completeness 43/43, all 14 delta operations
+  represented, and the implementation coherent with the reviewed design. The
+  review independently inspected the actual diff rather than accepting task
+  checkboxes or the skipped Fresh Reader as proof.
+- Plan-conformity comparison maps Tasks 10.1–10.9 to the seven changed
+  implementation/documentation areas and focused proof. Task 10.10's automatic
+  return is represented by this originating review record. No approved action
+  is missing.
+- Normative inspection covered every new or materially revised durable surface,
+  every directly affected wrapper and guide, navigation links, active deltas,
+  evidence, and the focused test. It found no factual, comprehension,
+  organization, relationship, followability, state-source, synchronization, or
+  unnecessary-duplication defect.
+- Review repeated the archive-applicability judgment on the exact final
+  correction candidate. Temporary archive and strict accepted-spec validation
+  passed; no active accepted specification was changed.
+- Human Acceptance 1 and 2 remain the only unresolved acceptance labels. This
+  review does not infer either one from automated evidence, producer
+  evaluation, the skipped Fresh Reader, or technical stability.
+
+## Owner Feedback 6 assessment evidence
+
+- Direct inspection of `.openspec-kit/standards/review-and-response.md` found
+  that the new target-sensitive Documentation section contains distinct
+  planning, delivery, and lifecycle-boundary checks inside long prose blocks.
+- `.openspec-kit/GOVERNANCE.md#clear-communication` already requires familiar
+  words and short, scannable paragraphs or lists.
+- `.openspec-kit/standards/documentation.md#organize-documentation-and-relationships`
+  already requires progressive disclosure around the reader's main path and
+  rejects a universal size limit.
+- The owner-requested reorganization can preserve all delivered normative
+  meaning. The evidence therefore supports an implementation-only correction,
+  not a new shared requirement or plan correction.
+
+## Owner Feedback 6 execution evidence
+
+- Reorganized only `.openspec-kit/standards/review-and-response.md` section
+  `Apply Documentation according to the review target`. It now separates
+  planning-target checks, delivered-target checks, and lifecycle-review role
+  boundaries under descriptive subsections.
+- Converted the two dense criteria sequences and the lifecycle prohibitions
+  into bulleted lists. Preserved every approved source, criterion,
+  distinction, prohibition, sequence, and Stage 2 route.
+- Updated `tests/documentation-target-review.test.mjs` to verify the new
+  structure and each stable distinction without coupling proof to a single
+  dense paragraph shape.
+- Producer evaluation found the revised section easier to scan while retaining
+  its necessary review meaning. No new standard, taxonomy, size threshold,
+  lifecycle behavior, or task-ledger obligation was introduced.
+- The six directly affected documentation, target-review, Fresh Reader,
+  consumer-reference, ownership, and planning-readability test files passed
+  23/23. Governance-qualification generation check, strict OpenSpec validation,
+  and `git diff --check` passed.
+- A new Fresh Reader run was not available under the current no-delegation
+  session constraint. The owner's concrete comprehension feedback is the
+  correction source, not evidence that the corrected presentation has received
+  Human Acceptance.
+
+## Owner Feedback 6 Change Review evidence
+
+- Independent bounded diff inspection confirmed that the correction changes
+  only organization: three descriptive subsections, grouped lists, and a
+  structure-oriented focused test. Every prior criterion and boundary remains.
+- The affected suite passed 23/23 on the correction candidate. Strict OpenSpec
+  validation and `git diff --check` also passed; the clean working tree showed
+  no unrelated correction dirt.
+- Earlier technical proof whose source and assumptions did not change remains
+  valid. Human Acceptance 1 and 2 are still not inferred from this review.
+
+## Final automated and human acceptance
+
+### Automated Evidence 1–6
+
+- **Result:** Supported within tested conditions. The complete repository suite
+  passed 185/186. Every documentation, communication, review, ownership,
+  navigation, generation, managed-kernel, distribution, OpenSpec, and roadmap
+  test relevant to this change passed.
+- **Known limitation:** `tests/pi-isolated-review.test.mjs` remains the sole
+  failure because its temporary fixture cannot resolve
+  `node_modules/jiti/lib/jiti.mjs`. This is the same pre-existing Pi-fixture
+  limitation recorded before Owner Feedback 6; the change does not touch that
+  adapter, dependency, or fixture mechanism.
+- **Additional checks:** OpenSpec 1.8.0 preflight was healthy, all 43 tasks were
+  complete, strict change validation passed, governance-qualification generated
+  outputs were synchronized, and final diff checks passed.
+
+### Human Acceptance 1 — Accepted
+
+- **Owner observation:** After the target-sensitive review section was
+  reorganized and the practical result, boundary, evidence, and requested
+  acceptance were presented through the normal review path, the owner stated
+  “looks good” and directed final acceptance.
+- **Result:** Accepted. The owner did not request another simpler rewrite.
+
+### Human Acceptance 2 — Accepted
+
+- **Owner observation:** The acceptance request explicitly asked whether shared
+  documentation retained the right canonical owner and appropriately thin
+  consumers. The owner responded “looks good” and directed final acceptance.
+- **Result:** Accepted. Governance remains the complete universal communication
+  owner; Documentation and Review & Response retain their distinct canonical
+  duties, and consumers retain only their required local behavior.
+
+## Owner Feedback 7 proof audit
+
+- Reinspection of `tests/documentation-target-review.test.mjs` confirmed that
+  several requested examples were represented only through general owner,
+  target, or routing assertions. Strict OpenSpec validation proves the delta
+  scenarios are well formed; it does not make each example an explicit focused
+  regression assertion.
+- Explicit coverage is required for the six missing cases named in the
+  corresponding finding. Automated Evidence 1–6 is reopened pending that test
+  correction. The accepted human observations remain unaffected.

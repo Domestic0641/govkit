@@ -276,6 +276,85 @@ and Improvement Capture review. The change-boundary standard remains the owner
 of the minimum-sufficiency hierarchy and simpler-complete-alternative
 comparison.
 
+### Apply Documentation according to the review target
+
+When documentation is material, Stage 1 answers the questions appropriate to
+the target. Two sources may exist: the governing documentation decision or
+approved baseline, and the actual durable artifacts or documentation surfaces
+present at that lifecycle point. Review them separately; neither proves the
+other.
+
+#### For a planning target
+
+Assess the proposed documentation responsibility and result:
+
+- durable need;
+- intended audience and reader task;
+- canonical owner and location;
+- directly affected consumers and justified local content;
+- unnecessary duplication;
+- proposed structure and relationships;
+- navigation and entry points;
+- procedure followability;
+- documentation actions and delivery tasks; and
+- proof.
+
+This is prospective governance and design review. Separately inspect the
+actual planning artifacts against applicable
+[Documentation requirements](documentation.md#documentation-requirements).
+Where they carry protected planning meaning, also apply Planning's
+[owner-readable contract](planning-and-exploration.md#make-planning-artifacts-understandable-to-their-owner).
+
+Keep the two results distinct:
+
+- A correct Documentation Plan does not prove that actual planning artifacts
+  are readable or organized.
+- Readable planning artifacts do not prove that the proposed Documentation
+  Plan is correct.
+
+#### For a delivered target
+
+Establish the approved result from:
+
+- the Documentation Plan;
+- planned tasks and proof obligations;
+- accepted requirements; and
+- reviewed corrections.
+
+Verify every required action and planned owner-consumer relationship. A
+completed checkbox is not proof.
+
+Separately inspect the smallest complete actual surface set against all
+applicable Documentation requirements, including:
+
+- completeness, accuracy, and currency;
+- intended-reader effectiveness, purpose, and next action;
+- preserved conditions and boundaries;
+- organization and progressive disclosure;
+- navigation and links;
+- canonical ownership and justified local content;
+- unnecessary duplication;
+- followable procedures and state-source machinery where required;
+- intentional synchronized copies; and
+- consistency across related documents.
+
+Conformity with a flawed plan does not prove quality. Stage 2 classifies an
+exposed plan defect, implementation defect, or strategic defect and uses its
+existing route.
+
+#### Keep lifecycle review in its role
+
+Lifecycle review evaluates the actual result. It does not:
+
+- rerun the producer evaluation as though Review were the producer;
+- claim knowledge of a hidden producer process;
+- dispatch a Fresh Reader merely because documentation is affected;
+- treat a Fresh Reader as the lifecycle documentation reviewer; or
+- infer Human Acceptance.
+
+The sequence is producer evaluation, conditional Fresh Reader when warranted,
+lifecycle review, then planned Human Acceptance.
+
 For a roadmap-linked complete plan, Plan Review Stage 1 compares the plan and
 trace with roadmap objective, item identity/link, sequence, dependencies,
 lifecycle status, inter-item boundaries, and later-item relationships, then

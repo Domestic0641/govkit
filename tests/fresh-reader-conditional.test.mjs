@@ -9,7 +9,9 @@ const execute = await read('.agents/skills/osgk-change-execute/SKILL.md');
 const fixtures = JSON.parse(await read('tests/fresh-reader-conditional-fixtures.json'));
 
 test('producer evaluation is mandatory and Fresh Reader remains conditional', () => {
-  assert.match(standard, /This evaluation\s+is mandatory for covered substantial writing/);
+  assert.match(standard, /mandatory for every new or materially revised document covered by this\s+contract/);
+  assert.match(standard, /small, already-clear change needs\s+only the smallest useful check/);
+  assert.match(standard, /evaluation does not by\s+itself dispatch a Fresh Reader/);
   assert.match(standard, /dispatch one context-isolated\s+Fresh Reader only when/);
   assert.match(standard, /Substantial writing alone does not\s+make a Fresh Reader mandatory/);
   for (const trigger of ['materially new or rewritten owner guidance', 'route- or permission-heavy agent instructions', 'bounded journey through supplied passages and links', 'unresolved high-risk density']) assert.match(standard, new RegExp(trigger));

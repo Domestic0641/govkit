@@ -415,3 +415,131 @@ Human Acceptance 1 and 2 remain pending as separate owner observations.
   Change Review. The owner explicitly authorizes this sequence. Human
   Acceptance 1 and 2 remain paused until the corrected delivery is technically
   stable.
+
+## Owner Direction 5 bounded Change Review recheck
+
+- **Reviewed target:** Execute checkpoint `741e91e` against stable Plan Review
+  checkpoint `ac2fdd6`, limited to the corrected Documentation and Review &
+  Response standards, Plan/Change/Roadmap Review wrappers, Improvement Capture,
+  the human guide, focused proof, and their smallest complete related set.
+- **Approved-plan conformity:** Pass. All 43 tasks are complete. Each planned
+  non-`NONE` action and proof exists: the producer trigger and material plan
+  shape are in Documentation; the shared target-sensitive method is in Review
+  & Response; all three review wrappers name their decision/baseline and actual-
+  artifact targets plus existing consequence; Capture evaluates actual packet
+  writing before checkpoint; the guide uses all applicable requirements; and
+  focused tests cover the planned cases. No generic writing-process task,
+  unrelated lifecycle edit, roadmap change, or Item 5 work was delivered.
+- **Normative delivered-surface assessment:** Pass. The producer obligation is
+  unambiguous for a short new or materially revised covered document and remains
+  proportional. The Documentation Plan extension is conditional on material
+  architecture and does not prewrite documents or create an inventory. Review
+  & Response clearly separates prospective planning decisions from actual
+  planning artifacts and approved-plan conformity from normative delivered-
+  surface assessment. It preserves Stage 2 routing and the producer ->
+  conditional Fresh Reader -> lifecycle review -> Human Acceptance sequence.
+  The wrappers retain only their concrete targets and consequences. Capture's
+  evaluation occurs after the approved write and before fidelity/checkpoint,
+  within approved meaning and with no Fresh Reader. The guide no longer
+  recreates the retired intermediary model.
+- **Ownership and relationships:** Pass. Governance remains the only universal
+  clear-communication owner; Documentation remains one coherent durable-
+  document standard; Planning remains the planning-specific owner-readable
+  owner; Review & Response owns the shared lifecycle method. Wrapper links and
+  Markdown fragments resolve, and no consumer copies the complete shared
+  method.
+- **Specification and archive applicability:** Pass. Eight active capability
+  paths contain the original `governed-work` behavior plus seven correction-
+  affected capabilities. The exact final candidate temporarily archives with
+  10 additions, 3 modifications, and 1 removal; all 20 resulting accepted
+  specs validate strictly and preserve applicable scenarios.
+- **Evidence:** The focused suite passes 77/77. The full suite passes 185/186;
+  only the unchanged Pi temporary-fixture `jiti.mjs` limitation remains.
+  Generated synchronization, Markdown links/fragments, managed-kernel
+  synchronization/size, distribution, strict OpenSpec validation, and `git
+  diff --check` pass.
+- **Fresh Reader limitation:** The qualifying trigger was correctly selected,
+  but the active Codex harness exposed no internal fresh-context dispatch
+  mechanism. Execution recorded the frozen packet and honest skip. No same-
+  context reading was relabeled as Fresh Reader, and the skipped advisory check
+  did not substitute for this lifecycle review.
+- **Disposition:** No material plan, implementation, documentation,
+  specification-applicability, or strategic defect remains. The corrected Item
+  4 result is technically stable. Human Acceptance 1 and 2 remain pending and
+  are not inferred.
+
+## Owner Feedback 6 — The shared documentation-review method is too dense
+
+- **Source:** Owner Feedback and Direction against delivery checkpoint
+  `86eddf8`.
+- **Observation:** The new `Apply Documentation according to the review
+  target` section in Review & Response uses several long paragraphs that
+  combine many distinct checks. Its content is materially harder to scan than
+  the surrounding standard and the organization rules it invokes.
+- **Assessment:** Accepted as an implementation-only documentation defect. The
+  existing Governance clear-communication rule already requires short,
+  scannable paragraphs or lists, and Documentation already requires progressive
+  disclosure around the reader's path. No missing standard or protected-plan
+  correction is needed.
+- **Correction:** Preserve every review target, distinction, prohibition, and
+  lifecycle route while reorganizing the section into short subsections and
+  bulleted checks for planning targets, delivered targets, and lifecycle-review
+  boundaries.
+- **Roadmap effect:** None. The correction changes presentation only and adds
+  no formatting taxonomy, size threshold, review stage, evidence requirement,
+  or lifecycle behavior.
+- **Route:** Owner-authorized bounded Change Execute correction, then automatic
+  return to this originating Change Review.
+
+## Bounded Change Review recheck of Owner Feedback 6
+
+- **Reviewed target:** Correction checkpoint `fd5847b` against review baseline
+  `e2e2fb8`, limited to the target-sensitive Documentation section, its focused
+  test, and directly affected evidence.
+- **Resolution:** Pass. The section now separates planning-target checks,
+  delivered-target checks, and lifecycle-review boundaries. Lists expose the
+  distinct criteria without removing, adding, or changing a normative duty.
+- **Plan and specification conformity:** Pass. The correction implements the
+  approved shared target-sensitive method without changing its plan,
+  capability delta, roadmap meaning, lifecycle routes, or acceptance labels.
+- **Evidence:** The bounded six-file suite passed 23/23. Strict OpenSpec
+  validation, governance-qualification generation check, and `git diff
+  --check` passed. The focused test now verifies the scannable structure and
+  stable distinctions rather than requiring one dense prose shape.
+- **Disposition:** Owner Feedback 6 is resolved. No new defect was exposed.
+  The delivery is technically stable; Human Acceptance 1 and 2 remain pending.
+
+## Final acceptance result
+
+- **Human Acceptance:** The owner's “looks good” response to the explicit Human
+  Acceptance 1 and 2 request accepts both the understandable-presentation and
+  canonical-owner results.
+- **Automated evidence:** Final repository validation preserves the technically
+  stable result. The full suite passed 185/186; only the unchanged, unrelated Pi
+  temporary-fixture dependency limitation remains.
+- **Disposition:** The delivery is reviewed and explicitly accepted. No finding,
+  evidence gap, or owner acceptance decision remains for this change. It is
+  ready for Change Complete; completion and archive are not performed by this
+  review.
+
+## Owner Feedback 7 — Requested focused scenarios were not all explicit
+
+- **Source:** Owner Feedback against the final automated-evidence claim at
+  `9ddc333`, with the earlier direction to complete final tests still active.
+- **Assessment:** Accepted as a blocking implementation-only proof defect. The
+  focused tests establish the shared contracts, but several requested examples
+  are only implied by broader assertions rather than named and proven directly.
+- **Missing explicit proof:** Plan Review's missing-consumer and bad-shape
+  failures; Change Review's checked-task duplication and missing-planned-action
+  failures; and Roadmap Review's copied-support-ownership and owner-readability
+  failures. Existing assertions already cover the small-document producer
+  result, separate planning-artifact readability, plan-conformant poor delivery,
+  Improvement Capture, and shared Review & Response duties.
+- **Correction:** Add the smallest direct assertions for every requested
+  scenario without changing implementation or specification meaning, then run
+  the focused file and complete suite.
+- **Acceptance effect:** Human Acceptance 1 and 2 remain valid because their
+  observed surfaces did not change. Final automated acceptance is reopened
+  until the exact proof set passes.
+- **Route:** Bounded Change Execute test correction, then automatic return to
+  this originating Change Review.

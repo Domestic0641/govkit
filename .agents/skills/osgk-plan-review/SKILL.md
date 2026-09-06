@@ -137,6 +137,15 @@ with these exact values:
    labels, sources, evidence, limitations, remedies, and affected surfaces.
    Send eligible supplied human input directly to Stage 2 under its original
    source and qualified authority.
+   When documentation is material, apply the shared
+   [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
+   Review the complete Documentation Plan and its relationship to the proposed
+   change, including material scope coverage, need, audience, ownership,
+   consumers, proposed organization and relationships, navigation,
+   followability, tasks, and proof. Separately review the actual schema-
+   reported proposal, design, deltas, task ledger, authorized support, and
+   other planning artifacts in the packet. Block stability for a material
+   defect in either target and route correction through Change Update.
    Whenever Stage 1 assesses evidence, alternatives, recommendations, or
    experiment claims, load and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
