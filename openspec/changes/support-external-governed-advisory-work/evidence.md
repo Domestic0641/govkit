@@ -139,3 +139,49 @@ Pending.
 ### Human Acceptance decision
 
 Pending; never inferred from preparation or automated evidence.
+
+## Corrected publication and file-handoff delivery
+
+**Result:** Implementation and focused proof pass; Human Acceptance remains
+pending.
+
+Operations now owns the complete publication and cleanup procedure. It keeps
+the advisory target immutable, uses one child transport commit containing only
+the root handoff file, requires exact owner authority, freshly qualifies one
+remote and branch ref, permits only a non-overwriting push from the expected
+ancestor, verifies both commits and the immutable link, and stops without
+force-push, deletion, destination substitution, or implicit retry. A returned
+result uses its existing workflow record and removes the file in that record's
+checkpoint. Cancellation, failed publication or verification, an unusable
+return, or failed preservation stops and leaves the path reserved until an
+exact cleanup-only checkpoint removes the stale file.
+
+The producer reread the materially revised Operations section, Getting Started
+example, and focused test before presentation. The complete reusable rule
+exists only in Operations. Getting Started gives the owner the practical
+request, approval, link, return, and cleanup journey and links to Operations;
+the five skills remain unchanged thin consumers. No new normative document,
+guide, schema, helper, or automation was added. The first test run exposed two
+assertions that depended on Markdown line wrapping; both were corrected to
+assert the semantic relationship before readiness. No duplicated procedure or
+unclear owner action remained. The existing conditional Fresh Reader result is
+not reused as proof of these revisions, and the change did not trigger another
+Fresh Reader solely because instructions changed.
+
+Focused evidence:
+
+- The seven relevant test files passed 31 of 31 tests, including the new exact
+  authority, immutable target, child transport, fresh destination, no-force,
+  external verification, and finite-cleanup relationships.
+- `.openspec-kit/bin/openspec-preflight.mjs --change
+  support-external-governed-advisory-work` reported OpenSpec 1.8.0, healthy
+  Doctor state, the expected root and schema, and passed change-dependent
+  instructions checks.
+- Strict OpenSpec validation and `git diff --check` passed.
+- The completed external Plan Review handoff supplied additional real-use
+  evidence for transport mechanics without being treated as Human Acceptance:
+  target `7a3b4f0` stayed immutable, child `58710ce` added only the handoff,
+  `origin/main` was verified before the link, the returned packet was preserved
+  in `plan-review.md`, and cleanup checkpoint `2b5e531` removed the file. This
+  was Plan Review, not the planned Roadmap Develop Review acceptance scenario,
+  and it does not prove every future operator follows the written safeguards.

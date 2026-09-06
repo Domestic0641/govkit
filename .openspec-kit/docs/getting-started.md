@@ -37,11 +37,17 @@ or a concrete blocker prevents safe progress.
 ### Use an external advisory agent for the heavy reading
 
 You can ask, “Develop roadmap X using an external owner-operated advisory
-agent.” Codex prepares a short handoff tied to an exact visible Git checkpoint.
-You run it with the external agent and return the completed
+agent.” Codex prepares a short handoff tied to an exact Git checkpoint. If that
+state is not visible to the external agent, you approve the exact push or give
+Codex the complete commit, push, verify, and handoff direction. Codex keeps the
+review target unchanged, publishes a separate temporary handoff commit only by
+fast-forward, verifies both commits, and gives you the file link. You run it
+with the external agent and return the completed
 [External Governed Work Packet](templates/external-governed-work-packet.md).
 Codex then checks current and local gaps and continues the governed workflow
-without repeating reasoning that still applies. See the
+without repeating reasoning that still applies. After preserving the result,
+Codex removes the temporary file; cancellation or failure requires an exact
+cleanup-only direction. See the
 [shared procedure](../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
 for the five supported workflows and the limits of the external role.
 

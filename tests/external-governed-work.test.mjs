@@ -50,3 +50,25 @@ test('review composition and owner discovery link to the shared owner', async ()
   assert.match(gettingStarted, sharedLink);
   assert.match(await readFile('.openspec-kit/distribution.txt', 'utf8'), /^\.openspec-kit\/$/mu);
 });
+
+test('Operations owns exact publication, transport, and finite cleanup', async () => {
+  const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  const gettingStarted = await readFile('.openspec-kit/docs/getting-started.md', 'utf8');
+
+  assert.equal(operations.match(/^### Publish and link one handoff safely$/gmu)?.length, 1);
+  for (const contract of [
+    /separate owner approval.*exact push|owner direction.*exact commit/s,
+    /target commit immutable/,
+    /child transport commit.*only by that file/s,
+    /freshly fetch[\s\S]*destination\s+branch ref/,
+    /without force/,
+    /destination resolves to the\s+exact transport commit/,
+    /grants no[\s\S]*force-push, remote deletion, alternate destination/,
+    /owner may authorize one exact cleanup checkpoint/,
+  ]) assert.match(operations, contract);
+
+  assert.match(gettingStarted, /approve the exact push/);
+  assert.match(gettingStarted, /temporary handoff commit only by[\s\S]*fast-forward/);
+  assert.match(gettingStarted, /cleanup-only direction/);
+  assert.match(operations, /Neither route authorizes later pushes or[\s\S]*publication authority to the external agent/);
+});

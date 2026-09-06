@@ -62,9 +62,53 @@ Before the owner starts that session, Codex prepares a brief handoff that:
   [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
 
 Do not restate the skill in the handoff. Use this route only when the checkpoint
-actually exposes the assigned repository state. Material dirty, unpublished,
-private, generated, or runtime-only state stays local unless an existing safe
-snapshot route exposes it; this procedure grants no push or publication.
+actually exposes the assigned repository state. Material dirty, private,
+generated, or runtime-only state stays local unless an existing safe snapshot
+route exposes it.
+
+### Publish and link one handoff safely
+
+When the target is already externally inspectable, use it without publishing
+anything. Otherwise, publication requires either a separate owner approval for
+the exact push or an owner direction that already authorizes the exact commit,
+push, verify, and handoff sequence. Neither route authorizes later pushes or
+gives publication authority to the external agent.
+
+Keep the advisory target commit immutable. Refuse overlap if project-root
+`EXTERNAL_AGENT_HANDOFF.md` already represents an active handoff. Otherwise,
+write the brief prompt there and create one child transport commit that differs
+from its target only by that file. The file names the workflow, target,
+repository, and target commit. Its immutable repository URL identifies the
+transport commit; a commit cannot contain its own hash.
+
+Before the push, freshly fetch the approved remote and qualify one destination
+branch ref. Resolve the current branch's push remote, the repository default
+push remote, then its configured remote; stop if the destination remains
+ambiguous, fetch and push URLs disagree or are multiple, or the fetch mapping
+does not expose the destination branch. Record the freshly observed remote tip
+and require it to be an ancestor of the immutable target. Verify that the
+transport commit's parent is the target and that no other path or commit has
+entered the sequence. Push the exact transport commit to the exact branch
+without force. Stop instead if the remote moved, the push is not a fast-forward,
+or any fact is missing or inconsistent.
+
+After the push, fetch again and verify that the destination resolves to the
+exact transport commit, the target remains its parent, and both exact commits
+are reachable through the external repository. Check the immutable handoff URL
+through the owner's available authenticated repository view when anonymous
+access is unavailable. Provide the link only after these checks pass. A failed
+push or visibility check preserves the observed state and stops; it grants no
+force-push, remote deletion, alternate destination, or retry against changed
+facts.
+
+When a usable returned packet has been preserved in the workflow's existing
+owning record, remove the temporary file in that record's next authorized
+checkpoint. If the owner cancels, publication or verification fails, no usable
+packet returns, or result preservation cannot complete, stop the advisory
+route. The owner may authorize one exact cleanup checkpoint that removes only
+the stale handoff file and does not claim the external work completed. Until
+preservation or cleanup completes, the path remains active and another handoff
+must not replace it.
 
 When the owner returns the packet and directs continuation, verify its workflow,
 target, repository, checkpoint, completed and remaining work, evidence,
