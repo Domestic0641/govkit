@@ -49,7 +49,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 4. Make substantial communication simple and keep documentation with its owner
 
-- **Status:** Ready.
+- **Status:** Active.
 - **Outcome:** OSGK producers rewrite substantial reasoning, recommendations, decisions, previews, reviews, plans, and documentation into the simplest form that preserves necessary meaning before presenting them. Reusable rules and explanations have one proper canonical owner and consumers do not copy them unnecessarily.
 - **Scope:** This applies both to owner-facing conversation and Explore work,
   and to durable Kit or project records and human- or agent-facing
@@ -132,4 +132,4 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-After this roadmap is stable, the exact next action is owner-authorized `osgk-change-initiate` for Item 4, “Make substantial communication simple and keep documentation with its owner.” This Roadmap Develop action does not initiate that change or authorize implementation.
+The exact next action is owner-authorized `osgk-change-execute make-communication-simple-and-keep-documentation-with-owner` for Item 4, “Make substantial communication simple and keep documentation with its owner.” The completed plan and its Plan Review determine execution eligibility; Active status does not authorize implementation.
