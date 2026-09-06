@@ -45,11 +45,17 @@ inventory, hidden state file, controller, or default managed worktree.
 
 An owner may ask an external, owner-operated advisory agent to perform the
 read-only thinking owned by Improvement Capture, Roadmap Develop, Change
-Initiate, Plan Review, or Change Review. No other workflow is eligible under
-this procedure. The named skill remains the procedure, and the presiding Codex
-agent retains its local duties and every authority or mutation decision.
+Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow is
+eligible under this procedure. The named skill remains the workflow owner, and
+the presiding Codex agent retains its local duties and every authority or
+mutation decision.
 
-Before the owner starts that session, Codex prepares a brief handoff that:
+The owner may start with Codex or directly with the external agent.
+
+For Codex-first work, Codex performs only the current or local qualification
+needed to prepare an accurate assignment. Its complete response is the brief
+handoff, with no introduction, trailing commentary, Governance status, or
+instruction to extract part of the response. The handoff:
 
 - names the workflow, target, repository, and exact externally inspectable Git
   checkpoint;
@@ -61,62 +67,44 @@ Before the owner starts that session, Codex prepares a brief handoff that:
 - asks it to return the
   [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
 
-Do not restate the skill in the handoff. Use this route only when the checkpoint
-actually exposes the assigned repository state. Material dirty, private,
-generated, or runtime-only state stays local unless an existing safe snapshot
-route exposes it.
+Do not restate the skill in the handoff. The outbound prompt is transport, not
+governed state: do not write, version, publish, lock, or clean it up. When an
+actual review target is not externally visible, use an existing authorized
+repository publication or frozen-snapshot route; this procedure creates no
+special publication route for the prompt.
 
-### Publish and link one handoff safely
+For external-agent-first work, the owner may begin without a Codex session.
+The external agent identifies the repository and exact Git checkpoint it
+actually inspects, reads root `AGENTS.md`, follows its link here, and reads the
+named `osgk-*` skill and the sources required for its assigned work. It performs
+only eligible read-only work, discusses needed clarification or confirmation
+with the owner, makes no repository change or unavailable local effect, claims
+no lifecycle or mutation authority, and returns the packet. Improvement
+Capture, Roadmap Develop, and Change Initiate may begin from a proposed target
+that does not yet exist as a repository artifact; the packet binds the result
+to the project-context checkpoint and proposed target for later local routing.
 
-When the target is already externally inspectable, use it without publishing
-anything. Otherwise, publication requires either a separate owner approval for
-the exact push or an owner direction that already authorizes the exact commit,
-push, verify, and handoff sequence. Neither route authorizes later pushes or
-gives publication authority to the external agent.
+Before returning, the external agent re-reads this section and the named
+skill's applicable work. It corrects omitted assigned work, excess role or
+authority claims, unclear completed-versus-local work, missing material
+evidence or limitations, and missing checkpoint or skill identity. This is a
+producer self-check, not another reviewer or evaluation framework.
 
-Keep the advisory target commit immutable. Refuse overlap if project-root
-`EXTERNAL_AGENT_HANDOFF.md` already represents an active handoff. Otherwise,
-write the brief prompt there and create one child transport commit that differs
-from its target only by that file. The file names the workflow, target,
-repository, and target commit. Its immutable repository URL identifies the
-transport commit; a commit cannot contain its own hash.
+When the owner returns the packet and directs continuation, check its
+repository, target or proposed target, exact checkpoint, eligible workflow,
+shared procedure and governed-skill basis, eligible work performed,
+workflow-specific result, completed and remaining work, evidence, assumptions,
+decisions, required local checks, authority boundaries, and limitations. Judge
+these observable facts; do not try to prove hidden reasoning or rerun the
+workflow merely to test compliance. The packet is advice, not approval,
+acceptance, lifecycle state, or mutation authority. An owner decision recorded
+in it may be reused only when Governance accepts its source and scope and the
+owner's continuation direction covers the same unchanged decision.
 
-Before the push, freshly fetch the approved remote and qualify one destination
-branch ref. Resolve the current branch's push remote, the repository default
-push remote, then its configured remote; stop if the destination remains
-ambiguous, fetch and push URLs disagree or are multiple, or the fetch mapping
-does not expose the destination branch. Record the freshly observed remote tip
-and require it to be an ancestor of the immutable target. Verify that the
-transport commit's parent is the target and that no other path or commit has
-entered the sequence. Push the exact transport commit to the exact branch
-without force. Stop instead if the remote moved, the push is not a fast-forward,
-or any fact is missing or inconsistent.
-
-After the push, fetch again and verify that the destination resolves to the
-exact transport commit, the target remains its parent, and both exact commits
-are reachable through the external repository. Check the immutable handoff URL
-through the owner's available authenticated repository view when anonymous
-access is unavailable. Provide the link only after these checks pass. A failed
-push or visibility check preserves the observed state and stops; it grants no
-force-push, remote deletion, alternate destination, or retry against changed
-facts.
-
-When a usable returned packet has been preserved in the workflow's existing
-owning record, remove the temporary file in that record's next authorized
-checkpoint. If the owner cancels, publication or verification fails, no usable
-packet returns, or result preservation cannot complete, stop the advisory
-route. The owner may authorize one exact cleanup checkpoint that removes only
-the stale handoff file and does not claim the external work completed. Until
-preservation or cleanup completes, the path remains active and another handoff
-must not replace it.
-
-When the owner returns the packet and directs continuation, verify its workflow,
-target, repository, checkpoint, completed and remaining work, evidence,
-assumptions, decisions, required local checks, and limitations. The packet is
-advice, not approval, acceptance, lifecycle state, or mutation authority. An
-owner decision recorded in it may be reused only when Governance accepts its
-source and scope and the owner's continuation direction covers the same
-unchanged decision.
+If external-first work proposes the wrong eligible workflow, qualify the
+current route locally, correct only the affected routing or content, and
+preserve reusable analysis. The external recommendation does not establish the
+authoritative lifecycle route.
 
 Check current local facts only where they can materially change the result:
 relevant HEAD, branch or worktree identity, dirt, local commits, tool and
@@ -129,7 +117,8 @@ merely because another agent performed it.
 Reopen only the affected conclusion when there is a concrete mismatch: wrong
 workflow, target, repository, or checkpoint; relevant drift; unavailable
 required evidence; conflicting current evidence; material local or
-environmental evidence; or a materially incomplete or contradictory packet.
+environmental evidence; a missing required result; an improper authority
+claim; or a materially incomplete or contradictory packet.
 Preserve the packet's unaffected work. A determination that the governing
 workflow requires to be independent or local remains local.
 

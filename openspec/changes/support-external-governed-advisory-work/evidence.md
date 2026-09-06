@@ -242,3 +242,93 @@ requires or accepts a committed prompt, transport checkpoint, special prompt
 publication, path lock, cleanup, transcript analyzer, scorer, experiment
 harness, or behavioral evaluator. Execution prepares the observations;
 Change Review presents them and the owner decides acceptance explicitly.
+
+## Two-route delivery evidence
+
+**Result:** Supported within tested conditions. Human Acceptance remains
+pending.
+
+Operations now owns equal Codex-first and external-agent-first entry. A
+Codex-first response is wholly transferable; external-first work discovers the
+route through root `AGENTS.md`; and new Improvement Capture, Roadmap Develop,
+or Change Initiate work may begin without a target artifact. The packet names
+the shared procedure, governed skill, and eligible work and requires a producer
+self-check. Codex admits observable packet content, checks current and local
+gaps, preserves applicable decisions and work, and reopens only an affected
+element. The outbound prompt has no file, commit, publication, lock, cleanup,
+or durable-history mechanism. Ordinary target publication remains separately
+authorized when an actual review target is not externally visible.
+
+The complete reusable procedure remains only in Operations. Root `AGENTS.md`
+and its managed template contain one short discovery link. The three new-idea
+skills add only their local eligibility; the two review skills and Review
+composition were already sufficient and remain thin. The packet and Getting
+Started link to the shared owner. No new guide, document family, schema,
+helper, evaluator, or broad test refactor was added.
+
+The in-context writing pass corrected the first discovery wording after the
+readability check showed it exceeded the managed kernel's 450-word limit. The
+final synchronized kernel is exactly 450 words. It also corrected one focused
+test to tolerate ordinary Markdown line wrapping. A Fresh Reader was selected
+because the stable material rewrites an owner journey and an authority-
+sensitive route. The read-only `fresh-reader` request used the canonical
+`gpt-5.6-terra`, low pair with no inherited context; actual runtime identity
+was not independently exposed. It reported no material comprehension failure
+and could reconstruct both routes, the five-workflow and new-idea boundaries,
+the external/local authority split, packet admission, target-versus-prompt
+distinction, and the narrow footer exception. It assessed only the supplied
+passages, not real external-agent behavior or repository-wide meaning.
+
+Focused evidence:
+
+- Fresh admission reported OpenSpec 1.8.0, healthy Doctor state, the expected
+  repo-local root and `spec-driven` schema, and passing Apply and Archive
+  instruction contracts.
+- `openspec show support-external-governed-advisory-work --json --deltas-only`
+  reported 12 delta operations. Direct comparison confirmed the three
+  `MODIFIED` requirements preserve their accepted scenario sets; the remaining
+  requirements are explicit additions. No omission-based replacement or
+  archive-applicability conflict was found.
+- `openspec validate support-external-governed-advisory-work --strict --json`
+  passed one of one changes with no issues.
+- The seven focused documentation, review-selection, distribution, and trace
+  test files passed 30 of 30 tests. The directly targeted external and
+  readability subset passed 9 of 9 after the two presentation corrections.
+- `git diff --check` passed. Untracked `dist/` remained unrelated and
+  unchanged.
+- A focused current-instruction search found no handoff-file, child-transport,
+  special-publication, path-lock, or cleanup procedure. Historical evidence
+  remains labeled as superseded and does not support the current transport
+  claim.
+
+## Human Acceptance 1: Both manual entry routes reuse external work
+
+**Status:** Pending Change Review stability and explicit owner observation.
+Execution prepared these two short observations but did not run or infer them.
+
+### Codex-first observation
+
+Ask Codex to use an external owner-operated advisory agent for one eligible
+workflow. Confirm that Codex's entire response is the brief handoff, with no
+owner-only introduction, trailing commentary, Governance footer, or extraction
+instruction. Give that response directly to the external agent. Confirm that
+the agent follows the named skill, self-checks, and returns a valid packet.
+Return it to Codex and observe that Codex checks current and local gaps and
+continues without repeating unaffected reasoning.
+
+### External-first observation
+
+Start directly with an external agent, optionally from a new improvement,
+roadmap, or change idea with no target artifact. Confirm that it records the
+project-context checkpoint, discovers Operations and the named skill through
+root `AGENTS.md`, stays read-only, self-checks, and returns a valid packet.
+Return it to Codex and observe the same admissibility, routing, authority,
+current/local-gap, decision-preservation, and non-repetition behavior.
+
+For both observations, confirm that the packet identifies the repository,
+target or proposed target, checkpoint, shared procedure, governed skill,
+eligible work, substantive result, completed and remaining work, evidence,
+decisions, local checks, authority boundary, unresolved matters, and
+limitations. Confirm that no prompt file, commit, special publication, lock,
+cleanup, transcript analysis, scorer, or evaluator is required. Record the
+owner's usability and acceptance decision separately; it remains pending.

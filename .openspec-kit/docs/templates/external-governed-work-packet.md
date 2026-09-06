@@ -12,6 +12,12 @@ generic task, roadmap, plan, or finding schema.
 - **Exact inspected Git checkpoint:**
 - **Target:**
 
+## Procedure basis
+
+- **Shared external-advisory procedure:**
+- **Governed skill:**
+- **Eligible work performed:**
+
 ## Responsibility
 
 - **Work completed externally:**
@@ -29,3 +35,8 @@ generic task, roadmap, plan, or finding schema.
 
 Provide the substantive result as free-form Markdown shaped by the named skill
 and the assigned work.
+
+Before returning, re-read the shared procedure and the named skill's applicable
+work. Correct omitted assigned work, excess role or authority claims, unclear
+completed-versus-local work, missing material evidence or limitations, and
+missing checkpoint or skill identity.

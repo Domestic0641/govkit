@@ -31,44 +31,63 @@ test('the packet keeps a fixed provenance envelope and a free-form result', asyn
   const packet = await readFile('.openspec-kit/docs/templates/external-governed-work-packet.md', 'utf8');
   for (const field of [
     'Workflow', 'Repository', 'Exact inspected Git checkpoint', 'Target',
+    'Shared external-advisory procedure', 'Governed skill',
+    'Eligible work performed',
     'Work completed externally', 'Work remaining locally',
     'Local or Codex verification required', 'Limitations',
     'Important evidence and assumptions', 'Owner decisions or confirmations',
     'Unresolved matters',
   ]) assert.match(packet, new RegExp(`\\*\\*${field}:\\*\\*`));
   assert.match(packet, /## Workflow result[\s\S]*free-form Markdown/);
+  assert.match(packet, /Before returning,[\s\S]*re-read the shared procedure/);
   assert.doesNotMatch(packet, /## (?:Tasks|Roadmap|Plan|Findings)$/mu);
 });
 
 test('review composition and owner discovery link to the shared owner', async () => {
   const review = await readFile('.openspec-kit/standards/review-and-response.md', 'utf8');
   const gettingStarted = await readFile('.openspec-kit/docs/getting-started.md', 'utf8');
+  const agentsTemplate = await readFile('.openspec-kit/templates/agents-block.md', 'utf8');
+  const rootAgents = await readFile('AGENTS.md', 'utf8');
   assert.match(review, /##* Compose owner-operated external Stage 1 work/);
   assert.match(review, /without internal redispatch or repeated semantic review/);
-  assert.match(gettingStarted, /Develop roadmap X using an external owner-operated advisory/);
+  assert.match(gettingStarted, /Develop roadmap X using an external owner-operated\s+advisory/);
   assert.match(gettingStarted, /templates\/external-governed-work-packet\.md/);
   assert.match(gettingStarted, sharedLink);
+  assert.match(agentsTemplate, sharedLink);
+  assert.match(rootAgents, sharedLink);
+  assert.equal(
+    agentsTemplate.match(/External agents follow/g)?.length,
+    1,
+  );
+  assert.equal(
+    rootAgents.match(/External agents follow/g)?.length,
+    1,
+  );
   assert.match(await readFile('.openspec-kit/distribution.txt', 'utf8'), /^\.openspec-kit\/$/mu);
 });
 
-test('Operations owns exact publication, transport, and finite cleanup', async () => {
+test('both entry routes avoid prompt transport machinery', async () => {
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
   const gettingStarted = await readFile('.openspec-kit/docs/getting-started.md', 'utf8');
+  const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
 
-  assert.equal(operations.match(/^### Publish and link one handoff safely$/gmu)?.length, 1);
   for (const contract of [
-    /separate owner approval.*exact push|owner direction.*exact commit/s,
-    /target commit immutable/,
-    /child transport commit.*only by that file/s,
-    /freshly fetch[\s\S]*destination\s+branch ref/,
-    /without force/,
-    /destination resolves to the\s+exact transport commit/,
-    /grants no[\s\S]*force-push, remote deletion, alternate destination/,
-    /owner may authorize one exact cleanup checkpoint/,
+    /owner may start with Codex or directly with the external agent/,
+    /complete response is the brief\s+handoff/,
+    /external-agent-first work[\s\S]*without a Codex session/,
+    /proposed target[\s\S]*does not yet exist as a repository artifact/,
+    /producer self-check, not another reviewer or evaluation framework/,
+    /Judge[\s\S]*observable facts; do not try to prove hidden reasoning/,
+    /outbound prompt is transport, not\s+governed state/,
   ]) assert.match(operations, contract);
 
-  assert.match(gettingStarted, /approve the exact push/);
-  assert.match(gettingStarted, /temporary handoff commit only by[\s\S]*fast-forward/);
-  assert.match(gettingStarted, /cleanup-only direction/);
-  assert.match(operations, /Neither route authorizes later pushes or[\s\S]*publication authority to the external agent/);
+  assert.match(gettingStarted, /You can start with Codex/);
+  assert.match(gettingStarted, /start directly with the external agent/);
+  assert.match(governance, /sole presentation exception[\s\S]*qualified Codex-first response/);
+  for (const retired of [
+    /EXTERNAL_AGENT_HANDOFF/,
+    /child transport commit/,
+    /Publish and link one handoff safely/,
+    /cleanup checkpoint/,
+  ]) assert.doesNotMatch(`${operations}\n${gettingStarted}`, retired);
 });

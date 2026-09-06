@@ -71,6 +71,8 @@ reliable governed frame.
   approved delivery to `osgk-change-execute`, delivered work to
   `osgk-change-review`, and reviewed explicitly accepted work to
   `osgk-change-complete`.
+- External agents follow [Operations](.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
+  and its five named skills.
 - Before governed OpenSpec mutation, run the exact-version preflight in the
   [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md).
   Generated `openspec-*` workflows are project-owned; custom `osgk-*` workflows

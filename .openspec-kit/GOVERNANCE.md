@@ -372,6 +372,12 @@ Then add:
 
 `**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`
 
+The sole presentation exception is a qualified Codex-first response used
+wholly as an owner-operated external-agent handoff under Operations' shared
+external-advisory procedure. That response contains only the brief handoff: no
+footer, owner-only commentary, or instruction to extract part of it. This
+changes presentation only; it omits no qualification and grants no authority.
+
 The footer omits `Approved scope`; keep each value and the control-return
 reason to one concise line. It reports the frame but activates no phase,
 qualifies no skill, approves nothing, and grants no mutation.
