@@ -84,7 +84,7 @@ test('managed copy, guide orientation, and direct distribution remain coherent',
   assert.doesNotMatch(template, /latest visible governed frame:/, 'managed frame must not be a compressed field chain');
   assert.match(guide, /^# Manage documentation[\s\S]+The \[documentation standard\][\s\S]+requires new or materially revised durable documents/);
   assert.match(guide, /prospective[\s\S]+does not trigger an audit/);
-  assert.match(guide, /opaque[\s\S]+Prefer:/);
+  assert.match(guide, /instead of “apply the relevant controls before proceeding,”[\s\S]+Before changing the file/);
   assert.match(readme, /documentation management guide/);
   assert.match(distribution, /\.agents\/skills\/osgk-\*\//);
   assert.doesNotMatch(distribution, /openspec-\*/);

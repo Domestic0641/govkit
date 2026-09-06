@@ -31,7 +31,7 @@ test('each dispatch trigger has one positive and adjacent-negative case', () => 
 
 test('dispatch waits for stability and reruns only after material change', () => {
   assert.equal(fixtures.timing.dispatch, 'after-stable-packet');
-  assert.match(standard, /When selected, wait until[\s\S]*scope constraints are stable/);
+  assert.match(standard, /Wait until the passages, reader task, necessary links, and scope limits are\s+final/);
   for (const surface of [manage, execute]) assert.match(surface, /writing-evaluation procedure/);
   assert.match(fixtures.rerun.material, /requires a rerun/);
   assert.match(fixtures.rerun.immaterial, /no rerun/);
@@ -42,8 +42,8 @@ test('reader packet is targeted, advisory, and profile-neutral', () => {
   assert.match(standard, /observable comprehension\s+failure/);
   assert.match(standard, /findings and dispositions, overlap, resulting action/);
   assert.match(standard, /findings and dispositions/);
-  assert.match(standard, /governed meaning remain with the governing agent/);
-  assert.match(standard, /risk-specific comprehension questions/);
+  assert.match(standard, /responsible workflow must[\s\S]*approved meaning/);
+  assert.match(standard, /questions about the specific comprehension risk/);
   assert.equal(fixtures.questions.length, 2);
   assert.match(review, /conditional Fresh Reader decision/);
   assert.match(guide, /writing-evaluation procedure/);
@@ -65,7 +65,7 @@ test('writing evaluation is ordered and does not simulate independence', () => {
   for (const heading of [
     '#### Step 1: Evaluate and correct in context',
     '#### Step 2: Decide whether independent reading is necessary',
-    '#### Step 3: Run the Fresh Reader or record the skip',
+    '#### Step 3: Run the independent reading or record why it was skipped',
     '#### Step 4: Disposition findings through the governing workflow'
   ]) assert.ok(standard.includes(heading), `missing ${heading}`);
   assert.match(standard, /instructions in the order readers need them/);

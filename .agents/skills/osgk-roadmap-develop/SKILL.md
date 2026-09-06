@@ -149,12 +149,12 @@ with exact values:
    confirmation source, and authorized sequence in the existing roadmap review
    record and frozen scope packet. Reuse prior approval only when it covers the
    exact explanation and sequence; confirmation grants no implementation authority.
-6. Apply only authorized mutations. Before handing a new or materially revised
-   roadmap or roadmap-owned support result to Review, apply Documentation's
+6. Apply only authorized mutations. Before sending a new or materially revised
+   roadmap or roadmap support document to Review, apply Documentation's
    [in-context writing evaluation](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing).
-   Correct avoidable wording or organization directly when protected strategy
-   remains unchanged. If a possible simplification could change strategy, use
-   the existing protected-planning confirmation route before applying it.
+   Correct unclear wording or organization when the strategy remains the same.
+   If a rewrite might change strategy, use the existing protected-planning
+   confirmation route before applying it.
 7. Validate the result and create the working `roadmap:` commit through
    Operations.
 8. Hand the exact scope packet automatically to Review Preflight.

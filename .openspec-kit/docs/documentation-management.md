@@ -7,31 +7,21 @@ prospective rule covers project and Kit guidance, agent instructions, OpenSpec
 records, roadmaps, findings, and evidence. It does not trigger an audit or
 rewrite of unrelated existing documents.
 
-The producing workflow checks and corrects the complete changed reader surface
-while it still has the authoring context. A conditional Fresh Reader may later
-test stable, consequential guidance without that context, but it does not
-replace the producer's check.
+The authoring workflow applies the standard's
+[writing check](../standards/documentation.md#evaluating-and-correcting-writing)
+to all changed passages before presenting them as ready. An independent reader
+may later test important guidance without the authoring context, but does not
+replace that check.
 
-Start by asking, “Can this be rewritten in simpler language without losing
-necessary meaning?” Compare the draft with its practical point in ordinary
-language and remove avoidable abstraction or specialist terminology while
-keeping every important condition, responsibility, consequence, permission,
-uncertainty, safety rule, authority boundary, and stop. Separately check that
-reusable content has one complete owner and that directly affected consumers
-retain only the references, local actions, and pre-action information their
-readers need.
+For example, instead of “apply the relevant controls before proceeding,”
+write: “Before changing the file, confirm that the request is approved and
+within the named scope. If either is unclear, stop and ask the owner.” Use
+necessary technical terms when the intended reader understands them or when
+they are defined before use.
 
-For example, “approve the semantic delta under the retained authority
-boundary” is administratively compact but opaque. Prefer: “Approve expanding
-the rule from plans to all new or materially revised documents. Existing
-documents will not be audited. Change Update will revise the plan and Plan
-Review will check it before implementation can resume.” Necessary technical
-terms remain welcome when they are defined and tied to the reader's decision.
-
-The kit manages documentation in two ways. Documentation required by a product
-or workflow change is planned and delivered inside that governed OpenSpec
-change. Documentation-only work can use the standalone documentation-
-management skill. Choose the path that matches what else must change.
+Choose one of two paths. When documentation supports a product or workflow
+change, plan and deliver it inside that OpenSpec change. For documentation-only
+work, use the standalone documentation-management skill.
 
 ## Manage documentation during an OpenSpec change
 
@@ -40,10 +30,9 @@ implementation:
 
 1. [osgk-change-initiate](../../.agents/skills/osgk-change-initiate/SKILL.md) decides
    what future people or agents need to know, where that knowledge should be
-   documented, which directly affected consumers need a change, and how the
-   result will be checked. Each non-`NONE` owner or consumer action becomes a
-   delivery task; a local edit with no shared-content relationship stays
-   lightweight.
+   documented, which directly affected documents need a change, and how to
+   check the result. Each required owner or consumer change becomes a delivery
+   task. A local edit unrelated to shared content stays lightweight.
 2. [osgk-change-execute](../../.agents/skills/osgk-change-execute/SKILL.md) completes
    those tasks alongside implementation and applies the shared writing-
    evaluation procedure.
@@ -83,12 +72,12 @@ when you want to:
 - inspect relevant project-owned agent skills and their linked instructions;
 - receive a read-only assessment and implementation recommendation.
 
-The skill discovers the relevant surfaces, evaluates them through the three
+The skill discovers the relevant documents, evaluates them through the three
 documentation lenses, applies the shared
 [writing-evaluation procedure](../standards/documentation.md#evaluating-and-correcting-writing),
 and groups recommended improvements into coherent batches. It may request an
-independent Fresh Reader when the shared rule calls for one, but the governing
-agent retains responsibility for decisions and scope.
+independent reader when the standard calls for one, but the main workflow
+retains responsibility for decisions and scope.
 
 For a whole-repository assessment, the agent states the complete target and
 exclusions first. In this source repository, the default target includes the

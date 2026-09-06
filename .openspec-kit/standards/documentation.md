@@ -54,21 +54,24 @@ For each changed behavior, interface, workflow, decision, or removal, record:
 - **Proof:** The focused check or human observation that will establish the
   result.
 
-When materially changed reusable content has directly affected consumers,
-also name its one complete canonical owner, the directly affected consumers,
-and the intended treatment of each consumer. Closely related consumers may be
-grouped only when their treatment is genuinely identical. Choose the treatment
-the audience and task require: canonical reference only; local action and
-consequence; a necessary pre-action invariant; audience-specific orientation;
-a deliberately synchronized or self-contained copy with an observable reason
-and maintenance mechanism; or removal of unnecessary copied content. A link
-does not justify repeating most of the complete shared rule.
+When reusable content changes materially, its Documentation Plan must name:
 
-Keep safety, permission, prerequisite, scope, timing, recovery, stop,
-navigation, local action, and necessary audience orientation visible where the
-reader needs them before following a reference. Put every resulting non-`NONE`
-owner or consumer action and its proof in the delivery task ledger. Do not turn
-a small local edit with no shared-content relationship into a consumer sweep.
+- the one document that contains the complete explanation;
+- every directly affected consumer; and
+- what each consumer needs to do. Group consumers only when they need the same
+  treatment.
+
+For each consumer, choose one treatment: link to the complete explanation;
+keep a local action and consequence; keep information the reader needs before
+following the link; provide a summary for a distinct audience; maintain an
+intentional copy for a recorded reason; or remove an unnecessary copy. Record
+how an intentional copy will stay synchronized. A link does not justify
+repeating most of the complete explanation.
+
+Keep local any safety rule, permission, prerequisite, scope, timing, recovery,
+stop, navigation, action, or orientation the reader needs before following a
+link. Add every required owner or consumer change and its proof to the delivery
+tasks. A small local edit unrelated to shared content needs no consumer review.
 
 Use `NONE` only with a short reason why no enduring knowledge changes. Closely
 related scope elements may share an entry when every field is the same. A
@@ -218,20 +221,18 @@ Stopping after recommendations does not change what the assessment considers.
 Report any material safety, permission, or factual defect noticed outside an
 explicit narrow scope without expanding the authorized work.
 
-For materially changed reusable content, Plan Review checks whether the plan
-identifies the complete owner, the directly affected consumers, each intended
-treatment, and every resulting non-`NONE` delivery task. Change Review inspects
-the delivered relationship. Copied shared content is a documentation-
-architecture defect when deleting it and retaining the canonical reference
-plus justified local duty would lose no necessary audience-specific action,
-safety information, prerequisite, permission, scope, recovery, stop, or
-understanding.
+### Check shared content during review
+
+Before delivery, check that the plan names the complete explanation, each
+affected document, what must change there, and the required delivery tasks.
+After delivery, check the result. Remove copied content unless its location is
+necessary for that audience's action, safety, permission, prerequisite, scope,
+recovery, stop, or understanding.
 
 ### Inspect the documentation neighborhood
 
-For the selected document, topic, feature, or bounded documentation area,
-assess the complete explanation and the paths by which people and agents reach
-and use it:
+For the selected document, topic, feature, or limited set of documents, assess
+the complete explanation and how people and agents reach and use it:
 
 - the behavior or decision used to assess accuracy;
 - the document containing the complete explanation;
@@ -381,22 +382,18 @@ decision is separate and conditional.
 
 #### Step 1: Evaluate and correct in context
 
-First apply Governance's
-[simpler-faithful communication rule](../GOVERNANCE.md#clear-communication):
-ask whether the material can be rewritten in simpler language without losing
-necessary meaning, compare it with its practical point in ordinary language,
-and correct avoidable difficulty. Apply [Write clearly and
-effectively](#write-clearly-and-effectively), the applicable audience rules,
-and the related-document method while the governing context is available.
-Separately check that reusable content remains with one complete canonical
-owner and that consumers keep only justified local material and useful
-references. Correct observable writing and organization problems without
+Apply Governance's
+[clear-communication rule](../GOVERNANCE.md#clear-communication), [Write
+clearly and effectively](#write-clearly-and-effectively), the audience rules,
+and the related-document method while the authoring context is available.
+Check that each reusable explanation has one complete home and that other
+documents keep only what their readers need locally. Correct problems without
 changing approved meaning.
 
 #### Step 2: Decide whether independent reading is necessary
 
-Use the result of Step 1. Dispatch one context-isolated Fresh Reader only when
-the stable packet still contains at least one of these conditions:
+Use one independent reader, without the authoring context, only when the final
+passages still meet at least one of these conditions:
 
 - materially new or rewritten owner guidance whose meaning must be usable
   without the authoring context;
@@ -412,43 +409,44 @@ New text, ordinary procedural steps, optional links, or density without
 unresolved consequential risk do not trigger independent reading by
 themselves. Record the dispatch or skip reason.
 
-#### Step 3: Run the Fresh Reader or record the skip
+#### Step 3: Run the independent reading or record why it was skipped
 
-When selected, wait until the intended passages, task, necessary links, and
-scope constraints are stable. Give the reader:
+Wait until the passages, reader task, necessary links, and scope limits are
+final. Give the reader:
 
 - the intended audience and reader task;
-- risk-specific comprehension questions prepared by the governing agent;
+- questions about the specific comprehension risk;
 - the actual passages and only directly necessary links;
 - explicit scope constraints; and
 - references to the applicable writing rules plus any reader-specific test.
 
-For route-heavy instructions, include representative compatible and
-incompatible requests and ask for the reconstructed state, criterion, route,
-or stop. For shared rules, ask whether the reader can identify the canonical
-owner and the action required at each consumer. For substantial communication
-or shared-document journeys, first ask whether the passage could be rewritten
-more simply without losing necessary meaning; whether the reader can state its
-central practical point, action, or decision in ordinary language; whether
-important distinctions, consequences, and stops remain clear; whether each
-specialist, technical, domain, project-specific, or internal governance term
-is necessary and understandable; and what is owned elsewhere versus what
-local action remains.
+Apply Governance's clear-communication rule throughout this check.
+
+For instructions that choose a workflow or determine whether work may
+continue, give the reader one example that should proceed and one that should
+not. Ask which path each example takes and where it must stop.
+
+For a rule used by several documents, ask the reader to identify which document
+contains the complete rule and what each other document requires locally.
+
+Ask the reader to state the practical point in ordinary language and identify
+anything unclear.
 
 Exclude planning rationale, implementation rationale, evidence, and unrelated
 repository context. Select `fresh-reader` through the
 [isolated-agent profile interface](isolated-agent-profiles.md) and use one
 read-only subagent with no inherited conversation. The profile standard owns
 the exact harness selection; this standard does not restate or escalate that
-mapping. If the reader cannot reliably assess a consequential concern, route
-the concern to its governed owner rather than escalating the reader. If no
+mapping. If the reader cannot reliably assess an important concern, return it
+to the workflow responsible for that meaning rather than expanding the
+reader's role. If no
 suitable isolated reader is available, record the skipped independent check
 and limitation. Do not substitute another same-context reread as Fresh Reader
 evidence.
 
-A Fresh Reader can judge only the supplied surface. Repository-wide
-discoverability, missing inbound links, canonical architecture and hierarchy,
-facts outside the packet, and governed meaning remain with the governing agent.
+The reader can judge only the supplied material. The responsible workflow must
+still check repository-wide navigation, missing inbound links, document
+ownership and hierarchy, outside facts, and approved meaning.
 
 #### Step 4: Disposition findings through the governing workflow
 
@@ -470,14 +468,13 @@ findings and dispositions, overlap, resulting action, rerun decision, final
 result, and limitations. Automated tools may find mechanical issues but do not
 replace writing judgment.
 
-If the owner later demonstrates that the same presented passage was materially
-difficult to understand, invalidate the earlier usability result for that
-passage and assess the counterevidence through the owning workflow. Feedback
-authorizes assessment only. Correct wording and repeat affected evidence only
-after existing authority checks qualify that Direction. Preserve unrelated
-technical, routing, architecture, and evidence results unless their
-dependencies changed; a style preference without a practical comprehension
-failure is not counterevidence.
+If the owner later shows that the same passage was materially hard to
+understand, invalidate its earlier usability result and assess the new evidence
+through the owning workflow. Feedback authorizes assessment, not editing.
+Correct the text and repeat affected evidence only after the existing authority
+checks permit it. Keep unrelated technical, routing, architecture, and evidence
+results unless their basis changed. A style preference alone is not a
+comprehension failure.
 
 ## Avoid unnecessary repetition and conflicting guidance
 
