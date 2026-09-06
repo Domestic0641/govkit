@@ -4,6 +4,12 @@ These closed Roadmap Develop episodes support the current [review](../review.md)
 and [roadmap](../roadmap.md). Each file preserves its original findings,
 dispositions, validation, limitations, and checkpoint identity.
 
+The collection folder was introduced on 2026-09-06, but the roadmap was not
+new that day. `roadmap.md` continues the canonical roadmap first created on
+2026-08-27 as `roadmaps/deterministic-governance-action-packets-roadmap.md`.
+The differently titled episodes below reviewed successive topics and revisions
+of that same roadmap; they are not reviews of separate roadmap collections.
+
 - [Initial deterministic action-packets review](2026-08-27-deterministic-governance-action-packets-review.md)
 - [Incremental deterministic automation review](2026-08-30-incremental-deterministic-governance-automation-review.md)
 - [Shared qualification boundary](2026-08-30-shared-qualification-boundary-review.md)

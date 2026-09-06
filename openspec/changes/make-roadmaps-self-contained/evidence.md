@@ -57,3 +57,14 @@ A separate post-stabilization Fresh Reader was requested through the internal ha
 - Human Acceptance 2, roadmap lifecycle use: pending owner observation and confirmation.
 
 The technical delivery is complete and ready for Change Review. Accepted-spec synchronization and change archival have not been performed.
+
+### Human Acceptance 1 clarification
+
+Owner inspection found that the newly introduced collection folder made its
+inherited review history look unrelated. `git log --follow --
+roadmaps/deterministic-governance-action-packets/roadmap.md` traced the
+canonical file through its former loose path to its 2026-08-27 creation, and
+the moved episodes directly named that canonical roadmap or its successive
+roadmap topics. The collection-local review-history index now explains that
+lineage. This is a presentation correction only; it changes no ownership or
+strategy.

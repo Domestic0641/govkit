@@ -48,3 +48,14 @@ All findings are within the reviewed plan's test, link-repair, and evidence scop
 The focused and directly affected suite passes 16/16, strict OpenSpec validation passes, and `git diff --check` passes. The full suite passes 178/179; the one failure is the unchanged, unrelated Pi temporary-fixture dependency limitation. Delta archive applicability remains valid with all five modified requirements and their accepted scenarios preserved. No blocking finding remains.
 
 The delivery is technically stable and acceptance-ready. Human Acceptance 1 and 2 remain the only completion gates; accepted-spec synchronization, change archival, and roadmap effects have not occurred.
+
+## Human Acceptance 1 feedback
+
+During owner inspection, the collection-local review history appeared to
+belong to older, separate roadmaps because the folder itself was introduced on
+2026-09-06. Repository history and the records' target declarations establish
+that `roadmap.md` continues the canonical roadmap created on 2026-08-27 and
+that the differently titled episodes reviewed successive revisions or topics
+within it. The owner authorized a bounded usability correction: the local
+review-history index now states that inherited lineage explicitly. No record
+was reassigned and no roadmap meaning changed.
