@@ -19,6 +19,10 @@ test('Governance owns one direct simpler-faithful communication rule', async () 
   ]);
 
   assert.match(governance, /Can this be\s+rewritten in simpler language without losing necessary meaning\?/u);
+  assert.match(governance, /substantial or consequential communication/u);
+  for (const scope of ['reasoning', 'reviews', 'recommendations', 'plans', 'handoffs', 'Explore results']) {
+    assert.ok(governance.includes(scope), `canonical trigger lost scope: ${scope}`);
+  }
   for (const term of ['specialist', 'technical', 'domain', 'project-specific', 'internal governance']) {
     assert.ok(governance.includes(term), `missing terminology case: ${term}`);
   }
@@ -32,17 +36,17 @@ test('Governance owns one direct simpler-faithful communication rule', async () 
 test('Documentation turns directly affected consumer decisions into delivery work', async () => {
   const documentation = await read('.openspec-kit/standards/documentation.md');
   for (const pattern of [
-    /one document that contains the complete explanation/u,
-    /every directly affected consumer/u,
-    /link to the complete explanation/u,
-    /information the reader needs before/u,
-    /maintain an\s+intentional copy for a recorded reason/u,
-    /intentional copy will stay synchronized/u,
+    /### Keep reusable knowledge with one owner/u,
+    /choose one document\s+to contain it completely/u,
+    /directly affected consumers/u,
+    /information\s+needed before following the link/u,
+    /Keep an intentional copy only for a recorded reason/u,
+    /record how it will stay synchronized/u,
   ]) assert.match(documentation, pattern);
 
-  assert.match(documentation, /Add every required owner or consumer change[\s\S]+delivery\s+tasks/u);
-  assert.match(documentation, /Before delivery, check[\s\S]+After delivery, check the result/u);
-  assert.match(documentation, /Remove copied content unless its location is\s+necessary/u);
+  assert.match(documentation, /Add every\s+required owner or consumer change to the delivery tasks/u);
+  assert.match(documentation, /Before delivery, check[\s\S]+After delivery, check the resulting document relationships/u);
+  assert.match(documentation, /remove any copy\s+the canonical rule does not justify/u);
   assert.match(documentation, /small local edit[\s\S]+needs no consumer review/u);
 });
 

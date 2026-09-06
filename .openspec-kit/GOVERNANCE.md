@@ -425,10 +425,11 @@ points state only their local trigger, value, or consequence.
 
 ## Clear communication
 
-- Before sending guidance that affects an action or decision, ask: “Can this be
-  rewritten in simpler language without losing necessary meaning?” State its
-  practical point in ordinary language and use that version when it remains
-  complete.
+- Before presenting substantial or consequential communication—including
+  reasoning, reviews, recommendations, plans, handoffs, or Explore results—ask:
+  “Can this be rewritten in simpler language without losing necessary meaning?”
+  State its practical point in ordinary language and use that version when it
+  remains complete.
 - Remove background or repeated reasoning the reader does not need. Check every
   specialist, technical, domain, project-specific, or internal governance
   term: is it necessary, and will this audience understand it? If not, state

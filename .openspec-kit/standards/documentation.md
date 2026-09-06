@@ -54,24 +54,11 @@ For each changed behavior, interface, workflow, decision, or removal, record:
 - **Proof:** The focused check or human observation that will establish the
   result.
 
-When reusable content changes materially, its Documentation Plan must name:
-
-- the one document that contains the complete explanation;
-- every directly affected consumer; and
-- what each consumer needs to do. Group consumers only when they need the same
-  treatment.
-
-For each consumer, choose one treatment: link to the complete explanation;
-keep a local action and consequence; keep information the reader needs before
-following the link; provide a summary for a distinct audience; maintain an
-intentional copy for a recorded reason; or remove an unnecessary copy. Record
-how an intentional copy will stay synchronized. A link does not justify
-repeating most of the complete explanation.
-
-Keep local any safety rule, permission, prerequisite, scope, timing, recovery,
-stop, navigation, action, or orientation the reader needs before following a
-link. Add every required owner or consumer change and its proof to the delivery
-tasks. A small local edit unrelated to shared content needs no consumer review.
+When reusable content changes materially, apply [Keep reusable knowledge with
+one owner](#keep-reusable-knowledge-with-one-owner). Record its complete owner,
+directly affected consumers, treatment of each consumer, and proof. Add every
+required owner or consumer change to the delivery tasks. A small local edit
+unrelated to shared content needs no consumer review.
 
 Use `NONE` only with a short reason why no enduring knowledge changes. Closely
 related scope elements may share an entry when every field is the same. A
@@ -201,6 +188,23 @@ project-specific prompts to review cohesion, not hard limits.
 
 ## Make related documents work together
 
+### Keep reusable knowledge with one owner
+
+When several documents need the same rule or explanation, choose one document
+to contain it completely. Other documents should link to it and keep only what
+their readers need locally. That may be an action and consequence, information
+needed before following the link, or a short explanation for a distinct
+audience. Group consumers only when they need the same treatment.
+
+Keep local any safety rule, permission, prerequisite, scope, timing, recovery,
+stop, navigation, action, or orientation the reader needs before following a
+link. A link does not justify repeating most of the complete explanation.
+
+Remove unnecessary copies. Keep an intentional copy only for a recorded reason
+and record how it will stay synchronized. When the complete explanation
+changes, update it first, then check its affected links, summaries, mirrors,
+generated copies, and local instructions.
+
 ### Assess documentation through three lenses
 
 Planning, standalone documentation assessment, execution, and independent
@@ -223,11 +227,10 @@ explicit narrow scope without expanding the authorized work.
 
 ### Check shared content during review
 
-Before delivery, check that the plan names the complete explanation, each
-affected document, what must change there, and the required delivery tasks.
-After delivery, check the result. Remove copied content unless its location is
-necessary for that audience's action, safety, permission, prerequisite, scope,
-recovery, stop, or understanding.
+Before delivery, check that the plan applies [Keep reusable knowledge with one
+owner](#keep-reusable-knowledge-with-one-owner) and creates the required tasks.
+After delivery, check the resulting document relationships and remove any copy
+the canonical rule does not justify.
 
 ### Inspect the documentation neighborhood
 
@@ -269,17 +272,19 @@ Apply the [governance communication rules](../GOVERNANCE.md#clear-communication)
   whose entries will be revised independently.
 - Distinguish facts, assumptions, recommendations, decisions, rejected paths,
   and unresolved items.
-- Keep each reusable rule complete with one clear owner. In other documents,
-  state the local action and link to that owner. Repeat only a pre-action
-  safety, permission, prerequisite, scope, or stop constraint that the reader
-  must know before following the link.
-- Do not substitute a fixed template, controlled vocabulary, readability
-  score, banned-word list, automatic rewrite, or mechanical scoring for reader
-  effectiveness. Apply the method proportionately; a small clear document
-  needs only a small check.
 - Make link text state what the destination provides. When evaluating a
   supplied destination, verify that it contains the information the link
   promises.
+
+Keep writing checks proportional and preserve necessary meaning. A small edit
+that is already clear needs only a small check. Necessary technical language
+is acceptable when readers understand it or it is defined before use. Do not
+impose a universal template or controlled vocabulary, use a readability score
+or banned-word list as proof, rewrite prose automatically, remove technical
+language merely because it is technical, or expand minor work with ceremonial
+explanation. If clearer wording might change an approved decision or boundary,
+use the governing confirmation or correction route instead of silently
+rewriting it.
 
 ### Make every new or materially revised document understandable
 
@@ -325,17 +330,9 @@ plan means.
 Define a necessary specialist term before relying on it. Add a concrete example
 when an abstraction would otherwise hide an important result, boundary, or
 decision. Make owner decisions visibly different from implementation detail.
-When several planning artifacts need the same safeguard, keep its complete rule
-with one canonical owner and give each other artifact only the local action and
-a useful reference.
-
-Apply this rule proportionately. A small edit that is already clear needs only
-the smallest useful clarity check. Necessary technical language is acceptable
-when it is defined, connected to the owner's decision, and illustrated when
-needed. Do not impose a universal template or vocabulary, use a readability
-score or banned-word list as proof of comprehension, rewrite prose
-automatically, remove technical language merely because it is technical, or
-expand minor work with ceremonial explanation.
+Apply [Keep reusable knowledge with one owner](#keep-reusable-knowledge-with-one-owner)
+when planning artifacts share a safeguard, and apply the proportional writing
+rule above.
 
 Clearer wording must preserve protected planning meaning: the approved
 consequential decisions and boundaries. Correct wording in context when that
@@ -368,10 +365,9 @@ compatibility dimensions it actually compares and the outcomes that establish
 clear incompatibility. Leave exact domain qualification with its canonical
 owner.
 
-Keep this rule proportional. Documentation that does not define normative
-state or route, permit, reject, or stop work uses the ordinary writing rubric
-without gaining procedural machinery. Do not require a fixed template, table,
-diagram, formal state machine, or copied domain-specific field list.
+Use these additional requirements only when documentation defines state or
+routes, permits, rejects, or stops work. Other documents use the ordinary
+writing rules without gaining procedural machinery.
 
 ### Evaluating and correcting writing
 
@@ -386,9 +382,8 @@ Apply Governance's
 [clear-communication rule](../GOVERNANCE.md#clear-communication), [Write
 clearly and effectively](#write-clearly-and-effectively), the audience rules,
 and the related-document method while the authoring context is available.
-Check that each reusable explanation has one complete home and that other
-documents keep only what their readers need locally. Correct problems without
-changing approved meaning.
+Apply [Keep reusable knowledge with one owner](#keep-reusable-knowledge-with-one-owner).
+Correct problems without changing approved meaning.
 
 #### Step 2: Decide whether independent reading is necessary
 
@@ -475,20 +470,3 @@ Correct the text and repeat affected evidence only after the existing authority
 checks permit it. Keep unrelated technical, routing, architecture, and evidence
 results unless their basis changed. A style preference alone is not a
 comprehension failure.
-
-## Avoid unnecessary repetition and conflicting guidance
-
-When several documents need the same rule or explanation, choose one document
-to explain it fully. In other documents, include only what that audience needs
-at that point and link to the complete explanation.
-
-Short audience-specific orientation is useful repetition. Copying a complete
-rule merely to make every page self-contained is not.
-
-When a shared explanation changes:
-
-1. update the document containing the complete explanation;
-2. find entry points, links, summaries, mirrors, and generated copies that
-   depend on it;
-3. remove obsolete or contradictory restatements; and
-4. verify that any intentional synchronized copies still match.

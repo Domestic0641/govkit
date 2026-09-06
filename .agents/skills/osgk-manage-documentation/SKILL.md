@@ -99,12 +99,11 @@ with these exact values:
 
 ## Procedure
 
-1. Inspect the smallest complete related-document set. Expand only when
-   ownership is unclear, a move has unknown inbound links, or focused evidence
-   reveals a wider contradiction.
-2. Apply the documentation standard's three lenses: completeness and
-   correctness, writing quality and audience effectiveness, and organization
-   and document relationships.
+1. Apply Documentation's
+   [related-document inspection](../../../.openspec-kit/standards/documentation.md#inspect-the-documentation-neighborhood)
+   to the named scope.
+2. Apply Documentation's
+   [three assessment lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses).
 3. For each deficiency, record the problem, evidence and rule, reader
    consequence, specific improvement, affected documents and relationships,
    and proof.
@@ -112,18 +111,11 @@ with these exact values:
    pass observation for every document or skill claimed as deeply reviewed,
    including intended reader and task, purpose, actor, action, next step,
    terminology, relationship, result, and limitation.
-5. Perform the standard's same-context editorial pass, then record an
-   evidence-backed Fresh Reader dispatch or no-dispatch decision before the
-   report. Apply the standard's canonical triggers to the stable packet. When
-   dispatch is required, select the shared `fresh-reader` profile, which owns
-   exact harness selection independently of producer or passage
-   complexity. Use the canonical active-harness mechanism with the governing
-   agent's risk-specific comprehension questions. When no suitable isolated
-   reader is available, record the skipped check and limitation; do not
-   substitute another same-context reread. Record the standard's evidence
-   fields, including timing, reason, dispositions, overlap, and limitations.
-   Evaluate and disposition every comment against scope, facts, standards, and
-   governed intent.
+5. Apply Documentation's
+   [writing evaluation](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing).
+   In this workflow, freeze any selected independent-reader packet after the
+   assessment is stable and before the recommendation report. Disposition the
+   returned comments here and record the result with this assessment.
 6. Present one report with scope, lenses, project reality, coverage, reader
    contribution, assessment-only targets, deficiencies, exact improvement
    batches, dependencies, sequence, proof, exclusions, and one pathway per

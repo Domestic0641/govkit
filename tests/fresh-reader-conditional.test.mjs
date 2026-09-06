@@ -69,7 +69,8 @@ test('writing evaluation is ordered and does not simulate independence', () => {
     '#### Step 4: Disposition findings through the governing workflow'
   ]) assert.ok(standard.includes(heading), `missing ${heading}`);
   assert.match(standard, /instructions in the order readers need them/);
-  assert.match(standard, /reusable rule complete with one clear owner/);
+  assert.match(standard, /### Keep reusable knowledge with one owner/);
+  assert.match(standard, /choose one document\s+to contain it completely/);
   assert.match(standard, /record the skipped independent check\s+and limitation/);
   assert.doesNotMatch(standard, /simulated-reader/);
   assert.doesNotMatch(profile, /simulated-reader/);

@@ -18,7 +18,7 @@ test('one documentation section owns the complete owner-readable planning rule',
     'Define a necessary specialist term before relying on it',
     'Add a concrete example',
     'Make owner decisions visibly different from implementation detail',
-    'one canonical owner',
+    'Keep reusable knowledge with one owner',
     'preserve protected planning meaning',
   ]) assert.match(standard, new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
@@ -26,7 +26,7 @@ test('one documentation section owns the complete owner-readable planning rule',
 test('the rule is proportional and rejects mechanical readability controls', () => {
   for (const phrase of [
     'small edit that is already clear',
-    'universal template or vocabulary',
+    'universal template or controlled vocabulary',
     'readability score or banned-word list',
     'rewrite prose automatically',
     'remove technical language merely because it is technical',

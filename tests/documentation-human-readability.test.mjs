@@ -57,7 +57,7 @@ test('fixtures distinguish opaque, understandable, small, and technical cases', 
 test('the contract prohibits mechanical substitutes and states structural-test limits', async () => {
   const documentation = await read(paths.documentation);
   const normalized = documentation.replace(/\s+/g, ' ');
-  for (const phrase of ['fixed template', 'controlled vocabulary', 'readability score', 'banned-word list', 'automatic rewrite', 'repository-wide documentation audit']) {
+  for (const phrase of ['universal template', 'controlled vocabulary', 'readability score', 'banned-word list', 'rewrite prose automatically', 'repository-wide documentation audit']) {
     assert.ok(normalized.includes(phrase), phrase);
   }
   const source = await read('tests/documentation-human-readability.test.mjs');

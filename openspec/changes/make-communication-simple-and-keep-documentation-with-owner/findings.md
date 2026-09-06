@@ -151,3 +151,134 @@ roadmap completion remain pending.
   the affected focused suite passes 51/51.
 - **Disposition:** No requirement, authority, workflow, roadmap meaning, or
   remaining Human Acceptance obligation changed.
+
+## External Change Review Stage 1 at `2e0737e`
+
+### Provenance and local Preflight
+
+The owner returned an External Governed Work Packet for read-only Change Review
+Stage 1. The advisory agent inspected repository
+`https://github.com/Domestic0641/openspec-governance-kit.git`, exact checkpoint
+`2e0737e72ae78fd76e86b592498098d47692ac94`, comparison parent `3a2ca2b`, the
+complete change, accepted-spec baseline, roadmap Item 4, implementation,
+tests, and recorded evidence. It claimed no mutation, acceptance, publication,
+or lifecycle authority and did not reproduce local commands.
+
+Local Preflight confirmed that `HEAD` and `origin/main` still equal the exact
+inspected checkpoint, all 18 tasks remain complete, strict OpenSpec validation
+passes, and unrelated untracked `dist/` remains outside the target. The packet
+is applicable as external Stage 1 advice. The current review retains Stage 2,
+records, correction authority, acceptance, and checkpoint duties.
+
+### Review Finding 3: Governance no longer covers all substantial communication
+
+- **Severity:** High; requirement and acceptance-readiness defect.
+- **Evidence:** The governed-work delta applies the direct simpler-language
+  question before substantial reasoning, recommendations, decisions, reviews,
+  previews, handoffs, Explore conclusions, and other consequential
+  communication. Governance now begins only, “Before sending guidance that
+  affects an action or decision.” Substantial explanation, reasoning, review,
+  or Explore output need not be guidance or immediately affect a decision.
+  The managed kernel's broader trigger does not repair the canonical owner's
+  narrower rule. Focused proof checks the question and the kernel trigger but
+  not the canonical rule's complete semantic scope.
+- **Stage 2 disposition:** Accepted as blocking and implementation-only.
+  Restore the approved breadth in concise wording and add focused semantic
+  coverage at the canonical owner. This changes no plan or roadmap meaning.
+
+### Review Finding 4: The final independent-reader result is not reconstructable
+
+- **Severity:** High; acceptance-readiness evidence gap.
+- **Evidence:** The final durable record says only that an isolated reread
+  passed two passages with no blocker. It does not preserve the final stable
+  packet identity, complete audience and task, questions, profile and harness,
+  runtime facts, dispositions, overlap, and limitations required by
+  Documentation. Earlier detailed reader evidence applies to superseded text.
+- **Stage 2 disposition:** Accepted as blocking and implementation-only. After
+  the final correction stabilizes, apply the conditional-reader decision and
+  record any actual observation reconstructably. Do not add an evidence layer.
+
+### Owner Feedback 3: Consolidate Documentation and its consumers
+
+- **Source:** Owner Feedback preserved separately from Stage 1 findings.
+- **Observation:** The quantity and overlap of rules make Documentation hard to
+  understand collectively; the owner asked whether overlapping rules in the
+  standard and Manage Documentation can be consolidated.
+- **Stage 1 support:** The ownership rule is substantively repeated in planning,
+  review, ordinary writing, producer evaluation, and repetition sections, with
+  varying local-retention lists. Proportionality and anti-mechanization rules
+  also recur. Manage Documentation repeats parts of neighborhood inspection,
+  the three lenses, independent-reader behavior, evidence, and rerun handling.
+- **Stage 2 disposition:** Accepted as material comprehension evidence and a
+  bounded implementation correction, not as a line-count target. Keep one
+  Documentation standard. Give reusable-content ownership and proportional
+  writing one complete statement each; make planning, review, evaluation, and
+  workflow consumers invoke those statements with only their local action and
+  consequence. Thin Manage Documentation and the human guide only where they
+  repeat generic method. Preserve their distinct authority, standalone route,
+  stable-packet timing, comment disposition, evidence location, validation,
+  checkpoint, and stops. Do not create another standard, registry, checklist,
+  schema, or generated rule map.
+- **Roadmap effect:** None. This directly improves the existing Item 4 outcome.
+
+### Stage 2 result
+
+The two Stage 1 findings and Owner Feedback 3 form one coherent bounded
+implementation correction. Human Acceptance 1 and 2 are paused until it is
+delivered and reviewed. The current review request and advisory packet provide
+review authority but no implementation authority. The exact next decision is
+whether the owner authorizes Change Execute to apply the correction described
+above, update affected tests, repeat only invalidated evidence, and return to
+this Change Review.
+
+## Approved correction for external Stage 1 findings
+
+The owner explicitly approved the bounded correction. Change Execute made
+these meaning-preserving changes:
+
+- **Review Finding 3 — resolved:** Governance again applies the direct question
+  to substantial or consequential communication and explicitly covers
+  reasoning, reviews, recommendations, plans, handoffs, and Explore results.
+  Focused proof now checks that scope at the canonical owner.
+- **Review Finding 4 — resolved:** The final stable passages received a new
+  conditional independent reading. Its complete reconstructable packet,
+  requested configuration, result, and limitations are recorded in
+  `evidence.md`.
+- **Owner Feedback 3 — resolved:** Documentation now owns reusable-content
+  relationships in one subsection and proportional writing in one paragraph.
+  Planning, review, evaluation, and planning-artifact guidance link to those
+  owners and retain only local consequences. The former repetition section was
+  absorbed into the canonical owner. Manage Documentation now invokes the
+  neighborhood, three-lens, and writing-evaluation methods while retaining its
+  stable-packet timing and comment-disposition duties. The human guide was
+  already a thin route-oriented consumer and required no further change.
+
+The independent reader passed all seven questions with no material confusing
+wording, missing safeguard, conflict, or unnecessary repetition. Human
+Acceptance remains pending and is not inferred from that result.
+
+The affected suite passes 51/51. The full suite passes 183/184 with only the
+unchanged, previously recorded Pi `jiti.mjs` temporary-fixture limitation.
+Strict OpenSpec validation and `git diff --check` pass. The correction is ready
+for bounded Change Review recheck; it does not yet establish Human Acceptance.
+
+## Bounded Change Review recheck after external Stage 1 correction
+
+Preflight classified the return as bounded and context-integrated. Review
+inspected the corrected Governance trigger, the canonical reusable-knowledge
+and proportional-writing rules, every changed consumer, focused semantic
+assertions, and the reconstructable reader record.
+
+- Review Finding 3 remains resolved: the canonical trigger now covers the full
+  approved substantial and consequential communication scope.
+- Review Finding 4 remains resolved: the final reader observation is recorded
+  with its stable basis, audience, task, passages, questions, limits, requested
+  profile and harness, runtime uncertainty, overlap, result, and rerun decision.
+- Owner Feedback 3 remains resolved: shared rules have one complete owner;
+  planning, review, evaluation, and Manage Documentation retain their distinct
+  local actions without copying the generic method.
+
+No changed delta, accepted-spec applicability claim, roadmap relationship, or
+unrelated evidence assumption was invalidated. No new material finding is
+exposed. The delivery is technically stable within the recorded Pi limitation.
+Human Acceptance 1 and 2 remain pending as separate owner observations.

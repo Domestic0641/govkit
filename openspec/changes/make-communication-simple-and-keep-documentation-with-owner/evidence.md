@@ -199,6 +199,105 @@ abstract routing terms with proceed-and-stop examples, and uses a project-
 neutral file-change example. A final isolated reread passed both passages with
 no blocker. The affected focused suite again passed 51/51.
 
+## External Stage 1 and local Preflight at `2e0737e`
+
+The owner returned an external, owner-operated Change Review Stage 1 packet
+bound to repository `https://github.com/Domestic0641/openspec-governance-kit.git`,
+checkpoint `2e0737e72ae78fd76e86b592498098d47692ac94`, and comparison parent
+`3a2ca2b`. The advisory agent reported inspection of the complete change,
+accepted specifications, roadmap, implementation, tests, findings, and
+evidence. It made no repository change, ran no local OpenSpec or Node command,
+and claimed no lifecycle or acceptance authority.
+
+Local Preflight observed:
+
+- local `HEAD`: `2e0737e72ae78fd76e86b592498098d47692ac94`;
+- `origin/main`: the same checkpoint;
+- OpenSpec 1.8.0 status: 18/18 tasks complete;
+- strict OpenSpec validation: passed; and
+- worktree overlap: only unrelated untracked `dist/`, excluded from the target.
+
+Direct local comparison confirms the packet's two material findings. The delta
+requires the direct question across substantial reasoning and other named
+communication, while Governance now limits its opening trigger to guidance
+affecting an action or decision. The final reader record also lacks the complete
+reconstructable packet facts required for the latest text. The packet's
+consolidation assessment is consistent with repeated ownership and
+proportionality rules visible across Documentation and Manage Documentation.
+These observations support the Stage 2 dispositions in `findings.md`; they do
+not authorize implementation or establish Human Acceptance.
+
+## Corrected delivery evidence after external Stage 1
+
+The in-context writing check compared the corrected passages with their
+practical purpose and approved meaning. Governance restores the complete
+substantial-communication scope without restoring the earlier dense sentence.
+Documentation consolidates repeated rules without removing any owner,
+consumer treatment, local safety or action information, synchronization duty,
+delivery-task consequence, proportionality safeguard, protected-meaning stop,
+independent-reader boundary, or standalone workflow responsibility.
+
+The material Governance, Documentation, and Manage Documentation changes
+required a new independent-reading decision. One reader was dispatched after
+the passages and affected focused tests were stable.
+
+The reconstructable packet was:
+
+- **Stable basis:** the final correction working tree based on review commit
+  `462ab21`, limited to `.openspec-kit/GOVERNANCE.md`,
+  `.openspec-kit/standards/documentation.md`,
+  `.agents/skills/osgk-manage-documentation/SKILL.md`, and the unchanged but
+  directly relevant `.openspec-kit/docs/documentation-management.md` consumer.
+- **Audience:** a first-time human maintainer or agent using the Governance Kit.
+- **Task:** determine whether the changed guidance is understandable and
+  actionable without authoring context.
+- **Supplied passages:** Governance `Clear communication`; Documentation
+  `Plan documentation during a governed change`, `Keep reusable knowledge with
+  one owner`, `Check shared content during review`, `Write clearly and
+  effectively`, `Make planning artifacts understandable to their owner`,
+  `Make agent-facing procedures executable`, and `Evaluating and correcting
+  writing`; Manage Documentation `Procedure`; and the human guide's
+  introduction, two-route choice, and two workflow-orientation sections.
+- **Questions:** whether Governance covers the full named substantial-
+  communication range; whether the reader can reconstruct the canonical owner
+  and each consumer's local duty; whether local-content, intentional-copy,
+  task-flow, and small-edit boundaries remain complete; whether proportional
+  writing has one owner with only necessary specialized consequences; whether
+  Manage Documentation invokes shared methods while retaining its timing and
+  comment duties; whether the human guide supports route choice; and whether
+  anything remains confusing, missing, conflicting, or unnecessarily repeated.
+- **Scope limits:** comprehension of supplied passages only; no repository-wide
+  navigation, implementation, authority, planning, external-fact, or
+  acceptance assessment.
+- **Profile and harness:** internal Codex read-only subagent with no inherited
+  conversation; requested `fresh-reader`, `gpt-5.6-terra`, low reasoning.
+  Actual runtime identity and elapsed effort were not independently available.
+- **Overlap:** no implementation overlap; unrelated untracked `dist/` remained
+  excluded.
+
+The reader returned PASS for all seven questions. It reconstructed the broad
+Governance trigger, canonical reusable-knowledge owner, planning and review
+tasks, writing-evaluation use, Manage Documentation's local timing and comment
+duties, and the guide's two routes. It found no material confusing wording,
+missing safeguard, conflict, or unnecessary repetition. No recommendation
+required disposition and no further reader rerun is indicated unless a named
+material passage or reader condition changes. This result is evidence only for
+the supplied text and cannot establish Human Acceptance.
+
+The affected focused suite passed 51/51. The full repository suite passed
+183/184; its sole failure is the previously recorded Pi temporary-fixture
+failure to load `node_modules/jiti/lib/jiti.mjs`. The failing Pi path is outside
+this correction, while all changed documentation, Manage Documentation, and
+focused ownership/readability tests passed. Strict OpenSpec validation and
+`git diff --check` passed.
+
+Bounded Change Review rechecked the corrected paths and dependent proof against
+the approved deltas and external Stage 1 dispositions. It found both material
+findings and the owner consolidation feedback resolved, with no new material
+finding. Unchanged accepted-spec applicability, roadmap alignment, and prior
+technical evidence were reused because their code and assumptions did not
+change. Human Acceptance remains outside this evidence.
+
 ## Change Review Stage 1
 
 The first-delivery review used one isolated read-only Stage 1 reviewer selected
