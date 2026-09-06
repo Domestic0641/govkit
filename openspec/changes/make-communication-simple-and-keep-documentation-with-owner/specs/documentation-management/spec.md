@@ -239,10 +239,12 @@ for decision-bearing state, source precedence, reconstruction or
 requalification, and behavior for missing, conflicting, or stale state when
 those facts cannot safely be inferred.
 
-Every substantial documentation assessment and every workflow that creates or
-materially revises documentation covered by the prospective documentation
-contract SHALL apply the same producer evaluation before first presenting the
-document as ready for use, decision, review, handoff, or acceptance. Assessment
+Every workflow that creates or materially revises documentation covered by the
+prospective documentation contract SHALL apply the same producer evaluation
+before first presenting the document as ready for use, decision, review,
+handoff, or acceptance. The evaluation SHALL be proportional; a small,
+already-clear change needs only the smallest useful check. Size or complexity
+SHALL NOT determine whether the evaluation exists. Assessment
 SHALL apply all relevant Documentation requirements directly; it SHALL NOT
 require a separate lens taxonomy. A Fresh Reader SHALL remain conditional on
 the existing risk triggers, SHALL occur only after producer correction and
@@ -304,6 +306,10 @@ to select the configured Fresh Reader when dispatch occurs.
 #### Scenario: Covered document is first presented
 - **WHEN** a workflow creates or materially revises a document covered by the prospective documentation contract
 - **THEN** the producing workflow applies and corrects the producer evaluation before first presenting the document as ready for use, decision, review, handoff, or acceptance
+
+#### Scenario: Small covered document receives the smallest useful check
+- **WHEN** a new or materially revised covered durable document is short and already clear
+- **THEN** the producer performs the smallest useful proportional evaluation without adding a ceremonial task or dispatching a Fresh Reader solely because the document is new
 
 #### Scenario: Later reading cannot substitute for the producer check
 - **WHEN** a covered document could receive owner feedback, lifecycle review, or a conditional Fresh Reader after its first presentation

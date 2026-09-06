@@ -57,3 +57,16 @@
 - [x] 9.4 Update Manage Documentation thin-consumer, Documentation Plan/reusable-owner, producer/Fresh Reader, generated synchronization, Markdown anchor, managed-copy, distribution, and three-part Documentation organization checks.
 - [x] 9.5 Run strict OpenSpec validation, direct delta-applicability comparison, focused and justified broader tests, generated synchronization, Markdown links/fragments, managed-kernel size/synchronization, distribution checks, and `git diff --check`; preserve the unrelated Pi limitation honestly if unchanged.
 - [x] 9.6 Apply the producer's in-context evaluation to the corrected planning and delivered documentation, make the conditional Fresh Reader decision after stabilization, record invalidated and preserved evidence, and return to Human Acceptance 1 and 2 only after Change Review finds the reorganized delivery technically stable.
+
+## 10. Complete the target-sensitive documentation contract
+
+- [ ] 10.1 Clarify Documentation so every new or materially revised covered durable document receives proportional producer evaluation, including the smallest useful check for a short clear change, without automatic Fresh Reader dispatch or a generic task.
+- [ ] 10.2 Extend the existing Documentation Plan only for material entries so reviewers can assess intended result, owner/consumer relationship shape, navigation, followability, audience separation, and proof before delivery.
+- [ ] 10.3 Add the target-sensitive planning-versus-delivered documentation method once to Review & Response, including role separation and existing Stage 2 classification for plan versus implementation defects.
+- [ ] 10.4 Make Plan Review, Change Review, and Roadmap Review name their concrete documentation decision/baseline and actual-artifact targets, assessment type, and existing correction consequence without copying the shared method.
+- [ ] 10.5 Make Improvement Capture evaluate new or materially revised approved packet writing before checkpoint, correct only within approved meaning, stop for a changed decision, preserve context-integrated review, and dispatch no Fresh Reader.
+- [ ] 10.6 Simplify the human guide to apply all relevant Documentation requirements together unless explicitly narrowed, preserving out-of-scope factual, permission, and safety reporting.
+- [ ] 10.7 Implement the seven applicable capability deltas and focused fixtures for small durable documents, Plan Review, Change Review, Roadmap Review, Improvement Capture, shared review ownership, and the guide; add no ceremonial writing task or retired taxonomy.
+- [ ] 10.8 Apply producer evaluation to the corrected durable artifacts; make the canonical conditional Fresh Reader decision after stabilization and rerun only when a supplied trigger surface materially changed.
+- [ ] 10.9 Run exact-final-tree delta/archive applicability, strict OpenSpec validation, focused affected tests, generated synchronization, Markdown links/fragments, managed-kernel synchronization/size, distribution checks, `git diff --check`, and only justified broader tests; preserve the unrelated Pi limitation honestly if unchanged.
+- [ ] 10.10 Return the completed correction to originating Change Review for approved-plan conformity and normative delivered-surface assessment; keep Human Acceptance 1 and 2 pending until technical stability is re-established.

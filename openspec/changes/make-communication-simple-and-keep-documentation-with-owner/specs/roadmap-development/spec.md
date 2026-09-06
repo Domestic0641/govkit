@@ -17,3 +17,30 @@ Roadmap Develop SHALL keep only this local trigger and consequence and SHALL lin
 #### Scenario: Roadmap simplification may change strategy
 - **WHEN** a proposed simplification may change protected roadmap meaning
 - **THEN** Roadmap Develop routes it through the existing confirmation mechanism instead of silently editing strategy
+
+### Requirement: Roadmap Review assesses documentation decisions and actual roadmap artifacts
+
+When documentation is material to the roadmap target, Roadmap Develop Review
+SHALL apply the shared target-sensitive documentation-review method. It SHALL
+assess whether roadmap-developed reasoning belongs in `roadmap.md` or
+roadmap-owned support, whether optional support is needed, whether externally
+owned material is linked instead of copied, and whether ownership, navigation,
+references, review history, and the smallest useful durable strategy surface
+are coherent.
+
+It SHALL separately inspect the actual `roadmap.md`, new or materially revised
+roadmap-owned support, directly affected roadmap-local references and
+navigation, and other actual artifacts in the frozen target. It SHALL apply
+Planning's owner-readable contract to protected roadmap meaning and applicable
+Documentation requirements to the durable artifacts. A material documentation
+or readability defect SHALL route to Authoring through the existing Roadmap
+Review correction route. Style preference alone and necessary terminology
+that is understandable in context SHALL NOT be findings.
+
+#### Scenario: Roadmap support copies an external owner
+- **WHEN** material roadmap-developed reasoning is copied into roadmap or support surfaces despite a complete canonical owner elsewhere
+- **THEN** Roadmap Review records a material relationship defect and routes correction to Authoring
+
+#### Scenario: Correct strategy is not owner-readable
+- **WHEN** a roadmap contains the correct strategy but presents internal machinery before the practical objective and sequence so the owner cannot readily understand it
+- **THEN** Roadmap Review applies Planning's owner-readable contract and routes the material correction to Authoring

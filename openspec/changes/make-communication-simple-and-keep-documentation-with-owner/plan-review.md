@@ -200,3 +200,91 @@ Review Finding 1 is **accepted as a blocking plan correction**. The current word
   authorizes Change Execute, followed by automatic return to the originating
   Change Review; execution grants no acceptance, archive, push, publication,
   or unrelated `dist/` authority.
+## Owner Direction 5 Change Update packet
+
+- **Source review:** Originating Change Review checkpoint `774fb38` classified
+  the exact owner Direction as one blocking plan defect and authorized Change
+  Update -> Plan Review -> Change Execute -> originating Change Review.
+- **Run base and current tree:** Update started from clean review checkpoint
+  `774fb38`; the earlier stable plan was `a941c54` and delivered external basis
+  was `ef5a997`.
+- **Corrected protected meaning:** Producer evaluation now covers every new or
+  materially revised covered durable document proportionately. Material
+  Documentation Plans expose intended result and relationship shape. Shared
+  review distinguishes planning and delivered documentation targets. Plan,
+  Change, and Roadmap Review name their concrete documentation targets and
+  consequences. Improvement Capture evaluates actual approved packet writing
+  before checkpoint.
+- **Preserved meaning:** Documentation's settled three-part architecture and
+  all canonical owners remain unchanged. Tasks contain actual durable work and
+  proof, not a generic writing check. Fresh Reader remains conditional and
+  absent from Improvement Capture and lifecycle review. Human Acceptance 1 and
+  2 remain pending. No new lifecycle, stage, taxonomy, score, checklist,
+  registry, service, or Item 5 work is introduced.
+- **Changed planning paths:** `proposal.md`, `design.md`, `tasks.md`, the
+  existing `change-initiation`, `documentation-management`, and
+  `roadmap-development` deltas, and new behavior-backed `governed-review`,
+  `plan-review`, `change-review`, and `improvement-reporting` deltas.
+- **Applicability:** Direct comparison found seven affected accepted
+  capabilities. OpenSpec Show reports 14 delta operations. A temporary archive
+  applied 10 additions, 3 modifications, and 1 removal; strict validation of
+  the resulting 20 accepted specifications passed. Existing accepted scenarios
+  remain unless the already-authorized `change-initiation` replacement
+  explicitly retires obsolete scenario identity.
+- **Evidence effects:** Prior technical-stability claims are invalid for the
+  changed planning and later delivery surfaces. Unchanged communication,
+  canonical ownership, conditional-reader, roadmap-alignment, and Pi-limitation
+  evidence remain reusable only on unchanged bases. Fresh Reader is decided
+  after implementation stabilization under its existing triggers.
+- **Plan Review target:** Review the complete corrected Documentation Plan and
+  the actual proposal, design, seven capability deltas, task ledger, and
+  support records. Block stability independently for a prospective
+  documentation-design defect or a durable planning-artifact defect.
+
+## Owner Direction 5 bounded Plan Review
+
+- **Entry and rigor:** Automatic bounded return from Change Update checkpoint
+  `1488ca7`; context-integrated Focused Stage 1. The review covered the changed
+  plan surfaces and their accepted-spec, roadmap, proof, and implementation
+  dependencies. No isolated reviewer or Explore composition was warranted.
+- **Prospective documentation result:** Pass. The Documentation Plan covers the
+  material canonical owners, each directly affected wrapper and guide,
+  Improvement Capture, accepted behavior, tests, and reasoned `NONE` scope. It
+  identifies the complete explanation, local wrapper duties, owner-consumer
+  relationship, navigation/reference behavior, followability, correction
+  routes, and proof. Every non-`NONE` action maps to Tasks 10.1–10.9; no generic
+  writing-evaluation or quality-check task appears.
+- **Actual planning artifacts:** Pass. Proposal, design, eight active capability
+  paths (seven affected by this correction plus the unchanged original
+  `governed-work` delta), task ledger, review findings, and evidence distinguish
+  practical outcome, changed and preserved meaning, owner decision from
+  implementation detail, and the retained lifecycle route. Necessary lifecycle
+  terminology is explained in context. No material opacity, organization,
+  relationship, link, or owner-readable defect remains.
+- **Minimum sufficiency:** One shared Review & Response method, thin local
+  wrapper target/consequence statements, one Documentation clarification, one
+  conditional material-plan extension, one Capture invocation, one guide
+  cleanup, and behavior-backed deltas/tests are the smallest complete result.
+  Removing any of those leaves one named objective unproved; adding another
+  standard, review stage, taxonomy, artifact, reader mandate, score, registry,
+  or service adds no required value.
+- **Accepted-spec applicability:** Pass. The correction changes seven accepted
+  capabilities and preserves the existing `governed-work` delta. OpenSpec Show
+  reports 14 operations. Direct requirement/scenario comparison found no
+  omitted still-valid scenario. The existing supported `REMOVED` + `ADDED`
+  replacement remains the only retirement of obsolete scenario identity.
+- **Independent archive check:** A fresh temporary archive applied 10
+  additions, 3 modifications, and 1 removal and all 20 resulting accepted
+  specifications passed strict validation. The active tree and accepted specs
+  were not mutated.
+- **Roadmap alignment:** No roadmap-layer effect. The correction completes the
+  existing Item 4 outcome without changing objective, item identity, sequence,
+  dependencies, boundary, status, or later-item relationships.
+- **Evidence and acceptance:** Tasks 10.7–10.9 require the focused regressions,
+  exact-final-tree archive applicability, generated/link/kernel/distribution
+  checks, and only justified broader testing. Fresh Reader remains conditional
+  on the final stable passages. Human Acceptance 1 and 2 remain pending and
+  cannot be inferred.
+- **Disposition:** The corrected plan is stable and Apply-ready. The owner's
+  exact Direction authorizes Change Execute after this retained Plan Review
+  gate and return to the originating Change Review.

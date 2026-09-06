@@ -494,3 +494,27 @@ obligations remain valid.
   surfaces, preserved architecture and non-goals, validation expectations,
   and the exact retained-gate route. No unresolved strategic choice or roadmap
   effect remains for Change Update.
+
+## Owner Direction 5 Change Update evidence
+
+- Exact-version admission passed immediately before plan mutation with
+  `@fission-ai/openspec@1.8.0`, healthy Doctor status, schema `spec-driven`, and
+  valid Status, Apply, and Archive contracts.
+- Direct accepted-spec applicability identified seven behavior owners:
+  `documentation-management`, `change-initiation`, `governed-review`,
+  `plan-review`, `change-review`, `roadmap-development`, and
+  `improvement-reporting`. The correction adds no delta merely because an
+  implementation file may change.
+- `openspec validate make-communication-simple-and-keep-documentation-with-owner
+  --strict --json` passed. OpenSpec Show reports 14 operations across the seven
+  capabilities.
+- A temporary copy archived the exact corrected plan successfully with 10
+  additions, 3 modifications, and 1 removal, then passed `openspec validate
+  --all --strict --json` for all 20 resulting accepted specifications. The
+  active worktree and accepted specs were not mutated by that check.
+- Producer evaluation found the corrected planning artifacts direct enough for
+  Plan Review: they state the practical result, preserve the settled owners and
+  non-goals, distinguish shared method from wrapper duties, map each real
+  action and proof into Tasks 10.1–10.9, and avoid prewriting implementation.
+  The small-document rule requires only the smallest useful check. No generic
+  writing-process task or Fresh Reader dispatch was added.

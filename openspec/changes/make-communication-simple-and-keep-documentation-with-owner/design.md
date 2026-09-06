@@ -165,10 +165,104 @@ navigation and ownership cost without an independent outcome.
   unrelated release archive unless active-link evidence requires a narrow
   compatibility action.
 
-The producer evaluation remains mandatory for covered substantial writing;
-Fresh Reader remains conditional; later owner counterevidence can invalidate
+The producer evaluation is mandatory for every new or materially revised
+covered document and is applied proportionately; a small, already-clear change
+needs only the smallest useful check. Fresh Reader remains conditional; later owner counterevidence can invalidate
 an affected usability result; Feedback alone grants no edit authority; Human
 Acceptance 1 and 2 remain pending.
+
+### Owner Direction 5 correction
+
+Preserve the settled Documentation sequence and strengthen only the contracts
+needed to make its result reviewable. For material Documentation Plan entries,
+record enough intended result and relationship shape to show the complete
+explanation, local consumer content, add/move/split/combine/remove/summary/link
+or synchronization effects, important entry points, followability and audience
+separation, and structural proof. This is conditional detail inside the
+existing fields, not another universal field, inventory, or draft document.
+
+Review & Response owns one shared target-sensitive rule. Planning-target
+review separately assesses the proposed documentation responsibility/result
+and the actual planning artifacts. Delivered-target review separately checks
+conformity with the approved documentation baseline and normatively inspects
+the actual delivered surfaces. Lifecycle review does not rerun producer
+evaluation, infer hidden process, dispatch Fresh Reader merely because
+documentation changed, or infer Human Acceptance.
+
+Plan Review applies that method to the complete Documentation Plan and the
+schema-reported proposal, design, deltas, tasks, support records, and other
+planning artifacts. Change Review applies it to the approved plan/tasks/proof
+and the smallest complete delivered owner-consumer surface set. Roadmap Review
+applies it to roadmap documentation ownership/support decisions and the frozen
+roadmap/support artifacts. Each wrapper names its target and local correction
+route without copying the shared criteria.
+
+Improvement Capture keeps its existing context-integrated pre-approval review.
+After the approved packet is written, it applies Documentation's producer
+evaluation to new or materially revised approved packet writing before
+checkpoint, corrects only within approved meaning, and stops through its
+existing owner-decision route for any material meaning change. It dispatches
+no Fresh Reader.
+
+The human guide says that assessment applies all relevant Documentation
+requirements together unless explicitly narrowed, while retaining the duty to
+report material factual, permission, or safety defects outside a narrowed
+scope. It does not recreate an intermediary taxonomy.
+
+Direct accepted-spec applicability requires deltas for
+`documentation-management`, `change-initiation`, `governed-review`,
+`plan-review`, `change-review`, `roadmap-development`, and
+`improvement-reporting`. File changes alone do not create applicability.
+
+### Direction 5 Documentation Plan
+
+- **Canonical Documentation and shared Review standards — `UPDATE`:** Owners
+  and agents need one complete producer/plan contract and one shared review
+  method. Documentation remains the complete owner of durable-document
+  responsibility, requirements, planning, production, evaluation, and Fresh
+  Reader; Review & Response owns the planning-target versus delivered-target
+  review method. Add the proportional all-covered-document trigger and
+  material result/relationship planning detail to Documentation. Add the
+  target-sensitive method to Review & Response. Each complete explanation
+  stays in its owner; neither standard copies the other. Proof: structural
+  owner/reference tests, small-document and plan-shape fixtures, link checks,
+  and direct normative inspection.
+- **Plan, Change, and Roadmap Review wrappers — `UPDATE`:** Lifecycle users
+  need the concrete review target and defect consequence at the point of use.
+  Each wrapper retains a short local statement naming its documentation
+  decision/baseline and actual-artifact targets, invokes Review & Response for
+  the complete method and Documentation/Planning for requirements, and routes
+  a material defect through its existing correction path. Plan Review retains
+  planning artifact readability locally; Change Review retains approved-plan
+  conformity and the bounded delivered surface set; Roadmap Review retains
+  roadmap/support ownership and owner-readable strategy. Proof: wrapper target
+  and route fixtures plus absence of copied generic criteria or Fresh Reader
+  invocation.
+- **Improvement Capture — `UPDATE`:** Capture owners need the actual approved
+  packet evaluated before checkpoint without a new review workflow. Retain the
+  existing context-integrated pre-approval review and Improvement Proposal
+  ownership. After writing, invoke Documentation's producer method for new or
+  materially revised approved packet surfaces, correct only within approved
+  meaning, and use the existing exact owner-decision stop for a possible
+  meaning change. No Fresh Reader. Proof: ordering, reference, non-copying,
+  no-reader, and changed-meaning-stop fixtures.
+- **Human documentation guide — `UPDATE`:** Human users need one operative
+  assessment model. Replace the three parallel assessment categories with the
+  instruction to apply all relevant Documentation requirements together unless
+  narrowed; preserve reporting of material factual, permission, or safety
+  defects outside a narrowed request. Proof: human-guide structural test and
+  Markdown links.
+- **Accepted behavior and tests — `UPDATE`:** The seven affected capabilities
+  receive only behavior-backed deltas. Focused tests cover producer evaluation,
+  prospective plan review, actual planning artifacts, delivery conformity,
+  normative surfaces, roadmap support/readability, Capture packet evaluation,
+  shared method ownership, wrapper thinness, and the human guide. Every
+  non-`NONE` action and its proof is represented by Tasks 10.1–10.9; there is
+  no generic writing-evaluation task.
+- **Governance, Planning architecture, Fresh Reader profile, roadmap strategy,
+  unrelated lifecycle consumers, archives, and Item 5 — `NONE`:** Their
+  settled ownership or scope does not change. Update references only where a
+  directly affected wrapper or guide requires its local target/consequence.
 
 ### Exhaustive current-worktree consumer inventory
 

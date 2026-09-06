@@ -41,6 +41,16 @@ minimum human acceptance for documentation claims that cannot be established
 statically. Initiation SHALL NOT prewrite documentation or turn the plan into
 an exhaustive inventory.
 
+For a material documentation result, the plan SHALL make the intended result
+and relationship shape assessable before delivery. It SHALL identify where the
+complete explanation will live, what directly affected consumers retain, the
+material add, move, split, combine, removal, summary, link, or synchronization
+effects, important navigation and entry-point effects, followability and
+audience-separation decisions when applicable, and proof capable of
+establishing the resulting structure. This detail MAY remain implicit for a
+trivial entry when the existing audience, owner, action, consumer treatment,
+and proof fields already make the result unambiguous.
+
 #### Scenario: Every scope element is assessed
 - **WHEN** initiation plans a change with user-facing, agent-facing, lifecycle, and internal scope elements
 - **THEN** the documentation plan records an action or reasoned `NONE` for each element and maps all required work and proof into the plan
@@ -64,6 +74,10 @@ an exhaustive inventory.
 #### Scenario: Documentation planning applies all relevant requirements
 - **WHEN** a changed workflow needs accurate instructions, understandable owner guidance, and updated entry-point links
 - **THEN** initiation plans the applicable correctness, reader-effectiveness, and document-relationship results together rather than selecting only one concern
+
+#### Scenario: Material documentation shape is prospectively assessable
+- **WHEN** a plan materially moves reusable procedure into one canonical guide and changes two consumers and an entry point
+- **THEN** the Documentation Plan makes the intended complete owner, retained local content, relationship and navigation changes, followability, tasks, and structural proof clear without prewriting the guide or inventorying the repository
 
 #### Scenario: Roadmap status decision is presented
 - **WHEN** initiation explains whether a `Proposed`, `Ready`, or `Active` roadmap item may enter planning
