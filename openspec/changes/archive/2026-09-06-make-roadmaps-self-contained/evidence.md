@@ -90,3 +90,14 @@ placement, reviewed the repository-lineage explanation and its collection-
 local clarification, and then explicitly accepted the result. Human Acceptance
 1 therefore passes. The former Human Acceptance 2 is not a human gate; its
 system-observable result remains Automated Evidence 5.
+
+## Completion
+
+- **Authority:** The owner explicitly accepted Human Acceptance 1 and then instructed `complete`.
+- **Transaction:** `openspec archive make-roadmaps-self-contained --json --yes` ran exactly once and returned structured success.
+- **Specification effect:** Five modified requirements were synchronized into `openspec/specs/roadmap-development/spec.md` and `openspec/specs/change-completion/spec.md`; no capability was added, removed, renamed, or retired.
+- **Archive effect:** The active change source is absent and the complete record is present at `openspec/changes/archive/2026-09-06-make-roadmaps-self-contained/`.
+- **Links:** The active change contained one relative Markdown link, `design.md` to `proposal.md`; both moved together and the target remains valid. No external or fragment link required rewriting.
+- **Roadmap effect:** Not applicable. This is a standalone change and does not mutate, complete, or archive a roadmap objective.
+- **Validation:** Strict validation of all OpenSpec items passed. Focused roadmap, external-work, distribution-boundary, and documentation-readability tests passed 16/16. The archive-generated trailing blank line in each updated accepted spec was normalized before the final `git diff --check` verification.
+- **Limitation:** The pre-existing untracked `dist/` directory remained excluded and unchanged.

@@ -220,10 +220,14 @@ infer a transition when dependencies, gates, conflicts, sequence, provenance,
 pointer state, or other strategic evidence are missing or contradictory.
 
 When completion of the final planned item proves the roadmap objective
-realized, completion MAY mechanically move the roadmap and its linked support
-documents together to `roadmaps/archive/` and update project-owned inbound
-links. It SHALL verify final objective acceptance and exact archive paths
-before moving them and SHALL NOT reshape strategy or begin a successor action.
+realized, completion MAY mechanically move the prequalified self-contained
+roadmap folder intact to `roadmaps/archive/YYYY-MM-DD-<roadmap-name>/` and
+update project-owned inbound links. It SHALL verify final objective acceptance,
+the exact active source and archive destination, folder ownership, destination
+absence, link rewrites, archived contents, source absence, and unrelated
+roadmap preservation. It SHALL NOT assemble an archive from loose files,
+reshape strategy, overwrite or merge a destination, delete residual material,
+or begin a successor action.
 
 An objective abandoned or superseded by owner decision, or a non-final
 transition requiring strategic interpretation, SHALL be routed through
@@ -243,11 +247,15 @@ transition requiring strategic interpretation, SHALL be routed through
 
 #### Scenario: Final item realizes the objective
 - **WHEN** the final item passes completion and durable evidence establishes the objective is realized
-- **THEN** completion archives the roadmap and linked support records together, updates project-owned links, and stops
+- **THEN** completion moves the self-contained roadmap folder intact, updates project-owned links, verifies no owned active residue remains, and stops
 
 #### Scenario: Objective is abandoned
 - **WHEN** the owner decides not to pursue the current objective or replaces it with a different objective
 - **THEN** completion makes no strategic inference and routes the decision and archive to roadmap development
+
+#### Scenario: Roadmap archive cannot complete safely
+- **WHEN** ownership is ambiguous, the destination exists, a required link rewrite is unresolved, or an intact move cannot be verified
+- **THEN** completion leaves or reports the exact recoverable state and does not claim the roadmap archive succeeded
 
 ### Requirement: Recoverable completion failure
 Completion SHALL validate every available guard before mutation and perform
