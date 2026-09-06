@@ -73,3 +73,12 @@ the moved episodes directly named that canonical roadmap or its successive
 roadmap topics. The collection-local review-history index now explains that
 lineage. This is a presentation correction only; it changes no ownership or
 strategy.
+
+### Acceptance-evidence correction recheck
+
+At plan-correction checkpoint `19d8dda`, the proposal assigns the transient
+archive observation solely to Automated Evidence 5 and retains Human
+Acceptance 1 as the only owner-facing gate. The correction changes no delta,
+implementation, migration, or test assumption. Strict OpenSpec validation,
+the four focused roadmap-organization tests, local link validation, and `git
+diff --check` pass on the unchanged delivered behavior.

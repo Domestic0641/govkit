@@ -69,3 +69,9 @@ Evidence 5 already owns the exact collision, intact-move, source-absence,
 link-repair, and unrelated-preservation observations. The proposal now states
 that system-observable role explicitly and removes the duplicative human gate.
 Human Acceptance 1 remains unchanged.
+
+The bounded Plan Review recheck at `19d8dda` found the corrected evidence and
+acceptance plan stable. Change Execute required no implementation mutation;
+the existing automated observation was revalidated and returned to this
+Change Review. The former Human Acceptance 2 is resolved by Automated Evidence
+5 and is no longer a completion gate.
