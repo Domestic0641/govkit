@@ -48,3 +48,20 @@
 - **Unaffected evidence:** The five-workflow boundary, canonical ownership,
   packet envelope, review composition, non-repetition, existing focused tests,
   strict validation, and additive delta applicability remain valid.
+
+## Corrected delivery review
+
+- **Entry and scope:** Automatic bounded return from Change Execute at
+  `a5092b8`, covering only tasks 6.1-6.3 and their dependent proof.
+- **Stage 1:** Context-integrated verification found no material defect. All 21
+  tasks are complete. The shared Operations rule implements the stable
+  publication, immutable-target/child-transport, verification, overlap,
+  successful cleanup, and cleanup-only failure contracts. Getting Started
+  remains a thin owner action and the focused test protects the stable source
+  relationships without becoming a behavioral evaluator.
+- **Stage 2:** No finding requires correction. Findings 1-5 are resolved in the
+  delivered scope. The delivery is stable and ready for the planned Human
+  Acceptance 1; acceptance is not inferred.
+- **Checkpoint limitation:** Unrelated untracked `dist/` makes amendment of the
+  execute working commit unsafe, so the record uses one linked consolidated
+  `execute:` successor and leaves that dirt unchanged.

@@ -185,3 +185,21 @@ Focused evidence:
   in `plan-review.md`, and cleanup checkpoint `2b5e531` removed the file. This
   was Plan Review, not the planned Roadmap Develop Review acceptance scenario,
   and it does not prove every future operator follows the written safeguards.
+
+## Corrected delivery Change Review
+
+**Result:** Supported within tested conditions; no material review finding.
+
+Change Review verified all 21 tasks complete and mapped tasks 6.1-6.3 to the
+Operations rule, Getting Started example, focused source test, and evidence
+above. The seven relevant test files passed 31 of 31 tests after the final
+edits. OpenSpec 1.8.0 preflight reported healthy Doctor, expected root and
+schema, and passing apply/archive instruction checks. Strict validation and
+`git diff --check` passed. The seven deltas remain additive and applicable.
+
+This proves the durable instructions and source relationships within the
+inspected repository. It does not prove universal agent behavior. The real
+Plan Review handoff demonstrates the target/transport/return/cleanup path, but
+Human Acceptance 1 still requires the separately qualified Roadmap Develop
+Review journey and the owner's explicit judgment about usability, avoided
+repetition, and practical cost.
