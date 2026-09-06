@@ -300,3 +300,74 @@ cleanup behavior still requires its focused implementation checks and later
 real-use observation. Human Acceptance 1 remains pending and is not inferred.
 Plan stability grants no implementation authority beyond the owner's separately
 qualified Execute direction.
+
+## External-first and transport-simplification correction return
+
+After corrected delivery review, the owner replaced the file-backed transport
+decision with two equal manual entry routes. The correction preserves the core
+outcome and exactly five eligible workflows while making these protected
+changes:
+
+- Codex-first returns a whole response intended only for the external agent;
+- external-agent-first discovers the route through root `AGENTS.md` and needs
+  neither a prior Codex session nor a pre-existing improvement, roadmap, or
+  change artifact;
+- the packet adds only checkpoint, shared-procedure, governed-skill, and
+  eligible-work procedure identity plus a producer self-check;
+- Codex admits observable packet completeness and applicability without
+  attempting to prove hidden reasoning or repeating the workflow; and
+- the outbound prompt is transport, not governed state, so the handoff file,
+  child commit, special publication, locking, cleanup, and transport-only proof
+  are removed. Ordinary target-checkpoint and publication rules remain.
+
+The owner explicitly required the simplicity result: nothing may remain that
+versions, persists, routes, locks, publishes, or cleans up the outbound prompt.
+Change Update revised the proposal, design, affected deltas, tasks, findings,
+and evidence plan and returns the complete correction here. The correction
+preserves earlier evidence only where its claim does not depend on retired
+transport behavior. Plan Review must assess this corrected meaning before
+execution resumes; this section does not declare stability.
+
+### Isolated Stage 1 findings
+
+The isolated reviewer assessed checkpoint `9f57c06` and found three material
+planning defects:
+
+1. The review-entry deltas were additive even though external-first Stage 1
+   changes accepted human-review composition. The affected accepted
+   requirements need complete `MODIFIED` replacements so their existing
+   scenarios remain explicit.
+2. A whole-response Codex-first handoff conflicts with the canonical final
+   governance-footer rule. The plan needs a narrow presentation-only exception
+   in Governance and both synchronized managed entry blocks, with a complete
+   modified governed-work requirement.
+3. The Documentation Plan omitted required scope, audience/lasting-need, and
+   reference fields and did not identify the Governance/footer dependency.
+
+### Stage 2 disposition and bounded Change Update
+
+Stage 2 accepts all three findings. They follow directly from the owner-directed
+two-route design and do not reopen the broader advisory architecture. The
+bounded correction replaces affected requirements with complete `MODIFIED`
+deltas, plans the sole footer exception for a qualified whole-response handoff,
+and completes every Documentation Plan entry and affected reference.
+
+No implementation, acceptance, publication, or lifecycle authority follows
+from this disposition. Plan Review must recheck these three elements before
+declaring the corrected plan stable.
+
+### Bounded recheck
+
+The corrected deltas now replace the complete accepted human-entry and footer
+requirements and preserve every accepted scenario. The footer exception is
+limited to presentation for a qualified response used wholly as the handoff;
+it grants no authority and leaves all other final responses unchanged. Every
+Documentation Plan entry now states scope, audience and lasting need, location,
+action, affected references, and proof, including the Governance dependency.
+
+Fresh OpenSpec admission is complete, strict validation and `git diff --check`
+pass, and the integrated producer pass finds no duplicate procedure owner or
+remaining outbound-prompt transport machinery. Findings 6-8 are resolved. The
+corrected plan is stable and Apply-ready for tasks 6.1-6.6, but the owner's
+instruction not to implement remains controlling. Human Acceptance 1 remains
+pending and is not inferred.

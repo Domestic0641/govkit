@@ -37,3 +37,58 @@ affected extent.
 #### Scenario: Stage 2 authority remains local
 - **WHEN** the external result contains findings and owner discussion
 - **THEN** the presiding workflow retains current impact assessment, disposition, authority, routing, record, and acceptance responsibilities
+
+#### Scenario: External Stage 1 begins before the presiding session
+- **WHEN** the owner starts eligible Plan Review or Change Review Stage 1 directly with an external agent
+- **THEN** the later presiding review applies the same Preflight, local-gap, truthful-attribution, and Stage 2 composition as for Codex-first external work
+
+## MODIFIED Requirements
+
+### Requirement: Eligible human-triggered review always runs without implied mutation authority
+
+An owner SHALL be able to trigger review of a lifecycle-eligible roadmap,
+complete plan, or completed delivery whether or not a mutation caused entry.
+The owning wrapper SHALL run the applicable rigor, two stages, records, and
+convergence rules and MAY produce review-owned findings, recommendations,
+dispositions, and checkpoints.
+
+Preflight SHALL record `human` provenance. Supplied Feedback or Direction SHALL
+enter Stage 2 directly under its original source. Stage 1 SHALL inspect the
+complete necessary target in the presiding context without calling the result
+independent, unless the owner supplies applicable owner-operated external Stage
+1 work under the shared external-advisory procedure or that same invocation
+explicitly requests isolated, fresh, or sub-agent review. Applicable external
+Stage 1 SHALL enter as prior work: the presiding context SHALL check
+applicability and local gaps without redispatching or repeating its unchanged
+semantic review. An explicit isolation request SHALL authorize exactly one
+isolated read-only Stage 1. Neither exception SHALL authorize roadmap, plan,
+implementation, acceptance, or completion mutation. Stage 1 SHALL NOT own or
+disposition supplied human input.
+
+Absent separate exact mutation authority, Stage 2 SHALL stop for owner approval
+before routing a correction. Lifecycle-ineligible targets SHALL return to their
+current owner rather than create competing review state.
+
+#### Scenario: Owner requests review without a preceding mutation
+- **WHEN** the owner requests review of an eligible stable roadmap, complete plan, or completed delivery
+- **THEN** the owning wrapper performs context-integrated review and records findings and recommendations even though no automatic mutation handoff occurred
+
+#### Scenario: Owner supplies applicable external Stage 1 work
+- **WHEN** a human review entry includes applicable owner-operated external Stage 1 work for the exact target and checkpoint
+- **THEN** the presiding context checks applicability and local gaps and passes the prior work to Stage 2 without internal redispatch or repeated unchanged semantic review
+
+#### Scenario: Manual review recommends a correction
+- **WHEN** human-triggered review identifies a warranted correction and the request supplied no mutation authority
+- **THEN** Stage 2 records impact and recommendation and stops for exact owner approval before mutation
+
+#### Scenario: Review request also authorizes an exact bounded correction
+- **WHEN** the owner's Direction separately and clearly authorizes the exact correction and qualification finds no new material effect or choice
+- **THEN** Stage 2 may route that correction under the qualified lifecycle workflow without treating review authority as mutation authority
+
+#### Scenario: Human requests review at the wrong lifecycle position
+- **WHEN** the target is incomplete planning, unfinished execution, or another lifecycle-ineligible state
+- **THEN** Governance returns the request to the current lifecycle owner instead of manufacturing a review target
+
+#### Scenario: Human explicitly requests isolated review
+- **WHEN** the same eligible human invocation requests isolated, fresh, or sub-agent review without supplying applicable external Stage 1 work
+- **THEN** one isolated read-only Stage 1 may run without gaining mutation authority

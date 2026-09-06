@@ -28,6 +28,27 @@ already includes the new template.
 - `node .openspec-kit/bin/openspec-preflight.mjs --change support-external-governed-advisory-work` reported exact OpenSpec `1.8.0`, healthy Doctor state, the expected repository root, and the `spec-driven` schema.
 - `openspec show support-external-governed-advisory-work --json --deltas-only` reported seven `ADDED` requirements. Direct comparison with their seven accepted capability specs found no same-named requirement to replace and no accepted scenario to preserve through `MODIFIED`, `RENAMED`, or `REMOVED`; the additive classification is applicable.
 - `openspec validate support-external-governed-advisory-work --strict` passed.
+
+## Corrected two-route plan evidence
+
+- Fresh OpenSpec admission reports a complete plan, and
+  `openspec validate support-external-governed-advisory-work --strict` passes.
+- Direct comparison of the five new `MODIFIED` requirements with their
+  accepted requirements confirms that every accepted scenario remains. Each
+  affected human-entry requirement adds only its applicable external Stage 1
+  scenario; the governed-work requirement adds only the qualified
+  whole-response footer exception.
+- The integrated ownership, non-redundancy, plain-writing, and simplicity pass
+  found one shared Operations owner, thin discovery and workflow consumers,
+  and no active mechanism that versions, persists, routes, locks, publishes,
+  or cleans up the outbound prompt. References to those mechanisms in the plan
+  state only their removal or historical supersession.
+- The corrected evidence obligation is one Human Acceptance item with two
+  short observations: Codex-first whole-response transfer and external-first
+  root discovery. It requires no harness, transcript analyzer, scoring system,
+  or behavioral evaluator and remains unperformed until the appropriate later
+  lifecycle gate.
+- `git diff --check` passes. Unrelated untracked `dist/` remains excluded.
 - The focused source test resolved the shared-owner links, five-workflow boundary, packet fields and free-form result, review composition, Getting Started links, and existing distribution boundary.
 - `git diff --check` passed.
 
@@ -203,3 +224,21 @@ Plan Review handoff demonstrates the target/transport/return/cleanup path, but
 Human Acceptance 1 still requires the separately qualified Roadmap Develop
 Review journey and the owner's explicit judgment about usability, avoided
 repetition, and practical cost.
+
+## Superseding external-first and transport-simplification correction
+
+The owner superseded the file-backed prompt transport after the evidence above
+was recorded. The earlier implementation and real-use observations remain
+historical evidence for that delivered behavior but no longer support the
+current plan's handoff transport, publication, locking, cleanup, or acceptance
+claims. They do not invalidate the previously proved five-workflow boundary,
+canonical ownership, packet envelope, review composition, current/local gap
+checks, decision preservation, or non-repetition behavior.
+
+Current implementation evidence is pending tasks 6.1-6.6. Human Acceptance 1
+now requires two lightweight observations in one item: Codex-first whole-
+response transfer and external-agent-first root discovery. Neither observation
+requires or accepts a committed prompt, transport checkpoint, special prompt
+publication, path lock, cleanup, transcript analyzer, scorer, experiment
+harness, or behavioral evaluator. Execution prepares the observations;
+Change Review presents them and the owner decides acceptance explicitly.

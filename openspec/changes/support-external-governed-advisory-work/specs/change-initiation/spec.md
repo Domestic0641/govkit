@@ -26,3 +26,7 @@ without rewriting the plan from scratch.
 #### Scenario: Local OpenSpec state differs
 - **WHEN** current local diagnostics or schema-reported paths differ from the packet's assumptions
 - **THEN** Change Initiate corrects only the affected mechanics or conclusion and preserves unaffected external planning work
+
+#### Scenario: External-first initiation begins before a change exists
+- **WHEN** the owner asks an external agent to develop a new change idea with no OpenSpec artifact
+- **THEN** the packet records the project-context checkpoint, proposed workflow and target, and candidate plan substance for later local routing and admission

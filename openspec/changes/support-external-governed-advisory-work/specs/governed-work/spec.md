@@ -2,149 +2,174 @@
 
 ### Requirement: Owner-operated external advisory work is reusable prior work
 
-OSGK SHALL let an owner optionally select an external owner-operated advisory
-agent for eligible read-only cognitive work named by Improvement Capture,
-Roadmap Develop, Change Initiate, Plan Review, or Change Review. The
-operations and handoffs standard SHALL own one shared procedure for preparing
-the handoff, constraining the external role, receiving the result, and
-continuing locally. Consumer skills SHALL state only their eligible delegated
-work, their retained local responsibilities, and a reference to that shared
-procedure.
+OSGK SHALL support equal Codex-first and external-agent-first entry for eligible
+read-only cognitive work named by Improvement Capture, Roadmap Develop, Change
+Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL
+be eligible under this requirement. Operations SHALL own one shared procedure;
+the named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer
+skills and the managed root `AGENTS.md` block SHALL contain only the local
+action and a reference to the shared procedure.
 
-The outbound handoff SHALL identify the requested workflow, target,
-repository, and exact externally inspectable Git checkpoint. It SHALL briefly
-direct the external agent to read root `AGENTS.md`, the shared external-
-advisory procedure, the actual requested `osgk-*` skill, and the other sources
-that skill requires for the assigned work. It SHALL direct the agent to
-perform the eligible read-only portion substantially as the governed agent
-would, discuss relevant clarifications or confirmations with the owner, make
-no repository mutation or unavailable local effect, claim no lifecycle or
-mutation authority, and return the canonical External Governed Work Packet.
-It SHALL NOT paraphrase the complete workflow skill.
+For Codex-first entry, Codex SHALL perform only the current or local
+qualification needed to prepare an accurate assignment. Its complete response
+SHALL be the external-agent handoff, with no introduction, trailing commentary,
+Governance status, or instruction to extract part of the response. The brief
+handoff SHALL identify the workflow, repository, exact repository checkpoint,
+target, root `AGENTS.md`, the shared route, the external read-only and
+no-authority boundary, and the required External Governed Work Packet. It SHALL
+NOT copy the workflow skill.
+
+For external-agent-first entry, the owner MAY start directly with an external
+owner-operated agent. The external agent SHALL identify the repository, resolve
+and record the exact Git checkpoint it actually inspects, read root
+`AGENTS.md`, follow the shared external-advisory route, read the requested
+`osgk-*` skill and its applicable sources, perform only eligible read-only
+work, obtain relevant owner clarification or confirmation when the workflow
+requires it, perform the shared return self-check, and return the packet. A
+prior Codex-created session or handoff SHALL NOT be required.
+
+For external-first Improvement Capture, Roadmap Develop, or Change Initiate,
+the proposed target MAY be absent from the repository. The packet SHALL record
+the context checkpoint, proposed workflow, proposed target or objective, and
+developed result. On receipt, Codex SHALL perform normal current workflow and
+routing qualification. When local facts require a different eligible route,
+Codex SHALL preserve reusable analysis and correct only affected routing or
+content. An external recommendation SHALL NOT establish the authoritative
+lifecycle route.
 
 The Markdown packet SHALL record the workflow; repository and exact inspected
-checkpoint; target; work completed externally; work remaining locally; a
-free-form substantive workflow result; important evidence and assumptions;
-owner decisions or confirmations made during the external session; unresolved
-matters; local or Codex verification required; and limitations. It SHALL NOT
-be a machine-readable task contract, generic field model for workflow
-judgments, transcript, or chain-of-thought record. The packet and external
-agent SHALL remain advisory and SHALL NOT create approval, lifecycle position,
-mutation authority, acceptance, or an external effect.
+checkpoint; target or proposed target; work completed externally; work
+remaining locally; a free-form substantive workflow result; important evidence
+and assumptions; owner decisions or confirmations; unresolved matters; local
+verification required; and limitations. Its small procedure basis SHALL name
+the repository checkpoint, shared external-advisory procedure, governed skill,
+and eligible work performed. It SHALL NOT become a typed schema, transcript,
+chain-of-thought record, large source manifest, or generic field model for
+workflow judgments.
 
-When the owner supplies an applicable packet and directs Codex to continue the
-named workflow, Codex SHALL treat the packet's substantive cognitive work as
-completed prior work. Codex SHALL NOT repeat unchanged repository
-investigation, alternative analysis, architecture reasoning, planning
-development, or semantic review solely because another agent performed it.
-Codex SHALL reopen only the affected part when a concrete mismatch exists,
-including the wrong repository, workflow, target, or checkpoint; relevant
-repository drift; unavailable required evidence; conflict with current
-evidence; material local or environmental evidence; or a materially
-incomplete or contradictory packet. A genuinely independent or non-delegable
-determination required by the governing workflow remains local.
+Before return, the external agent SHALL re-read the shared requirements and the
+named skill's applicable work and correct observable defects: omitted assigned
+work; work outside the eligible read-only role; a claim to Stage 2, lifecycle,
+mutation, acceptance, publication, or other unavailable authority; unclear
+completed versus remaining work; omitted material evidence, assumptions,
+limitations, unresolved matters, or local checks; or missing checkpoint and
+skill identity. This SHALL be a producer self-check, not another reviewer or
+evaluation system.
 
-Codex SHALL proportionately inspect current local facts unavailable to the
-external agent when they can materially affect the result, including relevant
-HEAD, branch or worktree identity, dirty and untracked state, local or
-unpublished commits, installed tool versions, harness configuration, platform
-or runtime constraints, dependencies, private or generated artifacts, actual
-test capability, and project configuration. This inspection SHALL be a gap
-check rather than a second architecture review. Codex SHALL preserve
-unaffected external work and SHALL NOT expose private local material merely to
-remove the boundary.
+When the owner supplies either packet and directs continuation, Codex SHALL
+check proportionately the repository, target or proposed target, exact
+checkpoint, eligible workflow, procedure and skill basis, required workflow-
+specific output, completed and remaining work, evidence, limitations, local
+verification, and authority claims. These observable facts SHALL be the
+admissibility surface. Codex SHALL NOT attempt to prove hidden reasoning or
+rerun the workflow merely to test whether the external agent followed it.
 
-Explicit owner decisions preserved in an applicable packet MAY satisfy the
-same decision when current Governance accepts the decision source and the
-owner directs continuation using the packet. Codex SHALL NOT ask the owner to
-repeat an unchanged decision solely because it occurred externally. The
-packet alone SHALL NOT manufacture authority. Formal reliance SHALL require an
-identifiable externally visible checkpoint. When the governed checkpoint is
-not yet visible, Codex SHALL either request owner permission for the exact
-push or reuse an explicit owner-preauthorized commit, push, verify, and handoff
-sequence. It SHALL freshly fetch and qualify one remote and branch ref; bind
-authority to that destination and the exact target and transport commits;
-require a non-overwriting push from the expected remote ancestor; and stop on
-ambiguous destination facts, unexpected remote movement, unrelated content,
-or any need to rewrite history. It SHALL push only the transport checkpoint,
-verify that both it and its immutable target checkpoint are externally
-inspectable from the intended ref, and only then provide the final handoff.
-Failure or mismatch SHALL stop before handoff without authorizing a force-push,
-remote deletion, or alternate destination. The external advisory
-agent SHALL receive no mutation or publication authority. Local-only relevant
-state SHALL otherwise use an already-supported frozen snapshot route when
-applicable or wait for an externally inspectable checkpoint.
+Codex SHALL treat applicable substantive work as completed prior work and
+SHALL NOT repeat unchanged investigation, alternatives, architecture,
+planning, or semantic review solely because another agent performed it. It
+SHALL reopen only the affected element for a concrete mismatch, including the
+wrong repository, workflow, target, or checkpoint; relevant drift; unavailable
+required evidence; conflicting current evidence; material local or
+environmental evidence; a missing required output; improper authority claim;
+or a materially incomplete or contradictory packet. A determination required
+to be independent or local remains local.
 
-Codex SHALL keep the advisory target checkpoint immutable and write the
-outbound prompt to one temporary project-root `EXTERNAL_AGENT_HANDOFF.md` in a
-separate child transport checkpoint. It SHALL provide an immutable externally
-visible link rather than depend on chat-copy behavior. The file SHALL identify
-its workflow, target, repository, and target checkpoint; the immutable file
-URL SHALL identify the transport checkpoint. The file SHALL contain the brief
-handoff owned by this procedure. Codex SHALL NOT replace
-another active handoff at that path. After the returned packet is preserved in
-the workflow's existing owning record, Codex SHALL remove the temporary file
-through that record's next authorized checkpoint. If the owner cancels,
-publication or verification fails, no usable packet returns, or result
-preservation cannot complete, the route SHALL stop and MAY remove only the
-stale handoff through a separately exact owner-authorized cleanup checkpoint.
-Until preservation or cleanup completes, another handoff SHALL NOT take the
-path.
-The file SHALL NOT become durable guidance, kit payload, a registry, or a
-second source of workflow state or evidence.
+Codex SHALL proportionately inspect relevant local HEAD, branch or worktree,
+dirty or untracked state, unpublished commits, installed versions, harness or
+provider configuration, platform or runtime constraints, dependencies, private
+or generated artifacts, actual test capability, and project configuration when
+those facts can change the result. This SHALL remain a gap check rather than a
+second cognitive review, and SHALL NOT expose private state merely to erase the
+boundary.
 
-#### Scenario: Owner selects the external route
-- **WHEN** an eligible governed workflow has substantial read-only cognitive work and the owner selects an external owner-operated advisory agent
-- **THEN** Codex prepares the short canonical handoff against an exact externally inspectable checkpoint and grants no mutation or lifecycle authority
+Owner decisions recorded in an applicable packet MAY satisfy the same decision
+when the owner supplies the packet, directs continuation, and Governance
+accepts the decision source and scope. Codex SHALL NOT ask the owner to repeat
+an unchanged decision solely because it occurred externally. The packet SHALL
+NOT manufacture authority.
 
-#### Scenario: Applicable packet returns
-- **WHEN** the owner supplies a complete packet for the same workflow, target, repository, and still-applicable checkpoint and directs Codex to continue
-- **THEN** Codex checks material current and local gaps, preserves applicable owner decisions, and continues without reconstructing the completed cognitive work
+The exact repository checkpoint the external agent inspected SHALL remain
+distinct from the outbound prompt. Formal Plan Review or Change Review reliance
+SHALL identify an inspectable checkpoint containing the reviewed plan or
+delivery. New external-first work SHALL identify the checkpoint used for
+project context. The outbound prompt SHALL require no Git identity, repository
+write, commit, push, lock, cleanup, or durable history. When actual target state
+is not externally visible, existing owner-controlled repository publication
+rules MAY apply; this procedure SHALL NOT create a special publication system
+for the prompt.
 
-#### Scenario: One conclusion conflicts with local evidence
-- **WHEN** a local gap check contradicts one conclusion in an otherwise applicable packet
-- **THEN** Codex reassesses only the affected conclusion and preserves the packet's unaffected work
+#### Scenario: Codex prepares a transferable handoff
+- **WHEN** the owner asks Codex to use an external owner-operated advisory agent for an eligible workflow
+- **THEN** Codex returns one complete response intended only for the external agent and containing the brief canonical handoff
 
-#### Scenario: Relevant state is not externally inspectable
-- **WHEN** material target state exists only in an unpushed or dirty local worktree and no supported frozen snapshot exposes it safely
-- **THEN** Codex requests exact publication authority or uses an applicable preauthorized sequence, and otherwise formal external reliance waits
+#### Scenario: Owner starts with the external agent
+- **WHEN** the owner directly asks an external agent to perform one eligible OSGK external-advisory workflow
+- **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior Codex session
 
-#### Scenario: Owner separately approves the push
-- **WHEN** Codex has prepared the handoff but the qualified governed checkpoint is not externally visible and no push authority exists
-- **THEN** Codex presents the exact remote, ref, checkpoint, and publication effect, then pushes, verifies, and provides the handoff only after owner approval
+#### Scenario: External-first idea has no target artifact
+- **WHEN** external-first Improvement Capture, Roadmap Develop, or Change Initiate begins from a new idea absent from the repository
+- **THEN** the packet binds the developed result to its context checkpoint and proposed target without requiring a pre-existing artifact
 
-#### Scenario: Owner preauthorizes publication and handoff
-- **WHEN** the owner directs the exact commit, push, verify, and handoff sequence against a qualified remote and ref
-- **THEN** Codex performs that sequence without another confirmation and stops before handoff if the push or visibility check fails
+#### Scenario: Local qualification selects another eligible route
+- **WHEN** current repository facts show that the packet's proposed route should be another of the five eligible workflows
+- **THEN** Codex corrects affected routing or content and preserves unaffected external analysis
 
-#### Scenario: Publication is safe and externally verified
-- **WHEN** the authorized transport checkpoint is a fast-forward of the freshly observed destination and contains only the target plus temporary handoff
-- **THEN** Codex pushes without rewriting history, verifies both exact commits from the intended external ref, and only then provides the immutable handoff link
+#### Scenario: Applicable packet returns from either route
+- **WHEN** the owner supplies a complete packet for the repository, target or proposed target, and still-applicable checkpoint and directs continuation
+- **THEN** Codex checks observable admissibility and material current or local gaps, preserves applicable decisions, and continues without reconstructing completed cognitive work
 
-#### Scenario: Publication state is unsafe or ambiguous
-- **WHEN** the remote moved unexpectedly, the destination is ambiguous, unrelated content entered the sequence, or publication would require rewriting history
-- **THEN** Codex stops without handing off, force-pushing, deleting remote state, or choosing another destination
+#### Scenario: One packet element is defective
+- **WHEN** one required element is missing or contradicts current evidence in an otherwise applicable packet
+- **THEN** Codex reopens only that element and preserves unaffected work
 
-#### Scenario: Owner interface cannot copy the handoff
-- **WHEN** the owner uses an interface that cannot copy the outbound prompt reliably
-- **THEN** Codex commits the prompt as project-root `EXTERNAL_AGENT_HANDOFF.md` through the authorized publication route and provides its externally visible link
+#### Scenario: Packet claims unavailable authority
+- **WHEN** the packet claims Stage 2, lifecycle, mutation, acceptance, publication, or another authority the external role does not have
+- **THEN** Codex rejects that claim while preserving separable advisory work and obtains any required authority through its normal owner
 
-#### Scenario: Another handoff already owns the temporary path
-- **WHEN** project-root `EXTERNAL_AGENT_HANDOFF.md` represents another active handoff
-- **THEN** Codex stops for overlap resolution instead of replacing it
+#### Scenario: Review target is not externally inspectable
+- **WHEN** formal review requires repository state that the external agent cannot inspect
+- **THEN** the existing repository publication or frozen-snapshot route applies as separately authorized, without versioning or publishing the outbound prompt
 
-#### Scenario: Returned work is preserved
-- **WHEN** the external packet has been preserved in the named workflow's existing owning record
-- **THEN** Codex removes the temporary handoff file through the next authorized checkpoint without relocating the durable result
+#### Scenario: Unlisted workflow is proposed
+- **WHEN** external advisory execution is requested for a workflow outside the five named workflows
+- **THEN** this requirement grants no eligibility
 
-#### Scenario: Handoff is abandoned or cannot complete
-- **WHEN** the owner cancels, publication or verification fails, no usable packet returns, or the result cannot be preserved
-- **THEN** the advisory route stops and the file remains reserved until an exact owner-authorized cleanup checkpoint removes only the stale handoff
+## MODIFIED Requirements
 
-#### Scenario: Packet is mistaken for authority
-- **WHEN** a returned packet records advice or an alleged owner decision but current Governance cannot establish applicable authority
-- **THEN** Codex preserves the useful advisory work but obtains or requalifies the missing authority before any governed effect
+### Requirement: State declarations use the canonical point-form presentation
 
-#### Scenario: An unlisted workflow is proposed
-- **WHEN** external advisory execution is requested for a governed workflow outside the five initially supported workflows
-- **THEN** the shared rule grants no eligibility and the workflow is not added merely for architectural completeness
+Every pre-mutation state declaration SHALL render the complete canonical
+declaration as one Markdown bulleted list in canonical field order. Every field
+SHALL occupy its own bullet, use its canonical label in bold followed by a
+colon, and place its lifecycle-specific value on that same line. A skill SHALL
+link this shared schema and supply exact values rather than restating the
+fields as prose or a comma-separated instruction.
+
+The declaration SHALL contain `Phase`, `Lifecycle position / gate`, `Approval
+evidence`, `Mode`, `Change / roadmap`, `Approved scope`, and `Checkpoint /
+commit`, in that order. The final footer SHALL use the same point-form
+presentation and order for its shared fields, omit `Approved scope`, add `Next
+recommended action`, and retain the separate `Control returned because` line.
+
+The sole presentation exception SHALL be a Codex-first response whose complete
+purpose is to transfer one qualified external-agent handoff. That response
+SHALL contain only the brief handoff required by the shared external-advisory
+procedure and SHALL omit the Governance footer and all owner-only commentary.
+The exception changes presentation only; it SHALL NOT omit qualification,
+expand authority, or apply to any other final response.
+
+#### Scenario: A governed phase begins mutation
+- **WHEN** a lifecycle skill has qualified exact mutation authority and is ready to change state
+- **THEN** it emits every declaration field as one bold-labeled Markdown bullet in canonical order before the mutation
+
+#### Scenario: A prompt-driven documentation write begins
+- **WHEN** a bounded documentation-only write uses `Phase: None`
+- **THEN** its declaration uses the same point-form schema with exact prompt-driven values
+
+#### Scenario: Control returns from a governed action
+- **WHEN** a final response reports the current frame and is not solely a qualified external-agent handoff
+- **THEN** its footer preserves the same bullet-and-label presentation while applying the footer-specific field set
+
+#### Scenario: Complete response is the external-agent handoff
+- **WHEN** Codex has qualified a Codex-first external-advisory assignment and returns the transferable handoff
+- **THEN** the entire response contains only that handoff and omits the Governance footer without changing any authority or qualification rule

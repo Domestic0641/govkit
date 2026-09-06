@@ -24,3 +24,7 @@ development.
 #### Scenario: Capture responsibility remains local
 - **WHEN** the owner wants the externally developed proposal preserved
 - **THEN** Improvement Capture still performs its local privacy, fidelity, approval, write, validation, checkpoint, and external-effect gates
+
+#### Scenario: External-first capture begins from a new opportunity
+- **WHEN** the owner starts directly with an external agent and no improvement artifact exists yet
+- **THEN** the agent develops eligible advisory content against the recorded repository checkpoint and Codex later performs normal capture routing, fidelity, and approval checks without repeating unaffected investigation

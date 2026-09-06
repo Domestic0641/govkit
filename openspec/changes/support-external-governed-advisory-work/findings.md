@@ -65,3 +65,38 @@
 - **Checkpoint limitation:** Unrelated untracked `dist/` makes amendment of the
   execute working commit unsafe, so the record uses one linked consolidated
   `execute:` successor and leaves that dirt unchanged.
+
+## Owner correction: External-first entry and transport simplification
+
+- **Source:** Exact owner Direction after corrected delivery review.
+- **Assessment:** Material protected-meaning correction within the same manual
+  external-advisory outcome. It supersedes the file-backed prompt transport and
+  resolves its complexity by removing the mechanism rather than extending its
+  safeguards.
+- **Confirmed meaning:** Support equal Codex-first and external-agent-first
+  entry; allow new external-first improvement, roadmap, and change ideas
+  without pre-existing artifacts; make Codex-first output wholly transferable;
+  add small root discovery, packet procedure basis, and return self-check;
+  admit observable packet compliance; preserve five workflows, target
+  checkpoint identity, current/local gaps, owner-decision handling, and
+  non-repetition.
+- **Removed meaning:** Prompt file, transport commit, special prompt
+  publication, target/transport topology, shared-path locking, cleanup and
+  abandonment lifecycle, and their transport-only proof obligations.
+- **Authority and route:** Owner explicitly directed Change Update -> Plan
+  Review and prohibited implementation during Update.
+
+## Plan Review Findings 6-8: Review composition, footer contract, and documentation plan
+
+- **Source:** Isolated Plan Review Stage 1 of corrected checkpoint `9f57c06`.
+- **Findings:** Additive deltas did not validly alter accepted human-review
+  composition; the whole-response handoff contradicted the mandatory final
+  footer; and Documentation Plan entries were incomplete and omitted the
+  Governance dependency.
+- **Disposition:** Accepted in Stage 2 and returned through a bounded Change
+  Update. Use complete modified requirements for affected accepted behavior,
+  add only the presentation exception needed for the whole-response handoff,
+  and complete the existing documentation-plan fields.
+- **Unaffected meaning:** Both entry routes, exactly five workflows, manual
+  packet reuse, target-checkpoint identity, observable admission, local gap
+  checks, external owner decisions, and removal of prompt-transport machinery.

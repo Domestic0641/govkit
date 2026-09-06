@@ -1,319 +1,255 @@
 ## Context
 
-See `proposal.md` for the owner problem and intended outcome. Current OSGK
-already has the important pieces: skills are canonical workflow procedures;
-Operations owns detailed handoffs; Review owns contained read-only Stage 1 and
-presiding Stage 2; Git commits identify inspectable state; and Markdown records
-carry durable results. It lacks a rule for an owner to run eligible cognitive
-work in an external advisory session and return that work without Codex
-reconstructing it.
+OSGK already has the needed owners: skills define workflow substance;
+Operations owns handoffs; Review owns Preflight, Stage 1 composition, and
+presiding Stage 2; Git checkpoints identify inspected repository state; and
+Markdown records preserve durable results. The missing behavior is a manual
+route for owner-operated external cognitive work that can begin either with
+Codex or directly with the external agent.
 
-Current repository qualification found no duplicate active improvement. The
-active deterministic Governance automation roadmap is related because it may
-later automate task transport, but its current Item 4 is a typed shadow
-`plan-review.preflight` contract with synthetic qualification. This change is
-a usable manual protocol across five existing workflows, introduces no typed
-contract or CLI, and applies no roadmap status, pointer, or sequencing effect.
-The newly fetched Git-lineage improvement is also separate: it concerns
-branch/worktree lifecycle, not cognitive handoff.
-
-The current review contract requires human-triggered Stage 1 to remain in the
-presiding context and forbids internal redispatch. The new route keeps that
-invariant: the owner runs the external agent before returning to Codex, and
-the presiding review admits the result as prior work after Preflight rather
-than representing it as an internally isolated reviewer run.
+The earlier file-backed design confused two things. The repository checkpoint
+an external agent inspects may require ordinary owner-controlled publication.
+The outbound prompt merely tells that agent what to do and needs no commit,
+publication, locking, or cleanup lifecycle.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Let an owner delegate expensive read-only thinking for exactly Improvement
-  Capture, Roadmap Develop, Change Initiate, Plan Review, and Change Review.
-- Preserve each actual skill as the semantic procedure and each existing
-  workflow owner as the authority and mutation owner.
-- Make a returned result reusable through exact provenance, a small consistent
-  packet, current/local gap checks, and affected-part-only reopening.
-- Keep the owner journey simple enough to perform manually today and useful as
-  evidence for any later transport automation.
-- Make the handoff usable from interfaces that cannot copy response text.
+- Support equal Codex-first and external-agent-first entry for exactly
+  Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1,
+  and Change Review Stage 1.
+- Preserve Operations as the shared procedure owner, each actual skill as the
+  semantic workflow owner, and root `AGENTS.md` as the small discovery entry.
+- Reuse a returned packet through observable procedure identity, evidence,
+  applicability, current/local gaps, careful owner-decision preservation, and
+  affected-part-only reopening.
+- Let new improvement, roadmap, or change ideas begin externally without a
+  pre-existing canonical target artifact.
+- Keep the manual owner journey small and avoid repeating unchanged reasoning.
 
 **Non-Goals:**
 
-- No invocation automation, API, provider or model routing, subscription or
-  pricing logic, orchestration, registry, lifecycle database, generic task
-  contract, typed result schema, copied skill, workflow graph, CLI command,
-  branch management, automatic or force-push behavior, telemetry, transcript capture, evaluation platform,
-  broad test refactor, or sixth eligible workflow.
-- No promise that private, dirty, unpushed, runtime-only, or otherwise local
-  evidence is externally visible.
+- No invocation automation, API, provider or model routing, orchestration,
+  registry, lifecycle database, typed packet schema, copied skill, CLI, prompt
+  persistence, transport commit, special publication subsystem, handoff lock,
+  cleanup lifecycle, transcript capture, evaluation platform, broad test
+  refactor, or sixth workflow.
 - No transfer of Governance qualification, mutation authority, Stage 2,
   acceptance, checkpointing, publication, or another governed effect to the
   external advisory agent.
+- No claim about hidden model reasoning or requirement to prove that the model
+  internally followed a particular thought process.
 
 ## Decisions
 
-### Put the complete reusable protocol in Operations
+### Keep the complete reusable protocol in Operations
 
-`.openspec-kit/standards/operations-and-handoffs.md` is the exact canonical
-owner because the new behavior transports work between actors and preserves
-checkpoint, responsibility, and continuation state. Add one section there
-that owns owner selection, checkpoint qualification, the brief outbound
-handoff, external boundaries, the returned packet, decision preservation,
-local verification, affected-part reopening, and non-repetition.
+`.openspec-kit/standards/operations-and-handoffs.md` remains the canonical
+owner. It defines both entry routes, eligible workflows, external limits,
+packet production and self-check, observable admission, owner-decision reuse,
+local gap checks, affected-part reopening, and non-repetition. The five skills
+state only eligible work, retained local responsibility, and a link.
 
-The credible simpler alternative is a short prompt plus five skill notes. It
-was rejected because different agents could return results without consistent
-repository/checkpoint identity, authority boundaries, or remaining-local-work
-information; Codex would have no reliable basis for reuse. Copying the shared
-procedure into five skills was rejected because it creates immediate drift and
-a second source of truth.
+### Make Codex-first output directly transferable
 
-The canonical outbound prompt remains short: identify workflow, repository,
-checkpoint, and target; tell the agent to read root `AGENTS.md`, the shared
-rule, the actual skill, and that skill's triggered sources; perform the
-eligible read-only work; avoid mutation and authority claims; and return the
-packet. The prompt does not summarize the skill.
+When the owner asks Codex to prepare an eligible external assignment, Codex
+performs only the current/local qualification needed to make it accurate. Its
+complete response is then the handoff: no preface, trailing explanation,
+Governance footer, owner-only commentary, or instruction to extract part of
+the response.
 
-If the checkpoint is not externally visible, use one of two authority routes.
-By default, prepare the handoff and ask the owner for the exact push. When the
-owner already authorized the exact commit, push, verify, and handoff sequence,
-continue without another prompt. In both routes, freshly fetch and qualify one
-remote and branch ref, then bind authority to that destination and the exact
-target and transport commits. Require the observed remote tip to be the
-expected ancestor and allow only a non-overwriting push. Stop on ambiguous
-destination facts, unexpected remote movement, unrelated content, or any need
-to rewrite history. Push only the transport checkpoint, then verify both exact
-commits through the externally reachable ref before providing the handoff.
-Failure preserves the observed state and stops before handoff; it grants no
-force-push, deletion, or alternate-destination authority. This is an owner-
-controlled publication effect, not push automation or authority for the
-external agent.
+The handoff stays brief. It names the workflow, repository, exact checkpoint,
+target, root `AGENTS.md`, the repository's external-advisory route, the
+read-only/no-authority boundary, and the required External Governed Work
+Packet. It points to the actual skill instead of copying it.
 
-### Use one temporary file across all five workflows
+### Support external-agent-first discovery
 
-Write the outbound prompt to project-root `EXTERNAL_AGENT_HANDOFF.md`. One
-fixed path is the smallest file-backed route that works before an improvement,
-roadmap, or OpenSpec change necessarily has its own directory. It avoids five
-placement rules, a handoff directory, registry, or durable documentation
-family. Refuse to replace the file when it represents another active handoff.
+The owner may start directly with an external owner-operated agent. That agent
+identifies the repository and exact checkpoint it actually inspects, reads
+root `AGENTS.md`, follows its link to Operations, reads the requested
+`osgk-*` skill and applicable sources, performs the eligible read-only work,
+interacts with the owner when that work needs clarification or confirmation,
+self-checks the return, and supplies the packet.
 
-Keep the advisory target checkpoint immutable. Commit the file in a separate
-child transport checkpoint through the qualified route above. Name the target
-identity in the file and use the immutable file URL for the transport identity;
-give the owner that link only after both commits are externally verified. When a usable returned packet has been
-preserved, remove the temporary file in that record's next authorized
-checkpoint. If the owner cancels, publication or verification fails, no usable
-packet returns, or result preservation cannot complete, stop the advisory
-route. The owner may authorize an exact cleanup checkpoint that removes only
-the stale handoff file without treating the external work as completed. Until
-preservation or cleanup completes, the path remains owned and another handoff
-must not replace it. The substantive result continues to use its existing
-owner: an improvement packet, roadmap support or review record, or OpenSpec
-change record. The temporary file is transport, not a second source of
-workflow state or evidence.
+Add one small routing instruction to the managed root `AGENTS.md` block. It
+links rather than restating Operations. This makes discovery reliable without
+adding another workflow owner.
 
-### Use one Markdown packet with a fixed envelope and free-form result
+For Improvement Capture, Roadmap Develop, or Change Initiate, the proposed
+target may not yet exist as an artifact. The packet records the repository
+checkpoint used for project context, the proposed workflow and target, and the
+developed result. On return, Codex performs normal routing qualification. If
+local facts select another eligible workflow, it corrects only affected
+routing or content and preserves reusable analysis. An external recommendation
+does not establish the authoritative lifecycle route.
 
-Add `.openspec-kit/docs/templates/external-governed-work-packet.md`. A durable
-template is necessary because reuse depends on consistently recovering the
-workflow, exact inspected state, completed and remaining work, evidence,
-decisions, local verification, and limitations. Free-form messages alone make
-those facts easy to omit and encourage Codex to reinvestigate.
+### Keep the packet small and observable
 
-The template contains only the fields required by the accepted contract. Its
-substantive workflow result is free-form Markdown. Roadmap judgments, proposal
-content, plans, and review findings keep their workflow-native structure; the
-template does not model them as universal fields or list every optional
-Roadmap Develop topic.
+Retain `.openspec-kit/docs/templates/external-governed-work-packet.md` as
+Markdown with a fixed envelope and free-form workflow result. Add only:
 
-The still-simpler alternative—no template—was rejected because the route
-cannot reliably distinguish completed work from remaining local duties or
-bind a result to the inspected checkpoint. A machine-readable schema was
-rejected because manual transfer and human inspection are the current need.
+- repository checkpoint;
+- external-advisory procedure;
+- governed skill; and
+- eligible work performed.
 
-### Compose external review as prior work in the presiding review
+Before return, the external agent re-reads Operations and the applicable skill
+work. It corrects missing assigned work, excess role or authority claims,
+unclear completed-versus-local work, missing material evidence or limitations,
+and missing checkpoint or skill identity. This is a producer self-check, not a
+second reviewer or evaluation framework.
 
-Add one narrow composition rule to
-`.openspec-kit/standards/review-and-response.md`. Roadmap Develop Review, Plan
-Review, and Change Review reuse the existing frozen/contained Stage 1 inputs
-where applicable. On return, Preflight verifies packet identity, checkpoint,
-scope, evidence, limitations, and current applicability. Codex remains the
-presiding context, fills only material local gaps, and moves the substantive
-external result into Stage 2 without internal redispatch or duplicate semantic
-review.
+Codex admits either route through observable packet content: repository,
+target or proposed target, exact checkpoint, eligible workflow, procedure and
+skill basis, workflow-specific result, completed and remaining work, evidence,
+limitations, local verification, and authority boundaries. It does not test
+hidden reasoning or rerun the workflow merely to verify compliance. One
+missing or contradictory element reopens only that element.
 
-This preserves the existing human-entry rule instead of creating a parallel
-review mode. The external result is attributed truthfully and is not labeled
-an internally isolated OSGK run. Stage 2 and all record, correction,
-acceptance, and authority effects remain with the existing review owner.
+### Keep target checkpoints separate from prompt transport
 
-### Keep five skill changes thin
+Formal Plan Review or Change Review reliance still identifies the exact
+repository checkpoint containing the reviewed plan or delivery. New external-
+first improvement or planning work records the exact checkpoint that supplied
+its project context. That is ordinary repository evidence.
 
-Each affected skill gets one local statement and a link to Operations:
+The outbound prompt has no Git identity or durable history. Remove
+`EXTERNAL_AGENT_HANDOFF.md`, child transport checkpoints, prompt publication,
+target/transport topology, locks, cleanup checkpoints, abandonment cleanup,
+and transport-specific remote/ref behavior. If an actual review target is not
+externally visible, use existing owner-controlled repository publication rules
+as needed; do not add an external-advisory publication subsystem.
 
-- Improvement Capture: eligible investigation, research, alternative,
-  recommendation, candidate-proposal, simplest-complete, and self-challenge
-  work; retain local repository/privacy/fidelity checks, final capture
-  presentation and approval, writes, validation, checkpoint, and remote gate.
-- Roadmap Develop: eligible strategy development and roadmap-review work;
-  retain current/local qualification, protected-meaning and mutation admission,
-  roadmap/support/review writes, Stage 2, validation, checkpoint, lifecycle
-  effects, and later routing.
-- Change Initiate: eligible outcome, repository, architecture, alternative,
-  boundary, dependency, evidence, acceptance, owner-choice, protected-meaning,
-  and candidate-artifact work; retain local OpenSpec admission, schema paths,
-  roadmap/improvement effects, writes, validation, checkpoint, and handoff.
-- Plan Review: eligible substantive read-only Stage 1 plan assessment; retain
-  Preflight applicability, local evidence, Stage 2, records, stability, and
-  routing.
-- Change Review: eligible substantive read-only Stage 1 delivery assessment;
-  retain local/runtime evidence, Stage 2, records, acceptance, corrections,
-  checkpointing, and governed effects.
+### Preserve review composition and local responsibility
 
-No skill copies the outbound prompt, packet fields, applicability tests, local
-gap list, decision rule, or non-repetition procedure.
+Returned external Plan Review or Change Review Stage 1 work remains prior work
+in the presiding review. Preflight checks applicability and local gaps, records
+the external source truthfully, and passes the substantive result to Stage 2
+without redispatch or duplicated semantic review. Stage 2, records,
+corrections, acceptance, checkpoints, and authority remain local.
 
-### Preserve owner decisions without treating the packet as authority
+All five workflows retain their previously settled local responsibilities.
+Codex still checks relevant HEAD, branch/worktree, dirt, unpublished commits,
+versions, harness configuration, runtime/platform constraints, dependencies,
+private/generated artifacts, test capability, and project configuration when
+those facts can change the result. That remains a gap check, not permission to
+repeat external analysis.
 
-The packet records decisions and confirmations made in the owner-operated
-session. When the owner returns it and directs continuation, Codex may reuse an
-unchanged decision if current Governance accepts its source and scope. The
-packet alone cannot prove approval or create authority. A new choice, changed
-scope, or incompatible Governance requirement returns through the existing
-decision route.
+Owner decisions recorded in the packet may be reused when the owner supplies
+the packet, directs continuation, and Governance accepts the decision source
+and scope. The packet alone creates no authority.
 
-This is required to avoid asking the owner to repeat the same choice while
-preserving the existing authority invariant.
+## Simplicity Challenge
 
-### Verify local differences without rerunning the analysis
-
-Codex checks only local facts that can materially affect the packet: current
-HEAD and worktree identity, dirt, local commits, tool/harness versions,
-platform/runtime/dependencies, private or generated artifacts, test ability,
-and project configuration as applicable. Agreement permits continuation. A
-contradiction reopens the affected conclusion only. Private state is not
-published merely to make the external view complete.
-
-This mechanism is necessary because an exact GitHub checkpoint cannot contain
-uncommitted, unpublished, private, or runtime-only evidence. Unapproved push
-remains prohibited because publication is a separate owner effect; the two
-explicit authority routes avoid an unusable handoff without hiding that effect.
+Every remaining new mechanism directly supports manual Codex-first or
+external-agent-first reuse today: one shared rule, one discovery link, five
+thin consumers, one small packet, one return self-check, observable admission,
+and existing review composition. Nothing remains that versions, persists,
+routes, locks, publishes, or cleans up the outbound prompt. Possible future CLI
+automation justifies no current mechanism.
 
 ## Risks / Trade-offs
 
-- **A polished but weak packet could be over-trusted** -> Require exact
-  identity, evidence and limitations, Preflight or workflow applicability, and
-  the existing local authority gates; the packet remains advisory.
-- **Codex could call ordinary verification a reason to redo everything** ->
-  State the concrete reopening reasons and affected-part-only rule in the
-  shared owner and require the real-use observation to detect repetition.
-- **The external agent may miss local-only facts** -> Require the proportional
-  local gap check and preserve private-state boundaries.
-- **Publication could target the wrong state or ref** -> Require exact owner
-  authority, remote and ref qualification, exact-checkpoint push, and a
-  visibility check before handoff; stop on mismatch or failure.
-- **A shared temporary path could overwrite concurrent work or become stale**
-  -> Refuse overlap with another active handoff, bind the file to its exact
-  workflow and checkpoints, remove it after result preservation, and use an
-  exact owner-authorized cleanup-only checkpoint after cancellation or failure.
-- **Review terminology could imply a new isolated-review mode** -> Keep human
-  entry presided locally, describe external work as prior work, reuse contained
-  inputs where applicable, and record the source truthfully.
-- **Five consumers could accumulate duplicated policy** -> Put the complete
-  protocol in Operations and require a producer self-correction pass before
-  presentation.
-- **The manual route may prove too burdensome** -> After implementation review
-  is stable, use one real owner-operated Roadmap Develop Review handoff through
-  Preflight and Stage 2 as the decisive observation; do not build automation
-  before that evidence exists.
+- **A polished packet may be over-trusted** -> Require observable procedure
+  identity, evidence, limitations, applicability, and existing local authority
+  gates; the packet stays advisory.
+- **External-first work may begin with the wrong route or no target artifact**
+  -> Record the proposed workflow, target, and context checkpoint; qualify the
+  route locally and preserve unaffected work.
+- **The external agent may omit or overclaim** -> Require the small return
+  self-check and admit only observable packet content.
+- **Codex may redo the work to establish confidence** -> Reopen only a named
+  missing, contradictory, local, or non-delegable element.
+- **The external agent may miss local-only facts** -> Preserve the
+  proportional current/local gap check and private-state boundary.
+- **Root discovery may duplicate policy** -> Keep one short link and action in
+  the managed block; Operations owns the procedure.
 
 ## Migration Plan
 
-This is an additive optional workflow. Existing in-context and sanctioned
-isolated-review paths continue unchanged. Delivery adds the shared rule,
-template, review composition, five thin skill references, owner discovery,
-and delta-backed validation together so no consumer points to a missing
-contract. Rollback removes those same surfaces and restores the former
-owner-operated workflow without data migration.
+Remove the delivered file-backed prompt transport, publication, locking, and
+cleanup instructions and their focused assertions. Add external-first
+discovery, Codex-first whole-response behavior, packet procedure basis,
+self-check, observable admission, and two-route acceptance. Existing packets,
+five skill boundaries, review composition, and unaffected evidence remain
+usable. No data migration is required.
 
 ## Documentation Plan
 
 ### Shared external-advisory procedure
 
-- **Scope element:** Optional manual handoff, packet return, local gap check,
-  decision reuse, and non-repetition behavior.
-- **Audience and lasting need:** Maintainers and agents need one executable
-  rule that remains stable across the five workflows.
-- **Document and location:**
-  `.openspec-kit/standards/operations-and-handoffs.md`.
-- **Action:** UPDATE.
-- **References to update:** The five consumer skills, review standard,
-  template, and Getting Started example.
-- **Proof:** Producer ownership/non-redundancy pass, focused link inspection,
-  and the representative Roadmap Develop Review handoff.
+- **Scope element:** Both entry routes, return self-check, observable packet
+  admission, target/prompt distinction, and removal of Git prompt transport.
+- **Audience and lasting need:** Agents and maintainers need one executable
+  rule for preparing or independently discovering reusable external work.
+- **Location:** `.openspec-kit/standards/operations-and-handoffs.md`.
+- **Action:** UPDATE for both entry routes, self-check, observable admission,
+  target/prompt distinction, and removal of Git prompt transport.
+- **References to update:** Managed discovery, packet template, Getting
+  Started, five consumer skills where needed, and Review composition.
+- **Proof:** Integrated ownership and simplicity pass plus focused source
+  checks and the two acceptance observations.
+
+### Managed discovery entry
+
+- **Scope element:** External-agent-first entry and the narrow Codex-first
+  whole-response presentation exception.
+- **Audience and lasting need:** External agents need a reliable root entry;
+  Codex needs an unambiguous exception to otherwise mandatory final footers.
+- **Location:** `.openspec-kit/templates/agents-block.md` and the source
+  repository's managed root `AGENTS.md` block, plus `.openspec-kit/GOVERNANCE.md`.
+- **Action:** UPDATE with one linked external-agent instruction and one
+  presentation-only footer exception.
+- **References to update:** Operations, Getting Started, and the governed-work
+  delta's complete modified footer requirement.
+- **Proof:** Focused discovery, footer-exception, synchronization, and
+  non-duplication checks.
 
 ### External Governed Work Packet
 
-- **Scope element:** Consistent human-readable return envelope.
-- **Audience and lasting need:** Owners and external advisory agents need a
-  copyable packet that preserves provenance and remaining responsibilities.
-- **Document and location:**
-  `.openspec-kit/docs/templates/external-governed-work-packet.md`.
-- **Action:** ADD.
+- **Scope element:** Minimal observable procedure identity and free-form result.
+- **Audience and lasting need:** External agents and receiving Codex sessions
+  need attributable, reusable work without a typed or exhaustive schema.
+- **Location:** `.openspec-kit/docs/templates/external-governed-work-packet.md`.
+- **Action:** UPDATE with the minimal procedure basis and return self-check
+  expectation; keep the workflow result free-form.
 - **References to update:** Operations and Getting Started.
-- **Proof:** Inspect every required field, confirm the workflow result is
-  free-form, and use the template in the representative handoff.
-
-### Review composition
-
-- **Scope element:** Admission of returned external Stage 1 work without
-  internal redispatch or duplicate review.
-- **Audience and lasting need:** Review maintainers and presiding agents need
-  the external route reconciled with existing Preflight, Stage 1, and Stage 2.
-- **Document and location:**
-  `.openspec-kit/standards/review-and-response.md`.
-- **Action:** UPDATE.
-- **References to update:** Roadmap Develop, Plan Review, and Change Review
-  skills.
-- **Proof:** Focused comparison with existing human-entry and contained-packet
-  rules plus strict delta validation.
-
-### Workflow-local eligibility and retained responsibilities
-
-- **Scope element:** Five workflow-specific delegation boundaries.
-- **Audience and lasting need:** Agents need to know what may be external and
-  what they still own locally.
-- **Document and location:** The existing `osgk-improvement-capture`,
-  `osgk-roadmap-develop`, `osgk-change-initiate`, `osgk-plan-review`, and
-  `osgk-change-review` skill files.
-- **Action:** UPDATE.
-- **References to update:** Each skill links the Operations section; review
-  consumers also link the review composition where necessary.
-- **Proof:** The producer pass confirms each consumer has only its local action
-  and link, with no copied shared procedure.
+- **Proof:** Focused field and structure checks plus both acceptance routes.
 
 ### Owner discovery
 
-- **Scope element:** Plain instruction for choosing the external route.
-- **Audience and lasting need:** Owners need to know the practical request and
-  return journey without reading internal architecture.
-- **Document and location:** `.openspec-kit/docs/getting-started.md`.
-- **Action:** UPDATE.
-- **References to update:** Link the shared rule and packet template; no new
-  guide or documentation-index entry is needed.
-- **Proof:** Producer reading confirms the page leads with a request such as
-  “Develop roadmap X using an external owner-operated advisory agent,” then
-  explains that Codex prepares the handoff and continues from the returned
-  packet after local checks.
+- **Scope element:** Plain examples for Codex-first and external-agent-first use.
+- **Audience and lasting need:** Owners need to start either route without
+  learning internal lifecycle architecture.
+- **Location:** `.openspec-kit/docs/getting-started.md`.
+- **Action:** UPDATE with short Codex-first and external-first examples.
+- **References to update:** Shared Operations procedure and packet template.
+- **Proof:** In-context writing pass and focused link checks.
+
+### Workflow consumers and review composition
+
+- **Scope element:** Workflow-local external-first eligibility and admission of
+  returned external Stage 1 as prior work.
+- **Audience and lasting need:** Workflow agents and review maintainers need
+  local action at the point of use without copied shared procedure.
+- **Locations:** The existing five `osgk-*` skills and
+  `.openspec-kit/standards/review-and-response.md`.
+- **Action:** UPDATE only if needed to state external-first local eligibility
+  or keep review admission coherent; do not copy shared procedure.
+- **References to update:** Operations and the complete modified human-entry
+  requirements for governed, roadmap, plan, and change review.
+- **Proof:** One-owner and thin-consumer inspection.
 
 ### Accepted behavior
 
-- **Scope element:** Shared reuse, five workflow contracts, and review
-  composition.
-- **Audience and lasting need:** Maintainers and future changes need the
-  accepted behavior to remain explicit after archive.
-- **Document and location:** Existing accepted capabilities through this
-  change's delta specs.
-- **Action:** UPDATE.
-- **References to update:** None beyond the normal OpenSpec archive route.
-- **Proof:** Direct delta-to-accepted-spec comparison and strict validation.
+- **Scope element:** Both entry routes, discovery, packet identity and
+  self-check, observable admission, review composition, and footer exception.
+- **Audience and lasting need:** Maintainers and later changes need the
+  corrected behavior to remain explicit after archive.
+- **Location:** The seven existing delta specifications.
+- **Action:** UPDATE additive requirements and add complete `MODIFIED` deltas
+  for affected human-entry and final-footer behavior.
+- **References to update:** None beyond normal archive synchronization.
+- **Proof:** Direct delta-to-accepted comparison and strict validation.
