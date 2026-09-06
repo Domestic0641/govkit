@@ -48,8 +48,8 @@ not load it merely because it is listed.
   when execution performs
   planned research, local validation, prototypes, experiments, or other
   observations whose evidence meaning execution must preserve.
-- The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)
-  and [writing evaluation procedure](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing),
+- The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan)
+  and [writing evaluation procedure](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation),
   plus the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
   writing, placement, and execution-owned reader evidence.
 - The profile standard's [truthful configuration record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
@@ -106,7 +106,7 @@ with these exact values:
    `skip_specs: true` remains, stop and route the contradiction through Change
    Update and stable Plan Review; do not create a delta during execution.
 5. For substantive writing, apply Documentation's shared
-   [writing-evaluation procedure](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing)
+   [writing-evaluation procedure](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation)
    and record its execution-owned decision and evidence.
 6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.

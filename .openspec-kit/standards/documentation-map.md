@@ -95,4 +95,4 @@ installed it:
 
 A project using the kit leaves those kit-owned files unchanged. Project-owned
 skills may share `.agents/skills/`. The documentation standard owns the
-complete [governance boundary](documentation.md#govern-documentation-work).
+complete [responsibility boundary](documentation.md#decide-documentation-responsibility).

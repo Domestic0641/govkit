@@ -1,472 +1,258 @@
 # Documentation
 
-Use this standard to make project documentation clear, complete, accurate,
-current, effective, concise, well organized, and free of unnecessary
-repetition.
+Use this standard for durable documentation: project and Kit guidance,
+agent-facing instructions, reference material, and governed lifecycle records.
+Governance owns universal clear communication. This standard decides what must
+be documented, defines the additional requirements for durable documents, and
+explains how governed work plans, produces, and verifies them.
 
-## Govern documentation work
+## Decide documentation responsibility
 
-Classify the target before applying the rest of this standard:
+Ask one question before writing:
 
-- **Project documentation** helps people or agents use, understand, operate,
-  support, or safely change one project. Governed changes normally update it as
-  part of delivery. `osgk-manage-documentation` may improve it separately when the
-  result preserves established behavior and governed decisions.
-- **Kit documentation** is project documentation produced by the Governance
-  Kit source repository for people and agents who use the kit. Change it only
-  through governed kit-source work.
-- **OpenSpec and roadmap records** capture accepted requirements, change plans,
-  evidence, acceptance, and multi-change strategy. Always create and revise
-  these records through the applicable change skill or `osgk-roadmap-develop`.
+**What documentation is required, why, for whom, and where does it belong?**
 
-A project using the kit owns its README, `docs/`, project instructions,
-code-facing reference, and any project-owned skills. It does not own installed
-`.openspec-kit/` content or the kit-delivered skills named in the installed
-[kit README](../README.md). Leave those kit-owned files unchanged during
-ordinary project work. Project-owned skills may also live under
-`.agents/skills/`; do not treat the entire parent directory as read-only.
+Answer it proportionately. A small local correction may need only the current
+document. A change to reusable knowledge may require a canonical owner,
+consumer changes, navigation, and proof.
 
-Kit-owned files may change when governed work explicitly develops the kit in
-its source repository. A separately authorized installation or upgrade may
-copy an exact approved kit version into a project. If project work reveals a
-needed kit correction, report it for kit-source work rather than editing the
-installed copy.
+### Decide what knowledge needs durable documentation
 
-A documented location never grants permission to edit it.
+Document knowledge when readers will need it after the current interaction to
+use, maintain, verify, govern, or safely change the project. Typical durable
+needs include behavior and interfaces, setup and operation, architecture and
+rationale, permissions and safety boundaries, failure and recovery, lifecycle
+decisions, and evidence needed to interpret claims honestly.
 
-### Plan documentation during a governed change
+Do not preserve transient narration, repeated reasoning, information already
+owned elsewhere, or detail with no continuing reader need. A change in code or
+configuration does not automatically require prose, and a documentation-only
+change does not automatically require a governed product change.
 
-Every governed change has one documentation plan. In a `spec-driven` change,
-put it in `design.md`. If another schema has no design artifact, use one
-existing planning artifact. Use one linked support file inside the change only
-when the complete plan would make that artifact hard to use.
+### Identify the audience and purpose
 
-For each changed behavior, interface, workflow, decision, or removal, record:
+Name who must use the information and what they must understand, decide, or do.
+Distinguish maintainers, operators, users, decision owners, and agents when
+their tasks differ. Documentation for several audiences may share a canonical
+explanation, but each entry point must provide enough local orientation and
+pre-action information for its reader.
 
-- **Scope element:** What is changing. A removal means a behavior, interface,
-  workflow, or document will no longer exist.
-- **Audience and lasting need:** Who will need this knowledge later and what
-  they need to accomplish or understand.
-- **Document and location:** Where the complete explanation belongs.
-- **Action:** `ADD`, `UPDATE`, `MOVE`, `DELETE`, `SPLIT`, or `NONE`.
-- **References to update:** Entry points, links, mirrors, or generated copies
-  that must remain accurate.
-- **Proof:** The focused check or human observation that will establish the
-  result.
+### Choose the documentation owner and location
 
-When reusable content changes materially, apply [Keep reusable knowledge with
-one owner](#keep-reusable-knowledge-with-one-owner). Record its complete owner,
-directly affected consumers, treatment of each consumer, and proof. Add every
-required owner or consumer change to the delivery tasks. A small local edit
-unrelated to shared content needs no consumer review.
+Classify the target before choosing a path:
 
-Use `NONE` only with a short reason why no enduring knowledge changes. Closely
-related scope elements may share an entry when every field is the same. A
-deferral records the reason, remaining risk, and follow-up owner.
-
-Put every non-`NONE` action and its proof in the delivery task ledger. The plan
-records why the task exists and which result it must produce; the task ledger
-is the sequence execution follows. Keep review, acceptance, completion, and
-archive out of that ledger. Do not turn the plan into a list of every file in
-the repository.
-
-## Decide what knowledge should be documented
-
-Create or update enduring documentation when it helps someone:
-
-- **use the project to achieve an outcome**, such as installing it, calling an
-  API, running a migration, or completing a common workflow;
-- **understand how the project works**, such as its functional components,
-  public behavior, data flow, constraints, and important design decisions;
-- **operate and support it**, such as deploying, monitoring, recovering, or
-  troubleshooting it; or
-- **change it safely**, such as preserving a non-obvious invariant, extension
-  point, compatibility promise, or maintenance convention.
-
-Examples:
-
-- A person needs a short guide showing how to configure and run a local
-  backfill successfully.
-- An agent needs an architecture explanation showing which component owns job
-  retries and which constraints a code change must preserve.
-- Both need a troubleshooting page that connects a visible symptom to useful
-  checks and a safe recovery action.
-
-Do not create enduring documentation for line-by-line code mechanics,
-generated or bulky local artifacts, or notes with no likely future reader.
-Public code surfaces should explain how callers use them. Inline comments
-should explain why non-obvious logic exists rather than narrating the code.
-
-A decision, plan, or test result may still need a durable record without
-becoming project documentation. Accepted requirements belong in OpenSpec
-specifications, active work and evidence belong in the change, and
-multi-change strategy belongs in a roadmap.
-
-## Identify who needs the documentation and why
-
-Name the human or agent audiences and what each needs to understand or
-accomplish. Do not assume their needs are interchangeable.
-
-Human readers often need learning context, rationale, examples, and
-scanning-friendly orientation. Agents often need direct actions, constraints,
-sources of truth, and the minimum context required before acting. Both should
-rely on the same accurate project knowledge, with different entry points or
-summaries only when their tasks require them.
-
-If a document serves several audiences, confirm that its purpose and structure
-work for all of them. For every project, split and link when distinct
-audiences, tasks, responsibilities, independently useful detail, or poor
-cohesion make one document hard to use. Size is a prompt to review cohesion,
-not a universal quota.
-
-## Keep documentation complete, accurate, and current
-
-Assess accuracy against the applicable project reality: current behavior,
-accepted specifications, public interfaces, configuration, operational
-practice, or an owner-approved decision. Identify missing knowledge,
-unsupported claims, outdated instructions, misleading omissions, and
-contradictions.
-
-Update documentation in the same change that alters what it explains. When
-moving or deleting a document, find and update affected inbound and outbound
-repository-local links, summaries, and intentional copies. Preserve each
-affected link's intended target rather than assuming its existing relative
-path still works from the new location. When a focused check reveals a wider
-contradiction, expand only far enough to reconcile the affected documents.
-
-Summarize logs, screenshots, generated data, or bulky evidence instead of
-committing sensitive or low-value artifacts. Project-specific language,
-docstring, API-reference, generator, and formatting rules belong in
-project-owned guidance.
-
-## Decide where knowledge should be documented
+- Project documentation explains the project's own behavior and belongs to the
+  project.
+- Kit documentation explains reusable Governance Kit behavior and belongs in
+  the Kit source, not an installed copy maintained by a consumer project.
+- Governed lifecycle records preserve decisions, plans, findings, evidence,
+  acceptance, and handoffs in their owning roadmap, improvement, or OpenSpec
+  location.
 
 Use the [documentation map](documentation-map.md) for default locations and
-local-map criteria. A project may add useful subfolders under a default
-location without listing them in a map.
+entry points. A project-specific map is needed only when the defaults do not
+resolve important local placement or publication rules.
 
-Choose the document that should contain the complete explanation. Place
-focused detail close to the task or interface when that is clearest. A
-documentation map records placement and organization rules; it is not an
-inventory and does not grant edit authority.
+Choose one canonical owner for every reusable explanation. The owner contains
+the complete rule or knowledge. A consumer keeps only what its audience and
+task require and links to the owner when useful.
 
-A documentation index serves a different purpose: it catalogs important
-durable documents and tells readers where to begin. A small project may use
-its root README as the index. A larger project may use `docs/README.md` or
-another project-owned index. Keep the index curated and update it with the
-documents it helps readers discover.
+### Decide how affected consumers must change
 
-## Organize documentation for progressive disclosure
+When reusable knowledge changes materially, identify its directly affected
+consumers and choose one treatment for each:
 
-Progressive discovery helps people find the knowledge they need efficiently
-and helps agents identify the smallest relevant document set. Progressive
-disclosure presents essential orientation first and introduces focused detail
-when useful, so people are not overloaded and agents do not spend context on
-unrelated material.
+- canonical reference only;
+- local action and consequence;
+- a necessary pre-action safety, permission, prerequisite, scope, timing,
+  recovery, or stop condition;
+- audience-specific orientation or summary;
+- a deliberately synchronized or self-contained copy with an observable reason
+  and maintenance mechanism;
+- removal of unnecessary copied content; or
+- `NONE` with a reason when the consumer remains accurate.
 
-A typical path is:
+Closely related consumers may be grouped only when their treatment is genuinely
+identical. Do not inventory unrelated documents. A correct link does not
+justify repeating most of the complete rule, and avoiding duplication does not
+justify hiding information a reader needs before following the link.
 
-1. `AGENTS.md` or `README.md` gives essential orientation, constraints, and
-   the next useful link.
-2. A documentation index catalogs important documents by purpose and audience.
-3. An overview or focused guide explains the normal model or workflow.
-4. Detailed procedures and references provide complete rules, edge cases, and
-   examples.
+## Documentation requirements
 
-An entry point may link directly to an important detailed document. Never hide
-safety, permission, prerequisite, scope, or stop rules behind a link when the
-reader needs them before acting.
+Apply every requirement relevant to the selected documentation. Do not insert
+another lens, score, checklist, or taxonomy between the document and these
+requirements. A scoped assessment may focus on named concerns, but it must
+still report a material factual, safety, or permission defect outside scope.
 
-The root README is the human front door, not the complete manual. `AGENTS.md`
-is the agent front door and should contain concise routing, constraints, safety
-instructions, and a link to the project documentation index when one exists.
-Do not assume a person or agent will discover an unlinked file.
+### Keep documentation complete, accurate, and current
 
-For kit-owned surfaces, 25 lines for the managed `AGENTS.md` block, 200 lines
-for a README or shared standard, and 500 lines for a skill or focused guide are
-project-specific prompts to review cohesion, not hard limits.
+Documentation must state the information its intended reader needs for the
+promised purpose, agree with the current behavior and canonical sources, and
+remain current with the change that affects it. Preserve important conditions,
+distinctions, responsibilities, consequences, permissions, uncertainty,
+safety rules, authority boundaries, and stops.
 
-## Make related documents work together
+Verify factual claims against their authoritative source. When a governed
+record supplies a time-bound fact, preserve its scope and limitation rather
+than turning it into an enduring universal claim. Remove stale instructions and
+links when their replacement is established.
+
+### Make documentation effective for its reader
+
+Apply Governance's [clear communication rule](../GOVERNANCE.md#clear-communication)
+to durable writing. For documentation specifically:
+
+- organize the explanation around the reader's purpose and likely path;
+- define necessary specialist terms where the reader first needs them;
+- use examples when an abstraction could hide an important action, decision,
+  boundary, failure, or consequence;
+- distinguish required action from explanation and optional detail;
+- put prerequisites and stop conditions before the action they constrain; and
+- preserve technical precision when simpler wording would lose necessary
+  meaning.
+
+Governance owns ordinary language, unnecessary abstraction and terminology,
+practical-result-first communication, and the simpler-faithful rewrite test.
+Do not restate a second version of that universal method here.
+
+### Organize documentation and relationships
+
+Use progressive disclosure: orient the reader first, keep the main path
+visible, and defer focused detail without hiding required action or constraints.
+Split or combine documents by audience, task, responsibility, independently
+useful detail, and cohesion—not by a universal size limit.
+
+Make related documents work as one system. Inspect the smallest complete set
+that includes the canonical explanation, affected human and agent entry points,
+guides and references, useful inbound and outbound links, and intentional
+summaries or synchronized copies. Link text must state what the destination
+provides, and the destination must provide it. Preserve useful repository-local
+links when documents move or ownership changes.
 
 ### Keep reusable knowledge with one owner
 
-When several documents need the same rule or explanation, choose one document
-to contain it completely. Other documents should link to it and keep only what
-their readers need locally. That may be an action and consequence, information
-needed before following the link, or a short explanation for a distinct
-audience. Group consumers only when they need the same treatment.
+One document owns each reusable rule or explanation completely. Consumers
+state when they invoke it and the local action, consequence, timing, evidence
+location, or stop they uniquely own. Retain local pre-action information when
+the reader cannot act safely or understand the route without it.
 
-Keep local any safety rule, permission, prerequisite, scope, timing, recovery,
-stop, navigation, action, or orientation the reader needs before following a
-link. A link does not justify repeating most of the complete explanation.
+During review, ask whether deleting copied shared content and keeping only the
+canonical reference plus justified local material would lose any necessary
+action, constraint, navigation, or understanding. If not, the repetition is a
+documentation-architecture defect.
 
-Remove unnecessary copies. Keep an intentional copy only for a recorded reason
-and record how it will stay synchronized. When the complete explanation
-changes, update it first, then check its affected links, summaries, mirrors,
-generated copies, and local instructions.
+### Write procedures so they can be followed
 
-### Assess documentation through three lenses
+A procedure for a human or agent must make its executable path clear. Identify
+the actor, ordered actions and decisions, applicable criteria, expected
+outcomes, next route, and stops. Keep each decision with the information needed
+to make it. Do not make a reader reconstruct sequence or consequences from
+scattered prose.
 
-Planning, standalone documentation assessment, execution, and independent
-review assess the same related-document set through all three lenses unless
-the owner explicitly narrows the work:
+An agent or other stateful procedure must additionally identify what source
+authoritatively supplies decision-bearing state, source precedence, when state
+must be reconstructed or requalified, and what happens when state is missing,
+conflicting, or stale. Do not impose this state machinery on an ordinary human
+procedure that does not depend on it.
 
-1. **Completeness and correctness:** apply
-   [Keep documentation complete, accurate, and current](#keep-documentation-complete-accurate-and-current).
-2. **Writing quality and audience effectiveness:** apply
-   [Identify who needs the documentation and why](#identify-who-needs-the-documentation-and-why)
-   and [Write clearly and effectively](#write-clearly-and-effectively).
-3. **Organization and document relationships:** apply
-   [Decide where knowledge should be documented](#decide-where-knowledge-should-be-documented),
-   [Organize documentation for progressive disclosure](#organize-documentation-for-progressive-disclosure),
-   and [Inspect the documentation neighborhood](#inspect-the-documentation-neighborhood).
+## Plan, produce, and evaluate documentation
 
-Stopping after recommendations does not change what the assessment considers.
-Report any material safety, permission, or factual defect noticed outside an
-explicit narrow scope without expanding the authorized work.
+Governed work turns the responsibility decision into delivery and proof. The
+producing workflow owns implementation timing and evidence location; this
+standard owns the shared documentation method.
 
-### Check shared content during review
+### Record the Documentation Plan
 
-Before delivery, check that the plan applies [Keep reusable knowledge with one
-owner](#keep-reusable-knowledge-with-one-owner) and creates the required tasks.
-After delivery, check the resulting document relationships and remove any copy
-the canonical rule does not justify.
+Before a governed change is Apply-ready, record a `## Documentation Plan` in
+the schema's design artifact or another existing planning artifact when no
+design exists. For each affected scope element, record the audience and need,
+canonical owner and location, consumer treatment, required action or reasoned
+`NONE`, and proof.
 
-### Inspect the documentation neighborhood
+Every non-`NONE` documentation action and its proof must become delivery work
+in the ordinary task ledger. Do not add a generic “perform writing process”
+task to every change. A small local edit with no reusable-content relationship
+remains lightweight.
 
-For the selected document, topic, feature, or limited set of documents, assess
-the complete explanation and how people and agents reach and use it:
+Plan Review checks that the plan covers the correct owner, all directly
+affected consumers, justified treatments, and every resulting task. Planning's
+[owner-readable planning contract](planning-and-exploration.md#make-planning-artifacts-understandable-to-their-owner)
+governs the special meaning a decision owner must understand about the plan.
 
-- the behavior or decision used to assess accuracy;
-- the document containing the complete explanation;
-- human and agent entry points;
-- related guides, procedures, references, and examples;
-- inbound and outbound links; and
-- intentional summaries, mirrors, or generated copies.
+### Inspect the related-document set
 
-Start with the named target and these direct relationships. Search more broadly
-only when ownership is unclear, a move has unknown inbound links, or focused
-evidence shows a wider gap.
+Before writing, inspect the smallest complete related-document set selected by
+the responsibility decision. Confirm current facts, ownership, placement,
+entry points, references, affected consumers, and any synchronized-copy
+mechanism. Expand only when concrete evidence shows a broader relationship or
+risk; record useful but unrelated findings through their normal route.
 
-Use tutorial, how-to, reference, and explanation distinctions to diagnose
-mixed content when helpful. Do not impose those categories as a mandatory
-folder structure.
+### Produce and evaluate the documentation
 
-## Write clearly and effectively
+Write or revise the canonical owner first, then affected consumers and
+navigation. Apply all relevant [Documentation requirements](#documentation-requirements)
+and Governance's clear communication rule before presenting a new or materially
+revised document as ready for use, decision, review, handoff, or acceptance.
 
-Apply the [governance communication rules](../GOVERNANCE.md#clear-communication).
+The producer must evaluate the actual result in context, correct observable
+factual, comprehension, structural, navigation, or ownership defects, and
+verify that reusable knowledge remains with one complete owner. This evaluation
+is mandatory for covered substantial writing and cannot be replaced by later
+owner feedback, lifecycle review, automated scores, or a Fresh Reader.
 
-- Start with what the reader can accomplish or understand.
-- Name the actor, action, object, and next step directly.
-- Use ordinary words. Define a necessary specialized term at first use and
-  give a concrete example.
-- Avoid compressed policy phrases, newly coined compound adjectives, and long
-  chains of abstract nouns.
-- Use headings that name a practical question or action.
-- Organize instructions in the order readers need them. Keep each decision
-  with its criteria, action, and outcome.
-- Prefer headings and lists to Markdown tables. Use a table only when readers
-  need to compare the same small set of short values across several items and
-  a grid materially improves that comparison. Do not use tables for
-  instructions, findings, evidence, decisions, long explanations, or content
-  whose entries will be revised independently.
-- Distinguish facts, assumptions, recommendations, decisions, rejected paths,
-  and unresolved items.
-- Make link text state what the destination provides. When evaluating a
-  supplied destination, verify that it contains the information the link
-  promises.
+Meaning-preserving wording and organization corrections may follow the owning
+workflow's authority. A possible change to protected meaning, behavior,
+permission, architecture, safety, or another governed boundary must use the
+existing confirmation or correction route.
 
-Keep writing checks proportional and preserve necessary meaning. A small edit
-that is already clear needs only a small check. Necessary technical language
-is acceptable when readers understand it or it is defined before use. Do not
-impose a universal template or controlled vocabulary, use a readability score
-or banned-word list as proof, rewrite prose automatically, remove technical
-language merely because it is technical, or expand minor work with ceremonial
-explanation. If clearer wording might change an approved decision or boundary,
-use the governing confirmation or correction route instead of silently
-rewriting it.
+### Decide whether independent reading is warranted
 
-### Make every new or materially revised document understandable
+After producer correction and stabilization, dispatch one context-isolated
+Fresh Reader only when the stable packet contains:
 
-Apply this prospective contract whenever work creates a durable document,
-materially changes its meaning, organization, or guidance, or must correct a
-directly related comprehension defect to deliver the approved result. Covered
-documents include project and Kit guidance, agent instructions, OpenSpec
-planning, review, findings, and evidence records, and roadmaps. The contract
-does not require an audit or rewrite of unrelated existing documentation.
+- materially new or rewritten owner guidance;
+- route- or permission-heavy agent instructions;
+- a bounded journey through supplied passages and links whose navigation is
+  itself the comprehension risk; or
+- unresolved high-risk density.
 
-Before first presenting a covered document as ready for use, decision, review,
-handoff, or acceptance, the producing workflow must apply the in-context
-evaluation below and correct observable problems. A later owner correction,
-review, or conditional Fresh Reader may reveal a miss, but none replaces this
-producer check.
+Otherwise record the proportional skip. Substantial writing alone does not
+make a Fresh Reader mandatory.
 
-The reader must be able to identify the document's practical purpose, relevant
-result, important boundaries, and next action or decision without undisclosed
-author context. Apply [Write clearly and effectively](#write-clearly-and-effectively),
-the applicable audience rules, [Make agent-facing procedures
-executable](#make-agent-facing-procedures-executable), and [Evaluating and
-correcting writing](#evaluating-and-correcting-writing) for the complete method.
-Apply the contract proportionately. It does not create a repository-wide
-documentation audit.
+### Run and record a Fresh Reader when selected
 
-For example:
+The restricted packet contains only the intended audience and task,
+risk-specific comprehension questions, stable actual passages and directly
+necessary links, explicit scope constraints, and references to applicable
+requirements plus reader-specific criteria. Exclude planning and implementation
+rationale, evidence, and unrelated context.
 
-- Instead of “load context according to the context-bounded contract,” write
-  “read the documentation plan, the document being changed, and pages that
-  link to it; search more broadly only if ownership or links are unclear.”
-- Instead of “route a reusable-kit correction outside the execution write
-  set,” write “leave the installed kit files unchanged and report that the kit
-  must be corrected in its source repository.”
+The reader assesses visible comprehension and navigation only. It cannot prove
+repository-wide ownership, discoverability, canonical truth, hidden producer
+process, governed meaning, technical correctness outside the packet, or Human
+Acceptance. Record the stable packet identity, audience, task, questions,
+passages and links, scope, selected profile and harness, available runtime
+truth, result, comments, dispositions, elapsed effort when available, overlap,
+resulting action, rerun decision, and limitations.
 
-### Make planning artifacts understandable to their owner
+If the reader is unavailable, record the skip and limitation; do not label a
+same-context reread as independent evidence. Repeat a completed reading only
+after a material change to the reader task, authority or routing, safety or
+stops, document relationships, or a substantial supplied passage.
 
-A substantial planning artifact must let its intended owner understand the
-practical problem, intended result, important boundaries, authority, material
-risks, acceptance approach, and next decision. Give that practical framing
-before internal machinery when starting with the machinery would hide what the
-plan means.
+### Disposition findings and verify the final result
 
-Define a necessary specialist term before relying on it. Add a concrete example
-when an abstraction would otherwise hide an important result, boundary, or
-decision. Make owner decisions visibly different from implementation detail.
-Apply [Keep reusable knowledge with one owner](#keep-reusable-knowledge-with-one-owner)
-when planning artifacts share a safeguard, and apply the proportional writing
-rule above.
+The governing agent evaluates every reader or reviewer comment against the
+actual passages, applicable requirements, project facts, and owner scope. A
+material finding identifies an observable comprehension failure or violated
+requirement. Reject or route recommendations that would change governed
+meaning; independent reading grants no mutation authority.
 
-Clearer wording must preserve protected planning meaning: the approved
-consequential decisions and boundaries. Correct wording in context when that
-meaning remains unchanged. If a proposed clarification might change it, return
-through the governing confirmation or Change Update route instead of silently
-rewriting the plan.
-
-### Make agent-facing procedures executable
-
-An agent-facing normative procedure must provide enough information for a
-fresh agent to perform its decisions without relying on hidden context. It must
-also be understandable to the human maintainer who needs to inspect or change
-it. Preserve necessary technical language, define it when needed, and connect
-it to the reader's practical action or decision.
-
-When the procedure relies on a named state, frame, classification, or record,
-define every field that affects a decision. State:
-
-- what the field means;
-- its normal authoritative source;
-- which source takes precedence when sources can conflict;
-- how to reconstruct or requalify it; and
-- what to do when its value is missing, conflicting, or stale.
-
-Write the procedure as an ordered decision path. For every decision that
-routes, permits, rejects, or stops work, state the input, criterion, possible
-outcomes, next route or stop, and any condition that requires
-requalification. When the procedure selects a workflow or skill, name only the
-compatibility dimensions it actually compares and the outcomes that establish
-clear incompatibility. Leave exact domain qualification with its canonical
-owner.
-
-Use these additional requirements only when documentation defines state or
-routes, permits, rejects, or stops work. Other documents use the ordinary
-writing rules without gaining procedural machinery.
-
-### Evaluating and correcting writing
-
-Use this procedure for substantial documentation writing or assessment and
-for every document covered by the prospective contract above. The producing
-workflow performs Step 1 before first presentation; the later Fresh Reader
-decision is separate and conditional.
-
-#### Step 1: Evaluate and correct in context
-
-Apply Governance's
-[clear-communication rule](../GOVERNANCE.md#clear-communication), [Write
-clearly and effectively](#write-clearly-and-effectively), the audience rules,
-and the related-document method while the authoring context is available.
-Apply [Keep reusable knowledge with one owner](#keep-reusable-knowledge-with-one-owner).
-Correct problems without changing approved meaning.
-
-#### Step 2: Decide whether independent reading is necessary
-
-Use one independent reader, without the authoring context, only when the final
-passages still meet at least one of these conditions:
-
-- materially new or rewritten owner guidance whose meaning must be usable
-  without the authoring context;
-- route- or permission-heavy agent instructions where misunderstanding could
-  select the wrong action, authority, or stop;
-- a bounded journey through supplied passages and links where following that
-  journey is itself the comprehension risk; or
-- unresolved high-risk density: consequential safety, permission,
-  prerequisite, scope, or stop rules remain concentrated enough that usability
-  is still uncertain after the in-context correction.
-
-New text, ordinary procedural steps, optional links, or density without
-unresolved consequential risk do not trigger independent reading by
-themselves. Record the dispatch or skip reason.
-
-#### Step 3: Run the independent reading or record why it was skipped
-
-Wait until the passages, reader task, necessary links, and scope limits are
-final. Give the reader:
-
-- the intended audience and reader task;
-- questions about the specific comprehension risk;
-- the actual passages and only directly necessary links;
-- explicit scope constraints; and
-- references to the applicable writing rules plus any reader-specific test.
-
-Apply Governance's clear-communication rule throughout this check.
-
-For instructions that choose a workflow or determine whether work may
-continue, give the reader one example that should proceed and one that should
-not. Ask which path each example takes and where it must stop.
-
-For a rule used by several documents, ask the reader to identify which document
-contains the complete rule and what each other document requires locally.
-
-Ask the reader to state the practical point in ordinary language and identify
-anything unclear.
-
-Exclude planning rationale, implementation rationale, evidence, and unrelated
-repository context. Select `fresh-reader` through the
-[isolated-agent profile interface](isolated-agent-profiles.md) and use one
-read-only subagent with no inherited conversation. The profile standard owns
-the exact harness selection; this standard does not restate or escalate that
-mapping. If the reader cannot reliably assess an important concern, return it
-to the workflow responsible for that meaning rather than expanding the
-reader's role. If no
-suitable isolated reader is available, record the skipped independent check
-and limitation. Do not substitute another same-context reread as Fresh Reader
-evidence.
-
-The reader can judge only the supplied material. The responsible workflow must
-still check repository-wide navigation, missing inbound links, document
-ownership and hierarchy, outside facts, and approved meaning.
-
-#### Step 4: Disposition findings through the governing workflow
-
-A finding is material only when it demonstrates an observable comprehension
-failure or violation of an applicable writing rule. Accept a recommendation
-only when it preserves approved intent, requirements, behavior, permissions,
-architecture, workflow, and other governed boundaries. Reject it or route it
-through the owning correction and approval workflow otherwise.
-
-Repeat independent reading only after a material change to the reader task,
-routing or authority, safety or stops, document relationships, or a substantial
-passage. Preserve the earlier observation and record no rerun for formatting,
-typo, link-label, or other immaterial corrections.
-
-Record the passage and audience, in-context result, dispatch or skip reason,
-stable-packet basis, risk-specific questions, profile and harness when used,
-requested and actual settings when known, elapsed effort when available,
-findings and dispositions, overlap, resulting action, rerun decision, final
-result, and limitations. Automated tools may find mechanical issues but do not
-replace writing judgment.
-
-If the owner later shows that the same passage was materially hard to
-understand, invalidate its earlier usability result and assess the new evidence
-through the owning workflow. Feedback authorizes assessment, not editing.
-Correct the text and repeat affected evidence only after the existing authority
-checks permit it. Keep unrelated technical, routing, architecture, and evidence
-results unless their basis changed. A style preference alone is not a
-comprehension failure.
+After correction, re-read the delivered relationships and run focused factual,
+structural, link, generation, and behavior checks selected for the documented
+claims. Record actual commands, observations, results, and limitations in the
+owning workflow's evidence location. Later owner evidence that the same passage
+was materially difficult to understand invalidates that passage's earlier
+usability result and re-enters the owning assessment route. Feedback alone
+still grants no edit authority, and unaffected evidence remains valid when its
+basis has not changed.

@@ -54,8 +54,8 @@ not load it merely because it is listed.
   only to preserve and apply the packet's established evidence meaning. Return
   new investigation or a new consequential choice to Review.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
-  [documentation planning rules](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change),
-  [in-context writing step](../../../.openspec-kit/standards/documentation.md#step-1-evaluate-and-correct-in-context),
+  [documentation planning rules](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan),
+  [in-context writing step](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   coherent plan, documentation, proof, and risk.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),

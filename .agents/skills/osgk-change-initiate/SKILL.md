@@ -47,8 +47,8 @@ not load it merely because it is listed.
   [advisory-state](../../../.openspec-kit/standards/improvement-proposals.md#preserve-advisory-state-and-non-promotion),
   and [adoption](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
   rules: shared support inspection and standalone packet disposition.
-- The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change)
-  and [in-context writing step](../../../.openspec-kit/standards/documentation.md#step-1-evaluate-and-correct-in-context),
+- The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan)
+  and [in-context writing step](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation),
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
   and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   documentation plan and stable evidence/acceptance obligations.

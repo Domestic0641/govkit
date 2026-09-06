@@ -577,7 +577,7 @@
       "firstSliceUse": "Provide one admitted structural fact, diagnosis, blocker, or semantic boundary",
       "id": "documentation-plan",
       "limitation": "Heading presence does not establish that documentation choices are complete, accurate, well written, or approved.",
-      "nextLookup": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
+      "nextLookup": ".openspec-kit/standards/documentation.md#record-the-documentation-plan",
       "order": 15,
       "possibleResults": [
         "fact",
@@ -586,7 +586,7 @@
         "deterministic_blocker"
       ],
       "precedence": "Use only the named authoritative supplier; no cross-source precedence applies",
-      "source": ".openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change",
+      "source": ".openspec-kit/standards/documentation.md#record-the-documentation-plan",
       "supplier": "schema-reported-design",
       "title": "Documentation Plan presence"
     },

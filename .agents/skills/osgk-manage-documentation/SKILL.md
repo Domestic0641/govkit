@@ -42,10 +42,10 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 A listed reference is required when its stated trigger applies; otherwise do
 not load it merely because it is listed.
 
-- The documentation standard's [three assessment lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
-  [writing rules](../../../.openspec-kit/standards/documentation.md#write-clearly-and-effectively),
-  and [writing-evaluation procedure](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing):
-  criteria, packet, dispatch, skip, and disposition.
+- The documentation standard's [responsibility decision](../../../.openspec-kit/standards/documentation.md#decide-documentation-responsibility),
+  [requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
+  and [production and evaluation procedure](../../../.openspec-kit/standards/documentation.md#plan-produce-and-evaluate-documentation):
+  related-document scope, criteria, packet, dispatch, skip, and disposition.
 - The documentation map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation)
   and [local-map criteria](../../../.openspec-kit/standards/documentation-map.md#when-a-project-needs-its-own-map).
 - The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#keep-fresh-reader-separate-and-automatic)
@@ -100,10 +100,10 @@ with these exact values:
 ## Procedure
 
 1. Apply Documentation's
-   [related-document inspection](../../../.openspec-kit/standards/documentation.md#inspect-the-documentation-neighborhood)
+   [related-document inspection](../../../.openspec-kit/standards/documentation.md#inspect-the-related-document-set)
    to the named scope.
-2. Apply Documentation's
-   [three assessment lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses).
+2. Apply all applicable
+   [Documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements).
 3. For each deficiency, record the problem, evidence and rule, reader
    consequence, specific improvement, affected documents and relationships,
    and proof.
@@ -112,11 +112,11 @@ with these exact values:
    including intended reader and task, purpose, actor, action, next step,
    terminology, relationship, result, and limitation.
 5. Apply Documentation's
-   [writing evaluation](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing).
+   [writing evaluation](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation).
    In this workflow, freeze any selected independent-reader packet after the
    assessment is stable and before the recommendation report. Disposition the
    returned comments here and record the result with this assessment.
-6. Present one report with scope, lenses, project reality, coverage, reader
+6. Present one report with scope, applicable requirements, project reality, coverage, reader
    contribution, assessment-only targets, deficiencies, exact improvement
    batches, dependencies, sequence, proof, exclusions, and one pathway per
    batch.

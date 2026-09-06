@@ -151,7 +151,7 @@ with exact values:
    exact explanation and sequence; confirmation grants no implementation authority.
 6. Apply only authorized mutations. Before sending a new or materially revised
    roadmap or roadmap support document to Review, apply Documentation's
-   [in-context writing evaluation](../../../.openspec-kit/standards/documentation.md#evaluating-and-correcting-writing).
+   [in-context writing evaluation](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation).
    Correct unclear wording or organization when the strategy remains the same.
    If a rewrite might change strategy, use the existing protected-planning
    confirmation route before applying it.

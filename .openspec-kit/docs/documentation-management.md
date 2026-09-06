@@ -1,17 +1,18 @@
 # Manage documentation
 
-The [documentation standard](../standards/documentation.md#make-every-new-or-materially-revised-document-understandable)
+The [documentation producer evaluation](../standards/documentation.md#produce-and-evaluate-the-documentation)
 requires new or materially revised durable documents to be understandable to
 their intended readers before they are first presented as ready. This
 prospective rule covers project and Kit guidance, agent instructions, OpenSpec
 records, roadmaps, findings, and evidence. It does not trigger an audit or
 rewrite of unrelated existing documents.
 
-The authoring workflow applies the standard's
-[writing check](../standards/documentation.md#evaluating-and-correcting-writing)
-to all changed passages before presenting them as ready. An independent reader
-may later test important guidance without the authoring context, but does not
-replace that check.
+The authoring workflow applies the relevant writing requirements to changed
+passages. For covered substantial writing, it completes the standard's
+[producer evaluation](../standards/documentation.md#produce-and-evaluate-the-documentation)
+before presenting the result as ready. An independent reader may later test
+important guidance without the authoring context, but does not replace that
+evaluation.
 
 For example, instead of “apply the relevant controls before proceeding,”
 write: “Before changing the file, confirm that the request is approved and
@@ -72,9 +73,9 @@ when you want to:
 - inspect relevant project-owned agent skills and their linked instructions;
 - receive a read-only assessment and implementation recommendation.
 
-The skill discovers the relevant documents, evaluates them through the three
-documentation lenses, applies the shared
-[writing-evaluation procedure](../standards/documentation.md#evaluating-and-correcting-writing),
+The skill discovers the relevant documents, evaluates them against all
+applicable Documentation requirements, applies the shared
+[writing-evaluation procedure](../standards/documentation.md#produce-and-evaluate-the-documentation),
 and groups recommended improvements into coherent batches. It may request an
 independent reader when the standard calls for one, but the main workflow
 retains responsibility for decisions and scope.
@@ -148,4 +149,4 @@ A project using the kit owns its project documentation and project-owned
 skills, including any that share `.agents/skills/`. It does not own installed
 `.openspec-kit/` content or the kit-delivered skills named in the kit README.
 Leave those kit-owned files unchanged and follow the documentation standard's
-complete [governance boundary](../standards/documentation.md#govern-documentation-work).
+complete [responsibility boundary](../standards/documentation.md#decide-documentation-responsibility).

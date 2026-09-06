@@ -191,13 +191,13 @@ flowchart LR
 - **Fact-definition ID:** `documentation-plan` (the v1 report retains this as `ruleId`).
 - **Report field:** `planning.documentationPlan`.
 - **Meaning and rationale:** Show whether the plan contains the exact Documentation Plan heading used to locate its account of durable reader-facing effects.
-- **Provenance:** Read `status.artifactPaths.design`, `design exact heading` through `schema-reported-design`; validate with `exact-documentation-plan-heading`. [Canonical source](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
+- **Provenance:** Read `status.artifactPaths.design`, `design exact heading` through `schema-reported-design`; validate with `exact-documentation-plan-heading`. [Canonical source](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan).
 - **Value shape:** `{artifactPath:string,heading:"## Documentation Plan",present:boolean}`.
 - **Possible structural outcomes:** `fact`, `unknown`, `conflict`, `deterministic_blocker`. Use only the named authoritative supplier; no cross-source precedence applies.
 - **If attention is required:** When absent, treat the required heading as missing; this fact does not prescribe how or when to correct it.
 - **Limitation:** Heading presence does not establish that documentation choices are complete, accurate, well written, or approved.
 - **Does not decide:** `quality`, `readiness`.
-- **Safe next lookup:** [canonical guidance](../../../.openspec-kit/standards/documentation.md#plan-documentation-during-a-governed-change).
+- **Safe next lookup:** [canonical guidance](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan).
 
 ### Evidence and Acceptance Plan presence
 

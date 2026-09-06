@@ -327,3 +327,32 @@ Human Acceptance 1 and 2 remain pending as separate owner observations.
   Review -> Change Execute -> this originating Change Review. The owner's
   Direction authorizes that exact bounded sequence. Human Acceptance remains
   paused until the reorganized delivery is technically stable.
+
+## Bounded Change Review recheck after Documentation reorganization
+
+The owner-authorized exception allowed the current change to add the missing
+`change-initiation` delta needed to retire its accepted three-lens scenario.
+Review compared checkpoint `a5f3f5f` with the stable corrected plan at
+`a941c54` and found the exception confined to that specification correction.
+
+- Documentation now exposes the planned `decide -> requirements -> produce
+  and verify` sequence. Governance owns universal clear communication,
+  Documentation owns durable-document responsibility, requirements, and
+  production/evaluation, and Planning owns the planning-specific
+  owner-readable contract.
+- Live consumers invoke those owners through current anchors and retain their
+  local lifecycle duties. Manage Documentation remains a thin consumer, and
+  generated governance-qualification outputs match their source.
+- The named three-lens abstraction is absent from live normative and
+  distributable consumers while focused tests preserve correctness,
+  comprehension, and document-relationship coverage. Historical evidence and
+  accepted specifications awaiting Change Complete remain unchanged.
+- Strict OpenSpec validation, generated-output checking, `git diff --check`,
+  and the focused 48-test suite pass. The broader suite remains 181/182 with
+  only the previously recorded unrelated Pi `jiti.mjs` fixture limitation.
+- The final conditional Fresh Reader rerun passed after its two guide findings
+  were corrected. It does not establish Human Acceptance.
+
+No material implementation, specification-applicability, ownership, link, or
+evidence defect remains. The reorganized delivery is technically stable.
+Human Acceptance 1 and 2 remain pending as separate owner observations.

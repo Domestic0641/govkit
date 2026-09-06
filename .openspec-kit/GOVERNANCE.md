@@ -453,5 +453,5 @@ If the communication is already clear and complete, stop. Do not create a
 worksheet, score, log, hidden draft, controlled vocabulary, or fixed response
 format; the improved communication is the result.
 
-Use the [documentation writing rules](standards/documentation.md#write-clearly-and-effectively)
+Use the [documentation writing rules](standards/documentation.md#documentation-requirements)
 for durable instructions and human guidance.

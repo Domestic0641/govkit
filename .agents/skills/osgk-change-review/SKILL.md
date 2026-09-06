@@ -66,7 +66,7 @@ not load it merely because it is listed.
   plus the roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
   delivery/plan boundary and bidirectional alignment.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
-  [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
+  [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   implementation coherence, delivered guidance, proof, and acceptance.
 - **Research, evidence, and decisions:** Apply the complete

@@ -66,7 +66,7 @@ not load it merely because it is listed.
 - The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
   [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap),
   [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
-  [documentation lenses](../../../.openspec-kit/standards/documentation.md#assess-documentation-through-three-lenses),
+  [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
   and [evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   plan, roadmap, design, documentation, and proof quality.
 - The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
@@ -147,8 +147,9 @@ with these exact values:
    For reused prerequisite evidence, apply the testing standard's
    [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.
-   Apply the documentation standard's
-   [owner-readable planning-artifact rule](../../../.openspec-kit/standards/documentation.md#make-planning-artifacts-understandable-to-their-owner).
+   Apply Planning's
+   [owner-readable planning-artifact rule](../../../.openspec-kit/standards/planning-and-exploration.md#make-planning-artifacts-understandable-to-their-owner)
+   together with the general Documentation requirements.
    Record a readability finding only for an observable owner-comprehension
    failure or a violated shared writing rule, not a style preference,
    readability score, banned-word list, or necessary technical language. Route

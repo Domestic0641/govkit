@@ -205,6 +205,34 @@ only the stated planning writes. It grants no
 implementation, external-effect, acceptance, completion, or later unnamed
 phase authority.
 
+### Make planning artifacts understandable to their owner
+
+Substantial protected planning artifacts must let the intended decision owner
+understand the practical outcome, boundaries, authority, risks, acceptance
+basis, decision being requested, protected meaning, and correction route
+without prior knowledge of Governance Kit internals.
+
+Introduce the practical problem and intended result before internal machinery
+when that helps the decision. Define necessary specialist terms before relying
+on them, use a concrete example when abstraction would otherwise hide an
+important decision or consequence, and distinguish what the owner must assess
+from implementation detail. Keep reusable safeguards with one canonical owner
+and give each planning consumer only the local context needed to act safely.
+
+Apply this requirement proportionately. A small edit already clear in context
+needs only the smallest useful evaluation. Necessary technical language is
+valid when it is explained, connected to the owner's decision, and supported
+by an example where needed. Do not impose a universal template, vocabulary,
+readability score, or a second copy of Documentation's general requirements.
+
+Change Initiate and Change Update apply Documentation's
+[producer evaluation](documentation.md#produce-and-evaluate-the-documentation)
+before presenting substantial planning artifacts. Plan Review assesses this
+planning-specific contract and the applicable general
+[Documentation requirements](documentation.md#documentation-requirements).
+An observable comprehension defect routes through the normal protected-plan
+correction process; a style preference alone does not.
+
 For every durable write, the sequence is: develop the result conversationally;
 apply the common explanation; add the protected-planning requirements when
 applicable; obtain exact owner confirmation; run any required mutation
@@ -236,7 +264,7 @@ heading or label does not prove that the plan is useful or complete.
 
 The [OpenSpec integration guide](../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy)
 explains how to use Status and schema-reported paths. The [documentation
-standard](documentation.md#plan-documentation-during-a-governed-change) owns
+standard](documentation.md#record-the-documentation-plan) owns
 the Documentation Plan. The [testing and evidence
 standard](testing-and-evidence.md#observable-evidence-and-completion) owns the
 Evidence and Acceptance Plan. Change Initiate performs these checks before its

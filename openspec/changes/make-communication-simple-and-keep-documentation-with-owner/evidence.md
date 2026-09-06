@@ -380,3 +380,99 @@ obligations remain valid.
   conclusion are invalid for the reorganized Documentation surface and its
   changed consumers. Unaffected runtime, prior implementation, roadmap, and Pi
   limitation evidence may be reused only where their basis remains unchanged.
+
+## Owner Feedback 4 delivery evidence
+
+- **Delivered architecture:** Documentation now presents one ordered system:
+  decide responsibility, apply durable-document requirements, then plan,
+  produce, evaluate, correct, and verify. Governance remains the universal
+  communication owner. Planning owns the complete planning-specific
+  owner-readable contract. Human and agent procedures share one followable
+  base, with decision-bearing state requirements limited to stateful
+  procedures.
+- **Consumer migration:** The complete design inventory was rechecked against
+  current repository search. All live standard, managed-kernel, skill, human-
+  guide, configuration, generated, and test consumers use current owners and
+  anchors. Historical OpenSpec/roadmap/improvement records and accepted specs
+  awaiting normal archive synchronization remain unchanged. `dist/` remains
+  unrelated.
+- **Generated synchronization:** `node
+  .openspec-kit/bin/generate-governance-qualification.mjs` regenerated the JSON
+  and Markdown projections from `rules.json`; the same command with `--check`
+  passed. Every Documentation `source` and `nextLookup` resolves to
+  `#record-the-documentation-plan`.
+- **Focused evidence:** `node --test tests/documentation-human-readability.test.mjs
+  tests/planning-artifact-readability.test.mjs
+  tests/simple-communication-ownership.test.mjs
+  tests/fresh-reader-conditional.test.mjs
+  tests/documentation-consumer-references.test.mjs
+  tests/procedural-writing.test.mjs tests/governance-qualification.test.mjs
+  tests/distribution-boundary.test.mjs tests/openspec-documentation.test.mjs
+  tests/outcome-preservation.test.mjs` passed 48/48. It covers the three-part
+  organization, canonical owners, live anchors, retired taxonomy, preserved
+  correctness/comprehension/relationship risks, planning fixtures, human and
+  stateful procedures, thin Manage Documentation, reusable-owner fixtures,
+  conditional Fresh Reader, generated synchronization, managed-copy size and
+  identity, and distribution boundaries.
+- **Broader evidence:** `node --test tests/*.test.mjs` passed 181/182. The sole
+  failure is the unchanged Pi temporary-fixture inability to load
+  `node_modules/jiti/lib/jiti.mjs`; the changed documentation and consumer
+  surfaces all passed. `openspec validate
+  make-communication-simple-and-keep-documentation-with-owner --strict --json`,
+  direct delta comparison, a temporary-copy Archive, and `git diff --check`
+  passed.
+- **CLI correction:** Current Apply Instructions report 33 total tasks, 18
+  previously complete and 15 correction tasks. The earlier Plan Review phrase
+  “30-task ledger” and “Twelve correction tasks” is a record arithmetic error;
+  this current CLI evidence supersedes those counts without rewriting review
+  history.
+
+### Fresh Reader for the reorganized system
+
+- **Stable basis:** Current working tree based on Plan-Reviewed checkpoint
+  `a941c54`, limited to the complete Documentation standard, Planning's new
+  owner-readable subsection, Manage Documentation's Consult/Procedure,
+  Plan Review's Documentation/Planning references, and the human management
+  guide.
+- **Audience and task:** A first-time maintainer or governed agent deciding
+  what documentation is needed, understanding its requirements, and following
+  the production/evaluation route.
+- **Questions:** The three-part flow and owner boundaries; Documentation Plan
+  and consumer-to-task behavior; human versus stateful procedure requirements;
+  producer/Fresh Reader timing and limits; Manage Documentation's unique
+  duties; link/local-duty routing; and any material confusion, omission,
+  contradiction, or duplication.
+- **Scope and runtime:** Supplied-passage comprehension and navigation only;
+  no repository-wide ownership, accepted-spec, implementation, external-fact,
+  or Human Acceptance judgment. Internal fresh-context read-only agent;
+  selected and requested `gpt-5.6-terra`, low reasoning. Actual runtime
+  identity was not independently exposed.
+- **Initial result and disposition:** The reader understood the architecture
+  and all workflow relationships but found two material guide defects: an
+  “all changed passages” sentence overstated the substantial-writing threshold,
+  and “three applicable requirements” implied an unstated taxonomy. Both were
+  accepted and corrected in the guide.
+- **Required rerun:** Because the corrected sentences were the material finding
+  surfaces, one new fresh-context reading inspected only the guide and linked
+  Documentation requirements/evaluation sections with the same audience.
+  It passed: the threshold is clear, all applicable requirements are invoked
+  without another taxonomy, and the guide remains human route orientation.
+  Its limits exclude repository-wide correctness, lifecycle/specification
+  assessment, and Human Acceptance.
+
+## Owner Feedback 4 Change Review recheck
+
+- **Reviewed checkpoint:** `a5f3f5f` against Plan-Reviewed checkpoint
+  `a941c54`; the owner-authorized `change-initiation` delta exception is
+  bounded to the accepted scenario that the corrected architecture retires.
+- **Current state:** OpenSpec preflight is healthy at 1.8.0, strict validation
+  passes, and Apply Instructions report 33/33 tasks complete.
+- **Final automated evidence:** governance-qualification `--check`, the focused
+  48-test suite, and `git diff --check` pass. The recorded 181/182 broader
+  result retains only the unchanged Pi temporary-fixture limitation.
+- **Review result:** The implementation matches the corrected plan and delta
+  applicability. Canonical ownership, live consumer links, generated outputs,
+  retired-concept coverage, planning ownership, procedural-writing separation,
+  and producer/Fresh Reader behavior are technically stable.
+- **Acceptance boundary:** This recheck establishes no Human Acceptance.
+  Human Acceptance 1 and 2 remain pending under their existing definitions.

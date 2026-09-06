@@ -3,89 +3,42 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = path => readFile(path, 'utf8');
-const paths = {
-  governance: '.openspec-kit/GOVERNANCE.md',
-  documentation: '.openspec-kit/standards/documentation.md',
-  planning: '.openspec-kit/standards/planning-and-exploration.md',
-  review: '.openspec-kit/standards/review-and-response.md',
-  initiate: '.agents/skills/osgk-change-initiate/SKILL.md',
-};
 
-test('canonical owners cover prospective documents and explanation before metadata', async () => {
-  const [governance, documentation, planning, review] = await Promise.all([
-    read(paths.governance), read(paths.documentation), read(paths.planning), read(paths.review),
+test('Documentation exposes the three responsibilities in order', async () => {
+  const text = await read('.openspec-kit/standards/documentation.md');
+  const headings = [
+    '## Decide documentation responsibility',
+    '## Documentation requirements',
+    '## Plan, produce, and evaluate documentation',
+  ].map(heading => text.indexOf(heading));
+  assert.ok(headings.every(index => index >= 0));
+  assert.deepEqual([...headings].sort((a, b) => a - b), headings);
+  assert.match(text, /What documentation is required, why, for whom, and where does it belong\?/);
+});
+test('durable writing applies Governance without copying its method', async () => {
+  const [governance, documentation] = await Promise.all([
+    read('.openspec-kit/GOVERNANCE.md'),
+    read('.openspec-kit/standards/documentation.md'),
   ]);
-  assert.match(governance, /practical result[\s\S]+metadata never substitutes/);
-  assert.match(documentation, /every new or materially revised document understandable/);
-  assert.ok(documentation.includes('Before first presenting a covered document'));
-  assert.ok(documentation.includes('the producing workflow must apply'));
-  assert.match(documentation, /agent-facing normative procedure[\s\S]+human maintainer/);
-  assert.ok(documentation.includes('conditional Fresh Reader'));
-  assert.match(documentation, /none replaces this\s+producer check/);
-  for (const pattern of [/practical recommendation/, /before-and-after/, /material\s+uncertainty/]) assert.match(planning, pattern);
-  assert.match(review, /protected-planning confirmation[\s\S]+assessment result[\s\S]+affected-surface inventory is supporting detail/);
-  assert.doesNotMatch(review, /what changes, what remains stable, affected surfaces and consequences/);
+  assert.match(governance, /Can this be rewritten in simpler language without losing necessary meaning\?/);
+  assert.match(documentation, /Governance's \[clear communication rule\]/);
+  assert.match(documentation, /Do not restate a second version/);
+  assert.doesNotMatch(documentation, /Can this be rewritten in simpler language without losing necessary meaning\?/);
 });
 
-test('Change Initiate states only its local pre-write duty and consumers retain owner links', async () => {
-  const initiate = await read(paths.initiate);
-  assert.match(initiate, /protected-planning extension[\s\S]+pre-write response duty[\s\S]+distinct from the later editorial pass/);
-  assert.match(initiate, /initiation-specific emphasis[\s\S]+linked canonical owner/);
-  assert.doesNotMatch(initiate, /changed and preserved meaning, consequences, uncertainty, owner decision, and route/);
-  const consumers = {
-    '.agents/skills/osgk-roadmap-develop/SKILL.md': /planning-and-exploration\.md#add-requirements-for-protected-planning-meaning/,
-    '.agents/skills/osgk-plan-review/SKILL.md': /documentation\.md#(?:evaluating-and-correcting-writing|make-planning-artifacts-understandable-to-their-owner)/,
-    '.agents/skills/osgk-change-review/SKILL.md': /review-and-response\.md#stage-2--assess-decide-and-route/,
-    '.agents/skills/osgk-change-update/SKILL.md': /planning-and-exploration\.md#add-requirements-for-protected-planning-meaning/,
-    '.agents/skills/osgk-manage-documentation/SKILL.md': /documentation\.md#evaluating-and-correcting-writing/,
-    '.agents/skills/osgk-change-execute/SKILL.md': /documentation\.md#evaluating-and-correcting-writing/,
-  };
-  for (const [path, pattern] of Object.entries(consumers)) assert.match(await read(path), pattern, path);
+test('human guide remains route orientation rather than a second standard', async () => {
+  const guide = await read('.openspec-kit/docs/documentation-management.md');
+  assert.match(guide, /## Manage documentation during an OpenSpec change/);
+  assert.match(guide, /## Manage documentation as standalone work/);
+  assert.match(guide, /approval/);
+  assert.match(guide, /project|Kit/);
+  assert.doesNotMatch(guide, /three lenses|Step 1:|Step 2:/);
 });
 
-test('fixtures distinguish opaque, understandable, small, and technical cases', async () => {
-  const fixture = JSON.parse(await read('tests/documentation-human-readability-fixtures.json'));
-  assert.equal(fixture.cases.length, 8);
-  for (const category of ['general-document', 'agent-instruction', 'protected-meaning-preview']) {
-    assert.ok(fixture.cases.some(item => item.category === category && item.expected === 'opaque'));
-    assert.ok(fixture.cases.some(item => item.category === category && item.expected === 'understandable'));
-  }
-  assert.ok(fixture.cases.some(item => item.id === 'small-clear'));
-  assert.ok(fixture.cases.some(item => item.id === 'technical-clear' && /OpenSpec preflight/.test(item.text)));
-});
-
-test('the contract prohibits mechanical substitutes and states structural-test limits', async () => {
-  const documentation = await read(paths.documentation);
-  const normalized = documentation.replace(/\s+/g, ' ');
-  for (const phrase of ['universal template', 'controlled vocabulary', 'readability score', 'banned-word list', 'rewrite prose automatically', 'repository-wide documentation audit']) {
-    assert.ok(normalized.includes(phrase), phrase);
-  }
-  const source = await read('tests/documentation-human-readability.test.mjs');
-  assert.match(source, /structural checks do not execute arbitrary agent workflows or prove human comprehension/);
-  // Structural checks do not execute arbitrary agent workflows or prove human comprehension.
-});
-
-test('managed copy, guide orientation, and direct distribution remain coherent', async () => {
-  const [root, template, guide, readme, distribution] = await Promise.all([
-    read('AGENTS.md'), read('.openspec-kit/templates/agents-block.md'),
-    read('.openspec-kit/docs/documentation-management.md'), read('.openspec-kit/README.md'),
-    read('.openspec-kit/distribution.txt'),
-  ]);
+test('managed kernel remains synchronized, bounded, and linked', async () => {
+  const [root, template] = await Promise.all([read('AGENTS.md'), read('.openspec-kit/templates/agents-block.md')]);
   assert.equal(root.slice(root.indexOf('<!-- BEGIN OPENSPEC GOVERNANCE KIT -->')).trimEnd(), template.trimEnd());
-  assert.ok(template.trim().split(/\s+/).length <= 450, 'managed kernel exceeds 450 words');
-  for (const retained of [
-    'Question, Feedback, or Direction', 'BUILD/CHANGE', 'OPERATE',
-    'Preserve the latest visible governed frame', 'Read full Governance', 'osgk-roadmap-develop',
-    'osgk-change-complete', 'exact-version preflight', 'complete state declaration',
-    'documentation writing', 'Return control only', 'governance footer',
-  ]) assert.ok(template.includes(retained), `managed kernel lost: ${retained}`);
-  assert.doesNotMatch(template, /Explain protected-meaning recommendations before metadata/);
-  assert.doesNotMatch(template, /define necessary technical terms/);
-  assert.doesNotMatch(template, /latest visible governed frame:/, 'managed frame must not be a compressed field chain');
-  assert.match(guide, /^# Manage documentation[\s\S]+The \[documentation standard\][\s\S]+requires new or materially revised durable documents/);
-  assert.match(guide, /prospective[\s\S]+does not trigger an audit/);
-  assert.match(guide, /instead of “apply the relevant controls before proceeding,”[\s\S]+Before changing the file/);
-  assert.match(readme, /documentation management guide/);
-  assert.match(distribution, /\.agents\/skills\/osgk-\*\//);
-  assert.doesNotMatch(distribution, /openspec-\*/);
+  assert.ok(template.trim().split(/\s+/).length <= 450);
+  assert.match(template, /GOVERNANCE\.md#clear-communication/);
+  assert.match(template, /documentation\.md#documentation-requirements/);
 });

@@ -50,7 +50,7 @@ reliable governed frame.
   Governance. Change only qualified scope; start no unapproved action.
 - Before presenting substantial communication, apply Governance's
   [clear communication rule](.openspec-kit/GOVERNANCE.md#clear-communication).
-  Apply the [documentation writing rules](.openspec-kit/standards/documentation.md#write-clearly-and-effectively)
+  Apply the [documentation writing rules](.openspec-kit/standards/documentation.md#documentation-requirements)
   and in-context evaluation to new or materially revised durable documents.
 - Return control only when the authorized action is complete, one exact owner
   decision remains, or a concrete blocker prevents safe progress. End every
