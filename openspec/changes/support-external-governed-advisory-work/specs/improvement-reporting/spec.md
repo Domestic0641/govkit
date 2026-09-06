@@ -14,12 +14,12 @@ Improvement Capture SHALL retain current repository qualification, privacy and
 fidelity checks, final same-context responsibility for the exact proposed
 capture, owner capture approval, repository writes, validation, checkpointing,
 and any separately approved draft-pull-request effect. Retaining those duties
-SHALL NOT require Codex to repeat applicable external investigation or proposal
+SHALL NOT require the presiding governed agent to repeat applicable external investigation or proposal
 development.
 
 #### Scenario: External agent develops a candidate proposal
 - **WHEN** an applicable External Governed Work Packet contains the completed investigation, alternatives, recommendation, and candidate proposal for Improvement Capture
-- **THEN** Codex verifies current local and capture-specific gaps and develops the final fidelity and approval presentation without redoing the unaffected investigation
+- **THEN** the presiding governed agent verifies current local and capture-specific gaps and develops the final fidelity and approval presentation without redoing the unaffected investigation
 
 #### Scenario: Capture responsibility remains local
 - **WHEN** the owner wants the externally developed proposal preserved
@@ -27,4 +27,4 @@ development.
 
 #### Scenario: External-first capture begins from a new opportunity
 - **WHEN** the owner starts directly with an external agent and no improvement artifact exists yet
-- **THEN** the agent develops eligible advisory content against the recorded repository checkpoint and Codex later performs normal capture routing, fidelity, and approval checks without repeating unaffected investigation
+- **THEN** the agent develops eligible advisory content against the recorded repository checkpoint and the presiding governed agent later performs normal capture routing, fidelity, and approval checks without repeating unaffected investigation

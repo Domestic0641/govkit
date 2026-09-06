@@ -5,7 +5,7 @@ Operations owns handoffs; Review owns Preflight, Stage 1 composition, and
 presiding Stage 2; Git checkpoints identify inspected repository state; and
 Markdown records preserve durable results. The missing behavior is a manual
 route for owner-operated external cognitive work that can begin either with
-Codex or directly with the external agent.
+the presiding governed agent or directly with the external agent.
 
 The earlier file-backed design confused two things. The repository checkpoint
 an external agent inspects may require ordinary owner-controlled publication.
@@ -16,7 +16,7 @@ publication, locking, or cleanup lifecycle.
 
 **Goals:**
 
-- Support equal Codex-first and external-agent-first entry for exactly
+- Support equal governed-agent-first and external-agent-first entry for exactly
   Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1,
   and Change Review Stage 1.
 - Preserve Operations as the shared procedure owner, each actual skill as the
@@ -51,9 +51,9 @@ packet production and self-check, observable admission, owner-decision reuse,
 local gap checks, affected-part reopening, and non-repetition. The five skills
 state only eligible work, retained local responsibility, and a link.
 
-### Make Codex-first output directly transferable
+### Make governed-agent-first output directly transferable
 
-When the owner asks Codex to prepare an eligible external assignment, Codex
+When the owner asks the presiding governed agent to prepare an eligible external assignment, the presiding governed agent
 performs only the current/local qualification needed to make it accurate. Its
 complete response is then the handoff: no preface, trailing explanation,
 Governance footer, owner-only commentary, or instruction to extract part of
@@ -80,7 +80,7 @@ adding another workflow owner.
 For Improvement Capture, Roadmap Develop, or Change Initiate, the proposed
 target may not yet exist as an artifact. The packet records the repository
 checkpoint used for project context, the proposed workflow and target, and the
-developed result. On return, Codex performs normal routing qualification. If
+developed result. On return, the presiding governed agent performs normal routing qualification. If
 local facts select another eligible workflow, it corrects only affected
 routing or content and preserves reusable analysis. An external recommendation
 does not establish the authoritative lifecycle route.
@@ -101,7 +101,7 @@ unclear completed-versus-local work, missing material evidence or limitations,
 and missing checkpoint or skill identity. This is a producer self-check, not a
 second reviewer or evaluation framework.
 
-Codex admits either route through observable packet content: repository,
+The presiding governed agent admits either route through observable packet content: repository,
 target or proposed target, exact checkpoint, eligible workflow, procedure and
 skill basis, workflow-specific result, completed and remaining work, evidence,
 limitations, local verification, and authority boundaries. It does not test
@@ -131,7 +131,7 @@ without redispatch or duplicated semantic review. Stage 2, records,
 corrections, acceptance, checkpoints, and authority remain local.
 
 All five workflows retain their previously settled local responsibilities.
-Codex still checks relevant HEAD, branch/worktree, dirt, unpublished commits,
+The presiding governed agent still checks relevant HEAD, branch/worktree, dirt, unpublished commits,
 versions, harness configuration, runtime/platform constraints, dependencies,
 private/generated artifacts, test capability, and project configuration when
 those facts can change the result. That remains a gap check, not permission to
@@ -143,7 +143,7 @@ and scope. The packet alone creates no authority.
 
 ## Simplicity Challenge
 
-Every remaining new mechanism directly supports manual Codex-first or
+Every remaining new mechanism directly supports manual governed-agent-first or
 external-agent-first reuse today: one shared rule, one discovery link, five
 thin consumers, one small packet, one return self-check, observable admission,
 and existing review composition. Nothing remains that versions, persists,
@@ -160,7 +160,7 @@ automation justifies no current mechanism.
   route locally and preserve unaffected work.
 - **The external agent may omit or overclaim** -> Require the small return
   self-check and admit only observable packet content.
-- **Codex may redo the work to establish confidence** -> Reopen only a named
+- **The presiding governed agent may redo the work to establish confidence** -> Reopen only a named
   missing, contradictory, local, or non-delegable element.
 - **The external agent may miss local-only facts** -> Preserve the
   proportional current/local gap check and private-state boundary.
@@ -171,7 +171,7 @@ automation justifies no current mechanism.
 
 Remove the delivered file-backed prompt transport, publication, locking, and
 cleanup instructions and their focused assertions. Add external-first
-discovery, Codex-first whole-response behavior, packet procedure basis,
+discovery, governed-agent-first whole-response behavior, packet procedure basis,
 self-check, observable admission, and two-route acceptance. Existing packets,
 five skill boundaries, review composition, and unaffected evidence remain
 usable. No data migration is required.
@@ -194,10 +194,10 @@ usable. No data migration is required.
 
 ### Managed discovery entry
 
-- **Scope element:** External-agent-first entry and the narrow Codex-first
+- **Scope element:** External-agent-first entry and the narrow governed-agent-first
   whole-response presentation exception.
 - **Audience and lasting need:** External agents need a reliable root entry;
-  Codex needs an unambiguous exception to otherwise mandatory final footers.
+  the presiding governed agent needs an unambiguous exception to otherwise mandatory final footers.
 - **Location:** `.openspec-kit/templates/agents-block.md` and the source
   repository's managed root `AGENTS.md` block, plus `.openspec-kit/GOVERNANCE.md`.
 - **Action:** UPDATE with one linked external-agent instruction and one
@@ -210,7 +210,7 @@ usable. No data migration is required.
 ### External Governed Work Packet
 
 - **Scope element:** Minimal observable procedure identity and free-form result.
-- **Audience and lasting need:** External agents and receiving Codex sessions
+- **Audience and lasting need:** External agents and receiving governed-agent sessions
   need attributable, reusable work without a typed or exhaustive schema.
 - **Location:** `.openspec-kit/docs/templates/external-governed-work-packet.md`.
 - **Action:** UPDATE with the minimal procedure basis and return self-check
@@ -220,11 +220,11 @@ usable. No data migration is required.
 
 ### Owner discovery
 
-- **Scope element:** Plain examples for Codex-first and external-agent-first use.
+- **Scope element:** Plain examples for governed-agent-first and external-agent-first use.
 - **Audience and lasting need:** Owners need to start either route without
   learning internal lifecycle architecture.
 - **Location:** `.openspec-kit/docs/getting-started.md`.
-- **Action:** UPDATE with short Codex-first and external-first examples.
+- **Action:** UPDATE with short governed-agent-first and external-first examples.
 - **References to update:** Shared Operations procedure and packet template.
 - **Proof:** In-context writing pass and focused link checks.
 

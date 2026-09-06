@@ -1,19 +1,19 @@
 ## Why
 
 Owners sometimes have access to an external advisory agent with substantially
-more reasoning capacity than the repository-operating Codex session. OSGK needs
+more reasoning capacity than the presiding governed-agent session. OSGK needs
 a governed way to reuse that agent's eligible cognitive work without making the
-owner repeat decisions or making Codex reconstruct unchanged reasoning.
+owner repeat decisions or making the presiding governed agent reconstruct unchanged reasoning.
 
 ## What Changes
 
 - Support two equal manual entry routes for exactly Improvement Capture,
   Roadmap Develop, Change Initiate, Plan Review Stage 1, and Change Review Stage
-  1: Codex-first and external-agent-first.
+  1: governed-agent-first and external-agent-first.
 - Keep Operations as the shared procedure owner and each `osgk-*` skill as the
   semantic workflow owner. Add only a small discovery route to the managed
   root `AGENTS.md` block.
-- Make a Codex-first response entirely transferable to the external agent,
+- Make a governed-agent-first response entirely transferable to the external agent,
   with no surrounding owner commentary or Governance status.
 - Let an external agent begin from a new idea with no pre-existing target
   artifact, record the repository checkpoint it used for context, follow the
@@ -72,7 +72,7 @@ apply when the actual reviewed state must become externally inspectable.
 
 Inspect the changed standards, managed `AGENTS.md` source, five skills, packet,
 guide, and delta specs. Confirm one complete procedure in Operations; thin
-discovery and consumer references; exactly five eligible workflows; Codex-first
+discovery and consumer references; exactly five eligible workflows; governed-agent-first
 whole-response purity; external-first discovery and new-idea handling; packet
 procedure basis and self-check; observable admissibility; and no prompt-
 transport Git machinery or second source of truth.
@@ -90,7 +90,7 @@ tests without a concrete dependency.
 
 Perform one integrated ownership, non-redundancy, plain-writing, and simplicity
 pass across every new or materially revised instruction. Confirm that every
-remaining mechanism is required for manual Codex-first or external-first reuse
+remaining mechanism is required for manual governed-agent-first or external-first reuse
 today. Remove anything that persists, versions, routes, locks, or cleans up the
 outbound prompt. Record corrections and the conditional Fresh Reader decision;
 do not add scoring, banned-word checks, generic lint, or another review system.
@@ -100,17 +100,17 @@ do not add scoring, banned-word checks, generic lint, or another review system.
 After implementation review is stable, perform two short observations within
 one acceptance item.
 
-For Codex-first, the owner asks Codex for an eligible external advisory
-handoff. Codex's complete response is the handoff, with no text before or after
+For governed-agent-first, the owner asks the presiding governed agent for an eligible external advisory
+handoff. The presiding governed agent's complete response is the handoff, with no text before or after
 it. The external agent follows repository instructions and returns a valid
-packet. Codex accepts the applicable work after current/local checks without
+packet. The presiding governed agent accepts the applicable work after current/local checks without
 repeating unaffected reasoning.
 
 For external-agent-first, the owner starts directly with an external agent.
 It discovers the route through root `AGENTS.md`, reads Operations and the
 actual skill, records the checkpoint and procedure basis, performs its return
-self-check, and returns a valid packet without a prior Codex-created session or
-pre-existing target artifact. Codex applies the same admissibility,
+self-check, and returns a valid packet without a prior governed-agent-created session or
+pre-existing target artifact. The presiding governed agent applies the same admissibility,
 current/local, authority, routing, and remaining-work checks.
 
 Acceptance observes direct transfer, reliable discovery, correct workflow

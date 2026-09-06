@@ -2,7 +2,7 @@
 
 ### Requirement: Owner-operated external advisory work is reusable prior work
 
-OSGK SHALL support equal Codex-first and external-agent-first entry for eligible
+OSGK SHALL support equal governed-agent-first and external-agent-first entry for eligible
 read-only cognitive work named by Improvement Capture, Roadmap Develop, Change
 Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL
 be eligible under this requirement. Operations SHALL own one shared procedure;
@@ -10,7 +10,7 @@ the named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer
 skills and the managed root `AGENTS.md` block SHALL contain only the local
 action and a reference to the shared procedure.
 
-For Codex-first entry, Codex SHALL perform only the current or local
+For governed-agent-first entry, the presiding governed agent SHALL perform only the current or local
 qualification needed to prepare an accurate assignment. Its complete response
 SHALL be the external-agent handoff, with no introduction, trailing commentary,
 Governance status, or instruction to extract part of the response. The brief
@@ -26,14 +26,14 @@ and record the exact Git checkpoint it actually inspects, read root
 `osgk-*` skill and its applicable sources, perform only eligible read-only
 work, obtain relevant owner clarification or confirmation when the workflow
 requires it, perform the shared return self-check, and return the packet. A
-prior Codex-created session or handoff SHALL NOT be required.
+prior governed-agent-created session or handoff SHALL NOT be required.
 
 For external-first Improvement Capture, Roadmap Develop, or Change Initiate,
 the proposed target MAY be absent from the repository. The packet SHALL record
 the context checkpoint, proposed workflow, proposed target or objective, and
-developed result. On receipt, Codex SHALL perform normal current workflow and
+developed result. On receipt, the presiding governed agent SHALL perform normal current workflow and
 routing qualification. When local facts require a different eligible route,
-Codex SHALL preserve reusable analysis and correct only affected routing or
+the presiding governed agent SHALL preserve reusable analysis and correct only affected routing or
 content. An external recommendation SHALL NOT establish the authoritative
 lifecycle route.
 
@@ -56,15 +56,15 @@ limitations, unresolved matters, or local checks; or missing checkpoint and
 skill identity. This SHALL be a producer self-check, not another reviewer or
 evaluation system.
 
-When the owner supplies either packet and directs continuation, Codex SHALL
+When the owner supplies either packet and directs continuation, the presiding governed agent SHALL
 check proportionately the repository, target or proposed target, exact
 checkpoint, eligible workflow, procedure and skill basis, required workflow-
 specific output, completed and remaining work, evidence, limitations, local
 verification, and authority claims. These observable facts SHALL be the
-admissibility surface. Codex SHALL NOT attempt to prove hidden reasoning or
+admissibility surface. The presiding governed agent SHALL NOT attempt to prove hidden reasoning or
 rerun the workflow merely to test whether the external agent followed it.
 
-Codex SHALL treat applicable substantive work as completed prior work and
+The presiding governed agent SHALL treat applicable substantive work as completed prior work and
 SHALL NOT repeat unchanged investigation, alternatives, architecture,
 planning, or semantic review solely because another agent performed it. It
 SHALL reopen only the affected element for a concrete mismatch, including the
@@ -74,7 +74,7 @@ environmental evidence; a missing required output; improper authority claim;
 or a materially incomplete or contradictory packet. A determination required
 to be independent or local remains local.
 
-Codex SHALL proportionately inspect relevant local HEAD, branch or worktree,
+The presiding governed agent SHALL proportionately inspect relevant local HEAD, branch or worktree,
 dirty or untracked state, unpublished commits, installed versions, harness or
 provider configuration, platform or runtime constraints, dependencies, private
 or generated artifacts, actual test capability, and project configuration when
@@ -84,7 +84,7 @@ boundary.
 
 Owner decisions recorded in an applicable packet MAY satisfy the same decision
 when the owner supplies the packet, directs continuation, and Governance
-accepts the decision source and scope. Codex SHALL NOT ask the owner to repeat
+accepts the decision source and scope. The presiding governed agent SHALL NOT ask the owner to repeat
 an unchanged decision solely because it occurred externally. The packet SHALL
 NOT manufacture authority.
 
@@ -98,13 +98,13 @@ is not externally visible, existing owner-controlled repository publication
 rules MAY apply; this procedure SHALL NOT create a special publication system
 for the prompt.
 
-#### Scenario: Codex prepares a transferable handoff
-- **WHEN** the owner asks Codex to use an external owner-operated advisory agent for an eligible workflow
-- **THEN** Codex returns one complete response intended only for the external agent and containing the brief canonical handoff
+#### Scenario: Presiding governed agent prepares a transferable handoff
+- **WHEN** the owner asks the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow
+- **THEN** the presiding governed agent returns one complete response intended only for the external agent and containing the brief canonical handoff
 
 #### Scenario: Owner starts with the external agent
 - **WHEN** the owner directly asks an external agent to perform one eligible OSGK external-advisory workflow
-- **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior Codex session
+- **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior governed-agent session
 
 #### Scenario: External-first idea has no target artifact
 - **WHEN** external-first Improvement Capture, Roadmap Develop, or Change Initiate begins from a new idea absent from the repository
@@ -112,19 +112,19 @@ for the prompt.
 
 #### Scenario: Local qualification selects another eligible route
 - **WHEN** current repository facts show that the packet's proposed route should be another of the five eligible workflows
-- **THEN** Codex corrects affected routing or content and preserves unaffected external analysis
+- **THEN** the presiding governed agent corrects affected routing or content and preserves unaffected external analysis
 
 #### Scenario: Applicable packet returns from either route
 - **WHEN** the owner supplies a complete packet for the repository, target or proposed target, and still-applicable checkpoint and directs continuation
-- **THEN** Codex checks observable admissibility and material current or local gaps, preserves applicable decisions, and continues without reconstructing completed cognitive work
+- **THEN** the presiding governed agent checks observable admissibility and material current or local gaps, preserves applicable decisions, and continues without reconstructing completed cognitive work
 
 #### Scenario: One packet element is defective
 - **WHEN** one required element is missing or contradicts current evidence in an otherwise applicable packet
-- **THEN** Codex reopens only that element and preserves unaffected work
+- **THEN** the presiding governed agent reopens only that element and preserves unaffected work
 
 #### Scenario: Packet claims unavailable authority
 - **WHEN** the packet claims Stage 2, lifecycle, mutation, acceptance, publication, or another authority the external role does not have
-- **THEN** Codex rejects that claim while preserving separable advisory work and obtains any required authority through its normal owner
+- **THEN** the presiding governed agent rejects that claim while preserving separable advisory work and obtains any required authority through its normal owner
 
 #### Scenario: Review target is not externally inspectable
 - **WHEN** formal review requires repository state that the external agent cannot inspect
@@ -151,7 +151,7 @@ commit`, in that order. The final footer SHALL use the same point-form
 presentation and order for its shared fields, omit `Approved scope`, add `Next
 recommended action`, and retain the separate `Control returned because` line.
 
-The sole presentation exception SHALL be a Codex-first response whose complete
+The sole presentation exception SHALL be a governed-agent-first response whose complete
 purpose is to transfer one qualified external-agent handoff. That response
 SHALL contain only the brief handoff required by the shared external-advisory
 procedure and SHALL omit the Governance footer and all owner-only commentary.
@@ -171,5 +171,5 @@ expand authority, or apply to any other final response.
 - **THEN** its footer preserves the same bullet-and-label presentation while applying the footer-specific field set
 
 #### Scenario: Complete response is the external-agent handoff
-- **WHEN** Codex has qualified a Codex-first external-advisory assignment and returns the transferable handoff
+- **WHEN** the presiding governed agent has qualified a governed-agent-first external-advisory assignment and returns the transferable handoff
 - **THEN** the entire response contains only that handoff and omits the Governance footer without changing any authority or qualification rule

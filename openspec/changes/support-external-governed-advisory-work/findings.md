@@ -119,3 +119,19 @@
   ran no local commands. Presiding local verification independently confirmed
   the count, unchanged delta files, OpenSpec health and validation, focused
   tests, and unrelated `dist/` boundary.
+
+## Owner correction: Name the governing role rather than one harness
+
+- **Source:** Owner feedback and confirmed Direction during Human Acceptance
+  preparation.
+- **Finding:** Newly delivered Operations, Governance, packet, guide, tests,
+  and deltas use Codex as the retained governing role even though Codex is only
+  one supported harness. The five wrapper paragraphs state a boundary but
+  should use one explicit `external agent may perform only` / `presiding
+  governed agent retains` cut.
+- **Disposition:** Accepted plan correction. Use `presiding governed agent` and
+  `governed-agent-first`; keep harness names only for harness-specific runtime
+  behavior. Clarify two Review entry provenances and three possible Stage 1
+  compositions without creating a third entry point.
+- **Route:** Change Update -> Plan Review -> Change Execute -> originating
+  Change Review. Human Acceptance remains pending.

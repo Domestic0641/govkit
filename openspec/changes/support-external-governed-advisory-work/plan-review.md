@@ -371,3 +371,39 @@ remaining outbound-prompt transport machinery. Findings 6-8 are resolved. The
 corrected plan is stable and Apply-ready for tasks 6.1-6.6, but the owner's
 instruction not to implement remains controlling. Human Acceptance 1 remains
 pending and is not inferred.
+
+## Harness-neutral governing-role correction return
+
+During Change Review, the owner identified that the delivered shared procedure,
+Governance exception, packet, guide, tests, and several deltas named Codex where
+the responsibility belongs to whichever governed agent presides. The owner
+confirmed `presiding governed agent` and `governed-agent-first`, exact in-place
+wrapper boundary paragraphs, and a shared Review clarification.
+
+Change Update replaces only role-level harness names, makes each wrapper's
+external-versus-retained cut explicit, and defines external Stage 1 as prior
+work supplied through human entry rather than a third lifecycle entry. It
+preserves exactly five eligible workflows, both manual routes, external
+read-only limits, Preflight, local gaps, Stage 2, authority, checkpoints,
+acceptance, and all harness-specific runtime rules. Tasks 7.1-7.4 carry the
+matching delivery and evidence work. This correction returns automatically to
+Plan Review and declares no stability or implementation authority.
+
+### Harness-neutral bounded recheck
+
+Plan Review classified the correction as bounded: it changes role names and
+makes an existing responsibility split explicit without adding a workflow,
+authority, effect, or new implementation mechanism. Context-integrated Stage 1
+confirmed that the five wrapper boundaries remain thin, Operations remains the
+shared procedure owner, and Review retains exactly two entry provenances while
+recognizing three Stage 1 compositions. Harness-specific runtime rules are
+unchanged.
+
+Structured Show still reports 12 delta operations and the same five complete
+`MODIFIED` requirements. Direct comparison found the new review-entry scenario
+additive to, and consistent with, the preserved accepted scenario sets. Fresh
+OpenSpec 1.8.0 admission, strict validation, and `git diff --check` pass.
+Concurrent commit `c3282d4` changes separate roadmap and improvement paths and
+does not overlap this standalone correction. The corrected plan is stable and
+Apply-ready for tasks 7.1-7.4 under the owner's already-confirmed execution
+sequence. Human Acceptance remains pending.

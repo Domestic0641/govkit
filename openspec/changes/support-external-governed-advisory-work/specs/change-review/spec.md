@@ -11,7 +11,7 @@ findings, and recommendations. The Change Review skill SHALL state this local
 eligibility and its retained responsibilities, then link to the shared
 handoff rule without copying it.
 
-Codex SHALL retain current qualification, local or runtime evidence
+the presiding governed agent SHALL retain current qualification, local or runtime evidence
 unavailable externally, Stage 2, acceptance, correction routing, records,
 checkpointing, and all governed effects. It SHALL NOT repeat an applicable
 external Stage 1 merely to reproduce the same findings.
@@ -22,7 +22,7 @@ external Stage 1 merely to reproduce the same findings.
 
 #### Scenario: Owner begins Change Review externally
 - **WHEN** the owner starts directly with an external agent against an exact inspectable completed-delivery checkpoint
-- **THEN** the returned packet may supply eligible Stage 1 work without a prior Codex-created review session or handoff
+- **THEN** the returned packet may supply eligible Stage 1 work without a prior governed-agent-created review session or handoff
 
 ## MODIFIED Requirements
 

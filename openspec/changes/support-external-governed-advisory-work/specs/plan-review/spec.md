@@ -11,7 +11,7 @@ usability, findings, and limitations. The Plan Review skill SHALL state this
 local eligibility and its retained responsibilities, then link to the shared
 handoff rule without copying it.
 
-Codex SHALL retain current Preflight applicability, local evidence unavailable
+the presiding governed agent SHALL retain current Preflight applicability, local evidence unavailable
 externally, Stage 2 disposition and routing, review records, checkpointing, and
 plan-stability decisions. It SHALL NOT repeat an applicable external Stage 1
 merely to reproduce the same findings.
@@ -22,7 +22,7 @@ merely to reproduce the same findings.
 
 #### Scenario: Owner begins Plan Review externally
 - **WHEN** the owner starts directly with an external agent against an exact inspectable complete-plan checkpoint
-- **THEN** the returned packet may supply eligible Stage 1 work without a prior Codex-created review session or handoff
+- **THEN** the returned packet may supply eligible Stage 1 work without a prior governed-agent-created review session or handoff
 
 ## MODIFIED Requirements
 
