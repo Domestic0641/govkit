@@ -575,3 +575,26 @@ scenario is omitted. Strict validation passes one of one changes. The seven
 focused documentation, review-selection, distribution, readability, trace,
 and plan-contract files pass 31 of 31 tests. `git diff --check` passes;
 untracked `dist/` remains unrelated and excluded.
+
+### External reasoning-preservation bounded Plan Review
+
+**Result:** Stable and Apply-ready for tasks 9.1-9.6.
+
+Automatic Preflight classified the correction as bounded and used context-
+integrated Verification. The plan adds one shared incorporation-fidelity rule,
+one conditional source-preservation decision, three scenarios, six delivery
+tasks, and dependent evidence and acceptance. It preserves the existing
+architecture, five-workflow boundary, authority split, entry routes, and
+roadmap trace. The simpler complete alternative of canonical incorporation
+alone does not prevent loss of expensive noncanonical source reasoning; always
+retaining packets adds unnecessary burden. Conditional preservation is the
+smallest complete result.
+
+The proposal, design, governed-work delta, tasks, and correction record agree.
+The additive delta remains applicable because no accepted governed-work
+requirement has the same name, and no accepted scenario is silently replaced.
+OpenSpec 1.8.0 admission, strict validation, 31 focused tests, and
+`git diff --check` pass. Prior proof remains applicable to unchanged behavior.
+The planned real-use record does not infer Human Acceptance, and the governed-
+agent-first observation remains pending. No Plan Review finding requires
+another correction.
