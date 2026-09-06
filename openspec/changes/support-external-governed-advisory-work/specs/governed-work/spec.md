@@ -151,12 +151,14 @@ commit`, in that order. The final footer SHALL use the same point-form
 presentation and order for its shared fields, omit `Approved scope`, add `Next
 recommended action`, and retain the separate `Control returned because` line.
 
-The sole presentation exception SHALL be a governed-agent-first response whose complete
-purpose is to transfer one qualified external-agent handoff. That response
-SHALL contain only the brief handoff required by the shared external-advisory
-procedure and SHALL omit the Governance footer and all owner-only commentary.
-The exception changes presentation only; it SHALL NOT omit qualification,
-expand authority, or apply to any other final response.
+The sole presentation exception SHALL be a governed-agent-first response whose
+complete purpose is to transfer one qualified external-agent handoff. That
+response SHALL contain only the brief handoff required by the shared external-
+advisory procedure. It SHALL begin with the prescribed external-handoff
+heading and read-only authority statement, end with the prescribed external-
+handoff marker, and omit the ordinary Governance footer and all owner-only
+commentary. The exception changes presentation only; it SHALL NOT omit
+qualification, expand authority, or apply to any other final response.
 
 #### Scenario: A governed phase begins mutation
 - **WHEN** a lifecycle skill has qualified exact mutation authority and is ready to change state
@@ -172,4 +174,4 @@ expand authority, or apply to any other final response.
 
 #### Scenario: Complete response is the external-agent handoff
 - **WHEN** the presiding governed agent has qualified a governed-agent-first external-advisory assignment and returns the transferable handoff
-- **THEN** the entire response contains only that handoff and omits the Governance footer without changing any authority or qualification rule
+- **THEN** the entire response is bounded by the prescribed external-handoff heading, read-only authority statement, and end marker and omits the ordinary Governance footer without changing any authority or qualification rule

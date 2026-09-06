@@ -407,3 +407,42 @@ Concurrent commit `c3282d4` changes separate roadmap and improvement paths and
 does not overlap this standalone correction. The corrected plan is stable and
 Apply-ready for tasks 7.1-7.4 under the owner's already-confirmed execution
 sequence. Human Acceptance remains pending.
+
+## Clear review language and marked-handoff correction return
+
+The owner confirmed two related presentation corrections. First, Review shall
+explain in ordinary language that it begins automatically or through eligible
+human input, while Stage 1 analysis may come from the presiding context, one
+qualified internally isolated reviewer after automatic entry, or applicable
+external work supplied through human entry. The analysis source is not another
+entry point or authority source, and the presiding governed agent retains the
+review's governing responsibilities.
+
+Second, a governed-agent-first response used wholly as an external handoff
+shall carry an explicit external-handoff heading, read-only/no-authority
+statement, and end marker. These external-facing boundaries replace the
+ordinary Governance lifecycle footer so the external agent receives one
+unambiguous assignment rather than owner-only lifecycle metadata.
+
+The correction preserves the approved workflow, authority, and architecture.
+It affects only existing planning artifacts and adds tasks 8.1-8.4 for the
+bounded implementation and proof. It returns automatically to Plan Review and
+does not itself declare stability or implementation authority.
+
+### Clear-language and handoff-marker bounded recheck
+
+Plan Review classifies the correction as bounded. The revised requirement now
+states the two ways review begins, the three possible sources of Stage 1
+analysis, and the responsibilities retained by the presiding governed agent in
+direct language. It does not add a review route, reviewer mode, or authority
+source. The marked handoff keeps the existing whole-response rule and replaces
+internal lifecycle metadata with external-facing start, authority, and end
+boundaries.
+
+Structured Show still reports 12 delta operations and the same five complete
+`MODIFIED` requirements. Their accepted scenarios remain present and the new
+handoff-marker detail narrows only the existing presentation exception. Fresh
+OpenSpec 1.8.0 admission, strict validation, and `git diff --check` pass. Local
+commit `b83994e` changes only separate roadmap files and does not overlap this
+change. The corrected plan is stable and Apply-ready for tasks 8.1-8.4 under
+the owner's confirmed execution direction. Human Acceptance 1 remains pending.

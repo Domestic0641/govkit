@@ -408,6 +408,23 @@ The two real owner journeys remain unobserved. Human Acceptance 1 therefore
 remains pending and must determine whole-response transfer, external-first
 discovery, valid packet return, non-repetition, and practical usability.
 
+## Clear-language and marked-handoff plan evidence
+
+The owner confirmed that Review's entry and Stage 1 explanation should use
+plain actor-and-action language and that a transferable external handoff should
+identify itself without exposing the ordinary Governance lifecycle footer.
+The corrected plan preserves two review entry routes and three possible Stage
+1 analysis sources. It adds only an external-handoff heading, read-only/no-
+authority statement, and end marker to the existing whole-response handoff.
+
+OpenSpec 1.8.0 Doctor reported a healthy repository root. Strict validation
+passed one of one changes, Structured Show retained 12 delta operations and
+five complete `MODIFIED` requirements, and `git diff --check` passed. Direct
+inspection confirmed that the affected accepted scenarios remain explicit.
+Local commit `b83994e` is limited to unrelated roadmap files, and untracked
+`dist/` remains excluded. Implementation evidence and Human Acceptance remain
+pending.
+
 ### Harness-neutral correction Change Review
 
 **Result:** Supported within tested conditions; no material review finding.

@@ -46,3 +46,10 @@
 - [x] 7.2 Revise the existing external-advisory paragraph in each of the five wrapper skills in place. State the exact cognitive work the external agent may perform and the qualification, authority, mutation, record, checkpoint, acceptance, and lifecycle responsibilities retained by the presiding governed agent. Add no wrapper section and copy no shared transport or admission procedure.
 - [x] 7.3 Clarify in Review's shared entry rule that automatic and human are the two entry provenances, internal isolation is an automatic-entry Stage 1 mode, and external advisory is prior Stage 1 work supplied through human entry. Preserve existing Preflight, Stage 2, source attribution, local-gap, non-redispatch, and authority behavior.
 - [x] 7.4 Update focused tests and evidence, repeat direct applicability and strict validation, and prepare exact before/after and placement rationale for the owner. Reopen Human Acceptance wording only to replace harness-specific role names; do not infer acceptance.
+
+## 8. Clarify review composition and mark the transferable handoff
+
+- [ ] 8.1 Rewrite the shared Review entry explanation in ordinary language while preserving exactly two entry routes, the three eligible sources of Stage 1 analysis, and all presiding-agent responsibilities.
+- [ ] 8.2 Make Operations prescribe an `External Governed Advisory Handoff` heading, a read-only/no-authority statement, and an `End of External Governed Advisory Handoff` marker for governed-agent-first transfer. Keep the ordinary Governance footer out of that response.
+- [ ] 8.3 Update Governance's narrow presentation exception, focused tests, owner guidance where needed, and evidence. Run the affected documentation and review checks, strict OpenSpec validation, direct delta applicability comparison, and `git diff --check`.
+- [ ] 8.4 Prepare exact before/after text and placement rationale for the owner. Preserve Human Acceptance 1 as pending and do not infer external-agent comprehension from source checks.

@@ -13,8 +13,10 @@ owner repeat decisions or making the presiding governed agent reconstruct unchan
 - Keep Operations as the shared procedure owner and each `osgk-*` skill as the
   semantic workflow owner. Add only a small discovery route to the managed
   root `AGENTS.md` block.
-- Make a governed-agent-first response entirely transferable to the external agent,
-  with no surrounding owner commentary or Governance status.
+- Make a governed-agent-first response entirely transferable to the external
+  agent. Give it a prescribed external-handoff heading, authority statement,
+  and end marker, with no surrounding owner commentary or ordinary Governance
+  footer.
 - Let an external agent begin from a new idea with no pre-existing target
   artifact, record the repository checkpoint it used for context, follow the
   named skill, self-check its return, and produce the same External Governed
@@ -48,8 +50,9 @@ None.
   including a new candidate objective, while retaining local roadmap authority.
 - `change-initiation`: Accept externally developed planning for a new idea
   while retaining local route qualification and planning admission.
-- `governed-review`: Admit external Stage 1 work as prior work without changing
-  presiding Stage 2 ownership.
+- `governed-review`: Explain plainly that review has two ways to begin and
+  three possible sources of Stage 1 analysis, without changing presiding Stage
+  2 ownership.
 - `plan-review`: Define eligible external Plan Review Stage 1 work and retained
   local responsibilities.
 - `change-review`: Define eligible external Change Review Stage 1 work and

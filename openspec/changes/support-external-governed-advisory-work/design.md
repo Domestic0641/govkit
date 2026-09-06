@@ -51,13 +51,19 @@ packet production and self-check, observable admission, owner-decision reuse,
 local gap checks, affected-part reopening, and non-repetition. The five skills
 state only eligible work, retained local responsibility, and a link.
 
-### Make governed-agent-first output directly transferable
+### Mark governed-agent-first output as one transferable handoff
 
 When the owner asks the presiding governed agent to prepare an eligible external assignment, the presiding governed agent
 performs only the current/local qualification needed to make it accurate. Its
 complete response is then the handoff: no preface, trailing explanation,
 Governance footer, owner-only commentary, or instruction to extract part of
 the response.
+
+The handoff begins with the prescribed `External Governed Advisory Handoff`
+heading and a short statement that the whole response is the external agent's
+read-only assignment. It ends with the prescribed `End of External Governed
+Advisory Handoff` marker. These external-facing boundaries replace the
+ordinary Governance footer; they do not add lifecycle status or authority.
 
 The handoff stays brief. It names the workflow, repository, exact checkpoint,
 target, root `AGENTS.md`, the repository's external-advisory route, the
@@ -140,6 +146,14 @@ repeat external analysis.
 Owner decisions recorded in the packet may be reused when the owner supplies
 the packet, directs continuation, and Governance accepts the decision source
 and scope. The packet alone creates no authority.
+
+Describe Review's composition in ordinary actor-and-action language. Review
+can begin automatically after completed governed work or through eligible
+human input. Stage 1 analysis can be performed in the presiding context, by a
+qualified internally isolated reviewer after automatic entry, or externally
+and then supplied by the owner through human entry. Those analysis sources do
+not create additional review entry points or transfer the presiding governed
+agent's Stage 2 responsibilities.
 
 ## Simplicity Challenge
 

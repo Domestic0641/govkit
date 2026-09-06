@@ -52,14 +52,15 @@ The owning wrapper SHALL run the applicable rigor, two stages, records, and
 convergence rules and MAY produce review-owned findings, recommendations,
 dispositions, and checkpoints.
 
-Review SHALL retain exactly two entry provenances: automatic entry from a
-completed governed mutation and human entry from eligible owner input. An
-internally isolated reviewer SHALL be a Stage 1 mode selected after eligible
-automatic entry, not another entry point. Owner-operated external Stage 1 work
-SHALL be prior work supplied through human entry, not another lifecycle entry
-or authority source. Stage 1 substance MAY therefore come from the presiding
-governed agent, one qualified internally isolated reviewer, or applicable
-owner-operated external prior work, subject to the entry and mode rules below.
+Review SHALL begin in exactly one of two ways: automatically after completed
+governed work, or through eligible human input. Stage 1 analysis MAY be
+performed in the presiding context, by one qualified internally isolated
+reviewer after automatic entry, or by an owner-operated external agent whose
+work the owner supplies through human entry. The internal and external sources
+of Stage 1 analysis SHALL NOT create additional review entry points or
+authority. The presiding governed agent SHALL retain Preflight, Stage 2,
+records, correction routing, acceptance, checkpointing, and lifecycle
+authority.
 
 Preflight SHALL record `human` provenance. Supplied Feedback or Direction SHALL
 enter Stage 2 directly under its original source. Stage 1 SHALL inspect the
