@@ -686,3 +686,57 @@ qualification, incorporation, source preservation, and non-repetition. It does
 not satisfy the pending governed-agent-first observation, the simple-result
 non-retention observation, owner usability judgment, or explicit Human
 Acceptance decision. Those remain the acceptance gate.
+
+## Human Acceptance 1 decision
+
+**Status:** Passed by explicit owner decision.
+
+The owner accepted Human Acceptance 1 after considering evidence for each
+acceptance condition. The governed-agent-first Change Initiate journey showed
+that a whole-response handoff and complete external packet could become a
+governed OpenSpec plan while the presiding agent performed current and local
+qualification without repeating the external architecture work. Independent
+Plan Review preserved the external result and corrected only two local
+Governance issues.
+
+The external-agent-first Roadmap Develop journey at checkpoint `c6a82de`
+showed direct discovery, eligible read-only strategy work, packet return,
+local qualification, durable incorporation, and reuse without repeating the
+architecture research, portfolio comparison, or strategic reasoning.
+
+The owner also confirmed both proportional preservation paths. The substantial
+Roadmap Develop packet remains a linked, attributed, checkpoint-bound,
+noncanonical source because its useful reasoning would otherwise be lost. The
+later Change Initiate result required no redundant retained packet because its
+material architecture, alternatives, boundaries, proof strategy, non-goals,
+and acceptance reasoning remained recoverable from the normal owning plan and
+review artifacts. The only substantive divergences were visible, bounded Plan
+Review corrections required by local lifecycle authority.
+
+Across both observations, external work remained advisory and read-only;
+mutation, routing, review, lifecycle, and acceptance authority remained local.
+The route required no prompt file, transport commit, special publication,
+packet registry, semantic comparison, fidelity score, transcript archive, or
+additional lifecycle phase. The owner therefore determined that the routes
+are usable, applicable reasoning is reused without unnecessary repetition,
+and substantial versus simple results are preserved proportionately.
+
+**Result:** Human Acceptance 1 passes. All planned Automated Evidence and
+Human Acceptance gates are satisfied, no material Change Review finding
+remains unresolved, and the reviewed delivery is eligible for Change Complete.
+This acceptance grants no completion, synchronization, archive, publication,
+deployment, or external-effect authority.
+
+### Acceptance record validation
+
+Fresh exact-version admission resolved `@fission-ai/openspec@1.8.0`, reported a
+healthy Doctor result, and passed the Status, Apply-instructions, and
+Archive-instructions contracts. `openspec status --change
+support-external-governed-advisory-work --json` reports all 38 nested tasks
+complete. Direct delta inventory remained available for the already reviewed
+archive-applicability result.
+
+`openspec validate support-external-governed-advisory-work --strict --json`
+passes. The seven focused test files pass all 32 tests, and `git diff --check`
+passes. The acceptance record changes only `findings.md` and `evidence.md`;
+untracked `dist/` remains unrelated and excluded.

@@ -178,3 +178,23 @@
   record authority only. Exact owner confirmation is required for Change
   Update -> Plan Review -> Change Execute -> originating Change Review.
   Human Acceptance remains pending.
+
+## Owner decision: Human Acceptance 1 passes
+
+- **Source:** Explicit owner decision during Change Review after the evidence
+  presentation.
+- **Decision:** The owner accepts Human Acceptance 1. The governed-agent-first
+  and external-agent-first routes are usable; external work remained read-only
+  and appropriately bounded; applicable reasoning was reused without
+  unnecessary repetition; and substantial versus simple results were
+  preserved proportionately.
+- **Evidence basis:** The owner considered the governed-agent-first Change
+  Initiate journey, the external-agent-first Roadmap Develop journey, packet
+  completeness and reuse, both proportional preservation paths, the absence of
+  prompt-transport or second-governance machinery, and the stable Change
+  Review evidence.
+- **Disposition:** Accepted. Human Acceptance 1 passes, no review finding
+  remains open, and the reviewed delivery is eligible for Change Complete.
+- **Authority boundary:** This decision accepts the reviewed delivery. It does
+  not itself authorize specification synchronization, archive, publication,
+  deployment, or another external effect.
