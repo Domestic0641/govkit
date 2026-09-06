@@ -248,3 +248,55 @@ checkpoint; and, on cancellation or failure, stop and require an exact cleanup
 checkpoint that removes only the stale file. Change Update applies that packet
 and returns it to Plan Review; implementation remains unauthorized until that
 review declares the corrected plan stable.
+
+## Corrected publication and cleanup Plan Review
+
+### Preflight
+
+- **Entry:** Automatic Change Update return, followed by an owner-supplied
+  External Governed Work Packet and direction to continue.
+- **Review target:** `7a3b4f040a7672971397d283465652252f99fb5f`.
+- **Transport:** `58710ce95cddf07d40ddd03c1247fcd1ca1499ed`, a direct child that adds only
+  `EXTERNAL_AGENT_HANDOFF.md` and leaves the target immutable.
+- **Coverage and rigor:** Effectively new Focused review of the corrected
+  publication, checkpoint-topology, and finite-cleanup meaning. The external
+  owner-operated agent performed substantive read-only Stage 1; the presiding
+  context retained applicability, local evidence, Stage 2, records, and
+  stability.
+- **Applicability and local gap check:** The packet names the correct workflow,
+  repository, target, and checkpoint. Local `HEAD` and `origin/main` both
+  resolve to the transport commit; its parent is the reviewed target; their
+  only diff is the handoff file. The worktree has only unrelated untracked
+  `dist/`. A fresh fetch and remote-head query agree. OpenSpec 1.8.0 Doctor is
+  healthy, Status reports the complete seven-delta plan, and strict validation
+  passes. No local-only fact changes an external conclusion.
+- **Archive applicability:** The seven deltas remain uniquely named `ADDED`
+  requirements with their complete scenario sets. The correction changes no
+  accepted requirement through omission or partial modification.
+
+### External Stage 1 result
+
+The external packet reported **No material Review Finding**. It found the plan
+aligned with the owner objective and coherent as one change; considered the
+publication safeguards, immutable-target/child-transport topology, and finite
+cleanup route complete at planning level; found the remaining tasks bounded;
+and judged the evidence proportional. It compared the simpler conditional
+chat/file alternative and retained the single file-backed route because the
+owner's observed interface could not transfer chat reliably and one path avoids
+another selection rule. The source was an external owner-operated advisory
+agent, not an internally isolated reviewer. Its limitations were GitHub-visible
+state only, no local command execution, no implementation of tasks 6.1-6.3,
+and no observation yet of returned-result preservation, cleanup, or Human
+Acceptance.
+
+### Stage 2
+
+Stage 2 accepts the no-finding result. Current local evidence confirms packet
+applicability and exposes no contradictory conclusion. Findings 3-5 are
+resolved by the confirmed and now coherent plan; no further Change Update is
+required. The plan is stable and Apply-ready for tasks 6.1-6.3. Earlier proof
+remains valid only for unaffected behavior; the corrected publication and
+cleanup behavior still requires its focused implementation checks and later
+real-use observation. Human Acceptance 1 remains pending and is not inferred.
+Plan stability grants no implementation authority beyond the owner's separately
+qualified Execute direction.
