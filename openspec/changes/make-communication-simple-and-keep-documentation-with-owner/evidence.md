@@ -342,3 +342,41 @@ Only Automated Evidence 2 and 6 changed. The earlier 50/50 focused result,
 182/183 full-suite result and unrelated Pi limitation, implementation mapping,
 accepted-spec applicability, roadmap alignment, and Human Acceptance
 obligations remain valid.
+
+## Owner Feedback 4 assessment evidence
+
+- **Repository state:** The worktree was clean on `main`; local `HEAD` and
+  `origin/main` were `2589c1b4d16f51fdc36ce1ce42389a91a85384f6`.
+  Its parent is the reviewed correction checkpoint
+  `aaf546cca1993d797d54fb36cbb4e879e453abdd`; the successor adds only
+  `dist/osgk-release.tar.gz`, which is unrelated to this correction.
+- **Runtime:** `node .openspec-kit/bin/openspec-preflight.mjs --change
+  make-communication-simple-and-keep-documentation-with-owner` passed with
+  exact OpenSpec 1.8.0 and a healthy repository. Structured Status and Apply
+  Instructions report complete planning and 18/18 completed tasks.
+- **Accepted-behavior evidence:** `openspec/specs/documentation-management/spec.md`
+  requires the three lenses in the shared writing and standalone assessment
+  contracts. `openspec/specs/change-initiation/spec.md` contains the scenario
+  “Documentation planning needs all three lenses.” The active delta preserves
+  rather than retires that behavior.
+- **Ownership evidence:** Documentation contains the named three-lens,
+  planning-artifact, agent-facing procedure, generic clarity, planning, and
+  evaluation sections. Plan Review links directly to Documentation's planning
+  section. Governance already owns the universal clear-communication method.
+- **Live-consumer evidence:** The current-worktree search found active
+  consumers across the managed kernel, Governance, Documentation and Planning
+  standards, documentation map and human entry points, eight lifecycle/support
+  skills, governance-qualification source and generated outputs, accepted
+  specs, current change records/deltas, and focused documentation, Fresh
+  Reader, planning-readability, and ownership tests. Archived change and
+  roadmap records were classified as historical evidence and excluded from
+  the live-consumer migration contract.
+- **Boundary and alternatives:** A heading-only rewrite is insufficient
+  because it preserves duplicated ownership and the obsolete taxonomy. A
+  multi-standard split adds ownership and navigation complexity without an
+  independent outcome. One reorganized Documentation standard plus a narrow
+  Planning-owned planning contract is the minimum complete Item 4 correction.
+- **Evidence consequence:** The prior Fresh Reader pass and technical-stability
+  conclusion are invalid for the reorganized Documentation surface and its
+  changed consumers. Unaffected runtime, prior implementation, roadmap, and Pi
+  limitation evidence may be reused only where their basis remains unchanged.

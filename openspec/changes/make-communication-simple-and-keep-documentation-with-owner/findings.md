@@ -282,3 +282,48 @@ No changed delta, accepted-spec applicability claim, roadmap relationship, or
 unrelated evidence assumption was invalidated. No new material finding is
 exposed. The delivery is technically stable within the recorded Pi limitation.
 Human Acceptance 1 and 2 remain pending as separate owner observations.
+
+## Owner Feedback 4: Reorganize Documentation around one mental model
+
+- **Source:** Owner Feedback and exact correction Direction before Human
+  Acceptance.
+- **Observation:** The corrected prose remains difficult to understand as one
+  system because Documentation mixes the decision about what to document, the
+  requirements for durable documents, and the production/evaluation process.
+  The owner directed the standard toward the sequence `decide -> apply
+  requirements -> produce and verify`, with one normative owner per rule.
+- **Verified protected-meaning impact:** Accepted `documentation-management`
+  behavior and `change-initiation` scenarios explicitly require the named
+  three-lens abstraction. Documentation currently owns planning-specific
+  readability, Plan Review directly invokes it, and the agent-procedure rule
+  applies only to agent-facing procedures. Retiring the taxonomy, moving the
+  planning contract to Planning, and extending the general procedure contract
+  to human procedures therefore change protected specification and ownership
+  meaning. A heading-only implementation correction would leave the accepted
+  behavior and live consumers contradictory.
+- **Response class and disposition:** Accept as blocking now; plan correction.
+  The correction is required for the existing Item 4 outcome and has no
+  independently useful result, separate risk, or separate acceptance path.
+  Keep it in this change.
+- **Preserved meaning:** Governance remains the sole universal communication
+  owner; Documentation remains the single durable-document standard and keeps
+  reusable knowledge with one owner; producer evaluation remains mandatory for
+  covered writing; Fresh Reader remains conditional; Feedback alone grants no
+  edit authority; Human Acceptance 1 and 2 remain pending; no new lifecycle,
+  registry, checklist, review stage, or split standard is introduced.
+- **Changed meaning:** Documentation will be organized as documentation
+  responsibility, documentation requirements, then planning/production/
+  evaluation. Assessment will invoke all applicable requirements without a
+  separate three-lens taxonomy. Planning will own planning-specific protected
+  owner-readable meaning. General procedural writing will cover human and
+  agent procedures, with only state-source and uncertainty handling retained
+  as an agent/stateful extension. Live consumers, machine-readable locators,
+  generated outputs, delta specs, tests, and guides will point to the resulting
+  canonical owners and retain only their local duties.
+- **Roadmap effect:** No roadmap-layer effect. Item 4's objective, identity,
+  sequence, dependencies, boundary, status, and acceptance intent remain
+  unchanged.
+- **Route:** Finish this review-record checkpoint, then Change Update -> Plan
+  Review -> Change Execute -> this originating Change Review. The owner's
+  Direction authorizes that exact bounded sequence. Human Acceptance remains
+  paused until the reorganized delivery is technically stable.
