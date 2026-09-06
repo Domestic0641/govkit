@@ -11,20 +11,27 @@ completed delivery. A manual review request authorizes review findings,
 recommendations, records, and checkpointing only; it does not authorize a
 roadmap, plan, delivery, acceptance, or completion mutation.
 
-These are the two review entry points:
+Review can begin in only two ways:
 
-- **Automatic entry:** a completed governed mutation returns directly to its
-  owning review.
-- **Human entry:** eligible Feedback, Direction, comments, or a review request
-  enters the owning review's Stage 2 under its original source and qualified
-  authority. Human input is not converted into a Stage 1 finding.
+- **Automatic:** completed governed work goes directly to its owning review.
+- **Human:** a person supplies eligible feedback, direction, comments, a review
+  request, or applicable external review work. Human feedback and direction go
+  to Stage 2 under their original source; they are not relabeled as Stage 1
+  findings.
 
-Owner-operated external Stage 1 work is not a third lifecycle entry point. It
-is prior work supplied through human entry. Likewise, an internally isolated
-reviewer is a Stage 1 mode selected after eligible automatic entry, not an
-entry point. Stage 1 substance may therefore come from the presiding governed
-agent, one qualified internally isolated reviewer, or applicable owner-operated
-external prior work, subject to the entry and mode rules below.
+Who performs the Stage 1 analysis does not create another way to begin review.
+That analysis may come from:
+
+- the presiding governed agent;
+- one qualified internally isolated reviewer, when selected after automatic
+  entry; or
+- an owner-operated external agent, whose completed work the owner supplies
+  through human entry.
+
+The presiding governed agent still owns Preflight, Stage 2, review records,
+correction routing, acceptance, checkpointing, and lifecycle authority. An
+internal or external reviewer supplies analysis; it does not gain those
+responsibilities.
 
 Preflight records one of those provenance values from the qualified route.
 Only a frozen mutation handoff is `automatic`; repository state, target

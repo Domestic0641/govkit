@@ -49,7 +49,7 @@
 
 ## 8. Clarify review composition and mark the transferable handoff
 
-- [ ] 8.1 Rewrite the shared Review entry explanation in ordinary language while preserving exactly two entry routes, the three eligible sources of Stage 1 analysis, and all presiding-agent responsibilities.
-- [ ] 8.2 Make Operations prescribe an `External Governed Advisory Handoff` heading, a read-only/no-authority statement, and an `End of External Governed Advisory Handoff` marker for governed-agent-first transfer. Keep the ordinary Governance footer out of that response.
-- [ ] 8.3 Update Governance's narrow presentation exception, focused tests, owner guidance where needed, and evidence. Run the affected documentation and review checks, strict OpenSpec validation, direct delta applicability comparison, and `git diff --check`.
-- [ ] 8.4 Prepare exact before/after text and placement rationale for the owner. Preserve Human Acceptance 1 as pending and do not infer external-agent comprehension from source checks.
+- [x] 8.1 Rewrite the shared Review entry explanation in ordinary language while preserving exactly two entry routes, the three eligible sources of Stage 1 analysis, and all presiding-agent responsibilities.
+- [x] 8.2 Make Operations prescribe an `External Governed Advisory Handoff` heading, a read-only/no-authority statement, and an `End of External Governed Advisory Handoff` marker for governed-agent-first transfer. Keep the ordinary Governance footer out of that response.
+- [x] 8.3 Update Governance's narrow presentation exception, focused tests, owner guidance where needed, and evidence. Run the affected documentation and review checks, strict OpenSpec validation, direct delta applicability comparison, and `git diff --check`.
+- [x] 8.4 Prepare exact before/after text and placement rationale for the owner. Preserve Human Acceptance 1 as pending and do not infer external-agent comprehension from source checks.

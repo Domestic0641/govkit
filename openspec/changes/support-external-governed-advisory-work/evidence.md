@@ -425,6 +425,62 @@ Local commit `b83994e` is limited to unrelated roadmap files, and untracked
 `dist/` remains excluded. Implementation evidence and Human Acceptance remain
 pending.
 
+## Clear-language and marked-handoff delivery evidence
+
+**Result:** Supported within tested conditions; Human Acceptance remains
+pending.
+
+Review and Response now says directly that review begins automatically or
+through human input. It separately lists the three possible sources of Stage 1
+analysis and states the responsibilities that remain with the presiding
+governed agent. Operations now owns the exact external-facing handoff heading,
+read-only/no-authority statement, and end marker. Governance applies that
+structure only to a response used wholly as the handoff and continues to omit
+the ordinary lifecycle footer and owner-only commentary. Getting Started tells
+the owner what those visible boundaries mean.
+
+The in-context writing check found the revised order easier to follow: how
+review begins, who may supply Stage 1 analysis, then who retains authority. The
+handoff instruction places its purpose and authority boundary before the
+assignment content and its end marker after it. Operations remains the one
+owner of the exact structure; Governance and Getting Started summarize only
+their local consequence.
+
+An independent read-only Fresh Reader received only the stable passages and
+five comprehension questions using the required `gpt-5.6-terra`, low request
+with no inherited conversation; actual runtime identity was not independently
+exposed. It correctly identified two review starts, all three Stage 1 analysis
+sources, no new entry or authority source, every retained presiding-agent
+responsibility, the exact handoff boundary elements, and exclusion of the
+ordinary Governance footer. It found no material comprehension failure. This
+checks only the supplied text, not actual external-agent behavior.
+
+The seven focused documentation, review-selection, distribution, and trace
+test files passed 30 of 30 tests. Strict OpenSpec validation passed one of one
+changes. Structured Show retains 12 delta operations and five complete
+`MODIFIED` requirements; direct inspection confirms their accepted scenarios
+remain explicit. `git diff --check` passed. Unrelated local roadmap commit
+`b83994e` and untracked `dist/` remain outside this delivery. Human Acceptance
+1 still requires the real external-first observation and is not inferred.
+
+### Clear-language and marked-handoff Change Review
+
+**Result:** Supported within tested conditions; no material review finding.
+
+Bounded Change Review compared delivery `c39437a` with stable plan `5d705e0`.
+The implementation preserves the two entry routes and three Stage 1 analysis
+sources, makes no reviewer an authority source, and leaves all presiding-agent
+responsibilities explicit. Operations owns the exact transferable structure;
+Governance contains only the narrow exception; Getting Started describes the
+owner-visible result; and the focused test protects those relationships.
+
+All 32 tasks are complete. The seven focused files pass 30 of 30 tests, strict
+OpenSpec validation passes, Structured Show remains at 12 delta operations and
+five complete `MODIFIED` requirements, and `git diff --check` passes. The Fresh
+Reader found no material comprehension problem. Unrelated roadmap work and
+untracked `dist/` affect no reviewed claim. The delivery is stable for the
+still-pending Human Acceptance 1; review does not infer that acceptance.
+
 ### Harness-neutral correction Change Review
 
 **Result:** Supported within tested conditions; no material review finding.

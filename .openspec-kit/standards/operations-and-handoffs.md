@@ -57,7 +57,22 @@ For governed-agent-first work, the presiding governed agent performs only the
 current or local qualification needed to prepare an accurate assignment. Its
 complete response is the brief handoff, with no introduction, trailing
 commentary, Governance status, or instruction to extract part of the response.
-The handoff:
+Use this exact outer structure so the external agent can tell what belongs to
+its assignment:
+
+```markdown
+# External Governed Advisory Handoff
+
+This entire response is the assignment for the external advisory agent. It
+permits only read-only advisory work and grants no lifecycle, mutation,
+acceptance, or publication authority.
+
+<brief handoff content>
+
+— End of External Governed Advisory Handoff —
+```
+
+The brief handoff content:
 
 - names the workflow, target, repository, and exact externally inspectable Git
   checkpoint;

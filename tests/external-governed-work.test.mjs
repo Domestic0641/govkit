@@ -50,8 +50,11 @@ test('review composition and owner discovery link to the shared owner', async ()
   const rootAgents = await readFile('AGENTS.md', 'utf8');
   assert.match(review, /##* Compose owner-operated external Stage 1 work/);
   assert.match(review, /without internal redispatch or repeated semantic review/);
-  assert.match(review, /not a third lifecycle entry point/);
-  assert.match(review, /internally isolated[\s\S]*Stage 1 mode[\s\S]*not an\s+entry point/);
+  assert.match(review, /Review can begin in only two ways/);
+  assert.match(review, /Who performs the Stage 1 analysis does not create another way to begin review/);
+  assert.match(review, /internally isolated reviewer[\s\S]*selected after automatic\s+entry/);
+  assert.match(review, /external agent[\s\S]*owner supplies[\s\S]*through human entry/);
+  assert.match(review, /presiding governed agent still owns Preflight, Stage 2/);
   assert.match(gettingStarted, /Develop roadmap X using an\s+external owner-operated advisory/);
   assert.match(gettingStarted, /templates\/external-governed-work-packet\.md/);
   assert.match(gettingStarted, sharedLink);
@@ -86,6 +89,11 @@ test('both entry routes avoid prompt transport machinery', async () => {
   assert.match(gettingStarted, /You can start with the presiding governed agent/);
   assert.match(gettingStarted, /start directly with the external agent/);
   assert.match(governance, /sole presentation exception[\s\S]*qualified governed-agent-first response/);
+  assert.match(operations, /^# External Governed Advisory Handoff$/mu);
+  assert.match(operations, /This entire response is the assignment for the external advisory agent/);
+  assert.match(operations, /read-only advisory work[\s\S]*no lifecycle, mutation,\s+acceptance, or publication authority/);
+  assert.match(operations, /— End of External Governed Advisory Handoff —/);
+  assert.match(governance, /no ordinary Governance footer/);
   for (const name of eligible) {
     const skill = await readFile(`.agents/skills/${name}/SKILL.md`, 'utf8');
     assert.match(skill, /external agent may perform only/i);

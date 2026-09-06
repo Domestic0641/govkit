@@ -38,8 +38,10 @@ or a concrete blocker prevents safe progress.
 
 You can start with the presiding governed agent: “Develop roadmap X using an
 external owner-operated advisory agent.” Its complete response is a short
-handoff that you send to the external agent. It identifies the workflow and
-exact repository checkpoint without writing or publishing the prompt.
+handoff that you send to the external agent. A dedicated heading, read-only
+authority statement, and end marker show exactly what belongs to the
+assignment. It identifies the workflow and exact repository checkpoint without
+writing or publishing the prompt or including the ordinary Governance footer.
 
 You can also start directly with the external agent. Ask it to inspect the
 repository at an exact checkpoint and follow the external-advisory route in

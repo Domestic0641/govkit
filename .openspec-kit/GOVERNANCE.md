@@ -374,10 +374,11 @@ Then add:
 
 The sole presentation exception is a qualified governed-agent-first response
 used wholly as an owner-operated external-agent handoff under Operations'
-shared external-advisory procedure. That response contains only the brief
-handoff: no footer, owner-only commentary, or instruction to extract part of
-it. This changes presentation only; it omits no qualification and grants no
-authority.
+shared external-advisory procedure. That response contains only the prescribed
+external-handoff heading, read-only authority statement, brief handoff, and end
+marker. It contains no ordinary Governance footer, owner-only commentary, or
+instruction to extract part of the response. This changes presentation only;
+it omits no qualification and grants no authority.
 
 The footer omits `Approved scope`; keep each value and the control-return
 reason to one concise line. It reports the frame but activates no phase,
