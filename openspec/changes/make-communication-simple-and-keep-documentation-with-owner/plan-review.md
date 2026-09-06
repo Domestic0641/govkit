@@ -77,3 +77,31 @@ Review Finding 1 is **accepted as a blocking plan correction**. The current word
 ## Stable result
 
 **Ready.** Review Findings 1 and 2 are resolved. The complete plan is coherent, roadmap-aligned, minimum-sufficient, owner-readable, strictly valid, and Apply-ready. Review authorizes no execution; `osgk-change-execute make-communication-simple-and-keep-documentation-with-owner` requires separate current Direction and must satisfy Task 1.1's overlap and applicability prerequisite before editing the shared Roadmap Develop surface.
+
+## Owner Feedback after stability
+
+### Feedback Item 1 — Make the simplicity question direct and project-neutral
+
+- **Source and checkpoint:** Owner Feedback against stable plan `22f122355cee3bd5dfc8008b048d6b73b1d6b124`, followed by explicit Direction to proceed.
+- **Feedback:** The plan should prominently ask whether the material can be rewritten in simpler language, because that direct prompt has worked in practice. Its terminology challenge should cover specialist language across projects that use the kit, including kit maintenance, rather than centering internal governance terminology.
+- **Assessment:** Accepted as a bounded plan correction. The plan already contains both ideas indirectly, but the direct question is not prominent and the main terminology example is narrower than the roadmap's installed-project scope.
+- **Correction:** Make “Can this be rewritten in simpler language without losing necessary meaning?” the primary producer question. Apply the terminology check to specialist, technical, domain, project-specific, and internal governance language; ask whether each term is necessary and understandable and whether the concrete action, condition, consequence, or decision is clearer.
+- **Preserved meaning:** Necessary terminology remains allowed; simplification must preserve necessary meaning; the enforcement chain, canonical owners, documentation architecture, review roles, conditional Fresh Reader, authority, evidence, acceptance, roadmap status, and non-goals remain unchanged.
+- **Affected paths:** Existing proposal, governed-work and documentation-management deltas, design, tasks, and this review record.
+- **Route:** Owner-authorized Change Update followed by automatic bounded Plan Review.
+
+## Bounded review of Feedback Item 1 correction
+
+- **Entry provenance:** Automatic return from owner-authorized Change Update.
+- **Predecessor and checkpoint:** Published stable plan `22f122355cee3bd5dfc8008b048d6b73b1d6b124`; correction successor `252534e2b83401268ce99572e6fd00cdfb8d0e6e`.
+- **Coverage and rigor:** `bounded`, Verification, context-integrated. Six existing plan artifacts changed only to express the approved direct question, project-neutral terminology scope, proof, and durable disposition coherently.
+- **Correction result:** Pass. The governed-work delta now makes the direct simpler-language question primary, broadens the terminology challenge across installed projects and kit maintenance, asks whether each term is necessary and understandable for its audience, and preserves necessary technical precision and all protected meaning. Documentation's producer and conditional reader duties apply the same project-neutral behavior without becoming a second universal owner.
+- **Plan coherence:** Proposal, requirements, design, tasks, and review history agree. The roadmap needs no detailed wording update and retains the same outcome, Item 4 status, sequence, boundary, and pointer.
+- **Delta applicability:** OpenSpec 1.8.0 still reports four `ADDED` requirements across the same three existing capability paths. The correction removes, renames, or modifies no accepted requirement or scenario and adds one installed-project terminology scenario under the already-planned governed-work behavior.
+- **Minimum sufficiency:** The explicit question records the smallest mechanism demonstrated to help the owner. The project-neutral terminology expansion closes the installed-project applicability gap without adding a vocabulary, scoring system, template, reader, lifecycle, or corpus rewrite.
+- **Validation:** Strict OpenSpec validation, 14 focused documentation/external-advisory/roadmap tests, and `git diff --check` passed before the correction checkpoint.
+- **Evidence and acceptance:** Automated Evidence 1–6 remain feasible with the clarified project-neutral cases. Human Acceptance 1 and 2 remain pending and unchanged; neither is inferred from this review.
+
+## Updated stable result
+
+**Ready.** Feedback Item 1 is implemented and verified. The corrected plan is complete, coherent, owner-readable, roadmap-aligned, and Apply-ready. Execution remains separately authorized and must still satisfy the recorded `make-roadmaps-self-contained` overlap and applicability prerequisite.

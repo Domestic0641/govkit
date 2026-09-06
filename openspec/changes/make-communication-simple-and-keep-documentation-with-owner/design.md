@@ -1,6 +1,6 @@
 ## Context
 
-See `proposal.md` for the problem and desired outcome. Current Governance already owns universal communication, Documentation already owns writing evaluation and canonical ownership, lifecycle producers and reviewers already have most needed hooks, and Fresh Reader is already conditional. The remaining gaps are a concrete simpler-faithful challenge, explicit affected-consumer planning, and Roadmap Develop's missing producer invocation.
+See `proposal.md` for the problem and desired outcome. Current Governance already owns universal communication, Documentation already owns writing evaluation and canonical ownership, lifecycle producers and reviewers already have most needed hooks, and Fresh Reader is already conditional. The remaining gaps are a direct “Can this be rewritten in simpler language without losing necessary meaning?” challenge that works across installed projects and kit maintenance, explicit affected-consumer planning, and Roadmap Develop's missing producer invocation.
 
 The active standalone change `make-roadmaps-self-contained` has delivered but not yet completed review and changes Roadmap Develop's skill and candidate accepted behavior. This plan uses current `HEAD` for local facts but does not treat that delivery as accepted. Execution must recheck its settled result before changing the shared surface.
 
@@ -25,7 +25,7 @@ The active standalone change `make-roadmaps-self-contained` has delivered but no
 
 The chain is: always-loaded trigger → concrete producer readiness challenge → existing Documentation Plan and delivery tasks where durable owner/consumer work exists → existing independent review of the result.
 
-The trigger reaches conversation and Explore before artifacts exist. The producer challenge closes the false-pass exposed by technically correct but opaque prose. The Documentation Plan and ledger ensure durable ownership decisions become real changes. Independent review catches defects producer self-assessment misses. Fresh Reader remains optional additional evidence because it cannot replace any responsibility in this chain.
+The trigger reaches conversation and Explore before artifacts exist. The producer first asks whether the material can be rewritten in simpler language without losing necessary meaning, then tests its practical point and whether specialist, technical, domain, project-specific, or governance terminology is necessary and understandable for the audience. This closes the false-pass exposed by technically correct but opaque prose without making kit vocabulary the only risk. The Documentation Plan and ledger ensure durable ownership decisions become real changes. Independent review catches defects producer self-assessment misses. Fresh Reader remains optional additional evidence because it cannot replace any responsibility in this chain.
 
 Alternatives rejected: a mandatory reader adds cost and latency while observing only the supplied surface; a score, checklist, or writing service adds machinery without proving faithful meaning; a task in every ledger turns readiness into ceremony.
 

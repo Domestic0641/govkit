@@ -5,7 +5,7 @@
 
 ## 2. Strengthen substantial communication at its canonical owner
 
-- [ ] 2.1 Update Governance's universal communication rule with the practical-point and simpler-faithful comparison, including the protected-meaning boundary and proportional no-artifact result.
+- [ ] 2.1 Update Governance's universal communication rule so “Can this be rewritten in simpler language without losing necessary meaning?” is the primary challenge, followed by the practical-point comparison, project-neutral specialist-terminology questions, protected-meaning boundary, and proportional no-artifact result.
 - [ ] 2.2 Update the managed kernel template and synchronized root `AGENTS.md` copy with only the always-loaded pre-presentation trigger and canonical reference; preserve its size, routing, and authority contracts.
 - [ ] 2.3 Remove or correct only demonstrated stale consumer restatements of the universal method, leaving lifecycle-specific triggers and consequences intact.
 
@@ -25,7 +25,7 @@
 ## 5. Update behavioral contracts and focused proof
 
 - [ ] 5.1 Implement the behavior described by the three planned capability deltas, preserving their accepted-spec applicability and incorporating the settled Roadmap Develop baseline; leave accepted-spec synchronization to Change Complete.
-- [ ] 5.2 Add or update focused tests for the substantial-communication trigger and owner, managed-copy synchronization and size, directly affected consumer planning and task flow, review diagnostics, conditional Fresh Reader behavior, and later owner counterevidence.
+- [ ] 5.2 Add or update focused tests for the direct simpler-language question; installed-project and kit-maintenance terminology cases; the substantial-communication trigger and owner; managed-copy synchronization and size; directly affected consumer planning and task flow; review diagnostics; conditional Fresh Reader behavior; and later owner counterevidence.
 - [ ] 5.3 Prefer structural owner/reference/local-duty assertions and targeted regression payloads over broad exact-prose tests; retain exact wording checks only where wording is itself contractual.
 
 ## 6. Validate delivery and writing quality

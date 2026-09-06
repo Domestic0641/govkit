@@ -4,7 +4,7 @@ OSGK's existing clarity and documentation-ownership rules can still allow substa
 
 ## What Changes
 
-- Require a producer to compare substantial communication with a simpler ordinary-language statement of its practical point, action, recommendation, or decision before first presentation, and revise when the same necessary meaning can be expressed materially more simply.
+- Make “Can this be rewritten in simpler language without losing necessary meaning?” the primary producer question before substantial communication is first presented, supported by a practical-point comparison and a project-neutral challenge to unnecessary specialist terminology.
 - Keep Governance as the complete universal communication owner and make the managed agent kernel an always-loaded trigger that links to that rule without copying its method.
 - Strengthen the existing Documentation Plan and in-context writing evaluation so materially changed reusable content has one complete owner and each directly affected consumer receives a deliberate, justified treatment that becomes delivery work when non-`NONE`.
 - Add the missing Roadmap Develop authoring trigger before a new or materially revised roadmap result enters review; reuse existing producer and reviewer hooks elsewhere.
