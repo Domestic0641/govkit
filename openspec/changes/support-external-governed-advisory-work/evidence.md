@@ -659,3 +659,30 @@ accepted requirement or omitted accepted scenario. Strict validation passes.
 The seven focused files pass 32 of 32 tests, including the new shared-owner,
 conditional-retention, non-retention, and source-reference relationships.
 `git diff --check` passes. Untracked `dist/` remains unrelated and excluded.
+
+### External reasoning-preservation Change Review
+
+**Result:** Supported within tested conditions; stable for Human Acceptance.
+
+Automatic Preflight classified delivery `be28021` against stable plan
+`b4c5e73` as bounded and used context-integrated Verification. Every changed
+path maps to tasks 9.1-9.6. Operations alone owns the full incorporation and
+conditional-preservation rule; the five skills remain unchanged thin
+consumers. The focused test protects stable relationships rather than complete
+prose or agent behavior. The previously committed Roadmap Develop packet has
+the required source, checkpoint, noncanonical status, and canonical-precedence
+boundary, so delivery correctly reused it rather than creating another copy.
+
+All 38 nested tasks are complete. Exact-version admission is healthy, the
+governed-work delta remains applicable, strict validation passes, all 32
+focused tests pass, and `git diff --check` passes. The implementation preserves
+the plan's exclusions and introduces no registry, scorer, semantic comparison,
+transcript archive, new lifecycle phase, or roadmap effect. No review finding
+requires correction.
+
+The external-agent-first Roadmap Develop journey supplies actual positive
+evidence for external-first discovery in substance, packet return, local
+qualification, incorporation, source preservation, and non-repetition. It does
+not satisfy the pending governed-agent-first observation, the simple-result
+non-retention observation, owner usability judgment, or explicit Human
+Acceptance decision. Those remain the acceptance gate.
