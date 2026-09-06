@@ -54,7 +54,12 @@ A separate post-stabilization Fresh Reader was requested through the internal ha
 ### Human acceptance
 
 - Human Acceptance 1, predictable roadmap filing: pending owner inspection.
-- Human Acceptance 2, roadmap lifecycle use: pending owner observation and confirmation.
+
+The former Human Acceptance 2 duplicated Automated Evidence 5 and required the
+owner to observe a transient filesystem operation unavailable to them. The
+owner authorized reclassifying it as system-observable automated evidence;
+the preserved representative trace and limitations remain under Automated
+Evidence 5.
 
 The technical delivery is complete and ready for Change Review. Accepted-spec synchronization and change archival have not been performed.
 

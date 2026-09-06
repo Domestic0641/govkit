@@ -89,3 +89,23 @@ No accepted scenario is silently dropped or replaced through omission.
 ## Result
 
 The corrected plan is stable and Apply-ready. Execution remains separately authorized and has not begun.
+
+## Post-delivery acceptance-evidence correction
+
+Change Review later established that Human Acceptance 2 duplicated Automated
+Evidence 5: the owner could not directly observe the governed agent's
+temporary filesystem operation, while the system could reliably record the
+collision stop, intact hashes, source absence, link repair, and unrelated
+folder preservation. The owner authorized counting that lifecycle observation
+as automated evidence.
+
+This is a bounded correction to the evidence and acceptance plan. It preserves
+the required lifecycle behavior, Automated Evidence 5, its limitations, Human
+Acceptance 1, every delta requirement and scenario, and the standalone change
+boundary. It removes only the duplicative and non-observable human gate.
+
+The corrected proposal is internally coherent, strict OpenSpec validation
+passes, and `git diff --check` passes. Coverage is bounded and the correction
+is directly provable, so the automatic Plan Review recheck is context-
+integrated Verification. No isolated Stage 1 is required. The corrected plan
+is stable and returns through Change Execute to the originating Change Review.

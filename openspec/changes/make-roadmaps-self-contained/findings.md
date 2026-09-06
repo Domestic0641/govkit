@@ -59,3 +59,13 @@ that the differently titled episodes reviewed successive revisions or topics
 within it. The owner authorized a bounded usability correction: the local
 review-history index now states that inherited lineage explicitly. No record
 was reassigned and no roadmap meaning changed.
+
+## Human Acceptance 2 correction
+
+The owner could not directly observe the temporary filesystem lifecycle used
+for the former Human Acceptance 2 and authorized counting it as automated
+evidence. Stage 2 accepts this as a protected-plan correction: Automated
+Evidence 5 already owns the exact collision, intact-move, source-absence,
+link-repair, and unrelated-preservation observations. The proposal now states
+that system-observable role explicitly and removes the duplicative human gate.
+Human Acceptance 1 remains unchanged.

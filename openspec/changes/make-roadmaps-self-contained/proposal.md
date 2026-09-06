@@ -52,6 +52,11 @@ Strict OpenSpec validation, the focused roadmap-organization tests, directly aff
 
 A bounded observation starts from the ordinary Roadmap Develop or final-item Change Complete entry and exercises source, destination, ownership, link, and collision-or-ambiguity qualification plus one intact move. It may use a temporary copy of the reviewed roadmap collection when another live move would be unsafe or add no confidence, and it records which live lifecycle effects that representative cannot prove.
 
+This is system-observable automated evidence. A temporary representative does
+not create a separate human-observation gate because the owner cannot directly
+inspect the governed agent's transient filesystem operation. Human acceptance
+remains focused on the resulting filing system and its usability.
+
 ### Automated Evidence 6: Documentation quality
 
 The required in-context writing evaluation passes for changed roadmap guidance, and the workflow records either the conditional Fresh Reader result or the standard's exact justified skip and limitation after the documentation stabilizes.
@@ -59,7 +64,3 @@ The required in-context writing evaluation passes for changed roadmap guidance, 
 ### Human Acceptance 1: Predictable roadmap filing
 
 The owner inspects the migrated current roadmap collection and at least one archived collection and confirms that the canonical roadmap, review context, and owned references are predictably co-located and that whole-folder archival leaves no stale support material in the active roadmap area.
-
-### Human Acceptance 2: Roadmap lifecycle use
-
-The owner observes the representative lifecycle result and confirms that the ordinary governed entry identifies one roadmap's source, destination, ownership, and affected links, stops safely on a collision or ambiguous ownership, and moves the qualified collection intact without leaving stale active support.
