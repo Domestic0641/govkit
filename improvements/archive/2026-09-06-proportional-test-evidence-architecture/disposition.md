@@ -3,7 +3,7 @@
 - **Date:** 2026-09-06
 - **Authority:** The owner confirmed the protected roadmap correction and the four disclosed packet adoptions with “Approve” on 2026-09-06.
 - **Result:** Adopted as advisory support for Roadmap Item 6, “Make retained testing and evidence proportionate.”
-- **Roadmap:** [Prepare OSGK for the CLI experiment](../../../roadmaps/deterministic-governance-action-packets-roadmap.md)
+- **Roadmap:** [Prepare OSGK for the CLI experiment](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
 
 Adoption covers the packet’s bounded retained-verification responsibilities. It does not authorize comprehensive test cleanup, universal re-tiering, quotas, registries, or automatic deletion.
 

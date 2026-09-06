@@ -1,7 +1,7 @@
 # Incremental task-contract architecture roadmap review
 
 This project-owned record holds the automatic Roadmap Review of the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 
 ## Review Preflight

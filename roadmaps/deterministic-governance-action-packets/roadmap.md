@@ -14,25 +14,25 @@ Preparation is intentionally bounded. The goal is to reach the CLI experiment qu
 ### 1. Preserve user outcomes through delivery
 
 - **Status:** Done; delivery, review, Human Acceptance, and completion passed.
-- **Change:** [`preserve-user-outcomes-through-delivery`](../openspec/changes/archive/2026-08-27-preserve-user-outcomes-through-delivery/proposal.md)
+- **Change:** [`preserve-user-outcomes-through-delivery`](../../openspec/changes/archive/2026-08-27-preserve-user-outcomes-through-delivery/proposal.md)
 - **Outcome:** A successful task, apparatus result, or evidence stage cannot substitute for the owner-confirmed outcome.
 
 ### 2. Deliver the Level-1 Plan Review fact substrate
 
 - **Status:** Done; delivery, review, Human Acceptance, and completion passed.
-- **Change:** [`deliver-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-deliver-plan-review-preflight-report/proposal.md)
+- **Change:** [`deliver-plan-review-preflight-report`](../../openspec/changes/archive/2026-08-30-deliver-plan-review-preflight-report/proposal.md)
 - **Outcome:** Delivered accurate, provenance-bearing structural facts with fail-closed result classes and no lifecycle authority.
 
 ### 3. Qualify and disposition generic fact delivery
 
 - **Status:** Done; delivery, review, explicit retain-advisory Human Acceptance, and completion passed.
-- **Change:** [`shadow-qualify-plan-review-preflight-report`](../openspec/changes/archive/2026-08-30-shadow-qualify-plan-review-preflight-report/proposal.md)
+- **Change:** [`shadow-qualify-plan-review-preflight-report`](../../openspec/changes/archive/2026-08-30-shadow-qualify-plan-review-preflight-report/proposal.md)
 - **Outcome:** Retained the fact substrate as advisory evidence but did not qualify the generic report as an automatic Plan Review interface. One valid blind case missed a semantic coherence defect found without the packet.
 
 ### 3A. Prevent proof-system overbuild
 
 - **Status:** Done; delivery, review, Human Acceptance, and completion passed.
-- **Change:** [`prevent-proof-system-overbuild`](../openspec/changes/archive/2026-08-31-prevent-proof-system-overbuild/proposal.md)
+- **Change:** [`prevent-proof-system-overbuild`](../../openspec/changes/archive/2026-08-31-prevent-proof-system-overbuild/proposal.md)
 - **Outcome:** Proof machinery stays subordinate to its parent decision. Plans use the least elaborate faithful method, reuse unaffected evidence, and reopen the method when cumulative proof cost stops advancing the decision.
 
 These results remain accepted. The parked Preflight work also remains useful evidence: structurally valid translated inputs did not necessarily contain the semantic facts the translated procedure claimed they supplied. That boundary was unsafe as the first migration target. It does not show that task contracts are inherently invalid.
@@ -43,7 +43,7 @@ The former ready Item 4 translated `plan-review.preflight` into a shadow task co
 
 The safer first experiment puts small machinery around the existing working Plan Review procedure. It does not translate Plan Review's internal meaning into a second procedure.
 
-The linked [architecture brief](deterministic-governance-task-contract-architecture-brief.md) preserves why the earlier boundary was parked and explains the smaller wrapper hypothesis. It is supporting reasoning; this roadmap remains the sole strategy source.
+The linked [architecture brief](architecture-brief.md) preserves why the earlier boundary was parked and explains the smaller wrapper hypothesis. It is supporting reasoning; this roadmap remains the sole strategy source.
 
 ## Revised sequence
 
@@ -55,7 +55,7 @@ The linked [architecture brief](deterministic-governance-task-contract-architect
   and to durable Kit or project records and human- or agent-facing
   documentation produced under OSGK.
 - **Why now:** Every later plan, review, correction, and CLI design benefits immediately when the owner does not first need to request a plain-language rewrite.
-- **Dependencies and boundaries:** Adopts [`strengthen-writing-evaluation-for-human-usability`](../improvements/archive/2026-09-06-strengthen-writing-evaluation-for-human-usability/improvement.md) and [`operational-documentation-architecture`](../improvements/archive/2026-09-06-operational-documentation-architecture/improvement.md). Understandability and canonical ownership remain separate acceptance responsibilities. Use the smallest existing Governance, standards, and workflow-owner surfaces. Do not create a readability score, vocabulary, rewriting service, writing judge, mandatory reader, writing lifecycle, or repository-wide rewrite. Retain the conditional Fresh Reader for its current risk-based purpose.
+- **Dependencies and boundaries:** Adopts [`strengthen-writing-evaluation-for-human-usability`](../../improvements/archive/2026-09-06-strengthen-writing-evaluation-for-human-usability/improvement.md) and [`operational-documentation-architecture`](../../improvements/archive/2026-09-06-operational-documentation-architecture/improvement.md). Understandability and canonical ownership remain separate acceptance responsibilities. Use the smallest existing Governance, standards, and workflow-owner surfaces. Do not create a readability score, vocabulary, rewriting service, writing judge, mandatory reader, writing lifecycle, or repository-wide rewrite. Retain the conditional Fresh Reader for its current risk-based purpose.
 - **Primary real-use proof:** The owner can understand and decide on the next substantial OSGK proposal without asking for the usual simpler rewrite, and directly affected consumers do not duplicate their canonical owner.
 
 ### 5. Simplify proposed solutions and preserve the parent objective
@@ -63,7 +63,7 @@ The linked [architecture brief](deterministic-governance-task-contract-architect
 - **Status:** Proposed.
 - **Outcome:** Before substantial scope, protected meaning, architecture, or a roadmap sequence is presented for approval, the producer tests whether a smaller complete solution reaches the owner's objective. Later prerequisites, split work, advisory machinery, and correction growth remain constrained by that parent objective unless the owner explicitly promotes a separate outcome.
 - **Why next:** Testing and CLI work are especially vulnerable to attractive supporting machinery growing beyond the decision it serves.
-- **Dependencies and boundaries:** Depends on Item 4. Adopts [`preserve-objective-hierarchy-across-subordinate-work`](../improvements/archive/2026-09-06-preserve-objective-hierarchy-across-subordinate-work/improvement.md). Its earlier evidence remains unchanged; the owner's observation that first proposals are often overengineered is new evidence. Use existing Roadmap Develop, Change Initiate, Plan Review, Execute, and Review responsibilities. Do not add an objective database, complexity score, approval phase, universal form, or planning artifact.
+- **Dependencies and boundaries:** Depends on Item 4. Adopts [`preserve-objective-hierarchy-across-subordinate-work`](../../improvements/archive/2026-09-06-preserve-objective-hierarchy-across-subordinate-work/improvement.md). Its earlier evidence remains unchanged; the owner's observation that first proposals are often overengineered is new evidence. Use existing Roadmap Develop, Change Initiate, Plan Review, Execute, and Review responsibilities. Do not add an objective database, complexity score, approval phase, universal form, or planning artifact.
 - **Primary real-use proof:** The next substantive proposal shows that a credible simpler complete alternative was considered before approval, and later subordinate work keeps the parent objective visible and constraining.
 
 ### 6. Make retained testing and evidence proportionate
@@ -71,7 +71,7 @@ The linked [architecture brief](deterministic-governance-task-contract-architect
 - **Status:** Proposed.
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
-- **Dependencies and boundaries:** Depends on Item 4 and may be planned or developed alongside Item 5 when overlap permits. Adopts [`proportional-test-evidence-architecture`](../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
+- **Dependencies and boundaries:** Depends on Item 4 and may be planned or developed alongside Item 5 when overlap permits. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
 - **Primary real-use proof:** A real plan or review keeps broad verification only where a named changed assumption or boundary requires it and reuses unaffected evidence elsewhere.
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
@@ -79,7 +79,7 @@ The linked [architecture brief](deterministic-governance-task-contract-architect
 - **Status:** Proposed.
 - **Outcome:** Decide and implement a checkpoint policy under which a governed checkpoint that has become a meaningful review or later-reliance boundary remains inspectable, with coherent corrections in successor commits. Trial one change in an ordinary linked worktree so unrelated active work is not silently included.
 - **Why here:** Durable CLI results should bind to stable, understandable reviewed states instead of compensating for a checkpoint convention likely to change.
-- **Dependencies and boundaries:** Depends on Item 4 and may proceed alongside Items 5 and 6 when overlap permits. The active [`governed-change-git-lineage`](../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
+- **Dependencies and boundaries:** Depends on Item 4 and may proceed alongside Items 5 and 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
 - **Recheck boundary:** A successor correction commit does not by itself
   require complete re-review or broad verification. Repeat only the checks
   that the correction invalidates.
@@ -128,7 +128,7 @@ No other improvement becomes a CLI prerequisite through this correction.
 
 ## Review record
 
-Roadmap Review evidence is preserved in the [dedicated review record](deterministic-governance-action-packets-review.md).
+Roadmap Review evidence is preserved in the [dedicated review record](review.md).
 
 ## Next governed action
 

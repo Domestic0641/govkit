@@ -2,7 +2,7 @@
 
 This record preserves the complete bounded Roadmap Develop episode that
 clarified the architecture and readiness of Item 2 in the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 
 ## Authoring authority and effect
 

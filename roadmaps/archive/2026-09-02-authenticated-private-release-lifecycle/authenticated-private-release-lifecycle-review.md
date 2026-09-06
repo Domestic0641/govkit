@@ -4,7 +4,7 @@ This project-owned record holds the final reviewed baseline for the
 [authenticated private-release lifecycle roadmap](authenticated-private-release-lifecycle-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 The complete review episode is preserved in the
-[roadmap review archive](../../reviews/archive/2026-09-02-authenticated-private-release-lifecycle-review.md).
+[roadmap review archive](review-history/2026-09-02-authenticated-private-release-lifecycle-review.md).
 
 ## Current reviewed baseline
 

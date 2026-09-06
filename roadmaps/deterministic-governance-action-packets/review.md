@@ -1,10 +1,10 @@
 # Prepare OSGK for the CLI experiment — roadmap review
 
 This project-owned record holds the current reviewed baseline for the
-[roadmap](deterministic-governance-action-packets-roadmap.md). It is operational
+[roadmap](roadmap.md). It is operational
 evidence, not a second source of strategy or lifecycle authority. The previous
 active baseline is preserved in the
-[roadmap review archive](reviews/archive/2026-09-06-improvement-portfolio-reconciliation-baseline.md).
+[roadmap review archive](review-history/2026-09-06-improvement-portfolio-reconciliation-baseline.md).
 
 ## Protected-meaning confirmation
 
@@ -174,7 +174,7 @@ preserve a usable synthesis, but not the full useful texture of the original
 advisory result. The owner approved one bounded correction on 2026-09-06:
 
 - preserve the exact original advisory result as noncanonical source material
-  under `roadmaps/references/`;
+  under `roadmaps/deterministic-governance-action-packets/references/`;
 - state its provenance, advisory status, relationship, and precedence;
 - link it from the reference index and architecture brief through progressive
   disclosure; and

@@ -4,7 +4,7 @@ This project-owned record holds the current reviewed baseline for the
 [evidence-driven experimentation roadmap](evidence-driven-experimentation-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 Earlier complete review episodes remain directly available from the
-[review archive index](../../reviews/README.md).
+[review history](review-history/README.md).
 
 ## Item 3 evidence correction
 

@@ -1,7 +1,7 @@
 # Deterministic Governance Kit action packets roadmap review
 
 This project-owned record holds the current reviewed baseline for the
-[deterministic Governance Kit action packets roadmap](deterministic-governance-action-packets-roadmap.md).
+[deterministic Governance Kit action packets roadmap](../roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 
 ## Authoring authority and frozen scope

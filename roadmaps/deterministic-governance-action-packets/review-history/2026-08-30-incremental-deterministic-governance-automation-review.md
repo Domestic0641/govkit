@@ -2,7 +2,7 @@
 
 This record preserves the complete 2026-08-30 Roadmap Develop review episode
 for the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 
 ## Authoring authority and frozen scope

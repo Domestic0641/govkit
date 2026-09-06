@@ -3,7 +3,7 @@
 This record preserves the bounded Roadmap Develop correction prompted by the
 owner's concern that the proposed four-category rule schema was obtuse. It
 reviews the corrected passages in the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 
 ## Authority and correction
 

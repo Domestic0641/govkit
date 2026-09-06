@@ -76,13 +76,25 @@ only for credible candidates before proposing owner-controlled dispositions.
 ## Own and preserve roadmap files
 
 The kit ships blank templates, not a live project roadmap.
-`osgk-roadmap-develop` creates `roadmaps/<objective>-roadmap.md` only after examining
-relevant project evidence and receiving owner approval. Revise that file while
-the objective remains active; Git preserves its history.
+`osgk-roadmap-develop` creates one date-free active collection at
+`roadmaps/<roadmap-name>/` only after examining relevant project evidence and
+receiving owner approval. Use `roadmap.md` for the canonical strategy and
+`review.md` for the current dedicated review record. Revise those files while
+the objective remains active; Git preserves their history.
 
-The live roadmap and linked support briefs are project-owned. Keep active
-strategy under `roadmaps/`; keep active improvement proposals under
-`improvements/` and dispositioned packets under `improvements/archive/`.
+Keep roadmap-owned support in that same collection. Use directly named files
+when one brief or diagram is sufficient, `references/` for multiple owned
+sources, and `review-history/` for closed roadmap-review episodes. Create no
+empty optional directory. Do not place roadmap-owned material in a shared
+active holding directory under `roadmaps/`.
+
+Folder membership follows ownership, not relevance. Material belongs in the
+collection when the roadmap lifecycle creates or maintains it as strategy
+support or needs it to reconstruct roadmap review. An improvement packet,
+OpenSpec change, accepted specification, or project document remains with its
+own canonical owner and is linked rather than copied or moved merely because
+the roadmap uses it. Keep active improvement proposals under `improvements/`
+and dispositioned packets under `improvements/archive/`.
 
 The roadmap is the only canonical roadmap-layer state. A linked support brief
 may preserve reasoning and a manually maintained flowchart may help readers,
@@ -90,12 +102,36 @@ but both are noncanonical snapshots. Correct them when they are factually
 wrong or misleading; do not rewrite them merely to mirror every roadmap edit.
 
 When the final accepted roadmap item realizes the objective, the completion
-workflow may mechanically preserve the roadmap and linked support documents
-together under `roadmaps/archive/` after final acceptance and link checks.
-When the owner abandons or supersedes an objective, `osgk-roadmap-develop` owns the
-strategic decision, replacement or terminal disposition, exact archive set,
-and affected project-owned links. Do not require a final change to pretend an
-abandoned objective was realized.
+workflow may mechanically archive the roadmap collection after final
+acceptance and link checks. When the owner abandons or supersedes an objective,
+`osgk-roadmap-develop` owns the strategic decision, replacement or terminal
+disposition, and the same archive operation. Do not require a final change to
+pretend an abandoned objective was realized.
+
+### Archive one roadmap collection intact
+
+The owning workflow performs one exact move; it does not construct an archive
+from separately discovered files.
+
+1. Resolve exactly one active source at `roadmaps/<roadmap-name>/` and the
+   dated destination `roadmaps/archive/YYYY-MM-DD-<roadmap-name>/`.
+2. Inventory the source and any legacy loose candidates. Classify each item as
+   owned by this roadmap or linked from another canonical owner. Stop when
+   ownership is ambiguous.
+3. Inventory every affected repository-local inbound and outbound link and
+   name the unrelated roadmap collections that must remain unchanged.
+4. Stop if the source is missing or ambiguous, the destination exists, or any
+   required link effect is unresolved. Do not merge or overwrite a collection.
+5. Move the complete source folder to the destination, then apply only the
+   precomputed link updates.
+6. Verify the destination contains the complete source inventory, affected
+   links resolve from their final locations, the exact active source no longer
+   exists, no roadmap-owned active residue remains, and unrelated collections
+   are unchanged.
+
+If a move partially succeeds or the source remains nonempty, preserve and
+report the exact recoverable state. Do not delete residual material, retry with
+a broader target, or claim the archive completed.
 
 ## Move from an item to a change
 

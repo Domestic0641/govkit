@@ -1,7 +1,7 @@
 # Evidence-driven experimentation roadmap review
 
 This project-owned record preserves Roadmap Develop review evidence for the
-[evidence-driven experimentation roadmap](../../archive/2026-08-24-evidence-driven-experimentation/evidence-driven-experimentation-roadmap.md).
+[evidence-driven experimentation roadmap](../evidence-driven-experimentation-roadmap.md).
 It is operational evidence, not a second source of roadmap strategy or
 lifecycle authority.
 

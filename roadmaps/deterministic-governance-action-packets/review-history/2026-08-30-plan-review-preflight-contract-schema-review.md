@@ -2,7 +2,7 @@
 
 This record preserves the complete bounded Roadmap Develop episode for the
 human-readable deterministic rule contract in the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 
 ## Authority, question, and research
 

@@ -143,8 +143,10 @@ with these exact values:
    Never parse an interactive prompt, retry with broader flags, or begin link
    or roadmap mutation after a failed or rolled-back transaction.
 7. Apply only the pre-resolved roadmap effect: mark a non-final item Done and
-   promote or preserve its one eligible successor, or preserve a genuinely
-   realized final roadmap and support documents under `roadmaps/archive/`.
+   promote or preserve its one eligible successor, or, for a genuinely
+   realized final objective, invoke the roadmap standard's complete
+   intact-collection archive procedure for the one prequalified roadmap
+   folder. Do not assemble or broaden the archive set here.
 8. Record every actual success, failure, validation, roadmap effect, link
    result, and limitation in `evidence.md` at its current active or archived
    path.

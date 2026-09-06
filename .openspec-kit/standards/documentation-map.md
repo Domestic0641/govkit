@@ -51,8 +51,8 @@ Examples:
 | Accepted behavior | `openspec/specs/` | An approved OpenSpec change |
 | Active change work and evidence | `openspec/changes/<change>/` | The applicable `osgk-change-*` skill |
 | Archived change work | `openspec/changes/archive/` | `osgk-change-complete` |
-| Active multi-change strategy | `roadmaps/` | `osgk-roadmap-develop` and authorized completion effects |
-| Archived strategy | `roadmaps/archive/` | `osgk-roadmap-develop` or authorized completion |
+| Active multi-change strategy, review, and owned support | `roadmaps/<roadmap-name>/` | `osgk-roadmap-develop` and authorized completion effects |
+| Archived strategy, review, and owned support | `roadmaps/archive/YYYY-MM-DD-<roadmap-name>/` | `osgk-roadmap-develop` or authorized completion |
 | Active improvement proposals | `improvements/features/<short-description>/` or `improvements/bugs/<short-description>/` | `osgk-improvement-capture` after exact local-write approval; the [improvement-proposal standard](improvement-proposals.md) owns shared procedure |
 | Dispositioned improvement proposals | `improvements/archive/YYYY-MM-DD-<short-description>/` | the authorized adopting or dispositioning workflow |
 

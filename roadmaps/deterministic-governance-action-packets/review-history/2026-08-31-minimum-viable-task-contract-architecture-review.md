@@ -2,7 +2,7 @@
 
 This project-owned record preserves the complete automatic Roadmap Review of
 the bounded minimum-v0 correction to the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 
 ## Owner Direction and protected meaning

@@ -110,7 +110,7 @@ test('both entry routes avoid prompt transport machinery', async () => {
 test('Operations owns faithful incorporation and conditional source preservation', async () => {
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
   const packetSource = await readFile(
-    'roadmaps/references/2026-09-06-cli-experiment-preparation-external-advisory.md',
+    'roadmaps/deterministic-governance-action-packets/references/2026-09-06-cli-experiment-preparation-external-advisory.md',
     'utf8',
   );
 

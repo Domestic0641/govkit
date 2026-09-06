@@ -5,7 +5,7 @@
   deterministic Governance Kit action-packets objective and adoption of the
   minimum reusable core of this packet.
 - **Result:** Partially adopted into Item 1 of the canonical
-  [deterministic Governance Kit action packets roadmap](../../../roadmaps/deterministic-governance-action-packets-roadmap.md).
+  [deterministic Governance Kit action packets roadmap](../../../roadmaps/deterministic-governance-action-packets/roadmap.md).
 - **Destination locator:**
   `improvements/archive/2026-08-27-preserve-user-outcomes-through-delivery/`
 

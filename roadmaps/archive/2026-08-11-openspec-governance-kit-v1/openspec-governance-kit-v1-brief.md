@@ -3,7 +3,7 @@
 ## Status and purpose
 
 The complete original v4 rebuild brief is preserved verbatim in
-[historical roadmap references](../../references/README.md). It remains useful source
+[historical roadmap references](references/README.md). It remains useful source
 evidence when this synthesis omits detail, but it is not current authority.
 
 This is a noncanonical project-owned context snapshot preserved as of reviewed

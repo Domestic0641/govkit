@@ -265,7 +265,7 @@ historical evidence rather than preserving active machinery for hypothetical
 use.
 
 The current
-[`Incremental deterministic Governance automation roadmap`](../../../roadmaps/deterministic-governance-action-packets-roadmap.md)
+[`Incremental deterministic Governance automation roadmap`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
 is direct strategy evidence, not adoption authority. It explicitly supersedes
 proof-first historical experimentation, requires ordinary contract tests and
 naturally occurring shadow use for each small slice, treats proof machinery

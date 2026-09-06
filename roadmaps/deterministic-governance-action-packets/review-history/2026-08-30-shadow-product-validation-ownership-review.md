@@ -4,7 +4,7 @@ This record preserves the bounded Roadmap Develop correction that prevents
 ordinary shadow use from recreating the superseded experimental apparatus and
 keeps implementation detail with the future Item 2 change. It reviews the
 corrected passages in the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 
 ## Authority and correction
 

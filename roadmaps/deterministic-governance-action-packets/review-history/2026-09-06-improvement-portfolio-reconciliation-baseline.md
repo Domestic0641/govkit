@@ -1,7 +1,7 @@
 # Improvement portfolio reconciliation roadmap review
 
 This project-owned record holds the current reviewed baseline for the
-[incremental deterministic Governance automation roadmap](../../deterministic-governance-action-packets-roadmap.md).
+[incremental deterministic Governance automation roadmap](../roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 The complete review episode is preserved in the
 [roadmap review archive](2026-09-01-improvement-portfolio-reconciliation-review.md).

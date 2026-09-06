@@ -1,7 +1,7 @@
 # Authenticated private-release lifecycle roadmap review
 
 This project-owned record is the dedicated Roadmap Develop review surface for
-the [authenticated private-release lifecycle roadmap](../../archive/2026-09-02-authenticated-private-release-lifecycle/authenticated-private-release-lifecycle-roadmap.md).
+the [authenticated private-release lifecycle roadmap](../authenticated-private-release-lifecycle-roadmap.md).
 It is operational evidence, not canonical strategy or lifecycle authority.
 
 ## Authoring authorization and protected meaning

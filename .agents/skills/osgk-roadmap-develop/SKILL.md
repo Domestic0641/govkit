@@ -10,8 +10,9 @@ description: Research, author, maintain, and internally review one strategic roa
 - Use for strategy requiring multiple sequenced OpenSpec changes or for an
   exact correction/review of one active roadmap objective. Do not implement,
   create a change plan, or mutate unrelated strategy.
-- Resolve exact roadmap, optional support brief, dedicated review record,
-  maintained flowchart, links, dependencies, write paths, and evidence paths.
+- Resolve one exact `roadmaps/<roadmap-name>/` collection, its `roadmap.md`,
+  `review.md`, optional owned support, links, dependencies, write paths, and
+  evidence paths.
 
 ## Required context
 
@@ -126,10 +127,12 @@ with exact values:
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
    Keep Explore read-only until exact paths and mutation authority are
    qualified.
-3. Propose the smallest roadmap/support write set. Keep the roadmap as the
-   sole canonical roadmap-layer state. Create a noncanonical support brief or
-   maintained flowchart only when important reasoning or orientation would
-   otherwise be lost or overload the roadmap.
+3. Propose the smallest write set inside the selected roadmap collection.
+   Keep `roadmap.md` as the sole canonical roadmap-layer state and `review.md`
+   as its current review record. Create optional owned support only when
+   important reasoning or orientation would otherwise be lost or overload the
+   roadmap. Apply the roadmap standard's ownership boundary; link material
+   owned elsewhere instead of copying or moving it into the collection.
 4. Inspect and compare only linked or clearly relevant packets under the
    improvement standard's bounded relevance and portfolio rules. Propose
    adoption, combination, deferral, or rejection before a protected roadmap
@@ -179,16 +182,20 @@ with exact values:
    nonblocking input, validate scoped strategy, and return stable.
 5. Allow one newly introduced/exposed-defect batch, then stop.
 6. When the roadmap-review episode closes, move its complete text without
-   semantic rewriting to one stable file under `roadmaps/reviews/archive/`,
-   add a direct entry with its immutable checkpoint to
-   `roadmaps/reviews/README.md`, and keep the active review record focused on
-   the current target-specific baseline. Apply this only to roadmap-review
-   episodes, not other lifecycle records.
+   semantic rewriting to one stable file under the selected collection's
+   `review-history/`, add a direct collection-local pointer with its immutable
+   checkpoint, and keep `review.md` focused on the current target-specific
+   baseline. Apply this only to roadmap-review episodes, not other lifecycle
+   records.
+7. For an owner-authorized abandonment or supersession, apply the roadmap
+   standard's complete intact-collection archive procedure. Do not restate or
+   replace that procedure here.
 
 ## Writes, validation, and checkpoint
 
-- Authoring writes only qualified roadmap/support paths. Review writes only the
-  dedicated review record. Neither starts planning or delivery.
+- Authoring writes only qualified paths inside the selected roadmap collection
+  and the exact affected links. Review writes only `review.md` and qualified
+  collection-local review history. Neither starts planning or delivery.
 - Verify objective, audience, item sufficiency, dependency order, boundaries,
   real-use proof, strategy/support ownership, links, diagrams, and limitations.
 - Follow Operations for the governed-workflow-run commit. Supply exact paths,

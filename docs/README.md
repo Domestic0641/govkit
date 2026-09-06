@@ -42,7 +42,7 @@ Documentation for people using OSGK in their projects belongs under
 | Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |
 | Maintain installation, upgrade, and recovery architecture | [Toolkit setup reference](toolkit-setup.md) |
 | Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
-| Find closed roadmap-review episodes | [Roadmap review archive index](../roadmaps/reviews/README.md) |
+| Find current or closed roadmap-review episodes | Open the applicable folder under [`roadmaps/`](../roadmaps/); each roadmap keeps its review and owned history together |
 
 These kit-owned surfaces may change only through governed work that explicitly
 develops the kit in this source repository.

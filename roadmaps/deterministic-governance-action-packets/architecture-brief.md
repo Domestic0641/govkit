@@ -1,6 +1,6 @@
 # Plan Review CLI experiment — architecture support brief
 
-This noncanonical brief supports the [roadmap](deterministic-governance-action-packets-roadmap.md). The roadmap owns the objective, sequence, boundaries, status, and next action. This brief grants no planning, implementation, lifecycle, or external-effect authority.
+This noncanonical brief supports the [roadmap](roadmap.md). The roadmap owns the objective, sequence, boundaries, status, and next action. This brief grants no planning, implementation, lifecycle, or external-effect authority.
 
 When later work needs the detailed rationale, alternatives, examples, or
 deferred architecture reasoning behind this synthesis, consult the

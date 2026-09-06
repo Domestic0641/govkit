@@ -3,7 +3,7 @@
 This project-owned record contains the final target-specific baseline
 for the [V1 roadmap](openspec-governance-kit-v1-roadmap.md). Closed episodes are
 preserved without semantic rewriting in the
-[roadmap-review archive](../../reviews/README.md).
+[roadmap-review history](review-history/README.md).
 
 ## Current baseline: first usable release
 
@@ -29,4 +29,4 @@ preserved without semantic rewriting in the
 The complete activation reasoning, obsolete-plan abandonment, earlier item
 history, findings, dispositions, validation, limitations, and immutable
 checkpoint identities remain in the
-[archived episode history](../../reviews/archive/2026-08-10-v1-roadmap-review-through-item-11-activation.md).
+[archived episode history](review-history/2026-08-10-v1-roadmap-review-through-item-11-activation.md).

@@ -1,5 +1,9 @@
 # <Objective> roadmap
 
+<!-- Save as roadmaps/<roadmap-name>/roadmap.md. Keep the current roadmap
+review at review.md in the same folder. Add references/ or review-history/
+only when those roadmap-owned materials exist. -->
+
 ## Objective
 
 - **Audience or user:** <Who needs this outcome.>

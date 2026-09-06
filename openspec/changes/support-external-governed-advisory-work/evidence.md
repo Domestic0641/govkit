@@ -634,7 +634,7 @@ the architecture research, improvement comparison, and strategic reasoning.
 The durable roadmap and architecture brief retained the governing strategy and
 selected deferred ideas. Because substantial additional source thinking would
 otherwise be lost, the complete returned packet is already preserved at
-`roadmaps/references/2026-09-06-cli-experiment-preparation-external-advisory.md`.
+`roadmaps/deterministic-governance-action-packets/references/2026-09-06-cli-experiment-preparation-external-advisory.md`.
 That file identifies its source and checkpoint, is marked noncanonical and
 advisory, and states that the roadmap, approved plans, accepted specifications,
 current owner decisions, and later evidence control.
