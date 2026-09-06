@@ -1,7 +1,8 @@
 ## MODIFIED Requirements
 
 ### Requirement: Owner-approved project-owned artifacts
-The kit SHALL ship a blank roadmap template under `.openspec-kit/templates/`,
+The kit SHALL ship blank roadmap and future-ideas templates under
+`.openspec-kit/templates/`,
 and `roadmap-develop` SHALL create or revise one date-free active collection at
 `roadmaps/<roadmap-name>/` after owner approval. That collection SHALL contain
 the canonical roadmap as `roadmap.md`, the current dedicated review record as
@@ -27,7 +28,7 @@ reasoning.
 
 #### Scenario: Bootstrap templates are installed
 - **WHEN** the distributable bootstrap payload is inspected before acceptance
-- **THEN** it contains a blank roadmap template and no pre-populated live project roadmap
+- **THEN** it contains blank templates and no pre-populated live project roadmap
 
 #### Scenario: Roadmap template records lifecycle status
 - **WHEN** `roadmap-develop` creates a roadmap from the distributed template
@@ -55,7 +56,7 @@ reasoning.
 
 #### Scenario: Useful idea falls outside the objective
 - **WHEN** roadmap work surfaces an idea that does not directly support the active objective but is useful to preserve
-- **THEN** the skill records it through the applicable improvement-proposal workflow only after the owner approves that separate write and does not add it to the active sequence
+- **THEN** the skill records it in the project-owned future-ideas file only after the owner approves that write and does not add it to the active sequence
 
 ### Requirement: Real bootstrap acceptance
 The change SHALL remain incomplete until the owner personally observes one real

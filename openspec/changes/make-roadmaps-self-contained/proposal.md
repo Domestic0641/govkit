@@ -32,8 +32,34 @@ None.
 
 ## Evidence and Acceptance Plan
 
-- **Automated Evidence — roadmap topology:** Focused tests establish that active roadmap collections use `roadmaps/<roadmap-name>/`, keep their canonical roadmap and review record together, and do not leave roadmap-owned files in shared active `references/` or `reviews/` holding areas.
-- **Automated Evidence — intact archival contracts:** Focused structural and behavioral checks establish that Roadmap Develop and final-item Change Complete prequalify one folder, fail closed on destination collision or ambiguous ownership, move it intact, repair affected links, verify source absence, and preserve unrelated collections.
-- **Automated Evidence — migration and links:** Repository link validation and targeted inventory checks establish that the current roadmap and unambiguously owned historical materials remain reachable from their owning active or archived collections.
-- **Automated Evidence — existing verification:** Strict OpenSpec validation, the focused roadmap-organization tests, directly affected existing tests, distribution-boundary checks, and `git diff --check` pass.
-- **Human Acceptance — predictable roadmap filing:** The owner inspects the migrated current roadmap collection and at least one archived collection and confirms that the canonical roadmap, review context, and owned references are predictably co-located and that whole-folder archival would leave no stale support material in the active roadmap area.
+### Automated Evidence 1: Roadmap topology
+
+Focused tests establish that active roadmap collections use `roadmaps/<roadmap-name>/`, keep their canonical roadmap and review record together, and do not leave roadmap-owned files in shared active `references/` or `reviews/` holding areas.
+
+### Automated Evidence 2: Intact archival contracts
+
+Focused structural and behavioral checks establish that Roadmap Develop and final-item Change Complete prequalify one folder, fail closed on destination collision or ambiguous ownership, move it intact, repair affected links, verify source absence, and preserve unrelated collections.
+
+### Automated Evidence 3: Migration and links
+
+Repository link validation and targeted inventory checks establish that the current roadmap and unambiguously owned historical materials remain reachable from their owning active or archived collections.
+
+### Automated Evidence 4: Existing verification
+
+Strict OpenSpec validation, the focused roadmap-organization tests, directly affected existing tests, distribution-boundary checks, and `git diff --check` pass.
+
+### Automated Evidence 5: Representative lifecycle behavior
+
+A bounded observation starts from the ordinary Roadmap Develop or final-item Change Complete entry and exercises source, destination, ownership, link, and collision-or-ambiguity qualification plus one intact move. It may use a temporary copy of the reviewed roadmap collection when another live move would be unsafe or add no confidence, and it records which live lifecycle effects that representative cannot prove.
+
+### Automated Evidence 6: Documentation quality
+
+The required in-context writing evaluation passes for changed roadmap guidance, and the workflow records either the conditional Fresh Reader result or the standard's exact justified skip and limitation after the documentation stabilizes.
+
+### Human Acceptance 1: Predictable roadmap filing
+
+The owner inspects the migrated current roadmap collection and at least one archived collection and confirms that the canonical roadmap, review context, and owned references are predictably co-located and that whole-folder archival leaves no stale support material in the active roadmap area.
+
+### Human Acceptance 2: Roadmap lifecycle use
+
+The owner observes the representative lifecycle result and confirms that the ordinary governed entry identifies one roadmap's source, destination, ownership, and affected links, stops safely on a collision or ambiguous ownership, and moves the qualified collection intact without leaving stale active support.
