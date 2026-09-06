@@ -47,15 +47,17 @@ An owner may ask an external, owner-operated advisory agent to perform the
 read-only thinking owned by Improvement Capture, Roadmap Develop, Change
 Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow is
 eligible under this procedure. The named skill remains the workflow owner, and
-the presiding Codex agent retains its local duties and every authority or
+the presiding governed agent retains its local duties and every authority or
 mutation decision.
 
-The owner may start with Codex or directly with the external agent.
+The owner may start with the presiding governed agent or directly with the
+external agent.
 
-For Codex-first work, Codex performs only the current or local qualification
-needed to prepare an accurate assignment. Its complete response is the brief
-handoff, with no introduction, trailing commentary, Governance status, or
-instruction to extract part of the response. The handoff:
+For governed-agent-first work, the presiding governed agent performs only the
+current or local qualification needed to prepare an accurate assignment. Its
+complete response is the brief handoff, with no introduction, trailing
+commentary, Governance status, or instruction to extract part of the response.
+The handoff:
 
 - names the workflow, target, repository, and exact externally inspectable Git
   checkpoint;
@@ -73,7 +75,8 @@ actual review target is not externally visible, use an existing authorized
 repository publication or frozen-snapshot route; this procedure creates no
 special publication route for the prompt.
 
-For external-agent-first work, the owner may begin without a Codex session.
+For external-agent-first work, the owner may begin without a presiding
+governed-agent session.
 The external agent identifies the repository and exact Git checkpoint it
 actually inspects, reads root `AGENTS.md`, follows its link here, and reads the
 named `osgk-*` skill and the sources required for its assigned work. It performs
@@ -90,7 +93,8 @@ authority claims, unclear completed-versus-local work, missing material
 evidence or limitations, and missing checkpoint or skill identity. This is a
 producer self-check, not another reviewer or evaluation framework.
 
-When the owner returns the packet and directs continuation, check its
+When the owner returns the packet and directs continuation, the presiding
+governed agent checks its
 repository, target or proposed target, exact checkpoint, eligible workflow,
 shared procedure and governed-skill basis, eligible work performed,
 workflow-specific result, completed and remaining work, evidence, assumptions,

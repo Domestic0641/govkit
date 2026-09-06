@@ -36,10 +36,10 @@ or a concrete blocker prevents safe progress.
 
 ### Use an external advisory agent for the heavy reading
 
-You can start with Codex: “Develop roadmap X using an external owner-operated
-advisory agent.” Codex's complete response is a short handoff that you send to
-the external agent. It identifies the workflow and exact repository checkpoint
-without writing or publishing the prompt.
+You can start with the presiding governed agent: “Develop roadmap X using an
+external owner-operated advisory agent.” Its complete response is a short
+handoff that you send to the external agent. It identifies the workflow and
+exact repository checkpoint without writing or publishing the prompt.
 
 You can also start directly with the external agent. Ask it to inspect the
 repository at an exact checkpoint and follow the external-advisory route in
@@ -48,10 +48,10 @@ even when no target artifact exists yet.
 
 In either route, return the completed
 [External Governed Work Packet](templates/external-governed-work-packet.md).
-The external agent self-checks the packet first. Codex then checks its
-observable procedure basis plus current and local gaps and continues the
-governed workflow without repeating reasoning that still applies. If the
-reviewed repository state itself is not visible externally, its ordinary
+The external agent self-checks the packet first. The presiding governed agent
+then checks its observable procedure basis plus current and local gaps and
+continues the governed workflow without repeating reasoning that still applies.
+If the reviewed repository state itself is not visible externally, its ordinary
 publication or snapshot rules still require separate authority. See the
 [shared procedure](../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
 for the five supported workflows and the limits of the external role.

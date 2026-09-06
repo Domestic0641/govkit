@@ -28,12 +28,14 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   footer.
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
-- The owner may use Operations' [external-advisory
-  procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  for substantive read-only Stage 1 plan assessment. Apply Review's
-  [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work);
-  Plan Review retains Preflight applicability, local evidence, Stage 2,
-  records, checkpointing, routing, and the stability decision.
+- The owner may use Operations'
+  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
+  for external Stage 1 composition. The external agent may perform only the
+  substantive read-only Stage 1 plan assessment. Apply Review's
+  [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
+  The presiding governed agent retains Preflight applicability, current and
+  local evidence, coverage and rigor, Stage 2, records, checkpointing, routing,
+  and the stability decision.
 
 ## Consult when applicable
 

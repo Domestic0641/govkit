@@ -363,6 +363,43 @@ still-applicable five-requirement comparison. The correction changes no plan,
 delta, implementation, roadmap, acceptance, or proof method. No other material
 review finding was identified.
 
+## Harness-neutral governing-role correction evidence
+
+**Result:** Supported within tested conditions; Human Acceptance remains
+pending.
+
+The shared procedure, Governance exception, packet, Getting Started, five
+wrapper paragraphs, Review entry rule, active plan, deltas, and focused test
+now name the role rather than one harness. `presiding governed agent` owns the
+retained governance work, and `governed-agent-first` names the route. Harness
+names remain only where documentation genuinely describes a particular
+harness or supported runtime choice.
+
+Each wrapper paragraph remains in its pre-action location. It now states what
+the external agent may perform only, followed by what the presiding governed
+agent retains. No wrapper gained another section or copied Operations' packet,
+admission, gap-check, or non-repetition procedure. Review's opening rule keeps
+automatic and human as the two entry provenances, identifies internal isolation
+as an automatic-entry Stage 1 mode, and identifies external advisory as prior
+Stage 1 work supplied through human entry.
+
+Fresh OpenSpec 1.8.0 admission reported healthy Doctor state and the expected
+root, schema, and instruction contracts. Structured Show reported the same 12
+delta operations and five `MODIFIED` requirements; direct comparison found the
+new review-entry scenario coherent with preserved accepted scenarios. Strict
+validation passed. The seven focused test files passed 30 of 30 tests, and
+`git diff --check` passed. Unrelated untracked `dist/` remained excluded.
+
+The in-context writing pass corrected no further ambiguity after the explicit
+role split. A new read-only Fresh Reader used the canonical
+`gpt-5.6-terra`, low request with no inherited context; actual runtime identity
+was not independently exposed. It found no material comprehension failure. It
+could distinguish the two agents, recover each wrapper boundary, identify only
+automatic and human entry provenance, classify both alternative Stage 1
+sources correctly, locate Operations as the shared owner, and apply the narrow
+footer exception. Its assessment was limited to the supplied passages and
+their directly stated relationships.
+
 The delivery achieves the static and locally testable part of the confirmed
 outcome: both entry routes exist, prompt transport machinery is absent, exact
 target checkpoints remain meaningful, observable packet admission preserves
@@ -370,3 +407,21 @@ local duties and authority, and applicable external work need not be repeated.
 The two real owner journeys remain unobserved. Human Acceptance 1 therefore
 remains pending and must determine whole-response transfer, external-first
 discovery, valid packet return, non-repetition, and practical usability.
+
+### Harness-neutral correction Change Review
+
+**Result:** Supported within tested conditions; no material review finding.
+
+Bounded Change Review mapped tasks 7.1-7.4 to every changed delivery surface.
+The implementation uses the approved role terms, leaves harness-specific
+runtime text untouched, and keeps all five wrapper boundaries in their existing
+pre-action locations. Review's entry taxonomy is consistent with its existing
+Preflight and mode rules and creates no third lifecycle entry or authority
+source. Operations remains the only complete shared external-advisory owner.
+
+All 28 tasks are complete. Fresh OpenSpec admission and strict validation pass;
+Structured Show retains 12 deltas and five `MODIFIED` requirements; the seven
+focused test files pass 30 of 30 tests; and `git diff --check` passes. The new
+Fresh Reader found no material comprehension failure. Human Acceptance remains
+pending because this correction changes terminology and explanation, not the
+unperformed external-first owner observation.

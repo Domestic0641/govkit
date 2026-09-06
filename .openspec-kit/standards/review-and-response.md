@@ -17,7 +17,14 @@ These are the two review entry points:
   owning review.
 - **Human entry:** eligible Feedback, Direction, comments, or a review request
   enters the owning review's Stage 2 under its original source and qualified
-authority. Human input is not converted into a Stage 1 finding.
+  authority. Human input is not converted into a Stage 1 finding.
+
+Owner-operated external Stage 1 work is not a third lifecycle entry point. It
+is prior work supplied through human entry. Likewise, an internally isolated
+reviewer is a Stage 1 mode selected after eligible automatic entry, not an
+entry point. Stage 1 substance may therefore come from the presiding governed
+agent, one qualified internally isolated reviewer, or applicable owner-operated
+external prior work, subject to the entry and mode rules below.
 
 Preflight records one of those provenance values from the qualified route.
 Only a frozen mutation handoff is `automatic`; repository state, target

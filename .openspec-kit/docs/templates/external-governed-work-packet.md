@@ -22,7 +22,7 @@ generic task, roadmap, plan, or finding schema.
 
 - **Work completed externally:**
 - **Work remaining locally:**
-- **Local or Codex verification required:**
+- **Local or governed-agent verification required:**
 - **Limitations:**
 
 ## Evidence and decisions

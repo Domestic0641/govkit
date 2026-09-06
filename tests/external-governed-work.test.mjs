@@ -34,7 +34,7 @@ test('the packet keeps a fixed provenance envelope and a free-form result', asyn
     'Shared external-advisory procedure', 'Governed skill',
     'Eligible work performed',
     'Work completed externally', 'Work remaining locally',
-    'Local or Codex verification required', 'Limitations',
+    'Local or governed-agent verification required', 'Limitations',
     'Important evidence and assumptions', 'Owner decisions or confirmations',
     'Unresolved matters',
   ]) assert.match(packet, new RegExp(`\\*\\*${field}:\\*\\*`));
@@ -50,7 +50,9 @@ test('review composition and owner discovery link to the shared owner', async ()
   const rootAgents = await readFile('AGENTS.md', 'utf8');
   assert.match(review, /##* Compose owner-operated external Stage 1 work/);
   assert.match(review, /without internal redispatch or repeated semantic review/);
-  assert.match(gettingStarted, /Develop roadmap X using an external owner-operated\s+advisory/);
+  assert.match(review, /not a third lifecycle entry point/);
+  assert.match(review, /internally isolated[\s\S]*Stage 1 mode[\s\S]*not an\s+entry point/);
+  assert.match(gettingStarted, /Develop roadmap X using an\s+external owner-operated advisory/);
   assert.match(gettingStarted, /templates\/external-governed-work-packet\.md/);
   assert.match(gettingStarted, sharedLink);
   assert.match(agentsTemplate, sharedLink);
@@ -72,18 +74,23 @@ test('both entry routes avoid prompt transport machinery', async () => {
   const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
 
   for (const contract of [
-    /owner may start with Codex or directly with the external agent/,
+    /owner may start with the presiding governed agent or directly with the\s+external agent/,
     /complete response is the brief\s+handoff/,
-    /external-agent-first work[\s\S]*without a Codex session/,
+    /external-agent-first work[\s\S]*without a presiding\s+governed-agent session/,
     /proposed target[\s\S]*does not yet exist as a repository artifact/,
     /producer self-check, not another reviewer or evaluation framework/,
     /Judge[\s\S]*observable facts; do not try to prove hidden reasoning/,
     /outbound prompt is transport, not\s+governed state/,
   ]) assert.match(operations, contract);
 
-  assert.match(gettingStarted, /You can start with Codex/);
+  assert.match(gettingStarted, /You can start with the presiding governed agent/);
   assert.match(gettingStarted, /start directly with the external agent/);
-  assert.match(governance, /sole presentation exception[\s\S]*qualified Codex-first response/);
+  assert.match(governance, /sole presentation exception[\s\S]*qualified governed-agent-first response/);
+  for (const name of eligible) {
+    const skill = await readFile(`.agents/skills/${name}/SKILL.md`, 'utf8');
+    assert.match(skill, /external agent may perform only/i);
+    assert.match(skill, /presiding governed agent[\s\S]*retains/i);
+  }
   for (const retired of [
     /EXTERNAL_AGENT_HANDOFF/,
     /child transport commit/,

@@ -21,13 +21,14 @@ description: Research, author, maintain, and internally review one strategic roa
   for authority, lifecycle route, declaration, stops, and footer.
 - The objective's roadmap, linked support, project evidence, overlap, and
   history: exact target, dependencies, risks, and current truth.
-- The owner may use Operations' [external-advisory
-  procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  for read-only strategy development or roadmap review, including an
-  external-first objective with no existing roadmap. Roadmap Develop retains
-  current local and Governance qualification, protected-meaning and mutation
-  admission, Authoring and review-record writes, Stage 2, validation,
-  checkpointing, lifecycle effects, and later routing.
+- The owner may use Operations'
+  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+  The external agent may perform only read-only strategy development or
+  roadmap review, including work on a new objective with no existing roadmap.
+  The presiding governed agent retains current local and Governance
+  qualification, protected-meaning and mutation admission, Authoring and
+  review-record writes, Stage 2, validation, checkpointing, lifecycle effects,
+  and later routing.
 
 ## Consult when applicable
 

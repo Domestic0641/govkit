@@ -32,12 +32,14 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   footer.
 - Read the complete plan, stable Plan Review, roadmap trace, tasks, delivery,
   findings, evidence, history, dependencies, overlap, and delivery scope packet.
-- The owner may use Operations' [external-advisory
-  procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  for substantive read-only Stage 1 delivery assessment. Apply Review's
-  [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work);
-  Change Review retains current local and runtime evidence, Stage 2, records,
-  acceptance, correction routing, checkpointing, and governed effects.
+- The owner may use Operations'
+  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
+  for external Stage 1 composition. The external agent may perform only the
+  substantive read-only Stage 1 delivery assessment. Apply Review's
+  [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
+  The presiding governed agent retains Preflight applicability, current local
+  and runtime evidence, coverage and rigor, Stage 2, records, acceptance,
+  correction routing, checkpointing, and all governed effects.
 
 ## Consult when applicable
 

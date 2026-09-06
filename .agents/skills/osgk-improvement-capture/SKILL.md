@@ -11,13 +11,15 @@ owns rules used by Capture, Roadmap Develop, and Change Initiate. This skill
 owns Capture's investigation, same-context review, approval, local write,
 checkpoint, and optional Kit draft-PR route.
 
-The owner may use Operations' [external-advisory
-procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-for Capture's read-only investigation, research, alternatives, recommendation,
-candidate proposal, smallest-complete challenge, and self-challenge, including
-an external-first opportunity with no existing artifact. Capture
-retains local repository, privacy, fidelity, approval, write, validation,
-checkpoint, and remote-effect responsibilities.
+The owner may use Operations'
+[external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+The external agent may perform only Capture's read-only investigation,
+research, alternative comparison, recommendation, candidate-proposal
+development, smallest-complete challenge, and self-challenge, including work
+on a new opportunity with no existing artifact. The presiding governed agent
+retains repository qualification, privacy, fidelity, final same-context
+responsibility, approval, writes, validation, checkpointing, and remote-effect
+decisions.
 
 ## 1. Qualify the request
 
