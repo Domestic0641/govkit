@@ -160,6 +160,36 @@ turning it into selected architecture. The corrections do not delay Item 4.
 
 The roadmap is stable after this recheck.
 
+## External source-preservation review
+
+The owner returned a final External Governed Work Packet at canonical
+checkpoint `5d705e0c73cb4959986734a1ada341484915ed14`. It reviewed roadmap
+fidelity correction `b83994e2e4335337bee6721cc1a5b1da0d85cde5` and found the roadmap
+strategically stable. Local qualification found one later local successor,
+`031476d`, which completes the same external-advisory presentation correction
+and does not affect the roadmap or proposed reference boundary.
+
+Stage 2 accepted the sole material finding: the roadmap and support brief
+preserve a usable synthesis, but not the full useful texture of the original
+advisory result. The owner approved one bounded correction on 2026-09-06:
+
+- preserve the exact original advisory result as noncanonical source material
+  under `roadmaps/references/`;
+- state its provenance, advisory status, relationship, and precedence;
+- link it from the reference index and architecture brief through progressive
+  disclosure; and
+- leave roadmap strategy, item order, dispositions, and the next action
+  unchanged.
+
+The preserved source recovers rationale, alternatives, examples, interactions,
+and deferred ideas. It is not a hidden extension of protected roadmap meaning
+and grants no authority. No architecture analysis was repeated.
+
+Bounded recheck confirmed that the reference contains the exact original user
+message recovered from the local session record, not a reconstructed summary.
+The framing is outside the preserved source and clearly gives current canonical
+strategy and later qualified evidence precedence.
+
 ## Next governed action
 
 The sole recommended next action is owner-authorized `osgk-change-initiate`

@@ -3,6 +3,13 @@
 Files in this directory preserve source evidence that may contain useful detail
 omitted by later synthesis. They are not current product authority.
 
+For the active CLI-preparation roadmap, the
+[original external advisory source](2026-09-06-cli-experiment-preparation-external-advisory.md)
+preserves detailed rationale, alternatives, examples, and deferred ideas that
+the concise roadmap and architecture brief intentionally omit. Consult it only
+when that deeper reasoning is relevant; the current roadmap and later
+qualified decisions control.
+
 For the completed OpenSpec Governance Kit v1 objective, use these archived
 final sources:
 

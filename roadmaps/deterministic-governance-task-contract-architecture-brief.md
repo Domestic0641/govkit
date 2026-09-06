@@ -2,6 +2,12 @@
 
 This noncanonical brief supports the [roadmap](deterministic-governance-action-packets-roadmap.md). The roadmap owns the objective, sequence, boundaries, status, and next action. This brief grants no planning, implementation, lifecycle, or external-effect authority.
 
+When later work needs the detailed rationale, alternatives, examples, or
+deferred architecture reasoning behind this synthesis, consult the
+[preserved original external advisory source](references/2026-09-06-cli-experiment-preparation-external-advisory.md).
+Ordinary readers do not need to load it by default, and it supplies no hidden
+roadmap requirement or authority.
+
 ## Why the first boundary changed
 
 The earlier roadmap selected `plan-review.preflight` as a shadow task-contract candidate. The proposed five-part contract—identity, objective, inputs, owner-readable procedure, and output schema—was intentionally small and kept shared policy with its canonical owners.
