@@ -16,6 +16,13 @@ that interaction; the
 owns its Governance Kit boundary; and the governing lifecycle workflow owns
 authority, write confirmation, and the artifact that records a result.
 
+Follow one decision path: frame the question and choose proportional research;
+develop only credible alternatives; validate each material claim against its
+source, applicability, and local evidence; preserve exploratory versus
+confirmatory meaning; stop when the decision is resolved or prepare a
+worthwhile experiment; then preserve only the reasoning and evidence the owning
+lifecycle record needs. The sections below own those steps in that order.
+
 ## Research proportionally
 
 Start from the decision question and choose the smallest research course that

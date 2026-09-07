@@ -27,30 +27,22 @@ makes a recommendation, apply the
 [research and decisions standard](research-and-decisions.md#research-and-decisions)
 proportionately throughout that work.
 
-Research means working to gather or investigate evidence that can change the
-question, alternatives, or recommendation. Evidence rules determine what that
-material supports and where its limitations remain. Decision rules govern how
-the resulting alternatives and recommendation are developed and justified.
-These are one proportional quality baseline, not controls activated separately
-from Explore.
-
-Proportional application can remain very light. During early brainstorming,
-the agent may generate possibilities before evaluating them, but it still
-distinguishes ideas and assumptions from established facts. A direct question
-already resolved by authoritative project evidence needs no additional
-research. Consequential or uncertain work may require the complete method to
-[choose proportional evidence](research-and-decisions.md#research-proportionally),
+Use its ordered path to [research proportionally](research-and-decisions.md#research-proportionally),
 [develop credible choices](research-and-decisions.md#develop-credible-choices-from-evidence),
-[validate claims](research-and-decisions.md#validate-evidence-relative-to-its-claim),
-[preserve exploratory or confirmatory meaning](research-and-decisions.md#preserve-exploratory-and-confirmatory-meaning),
-and [stop or select an experiment](research-and-decisions.md#stop-evidence-when-the-decision-is-resolved)
-only as far as the question requires.
+[validate evidence](research-and-decisions.md#validate-evidence-relative-to-its-claim),
+[preserve exploratory and confirmatory meaning](research-and-decisions.md#preserve-exploratory-and-confirmatory-meaning),
+and [stop when the decision is resolved](research-and-decisions.md#stop-evidence-when-the-decision-is-resolved).
+Research owns those methods; Planning owns only their invocation and lifecycle
+consequence here. Together they are one proportional quality baseline, not controls activated separately
+from Explore.
+A direct question already resolved by authoritative project evidence needs no additional
+research.
 
 The governing lifecycle workflow first identifies the decision, scope,
 authority, permitted evidence, and owner of any durable result. It then applies
-the smallest proportional research and decision course. Facts, alternatives,
-recommendations, uncertainty, and limitations return to that workflow; Explore
-does not choose the lifecycle route, disposition findings, authorize effects,
+the smallest proportional course from Research and Decisions. Facts,
+alternatives, recommendations, uncertainty, and limitations return to that
+workflow; Explore does not choose the lifecycle route, disposition findings, authorize effects,
 or create a durable record. When preservation is authorized, the workflow uses the
 applicable [durable-write confirmation](#confirm-meaning-before-a-durable-write)
 and, when needed, its
@@ -161,6 +153,17 @@ this rule creates no separate confirmation artifact. Confirmation authorizes
 only the named write and never supplies an unmentioned lifecycle or external
 effect.
 
+For every durable write, the sequence is: develop the result conversationally;
+apply the common explanation; add the protected-planning requirements when
+applicable; obtain exact owner confirmation; run any required mutation
+admission; emit the canonical state declaration immediately before mutation;
+write through the owning workflow; and return control through that workflow.
+
+The explanation and its authorization summary are not Governance's canonical
+pre-mutation state declaration or final lifecycle footer. Those controls report
+the governed frame in a fixed structure; they neither prescribe the
+explanation's presentation nor justify omitting material confirmation content.
+
 ### Add requirements for protected planning meaning
 
 Roadmap Develop, Change Initiate, and Change Update use one pre-write rule
@@ -242,17 +245,6 @@ planning-specific contract and the applicable general
 [Documentation requirements](documentation.md#documentation-requirements).
 An observable comprehension defect routes through the normal protected-plan
 correction process; a style preference alone does not.
-
-For every durable write, the sequence is: develop the result conversationally;
-apply the common explanation; add the protected-planning requirements when
-applicable; obtain exact owner confirmation; run any required mutation
-admission; emit the canonical state declaration immediately before mutation;
-write through the owning workflow; and return control through that workflow.
-
-The explanation and its authorization summary are not Governance's canonical
-pre-mutation state declaration or final lifecycle footer. Those controls report
-the governed frame in a fixed structure; they neither prescribe the
-explanation's presentation nor justify omitting material confirmation content.
 
 ## Complete a governed plan
 

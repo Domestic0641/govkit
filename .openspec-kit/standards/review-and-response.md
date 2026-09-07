@@ -365,6 +365,8 @@ Lifecycle review evaluates the actual result. It does not:
 The sequence is producer evaluation, conditional Fresh Reader when warranted,
 lifecycle review, then planned Human Acceptance.
 
+### Preserve lifecycle review inputs and routes
+
 For a roadmap-linked complete plan, Plan Review Stage 1 compares the plan and
 trace with roadmap objective, item identity/link, sequence, dependencies,
 lifecycle status, inter-item boundaries, and later-item relationships, then

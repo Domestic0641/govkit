@@ -35,7 +35,9 @@
 - **Affected surfaces:** Proposal Evidence and Acceptance Plan, design proof
   method, tasks, evidence claims, fixture/test scope, and later acceptance
   presentation.
-- **Status:** Owner approved; correction applied for Plan Review.
+- **Status:** Resolved in corrected execution. The test-local decision function
+  is removed; focused tests inspect actual instruction contracts, and the
+  evidence now states that bounded meaning without claiming applied behavior.
 
 ## Review Finding 2: Subordinate separation conflicts with sufficiency rules
 
@@ -59,7 +61,9 @@
   deltas, tasks, and proof around that precedence.
 - **Roadmap impact:** `no roadmap change`; Item 5's objective, outcome,
   sequence, dependencies, status, and boundaries remain unchanged.
-- **Status:** Owner approved; correction applied for Plan Review.
+- **Status:** Resolved in corrected execution. Canonical sufficiency, combine,
+  roadmap-item, and delta rules now share the explicit subordinate-boundary
+  precedence while retaining coherent proof and owner-authorized promotion.
 
 ## Review Finding 3: Planned standards reorganization is incomplete
 
@@ -81,8 +85,9 @@
   procedure outside Documentation-specific nesting, preserve useful anchors,
   and update only affected crosswalk, tests, producer evaluation, and Fresh
   Reader evidence.
-- **Status:** Correction task restored; pending stable Plan Review, then Change Execute
-  -> Change Review.
+- **Status:** Resolved in corrected execution. General lifecycle and review
+  procedure moved out of specialist nesting; Planning and Research now expose
+  their distinct owning paths; useful anchors and unique meaning remain.
 
 ## Stage 2 result
 
@@ -118,3 +123,137 @@ unresolved.
   planning tests, and `git diff --check` pass.
 - **Disposition:** No new blocking plan item. The corrected plan is stable and
   returns to Change Execute under the already-approved sequence.
+
+## Corrected execution return
+
+- **Checkpoint reviewed:** `bcb95e3ecc2cdccb64616f89d73db4f55b7ec99c`
+  before safe review-record amendment; fresh fetch confirmed it is not published
+  and `origin/main` remains at `2384ba8`.
+- **Scope:** Only accepted Findings 1–3 and the four restored remediation tasks.
+- **Verification:** Focused affected tests pass 42/42; strict OpenSpec
+  validation and `git diff --check` pass; the complete source suite remains
+  192/193 with only the identical baseline temporary-fixture `jiti` resolution
+  failure.
+- **Documentation:** Producer evaluation and the semantic crosswalk were
+  repeated against the revised organization. A post-remediation Fresh Reader
+  returned `PASS` and found one coherent canonical-boundary-to-consumer-to-route
+  model with no contradiction or navigation blocker.
+- **Delta applicability:** Seven additive requirements remain directly
+  applicable, with no accepted requirement replaced or omitted.
+- **Stage 2 disposition:** Findings 1–3 are resolved. No blocking review item
+  remains; Human Acceptance 1 and 2 may be presented independently.
+
+## Review Finding 4: The delivered rules use undefined and compressed language
+
+- **Source:** Owner Human Acceptance feedback on 2026-09-08, supplied directly
+  to Change Review Stage 2 after corrected delivery `bee0922`.
+- **Assessment:** `blocking now`. The owner could not confidently interpret the
+  core decision model or several lifecycle instructions. This directly fails
+  Human Acceptance 1's coherent-mental-model test and Human Acceptance 2's
+  applied-decision-journey test. Passing structural checks and the Fresh Reader
+  do not override the intended owner's observed comprehension failure.
+- **Disposition:** `accept`.
+- **Response:** `plan correction`. The stable plan and deltas prescribe or rely
+  on the unclear vocabulary, so an implementation-only rewrite cannot reliably
+  preserve protected meaning. Change Update must define the few concepts that
+  remain necessary, replace compressed labels with ordinary language, remove
+  duplicated lifecycle wording where a link and local consequence suffice,
+  and update affected proof and documentation evaluation. The intended behavior
+  remains: compare a proposal with a simpler complete option before approval;
+  keep separately scheduled supporting work tied to the outcome that needs it;
+  and reconsider a series of fixes when, taken together, they would materially
+  change the approved plan.
+- **Roadmap impact:** `no roadmap change`. The feedback rejects how Item 5 was
+  expressed, not its objective, desired outcome, sequence, or boundaries.
+
+### Complete feedback catalog
+
+The following catalog preserves each supplied point and maps it to the current
+source. Terms are quoted only to identify what must be clarified, not to endorse
+them.
+
+1. **Change Execute:** `.agents/skills/osgk-change-execute/SKILL.md` adds
+   “Assess corrections cumulatively” and then relies on “non-proof
+   corrections” and the stable plan's “parent-relative boundary.” The owner
+   understands the likely intent as: when defect fixes do not clearly serve the
+   approved outcome, or a series of fixes together changes the plan, return to
+   Plan Review. The current wording obscures that decision and partially
+   duplicates Change Boundaries instead of stating Execute's local trigger and
+   route.
+2. **Change Initiate / planning comparison:** the objective-to-change-outcome
+   and change-outcome-to-plan formulation, “protected confirmation,” “required
+   closure,” “execution separation,” “subordinate-versus-independent status,”
+   and “do not treat separation as promotion” are not understandable without a
+   prior definition. The two intended comparisons—objective against proposed
+   outcome, then outcome against proposed plan—need a direct explanation.
+3. **Change Review:** `.agents/skills/osgk-change-review/SKILL.md` uses
+   “unsupported product-like scope,” “objective promotion,” “advisory machinery
+   made mandatory,” and “material cumulative complexity.” These labels do not
+   tell a reviewer plainly what evidence to look for or when to route a defect.
+4. **Plan Review:** `.agents/skills/osgk-plan-review/SKILL.md` and the
+   `plan-review` delta use “lost objective provenance,” “unsupported independent
+   promotion,” “advisory mechanisms acquiring mandatory authority,” and
+   “cumulative non-proof growth.” The phrases compress the intended checks into
+   unexplained jargon.
+5. **Roadmap Develop:** `.agents/skills/osgk-roadmap-develop/SKILL.md`,
+   `.openspec-kit/standards/roadmaps.md`, and the `roadmap-development` delta use
+   “objective-to-sequence boundary,” “materially smaller complete sequence,”
+   “protected roadmap confirmation,” “next usable state,” “required closure,”
+   and “subordinate items whose accepted execution boundary requires
+   separation.” The resulting item-selection rule is not followable as written.
+6. **Change Boundaries — opening and lifecycle application:**
+   `.openspec-kit/standards/change-boundaries.md` uses “parent objective,”
+   “settled/required next usable state,” and compressed objective-to-sequence,
+   objective-to-change-outcome, and change-outcome-to-plan relationships. The
+   paragraph beginning “For every governed change” and ending in the Planning
+   link does not plainly explain why it is part of this decision path.
+7. **Change Boundaries — supporting work:** “parent-relative next usable
+   state,” “separated for execution,” “subordinate result/status,” “execution
+   boundary,” and “independent promotion” are undefined. The distinction the
+   change depends on—scheduling support work separately versus deciding it is
+   valuable as its own objective—needs to be introduced once in ordinary
+   language before consumers refer to it.
+8. **Change Boundaries — sufficient change:** the paragraph beginning “One
+   independent OpenSpec change” and the bullets “Present value or required
+   subordinate boundary” and “Honest proof” are especially unclear because
+   they ask the reader to assess an undefined “subordinate result.”
+9. **Change Boundaries — corrections:** the paragraph beginning “Assess the
+   correction trajectory” and ending “one small step at a time” needs a plain
+   rewrite. “Non-proof corrections,” “parent-relative boundary,” and
+   “cumulative scope acquiring approval” obscure the useful underlying idea.
+10. **Planning and Exploration:** the added recommendation paragraph uses
+    “materially smaller complete route,” “dependency closure,”
+    “subordinate-versus-independent status,” and “inherited parent constraints.”
+    These depend on concepts not yet clearly introduced. The nearby statement
+    distinguishing the explanation/authorization summary from Governance's
+    declaration/footer was moved, not newly authored, by remediation commit
+    `bee0922`; its move was intended to put the common durable-write sequence in
+    the common durable-write section. The owner nevertheless found the sentence
+    confusing and questioned its relevance, so the correction must reassess
+    whether the distinction belongs here and state its purpose plainly if kept.
+11. **Research and Decisions:** “It does not decide what solution surface is
+    normatively justified” and the sentence about subordinating, independently
+    promoting, or responding to cumulative growth are difficult to parse. The
+    intended division—Research provides evidence; Change Boundaries decides how
+    much work is justified—can be said directly.
+12. **Review and Response:** the added checklist uses “originating objective,”
+    “separated prerequisites,” “present independent value,” “explicit owner
+    authority,” “parent-relative reconsideration,” “objective subordination,”
+    “independent promotion,” and “cumulative reconsideration.” It does not
+    define what “separated” means, and repeats the same compressed terminology
+    across a general checklist rather than giving reviewers observable checks.
+13. **Cross-cutting concern:** the concepts are repeated across standards,
+    lifecycle skills, deltas, plan artifacts, tests, and evidence before being
+    defined once. The delivery therefore remains broadly confusing and feels
+    unsupported despite its internal structural consistency.
+
+### Stage 2 result and correction boundary
+
+No clarification is required to identify the defect or intended direction.
+The owner supplied a consistent plain-language interpretation and multiple
+concrete examples. Exact replacement wording remains planning work because it
+must keep the seven deltas, canonical owners, and thin consumers coherent.
+Human Acceptance 1 and 2 are rejected for the current delivery and closed
+until correction returns through Change Update -> Plan Review -> Change Execute
+-> this Change Review. No source or plan correction is authorized by feedback
+alone.

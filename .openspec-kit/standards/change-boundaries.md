@@ -23,6 +23,29 @@ or truthful proof. Record useful excluded work only through a separately
 authorized future-idea or roadmap route; an observation or finding does not
 promote itself into active scope.
 
+### Apply the boundary at the owning lifecycle decision
+
+Roadmap Develop minimizes the objective-to-sequence relationship. Change
+Initiate minimizes both the roadmap or legitimate standalone objective-to-
+change-outcome relationship and the change-outcome-to-plan relationship. Plan
+Review independently challenges those planning decisions and compares a
+credible simpler complete alternative when one exists. For roadmap-linked
+plans it also verifies alignment with the reviewed sequence; Roadmap Develop
+Review owns a challenge to the objective-to-sequence decision itself.
+
+After the plan is stable, Change Execute chooses the smallest implementation
+that completely satisfies its approved requirements, tasks, safeguards,
+documentation, and proof. It may remove unnecessary implementation complexity,
+but it may not omit reviewed work or reopen parent, outcome, or plan decisions.
+Change Review verifies the delivered result through complexity, redundancy,
+maintainability, owner intent, and direct effects.
+
+For every governed change, also explain what each important partial or
+terminal result means for the confirmed outcome and include the requirements
+and prerequisites needed to achieve it. Apply the complete rule in [Preserve
+the confirmed outcome through
+delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
+
 ### Keep supporting work subordinate to its originating objective
 
 Prerequisites, split changes, advisory mechanisms, internal helpers, and proof
@@ -62,28 +85,6 @@ integration, reusable CLI or API, or separate install, upgrade, or removal
 lifecycle. These signs require reconsideration; they are not automatic
 prohibitions.
 
-Apply one distinct decision at each boundary: Roadmap Develop minimizes the
-objective-to-sequence relationship; Change Initiate minimizes the roadmap or
-legitimate standalone owner objective-to-change-outcome relationship and the
-change-outcome-to-plan
-relationship; Plan Review independently challenges those latter two planning
-decisions and compares at least one credible simpler complete alternative when
-one exists. For roadmap-linked plans it also verifies alignment with the
-reviewed roadmap sequence; Roadmap Develop Review owns any challenge to the
-objective-to-sequence decision itself.
-
-After the plan is stable, Change Execute chooses the smallest implementation
-that completely satisfies its approved requirements, tasks, safeguards,
-documentation, and proof. It may remove unnecessary implementation complexity,
-but it may not omit reviewed work or reopen parent, outcome, or plan decisions.
-Change Review verifies the result through its complexity, redundancy,
-maintainability, owner-intent, and direct-effect checks.
-
-For every governed change, minimum sufficiency also explains what each
-important partial or terminal result means for the confirmed outcome and
-includes the requirements and prerequisites needed to achieve it. Apply the complete rule in [Preserve the confirmed
-outcome through delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
-
 ## A sufficient change
 
 One independent OpenSpec change must satisfy all of these criteria. A change
@@ -93,13 +94,13 @@ originating objective.
 
 - **Coherent outcome:** it produces one understandable result, with explicit
   exclusions, rather than a bundle joined only by timing or convenience.
-- **Standalone present value:** the result is useful now. Value may be
-  functional, operational, safety-related, risk-reducing, or a reusable
-  capability with present consumers.
+- **Present value or required subordinate boundary:** an independent result is
+  useful now. A subordinate result instead has a qualifying execution boundary
+  and remains necessary for its originating objective.
 - **Dependency closure:** it contains the implementation, documentation,
   migration, cleanup, and evidence required for that result to work honestly.
-- **Independent proof:** its primary real use scenario can succeed without
-  pretending an unfinished downstream outcome already exists.
+- **Honest proof:** its primary real-use scenario can prove the independent or
+  subordinate result without pretending an unfinished parent outcome exists.
 - **Coherent decisions and risk:** its important owner decisions, failure
   risks, proof, rollback, and reconsideration point belong together.
 - **One governed execution:** it can be implemented, documented, and proved
@@ -125,6 +126,9 @@ normally belong to the workflow's change.
 An enabling capability can be a separate change when it is independently
 usable and provable now, reduces a present operational or safety risk, or has
 multiple current consumers. “It may be reusable later” is not sufficient.
+It may also be separated without independent value when the accepted
+[supporting-work rule](#keep-supporting-work-subordinate-to-its-originating-objective)
+requires a distinct execution boundary. Without either basis, combine it.
 
 ## Split work that is too large
 

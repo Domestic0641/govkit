@@ -52,7 +52,7 @@
 
 ## 11. Resolve Change Review Findings 1–3
 
-- [ ] 11.1 Reconcile Change Boundaries, Roadmaps, and the affected deltas so a qualifying execution boundary explicitly permits a subordinate change or item without independent value while preserving coherent subordinate delivery, parent constraints, combine-by-default behavior, and owner-authorized promotion.
-- [ ] 11.2 Complete the approved bounded reorganization of Change Boundaries, Planning and Exploration, Research and Decisions, and Review and Response; preserve useful anchors and remove no unique meaning.
-- [ ] 11.3 Replace the test-local decision function with focused checks of the actual canonical and lifecycle instruction contracts; state their bounded evidence meaning and preserve independent review and Human Acceptance as the applied-journey evidence.
-- [ ] 11.4 Reconcile the semantic crosswalk, documentation evaluation, Fresh Reader packet where materially affected, Automated Evidence 1–9, accepted-spec applicability, and all focused and complete validation after remediation.
+- [x] 11.1 Reconcile Change Boundaries, Roadmaps, and the affected deltas so a qualifying execution boundary explicitly permits a subordinate change or item without independent value while preserving coherent subordinate delivery, parent constraints, combine-by-default behavior, and owner-authorized promotion.
+- [x] 11.2 Complete the approved bounded reorganization of Change Boundaries, Planning and Exploration, Research and Decisions, and Review and Response; preserve useful anchors and remove no unique meaning.
+- [x] 11.3 Replace the test-local decision function with focused checks of the actual canonical and lifecycle instruction contracts; state their bounded evidence meaning and preserve independent review and Human Acceptance as the applied-journey evidence.
+- [x] 11.4 Reconcile the semantic crosswalk, documentation evaluation, Fresh Reader packet where materially affected, Automated Evidence 1–9, accepted-spec applicability, and all focused and complete validation after remediation.

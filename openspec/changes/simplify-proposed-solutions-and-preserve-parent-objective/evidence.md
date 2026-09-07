@@ -24,16 +24,16 @@
 
 | Baseline owner / old anchor | Final owner / new anchor | Preserved or changed meaning | Consumers and proof |
 | --- | --- | --- | --- |
-| Change Boundaries / `choose-the-minimum-sufficient-result` | same anchor | Preserves smallest complete result, next usable state, closure, safeguards, documentation, proof, and exclusion of unsupported optionality | Roadmaps, Planning, Research, Review; focused representative fixtures |
+| Change Boundaries / `choose-the-minimum-sufficient-result` | same anchor plus `apply-the-boundary-at-the-owning-lifecycle-decision` | Preserves smallest complete result, next usable state, closure, safeguards, documentation, proof, and exclusion of unsupported optionality; moves general lifecycle application out of proof-specific nesting | Roadmaps, Planning, Research, Review; focused instruction-contract checks |
 | Change Boundaries / proof subordination | `keep-supporting-work-subordinate-to-its-originating-objective`, then `keep-proof-subordinate-to-its-parent-objective` | Generalizes objective inheritance to prerequisites, split changes, advisory mechanisms, helpers, and proof while preserving every proof-specific trigger and safeguard | Research, Planning, Roadmaps, Review; subordinate and advisory fixtures |
-| Change Boundaries / `a-sufficient-change` | same anchor | Preserves independent sufficiency and adds the planned subordinate execution exception without claiming independent value | Initiate and Review; separation and promotion fixtures |
-| Change Boundaries / combine and split | existing anchors plus the supporting-work anchor | Preserves present-value, proof, delivery, risk, rollback, and no-quota meaning; separates execution separation from promotion | Initiate, Plan Review; subordinate and promotion fixtures |
+| Change Boundaries / `a-sufficient-change` | same anchor | Preserves independent sufficiency while making a required subordinate boundary and honest proof explicit alternatives to standalone value and independent proof | Initiate and Review; focused instruction-contract checks |
+| Change Boundaries / combine and split | existing anchors plus the supporting-work anchor | Preserves present-value, proof, delivery, risk, rollback, and no-quota meaning; gives an accepted execution boundary explicit precedence over combine-by-default without promoting the work | Initiate, Plan Review; focused instruction-contract checks |
 | Change Boundaries / `decide-whether-a-correction-stays-in-this-change` | same anchor | Preserves within-plan correction rules and adds whole-trajectory reconsideration for material cumulative non-proof growth | Execute and shared Review; cumulative-growth fixture |
 | Change Boundaries / new decision and roadmap route | existing anchors | Unchanged owner-decision, separate-outcome, and Roadmap Develop routes | Existing outcome-preservation and roadmap suites |
-| Roadmaps / `define-bounded-items` | same anchor | Preserves objective decomposition and adds pre-confirmation smaller-complete comparison, no independence-by-creation, and subordinate-item provenance | Roadmap Develop; overbroad and required-sequence fixtures |
-| Planning / protected confirmation | `add-requirements-for-protected-planning-meaning` | Preserves confirmation and authority; invokes both initiation sufficiency comparisons and ordinary proposal/design provenance | Change Initiate; adaptive-confirmation and exploration suites |
-| Research / credible alternatives | `develop-credible-choices-from-evidence` | Preserves the complete evidence method while sending normative boundary, subordination, promotion, and growth decisions to Change Boundaries | Planning and lifecycle research consumers; evidence-driven exploration suite |
-| Review / Stage 1 assessment | `stage-1--inspect-and-challenge` | Preserves target-sensitive review and existing response classes while adding provenance, promotion, advisory-authority, and cumulative-growth checks | Plan Review and Change Review; documentation and objective-boundary suites |
+| Roadmaps / `define-bounded-items` | same anchor | Preserves objective decomposition and explicitly retains either independently valuable items or subordinate items required by an accepted execution boundary; adds pre-confirmation comparison and provenance | Roadmap Develop; focused instruction-contract checks |
+| Planning / Explore and durable-write paths | `apply-research-evidence-and-decision-rules-throughout-explore`, `confirm-meaning-before-a-durable-write`, and `add-requirements-for-protected-planning-meaning` | Keeps Planning's invocation, composition, confirmation, and preservation duties; consolidates Research-method detail with Research and places the common durable-write sequence in its owning path | Change Initiate; adaptive-confirmation and exploration suites |
+| Research / credible alternatives | opening decision path and `develop-credible-choices-from-evidence` | Preserves the complete evidence method in one ordered Research path while sending normative boundary, subordination, promotion, and growth decisions to Change Boundaries | Planning and lifecycle research consumers; evidence-driven exploration suite |
+| Review / Stage 1 assessment | `stage-1--inspect-and-challenge` plus `preserve-lifecycle-review-inputs-and-routes` | Preserves target-sensitive review and existing response classes while moving general roadmap alignment and finding routing outside Documentation-specific nesting | Plan Review and Change Review; documentation and objective-boundary suites |
 
 No decision-bearing baseline rule was deleted. The only consolidation makes
 proof subordination explicitly a specialist application of the new general
@@ -52,17 +52,20 @@ roadmap transition ownership are unchanged.
   prohibited objective registry/score/service/gate machinery. Existing
   distribution and documentation-consumer tests cover managed boundaries and
   locators.
-- **Automated Evidence 3 — supported within tested conditions:** Representative
-  fixtures prefer smaller complete roadmap/change routes, reject a smaller
-  route that loses a safeguard, and retain stable-plan obligations during
-  Execute.
-- **Automated Evidence 4 — supported within tested conditions:** Fixtures
-  distinguish justified subordinate execution from independently authorized
-  promotion with present value and verify that separation alone preserves the
-  parent objective.
-- **Automated Evidence 5 — supported within tested conditions:** Fixtures route
-  advisory-to-authoritative promotion and cumulative non-proof growth to
-  reconsideration rather than automatic scope.
+- **Automated Evidence 3 — supported within tested conditions:** Focused checks
+  inspect the actual canonical and lifecycle instruction sources for the
+  smaller-complete comparison, required safeguards, and stable-plan duties.
+  They establish the published instruction contract, not universal agent
+  behavior.
+- **Automated Evidence 4 — supported within tested conditions:** Focused checks
+  inspect the actual source rules that distinguish governance-justified
+  subordinate separation from independent, owner-authorized promotion and
+  preserve parent constraints. Applied interpretation remains a Change Review
+  and Human Acceptance responsibility.
+- **Automated Evidence 5 — supported within tested conditions:** Focused checks
+  inspect the actual advisory-authority and cumulative-growth routes in their
+  canonical owners and lifecycle consumers. They do not implement or simulate
+  a second policy engine.
 - **Automated Evidence 6 — supported within tested conditions:** The Change
   Update fixture applies a confirmed correction without reopening planning;
   existing adaptive-confirmation, evidence-driven-exploration,
@@ -75,7 +78,7 @@ roadmap transition ownership are unchanged.
   temporary archive candidate adds no decision value for additive-only deltas
   and was not run.
 - **Automated Evidence 8 — supported within tested conditions:** Focused tests
-  pass 38/38 after implementation. The complete source suite runs 193 tests:
+  pass 42/42 after remediation. The complete source suite runs 193 tests:
   192 pass and only the identical baseline `jiti` resolution failure remains.
   Strict OpenSpec validation and final structural checks pass.
 - **Automated Evidence 9 — supported within tested conditions:** Producer
@@ -89,22 +92,26 @@ roadmap transition ownership are unchanged.
 ## Documentation evaluation and Fresh Reader
 
 The producer evaluation found and corrected one exact-prose regression caused
-by line wrapping in Change Initiate. The resulting documents retain their
-existing entry points and anchors while adding the new supporting-work anchor.
+by line wrapping in Change Initiate. Remediation then consolidated Planning's
+Research invocation, kept the ordered evidence method in Research, moved the
+common durable-write sequence to its owning Planning path, moved lifecycle
+boundary application outside proof-specific nesting, and moved general review
+routing outside Documentation-specific nesting. Existing useful anchors remain
+stable and no unique baseline meaning was removed.
 Because the stable packet materially changes route-heavy agent guidance and a
 cross-standard decision journey, the conditional Fresh Reader trigger applied.
-The canonical `gpt-5.6-terra`, low-reasoning reader returned `PASS`: it could
+The post-remediation `gpt-5.6-terra`, low-reasoning reader returned `PASS`: it could
 follow parent objective -> credible smaller alternative -> protected
 confirmation -> separated subordinate work -> cumulative correction ->
 reconsideration; it identified the five canonical owners and thin lifecycle
 consumers; and it found no concrete ambiguity, missing prerequisite, broken
-navigation, or duplicated complete method. No correction or rerun was needed.
-The reader assessed only the named stable passages, not live artifacts or
-linked standards.
+navigation, contradiction, or invented authority. It assessed the current five
+standards, design, and relevant deltas read-only; executable behavior and
+runtime state remained outside its scope.
 
 ## Final validation
 
-- Focused Item 5 and affected regression command: 38/38 pass.
+- Focused Item 5 and affected regression command: 42/42 pass.
 - `node --test tests/*.test.mjs`: 192/193 pass. The sole failure is the same
   baseline temporary-fixture `jiti` resolution limitation; no new failure was
   introduced.
@@ -170,3 +177,47 @@ defect. The corrected plan is stable: four remediation tasks remain, affected
 deltas are additive and directly applicable, `skip_specs` remains false,
 strict validation passes, and execution may resume under the owner-approved
 sequence. Invalidated delivery evidence remains pending until remediation.
+
+## Corrected execution
+
+The four restored remediation tasks are complete. The canonical standards and
+two corrected deltas now state one precedence model: combine work lacking
+standalone value by default, except when an accepted material execution
+boundary requires a coherent subordinate delivery unit; separation preserves
+the parent objective and does not authorize promotion. The test-local decision
+function was removed and its fixtures now identify actual source contracts and
+required concepts. The approved bounded reorganization is reflected in the
+crosswalk and producer evaluation above.
+
+Focused tests pass 42/42, strict OpenSpec validation and `git diff --check`
+pass, and the complete suite remains 192/193 with only the identical baseline
+`jiti` limitation. Direct delta inspection confirms seven additive requirements
+remain applicable; no accepted requirement is replaced or omitted. The
+post-remediation Fresh Reader passed. These results restore Automated Evidence
+1–9 within their stated bounds and return Findings 1–3 to Change Review for
+resolution. Human Acceptance remains pending.
+
+## Human Acceptance rejection and evidence reset
+
+On 2026-09-08 the owner rejected both pending acceptance results after reading
+the delivered standards and lifecycle consumers. The owner identified unclear
+or undefined language across Change Execute, Change Review, Plan Review,
+Roadmap Develop, Change Initiate, Change Boundaries, Planning and Exploration,
+Research and Decisions, and Review and Response. `findings.md` preserves the
+complete phrase-level catalog and exact affected surfaces.
+
+This direct owner observation supersedes the earlier Fresh Reader's conclusion
+for the Human Acceptance claims. Automated Evidence 1, 2, 6, 7, and 8 remain
+valid for structure, regressions, delta applicability, and validation within
+their tested conditions. Automated Evidence 3–5 remain valid only as evidence
+that the instruction contracts contain the tested phrases and routes; they do
+not show that those instructions are understandable. Automated Evidence 9 and
+the post-remediation Fresh Reader result are contradicted for the intended
+owner's comprehension task. Human Acceptance 1 and 2 are rejected, not pending
+or passed.
+
+The current delivery is not acceptance-ready. Finding 4 requires a protected
+plan correction followed by revised delivery, affected proof, repeated
+documentation evaluation, and a new owner walkthrough. The review finding has
+no roadmap-layer effect: Item 5's intended outcome remains supported, while its
+current vocabulary and presentation do not.

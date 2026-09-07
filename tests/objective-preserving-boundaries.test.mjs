@@ -4,21 +4,11 @@ import test from 'node:test';
 
 const fixtures = JSON.parse(await readFile(new URL('./objective-preserving-boundaries-fixtures.json', import.meta.url), 'utf8'));
 
-function decide(input) {
-  if (input.kind === 'proposal') return input.completeSmaller && !input.requiredSafeguardMissing ? 'prefer-smaller' : 'retain-required';
-  if (input.kind === 'execute') return input.stablePlanComplete ? 'prefer-smaller' : 'retain-required';
-  if (input.kind === 'correction') return input.materialCumulativeGrowth ? 'reconsider' : 'apply-confirmed';
-  if (input.kind === 'update') return input.confirmedCorrection ? 'apply-confirmed' : 'reconsider';
-  if (input.kind === 'separation') {
-    if (input.presentIndependentValue && input.ownerPromotion) return 'promote';
-    if (input.acceptedBoundary) return 'remain-subordinate';
-    return 'reconsider';
+test('actual instruction contracts cover every representative decision', async () => {
+  for (const fixture of fixtures) {
+    const source = (await readFile(fixture.source, 'utf8')).replace(/\s+/gu, ' ');
+    for (const concept of fixture.concepts) assert.ok(source.includes(concept), `${fixture.name}: missing ${concept}`);
   }
-  throw new Error(`unknown fixture kind: ${input.kind}`);
-}
-
-test('representative decisions preserve the parent objective and required closure', () => {
-  for (const fixture of fixtures) assert.equal(decide(fixture), fixture.expected, fixture.name);
 });
 
 test('canonical ownership is complete and lifecycle consumers stay thin', async () => {

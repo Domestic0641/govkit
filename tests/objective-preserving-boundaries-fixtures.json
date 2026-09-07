@@ -1,11 +1,11 @@
 [
-  {"name":"overbroad-roadmap-sequence","kind":"proposal","completeSmaller":true,"requiredSafeguardMissing":false,"expected":"prefer-smaller"},
-  {"name":"overbroad-change-plan","kind":"proposal","completeSmaller":true,"requiredSafeguardMissing":false,"expected":"prefer-smaller"},
-  {"name":"required-complex-solution","kind":"proposal","completeSmaller":true,"requiredSafeguardMissing":true,"expected":"retain-required"},
-  {"name":"execute-minimum-implementation","kind":"execute","stablePlanComplete":false,"expected":"retain-required"},
-  {"name":"separated-subordinate-work","kind":"separation","acceptedBoundary":true,"presentIndependentValue":false,"ownerPromotion":false,"expected":"remain-subordinate"},
-  {"name":"legitimate-independent-promotion","kind":"separation","acceptedBoundary":true,"presentIndependentValue":true,"ownerPromotion":true,"expected":"promote"},
-  {"name":"advisory-to-authoritative-promotion","kind":"separation","acceptedBoundary":false,"presentIndependentValue":false,"ownerPromotion":false,"expected":"reconsider"},
-  {"name":"cumulative-non-proof-growth","kind":"correction","materialCumulativeGrowth":true,"expected":"reconsider"},
-  {"name":"change-update-preservation","kind":"update","confirmedCorrection":true,"expected":"apply-confirmed"}
+  {"name":"overbroad-roadmap-sequence","source":".agents/skills/osgk-roadmap-develop/SKILL.md","concepts":["smaller complete sequence","protected confirmation"]},
+  {"name":"overbroad-change-plan","source":".agents/skills/osgk-change-initiate/SKILL.md","concepts":["smaller complete route","proposed plan"]},
+  {"name":"required-complex-solution","source":".openspec-kit/standards/change-boundaries.md","concepts":["required behavior","truthful proof"]},
+  {"name":"execute-minimum-implementation","source":".agents/skills/osgk-change-execute/SKILL.md","concepts":["completely satisfies","do not omit"]},
+  {"name":"separated-subordinate-work","source":".openspec-kit/standards/change-boundaries.md","concepts":["separated for execution","subordinate result"]},
+  {"name":"legitimate-independent-promotion","source":".openspec-kit/standards/change-boundaries.md","concepts":["present independent value","explicit owner authority"]},
+  {"name":"advisory-to-authoritative-promotion","source":".openspec-kit/standards/review-and-response.md","concepts":["advisory role became mandatory","technical usefulness"]},
+  {"name":"cumulative-non-proof-growth","source":".agents/skills/osgk-change-execute/SKILL.md","concepts":["successive non-proof corrections","Plan Review Stage 2"]},
+  {"name":"change-update-preservation","source":".agents/skills/osgk-change-update/SKILL.md","concepts":["Consume the exact inherited correction explanation","without repeating the briefing"]}
 ]

@@ -15,10 +15,11 @@ research, architecture, or implementation complexity.
 ## Define bounded items
 
 Apply the [minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result)
-to the objective and candidate sequence. Keep only independently valuable,
-dependency-closed outcomes required for the next usable state. Retain their
-necessary safety, documentation, and proof; preserve useful optional work only
-through a separately authorized active improvement packet.
+to the objective and candidate sequence. Keep independently valuable,
+dependency-closed outcomes required for the next usable state, plus only those
+subordinate items whose accepted execution boundary requires separation.
+Retain their necessary safety, documentation, and proof; preserve useful
+optional work only through a separately authorized active improvement packet.
 
 Before protected roadmap confirmation, compare the recommended sequence with
 a credible materially smaller sequence that could still reach the objective's
