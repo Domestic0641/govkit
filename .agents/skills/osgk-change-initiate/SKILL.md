@@ -128,7 +128,16 @@ authority declaration, scaffold, or artifact mutation.
    smallest sufficient research course.
 5. Develop the proposed planning meaning in conversation. Distinguish direct
    evidence, assumptions, recommendations, uncertainty, and unresolved owner
-   decisions. Do not scaffold or write planning artifacts yet.
+   decisions. Apply Change Boundaries at both initiation-owned decisions:
+   compare the roadmap or standalone objective with the proposed change
+   outcome, then compare that outcome with the proposed plan. Before protected
+   confirmation, expose a credible materially smaller complete route when one
+   exists, retain required closure and safeguards, and exclude unsupported
+   optional machinery. When execution separation is justified, preserve the
+   originating objective, discovery reason, and subordinate-versus-independent
+   status in the proposal and the inherited parent constraints in the design;
+   do not treat separation as promotion.
+   Do not scaffold or write planning artifacts yet.
 
 ## Confirm the protected planning meaning
 

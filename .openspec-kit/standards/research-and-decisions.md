@@ -85,6 +85,13 @@ alternative, rejection, or recommendation it affected. Do not require a
 brainstorming ceremony, option quota, unsupported novelty, or external
 research when direct project evidence already resolves the choice.
 
+Research establishes which alternatives are credible and what the evidence
+supports. It does not decide what solution surface is normatively justified.
+When a recommendation selects a result boundary, subordinates supporting work,
+promotes it independently, or responds to cumulative growth, apply the
+[Change Boundaries decision](change-boundaries.md#choose-the-minimum-sufficient-result).
+The governing lifecycle workflow retains confirmation and mutation authority.
+
 ## Validate evidence relative to its claim
 
 For material external evidence, verify actual inspection, provenance, relevant

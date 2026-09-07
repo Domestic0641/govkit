@@ -98,6 +98,12 @@ with these exact values:
    requirement, task, safeguard, document, or proof obligation. Route a real
    plan contradiction through Change Update rather than silently re-scoping
    delivery.
+   Assess corrections cumulatively. If successive non-proof corrections would
+   materially enlarge architecture, infrastructure, privilege, authority,
+   operational burden, or maintenance beyond the stable plan's parent-relative
+   boundary, stop affected hardening and route reconsideration through Plan
+   Review Stage 2 -> Change Update -> Plan Review. Do not acquire scope one
+   locally reasonable correction at a time.
 4. Use CLI-reported tracked tasks and progress, including every nested
    checkbox, rather than parsing a familiar top-level task file. Preserve
    schema-reported artifact and nested capability paths plus action context.

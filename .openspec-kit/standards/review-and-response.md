@@ -252,6 +252,14 @@ applies it to its selected review target. It checks:
   documentation;
 - whether the result follows the owner's underlying intent without an
   over-literal or over-broad interpretation;
+- whether the originating objective and discovery reason still constrain
+  separated prerequisites, support work, advisory mechanisms, and proof;
+- whether separately planned work was promoted without present independent
+  value and explicit owner authority, or an advisory role became mandatory or
+  authoritative based only on technical usefulness;
+- whether cumulative non-proof correction materially enlarged architecture,
+  infrastructure, privilege, authority, operational burden, or maintenance
+  relative to the governing objective without parent-relative reconsideration;
 - for Plan Review, whether the roadmap/owner objective-to-change-outcome and
   change-outcome-to-plan decisions
   satisfy the canonical [minimum-sufficiency
@@ -274,7 +282,9 @@ disposition, authorize, route, mutate, write records, stage, or checkpoint.
 This list is the shared material review assessment for Roadmap, Plan, Change,
 and Improvement Capture review. The change-boundary standard remains the owner
 of the minimum-sufficiency hierarchy and simpler-complete-alternative
-comparison.
+comparison, objective subordination, independent promotion, and cumulative
+reconsideration. Review exposes and routes a defect through the existing
+response classes; it creates neither scope nor authority.
 
 ### Apply Documentation according to the review target
 

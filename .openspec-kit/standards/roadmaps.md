@@ -20,6 +20,13 @@ dependency-closed outcomes required for the next usable state. Retain their
 necessary safety, documentation, and proof; preserve useful optional work only
 through a separately authorized active improvement packet.
 
+Before protected roadmap confirmation, compare the recommended sequence with
+a credible materially smaller sequence that could still reach the objective's
+next usable state. Make the practical difference visible, reject a smaller
+route that loses required closure or safeguards, and remove or separately
+route attractive deferrable work. A candidate item's existence is not evidence
+that it has independent value.
+
 Use the [change-boundary standard](change-boundaries.md) to propose the
 smallest sequence that can reach the objective. Each item must still fit one
 coherent governed execution. Do not add items for ceremony or combine work
@@ -32,6 +39,12 @@ Each roadmap item is a candidate OpenSpec change. State:
 - why it belongs at that point in the sequence;
 - important dependencies and boundaries; and
 - the primary real-use scenario that will show the outcome works.
+
+When an item exists only because an accepted execution boundary separates
+supporting work, preserve the originating objective and identify it as
+subordinate rather than claiming independent roadmap value. Use Change
+Boundaries' [supporting-work and promotion
+decision](change-boundaries.md#keep-supporting-work-subordinate-to-its-originating-objective).
 
 Do not prewrite the item's proposal, requirements, design, or tasks.
 

@@ -133,7 +133,10 @@ with these exact values:
    remains read-only and one-shot.
 4. Apply the shared Stage 1 inspection checklist, including its Plan Review
    roadmap/owner objective-to-change-outcome, change-outcome-to-plan, and credible simpler-complete-
-   alternative check. Preserve reviewer and Explore findings with stable
+   alternative check. Also challenge lost objective provenance, unsupported
+   independent promotion, advisory mechanisms acquiring mandatory authority,
+   and cumulative non-proof growth. Use Change Boundaries as the normative
+   owner and existing response routes; create no new gate. Preserve reviewer and Explore findings with stable
    labels, sources, evidence, limitations, remedies, and affected surfaces.
    Send eligible supplied human input directly to Stage 2 under its original
    source and qualified authority.

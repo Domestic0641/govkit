@@ -179,6 +179,16 @@ the same explanation with:
   acceptance consequences; and
 - the exact planning effects and proposed lifecycle sequence.
 
+While developing the recommendation, apply Change Boundaries'
+[minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result)
+at the boundary owned by the workflow. Before confirmation, show a credible
+materially smaller complete route when one exists and explain why the
+recommendation remains the smallest complete result. Preserve safeguards and
+dependency closure; do not equate fewer files, tasks, or changes with
+sufficiency. For separated supporting work, carry its originating objective,
+discovery reason, subordinate-versus-independent status, and inherited parent
+constraints through the ordinary proposal and design.
+
 Present this explanation before the authorization summary. State material
 uncertainty and its consequence, then name the exact owner decision and route
 being requested. A complete affected-surface inventory is supporting detail;

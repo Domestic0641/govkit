@@ -23,6 +23,28 @@ or truthful proof. Record useful excluded work only through a separately
 authorized future-idea or roadmap route; an observation or finding does not
 promote itself into active scope.
 
+### Keep supporting work subordinate to its originating objective
+
+Prerequisites, split changes, advisory mechanisms, internal helpers, and proof
+work inherit the objective and discovery reason that made them necessary.
+Preserve that objective, the parent-relative next usable state, practical
+constraints, and stopping conditions wherever the work is planned or reviewed.
+Moving work into another file, component, roadmap item, or OpenSpec change does
+not establish independent value.
+
+Work may still be separated for execution when a materially different
+authority, safety, permission, rollback, recovery, delivery, risk, proof, or
+other accepted boundary makes combined delivery inappropriate. The separated
+unit must be safely implementable, reviewable, and truthfully provable as its
+subordinate result. Its ordinary proposal records the originating objective,
+discovery reason, and subordinate status; its design records the execution
+boundary and inherited parent constraints.
+
+Independent promotion is a different decision. It requires present independent
+value, such as current consumers or present risk reduction, and explicit owner
+authority. Separation, technical usefulness, or possible future reuse is not
+promotion.
+
 ### Keep proof subordinate to its parent objective
 
 Proof apparatus, fixtures, validators, scorers, recovery, proof venues,
@@ -31,7 +53,8 @@ objective, decision value, effort boundary, required next usable state, and
 stopping conditions. A separate file, module, or change does not give that work
 independent value.
 
-Promoting proof work into a durable independent capability requires explicit
+This is a specialist application of the supporting-work rule above. Promoting
+proof work into a durable independent capability requires explicit
 owner authority and evidence that it is useful on its own now. Reconsider the
 boundary when proof proposes a persistent service, privileged helper, new
 configuration or credential surface, build pipeline, backup or recovery
@@ -63,7 +86,10 @@ outcome through delivery](planning-and-exploration.md#preserve-the-confirmed-out
 
 ## A sufficient change
 
-One OpenSpec change must satisfy all of these criteria:
+One independent OpenSpec change must satisfy all of these criteria. A change
+separated only for an accepted execution boundary instead satisfies them
+relative to its recorded subordinate result and remains constrained by its
+originating objective.
 
 - **Coherent outcome:** it produces one understandable result, with explicit
   exclusions, rather than a bundle joined only by timing or convenience.
@@ -131,6 +157,14 @@ makes the approved plan materially inaccurate. Update the affected
 requirements, decisions, tasks, evidence, acceptance, or approach so the plan
 describes the corrected result. Ordinary implementation detail already
 allowed by the plan does not need a planning update.
+
+Assess the correction trajectory as a whole, not only one edit at a time. When
+successive non-proof corrections materially enlarge architecture,
+infrastructure, privilege, authority, operational burden, or lasting
+maintenance relative to the governing objective, stop the affected work and
+reopen the parent-relative boundary through the current lifecycle owner. This
+reconsideration does not make the growth wrong automatically; it prevents
+cumulative scope from acquiring approval one small step at a time.
 
 For example, if review finds that a workflow instruction is unclear, rewriting
 that instruction and updating the plan to describe the clearer wording can

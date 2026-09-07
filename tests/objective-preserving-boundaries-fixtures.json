@@ -1,0 +1,11 @@
+[
+  {"name":"overbroad-roadmap-sequence","kind":"proposal","completeSmaller":true,"requiredSafeguardMissing":false,"expected":"prefer-smaller"},
+  {"name":"overbroad-change-plan","kind":"proposal","completeSmaller":true,"requiredSafeguardMissing":false,"expected":"prefer-smaller"},
+  {"name":"required-complex-solution","kind":"proposal","completeSmaller":true,"requiredSafeguardMissing":true,"expected":"retain-required"},
+  {"name":"execute-minimum-implementation","kind":"execute","stablePlanComplete":false,"expected":"retain-required"},
+  {"name":"separated-subordinate-work","kind":"separation","acceptedBoundary":true,"presentIndependentValue":false,"ownerPromotion":false,"expected":"remain-subordinate"},
+  {"name":"legitimate-independent-promotion","kind":"separation","acceptedBoundary":true,"presentIndependentValue":true,"ownerPromotion":true,"expected":"promote"},
+  {"name":"advisory-to-authoritative-promotion","kind":"separation","acceptedBoundary":false,"presentIndependentValue":false,"ownerPromotion":false,"expected":"reconsider"},
+  {"name":"cumulative-non-proof-growth","kind":"correction","materialCumulativeGrowth":true,"expected":"reconsider"},
+  {"name":"change-update-preservation","kind":"update","confirmedCorrection":true,"expected":"apply-confirmed"}
+]

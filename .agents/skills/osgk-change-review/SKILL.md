@@ -123,6 +123,13 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
+   Compare delivery and its correction trajectory with the governing objective
+   and stable plan. Treat unsupported product-like scope, independent
+   authority, objective promotion, advisory machinery made mandatory, and
+   material cumulative complexity as blocking defects routed through existing
+   implementation, plan, strategic, or separate-outcome responses. Preserve
+   complexity required for correctness, safety, recovery, compatibility,
+   migration, documentation, or truthful proof.
    When documentation is material, apply the shared
    [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
    Establish conformity with the approved Documentation Plan, tasks, proof,

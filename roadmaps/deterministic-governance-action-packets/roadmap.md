@@ -135,6 +135,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`change-execute simplify-proposed-solutions-and-preserve-parent-objective`
-after its complete plan passes Plan Review. Item 5 is Active; this pointer does
-not grant execution authority, bypass Plan Review, or start Items 6–8.
+`change-review simplify-proposed-solutions-and-preserve-parent-objective`
+after its delivery checkpoint. Item 5 remains Active; this pointer does not
+grant review authority, imply acceptance, or start Items 6–8.
