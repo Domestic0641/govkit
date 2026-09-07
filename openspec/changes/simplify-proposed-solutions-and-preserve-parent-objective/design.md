@@ -57,19 +57,29 @@ All six consumers will be assessed, but changed only when a demonstrated gap rem
 
 Each changed skill will keep only its trigger, local action, canonical reference, consequence, route, and stop. A consumer receives `NONE` when current wording already provides that exact behavior.
 
-### 5. Reorganize documentation only as enabling work
+### 5. Reorganize documentation to produce one comprehensible mental model
 
-The behavior correction and bounded reorganization remain one change because the reorganization has no independent outcome or acceptance path. A documentation mutation is permitted only when it establishes Item 5 at the correct owner, removes directly conflicting or duplicated explanation, repairs a directly affected consumer or locator, makes the changed reader journey followable, or supplies required proof.
+The behavior correction and bounded reorganization remain one change because the reorganization has no independent outcome or acceptance path. The smallest complete documentation surface is the smallest one the owner and agents can absorb as a coherent mental model, not the fewest files or lines. Reorganize the directly affected canonical standards as far as necessary to give each owner one understandable reader task and make their composition followable. A documentation mutation is permitted only when it establishes that canonical model, removes directly conflicting or duplicated explanation, places meaning with its proper owner, repairs a directly affected consumer or locator, makes a required reader journey followable, or supplies required proof.
 
-The implementation order is canonical owner first, then direct consumers and navigation. Documentation and `osgk-manage-documentation` remain the existing method; this change adds no documentation framework. Conditional Fresh Reader occurs only after producer correction and technical stabilization.
+Stop when the complete mental model is coherent. Do not continue into unrelated cleanup, cosmetic normalization, or a second explanatory framework. Prefer exposing the model through the canonical standards' introductions, order, relationships, and cross-links; add no general Item 5 overview unless delivery proves those owners cannot reasonably carry the necessary orientation. The implementation order is canonical owner first, then direct consumers and navigation. Documentation and `osgk-manage-documentation` remain the existing method; this change adds no documentation framework. Conditional Fresh Reader occurs only after producer correction and technical stabilization.
 
-### 6. Use behavior fixtures plus ordinary full regression
+### 6. Distinguish subordinate execution separation from independent promotion
+
+A separately executed OpenSpec change can remain subordinate when separation is necessary for an existing governance reason: materially different authority, safety or permission boundary, rollback or recovery boundary, execution or delivery coherence, materially distinct risk or proof handling, or another accepted change-boundary reason that makes combined execution inappropriate.
+
+That execution unit must be safely implementable, reviewable, and truthfully provable as its subordinate result, but it does not acquire independent strategic value merely because it has its own change. Its originating objective, discovery reason, parent-relative next usable state, stopping conditions, and practical constraints remain controlling.
+
+Independent promotion is a different decision. It requires present independent value—such as current consumers or present independent risk reduction—and explicit owner authority. Separation is not promotion.
+
+The existing planning artifacts carry this provenance. For separated work, the proposal records the governing objective, discovery reason, and subordinate-versus-independent status; the design records the execution boundary and inherited parent constraints. Tasks implement that boundary. No objective registry, lineage database, new planning artifact, or parallel task system is introduced.
+
+### 7. Use behavior fixtures plus ordinary full regression
 
 Focused fixtures will exercise the nine representative cases from the protected plan: overbroad roadmap sequence; overbroad outcome or plan; separated subordinate prerequisite; legitimate promotion; advisory-to-authoritative promotion; cumulative non-proof growth; required complex solution; Change Update preservation; and Execute minimum implementation.
 
 Structural checks may prove owners, links, anchors, thin consumers, synchronization, distribution inventory, delta presence, and absence of prohibited machinery. They must not treat exact prose as behavior unless wording is contractual. The full source suite and current generation/distribution checks remain the broad regression mechanism; no generic semantic validator will be introduced.
 
-### 7. Freeze unchanged behavioral invariants
+### 8. Freeze unchanged behavioral invariants
 
 Implementation and review must preserve these invariants unless a new protected-plan decision and applicable delta explicitly authorize a change:
 
@@ -82,9 +92,9 @@ Implementation and review must preserve these invariants unless a new protected-
 - External advisory agents gain no lifecycle or mutation authority.
 - Correctness, security, permission, recovery, compatibility, migration, documentation, and truthful evidence remain part of completeness.
 
-### 8. Preserve accepted specifications by direct applicability
+### 9. Preserve accepted specifications by direct applicability
 
-The nine delta capability paths in this change capture actual behavior changes. Documentation relocation alone does not create another delta. Before implementation, execution will inventory the complete accepted requirements and scenarios for those capabilities and compare each delta directly with the accepted set. Before completion, it will build a temporary archive candidate when useful and verify the resulting accepted requirements, scenarios, and supported operations against strict validation. A semantic mismatch blocks even if the validator passes.
+Seven delta capability paths capture actual behavior changes: `governed-work`, `roadmap-development`, `change-initiation`, `plan-review`, `change-execution`, `change-review`, and `governed-review`. The proposed `change-update` behavior is already accepted, and the Research/Planning ownership correction does not change the accepted `evidence-driven-exploration` behavior, so those deltas are removed. Documentation relocation alone does not create another delta. Before implementation, execution will inventory the complete accepted requirements and scenarios for the seven capabilities and compare each delta directly with the accepted set. Before completion, it will build a temporary archive candidate when useful and verify the resulting accepted requirements, scenarios, and supported operations against strict validation. A semantic mismatch blocks even if the validator passes.
 
 ## Baseline-to-Target Semantic Preservation Plan
 
@@ -121,7 +131,7 @@ For every actual move or consolidation, `evidence.md` must record the old owner/
 
 | Scope element | Audience and need | Canonical owner / location | Consumer treatment and required action | Proof |
 | --- | --- | --- | --- | --- |
-| Scope and objective boundary | Agents choosing a result, change boundary, subordination, promotion, correction, or roadmap relationship | `.openspec-kit/standards/change-boundaries.md` — `UPDATE` | Reorganize the complete reader path; keep proof specialist; repair direct links | Semantic crosswalk; objective, promotion, growth fixtures; anchor and consumer checks |
+| Scope and objective boundary | Agents choosing a result, change boundary, subordination, promotion, correction, or roadmap relationship | `.openspec-kit/standards/change-boundaries.md` — `UPDATE` | Reorganize the complete reader path; explicitly reconcile subordinate execution separation with independently valuable promotion; keep proof specialist; repair direct links | Semantic crosswalk; separation, promotion, objective, and growth fixtures; anchor and consumer checks |
 | Roadmap decomposition | Agents decomposing one objective into sequenced candidates | `.openspec-kit/standards/roadmaps.md` — `ASSESS`, likely thin `UPDATE` | State objective constraint and no independence-by-item-creation; keep full method with Change Boundaries | Overbroad and legitimate-item controls; thin-reference checks |
 | Planning and Explore composition | Agents moving from exploration to confirmed protected meaning | `.openspec-kit/standards/planning-and-exploration.md` — `UPDATE` | Create a clear Explore → Research/Decision → recommendation → confirmation → plan → preservation path; remove duplicate evidence method only | Reader journey; confirmation behavior; links; semantic crosswalk |
 | Evidence and consequential decisions | Agents developing evidence-backed recommendations | `.openspec-kit/standards/research-and-decisions.md` — `UPDATE` | Organize one decision method; reference Change Boundaries; exclude confirmation and lifecycle authority | Alternative/source cases; no-authority checks; duplicate-method check |
@@ -130,7 +140,7 @@ For every actual move or consolidation, `evidence.md` must record the old owner/
 | Documentation and Manage Documentation | Documentation producers and assessors | Existing standard and skill — `NONE` unless implementation exposes a direct defect | Use current method; add no second method | Producer evaluation and unchanged-contract checks |
 | Human guides, indexes, maps, locators | Maintainers and installed users navigating changed owners | `.openspec-kit/README.md`, `.openspec-kit/docs/documentation-management.md`, `docs/README.md`, both documentation maps, governance-qualification rules and generated outputs — `ASSESS` | Change only stale moved anchors, owners, routes, or entry points | Link/fragment, generation, synchronization, and distribution checks |
 | Managed kernel and distribution | Installed projects consuming Kit behavior | Managed `AGENTS.md` block, distributable source/generated payloads, `.openspec-kit/distribution.txt` — `ASSESS` | Synchronize only when changed canonical content requires it; no new authority | Managed-source equality and distribution-boundary checks |
-| Accepted specifications | Maintainers relying on archived behavior contracts | Nine schema-reported delta paths — `UPDATE` | Archive only actual behavior changes; relocation is not a delta | Direct applicability, temporary archive comparison where useful, strict validation |
+| Accepted specifications | Maintainers relying on archived behavior contracts | Seven schema-reported delta paths — `UPDATE`; `change-update` and `evidence-driven-exploration` — `NONE` | Archive only actual behavior changes; relocation and already accepted Update behavior are not deltas | Direct applicability, temporary archive comparison where useful, strict validation |
 | Historical records and unrelated docs | Historical readers and unrelated workflows | Existing archives and unrelated documentation — `NONE` | Preserve unless a live navigation dependency must be repaired | Scoped diff and link checks |
 
 Every non-`NONE` action above maps to an implementation task. Producer evaluation covers each materially revised artifact in its actual reader journey. The likely route-heavy rewrite qualifies for a bounded conditional Fresh Reader after stabilization, but reader dispatch is not an Item 5 gate or behavioral proof.
@@ -146,7 +156,7 @@ The core outcome is proved separately from organization with two stable claims:
 1. A substantial proposal with a credible materially smaller complete route causes the producer to consider and expose that route before protected owner approval while retaining necessary closure and safeguards.
 2. A roadmap or legitimate standalone objective remains constraining through decomposition and cumulative growth; separation does not create independent value, promotion needs present value and owner authority, and existing routing reopens material cumulative growth while permitting legitimate independent outcomes.
 
-After Change Review establishes technical stability, the owner receives one consolidated walkthrough of final ownership, before/after structure, material moves and consolidations, consumption paths for all six lifecycle skills, actual semantic crosswalk, regression results and limitations, and one representative decision journey. The walkthrough requests Human Acceptance 1 and Human Acceptance 2 together but records them separately and infers neither.
+After Change Review establishes technical stability, the owner receives one consolidated walkthrough of final ownership, before/after structure, material moves and consolidations, consumption paths for all six lifecycle skills, actual semantic crosswalk, regression results and limitations, and one representative decision journey. It must let the owner answer what question each standard owns, why meaning belongs there, how the standards compose, which skills invoke them, what moved and why, where future maintainers go, whether a complete method is duplicated, and how one Item 5 journey proceeds from parent objective through reconsideration. The walkthrough requests Human Acceptance 1 and Human Acceptance 2 together but records them separately and infers neither.
 
 ## Risks / Trade-offs
 
@@ -154,7 +164,7 @@ After Change Review establishes technical stability, the owner receives one cons
 - **The plan can become a new anti-complexity framework** → Use one boundary owner, existing lifecycle routes, ordinary fixtures, and explicit prohibited machinery; Plan Review self-applies the smaller-complete test.
 - **Thin consumers can become too vague to execute** → Preserve each consumer's pre-action trigger, action, consequence, route, and stop; apply producer evaluation and conditional Fresh Reader to the complete journey.
 - **Broad tests can encode old prose instead of behavior** → Identify each failing test's protected claim before editing assertions and prefer relationship or behavior checks over exact text.
-- **Nine deltas may overstate documentation-only effects** → During execution, keep only requirements that change observable workflow behavior and verify archive applicability directly; use no delta for relocation alone.
+- **Delta breadth may mirror documentation breadth** → Keep only the seven requirements that change observable workflow behavior, narrow them to their new obligations, and verify archive applicability directly; use no delta for relocation or already accepted behavior.
 - **Current unrelated branch state can contaminate evidence or commits** → Stage and commit only the change directory and the selected roadmap file; preserve `dist/osgk-release.tar.gz` and unrelated improvement paths.
 
 ## Migration Plan
