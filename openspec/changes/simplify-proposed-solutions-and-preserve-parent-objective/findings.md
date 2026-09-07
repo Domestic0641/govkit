@@ -35,7 +35,7 @@
 - **Affected surfaces:** Proposal Evidence and Acceptance Plan, design proof
   method, tasks, evidence claims, fixture/test scope, and later acceptance
   presentation.
-- **Status:** Pending exact owner confirmation and Change Update -> Plan Review.
+- **Status:** Owner approved; correction applied for Plan Review.
 
 ## Review Finding 2: Subordinate separation conflicts with sufficiency rules
 
@@ -59,7 +59,7 @@
   deltas, tasks, and proof around that precedence.
 - **Roadmap impact:** `no roadmap change`; Item 5's objective, outcome,
   sequence, dependencies, status, and boundaries remain unchanged.
-- **Status:** Pending exact owner confirmation and Change Update -> Plan Review.
+- **Status:** Owner approved; correction applied for Plan Review.
 
 ## Review Finding 3: Planned standards reorganization is incomplete
 
@@ -81,7 +81,7 @@
   procedure outside Documentation-specific nesting, preserve useful anchors,
   and update only affected crosswalk, tests, producer evaluation, and Fresh
   Reader evidence.
-- **Status:** Pending plan correction, stable Plan Review, then Change Execute
+- **Status:** Correction task restored; pending stable Plan Review, then Change Execute
   -> Change Review.
 
 ## Stage 2 result
@@ -92,3 +92,29 @@ Change Update followed by Plan Review. Finding 3 stays within the existing
 approved delivery boundary but must wait for that corrected stable plan before
 Execute resumes. No Human Acceptance label is open while these findings remain
 unresolved.
+
+## Bounded Plan Review return
+
+- **Checkpoint reviewed:** `4db5930` before safe review-record amendment.
+- **Coverage and rigor:** `bounded`, Verification. The correction affects only
+  accepted Review Findings 1–3 and leaves roadmap strategy, authority,
+  lifecycle gates, Human Acceptance, and unrelated delivery meaning unchanged.
+- **Proof-plan result:** Automated checks now prove actual instruction-contract
+  presence and routing without claiming universal agent behavior. Independent
+  Change Review and Human Acceptance retain applied-journey responsibility.
+- **Boundary result:** Governed subordinate separation has explicit precedence
+  over standalone-value and combine defaults only when a qualifying execution
+  boundary exists; coherent subordinate delivery and parent constraints remain
+  required, and independent promotion still requires present value plus owner
+  authority.
+- **Delivery result:** Four incomplete remediation tasks restore the bounded
+  organization, implementation, crosswalk, reader, and proof work exposed by
+  the originating Change Review.
+- **Delta applicability:** The corrected governed-work and roadmap-development
+  requirements remain additive and preserve all accepted scenarios. Direct
+  comparison identifies no replacement or omission requiring another delta
+  operation. `skip_specs` remains false.
+- **Validation:** Exact OpenSpec 1.8.0 preflight, strict validation, affected
+  planning tests, and `git diff --check` pass.
+- **Disposition:** No new blocking plan item. The corrected plan is stable and
+  returns to Change Execute under the already-approved sequence.

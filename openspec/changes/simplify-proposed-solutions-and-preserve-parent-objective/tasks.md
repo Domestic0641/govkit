@@ -49,3 +49,10 @@
 ## 10. Prepare delivery evidence
 
 - [x] 10.1 Complete `evidence.md` with baseline and final commands, observations, stable Automated Evidence labels, limitations, semantic crosswalk, specification applicability, documentation evaluation, Fresh Reader result or skip, and the representative Item 5 decision journey needed for the later consolidated owner walkthrough.
+
+## 11. Resolve Change Review Findings 1–3
+
+- [ ] 11.1 Reconcile Change Boundaries, Roadmaps, and the affected deltas so a qualifying execution boundary explicitly permits a subordinate change or item without independent value while preserving coherent subordinate delivery, parent constraints, combine-by-default behavior, and owner-authorized promotion.
+- [ ] 11.2 Complete the approved bounded reorganization of Change Boundaries, Planning and Exploration, Research and Decisions, and Review and Response; preserve useful anchors and remove no unique meaning.
+- [ ] 11.3 Replace the test-local decision function with focused checks of the actual canonical and lifecycle instruction contracts; state their bounded evidence meaning and preserve independent review and Human Acceptance as the applied-journey evidence.
+- [ ] 11.4 Reconcile the semantic crosswalk, documentation evaluation, Fresh Reader packet where materially affected, Automated Evidence 1–9, accepted-spec applicability, and all focused and complete validation after remediation.

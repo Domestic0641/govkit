@@ -44,15 +44,15 @@ Prove one complete owner for each reusable rule, thin and correctly linked consu
 
 ### Automated Evidence 3: Core smallest-complete behavior
 
-Exercise an overbroad roadmap sequence, an overbroad change outcome or plan, an invalid smaller route that omits a required safeguard, and an Execute choice that would omit a stable-plan obligation. The first two must expose the smaller complete route before approval; the latter two must reject incompleteness.
+Use focused structural contract checks over the actual canonical standards and lifecycle consumers for an overbroad roadmap sequence, an overbroad change outcome or plan, an invalid smaller route that omits a required safeguard, and an Execute choice that would omit a stable-plan obligation. Verify that the first two instructions require exposure of the smaller complete route before approval and the latter two require rejection of incompleteness. Do not represent a test-local policy function as observed agent behavior.
 
 ### Automated Evidence 4: Objective provenance and independent promotion
 
-Exercise separated subordinate work without present independent value and a legitimate promotion with current independent value plus explicit owner authority. Separation must preserve the parent constraint while legitimate promotion remains possible.
+Use focused structural contract checks over the actual canonical sources to verify the distinct instructions for separated subordinate work without present independent value and legitimate promotion with current independent value plus explicit owner authority. Independent Change Review and Human Acceptance 2 assess the applied decision journey; automated checks prove the instruction contract, not universal agent behavior.
 
 ### Automated Evidence 5: Advisory authority and cumulative growth
 
-Exercise advisory machinery proposed as a mandatory dependency and successive non-proof corrections that materially enlarge durable architecture, infrastructure, privilege, authority, operational burden, or maintenance. Both must trigger the existing owner decision or correction route rather than automatic scope.
+Use focused structural contract checks over the actual shared review and execution sources for advisory machinery proposed as a mandatory dependency and successive non-proof corrections that materially enlarge durable architecture, infrastructure, privilege, authority, operational burden, or maintenance. Verify that both sources require the existing owner decision or correction route rather than automatic scope; leave applied judgment to independent review and Human Acceptance.
 
 ### Automated Evidence 6: Planning, update, and review preservation
 

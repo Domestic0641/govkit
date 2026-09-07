@@ -5,6 +5,12 @@ Subordinate work SHALL remain constrained by the roadmap objective or legitimate
 
 Separating work into another change or internal mechanism SHALL NOT establish independent strategic value. Independent promotion SHALL require present independent value and explicit owner authority.
 
+The accepted subordinate-separation exception SHALL take precedence over
+standalone-value and combine-by-default rules only when a qualifying execution
+boundary actually requires separation. The subordinate change or item SHALL
+produce one coherent, safe, reviewable, and truthfully provable subordinate
+result without claiming that the unfinished parent outcome is complete.
+
 When cumulative non-proof corrections materially enlarge architecture, infrastructure, privilege, authority, operational burden, or lasting maintenance, the owning workflow SHALL reopen the parent-relative boundary decision through the existing lifecycle route. A smaller route SHALL remain complete: required correctness, security, permission, recovery, compatibility, migration, documentation, and truthful evidence SHALL NOT be removed as optional complexity.
 
 #### Scenario: Separate support work remains subordinate

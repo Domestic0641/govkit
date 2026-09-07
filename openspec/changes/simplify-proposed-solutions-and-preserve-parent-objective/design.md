@@ -73,11 +73,31 @@ Independent promotion is a different decision. It requires present independent v
 
 The existing planning artifacts carry this provenance. For separated work, the proposal records the governing objective, discovery reason, and subordinate-versus-independent status; the design records the execution boundary and inherited parent constraints. Tasks implement that boundary. No objective registry, lineage database, new planning artifact, or parallel task system is introduced.
 
+This exception has explicit precedence over the independent-change and
+independent-roadmap-item defaults. A governance-justified subordinate unit does
+not need standalone independent value, but it must produce one coherent, safe,
+reviewable, and truthfully provable subordinate result without pretending the
+parent outcome is complete. Combine-by-default still applies when no accepted
+execution boundary requires separation. Independent promotion remains the
+only route that removes the parent constraint.
+
 ### 7. Use behavior fixtures plus ordinary full regression
 
-Focused fixtures will exercise the nine representative cases from the protected plan: overbroad roadmap sequence; overbroad outcome or plan; separated subordinate prerequisite; legitimate promotion; advisory-to-authoritative promotion; cumulative non-proof growth; required complex solution; Change Update preservation; and Execute minimum implementation.
+Focused checks will inspect the actual canonical owner and lifecycle consumers
+for the nine representative cases from the protected plan: overbroad roadmap
+sequence; overbroad outcome or plan; separated subordinate prerequisite;
+legitimate promotion; advisory-to-authoritative promotion; cumulative
+non-proof growth; required complex solution; Change Update preservation; and
+Execute minimum implementation.
 
-Structural checks may prove owners, links, anchors, thin consumers, synchronization, distribution inventory, delta presence, and absence of prohibited machinery. They must not treat exact prose as behavior unless wording is contractual. The full source suite and current generation/distribution checks remain the broad regression mechanism; no generic semantic validator will be introduced.
+These checks prove the instruction contract, owners, links, anchors, thin
+consumers, synchronization, distribution inventory, delta presence, and
+absence of prohibited machinery. They must not duplicate the policy in a
+test-local decision function or claim universal agent behavior. Exact prose is
+asserted only when wording is contractual. Independent Change Review and Human
+Acceptance 2 assess the applied journey. The full source suite and current
+generation/distribution checks remain the broad regression mechanism; no
+generic semantic validator, scorer, or agent experiment will be introduced.
 
 ### 8. Freeze unchanged behavioral invariants
 

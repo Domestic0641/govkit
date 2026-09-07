@@ -82,3 +82,24 @@ The owner approved this exact correction with “Approve.” Change Update appli
 - **Automated Evidence 1–9:** Each label states a distinct planned claim, method, expected result, and blocking consequence. The proof remains proportionate because focused fixtures establish Item 5 behavior independently of documentation layout while full regression is limited by the frozen affected baseline and named invalidation.
 - **Human Acceptance 1:** After Change Review, the owner receives one walkthrough proving detailed-rule and overarching-architecture comprehension, including ownership, composition, moves, consumer paths, and a complete Item 5 journey. Acceptance is not inferred.
 - **Human Acceptance 2:** In the same walkthrough, the owner separately decides whether smallest-complete comparison, objective preservation, independent promotion, cumulative reconsideration, and necessary-complexity safeguards work. Acceptance is not inferred.
+
+## Change Review correction return
+
+Change Review accepted external `Review Finding 1`, `Review Finding 2`, and
+`Review Finding 3` at published delivery `2384ba8`. The owner approved one
+consolidated protected-plan correction after the concrete before/after
+briefing. The corrected plan:
+
+- replaces self-proving fixture behavior claims with automated checks of the
+  actual instruction contracts and reserves applied-journey judgment for
+  independent Change Review and Human Acceptance;
+- gives the governance-justified subordinate-separation exception explicit
+  precedence over standalone-value and combine defaults while preserving a
+  coherent, safe, reviewable, truthfully provable subordinate result;
+- retains independent promotion's present-value and explicit-owner-authority
+  requirements; and
+- restores the still-required bounded standards reorganization and its
+  affected crosswalk, documentation, reader, and regression work.
+
+Roadmap impact remains `no roadmap change`. The corrected plan returns to
+Plan Review before execution may resume.

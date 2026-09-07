@@ -159,5 +159,14 @@ reported source contradictions. Stage 2 accepted all three as blocking:
   bounded reorganization is actually delivered. Runtime, unrelated regression,
   authority, lifecycle, and roadmap-strategy evidence remain preserved.
 
-The consolidated correction awaits exact owner confirmation. Human Acceptance
-remains closed.
+The owner approved the consolidated correction. Change Update corrected the
+proof plan, subordinate-separation precedence and deltas, restored remediation
+tasks, and returned the result to Plan Review. Invalidated delivery evidence
+remains invalid until corrected execution and review; Human Acceptance remains
+closed.
+
+Bounded Plan Review independently rechecked the correction and found no new
+defect. The corrected plan is stable: four remediation tasks remain, affected
+deltas are additive and directly applicable, `skip_specs` remains false,
+strict validation passes, and execution may resume under the owner-approved
+sequence. Invalidated delivery evidence remains pending until remediation.
