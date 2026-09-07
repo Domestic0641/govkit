@@ -61,7 +61,8 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5. Simplify proposed solutions and preserve the parent objective
 
-- **Status:** Ready.
+- **Status:** Active.
+- **Change:** [`simplify-proposed-solutions-and-preserve-parent-objective`](../../openspec/changes/simplify-proposed-solutions-and-preserve-parent-objective/proposal.md)
 - **Outcome:** Before substantial scope, protected meaning, architecture, or a roadmap sequence is presented for approval, the producer tests whether a smaller complete solution reaches the owner's objective. Later prerequisites, split work, advisory machinery, and correction growth remain constrained by that parent objective unless the owner explicitly promotes a separate outcome.
 - **Why next:** Testing and CLI work are especially vulnerable to attractive supporting machinery growing beyond the decision it serves.
 - **Dependencies and boundaries:** Depends on Item 4. Adopts [`preserve-objective-hierarchy-across-subordinate-work`](../../improvements/archive/2026-09-06-preserve-objective-hierarchy-across-subordinate-work/improvement.md). Its earlier evidence remains unchanged; the owner's observation that first proposals are often overengineered is new evidence. Use existing Roadmap Develop, Change Initiate, Plan Review, Execute, and Review responsibilities. Do not add an objective database, complexity score, approval phase, universal form, or planning artifact.
@@ -133,7 +134,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is owner-authorized `osgk-change-initiate` for Item 5,
-“Simplify proposed solutions and preserve the parent objective.” Item 4 is
-accepted and complete; this pointer does not initiate Item 5 or approve its
-detailed change plan.
+The exact next action is
+`change-execute simplify-proposed-solutions-and-preserve-parent-objective`
+after its complete plan passes Plan Review. Item 5 is Active; this pointer does
+not grant execution authority, bypass Plan Review, or start Items 6–8.
