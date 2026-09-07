@@ -139,3 +139,25 @@ creating scope or authority.
   parent objective across subordinate work, permits only evidence-backed
   owner-authorized promotion, retains required complexity, and reconsiders
   cumulative growth.
+
+## Change Review return
+
+Owner-operated external Stage 1 inspected published delivery `2384ba8` and
+returned three material findings. Local Preflight confirmed checkpoint,
+publication, runtime health, 22/22 Apply progress, strict validation, and the
+reported source contradictions. Stage 2 accepted all three as blocking:
+
+- Automated Evidence 3–5 and task 8.2 are invalidated because the new fixture
+  duplicates rather than exercises the policy. Structural contract and broad
+  regression evidence remain preserved.
+- Delta applicability and the core subordinate-separation claim are invalidated
+  until the contradiction among subordinate separation, standalone value,
+  combine rules, roadmap item value, and the roadmap-development delta is
+  corrected and independently re-reviewed.
+- Documentation architecture, semantic-crosswalk completeness, producer
+  evaluation, and Fresh Reader sufficiency are invalidated until the approved
+  bounded reorganization is actually delivered. Runtime, unrelated regression,
+  authority, lifecycle, and roadmap-strategy evidence remain preserved.
+
+The consolidated correction awaits exact owner confirmation. Human Acceptance
+remains closed.
