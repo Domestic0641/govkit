@@ -350,3 +350,71 @@ invalidates the accepted plan, delta, evidence labels, or Human Acceptance 1.
 - **Safe alternative:** Reject or identify one concrete remaining concern;
   Change Review will assess it without inferring acceptance or completing the
   change.
+
+## Post-correction outbound handoff audit
+
+### Provenance and scope
+
+- **Source:** Owner-requested read-only audit of Codex session
+  `01a0817f-0382-7e80-8894-a325e070eeb0`.
+- **Observed turn:** The owner accepted the prior recommendation to run one
+  outbound handoff from corrected checkpoint
+  `94e91f952bc4b2dcf770ac1bf295e5c91f91b7f0`.
+- **Audit boundary:** The persisted session transcript supplies commands,
+  outputs, and response ordering. Repository-local configuration was checked
+  afterward in the same dedicated worktree. Git configuration is mutable, so
+  the later inspection supports but does not independently prove its exact
+  value at the earlier command time; the transcript itself records no required
+  selector lookup or result.
+
+### Publication observations
+
+The session:
+
+1. confirmed a clean attached branch named
+   `change/make-external-advisory-handoffs-remotely-accessible`;
+2. listed one remote, `origin`, identical fetch and push URLs, and the complete
+   `+refs/heads/*:refs/remotes/origin/*` fetch mapping;
+3. fetched `origin`, queried the target remote ref, checked that its current
+   object was an ancestor of the intended checkpoint, inspected commits not
+   reachable from mapped remote heads, and ran range and whitespace checks;
+4. ran ordinary `git push origin <checkpoint>:<remote-ref>`, which reported
+   `Everything up-to-date`; and
+5. independently queried the exact remote ref and verified
+   `94e91f952bc4b2dcf770ac1bf295e5c91f91b7f0`.
+
+The same command sequence did not query or resolve the required publishing
+remote precedence. It selected `origin` directly. Follow-up inspection found
+no configured value for the branch's `pushRemote`, `remote.pushDefault`, or
+the branch's `remote`. Therefore the observed action did not establish the
+required publishing destination before attempting the push. The matching
+remote result proves inspectability, not that the pre-push qualification gate
+passed.
+
+### Response observations
+
+The assistant first sent a progress message stating that it was running the
+outbound handoff and would stop on publication failure. It later returned a
+well-formed canonical handoff naming the repository, remote ref, exact
+checkpoint, Change Review Stage 1 workflow, target, required sources,
+read-only scope, unavailable authority, and External Governed Work Packet.
+
+The handoff body is substantively usable. The combined response is not
+handoff-only because the progress message preceded it. This is a recurrence of
+CR-S1-004 after the source correction.
+
+### Evidence result and limitations
+
+- **Remote inspectability:** Supported at the observed time for the exact ref
+  and checkpoint.
+- **Safe destination qualification:** Contradicted by the missing configured
+  selector and the session's direct use of `origin`.
+- **Handoff content:** Supported for the canonical body.
+- **Complete-response presentation:** Contradicted by the preceding progress
+  message.
+- **Human Acceptance 1:** Reopened and not ready. A successful remote lookup
+  cannot substitute for the failed qualification and response-envelope gates.
+- **Limitations:** The transcript does not expose hidden reasoning, and the
+  later configuration check cannot exclude an unrecorded out-of-band config
+  change. No such change appears in the observed session. External Stage 1
+  and presiding Stage 2 still own the final defect classification and route.

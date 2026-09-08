@@ -165,3 +165,57 @@ The corrected delivery is stable and ready for Human Acceptance 1. Automated
 Evidence 1 through 3 and delta archive applicability are supported within
 their recorded conditions. Human Acceptance remains explicit and is not
 inferred from the in-context review direction.
+
+## Post-correction real-use review
+
+- **Entry:** Human. The owner asked Change Review to assess Codex session
+  `01a0817f-0382-7e80-8894-a325e070eeb0`, preserve the result as evidence,
+  publish the review record, and prepare an outbound external Stage 1 handoff.
+- **Reviewed action:** The session attempted an outbound Change Review Stage 1
+  handoff from corrected checkpoint
+  `94e91f952bc4b2dcf770ac1bf295e5c91f91b7f0` on branch
+  `change/make-external-advisory-handoffs-remotely-accessible`.
+- **Functional result:** The ordinary push reported `Everything up-to-date`,
+  and the subsequent exact-ref query resolved the named remote branch to the
+  intended checkpoint. The handoff body named that repository, ref,
+  checkpoint, workflow, target, required sources, read-only work, unavailable
+  authority, and return packet.
+
+### CR-S1-004 recurrence — successful response was not handoff-only
+
+- **Source:** Owner-requested post-correction session audit.
+- **Stage 2:** Reopen as blocking real-use conformance evidence.
+- **Evidence:** Before the canonical handoff, the assistant sent a progress
+  message announcing the publication attempt and its stop conditions. The
+  corrected contract requires the complete successful response to contain
+  only the canonical handoff. This repeats the earlier executor
+  nonconformance after correction.
+- **Disposition:** The handoff body remains usable, but this run cannot support
+  the complete-response portion of Human Acceptance 1. Independent external
+  Stage 1 should challenge whether the recurrence exposes any missing or
+  ineffective consumer guidance before Stage 2 selects a correction route.
+
+### CR-S1-005 — publishing remote was selected outside the required precedence
+
+- **Source:** Owner-requested post-correction session audit.
+- **Stage 2:** Accept as blocking protocol and evidence failure; source defect
+  is not yet established.
+- **Evidence:** The session listed the current branch, the sole remote, its
+  fetch and push URLs, and its fetch refspec, then directly used `origin`.
+  It did not resolve `branch.<name>.pushRemote`, `remote.pushDefault`, then
+  `branch.<name>.remote` as required. A follow-up inspection of the same
+  worktree found all three selectors unset. Under the corrected procedure an
+  absent publishing-remote selection is a stop before push and handoff, even
+  though the chosen remote happened to contain the exact checkpoint.
+- **Disposition:** The successful push and remote-ref verification do not cure
+  the missing authority/topology qualification. Independent external Stage 1
+  should verify the contract reading and assess whether delivered guidance or
+  tests need correction, or whether this is solely executor nonconformance.
+
+## Reopened acceptance disposition
+
+Human Acceptance 1 is no longer ready. The run supports external
+inspectability of the exact checkpoint within the observed remote state, but
+it contradicts the required publishing-destination qualification and
+handoff-only presentation behavior. Acceptance remains closed until external
+Stage 1 returns and presiding Stage 2 dispositions CR-S1-004 and CR-S1-005.
