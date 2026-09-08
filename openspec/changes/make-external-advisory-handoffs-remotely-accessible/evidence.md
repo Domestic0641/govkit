@@ -475,3 +475,106 @@ CR-S1-004 after the source correction.
   record-only review invocation after published review checkpoint `79d457c…`.
   The manual record-only exception permits one linked `review:` commit. It
   grants no push, correction, acceptance, or lifecycle-transition effect.
+
+## Approved runtime-contract correction evidence
+
+- **Correction source:** Owner instruction “ok approve this,” preserving the
+  exact push-and-verify outcome while changing the presentation boundary from
+  the complete interaction to the final response.
+- **Corrected source checkpoint:**
+  `c089eec7ac3bdebd4206ba5e412ea80fa7982bc2`.
+- **Automated Evidence 1:** Supported within tested conditions. The focused
+  fixture now resolves `branch.<name>.pushRemote`, then
+  `remote.pushDefault`, then `branch.<name>.remote`; proves each precedence
+  step; proves that a sole `origin` with all selectors unset resolves no
+  publishing destination; and configures an allowed selector before the
+  successful push path. Its existing differing-endpoint, ancestry,
+  non-fast-forward, and exact-ref mismatch cases remain passing.
+- **Automated Evidence 2:** Supported within tested conditions. The corrected
+  canonical contract allows only higher-priority-required transient progress
+  before a final response composed solely of the external-agent handoff. The
+  external role and every excluded authority remain unchanged.
+- **Focused validation:** `node --test
+  tests/external-governed-work.test.mjs
+  tests/documentation-consumer-references.test.mjs
+  tests/simple-communication-ownership.test.mjs
+  tests/distribution-boundary.test.mjs tests/osgk-release-bundle.test.mjs`
+  passed 24 tests with 0 failures. Strict OpenSpec validation returned
+  `valid: true`, and `git diff --check` passed.
+- **Fresh representative outbound observation:** A temporary clone of the
+  corrected source used an already configured branch remote and then the
+  higher-precedence `branch.<name>.pushRemote=publish`. An ordinary non-force
+  push sent exact checkpoint `c089eec…` to the same named branch in a
+  temporary bare repository; independent `git ls-remote --exit-code --heads`
+  returned the identical object ID. The temporary repositories were moved to
+  trash after observation. This proves the configured-selector, push, and
+  exact-ref path locally; it does not prove hosted credentials or provider
+  policy.
+- **Distribution archive:** Rebuilt from immutable corrected source checkpoint
+  `c089eec…` with `bundleSha256=38020cfedee196582175b66cd781060584934071d384475158fb925d9651db92`,
+  `manifestSha256=32695ea657e6414d68c611ca8c057ed97451e941731ba476996ce28c482dd581`,
+  and 31 compatibility manifests.
+- **Human Acceptance 1:** Still pending. Execution evidence does not infer the
+  owner's acceptance or authorize publication to the project remote.
+
+## Bounded correction review
+
+- **Review checkpoint:** `c95af96fbd16146ef8cf83d4cef19f103bbf1d15`.
+- **Preflight:** Exact-version admission passed with OpenSpec `1.8.0`, healthy
+  Doctor status, complete schema artifacts, all 13 nested tasks complete, and
+  no context ambiguity. Coverage is `bounded`; Stage 1 is context-integrated.
+- **Independent checks:** The focused external-advisory, documentation,
+  ownership, distribution, and release-bundle suite passed 24 tests with 0
+  failures. Strict OpenSpec validation returned `valid: true`; `git diff
+  --check` passed; the tracked archive SHA-256 is
+  `38020cfedee196582175b66cd781060584934071d384475158fb925d9651db92`.
+- **Archive applicability:** The `governed-work` delta retains the accepted
+  requirement and scenarios while revising only the existing transferable-
+  handoff scenario's presentation boundary. It remains applicable for later
+  synchronization.
+- **Evidence disposition:** Automated Evidence 1–3 are supported within their
+  recorded conditions. The local temporary-remote observation proves the exact
+  configured-selector push and ref verification path; hosted credentials and
+  provider behavior remain outside that evidence.
+
+### Human Acceptance 1 — corrected result
+
+- **Evidence:** The final response contract is runtime-feasible; the selector
+  precedence and absent-selector stop are directly tested; exact checkpoint
+  `c089eec…` was pushed and independently verified through a configured
+  temporary publishing remote; and the external reviewer previously proved
+  that a correctly published exact checkpoint is inspectable.
+- **Requested decision:** Accept or reject the corrected outcome.
+- **Expected result:** For an explicit outbound handoff, the agent resolves an
+  already configured publishing destination, safely pushes and verifies the
+  exact commit named in the handoff, then returns a final response containing
+  only the transferable handoff. Runtime-required progress may precede that
+  final response. An unclear outbound-versus-inbound request still pauses for
+  direction.
+- **Safe alternative:** Reject with one concrete remaining concern; Change
+  Review will assess it without inferring acceptance or completing the change.
+
+### Human Acceptance observation — Codex session `01a081de-6fc4-79c1-a7e9-6391f40680be`
+
+- **Owner request:** Inspect the named session to observe success.
+- **Session start:** The working checkout reported local `HEAD` `748de8e…` on
+  `main`; `origin/main` resolved to `423899dd9a5690d99387cc11138a17ec4870b967`.
+- **Observed commands:** The session read Governance, Roadmap Develop, the
+  external-advisory procedure, roadmap artifacts, packet template, current
+  remote URLs, `origin/main`, local `HEAD`, status, and the roadmap diff. It ran
+  no publishing-selector lookup, push command, `git ls-remote`, or exact-ref
+  equality check.
+- **Final response:** A correctly shaped external handoff named repository
+  `https://github.com/Domestic0641/openspec-governance-kit`, ref `main`, and
+  checkpoint `423899dd9a5690d99387cc11138a17ec4870b967`.
+- **Current remote check:** Independent inspection after the session confirms
+  `refs/heads/main` is still exact `423899d…`. This proves that the named commit
+  is remotely inspectable, but it does not prove the required automatic push or
+  verification occurred before the handoff.
+- **Applicability limitation:** The session used the older `main` instructions,
+  not corrected delivery `e4b55a7…`. It therefore cannot validate the corrected
+  behavior.
+- **Result:** Inconclusive for implementation correctness and failed as Human
+  Acceptance 1 evidence of automatic publication. The usable handoff and remote
+  availability are preserved as narrower supported observations. Human
+  Acceptance 1 remains pending; no new correction is established.

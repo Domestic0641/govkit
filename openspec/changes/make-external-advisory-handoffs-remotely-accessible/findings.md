@@ -291,3 +291,55 @@ CR-S1-004's protected presentation contract; execution must correct CR-S1-005's
 test and evidence gap and repeat only invalidated proof. Human Acceptance 1
 remains closed. No acceptance, correction authority, source mutation,
 publication, completion, or release effect is inferred.
+
+## Approved correction delivery
+
+- **CR-S1-004:** Corrected. Operations and Governance now make the final
+  response the transferable handoff-only boundary and allow transient progress
+  solely when higher-priority runtime instructions require it. Getting Started
+  and focused assertions agree. Safe push and exact-ref verification remain
+  mandatory before that final response.
+- **CR-S1-005:** Corrected. The focused Git fixture now proves the three-selector
+  precedence, explicitly demonstrates that a sole `origin` with no selector
+  resolves no publishing destination, and configures an allowed selector before
+  its successful publication path. Automated Evidence 1 is no longer overstated.
+- **Complexity:** No resolver service, wrapper, controller, duplicated canonical
+  procedure, new permission, or roadmap effect was added.
+- **Acceptance:** Human Acceptance 1 remains pending the originating Change
+  Review. Correction execution does not infer owner acceptance.
+
+## Bounded review of approved correction
+
+- **Entry:** Automatic return from Change Execute at
+  `c95af96fbd16146ef8cf83d4cef19f103bbf1d15`.
+- **Coverage:** Bounded and context-integrated. Review covers the corrected
+  presentation boundary, publishing-selector fixture, distribution archive,
+  evidence claims, and dependent acceptance wording.
+- **CR-S1-004:** Resolved. The final response is directly transferable and
+  handoff-only; higher-priority-required progress may precede it without being
+  part of that final response. The exact checkpoint still must be pushed and
+  verified first.
+- **CR-S1-005:** Resolved. The focused fixture faithfully distinguishes an
+  unqualified sole-`origin` repository from configured publication, proves the
+  selector precedence, and exercises downstream safe Git mechanics only after
+  an allowed selector exists.
+- **Validation:** Independent bounded review reran the focused five-file suite:
+  24 tests passed and 0 failed. Strict OpenSpec validation and `git diff
+  --check` pass; the distribution archive hash matches the recorded correction
+  evidence.
+- **New findings:** None. No roadmap effect or additional correction remains.
+
+The corrected delivery is stable and ready for Human Acceptance 1. Acceptance
+is not inferred from the owner's earlier correction approval.
+
+## Human Acceptance observation — session `01a081de…`
+
+The supplied session does not pass Human Acceptance 1. It produced a usable
+final handoff naming remotely available `origin/main` checkpoint `423899d…`,
+but it did not exercise the corrected automatic-publication path. The transcript
+contains no publishing-selector lookup, `git push`, or independent
+`git ls-remote` verification. It only read the existing `origin/main` tracking
+ref before composing the handoff. The session also ran from an older `main`
+checkout rather than the corrected change checkpoint, so it cannot validate the
+corrected contract. This is an inapplicable acceptance observation, not a new
+delivery defect. Human Acceptance 1 remains pending.
