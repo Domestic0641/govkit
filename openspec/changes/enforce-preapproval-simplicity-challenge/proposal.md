@@ -11,8 +11,8 @@ This is Roadmap Item 5B in
 [`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md#5b-enforce-the-minimum-sufficiency-challenge-before-and-through-delivery).
 It is a bounded regression correction supported by the adopted
 [`enforce-preapproval-simplicity-challenge`](../../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md)
-packet. The owner authorized planning before Item 5A completes; Item 5B remains
-Proposed and implementation is blocked until Item 5A is complete.
+packet. The owner authorized planning before Item 5A completed. Item 5A is now
+complete, Item 5B is Ready, and the dependency no longer blocks implementation.
 
 The owner confirmed the protected plan with “approve” after receiving the
 objective and outcome baselines, the four-lifecycle no-new-skill design, the
@@ -52,8 +52,54 @@ None.
 
 - `change-initiation`: Require credible complete baselines, material-difference reconciliation, and reapplication after material planning expansion.
 - `plan-review`: Reject vacuous minimum-sufficiency claims and require concrete justification for retained current-plan complexity.
-- `change-execution`: Challenge material implementation additions against a credible plan-complete implementation baseline and route plan-changing complexity.
-- `change-review`: Independently distinguish justified delivery complexity, implementation overbuild, plan defects, roadmap defects, and separate outcomes.
+
+Change Execute and Change Review retain lifecycle responsibility, but their
+accepted specifications already require the intended behavior. Their thin
+instructions may be corrected for reliable execution without adding duplicate
+behavioral requirements.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence
+
+#### Automated Evidence 1: Canonical ownership and thin lifecycle routing are preserved
+
+- **Check:** Inspect Change Boundaries, the four lifecycle skills, their direct links, and focused ownership tests.
+- **Expected result:** One complete minimum-sufficiency procedure remains in Change Boundaries; Initiate, Plan Review, Execute, and Change Review contain only authority-correct triggers, actions, consequences, and routes.
+
+#### Automated Evidence 2: Planning regression fixtures protect the instruction contract
+
+- **Check:** Run focused fixtures for the narrow accepted-behavior case, roadmap-boundary case, and necessary-complexity case.
+- **Expected result:** The published instruction contract requires credible complete baselines, rejects incomplete or oversized comparison substitutes, routes later-item work, and retains concretely necessary complexity. The result claims instruction-contract coverage, not universal agent behavior.
+
+#### Automated Evidence 3: Execution regression fixtures protect the instruction contract
+
+- **Check:** Run paired focused fixtures for an existing sufficient implementation boundary and plan-required state or coordination.
+- **Expected result:** The published Execute contract selects the smaller complete implementation and retains necessary machinery with a plan-relative reason, without treating fixtures as a genuine runtime decision.
+
+#### Automated Evidence 4: Change Review regression fixtures protect independent challenge
+
+- **Check:** Run paired focused fixtures for mechanically complete overbuild and justified delivered complexity necessary complexity.
+- **Expected result:** The published review contract routes unjustified overbuild and preserves justified complexity. Structural coverage is not reported as an actual independent delivery review.
+
+#### Automated Evidence 5: Specifications and repository integration remain coherent
+
+- **Check:** Run direct accepted-requirement comparison, OpenSpec Show and strict validation, archive-applicability rehearsal where useful, focused and complete tests, generated/managed synchronization, documentation links, distribution checks, and `git diff --check`.
+- **Expected result:** Only the two demonstrated specification modifications remain; all planned integrations pass or retain an explicit bounded baseline limitation.
+
+### Human Acceptance
+
+#### Human Acceptance 1: A later substantive plan is narrowed or justified without owner diagnosis
+
+- **Observation or decision:** Inspect one genuine Change Initiate run performed after the corrected instructions are delivered.
+- **Expected result:** The proposal identifies the governing objective and credible minimum-complete outcome and plan, routes optional or later work, explains necessary complexity, and does not require the owner to ask whether it is overengineered.
+- **Timing:** After independent Change Review and when the first genuine qualifying initiation occurs; preserve the obligation honestly if no such run has occurred.
+
+#### Human Acceptance 2: Delivery preserves the minimum complete reviewed plan
+
+- **Observation or decision:** Inspect genuine Execute and Change Review evidence from material decisions that arise during delivery.
+- **Expected result:** Execute does not silently add plan-unrequired machinery, and Change Review independently detects unjustified complexity while accepting required safeguards.
+- **Timing:** After independent Change Review; do not manufacture architecture or substitute a fixture when no material decision arises.
 
 ## Impact
 
@@ -67,6 +113,5 @@ persistent state model. It does not implement Item 6, rewrite completed Item 5
 history, bundle another improvement, or weaken correctness, safety, recovery,
 compatibility, migration, documentation, or truthful proof.
 
-The authorized sequence ends after the complete `initiate:` checkpoint and
-automatic Plan Review. Item 5B receives no Ready-to-Active transition or
-`change-execute` pointer while Item 5A remains incomplete.
+The authorized initiation sequence ends after stable Plan Review. Execution
+still requires separately qualified owner authority.

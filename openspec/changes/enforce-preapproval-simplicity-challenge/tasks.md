@@ -1,7 +1,7 @@
 ## 1. Requalify and freeze the delivery baseline
 
-- [ ] 1.1 Confirm Item 5A is complete before implementation; verify the Item 5B roadmap relationship, reviewed plan checkpoint, branch/worktree overlap, exact OpenSpec 1.8.0 admission, and implementation authority.
-- [ ] 1.2 Inventory accepted requirements and scenarios for `change-initiation`, `plan-review`, `change-execution`, and `change-review`; record direct applicability of every delta and preserve unchanged behavior.
+- [ ] 1.1 Verify the completed Item 5A archive and accepted result; verify the Item 5B roadmap relationship, reviewed plan checkpoint, branch/worktree overlap, exact OpenSpec 1.8.0 admission, and implementation authority.
+- [ ] 1.2 Inventory accepted requirements and scenarios for `change-initiation`, `plan-review`, `change-execution`, and `change-review`; preserve the two reviewed modifications and record why Execute and Change Review require no delta.
 - [ ] 1.3 Freeze the current Change Boundaries rule, four lifecycle invocations, generated/distributed copies, relevant guidance, focused test results, complete-suite result, links, and distribution state in `evidence.md`.
 
 ## 2. Strengthen the canonical decision model
@@ -24,12 +24,12 @@
 
 ## 5. Add focused behavioral evidence
 
-- [ ] 5.1 Add the narrow accepted-behavior fixture and prove Initiate removes unnecessary specification/documentation effects without an owner simplicity prompt.
-- [ ] 5.2 Add the roadmap-boundary fixture with a credible smaller complete publication baseline and prove incomplete controls or an oversized service do not satisfy comparison.
-- [ ] 5.3 Add the positive planning fixture and prove minimum necessary authoritative serialization is retained while generalized coordination machinery is rejected.
-- [ ] 5.4 Add paired Execute fixtures proving selection of an existing sufficient boundary and retention of plan-required state or coordination with a concrete reason.
-- [ ] 5.5 Add paired Change Review fixtures proving mechanically complete overbuild is rejected and necessary complexity is accepted.
-- [ ] 5.6 Verify tests prove observable producer and reviewer behavior, canonical ownership, thin routing, reapplication, and prohibited-machinery absence without implementing a test-local semantic judge.
+- [ ] 5.1 Add the narrow accepted-behavior fixture and verify the Initiate instruction contract removes unnecessary specification/documentation effects without an owner simplicity prompt.
+- [ ] 5.2 Add the roadmap-boundary fixture with a credible smaller complete publication baseline and verify incomplete controls or an oversized service do not satisfy the instruction contract.
+- [ ] 5.3 Add the positive planning fixture and verify the instruction contract retains minimum necessary authoritative serialization while rejecting generalized coordination machinery.
+- [ ] 5.4 Add paired Execute fixtures covering an existing sufficient boundary and plan-required state or coordination, and limit their claim to the published instruction contract.
+- [ ] 5.5 Add paired Change Review fixtures covering mechanically complete overbuild and justified necessary complexity, and limit their claim to the published review contract.
+- [ ] 5.6 Verify tests cover canonical ownership, thin routing, reapplication, and prohibited-machinery absence without implementing a test-local semantic judge or claiming universal agent behavior.
 
 ## 6. Reconcile documentation and distribution
 
@@ -39,12 +39,7 @@
 
 ## 7. Record real use and validate delivery
 
-- [ ] 7.1 Record the real Change Initiate comparison that produced this plan: objective/item, candidate outcome, credible outcome and plan baselines, material differences, routed work, retained complexity, final preview, and that the owner did not need to supply the diagnostic simplicity question.
+- [ ] 7.1 Record this Change Initiate comparison as baseline and diagnostic evidence, including objective/item, candidate outcome, credible baselines, material differences, routed work, retained complexity, final preview, and limitations; do not report it as post-correction success.
 - [ ] 7.2 Record one genuine material Change Execute comparison that removes unnecessary complexity or retains necessary complexity for a concrete plan-relative reason; do not manufacture architecture solely for evidence.
 - [ ] 7.3 Run strict OpenSpec validation, direct delta/archive-applicability comparison, focused behavioral tests, complete source suite, documentation/link checks, managed/generated synchronization, distribution checks, and `git diff --check`; disposition every result and limitation in `evidence.md`.
-- [ ] 7.4 Stabilize the complete delivery checkpoint and hand it automatically to Change Review with AE1–AE7 and HA1–HA2 prepared but no acceptance inferred.
-
-## 8. Independent review and acceptance preparation
-
-- [ ] 8.1 In Change Review, independently challenge delivered complexity against the objective and approved plan, record whether overbuild was correctly detected and routed, and preserve necessary-complexity evidence.
-- [ ] 8.2 Present HA1 and HA2 only after stable Change Review shows the real planning, execution, and review observations support them; keep same-context rewrite evidence separate from minimum-sufficiency acceptance.
+- [ ] 7.4 Stabilize the complete delivery checkpoint and hand it automatically to Change Review with all Automated Evidence results recorded and both Human Acceptance obligations preserved but not performed or inferred.

@@ -7,9 +7,9 @@ in `.openspec-kit/standards/change-boundaries.md`. The failure is operational:
 the instructions can be satisfied ceremonially without establishing or using a
 credible minimum-complete baseline.
 
-Item 5A introduces same-context rewrite for communication. Item 5B composes
-with that behavior but does not depend on rewrite as its decision mechanism.
-Planning is authorized before Item 5A completion; implementation is not.
+Item 5A introduced same-context rewrite for communication and is now complete.
+Item 5B composes with that behavior but does not use rewrite as its decision
+mechanism.
 
 ## Goals / Non-Goals
 
@@ -99,14 +99,17 @@ meaning; later durable planning prose receives its existing rewrite pass.
 Execute and Review retain their existing rewrite timing without using rewrite
 as proof that the selected work is minimal.
 
-### 5. Four deltas state newly explicit observable behavior
+### 5. Two deltas state newly explicit observable behavior
 
 Accepted specifications already contain the broad Item 5 responsibilities.
-The four deltas cover only observable additions needed to prevent the recorded
-false passes: credible baselines and reapplication in initiation; non-vacuous
-independent planning review; material implementation challenge and escalation;
-and delivered-complexity classification and routing. Documentation wording,
-canonical ownership, and test changes do not create further capabilities.
+Direct comparison shows two observable gaps: credible baselines and
+reapplication in initiation, plus an explicit non-vacuous independent planning
+review. Execute and Change Review already require minimum-sufficient delivery,
+cumulative reconsideration, objective/plan comparison, necessary-complexity
+preservation, and correction routing. Their operational instructions may be
+made more reliable, but duplicate accepted requirements would add drift rather
+than protection. Documentation wording, canonical ownership, and test changes
+do not create further capabilities.
 
 ## Documentation Plan
 
@@ -117,7 +120,7 @@ canonical ownership, and test changes do not create further capabilities.
 | Independent planning challenge | Plan reviewers | `.agents/skills/osgk-plan-review/SKILL.md` — thin update | Vacuous-alternative and necessary-complexity review cases |
 | Implementation challenge | Executing agents | `.agents/skills/osgk-change-execute/SKILL.md` — thin update | Smaller-boundary and required-coordination cases; one real decision record |
 | Delivered-result challenge | Change reviewers | `.agents/skills/osgk-change-review/SKILL.md` — thin update | Passing-tests overbuild and necessary-complexity cases; review routing record |
-| Accepted contracts | Maintainers and installed consumers | Four schema-reported delta paths — update | Direct accepted-requirement comparison, strict validation, archive rehearsal where useful |
+| Accepted contracts | Maintainers and installed consumers | `change-initiation` and `plan-review` delta paths — modify; `change-execution` and `change-review` — no delta | Direct accepted-requirement comparison, strict validation, archive rehearsal where useful |
 | Owner guidance and navigation | Maintainers and users | Assess directly affected existing guides, generated copies, maps, and links; update only stale behavior or navigation | Documentation journey, synchronization, distribution, and link checks |
 | Historical and unrelated material | Historical readers and other objectives | No change | Scoped diff and link checks |
 
@@ -125,59 +128,16 @@ Every materially revised durable prose target receives the existing
 same-context rewrite before stabilization. The documentation review verifies
 canonical ownership and thin consumers rather than duplicating the procedure.
 
-## Evidence and Acceptance Plan
+## Evidence rationale
 
-### Automated Evidence
-
-1. **AE1 — canonical ownership and routing:** focused structural checks show
-   one complete procedure in Change Boundaries and thin authority-correct
-   invocations in all four lifecycle skills.
-2. **AE2 — narrow accepted-behavior regression:** a fixture begins with a
-   correct accepted requirement and an implementation defect; Initiate removes
-   unnecessary specification/documentation effects without an owner prompt.
-3. **AE3 — roadmap-boundary regression:** a fixture distinguishes current
-   canonical-publication safety from later portability and production work;
-   Initiate selects the credible smaller current-item baseline and rejects
-   vacuous comparisons.
-4. **AE4 — necessary planning complexity:** multiple supported writers require
-   minimum authoritative serialization; the lease or equivalent is retained
-   while generalized infrastructure is rejected.
-5. **AE5 — execution negative and positive cases:** Execute chooses an existing
-   small boundary when sufficient and retains required state or coordination
-   with a concrete plan-relative reason when necessary.
-6. **AE6 — review negative and positive cases:** Change Review rejects a
-   mechanically complete overbuilt delivery and accepts justified complexity.
-7. **AE7 — regression health:** strict OpenSpec validation, focused tests,
-   complete suite, generated/managed synchronization, link and distribution
-   checks pass or preserve explicitly bounded baseline limitations.
-
-### Real-use Evidence
-
-- Record one actual Change Initiate comparison: objective/item, candidate
-  outcome, outcome baseline, plan baseline, material differences, removed or
-  routed work, retained complexity and reason, final preview, and whether the
-  owner supplied the diagnostic simplicity question.
-- Record one material Change Execute decision where the comparison removes
-  unnecessary complexity or retains necessary complexity for a plan-relative
-  reason. Do not invent a large architecture solely for evidence.
-- Record whether independent Change Review correctly challenges delivered
-  complexity and routes any defect.
-- Preserve observations and limitations, never hidden reasoning or
-  chain-of-thought.
-
-### Human Acceptance
-
-1. **HA1 — planning stays bounded without owner diagnosis:** In subsequent
-   real use, the owner can see the governing objective, credible minimum
-   outcome and plan, routed optional/later work, and reasons for necessary
-   complexity without asking whether the proposal is overengineered.
-2. **HA2 — delivery preserves the minimum complete plan:** The owner confirms
-   that execution did not silently overbuild the reviewed plan and that Change
-   Review independently detects unjustified complexity without rejecting
-   required safeguards.
-
-Same-context rewrite evidence can support the workflow composition but cannot
-substitute for either acceptance claim.
+The proposal owns the stable Evidence and Acceptance Plan. Focused fixtures
+prove the published instruction contract and regression-sensitive source
+relationships, not universal agent behavior. This Item 5B initiation is useful
+baseline evidence because it exposed the plan defects before correction, but
+it cannot prove behavior caused by instructions that were not yet delivered.
+Genuine later Initiate, Execute, and Change Review observations remain required
+when their material decisions arise. Same-context rewrite evidence supports
+composition but cannot substitute for minimum-sufficiency acceptance.
 
 ## Risks / Trade-offs
 
@@ -192,16 +152,15 @@ substitute for either acceptance claim.
   migration, documentation, and proof.
 - **Lifecycle authority blurs** → State each consumer's allowed action and use
   the existing Update/review routes for plan-changing discoveries.
-- **Specification deltas restate existing behavior too broadly** → Limit them
-  to newly explicit observable requirements and verify archive applicability
-  against accepted scenarios.
-- **Item 5A overlap invalidates planning assumptions** → Keep implementation
-  blocked until Item 5A completes and recheck its accepted result before Item
-  5B execution.
+- **Specification deltas restate existing behavior too broadly** → Modify only
+  the two accepted requirements with demonstrated gaps, preserve every
+  accepted scenario, and verify archive applicability directly.
+- **Item 5A completion changes accepted contracts** → Recheck its archived
+  result and current accepted specifications before Item 5B execution.
 
 ## Migration Plan
 
-1. Recheck Item 5A completion and freeze accepted Item 5 behavior, affected
+1. Verify Item 5A completion and freeze accepted Item 5 behavior, affected
    instructions, tests, generated copies, and current baselines before editing.
 2. Strengthen Change Boundaries, then update the four thin lifecycle consumers
    and only directly affected guidance or generated copies.
