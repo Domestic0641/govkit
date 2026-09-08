@@ -6,7 +6,9 @@ Human Acceptance request, or handoff, the presiding Change Review agent SHALL
 invoke the same-context rewrite over its material explanation. The rewrite
 SHALL preserve findings, dispositions, evidence, limitations, authority,
 acceptance IDs, expected observations, routes, and stops and SHALL NOT establish
-review success or Human Acceptance.
+review success or Human Acceptance. The presented result SHALL contain only the
+rewritten assessment, not operation metadata or reconciliation unless the
+operation itself is under review.
 
 #### Scenario: Human Acceptance is presented
 - **WHEN** Change Review has reached a stable acceptance-ready result
@@ -31,7 +33,11 @@ For changed instructions, review SHALL apply the shared documentation
 requirements to actual passages and record its own independent result. For
 materially new or revised documentation, review SHALL verify the delivered
 passages and execution's same-context rewrite reconciliation without treating
-that producer record as independent review evidence.
+that producer record as independent review evidence. Review SHALL NOT rerun the
+producer operation as a substitute for assessment. It SHALL independently
+check each passage against its reader and purpose and challenge whether a
+materially simpler faithful explanation remains. Any remaining comprehension
+defect SHALL be recorded and routed rather than silently rewritten or applied.
 
 Review SHALL record findings and evidence only. It SHALL NOT edit planning,
 implementation, or documentation, and a documentation defect SHALL follow the

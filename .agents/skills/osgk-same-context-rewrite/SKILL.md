@@ -16,11 +16,13 @@ durable state, establish approval or review, or decide that a result is ready.
 
 ## START
 
-1. Identify the intended reader and the practical purpose from the parent
-   workflow. Do not infer a new audience, decision, permission, or scope.
-2. Enumerate every material writing target supplied by the parent, using its
-   file or conversation location and the section or passage that carries the
-   decision, action, consequence, or explanation.
+1. List every passage supplied for rewriting, using its file or conversation
+   location and the section or passage that carries the decision, action,
+   consequence, or explanation.
+2. For each passage, record the intended reader and what that reader needs to
+   understand or do, using the audience and purpose supplied by the parent
+   workflow. Different passages may have different readers or purposes. Do not
+   infer a new audience, decision, permission, or scope.
 3. Keep required structured metadata, commands, identifiers, quoted evidence,
    code, and immutable historical records unchanged unless the parent has
    explicitly declared explanatory text around them as a target. Do not
@@ -32,6 +34,11 @@ For each declared target, make an actual rewrite attempt in this conversation.
 Use simpler, more direct language, lead with the practical point, remove
 background the reader does not need, and explain necessary technical terms in
 context.
+
+When a passage is durable documentation, the parent workflow separately
+applies the normative [Documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements).
+This operation does not decide completeness, factual accuracy, placement,
+navigation, canonical ownership, or readiness.
 
 Preserve every necessary permission, condition, exception, safeguard,
 uncertainty, identifier, reference, responsibility, consequence, and stop.
@@ -55,10 +62,16 @@ target as one of:
   necessary; or
 - unresolved, with the ambiguity and the parent route that must resolve it.
 
-Return the rewritten text and this coverage reconciliation immediately to the
+Return the rewritten text and coverage reconciliation separately to the
 invoking workflow. Never return `PASS`, “already clear,” or “no rewrite
 needed.” Rewrite completion is not evidence of fidelity by itself and does
 not authorize the parent to write, confirm, review, stabilize, accept, or
-complete anything. The parent applies the authorized text, preserves the
-reconciliation in its existing record when needed, and handles any unresolved
-meaning through its existing route.
+complete anything. The parent applies or presents the rewritten text normally,
+preserves reconciliation in its existing record only when needed, and handles
+unresolved meaning through its existing route.
+
+Keep operation metadata out of the rewritten content. Do not add this skill's
+name, stages, target inventory, classifications, reconciliation, or completion
+report to a document, protected-meaning explanation, authorization summary,
+acceptance request, or lifecycle handoff unless the operation itself is part of
+the subject the reader needs to understand.

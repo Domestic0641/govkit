@@ -63,3 +63,11 @@ test('the trace creates no parallel schema or mandatory causal obligation', asyn
     assert.doesNotMatch(consumer, /Reconstruct an evidence trace without creating another record format/u);
   }
 });
+
+test('review challenges clarity without becoming the producer', async () => {
+  const review = await read('.openspec-kit/standards/review-and-response.md');
+  assert.match(review, /passage coverage, the reader and purpose for\s+each passage/u);
+  assert.match(review, /materially simpler\s+faithful explanation remains possible/u);
+  assert.match(review, /does not rerun the producer\s+operation as a substitute for review/u);
+  assert.match(review, /presents only the\s+rewritten assessment/u);
+});

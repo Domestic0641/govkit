@@ -322,3 +322,46 @@ source, and no replacement reviewer was dispatched.
 - **Automated Evidence 7:** `supported within tested conditions`.
 - **Human Acceptance 1 and 2:** pending and not yet open because Automated
   Evidence 1 remains incomplete.
+
+## Owner comprehension correction delivery
+
+The substantive Explore exchange beginning with the owner's questions about
+target ordering, Documentation ownership, internal terminology, and Change
+Review behavior exercised the normal read-only Explore path. Its rewritten
+result gave concrete recommendations without rewriting the whole conversation.
+The owner's follow-up supplied direct counterevidence that exposed rewrite
+operation metadata made a protected-meaning result harder to understand. This
+is the legitimate Explore observation required by Automated Evidence 1; the
+earlier labelled pseudo-Explore sentence remains invalid.
+
+Delivery now lists passages before mapping each to its supplied reader and
+purpose, links durable targets conditionally to Documentation, replaces
+“material decision-bearing targets” with direct wording, separates rewritten
+content from reconciliation, keeps operation metadata out of ordinary outputs,
+and requires Review to challenge clarity without rerunning or silently applying
+the producer rewrite.
+
+Focused tests for independent target mapping, Documentation ownership,
+separate outputs, invisible operation metadata, and independent review pass.
+The complete repository suite passes 211/211. Strict OpenSpec validation and
+`git diff --check` pass.
+
+**Automated Evidence 1:** `supported within tested conditions`; genuine
+protected-preview, substantive Explore, and durable multi-document observations
+are now preserved separately from structural source checks.
+
+## Final bounded Change Review
+
+- **Coverage / mode:** `bounded`, context-integrated Stage 1; no reviewer was
+  selected or dispatched.
+- **Conformity:** All 41 nested tasks are complete and the corrected ownership
+  boundaries match the stable plan.
+- **Independent clarity challenge:** The text identifies passages before
+  readers and purposes, separates the two outputs, keeps operation metadata out
+  of normal results, and leaves Documentation and Review duties explicit. No
+  remaining concrete comprehension defect was found.
+- **Validation:** Full suite 211/211, focused suite 11/11, strict OpenSpec
+  validation, direct delta applicability, and `git diff --check` pass.
+- **Automated Evidence 1–7:** supported within their recorded conditions.
+- **Human Acceptance:** HA1 and HA2 remain explicit owner decisions and are now
+  ready to present. No acceptance or completion is inferred.

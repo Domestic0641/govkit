@@ -365,6 +365,13 @@ The sequence is producer same-context rewrite, lifecycle review, then planned
 Human Acceptance. Review independently verifies the actual resulting text and
 evidence; it does not rewrite the producer's result.
 
+Review verifies the producer's passage coverage, the reader and purpose for
+each passage, and any required reconciliation. It independently applies the
+Documentation requirements and challenges whether a materially simpler
+faithful explanation remains possible. It does not rerun the producer
+operation as a substitute for review or silently apply replacement wording; a
+remaining comprehension defect is recorded and routed through Stage 2.
+
 ### Preserve lifecycle review inputs and routes
 
 For a roadmap-linked complete plan, Plan Review Stage 1 compares the plan and
@@ -536,6 +543,10 @@ Standalone assessment and execution own exact target timing, correction
 handling, and evidence location. This evidence is never Roadmap, Plan, or
 Change Review Stage 1. Review independently checks the delivered text and
 does not turn rewrite completion into review evidence or acceptance.
+
+When Review rewrites its own owner-facing assessment, it presents only the
+rewritten assessment. Operation metadata and reconciliation remain in the
+owning evidence record unless the operation itself is under review.
 
 ## Preserve workflow history
 

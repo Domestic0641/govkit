@@ -172,3 +172,26 @@ The corrected complete plan is coherent, Apply-ready, and stable. The owner's
 exact sequence authorizes Change Execute to remediate the accepted findings and
 return automatically to the originating Change Review. Human Acceptance,
 completion, push, and publication remain unauthorized.
+
+## Owner comprehension correction recheck
+
+- **Entry / coverage / rigor:** Automatic Change Update return; `bounded`;
+  Verification; context-integrated.
+- **Corrected meaning:** START lists passages first and maps each passage to
+  its supplied reader and purpose. Durable-document requirements remain with
+  Documentation. Rewritten content and reconciliation are separate outputs.
+  Operation metadata stays outside ordinary documents and owner-facing
+  lifecycle communication. Review independently challenges clarity without
+  rerunning or silently applying the producer rewrite.
+- **Preserved meaning:** The small current-context operation, ambiguity stop,
+  parent authority, lifecycle sequence, Fresh Reader retirement, Pi Stage 1,
+  Human Acceptance, and Roadmap Item 5A remain unchanged.
+- **Archive applicability:** Strict OpenSpec validation passes and the added
+  scenarios remove no accepted scenario and transfer no ownership.
+- **Evidence:** The owner's reported confusion is direct comprehension
+  counterevidence. The preceding substantive Explore exchange supplies the
+  legitimate Explore observation missing from Automated Evidence 1.
+
+The corrected plan is stable and Apply-ready. The owner's agreement and
+continuation authorize tasks 10.1–10.5 and return to the originating Change
+Review. Acceptance, completion, push, and publication remain unauthorized.

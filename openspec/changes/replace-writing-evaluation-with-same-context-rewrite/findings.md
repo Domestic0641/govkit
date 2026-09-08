@@ -166,3 +166,11 @@ Change Review cannot begin its bounded return while OpenSpec reports task 9.4
 incomplete. A future genuine substantive Explore result may satisfy the
 remaining observation if it is affected by this capability; no pseudo-Explore
 should be created solely for evidence.
+
+## Final bounded review — owner comprehension correction
+
+The later owner feedback exposed and authorized one related correction batch.
+All five points are resolved: target-first reader/purpose mapping, conditional
+Documentation ownership, direct language, separate content and reconciliation,
+and independent review without producer-rewrite substitution. The genuine
+Explore exchange resolves CR-S1-004. No blocking finding remains.

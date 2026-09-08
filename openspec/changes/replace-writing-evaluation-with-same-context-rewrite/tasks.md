@@ -57,6 +57,14 @@
 - [x] 9.1 Resolve the current unallocated patch candidate through the existing release rules and bind the Pi protocol, adapter, installation guidance, and release tests to the actual latest released predecessor and selected candidate.
 - [x] 9.2 Remove the remaining active Fresh Reader behavior from the complete `change-execution`, `documentation-management`, `change-review`, and `governed-work` delta blocks while preserving every still-valid accepted behavior and scenario.
 - [x] 9.3 Reclassify the four-case fixture test as structural evidence and preserve actual same-context inputs, outputs, reconciliation, retained elements, and unresolved ambiguity for Automated Evidence 2.
-- [ ] 9.4 Record one genuine protected-planning preview during this correction route and one legitimate substantive Explore invocation, or reconstruct trustworthy unchanged evidence; retain the durable multi-document observation and do not manufacture a pseudo-workflow.
+- [x] 9.4 Record one genuine protected-planning preview during this correction route and one legitimate substantive Explore invocation, or reconstruct trustworthy unchanged evidence; retain the durable multi-document observation and do not manufacture a pseudo-workflow.
 - [x] 9.5 Correct Change Review step numbering, record the unauthorized reviewer-selection result as unusable, and preserve `af8ec32` as provisional evidence plus `2e851ccd15bbb2aacbd505d325d2ce65291d38ab` as the externally reviewed final delivery checkpoint.
 - [x] 9.6 Repeat direct archive applicability for all eleven deltas, strict validation, focused and complete tests, managed/generated synchronization, link and distribution checks, and `git diff --check`; update every Automated Evidence disposition no more strongly than the actual observation.
+
+## 10. Owner comprehension correction
+
+- [x] 10.1 Implement target-first reader/purpose mapping and the conditional Documentation boundary.
+- [x] 10.2 Replace internal “material decision-bearing targets” wording with direct language.
+- [x] 10.3 Keep rewritten content separate from reconciliation and operation metadata in Markdown, protected meaning, approvals, and handoffs.
+- [x] 10.4 Make Change Review independently challenge clarity without rerunning or silently applying the producer rewrite.
+- [x] 10.5 Update focused tests and evidence, then repeat strict validation, direct applicability, the complete suite, and `git diff --check`.

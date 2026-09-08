@@ -223,6 +223,12 @@ owner feedback, lifecycle review, and automated checks cannot replace the
 producer's rewrite. The rewrite does not by itself authorize a write or
 establish review success, stability, acceptance, or completion.
 
+The operation returns rewritten content and reconciliation separately. Apply
+the rewritten content to the authorized document. Preserve reconciliation in
+the owning workflow's evidence only when required; do not insert operation
+metadata or reconciliation into the document unless the operation itself is
+the document's subject.
+
 Meaning-preserving wording and organization corrections may follow the owning
 workflow's authority. A possible change to protected meaning, behavior,
 permission, architecture, safety, or another governed boundary must use the

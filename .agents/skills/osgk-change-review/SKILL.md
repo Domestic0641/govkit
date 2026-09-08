@@ -142,7 +142,9 @@ with these exact values:
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
    material explanation. Preserve findings, dispositions, evidence,
    limitations, acceptance IDs, routes, and stops. Rewrite completion does not
-   establish review success or Human Acceptance.
+   establish review success or Human Acceptance. Present only the rewritten
+   assessment; keep operation metadata and reconciliation in the evidence
+   record unless the operation itself is under review.
    Establish conformity with the approved Documentation Plan, tasks, proof,
    accepted requirements, and reviewed corrections. Then independently inspect
    every new or materially revised document, directly affected consumer,

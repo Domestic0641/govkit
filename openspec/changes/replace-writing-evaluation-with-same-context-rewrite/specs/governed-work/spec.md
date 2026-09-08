@@ -4,7 +4,8 @@
 Before presenting substantial consequential reasoning, recommendations,
 decisions, Explore results, protected-meaning previews, plans, reviews, or
 handoffs, the producing agent SHALL invoke the shared same-context rewrite over
-the material decision-bearing targets. Routine acknowledgements, ordinary
+the specific passages the reader needs to understand the decision, requested
+action, consequences, or explanation. Routine acknowledgements, ordinary
 progress updates, tool narration, and tentative brainstorming SHALL remain
 outside the trigger.
 
@@ -15,7 +16,7 @@ operation SHALL rewrite the substantive explanation around them.
 
 #### Scenario: Substantial recommendation is presented
 - **WHEN** the agent is ready to present a consequential recommendation to the owner
-- **THEN** it identifies and rewrites the material decision-bearing targets before presentation
+- **THEN** it identifies and rewrites the passages the reader needs to understand or act before presentation
 
 #### Scenario: Routine progress update is sent
 - **WHEN** the agent reports ordinary progress without a consequential decision or result

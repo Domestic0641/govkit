@@ -48,8 +48,9 @@ Add `.agents/skills/osgk-same-context-rewrite/SKILL.md` as the sole owner of:
 
 `START → REWRITE → RECONCILE/COMPLETE`
 
-START identifies the reader, purpose, actual writing targets, and material
-sections or concepts. REWRITE performs the transformation and preserves
+START lists the passages first and maps each passage to its parent-supplied
+reader and purpose, including multi-document work with different audiences.
+REWRITE performs the transformation and preserves
 meaning. RECONCILE/COMPLETE accounts for every target, including materially
 simplified text, substantially retained text with its reason, and unresolved
 meaning.
@@ -77,6 +78,18 @@ properly located, or owned correctly. When rewriting suggests an ownership
 change, the parent routes it through Documentation. Conversation may explain
 canonical rules directly for the owner; permanent anti-duplication rules do not
 force the owner to navigate several files to understand a decision.
+
+For durable documentation, the skill points conditionally to Documentation
+without absorbing completeness, accuracy, placement, navigation, ownership, or
+readiness. Rewritten content is applied to the authorized file; reconciliation
+is returned separately to the parent and recorded only where required. Normal
+documents, protected-meaning explanations, approval requests, and handoffs do
+not expose operation metadata unless the operation itself is their subject.
+
+Lifecycle review verifies target coverage, reader and purpose fit,
+reconciliation, and applicable Documentation requirements. It challenges
+whether a materially simpler faithful explanation remains, but does not rerun
+or silently apply the producer rewrite as a substitute for review.
 
 ### 3. Place protected-meaning rewriting immediately before confirmation
 
