@@ -1,5 +1,6 @@
 .bootstrap/
 node_modules/
+dist/osgk-release.tar.gz
 .openspec-kit/runtime/node_modules/
 .openspec-kit/.phase-session.json
 .codex-log/
