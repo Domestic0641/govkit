@@ -10,9 +10,9 @@ The live, read-only canonical-tag query returned predecessor tag `v1.10.1` and p
 
 ## Automated Evidence 2: Unchanged Pi pin is preserved
 
-**Result:** Passed in focused validation; real candidate observation pending.
+**Result:** Passed.
 
-The focused test compares source `HEAD` with the locally verified `v1.10.1` tag and commit for candidate `v1.10.2`. It observes no Pi-owned delta and returns `changed: false`. The source compatibility protocol and extension remain pinned to `v1.10.1`.
+The focused test compares source `HEAD` with the locally verified `v1.10.1` tag and commit for candidate `v1.10.2`. It observes no Pi-owned delta and returns `changed: false`. The real candidate bundle confirms that the compatibility protocol tag, its derived install specification, and the extension self-tag remain pinned to `v1.10.1`.
 
 ## Automated Evidence 3: Changed Pi surfaces remain guarded
 
@@ -28,7 +28,19 @@ The focused test asserts the complete historical tag set from `v0.3.0` through `
 
 ## Automated Evidence 5: Candidate build completes without publication
 
-**Result:** Pending the committed-source candidate observation.
+**Result:** Passed.
+
+`./osgk-release v1.10.2 --output <temporary-directory>/osgk-release.tar.gz` completed from working source commit `1d9fa6ba0c1f841d771da12ab8a79e2efb3d92b3` and returned `candidate-built` with `published: false`.
+
+- Bundle SHA-256: `28b8d95f03affc37b3fa71da4c98a8aee6badade9178be54c92e950c8f0696de`
+- Manifest SHA-256: `debafe8a312228f0121b0d8155ae04d192d388e6292242f3d06a0b90b377daf2`
+- Manifest release: `v1.10.2` at source commit `1d9fa6ba0c1f841d771da12ab8a79e2efb3d92b3`
+- Compatibility manifests: 31
+- Pi protocol tag: `v1.10.1`
+- Pi install specification: `git:github.com/Domestic0641/openspec-governance-kit@v1.10.1`
+- Pi extension self-tag: `v1.10.1`
+
+Before and after the command, local `refs/tags/v1.10.2`, canonical remote `refs/tags/v1.10.2`, and GitHub Release `v1.10.2` were all absent. The observation therefore created only the requested temporary local bundle.
 
 ## Automated Evidence 6: Invalid predecessor evidence fails closed
 
@@ -56,4 +68,29 @@ Broader updater and distribution evidence remains applicable because this change
 
 **Result:** Pending Change Review and owner confirmation.
 
-The acceptance packet will include the real non-publishing `v1.10.2` candidate result, its source and manifest identities, the preserved `v1.10.1` Pi identities, and confirmation that no tag or GitHub Release was created.
+The acceptance packet includes the real non-publishing `v1.10.2` candidate result above, its source and manifest identities, the preserved `v1.10.1` Pi identities, and confirmation that no tag or GitHub Release was created. The owner still must confirm that this removes the false Pi-bump burden after independent Change Review.
+
+## Change Review
+
+### Preflight
+
+- **Entry:** Automatic handoff from Change Execute.
+- **Target:** New standalone delivery at successor checkpoint `48540a338ec19455541ae75df072fae6eeda6ef7`, tree `fc2496fb10141ec5cf1ed5a4628335c4fc7293b9`.
+- **Reviewed-plan base:** `309d8e0af6bcdcccd8deb156e11aead6eb13a4fe`.
+- **Source evidence dependency:** Implementation commit `1d9fa6ba0c1f841d771da12ab8a79e2efb3d92b3`, whose identity is embedded in the observed candidate manifest.
+- **Coverage / rigor:** `new`; focused review of the complete delivery and its release-critical lineage boundary.
+- **Stage 1 mode:** One isolated, read-only internal reviewer.
+- **Reviewer configuration:** Owner-selected and requested `gpt-5.6-sol`, reasoning `medium`; actual runtime identity was unavailable because the harness exposed no independent runtime record.
+- **Roadmap relationship:** None; the change remains standalone.
+
+### Stage 1 and Stage 2 result
+
+Stage 1 reported no material findings. At the target checkpoint, it found the delivery complete, coherent, and aligned with the stable plan and accepted `release-readiness` specification. The `skip_specs: true` classification remains valid because the implementation restores the already accepted canonical-predecessor behavior without changing a requirement or scenario.
+
+Independent review reproduced 10 of 10 focused tests, 26 of 26 directly affected broader tests, strict OpenSpec validation, and `git diff --check`. It also confirmed canonical remote tag `v1.10.1` at commit `423899dd9a5690d99387cc11138a17ec4870b967`, absence of a canonical `v1.10.2` tag or GitHub Release, unchanged operator guidance, and the unrelated nature of the existing 463-word managed-template baseline failure.
+
+Stage 2 accepts the no-finding result. The implementation adds no operator input, publication effect, compatibility expansion, Pi identity change, new state, second remote-discovery path, or unjustified abstraction. All Automated Evidence labels are supported within their tested conditions. The isolated reviewer did not independently rebuild the recorded candidate archive, so its exact bytes and digests rely on the execution-owned observation; independent checks found no contradiction, and that limitation does not block acceptance readiness.
+
+### Acceptance readiness
+
+The delivery is stable and ready for Human Acceptance 1. Human Acceptance remains pending and is not inferred from the passing review.

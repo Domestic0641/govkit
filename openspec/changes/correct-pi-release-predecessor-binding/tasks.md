@@ -18,4 +18,4 @@
 
 - [x] 3.1 Inspect `docs/release-readiness.md` against the implemented operator flow; update it only if a command, required input, or operator decision changes, and record the result in change evidence.
 - [x] 3.2 Run the focused release tests, strict OpenSpec validation, directly affected broader release checks justified by any shared boundary changed, and `git diff --check`; record commands, results, and evidence-reuse limits in `evidence.md`.
-- [ ] 3.3 Run a real local, non-publishing `v1.10.2` candidate build through `osgk-release`; verify the bundle and manifest, preserved Pi identities, and absence of tag or GitHub Release creation, then record the observable result for Human Acceptance 1.
+- [x] 3.3 Run a real local, non-publishing `v1.10.2` candidate build through `osgk-release`; verify the bundle and manifest, preserved Pi identities, and absence of tag or GitHub Release creation, then record the observable result for Human Acceptance 1.
