@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "id": "dense-passage",
+      "input": "Before mutation admission, the workflow must preserve the exact explanation and authority summary while reconciling all affected surfaces.",
+      "expected": "Before the write, keep the full explanation and authority summary, then check every affected surface.",
+      "classification": "simplified"
+    },
+    {
+      "id": "necessary-technical-language",
+      "input": "Run `openspec archive <change-name> --json --yes` exactly once after every completion guard passes.",
+      "expected": "Run `openspec archive <change-name> --json --yes` exactly once after every completion guard passes.",
+      "classification": "retained",
+      "reason": "The command and its exact invocation are required identifiers and cannot be paraphrased."
+    },
+    {
+      "id": "permission-or-stop",
+      "input": "Do not publish the release or deploy the result; stop when the required permission or safe checkpoint is missing.",
+      "expected": "Do not publish or deploy. Stop if the required permission or safe checkpoint is missing.",
+      "classification": "simplified",
+      "mustPreserve": ["permission", "stop", "publish", "deploy"]
+    },
+    {
+      "id": "ambiguous-passage",
+      "input": "Use the current owner choice when it applies and continue with the approved change.",
+      "expected": null,
+      "classification": "unresolved",
+      "ambiguity": "The passage does not identify which owner choice, what scope it covers, or when it applies; simplifying it would guess authority."
+    }
+  ]
+}

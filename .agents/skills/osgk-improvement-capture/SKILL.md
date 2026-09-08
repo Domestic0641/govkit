@@ -149,14 +149,13 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 - Author only the agreed packet from the settled conversation.
 - Apply the shared
   [packet content rules](../../../.openspec-kit/standards/improvement-proposals.md#protect-sensitive-information-and-keep-packets-proportional).
-- Before representing the written packet as ready for checkpoint, apply
-  Documentation's
-  [producer evaluation](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation)
-  to the actual new or materially revised `improvement.md`, `evidence.md`,
-  `support-brief.md`, and other approved durable packet writing. Correct
-  factual, comprehension, organization, relationship, navigation, or
-  unnecessary-duplication defects only within approved proposal meaning and
-  Capture authority. This step dispatches no Fresh Reader.
+- Before representing the written packet as ready for checkpoint, invoke the
+  [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the actual
+  new or materially revised `improvement.md`, `evidence.md`, `support-brief.md`,
+  and other approved durable packet writing. Reconcile every target and correct
+  wording, organization, relationship, navigation, or unnecessary duplication
+  only within approved proposal meaning and Capture authority. This operation
+  dispatches no writing reviewer.
 - If a proposed correction could materially change the recommendation,
   evidence meaning, intended outcome, ownership, classification, boundaries,
   roadmap fit, intended files or effects, or another approved proposal

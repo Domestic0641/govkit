@@ -23,7 +23,7 @@ test('Plan Review invokes Planning and general Documentation requirements', () =
   assert.match(review, /general Documentation requirements/);
   assert.match(review, /observable owner-comprehension\s+failure/);
   assert.match(review, /Route\s+a warranted correction through Stage 2 and Change Update/);
-  assert.match(initiate, /documentation\.md#produce-and-evaluate-the-documentation/);
+  assert.match(initiate, /osgk-same-context-rewrite\/SKILL\.md/);
 });
 
 test('opaque, technical, and small fixtures retain their classifications', () => {

@@ -44,13 +44,17 @@ not load it merely because it is listed.
 
 - The documentation standard's [responsibility decision](../../../.openspec-kit/standards/documentation.md#decide-documentation-responsibility),
   [requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
-  and [production and evaluation procedure](../../../.openspec-kit/standards/documentation.md#plan-produce-and-evaluate-documentation):
-  related-document scope, criteria, packet, dispatch, skip, and disposition.
+  and [same-context rewrite](../osgk-same-context-rewrite/SKILL.md):
+  related-document scope, criteria, actual rewrite targets, and disposition.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): use it
+  only when this workflow materially revises authorized text; standalone
+  assessment applies Documentation requirements directly and does not dispatch
+  a separate writing reader.
 - The documentation map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation)
   and [local-map criteria](../../../.openspec-kit/standards/documentation-map.md#when-a-project-needs-its-own-map).
-- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#keep-fresh-reader-separate-and-automatic)
-  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
-  `fresh-reader` validation and unavailable-reader handling outside lifecycle review.
+- The profile standard's [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
+  isolated lifecycle Stage 1 configuration only; documentation assessment does
+  not use an isolated writing reader.
 - The review standard's [automatic owners](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [correction routes](../../../.openspec-kit/standards/review-and-response.md#decide-authority-and-route-corrections):
   active-change ownership without a standalone review entry.
@@ -111,13 +115,14 @@ with these exact values:
    pass observation for every document or skill claimed as deeply reviewed,
    including intended reader and task, purpose, actor, action, next step,
    terminology, relationship, result, and limitation.
-5. Apply Documentation's
-   [writing evaluation](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation).
-   In this workflow, freeze any selected independent-reader packet after the
-   assessment is stable and before the recommendation report. Disposition the
-   returned comments here and record the result with this assessment.
-6. Present one report with scope, applicable requirements, project reality, coverage, reader
-   contribution, assessment-only targets, deficiencies, exact improvement
+5. If the assessment includes an authorized material revision, invoke the
+   [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the actual
+   revised targets before presenting them as ready. Reconcile every target and
+   route any possible governed-meaning change through its owning workflow.
+   For assessment-only work, apply Documentation requirements directly and
+   record that no producer rewrite was applicable.
+6. Present one report with scope, applicable requirements, project reality, coverage, observations,
+   assessment-only targets, deficiencies, exact improvement
    batches, dependencies, sequence, proof, exclusions, and one pathway per
    batch.
 7. Stop for owner selection. If the owner later selects batches, do not repeat
@@ -125,10 +130,9 @@ with these exact values:
    sequence and route each selected governed batch unchanged to its current
    lifecycle owner, including Change Initiate before a complete plan exists or
    Change Update for a complete-plan correction.
-8. Re-read approved edits against their recommendations and reader
-   contribution before validation. Repeat a reader only for one of the
-   standard's named material change conditions; otherwise preserve the earlier
-   observation and record the no-rerun reason.
+8. Re-read approved edits against their recommendations and observations
+   before validation. Record actual commands, results, and limitations; do not
+   create a separate writing-review packet or reader result.
 
 ## Permitted writes
 
@@ -164,7 +168,8 @@ with these exact values:
 - Re-read every changed path for completeness, accuracy against identified
   project reality, organization, progressive disclosure, relationships, links,
   writing quality, and unnecessary or conflicting repetition.
-- Confirm substantial-assessment reader evidence exists when applicable.
+- Confirm any declared rewrite reconciliation exists when a material revision
+  was produced; assessment-only work has no producer-rewrite evidence claim.
 - Run focused project documentation checks and `git diff --check`.
 - Report actual proof, comment dispositions, limitations, and deferred
   corrections with their owner.

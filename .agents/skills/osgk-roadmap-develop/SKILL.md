@@ -60,6 +60,10 @@ not load it merely because it is listed.
   [observable evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion),
   and [documentation accuracy rules](../../../.openspec-kit/standards/documentation.md#keep-documentation-complete-accurate-and-current):
   item sufficiency, architecture, proof, and durable guidance.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite
+  the protected-meaning preview before confirmation and materially new or
+  revised roadmap text before Review; route any possible strategy change back
+  through the existing planning route.
 - **Research, evidence, and decisions:** Apply the complete
   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
   whenever roadmap work develops or assesses claims, alternatives, evidence,
@@ -152,12 +156,14 @@ with exact values:
    confirmation source, and authorized sequence in the existing roadmap review
    record and frozen scope packet. Reuse prior approval only when it covers the
    exact explanation and sequence; confirmation grants no implementation authority.
-6. Apply only authorized mutations. Before sending a new or materially revised
-   roadmap or roadmap support document to Review, apply Documentation's
-   [in-context writing evaluation](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation).
-   Correct unclear wording or organization when the strategy remains the same.
-   If a rewrite might change strategy, use the existing protected-planning
-   confirmation route before applying it.
+6. Apply only authorized mutations. Immediately before the existing owner
+   confirmation, invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md)
+   over the protected-meaning explanation. Before sending a new or materially
+   revised roadmap or roadmap support document to Review, invoke it over the
+   actual declared writing targets and reconcile every target. Correct wording
+   or organization only while strategy remains the same; if rewriting exposes
+   a possible strategy change, use the existing protected-planning confirmation
+   route before applying it. The operation adds no gate or reviewer.
 7. Validate the result and create the working `roadmap:` commit through
    Operations.
 8. Hand the exact scope packet automatically to Review Preflight.

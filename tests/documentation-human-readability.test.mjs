@@ -9,21 +9,23 @@ test('Documentation exposes the three responsibilities in order', async () => {
   const headings = [
     '## Decide documentation responsibility',
     '## Documentation requirements',
-    '## Plan, produce, and evaluate documentation',
+    '## Plan, produce, and rewrite documentation',
   ].map(heading => text.indexOf(heading));
   assert.ok(headings.every(index => index >= 0));
   assert.deepEqual([...headings].sort((a, b) => a - b), headings);
   assert.match(text, /What documentation is required, why, for whom, and where does it belong\?/);
 });
-test('durable writing applies Governance without copying its method', async () => {
+test('durable writing applies the shared rewrite without copying its method', async () => {
   const [governance, documentation] = await Promise.all([
     read('.openspec-kit/GOVERNANCE.md'),
     read('.openspec-kit/standards/documentation.md'),
   ]);
-  assert.match(governance, /Can this be rewritten in simpler language without losing necessary meaning\?/);
+  assert.match(governance, /same-context rewrite/);
+  assert.match(governance, /actual\s+rewrite\s+attempt/);
+  assert.match(governance, /Even when the communication appears clear[\s\S]+bounded\s+rewrite attempt/);
   assert.match(documentation, /Governance's \[clear communication rule\]/);
-  assert.match(documentation, /Do not restate a second version/);
-  assert.doesNotMatch(documentation, /Can this be rewritten in simpler language without losing necessary meaning\?/);
+  assert.match(documentation, /Required structured metadata, commands, identifiers/);
+  assert.doesNotMatch(documentation, /Fresh Reader|fresh-reader/u);
 });
 
 test('human guide remains route orientation rather than a second standard', async () => {
@@ -42,5 +44,6 @@ test('managed kernel remains synchronized, bounded, and linked', async () => {
   assert.equal(root.slice(root.indexOf('<!-- BEGIN OPENSPEC GOVERNANCE KIT -->')).trimEnd(), template.trimEnd());
   assert.ok(template.trim().split(/\s+/).length <= 450);
   assert.match(template, /GOVERNANCE\.md#clear-communication/);
+  assert.match(template, /osgk-same-context-rewrite\/SKILL\.md/);
   assert.match(template, /documentation\.md#documentation-requirements/);
 });

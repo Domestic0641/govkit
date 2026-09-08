@@ -24,7 +24,7 @@ test('the canonical trace attributes available facts to their owning surfaces', 
   assert.match(standard, /Stage 2 owns review records and checkpoint writes/u);
   assert.match(section, /adds only the new\s+facts that surface owns/u);
   assert.match(section, /detection source is separate from the lifecycle stage/u);
-  assert.match(section, /supplied human feedback,\s+Fresh Reader evidence, a test,\s+real use/u);
+  assert.match(section, /supplied human feedback, a test, real use, or another\s+observation/u);
   assert.match(section, /human feedback, for example, enters Stage 2 without a manufactured Stage 1\s+contribution/u);
 });
 

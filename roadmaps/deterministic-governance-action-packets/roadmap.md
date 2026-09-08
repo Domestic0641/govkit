@@ -143,6 +143,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`plan-review replace-writing-evaluation-with-same-context-rewrite` for Item 5A.
+`change-review replace-writing-evaluation-with-same-context-rewrite` for Item 5A.
 Item 5A is Active; this pointer grants no delivery authority and does not start
 Items 6–8.

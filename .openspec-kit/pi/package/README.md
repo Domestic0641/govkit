@@ -2,8 +2,8 @@
 
 This Pi package registers bounded public `web_search` and result-scoped
 `web_read` for the ordinary main Pi agent, plus one narrow tool for governed
-isolated Stage 1 and Fresh Reader calls. Stage 1 receives a separately bounded
-web context; Fresh Reader remains web-free. The package uses the exact
+isolated Stage 1 calls. The contained Stage 1 child receives a separately
+bounded web context. The package uses the exact
 `pi-web-access@0.27.0` current-model OpenAI search implementation through its
 pinned private source export; only the OSGK extension is loaded. OSGK retains
 the bounded tool policy, citation state, and role-specific failure behavior.
@@ -17,8 +17,8 @@ also adds brief system guidance to report meaningful progress and what comes
 next during longer tool work. The guidance discourages routine per-tool
 narration and makes clear that an interim update does not return control. It is
 qualitative model guidance, not a timer or frequency guarantee. Isolated Stage
-1 and Fresh Reader sessions disable extensions and retain only their fixed
-role prompts, so they do not inherit this guidance.
+1 sessions disable extensions and retain only the fixed role prompt, so they
+do not inherit this guidance.
 
 Follow the project's canonical [install-or-upgrade guide](../../docs/install-or-upgrade.md)
 for harness prerequisites and project setup. From the compatible OSGK project,

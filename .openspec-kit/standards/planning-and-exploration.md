@@ -190,11 +190,15 @@ separate change, record the original objective and why the work was discovered
 in the proposal. In the design, explain why separate delivery is needed and
 which requirements from the original objective still apply.
 
-Present this explanation before the authorization summary. State material
-uncertainty and its consequence, then name the exact owner decision and route
-being requested. A complete affected-surface inventory is supporting detail;
-it is not sufficient when the owner still has to translate the practical
-recommendation or discover what changes and what remains stable.
+Immediately before presenting this explanation and the authorization summary,
+invoke Governance's [same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)
+over the decision-bearing explanation. Use the rewritten text and its target
+reconciliation. If the operation flags an ambiguity, resolve it through the
+owning planning or Explore route before continuing; do not guess. Then state
+material uncertainty and its consequence, and name the exact owner decision
+and route being requested. A complete affected-surface inventory is supporting
+detail; it is not sufficient when the owner still has to translate the
+practical recommendation or discover what changes and what remains stable.
 
 Shape the emphasis around the decision owner. Roadmap Develop makes the
 objective, sequencing rationale, dependencies, boundaries, and next usable
@@ -231,16 +235,18 @@ from implementation detail. Keep reusable safeguards with one canonical owner
 and give each planning consumer only the local context needed to act safely.
 
 Apply this requirement proportionately. A small edit already clear in context
-needs only the smallest useful evaluation. Necessary technical language is
+still receives a genuine rewrite attempt and reconciliation when it is a
+material writing target. Necessary technical language is
 valid when it is explained, connected to the owner's decision, and supported
 by an example where needed. Do not impose a universal template, vocabulary,
 readability score, or a second copy of Documentation's general requirements.
 
-Change Initiate and Change Update apply Documentation's
-[producer evaluation](documentation.md#produce-and-evaluate-the-documentation)
-before presenting substantial planning artifacts. Plan Review assesses this
-planning-specific contract and the applicable general
-[Documentation requirements](documentation.md#documentation-requirements).
+Change Initiate and Change Update invoke the shared
+[same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)
+over substantially new or revised planning artifacts before presenting or
+freezing them. Documentation supplies the general
+[Documentation requirements](documentation.md#documentation-requirements),
+and Plan Review assesses this planning-specific contract alongside them.
 An observable comprehension defect routes through the normal protected-plan
 correction process; a style preference alone does not.
 

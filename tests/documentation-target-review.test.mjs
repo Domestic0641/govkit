@@ -4,10 +4,10 @@ import test from 'node:test';
 
 const read = path => readFile(path, 'utf8');
 
-test('small durable documents receive proportional producer proof only', async () => {
+test('small durable documents receive proportional rewrite proof only', async () => {
   const standard = await read('.openspec-kit/standards/documentation.md');
-  assert.match(standard, /small, already-clear change needs\s+only the smallest useful check/);
-  assert.match(standard, /evaluation does not by\s+itself dispatch a Fresh Reader/);
+  assert.match(standard, /small or already-clear passage still\s+receives an attempt/);
+  assert.match(standard, /genuine rewrite attempt/);
   assert.match(standard, /Do not add a generic “perform writing process”\s+task/);
 });
 
@@ -32,8 +32,8 @@ test('shared Stage 1 owns target-sensitive documentation review and role separat
   assert.match(shared, /Readable planning artifacts do not prove/);
   assert.match(shared, /Conformity with a flawed\s+plan does not prove quality/);
   assert.match(shared, /#### Keep lifecycle review in its role/);
-  assert.match(shared, /rerun the producer evaluation as though Review were the producer/);
-  assert.match(shared, /dispatch a Fresh Reader merely because documentation is affected/);
+  assert.match(shared, /replace the producer's same-context rewrite/);
+  assert.match(shared, /Review independently verifies the actual resulting text/);
   assert.match(shared, /infer Human Acceptance/);
   assert.doesNotMatch(shared, /documentation lens|three lenses/i);
 });
@@ -86,16 +86,16 @@ test('review wrappers name concrete targets and existing consequences', async ()
   }
 });
 
-test('Improvement Capture evaluates actual packet before checkpoint without Fresh Reader', async () => {
+test('Improvement Capture rewrites actual packet before checkpoint without a writing reviewer', async () => {
   const capture = await read('.agents/skills/osgk-improvement-capture/SKILL.md');
   const preApproval = capture.match(/## 6\. Review the proposal in context[\s\S]*?(?=\n## 7\.)/)?.[0] ?? '';
   const write = capture.match(/## 8\. Write and verify the approved packet[\s\S]*?(?=\n## 9\.)/)?.[0] ?? '';
   assert.match(preApproval, /review-and-response\.md#stage-1--inspect-and-challenge/);
   assert.match(preApproval, /documentation\.md#documentation-requirements/);
   assert.match(preApproval, /always context-integrated/);
-  assert.match(write, /documentation\.md#produce-and-evaluate-the-documentation/);
-  assert.match(write, /actual new or materially revised `improvement\.md`, `evidence\.md`,\s+`support-brief\.md`/);
+  assert.match(write, /osgk-same-context-rewrite\/SKILL\.md/);
+  assert.match(write, /actual\s+new or materially revised `improvement\.md`, `evidence\.md`,\s+`support-brief\.md`/);
   assert.match(write, /Before representing the written packet as ready for checkpoint/);
-  assert.match(write, /This step dispatches no Fresh Reader/);
+  assert.match(write, /dispatches no writing reviewer/);
   assert.match(write, /stop through Capture's existing exact owner-decision route/);
 });

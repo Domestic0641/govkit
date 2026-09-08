@@ -74,6 +74,9 @@ not load it merely because it is listed.
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
   changed delta review, working commit, handoffs, and finalization.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite
+  substantial owner-facing assessments, correction briefings, and handoffs
+  before presentation while preserving review structures and authority.
 
 ## Authority gate and declaration
 
@@ -200,6 +203,11 @@ with these exact values:
 
 ## Stage 2
 
+- Before presenting a substantial plan assessment, correction recommendation,
+  protected-meaning briefing, or handoff, invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md)
+  over its material explanation. Preserve findings, dispositions, evidence,
+  authority, uncertainty, and stops; rewrite completion is not Stage 1, Stage
+  2, proof, or plan stability.
 - Apply the complete shared impact assessment and disposition to every item.
   Receive eligible supplied human input directly; Stage 1 independently
   inspects only the affected plan and primary evidence.

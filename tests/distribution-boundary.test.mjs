@@ -26,6 +26,7 @@ test('custom namespace contains every kit skill once and no aliases', async () =
     'osgk-manage-documentation',
     'osgk-plan-review',
     'osgk-roadmap-develop',
+    'osgk-same-context-rewrite',
   ]);
   assert.ok(!custom.includes('osgk-toolkit-sync'));
   assert.ok(generated.length > 0, 'source should contain generated OpenSpec skills');

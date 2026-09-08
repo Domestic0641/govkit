@@ -55,9 +55,12 @@ not load it merely because it is listed.
   new investigation or a new consequential choice to Review.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
   [documentation planning rules](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan),
-  [in-context writing step](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation),
+  [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
   and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   coherent plan, documentation, proof, and risk.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite
+  correction briefings before the existing confirmation and materially revised
+  planning targets before returning the plan to Review.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
@@ -116,11 +119,12 @@ with these exact values:
    standard. Update does not assess or disposition roadmap consequences.
 4. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
-   For substantial planning-artifact writing, apply Documentation's in-context
-   writing step before handoff. Correct wording and organization only while
-   the authorized protected meaning remains unchanged. Route any possible
-   meaning change through the existing confirmation and Plan Review controls.
-   This step alone does not dispatch a Fresh Reader.
+   Invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over
+   any substantial correction briefing immediately before the existing
+   confirmation and over every materially revised planning target before
+   handoff. Correct wording and organization only while the authorized
+   protected meaning remains unchanged. Route any possible meaning change
+   through the existing confirmation and Plan Review controls.
 5. Reassess `skip_specs` after every complete-plan correction. Preserve the
    marker only when the corrected outcome still changes no accepted behavior
    contract and no schema-reported delta artifact exists. Add it and remove

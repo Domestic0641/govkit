@@ -121,9 +121,9 @@ setup or repair.
   interpret the optional advisory Plan Review structural report.
 - [Documentation](standards/documentation.md) and [documentation
   map](standards/documentation-map.md) — prospective understandable-document
-  rules, writing, placement, relationships, and conditional fresh-reader
-  checks. The [documentation management guide](docs/documentation-management.md)
-  explains what readers should expect.
+  rules, same-context rewriting, placement, and relationships. The
+  [documentation management guide](docs/documentation-management.md) explains
+  the authoring and assessment routes.
 - [Experiment readiness](docs/experiment-readiness.md) — a plain-language
   walkthrough for a worthwhile experiment, including proportional checks,
   finite technical recovery, and when to stop.

@@ -81,6 +81,10 @@ not load it merely because it is listed.
   finalization.
 - Installed `openspec-verify-change`: Stage 1 delivery verification. Discover
   its context by running status and supported Apply instructions first.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite
+  substantial owner-facing delivery assessments, correction recommendations,
+  acceptance requests, and handoffs before presentation without changing
+  review or acceptance authority.
 
 ## Authority gate and declaration
 
@@ -133,6 +137,12 @@ with these exact values:
    migration, documentation, or truthful proof.
    When documentation is material, apply the shared
    [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
+4. Before presenting a substantial delivery assessment, correction
+   recommendation, Human Acceptance request, or handoff, invoke the
+   [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
+   material explanation. Preserve findings, dispositions, evidence,
+   limitations, acceptance IDs, routes, and stops. Rewrite completion does not
+   establish review success or Human Acceptance.
    Establish conformity with the approved Documentation Plan, tasks, proof,
    accepted requirements, and reviewed corrections. Then independently inspect
    every new or materially revised document, directly affected consumer,

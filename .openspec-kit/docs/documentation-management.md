@@ -1,20 +1,14 @@
 # Manage documentation
 
-The [documentation producer evaluation](../standards/documentation.md#produce-and-evaluate-the-documentation)
-requires new or materially revised durable documents to be understandable to
-their intended readers before they are first presented as ready. This
-prospective rule covers project and Kit guidance, agent instructions, OpenSpec
-records, roadmaps, findings, and evidence. It does not trigger an audit or
-rewrite of unrelated existing documents.
-
-The authoring workflow applies the relevant writing requirements to changed
-passages. For every new or materially revised covered durable document, it
-completes the standard's proportional
-[producer evaluation](../standards/documentation.md#produce-and-evaluate-the-documentation)
-before presenting the result as ready. A small, already-clear change needs only
-the smallest useful check. An independent reader may later test
-important guidance without the authoring context, but does not replace that
-evaluation.
+The [same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)
+requires the author to make an actual clarity pass over every new or materially
+revised durable passage before presenting it as ready. The pass preserves
+permissions, conditions, exceptions, safeguards, uncertainty, identifiers,
+references, ownership, consequences, and stops; it returns a reconciliation of
+what was simplified, retained with a reason, or left unresolved. It does not
+change authority, acceptance, lifecycle state, or protected metadata. A small
+or already-clear passage still receives an attempt, while an unresolved
+ambiguity returns to the owning workflow.
 
 For example, instead of “apply the relevant controls before proceeding,”
 write: “Before changing the file, confirm that the request is approved and
@@ -37,8 +31,8 @@ implementation:
    check the result. Each required owner or consumer change becomes a delivery
    task. A local edit unrelated to shared content stays lightweight.
 2. [osgk-change-execute](../../.agents/skills/osgk-change-execute/SKILL.md) completes
-   those tasks alongside implementation and applies the shared writing-
-   evaluation procedure.
+   those tasks alongside implementation and applies the shared same-context
+   rewrite to the actual revised passages.
 3. [osgk-change-review](../../.agents/skills/osgk-change-review/SKILL.md) checks the
    delivered documents, links, writing, and execution evidence independently
    without delegating another reader.
@@ -52,8 +46,8 @@ before the changed result is implemented.
 The [documentation standard](../standards/documentation.md) defines the
 governance boundary, what knowledge should be documented, audience,
 completeness and accuracy, placement, progressive disclosure, document
-relationships, writing quality, repetition control, plan fields, and reader
-check.
+relationships, writing quality, repetition control, plan fields, and how the
+rewrite reconciliation is recorded.
 
 ## Manage documentation as standalone work
 
@@ -75,12 +69,12 @@ when you want to:
 - inspect relevant project-owned agent skills and their linked instructions;
 - receive a read-only assessment and implementation recommendation.
 
-The skill discovers the relevant documents, evaluates them against all
-applicable Documentation requirements, applies the shared
-[writing-evaluation procedure](../standards/documentation.md#produce-and-evaluate-the-documentation),
-and groups recommended improvements into coherent batches. It may request an
-independent reader when the standard calls for one, but the main workflow
-retains responsibility for decisions and scope.
+The skill discovers the relevant documents and evaluates them against all
+applicable Documentation requirements. When implementation is authorized, it
+applies the shared same-context rewrite to each actual revised target and
+groups recommended improvements into coherent batches. Assessment remains
+read-only until the exact edit set is approved; no separate writing reviewer is
+needed to perform the rewrite.
 
 For a whole-repository assessment, the agent states the complete target and
 exclusions first. In this source repository, the default target includes the
@@ -91,8 +85,8 @@ to kit behavior still route to their governed lifecycle owner.
 
 Most projects use the default [documentation map](../standards/documentation-map.md)
 without extra configuration. The [isolated-agent profile
-standard](../standards/isolated-agent-profiles.md) defines Fresh Reader profile
-selection when independent reading is needed.
+standard](../standards/isolated-agent-profiles.md) defines Stage 1 lifecycle
+review selection; it is not a writing-authoring route.
 
 The recommendation report is the complete proposed change set. You may select
 one independent batch, several batches, all batches, or none; the agent does
@@ -113,9 +107,9 @@ dependencies; independent prompt-driven batches remain separately selectable.
 
 After your decision, the agent implements selected prompt-driven batches that
 are safe in the recorded sequence and reports selected governed batches
-unchanged to their current lifecycle owner without invoking it. It re-reads
-and validates prompt-driven edits against the selected recommendations and the
-assessment's reader contribution without running a second reader by default.
+unchanged to their current lifecycle owner without invoking it. It rereads and
+validates prompt-driven edits against the selected recommendations and records
+the actual rewrite reconciliation for every revised durable target.
 
 This focused action does not create or execute an OpenSpec change, edit
 implementation, revise accepted requirements or change records, or alter a

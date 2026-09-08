@@ -35,7 +35,7 @@ Documentation for people using OSGK in their projects belongs under
 | Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
-| Configure isolated Stage 1 reviewers and documentation fresh readers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
+| Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Inspect deterministic Plan Review structure without granting authority | [Governance qualification guide](../.openspec-kit/docs/governance-qualification.md) |
 | Install, upgrade, or recover OSGK as a user | [Canonical installed guide](../.openspec-kit/docs/install-or-upgrade.md) |

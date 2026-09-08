@@ -48,10 +48,13 @@ not load it merely because it is listed.
   and [adoption](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
   rules: shared support inspection and standalone packet disposition.
 - The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan)
-  and [in-context writing step](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation),
+  and [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
   and [evidence completion](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   documentation plan and stable evidence/acceptance obligations.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite
+  the protected-meaning preview immediately before the existing confirmation
+  and reconcile materially new or revised planning targets before freezing.
 - **Planning and exploration:** Apply the
   [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
   for Initiate's exploration composition, ownership boundary, and protected-
@@ -238,11 +241,13 @@ with these exact values:
    files. When behavior changes or remains uncertain, omit the marker and
    create the schema-reported delta artifacts. Supply the classification and
    evidence to Plan Review; metadata alone is not proof.
-   For substantial planning-artifact writing, apply Documentation's in-context
-   writing step before handoff. Correct wording and organization only while
-   the confirmed protected meaning remains unchanged. Re-enter the existing
-   confirmation route for any possible meaning change. This step alone does
-   not dispatch a Fresh Reader.
+   Immediately before the existing owner confirmation, invoke the
+   [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
+   decision-bearing protected-meaning preview. After authoring substantial
+   planning artifacts, invoke it over every materially new or revised target
+   before freezing the plan for handoff. Correct wording and organization only
+   while the confirmed protected meaning remains unchanged; re-enter the
+   existing confirmation and Plan Review route for any possible meaning change.
    Apply the canonical [evidence-method selection and conditional Proof Method
    Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method)
    when planning material proof machinery. Only when that gate selects a

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, readFile, symlink } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -71,7 +71,7 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
 test('Pi isolated-review adapter exposes only the frozen profile inputs', () => {
   assert.match(source, /name: "osgk_isolated_review"/u);
   assert.match(source, /packet: Type\.String/u);
-  assert.match(source, /profile: Type\.Union/u);
+  assert.match(source, /profile: Type\.Literal\("stage-1-reviewer"\)/u);
   assert.match(source, /model: Type\.String/u);
   assert.match(source, /reasoning: Type\.String/u);
   assert.doesNotMatch(source, /parameters:[\s\S]{0,800}(provider|cwd|tools|agent|taskCount|session): Type\./u);
@@ -85,18 +85,18 @@ test('Pi isolated-review adapter fixes provider, tools, session, timeout, and ro
   assert.match(source, /noSkills: true/u);
   assert.match(source, /noContextFiles: true/u);
   assert.match(source, /Stage 1 Advisory/u);
-  assert.match(source, /Fresh Reader Result/u);
   assert.match(source, /runtime-identity-mismatch/u);
   assert.match(source, /invalid-child-output/u);
 });
 
-test('Pi exposes the canonical selector matrix and keeps Fresh Reader web-free', () => {
+test('Pi exposes only the canonical Stage 1 selector matrix', () => {
   assert.match(source, /STAGE_1_MODELS = \["gpt-5\.6-luna", "gpt-5\.6-terra", "gpt-5\.6-sol"\]/u);
   assert.match(source, /STAGE_1_REASONING = \["low", "medium", "high", "xhigh"\]/u);
   assert.doesNotMatch(source, /const FRESH_READER/u);
-  assert.match(source, /fresh-reader-config: model=/u);
-  assert.match(source, /params\.profile === "stage-1-reviewer" \? webTools/u);
+  assert.doesNotMatch(source, /Fresh Reader|fresh-reader/u);
+  assert.match(source, /customTools: webTools/u);
   assert.match(source, /registerMainWebTools/u);
+  assert.match(source, /PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol\/v2"/u);
 });
 
 test('Pi registers bounded main-agent web tools and isolated review', async () => {
@@ -126,6 +126,13 @@ test('Pi appends progress guidance once for a compatible ordinary main-agent tur
 test('Pi progress guidance fails closed outside a compatible project', () => {
   const runtime = harness();
   assert.throws(() => runtime.beforeStart('existing prompt', adapterRoot), /compatible-osgk-protocol-unavailable/u);
+});
+
+test('Pi fails closed for a mixed or stale isolated-review protocol', async () => {
+  const staleRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-stale-protocol-'));
+  await mkdir(join(staleRoot, '.openspec-kit', 'config'), { recursive: true });
+  await writeFile(join(staleRoot, '.openspec-kit', 'config', 'pi-isolated-review-protocol.json'), JSON.stringify({ ...protocol, schema: 'osgk-pi-isolated-review-protocol/v1', contractRevision: 'osgk-isolated-review-v1', profiles: ['stage-1-reviewer', 'fresh-reader'] }));
+  assert.throws(() => harness().beforeStart('existing prompt', staleRoot), /incompatible-osgk-protocol/u);
 });
 
 test('Pi fails closed when a main web tool name conflicts', () => {
@@ -161,6 +168,9 @@ test('Pi package and project protocol expose one exact native boundary', () => {
   assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
   assert.match(source, new RegExp(`const PLUGIN_TAG = "${protocol.plugin.tag.replaceAll('.', '\\.')}";`, 'u'));
   assert.equal(protocol.piVersion, '0.84.4');
+  assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v2');
+  assert.equal(protocol.contractRevision, 'osgk-isolated-review-v2');
+  assert.deepEqual(protocol.profiles, ['stage-1-reviewer']);
   assert.match(source, /assertCompatibleProject/u);
   assert.doesNotMatch(toolkitSync, /PI_EXTENSION_SOURCE/u);
   assert.deepEqual(compatibility.selectedTools, ['codex']);
@@ -183,7 +193,7 @@ test('adapter deterministically accepts all twelve canonical Stage 1 pairs', asy
   }
 });
 
-test('Stage 1 gets bounded hosted search and Fresh Reader gets no web tools', async () => {
+test('Stage 1 gets bounded hosted search under the sole isolated profile', async () => {
   const stage = harness(); await stage.execute();
   assert.equal(stage.resourceOptions().systemPrompt, 'Review only the frozen packet and referenced repository files. Challenge correctness, completeness, safety, evidence, and simpler alternatives. Do not mutate anything. Return exactly one advisory result beginning with \'Stage 1 Advisory:\'.');
   const [search, read] = stage.customTools();
@@ -193,12 +203,6 @@ test('Stage 1 gets bounded hosted search and Fresh Reader gets no web tools', as
   await read.execute('r', { url: 'https://example.com/' });
   await assert.rejects(() => read.execute('r2', { url: 'https://invalid.example/' }), /uncited-source/u);
 
-  const fresh = harness();
-  fresh.session.messages[0].content[0].text = 'Fresh Reader Result: pass';
-  fresh.session.subscribe = (listener) => { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: 'gpt-5.6-terra' } }); return () => {}; };
-  await fresh.invoke({ profile: 'fresh-reader', model: 'gpt-5.6-terra', reasoning: 'low' });
-  assert.deepEqual(fresh.customTools(), []);
-  assert.equal(fresh.resourceOptions().systemPrompt, 'Use only the restricted documentation packet and referenced repository files. Report comprehension problems, missing prerequisites, or ambiguities without editing. Return exactly one result beginning with \'Fresh Reader Result:\'.');
 });
 
 test('web failure invalidates the whole Stage 1 result and reads cannot widen sources', async () => {
@@ -248,7 +252,6 @@ test('adapter aborts and disposes a failed or cancelled child and admits no malf
 
   for (const [profile, model, reasoning, label] of [
     ['stage-1-reviewer', 'gpt-5.6-sol', 'medium', 'Stage 1 Advisory'],
-    ['fresh-reader', 'gpt-5.6-terra', 'low', 'Fresh Reader Result'],
   ]) {
     const empty = harness(); empty.session.messages[0].content[0].text = `${label}: \n\t`;
     await assert.rejects(() => empty.invoke({ profile, model, reasoning }), /invalid-child-output/u);

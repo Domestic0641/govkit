@@ -1,17 +1,16 @@
 # Isolated-agent profiles
 
 Use this standard when a governed workflow needs a fresh-context, read-only
-agent for lifecycle Stage 1 or documentation comprehension. It owns semantic
-profile fields, supported harness choices, owner selection, validation,
-fallback, and truthful configuration records. The consuming workflow owns the
-task, packet, result, and lifecycle decisions.
+agent for lifecycle Stage 1. It owns semantic profile fields, supported harness
+choices, owner selection, validation, fallback, and truthful configuration
+records. The consuming workflow owns the task, packet, result, and lifecycle
+decisions.
 
 ## Required semantic profiles
 
-This standard defines `stage-1-reviewer` for lifecycle challenge and
-`fresh-reader` for documentation comprehension. Both are fresh-context and
-exactly `read-only`. Neither may mutate reviewed meaning, implementation,
-review records, dispositions, routes, staging, or checkpoints.
+This standard defines `stage-1-reviewer` for lifecycle challenge. It is
+fresh-context and exactly `read-only`; it may not mutate reviewed meaning,
+implementation, review records, dispositions, routes, staging, or checkpoints.
 
 ## Select an isolated lifecycle reviewer
 
@@ -54,8 +53,7 @@ The section is optional and scoped only to isolated lifecycle Stage 1. Plan
 Review validates that the label is unambiguous and that its model/reasoning
 pair appears under Supported Codex choices below. Missing means ask
 later if isolation is selected, not choose a default. The field neither
-predicts whether isolation will occur nor configures a Fresh Reader or
-producer.
+predicts whether isolation will occur nor configures a producer.
 
 The choice applies only while that plan and checkpoint control the reviewed
 work. Do not inherit it from superseded plans, archived or unrelated changes,
@@ -101,26 +99,6 @@ Another Pi version, provider, model, reasoning level, extension identity, trust
 state, or tool boundary is unsupported until requalified. Missing or
 mismatched configuration uses the frozen manual packet without substitution.
 
-## Keep Fresh Reader separate and automatic
-
-<!-- fresh-reader-config: model=gpt-5.6-terra reasoning=low -->
-
-Documentation owns Fresh Reader triggers, restricted packets, comprehension
-questions, findings, and unavailable-reader limitations. Codex always requests
-`gpt-5.6-terra` with low reasoning for `fresh-reader`. Do not ask the owner
-to select it, read a lifecycle plan choice, or derive it from the producer.
-
-Fresh Reader remains fresh-context, read-only, Documentation-owned, restricted
-to the documentation packet, and comprehension-only. If no suitable isolated
-reader is available, Documentation records a skipped independent check and its
-limitation under the existing role-owned behavior.
-
-For qualified Pi 0.84.4, Fresh Reader consumes this profile's canonical
-`openai-codex/gpt-5.6-terra`, low pair through the same mechanism, its separate restricted
-documentation packet, and the `Fresh Reader Result:` label. Failure records the
-unavailable-reader limitation; it does not substitute Stage 1, another model,
-another provider, or another mechanism.
-
 ### Pi Stage 1 public research
 
 Only `stage-1-reviewer` receives `web_search` and `web_read`. Both use the fixed
@@ -159,7 +137,6 @@ grants no mutation authority.
 ## Keep role-specific behavior with its owner
 
 Review owns Stage 1 triggers, packets, finding labels, and advisory return.
-Documentation owns its Fresh Reader procedure. This standard does not create a
-generic worker framework, runtime broker, or lifecycle controller. Future
-harness support belongs in this standard and reuses these semantic,
-precedence, evidence, and role boundaries.
+This standard does not create a generic worker framework, runtime broker, or
+lifecycle controller. Future harness support belongs here and reuses these
+semantic, precedence, evidence, and role boundaries.

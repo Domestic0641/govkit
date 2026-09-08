@@ -14,8 +14,9 @@ import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
 const PLUGIN_SOURCE = "git:github.com/Domestic0641/openspec-governance-kit";
-const PLUGIN_TAG = "v1.9.4";
-const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v1";
+const PLUGIN_TAG = "v1.9.5";
+const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v2";
+const PROTOCOL_REVISION = "osgk-isolated-review-v2";
 const TIMEOUT_MS = 600_000;
 const MAX_PACKET_BYTES = 96 * 1024;
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
@@ -53,11 +54,6 @@ const PROFILES = {
     instruction:
       "Review only the frozen packet and referenced repository files. Challenge correctness, completeness, safety, evidence, and simpler alternatives. Do not mutate anything. Return exactly one advisory result beginning with 'Stage 1 Advisory:'.",
   },
-  "fresh-reader": {
-    label: "Fresh Reader Result",
-    instruction:
-      "Use only the restricted documentation packet and referenced repository files. Report comprehension problems, missing prerequisites, or ambiguities without editing. Return exactly one result beginning with 'Fresh Reader Result:'.",
-  },
 } as const;
 
 type Profile = keyof typeof PROFILES;
@@ -69,10 +65,10 @@ function assertCompatibleProject(cwd: string) {
   } catch {
     throw new Error("compatible-osgk-protocol-unavailable");
   }
-  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.plugin?.source !== PLUGIN_SOURCE || protocol?.plugin?.tag !== PLUGIN_TAG || protocol?.provider !== PROVIDER) {
+  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.plugin?.source !== PLUGIN_SOURCE || protocol?.plugin?.tag !== PLUGIN_TAG || protocol?.provider !== PROVIDER) {
     throw new Error("incompatible-osgk-protocol");
   }
-  if (!Array.isArray(protocol.profiles) || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {
+  if (!Array.isArray(protocol.profiles) || protocol.profiles.length !== Object.keys(PROFILES).length || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {
     throw new Error("incompatible-osgk-profiles");
   }
   return protocol;
@@ -82,19 +78,9 @@ function assertInput(packet: string, profile: Profile, model: string, reasoning:
   const fixed = PROFILES[profile];
   if (!fixed) throw new Error("unsupported-profile");
   if (!packet.trim() || Buffer.byteLength(packet, "utf8") > MAX_PACKET_BYTES) throw new Error("invalid-packet");
-  const fresh = canonicalFreshReader();
-  const supported = profile === "fresh-reader"
-    ? model === fresh.model && reasoning === fresh.reasoning
-    : STAGE_1_MODELS.includes(model as any) && STAGE_1_REASONING.includes(reasoning as any);
+  const supported = STAGE_1_MODELS.includes(model as any) && STAGE_1_REASONING.includes(reasoning as any);
   if (!supported) throw new Error("unsupported-profile-configuration");
   return fixed;
-}
-
-function canonicalFreshReader() {
-  const standard = readFileSync(resolve(process.cwd(), ".openspec-kit/standards/isolated-agent-profiles.md"), "utf8");
-  const match = standard.match(/<!-- fresh-reader-config: model=([^ ]+) reasoning=([^ ]+) -->/u);
-  if (!match) throw new Error("canonical-fresh-reader-config-unavailable");
-  return { model: match[1], reasoning: match[2] };
 }
 
 function normalizedSourceUrl(value: string): string {
@@ -212,10 +198,10 @@ export function createOsgkIsolatedReview(
     name: "osgk_isolated_review",
     label: "OSGK Isolated Review",
     description:
-      "Run one frozen OSGK Stage 1 or Fresh Reader packet in one fresh, read-only, no-session Pi child. Inputs cannot select provider, tools, cwd, sessions, or child count.",
+      "Run one frozen OSGK Stage 1 packet in one fresh, read-only, no-session Pi child. Inputs cannot select provider, tools, cwd, sessions, or child count.",
     parameters: Type.Object({
       packet: Type.String({ description: "Complete frozen role packet" }),
-      profile: Type.Union([Type.Literal("stage-1-reviewer"), Type.Literal("fresh-reader")]),
+      profile: Type.Literal("stage-1-reviewer"),
       model: Type.String({ description: "Exact model required by the selected profile" }),
       reasoning: Type.String({ description: "Exact reasoning level required by the selected profile" }),
     }),
@@ -263,8 +249,8 @@ export function createOsgkIsolatedReview(
           cwd,
           model,
           thinkingLevel: params.reasoning,
-          tools: params.profile === "stage-1-reviewer" ? [...READ_ONLY_TOOLS, "web_search", "web_read"] : [...READ_ONLY_TOOLS],
-          customTools: params.profile === "stage-1-reviewer" ? webTools(modelRuntime, model, params.reasoning, dependencies, controller.signal, webState) : [],
+          tools: [...READ_ONLY_TOOLS, "web_search", "web_read"],
+          customTools: webTools(modelRuntime, model, params.reasoning, dependencies, controller.signal, webState),
           sessionManager: dependencies.SessionManager.inMemory(cwd),
           resourceLoader,
           modelRuntime,
@@ -310,7 +296,7 @@ export function createOsgkIsolatedReview(
             requested: { provider: PROVIDER, model: params.model, reasoning: params.reasoning },
             selected: { provider: PROVIDER, model: params.model, reasoning: params.reasoning },
             observed: { provider: observedProvider, model: observedModel, reasoning: null },
-            tools: params.profile === "stage-1-reviewer" ? [...READ_ONLY_TOOLS, "web_search", "web_read"] : READ_ONLY_TOOLS,
+            tools: [...READ_ONLY_TOOLS, "web_search", "web_read"],
             session: "in-memory-fresh",
             cwd,
             startedAt,

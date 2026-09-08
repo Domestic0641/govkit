@@ -49,11 +49,13 @@ reliable governed frame.
   position and approved scope. If it or its authority is unreliable, read
   Governance. Change only qualified scope; start no unapproved action.
 - Before presenting substantial communication, apply Governance's
-  [clear communication rule](.openspec-kit/GOVERNANCE.md#clear-communication).
+  [clear communication rule](.openspec-kit/GOVERNANCE.md#clear-communication)
+  and invoke the [same-context rewrite](.agents/skills/osgk-same-context-rewrite/SKILL.md).
   Apply the [documentation writing rules](.openspec-kit/standards/documentation.md#documentation-requirements)
-  and in-context evaluation to new or materially revised durable documents.
-- Return control only when the authorized action is complete, one exact owner
-  decision remains, or a concrete blocker prevents safe progress. End every
-  final response with the governance footer; preserve reliable fields, omit
-  approved scope, and never treat the footer as authority.
+  to new or materially revised durable documents; required structured metadata
+  remains unchanged.
+- Return control only when complete, one exact owner decision remains, or a
+  concrete blocker prevents progress. End responses with a governance footer;
+  preserve reliable fields, omit approved scope, and never treat footer as
+  authority.
 <!-- END OPENSPEC GOVERNANCE KIT -->

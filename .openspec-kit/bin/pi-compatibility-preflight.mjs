@@ -11,7 +11,7 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnS
   } catch {
     return result('indeterminate', null, 'compatible-osgk-protocol-unavailable');
   }
-  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v1' || !protocol?.plugin?.installSpec || !protocol?.plugin?.source || !protocol?.plugin?.tag) {
+  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v2' || protocol?.contractRevision !== 'osgk-isolated-review-v2' || !protocol?.plugin?.installSpec || !protocol?.plugin?.source || !protocol?.plugin?.tag || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])) {
     return result('indeterminate', protocol, 'compatible-osgk-protocol-invalid');
   }
   const versionRun = run('pi', ['--version'], { cwd, encoding: 'utf8' });

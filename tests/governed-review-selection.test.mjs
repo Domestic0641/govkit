@@ -72,14 +72,12 @@ test('records preserve owner source, selected, requested, actual, and unavailabl
   assert.match(standard, /Leave actual\s+unavailable when no independent source exposes it/);
 });
 
-test('Fresh Reader is separate, automatic, Terra low, and plan-independent', async () => {
+test('Stage 1 is the only active isolated profile', async () => {
   const standard = await readFile(profilePath, 'utf8');
-  assert.match(standard, /always requests\s+`gpt-5\.6-terra` with low reasoning for `fresh-reader`/);
-  assert.match(standard, /Do not ask the owner\s+to select it, read a lifecycle plan choice, or derive it from the producer/);
-  for (const phrase of ['fresh-context', 'read-only', 'Documentation-owned', 'documentation packet', 'comprehension-only']) {
-    assert.match(standard, new RegExp(phrase));
-  }
-  assert.match(standard, /skipped independent check and its\s+limitation/);
+  assert.match(standard, /This standard defines `stage-1-reviewer` for lifecycle challenge/);
+  assert.match(standard, /fresh-context and exactly `read-only`/);
+  assert.doesNotMatch(standard, /Fresh Reader|fresh-reader/u);
+  assert.match(standard, /Only `stage-1-reviewer` receives `web_search` and `web_read`/);
 });
 
 test('review consumers remain thin and delegate automatic isolation to the canonical harness mechanism', async () => {

@@ -155,7 +155,7 @@ must be reconstructed or requalified, and what happens when state is missing,
 conflicting, or stale. Do not impose this state machinery on an ordinary human
 procedure that does not depend on it.
 
-## Plan, produce, and evaluate documentation
+## Plan, produce, and rewrite documentation
 
 Governed work turns the responsibility decision into delivery and proof. The
 producing workflow owns implementation timing and evidence location; this
@@ -198,76 +198,50 @@ entry points, references, affected consumers, and any synchronized-copy
 mechanism. Expand only when concrete evidence shows a broader relationship or
 risk; record useful but unrelated findings through their normal route.
 
-### Produce and evaluate the documentation
+### Produce and rewrite the documentation
 
 Write or revise the canonical owner first, then affected consumers and
 navigation. Apply all relevant [Documentation requirements](#documentation-requirements)
 and Governance's clear communication rule before presenting a new or materially
 revised document as ready for use, decision, review, handoff, or acceptance.
 
-The producer must evaluate the actual result in context, correct observable
-factual, comprehension, structural, navigation, or ownership defects, and
-verify that reusable knowledge remains with one complete owner. This evaluation
-is mandatory for every new or materially revised document covered by this
-contract and is applied proportionately. A small, already-clear change needs
-only the smallest useful check. Size or complexity does not determine whether
-the evaluation exists. Later owner feedback, lifecycle review, automated
-scores, and Fresh Reader cannot replace it, and the evaluation does not by
-itself dispatch a Fresh Reader.
+For every new or materially revised document covered by this contract, the
+producing workflow must identify the material writing targets and invoke
+Governance's [same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)
+over the actual authorized text before presenting it as ready. The operation
+must make a genuine rewrite attempt, return the rewritten text, and reconcile
+every target as simplified, substantially retained with a reason, or unresolved.
+It is proportional to the targets, but a small or already-clear passage still
+receives an attempt; it is never reported as a pass or exempted because of its
+size. Required structured metadata, commands, identifiers, quoted evidence,
+and immutable historical records remain unchanged.
+
+The producer remains responsible for the actual result: correct observable
+factual, structural, navigation, ownership, and comprehension defects, and
+verification that reusable knowledge remains with one complete owner. Later
+owner feedback, lifecycle review, and automated checks cannot replace the
+producer's rewrite. The rewrite does not by itself authorize a write or
+establish review success, stability, acceptance, or completion.
 
 Meaning-preserving wording and organization corrections may follow the owning
 workflow's authority. A possible change to protected meaning, behavior,
 permission, architecture, safety, or another governed boundary must use the
 existing confirmation or correction route.
 
-### Decide whether independent reading is warranted
+### Verify and disposition the final result
 
-After producer correction and stabilization, dispatch one context-isolated
-Fresh Reader only when the stable packet contains:
-
-- materially new or rewritten owner guidance;
-- route- or permission-heavy agent instructions;
-- a bounded journey through supplied passages and links whose navigation is
-  itself the comprehension risk; or
-- unresolved high-risk density.
-
-Otherwise record the proportional skip. Substantial writing alone does not
-make a Fresh Reader mandatory.
-
-### Run and record a Fresh Reader when selected
-
-The restricted packet contains only the intended audience and task,
-risk-specific comprehension questions, stable actual passages and directly
-necessary links, explicit scope constraints, and references to applicable
-requirements plus reader-specific criteria. Exclude planning and implementation
-rationale, evidence, and unrelated context.
-
-The reader assesses visible comprehension and navigation only. It cannot prove
-repository-wide ownership, discoverability, canonical truth, hidden producer
-process, governed meaning, technical correctness outside the packet, or Human
-Acceptance. Record the stable packet identity, audience, task, questions,
-passages and links, scope, selected profile and harness, available runtime
-truth, result, comments, dispositions, elapsed effort when available, overlap,
-resulting action, rerun decision, and limitations.
-
-If the reader is unavailable, record the skip and limitation; do not label a
-same-context reread as independent evidence. Repeat a completed reading only
-after a material change to the reader task, authority or routing, safety or
-stops, document relationships, or a substantial supplied passage.
-
-### Disposition findings and verify the final result
-
-The governing agent evaluates every reader or reviewer comment against the
-actual passages, applicable requirements, project facts, and owner scope. A
-material finding identifies an observable comprehension failure or violated
-requirement. Reject or route recommendations that would change governed
-meaning; independent reading grants no mutation authority.
+The governing agent evaluates owner feedback, lifecycle findings, and other
+observations against the actual passages, applicable requirements, project
+facts, and owner scope. A material finding identifies an observable failure or
+violated requirement. Reject or route recommendations that would change
+governed meaning; feedback and evidence grant no mutation authority.
 
 After correction, re-read the delivered relationships and run focused factual,
 structural, link, generation, and behavior checks selected for the documented
 claims. Record actual commands, observations, results, and limitations in the
 owning workflow's evidence location. Later owner evidence that the same passage
 was materially difficult to understand invalidates that passage's earlier
-usability result and re-enters the owning assessment route. Feedback alone
-still grants no edit authority, and unaffected evidence remains valid when its
-basis has not changed.
+usability claim and re-enters the owning assessment or correction route. This
+counterevidence indicates a practical comprehension failure, not a style
+preference; feedback alone still grants no edit authority, and unaffected
+evidence remains valid when its basis has not changed.

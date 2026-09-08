@@ -356,14 +356,14 @@ existing route.
 
 Lifecycle review evaluates the actual result. It does not:
 
-- rerun the producer evaluation as though Review were the producer;
+- replace the producer's same-context rewrite or claim that it happened without
+  the producer's reconciliation;
 - claim knowledge of a hidden producer process;
-- dispatch a Fresh Reader merely because documentation is affected;
-- treat a Fresh Reader as the lifecycle documentation reviewer; or
 - infer Human Acceptance.
 
-The sequence is producer evaluation, conditional Fresh Reader when warranted,
-lifecycle review, then planned Human Acceptance.
+The sequence is producer same-context rewrite, lifecycle review, then planned
+Human Acceptance. Review independently verifies the actual resulting text and
+evidence; it does not rewrite the producer's result.
 
 ### Preserve lifecycle review inputs and routes
 
@@ -528,14 +528,14 @@ presents only remaining or invalidated Human Acceptance labels with the
 relevant evidence, requested observation or decision, expected result, and
 safe alternatives. It never infers acceptance.
 
-The documentation writing evaluation and conditional Fresh Reader decision are
-separate editorial evidence. Their sequence, criteria, packet, triggers,
-materiality and rerun criteria, advisory boundary, unavailable-reader handling,
-limitations, and generic evidence fields remain with the
-[documentation standard](documentation.md). Standalone
-assessment and execution own exact stable-packet timing, comment disposition,
-correction handling, and evidence location. This evidence is never Roadmap,
-Plan, or Change Review Stage 1.
+The same-context rewrite is producer-owned editorial evidence. Its target,
+timing, actual rewritten text, reconciliation, ambiguity return, and
+limitations remain with Governance and the
+[same-context rewrite operation](../../.agents/skills/osgk-same-context-rewrite/SKILL.md).
+Standalone assessment and execution own exact target timing, correction
+handling, and evidence location. This evidence is never Roadmap, Plan, or
+Change Review Stage 1. Review independently checks the delivered text and
+does not turn rewrite completion into review evidence or acceptance.
 
 ## Preserve workflow history
 
@@ -564,8 +564,8 @@ findings records or duplicate complete proof in them.
 For every material item preserve source/checkpoint, evidence, assessment,
 disposition or governing response, owner decision when needed, affected
 surfaces, route, status, resolution evidence, validation, and limitation.
-Isolated Stage 1, Verify, Explore, and fresh readers never write repository
-records or launch reviewers. Stage 2 owns review records and checkpoint writes.
+Isolated Stage 1, Verify, and Explore never write repository records or launch
+reviewers. Stage 2 owns review records and checkpoint writes.
 
 ### Reconstruct an evidence trace without creating another record format
 
@@ -590,8 +590,8 @@ A useful full trace can connect:
   remaining limitations, and terminal review status.
 
 The detection source is separate from the lifecycle stage that assessed and
-dispositioned it. Name supplied human feedback, Fresh Reader evidence, a test,
-real use, or another observation directly and preserve its actual entry route;
+dispositioned it. Name supplied human feedback, a test, real use, or another
+observation directly and preserve its actual entry route;
 human feedback, for example, enters Stage 2 without a manufactured Stage 1
 contribution. Keep history in its owning records. Later surfaces reference the
 original item. A later correction or evidence entry references the original

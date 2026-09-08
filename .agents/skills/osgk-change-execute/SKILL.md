@@ -49,11 +49,12 @@ not load it merely because it is listed.
   planned research, local validation, prototypes, experiments, or other
   observations whose evidence meaning execution must preserve.
 - The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan)
-  and [writing evaluation procedure](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation),
+  and [same-context rewrite procedure](../osgk-same-context-rewrite/SKILL.md),
   plus the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
-  writing, placement, and execution-owned reader evidence.
-- The profile standard's [truthful configuration record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
-  `fresh-reader` selection only, outside lifecycle Stage 1.
+  writing, placement, and execution-owned rewrite evidence.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): actual
+  materially revised durable targets are rewritten and reconciled before
+  stabilization; possible meaning changes return to Update and Review.
 - The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
   delivery scope and immediate Change Review continuation.
@@ -110,9 +111,11 @@ with these exact values:
    `skip_specs` classification. If delivery changes an accepted behavior while
    `skip_specs: true` remains, stop and route the contradiction through Change
    Update and stable Plan Review; do not create a delta during execution.
-5. For substantive writing, apply Documentation's shared
-   [writing-evaluation procedure](../../../.openspec-kit/standards/documentation.md#produce-and-evaluate-the-documentation)
-   and record its execution-owned decision and evidence.
+5. For every materially new or revised durable writing target, invoke the
+   [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the actual
+   authorized text before validation and record its execution-owned target
+   reconciliation. Apply the Documentation requirements separately. A possible
+   meaning change returns through Change Update and stable Plan Review.
 6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
    Apply the

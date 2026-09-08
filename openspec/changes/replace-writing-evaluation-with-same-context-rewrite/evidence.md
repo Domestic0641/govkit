@@ -1,0 +1,175 @@
+# Execution evidence
+
+## Execution admission and boundary
+
+- **Change:** `replace-writing-evaluation-with-same-context-rewrite`.
+- **Roadmap:** Item 5A in `roadmaps/deterministic-governance-action-packets/roadmap.md`; it remains `Active` and its delivery pointer is the only planned roadmap effect.
+- **Reviewed-plan base:** `5848a10` (`update: complete same-context rewrite retirement plan`).
+- **Delivery checkpoint:** `af8ec32` (`execute: replace writing evaluation with same-context rewrite`).
+- **Runtime:** OpenSpec `1.8.0`; structured existing-change diagnostics and exact-version preflight passed before mutation.
+- **Starting dirt:** the tracked `dist/osgk-release.tar.gz` modification predated this execution and remains outside scope. Local `node_modules/` was installed only to make the repository's declared test dependencies available and is not a deliverable.
+- **Mutation boundary:** implementation, kit guidance, project-owned workflow consumers, tests, fixtures, evidence, and the mechanical Item 5A pointer only. Accepted specifications, generated `openspec-*` workflows, historical roadmap/change records, publication, and external effects remain untouched.
+
+## Same-context rewrite execution record
+
+The rewrite ran in this producing conversation with the accepted plan and
+current repository context available. No child agent, model selector, external
+service, lifecycle state, approval, review result, or durable write was created
+by the supporting operation itself. Routine tool narration and tentative
+brainstorming were not targets.
+
+### Automated Evidence 1 — explicit invocation
+
+Three material targets were declared and actually rewritten before their
+owning boundary:
+
+| Target | Rewritten result | Reconciliation |
+| --- | --- | --- |
+| Protected execution meaning before mutation | “This delivery adds one current-conversation rewrite for consequential writing and removes the active Fresh Reader path. Pi keeps only isolated Stage 1 for lifecycle review. Review and owner acceptance still remain.” | Simplified. The retained review and acceptance boundaries were checked against the accepted plan. |
+| Substantive exploration result | “Use the current conversation for consequential writing. Keep isolated Pi Stage 1 only for lifecycle review. Require the v2 protocol and exact Stage 1 profile so mixed old contracts stop.” | Simplified. Stage 1 ownership, protocol containment, and the fail-closed consequence were retained. Tentative alternatives were not rewritten. |
+| Durable multi-document result | “The author makes an actual clarity pass over every new or materially revised durable passage. The pass preserves permissions, conditions, exceptions, safeguards, uncertainty, identifiers, references, ownership, consequences, and stops, and records what was simplified, retained, or unresolved.” | Simplified. The preservation inventory and unresolved-meaning route were retained; the wording was applied across the declared durable targets below. |
+
+No target returned `PASS`, “already clear,” or “no rewrite needed.” No
+unresolved target remained after the owning text was corrected.
+
+### Durable target reconciliation before stabilization
+
+The operation was run over the actual prose targets in every materially
+revised durable document. Structured metadata, commands, identifiers, quoted
+evidence, checkboxes, immutable history, and code-only changes were preserved
+outside the prose target set.
+
+| Path | Material target | Result |
+| --- | --- | --- |
+| `.agents/skills/osgk-same-context-rewrite/SKILL.md` | Supporting operation contract and START → REWRITE → RECONCILE procedure | Simplified and retained precise prohibitions with reasons. |
+| `.openspec-kit/GOVERNANCE.md` | Clear-communication invocation and consequence | Simplified; routine updates remain outside the trigger and authorization remains with Governance. |
+| `.openspec-kit/templates/agents-block.md` | Managed-kernel rewrite invocation and return boundary | Simplified; required declaration/footer fields remain unchanged. |
+| `AGENTS.md` | Synchronized managed-kernel copy | Retained as the byte-identical synchronized projection of the template. |
+| `.openspec-kit/standards/documentation.md` | Durable writing procedure and final verification boundary | Simplified; documentation ownership, links, factual checks, and counterevidence remain. |
+| `.openspec-kit/standards/planning-and-exploration.md` | Protected-meaning preview timing and ambiguity route | Simplified; existing confirmation and Explore ownership remain. |
+| `.openspec-kit/standards/review-and-response.md` | Lifecycle review role and evidence-trace wording | Simplified; Stage 1, Stage 2, findings, stability, and acceptance remain lifecycle-owned. |
+| `.openspec-kit/standards/isolated-agent-profiles.md` | Active profile description and retained Stage 1 contract | Simplified; fresh-context, read-only, runtime-truth, and manual-fallback safeguards remain. |
+| `.agents/skills/osgk-roadmap-develop/SKILL.md` | Local rewrite target, timing, and strategy-change consequence | Simplified; roadmap authority and strategy route remain. |
+| `.agents/skills/osgk-change-initiate/SKILL.md` | Protected preview and planning-artifact targets | Simplified; the single existing confirmation remains. |
+| `.agents/skills/osgk-change-update/SKILL.md` | Correction briefing and revised-plan targets | Simplified; Update and Plan Review remain the meaning-change route. |
+| `.agents/skills/osgk-change-execute/SKILL.md` | Execution-owned durable-target rewrite step | Simplified; documentation task-ledger and Change Review handoff remain. |
+| `.agents/skills/osgk-manage-documentation/SKILL.md` | Assessment and authorized-revision route | Simplified; assessment remains read-only and no separate writing reviewer is dispatched. |
+| `.agents/skills/osgk-plan-review/SKILL.md` | Owner-facing assessment and correction briefing | Simplified; rewrite is not Stage 1, Stage 2, proof, or stability. |
+| `.agents/skills/osgk-change-review/SKILL.md` | Delivery assessment, acceptance request, and handoff | Simplified; review does not self-remediate or infer acceptance. |
+| `.agents/skills/osgk-improvement-capture/SKILL.md` | Approved packet writing before checkpoint | Simplified; Capture's approval, fidelity, and meaning-change stops remain. |
+| `.openspec-kit/docs/documentation-management.md` | Human authoring and standalone-assessment guidance | Simplified; the guide remains route orientation and does not duplicate the canonical operation. |
+| `.openspec-kit/docs/openspec-integration.md` | Pi discovery and isolated-profile guidance | Simplified; `.agents/skills` discovery and OpenSpec selection remain separate. |
+| `.openspec-kit/pi/package/README.md` | Pi package capability and boundary explanation | Simplified; bounded web, Stage 1 isolation, and install authority remain. |
+| `.openspec-kit/README.md` | Kit documentation and Pi overview links | Simplified; linked owners and installation authority remain. |
+| `docs/README.md` | Project documentation index description | Simplified; Stage 1 remains the only isolated review capability named. |
+
+Every declared target has a completed reconciliation. No target was marked
+unresolved, and no protected meaning was guessed.
+
+### Automated Evidence 2 — actual transformation and ambiguity
+
+`tests/same-context-rewrite-fixtures.json` contains dense, already-clear
+technical, permission-or-stop, and ambiguous passages. The focused rewrite
+test verifies actual transformation, justified technical retention, preserved
+permission/stop tokens, and an unresolved result with no invented wording.
+The operation contract has no PASS path and no duplicated scoring or meaning
+engine.
+
+### Automated Evidence 3 — meaning preservation
+
+The actual rewritten passages were compared with the accepted plan and the
+canonical Governance, Documentation, Planning, Review, profile, and Pi
+contracts. The comparison preserved the following dimensions:
+
+| Meaning dimension | Preserved contract |
+| --- | --- |
+| Permission and responsibility | Parent workflows retain authority; the rewrite cannot authorize a write, review, acceptance, or completion. |
+| Conditions and exceptions | Material-target timing remains; routine updates and tentative brainstorming remain outside the trigger. |
+| Safeguards and stops | Metadata stays unchanged; ambiguity and possible meaning change return to the owning route; Pi rejects incompatible contracts. |
+| Uncertainty | Unresolved wording is reported instead of guessed; evidence limitations remain explicit. |
+| Identifiers and references | Commands, protocol names, profile names, paths, and anchors remain exact where required. |
+| Consequences | Fresh Reader is retired from active behavior; lifecycle Stage 1, independent review, and Human Acceptance remain distinct. |
+
+This is a direct meaning comparison, not an automatic semantic score or a
+producer-recorded fidelity Boolean.
+
+## Automated Evidence 4 — canonical ownership and consumers
+
+The adapted ownership suite proves that Governance owns universal
+communication, Same-context Rewrite owns the bounded transformation,
+Documentation owns durable-document requirements, and Planning owns protected
+planning meaning. Roadmap Develop, Initiate, Update, Execute, Manage
+Documentation, Plan Review, Change Review, and Improvement Capture link to the
+shared operation and retain only local timing and consequences.
+
+**Command:**
+`node --test tests/simple-communication-ownership.test.mjs tests/documentation-human-readability.test.mjs tests/documentation-target-review.test.mjs tests/review-evidence-traces.test.mjs`.
+
+**Result:** passed after the migration; no consumer copies the START,
+REWRITE, or RECONCILE procedure.
+
+## Automated Evidence 5 — active Fresh Reader retirement
+
+The active distributable and project-owned surfaces contain no Fresh Reader
+profile, trigger, packet, result label, unavailable-reader branch, or active
+documentation dispatch. The old active conditional test and fixture were
+removed and replaced by same-context fixtures. Historical roadmap, change,
+improvement, and accepted-spec records were not edited.
+
+The Pi protocol is now v2 with contract revision `osgk-isolated-review-v2`
+and the exact profile list `['stage-1-reviewer']`. The adapter checks schema,
+revision, source, tag, provider, and exact profile cardinality, so a mixed old
+or extra-profile contract fails closed.
+
+## Automated Evidence 6 — retained Pi Stage 1
+
+The Pi adapter tests retain coverage for the twelve model/reasoning pairs,
+read-only repository tools, bounded hosted search and cited reads, selected
+provider/model truth, output labels, malformed output rejection, web failure,
+timeout, cancellation, child abort, disposal, setup race cleanup, main-agent
+fallback, and compatible-project failure. The tests also verify that source
+and protocol expose only the Stage 1 profile and that a stale v1/mixed protocol
+is rejected.
+
+**Command:** `node --test tests/pi-isolated-review.test.mjs
+tests/governed-review-selection.test.mjs`.
+
+**Result:** passed after the migration. The retained Stage 1 machinery still
+uses one fresh in-memory child, no extensions/skills/context files, explicit
+`openai-codex`, read-only tools, and bounded sanctioned web tools.
+
+## Automated Evidence 7 — specification, distribution, and integrity
+
+- **Strict validation:** `openspec validate replace-writing-evaluation-with-same-context-rewrite --strict --json` passed under exact OpenSpec `1.8.0`; the exact-version existing-change preflight also passed with healthy Doctor and all change-dependent checks.
+- **Direct delta applicability:** `openspec show replace-writing-evaluation-with-same-context-rewrite --json --deltas-only` returned 17 delta objects across 11 specifications. Direct comparison covered each changed requirement's complete accepted scenario set and classified the explicit operations as `ADDED`, `MODIFIED`, or `REMOVED`. Accepted specifications were not mutated during execution.
+- **Complete suite:** `node --test tests/*.test.mjs` passed 209/209 after checkpoint `af8ec32`. The retained baseline limitation is explicit: the first pre-dependency run had one Pi adapter failure because local `jiti` was absent; after installing the declared local dependencies, the dependency-backed baseline passed 210/210 before this migration.
+- **Focused and integration checks:** the fast inventory passed 157/157, the OpenSpec archive/updater integration slice passed 18/18, and the link, managed-copy, ownership, documentation, Pi, distribution, and release-binding checks passed.
+- **Integrity:** changed Markdown relative targets resolved with no missing destinations (24 changed/new Markdown documents inspected), managed template and root managed block remained byte-identical, and `git diff --check` passed.
+
+No failure is classified as a passing result: the missing-dependency baseline
+was environmental and was corrected only by installing declared local test
+dependencies. The pre-existing binary `dist/osgk-release.tar.gz` remains
+unrelated working-tree dirt and was not included in the checkpoint.
+
+## Human Acceptance preparations
+
+### Human Acceptance 1 — protected-meaning preview
+
+The owner should inspect the next normal workflow presentation containing the
+rewritten protected-meaning explanation. Confirm that the practical result,
+choices, permission boundary, uncertainty, requested decision, and existing
+single confirmation are understandable without requesting another rewrite.
+
+### Human Acceptance 2 — durable multi-document result
+
+The owner should inspect the revised Governance, Documentation, workflow, and
+Pi guidance surfaces as one linked result. Confirm that the operation is easy
+to apply, that Stage 1 remains distinct from authoring, and that all necessary
+meaning and canonical owner/consumer relationships remain intact without a
+second rewrite request.
+
+## Review and acceptance state
+
+Independent Change Review and explicit Human Acceptance remain pending. This
+record does not infer review success, stability, acceptance, completion,
+specification synchronization, archive applicability, or publication.

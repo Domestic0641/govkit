@@ -426,10 +426,12 @@ points state only their local trigger, value, or consequence.
 ## Clear communication
 
 - Before presenting substantial or consequential communication—including
-  reasoning, reviews, recommendations, plans, handoffs, or Explore results—ask:
-  “Can this be rewritten in simpler language without losing necessary meaning?”
-  State its practical point in ordinary language and use that version when it
-  remains complete.
+  reasoning, reviews, recommendations, plans, handoffs, or Explore results,
+  invoke the [same-context rewrite](../.agents/skills/osgk-same-context-rewrite/SKILL.md)
+  over the material decision-bearing targets. It must make an actual rewrite
+  attempt in the producing conversation, then return the rewritten text and a
+  reconciliation of every target. Routine acknowledgements, progress updates,
+  tool narration, and tentative brainstorming are outside this trigger.
 - Remove background or repeated reasoning the reader does not need. Check every
   specialist, technical, domain, project-specific, or internal governance
   term: is it necessary, and will this audience understand it? If not, state
@@ -449,9 +451,10 @@ points state only their local trigger, value, or consequence.
   lists. Omit context and routine narration that does not help someone act,
   decide, or verify.
 
-If the communication is already clear and complete, stop. Do not create a
-worksheet, score, log, hidden draft, controlled vocabulary, or fixed response
-format; the improved communication is the result.
+Even when the communication appears clear and complete, make the bounded
+rewrite attempt and return its reconciliation. Do not create a worksheet,
+score, log, hidden draft, controlled vocabulary, or fixed response format; the
+rewritten communication is the result.
 
 Use the [documentation writing rules](standards/documentation.md#documentation-requirements)
 for durable instructions and human guidance.
