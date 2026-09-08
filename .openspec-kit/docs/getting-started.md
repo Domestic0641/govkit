@@ -37,8 +37,9 @@ or a concrete blocker prevents safe progress.
 ### Use an external advisory agent for the heavy reading
 
 You can start with the presiding governed agent: “Develop roadmap X using an
-external owner-operated advisory agent.” Its complete response is a short
-handoff that you send to the external agent. For a clear outbound request,
+external owner-operated advisory agent.” After any runtime-required progress
+updates, its final response is a short handoff that you send to the external
+agent. For a clear outbound request,
 Operations uses the owner's Direction to make one safe, non-force push of the
 exact committed checkpoint and verifies the remote ref before returning that
 handoff. A dedicated heading, read-only authority statement, and end marker

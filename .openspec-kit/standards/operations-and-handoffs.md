@@ -54,11 +54,14 @@ The owner may start with the presiding governed agent or directly with the
 external agent.
 
 For governed-agent-first work, the presiding governed agent performs only the
-current or local qualification needed to prepare an accurate assignment. Its
-complete response is the brief handoff, with no introduction, trailing
-commentary, Governance status, or instruction to extract part of the response.
-Use this exact outer structure so the external agent can tell what belongs to
-its assignment:
+current or local qualification needed to prepare an accurate assignment. After
+successful publication and verification, its final response is the brief
+handoff, with no introduction, trailing commentary, Governance status, or
+instruction to extract part of the response. Transient progress updates may
+precede that final response only when higher-priority runtime instructions
+require them; they do not become part of the transferable handoff. Use this
+exact outer structure so the external agent can tell what belongs to its
+assignment:
 
 ```markdown
 # External Governed Advisory Handoff

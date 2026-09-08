@@ -40,6 +40,17 @@ function output(cwd, args) {
   return git(cwd, args).stdout.trim();
 }
 
+function optionalOutput(cwd, args) {
+  const result = git(cwd, args, { allowFailure: true });
+  return result.status === 0 ? result.stdout.trim() : undefined;
+}
+
+function publishingRemote(cwd, branch) {
+  return optionalOutput(cwd, ['config', '--get', `branch.${branch}.pushRemote`])
+    ?? optionalOutput(cwd, ['config', '--get', 'remote.pushDefault'])
+    ?? optionalOutput(cwd, ['config', '--get', `branch.${branch}.remote`]);
+}
+
 test('Operations owns the five-workflow external advisory boundary', async () => {
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
   assert.equal(operations.match(/^## Reuse owner-operated external advisory work$/gmu)?.length, 1);
@@ -101,7 +112,8 @@ test('both entry routes avoid prompt transport machinery', async () => {
 
   for (const contract of [
     /owner may start with the presiding governed agent or directly with the\s+external agent/,
-    /complete response is the brief\s+handoff/,
+    /final response is the brief\s+handoff/,
+    /Transient progress updates may\s+precede that final response only when higher-priority runtime instructions\s+require them/,
     /external-agent-first work[\s\S]*without a presiding\s+governed-agent session/,
     /proposed target[\s\S]*does not yet exist as a repository artifact/,
     /producer self-check, not another reviewer or evaluation framework/,
@@ -111,7 +123,7 @@ test('both entry routes avoid prompt transport machinery', async () => {
 
   assert.match(gettingStarted, /You can start with the presiding governed agent/);
   assert.match(gettingStarted, /start directly with the external agent/);
-  assert.match(governance, /sole presentation exception[\s\S]*qualified governed-agent-first response/);
+  assert.match(governance, /sole presentation exception[\s\S]*qualified governed-agent-first final\s+response/);
   assert.match(operations, /^# External Governed Advisory Handoff$/mu);
   assert.match(operations, /This entire response is the assignment for the external advisory agent/);
   assert.match(operations, /read-only advisory work[\s\S]*no lifecycle, mutation,\s+acceptance, or publication authority/);
@@ -142,6 +154,8 @@ test('outbound publication is one qualified, verified, fail-closed attempt', asy
     /workflow consumes that authority;\s*it does not create it/,
     /Do not retry after a failed or ambiguous attempt/,
     /dirty\s+worktree, uncommitted content, or prompt text is never included/,
+    /branch\.<name>\.pushRemote`, `remote\.pushDefault`, then\s+`branch\.<name>\.remote/,
+    /absent[\s\S]*destination stops before handoff\s+production/,
     /identical fetch and push endpoints/,
     /Differing endpoints are ambiguous/,
     /git merge-base --is-ancestor/,
@@ -172,6 +186,7 @@ test('representative Git fixtures prove fast-forward safety and exact-ref verifi
     git(root, ['init', '--bare', remote]);
     git(root, ['init', '--bare', differentPushRemote]);
     git(root, ['init', '--initial-branch=main', source]);
+    git(source, ['branch', '-m', branch]);
     git(source, ['config', 'user.name', 'OSGK Test']);
     git(source, ['config', 'user.email', 'osgk-test@example.invalid']);
     await writeFile(join(source, 'README.md'), 'initial\n');
@@ -181,6 +196,21 @@ test('representative Git fixtures prove fast-forward safety and exact-ref verifi
 
     const first = output(source, ['rev-parse', 'HEAD']);
     assert.deepEqual(output(source, ['remote']).split(/\r?\n/u), ['origin']);
+    assert.equal(publishingRemote(source, branch), undefined, 'a sole origin is not an implicit publishing selector');
+    git(source, ['remote', 'add', 'fallback', differentPushRemote]);
+    git(source, ['config', `branch.${branch}.remote`, 'origin']);
+    assert.equal(publishingRemote(source, branch), 'origin');
+    git(source, ['config', 'remote.pushDefault', 'fallback']);
+    assert.equal(publishingRemote(source, branch), 'fallback');
+    git(source, ['config', `branch.${branch}.pushRemote`, 'origin']);
+    assert.equal(publishingRemote(source, branch), 'origin');
+    git(source, ['config', '--unset', `branch.${branch}.pushRemote`]);
+    git(source, ['config', '--unset', 'remote.pushDefault']);
+    git(source, ['config', '--unset', `branch.${branch}.remote`]);
+    git(source, ['remote', 'remove', 'fallback']);
+    assert.equal(publishingRemote(source, branch), undefined, 'unset selectors stop before publication');
+    git(source, ['config', `branch.${branch}.remote`, 'origin']);
+    assert.equal(publishingRemote(source, branch), 'origin');
     assert.equal(output(source, ['remote', 'get-url', '--all', 'origin']), remote);
     assert.equal(output(source, ['remote', 'get-url', '--push', '--all', 'origin']), remote);
 
