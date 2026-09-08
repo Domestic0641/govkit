@@ -180,6 +180,73 @@ wording, why a reviewer attended to one feature rather than another, or whether
 the same failure will recur across models or repositories. Those claims would
 require inference about hidden cognition and are recorded as unknown.
 
+## Observable reasoning reconstruction
+
+The available session messages, tool history, review returns, and Git records
+support the following reconstruction of the reasoning that produced the false
+pass. This is an account of stated premises and decisions, not hidden chain of
+thought.
+
+1. **Planning emphasized semantic and structural safeguards.** The plan made
+   Change Boundaries the complete rule owner, assigned other standards and
+   lifecycle skills narrower responsibilities, required seven behavior deltas,
+   and included owner comprehension as Human Acceptance. The agent treated
+   canonical ownership, thin consumers, and preservation of the intended
+   distinctions as the main protection against confusing or duplicated
+   guidance.
+2. **The initial producer evaluation used coherence as a proxy for clarity.**
+   It checked that the expected rules, routes, links, safeguards, and consumer
+   responsibilities were present and internally consistent. Passing focused
+   tests and strict validation strengthened the delivery claim, although those
+   checks established source structure and mechanics rather than whether the
+   owner understood the prose.
+3. **The first Fresh Reader confirmed the formal model in the model's own
+   vocabulary.** It successfully reconstructed the path and ownership using
+   phrases such as “protected write confirmation,” “subordinate separated
+   work,” and “parent-relative reconsideration.” The pass was accepted because
+   it showed that a capable agent could recover the intended relationships. It
+   did not separately show that the practical distinctions were clear without
+   those labels.
+4. **External review redirected attention to proof, consistency, and
+   organization.** Its three findings exposed a self-proving test, a
+   contradiction in the supporting-work rules, and incomplete standards
+   reorganization. Stage 2 accepted those findings, and the correction made the
+   delivery more internally coherent. That work did not test the different
+   question later raised by the owner: whether the central ideas were stated in
+   familiar language.
+5. **The second producer and Fresh Reader checks repeated the same inference.**
+   Once the contradictions and organization defects were resolved, the agent
+   treated one canonical owner, clearer placement, thin consumers, passing
+   tests, and another successful route reconstruction as evidence that the
+   five-standard model was understandable. The second reader again relied on
+   terms such as “material execution boundary,” “independent promotion,”
+   “non-proof corrections,” and “parent-relative boundary.”
+6. **Change Review therefore returned the delivery for Human Acceptance.** The
+   reasoning presented to the owner was that external findings were resolved,
+   automated and structural evidence passed within its bounds, and a reader
+   could navigate the complete model. Those premises supported formal
+   consistency but left practical comprehension insufficiently tested.
+7. **Owner review supplied the missing observation.** The owner could not
+   confidently explain or apply the central distinctions and rejected both
+   acceptance results. The phrase-level feedback showed that the specialized
+   labels were not merely stylistic preferences: they obscured when to compare
+   outcomes and plans, when support work may be scheduled separately, when a
+   separate objective needs owner approval, and when accumulated fixes must
+   return to Plan Review.
+8. **The agent's response demonstrated a simpler faithful formulation.** After
+   the owner made the comprehension problem concrete, the presiding agent
+   immediately restated the rules in direct language and accepted the defect as
+   blocking without changing Item 5's intended outcome. This supports the
+   diagnosis that the evaluation failed to elicit or test the simpler
+   formulation. It does not prove why any agent privately preferred or accepted
+   the earlier wording.
+
+The decisive false-pass step was therefore observable: successful
+reconstruction of the formal governance model was treated as sufficient
+evidence of practical clarity. The owner acceptance test showed that these are
+different claims. Future evaluation should test both rather than infer the
+second from the first.
+
 ## Relationship to completed Item 4
 
 The archived `strengthen-writing-evaluation-for-human-usability` packet
