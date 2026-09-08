@@ -240,6 +240,19 @@ classification, one-owner/thin-consumer architecture, unrelated regression
 evidence, and the baseline `jiti` limitation. The Improvement Capture route is
 outside this session's authorized scope.
 
+During corrected execution, task 12.7 exposed a lifecycle-timing contradiction:
+Execute was told to present a walkthrough that Change Review must own. A bounded
+plan correction changes “present” to “prepare” and leaves Change Review as the
+presenter after technical review is stable. No implementation or evidence claim
+changes, and the existing execution direction remains applicable after bounded
+Plan Review.
+
+Bounded Plan Review verified that correction at unpublished successor
+`a825ef1` before safe review-record amendment. Exact OpenSpec 1.8.0 preflight,
+planning completeness, 26/33 Apply progress, strict validation, and
+`git diff --check` pass. The seven implementation tasks remain the only
+incomplete work, and execution may resume without repeating unaffected proof.
+
 Bounded Plan Review passed after one within-scope coherence correction removed
 remaining shorthand from the design and completed task descriptions. Exact
 OpenSpec 1.8.0 preflight, planning-complete status, strict validation, direct

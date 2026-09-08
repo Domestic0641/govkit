@@ -306,3 +306,25 @@ returns to Plan Review before execution may resume.
   and `git diff --check` pass.
 - **Disposition:** No blocking plan defect remains. The corrected plan is stable
   and may return to Change Execute when execution authority is qualified.
+
+### Finding 4 execution-time plan correction
+
+- **Source:** Change Execute application of task 12.7 at published plan base
+  `0028cc0`.
+- **Finding:** Task 12.7 required Execute to present an owner walkthrough while
+  also requiring Human Acceptance to remain closed until Change Review. Execute
+  cannot complete before Change Review if it must perform a post-review action.
+- **Disposition:** `accept`; `plan correction`; `no roadmap change`.
+- **Correction:** Execute prepares the walkthrough and preserves rejected
+  acceptance status. Change Review presents it only after review is stable.
+  This restores the established lifecycle owner and changes no Item 5 behavior,
+  evidence claim, implementation surface, or acceptance criterion.
+- **Return:** Bounded Plan Review must verify the task timing, after which the
+  paused execution may resume under the owner's existing execution direction.
+
+Bounded Plan Review passed. The plan remains complete and applicable; task
+12.7 now gives Execute a finishable preparation duty and leaves presentation
+and acceptance with Change Review. Exact OpenSpec 1.8.0 preflight, strict
+validation, schema completeness, task reporting, and `git diff --check` pass.
+No other plan, delta, roadmap, proof, or acceptance meaning changed. Execution
+resumes under the owner's existing “Push and execute” direction.
