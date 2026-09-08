@@ -14,17 +14,19 @@ research, architecture, or implementation complexity.
 
 ## Define bounded items
 
-Apply the [minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result)
-to the objective and candidate sequence. Keep independently valuable,
-dependency-closed outcomes required for the next usable state, plus only those
-subordinate items whose accepted execution boundary requires separation.
-Retain their necessary safety, documentation, and proof; preserve useful
-optional work only through a separately authorized active improvement packet.
+Apply the [simplest-complete-result rule](change-boundaries.md#choose-the-minimum-sufficient-result)
+to the objective and proposed sequence. Keep items that each deliver a useful,
+complete outcome needed to achieve the objective. Supporting work that is not
+useful on its own may remain a separate item only when combining it with other
+work would create a material authority, safety, permission, recovery, delivery,
+risk, or proof problem. Retain necessary safety, documentation, and proof.
+Preserve useful optional work only through a separately authorized active
+improvement packet.
 
-Before protected roadmap confirmation, compare the recommended sequence with
-a credible materially smaller sequence that could still reach the objective's
-next usable state. Make the practical difference visible, reject a smaller
-route that loses required closure or safeguards, and remove or separately
+Before asking the owner to approve the roadmap, compare the recommended
+sequence with a credible simpler sequence that could still achieve the
+objective. Make the practical difference visible, reject a simpler approach
+that omits necessary work or safeguards, and remove or separately
 route attractive deferrable work. A candidate item's existence is not evidence
 that it has independent value.
 
@@ -41,11 +43,10 @@ Each roadmap item is a candidate OpenSpec change. State:
 - important dependencies and boundaries; and
 - the primary real-use scenario that will show the outcome works.
 
-When an item exists only because an accepted execution boundary separates
-supporting work, preserve the originating objective and identify it as
-subordinate rather than claiming independent roadmap value. Use Change
-Boundaries' [supporting-work and promotion
-decision](change-boundaries.md#keep-supporting-work-subordinate-to-its-originating-objective).
+When supporting work needs a separate item for one of those material delivery
+reasons, record the original objective and make clear that the item still
+serves it. Use Change Boundaries' [rule for supporting work and separate
+outcomes](change-boundaries.md#keep-supporting-work-tied-to-the-objective-that-needs-it).
 
 Do not prewrite the item's proposal, requirements, design, or tasks.
 

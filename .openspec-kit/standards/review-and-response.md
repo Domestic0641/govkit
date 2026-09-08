@@ -252,18 +252,18 @@ applies it to its selected review target. It checks:
   documentation;
 - whether the result follows the owner's underlying intent without an
   over-literal or over-broad interpretation;
-- whether the originating objective and discovery reason still constrain
-  separated prerequisites, support work, advisory mechanisms, and proof;
-- whether separately planned work was promoted without present independent
-  value and explicit owner authority, or an advisory role became mandatory or
-  authoritative based only on technical usefulness;
-- whether cumulative non-proof correction materially enlarged architecture,
-  infrastructure, privilege, authority, operational burden, or maintenance
-  relative to the governing objective without parent-relative reconsideration;
-- for Plan Review, whether the roadmap/owner objective-to-change-outcome and
-  change-outcome-to-plan decisions
-  satisfy the canonical [minimum-sufficiency
-  hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result),
+- whether supporting work still serves the objective that caused it to exist,
+  including when it uses a separate item or change;
+- whether separately scheduled support is being treated as its own outcome
+  without useful value now and explicit owner approval, or an optional report,
+  diagnostic, or helper became mandatory based only on technical usefulness;
+- whether a series of corrections together materially changed approved
+  architecture, infrastructure, permissions, responsibilities, operating
+  burden, or maintenance without returning through plan review;
+- for Plan Review, whether the proposed change outcome serves the roadmap or
+  standalone objective and whether the proposed plan serves that outcome under
+  the [simplest-complete-result
+  rule](change-boundaries.md#choose-the-minimum-sufficient-result),
   including comparison with any credible simpler complete alternative across
   behavior, dependencies, risk, reversibility, documentation, proof, and
   roadmap effects without treating fewer files or tasks as sufficient by
@@ -281,9 +281,9 @@ Stage 1 returns only material findings and limitations. It does not
 disposition, authorize, route, mutate, write records, stage, or checkpoint.
 This list is the shared material review assessment for Roadmap, Plan, Change,
 and Improvement Capture review. The change-boundary standard remains the owner
-of the minimum-sufficiency hierarchy and simpler-complete-alternative
-comparison, objective subordination, independent promotion, and cumulative
-reconsideration. Review exposes and routes a defect through the existing
+of the rule for choosing the simplest complete result, keeping supporting work
+tied to its objective, deciding whether support becomes its own outcome, and
+checking the combined effect of corrections. Review exposes and routes a defect through the existing
 response classes; it creates neither scope nor authority.
 
 ### Apply Documentation according to the review target

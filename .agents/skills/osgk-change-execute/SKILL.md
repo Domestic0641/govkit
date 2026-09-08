@@ -98,12 +98,11 @@ with these exact values:
    requirement, task, safeguard, document, or proof obligation. Route a real
    plan contradiction through Change Update rather than silently re-scoping
    delivery.
-   Assess corrections cumulatively. If successive non-proof corrections would
-   materially enlarge architecture, infrastructure, privilege, authority,
-   operational burden, or maintenance beyond the stable plan's parent-relative
-   boundary, stop affected hardening and route reconsideration through Plan
-   Review Stage 2 -> Change Update -> Plan Review. Do not acquire scope one
-   locally reasonable correction at a time.
+   Consider the combined effect of corrections. If a series of fixes would
+   materially change the approved architecture, infrastructure, permissions,
+   responsibilities, operating burden, or maintenance—or no longer clearly
+   serves the approved outcome—stop the affected work and return through Plan
+   Review Stage 2 -> Change Update -> Plan Review.
 4. Use CLI-reported tracked tasks and progress, including every nested
    checkbox, rather than parsing a familiar top-level task file. Preserve
    schema-reported artifact and nested capability paths plus action context.
@@ -138,7 +137,8 @@ with these exact values:
    canonical [parent-relative reset](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).
    Continue only when the next work remains in the reviewed plan and directly
    advances a required decision or risk; otherwise simplify or stop, or route
-   a split or independent promotion through existing owner and planning gates.
+   a split or a proposal to make the work its own outcome through existing
+   owner and planning gates.
    When the selected method is a controlled scored experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
 7. Mark tasks complete only after implementation and required proof exist.

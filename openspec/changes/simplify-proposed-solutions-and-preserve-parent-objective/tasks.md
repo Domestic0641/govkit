@@ -59,10 +59,10 @@
 
 ## 12. Resolve Change Review Finding 4
 
-- [ ] 12.1 Rewrite Change Boundaries so it introduces the necessary distinctions once in ordinary language: supporting work may be scheduled separately while still serving its original objective, and making it a separate outcome requires current value and explicit owner approval.
-- [ ] 12.2 Replace the unclear correction rule with the direct trigger: if a series of fixes collectively changes the approved plan or no longer clearly serves its outcome, stop the affected work and return through Plan Review and Change Update.
-- [ ] 12.3 Rewrite Roadmaps, Planning and Exploration, Research and Decisions, and Review and Response around observable reader actions; remove unexplained labels and keep the complete rule with its canonical owner.
-- [ ] 12.4 Rewrite the affected Roadmap Develop, Change Initiate, Plan Review, Change Execute, and Change Review instructions so each states only its local check, consequence, route, and stop in ordinary language.
-- [ ] 12.5 Update focused tests and fixtures to protect the simplified meaning and ownership without making jargon contractual or duplicating the decision logic in tests.
-- [ ] 12.6 Reconcile the semantic crosswalk and Automated Evidence 3–5 and 9, repeat affected and complete validation, and rerun producer and Fresh Reader checks with the owner's phrase-level comprehension failures as explicit questions.
-- [ ] 12.7 Prepare the Change Review owner walkthrough so it first states the three practical rules in ordinary language and then shows where each lifecycle workflow applies them; keep Human Acceptance 1 and 2 rejected until Change Review presents the walkthrough and the owner explicitly accepts the corrected delivery.
+- [x] 12.1 Rewrite Change Boundaries so it introduces the necessary distinctions once in ordinary language: supporting work may be scheduled separately while still serving its original objective, and making it a separate outcome requires current value and explicit owner approval.
+- [x] 12.2 Replace the unclear correction rule with the direct trigger: if a series of fixes collectively changes the approved plan or no longer clearly serves its outcome, stop the affected work and return through Plan Review and Change Update.
+- [x] 12.3 Rewrite Roadmaps, Planning and Exploration, Research and Decisions, and Review and Response around observable reader actions; remove unexplained labels and keep the complete rule with its canonical owner.
+- [x] 12.4 Rewrite the affected Roadmap Develop, Change Initiate, Plan Review, Change Execute, and Change Review instructions so each states only its local check, consequence, route, and stop in ordinary language.
+- [x] 12.5 Update focused tests and fixtures to protect the simplified meaning and ownership without making jargon contractual or duplicating the decision logic in tests.
+- [x] 12.6 Reconcile the semantic crosswalk and Automated Evidence 3–5 and 9, repeat affected and complete validation, and rerun producer and Fresh Reader checks with the owner's phrase-level comprehension failures as explicit questions.
+- [x] 12.7 Prepare the Change Review owner walkthrough so it first states the three practical rules in ordinary language and then shows where each lifecycle workflow applies them; keep Human Acceptance 1 and 2 rejected until Change Review presents the walkthrough and the owner explicitly accepts the corrected delivery.

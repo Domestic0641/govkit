@@ -25,11 +25,11 @@ test('canonical ownership is complete and lifecycle consumers stay thin', async 
     read('.agents/skills/osgk-change-review/SKILL.md')
   ]);
 
-  assert.match(boundaries, /^### Keep supporting work subordinate to its originating objective$/mu);
-  assert.match(boundaries, /Independent promotion is a different decision/u);
-  assert.match(boundaries, /Assess the correction trajectory as a whole/u);
+  assert.match(boundaries, /^### Keep supporting work tied to the objective that needs it$/mu);
+  assert.match(boundaries, /Making supporting work its own outcome is a different decision/u);
+  assert.match(boundaries, /Consider the combined effect of corrections/u);
   for (const consumer of [research, planning, roadmaps, review]) assert.match(consumer, /change-boundaries\.md/u);
-  for (const consumer of [initiate, planReview, execute, changeReview]) assert.match(consumer, /objective|promotion|cumulative/u);
+  for (const consumer of [initiate, planReview, execute, changeReview]) assert.match(consumer, /objective|outcome|combined effect/u);
 });
 
 test('the change introduces no objective registry, score, service, or new gate', async () => {

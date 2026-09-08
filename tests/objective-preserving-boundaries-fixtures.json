@@ -1,11 +1,11 @@
 [
-  {"name":"overbroad-roadmap-sequence","source":".agents/skills/osgk-roadmap-develop/SKILL.md","concepts":["smaller complete sequence","protected confirmation"]},
-  {"name":"overbroad-change-plan","source":".agents/skills/osgk-change-initiate/SKILL.md","concepts":["smaller complete route","proposed plan"]},
+  {"name":"overbroad-roadmap-sequence","source":".agents/skills/osgk-roadmap-develop/SKILL.md","concepts":["simpler sequence","Before asking for approval"]},
+  {"name":"overbroad-change-plan","source":".agents/skills/osgk-change-initiate/SKILL.md","concepts":["simpler approach","proposed plan"]},
   {"name":"required-complex-solution","source":".openspec-kit/standards/change-boundaries.md","concepts":["required behavior","truthful proof"]},
   {"name":"execute-minimum-implementation","source":".agents/skills/osgk-change-execute/SKILL.md","concepts":["completely satisfies","do not omit"]},
-  {"name":"separated-subordinate-work","source":".openspec-kit/standards/change-boundaries.md","concepts":["separated for execution","subordinate result"]},
-  {"name":"legitimate-independent-promotion","source":".openspec-kit/standards/change-boundaries.md","concepts":["present independent value","explicit owner authority"]},
-  {"name":"advisory-to-authoritative-promotion","source":".openspec-kit/standards/review-and-response.md","concepts":["advisory role became mandatory","technical usefulness"]},
-  {"name":"cumulative-non-proof-growth","source":".agents/skills/osgk-change-execute/SKILL.md","concepts":["successive non-proof corrections","Plan Review Stage 2"]},
+  {"name":"separately-scheduled-support","source":".openspec-kit/standards/change-boundaries.md","concepts":["Supporting work may still need its own roadmap item or change","still apply"]},
+  {"name":"support-becomes-separate-outcome","source":".openspec-kit/standards/change-boundaries.md","concepts":["Making supporting work its own outcome","explicit owner approval"]},
+  {"name":"optional-support-becomes-mandatory","source":".openspec-kit/standards/review-and-response.md","concepts":["optional report","became mandatory"]},
+  {"name":"combined-fixes-change-plan","source":".agents/skills/osgk-change-execute/SKILL.md","concepts":["combined effect of corrections","Plan Review Stage 2"]},
   {"name":"change-update-preservation","source":".agents/skills/osgk-change-update/SKILL.md","concepts":["Consume the exact inherited correction explanation","without repeating the briefing"]}
 ]

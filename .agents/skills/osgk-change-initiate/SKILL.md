@@ -130,13 +130,14 @@ authority declaration, scaffold, or artifact mutation.
    evidence, assumptions, recommendations, uncertainty, and unresolved owner
    decisions. Apply Change Boundaries at both initiation-owned decisions:
    compare the roadmap or standalone objective with the proposed change
-   outcome, then compare that outcome with the proposed plan. Before protected
-   confirmation, expose a credible materially smaller complete route when one
-   exists, retain required closure and safeguards, and exclude unsupported
-   optional machinery. When execution separation is justified, preserve the
-   originating objective, discovery reason, and subordinate-versus-independent
-   status in the proposal and the inherited parent constraints in the design;
-   do not treat separation as promotion.
+   outcome, then compare that outcome with the proposed plan. Before asking for
+   approval, show a credible simpler approach when it can still deliver the
+   complete outcome, retain all necessary work and safeguards, and exclude
+   optional machinery. When supporting work needs a separate change for a
+   material delivery reason, record the original objective and discovery reason
+   in the proposal and explain in the design why separate delivery is needed
+   and which original requirements still apply. Treat it as its own outcome
+   only when it provides useful value now and the owner explicitly approves it.
    Do not scaffold or write planning artifacts yet.
 
 ## Confirm the protected planning meaning

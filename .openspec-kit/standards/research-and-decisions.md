@@ -93,10 +93,11 @@ brainstorming ceremony, option quota, unsupported novelty, or external
 research when direct project evidence already resolves the choice.
 
 Research establishes which alternatives are credible and what the evidence
-supports. It does not decide what solution surface is normatively justified.
-When a recommendation selects a result boundary, subordinates supporting work,
-promotes it independently, or responds to cumulative growth, apply the
-[Change Boundaries decision](change-boundaries.md#choose-the-minimum-sufficient-result).
+supports. It does not decide how much work should be approved. Use the
+[Change Boundaries decision](change-boundaries.md#choose-the-minimum-sufficient-result)
+to choose the simplest complete result, decide whether supporting work belongs
+in the same or a separate change, decide whether that support should become its
+own outcome, or respond when a series of fixes would change the approved plan.
 The governing lifecycle workflow retains confirmation and mutation authority.
 
 ## Validate evidence relative to its claim

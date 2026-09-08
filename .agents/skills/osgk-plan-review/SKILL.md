@@ -83,7 +83,7 @@ freshness, warranted independence and counterevidence, applicability and local
 proof, evidence-reuse limits, source influence on credible alternatives, and
 whether a cheaper faithful method exists. Challenge material proof machinery
 through the canonical [evidence-method selection and Proof Method Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method),
-including its parent-relative value and simpler complete alternative. Only if
+including its value for the decision it supports and a simpler complete alternative. Only if
 controlled scoring is selected, apply the shared
 [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
 Keep Plan Review's text to this review timing and consequence; the linked
@@ -131,12 +131,15 @@ with these exact values:
    mapped mechanism is unavailable, stop with the frozen manual packet and
    later validate its returned identity and output contract. The reviewer
    remains read-only and one-shot.
-4. Apply the shared Stage 1 inspection checklist, including its Plan Review
-   roadmap/owner objective-to-change-outcome, change-outcome-to-plan, and credible simpler-complete-
-   alternative check. Also challenge lost objective provenance, unsupported
-   independent promotion, advisory mechanisms acquiring mandatory authority,
-   and cumulative non-proof growth. Use Change Boundaries as the normative
-   owner and existing response routes; create no new gate. Preserve reviewer and Explore findings with stable
+4. Apply the shared Stage 1 inspection checklist. Check that the proposed change
+   outcome serves the roadmap or standalone objective, that the proposed plan
+   serves that outcome, and that a credible simpler complete approach was
+   considered. Also check whether supporting work has lost the original
+   objective's requirements, is being treated as its own outcome without useful
+   value now and owner approval, or has become mandatory without reviewed need;
+   and whether a series of fixes would change the approved plan. Use Change
+   Boundaries as the complete rule owner and existing response routes; create no
+   new gate. Preserve reviewer and Explore findings with stable
    labels, sources, evidence, limitations, remedies, and affected surfaces.
    Send eligible supplied human input directly to Stage 2 under its original
    source and qualified authority.

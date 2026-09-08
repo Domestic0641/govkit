@@ -81,7 +81,8 @@ test('Review owns correction previews and Update does not repeat or reconstruct 
 test('confirmation remains distinct from both canonical governance controls', async () => {
   const planning = await read('.openspec-kit/standards/planning-and-exploration.md');
   const governance = await read('.openspec-kit/GOVERNANCE.md');
-  assert.match(planning, /not Governance's canonical\npre-mutation state declaration or final lifecycle footer/u);
+  assert.match(planning, /The explanation helps the owner understand and decide the proposal/u);
+  assert.match(planning, /fixed\nstate declaration and final footer only report the workflow's current status\nand authority/u);
   for (const label of ['Phase', 'Lifecycle position / gate', 'Approval evidence', 'Mode', 'Change / roadmap', 'Approved scope', 'Checkpoint / commit']) {
     assert.match(governance, new RegExp(`\\*\\*${label.replace('/', '\\/')}?:?\\*\\*`, 'u'));
   }
@@ -95,5 +96,5 @@ test('protected planning is an extension of one durable-write confirmation', asy
   assert.match(planning, /Every protected-planning write is a durable write; not every durable write\s+changes protected planning meaning/u);
   assert.match(planning, /base rule and an extension,\s+not separate workflow phases or competing confirmation processes/u);
   assert.equal((planning.match(/\*\*Scope:\*\*/gu) ?? []).length, 1);
-  assert.match(planning, /For every durable write, the sequence is/u);
+  assert.match(planning, /For every durable write, first develop and explain the proposed result/u);
 });

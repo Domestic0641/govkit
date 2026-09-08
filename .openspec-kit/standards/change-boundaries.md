@@ -4,13 +4,13 @@ Use this standard when shaping, updating, or reviewing an OpenSpec change.
 
 ## Choose the minimum sufficient result
 
-At every planning boundary, keep the smallest complete result that reaches the
-settled next usable state. Apply this hierarchy in order:
+At each planning decision, choose the simplest result that fully achieves the
+objective. Check it in this order:
 
-1. preserve the parent objective and its required next usable state;
-2. preserve dependency closure and safe delivery, including correctness,
-   security, permission, recovery, compatibility, migration, and cleanup that
-   the result actually needs;
+1. preserve the objective and the complete result it requires;
+2. preserve everything the result needs to work and be delivered safely,
+   including correctness, security, permission, recovery, compatibility,
+   migration, and cleanup;
 3. preserve the documentation and observable proof needed to use the result
    honestly and verify its claims; and
 4. remove independently deferrable behavior, optional generality,
@@ -23,15 +23,15 @@ or truthful proof. Record useful excluded work only through a separately
 authorized future-idea or roadmap route; an observation or finding does not
 promote itself into active scope.
 
-### Apply the boundary at the owning lifecycle decision
+### Apply the rule where each decision is made
 
-Roadmap Develop minimizes the objective-to-sequence relationship. Change
-Initiate minimizes both the roadmap or legitimate standalone objective-to-
-change-outcome relationship and the change-outcome-to-plan relationship. Plan
-Review independently challenges those planning decisions and compares a
-credible simpler complete alternative when one exists. For roadmap-linked
-plans it also verifies alignment with the reviewed sequence; Roadmap Develop
-Review owns a challenge to the objective-to-sequence decision itself.
+Roadmap Develop compares its proposed sequence of items with the objective.
+Change Initiate first compares the proposed change outcome with the roadmap or
+standalone objective, then compares the proposed plan with that outcome. Plan
+Review independently checks both comparisons and considers a credible simpler
+complete approach when one exists. For a roadmap-linked plan, it also verifies
+that the plan follows the reviewed sequence. Roadmap Develop Review checks the
+sequence itself.
 
 After the plan is stable, Change Execute chooses the smallest implementation
 that completely satisfies its approved requirements, tasks, safeguards,
@@ -46,39 +46,38 @@ and prerequisites needed to achieve it. Apply the complete rule in [Preserve
 the confirmed outcome through
 delivery](planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
 
-### Keep supporting work subordinate to its originating objective
+### Keep supporting work tied to the objective that needs it
 
-Prerequisites, split changes, advisory mechanisms, internal helpers, and proof
-work inherit the objective and discovery reason that made them necessary.
-Preserve that objective, the parent-relative next usable state, practical
-constraints, and stopping conditions wherever the work is planned or reviewed.
-Moving work into another file, component, roadmap item, or OpenSpec change does
-not establish independent value.
+Supporting work includes prerequisites, split changes, optional reports or
+helpers, and proof work. It continues to serve the objective that made it
+necessary. Preserve that objective, why the work was discovered, the relevant
+requirements, and its stopping conditions wherever the work is planned or
+reviewed. Moving it into another file, component, roadmap item, or OpenSpec
+change does not make it a separate outcome.
 
-Work may still be separated for execution when a materially different
-authority, safety, permission, rollback, recovery, delivery, risk, proof, or
-other accepted boundary makes combined delivery inappropriate. The separated
-unit must be safely implementable, reviewable, and truthfully provable as its
-subordinate result. Its ordinary proposal records the originating objective,
-discovery reason, and subordinate status; its design records the execution
-boundary and inherited parent constraints.
+Supporting work may still need its own roadmap item or change when combining it
+with the rest would create a material problem involving authority, safety,
+permission, rollback, recovery, coherent delivery, risk, or proof. The separate
+piece must deliver one coherent and safe result that can be implemented,
+reviewed, and proved honestly. Its proposal records the original objective and
+why the work was discovered. Its design explains why separate delivery is
+necessary and which requirements from the original objective still apply.
 
-Independent promotion is a different decision. It requires present independent
-value, such as current consumers or present risk reduction, and explicit owner
-authority. Separation, technical usefulness, or possible future reuse is not
-promotion.
+Making supporting work its own outcome is a different decision. It requires
+useful value now, such as current users or immediate risk reduction, and
+explicit owner approval. Separate scheduling, technical usefulness, or possible
+future reuse is not enough.
 
-### Keep proof subordinate to its parent objective
+### Keep proof tied to the decision it supports
 
-Proof apparatus, fixtures, validators, scorers, recovery, proof venues,
-evidence-only helpers, and subordinate prerequisite work inherit the parent
-objective, decision value, effort boundary, required next usable state, and
-stopping conditions. A separate file, module, or change does not give that work
-independent value.
+Proof apparatus, fixtures, validators, scorers, recovery, proof venues, and
+evidence-only helpers remain tied to the decision they are meant to support.
+They inherit its objective, practical limits, and stopping conditions. A
+separate file, module, or change does not give that work its own outcome.
 
-This is a specialist application of the supporting-work rule above. Promoting
-proof work into a durable independent capability requires explicit
-owner authority and evidence that it is useful on its own now. Reconsider the
+This is a specialist application of the supporting-work rule above. Making
+proof work a durable capability with its own outcome requires explicit owner
+approval and evidence that it is useful on its own now. Reconsider the
 boundary when proof proposes a persistent service, privileged helper, new
 configuration or credential surface, build pipeline, backup or recovery
 integration, reusable CLI or API, or separate install, upgrade, or removal
@@ -87,20 +86,22 @@ prohibitions.
 
 ## A sufficient change
 
-One independent OpenSpec change must satisfy all of these criteria. A change
-separated only for an accepted execution boundary instead satisfies them
-relative to its recorded subordinate result and remains constrained by its
-originating objective.
+An OpenSpec change that delivers its own outcome must satisfy all of these
+criteria. Supporting work placed in a separate change for one of the material
+delivery reasons above must also satisfy them for the result that change
+actually delivers, while remaining tied to the original objective.
 
 - **Coherent outcome:** it produces one understandable result, with explicit
   exclusions, rather than a bundle joined only by timing or convenience.
-- **Present value or required subordinate boundary:** an independent result is
-  useful now. A subordinate result instead has a qualifying execution boundary
-  and remains necessary for its originating objective.
-- **Dependency closure:** it contains the implementation, documentation,
+- **Useful now or necessarily separate:** the change either delivers value on
+  its own now, or contains supporting work that must be delivered separately
+  for one of the material reasons above and remains necessary for the original
+  objective.
+- **Everything needed to succeed:** it contains the implementation, documentation,
   migration, cleanup, and evidence required for that result to work honestly.
-- **Honest proof:** its primary real-use scenario can prove the independent or
-  subordinate result without pretending an unfinished parent outcome exists.
+- **Honest proof:** its primary real-use scenario can prove the result the
+  change actually delivers without pretending the original objective is already
+  complete.
 - **Coherent decisions and risk:** its important owner decisions, failure
   risks, proof, rollback, and reconsideration point belong together.
 - **One governed execution:** it can be implemented, documented, and proved
@@ -126,9 +127,10 @@ normally belong to the workflow's change.
 An enabling capability can be a separate change when it is independently
 usable and provable now, reduces a present operational or safety risk, or has
 multiple current consumers. “It may be reusable later” is not sufficient.
-It may also be separated without independent value when the accepted
-[supporting-work rule](#keep-supporting-work-subordinate-to-its-originating-objective)
-requires a distinct execution boundary. Without either basis, combine it.
+It may also use a separate change without providing value on its own when the
+accepted [supporting-work rule](#keep-supporting-work-tied-to-the-objective-that-needs-it)
+identifies a material reason for separate delivery. Without either basis,
+combine it.
 
 ## Split work that is too large
 
@@ -162,13 +164,12 @@ requirements, decisions, tasks, evidence, acceptance, or approach so the plan
 describes the corrected result. Ordinary implementation detail already
 allowed by the plan does not need a planning update.
 
-Assess the correction trajectory as a whole, not only one edit at a time. When
-successive non-proof corrections materially enlarge architecture,
-infrastructure, privilege, authority, operational burden, or lasting
-maintenance relative to the governing objective, stop the affected work and
-reopen the parent-relative boundary through the current lifecycle owner. This
-reconsideration does not make the growth wrong automatically; it prevents
-cumulative scope from acquiring approval one small step at a time.
+Consider the combined effect of corrections, not only each correction by
+itself. If a series of fixes would materially change the approved architecture,
+infrastructure, permissions, responsibilities, operating burden, or lasting
+maintenance—or no longer clearly serves the approved outcome—stop the affected
+work and return through Plan Review and Change Update. The fixes are not
+automatically wrong; the point is to review the changed plan as a whole.
 
 For example, if review finds that a workflow instruction is unclear, rewriting
 that instruction and updating the plan to describe the clearer wording can

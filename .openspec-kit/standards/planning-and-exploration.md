@@ -153,16 +153,14 @@ this rule creates no separate confirmation artifact. Confirmation authorizes
 only the named write and never supplies an unmentioned lifecycle or external
 effect.
 
-For every durable write, the sequence is: develop the result conversationally;
-apply the common explanation; add the protected-planning requirements when
-applicable; obtain exact owner confirmation; run any required mutation
-admission; emit the canonical state declaration immediately before mutation;
-write through the owning workflow; and return control through that workflow.
+For every durable write, first develop and explain the proposed result, then
+obtain any required owner approval. Immediately before writing, complete the
+required admission check and state the current lifecycle position and authority.
+Write through the owning workflow and return control through that workflow.
 
-The explanation and its authorization summary are not Governance's canonical
-pre-mutation state declaration or final lifecycle footer. Those controls report
-the governed frame in a fixed structure; they neither prescribe the
-explanation's presentation nor justify omitting material confirmation content.
+The explanation helps the owner understand and decide the proposal. The fixed
+state declaration and final footer only report the workflow's current status
+and authority. Neither one replaces the other.
 
 ### Add requirements for protected planning meaning
 
@@ -182,15 +180,15 @@ the same explanation with:
   acceptance consequences; and
 - the exact planning effects and proposed lifecycle sequence.
 
-While developing the recommendation, apply Change Boundaries'
-[minimum-sufficiency hierarchy](change-boundaries.md#choose-the-minimum-sufficient-result)
-at the boundary owned by the workflow. Before confirmation, show a credible
-materially smaller complete route when one exists and explain why the
-recommendation remains the smallest complete result. Preserve safeguards and
-dependency closure; do not equate fewer files, tasks, or changes with
-sufficiency. For separated supporting work, carry its originating objective,
-discovery reason, subordinate-versus-independent status, and inherited parent
-constraints through the ordinary proposal and design.
+While developing the recommendation, apply Change Boundaries' rule for the
+[simplest complete result](change-boundaries.md#choose-the-minimum-sufficient-result).
+Before asking for approval, show a credible simpler approach when it can still
+deliver the complete outcome, and explain why the recommendation is preferable.
+Keep all work and safeguards needed for the outcome to succeed; fewer files,
+tasks, or changes are not enough by themselves. When supporting work needs a
+separate change, record the original objective and why the work was discovered
+in the proposal. In the design, explain why separate delivery is needed and
+which requirements from the original objective still apply.
 
 Present this explanation before the authorization summary. State material
 uncertainty and its consequence, then name the exact owner decision and route

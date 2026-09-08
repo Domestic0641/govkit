@@ -253,6 +253,118 @@ planning completeness, 26/33 Apply progress, strict validation, and
 `git diff --check` pass. The seven implementation tasks remain the only
 incomplete work, and execution may resume without repeating unaffected proof.
 
+## Finding 4 corrected delivery
+
+The canonical and consumer text now uses three direct rules:
+
+1. Before approval, compare the proposal with a credible simpler approach that
+   can still deliver the complete outcome with all necessary work and safeguards.
+2. Supporting work may need a separate item or change for a material delivery
+   reason, but it still serves the original objective. It becomes its own
+   outcome only when it provides useful value now and the owner explicitly
+   approves that decision.
+3. Consider fixes together. If their combined effect would materially change
+   the approved plan or no longer clearly serve the approved outcome, stop the
+   affected work and return through Plan Review and Change Update.
+
+Change Boundaries owns the complete explanation at `choose-the-minimum-
+sufficient-result`, `keep-supporting-work-tied-to-the-objective-that-needs-it`,
+`a-sufficient-change`, and `decide-whether-a-correction-stays-in-this-change`.
+Roadmaps applies it to roadmap items. Planning states what Initiate must record
+before approval. Research supplies evidence and sends the size and separation
+decision to Change Boundaries. Review and Response gives reviewers observable
+checks. Roadmap Develop, Change Initiate, Plan Review, Change Execute, and
+Change Review state only their local action and route.
+
+The producer evaluation compared the actual changed passages with the owner's
+13-part catalog. Every challenged phrase introduced by Item 5 is absent from
+the changed implementation passages. The explanation-versus-state-declaration
+paragraph now says why both exist: the explanation helps the owner understand
+and decide; the declaration and footer report current workflow status and
+authority. Existing specialist terminology outside Item 5's changed passages
+was not expanded into a repository-wide rewrite.
+
+The required `gpt-5.6-terra`, low-reasoning Fresh Reader returned `PASS` against
+all eight owner-derived questions. It restated the three rules, distinguished
+separate delivery from a separate outcome, identified the combined-fixes stop
+and exact return route, understood Initiate's two comparisons, found safeguards
+clear without “required closure,” found observable review checks, and understood
+the declaration paragraph's purpose. Its only non-material note was inconsistent
+“own objective” versus “own outcome” wording; the canonical standard was changed
+to “own outcome.” No rerun was needed because the correction adopted the
+reader's exact terminology recommendation without changing meaning, navigation,
+authority, or its task.
+
+Automated Evidence 3–5 are restored within their bounded meaning: the focused
+fixture reads actual instructions and confirms the simpler-complete comparison,
+separately scheduled support, owner-approved separate outcome, optional support
+made mandatory, and combined-fixes route. It remains contract evidence, not a
+simulation of agent judgment. Automated Evidence 9 is restored only as producer
+and bounded Fresh Reader evidence; Human Acceptance remains separate and
+pending for this corrected delivery.
+
+Focused Item 5 and affected regression tests pass 42/42 after the final fixture
+correction. The final complete suite runs 193 tests: 192 pass and only the same
+baseline temporary-fixture `jiti` resolution failure remains. Strict OpenSpec
+validation, seven-delta inspection, and `git diff --check` pass.
+
+### Prepared owner walkthrough
+
+Start with the three numbered rules above. Then follow one example: Roadmap
+Develop compares a proposed item sequence with a simpler complete sequence;
+Change Initiate compares the proposed change outcome with the objective and the
+plan with that outcome; supporting work uses a separate change only when a
+material delivery reason requires it and retains the original objective's
+requirements; Execute stops when several fixes together would change the plan;
+Plan Review and Change Review independently check those decisions and use the
+existing correction routes. Research provides evidence but does not decide how
+much work is approved. Planning composes and records the proposal. Change
+Boundaries owns the complete rule. Review routes defects without creating
+scope. This walkthrough is prepared for Change Review; it does not infer Human
+Acceptance 1 or 2.
+
+## Finding 4 final review result
+
+Change Review independently rechecked corrected delivery
+`d76af7db7ca448be6cf196815bdfdabe8bd3f2e2` with bounded,
+context-integrated Verification. Fresh Preflight found exact OpenSpec 1.8.0
+healthy; status is planning-complete; Apply reports 33/33 tasks complete; the
+checkpoint is an unpublished successor to published `0028cc0`. Strict
+validation, direct inspection of seven additive deltas, the 42/42 focused
+result, the 192/193 complete-suite result with only the unchanged baseline
+`jiti` limitation, the owner-derived challenged-term scan, and `git diff
+--check` all support the corrected result within their stated conditions.
+
+Finding 4 is resolved. The earlier rejected delivery and contradicted reader
+claim remain historical evidence; they are not silently rewritten as passing.
+The corrected producer evaluation and Fresh Reader establish acceptance
+readiness only. Human Acceptance 1 and 2 remain open and require the owner's
+explicit decision after the prepared walkthrough.
+
+## Final Human Acceptance
+
+- **Human Acceptance 1:** Accepted by the owner on 2026-09-08 with “I accept ha
+  1.” The revised standards and lifecycle responsibilities are accepted as an
+  understandable documentation architecture.
+- **Human Acceptance 2:** Accepted by the owner on 2026-09-08 with “Pass,” after
+  a plain-language explanation and concrete examples. The accepted behavior is:
+  compare substantial proposals with a credible simpler complete approach;
+  keep separately delivered support tied to the objective that needs it;
+  require useful value now and explicit owner approval before support becomes
+  its own outcome; assess a series of fixes together; and retain complexity
+  genuinely required for correctness, safety, recovery, compatibility,
+  migration, documentation, or honest evidence.
+
+Both Human Acceptance labels now pass. The change is reviewed and explicitly
+accepted, but it is not completed or archived by this review record.
+
+## Human Acceptance decisions
+
+- **Human Acceptance 1 — accepted:** The owner explicitly accepted the revised
+  standards architecture and lifecycle responsibility model on 2026-09-08.
+- **Human Acceptance 2 — pending:** The owner requested an explanation of the
+  behavioral acceptance decision. No acceptance is inferred.
+
 Bounded Plan Review passed after one within-scope coherence correction removed
 remaining shorthand from the design and completed task descriptions. Exact
 OpenSpec 1.8.0 preflight, planning-complete status, strict validation, direct

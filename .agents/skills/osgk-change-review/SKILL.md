@@ -123,11 +123,12 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
-   Compare delivery and its correction trajectory with the governing objective
-   and stable plan. Treat unsupported product-like scope, independent
-   authority, objective promotion, advisory machinery made mandatory, and
-   material cumulative complexity as blocking defects routed through existing
-   implementation, plan, strategic, or separate-outcome responses. Preserve
+   Compare delivery and the combined effect of its corrections with the
+   governing objective and approved plan. Treat added product features,
+   responsibilities, mandatory dependencies, or lasting complexity that the
+   objective and plan did not justify as blocking defects. Route them through
+   the existing implementation, plan, strategy, or separate-outcome response.
+   Preserve
    complexity required for correctness, safety, recovery, compatibility,
    migration, documentation, or truthful proof.
    When documentation is material, apply the shared

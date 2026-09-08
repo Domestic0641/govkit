@@ -328,3 +328,72 @@ and acceptance with Change Review. Exact OpenSpec 1.8.0 preflight, strict
 validation, schema completeness, task reporting, and `git diff --check` pass.
 No other plan, delta, roadmap, proof, or acceptance meaning changed. Execution
 resumes under the owner's existing “Push and execute” direction.
+
+### Finding 4 corrected execution return
+
+- **Status:** Resolved in delivery, pending originating Change Review.
+- **Implementation:** The complete rule now introduces supporting work,
+  separate delivery, and a separate outcome once in ordinary language. The
+  correction rule directly names its combined-effect trigger and Plan Review to
+  Change Update route. Roadmap, Planning, Research, and Review consumers use
+  observable actions; five lifecycle skills retain only local duties.
+- **Proof:** Focused affected tests pass 42/42; the complete suite remains
+  192/193 with only the baseline `jiti` limitation; strict OpenSpec validation,
+  seven-delta inspection, and `git diff --check` pass. Producer evaluation found
+  none of the 13 cataloged Item 5 phrases in the changed implementation
+  passages. The owner-derived Fresh Reader returned `PASS`; its one terminology
+  consistency note was applied.
+- **Acceptance:** Human Acceptance 1 and 2 remain unaccepted. Change Review must
+  independently assess this corrected delivery, then present the prepared
+  ordinary-language walkthrough if no blocker remains.
+
+### Finding 4 final Change Review
+
+- **Checkpoint reviewed:** `d76af7db7ca448be6cf196815bdfdabe8bd3f2e2`
+  before safe review-record amendment; fresh fetch confirmed it is unpublished
+  and `origin/main` remains at published integration checkpoint `0028cc0`.
+- **Entry, coverage, and rigor:** automatic bounded correction return;
+  context-integrated Verification. Review covered all changed standards,
+  lifecycle consumers, tests, evidence, task completion, and the owner-derived
+  comprehension risks while reusing unaffected earlier evidence.
+- **Plan and delta conformity:** The delivery implements the three corrected
+  rules without changing the Item 5 outcome. All seven additive requirements
+  remain applicable. No accepted requirement, safety rule, authority boundary,
+  lifecycle route, or roadmap decision was omitted or redefined.
+- **Clarity result:** The 13-part owner catalog was checked against the actual
+  changed passages. None of the challenged Item 5 phrases remains. The complete
+  rule is stated once in Change Boundaries; standards and lifecycle skills give
+  their observable local action and route. The Fresh Reader passed every
+  owner-derived question, and its sole terminology note was resolved.
+- **Verification:** Apply reports 33/33 complete; focused affected tests pass
+  42/42; the complete suite remains 192/193 with only the baseline `jiti`
+  fixture-resolution limitation; exact OpenSpec 1.8.0 preflight, strict
+  validation, seven-delta inspection, challenged-term scan, and
+  `git diff --check` pass.
+- **Disposition:** Finding 4 is resolved. No blocking Change Review item
+  remains. Human Acceptance 1 and 2 are open for explicit owner decision; they
+  are not inferred from review or reader evidence.
+
+## Human Acceptance decisions
+
+- **Human Acceptance 1 — accepted:** On 2026-09-08 the owner explicitly stated
+  “I accept ha 1.” The owner accepts the revised standards and lifecycle
+  responsibilities as an understandable documentation architecture.
+- **Human Acceptance 2 — pending:** The owner requested a plain-language
+  explanation before deciding whether the delivered three-rule behavior is the
+  intended Item 5 outcome.
+
+### Final Human Acceptance result
+
+- **Human Acceptance 1 — accepted:** The owner explicitly stated “I accept ha
+  1” on 2026-09-08.
+- **Human Acceptance 2 — accepted:** After the review explained the behavior in
+  plain language with examples, the owner replied “Pass” on 2026-09-08. This
+  accepts the simpler-complete comparison, preservation of the original
+  objective across separately delivered supporting work, explicit owner
+  approval before that work becomes its own outcome, combined assessment of a
+  series of fixes, and preservation of genuinely necessary complexity.
+- **Review result:** All four findings are resolved, both Human Acceptance
+  labels are accepted, and the delivery is ready for Change Complete. This
+  record grants no completion, archive, roadmap transition, or publication
+  effect by itself.

@@ -112,12 +112,12 @@ with exact values:
 1. Verify one owner-visible functional outcome and audience, its functional
    component results, sequence, dependencies, strategic boundaries, important
    architecture, primary real-use proof, current evidence, and active work.
-   While settling the sequence, apply the shared minimum-sufficiency hierarchy
-   at the objective-to-sequence boundary. Before protected confirmation,
-   compare the recommendation with a credible materially smaller complete
-   sequence and expose the practical difference. Do not treat creation of an
-   item as proof of independent value. Retain required dependency closure,
-   safe delivery, documentation, and truthful proof; exclude unsupported
+   While settling the sequence, apply the shared rule for the simplest complete
+   result. Before asking for approval, compare the recommendation with a
+   credible simpler sequence that can still achieve the objective and show the
+   practical difference. Creating an item does not by itself show that the work
+   is useful on its own. Retain all work needed for complete and safe delivery,
+   documentation, and truthful proof; exclude unsupported
    optional generality. A useful excluded opportunity enters
    `improvements/` only through an exact preview and separately authorized
    local packet write.
