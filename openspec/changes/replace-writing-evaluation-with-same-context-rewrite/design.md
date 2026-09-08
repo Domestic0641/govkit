@@ -117,6 +117,12 @@ coordinated migration using the versions current at execution. Do not hardcode
 a speculative future kit version in this plan. Old/new mismatches must fail
 closed.
 
+At correction execution, use the existing release command's canonical tag
+discovery to resolve the current unallocated patch candidate from the latest
+released predecessor. Bind the protocol, adapter constant, installation
+specification, compatibility tests, and guidance to that one candidate. A
+historical release-binding fixture is not evidence for the current migration.
+
 ### 6. Preserve evidence roles
 
 Structural tests establish ownership, routing, invocation surfaces,
@@ -128,6 +134,13 @@ establishes whether the owner still needs the manual rewrite request.
 No structural test or self-recorded fidelity flag may claim human
 comprehension. Fresh Reader absence and Stage 1 health are separate claims and
 receive separate proof.
+
+The four passage fixtures establish only the structural case contract. Actual
+transformation evidence records the same-context input and output for each case
+with its reconciliation, preserved elements, and unresolved ambiguity. The
+protected-preview observation must occur at a genuine protected-planning
+confirmation boundary, and the Explore observation must come from a legitimate
+substantive read-only Explore result rather than a labelled example.
 
 ## Documentation Plan
 

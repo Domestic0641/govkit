@@ -101,3 +101,74 @@ Stage 1 health; and Human Acceptance remains pending after delivery review.
 The corrected complete plan is coherent, Apply-ready, roadmap-aligned, and
 stable after one authorized within-outcome correction batch. Delivery,
 acceptance, completion, push, and publication remain unauthorized.
+
+## Change Review correction cycle — 2026-09-08
+
+### Confirmed correction
+
+The owner approved CR-S1-001 through CR-S1-005 and the exact sequence Change
+Update -> Plan Review -> Change Execute -> the originating Change Review. The
+same-context architecture, complete Fresh Reader retirement, retained lifecycle
+Stage 1, Roadmap Item 5A relationship, separate Human Acceptance, and all
+existing non-goals remain unchanged.
+
+### Change Update return
+
+- **Implemented findings:** CR-S1-001 through CR-S1-004 at plan level, plus the
+  planning portions of CR-S1-OBS-001 and CR-S1-OBS-002.
+- **Changed planning paths:** `proposal.md`, `design.md`, `tasks.md`, and the
+  `change-execution`, `documentation-management`, `change-review`, and
+  `governed-work` delta specifications.
+- **Direct effects:** The corrected plan derives the Pi release candidate from
+  current release state; treats fixtures as structural rather than behavioral
+  proof; requires actual same-context outputs; binds protected-preview and
+  Explore evidence to genuine workflow boundaries; and removes active Fresh
+  Reader behavior from the four defective complete delta blocks.
+- **Preserved behavior:** Still-valid accepted scenarios retain their identity
+  and non-reader consequences. Historical references and the explicit REMOVED
+  profile requirement remain honest migration evidence.
+- **Roadmap effect:** None. The correction remains within Item 5A and does not
+  alter its objective, sequence, dependency, status, or later-item boundary.
+- **Proof invalidated:** Prior Automated Evidence 1, 2, 5, 6, and 7 terminal
+  claims remain unavailable until corrected execution and review.
+- **Durable rewrite reconciliation:** The revised plan targets were simplified
+  around release selection, evidence roles, real-path invocation, and retired
+  reader behavior. Precise evidence labels, scenario identities, checkpoints,
+  permissions, and lifecycle stops were retained because they are required
+  contract terms. No unresolved protected meaning remained.
+
+The plan returns automatically to bounded Plan Review. Execution does not
+resume until that review independently establishes stability.
+
+### Bounded Plan Review recheck
+
+- **Entry / coverage / rigor:** Automatic Change Update return; `bounded`;
+  Verification; context-integrated. No isolated reviewer was selected or
+  dispatched.
+- **Completeness:** OpenSpec reports the complete schema artifact set and the
+  correction tasks as the remaining Apply work.
+- **Archive applicability:** OpenSpec `1.8.0` reports 17 delta objects across
+  eleven specifications and strict validation passes. Direct comparison of the
+  four corrected complete `MODIFIED` blocks retains all accepted scenario
+  identities while replacing their active reader behavior. Remaining Fresh
+  Reader text in those deltas is limited to explicit retirement, historical
+  evidence, negative no-dispatch behavior, or retained legacy scenario titles.
+- **Release plan:** The canonical release command currently reports
+  `v1.10.0` as the latest released baseline and `v1.10.1` as the patch
+  candidate. Execution must resolve this again immediately before mutation and
+  fail closed if repository state changes.
+- **Evidence method:** The corrected plan now separates fixture structure from
+  actual transformation, requires real workflow-boundary observations, and
+  preserves Human Acceptance as a later owner decision.
+- **Architecture and roadmap:** The small same-context operation, thin
+  consumers, retained lifecycle Stage 1, and Item 5A relationship remain
+  unchanged. No roadmap-layer effect exists.
+- **Checks:** Strict OpenSpec validation, `git diff --check`, and 19 focused
+  documentation, ownership, roadmap, and review tests pass.
+- **Limitations:** Automated Evidence 1, 2, 5, 6, and 7 remain invalidated until
+  corrected execution supplies the required implementation and observations.
+
+The corrected complete plan is coherent, Apply-ready, and stable. The owner's
+exact sequence authorizes Change Execute to remediate the accepted findings and
+return automatically to the originating Change Review. Human Acceptance,
+completion, push, and publication remain unauthorized.

@@ -126,21 +126,11 @@ documents, one bounded documentation area, or a named whole-repository
 assessment. Every invocation SHALL begin with read-only discovery, assessment,
 and recommendation. For every substantial assessment, the governing agent
 SHALL apply all relevant Documentation requirements and the canonical
-production/evaluation process to the smallest complete related-document set.
-It SHALL use the producer result to decide whether independent reading is
-necessary, run one selected Fresh Reader or record a skip, and disposition
-findings through the governing workflow.
-
-The skill SHALL dispatch one context-isolated Fresh Reader only when the stable
-packet contains materially new or rewritten owner guidance, route- or
-permission-heavy agent instructions, a bounded journey through supplied
-passages and links whose navigation is itself the comprehension risk, or
-unresolved high-risk density. When selected, the reader SHALL run after the
-packet is stable and before the recommendation report. Comment disposition,
-recommendation and pathway, and exact owner approval when implementation is
-selected SHALL follow. Approved prompt-driven implementation then proceeds
-through validation and checkpoint without a second reader call unless a
-material-change rerun condition is met.
+assessment process to the smallest complete related-document set. Read-only
+assessment SHALL report passage-specific findings without claiming producer
+rewrite or independent lifecycle-review evidence. When an approved batch
+materially revises durable writing, the producing agent SHALL apply and
+reconcile the canonical same-context rewrite before stabilization.
 
 An explicit owner constraint MAY narrow the applicable requirements. A
 narrowed assessment SHALL still report a material safety, permission, or
@@ -152,21 +142,13 @@ purpose, actor, action, next step, terminology, and relevant document
 relationship. Generic quality labels SHALL NOT substitute for observations on
 actual passages.
 
-When a Fresh Reader is selected, its restricted packet SHALL contain only the
-intended audience and task, risk-specific questions, stable passages and
-directly necessary links, explicit scope constraints, and references to
-applicable requirements plus reader-specific criteria. The governing agent
-SHALL evaluate every comment against the passages, standards, project facts,
-and owner scope. A finding is material only when it identifies an observable
-comprehension failure or violated requirement. If the reader is unavailable,
-the governing agent SHALL record the skipped check and limitation without
-substituting another same-context reread as Fresh Reader evidence.
-
-The reader SHALL remain advisory. The governing agent SHALL reject or properly
-route any recommendation that would change approved intent, requirements,
-behavior, permission, architecture, workflow, or another governed boundary.
-Architecture, ownership, hierarchy, routing, and governed meaning remain with
-the governing context.
+The governing agent SHALL evaluate every observation against the passages,
+standards, project facts, and owner scope. A finding is material only when it
+identifies an observable comprehension failure or violated requirement. The
+agent SHALL reject or properly route any recommendation that would change
+approved intent, requirements, behavior, permission, architecture, workflow,
+or another governed boundary. Architecture, ownership, hierarchy, routing,
+and governed meaning remain with the governing context.
 
 The recommendation report SHALL identify each deficiency's evidence,
 applicable standard, consequence, exact improvement, affected relationships,
@@ -187,12 +169,10 @@ Update SHALL NOT become a general documentation implementation route.
 
 Before approved prompt-driven writing, focused checks SHALL be derived from
 the deficiency proof, standards, project checks, and evidence dependencies.
-After writing, the governing agent SHALL re-read and validate the result. A
-Fresh Reader SHALL repeat only after a material change to the reader task,
-routing or authority, safety or stops, document relationships, or a
-substantial passage. The record SHALL state each dispatch and rerun reason,
-elapsed effort when available, accepted and rejected findings, overlap with
-other review, resulting action, final result, and limitations.
+After writing, the governing agent SHALL re-read and validate the result and
+record the same-context target reconciliation, resulting action, final result,
+and limitations. A later material revision SHALL repeat the rewrite only for
+the affected targets.
 
 The skill SHALL inspect relevant project-owned skills and linked material,
 leave installed kit-owned skills unchanged in consumer projects, and route
@@ -210,7 +190,7 @@ become a redesign or wholesale migration.
 
 #### Scenario: Owner requests a focused sweep
 - **WHEN** the owner names one bounded documentation area
-- **THEN** the skill applies all relevant Documentation requirements, performs the producer evaluation, reports exact batches and pathways once, and follows only selected batches
+- **THEN** the skill applies all relevant Documentation requirements, reports exact batches and pathways once, and follows only selected batches
 
 #### Scenario: Recommendations use mixed pathways
 - **WHEN** one assessment produces independent prompt-driven and governed batches
@@ -226,31 +206,31 @@ become a redesign or wholesale migration.
 
 #### Scenario: Owner requests a whole-repository assessment
 - **WHEN** the owner requests a whole-repository assessment
-- **THEN** the skill declares coverage and limitations, reconciles counts, applies all relevant requirements and the producer evaluation, records passage-specific observations, and grants no edit authority
+- **THEN** the skill declares coverage and limitations, reconciles counts, applies all relevant requirements, records passage-specific observations, and grants no edit authority
 
 #### Scenario: Conditional standalone reader dispatches
-- **WHEN** a stable substantial-assessment packet contains a qualifying Fresh Reader trigger after producer evaluation
-- **THEN** one context-isolated read-only Fresh Reader answers risk-specific comprehension questions against the restricted packet before recommendations and its material comments are dispositioned
+- **WHEN** `manage-documentation` substantially assesses one or more documents without approved writing
+- **THEN** it reports passage-specific findings and limitations without dispatching an isolated reader or claiming producer-rewrite evidence
 
 #### Scenario: Substantial standalone assessment needs an independent reader
-- **WHEN** `manage-documentation` substantially assesses one or more documents and the stable packet meets a qualifying Fresh Reader trigger after producer evaluation
-- **THEN** one context-isolated read-only Fresh Reader examines the restricted packet before the recommendation report and the governing agent incorporates only material useful comments
+- **WHEN** an approved standalone batch materially revises durable writing
+- **THEN** the producing agent applies the same-context rewrite to the authorized targets before stabilization and records the reconciliation
 
 #### Scenario: Conditional standalone reader does not dispatch
-- **WHEN** producer evaluation resolves ordinary writing defects and no qualifying trigger or unresolved high-risk density remains
-- **THEN** the assessment records the no-dispatch rationale and proceeds without a Fresh Reader
+- **WHEN** a standalone assessment produces recommendations without authorized writing
+- **THEN** it remains read-only and dispatches no isolated writing reader
 
 #### Scenario: Selected independent reader is unavailable
-- **WHEN** a qualifying trigger remains but the selected isolated reader cannot run
-- **THEN** the governing agent records the skipped independent check and limitation without substituting another same-context reread as fresh evidence
+- **WHEN** an isolated writing reader is unavailable because the role is retired
+- **THEN** the assessment proceeds under the direct Documentation requirements and records no skipped-reader limitation
 
 #### Scenario: Material change requires one rerun
-- **WHEN** a completed reader check is followed by a material change to the reader task, authority or routing, safety or stops, document relationships, or a substantial passage
-- **THEN** the governing agent runs one new check against the restabilized packet and records the reason
+- **WHEN** completed rewrite evidence is followed by a material change to authority, safety, document relationships, or a substantial passage
+- **THEN** the producing agent repeats the rewrite and dependent validation only for the affected targets and records the reason
 
 #### Scenario: Minor edit does not require a rerun
-- **WHEN** changes after the reader check do not alter any material rerun surface
-- **THEN** the governing agent validates them in context without dispatching another reader
+- **WHEN** later changes do not alter any material rewrite or evidence dependency
+- **THEN** the governing agent validates them in context without repeating unaffected observations
 
 #### Scenario: Finding belongs to a governed artifact
 - **WHEN** correction requires implementation, a plan, an accepted specification, an active change, or roadmap mutation
@@ -270,7 +250,7 @@ become a redesign or wholesale migration.
 
 #### Scenario: Standalone edit is mechanical
 - **WHEN** approved standalone work only corrects a typo or unambiguous link
-- **THEN** the governing agent performs the normal self-check without dispatching a Fresh Reader
+- **THEN** the governing agent performs the normal proportional self-check without dispatching an isolated reader
 
 ### Requirement: Comprehension evidence remains proportional and honest
 

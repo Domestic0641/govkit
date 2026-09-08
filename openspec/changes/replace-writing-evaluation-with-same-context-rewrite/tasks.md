@@ -51,3 +51,12 @@
 - [x] 8.1 Run the same-context rewrite over every materially new or revised durable writing target in this delivery, reconcile declared targets with completed rewrites, and route unresolved meaning through the owning workflow before stabilization.
 - [x] 8.2 Run strict OpenSpec validation, direct delta applicability, focused and justified complete tests, managed/generated synchronization, Markdown links and fragments, Pi package/protocol consistency, distribution checks, and `git diff --check`; explain every baseline or new failure.
 - [x] 8.3 Create `evidence.md` with actual Automated Evidence 1–7 observations, stable identities, results, limitations, invalidated or preserved earlier evidence, failure-class distinctions, and the two owner-visible Human Acceptance preparations.
+
+## 9. Change Review correction
+
+- [x] 9.1 Resolve the current unallocated patch candidate through the existing release rules and bind the Pi protocol, adapter, installation guidance, and release tests to the actual latest released predecessor and selected candidate.
+- [x] 9.2 Remove the remaining active Fresh Reader behavior from the complete `change-execution`, `documentation-management`, `change-review`, and `governed-work` delta blocks while preserving every still-valid accepted behavior and scenario.
+- [x] 9.3 Reclassify the four-case fixture test as structural evidence and preserve actual same-context inputs, outputs, reconciliation, retained elements, and unresolved ambiguity for Automated Evidence 2.
+- [ ] 9.4 Record one genuine protected-planning preview during this correction route and one legitimate substantive Explore invocation, or reconstruct trustworthy unchanged evidence; retain the durable multi-document observation and do not manufacture a pseudo-workflow.
+- [x] 9.5 Correct Change Review step numbering, record the unauthorized reviewer-selection result as unusable, and preserve `af8ec32` as provisional evidence plus `2e851ccd15bbb2aacbd505d325d2ce65291d38ab` as the externally reviewed final delivery checkpoint.
+- [x] 9.6 Repeat direct archive applicability for all eleven deltas, strict validation, focused and complete tests, managed/generated synchronization, link and distribution checks, and `git diff --check`; update every Automated Evidence disposition no more strongly than the actual observation.
