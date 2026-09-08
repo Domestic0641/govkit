@@ -358,12 +358,41 @@ explicit decision after the prepared walkthrough.
 Both Human Acceptance labels now pass. The change is reviewed and explicitly
 accepted, but it is not completed or archived by this review record.
 
-## Human Acceptance decisions
+## Interim Human Acceptance decisions before the final owner response
 
 - **Human Acceptance 1 — accepted:** The owner explicitly accepted the revised
   standards architecture and lifecycle responsibility model on 2026-09-08.
 - **Human Acceptance 2 — pending:** The owner requested an explanation of the
   behavioral acceptance decision. No acceptance is inferred.
+
+This interim state was superseded by the later explicit Human Acceptance 2
+decision recorded under `Final Human Acceptance` above.
+
+## Completion result
+
+- **Completion instruction:** The owner directed “Complete” on 2026-09-08
+  after accepting both Human Acceptance labels.
+- **Specification synchronization:** OpenSpec 1.8.0 archived the change with
+  seven requirements added and no modified, removed, or renamed requirements.
+  The accepted capabilities are `change-execution`, `change-initiation`,
+  `change-review`, `governed-review`, `governed-work`, `plan-review`, and
+  `roadmap-development`.
+- **Archive:** The active change moved intact to
+  `openspec/changes/archive/2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/`.
+- **Roadmap:** Item 5 is Done and links to this archive. Item 6 is the single
+  eligible successor and is Ready; the roadmap points to
+  `change-initiate make-retained-testing-and-evidence-proportionate` without
+  starting that work or granting planning authority.
+- **Validation:** `openspec validate --all --strict --json` passed all 20
+  accepted specifications; its only diagnostics were informational notices
+  about existing long requirement text. Focused Item 5, documentation, and
+  roadmap checks passed 28/28. The complete source suite remained 192/193 with
+  only the baseline limitation below. The archived change contains no Markdown
+  links requiring relocation, every roadmap link check passed, and
+  `git diff --check` passed.
+- **Known limitation:** The complete source suite remains 192/193 because the
+  same baseline `pi-isolated-review.test.mjs` temporary fixture cannot resolve
+  `jiti`; completion does not relabel that failure as a pass.
 
 Bounded Plan Review passed after one within-scope coherence correction removed
 remaining shorthand from the design and completed task descriptions. Exact

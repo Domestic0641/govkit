@@ -61,8 +61,8 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5. Simplify proposed solutions and preserve the parent objective
 
-- **Status:** Active.
-- **Change:** [`simplify-proposed-solutions-and-preserve-parent-objective`](../../openspec/changes/simplify-proposed-solutions-and-preserve-parent-objective/proposal.md)
+- **Status:** Done; delivery, review, Human Acceptance, and completion passed.
+- **Change:** [`simplify-proposed-solutions-and-preserve-parent-objective`](../../openspec/changes/archive/2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/proposal.md)
 - **Outcome:** Before substantial scope, protected meaning, architecture, or a roadmap sequence is presented for approval, the producer tests whether a smaller complete solution reaches the owner's objective. Later prerequisites, split work, advisory machinery, and correction growth remain constrained by that parent objective unless the owner explicitly promotes a separate outcome.
 - **Why next:** Testing and CLI work are especially vulnerable to attractive supporting machinery growing beyond the decision it serves.
 - **Dependencies and boundaries:** Depends on Item 4. Adopts [`preserve-objective-hierarchy-across-subordinate-work`](../../improvements/archive/2026-09-06-preserve-objective-hierarchy-across-subordinate-work/improvement.md). Its earlier evidence remains unchanged; the owner's observation that first proposals are often overengineered is new evidence. Use existing Roadmap Develop, Change Initiate, Plan Review, Execute, and Review responsibilities. Do not add an objective database, complexity score, approval phase, universal form, or planning artifact.
@@ -70,7 +70,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 6. Make retained testing and evidence proportionate
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
 - **Dependencies and boundaries:** Depends on Item 4 and may be planned or developed alongside Item 5 when overlap permits. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
@@ -135,6 +135,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`change-review simplify-proposed-solutions-and-preserve-parent-objective`
-after its delivery checkpoint. Item 5 remains Active; this pointer does not
-grant review authority, imply acceptance, or start Items 6–8.
+`change-initiate make-retained-testing-and-evidence-proportionate` for Item 6.
+Item 6 is Ready; this pointer does not grant planning authority or start Items
+6–8.
