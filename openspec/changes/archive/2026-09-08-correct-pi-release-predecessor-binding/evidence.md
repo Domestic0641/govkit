@@ -66,9 +66,9 @@ Broader updater and distribution evidence remains applicable because this change
 
 ## Human Acceptance 1: Patch-release preparation no longer demands a false Pi bump
 
-**Result:** Pending Change Review and owner confirmation.
+**Result:** Passed; explicitly accepted by the owner on 2026-09-08.
 
-The acceptance packet includes the real non-publishing `v1.10.2` candidate result above, its source and manifest identities, the preserved `v1.10.1` Pi identities, and confirmation that no tag or GitHub Release was created. The owner still must confirm that this removes the false Pi-bump burden after independent Change Review.
+After independent Change Review passed, the owner exercised the released updater in `Domestic0641/dagster-etl`. The upgrade selected OSGK release `v1.10.2`, reported Pi compatibility `ready`, retained the Pi extension tag and install specification at `v1.10.1`, and required no Pi action. With that observable result, the owner explicitly directed `Accept. And complete`, confirming that ordinary patch upgrade preparation no longer demands a false Pi bump. The upgrade separately created `Domestic0641/dagster-etl` pull request 8 after the owner confirmed that intended publication action.
 
 ## Change Review
 
@@ -93,4 +93,10 @@ Stage 2 accepts the no-finding result. The implementation adds no operator input
 
 ### Acceptance readiness
 
-The delivery is stable and ready for Human Acceptance 1. Human Acceptance remains pending and is not inferred from the passing review.
+The delivery became stable and ready for Human Acceptance 1 without inferring acceptance from review. The owner subsequently supplied the explicit passing acceptance recorded above.
+
+## Completion
+
+**Result:** Passed on 2026-09-08.
+
+After explicit Human Acceptance 1 and the owner's completion direction, OpenSpec 1.8.0 archived the standalone change as `2026-09-08-correct-pi-release-predecessor-binding`. The structured transaction reported `specsUpdated: false`, consistent with the reviewed `skip_specs: true` classification and absence of delta specifications. No accepted specification, roadmap, link target, release, or publication state changed during completion.
