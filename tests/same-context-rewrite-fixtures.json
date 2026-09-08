@@ -3,7 +3,7 @@
     {
       "id": "dense-passage",
       "input": "Before mutation admission, the workflow must preserve the exact explanation and authority summary while reconciling all affected surfaces.",
-      "expected": "Before the write, keep the full explanation and authority summary, then check every affected surface.",
+      "expected": "Before mutation admission, keep the exact explanation and authority summary, then check every affected surface.",
       "classification": "simplified"
     },
     {

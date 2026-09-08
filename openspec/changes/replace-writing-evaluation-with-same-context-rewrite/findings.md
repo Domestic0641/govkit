@@ -242,3 +242,27 @@ consolidated correction and its one follow-up correction for a newly exposed
 defect. A third correction cycle is prohibited. Human Acceptance is no longer
 ready, and review stops for one owner decision or Governance requalification;
 the returned packet supplies no correction authority.
+
+## Owner-authorized third correction result
+
+The owner waived the convergence limit only for CR-S1-006 and CR-S1-007 and
+authorized Change Update -> Plan Review -> Change Execute -> this originating
+Change Review. No new finding or further correction cycle is admitted by that
+waiver.
+
+- **CR-S1-006:** Resolved. All 21 intended operations are parser-visible.
+  Temporary-copy archive rehearsal applies nine additions, eleven
+  modifications, and one removal; the resulting accepted specifications
+  contain both formerly omitted additions and the corrected `Effective
+  documentation system` requirement without the retired conditional Fresh
+  Reader rule.
+- **CR-S1-007:** Resolved. The dense fixture, actual output, and reconciliation
+  all retain the exact pre-mutation-admission timing. The other three cases are
+  unchanged.
+- **CR-S1-008:** Remains deferred as a separate inherited outcome. Automated
+  Evidence 6 stays limited to the controls actually observed.
+
+The bounded correction introduces no roadmap-layer effect, implementation
+complexity, or new evidence mechanism. No blocking finding remains. Human
+Acceptance 1 and 2 are ready to present again but remain explicit owner
+decisions.

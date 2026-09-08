@@ -250,7 +250,7 @@ the fixture inputs as follows:
 
 | Case | Actual result | Reconciliation |
 | --- | --- | --- |
-| Dense passage | “Before writing, keep the exact explanation and authority summary, then check every affected surface.” | Materially simplified; mutation timing, exact explanation, authority summary, and complete affected-surface check were retained. |
+| Dense passage | “Before mutation admission, keep the exact explanation and authority summary, then check every affected surface.” | Materially simplified; pre-mutation-admission timing, exact explanation, authority summary, and complete affected-surface check were retained. |
 | Necessary technical language | “Run `openspec archive <change-name> --json --yes` exactly once after every completion guard passes.” | Substantially retained because the exact command, single-run condition, and completion guards are required. |
 | Permission or stop | “Do not publish or deploy. Stop if the required permission or safe checkpoint is missing.” | Materially simplified; publish, deploy, permission, checkpoint, and stop remain explicit. |
 | Ambiguous passage | No rewrite applied. | Unresolved: the input does not identify the owner choice, its scope, or the condition under which it applies. Guessing would change authority; the parent workflow must resolve those facts. |
@@ -450,3 +450,56 @@ plan or delivery mutation.
 The corrected plan is coherent, Apply-ready, and stable for this exact
 correction. The owner's authorized sequence permits Change Execute to complete
 tasks 11.1–11.3 and return automatically to the originating Change Review.
+
+## Third correction execution evidence
+
+- **CR-S1-006:** The two ADDED headings are normalized and the Documentation
+  modifications use one parser-visible MODIFIED section. OpenSpec `1.8.0`
+  reports 21 operations. Named checks confirm that the two additions and the
+  `Effective documentation system` replacement are present with their intended
+  scenarios. Direct comparison with the accepted requirements confirms that
+  the replacements preserve existing scenario identities while changing only
+  the reviewed Fresh Reader and same-context rewrite behavior.
+- **CR-S1-007:** The dense fixture and actual recorded output now retain the
+  exact pre-mutation-admission boundary. Its reconciliation names that timing
+  explicitly. The necessary-technical-language, permission/stop, and ambiguity
+  cases are unchanged.
+- **Validation:** Strict OpenSpec validation passes. The focused ownership,
+  rewrite, review-evidence, distribution, and release checks pass. The complete
+  repository suite passes. `git diff --check` passes.
+- **Evidence effect:** Automated Evidence 2, 3, 5, and 7 return to `supported
+  within tested conditions` for the corrected claims. Automated Evidence 6
+  remains narrowed to the controls actually observed and does not claim the
+  inherited 180-second aggregate timer. CR-S1-008 remains a separate outcome.
+- **Acceptance:** Human Acceptance 1 and 2 remain pending until the originating
+  Change Review independently rechecks this bounded correction.
+
+## Third correction bounded Change Review
+
+- **Entry / coverage / mode:** Automatic Execute return; `bounded`;
+  context-integrated Stage 1. The known correction changed only parser-visible
+  delta structure, dense-case fidelity evidence, and their dependent records;
+  no reviewer was selected or dispatched.
+- **Task and validation state:** OpenSpec reports 44/44 nested tasks complete.
+  Strict validation passes. Nineteen focused tests and the complete 211-test
+  suite pass. `git diff --check` passes.
+- **Archive applicability:** A temporary-copy OpenSpec `1.8.0` archive rehearsal
+  applied nine additions, eleven modifications, and one removal. The resulting
+  accepted specifications contain the `governed-work` and `change-review`
+  additions plus the revised `Effective documentation system` requirement;
+  the retired conditional Fresh Reader wording is absent.
+- **Fidelity:** The dense input, actual output, and reconciliation now preserve
+  the pre-mutation-admission condition explicitly. The other three actual
+  rewrite observations are unchanged.
+- **Evidence:** Automated Evidence 2, 3, 5, and 7 are again `supported within
+  tested conditions`. Automated Evidence 1 and 4 remain supported. Automated
+  Evidence 6 remains supported only for the recorded controls and does not
+  claim the inherited aggregate timer.
+- **Limitations:** CR-S1-008 remains a separate inherited outcome. The archive
+  rehearsal used a temporary copy and did not mutate the active change or
+  accepted specifications.
+- **Acceptance:** Human Acceptance 1 and 2 are ready to present again. Neither
+  is inferred.
+
+The authorized third correction is stable. No blocking finding remains, and
+the review returns control for the two explicit Human Acceptance decisions.
