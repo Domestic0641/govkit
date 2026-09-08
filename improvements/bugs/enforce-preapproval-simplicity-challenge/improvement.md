@@ -16,13 +16,22 @@ meaning broader than the evidence required. A general owner question asking
 whether it was the smallest solution surface caused the same agent to narrow
 the proposal before approval.
 
+A second Change Initiate run exposed a broader version of the same defect. Its
+protected-meaning preview named alternatives and called the recommendation the
+smallest complete approach, but compared it only with incomplete partial
+controls or a much larger service. It did not establish the credible minimum
+complete baseline already supported by the governing roadmap. The resulting
+plan absorbed overlapping state records, multi-backend recovery, and full
+cross-platform production acceptance that later review narrowed or returned to
+their existing roadmap owners.
+
 Change Initiate should reliably expose and resolve that comparison itself. An
 owner should not need to know the diagnostic question that activates an
 already-required planning safeguard.
 
 ## Current understanding and evidence
 
-The observed run concerned a narrow release-tool defect. Before presenting its
+The first observed run concerned a narrow release-tool defect. Before presenting its
 first protected-meaning proposal, the agent had inspected:
 
 - the current Change Initiate skill;
@@ -49,6 +58,22 @@ show a credible simpler complete approach when one existed. The applicable
 rules were present and loaded, but the first proposal did not demonstrate that
 they had constrained the result.
 
+The second observation is stronger counterevidence because its planning
+explanation did contain an alternatives section. The problem was not merely
+missing simplicity language: the comparison was vacuous. Terminal-status-only,
+check-only, and ready-manifest-only approaches were plainly incomplete, while a
+persistent publication service or database was plainly larger. Neither side
+tested the recommended plan against a credible smaller complete architecture.
+
+The preceding roadmap review had already assigned canonical publication safety
+to the current item, portable runtime and fast launcher conformance to a later
+item, and final live cutover and recovery proof to another. Independent
+publication logging belonged in the current item. The owner's later request for
+four-environment production acceptance should have triggered a fresh boundary
+comparison and an informed roadmap consequence before that work was absorbed.
+Owner direction remains authoritative, but it does not make the required
+minimum-sufficiency comparison unnecessary.
+
 [Detailed evidence](evidence.md) preserves the sanitized chronology, rule
 applicability, and limitations.
 
@@ -56,10 +81,12 @@ applicability, and limitations.
 
 ### Treat the observation as model variance only
 
-The run used a capable model at low reasoning, which may have increased the
-chance of a shallow comparison. This does not adequately address the defect.
-The Governance Kit promises the behavior, and the owner supplied no new
-technical fact when asking the follow-up question.
+The first run used a capable model at low reasoning, which may have increased
+the chance of a shallow comparison. The second observation does not establish a
+model-level cause. Model variance therefore does not adequately address the
+defect: the Governance Kit promises the behavior, and neither correction
+depended on a new technical fact that made the simpler comparison newly
+possible.
 
 ### Add another reviewer, phase, score, or fixed form
 
@@ -81,6 +108,12 @@ when one exists, it would narrow the proposal before presentation.
 This is the smallest credible corrective direction. It changes the execution
 of an existing decision rather than adding a new simplicity mechanism.
 
+The comparison must also be non-vacuous. A list of partial controls and an
+obviously larger strawman does not establish a minimum complete baseline. The
+producer should identify the smallest credible end-to-end result first, compare
+the recommendation directly with it, and explain any retained additional
+machinery through the existing protected confirmation.
+
 ## Recommendation and likely value
 
 Use a bounded governed correction to make the current pre-approval simplicity
@@ -92,16 +125,30 @@ challenge observable and harder to satisfy ceremonially:
    outcome-to-plan comparisons before protected confirmation, without adding a
    fixed authorization-summary field or another approval.
 3. Require the comparison to reconcile proposed specification,
-   documentation, implementation, and proof effects with authoritative project
-   evidence already inspected. A known contradiction must be resolved before
-   approval is requested.
+   documentation, implementation, architecture, state, compatibility,
+   recovery, and proof effects with authoritative project evidence already
+   inspected. A known contradiction must be resolved before approval is
+   requested.
 4. Keep the explanation proportional: a narrow correction can state briefly
    that accepted behavior is unchanged, documentation is unaffected, and only
    focused implementation and proof remain.
-5. Add regression evidence based on the sanitized release case and one real-use
-   observation showing that a later substantive proposal is narrowed, or
-   justified as already minimum, without an owner prompting the comparison.
-6. Preserve Plan Review's independent challenge as a backstop rather than
+5. Reapply the comparison when owner feedback materially expands proof,
+   compatibility, infrastructure, environment coverage, or roadmap allocation.
+   Classify material additional machinery as necessary now, owned by another
+   roadmap item, or deferred. If the recommendation remains broader than the
+   minimum complete baseline, make that additional complexity and its
+   consequence an explicit decision in the existing confirmation rather than a
+   new approval gate.
+6. Make Plan Review reject an alleged comparison whose alternatives are only
+   obviously incomplete partial controls, an obviously larger strawman, or
+   variants that avoid the material architecture or roadmap-boundary choice.
+7. Add regression evidence based on both sanitized observations: the narrow
+   accepted-behavior case and the canonical-publication/portable-runtime
+   boundary case. Include a positive fixture where additional machinery is
+   genuinely necessary for the complete outcome, plus one real-use observation
+   showing that a later substantive proposal is narrowed or justified as
+   already minimum without an owner prompting the comparison.
+8. Preserve Plan Review's independent challenge as a backstop rather than
    moving the producer's responsibility into review.
 
 The likely value is fewer avoidable specification deltas, documentation edits,
@@ -134,10 +181,18 @@ authorize that work.
 
 ## Boundaries and limitations
 
-- One observed run establishes a real failure but not its frequency across
-  models, reasoning levels, repositories, or change types.
+- Two observed runs establish two forms of the defect but not its frequency
+  across models, reasoning levels, repositories, or change types.
 - The session record proves the visible inputs, inspections, proposals, and
   correction. It does not reveal or justify claims about hidden reasoning.
+- The SharePoint-only backend and exact simplified publication architecture
+  were settled during later owner review. The supported initiation defect is
+  that the producer neither surfaced that consequential choice nor compared a
+  credible single-backend minimum with multi-backend recovery before approval;
+  it is not that the producer was required to guess the later owner decision.
+- Cross-host serialization may be necessary when several processes can reach
+  the canonical destination. The comparison must minimize its protocol and
+  state rather than omit it or mistake a local lock for cross-host protection.
 - The proposal does not prescribe a universal template, checklist artifact,
   score, new skill, new phase, or additional reviewer.
 - It does not require every plan to modify specifications, documentation, or

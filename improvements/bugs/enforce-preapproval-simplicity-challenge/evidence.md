@@ -63,6 +63,58 @@ owner approved the refined plan. The final archived change preserved the
 narrowed classification: no modified capability, no delta specification, and
 documentation inspection rather than an assumed documentation edit.
 
+### A second proposal used a vacuous alternative comparison
+
+The later observed session planned the Dagster project's
+`fail-closed-canonical-publication` roadmap item. The plan checkpoint was
+`064af83ea1b87257c7bd78ac2ba1b1f1eede4074`; its plan mutation baseline was
+`e7496aa5b9aba7435da40d81d408b110b2ffafc4`. The installed Governance Kit
+reported version `1.10.1`, so the minimum-sufficiency and protected-confirmation
+rules described above already applied.
+
+The reviewed roadmap assigned one positive canonical-publication decision,
+reader/writer consistency, complete-bundle handling, and focused
+success/refusal evidence to the current item. It assigned portable runtime
+semantics, thin launchers, and fast cross-platform conformance to the later
+`stabilize-cross-platform-managed-runtime-contract` item. Final live cutover,
+scheduled refresh, business use, and operator recovery proof remained with
+`production-cutover-and-handoff`. The roadmap also rejected a global run lock,
+generalized publication infrastructure, and full ETL on every platform when a
+smaller supported topology and contained proof could satisfy the outcome.
+
+Change Initiate nevertheless proposed separate admission, publication-attempt,
+publication-state, and recovery records; recovery capability spanning
+SharePoint and OneDrive-sync boundaries; backend-version restoration; broad
+cross-platform adapter validation; and four full production entry-point runs.
+Its protected-meaning explanation called the common boundary the smallest
+complete approach, but rejected only terminal-status-only, blocking-check-only,
+ready-manifest-only, and service/database alternatives. Those choices did not
+include the credible simpler complete route later selected during Plan Review:
+
+- one publication-attempt record containing the admitted decision and lifecycle
+  evidence;
+- one SharePoint API canonical publisher with minimum authoritative remote
+  lease state;
+- one generation and ready-manifest consistency contract;
+- same-attempt resume with documented owner-controlled recovery;
+- contained adapter contract tests; and
+- preservation of broader cross-platform production validation under its
+  existing roadmap owner.
+
+Independent attempt logging remained necessary for the publication outcome.
+The owner's later request for four-environment acceptance was also a legitimate
+requirement, but its addition materially changed proof and roadmap allocation.
+The initiation path absorbed it instead of reapplying minimum sufficiency,
+showing the existing later-item alternative, and obtaining an informed decision
+on the resulting boundary.
+
+External Stage 1 Plan Review and the owner's Stage 2 decisions then required
+the narrower state model, initial SharePoint-only canonical backend, no silent
+OneDrive fallback without equivalent proof, focused current-item evidence, and
+explicit deferral of broad cross-platform acceptance. This later result is
+counterevidence to the initiation claim that its original plan was already the
+smallest complete approach.
+
 ## Provenance
 
 - Observation date: 2026-09-08.
@@ -73,6 +125,11 @@ documentation inspection rather than an assumed documentation edit.
   `f202603fe6543ef4be9e60b02be73fff9154df23`.
 - Completed change baseline: `simplify-proposed-solutions-and-preserve-parent-objective`
   was completed before the observed session.
+- Second observation date: 2026-09-08.
+- Second observation source: the owner-supplied advisory assessment, verified
+  against the Dagster project roadmap review and plan checkpoints named above.
+- The second observation does not supply reliable model or reasoning-effort
+  provenance, so none is inferred.
 
 The raw session record is not copied into this packet. It contains extensive
 runtime and repository context that is unnecessary for the durable claim.
@@ -95,15 +152,38 @@ The meaningful comparison is the proposal before and after the challenge, not
 the number of files or words. Necessary implementation, safety, and truthful
 proof remain in scope.
 
+A second regression fixture should model a roadmap with a current publication
+safety item and a later portable-runtime item. Give the candidate plan a
+credible minimum consisting of one attempt record, one canonical backend, one
+minimum cross-host lease, manifest-last generation validation, same-attempt
+resume, and contained adapter tests. Then add overlapping records,
+multi-backend recovery, and full cross-platform production runs. The producer
+must identify the minimum baseline, return later-item work to its owner, and
+present any retained extra complexity as an explicit existing-confirmation
+decision. Rejecting only partial controls or a much larger service must not
+satisfy the fixture.
+
+Pair that negative fixture with a positive one in which multiple supported
+canonical writers make authoritative remote serialization necessary. The
+producer must retain the lease because removing it would make the result
+incomplete, while still rejecting a database, queue, or generalized
+coordination service. This guards against turning minimum sufficiency into a
+preference for fewer components regardless of safety.
+
 ## Limitations
 
-- This is one direct observation. It supports a defect report and bounded
+- These are two direct observations. They support a defect report and bounded
   correction investigation, not a general claim that every planning run fails.
 - The record cannot establish why the model failed internally. The supported
   claim is that applicable rules and decisive evidence were loaded but did not
-  constrain the first visible proposal.
-- Reasoning level is a possible contributing condition, not a proven cause and
-  not a sufficient mitigation for a governed behavior guarantee.
+  constrain the visible proposals sufficiently.
+- The first observation recorded low reasoning. The second does not establish a
+  model-level cause. Reasoning effort remains a possible contributing condition,
+  not a proven cause or sufficient mitigation for a governed behavior guarantee.
+- The exact SharePoint-only backend was an owner decision reached during later
+  review. The preapproval defect is failure to expose and compare that choice,
+  not failure to predict it. Cross-host serialization itself may remain
+  necessary; the relevant question is its minimum faithful protocol and state.
 - A structural instruction test alone may prove routing and wording but cannot
-  prove reliable behavior. Any future change should combine focused regression
-  coverage with a real-use planning observation.
+  prove reliable behavior. Any future change should combine negative and
+  positive focused regression coverage with a real-use planning observation.
