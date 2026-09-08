@@ -106,9 +106,9 @@ target against the stable plan:
   five delivery classifications, read-only routing, and necessary-complexity
   protection.
 - `roadmaps/deterministic-governance-action-packets/roadmap.md` — substantially
-  retained because Item 5B identity, status, and downstream boundaries are
-  protected; only its phase-caused next-action wording changes to Change
-  Review.
+  retained because Item 5B identity, status, sequence, and downstream
+  boundaries are protected; its phase-caused status, concurrency, and
+  next-action wording consistently identify Change Review.
 - `tests/objective-preserving-boundaries-fixtures.json` and
   `tests/objective-preserving-boundaries.test.mjs` — substantially retained as
   terse machine-readable contract fixtures; identifiers and exact source
@@ -228,3 +228,28 @@ Human Acceptance is requested or inferred.
   documentation, and structural checks need repetition after correction.
 - **Acceptance:** Not ready while the finding is open. Human Acceptance 1 and
   Human Acceptance 2 remain pending.
+
+## Change Execute correction for CR5B-S1-01
+
+- **Authority:** The owner authorized only the stale roadmap sentence,
+  affected evidence reconciliation, scoped checks, correction checkpoint, and
+  automatic return to Change Review. No plan, specification, strategic
+  roadmap, Human Acceptance, push, or publication effect was authorized.
+- **Implementation baseline:** Align the one stale concurrency sentence with
+  the already-correct Item 5B status and canonical next-action pointer. No new
+  abstraction, state, mechanism, or broader roadmap rewrite is needed.
+- **Reconciliation:** The roadmap now says Item 5B's completed delivery awaits
+  Change Review and still precedes Item 6. The earlier rewrite record now names
+  the complete affected passage set: status, concurrency, and next action.
+  Item identity, objective, sequence, dependencies, boundaries, and later-item
+  state remain unchanged.
+- **Evidence scope:** The correction changes only lifecycle wording and its
+  evidence description. Existing implementation, specification, fixture, and
+  complete-suite results remain applicable; only affected roadmap,
+  documentation, structural, strict-validation, and diff checks are repeated.
+- **Result:** The focused roadmap, project-evidence, documentation,
+  documentation-consumer, objective-boundary, and same-context rewrite set
+  passed 21/21. Strict OpenSpec validation passed 1/1 with no issues, and
+  `git diff --check` passed.
+- **Acceptance:** Independent bounded Change Review remains required. Human
+  Acceptance 1 and Human Acceptance 2 remain pending.

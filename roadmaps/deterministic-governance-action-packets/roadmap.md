@@ -113,7 +113,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ## Concurrency and dependency order
 
-Items 4, 5, and 5A are complete. Item 5B comes next and its complete plan awaits Plan Review. Item 5B precedes Item 6. After the applicable dependencies are available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
+Items 4, 5, and 5A are complete. Item 5B comes next, and its completed delivery awaits Change Review. Item 5B precedes Item 6. After the applicable dependencies are available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
