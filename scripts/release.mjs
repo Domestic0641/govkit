@@ -34,17 +34,20 @@ export function calculateReleaseSuggestions(base) {
 
 export function suggestReleaseTags({ git = executeGit } = {}) {
   const remote = `https://github.com/${REPOSITORY}.git`;
-  const output = git(['ls-remote', '--tags', '--refs', remote]);
-  const tags = output.split(/\r?\n/u)
-    .map((line) => line.trim().split(/\s+/u)[1]?.replace('refs/tags/', ''))
-    .filter((tag) => /^v\d+\.\d+\.\d+$/u.test(tag));
+  const output = git(['ls-remote', '--tags', remote]);
+  const refs = new Map(output.split(/\r?\n/u).map((line) => line.trim().split(/\s+/u)).filter(([, ref]) => ref).map(([object, ref]) => [ref, object]));
+  const tags = [...refs.entries()]
+    .filter(([ref]) => /^refs\/tags\/v\d+\.\d+\.\d+$/u.test(ref))
+    .map(([ref, object]) => ({ tag: ref.replace('refs/tags/', ''), commit: refs.get(`${ref}^{}`) ?? object }));
   if (!tags.length) throw Object.assign(new Error('canonical-release-tag-missing'), { code: 'canonical-release-tag-missing' });
   tags.sort((left, right) => {
-    const a = left.slice(1).split('.').map(Number);
-    const b = right.slice(1).split('.').map(Number);
+    const a = left.tag.slice(1).split('.').map(Number);
+    const b = right.tag.slice(1).split('.').map(Number);
     return b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
   });
-  return { status: 'release-tag-suggestions', repository: REPOSITORY, base: tags[0], suggestions: calculateReleaseSuggestions(tags[0]), published: false };
+  const predecessor = tags[0];
+  if (!/^[0-9a-f]{40}$/u.test(predecessor.commit)) throw Object.assign(new Error('canonical-release-commit-invalid'), { code: 'canonical-release-commit-invalid' });
+  return { status: 'release-tag-suggestions', repository: REPOSITORY, base: predecessor.tag, predecessor, suggestions: calculateReleaseSuggestions(predecessor.tag), published: false };
 }
 
 export function selectSuggestedTag(suggestions, releaseType) {
@@ -52,6 +55,14 @@ export function selectSuggestedTag(suggestions, releaseType) {
     throw Object.assign(new Error('invalid-release-type'), { code: 'invalid-release-type' });
   }
   return suggestions[releaseType];
+}
+
+export async function buildCandidate(root, output, tag, selection, { build = buildReleaseBundle } = {}) {
+  return build(root, resolve(output), {
+    tag,
+    predecessorTag: selection.predecessor.tag,
+    predecessorCommit: selection.predecessor.commit,
+  });
 }
 
 export async function terminalReleaseType() {
@@ -108,15 +119,15 @@ async function main() {
   const outputIndex = args.indexOf('--output');
   const output = outputIndex >= 0 ? args[outputIndex + 1] : 'dist/osgk-release.tar.gz';
   if (releaseTypes.length > 1 || (tag && releaseTypes.length)) throw Object.assign(new Error('ambiguous-release-selection'), { code: 'ambiguous-release-selection' });
+  const selection = suggestReleaseTags();
   if (!tag) {
-    const selection = suggestReleaseTags();
     process.stdout.write(`Version choices\ncanonical ${selection.base}\npatch ${selection.suggestions.patch}\nminor ${selection.suggestions.minor}\nmajor ${selection.suggestions.major}\n`);
     const releaseType = releaseTypes[0] ?? await terminalReleaseType();
     if (!releaseType) throw Object.assign(new Error('release-type-required'), { code: 'release-type-required' });
     tag = selectSuggestedTag(selection.suggestions, releaseType);
     process.stdout.write(`Selected ${releaseType}: ${tag}\n`);
   }
-  const { bundleSha256, manifestSha256, compatibilityCount, manifest } = await buildReleaseBundle(process.cwd(), resolve(output), { tag });
+  const { bundleSha256, manifestSha256, compatibilityCount, manifest } = await buildCandidate(process.cwd(), output, tag, selection);
   const candidate = { status: 'candidate-built', repository: REPOSITORY, tag, sourceCommit: manifest.release.sourceCommit, output: resolve(output), bundleSha256, manifestSha256, compatibilityCount, published: false };
   let sourceVerified = false;
   if (!args.includes('--publish')) {

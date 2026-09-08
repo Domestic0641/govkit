@@ -1,16 +1,28 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
-import { compatibilityManifest, currentReleaseManifest, SUPPORTED_PRETAG_SOURCES, SUPPORTED_TAGS, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
-import { calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
+import { buildReleaseBundle, compatibilityManifest, currentReleaseManifest, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
+import { buildCandidate, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
+  assert.deepEqual(SUPPORTED_COMPATIBILITY_TAGS, [
+    'v0.3.0', 'v0.4.0', 'v0.5.0', 'v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.2.0', 'v1.3.0', 'v1.4.0',
+    'v1.5.0', 'v1.5.1', 'v1.5.2', 'v1.5.3', 'v1.5.4', 'v1.6.0', 'v1.6.1', 'v1.6.2', 'v1.7.0',
+    'v1.8.0', 'v1.8.1', 'v1.8.2', 'v1.9.0', 'v1.9.1', 'v1.9.2', 'v1.9.3', 'v1.9.4', 'v1.9.5', 'v1.9.6', 'v1.9.7',
+  ]);
+  assert.deepEqual(SUPPORTED_PRETAG_SOURCES, [
+    'a893484a8bb4a88b427b722dde9ab64fd0b5aa12',
+    '92e7de84c4ecc36d3c4f617346e5fbc816edc1e8',
+    'ea1847e349ae540bc2b724ea8c759840e93134f6',
+  ]);
   const first = supportedCompatibilityCatalog(process.cwd());
   const second = supportedCompatibilityCatalog(process.cwd());
-  assert.equal(first.tagged.length, SUPPORTED_TAGS.length);
+  assert.equal(first.tagged.length, SUPPORTED_COMPATIBILITY_TAGS.length);
   assert.deepEqual(first, second);
   const sources = new Set(first.manifests.map(({ sourceCommit }) => sourceCommit));
   for (const source of SUPPORTED_PRETAG_SOURCES) assert.ok(sources.has(source));
@@ -78,11 +90,13 @@ test('release command suggests patch minor and major tags from the latest canoni
     `${'a'.repeat(40)}\trefs/tags/v1.9.7`,
     `${'b'.repeat(40)}\trefs/tags/v2.0.0-beta.1`,
     `${'c'.repeat(40)}\trefs/tags/v1.10.0`,
+    `${'d'.repeat(40)}\trefs/tags/v1.10.0^{}`,
     '',
   ].join('\n') }), {
     status: 'release-tag-suggestions',
     repository: 'Domestic0641/openspec-governance-kit',
     base: 'v1.10.0',
+    predecessor: { tag: 'v1.10.0', commit: 'd'.repeat(40) },
     suggestions: { patch: 'v1.10.1', minor: 'v1.11.0', major: 'v2.0.0' },
     published: false,
   });
@@ -94,10 +108,44 @@ test('release command suggests patch minor and major tags from the latest canoni
   assert.throws(() => selectSuggestedTag({}, 'other'), /invalid-release-type/u);
 });
 
+test('prompted and explicit candidates propagate the canonical predecessor identity', async () => {
+  const selection = {
+    predecessor: { tag: 'v1.10.1', commit: 'a'.repeat(40) },
+    suggestions: { patch: 'v1.10.2' },
+  };
+  const calls = [];
+  const build = async (...args) => { calls.push(args); return {}; };
+  await buildCandidate('/repo', 'candidate.tar.gz', selectSuggestedTag(selection.suggestions, 'patch'), selection, { build });
+  await buildCandidate('/repo', 'candidate.tar.gz', 'v1.10.2', selection, { build });
+  assert.deepEqual(calls.map(([, , options]) => options), [
+    { tag: 'v1.10.2', predecessorTag: 'v1.10.1', predecessorCommit: 'a'.repeat(40) },
+    { tag: 'v1.10.2', predecessorTag: 'v1.10.1', predecessorCommit: 'a'.repeat(40) },
+  ]);
+  assert.equal(SUPPORTED_COMPATIBILITY_TAGS.includes(selection.predecessor.tag), false);
+});
+
 test('current release builder enforces Pi surface identity only when that surface changed', () => {
-  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessor: 'HEAD', candidateTag: 'v2.0.0' }).changed, false);
-  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessor: 'v1.10.0', candidateTag: 'v1.10.1' }).changed, true);
-  assert.throws(() => validatePiReleaseBinding(process.cwd(), { predecessor: 'v1.10.0', candidateTag: 'v2.0.0' }), /pi-release-binding-mismatch/u);
+  const v1101 = execFileSync('git', ['rev-parse', 'v1.10.1^{commit}'], { encoding: 'utf8' }).trim();
+  const v1100 = execFileSync('git', ['rev-parse', 'v1.10.0^{commit}'], { encoding: 'utf8' }).trim();
+  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.1', predecessorCommit: v1101, candidateTag: 'v1.10.2' }).changed, false);
+  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v1.10.1' }).changed, true);
+  assert.throws(() => validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v2.0.0' }), /pi-release-binding-mismatch/u);
+});
+
+test('release builder rejects invalid predecessor identities before writing a bundle', async () => {
+  const v1100 = execFileSync('git', ['rev-parse', 'v1.10.0^{commit}'], { encoding: 'utf8' }).trim();
+  const v1101 = execFileSync('git', ['rev-parse', 'v1.10.1^{commit}'], { encoding: 'utf8' }).trim();
+  const cases = [
+    [{}, 'pi-predecessor-required'],
+    [{ predecessorTag: 'latest', predecessorCommit: v1101 }, 'pi-predecessor-invalid'],
+    [{ predecessorTag: 'v9.9.9', predecessorCommit: 'f'.repeat(40) }, 'pi-predecessor-unresolved'],
+    [{ predecessorTag: 'v1.10.1', predecessorCommit: v1100 }, 'pi-predecessor-mismatch'],
+  ];
+  for (const [predecessor, code] of cases) {
+    const output = join(tmpdir(), `osgk-${code}-${process.pid}.tar.gz`);
+    await assert.rejects(buildReleaseBundle(process.cwd(), output, { tag: 'v1.10.2', ...predecessor }), (error) => error.code === code);
+    assert.equal(existsSync(output), false);
+  }
 });
 
 test('Linux and Windows launchers forward to the same Node entry points', () => {

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { BEGIN_MARKER, COMPATIBILITY_SCHEMA, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, sha256, validateReleaseManifest } from '../.openspec-kit/bin/osgk-updater.mjs';
 
-export const SUPPORTED_TAGS = [
+export const SUPPORTED_COMPATIBILITY_TAGS = [
   'v0.3.0', 'v0.4.0', 'v0.5.0', 'v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.2.0', 'v1.3.0', 'v1.4.0',
   'v1.5.0', 'v1.5.1', 'v1.5.2', 'v1.5.3', 'v1.5.4', 'v1.6.0', 'v1.6.1', 'v1.6.2', 'v1.7.0',
   'v1.8.0', 'v1.8.1', 'v1.8.2', 'v1.9.0', 'v1.9.1', 'v1.9.2', 'v1.9.3', 'v1.9.4', 'v1.9.5', 'v1.9.6', 'v1.9.7',
@@ -31,18 +31,29 @@ function blob(root, commit, path) { return run(root, ['show', `${commit}:${path}
 
 const PI_SURFACES = ['package.json', '.openspec-kit/pi/package/extensions'];
 
-export function validatePiReleaseBinding(root, { predecessor = SUPPORTED_TAGS.at(-1), candidateTag, sourceCommit = 'HEAD' } = {}) {
+function validatePredecessorIdentity(root, predecessorTag, predecessorCommit) {
+  if (predecessorTag === undefined || predecessorCommit === undefined) throw coded('pi-predecessor-required');
+  if (!/^v\d+\.\d+\.\d+$/u.test(predecessorTag) || !/^[0-9a-f]{40}$/u.test(predecessorCommit)) throw coded('pi-predecessor-invalid');
+  const commit = run(root, ['cat-file', '-e', `${predecessorCommit}^{commit}`], true);
+  const tag = run(root, ['rev-parse', '--verify', `${predecessorTag}^{commit}`], true);
+  if (commit.status !== 0 || tag.status !== 0) throw coded('pi-predecessor-unresolved', { predecessorTag, predecessorCommit });
+  const localCommit = tag.stdout.toString('utf8').trim();
+  if (localCommit !== predecessorCommit) throw coded('pi-predecessor-mismatch', { predecessorTag, predecessorCommit, localCommit });
+}
+
+export function validatePiReleaseBinding(root, { predecessorTag, predecessorCommit, candidateTag, sourceCommit = 'HEAD' } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(candidateTag ?? '')) throw coded('release-tag-required');
-  const changed = text(root, ['diff', '--name-only', predecessor, sourceCommit, '--', ...PI_SURFACES]).split(/\r?\n/u).filter(Boolean);
-  if (!changed.length) return { changed: false, candidateTag, predecessor };
+  validatePredecessorIdentity(root, predecessorTag, predecessorCommit);
+  const changed = text(root, ['diff', '--name-only', predecessorCommit, sourceCommit, '--', ...PI_SURFACES]).split(/\r?\n/u).filter(Boolean);
+  if (!changed.length) return { changed: false, candidateTag, predecessorTag, predecessorCommit };
   const protocol = JSON.parse(blob(root, sourceCommit, '.openspec-kit/config/pi-isolated-review-protocol.json').toString('utf8'));
   const extension = blob(root, sourceCommit, '.openspec-kit/pi/package/extensions/index.ts').toString('utf8');
   const selfTag = /const PLUGIN_TAG = "(v\d+\.\d+\.\d+)";/u.exec(extension)?.[1];
   const expectedInstallSpec = `${protocol?.plugin?.source}@${candidateTag}`;
   if (protocol?.plugin?.tag !== candidateTag || protocol?.plugin?.installSpec !== expectedInstallSpec || selfTag !== candidateTag) {
-    throw coded('pi-release-binding-mismatch', { candidateTag, predecessor, protocolTag: protocol?.plugin?.tag, selfTag });
+    throw coded('pi-release-binding-mismatch', { candidateTag, predecessorTag, predecessorCommit, protocolTag: protocol?.plugin?.tag, selfTag });
   }
-  return { changed: true, candidateTag, predecessor };
+  return { changed: true, candidateTag, predecessorTag, predecessorCommit };
 }
 
 function listedAt(root, commit) {
@@ -108,8 +119,8 @@ export function compatibilityManifest(root, sourceCommit) {
 }
 
 export function supportedCompatibilityCatalog(root) {
-  const sourceCommits = text(root, ['rev-parse', ...SUPPORTED_TAGS.map((tag) => `${tag}^{commit}`)]).split(/\r?\n/u);
-  const tagged = SUPPORTED_TAGS.map((tag, index) => ({ tag, sourceCommit: sourceCommits[index] }));
+  const sourceCommits = text(root, ['rev-parse', ...SUPPORTED_COMPATIBILITY_TAGS.map((tag) => `${tag}^{commit}`)]).split(/\r?\n/u);
+  const tagged = SUPPORTED_COMPATIBILITY_TAGS.map((tag, index) => ({ tag, sourceCommit: sourceCommits[index] }));
   const identities = [...new Set([...tagged.map(({ sourceCommit }) => sourceCommit), ...SUPPORTED_PRETAG_SOURCES])];
   const key = `${resolve(root)}\0${identities.join('\0')}`;
   if (!catalogCache.has(key)) catalogCache.set(key, { tagged, manifests: identities.map((commit) => compatibilityManifest(root, commit)) });
@@ -156,10 +167,10 @@ async function archivePaths(root, directory = '') {
   return paths;
 }
 
-export async function buildReleaseBundle(root, output, { tag, sourceCommit } = {}) {
+export async function buildReleaseBundle(root, output, { tag, sourceCommit, predecessorTag, predecessorCommit } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(tag ?? '')) throw coded('release-tag-required');
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
-  validatePiReleaseBinding(root, { candidateTag: tag, sourceCommit: commit });
+  validatePiReleaseBinding(root, { candidateTag: tag, sourceCommit: commit, predecessorTag, predecessorCommit });
   const dirty = run(root, ['status', '--porcelain=v1', '--', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).stdout.toString('utf8').trim();
   if (dirty) throw coded('release-source-dirty');
   const staging = await mkdtemp(join(tmpdir(), 'osgk-release-staging-'));
@@ -186,8 +197,8 @@ export async function buildReleaseBundle(root, output, { tag, sourceCommit } = {
 }
 
 async function main() {
-  const [tag, output = 'dist/osgk-release.tar.gz'] = process.argv.slice(2);
-  const result = await buildReleaseBundle(process.cwd(), output, { tag });
+  const [tag, predecessorTag, predecessorCommit, output = 'dist/osgk-release.tar.gz'] = process.argv.slice(2);
+  const result = await buildReleaseBundle(process.cwd(), output, { tag, predecessorTag, predecessorCommit });
   process.stdout.write(`${JSON.stringify({ output: result.output, bundleSha256: result.bundleSha256, manifestSha256: result.manifestSha256, compatibilityCount: result.compatibilityCount }, null, 2)}\n`);
 }
 
