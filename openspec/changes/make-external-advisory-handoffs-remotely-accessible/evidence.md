@@ -119,3 +119,102 @@ owner acceptance was performed during Execute. The local Git fixture proves
 the representative Git mechanics and fail-closed conditions only; Change
 Review must independently assess the delivered guidance and present Human
 Acceptance 1.
+
+## Change Review evidence
+
+### External Stage 1 composition
+
+- **Source:** Owner-supplied External Governed Work Packet for Change Review
+  Stage 1, inspecting published checkpoint
+  `ad2875cd6e85ded644424d4b9216b8055d1be5e8` against stable Plan Review
+  checkpoint `d405c630d43435d00fd5fca03e38cba08f474b52`.
+- **Applicability:** The published branch and the dedicated clean worktree both
+  resolve to the inspected checkpoint. The packet identifies the correct
+  repository, target, workflow, procedure, skill, eligible read-only work,
+  evidence, limitations, unresolved matters, local checks, and unavailable
+  authority. It is composed as human-entry, context-integrated Stage 1 work;
+  it is not an internally isolated reviewer result.
+- **Preserved limitation:** The external reviewer could inspect repository
+  state but could not rerun local commands, inspect shell history or local
+  authentication, or independently establish the owner-reported Luna xhigh
+  identity. Its model assessment has no lifecycle or model-selection authority.
+
+### Current local and runtime checks
+
+- `node .openspec-kit/bin/openspec-preflight.mjs --change
+  make-external-advisory-handoffs-remotely-accessible` passed with exact
+  `@fission-ai/openspec@1.8.0`, healthy Doctor status, the `spec-driven`
+  schema, and no context ambiguity.
+- `openspec status --change
+  make-external-advisory-handoffs-remotely-accessible --json` reported every
+  planning artifact complete.
+- `openspec instructions apply --change
+  make-external-advisory-handoffs-remotely-accessible --json` reported 11 of
+  11 tasks checked complete. Review found the Task 3.2, 3.4, and 3.5 evidence
+  gaps recorded in `findings.md`; CLI task state is therefore not sufficient
+  proof of completion.
+- `git ls-remote origin
+  refs/heads/change/make-external-advisory-handoffs-remotely-accessible`
+  resolved the published ref to exact checkpoint `ad2875cd6e85ded644424d4b9216b8055d1be5e8`.
+- The dedicated review worktree was clean before review-record mutation.
+
+### Differing-endpoint reproduction
+
+A temporary source repository used two different bare repositories as
+`origin`'s fetch and push endpoints. The same checkpoint was first made
+available in the fetch repository, then `git push origin` updated the separate
+push repository. `git ls-remote origin refs/heads/review` returned the matching
+checkpoint from the fetch repository. This demonstrates that the delivered
+push-then-`ls-remote` sequence can report success without verifying the
+repository that received the push. The reproduction used local filesystem
+remotes and did not exercise credentials, provider policy, or network races.
+
+**Result:** Automated Evidence 1 is supported within the original fixture's
+matching-endpoint conditions and contradicted as proof of the complete
+destination-safety boundary.
+
+### Overlap recheck
+
+- Compared `d405c630...ad2875cd` for this delivery with
+  `5848a104...2e851ccd` for
+  `replace-writing-evaluation-with-same-context-rewrite`.
+- Nine paths overlap, including Governance, the managed block, five workflow
+  skills, and this change's task ledger.
+- `git merge-tree --write-tree ad2875cd 2e851ccd` produced combined tree
+  `afb93beadecb55faa64b9e09291d4bafb10f2e02` without a textual conflict.
+  Focused inspection found additive publication-authority and communication-
+  rewrite changes in sampled shared passages.
+
+**Result:** Current mechanical mergeability is supported, but the claim that
+the approved pre-execution write-set and assumption-separability gate passed is
+inconclusive. A clean staging boundary is not proof of that gate, and this
+later check cannot establish its timing.
+
+### Validation and archive applicability
+
+- `node --test tests/external-governed-work.test.mjs
+  tests/documentation-consumer-references.test.mjs
+  tests/simple-communication-ownership.test.mjs
+  tests/distribution-boundary.test.mjs tests/osgk-release-bundle.test.mjs`
+  passed 24 tests with 0 failures.
+- `openspec validate make-external-advisory-handoffs-remotely-accessible
+  --type change --strict --json` returned `valid: true` with no issues.
+- `openspec show make-external-advisory-handoffs-remotely-accessible --json
+  --deltas-only` reported one `MODIFIED` `governed-work` requirement. Direct
+  comparison confirmed that all 12 accepted scenarios remain in the delta and
+  that three reviewed publication/direction scenarios are added.
+- `git diff --check` passed before review-record mutation.
+
+**Results:** Automated Evidence 2 is supported within its structural tested
+conditions. Automated Evidence 3 and delta archive applicability are supported
+within the rerun local conditions. Passing checks do not resolve the behavioral
+and evidence-integrity findings.
+
+### Human Acceptance 1
+
+The returned external review supports one planned sub-observation: an external
+agent inspected the exact published checkpoint. The intentionally ambiguous-
+request observation and explicit owner acceptance remain absent. The supplied
+successful outbound response also included narration before the handoff,
+contrary to the complete-response contract. Human Acceptance 1 is therefore
+pending and is not open until the blocking correction batch passes review.
