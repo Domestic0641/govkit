@@ -20,8 +20,9 @@
 
 ## Checkpoint overlap recheck
 
-- **Observed state:** The selected advisory worktree remains uncommitted,
-  unstaged, and contains only this change's scoped edits. The dependent
+- **Observed state:** The selected advisory worktree has its first execute
+  working checkpoint at `b795ef26e4e3a09bad061f0ecf63c24432668bf5` with only
+  this change's scoped edits. The dependent
   worktree's source changes are captured in its committed execution
   checkpoint `2e851ccd15bbb2aacbd505d325d2ce65291d38ab`.
 - **Boundary:** The two changes share several protected source paths in their
@@ -78,11 +79,27 @@ from this same-context evaluation.
 
 ## Automated Evidence 3: guidance and release consistency
 
-- **Status:** In progress until the canonical release bundle is rebuilt from a
-  clean execution checkpoint.
-- **Required final checks:** Focused advisory tests, affected documentation and
-  ownership tests, distribution and release-bundle tests, strict OpenSpec
-  validation, canonical bundle rebuild, and `git diff --check`.
+- **Commands:**
+  `node --test tests/external-governed-work.test.mjs
+  tests/documentation-consumer-references.test.mjs
+  tests/simple-communication-ownership.test.mjs
+  tests/distribution-boundary.test.mjs tests/osgk-release-bundle.test.mjs`,
+  `openspec validate make-external-advisory-handoffs-remotely-accessible
+  --type change --strict --json`, and `git diff --check`.
+- **Observed results:** 24 tests passed, 0 failed; strict OpenSpec validation
+  returned `valid: true` with no issues; diff checking passed.
+- **Canonical bundle:**
+  `node scripts/osgk-release-bundle.mjs v1.10.1 dist/osgk-release.tar.gz`
+  passed from clean managed source checkpoint
+  `b795ef26e4e3a09bad061f0ecf63c24432668bf5` and produced
+  `bundleSha256=dd9a98c9e6e115c199588e2bc1877b5dbd11bda26d372d048302c533288776c6`,
+  `manifestSha256=9e9faf93d4056d974da13a9aa787c70ea38d36647a44ae3ac5fa88ae04cd8604`,
+  with 31 compatibility manifests. The archive is a package dependency on
+  that immutable source checkpoint; it will be preserved with the final
+  evidence successor rather than rebuilt from a changed source identity.
+- **Result:** Revised guidance, ownership, distribution, release-bundle, and
+  strict validation checks are complete. The local bundle uses only committed
+  managed source and did not incorporate the unrelated `main` archive dirt.
 
 ## Primary real-use workflow and Human Acceptance 1
 
