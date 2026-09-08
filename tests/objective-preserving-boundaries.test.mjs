@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const fixtures = JSON.parse(await readFile(new URL('./objective-preserving-boundaries-fixtures.json', import.meta.url), 'utf8'));
@@ -8,6 +8,7 @@ test('actual instruction contracts cover every representative decision', async (
   for (const fixture of fixtures) {
     const source = (await readFile(fixture.source, 'utf8')).replace(/\s+/gu, ' ');
     for (const concept of fixture.concepts) assert.ok(source.includes(concept), `${fixture.name}: missing ${concept}`);
+    assert.match(fixture.claim, /\S/u, `${fixture.name}: missing bounded claim`);
   }
 });
 
@@ -26,19 +27,29 @@ test('canonical ownership is complete and lifecycle consumers stay thin', async 
   ]);
 
   assert.match(boundaries, /^### Keep supporting work tied to the objective that needs it$/mu);
+  assert.match(boundaries, /OBJECTIVE -> BASELINE -> CHALLENGE ->\s+RECONCILE/u);
+  assert.match(boundaries.replace(/\s+/gu, ' '), /necessary now, owned elsewhere, optional and deferred, or a separate consequential outcome/u);
   assert.match(boundaries, /Making supporting work its own outcome is a different decision/u);
   assert.match(boundaries, /Consider the combined effect of corrections/u);
   for (const consumer of [research, planning, roadmaps, review]) assert.match(consumer, /change-boundaries\.md/u);
   for (const consumer of [initiate, planReview, execute, changeReview]) assert.match(consumer, /objective|outcome|combined effect/u);
 });
 
-test('the change introduces no objective registry, score, service, or new gate', async () => {
-  const paths = [
-    '.openspec-kit/standards/change-boundaries.md',
-    '.openspec-kit/standards/planning-and-exploration.md',
-    '.openspec-kit/standards/research-and-decisions.md',
-    '.openspec-kit/standards/roadmaps.md'
+test('the contract adds no semantic judge or prohibited governance machinery', async () => {
+  const prohibitedPaths = [
+    '.agents/skills/osgk-minimum-sufficiency',
+    '.openspec-kit/bin/minimum-sufficiency.mjs',
+    '.openspec-kit/config/minimum-sufficiency.json',
+    'tests/minimum-sufficiency-scorer.mjs'
   ];
-  const joined = (await Promise.all(paths.map(path => readFile(path, 'utf8')))).join('\n');
-  assert.doesNotMatch(joined, /objective (?:registry|score|service)|new approval gate/iu);
+  for (const path of prohibitedPaths) {
+    await assert.rejects(access(path), `${path}: prohibited machinery exists`);
+  }
+});
+
+test('fixtures state only the published instruction-contract claim', () => {
+  for (const fixture of fixtures) {
+    assert.doesNotMatch(fixture.claim, /universal agent|guarantees every|proves all/iu);
+    assert.ok(!('expectedDecision' in fixture), `${fixture.name}: fixture must not implement a semantic judge`);
+  }
 });

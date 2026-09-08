@@ -93,12 +93,17 @@ with these exact values:
    runs Change Update and returns to Plan Review before execution resumes.
 2. Follow upstream Apply through every approved implementation,
    documentation, cleanup, validation, evidence, and ledger task.
-3. Choose the minimum sufficient implementation that completely satisfies the
-   stable plan. Remove unnecessary implementation complexity, generality,
-   redundancy, and unrelated work, but do not omit or redefine an approved
+3. For each material implementation addition, apply Change Boundaries' plan-
+   relative BASELINE -> CHALLENGE -> RECONCILE procedure. Compare it with the
+   smallest credible implementation that completely satisfies the stable
+   reviewed plan. Remove unnecessary implementation complexity, generality,
+   redundancy, and unrelated work. Do not add state or coordination when the
+   existing implementation boundary already satisfies the plan. When the plan
+   requires such a mechanism, retain its smallest sufficient form with a
+   concrete plan-relative reason. Do not omit or redefine an approved
    requirement, task, safeguard, document, or proof obligation. Route a real
-   plan contradiction through Change Update rather than silently re-scoping
-   delivery.
+   plan contradiction through Plan Review Stage 2 -> Change Update -> Plan
+   Review rather than silently re-scoping delivery.
    Consider the combined effect of corrections. If a series of fixes would
    materially change the approved architecture, infrastructure, permissions,
    responsibilities, operating burden, or maintenance—or no longer clearly

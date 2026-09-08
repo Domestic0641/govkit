@@ -136,10 +136,16 @@ with these exact values:
    mapped mechanism is unavailable, stop with the frozen manual packet and
    later validate its returned identity and output contract. The reviewer
    remains read-only and one-shot.
-4. Apply the shared Stage 1 inspection checklist. Check that the proposed change
-   outcome serves the roadmap or standalone objective, that the proposed plan
-   serves that outcome, and that a credible simpler complete approach was
-   considered. Also check whether supporting work has lost the original
+4. Apply the shared Stage 1 inspection checklist. Independently challenge the
+   producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both
+   the proposed outcome and complete plan. Reject objective drift, a bare
+   minimality conclusion, alternatives that are all incomplete or obviously
+   oversized, later-item absorption without repeated reconciliation, and any
+   retained material complexity without a concrete current justification.
+   Preserve complexity required for the complete outcome, safeguards,
+   delivery, compatibility, migration, recovery, documentation, or truthful
+   proof; fewer files, tasks, tests, components, or words is not sufficient by
+   itself. Also check whether supporting work has lost the original
    objective's requirements, is being treated as its own outcome without useful
    value now and owner approval, or has become mandatory without reviewed need;
    and whether a series of fixes would change the approved plan. Use Change

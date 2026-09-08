@@ -134,17 +134,27 @@ authority declaration, scaffold, or artifact mutation.
    smallest sufficient research course.
 5. Develop the proposed planning meaning in conversation. Distinguish direct
    evidence, assumptions, recommendations, uncertainty, and unresolved owner
-   decisions. Apply Change Boundaries at both initiation-owned decisions:
-   compare the roadmap or standalone objective with the proposed change
-   outcome, then compare that outcome with the proposed plan. Before asking for
-   approval, show a credible simpler approach when it can still deliver the
-   complete outcome, retain all necessary work and safeguards, and exclude
-   optional machinery. When supporting work needs a separate change for a
+   decisions. Before asking for confirmation, apply Change Boundaries' complete
+   OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE procedure first to the
+   roadmap or standalone objective and proposed change outcome, then to that
+   outcome and the proposed plan. Establish credible smallest-complete outcome
+   and plan baselines; do not substitute incomplete controls or an obviously
+   oversized service, database, framework, registry, or platform. Remove or
+   route unsupported work, and name the concrete current reason for every
+   material complexity retained. Repeat the affected comparison whenever later
+   feedback or evidence materially expands the outcome or plan before
+   confirmation. When accepted requirements already define the intended
+   behavior, treat a violating implementation as restoration and remove
+   unsupported specification or documentation effects without waiting for an
+   owner simplicity prompt. When supporting work needs a separate change for a
    material delivery reason, record the original objective and discovery reason
    in the proposal and explain in the design why separate delivery is needed
    and which original requirements still apply. Treat it as its own outcome
    only when it provides useful value now and the owner explicitly approves it.
-   Do not scaffold or write planning artifacts yet.
+   Do not scaffold or write planning artifacts yet. Complete this planning
+   reconciliation before invoking same-context rewrite for the protected-
+   meaning preview; rewriting communicates the settled decision and does not
+   establish minimum sufficiency.
 
 ## Confirm the protected planning meaning
 

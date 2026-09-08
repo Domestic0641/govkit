@@ -78,7 +78,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5B. Enforce the minimum-sufficiency challenge before and through delivery
 
-- **Status:** Active; its complete plan now awaits Plan Review because Item 5A is Done.
+- **Status:** Active; delivery now awaits Change Review.
 - **Outcome:** Restore Item 5's existing safeguard so OSGK chooses and preserves the smallest complete solution to the governing objective. Change Initiate challenges both the proposed outcome and plan before confirmation; Plan Review independently checks that comparison; Change Execute challenges material implementation overbuild within the reviewed plan; and Change Review rejects unjustified lasting complexity.
 - **Why here:** Two observed initiation runs passed the installed Item 5 rule without a credible minimum-complete comparison. Correcting the regression before Item 6 prevents proportional-evidence planning from absorbing work that belongs to another objective or later roadmap item.
 - **Dependencies and boundaries:** Depends on completed Item 5 and on Item 5A before activation. Adopts [`enforce-preapproval-simplicity-challenge`](../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md) as advisory support. Keep Change Boundaries as the canonical owner and use thin lifecycle-specific invocations. Do not add a skill, lifecycle stage, approval, registry, score, worksheet, mandatory form, service, hook, semantic evaluator, or persistent state model unless direct planning evidence proves one identical reusable producer operation cannot remain clear without it. Preserve necessary correctness, safety, permission, recovery, compatibility, migration, documentation, and truthful proof.
@@ -151,6 +151,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`change-execute enforce-preapproval-simplicity-challenge` for Item 5B.
-Item 5B is Active with a stable reviewed plan. This pointer grants no
-implementation authority and does not start Items 6–8.
+`change-review enforce-preapproval-simplicity-challenge` for Item 5B.
+Item 5B remains Active with completed delivery awaiting independent review.
+This pointer grants no acceptance or completion authority and does not start
+Items 6–8.

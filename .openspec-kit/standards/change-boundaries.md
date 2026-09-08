@@ -4,41 +4,71 @@ Use this standard when shaping, updating, or reviewing an OpenSpec change.
 
 ## Choose the minimum sufficient result
 
-At each planning decision, choose the simplest result that fully achieves the
-objective. Check it in this order:
+At each planning decision, use **OBJECTIVE -> BASELINE -> CHALLENGE ->
+RECONCILE** to choose the simplest complete result. Apply it proportionately:
+a narrow correction may need only a brief comparison of its few material
+differences, while a consequential plan needs enough detail to make its lower
+bound credible.
 
-1. preserve the objective and the complete result it requires;
-2. preserve everything the result needs to work and be delivered safely,
-   including correctness, security, permission, recovery, compatibility,
-   migration, and cleanup;
-3. preserve the documentation and observable proof needed to use the result
-   honestly and verify its claims; and
-4. remove independently deferrable behavior, optional generality,
-   infrastructure, compatibility breadth, or future extensibility that no
-   current requirement or evidence-backed near-term consumer needs.
+1. **OBJECTIVE:** Identify the governing roadmap or standalone objective, the
+   current item or change boundary, and the complete result required now.
+2. **BASELINE:** Establish the smallest credible complete outcome that advances
+   that objective and the smallest credible complete plan that safely and
+   truthfully delivers the outcome. An incomplete partial control is not a
+   lower bound. Neither is an obviously oversized service, database,
+   framework, registry, platform, or other comparison that avoids the real
+   decision.
+3. **CHALLENGE:** Compare the candidate with both baselines. Inspect every
+   material difference in behavior, architecture, state, specifications,
+   documentation, infrastructure, compatibility, recovery, migration,
+   environment coverage, operating burden, and proof. Preserve correctness,
+   security, permission, safe delivery, cleanup, and truthful evidence.
+4. **RECONCILE:** Classify each material addition as necessary now, owned
+   elsewhere, optional and deferred, or a separate consequential outcome that
+   needs its existing owner-decision route. Remove or route unsupported work.
+   For retained complexity, name the current requirement, safeguard,
+   delivery need, compatibility, migration, recovery, documentation, or proof
+   obligation that makes the smaller route incomplete.
 
-Minimum sufficiency is not minimum files or tasks. A smaller proposal is not
-sufficient when it weakens required behavior, safety, delivery, documentation,
-or truthful proof. Record useful excluded work only through a separately
-authorized future-idea or roadmap route; an observation or finding does not
-promote itself into active scope.
+Repeat only the affected comparison when feedback, evidence, or correction
+materially expands the outcome, plan, proof, compatibility, infrastructure,
+state, recovery, environment coverage, operating burden, roadmap allocation,
+or lasting maintenance. Do not require a fixed number of alternatives or a
+checklist artifact; require a credible comparison that addresses the actual
+decision.
+
+Minimum sufficiency is not minimum files, tasks, tests, components, or words.
+A smaller candidate is not sufficient when it weakens required behavior,
+safety, delivery, documentation, or truthful proof. Record useful excluded
+work only through a separately authorized future-idea or roadmap route; an
+observation or finding does not promote itself into active scope.
+
+For example, several supported canonical writers may require authoritative
+remote serialization. The minimum complete plan may retain a lease while still
+rejecting a database, queue, or generalized coordination service.
 
 ### Apply the rule where each decision is made
 
-Roadmap Develop compares its proposed sequence of items with the objective.
-Change Initiate first compares the proposed change outcome with the roadmap or
-standalone objective, then compares the proposed plan with that outcome. Plan
-Review independently checks both comparisons and considers a credible simpler
-complete approach when one exists. For a roadmap-linked plan, it also verifies
-that the plan follows the reviewed sequence. Roadmap Develop Review checks the
+Roadmap Develop applies the procedure to its proposed sequence of items. Change
+Initiate applies the complete procedure first to the proposed change outcome
+and then to the proposed plan before confirmation; it repeats the affected
+comparison after material expansion. Plan Review independently challenges both
+comparisons. It rejects a bare minimality conclusion, incomplete or obviously
+oversized alternatives, later-item absorption, and retained complexity without
+a concrete current reason. For a roadmap-linked plan, it also verifies that
+the plan follows the reviewed sequence. Roadmap Develop Review checks the
 sequence itself.
 
-After the plan is stable, Change Execute chooses the smallest implementation
-that completely satisfies its approved requirements, tasks, safeguards,
-documentation, and proof. It may remove unnecessary implementation complexity,
-but it may not omit reviewed work or reopen parent, outcome, or plan decisions.
-Change Review verifies the delivered result through complexity, redundancy,
-maintainability, owner intent, and direct effects.
+After the plan is stable, Change Execute applies the plan-relative portion of
+the procedure to each material implementation addition. It chooses the
+smallest credible implementation that completely satisfies the approved
+requirements, tasks, safeguards, documentation, and proof. It removes
+unnecessary implementation complexity, records why plan-required complexity is
+necessary, and routes a plan-changing result through the existing review and
+update sequence. Change Review independently compares delivery with the
+objective and approved plan. It distinguishes implementation overbuild, plan
+defects, roadmap defects, necessary complexity, and a proposed separate
+outcome, then routes the finding without implementing a remedy.
 
 For every governed change, also explain what each important partial or
 terminal result means for the confirmed outcome and include the requirements

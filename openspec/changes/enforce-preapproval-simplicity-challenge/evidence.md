@@ -1,0 +1,201 @@
+# Delivery evidence
+
+## Delivery baseline
+
+- **Execution authority:** The owner invoked `execute
+  enforce-preapproval-simplicity-challenge` against the stable Item 5B plan.
+  The reviewed plan checkpoint is
+  `fe9171e303b6895c3b89704405989064274b0107`; the clean execution base is
+  `f1bb641733faefe5576ee291a92e865bf1200177`, which contains that checkpoint
+  plus the reviewed roadmap pointer and its integration merge.
+- **Roadmap relationship:** Roadmap Item 5B is Active, its dependencies Items 5
+  and 5A are Done, and its sole next-action pointer was
+  `change-execute enforce-preapproval-simplicity-challenge` at admission.
+- **Item 5A dependency:** The archived evidence for
+  `replace-writing-evaluation-with-same-context-rewrite` records both Human
+  Acceptance obligations as accepted and the change as archived. Its accepted
+  result remains part of the current tree.
+- **Runtime admission:** `node .openspec-kit/bin/openspec-preflight.mjs
+  --change enforce-preapproval-simplicity-challenge` passed at the execution
+  mutation boundary with `@fission-ai/openspec@1.8.0`, healthy Doctor output,
+  the `spec-driven` schema, package templates, and all change-dependent checks.
+- **Overlap:** The source worktree was clean before mutation. Other registered
+  worktrees had no dirty path in the implementation, test, roadmap, or change-
+  record write set. Their existence is not evidence of a repository-wide lock;
+  the scoped check found no claim-affecting overlap.
+
+### Accepted requirement and delta inventory
+
+`openspec show enforce-preapproval-simplicity-challenge --json --deltas-only`
+reported exactly two `MODIFIED` requirements and no Execute or Change Review
+delta. Direct comparison produced these results:
+
+- `change-initiation` — `Initiation compares the objective, proposed outcome,
+  and plan`: all 3 accepted scenarios are preserved; 4 reviewed scenarios add
+  narrow restoration, later-item routing, necessary complexity, and material-
+  expansion reapplication.
+- `plan-review` — `Plan Review independently challenges minimum sufficiency
+  and simpler alternatives`: all 6 accepted scenarios are preserved; 3
+  reviewed scenarios add non-vacuous alternatives, later-item expansion, and
+  concrete justification for retained complexity.
+- `change-execution` — the accepted `Execution uses the minimum sufficient
+  faithful implementation` requirement and its 2 scenarios already require
+  choosing the smaller plan-complete implementation while rejecting an
+  incomplete smaller implementation. The delivery therefore needs only a thin
+  operational invocation, not another delta.
+- `change-review` — the accepted `Change Review detects delivery that no longer
+  matches the objective or plan` requirement and its 2 scenarios already
+  reject a promoted helper and preserve necessary complexity. The delivery
+  therefore needs only a thin operational invocation, not another delta.
+
+## Pre-change observations
+
+- The canonical Change Boundaries rule said to choose the minimum sufficient
+  result but did not require a credible complete outcome baseline, a credible
+  complete plan baseline, material-difference dispositions, or reapplication
+  after material expansion.
+- Change Initiate and Plan Review asked for a simpler approach but could still
+  accept incomplete or obviously oversized alternatives. Execute and Change
+  Review had the correct authority boundaries but lacked the reviewed explicit
+  comparison and classification instructions.
+- `tests/objective-preserving-boundaries.test.mjs` and its JSON fixture covered
+  broad source phrases only. They did not represent the narrow restoration,
+  roadmap boundary, positive necessary-complexity, paired Execute, or paired
+  Change Review contracts.
+- The pre-change tree had two known complete-suite failures outside this
+  change's write and evidence set: the archived 2026-08-21 positive-control
+  harness resolves its fixture root beneath `openspec/`, and the unchanged
+  managed agent-block template exceeds its 450-word assertion. This is a
+  bounded baseline limitation, not evidence about Item 5B.
+
+## Implementation comparison
+
+The material delivery choice was how to represent the reviewed lifecycle
+cases. A new evaluator, scenario engine, or dedicated test family would add
+proof machinery without improving the decision. Extending the existing
+objective-boundary fixture and test is the smallest credible implementation:
+the existing runner already reads canonical sources and checks their published
+instruction contracts.
+
+The delivery therefore retains the existing JSON fixture and Node test for the
+concrete plan-relative reason that paired negative and positive cases must be
+readable and regression checked. It adds no runtime judge, new skill, stage,
+approval, service, hook, registry, score, worksheet, or persistent state. This
+is a genuine Execute reconciliation that removes the unnecessary alternative
+of a new test mechanism while retaining the minimum proof the reviewed plan
+requires.
+
+## Same-context rewrite reconciliation
+
+Before stabilization, the producing agent rewrote every material durable prose
+target against the stable plan:
+
+- `.openspec-kit/standards/change-boundaries.md` — materially simplified into
+  one ordered OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE procedure. The
+  rewrite keeps the four dispositions, completeness safeguards, proportional
+  application, and material-expansion trigger.
+- `.agents/skills/osgk-change-initiate/SKILL.md` — materially simplified to the
+  two initiation comparisons, pre-confirmation timing, unsupported-work route,
+  retained-complexity reason, and independent rewrite sequencing.
+- `.agents/skills/osgk-plan-review/SKILL.md` — materially simplified to an
+  independent anti-vacuity challenge and preservation of necessary complexity.
+- `.agents/skills/osgk-change-execute/SKILL.md` — materially simplified to the
+  plan-relative implementation comparison, allowed simplification, required-
+  mechanism reason, and existing correction route.
+- `.agents/skills/osgk-change-review/SKILL.md` — materially simplified to the
+  five delivery classifications, read-only routing, and necessary-complexity
+  protection.
+- `roadmaps/deterministic-governance-action-packets/roadmap.md` — substantially
+  retained because Item 5B identity, status, and downstream boundaries are
+  protected; only its phase-caused next-action wording changes to Change
+  Review.
+- `tests/objective-preserving-boundaries-fixtures.json` and
+  `tests/objective-preserving-boundaries.test.mjs` — substantially retained as
+  terse machine-readable contract fixtures; identifiers and exact source
+  phrases remain because the deterministic test requires them.
+- `tasks.md` — substantially retained because its schema-owned task identifiers
+  and wording are immutable ledger meaning; only completed checkboxes change.
+- This `evidence.md` record — rewritten for maintainers and reviewers so each
+  claim leads with the observable result and keeps commands, checkpoints,
+  limitations, and lifecycle boundaries explicit.
+
+No rewrite exposed a protected-meaning change or unresolved ambiguity. The
+canonical standard remains the complete owner; each lifecycle skill remains a
+thin authority-specific consumer.
+
+## Automated Evidence 1: Canonical ownership and thin lifecycle routing are preserved
+
+**Check:** Inspect the canonical standard and four lifecycle skills, then run
+the focused objective-boundary, outcome-preservation, same-context rewrite,
+documentation-consumer, planning-readability, and review-selection tests.
+
+**Result:** Passed. The focused set passed all 31 tests. It verifies one
+canonical owner, four thin consumers, preserved outcome and rewrite ownership,
+resolved documentation links, unchanged isolated-review selection, feature-
+policy continuity, and direct distribution of the edited kit surfaces.
+
+## Automated Evidence 2: Planning regression fixtures protect the instruction contract
+
+**Check:** Run the narrow restoration, roadmap-boundary, and necessary-
+complexity fixture cases through the existing deterministic contract test.
+
+**Result:** Passed within the published instruction contract. The narrow
+restoration, roadmap-boundary, and necessary-complexity fixtures all matched
+their canonical source requirements. They do not claim universal agent
+behavior.
+
+## Automated Evidence 3: Execution regression fixtures protect the instruction contract
+
+**Check:** Run the paired existing-sufficient-boundary and plan-required-
+coordination fixture cases through the existing deterministic contract test.
+
+**Result:** Passed within the published instruction contract. Both Execute
+fixtures matched the smaller-complete-implementation, plan-relative reason,
+and correction-route requirements. They do not substitute for the genuine
+implementation comparison recorded above.
+
+## Automated Evidence 4: Change Review regression fixtures protect independent challenge
+
+**Check:** Run the paired mechanically-complete-overbuild and justified-
+necessary-complexity fixture cases through the existing deterministic contract
+test.
+
+**Result:** Passed within the published review contract. Both Change Review
+fixtures matched the overbuild classification, necessary-complexity
+preservation, and read-only routing requirements. These are not an independent
+review result.
+
+## Automated Evidence 5: Specifications and repository integration remain coherent
+
+**Check:** Run strict OpenSpec validation, direct delta applicability
+comparison, focused and complete tests, links and documentation structure,
+managed/distributed surface checks, and `git diff --check`.
+
+**Result:** Passed with one inherited complete-suite limitation:
+
+- `openspec validate enforce-preapproval-simplicity-challenge --strict --json`
+  passed 1/1 with no issues.
+- `openspec show ... --json --deltas-only` reported exactly the two reviewed
+  `MODIFIED` requirements; direct comparison preserved all 3 and all 6
+  accepted scenarios respectively.
+- The focused integration set passed 31/31.
+- The complete `node --test` run passed 252/254. Its two failures are the same
+  unrelated baseline defects described above. Neither failing test reads a
+  changed path, and neither failing source or fixture was changed.
+- Documentation-consumer link and generated-copy checks, managed-block sync,
+  feature-policy checks, and distribution-boundary checks passed in the
+  focused set. The distribution inventory still includes `.openspec-kit/` and
+  `.agents/skills/osgk-*/`; no upstream-generated `openspec-*` skill changed.
+- `git diff --check` passed after the implementation edits.
+
+## Human Acceptance 1: A later substantive plan is narrowed or justified without owner diagnosis
+
+**Status:** Pending. This delivery cannot honestly manufacture a later
+substantive Change Initiate run. The current initiation remains baseline and
+diagnostic evidence because it predates the corrected instructions.
+
+## Human Acceptance 2: Delivery preserves the minimum complete reviewed plan
+
+**Status:** Pending. The genuine Execute comparison above is available for the
+later owner observation, but independent Change Review must complete before
+Human Acceptance is requested or inferred.

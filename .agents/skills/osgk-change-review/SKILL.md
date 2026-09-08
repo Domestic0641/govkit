@@ -129,14 +129,16 @@ with these exact values:
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to
    Stage 2 under its original source and qualified authority.
-   Compare delivery and the combined effect of its corrections with the
-   governing objective and approved plan. Treat added product features,
-   responsibilities, mandatory dependencies, or lasting complexity that the
-   objective and plan did not justify as blocking defects. Route them through
-   the existing implementation, plan, strategy, or separate-outcome response.
-   Preserve
-   complexity required for correctness, safety, recovery, compatibility,
-   migration, documentation, or truthful proof.
+   Independently compare delivery and the combined effect of its corrections
+   with the governing objective, the approved plan, and the smallest complete
+   implementation baseline. Classify each material difference as implementation
+   overbuild, a plan defect, a roadmap defect, necessary complexity, or a
+   proposed separate consequential outcome. Passing tests or mechanical task
+   completion do not justify lasting complexity. Route the finding through the
+   existing implementation, plan, strategy, or owner-decision response without
+   remediating it in Review. Preserve complexity required for correctness,
+   safety, recovery, compatibility, migration, documentation, or truthful
+   proof when its concrete objective- or plan-relative reason holds.
    When documentation is material, apply the shared
    [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
 4. Before presenting a substantial delivery assessment, correction
