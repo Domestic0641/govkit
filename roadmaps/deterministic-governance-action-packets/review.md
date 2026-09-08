@@ -330,3 +330,20 @@ No material finding remains. The authored roadmap matches the confirmed
 meaning, the packet was adopted intact, links and sequence are coherent, and
 the roadmap is stable for the authorized planning-only Change Initiate
 handoff.
+
+## Item 5B stable-plan pointer correction
+
+The owner approved one bounded roadmap correction after Item 5B's external
+Plan Review and confirmed Change Update resolved PR5B-01 through PR5B-04. Item
+5A completed at `af3d664847c912477172d67c73c816ebe2fa2091`, and the corrected
+Item 5B plan is stable at `fe9171e303b6895c3b89704405989064274b0107`.
+
+### Authoring and Roadmap Review
+
+- **Effect:** Change only the next-action pointer from Plan Review to `change-execute enforce-preapproval-simplicity-challenge`.
+- **Preserved meaning:** Item 5B remains Active; its outcome, dependencies, boundaries, evidence, acceptance, and no-new-skill architecture are unchanged. Items 6–8 remain unstarted.
+- **Authority:** The pointer reports the eligible next workflow but grants no execution authority.
+- **Coverage and rigor:** Verification, context-integrated. The status and pointer follow directly from the completed Item 5A dependency and stable Item 5B Plan Review; no strategic alternative or uncertainty remains.
+
+The roadmap and corrected plan now agree. No further roadmap correction or
+Plan Review finding remains, and control returns before Change Execute.

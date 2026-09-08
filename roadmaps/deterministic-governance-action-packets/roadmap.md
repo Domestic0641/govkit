@@ -151,7 +151,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`osgk-plan-review enforce-preapproval-simplicity-challenge` for Item 5B.
-Item 5B is Active with a complete plan created under the earlier planning-only
-exception. This pointer grants no implementation authority and does not start
-Items 6–8.
+`change-execute enforce-preapproval-simplicity-challenge` for Item 5B.
+Item 5B is Active with a stable reviewed plan. This pointer grants no
+implementation authority and does not start Items 6–8.
