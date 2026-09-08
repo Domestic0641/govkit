@@ -365,3 +365,59 @@ are now preserved separately from structural source checks.
 - **Automated Evidence 1–7:** supported within their recorded conditions.
 - **Human Acceptance:** HA1 and HA2 remain explicit owner decisions and are now
   ready to present. No acceptance or completion is inferred.
+
+## Additional external review evidence — 2026-09-08
+
+The owner returned a complete external governed work packet for an additional
+read-only Change Review Stage 1 assessment of checkpoint
+`423899dd9a5690d99387cc11138a17ec4870b967`. The external agent did not run the
+local suites, archive the change, inspect local dirt, or witness the original
+workflow observations. The presiding review admitted the packet as human-entry
+advisory work and checked only the claims that could change the current result.
+
+### Local reproduction
+
+- The exact-version existing-change preflight passed with OpenSpec `1.8.0`, a
+  healthy Doctor, and passing Status, Apply Instructions, and Archive
+  Instructions checks. OpenSpec still reports all 41 nested tasks complete.
+- Current HEAD exactly matches the inspected checkpoint. The only dirty path is
+  the pre-existing, unrelated `dist/osgk-release.tar.gz`.
+- Literal inspection shows a leading space before `## ADDED Requirements` in
+  both `specs/governed-work/spec.md` and `specs/change-review/spec.md`.
+  `openspec show ... --json --deltas-only` omits both additions.
+- `specs/documentation-management/spec.md` contains two `## MODIFIED
+  Requirements` headings. The parsed delta output omits the earlier `Effective
+  documentation system` replacement, while the accepted requirement still
+  contains producer-evaluation and Fresh Reader behavior.
+- The dense fixture requires preservation before mutation admission. The
+  recorded actual output says only “Before writing,” contradicting the recorded
+  statement that mutation timing was retained.
+- The Pi adapter implements eight total calls, four calls of each web tool, and
+  a 60-second per-call timeout. It does not implement the normative 180-second
+  cumulative web-time limit. Git history and the external packet identify this
+  as inherited rather than introduced by this delivery.
+
+### Revised evidence disposition
+
+- **Automated Evidence 1:** remains `supported within tested conditions`.
+- **Automated Evidence 2:** `inconclusive`; transformation is recorded, but the
+  dense case does not preserve its required timing. The other cases remain
+  supported within their recorded conditions.
+- **Automated Evidence 3:** `inconclusive`; the dense-case timing claim is
+  contradicted without invalidating unrelated preservation observations.
+- **Automated Evidence 4:** remains `supported within tested conditions`.
+- **Automated Evidence 5:** `inconclusive`; active source retirement remains
+  supported, but accepted-specification transition is contradicted by omitted
+  delta operations.
+- **Automated Evidence 6:** `supported within tested conditions` only for the
+  controls actually observed; it does not establish the inherited 180-second
+  aggregate web-time control.
+- **Automated Evidence 7:** `contradicted`; strict validation passes, but direct
+  archive applicability omits three intended operations.
+- **Human Acceptance 1 and 2:** not ready to present while CR-S1-006 and
+  CR-S1-007 remain unresolved. No acceptance is inferred.
+
+The new findings require a plan correction, but the review has already used
+the two permitted correction cycles. The convergence rule therefore stops this
+run for an owner decision or Governance requalification before any further
+plan or delivery mutation.

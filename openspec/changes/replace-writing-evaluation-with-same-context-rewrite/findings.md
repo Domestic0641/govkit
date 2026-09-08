@@ -174,3 +174,71 @@ All five points are resolved: target-first reader/purpose mapping, conditional
 Documentation ownership, direct language, separate content and reconciliation,
 and independent review without producer-rewrite substitution. The genuine
 Explore exchange resolves CR-S1-004. No blocking finding remains.
+
+## Additional external Stage 1 assessment — 2026-09-08
+
+The owner returned an additional owner-operated external Change Review packet
+for exact checkpoint `423899dd9a5690d99387cc11138a17ec4870b967`. The packet
+was admitted as human-entry advisory work. It performed no mutation, lifecycle
+decision, acceptance, checkpoint, or publication action. The presiding review
+reproduced the material source and runtime claims locally under OpenSpec
+`1.8.0`; unrelated working-tree dirt remains limited to
+`dist/osgk-release.tar.gz`.
+
+### CR-S1-006 — intended delta operations are not all parsed
+
+- **Disposition:** `accept`; High; blocking now; `plan correction`.
+- **Verified concern:** The `governed-work` and `change-review` delta files
+  begin their ADDED headings with a leading space, so the OpenSpec parser omits
+  those additions. `documentation-management` contains two MODIFIED headings;
+  the parser retains the later section and omits the earlier `Effective
+  documentation system` replacement.
+- **Consequence:** Archive applicability is contradicted. The accepted
+  documentation requirement could retain producer evaluation and Fresh Reader,
+  and two intended requirements would not be added. Automated Evidence 7 and
+  the accepted-specification portion of Automated Evidence 5 are invalidated.
+- **Required correction:** Normalize the two ADDED headings, consolidate the
+  documentation MODIFIED section, preserve the complete intended blocks and
+  accepted scenario identities, and compare every named intended requirement
+  with the parsed operations and resulting specification before repeating
+  strict validation.
+
+### CR-S1-007 — dense rewrite drops the pre-admission condition
+
+- **Disposition:** `accept`; Medium; blocking now; `plan correction`.
+- **Verified concern:** The source fixture requires action before mutation
+  admission, while the recorded rewrite requires it only before writing. The
+  reconciliation incorrectly states that mutation timing was retained.
+- **Consequence:** The dense case contradicts its fidelity claim and
+  invalidates that part of Automated Evidence 2 plus the corresponding timing
+  support in Automated Evidence 3. The other three recorded cases remain
+  unaffected.
+- **Required correction:** Preserve the pre-admission timing explicitly in the
+  fixture expectation and actual output, correct the reconciliation, and
+  repeat only the affected evidence.
+
+### CR-S1-008 — Pi lacks the inherited aggregate web-time control
+
+- **Disposition:** `defer`; Medium; separate outcome.
+- **Verified concern:** The accepted profile specifies an eight-call,
+  180-second aggregate web budget. The adapter enforces call counts and a
+  60-second per-call timeout but contains no cumulative elapsed-time control.
+  The gap predates this delivery.
+- **Consequence:** Automated Evidence 6 cannot support full compliance with
+  every retained resource limit. Its narrower evidence for selection,
+  read-only containment, identity, cleanup, call limits, per-call timeout, and
+  release binding remains available.
+- **Response:** Narrow the current evidence claim to the controls actually
+  observed. Any implementation of the inherited aggregate timer is a separate
+  outcome and receives no scope from this review.
+
+## Stage 2 result and convergence stop
+
+CR-S1-006 and CR-S1-007 preserve Item 5A's outcome and require no roadmap-layer
+change, but both alter the complete plan's delta and fidelity evidence. The
+eligible correction route would be Change Update -> Plan Review -> Change
+Execute -> the originating Change Review. The run has already used its initial
+consolidated correction and its one follow-up correction for a newly exposed
+defect. A third correction cycle is prohibited. Human Acceptance is no longer
+ready, and review stops for one owner decision or Governance requalification;
+the returned packet supplies no correction authority.
