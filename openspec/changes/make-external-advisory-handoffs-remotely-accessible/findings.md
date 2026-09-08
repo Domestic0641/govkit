@@ -72,7 +72,7 @@
 - **Evidence:** The dependency had a stable Plan Review checkpoint and an
   Execute checkpoint, not a reviewed stable delivery. The recorded clean
   staging boundary does not establish separable write sets and assumptions.
-  Local comparison found nine shared paths. `git merge-tree --write-tree`
+  Local comparison found eight shared paths. `git merge-tree --write-tree`
   produced a conflict-free combined tree, and the sampled overlapping changes
   appear additive, but this later mechanical and semantic inspection cannot
   prove that the plan-required pre-execution check occurred. It also does not
@@ -122,3 +122,15 @@ outcome is warranted. The owner must invoke Change Execute for CR-S1-001
 through CR-S1-003; CR-S1-004 remains evidence about this executor run. After
 the correction returns to Change Review and all blocking findings are resolved,
 the review may present the remaining Human Acceptance 1 observations.
+
+## Correction execution status
+
+- **CR-S1-001:** Corrected in the canonical Operations procedure and focused
+  real-Git fixture; validation and bounded review remain.
+- **CR-S1-002:** Partially corrected. The missing destination-ambiguity proof
+  now exists. The owner-directed in-context review also supplied the remaining
+  intentionally ambiguous request observation, so Task 3.4 is now truthfully
+  complete while Human Acceptance remains pending.
+- **CR-S1-003:** Corrected for the current run through an exact shared-path,
+  merge, and assumption comparison. The record preserves that this does not
+  prove the timing of the original execution check.

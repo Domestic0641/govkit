@@ -142,6 +142,8 @@ test('outbound publication is one qualified, verified, fail-closed attempt', asy
     /workflow consumes that authority;\s*it does not create it/,
     /Do not retry after a failed or ambiguous attempt/,
     /dirty\s+worktree, uncommitted content, or prompt text is never included/,
+    /identical fetch and push endpoints/,
+    /Differing endpoints are ambiguous/,
     /git merge-base --is-ancestor/,
     /ordinary\s+`git push` semantics/,
     /git ls-remote[\s\S]*compare its\s+resolved object ID with the exact checkpoint/,
@@ -161,12 +163,14 @@ test('representative Git fixtures prove fast-forward safety and exact-ref verifi
   const root = await mkdtemp(join(tmpdir(), 'osgk-external-advisory-'));
   const source = join(root, 'source');
   const remote = join(root, 'remote.git');
+  const differentPushRemote = join(root, 'different-push.git');
   const diverged = join(root, 'diverged');
   const inspector = join(root, 'inspector');
   const branch = 'advisory-checkpoint';
 
   try {
     git(root, ['init', '--bare', remote]);
+    git(root, ['init', '--bare', differentPushRemote]);
     git(root, ['init', '--initial-branch=main', source]);
     git(source, ['config', 'user.name', 'OSGK Test']);
     git(source, ['config', 'user.email', 'osgk-test@example.invalid']);
@@ -179,6 +183,21 @@ test('representative Git fixtures prove fast-forward safety and exact-ref verifi
     assert.deepEqual(output(source, ['remote']).split(/\r?\n/u), ['origin']);
     assert.equal(output(source, ['remote', 'get-url', '--all', 'origin']), remote);
     assert.equal(output(source, ['remote', 'get-url', '--push', '--all', 'origin']), remote);
+
+    git(source, ['remote', 'set-url', '--add', '--push', 'origin', differentPushRemote]);
+    assert.equal(output(source, ['remote', 'get-url', 'origin']), remote);
+    assert.equal(output(source, ['remote', 'get-url', '--push', 'origin']), differentPushRemote);
+    git(source, ['push', 'origin', `${first}:refs/heads/${branch}`]);
+    assert.equal(output(source, ['ls-remote', '--heads', 'origin', `refs/heads/${branch}`]), '');
+    assert.match(
+      output(differentPushRemote, ['rev-parse', `refs/heads/${branch}`]),
+      new RegExp(`^${first}$`),
+    );
+    assert.equal(output(source, ['rev-parse', `refs/remotes/origin/${branch}`]), first);
+    git(source, ['remote', 'set-url', '--delete', '--push', 'origin', differentPushRemote]);
+    git(source, ['remote', 'set-url', '--add', '--push', 'origin', remote]);
+    git(source, ['fetch', '--prune', 'origin']);
+
     assert.equal(output(source, ['rev-list', first, '--not', '--remotes=origin']), first);
     git(source, ['push', 'origin', `${first}:refs/heads/${branch}`]);
     assert.match(output(source, ['ls-remote', '--exit-code', '--heads', 'origin', `refs/heads/${branch}`]), new RegExp(`^${first}\\s+refs/heads/${branch}$`));

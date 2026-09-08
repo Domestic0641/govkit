@@ -218,3 +218,74 @@ request observation and explicit owner acceptance remain absent. The supplied
 successful outbound response also included narration before the handoff,
 contrary to the complete-response contract. Human Acceptance 1 is therefore
 pending and is not open until the blocking correction batch passes review.
+
+## Correction execution
+
+### CR-S1-001 and CR-S1-002 — destination guard and behavioral proof
+
+The canonical outbound procedure now requires identical fetch and push
+endpoints and explicitly treats differing endpoints as ambiguous even when
+they are intended to identify the same repository. This matches the existing
+conservative amendment-safety boundary and stops before publication rather
+than trying to infer repository identity from different URL spellings.
+
+The focused Git fixture now creates a second bare repository, assigns it as
+`origin`'s push endpoint while retaining the first repository as the fetch
+endpoint, pushes through `origin`, and observes that `git ls-remote origin`
+still reads the unchanged fetch repository while the separate push repository
+received the checkpoint. The push also updates the local `origin/<branch>`
+tracking ref despite the fetch repository lacking that branch, so local
+remote-tracking state cannot repair the ambiguity. The fixture then restores
+matching endpoints and fetch-prunes that misleading ref before running the
+existing fast-forward, divergence, mismatch, and external-clone cases.
+
+**Result:** The previously missing differing-endpoint behavior is exercised,
+and the canonical procedure fails that topology closed. Task 3.2 is supported
+within the fixture's local-filesystem conditions. Task 3.4 is changed back to
+incomplete because the intentionally ambiguous real-use request has not been
+observed; external inspection remains later review evidence rather than
+retroactive Execute evidence.
+
+### CR-S1-003 — correction overlap qualification
+
+Before correction mutation, the run compared this change's complete path set
+from `d405c630d43435d00fd5fca03e38cba08f474b52` through
+`0d7b5bae2a05291866183b0e64d82c39641963cb` with the writing change's exact
+Execute write set `2e851ccd15bbb2aacbd505d325d2ce65291d38ab^..2e851ccd15bbb2aacbd505d325d2ce65291d38ab`.
+
+Eight paths overlap: Governance, the managed root block, its template, and the
+five eligible workflow skills. `git merge-tree
+--write-tree 0d7b5bae b4dcd075` produced combined tree
+`a5bb2d79655ae07d25d1850db68491ea9fc2d979` without a textual conflict.
+Focused comparison found separable assumptions: this change adds outbound
+publication authority and topology stops, while the writing change replaces
+the communication-evaluation method and adds its supporting skill. Neither
+changes the other's target, publication safety premise, response-only
+exception, or authority boundary. The writing change's later review record
+adds no shared source mutation beyond its Execute checkpoint; its other
+successor paths are unrelated project records and `.gitignore`.
+
+**Result:** Exact write sets and assumptions are separable for this correction
+run. This supports current Task 3.5 qualification but does not retroactively
+prove that the original execution performed the required comparison. A final
+overlap check remains required immediately before checkpointing.
+
+### Task 3.4 — in-context real-use review
+
+The owner directed the remaining ambiguous-request observation to be performed
+as an in-context review. The reviewed input was `Use external advisory for
+this change.` It names external advisory but supplies neither an outbound
+assignment nor a returned External Governed Work Packet. Under the delivered
+classification rule, both directions remain plausible, so the agent pauses
+before producing or consuming a packet and asks the owner to choose outbound
+or inbound.
+
+This observation composes with the actual preceding outbound run: that run
+continued without redundant direction confirmation, published and verified
+the exact checkpoint, and the external reviewer inspected it. The outbound
+response's extra narration remains the separate CR-S1-004 conformance
+limitation and is not treated as a passing presentation observation.
+
+**Result:** Task 3.4 is complete through the owner-directed in-context review.
+Human Acceptance 1 remains distinct and pending until Change Review presents
+the final corrected result for explicit owner acceptance.

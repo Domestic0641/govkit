@@ -113,9 +113,11 @@ Immediately before returning an outbound handoff, perform this sequence:
 2. Resolve the attached branch and one publishing remote using the existing
    precedence: `branch.<name>.pushRemote`, `remote.pushDefault`, then
    `branch.<name>.remote`. Require one matching remote and branch, one fetch
-   URL, one push URL, and the complete remote-head ref mapping. An absent,
-   detached, conflicting, or otherwise ambiguous destination stops before
-   handoff production.
+   URL, one push URL, identical fetch and push endpoints, and the complete
+   remote-head ref mapping. Differing endpoints are ambiguous even when they
+   are intended to represent the same repository. An absent, detached,
+   conflicting, or otherwise ambiguous destination stops before handoff
+   production.
 3. Inspect the committed reachability that the update would expose. Fetch the
    selected remote when the topology permits it, enumerate commits not yet
    reachable from its mapped heads, and reject unintended, sensitive, or
