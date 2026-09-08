@@ -52,10 +52,18 @@ a task that combined a Change Review walkthrough with maintaining rejected
 Human Acceptance state. These are evidence of coarse execution boundaries and
 lifecycle leakage, not evidence that every large task or flat ledger is wrong.
 
+The September 8 Item 5B plan at checkpoint
+`8573f379cd8980e9cced2c1440becf5c48481219` adds another direct recurrence.
+Its `tasks.md` included explicit independent Change Review and Human Acceptance
+work even though the accepted delivery-only task rule already assigned those
+actions to their later lifecycle workflows. This strengthens the recurrence
+evidence but adds no new failure class, owner, or architectural need.
+
 This inspection establishes a recurring planning-quality risk and a feasible
-small correction. It does not measure how frequently composite tasks impair
-delivery, prove that nested tasks improve every plan, or establish the exact
-future wording and test surface.
+small correction. The Item 5B recurrence reinforces the need for producer and
+reviewer application of the existing ownership boundary; it does not measure
+how frequently composite tasks impair delivery, prove that nested tasks improve
+every plan, or establish the exact future wording and test surface.
 
 ## Exploration, ideas, and options
 
