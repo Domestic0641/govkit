@@ -596,6 +596,24 @@ CR-S1-004 after the source correction.
 - **Final handoff:** The final response named the matching repository,
   `refs/heads/main`, and exact checkpoint `32802f94…`; higher-priority-required
   progress appeared only before that final response.
-- **Owner decision:** “Ha pass. complete.” Human Acceptance 1 is `passed` and
+- **Owner decision:** “Ha pass. ocmplete.” Human Acceptance 1 is `passed` and
   the owner directs Change Complete. This acceptance does not itself authorize
   any later push, release, or successor work.
+
+## Completion evidence
+
+- **Guard:** Exact-version preflight passed with OpenSpec `1.8.0`; all planning
+  artifacts and implementation tasks were complete; strict change validation
+  passed; no blocking review finding remained; and the dated archive target was
+  absent before the transaction.
+- **Acceptance:** Human Acceptance 1 passed through the owner's explicit “Ha
+  pass. ocmplete.” direction after inspection of the successful representative
+  outbound session.
+- **Transaction:** `openspec archive
+  make-external-advisory-handoffs-remotely-accessible --json --yes` archived the
+  change as `2026-09-08-make-external-advisory-handoffs-remotely-accessible` and
+  synchronized one modified `governed-work` requirement into the accepted spec.
+- **Roadmap effects:** None were authorized or required for this standalone
+  change.
+- **Publication boundary:** Completion creates a local checkpoint only. It does
+  not authorize or perform another push, release, or publication.

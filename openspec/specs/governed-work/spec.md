@@ -1564,130 +1564,55 @@ When a first plan relies on earlier governed-work evidence, Change Initiate SHAL
 
 ### Requirement: Owner-operated external advisory work is reusable prior work
 
-OSGK SHALL support equal governed-agent-first and external-agent-first entry for eligible
-read-only cognitive work named by Improvement Capture, Roadmap Develop, Change
-Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL
-be eligible under this requirement. Operations SHALL own one shared procedure;
-the named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer
-skills and the managed root `AGENTS.md` block SHALL contain only the local
-action and a reference to the shared procedure.
+OSGK SHALL support equal governed-agent-first and external-agent-first entry for eligible read-only cognitive work named by Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL be eligible under this requirement. Operations SHALL own one shared procedure; the named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer skills and the managed root `AGENTS.md` block SHALL contain only the local action and a reference to the shared procedure.
 
-For governed-agent-first entry, the presiding governed agent SHALL perform only the current or local
-qualification needed to prepare an accurate assignment. Its complete response
-SHALL be the external-agent handoff, with no introduction, trailing commentary,
-Governance status, or instruction to extract part of the response. The brief
-handoff SHALL identify the workflow, repository, exact repository checkpoint,
-target, root `AGENTS.md`, the shared route, the external read-only and
-no-authority boundary, and the required External Governed Work Packet. It SHALL
-NOT copy the workflow skill.
+Before preparing an external handoff or consuming returned external work, the presiding governed agent SHALL determine whether the owner intends an outbound assignment from a governed agent to an external agent or inbound continuation from an external agent to a governed agent. When the request and supplied materials make the direction clear, the agent SHALL continue without another confirmation. When direction remains uncertain, the agent SHALL ask the owner to confirm outbound or inbound and SHALL NOT produce either packet type until confirmed.
 
-For external-agent-first entry, the owner MAY start directly with an external
-owner-operated agent. The external agent SHALL identify the repository, resolve
-and record the exact Git checkpoint it actually inspects, read root
-`AGENTS.md`, follow the shared external-advisory route, read the requested
-`osgk-*` skill and its applicable sources, perform only eligible read-only
-work, obtain relevant owner clarification or confirmation when the workflow
-requires it, perform the shared return self-check, and return the packet. A
-prior governed-agent-created session or handoff SHALL NOT be required.
+For governed-agent-first outbound entry, the presiding governed agent SHALL perform only the current or local qualification needed to prepare an accurate assignment. A clear, qualified owner Direction to produce the outbound handoff SHALL authorize exactly one safe non-force publication attempt needed to make its exact checkpoint available at one inspectable remote ref; the workflow and handoff SHALL consume rather than create that authority. Immediately before returning the handoff, the agent SHALL resolve one unambiguous publishing remote and branch, verify that the proposed update preserves remote history and exposes only the intended committed repository history, push the exact checkpoint without force, and verify that the exact remote ref resolves to that checkpoint. It SHALL include the externally usable repository and ref in the assignment. An absent or ambiguous remote or branch, divergent or otherwise unsafe update, sensitive or unintended committed history, failed authentication or push, or unverifiable remote result SHALL stop before the handoff is returned. The Direction SHALL NOT authorize a force push, tag, merge, pull request, release, prompt publication, unrelated branch update, retry after a failed or ambiguous publication attempt, or any later external effect.
 
-For external-first Improvement Capture, Roadmap Develop, or Change Initiate,
-the proposed target MAY be absent from the repository. The packet SHALL record
-the context checkpoint, proposed workflow, proposed target or objective, and
-developed result. On receipt, the presiding governed agent SHALL perform normal current workflow and
-routing qualification. When local facts require a different eligible route,
-the presiding governed agent SHALL preserve reusable analysis and correct only affected routing or
-content. An external recommendation SHALL NOT establish the authoritative
-lifecycle route.
+After successful checkpoint publication, the presiding governed agent's final response SHALL be the external-agent handoff, with no introduction, trailing commentary, Governance status, or instruction to extract part of the response. Transient progress updates MAY precede that final response only when higher-priority runtime instructions require them; they SHALL NOT replace, alter, or be included in the transferable final handoff. The brief handoff SHALL identify the workflow, repository, remotely inspectable ref, exact repository checkpoint, target, root `AGENTS.md`, the shared route, the external read-only and no-authority boundary, and the required External Governed Work Packet. It SHALL NOT copy the workflow skill.
 
-The Markdown packet SHALL record the workflow; repository and exact inspected
-checkpoint; target or proposed target; work completed externally; work
-remaining locally; a free-form substantive workflow result; important evidence
-and assumptions; owner decisions or confirmations; unresolved matters; local
-verification required; and limitations. Its small procedure basis SHALL name
-the repository checkpoint, shared external-advisory procedure, governed skill,
-and eligible work performed. It SHALL NOT become a typed schema, transcript,
-chain-of-thought record, large source manifest, or generic field model for
-workflow judgments.
+For external-agent-first entry, the owner MAY start directly with an external owner-operated agent. The external agent SHALL identify the repository, resolve and record the exact Git checkpoint it actually inspects, read root `AGENTS.md`, follow the shared external-advisory route, read the requested `osgk-*` skill and its applicable sources, perform only eligible read-only work, obtain relevant owner clarification or confirmation when the workflow requires it, perform the shared return self-check, and return the packet. A prior governed-agent-created session, handoff, or automatic push SHALL NOT be required.
 
-Before return, the external agent SHALL re-read the shared requirements and the
-named skill's applicable work and correct observable defects: omitted assigned
-work; work outside the eligible read-only role; a claim to Stage 2, lifecycle,
-mutation, acceptance, publication, or other unavailable authority; unclear
-completed versus remaining work; omitted material evidence, assumptions,
-limitations, unresolved matters, or local checks; or missing checkpoint and
-skill identity. This SHALL be a producer self-check, not another reviewer or
-evaluation system.
+For external-first Improvement Capture, Roadmap Develop, or Change Initiate, the proposed target MAY be absent from the repository. The packet SHALL record the context checkpoint, proposed workflow, proposed target or objective, and developed result. On receipt, the presiding governed agent SHALL perform normal current workflow and routing qualification. When local facts require a different eligible route, the presiding governed agent SHALL preserve reusable analysis and correct only affected routing or content. An external recommendation SHALL NOT establish the authoritative lifecycle route.
 
-When the owner supplies either packet and directs continuation, the presiding governed agent SHALL
-check proportionately the repository, target or proposed target, exact
-checkpoint, eligible workflow, procedure and skill basis, required workflow-
-specific output, completed and remaining work, evidence, limitations, local
-verification, and authority claims. These observable facts SHALL be the
-admissibility surface. The presiding governed agent SHALL NOT attempt to prove hidden reasoning or
-rerun the workflow merely to test whether the external agent followed it.
+The Markdown packet SHALL record the workflow; repository and exact inspected checkpoint; target or proposed target; work completed externally; work remaining locally; a free-form substantive workflow result; important evidence and assumptions; owner decisions or confirmations; unresolved matters; local verification required; and limitations. Its small procedure basis SHALL name the repository checkpoint, shared external-advisory procedure, governed skill, and eligible work performed. It SHALL NOT become a typed schema, transcript, chain-of-thought record, large source manifest, or generic field model for workflow judgments.
 
-The presiding governed agent SHALL treat applicable substantive work as completed prior work and
-SHALL NOT repeat unchanged investigation, alternatives, architecture,
-planning, or semantic review solely because another agent performed it. It
-SHALL reopen only the affected element for a concrete mismatch, including the
-wrong repository, workflow, target, or checkpoint; relevant drift; unavailable
-required evidence; conflicting current evidence; material local or
-environmental evidence; a missing required output; improper authority claim;
-or a materially incomplete or contradictory packet. A determination required
-to be independent or local remains local.
+Before return, the external agent SHALL re-read the shared requirements and the named skill's applicable work and correct observable defects: omitted assigned work; work outside the eligible read-only role; a claim to Stage 2, lifecycle, mutation, acceptance, publication, or other unavailable authority; unclear completed versus remaining work; omitted material evidence, assumptions, limitations, unresolved matters, or local checks; or missing checkpoint and skill identity. This SHALL be a producer self-check, not another reviewer or evaluation system.
 
-When incorporating external work into a durable governed result, the presiding
-governed agent SHALL preserve material conclusions, supporting reasons,
-credible alternatives and trade-offs, boundaries, deferrals, limitations,
-applicable owner decisions, and revisit conditions to the extent needed for
-the current decision and reasonably foreseeable reuse. It MAY simplify or
-summarize when meaning is preserved. When current evidence, Governance, or an
-owner decision changes an external conclusion, it SHALL preserve useful
-unaffected reasoning and make the material divergence visible.
+When the owner supplies either packet and directs continuation, the presiding governed agent SHALL check proportionately the repository, target or proposed target, exact checkpoint, eligible workflow, procedure and skill basis, required workflow-specific output, completed and remaining work, evidence, limitations, local verification, and authority claims. These observable facts SHALL be the admissibility surface. The presiding governed agent SHALL NOT attempt to prove hidden reasoning or rerun the workflow merely to test whether the external agent followed it.
 
-Every current governing constraint SHALL remain in its canonical owning
-artifact. Separately, before completing durable incorporation, the presiding
-governed agent SHALL decide proportionately whether normal owning records
-preserve the packet's useful source reasoning. When they do, no separate packet
-retention SHALL be required. When substantial original reasoning would
-otherwise be expensive to reconstruct, or would overload the canonical
-artifact if included there, the complete curated packet SHALL be retained as a
-linked, attributed, checkpoint-bound, noncanonical source in an existing
-workflow-appropriate support or reference boundary. This decision SHALL NOT
-create a universal packet store, registry, completeness matrix, semantic-diff
-process, fidelity score, transcript archive, or raw chain-of-thought record.
+The presiding governed agent SHALL treat applicable substantive work as completed prior work and SHALL NOT repeat unchanged investigation, alternatives, architecture, planning, or semantic review solely because another agent performed it. It SHALL reopen only the affected element for a concrete mismatch, including the wrong repository, workflow, target, or checkpoint; relevant drift; unavailable required evidence; conflicting current evidence; material local or environmental evidence; a missing required output; improper authority claim; or a materially incomplete or contradictory packet. A determination required to be independent or local remains local.
 
-The presiding governed agent SHALL proportionately inspect relevant local HEAD, branch or worktree,
-dirty or untracked state, unpublished commits, installed versions, harness or
-provider configuration, platform or runtime constraints, dependencies, private
-or generated artifacts, actual test capability, and project configuration when
-those facts can change the result. This SHALL remain a gap check rather than a
-second cognitive review, and SHALL NOT expose private state merely to erase the
-boundary.
+When incorporating external work into a durable governed result, the presiding governed agent SHALL preserve material conclusions, supporting reasons, credible alternatives and trade-offs, boundaries, deferrals, limitations, applicable owner decisions, and revisit conditions to the extent needed for the current decision and reasonably foreseeable reuse. It MAY simplify or summarize when meaning is preserved. When current evidence, Governance, or an owner decision changes an external conclusion, it SHALL preserve useful unaffected reasoning and make the material divergence visible.
 
-Owner decisions recorded in an applicable packet MAY satisfy the same decision
-when the owner supplies the packet, directs continuation, and Governance
-accepts the decision source and scope. The presiding governed agent SHALL NOT ask the owner to repeat
-an unchanged decision solely because it occurred externally. The packet SHALL
-NOT manufacture authority.
+Every current governing constraint SHALL remain in its canonical owning artifact. Separately, before completing durable incorporation, the presiding governed agent SHALL decide proportionately whether normal owning records preserve the packet's useful source reasoning. When they do, no separate packet retention SHALL be required. When substantial original reasoning would otherwise be expensive to reconstruct, or would overload the canonical artifact if included there, the complete curated packet SHALL be retained as a linked, attributed, checkpoint-bound, noncanonical source in an existing workflow-appropriate support or reference boundary. This decision SHALL NOT create a universal packet store, registry, completeness matrix, semantic-diff process, fidelity score, transcript archive, or raw chain-of-thought record.
 
-The exact repository checkpoint the external agent inspected SHALL remain
-distinct from the outbound prompt. Formal Plan Review or Change Review reliance
-SHALL identify an inspectable checkpoint containing the reviewed plan or
-delivery. New external-first work SHALL identify the checkpoint used for
-project context. The outbound prompt SHALL require no Git identity, repository
-write, commit, push, lock, cleanup, or durable history. When actual target state
-is not externally visible, existing owner-controlled repository publication
-rules MAY apply; this procedure SHALL NOT create a special publication system
-for the prompt.
+The presiding governed agent SHALL proportionately inspect relevant local HEAD, branch or worktree, dirty or untracked state, unpublished commits, installed versions, harness or provider configuration, platform or runtime constraints, dependencies, private or generated artifacts, actual test capability, and project configuration when those facts can change the result. This SHALL remain a gap check rather than a second cognitive review, and SHALL NOT expose private state merely to erase the boundary.
+
+Owner decisions recorded in an applicable packet MAY satisfy the same decision when the owner supplies the packet, directs continuation, and Governance accepts the decision source and scope. The presiding governed agent SHALL NOT ask the owner to repeat an unchanged decision solely because it occurred externally. The packet SHALL NOT manufacture authority.
+
+The exact repository checkpoint the external agent inspected SHALL remain distinct from the outbound prompt. Formal Plan Review or Change Review reliance SHALL identify an inspectable checkpoint containing the reviewed plan or delivery. New external-first work SHALL identify the checkpoint used for project context. The outbound prompt SHALL require no Git identity, repository write, commit, lock, cleanup, or durable history of its own; only its referenced committed checkpoint and remote ref SHALL be published. This requirement SHALL NOT create a general publication system.
 
 #### Scenario: Presiding governed agent prepares a transferable handoff
-- **WHEN** the owner asks the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow
-- **THEN** the presiding governed agent returns one complete response intended only for the external agent and containing the brief canonical handoff
+- **WHEN** the owner gives a clear, qualified Direction to the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow and the qualified checkpoint can be safely published
+- **THEN** the presiding governed agent non-force pushes and verifies the exact checkpoint at the qualified remote ref before returning a final response intended only for the external agent and containing the brief canonical handoff; only higher-priority-required transient progress updates may precede it
+
+#### Scenario: Outbound checkpoint cannot be published safely
+- **WHEN** the publishing destination is absent or ambiguous, the remote update is unsafe, unintended committed history would be exposed, authentication or push fails, or the exact remote result cannot be verified
+- **THEN** the presiding governed agent returns no external-agent handoff and reports the exact blocking publication condition to the owner
+
+#### Scenario: Advisory direction is unclear
+- **WHEN** the owner requests an external advisory handoff or packet without making clear whether work is outbound to an external agent or inbound to a governed agent
+- **THEN** the presiding governed agent asks the owner to confirm the direction before producing or consuming a packet
+
+#### Scenario: Advisory direction is explicit
+- **WHEN** the request or supplied External Governed Work Packet unambiguously establishes outbound or inbound direction
+- **THEN** the presiding governed agent follows that route without asking the owner to repeat the direction
 
 #### Scenario: Owner starts with the external agent
 - **WHEN** the owner directly asks an external agent to perform one eligible OSGK external-advisory workflow
-- **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior governed-agent session
+- **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior governed-agent session or automatic push
 
 #### Scenario: External-first idea has no target artifact
 - **WHEN** external-first Improvement Capture, Roadmap Develop, or Change Initiate begins from a new idea absent from the repository
@@ -1722,8 +1647,8 @@ for the prompt.
 - **THEN** the presiding governed agent rejects that claim while preserving separable advisory work and obtains any required authority through its normal owner
 
 #### Scenario: Review target is not externally inspectable
-- **WHEN** formal review requires repository state that the external agent cannot inspect
-- **THEN** the existing repository publication or frozen-snapshot route applies as separately authorized, without versioning or publishing the outbound prompt
+- **WHEN** formal review requires repository state that the external agent cannot inspect and the qualified checkpoint cannot be published safely to the selected remote ref
+- **THEN** the presiding governed agent stops before returning the handoff and reports the publication blocker without versioning or publishing the outbound prompt
 
 #### Scenario: Unlisted workflow is proposed
 - **WHEN** external advisory execution is requested for a workflow outside the five named workflows

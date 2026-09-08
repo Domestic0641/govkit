@@ -347,7 +347,7 @@ delivery defect. Human Acceptance 1 remains pending.
 ## Human Acceptance 1 — passed
 
 The owner inspected the later successful outbound session and explicitly
-directed “Ha pass. complete.” Session
+directed “Ha pass. ocmplete.” Session
 `01a081ed-3253-76d3-9ee0-92d93e39bcdc` resolved configured `origin`, verified
 matching fetch and push endpoints and complete head mapping, established
 fast-forward safety, performed an ordinary non-force push of exact checkpoint
