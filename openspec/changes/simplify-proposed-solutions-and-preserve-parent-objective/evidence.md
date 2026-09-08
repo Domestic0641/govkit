@@ -221,3 +221,29 @@ plan correction followed by revised delivery, affected proof, repeated
 documentation evaluation, and a new owner walkthrough. The review finding has
 no roadmap-layer effect: Item 5's intended outcome remains supported, while its
 current vocabulary and presentation do not.
+
+## Finding 4 plan correction
+
+The owner authorized Change Update on 2026-09-08. The proposal, design, seven
+deltas, and task ledger now use direct statements of the three intended rules
+and reserve the challenged wording for historical evidence only. Seven new
+delivery tasks cover the canonical explanation, lifecycle consumers, focused
+contracts, evidence, reader checks, and a new owner walkthrough. Human
+Acceptance remains rejected until corrected delivery completes review and the
+owner explicitly accepts it.
+
+This planning correction invalidates the current implementation's instruction
+wording, the affected focused phrase checks, Automated Evidence 3–5 and 9, the
+latest producer and Fresh Reader results, and the earlier acceptance preview.
+It preserves the Item 5 objective, roadmap relationship, seven-capability
+classification, one-owner/thin-consumer architecture, unrelated regression
+evidence, and the baseline `jiti` limitation. The Improvement Capture route is
+outside this session's authorized scope.
+
+Bounded Plan Review passed after one within-scope coherence correction removed
+remaining shorthand from the design and completed task descriptions. Exact
+OpenSpec 1.8.0 preflight, planning-complete status, strict validation, direct
+inspection of seven additive requirements, 20/20 focused planning tests, and
+`git diff --check` pass. Apply reports 26/33 tasks complete; tasks 12.1–12.7 are
+the only remaining delivery work. The corrected plan is stable, but plan
+stability grants no execution authority by itself.

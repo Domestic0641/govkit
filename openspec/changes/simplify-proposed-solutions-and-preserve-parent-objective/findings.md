@@ -257,3 +257,52 @@ Human Acceptance 1 and 2 are rejected for the current delivery and closed
 until correction returns through Change Update -> Plan Review -> Change Execute
 -> this Change Review. No source or plan correction is authorized by feedback
 alone.
+
+### Owner-authorized Change Update
+
+The owner directed “Please proceed with change update” on 2026-09-08 and moved
+the separate Improvement Capture work to another session. Change Update applies
+only Finding 4 to the existing plan and records `no roadmap change`.
+
+The corrected plan states three rules in ordinary language: compare a proposal
+with a simpler complete approach before approval; keep separately scheduled
+support tied to the objective that needs it unless the owner approves a separate
+outcome based on value it provides now; and stop for Plan Review when a series
+of fixes together would materially change the approved plan. It requires the
+canonical standard to introduce these distinctions once and lifecycle skills
+to keep only their local observable check, consequence, route, and stop.
+
+The proposal, design, all seven deltas, task ledger, evidence, and this review
+record are affected. Roadmap strategy, implementation, accepted specifications,
+Human Acceptance, completion, archive, publication, and the separately handled
+improvement packet are not authorized effects. The corrected complete plan
+returns to Plan Review before execution may resume.
+
+### Finding 4 Plan Review result
+
+- **Checkpoint reviewed:** `6254a922d189ef331ca090004a02dd6d70f1ff53`
+  before safe review-record amendment; a fresh fetch confirmed it is unpublished
+  and `origin/main` remains `2384ba8`.
+- **Entry and coverage:** automatic Change Update return; `bounded` coverage and
+  Verification rigor. The correction changes expression and proof of Finding 4
+  while preserving Item 5's behavior, roadmap relationship, and other reviewed
+  decisions.
+- **Stage 1:** The proposal, design, seven deltas, and seven restored tasks state
+  the same three practical rules without the rejected labels. One first-pass
+  coherence defect—remaining shorthand in design and completed task history—was
+  corrected within the approved Update scope and rechecked.
+- **Delta applicability:** Seven `ADDED` requirements remain. Direct comparison
+  with their accepted capability owners found no omitted or replaced accepted
+  requirement and no need for `MODIFIED`, `REMOVED`, or `RENAMED` operations.
+  `skip_specs` remains false.
+- **Evidence and acceptance:** Structural and unaffected regression evidence is
+  reusable. The implementation wording, affected focused checks, Automated
+  Evidence 3–5 and 9, producer/Fresh Reader results, and owner walkthrough must
+  be repeated. Human Acceptance 1 and 2 remain rejected until the corrected
+  delivery is explicitly accepted.
+- **Validation:** Exact OpenSpec 1.8.0 preflight is healthy; schema status is
+  planning-complete; Apply reports 26/33 tasks complete with only tasks 12.1–12.7
+  remaining; strict validation, 20/20 focused planning tests, delta inspection,
+  and `git diff --check` pass.
+- **Disposition:** No blocking plan defect remains. The corrected plan is stable
+  and may return to Change Execute when execution authority is qualified.

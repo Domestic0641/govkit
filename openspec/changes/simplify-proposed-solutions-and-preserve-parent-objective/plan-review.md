@@ -103,3 +103,43 @@ briefing. The corrected plan:
 
 Roadmap impact remains `no roadmap change`. The corrected plan returns to
 Plan Review before execution may resume.
+
+## Change Review Finding 4 return
+
+- **Source:** Owner Human Acceptance feedback against corrected delivery
+  `bee0922`, cataloged in `findings.md` and approved for Change Update on
+  2026-09-08.
+- **Problem:** The core decision model and its lifecycle consumers rely on
+  undefined or compressed terms. The owner could not confidently follow the
+  rules, despite passing structural, producer, and Fresh Reader evidence.
+- **Corrected meaning:** Compare the proposed outcome with the objective and
+  the proposed plan with that outcome; show a credible simpler complete
+  approach before approval. Supporting work may be scheduled separately for a
+  material delivery or governance reason but still serves its original
+  objective. It becomes its own outcome only when it provides useful value now
+  and the owner explicitly approves that decision. Stop and return through Plan
+  Review and Change Update when a series of fixes together would materially
+  change the approved plan.
+- **Preserved meaning:** Required correctness, safety, permissions, recovery,
+  compatibility, migration, documentation, and evidence remain part of a
+  complete result. Existing authority, lifecycle, review, correction, and
+  roadmap ownership remain unchanged.
+- **Plan changes:** Proposal, design, all seven deltas, and tasks replace the
+  rejected terminology with direct actions, require one plain canonical
+  explanation and thin lifecycle consumers, and restore seven remediation
+  tasks plus affected evidence and owner acceptance checks.
+- **Roadmap impact:** `no roadmap change`.
+- **Return:** Plan Review must verify semantic preservation, delta
+  applicability, plan coherence, proof sufficiency, and the plain-language
+  documentation plan before execution resumes.
+
+## Finding 4 bounded Plan Review correction
+
+The first Change Update draft replaced the rejected language in the seven
+deltas and the main proposal and design decisions. Bounded Plan Review found
+remaining shorthand in the design and completed task history that could direct
+implementation back toward the same failure. The existing owner approval
+covers this coherence correction. Change Update replaces those remaining
+phrases with direct descriptions of useful complete outcomes, work needed for
+success, owner approval, and each lifecycle instruction's local action. No
+behavior, roadmap meaning, implementation scope, or evidence method changes.

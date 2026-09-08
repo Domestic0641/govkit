@@ -1,25 +1,25 @@
 ## ADDED Requirements
 
-### Requirement: Governed work preserves its objective while minimizing solution surface
-Subordinate work SHALL remain constrained by the roadmap objective or legitimate standalone owner objective that caused it to exist. A separate OpenSpec execution unit MAY remain subordinate when separation is required by materially different authority, safety, permission, rollback, recovery, execution or delivery coherence, materially distinct risk or proof handling, or another accepted change-boundary reason. It SHALL remain safely implementable, reviewable, and truthfully provable as a subordinate result while preserving its originating objective, discovery reason, parent-relative next usable state, stopping conditions, and practical constraints.
+### Requirement: Supporting work remains tied to the objective that requires it
+Supporting work SHALL continue to serve the roadmap objective or standalone owner objective that caused it to exist. It MAY use a separate OpenSpec change when combining it with the rest would create a material authority, safety, permission, rollback, recovery, delivery, risk, or proof problem. The separate change SHALL produce a coherent and safe result that can be implemented, reviewed, and proved honestly on its own, while preserving the original objective, discovery reason, relevant requirements, and stopping conditions.
 
-Separating work into another change or internal mechanism SHALL NOT establish independent strategic value. Independent promotion SHALL require present independent value and explicit owner authority.
+Putting work in another change or internal mechanism SHALL NOT make it a separate objective. Treating it as a separate objective SHALL require useful value it provides now and explicit owner approval.
 
-The accepted subordinate-separation exception SHALL take precedence over
-standalone-value and combine-by-default rules only when a qualifying execution
-boundary actually requires separation. The subordinate change or item SHALL
-produce one coherent, safe, reviewable, and truthfully provable subordinate
-result without claiming that the unfinished parent outcome is complete.
+Work that is not useful on its own normally stays in the change that needs it.
+It may be scheduled as a separate change only for one of the material reasons
+above. That separate change must still deliver one coherent and safe result
+that can be reviewed and proved honestly; it must not claim that the original
+objective is complete.
 
-When cumulative non-proof corrections materially enlarge architecture, infrastructure, privilege, authority, operational burden, or lasting maintenance, the owning workflow SHALL reopen the parent-relative boundary decision through the existing lifecycle route. A smaller route SHALL remain complete: required correctness, security, permission, recovery, compatibility, migration, documentation, and truthful evidence SHALL NOT be removed as optional complexity.
+The owning workflow SHALL consider the combined effect of corrections. If a series of fixes would materially change the approved architecture, infrastructure, permissions, responsibilities, operating burden, or lasting maintenance, it SHALL stop the affected work and send the plan back through the existing review and update route. A simpler approach must still retain the correctness, security, permission, recovery, compatibility, migration, documentation, and evidence needed for the result to succeed.
 
-#### Scenario: Separate support work remains subordinate
+#### Scenario: Separately scheduled support still serves the original objective
 - **WHEN** support work is moved to another change because a genuine authority, safety, recovery, delivery, risk, proof, or other accepted execution boundary makes combined delivery inappropriate
-- **THEN** it remains a safely deliverable subordinate result whose originating objective and discovery reason remain visible and constraining
+- **THEN** the separate change remains tied to the original objective and records why the work was needed and why it must be delivered separately
 
-#### Scenario: Independent promotion has present value and authority
-- **WHEN** subordinate work has current independent consumers or present independent risk-reduction value and the owner explicitly authorizes its independent outcome
-- **THEN** it may proceed as an independently bounded result
+#### Scenario: Supporting work becomes its own objective
+- **WHEN** supporting work provides useful value now, such as current users or immediate risk reduction, and the owner explicitly approves it as its own outcome
+- **THEN** it may proceed independently of the objective that first caused it to exist
 
 #### Scenario: Required complexity is retained
 - **WHEN** a smaller candidate omits a safeguard needed for a correct, safe, usable, or honestly proved result

@@ -1,18 +1,18 @@
 ## ADDED Requirements
 
-### Requirement: Initiation exposes the smallest complete plan and preserves objective provenance
-Before protected plan confirmation, Change Initiate SHALL compare the roadmap or standalone owner objective with the proposed change outcome and compare that outcome with the proposed plan. When a credible materially smaller route remains complete, initiation SHALL make the practical comparison visible to the owner and SHALL exclude unsupported optional machinery.
+### Requirement: Initiation compares the objective, proposed outcome, and plan
+Before asking the owner to approve a plan, Change Initiate SHALL make two checks. First, it SHALL compare the proposed change outcome with the roadmap objective or standalone owner objective. Second, it SHALL compare the proposed plan with that change outcome. When a credible simpler approach can still deliver the complete outcome, initiation SHALL show that comparison to the owner and SHALL exclude optional machinery that the outcome does not need.
 
-When work is separated for execution, initiation SHALL preserve its governing objective, discovery reason, and subordinate-versus-independent status in the ordinary proposal and SHALL preserve the execution boundary and inherited parent constraints in the ordinary design. It SHALL distinguish execution separation from independent promotion. Independent promotion SHALL require present independent value and explicit owner authority.
+When supporting work needs its own change because combining it with the rest would create a material authority, safety, permission, recovery, delivery, risk, or proof problem, initiation SHALL record the original objective and why the supporting work was discovered in the proposal. The design SHALL explain why a separate change is necessary and which requirements from the original objective still constrain it. A separate change still serves the original objective unless the owner explicitly approves it as its own outcome based on value it provides now.
 
 #### Scenario: Proposed plan is materially overbroad
-- **WHEN** the confirmed outcome can be delivered through a materially smaller route without losing dependency closure or required safeguards
-- **THEN** initiation exposes that route before protected confirmation and recommends the smallest complete plan
+- **WHEN** the proposed outcome can be delivered through a simpler approach without omitting work or safeguards needed for it to succeed
+- **THEN** initiation shows that approach before asking for approval and recommends the simplest complete plan
 
 #### Scenario: Prerequisite is separated for execution
-- **WHEN** a prerequisite is assigned to a separate change without present independent value
-- **THEN** initiation records the originating objective and discovery reason and does not represent separation as promotion
+- **WHEN** supporting work needs a separate change but does not provide useful value on its own
+- **THEN** initiation records the original objective and discovery reason and keeps the work tied to that objective
 
-#### Scenario: Smaller route omits required closure
-- **WHEN** a smaller candidate omits required correctness, security, recovery, compatibility, migration, documentation, or truthful proof
+#### Scenario: Simpler approach omits necessary work
+- **WHEN** a simpler candidate omits correctness, security, recovery, compatibility, migration, documentation, or evidence needed for the outcome to succeed
 - **THEN** initiation rejects that candidate as incomplete

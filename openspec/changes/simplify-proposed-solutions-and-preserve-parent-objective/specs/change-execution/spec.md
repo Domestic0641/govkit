@@ -1,8 +1,8 @@
 ## ADDED Requirements
 
-### Requirement: Execution reconsiders cumulative non-proof growth
-When cumulative non-proof correction materially enlarges architecture, infrastructure, privilege, authority, operational burden, or maintenance in a plan-changing way, Execute SHALL stop affected hardening and use the existing Plan Review Stage 2 to Change Update to Plan Review route.
+### Requirement: Execution stops when a series of fixes would change the approved plan
+Execute SHALL consider the combined effect of corrections, not only each correction by itself. If a series of fixes would materially change the approved architecture, infrastructure, permissions, responsibilities, operating burden, or maintenance commitment, Execute SHALL stop the affected work and use the existing Plan Review Stage 2 to Change Update to Plan Review route.
 
 #### Scenario: Corrections materially enlarge the route
-- **WHEN** successive non-proof corrections make the total implementation materially larger than the reviewed route
+- **WHEN** a series of individually reasonable fixes would make the total implementation materially different from the approved plan
 - **THEN** Execute stops the affected work and requests existing plan reconsideration rather than assuming added scope

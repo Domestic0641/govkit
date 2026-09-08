@@ -1,14 +1,14 @@
 ## Why
 
-OSGK already says that governed work should be no larger than necessary, but the decision can occur too late or lose the objective that justified supporting work after decomposition and repeated correction. Roadmap Item 5 closes that gap before later testing and CLI work can turn useful subordinate machinery into an independently growing outcome.
+OSGK already says that governed work should be no larger than necessary, but that check can happen too late. Supporting work can also become detached from the objective that made it necessary, especially after work is split across changes or several fixes are added over time. Roadmap Item 5 closes those gaps before later testing and CLI work grows beyond the outcome it is meant to support.
 
 ## What Changes
 
-- Make Change Boundaries the canonical owner of the smallest-complete-result decision, originating-objective subordination, independent promotion, and cumulative reconsideration.
-- Make substantial roadmap and change proposals compare their recommended route with a credible materially smaller complete route before protected owner confirmation, without discarding required correctness, security, permission, recovery, compatibility, migration, documentation, or truthful proof.
-- Preserve the governing objective and discovery reason when prerequisites, split changes, advisory mechanisms, and internal support work are separated for execution. Separation alone does not establish independent value; promotion requires present independent value and explicit owner authority.
-- Route material cumulative non-proof growth back through existing planning and review owners instead of granting it automatic scope.
-- Reorganize the directly affected standards far enough for the owner and agents to understand one complete canonical mental model: Research and Decisions owns evidence and alternatives, Planning and Exploration owns lifecycle composition and confirmation, Change Boundaries owns the justified result, Roadmaps owns objective decomposition, Review and Response owns independent challenge, and lifecycle skills remain thin consumers. Stop when that model and its required journeys are coherent; do not continue into unrelated cleanup or cosmetic normalization.
+- Make Change Boundaries the one place that explains how to choose the simplest complete result, keep supporting work tied to its original objective, decide whether support should become its own outcome, and reconsider a series of fixes that together change the plan.
+- Before asking for approval, compare a substantial roadmap or change proposal with a credible simpler approach that still delivers the complete result. Do not discard necessary correctness, security, permission, recovery, compatibility, migration, documentation, or evidence.
+- When supporting work needs a separate roadmap item or change for delivery reasons, preserve the objective and discovery reason that made it necessary. Scheduling work separately does not make it a separate objective. That requires useful value now and explicit owner approval.
+- If a series of fixes would materially change the approved plan, stop the affected work and use the existing Plan Review and Change Update route.
+- Reorganize the directly affected standards far enough for the owner and agents to understand one complete model: Research and Decisions owns evidence and alternatives, Planning and Exploration owns how that work enters planning and owner approval, Change Boundaries owns how much work is justified, Roadmaps owns the sequence of outcomes, and Review and Response owns independent challenge. Lifecycle skills state only the action they perform and what happens next. Stop when that model and its required journeys are coherent; do not continue into unrelated cleanup or cosmetic normalization.
 - Preserve every decision-bearing rule in materially reorganized passages through a baseline-to-target semantic crosswalk, direct accepted-spec applicability checks, focused behavioral cases, full regression comparison, producer evaluation, and conditional Fresh Reader evidence.
 - Present one detailed post-review owner walkthrough covering the final architecture, before/after structure, consumption paths, semantic preservation, regression evidence, and both distinct Human Acceptance decisions.
 
@@ -20,13 +20,13 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: Shared governed boundaries preserve the originating objective, require explicit independent promotion, and reconsider materially cumulative growth.
-- `roadmap-development`: Roadmap Develop compares the objective-to-sequence recommendation with a credible smaller complete sequence before protected confirmation.
-- `change-initiation`: Change Initiate preserves objective provenance and compares both objective-to-change and change-to-plan sufficiency before protected confirmation.
-- `plan-review`: Plan Review independently challenges smallest-complete sufficiency, objective provenance, promotion, and cumulative growth.
-- `change-execution`: Change Execute selects the smallest implementation that satisfies the stable plan and routes plan-changing cumulative growth through the existing correction cycle.
-- `change-review`: Change Review assesses unsupported scope, authority, promotion, and cumulative complexity introduced by delivery or correction.
-- `governed-review`: Shared review recognizes originating-objective, promotion, advisory-authority, and cumulative-growth defects and routes them through existing response classes.
+- `governed-work`: Supporting work stays tied to the objective that requires it; work becomes its own outcome only with current value and owner approval; a series of fixes is reconsidered when it would change the plan.
+- `roadmap-development`: Before approval, Roadmap Develop compares its proposed sequence with a credible simpler sequence that still achieves the objective.
+- `change-initiation`: Change Initiate compares the proposed outcome with the objective and the proposed plan with that outcome, and records why supporting work must be delivered separately.
+- `plan-review`: Plan Review independently checks those comparisons and challenges support that has become a separate outcome or mandatory dependency without justification.
+- `change-execution`: Change Execute selects the simplest implementation that satisfies the approved plan and stops when a series of fixes would change that plan.
+- `change-review`: Change Review checks whether delivery or its corrections added features, responsibilities, mandatory dependencies, or lasting complexity that the objective and plan did not justify.
+- `governed-review`: Shared review recognizes these defects and routes them through existing response classes.
 
 ## Impact
 
@@ -46,13 +46,13 @@ Prove one complete owner for each reusable rule, thin and correctly linked consu
 
 Use focused structural contract checks over the actual canonical standards and lifecycle consumers for an overbroad roadmap sequence, an overbroad change outcome or plan, an invalid smaller route that omits a required safeguard, and an Execute choice that would omit a stable-plan obligation. Verify that the first two instructions require exposure of the smaller complete route before approval and the latter two require rejection of incompleteness. Do not represent a test-local policy function as observed agent behavior.
 
-### Automated Evidence 4: Objective provenance and independent promotion
+### Automated Evidence 4: Separately scheduled support and separate outcomes
 
-Use focused structural contract checks over the actual canonical sources to verify the distinct instructions for separated subordinate work without present independent value and legitimate promotion with current independent value plus explicit owner authority. Independent Change Review and Human Acceptance 2 assess the applied decision journey; automated checks prove the instruction contract, not universal agent behavior.
+Use focused structural contract checks over the actual canonical sources to verify two distinct instructions: support may need a separate change while still serving the original objective, and support becomes its own outcome only when it provides useful value now and the owner explicitly approves that decision. Independent Change Review and Human Acceptance 2 assess the applied decision journey; automated checks prove the instruction contract, not universal agent behavior.
 
-### Automated Evidence 5: Advisory authority and cumulative growth
+### Automated Evidence 5: Optional support and the combined effect of fixes
 
-Use focused structural contract checks over the actual shared review and execution sources for advisory machinery proposed as a mandatory dependency and successive non-proof corrections that materially enlarge durable architecture, infrastructure, privilege, authority, operational burden, or maintenance. Verify that both sources require the existing owner decision or correction route rather than automatic scope; leave applied judgment to independent review and Human Acceptance.
+Use focused structural contract checks over the actual shared review and execution sources for an optional report, diagnostic, or helper proposed as a mandatory dependency and for a series of fixes that would materially change approved architecture, infrastructure, permissions, responsibilities, operating burden, or maintenance. Verify that both sources require the existing owner decision or correction route rather than automatic scope; leave applied judgment to independent review and Human Acceptance.
 
 ### Automated Evidence 6: Planning, update, and review preservation
 
@@ -72,8 +72,8 @@ Apply Documentation producer evaluation to every materially revised standard, sk
 
 ### Human Acceptance 1: Standards architecture and semantic preservation
 
-After independent Change Review, the owner confirms in one consolidated walkthrough that both the detailed rules and the overarching documentation architecture are understandable. The owner can form and confidently navigate one coherent mental model: what question each canonical standard answers, why the rule belongs there, how the standards compose from exploration through planning, review, execution, and later reconsideration, which lifecycle skills invoke each rule, what moved or consolidated and why, where a future maintainer goes for each decision, and whether any complete method remains duplicated. The walkthrough includes one representative parent objective → proposed solution → smaller alternative → protected confirmation → subordinate work → cumulative correction → reconsideration journey without requiring the owner to memorize implementation detail or accept a new administrative framework.
+After independent Change Review, the owner confirms in one consolidated walkthrough that both the detailed rules and the overarching documentation architecture are understandable. The owner can form and confidently navigate one coherent mental model: what question each canonical standard answers, why the rule belongs there, how the standards compose from exploration through planning, review, execution, and later reconsideration, which lifecycle skills invoke each rule, what moved or consolidated and why, where a future maintainer goes for each decision, and whether any complete method remains duplicated. The walkthrough starts with three ordinary-language rules: compare a proposal with a simpler complete approach before approval; keep separately scheduled support tied to the objective that needs it unless the owner approves a separate outcome; and reconsider a series of fixes when together they would change the approved plan. It does not require the owner to translate internal terminology or accept a new administrative framework.
 
 ### Human Acceptance 2: Core Item 5 outcome
 
-In the same walkthrough, the owner separately confirms from a representative decision journey and the evidence that substantial proposals expose a credible smaller complete route before approval, preserve required safeguards and the governing objective across subordinate work, require current value and owner authority for independent promotion, and reconsider material cumulative growth through existing routing.
+In the same walkthrough, the owner separately confirms from a representative decision journey and the evidence that substantial proposals expose a credible simpler complete approach before approval, preserve required safeguards and the original objective when support is scheduled separately, require current value and owner approval before treating support as its own outcome, and reconsider a series of fixes when together they would materially change the approved plan.
