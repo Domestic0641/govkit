@@ -418,3 +418,60 @@ CR-S1-004 after the source correction.
   later configuration check cannot exclude an unrecorded out-of-band config
   change. No such change appears in the observed session. External Stage 1
   and presiding Stage 2 still own the final defect classification and route.
+
+## External Stage 1 return and Stage 2 evidence
+
+- **External source:** Owner-returned External Governed Work Packet inspecting
+  exact published checkpoint
+  `79d457c75862375110ede6dfd40a92c5b870e669`. The packet performed only
+  substantive read-only Stage 1 and claimed no Stage 2, mutation, acceptance,
+  checkpoint, or publication authority.
+- **Applicability:** The local target branch and `origin` target ref both
+  resolve to `79d457c…`; `git merge-base --is-ancestor 94e91f… 79d457c…`
+  passed. The packet's repository, target, workflow, checkpoint, scope,
+  limitations, and remaining-local-work fields agree with local evidence.
+- **OpenSpec diagnostics:** `openspec status --change
+  make-external-advisory-handoffs-remotely-accessible --json` reported complete
+  planning artifacts. The supported Apply instructions reported all 11 tasks
+  unchecked in the current `main` tree because `main` does not contain this
+  branch's execution history; branch records and Git history remain the
+  target-specific lifecycle evidence. The exact-version mutation preflight in
+  the dedicated target worktree passed with `@fission-ai/openspec@1.8.0`,
+  healthy Doctor status, and no context ambiguity.
+- **Publishing selectors:** Current local configuration has no branch
+  `pushRemote` and no `remote.pushDefault`; it has
+  `branch.change/make-external-advisory-handoffs-remotely-accessible.remote =
+  origin`. `.git/config` birth, modification, and change timestamps are
+  `2026-09-08 15:49:08 +0000`. The branch commit occurred at `15:48:36`, and
+  the remote-tracking reflog records the push update at `15:49:11`. This
+  strongly supports creation of the binding between checkpoint and push, but
+  does not itself reveal the command or authority that created it.
+- **Remote result:** `git ls-remote --heads origin
+  refs/heads/change/make-external-advisory-handoffs-remotely-accessible`
+  returned exact `79d457c75862375110ede6dfd40a92c5b870e669`. This supports
+  remote inspectability, not selector qualification or non-force command use.
+- **Harness result:** The active Codex instruction requires a commentary update
+  before tool calls and continuing progress updates during tool-using work.
+  The repository's complete-response handoff-only rule cannot override that
+  higher-priority requirement. CR-S1-004 is therefore contradicted as an
+  attainable integrated-runtime claim, not merely repeated executor behavior.
+- **Focused fixture inspection:** The test initializes one `origin`, configures
+  no publishing selector, and invokes `git push origin` directly. Automated
+  Evidence 1 is contradicted as proof of destination resolution and remains
+  supported only for the downstream Git mechanics it actually exercises.
+- **Acceptance consequence:** Human Acceptance 1 is not ready. A corrected
+  checkpoint needs renewed focused validation and a fresh outbound observation
+  that starts with a legitimately established selector, stops when none exists,
+  verifies the exact remote ref, and conforms to the owner-approved runtime-
+  feasible response contract. The earlier ambiguous-direction observation is
+  unaffected and remains reusable.
+- **Record validation:** `openspec validate
+  make-external-advisory-handoffs-remotely-accessible --type change --strict
+  --json` returned `valid: true`; `git diff --check` passed. Only
+  `findings.md` and `evidence.md` changed in the clean dedicated target
+  worktree. The unrelated modified release archive in the separate `main`
+  worktree was excluded.
+- **Checkpoint decision:** This owner-returned packet begins a human
+  record-only review invocation after published review checkpoint `79d457c…`.
+  The manual record-only exception permits one linked `review:` commit. It
+  grants no push, correction, acceptance, or lifecycle-transition effect.

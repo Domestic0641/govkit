@@ -219,3 +219,75 @@ inspectability of the exact checkpoint within the observed remote state, but
 it contradicts the required publishing-destination qualification and
 handoff-only presentation behavior. Acceptance remains closed until external
 Stage 1 returns and presiding Stage 2 dispositions CR-S1-004 and CR-S1-005.
+
+## External Stage 1 return and presiding Stage 2
+
+- **Entry:** Human. The owner returned a complete External Governed Work Packet
+  for substantive read-only Change Review Stage 1 at exact checkpoint
+  `79d457c75862375110ede6dfd40a92c5b870e669`.
+- **Coverage:** Bounded and context-integrated. The packet challenges only the
+  reopened real-use evidence, focused destination fixture, and response
+  envelope. Earlier corrected endpoint behavior, ambiguous-direction
+  observation, and unrelated proof remain reusable.
+- **Packet result:** Applicable. It identifies the correct repository, target,
+  checkpoint, procedure, skill, authority boundary, findings, limitations,
+  remaining local checks, and Stage 2 responsibility. Its material reasoning
+  is preserved below; no separate packet copy is needed.
+
+### CR-S1-004 — accept as a blocking plan and integration defect
+
+- **Verified concern:** The successful outbound run emitted a user-visible
+  progress message before the canonical handoff. This contradicts the accepted
+  complete-response requirement.
+- **New local evidence:** The active Codex harness requires a user-visible
+  commentary update before tool use. Publication and exact-ref verification
+  require tool use. The harness requirement has higher priority than repository
+  instructions, so the planned handoff-only complete response is not attainable
+  in this runtime by stronger repository wording or executor discipline.
+- **Protected meaning affected:** The accepted requirement, Governance
+  exception, Operations procedure, design, tasks, proof, and Human Acceptance 1
+  all promise that the complete successful response contains only the handoff.
+- **Disposition:** `accept`; `plan correction`; blocking now. Change Update must
+  reconcile the owner-visible outcome with the runtime constraint before
+  execution. The smallest credible option is to make the *final response*
+  handoff-only while explicitly allowing only higher-priority-required transient
+  progress updates; retaining the complete-response promise would require a
+  different feasible integration mechanism. Stage 2 does not select between
+  those protected outcomes without owner approval.
+- **Roadmap effect:** No roadmap change. This is a standalone change and the
+  correction can preserve its outbound inspectability outcome.
+
+### CR-S1-005 — accept as a blocking implementation, test, and evidence defect
+
+- **Verified concern:** With all three publishing selectors unset, the canonical
+  precedence resolves no destination and must stop. A sole remote named
+  `origin` is not an allowed fallback. The real-use run directly selected
+  `origin`, and the focused fixture repeats that shortcut instead of proving
+  selector resolution.
+- **Affected proof:** Task 3.2 and Automated Evidence 1 overstate coverage. The
+  fixture proves Git mechanics only after a remote is manually selected; it
+  does not prove selector precedence, the absent-selector stop, or the absence
+  of a sole-`origin` fallback.
+- **Later publication:** The remote ref currently equals `79d457c…`, which
+  directly descends from `94e91f…`; inspectability and fast-forward-compatible
+  history are supported. Local filesystem metadata shows `.git/config` was
+  replaced at `15:49:08` with the branch-to-`origin` binding, immediately before
+  the remote-tracking ref updated at `15:49:11`. No supplied authority or
+  command transcript establishes that creating this topology was separately
+  qualified. Full protocol compliance of that later sequence is therefore
+  inconclusive and cannot repair the earlier failed gate.
+- **Disposition:** `accept`; `local correction`; blocking now. After the plan
+  correction is stable, Change Execute should add direct selector-precedence and
+  absent-selector cases, configure an allowed selector before the successful
+  fixture path, correct the affected evidence claims, and run a fresh
+  representative outbound observation. No resolver service, duplicated
+  production decision layer, or roadmap work is justified.
+
+## Stage 2 route and acceptance status
+
+One correction batch is required: owner-approved Change Update -> Plan Review
+-> Change Execute -> originating Change Review. The update must resolve
+CR-S1-004's protected presentation contract; execution must correct CR-S1-005's
+test and evidence gap and repeat only invalidated proof. Human Acceptance 1
+remains closed. No acceptance, correction authority, source mutation,
+publication, completion, or release effect is inferred.
