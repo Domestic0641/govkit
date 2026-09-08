@@ -185,14 +185,27 @@ receive separate proof.
   consequence.
 - **Proof:** Thin-consumer and no-new-stage tests.
 
-### Fresh Reader and Pi guidance — `REMOVE` / `UPDATE`
+### Fresh Reader guidance — `REMOVE`
+
+- **Audience and need:** Producing agents and maintainers must no longer treat
+  Fresh Reader as an active writing control.
+- **Canonical owners and locations:** Documentation, isolated-agent profiles,
+  affected workflow skills, accepted specifications, and active guidance.
+- **Consumer treatment:** Delete active dispatch, selection, packet, result,
+  unavailable-reader, and evidence obligations while preserving historical
+  records and non-reader assessment and counterevidence behavior.
+- **Proof:** Classified active-reference inventory and direct accepted-contract
+  comparison; a blanket zero-match search is not sufficient.
+
+### Pi Stage 1 compatibility guidance — `UPDATE`
 
 - **Audience and need:** Maintainers and Pi users need current Stage 1-only
   compatibility instructions.
 - **Canonical owners and locations:** Isolated-agent profiles, OpenSpec
   integration guidance, Pi package README, protocol JSON, and extension source.
-- **Consumer treatment:** Remove active Fresh Reader references; preserve
-  Stage 1 instructions and historical records.
+- **Consumer treatment:** Remove Fresh Reader configuration while preserving
+  Stage 1 and ordinary main-agent behavior, fail-closed compatibility, and
+  historical records.
 - **Proof:** Active-reference inventory, Pi Stage 1 tests, protocol/package
   consistency, links, and distribution checks.
 

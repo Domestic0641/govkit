@@ -35,7 +35,9 @@
 
 - [ ] 6.1 Adapt `tests/simple-communication-ownership.test.mjs` and its fixtures so Governance, Same-context Rewrite, Documentation, and Planning have distinct owners and workflow consumers invoke the shared skill without copying it.
 - [ ] 6.2 Update other focused writing, documentation, planning, review, improvement, managed-copy, generation, link, and distribution tests only for obsolete evaluation or Fresh Reader assertions and preserve every still-valid architectural claim.
-- [ ] 6.3 Implement all ten delta specifications, directly compare every changed requirement with its complete accepted scenario set, and use explicit supported operations for every replacement or retirement; do not treat validator success as archive applicability.
+- [ ] 6.3 Implement all eleven delta specifications, directly compare every changed requirement with its complete accepted scenario set, and use explicit supported operations for every replacement or retirement; do not treat validator success as archive applicability.
+- [ ] 6.4 Preserve later owner counterevidence, separate mutation authority, selective evidence invalidation, and the distinction between practical comprehension failure and style preference while retiring Fresh Reader mechanics.
+- [ ] 6.5 Preserve Pi child rejection whenever one consequential contract cannot be enforced or observed truthfully, and prove retained Stage 1 with the reader profile and marker genuinely removed.
 
 ## 7. Exercise real invocation and meaning preservation
 

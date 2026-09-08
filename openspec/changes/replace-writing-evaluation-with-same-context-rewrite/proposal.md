@@ -60,6 +60,9 @@ Initiate. That authority covers this first plan; it does not authorize delivery.
 - `change-review`: Substantial owner-facing change-review and acceptance
   communication is rewritten without treating rewrite completion as review or
   acceptance.
+- `change-execution`: Materially revised durable writing is rewritten in the
+  authorized files before validation, and meaning-changing recommendations
+  retain the existing correction route.
 - `governed-review`: Shared review preserves lifecycle Stage 1 while removing
   Fresh Reader-specific review relationships.
 - `openspec-runtime-integration`: Pi compatibility and the isolated-review

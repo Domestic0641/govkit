@@ -322,7 +322,7 @@ but SHALL NOT enter the governance authority chain.
 - **THEN** the OSGK plugin pins that compatibility boundary and uses pi-subagents only internally
 
 #### Scenario: pi-subagents is automatically rejected
-- **WHEN** prohibited behavior remains reachable, write/edit/unrestricted shell is required, or adoption requires a fork, broad modification, large compatibility machinery, or material complexity
+- **WHEN** prohibited behavior remains reachable, one consequential contract cannot be enforced or observed truthfully, write/edit/unrestricted shell is required, or adoption requires a fork, broad modification, large compatibility machinery, or material complexity
 - **THEN** the change records the first sufficient reason, performs no redesign of pi-subagents, and selects the existing narrow adapter implementation
 
 #### Scenario: Direct Pi activates the installed plugin
