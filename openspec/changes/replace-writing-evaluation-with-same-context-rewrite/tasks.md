@@ -68,3 +68,9 @@
 - [x] 10.3 Keep rewritten content separate from reconciliation and operation metadata in Markdown, protected meaning, approvals, and handoffs.
 - [x] 10.4 Make Change Review independently challenge clarity without rerunning or silently applying the producer rewrite.
 - [x] 10.5 Update focused tests and evidence, then repeat strict validation, direct applicability, the complete suite, and `git diff --check`.
+
+## 11. Additional Change Review correction
+
+- [ ] 11.1 Normalize the two space-prefixed ADDED headings and consolidate the Documentation MODIFIED requirements under one parser-visible section without changing intended requirement or scenario meaning.
+- [ ] 11.2 Correct the dense fixture, actual output, and reconciliation so the pre-mutation-admission timing remains explicit; preserve the other three cases unchanged.
+- [ ] 11.3 Compare every named intended delta requirement with OpenSpec's parsed inventory and resulting accepted-specification content, then repeat strict validation and only the fidelity, Fresh Reader retirement, specification, and distribution proof invalidated by CR-S1-006 and CR-S1-007.

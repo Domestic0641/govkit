@@ -421,3 +421,32 @@ The new findings require a plan correction, but the review has already used
 the two permitted correction cycles. The convergence rule therefore stops this
 run for an owner decision or Governance requalification before any further
 plan or delivery mutation.
+
+## Owner-authorized third correction — bounded Plan Review
+
+- **Authority and waiver:** The owner authorized one additional correction
+  cycle for CR-S1-006 and CR-S1-007. The normal two-cycle convergence limit is
+  waived only for this correction and the sequence Change Update -> Plan
+  Review -> Change Execute -> originating Change Review. CR-S1-008 remains a
+  separate inherited outcome.
+- **Coverage / rigor / mode:** `bounded`; Verification; context-integrated.
+  The exact parser and fidelity surfaces are known, protected meaning remains
+  unchanged, and no isolated reviewer was selected or dispatched.
+- **Corrected plan:** The two ADDED headings are parser-visible, all three
+  Documentation modifications share one MODIFIED section, and the design now
+  requires the dense example to preserve pre-mutation-admission timing. Tasks
+  11.1–11.3 capture only the required delivery and invalidated proof.
+- **Archive applicability:** OpenSpec `1.8.0` now reports 21 operations. Direct
+  named checks find the `change-review` and `governed-work` additions and the
+  `Effective documentation system` modification with their complete scenarios.
+  Strict validation passes.
+- **Evidence and roadmap:** Automated Evidence 2, 3, 5, and 7 remain
+  invalidated until corrected execution. Item 5A's outcome, architecture,
+  ownership, other evidence, Human Acceptance boundaries, and roadmap
+  relationship remain unchanged; there is no roadmap-layer effect.
+- **Checks:** Eleven focused ownership, rewrite, and review tests pass;
+  `git diff --check` passes.
+
+The corrected plan is coherent, Apply-ready, and stable for this exact
+correction. The owner's authorized sequence permits Change Execute to complete
+tasks 11.1–11.3 and return automatically to the originating Change Review.

@@ -151,6 +151,9 @@ receive separate proof.
 The four passage fixtures establish only the structural case contract. Actual
 transformation evidence records the same-context input and output for each case
 with its reconciliation, preserved elements, and unresolved ambiguity. The
+actual dense-case result must retain the original pre-mutation-admission timing;
+replacing that boundary with a later pre-write condition is a fidelity failure.
+The
 protected-preview observation must occur at a genuine protected-planning
 confirmation boundary, and the Explore observation must come from a legitimate
 substantive read-only Explore result rather than a labelled example.

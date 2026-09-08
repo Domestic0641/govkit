@@ -1,4 +1,4 @@
- ## ADDED Requirements
+## ADDED Requirements
 
 ### Requirement: Consequential communication receives same-context rewrite
 Before presenting substantial consequential reasoning, recommendations,

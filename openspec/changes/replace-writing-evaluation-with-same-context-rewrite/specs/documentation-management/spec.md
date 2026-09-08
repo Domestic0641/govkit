@@ -116,8 +116,6 @@ summaries or synchronized copies.
 - **WHEN** distinct audiences and tasks make one combined document difficult to navigate
 - **THEN** documentation work splits and links it by reader need rather than line count
 
-## MODIFIED Requirements
-
 ### Requirement: Focused standalone documentation action
 `manage-documentation` SHALL improve the completeness, accuracy, organization,
 and effectiveness of project documentation without starting a change
