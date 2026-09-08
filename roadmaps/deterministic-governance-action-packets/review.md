@@ -195,3 +195,77 @@ strategy and later qualified evidence precedence.
 The sole recommended next action is owner-authorized `osgk-change-initiate`
 for Roadmap Item 4, “Make substantial communication simple and keep
 documentation with its owner.” This review does not initiate it.
+
+## Same-context rewrite correction
+
+### Protected-meaning confirmation
+
+The owner approved the checkpoint-bound External Governed Work Packet with
+“Approve” and then directed “Roadmap develop followed by change initiate.” The
+confirmed correction preserves completed Items 4 and 5 as history, adds one
+bounded follow-up before Item 6, adopts the active false-pass packet as advisory
+support, and makes that follow-up the next action.
+
+The new item requires an actual same-context rewrite of qualifying substantial
+communication and materially new or revised durable writing. It retires Fresh
+Reader from the normal writing workflow while preserving Documentation's other
+responsibilities, protected-meaning confirmation, lifecycle review, isolated
+Stage 1, Human Acceptance, and the remaining CLI strategy. It adds no hooks,
+new reviewer, writing service, scoring system, rewrite lifecycle, approval
+gate, transcript store, or corpus-wide rewrite.
+
+The authorized sequence is the roadmap correction, its automatic Roadmap
+Review, Change Initiate for
+`replace-writing-evaluation-with-same-context-rewrite`, and that workflow's
+automatic Plan Review handoff. It grants no implementation, publication,
+acceptance, completion, or later CLI authority.
+
+### Authoring handoff
+
+- **Immutable base:** `be093d406b2d1b554b39bbc4c1a294194a0b8e0c`.
+- **Current evidence:** Item 5 is complete and archived, removing the overlap
+  uncertainty recorded in the external packet. Its accepted wording remains
+  separate and supplies current evidence for the systemic correction.
+- **Roadmap effect:** Add Item 5A as Ready before Item 6, return Item 6 to
+  Proposed, and change the next action to Change Initiate for Item 5A.
+- **Packet effect:** Move the exact active false-pass packet intact to
+  `improvements/archive/2026-09-08-prevent-writing-evaluation-false-passes/`,
+  add its disposition, and link it from Item 5A.
+- **Preserved strategy:** Objective, completed Items 1–5, Items 6–8 outcomes,
+  CLI boundary, and unrelated improvement dispositions remain unchanged.
+- **Excluded dirt:** `dist/osgk-release.tar.gz` is unrelated and remains
+  unstaged and unchanged by this run.
+
+### Roadmap Review
+
+- **Entry:** Automatic from the frozen Authoring handoff at working commit
+  `abdf2fd`.
+- **Coverage:** Bounded. The correction adds one evidence-backed follow-up,
+  changes the readiness and next-action pointer that follow from it, and adopts
+  its exact source packet. The roadmap objective, completed history, later-item
+  outcomes, and CLI experiment boundary remain stable.
+- **Rigor and mode:** Focused, context-integrated Stage 1. The owner-supplied
+  external packet already completed the architecture, alternatives, boundary,
+  migration, and proof analysis. This review checked the authored strategy and
+  current local applicability without repeating that work.
+- **Overlap:** Item 5 is now complete and archived. The only remaining worktree
+  dirt is the unrelated modified `dist/osgk-release.tar.gz`, which is excluded.
+
+Stage 1 found the item itself faithful and sufficient. It preserves completed
+history, gives the corrective work present value, uses one coherent change,
+retires Fresh Reader without removing Stage 1, and keeps the remaining CLI
+strategy outside scope. The simpler standalone route was rejected because it
+would leave the roadmap's retained-Fresh-Reader boundary inconsistent.
+
+One bounded coherence defect remained: Items 6 and 7 still depended only on
+Item 4, so their text could bypass the newly inserted control despite Item 5A's
+Ready status and next-action pointer. Stage 2 accepted a local roadmap
+correction. Items 6 and 7 now depend on Item 5A, and Item 8 explicitly includes
+Item 5A in its preparatory dependencies. The concurrency summary was updated
+to match. No outcome, proof, or other sequence meaning changed.
+
+The bounded recheck found no remaining material defect. The roadmap now has one
+unambiguous Ready item, one matching next action, complete packet disposition,
+and explicit downstream dependencies. The strategy is stable and may proceed
+to the authorized Change Initiate sequence. Roadmap Review grants no
+implementation, publication, acceptance, completion, or later-item authority.

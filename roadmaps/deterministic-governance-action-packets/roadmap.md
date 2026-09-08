@@ -68,12 +68,20 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 - **Dependencies and boundaries:** Depends on Item 4. Adopts [`preserve-objective-hierarchy-across-subordinate-work`](../../improvements/archive/2026-09-06-preserve-objective-hierarchy-across-subordinate-work/improvement.md). Its earlier evidence remains unchanged; the owner's observation that first proposals are often overengineered is new evidence. Use existing Roadmap Develop, Change Initiate, Plan Review, Execute, and Review responsibilities. Do not add an objective database, complexity score, approval phase, universal form, or planning artifact.
 - **Primary real-use proof:** The next substantive proposal shows that a credible simpler complete alternative was considered before approval, and later subordinate work keeps the parent objective visible and constraining.
 
-### 6. Make retained testing and evidence proportionate
+### 5A. Replace writing evaluation with same-context rewrite
 
 - **Status:** Ready.
+- **Outcome:** For substantial consequential communication and materially new or revised durable writing, the producing agent explicitly rewrites the targeted text in simpler, more direct language in the same conversation before presentation or stabilization. The operation preserves necessary meaning and flags ambiguity instead of concluding that the text already passes. Fresh Reader is retired from the normal writing workflow without changing lifecycle Stage 1 review.
+- **Why here:** Item 5 supplied direct evidence that producer evaluation and two Fresh Readers could reconstruct a formal model while the owner still could not understand or apply it. The same presiding agent then produced materially simpler faithful wording when directly asked to rewrite it. Correcting that control before Item 6 prevents later plans and the CLI experiment from relying on false confidence.
+- **Dependencies and boundaries:** Depends on completed Items 4 and 5 and adopts [`prevent-writing-evaluation-false-passes`](../../improvements/archive/2026-09-08-prevent-writing-evaluation-false-passes/improvement.md). Preserve both items as completed history and keep Item 5's accepted phrase-level correction separate. Use one small same-context rewrite skill with thin workflow invocations; preserve Documentation's complete quality and ownership responsibilities, protected-meaning confirmation, lifecycle review, Human Acceptance, and isolated Stage 1. Do not add hooks, another agent or model, a writing service, scores, vocabulary controls, transcript storage, a rewrite lifecycle, another approval gate, or a corpus-wide rewrite.
+- **Primary real-use proof:** Without a special owner request to rewrite it, one substantial protected-meaning preview and one representative durable multi-document result visibly enter and complete the same-context rewrite operation, preserve their authoritative meaning, and are understandable to the owner. Separate evidence proves Fresh Reader retirement did not break isolated lifecycle Stage 1.
+
+### 6. Make retained testing and evidence proportionate
+
+- **Status:** Proposed.
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
-- **Dependencies and boundaries:** Depends on Item 4 and may be planned or developed alongside Item 5 when overlap permits. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
+- **Dependencies and boundaries:** Depends on Item 5A so its plan uses the corrected writing mechanism. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
 - **Primary real-use proof:** A real plan or review keeps broad verification only where a named changed assumption or boundary requires it and reuses unaffected evidence elsewhere.
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
@@ -81,7 +89,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 - **Status:** Proposed.
 - **Outcome:** Decide and implement a checkpoint policy under which a governed checkpoint that has become a meaningful review or later-reliance boundary remains inspectable, with coherent corrections in successor commits. Trial one change in an ordinary linked worktree so unrelated active work is not silently included.
 - **Why here:** Durable CLI results should bind to stable, understandable reviewed states instead of compensating for a checkpoint convention likely to change.
-- **Dependencies and boundaries:** Depends on Item 4 and may proceed alongside Items 5 and 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
+- **Dependencies and boundaries:** Depends on Item 5A and may proceed alongside Item 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
 - **Recheck boundary:** A successor correction commit does not by itself
   require complete re-review or broad verification. Repeat only the checks
   that the correction invalidates.
@@ -92,12 +100,12 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 - **Status:** Proposed.
 - **Outcome:** A small start operation helps an agent enter the existing Plan Review with the current governed work, workflow, authority limits, exact target and checkpoint, relevant predecessor evidence, canonical instructions, verified facts, required result, and completion instructions. Completion retains the exact result, validates only mechanical properties, and binds it to the exact target/checkpoint and existing review record.
 - **Why last:** Items 4–7 directly constrain the experiment's communication, scope, proof, and checkpoint design. Other desirable improvements do not block it.
-- **Dependencies and boundaries:** Depends on Items 4–7 only to the extent their accepted results affect this experiment. The existing written Plan Review remains authoritative and may require inspection beyond supplied facts. Typed fields do not turn semantic judgments into machine truth. A later Execute pilot may treat an applicable completed review plus current owner execution authority as a candidate for its normal gate; review or repository evidence alone never grants execution authority. Preserve exact results with the smallest repository-local or invocation-local mechanism. Do not build a lifecycle database, workflow engine, orchestration service, task registry, DSL, rule database, result broker, or universal receipt system.
+- **Dependencies and boundaries:** Depends on Items 4–7, including Item 5A, only to the extent their accepted results affect this experiment. The existing written Plan Review remains authoritative and may require inspection beyond supplied facts. Typed fields do not turn semantic judgments into machine truth. A later Execute pilot may treat an applicable completed review plus current owner execution authority as a candidate for its normal gate; review or repository evidence alone never grants execution authority. Preserve exact results with the smallest repository-local or invocation-local mechanism. Do not build a lifecycle database, workflow engine, orchestration service, task registry, DSL, rule database, result broker, or universal receipt system.
 - **Primary real-use proof:** Verify correct task and target binding, exact result identity, malformed and wrong-target rejection, stale predecessor rejection, repeat completion, current-authority separation, and one mixed case where supplied mechanical facts omit an important semantic issue. If those mechanics are safe enough, run one genuine authorized installed-consumer Plan Review. Reuse existing evidence for unchanged Plan Review semantics.
 
 ## Concurrency and dependency order
 
-Item 4 comes first. After it is available, Items 5 and 6 may proceed together. Item 7 may also proceed in parallel when its write set and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
+Items 4 and 5 are complete. Item 5A comes next. After it is available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -135,6 +143,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`change-initiate make-retained-testing-and-evidence-proportionate` for Item 6.
-Item 6 is Ready; this pointer does not grant planning authority or start Items
-6–8.
+`change-initiate replace-writing-evaluation-with-same-context-rewrite` for Item
+5A. Item 5A is Ready; this pointer does not grant planning authority or start
+Items 5A–8.
