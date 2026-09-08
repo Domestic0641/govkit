@@ -70,7 +70,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5A. Replace writing evaluation with same-context rewrite
 
-- **Status:** Active; first plan complete and entering Plan Review.
+- **Status:** Done; delivery, review, Human Acceptance, and completion passed.
 - **Outcome:** For substantial consequential communication and materially new or revised durable writing, the producing agent explicitly rewrites the targeted text in simpler, more direct language in the same conversation before presentation or stabilization. The operation preserves necessary meaning and flags ambiguity instead of concluding that the text already passes. Fresh Reader is retired from the normal writing workflow without changing lifecycle Stage 1 review.
 - **Why here:** Item 5 supplied direct evidence that producer evaluation and two Fresh Readers could reconstruct a formal model while the owner still could not understand or apply it. The same presiding agent then produced materially simpler faithful wording when directly asked to rewrite it. Correcting that control before Item 6 prevents later plans and the CLI experiment from relying on false confidence.
 - **Dependencies and boundaries:** Depends on completed Items 4 and 5 and adopts [`prevent-writing-evaluation-false-passes`](../../improvements/archive/2026-09-08-prevent-writing-evaluation-false-passes/improvement.md). Preserve both items as completed history and keep Item 5's accepted phrase-level correction separate. Use one small same-context rewrite skill with thin workflow invocations; preserve Documentation's complete quality and ownership responsibilities, protected-meaning confirmation, lifecycle review, Human Acceptance, and isolated Stage 1. Do not add hooks, another agent or model, a writing service, scores, vocabulary controls, transcript storage, a rewrite lifecycle, another approval gate, or a corpus-wide rewrite.
@@ -78,7 +78,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5B. Enforce the minimum-sufficiency challenge before and through delivery
 
-- **Status:** Proposed; planning is authorized before Item 5A completes, but activation remains conditioned on Item 5A completion.
+- **Status:** Active; its complete plan now awaits Plan Review because Item 5A is Done.
 - **Outcome:** Restore Item 5's existing safeguard so OSGK chooses and preserves the smallest complete solution to the governing objective. Change Initiate challenges both the proposed outcome and plan before confirmation; Plan Review independently checks that comparison; Change Execute challenges material implementation overbuild within the reviewed plan; and Change Review rejects unjustified lasting complexity.
 - **Why here:** Two observed initiation runs passed the installed Item 5 rule without a credible minimum-complete comparison. Correcting the regression before Item 6 prevents proportional-evidence planning from absorbing work that belongs to another objective or later roadmap item.
 - **Dependencies and boundaries:** Depends on completed Item 5 and on Item 5A before activation. Adopts [`enforce-preapproval-simplicity-challenge`](../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md) as advisory support. Keep Change Boundaries as the canonical owner and use thin lifecycle-specific invocations. Do not add a skill, lifecycle stage, approval, registry, score, worksheet, mandatory form, service, hook, semantic evaluator, or persistent state model unless direct planning evidence proves one identical reusable producer operation cannot remain clear without it. Preserve necessary correctness, safety, permission, recovery, compatibility, migration, documentation, and truthful proof.
@@ -113,7 +113,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ## Concurrency and dependency order
 
-Items 4 and 5 are complete. Item 5A comes next. The owner authorized planning Item 5B before Item 5A closes, but Item 5B remains Proposed and cannot activate until Item 5A is complete. Item 5B then precedes Item 6. After the applicable dependencies are available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
+Items 4, 5, and 5A are complete. Item 5B comes next and its complete plan awaits Plan Review. Item 5B precedes Item 6. After the applicable dependencies are available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -151,8 +151,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`change-review replace-writing-evaluation-with-same-context-rewrite` for Item 5A.
-Item 5A is Active; this pointer grants no delivery authority and does not start
-Items 5B–8. Separately, the owner authorized planning-only Change Initiate for
-Item 5B before Item 5A completion; that exception does not activate Item 5B or
-change this canonical next-action pointer.
+`osgk-plan-review enforce-preapproval-simplicity-challenge` for Item 5B.
+Item 5B is Active with a complete plan created under the earlier planning-only
+exception. This pointer grants no implementation authority and does not start
+Items 6–8.

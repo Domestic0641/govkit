@@ -503,3 +503,53 @@ tasks 11.1–11.3 and return automatically to the originating Change Review.
 
 The authorized third correction is stable. No blocking finding remains, and
 the review returns control for the two explicit Human Acceptance decisions.
+
+## Human Acceptance result
+
+On 2026-09-08, after the final bounded Change Review and a read-only assessment
+of recent Codex sessions in this repository and `dagster-etl`, the owner stated,
+“I pass HA for this change and authorize completion.” This explicitly accepts
+both planned Human Acceptance results:
+
+- **Human Acceptance 1:** accepted. The protected-meaning and owner-facing
+  results are understandable without another manual rewrite request.
+- **Human Acceptance 2:** accepted. The representative multi-document result
+  is understandable and usable while preserving its necessary meaning and
+  canonical owner/consumer relationships.
+
+The session assessment found sufficient visible evidence that the operation is
+invoked, performs actual rewriting, preserves permissions, conditions,
+identifiers, limitations, and stops, and can catch meaning drift during
+reconciliation. It did not claim independent proof of universal comprehension.
+That limitation does not contradict either accepted, target-specific Human
+Acceptance result.
+
+## Completion result
+
+Completion passed on 2026-09-08 under OpenSpec `1.8.0` after a fresh healthy
+compatibility preflight. The archive transaction ran exactly once and moved
+the change to
+`openspec/changes/archive/2026-09-08-replace-writing-evaluation-with-same-context-rewrite`.
+It updated the accepted specifications with nine added, eleven modified, and
+one removed requirement and reported no warning.
+
+The resulting roadmap transition marks Item 5A Done. Item 5B's separately
+authorized planning completed concurrently under the earlier dependency
+exception, so the final roadmap state marks Item 5B Active and points to its
+Plan Review now that Item 5A is complete. No Item 5B implementation, release,
+push, publication, or external effect was performed by this completion.
+
+Post-archive strict validation passed for every accepted specification and the
+active Item 5B planning change. The complete Node suite passed 214 of 215
+tests. Its one failure is a later baseline change outside this delivery:
+`.openspec-kit/templates/agents-block.md` is 463 words against a 450-word test
+limit, while the accepted Item 5A checkpoint contained 449 words. The archive
+transaction's extra end-of-file blank lines were removed from the ten affected
+accepted specifications; `git diff --check` then passed.
+
+Concurrent Item 5B planning created its remaining plan artifacts during this
+completion run. Those paths were excluded from this completion checkpoint and
+were not used as Item 5A completion proof. Their appearance does not invalidate
+the accepted specifications, archived change, or pre-resolved roadmap
+transition, but their owning workflow must validate and checkpoint them
+separately.

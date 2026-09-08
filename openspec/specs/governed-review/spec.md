@@ -332,12 +332,12 @@ evidence SHALL NOT silently redefine intent.
 
 ### Requirement: Isolated review roles use one harness-extensible profile interface
 
-Every applicable workflow SHALL apply a stable semantic profile from one
-canonical human-readable standard when it runs isolated lifecycle Stage 1 or
-when Documentation launches a Fresh Reader. The common profile contract SHALL
-define role, purpose, minimum capability, isolation, context, read-only
-permission, packet boundary, supported harness choices, fallback, and truthful
-configuration records without creating a generic worker framework.
+Every applicable workflow SHALL apply the stable `stage-1-reviewer` semantic
+profile from one canonical human-readable standard when it runs isolated
+lifecycle Stage 1. The profile contract SHALL define purpose, minimum
+capability, isolation, context, read-only permission, packet boundary, supported
+harness choices, fallback, and truthful configuration records without creating
+a generic worker framework.
 
 The owner SHALL be the only selection authority for an isolated lifecycle
 Stage 1 reviewer's model and reasoning. Only after automatic Review Preflight
@@ -356,7 +356,7 @@ validated against the active harness's supported choices before the plan is
 stable and again before dispatch. Its authority SHALL last only while that
 plan and checkpoint control the reviewed work. It SHALL NOT be inherited from
 a superseded plan, archived or unrelated change, earlier review target,
-producer configuration, or Fresh Reader configuration. A missing choice SHALL
+producer configuration. A missing choice SHALL
 mean ask the owner if isolation is later selected, not choose a default.
 
 A current explicit owner choice SHALL NOT silently override a controlling-plan
@@ -377,16 +377,9 @@ values SHALL remain unavailable. An ambiguous or unsupported owner answer, an
 unsupported controlling-plan choice, or an unhonorable request SHALL stop
 before dispatch without guessing or silent substitution.
 
-The canonical standard SHALL define the read-only `stage-1-reviewer` and
-`fresh-reader` profiles. Codex lifecycle review SHALL expose the supported
-owner-selectable model and reasoning combinations through this single
-interface. Documentation Fresh Reader SHALL remain separate, automatic,
-fresh-context, read-only, restricted to its documentation packet,
-Documentation-owned, and comprehension-only. One canonical Fresh Reader
-profile SHALL own its model/reasoning pair, currently `gpt-5.6-terra` with low
-reasoning, and every harness mapping SHALL consume that pair rather than
-restate or independently fix it. A lifecycle plan choice SHALL NOT change it.
-Its existing unavailable-reader limitation behavior SHALL remain intact.
+The canonical standard SHALL define the read-only `stage-1-reviewer` profile.
+Codex lifecycle review SHALL expose the supported owner-selectable model and
+reasoning combinations through this single interface.
 
 The Stage 1 profile SHALL expose repository-read tools plus one sanctioned
 public web search/read capability in every qualified harness. The reviewer MAY
@@ -395,9 +388,7 @@ external evidence can materially affect the review, especially for Deep or
 Adversarial rigor. It SHALL record source provenance and distinguish external
 support from local proof. This capability SHALL NOT permit shell-based
 networking, private or authenticated resources, arbitrary executables,
-downloads that execute or mutate state, or any external write. Fresh Reader
-SHALL remain restricted to its documentation packet and referenced material
-and SHALL NOT inherit Stage 1 web capability.
+downloads that execute or mutate state, or any external write.
 
 An automatic isolated role MUST use exactly one sanctioned, validated,
 profile-mapped mechanism of the active harness. The mechanism MUST provide one
@@ -407,15 +398,14 @@ one labeled advisory result, and terminate. The operating agent MUST NOT
 directly invoke Pi CLI, Codex CLI, another harness, an arbitrary agent
 executable, or an unregistered adapter. A registered Pi mechanism MAY
 internally create exactly one no-session Pi child only when that behavior is
-explicit, contained, versioned, and qualified. If the sanctioned mechanism or
-any required isolation, permission, packet, runtime-truth, result,
-termination, timeout, cancellation, failure, or cleanup condition is
-unavailable or invalid, the role SHALL use its existing frozen manual-packet
-or unavailable-reader behavior. Selection SHALL grant no mutation authority.
+explicit, contained, versioned, and qualified. If the sanctioned mechanism or any required isolation, permission, packet,
+runtime-truth, result, termination, timeout, cancellation, failure, or cleanup
+condition is unavailable or invalid, the role SHALL use its existing frozen
+manual-packet behavior. Selection SHALL grant no mutation authority.
 
 No producer-discovery helper or separate profile configuration SHALL be
 required for reviewer selection. Future harness support SHALL extend the one
-canonical standard while reusing the semantic roles, precedence, evidence, and
+canonical standard while reusing the semantic role, precedence, evidence, and
 dispatch contracts.
 
 #### Scenario: Context-integrated review asks no configuration question
@@ -503,6 +493,22 @@ dispatch contracts.
 - **WHEN** the producer's current model or reasoning cannot be established
 - **THEN** eligible owner-selected reviewer dispatch is unaffected while the unavailable producer fact remains unavailable
 
+#### Scenario: Fresh Reader remains packet-bound
+- **WHEN** historical evidence records a completed Fresh Reader observation
+- **THEN** the record remains immutable evidence while no active Fresh Reader packet contract or dispatch authority remains
+
+#### Scenario: Fresh Reader launches
+- **WHEN** an active writing workflow reaches the former Fresh Reader dispatch boundary
+- **THEN** it performs the same-context rewrite instead and launches no Fresh Reader
+
+#### Scenario: Fresh Reader launches in qualified Pi
+- **WHEN** a compatible Pi workflow reaches the former Fresh Reader dispatch boundary
+- **THEN** it performs the same-context rewrite in the presiding conversation and creates no isolated Fresh Reader child
+
+#### Scenario: Separate fresh-reader work launches in Codex
+- **WHEN** Codex produces qualifying substantial writing
+- **THEN** the presiding agent invokes the same-context rewrite and does not create a separate Fresh Reader agent
+
 #### Scenario: Prior plan is superseded
 
 - **WHEN** an older plan selected a reviewer but a newer controlling plan does not
@@ -556,7 +562,7 @@ dispatch contracts.
 #### Scenario: Main and Stage 1 web state remain separate
 
 - **WHEN** the main Pi agent and an isolated Stage 1 both use sanctioned web research
-- **THEN** each route has an independent citation allowlist and call budget, main-agent state resets for each agent run, neither route inherits the other's cited URLs or state, and Fresh Reader receives no web tools
+- **THEN** each route has an independent citation allowlist and call budget, main-agent state resets for each agent run, neither route inherits the other's cited URLs or state
 
 #### Scenario: Pi reads a discovered public source
 
@@ -598,26 +604,6 @@ dispatch contracts.
 - **WHEN** a child does not return its one terminal result before the provisional ten-minute ceiling
 - **THEN** the adapter aborts and disposes it, admits no partial review, reports only setup-versus-review timeout, elapsed time, and a coarse last-activity category derived from events Pi already emits during normal execution, adds no polling or deeper progress instrumentation, and preserves parent cancellation plus the separately bounded web operations
 
-#### Scenario: Fresh Reader remains packet-bound
-
-- **WHEN** Fresh Reader evaluates supplied documentation
-- **THEN** it uses its restricted packet and referenced material without inheriting Stage 1 web capability
-
-#### Scenario: Fresh Reader launches
-
-- **WHEN** Documentation selects a Codex Fresh Reader under its existing trigger
-- **THEN** it consumes the canonical Fresh Reader model/reasoning pair without an owner question and retains its read-only restricted comprehension contract
-
-#### Scenario: Fresh Reader launches in qualified Pi
-
-- **WHEN** Documentation selects Fresh Reader in a Pi version and configuration with a qualified `fresh-reader` mapping
-- **THEN** the same sanctioned Pi primitive creates exactly one fresh no-session child with only the restricted documentation packet and comprehension contract
-
-#### Scenario: Separate fresh-reader work launches in Codex
-
-- **WHEN** Codex dispatches a separate Documentation Fresh Reader
-- **THEN** it consumes the canonical Fresh Reader pair through the shared profile interface without consulting lifecycle plan or producer configuration
-
 #### Scenario: Requested selector is unavailable
 
 - **WHEN** the harness cannot honor the owner-selected reviewer configuration
@@ -631,7 +617,7 @@ dispatch contracts.
 #### Scenario: Child result or cleanup fails
 
 - **WHEN** a child times out, is cancelled, fails, returns malformed output, remains live, or leaves unapproved state
-- **THEN** its result is not admitted, cleanup status is recorded, and the role uses its existing manual or unavailable fallback
+- **THEN** its result is not admitted, cleanup status is recorded, and the role uses its existing frozen manual fallback
 
 #### Scenario: Another harness is configured later
 
@@ -1213,16 +1199,28 @@ Each later owner-approved enhancement SHALL create a new `improvement:` commit a
 
 ### Requirement: Pi support remains bounded by plugin and child qualification evidence
 
-OSGK SHALL claim automatic Pi isolated Stage 1, ordinary main-agent web research, and Fresh Reader support only when one installed Pi-native OSGK plugin exposes the fixed governed interfaces and validates a compatible project-owned protocol/profile state. The plugin SHALL explicitly select `openai-codex`, preserve profile-owned model/reasoning selection, fixed cwd and packet, read-only containment, separately bounded main-agent and Stage 1 sanctioned web with Fresh Reader excluded, truthful requested/selected/observable facts, one labeled advisory, termination, timeout, cancellation, failure, cleanup, and manual fallback.
+OSGK SHALL claim automatic Pi isolated Stage 1 and ordinary main-agent web
+research only when one installed Pi-native OSGK plugin exposes the fixed
+governed interfaces and validates a compatible project-owned protocol/profile
+state. The plugin SHALL explicitly select `openai-codex`, preserve
+profile-owned model/reasoning selection, fixed cwd and packet, read-only
+containment, separately bounded main-agent and Stage 1 sanctioned web, truthful
+requested/selected/observable facts, one labeled advisory, termination,
+timeout, cancellation, failure, cleanup, and manual fallback.
 
-The internal child route SHALL be selected by precedence: first bounded qualification of a restricted programmatic `pi-subagents` primitive; automatically fall back to the existing qualified fresh-`AgentSession` implementation on any material rejection condition. Neither route SHALL expose generic subagent behavior to OSGK. Paseo MAY host or later observe Pi children but SHALL NOT enter the governance authority chain.
+The internal child route SHALL be selected by precedence: first bounded
+qualification of a restricted programmatic `pi-subagents` primitive;
+automatically fall back to the existing qualified fresh-`AgentSession`
+implementation on any material rejection condition. Neither route SHALL expose
+generic subagent behavior to OSGK. Paseo MAY host or later observe Pi children
+but SHALL NOT enter the governance authority chain.
 
 #### Scenario: pi-subagents passes the bounded decision test
 - **WHEN** source/API evidence and one proportionate probe prove all consequential contracts and structurally exclude prohibited generic inputs and lifecycle paths
 - **THEN** the OSGK plugin pins that compatibility boundary and uses pi-subagents only internally
 
 #### Scenario: pi-subagents is automatically rejected
-- **WHEN** prohibited behavior remains reachable, one consequential contract cannot be enforced or observed truthfully, Fresh Reader inherits web, write/edit/unrestricted shell is required, or adoption requires a fork, broad modification, large compatibility machinery, or material complexity
+- **WHEN** prohibited behavior remains reachable, one consequential contract cannot be enforced or observed truthfully, write/edit/unrestricted shell is required, or adoption requires a fork, broad modification, large compatibility machinery, or material complexity
 - **THEN** the change records the first sufficient reason, performs no redesign of pi-subagents, and selects the existing narrow adapter implementation
 
 #### Scenario: Direct Pi activates the installed plugin

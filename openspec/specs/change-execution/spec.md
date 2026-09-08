@@ -192,11 +192,12 @@ fixed during execution or needs Update. For example, clearer wording within
 the planned document remains execution work, while discovering that a
 different document should own the instruction requires Update.
 
-Execution SHALL apply the shared project-documentation editorial rubric as an
-author self-check. For every substantively new or rewritten documentation
-surface, it SHALL invoke the documentation standard's canonical fresh-reader
-check before validation. The execution skill SHALL link to that complete
-procedure rather than restating it.
+Execution SHALL apply the shared project-documentation requirements as an
+author self-check. For every materially new or revised durable writing
+surface, it SHALL invoke the canonical same-context rewrite before validation,
+apply the authorized result, and reconcile every declared target. The
+execution skill SHALL link to that complete procedure rather than restating
+it. Independent lifecycle review remains separate.
 
 #### Scenario: Approved documentation actions are delivered
 - **WHEN** execution completes implementation whose plan contains add, update, delete, and no-op documentation entries
@@ -216,11 +217,11 @@ procedure rather than restating it.
 
 #### Scenario: Execution completes a substantive writing check
 - **WHEN** execution materially rewrites an instruction
-- **THEN** it applies the shared editorial rubric, obtains one fresh-reader check before validation, incorporates in-scope corrections, records the result and limitations, and later stops for fresh independent review
+- **THEN** it applies the documentation requirements and same-context rewrite before validation, records the target reconciliation and limitations, and later stops for independent lifecycle review
 
 #### Scenario: Fresh-reader recommendation expands scope
-- **WHEN** the reader recommends a behavior, permission, workflow, or documentation-system change outside the approved plan
-- **THEN** execution records the recommendation and follows the normal correction route without applying it under editorial authority
+- **WHEN** rewriting reveals a possible behavior, permission, workflow, or documentation-system change outside the approved plan
+- **THEN** execution records the issue and follows the normal correction route without applying it under writing authority
 
 ### Requirement: Owner-selected immediate feedback implementation
 

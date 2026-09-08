@@ -740,3 +740,15 @@ Review SHALL invoke the shared Change Boundaries rule and SHALL route correction
 #### Scenario: Separate work claims independence by existence
 - **WHEN** supporting work is planned as a separate change but provides no useful outcome on its own and the owner has not approved one
 - **THEN** Plan Review requires it to remain tied to the original objective or asks the owner to decide whether it should become a separate outcome
+
+### Requirement: Plan Review rewrites consequential owner-facing results
+Before presenting a substantial plan assessment, correction recommendation,
+protected-meaning briefing, or handoff, the presiding Plan Review agent SHALL
+invoke the same-context rewrite over its material explanation. The rewrite
+SHALL preserve findings, dispositions, authority, correction routes, evidence,
+uncertainty, and stops and SHALL NOT become Stage 1, Stage 2, or proof that the
+plan is stable.
+
+#### Scenario: Review presents a consequential correction
+- **WHEN** Stage 2 has prepared a substantial owner-facing correction recommendation
+- **THEN** the presiding agent rewrites the explanation before presentation while preserving the canonical review structures

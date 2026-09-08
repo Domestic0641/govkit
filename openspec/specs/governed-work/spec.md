@@ -838,8 +838,9 @@ and the owning skill SHALL qualify entry, target, authority, records, and
 lifecycle-specific behavior. The operations standard SHALL own governed-workflow-
 run checkpoint mechanics and linked cross-owner successors. A neutral isolated-
 agent profile standard and declarative configuration SHALL own shared profile
-semantics and harness-specific model and reasoning mappings. Documentation SHALL retain ownership of the fresh-reader
-rubric, packet, triggers, timing, and comment handling outside lifecycle review.
+semantics and harness-specific model and reasoning mappings. Documentation
+SHALL retain ownership of durable-document requirements and the producer
+rewrite boundary without selecting or dispatching an isolated writing reader.
 
 Every delivered skill SHALL keep an early `Required context` section naming
 root instructions, conditional Governance loading, target-specific artifacts,
@@ -887,8 +888,8 @@ acceptance, and overrides.
 - **THEN** Operations owns the complete protocol and each skill links it while stating only its local trigger, consequence, and route
 
 #### Scenario: Two isolated roles need model and reasoning selection
-- **WHEN** a lifecycle review owner and a fresh reader run in the same harness
-- **THEN** each workflow selects its semantic profile through the shared interface while role-owned standards retain task and packet meaning
+- **WHEN** an automatic lifecycle review selects isolated Stage 1
+- **THEN** the review resolves the owner-selected reviewer configuration through the shared profile interface while the review owner retains task and packet meaning
 
 #### Scenario: Raw owner input arrives
 - **WHEN** a message must be classified and routed before a review target is eligible
@@ -1067,11 +1068,11 @@ The shared rule SHALL remain generic. It SHALL NOT copy a governed-frame
 field list, require a fixed template, table, diagram, or formal state machine,
 or duplicate domain procedure in the documentation standard.
 
-For a new or materially rewritten procedure with routing risk, the
-fresh-reader check SHALL ask the reader to use only the passage and directly
-necessary sources to reconstruct the decision state and classify at least one
-representative compatible request and one incompatible request, including the
-resulting route or stop.
+For a new or materially rewritten procedure with routing risk, the producing
+workflow SHALL apply the same-context rewrite to the decision-bearing passage
+and preserve every routing input, condition, outcome, next route, and stop.
+Independent lifecycle review SHALL then test representative routing behavior
+when the governing plan or review scope requires it.
 
 #### Scenario: Decision state can be reconstructed
 - **WHEN** a governance procedure relies on a named frame whose fields affect
@@ -1090,9 +1091,9 @@ resulting route or stop.
 #### Scenario: Fresh reader executes representative decisions
 - **WHEN** a materially rewritten agent-facing procedure can route a request
   as compatible or incompatible
-- **THEN** the restricted fresh-reader check requires the reader to
-  reconstruct the necessary state and classify one representative case of
-  each outcome without planning rationale or hidden context
+- **THEN** the applicable lifecycle review reconstructs the necessary state
+from the delivered procedure and classifies one representative case of each
+outcome without relying on hidden authoring context
 
 #### Scenario: Simple documentation avoids procedural machinery
 - **WHEN** documentation does not define normative state or route, permit,
@@ -1714,3 +1715,25 @@ The owning workflow SHALL consider the combined effect of corrections. If a seri
 #### Scenario: Required complexity is retained
 - **WHEN** a smaller candidate omits a safeguard needed for a correct, safe, usable, or honestly proved result
 - **THEN** the candidate is rejected as incomplete rather than preferred as simpler
+
+### Requirement: Consequential communication receives same-context rewrite
+Before presenting substantial consequential reasoning, recommendations,
+decisions, Explore results, protected-meaning previews, plans, reviews, or
+handoffs, the producing agent SHALL invoke the shared same-context rewrite over
+the specific passages the reader needs to understand the decision, requested
+action, consequences, or explanation. Routine acknowledgements, ordinary
+progress updates, tool narration, and tentative brainstorming SHALL remain
+outside the trigger.
+
+Required state declarations, authorization-summary fields, lifecycle footers,
+`Control returned because`, exact commands and identifiers, quoted evidence,
+and immutable historical records SHALL retain their canonical structure. The
+operation SHALL rewrite the substantive explanation around them.
+
+#### Scenario: Substantial recommendation is presented
+- **WHEN** the agent is ready to present a consequential recommendation to the owner
+- **THEN** it identifies and rewrites the passages the reader needs to understand or act before presentation
+
+#### Scenario: Routine progress update is sent
+- **WHEN** the agent reports ordinary progress without a consequential decision or result
+- **THEN** no same-context rewrite operation is required

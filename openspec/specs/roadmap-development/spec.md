@@ -758,3 +758,18 @@ Before asking the owner to approve a roadmap, Roadmap Develop SHALL compare its 
 #### Scenario: Required supporting work is separated
 - **WHEN** an accepted authority, safety, permission, recovery, delivery, risk, proof, or other change-boundary reason requires supporting work to remain a separate item even though it is not useful on its own
 - **THEN** Roadmap Develop records the original objective and makes clear that the item still serves that objective
+
+### Requirement: Roadmap development invokes same-context rewrite
+Roadmap Develop SHALL invoke the shared same-context rewrite over its proposed
+protected-meaning explanation immediately before the existing owner
+confirmation and over materially new or revised roadmap writing before Review.
+It SHALL retain only its local targets, timing, strategy-change consequence,
+and canonical reference rather than copying the complete operation.
+
+#### Scenario: Roadmap correction is ready for confirmation
+- **WHEN** Roadmap Develop has prepared a consequential strategy explanation
+- **THEN** it rewrites that explanation before the existing confirmation without adding a gate
+
+#### Scenario: Rewrite may change strategy
+- **WHEN** simplification exposes uncertainty about an objective, sequence, dependency, boundary, or proof
+- **THEN** Roadmap Develop resolves it through the existing planning route rather than guessing
