@@ -134,3 +134,34 @@ the review may present the remaining Human Acceptance 1 observations.
 - **CR-S1-003:** Corrected for the current run through an exact shared-path,
   merge, and assumption comparison. The record preserves that this does not
   prove the timing of the original execution check.
+
+## Bounded correction recheck
+
+- **Entry:** Automatic return from Change Execute at
+  `086d55e1c86bbafde5e59bb3e3dffa432169123f`.
+- **Coverage:** Bounded, context-integrated. Changed surfaces are the canonical
+  endpoint guard, focused real-Git fixture, correction records, and rebuilt
+  distribution archive. Protected plan meaning and the accepted delta are
+  unchanged.
+- **CR-S1-001:** Resolved. Differing endpoints now stop as ambiguous, and the
+  fixture demonstrates why push, `ls-remote`, and local remote-tracking state
+  cannot establish a common repository when `pushurl` differs.
+- **CR-S1-002:** Resolved. Destination ambiguity now has behavioral proof. The
+  actual external inspection retains its later review provenance, and the
+  owner-directed in-context case supplies the missing ambiguous-request
+  observation without treating the earlier malformed presentation as passing.
+- **CR-S1-003:** Resolved for delivery readiness. The exact dependency commit
+  diff has eight shared paths; the combined tree is conflict-free; focused
+  inspection finds the publication and communication-rewrite assumptions
+  additive; and the dependency's later review successor changes no shared
+  source. The original record's weaker proof remains visible as history.
+- **CR-S1-004:** Nonblocking historical limitation. The delivered source rule
+  was already clear, and no recurrence after correction is observed.
+- **New findings:** None.
+
+## Acceptance readiness
+
+The corrected delivery is stable and ready for Human Acceptance 1. Automated
+Evidence 1 through 3 and delta archive applicability are supported within
+their recorded conditions. Human Acceptance remains explicit and is not
+inferred from the in-context review direction.

@@ -289,3 +289,64 @@ limitation and is not treated as a passing presentation observation.
 **Result:** Task 3.4 is complete through the owner-directed in-context review.
 Human Acceptance 1 remains distinct and pending until Change Review presents
 the final corrected result for explicit owner acceptance.
+
+### Correction validation and release bundle
+
+- The focused five-file test command passed 24 tests with 0 failures after the
+  correction.
+- Strict OpenSpec validation returned `valid: true` with no issues, and
+  `git diff --check` passed.
+- The final overlap recheck confirmed `main` remained at
+  `b4dcd075dfa93b8eeb69de1c44daa683a5f9eeaf` and reproduced conflict-free
+  combined tree `a5bb2d79655ae07d25d1850db68491ea9fc2d979` before the source checkpoint.
+- The corrected managed source was frozen at
+  `9a5dcaafe6c4fccdad71b427d80b2fea8af61334`. From that clean immutable source,
+  `node scripts/osgk-release-bundle.mjs v1.10.1 dist/osgk-release.tar.gz`
+  produced `bundleSha256=54c0eae44dff386dad21c6954c84fb8ca2e22b248e3bfcbca6dc55f1f233fd1d`,
+  `manifestSha256=c1482c728739acc37f3fff02092e775a1a293b5ffbc57bc828a7d6ef86c4a24e`,
+  with 31 compatibility manifests.
+
+**Result:** Automated Evidence 1 is supported for the corrected destination
+boundary within local-filesystem fixture conditions. Automated Evidence 2 and
+Automated Evidence 3 remain supported within their tested conditions. External
+credentials, provider policy, and network races remain limitations.
+
+## Bounded Change Review evidence
+
+- Automatic Preflight at correction checkpoint
+  `086d55e1c86bbafde5e59bb3e3dffa432169123f` reported a healthy exact OpenSpec
+  1.8.0 runtime, complete artifacts, and 11 of 11 tasks complete.
+- The correction changes five delivery surfaces relative to review checkpoint
+  `0d7b5bae2a05291866183b0e64d82c39641963cb`: Operations, the focused test,
+  findings, evidence, and the distribution archive. The task ledger has no net
+  content change because its intermediate truthful incomplete state returned
+  to complete only after the owner-directed observation.
+- The 24-test focused command, strict OpenSpec validation, bundle verification,
+  and `git diff --check` passed on the corrected basis. These results are reused
+  from immediately preceding correction validation because no tested source or
+  assumption changed before bounded review.
+- Direct review confirms the endpoint guard precedes publication; the fixture
+  exercises distinct fetch/push repositories and restores its temporary state;
+  the evidence separates original, external-review, correction, and owner-
+  directed observations; and the archive was built from immutable corrected
+  source checkpoint `9a5dcaafe6c4fccdad71b427d80b2fea8af61334`.
+
+**Result:** CR-S1-001 through CR-S1-003 are resolved. CR-S1-004 remains a
+nonblocking limitation of the earlier executor response. No new finding
+invalidates the accepted plan, delta, evidence labels, or Human Acceptance 1.
+
+### Human Acceptance 1 request
+
+- **Evidence:** The corrected procedure rejects differing fetch/push endpoints;
+  the focused fixture passes; the actual external reviewer inspected exact
+  published checkpoint `ad2875cd6e85ded644424d4b9216b8055d1be5e8`; the
+  explicit outbound route did not ask for redundant direction; and the
+  owner-directed ambiguous input was classified as requiring an outbound-or-
+  inbound choice before packet action.
+- **Requested decision:** Explicitly accept or reject the corrected outcome.
+- **Expected result:** Every outbound handoff safely publishes and verifies one
+  exact checkpoint before returning only the canonical handoff, while unclear
+  direction pauses and external authority remains read-only.
+- **Safe alternative:** Reject or identify one concrete remaining concern;
+  Change Review will assess it without inferring acceptance or completing the
+  change.
