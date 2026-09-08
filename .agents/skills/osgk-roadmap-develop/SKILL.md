@@ -24,6 +24,9 @@ description: Research, author, maintain, and internally review one strategic roa
   history: exact target, dependencies, risks, and current truth.
 - The owner may use Operations'
   [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+  Operations owns direction classification and any one-time safe publication
+  of an outbound checkpoint; this skill does not create that authority or
+  duplicate the publication procedure.
   The external agent may perform only read-only strategy development or
   roadmap review, including work on a new objective with no existing roadmap.
   The presiding governed agent retains current local and Governance

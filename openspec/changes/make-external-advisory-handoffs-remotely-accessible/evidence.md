@@ -1,0 +1,104 @@
+# Execution Evidence
+
+## Execution baseline and overlap
+
+- **Target:** `make-external-advisory-handoffs-remotely-accessible`.
+- **Plan checkpoint:** `d405c630d43435d00fd5fca03e38cba08f474b52`.
+- **OpenSpec admission:** OpenSpec `1.8.0`; compatibility preflight passed with
+  healthy Doctor status, complete schema artifacts, and no context ambiguity.
+- **Dependency:** `replace-writing-evaluation-with-same-context-rewrite` has a
+  stable Plan Review result at `5848a104e9f8a7e5e22de93a1fe8c81d20d9ddaa` and
+  a committed execution checkpoint at
+  `2e851ccd15bbb2aacbd505d325d2ce65291d38ab`. Its separate `main` worktree
+  has no uncommitted source edits; only an unrelated generated archive and
+  untracked local dependencies remain dirty. Those paths were not read into
+  this delivery or staged into its checkpoint.
+- **Scope boundary:** This run changes only the approved Operations,
+  Governance, owner-guidance, five eligible-skill, root managed-block, focused
+  test, evidence, task, and release-bundle surfaces. No prompt, remote ref,
+  accepted specification, roadmap, or unrelated archive dirt is included.
+
+## Checkpoint overlap recheck
+
+- **Observed state:** The selected advisory worktree remains uncommitted,
+  unstaged, and contains only this change's scoped edits. The dependent
+  worktree's source changes are captured in its committed execution
+  checkpoint `2e851ccd15bbb2aacbd505d325d2ce65291d38ab`.
+- **Boundary:** The two changes share several protected source paths in their
+  committed histories, so this delivery remains based on the trusted plan
+  checkpoint `d405c630d43435d00fd5fca03e38cba08f474b52` and does not absorb the
+  dependent commit. The current dirty paths in `main` are only the unrelated
+  `dist/osgk-release.tar.gz` and untracked `node_modules/`; neither is in the
+  selected source scope before the release-bundle task.
+- **Result:** The dependency is sequenced at a committed checkpoint and the
+  selected worktree has a separable, exact staging boundary. Task 3.5 is
+  complete. No remote effect has been attempted.
+
+## Documentation evaluation
+
+The revised Operations procedure was read as the canonical owner, followed
+through Governance, the managed root block, Getting Started, and each of the
+five eligible skills. The result presents direction classification before
+packet handling, places the six publication checks before handoff composition,
+keeps inbound continuation separate, and names the exact failure stops. The
+consumers retain only their local role and a reference to Operations; they do
+not copy the publication procedure. Existing documentation and link checks
+provide the proportional structural proof. No independent reader is inferred
+from this same-context evaluation.
+
+## Automated Evidence 1: outbound checkpoint publication contract
+
+- **Command:** `node --test tests/external-governed-work.test.mjs`.
+- **Observed result:** 7 tests passed, 0 failed.
+- **Covered behavior:** The focused assertions require explicit outbound and
+  inbound classification, one qualified owner Direction, no automatic retry,
+  committed-only publication, `git merge-base --is-ancestor`, ordinary
+  non-force `git push`, independent `git ls-remote` verification, and no
+  handoff after an unsafe or unverifiable result.
+- **Git fixture:** A temporary source repository and bare remote exercised one
+  remote with matching fetch/push URLs, unpublished reachability inspection,
+  exact branch push, exact-ref verification, a local inspector clone, a
+  divergent remote update, failed non-fast-forward push, and mismatched local
+  versus remote checkpoint identities.
+- **Limitation:** The fixture uses local filesystem remotes. It cannot prove
+  credentials, hosting-provider policy, network behavior, or a third party's
+  independent access.
+
+## Automated Evidence 2: direction and authority boundaries
+
+- **Command:** `node --test tests/external-governed-work.test.mjs`.
+- **Observed result:** The same 7-test run passed the conditional direction,
+  five eligible consumer, read-only external role, prompt-as-transport, and
+  excluded-effect assertions.
+- **Result:** Clear routes remain confirmation-free; ambiguous wording requires
+  outbound-versus-inbound direction; the workflow consumes owner publication
+  authority and does not create external-agent, lifecycle, mutation,
+  acceptance, force-push, merge, pull-request, release, or prompt-publication
+  authority.
+
+## Automated Evidence 3: guidance and release consistency
+
+- **Status:** In progress until the canonical release bundle is rebuilt from a
+  clean execution checkpoint.
+- **Required final checks:** Focused advisory tests, affected documentation and
+  ownership tests, distribution and release-bundle tests, strict OpenSpec
+  validation, canonical bundle rebuild, and `git diff --check`.
+
+## Primary real-use workflow and Human Acceptance 1
+
+- **Prepared local workflow:** The fixture performs the safe publication and
+  exact-checkpoint inspection that an explicit outbound request requires. The
+  contract assertions cover the separate ambiguous-direction stop.
+- **Human Acceptance 1:** Pending after independent Change Review. The owner
+  must observe one real outbound handoff against an authorized remote, confirm
+  that the external agent can inspect the exact published checkpoint, and
+  confirm that an intentionally unclear request asks for direction. No owner
+  acceptance or external credential result is inferred here.
+
+## Limitations
+
+No external remote push, hosted credential check, external-agent session, or
+owner acceptance was performed during Execute. The local Git fixture proves
+the representative Git mechanics and fail-closed conditions only; Change
+Review must independently assess the delivered guidance and present Human
+Acceptance 1.

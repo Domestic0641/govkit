@@ -84,6 +84,62 @@ The brief handoff content:
 - asks it to return the
   [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
 
+### Classify direction and publish the outbound checkpoint
+
+Before preparing or consuming a packet, determine the direction from the
+owner's request and supplied material:
+
+- An explicit request to send, assign, or hand work to an external agent is
+  outbound.
+- A supplied External Governed Work Packet together with a request to
+  continue is inbound.
+- If the wording or material supports both readings, ask the owner to choose
+  outbound or inbound. Produce or consume neither packet type until the
+  direction is clear.
+
+An explicit route does not need a redundant direction confirmation. For a
+governed-agent-first outbound route, a clear, qualified owner Direction to
+produce the handoff authorizes exactly one safe, non-force publication attempt
+needed to expose the exact checkpoint. The workflow consumes that authority;
+it does not create it. Do not retry after a failed or ambiguous attempt
+without renewed qualification. Inbound continuation does not publish the
+packet or the inbound work.
+
+Immediately before returning an outbound handoff, perform this sequence:
+
+1. Capture the exact committed checkpoint that the handoff will name. A dirty
+   worktree, uncommitted content, or prompt text is never included in the
+   publication.
+2. Resolve the attached branch and one publishing remote using the existing
+   precedence: `branch.<name>.pushRemote`, `remote.pushDefault`, then
+   `branch.<name>.remote`. Require one matching remote and branch, one fetch
+   URL, one push URL, and the complete remote-head ref mapping. An absent,
+   detached, conflicting, or otherwise ambiguous destination stops before
+   handoff production.
+3. Inspect the committed reachability that the update would expose. Fetch the
+   selected remote when the topology permits it, enumerate commits not yet
+   reachable from its mapped heads, and reject unintended, sensitive, or
+   otherwise unsafe committed history. A clean worktree is not evidence that
+   the proposed reachability is safe.
+4. Require a safe non-force update. If the remote branch exists, verify that
+   its current ref is an ancestor of the exact checkpoint with
+   `git merge-base --is-ancestor`; if it does not exist, treat creation as a
+   new branch and verify the destination remains unambiguous. Do not merge,
+   rewrite history, or use force semantics.
+5. Push the exact checkpoint to the same named remote branch with ordinary
+   `git push` semantics. Authentication failure, push failure, or an unsafe
+   result stops before the handoff is composed.
+6. Verify the remote ref independently with `git ls-remote` and compare its
+   resolved object ID with the exact checkpoint. A missing, changed, or
+   unverifiable result stops before the handoff is returned.
+
+Only after all six steps succeed may the brief handoff identify the externally
+usable repository, remote ref, and exact checkpoint. This bounded authority
+does not authorize a force push, tag, merge, pull request, release, prompt
+publication, unrelated branch update, inbound publication, or any later
+external effect. Deleting a remote ref would be a separate destructive effect
+and cannot retract objects already fetched by another party.
+
 Do not restate the skill in the handoff. The outbound prompt is transport, not
 governed state: do not write, version, publish, lock, or clean it up. When an
 actual review target is not externally visible, use an existing authorized

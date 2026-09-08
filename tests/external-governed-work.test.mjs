@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 
 const sharedLink = /operations-and-handoffs\.md#reuse-owner-operated-external-advisory-work/;
@@ -16,6 +19,26 @@ const ineligible = [
   'osgk-change-complete',
   'osgk-manage-documentation',
 ];
+
+function git(cwd, args, { allowFailure = false } = {}) {
+  const result = spawnSync('git', ['-C', cwd, ...args], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      GIT_CONFIG_NOSYSTEM: '1',
+      GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null',
+      GIT_TERMINAL_PROMPT: '0',
+    },
+  });
+  if (!allowFailure && result.status !== 0) {
+    throw new Error(`git ${args.join(' ')} failed: ${result.stderr}`);
+  }
+  return result;
+}
+
+function output(cwd, args) {
+  return git(cwd, args).stdout.trim();
+}
 
 test('Operations owns the five-workflow external advisory boundary', async () => {
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
@@ -105,6 +128,96 @@ test('both entry routes avoid prompt transport machinery', async () => {
     /Publish and link one handoff safely/,
     /cleanup checkpoint/,
   ]) assert.doesNotMatch(`${operations}\n${gettingStarted}`, retired);
+});
+
+test('outbound publication is one qualified, verified, fail-closed attempt', async () => {
+  const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  const gettingStarted = await readFile('.openspec-kit/docs/getting-started.md', 'utf8');
+
+  for (const contract of [
+    /explicit request to send, assign, or hand work to an external agent is\s+outbound/,
+    /supplied External Governed Work Packet[\s\S]*inbound/,
+    /supports both readings, ask the owner to choose\s+outbound or inbound/,
+    /clear, qualified owner Direction[\s\S]*exactly one safe, non-force publication attempt/,
+    /workflow consumes that authority;\s*it does not create it/,
+    /Do not retry after a failed or ambiguous attempt/,
+    /dirty\s+worktree, uncommitted content, or prompt text is never included/,
+    /git merge-base --is-ancestor/,
+    /ordinary\s+`git push` semantics/,
+    /git ls-remote[\s\S]*compare its\s+resolved object ID with the exact checkpoint/,
+    /Only after all six steps succeed[\s\S]*externally\s+usable repository/,
+    /force push, tag, merge, pull request, release, prompt\s+publication, unrelated branch update, inbound publication/,
+  ]) assert.match(operations, contract);
+
+  assert.match(gettingStarted, /one safe, non-force push[\s\S]*verifies the remote ref/);
+  assert.match(gettingStarted, /push or verification fails, no outbound\s+handoff is returned/);
+  for (const name of eligible) {
+    const skill = await readFile(`.agents/skills/${name}/SKILL.md`, 'utf8');
+    assert.match(skill, /Operations owns direction classification[\s\S]*does\s+not create that authority/);
+  }
+});
+
+test('representative Git fixtures prove fast-forward safety and exact-ref verification', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-external-advisory-'));
+  const source = join(root, 'source');
+  const remote = join(root, 'remote.git');
+  const diverged = join(root, 'diverged');
+  const inspector = join(root, 'inspector');
+  const branch = 'advisory-checkpoint';
+
+  try {
+    git(root, ['init', '--bare', remote]);
+    git(root, ['init', '--initial-branch=main', source]);
+    git(source, ['config', 'user.name', 'OSGK Test']);
+    git(source, ['config', 'user.email', 'osgk-test@example.invalid']);
+    await writeFile(join(source, 'README.md'), 'initial\n');
+    git(source, ['add', 'README.md']);
+    git(source, ['commit', '-m', 'initial']);
+    git(source, ['remote', 'add', 'origin', remote]);
+
+    const first = output(source, ['rev-parse', 'HEAD']);
+    assert.deepEqual(output(source, ['remote']).split(/\r?\n/u), ['origin']);
+    assert.equal(output(source, ['remote', 'get-url', '--all', 'origin']), remote);
+    assert.equal(output(source, ['remote', 'get-url', '--push', '--all', 'origin']), remote);
+    assert.equal(output(source, ['rev-list', first, '--not', '--remotes=origin']), first);
+    git(source, ['push', 'origin', `${first}:refs/heads/${branch}`]);
+    assert.match(output(source, ['ls-remote', '--exit-code', '--heads', 'origin', `refs/heads/${branch}`]), new RegExp(`^${first}\\s+refs/heads/${branch}$`));
+
+    await writeFile(join(source, 'README.md'), 'fast-forward\n');
+    git(source, ['add', 'README.md']);
+    git(source, ['commit', '-m', 'fast-forward']);
+    const fastForward = output(source, ['rev-parse', 'HEAD']);
+    git(source, ['fetch', 'origin']);
+    assert.equal(output(source, ['rev-list', fastForward, '--not', '--remotes=origin']), fastForward);
+    assert.equal(git(source, ['merge-base', '--is-ancestor', `refs/remotes/origin/${branch}`, fastForward]).status, 0);
+    git(source, ['push', 'origin', `${fastForward}:refs/heads/${branch}`]);
+    assert.match(output(source, ['ls-remote', '--exit-code', '--heads', 'origin', `refs/heads/${branch}`]), new RegExp(`^${fastForward}\\s+refs/heads/${branch}$`));
+    git(root, ['clone', '--branch', branch, remote, inspector]);
+    assert.equal(output(inspector, ['rev-parse', 'HEAD']), fastForward);
+
+    git(root, ['clone', '--branch', branch, remote, diverged]);
+    git(diverged, ['config', 'user.name', 'OSGK Divergence']);
+    git(diverged, ['config', 'user.email', 'osgk-divergence@example.invalid']);
+    await writeFile(join(diverged, 'DIVERGED.md'), 'remote branch\n');
+    git(diverged, ['add', 'DIVERGED.md']);
+    git(diverged, ['commit', '-m', 'remote divergence']);
+    const remoteOnly = output(diverged, ['rev-parse', 'HEAD']);
+    git(diverged, ['push', 'origin', `HEAD:refs/heads/${branch}`]);
+
+    await writeFile(join(source, 'LOCAL.md'), 'local branch\n');
+    git(source, ['add', 'LOCAL.md']);
+    git(source, ['commit', '-m', 'local divergence']);
+    const localOnly = output(source, ['rev-parse', 'HEAD']);
+    git(source, ['fetch', 'origin']);
+    assert.equal(git(source, ['merge-base', '--is-ancestor', `refs/remotes/origin/${branch}`, localOnly], { allowFailure: true }).status, 1);
+    assert.notEqual(git(source, ['push', 'origin', `${localOnly}:refs/heads/${branch}`], { allowFailure: true }).status, 0);
+
+    const verifiedRemote = output(source, ['ls-remote', '--exit-code', '--heads', 'origin', `refs/heads/${branch}`]).split(/\s+/u)[0];
+    assert.equal(verifiedRemote, remoteOnly);
+    assert.notEqual(verifiedRemote, localOnly);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
 
 test('Operations owns faithful incorporation and conditional source preservation', async () => {

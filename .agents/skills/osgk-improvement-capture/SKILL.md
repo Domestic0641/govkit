@@ -13,6 +13,9 @@ checkpoint, and optional Kit draft-PR route.
 
 The owner may use Operations'
 [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+Operations owns direction classification and any one-time safe publication of
+an outbound checkpoint; this skill does not create that authority or duplicate
+the publication procedure.
 The external agent may perform only Capture's read-only investigation,
 research, alternative comparison, recommendation, candidate-proposal
 development, smallest-complete challenge, and self-challenge, including work
