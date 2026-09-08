@@ -578,3 +578,24 @@ CR-S1-004 after the source correction.
   Acceptance 1 evidence of automatic publication. The usable handoff and remote
   availability are preserved as narrower supported observations. Human
   Acceptance 1 remains pending; no new correction is established.
+
+### Human Acceptance 1 result — passed
+
+- **Observation:** Codex session
+  `01a081ed-3253-76d3-9ee0-92d93e39bcdc` resolved the attached `main` branch's
+  configured publishing remote as `origin`, confirmed identical fetch and push
+  URLs plus the complete head mapping, fetched the remote, established that
+  existing `origin/main` was an ancestor of the exact checkpoint, and found no
+  disallowed credential pattern in the committed publication range.
+- **Publication:** Ordinary non-force `git push origin
+  32802f94fd69c9d8aab1a8c99900a3ca223cf013:refs/heads/main` advanced the
+  remote from `423899d…` to `32802f94…`.
+- **Verification:** Independent `git ls-remote --exit-code origin
+  refs/heads/main` returned exact
+  `32802f94fd69c9d8aab1a8c99900a3ca223cf013`.
+- **Final handoff:** The final response named the matching repository,
+  `refs/heads/main`, and exact checkpoint `32802f94…`; higher-priority-required
+  progress appeared only before that final response.
+- **Owner decision:** “Ha pass. complete.” Human Acceptance 1 is `passed` and
+  the owner directs Change Complete. This acceptance does not itself authorize
+  any later push, release, or successor work.
