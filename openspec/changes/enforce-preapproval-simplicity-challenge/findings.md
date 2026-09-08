@@ -32,13 +32,21 @@
 - **Route:** Return to Change Execute under exact owner execution authority,
   then return automatically to this originating Change Review for bounded
   recheck.
-- **Status:** Open. Change Review records but does not perform the correction.
+- **Resolution evidence:** Execute checkpoint
+  `bc2025253d8ef9ce127298c965875ed6e5783330` aligns the concurrency sentence
+  with the already-correct Item 5B status and next-action pointer, preserves
+  Item 5B before Item 6, and reconciles the complete affected roadmap passage
+  set in delivery evidence. The affected focused set passed 21/21, strict
+  OpenSpec validation passed 1/1, and `git diff --check` passed.
+- **Status:** Resolved after bounded Change Review recheck.
 
 ## Stage 2 result
 
-The delivery is not acceptance-ready while CR5B-S1-01 remains open. No other
-material finding from the supplied Stage 1 assessment was sustained or added.
-The correction stays within the reviewed Item 5B outcome and needs no new
-skill, mechanism, delta specification, plan update, or strategic roadmap
-decision. Human Acceptance 1 and Human Acceptance 2 remain pending and are not
-inferred from fixtures, validation, or review.
+The initial delivery was not acceptance-ready while CR5B-S1-01 remained open.
+Bounded recheck resolves that finding, and no other material finding from the
+supplied Stage 1 assessment was sustained or added. The correction stays within
+the reviewed Item 5B outcome and needs no new skill, mechanism, delta
+specification, plan update, or strategic roadmap decision. The corrected
+delivery is ready for its two planned Human Acceptance decisions; Human
+Acceptance 1 and Human Acceptance 2 remain pending and are not inferred from
+fixtures, validation, or review.
