@@ -78,3 +78,54 @@
 ## Result
 
 The corrected plan is coherent, Apply-ready, and stable under Plan Review if final structured validation and successor checkpoint checks pass. Review grants no implementation, push, publication, acceptance, completion, or archive authority.
+
+## Change Review correction authorization
+
+- **Source:** Change Review Stage 2 at `ba42afa0622bdd8dc3b55fb780ffb60eb0e34ed1`, followed by the owner's explicit “ok approve this.”
+- **Before:** The plan required the complete successful interaction to contain only the external-agent handoff, although the active runtime requires progress commentary before publication tools run.
+- **After:** Safe push and exact-ref verification remain mandatory. The final response alone is the transferable handoff and contains no introduction, trailing commentary, Governance footer, or extraction instruction. Transient progress may precede it only when higher-priority runtime instructions require that output.
+- **Preserved meaning:** The exact named checkpoint must be published non-force to one qualified configured destination, independently verified, and named in the handoff. Ambiguity and failure still stop before the handoff; external authority, prompt transport, excluded effects, direction handling, and standalone status remain unchanged.
+- **Proof correction:** Automated Evidence 1 and Task 3.2 must no longer claim destination-resolution coverage until the fixture asserts the three-selector precedence, proves the absent-selector stop without a sole-`origin` fallback, and configures an allowed selector before its successful publication path.
+- **Affected artifacts:** `proposal.md`, `design.md`, `tasks.md`, `specs/governed-work/spec.md`, and this review record. Later execution affects the canonical Operations owner, synchronized consumers and archive, focused test, findings, evidence, and task ledger.
+- **Roadmap effect:** None. The correction preserves the standalone outcome and adds no service, controller, publication mechanism, permission, or independent objective.
+- **Authorized sequence:** Change Update -> Plan Review -> Change Execute -> originating Change Review. Planning correction authorizes no source mutation, push, publication, acceptance, completion, or release effect by itself.
+
+## Runtime-contract correction return and bounded Plan Review
+
+- **Entry:** Automatic return from Change Update at
+  `4da6540facd7d51440e4111f3278e995a070df0b`.
+- **Coverage / rigor / mode:** `bounded`; Focused; context-integrated. The
+  correction changes only the presentation boundary and the already-required
+  destination-resolution proof. The exact push, verification, failure stops,
+  permission boundaries, and standalone outcome remain stable.
+- **Plan result:** Stable. Proposal, delta, design, tasks, proof, and Human
+  Acceptance now agree that the exact named commit is pushed and verified
+  before the final response, and that the final response contains only the
+  canonical handoff. Transient progress is allowed solely when a
+  higher-priority runtime instruction requires it.
+- **Proof result:** Stable and proportionate. Task 3.7 requires direct
+  assertions for the configured-selector precedence and absent-selector stop,
+  configures an allowed selector before the successful fixture path, corrects
+  overstated evidence, and repeats the invalidated outbound observation. It
+  adds no resolver, wrapper, controller, or duplicated production decision
+  implementation.
+- **Archive applicability:** The corrected delta remains a coherent
+  `MODIFIED` `governed-work` requirement. All prior accepted scenarios remain
+  represented, and the existing transferable-handoff scenario carries the
+  corrected final-response meaning; no accepted scenario is removed.
+- **Documentation and owner readability:** Operations remains the canonical
+  complete owner. Governance, root guidance, Getting Started, five eligible
+  skills, tests, and distribution remain thin or synchronized consumers. The
+  before-and-after behavior is stated directly and preserves the owner's
+  simple outcome.
+- **Validation:** Structured Status reports every schema artifact complete;
+  exact-version preflight passed with OpenSpec `1.8.0` and healthy Doctor
+  status; strict validation returned `valid: true`; `git diff --check` passed.
+- **Findings:** None. The correction creates no roadmap effect, separate
+  outcome, new permission, or unresolved choice.
+- **Execution authority:** The owner's approved sequence expressly continues
+  from stable Plan Review to Change Execute and the originating Change Review.
+  Execution is limited to Tasks 3.6 and 3.7 and their directly affected
+  canonical, synchronized, test, distribution, task, findings, and evidence
+  surfaces. Human Acceptance 1 remains closed until corrected delivery passes
+  Change Review.
