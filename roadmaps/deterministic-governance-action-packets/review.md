@@ -269,3 +269,64 @@ unambiguous Ready item, one matching next action, complete packet disposition,
 and explicit downstream dependencies. The strategy is stable and may proceed
 to the authorized Change Initiate sequence. Roadmap Review grants no
 implementation, publication, acceptance, completion, or later-item authority.
+
+## Item 5B minimum-sufficiency correction
+
+### Protected-meaning confirmation
+
+The owner supplied an External Governed Work Packet for the Item 5 regression,
+then explicitly waived the requirement to close Item 5A before continuing. The
+owner approved the rewritten roadmap recommendation and complete disclosed
+sequence with “Approve 5b” on 2026-09-08.
+
+The confirmed correction adds one bounded Item 5B after Item 5A and before Item
+6. It restores reliable objective-to-outcome, outcome-to-plan, and
+plan-to-delivery minimum-sufficiency decisions through the existing lifecycle
+owners. Change Boundaries remains canonical. No new skill, stage, approval,
+registry, score, form, service, hook, evaluator, or persistent state is
+selected. Item 5A's completed work and pending Human Acceptance remain
+unchanged.
+
+The owner authorized Item 5B planning before Item 5A completes. Under the
+roadmap dependency rule, Item 5B remains Proposed and may not activate until
+Item 5A is complete. The canonical Item 5A next-action pointer remains in
+place. The authorized sequence is this roadmap correction, automatic Roadmap
+Review, planning-only Change Initiate for
+`enforce-preapproval-simplicity-challenge`, and automatic Plan Review. It
+grants no implementation, acceptance, completion, publication, or external
+effect.
+
+### Authoring handoff
+
+- **Immutable base:** `c71ad3c5912907f9047635b62b8cf2d757f193e9`.
+- **Roadmap effect:** Add proposed Item 5B after Item 5A and before Item 6; make Item 6 depend on Items 5A and 5B; preserve every other item outcome and status.
+- **Sequence effect:** Permit Item 5B planning now while preserving Item 5A completion as the activation condition and retaining Item 5A's canonical next-action pointer.
+- **Packet effect:** Move `improvements/bugs/enforce-preapproval-simplicity-challenge/` intact to `improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/`, add this disposition, and link it from Item 5B.
+- **Preserved strategy:** The roadmap objective, completed Items 1–5, Item 5A meaning and acceptance gate, Items 6–8 outcomes, and CLI boundary remain unchanged.
+
+### Roadmap Review
+
+- **Entry:** Automatic from the confirmed Authoring handoff.
+- **Coverage:** Bounded. One regression-backed corrective item, one downstream dependency, one planning-before-dependency exception, and one packet disposition are new; the roadmap objective and remaining outcomes are stable.
+- **Rigor and mode:** Focused, context-integrated Stage 1. The owner-supplied packet already contains the relevant observations, architecture recommendation, alternatives, boundaries, evidence direction, and portfolio assessment.
+- **Overlap:** The checkout was clean at admission. Item 5A remains in Change Review and shares future workflow surfaces, so Item 5B implementation stays dependency-blocked; planning now is safe because it creates no implementation effect.
+
+Stage 1 compared the recommendation with two credible alternatives. Leaving
+the installed Item 5 wording unchanged would not address the two observed
+false passes. Folding the correction into Item 6 would leave execution and
+review enforcement outside Item 6's testing-proportionality outcome and would
+allow Item 6's own plan to be shaped by the regression. A bounded Item 5B is
+therefore the smallest complete sequence correction.
+
+The item preserves necessary safety and proof rather than equating simplicity
+with fewer files, tasks, tests, or components. It returns later-item and
+optional work to existing owners, requires a concrete reason for retained
+complexity, and leaves direct specification-impact classification to Change
+Initiate. Its no-new-skill recommendation is coherent because lifecycle
+authorities differ; planning can revisit that decision only if direct evidence
+shows unavoidable duplication of one identical producer operation.
+
+No material finding remains. The authored roadmap matches the confirmed
+meaning, the packet was adopted intact, links and sequence are coherent, and
+the roadmap is stable for the authorized planning-only Change Initiate
+handoff.

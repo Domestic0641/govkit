@@ -76,12 +76,20 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 - **Dependencies and boundaries:** Depends on completed Items 4 and 5 and adopts [`prevent-writing-evaluation-false-passes`](../../improvements/archive/2026-09-08-prevent-writing-evaluation-false-passes/improvement.md). Preserve both items as completed history and keep Item 5's accepted phrase-level correction separate. Use one small same-context rewrite skill with thin workflow invocations; preserve Documentation's complete quality and ownership responsibilities, protected-meaning confirmation, lifecycle review, Human Acceptance, and isolated Stage 1. Do not add hooks, another agent or model, a writing service, scores, vocabulary controls, transcript storage, a rewrite lifecycle, another approval gate, or a corpus-wide rewrite.
 - **Primary real-use proof:** Without a special owner request to rewrite it, one substantial protected-meaning preview and one representative durable multi-document result visibly enter and complete the same-context rewrite operation, preserve their authoritative meaning, and are understandable to the owner. Separate evidence proves Fresh Reader retirement did not break isolated lifecycle Stage 1.
 
+### 5B. Enforce the minimum-sufficiency challenge before and through delivery
+
+- **Status:** Proposed; planning is authorized before Item 5A completes, but activation remains conditioned on Item 5A completion.
+- **Outcome:** Restore Item 5's existing safeguard so OSGK chooses and preserves the smallest complete solution to the governing objective. Change Initiate challenges both the proposed outcome and plan before confirmation; Plan Review independently checks that comparison; Change Execute challenges material implementation overbuild within the reviewed plan; and Change Review rejects unjustified lasting complexity.
+- **Why here:** Two observed initiation runs passed the installed Item 5 rule without a credible minimum-complete comparison. Correcting the regression before Item 6 prevents proportional-evidence planning from absorbing work that belongs to another objective or later roadmap item.
+- **Dependencies and boundaries:** Depends on completed Item 5 and on Item 5A before activation. Adopts [`enforce-preapproval-simplicity-challenge`](../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md) as advisory support. Keep Change Boundaries as the canonical owner and use thin lifecycle-specific invocations. Do not add a skill, lifecycle stage, approval, registry, score, worksheet, mandatory form, service, hook, semantic evaluator, or persistent state model unless direct planning evidence proves one identical reusable producer operation cannot remain clear without it. Preserve necessary correctness, safety, permission, recovery, compatibility, migration, documentation, and truthful proof.
+- **Primary real-use proof:** A substantive initiation identifies credible minimum-complete outcome and plan baselines, removes or routes unsupported scope without an owner simplicity prompt, and explains necessary complexity; execution avoids plan-unrequired machinery; independent review catches unjustified delivered complexity while accepting complexity that a concrete requirement makes necessary.
+
 ### 6. Make retained testing and evidence proportionate
 
 - **Status:** Proposed.
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
-- **Dependencies and boundaries:** Depends on Item 5A so its plan uses the corrected writing mechanism. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
+- **Dependencies and boundaries:** Depends on Items 5A and 5B so its plan uses the corrected writing mechanism and restored minimum-sufficiency challenge. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
 - **Primary real-use proof:** A real plan or review keeps broad verification only where a named changed assumption or boundary requires it and reuses unaffected evidence elsewhere.
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
@@ -105,7 +113,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ## Concurrency and dependency order
 
-Items 4 and 5 are complete. Item 5A comes next. After it is available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
+Items 4 and 5 are complete. Item 5A comes next. The owner authorized planning Item 5B before Item 5A closes, but Item 5B remains Proposed and cannot activate until Item 5A is complete. Item 5B then precedes Item 6. After the applicable dependencies are available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -145,4 +153,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 The exact next action is
 `change-review replace-writing-evaluation-with-same-context-rewrite` for Item 5A.
 Item 5A is Active; this pointer grants no delivery authority and does not start
-Items 6–8.
+Items 5B–8. Separately, the owner authorized planning-only Change Initiate for
+Item 5B before Item 5A completion; that exception does not activate Item 5B or
+change this canonical next-action pointer.
