@@ -23,3 +23,14 @@ test('representative passages exercise simplification, retention, safeguards, an
   assert.deepEqual(fixtures.cases.find(item => item.classification === 'unresolved').expected, null);
   assert.deepEqual(fixtures.cases.find(item => item.id === 'permission-or-stop').mustPreserve, ['permission', 'stop', 'publish', 'deploy']);
 });
+
+test('targets map independently to readers and outputs remain separate', async () => {
+  const skill = await read('.agents/skills/osgk-same-context-rewrite/SKILL.md');
+  assert.match(skill, /List every passage supplied for rewriting/u);
+  assert.match(skill, /For each passage, record the intended reader/u);
+  assert.match(skill, /Different passages may have different readers or purposes/u);
+  assert.match(skill, /normative \[Documentation requirements\]/u);
+  assert.match(skill, /does not decide completeness, factual accuracy, placement/u);
+  assert.match(skill, /rewritten text and coverage reconciliation separately/u);
+  assert.match(skill, /Keep operation metadata out of the rewritten content/u);
+});

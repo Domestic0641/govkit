@@ -142,7 +142,9 @@ with these exact values:
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
    material explanation. Preserve findings, dispositions, evidence,
    limitations, acceptance IDs, routes, and stops. Rewrite completion does not
-   establish review success or Human Acceptance.
+   establish review success or Human Acceptance. Present only the rewritten
+   assessment; keep operation metadata and reconciliation in the evidence
+   record unless the operation itself is under review.
    Establish conformity with the approved Documentation Plan, tasks, proof,
    accepted requirements, and reviewed corrections. Then independently inspect
    every new or materially revised document, directly affected consumer,
@@ -164,19 +166,19 @@ with these exact values:
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
    and assess each evidence claim separately. The linked standard owns the
    specialist procedure; Review owns its local admissibility consequence.
-4. Independently compare delivered behavior with the `skip_specs`
+5. Independently compare delivered behavior with the `skip_specs`
    classification approved by the latest valid Plan Review. If a marked
    change affects an accepted
    requirement or scenario, record a blocking contradiction and route plan
    correction through Change Update before delivery can become acceptance
    ready. Do not repair metadata or create deltas during review.
-5. Use CLI-reported nested task progress and schema-reported artifact,
+6. Use CLI-reported nested task progress and schema-reported artifact,
    capability, and action-context paths. Any reported incomplete nested task
    makes delivery incomplete; do not replace that result with a flat parser.
-6. When the change contains changed delta specifications, independently apply
+7. When the change contains changed delta specifications, independently apply
    Operations' archive-applicability protocol before acceptance readiness and
    route any plan defect through Change Update.
-7. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
+8. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
    alignment result unless changed delivery or new evidence invalidates a
    supporting claim or assumption. Reopen only the affected alignment evidence.
 

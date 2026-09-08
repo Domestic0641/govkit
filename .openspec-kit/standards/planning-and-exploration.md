@@ -200,6 +200,11 @@ and route being requested. A complete affected-surface inventory is supporting
 detail; it is not sufficient when the owner still has to translate the
 practical recommendation or discover what changes and what remains stable.
 
+Present only the rewritten explanation and existing authorization summary.
+Keep the operation name, stages, target inventory, reconciliation, and
+completion report out of proposed protected meaning and the authorization
+summary. Preserve required reconciliation separately in the owning record.
+
 Shape the emphasis around the decision owner. Roadmap Develop makes the
 objective, sequencing rationale, dependencies, boundaries, and next usable
 states easy to understand. Change Initiate explains the problem, explored

@@ -428,7 +428,8 @@ points state only their local trigger, value, or consequence.
 - Before presenting substantial or consequential communication—including
   reasoning, reviews, recommendations, plans, handoffs, or Explore results,
   invoke the [same-context rewrite](../.agents/skills/osgk-same-context-rewrite/SKILL.md)
-  over the material decision-bearing targets. It must make an actual rewrite
+  over the specific passages the reader needs to understand the decision,
+  requested action, consequences, or explanation. It must make an actual rewrite
   attempt in the producing conversation, then return the rewritten text and a
   reconciliation of every target. Routine acknowledgements, progress updates,
   tool narration, and tentative brainstorming are outside this trigger.

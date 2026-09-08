@@ -173,3 +173,195 @@ second rewrite request.
 Independent Change Review and explicit Human Acceptance remain pending. This
 record does not infer review success, stability, acceptance, completion,
 specification synchronization, archive applicability, or publication.
+
+## Change Review evidence — 2026-09-08
+
+### External Stage 1 composition
+
+The owner supplied an owner-operated external Stage 1 packet for repository
+`Domestic0641/openspec-governance-kit` and exact delivery checkpoint
+`2e851ccd15bbb2aacbd505d325d2ce65291d38ab`. The packet covered the complete
+delivery, reviewed plan, eleven deltas, task ledger, execution evidence,
+accepted specifications, standards, Pi runtime and tests, documentation,
+roadmap trace, and the owner's reviewer-selection observation. It was admitted
+as human-entry, context-integrated advisory work and was not represented as an
+internally isolated OSGK reviewer run.
+
+The packet's limitations remain: its reviewer did not run the local
+Node/OpenSpec suite, did not inspect the uncommitted release archive, and did
+not possess the raw Pi transcript for the owner-reported selection event.
+
+### Presiding local checks
+
+- Exact OpenSpec `1.8.0` existing-change preflight returned `ready`, with a
+  healthy Doctor and passing Status, Apply Instructions, and Archive
+  Instructions contract checks.
+- `openspec status --change ... --json` reported all planning artifacts done.
+  `openspec instructions apply --change ... --json` reported all 30 nested
+  tasks complete.
+- The reviewed delivery is an ancestor of current HEAD. The committed diff
+  from `2e851ccd...` to `0fa60b5...` changes only `.gitignore` and
+  `improvements/features/decompose-composite-delivery-tasks/improvement.md`;
+  it does not alter this delivery or its evidence.
+- Local tag inspection confirmed that `v1.9.5` is immutable historical state.
+  Its protocol is v1, reports kit version `1.9.4`, and contains both
+  `stage-1-reviewer` and `fresh-reader`. The delivered protocol is v2 but binds
+  its kit version, plugin tag, and install specification to `v1.9.5`; the
+  adapter constant matches that stale tag.
+- Direct text inspection confirmed active Fresh Reader requirements in the
+  changed `change-execution`, `documentation-management`, `change-review`, and
+  `governed-work` delta specifications.
+- `tests/same-context-rewrite.test.mjs` only reads
+  `tests/same-context-rewrite-fixtures.json` and asserts stored classifications
+  and metadata. It performs no rewrite invocation or transformation.
+- The plan contains no preselected isolated Stage 1 model/reasoning pair. The
+  canonical profile rule requires an exact current owner choice before
+  dispatch when the plan supplies none.
+- Current unrelated tracked dirt remains limited to
+  `dist/osgk-release.tar.gz`; it was neither inspected as review evidence nor
+  included in the review record.
+
+### Review checkpoint relationship
+
+`af8ec32` is retained as the provisional execution evidence identity.
+`2e851ccd15bbb2aacbd505d325d2ce65291d38ab` is the final delivery checkpoint
+reviewed externally. The delivery commit is published and has dependent
+commits, so it is not amendment-safe. These review records require one linked
+consolidated successor if the owner authorizes the correction route; no
+separate automatic `review:` commit is created.
+
+## Corrected execution evidence — 2026-09-08
+
+### Pi release binding
+
+Immediately before correction, `node scripts/release.mjs` reported
+`v1.10.0` as the latest canonical release and `v1.10.1` as the unallocated
+patch candidate. The v2 protocol now reports kit version `1.10.1`, plugin tag
+`v1.10.1`, and the matching install specification. The adapter constant uses
+the same tag. The release-binding test now proves the actual `v1.10.0` to
+`v1.10.1` transition and rejects a mismatched candidate. This selects a source
+candidate only; it does not publish, tag, install, or grant release authority.
+
+### Automated Evidence 2 — actual same-context transformation
+
+The JSON fixture and its test prove only the presence of the four required case
+shapes. In this producing conversation, the same-context operation processed
+the fixture inputs as follows:
+
+| Case | Actual result | Reconciliation |
+| --- | --- | --- |
+| Dense passage | “Before writing, keep the exact explanation and authority summary, then check every affected surface.” | Materially simplified; mutation timing, exact explanation, authority summary, and complete affected-surface check were retained. |
+| Necessary technical language | “Run `openspec archive <change-name> --json --yes` exactly once after every completion guard passes.” | Substantially retained because the exact command, single-run condition, and completion guards are required. |
+| Permission or stop | “Do not publish or deploy. Stop if the required permission or safe checkpoint is missing.” | Materially simplified; publish, deploy, permission, checkpoint, and stop remain explicit. |
+| Ambiguous passage | No rewrite applied. | Unresolved: the input does not identify the owner choice, its scope, or the condition under which it applies. Guessing would change authority; the parent workflow must resolve those facts. |
+
+These are actual operation results and reconciliation, not an automatic score,
+fixture classification, fidelity Boolean, usability proof, or Human
+Acceptance.
+
+### Automated Evidence 1 — corrected workflow-boundary status
+
+The owner confirmation that authorized this correction followed a genuine
+protected-plan briefing in the originating Change Review. The briefing stated
+the accepted findings, the concrete correction surfaces, what remained
+unchanged, the absence of roadmap effect, the exact
+Change Update -> Plan Review -> Change Execute -> Change Review sequence, and
+the separate Human Acceptance and publication boundaries. It was rewritten in
+the producing context immediately before the owner answered `approve`; this is
+the corrected protected-preview observation.
+
+The earlier labelled Explore sentence remains invalid. No legitimate
+substantive OpenSpec Explore invocation has yet occurred in this correction
+cycle, and execution does not manufacture one solely for evidence. The durable
+multi-document observation remains preserved. Automated Evidence 1 therefore
+remains inconclusive until a genuine affected Explore path occurs or applicable
+trustworthy prior evidence is established.
+
+### Delta and review-process correction
+
+The complete `MODIFIED` blocks for `change-execution`,
+`documentation-management`, `change-review`, and `governed-work` now replace
+active Fresh Reader behavior while retaining every accepted scenario identity
+required by OpenSpec archive applicability. Remaining reader wording is
+limited to explicit retirement, historical evidence, negative no-dispatch
+behavior, or legacy scenario titles whose active consequence has been
+replaced. Change Review's duplicated step numbering is corrected.
+
+The improperly selected internal reviewer result remains unusable. The
+owner-operated external Stage 1 packet is the admitted substantive review
+source, and no replacement reviewer was dispatched.
+
+### Corrected validation
+
+- Strict OpenSpec validation passes under version `1.8.0`.
+- Delta inspection reports 17 objects across all eleven specifications.
+  Direct comparison of the four corrected complete `MODIFIED` blocks retains
+  every accepted scenario identity and removes the active retired behavior.
+- Focused release, Pi, rewrite, ownership, and review tests pass 36/36.
+- The complete repository suite passes 209/209, including synchronization,
+  links, distribution structure, Pi compatibility, release binding, lifecycle
+  selection, and runtime safeguards.
+- `git diff --check` passes. The pre-existing modified
+  `dist/osgk-release.tar.gz` remains excluded and unchanged by this run.
+
+### Corrected evidence disposition
+
+- **Automated Evidence 1:** `inconclusive`; protected-preview and durable
+  multi-document observations are supported, but no legitimate substantive
+  Explore invocation is established.
+- **Automated Evidence 2:** `supported within tested conditions`; actual
+  four-case transformation and reconciliation are separate from the structural
+  fixture test.
+- **Automated Evidence 3:** `supported within tested conditions`.
+- **Automated Evidence 4:** `supported within tested conditions`.
+- **Automated Evidence 5:** `supported within tested conditions`; active source,
+  runtime, guidance, and corrected delta behavior retire Fresh Reader.
+- **Automated Evidence 6:** `supported within tested conditions` for Pi Stage 1
+  mechanics and current release binding. The unauthorized earlier live review
+  result remains rejected as process evidence.
+- **Automated Evidence 7:** `supported within tested conditions`.
+- **Human Acceptance 1 and 2:** pending and not yet open because Automated
+  Evidence 1 remains incomplete.
+
+## Owner comprehension correction delivery
+
+The substantive Explore exchange beginning with the owner's questions about
+target ordering, Documentation ownership, internal terminology, and Change
+Review behavior exercised the normal read-only Explore path. Its rewritten
+result gave concrete recommendations without rewriting the whole conversation.
+The owner's follow-up supplied direct counterevidence that exposed rewrite
+operation metadata made a protected-meaning result harder to understand. This
+is the legitimate Explore observation required by Automated Evidence 1; the
+earlier labelled pseudo-Explore sentence remains invalid.
+
+Delivery now lists passages before mapping each to its supplied reader and
+purpose, links durable targets conditionally to Documentation, replaces
+“material decision-bearing targets” with direct wording, separates rewritten
+content from reconciliation, keeps operation metadata out of ordinary outputs,
+and requires Review to challenge clarity without rerunning or silently applying
+the producer rewrite.
+
+Focused tests for independent target mapping, Documentation ownership,
+separate outputs, invisible operation metadata, and independent review pass.
+The complete repository suite passes 211/211. Strict OpenSpec validation and
+`git diff --check` pass.
+
+**Automated Evidence 1:** `supported within tested conditions`; genuine
+protected-preview, substantive Explore, and durable multi-document observations
+are now preserved separately from structural source checks.
+
+## Final bounded Change Review
+
+- **Coverage / mode:** `bounded`, context-integrated Stage 1; no reviewer was
+  selected or dispatched.
+- **Conformity:** All 41 nested tasks are complete and the corrected ownership
+  boundaries match the stable plan.
+- **Independent clarity challenge:** The text identifies passages before
+  readers and purposes, separates the two outputs, keeps operation metadata out
+  of normal results, and leaves Documentation and Review duties explicit. No
+  remaining concrete comprehension defect was found.
+- **Validation:** Full suite 211/211, focused suite 11/11, strict OpenSpec
+  validation, direct delta applicability, and `git diff --check` pass.
+- **Automated Evidence 1–7:** supported within their recorded conditions.
+- **Human Acceptance:** HA1 and HA2 remain explicit owner decisions and are now
+  ready to present. No acceptance or completion is inferred.

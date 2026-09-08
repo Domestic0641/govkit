@@ -94,6 +94,9 @@ Exercise a known dense passage, an already-clear passage containing necessary
 technical language, a passage with a critical permission or stop, and an
 ambiguous passage. The operation must attempt rewriting, preserve justified
 precision, and flag ambiguity rather than return PASS or guess.
+Fixture tests may prove only the structure and required cases. Preserve the
+actual same-context input, rewritten result, reconciliation, required retained
+elements, and unresolved result as the behavioral observation.
 
 ### Automated Evidence 3: Meaning preservation
 
@@ -127,6 +130,11 @@ Run exact-version OpenSpec validation and direct accepted-scenario comparison,
 focused and justified broader tests, managed and generated synchronization,
 link checks, Pi package/protocol consistency, distribution checks, and
 `git diff --check`.
+
+Resolve the current unallocated release candidate through the existing release
+rules at execution time. Bind every Pi protocol, adapter, install, test, and
+guidance surface to that candidate and prove the transition from the actual
+latest released predecessor; do not reuse a historical immutable tag.
 
 ### Human Acceptance 1: Protected-meaning preview is understandable
 
