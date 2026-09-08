@@ -199,3 +199,32 @@ diagnostic evidence because it predates the corrected instructions.
 **Status:** Pending. The genuine Execute comparison above is available for the
 later owner observation, but independent Change Review must complete before
 Human Acceptance is requested or inferred.
+
+## Change Review Stage 1 and Stage 2
+
+- **External Stage 1 source:** Owner-supplied read-only assessment of exact
+  checkpoint `4b6b6693222df2e61c1389194b90593bb87f7790`, delivery commit
+  `c19aa752e9d31b33e18c33ac8bfdd825303b098e`, and incoming-main merge
+  `33c52dc19eba681622142645382c8577ccad902a`.
+- **Local applicability:** The checked-out branch and remote branch both
+  resolve to the inspected checkpoint, its history contains the stated
+  delivery base, and the worktree was clean at review entry.
+- **Local runtime verification:** The repository preflight passed with
+  `@fission-ai/openspec@1.8.0`; Doctor was healthy; Status reported all four
+  planning artifacts complete; strict validation passed.
+- **Accepted finding:** `CR5B-S1-01`. The roadmap's Item 5B status and canonical
+  next action correctly say Change Review, but its concurrency paragraph still
+  says the complete plan awaits Plan Review. This contradicts canonical
+  lifecycle state and shows that the delivery's recorded roadmap rewrite
+  reconciliation missed one affected passage.
+- **Disposition:** Material implementation/documentation correction with no
+  protected-plan, specification, or strategic roadmap effect. Review remains
+  read-only and routes the bounded roadmap/evidence correction through Change
+  Execute after exact owner authorization.
+- **Evidence reuse:** The external assessment found no other material defect.
+  Existing implementation, specification applicability, focused fixture, and
+  full-suite results remain usable because the stale sentence does not
+  invalidate their code basis or claims. Only affected roadmap,
+  documentation, and structural checks need repetition after correction.
+- **Acceptance:** Not ready while the finding is open. Human Acceptance 1 and
+  Human Acceptance 2 remain pending.
