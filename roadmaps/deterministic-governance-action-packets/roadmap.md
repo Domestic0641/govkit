@@ -70,7 +70,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5A. Replace writing evaluation with same-context rewrite
 
-- **Status:** Ready.
+- **Status:** Active; first plan complete and entering Plan Review.
 - **Outcome:** For substantial consequential communication and materially new or revised durable writing, the producing agent explicitly rewrites the targeted text in simpler, more direct language in the same conversation before presentation or stabilization. The operation preserves necessary meaning and flags ambiguity instead of concluding that the text already passes. Fresh Reader is retired from the normal writing workflow without changing lifecycle Stage 1 review.
 - **Why here:** Item 5 supplied direct evidence that producer evaluation and two Fresh Readers could reconstruct a formal model while the owner still could not understand or apply it. The same presiding agent then produced materially simpler faithful wording when directly asked to rewrite it. Correcting that control before Item 6 prevents later plans and the CLI experiment from relying on false confidence.
 - **Dependencies and boundaries:** Depends on completed Items 4 and 5 and adopts [`prevent-writing-evaluation-false-passes`](../../improvements/archive/2026-09-08-prevent-writing-evaluation-false-passes/improvement.md). Preserve both items as completed history and keep Item 5's accepted phrase-level correction separate. Use one small same-context rewrite skill with thin workflow invocations; preserve Documentation's complete quality and ownership responsibilities, protected-meaning confirmation, lifecycle review, Human Acceptance, and isolated Stage 1. Do not add hooks, another agent or model, a writing service, scores, vocabulary controls, transcript storage, a rewrite lifecycle, another approval gate, or a corpus-wide rewrite.
@@ -143,6 +143,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 The exact next action is
-`change-initiate replace-writing-evaluation-with-same-context-rewrite` for Item
-5A. Item 5A is Ready; this pointer does not grant planning authority or start
-Items 5A–8.
+`plan-review replace-writing-evaluation-with-same-context-rewrite` for Item 5A.
+Item 5A is Active; this pointer grants no delivery authority and does not start
+Items 6–8.

@@ -1,0 +1,51 @@
+## 1. Freeze the current writing and isolation baseline
+
+- [ ] 1.1 Inventory every active producer-evaluation and Fresh Reader trigger, profile, packet, result, guide, specification, test, generated output, and Pi runtime branch; identify historical records that must remain unchanged.
+- [ ] 1.2 Inventory the shared Pi Stage 1 machinery and record which configuration, validation, child-session, research, runtime-truth, failure, and cleanup behavior must survive Fresh Reader removal.
+- [ ] 1.3 Record the implementation checkpoint, unrelated dirt and overlap, exact OpenSpec 1.8.0 diagnostics, current focused and complete test baselines, managed/generated synchronization, links, distribution state, and Pi compatibility versions.
+
+## 2. Add the same-context rewrite operation
+
+- [ ] 2.1 Create `.agents/skills/osgk-same-context-rewrite/SKILL.md` with the complete START → REWRITE → RECONCILE/COMPLETE procedure and no lifecycle, authority, isolated-agent, model-selection, review, approval, external-effect, or durable-state behavior.
+- [ ] 2.2 Add representative dense, already-clear technical, permission-or-stop, and ambiguous-passage fixtures that exercise actual transformation, justified retention, meaning preservation, and ambiguity return without a PASS path or duplicated meaning engine.
+
+## 3. Replace canonical writing behavior
+
+- [ ] 3.1 Update `.openspec-kit/GOVERNANCE.md`, `.openspec-kit/templates/agents-block.md`, and synchronized root `AGENTS.md` so qualifying substantial consequential communication explicitly invokes the shared rewrite operation while required structured metadata remains unchanged.
+- [ ] 3.2 Update `.openspec-kit/standards/documentation.md` so materially new or revised durable targets are rewritten in their authorized files and reconciled before stabilization while all other Documentation responsibilities remain intact.
+- [ ] 3.3 Update `.openspec-kit/standards/planning-and-exploration.md` so the protected-meaning explanation is rewritten immediately before the existing single owner confirmation and ambiguity returns to the parent planning or Explore route.
+- [ ] 3.4 Update `.openspec-kit/standards/review-and-response.md` only for the shared consequential-communication trigger, Fresh Reader retirement, and retained lifecycle-review boundary; do not add rewrite stages or dispositions.
+
+## 4. Reconcile direct workflow consumers
+
+- [ ] 4.1 Update Roadmap Develop, Change Initiate, and Change Update with only their rewrite targets, timing, possible-meaning-change consequence, and canonical reference.
+- [ ] 4.2 Update Change Execute and Manage Documentation so actual materially revised durable writing receives the rewrite before stabilization without copying Documentation or the rewrite procedure.
+- [ ] 4.3 Update Plan Review and Change Review so substantial owner-facing assessments, correction briefings, acceptance requests, and handoffs are rewritten while lifecycle stages, findings, dispositions, stability, and acceptance remain unchanged.
+- [ ] 4.4 Update Improvement Capture so approved material packet writing receives the rewrite before checkpoint while preserving its existing fidelity and meaning-change stops.
+- [ ] 4.5 Inspect Change Complete and every other live `osgk-*` consumer; apply `NONE` where Governance already supplies complete behavior and no unique local target, timing, or consequence is missing.
+
+## 5. Retire Fresh Reader and preserve Stage 1
+
+- [ ] 5.1 Remove active Fresh Reader selection, trigger, packet, result, unavailable-reader, and evidence behavior from Documentation, isolated-agent profiles, Review and Response, workflow skills, and human guidance while leaving historical records untouched.
+- [ ] 5.2 Narrow `.openspec-kit/config/pi-isolated-review-protocol.json` and `.openspec-kit/pi/package/extensions/index.ts` to lifecycle Stage 1, removing Fresh Reader profiles, selectors, prompts, labels, input branches, and tool-policy branches without rewriting retained child-session machinery.
+- [ ] 5.3 Update the Pi protocol revision, package compatibility metadata, package README, OpenSpec integration guidance, and related manifests through the current release rules so mixed old and new contracts fail closed.
+- [ ] 5.4 Update Pi and governed-review tests to exercise retained Stage 1 selection, containment, read-only tools, bounded hosted research, runtime truth, output validation, termination, cancellation, timeout, cleanup, and manual fallback independently of Fresh Reader absence.
+
+## 6. Preserve canonical ownership and accepted behavior
+
+- [ ] 6.1 Adapt `tests/simple-communication-ownership.test.mjs` and its fixtures so Governance, Same-context Rewrite, Documentation, and Planning have distinct owners and workflow consumers invoke the shared skill without copying it.
+- [ ] 6.2 Update other focused writing, documentation, planning, review, improvement, managed-copy, generation, link, and distribution tests only for obsolete evaluation or Fresh Reader assertions and preserve every still-valid architectural claim.
+- [ ] 6.3 Implement all ten delta specifications, directly compare every changed requirement with its complete accepted scenario set, and use explicit supported operations for every replacement or retirement; do not treat validator success as archive applicability.
+
+## 7. Exercise real invocation and meaning preservation
+
+- [ ] 7.1 Run and record one real protected-meaning preview through the explicit rewrite operation before the existing confirmation, including targets and completion reconciliation.
+- [ ] 7.2 Run and record one substantive Explore result through the operation without rewriting the whole conversation or forcing tentative brainstorming through it.
+- [ ] 7.3 Run and record one durable multi-document result through the operation, applying the clearer wording to every declared materially changed target before stabilization.
+- [ ] 7.4 Compare the rewritten actual text from Tasks 7.1–7.3 with authoritative meaning and fail any result that loses a permission, condition, exception, safeguard, uncertainty, identifier, reference, or stop.
+
+## 8. Validate and prepare delivery evidence
+
+- [ ] 8.1 Run the same-context rewrite over every materially new or revised durable writing target in this delivery, reconcile declared targets with completed rewrites, and route unresolved meaning through the owning workflow before stabilization.
+- [ ] 8.2 Run strict OpenSpec validation, direct delta applicability, focused and justified complete tests, managed/generated synchronization, Markdown links and fragments, Pi package/protocol consistency, distribution checks, and `git diff --check`; explain every baseline or new failure.
+- [ ] 8.3 Create `evidence.md` with actual Automated Evidence 1–7 observations, stable identities, results, limitations, invalidated or preserved earlier evidence, failure-class distinctions, and the two owner-visible Human Acceptance preparations.
