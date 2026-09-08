@@ -34,7 +34,9 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   findings, evidence, history, dependencies, overlap, and delivery scope packet.
 - The owner may use Operations'
   [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  for external Stage 1 composition. The external agent may perform only the
+  for external Stage 1 composition. Operations owns direction classification
+  and any one-time safe publication of an outbound checkpoint; this skill does
+  not create that authority or duplicate the publication procedure. The external agent may perform only the
   substantive read-only Stage 1 delivery assessment. Apply Review's
   [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
   The presiding governed agent retains Preflight applicability, current local

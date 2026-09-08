@@ -6,6 +6,7 @@ An outbound external-advisory handoff can currently name a local commit that the
 
 - Make a safe, verified non-force push of the referenced checkpoint part of producing a governed-agent-first outbound external-advisory handoff.
 - Stop before returning the handoff when the publishing remote or ref is ambiguous, the update would be unsafe, authentication fails, or the exact remote checkpoint cannot be verified.
+- Require the final response after successful publication to contain only the canonical handoff, while allowing transient progress updates only when higher-priority runtime instructions require them.
 - Require the agent to ask whether the owner intends an outbound handoff or inbound packet continuation only when the request does not establish that direction.
 - Preserve the external agent's read-only role and all existing lifecycle, mutation, acceptance, and publication boundaries except for the newly authorized outbound checkpoint push.
 - Update the canonical Operations procedure, affected owner guidance and thin consumers, and focused contract tests without introducing a publication service or storing the handoff prompt.
@@ -39,7 +40,7 @@ None.
 
 ### Automated Evidence 1: Outbound checkpoint publication contract
 
-Extend the focused external-governed-work contract test and the closest safe representative Git tests to show qualified destination resolution, committed-reachability inspection, non-force rejection, exact remote-ref verification before an outbound handoff, and fail-before-handoff results for ambiguity, unintended ancestry, failed push, and verification mismatch. Use temporary local and bare repositories where they exercise real Git behavior without an external effect; preserve authentication and external credential failures as explicit limitations where safe automation cannot reproduce them faithfully.
+Extend the focused external-governed-work contract test and the closest safe representative Git tests to show the exact publishing-selector precedence, the absent-selector stop without a sole-`origin` fallback, qualified destination resolution, committed-reachability inspection, non-force rejection, exact remote-ref verification before an outbound handoff, and fail-before-handoff results for ambiguity, unintended ancestry, failed push, and verification mismatch. Use temporary local and bare repositories where they exercise real Git behavior without an external effect; configure an allowed publishing selector before the successful path, and preserve authentication and external credential failures as explicit limitations where safe automation cannot reproduce them faithfully.
 
 ### Automated Evidence 2: Direction and authority boundaries
 
@@ -51,4 +52,4 @@ Run the relevant documentation, distribution, and release-bundle checks to show 
 
 ### Human Acceptance 1: External agent can inspect the handed-off checkpoint
 
-After independent delivery review, the owner performs or observes one representative outbound handoff. The expected result is that the agent publishes and verifies the exact referenced commit before returning the assignment, and the external agent can inspect that commit without another manual push. The owner also confirms that an intentionally unclear request asks for direction while an explicit outbound request does not.
+After independent delivery review, the owner performs or observes one representative outbound handoff. The expected result is that the agent resolves a configured publishing destination, publishes and verifies the exact referenced commit, and then returns a final response containing only the canonical assignment; higher-priority-required transient progress updates do not invalidate the final-response envelope. The external agent can inspect that commit without another manual push. The owner also confirms that an intentionally unclear request asks for direction while an explicit outbound request does not.

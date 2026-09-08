@@ -37,25 +37,31 @@ or a concrete blocker prevents safe progress.
 ### Use an external advisory agent for the heavy reading
 
 You can start with the presiding governed agent: “Develop roadmap X using an
-external owner-operated advisory agent.” Its complete response is a short
-handoff that you send to the external agent. A dedicated heading, read-only
-authority statement, and end marker show exactly what belongs to the
-assignment. It identifies the workflow and exact repository checkpoint without
-writing or publishing the prompt or including the ordinary Governance footer.
+external owner-operated advisory agent.” After any runtime-required progress
+updates, its final response is a short handoff that you send to the external
+agent. For a clear outbound request,
+Operations uses the owner's Direction to make one safe, non-force push of the
+exact committed checkpoint and verifies the remote ref before returning that
+handoff. A dedicated heading, read-only authority statement, and end marker
+show exactly what belongs to the assignment. The prompt remains transient: it
+is not written or published, and the ordinary Governance footer is omitted.
 
 You can also start directly with the external agent. Ask it to inspect the
 repository at an exact checkpoint and follow the external-advisory route in
-root `AGENTS.md`. This works for a new improvement, roadmap, or change idea
-even when no target artifact exists yet.
+root `AGENTS.md`. This inbound/external-first route does not require a prior
+governed-agent handoff or automatic push. If a request could mean either
+outbound assignment or inbound continuation, the owner is asked to choose
+before either packet operation begins.
 
 In either route, return the completed
 [External Governed Work Packet](templates/external-governed-work-packet.md).
 The external agent self-checks the packet first. The presiding governed agent
 then checks its observable procedure basis plus current and local gaps and
 continues the governed workflow without repeating reasoning that still applies.
-If the reviewed repository state itself is not visible externally, its ordinary
-publication or snapshot rules still require separate authority. See the
-[shared procedure](../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
+If the reviewed repository state itself cannot be made reachable through one
+unambiguous safe destination, or push or verification fails, no outbound
+handoff is returned. Other publication or snapshot routes still require their
+own authority. See the [shared procedure](../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
 for the five supported workflows and the limits of the external role.
 
 ## Know what you control

@@ -25,6 +25,9 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   evidence, overlap, and history.
 - The owner may use Operations'
   [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+  Operations owns direction classification and any one-time safe publication
+  of an outbound checkpoint; this skill does not create that authority or
+  duplicate the publication procedure.
   The external agent may perform only read-only outcome and repository
   analysis, architecture and alternative analysis, boundary and dependency
   development, evidence and acceptance planning, owner-choice development,
