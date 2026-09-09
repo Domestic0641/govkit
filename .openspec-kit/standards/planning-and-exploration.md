@@ -263,25 +263,49 @@ required artifact set, artifact paths and dependencies, action context, and
 it must not guess paths or replace Status with a Markdown parser. Stop when
 OpenSpec reports incomplete planning or a required artifact cannot be resolved.
 
-The Governance Kit adds two required sections:
+Reconcile every required governance object exactly once in its schema-reported
+canonical artifact. Inspect the actual readable proposal and design rather
+than accepting artifact existence, a shorthand label, a summary, or a copy in
+another file. The Governance Kit adds two required sections:
 
 - one Documentation Plan in the schema-reported design artifact; and
 - one Evidence and Acceptance Plan in the schema-reported proposal artifact.
 
 Do not accept a missing, duplicate, misplaced, or unreadable section. Check
-that the evidence plan uses the stable Automated Evidence and Human Acceptance
-labels required by the testing standard. Then review the content itself; a
-heading or label does not prove that the plan is useful or complete.
+that the evidence plan uses full stable `Automated Evidence N: <claim>` and
+`Human Acceptance N: <claim>` labels in sequential order for the complete
+plan; shorthand or repeated labels fail the reconciliation. Then review the
+content itself; a heading or label does not prove that the plan is useful or
+complete.
+
+For every schema-reported delta requirement, invoke Operations' canonical
+archive-applicability protocol. Reconcile the parsed operation with its
+accepted requirement owner, complete accepted scenario set, and intended
+archive effect. Fail closed when the operation, direct comparison, accepted
+owner, scenarios, or strict validator disagree; do not infer applicability
+from titles, filenames, or validator success.
+
+Reconcile every CLI-reported tracked checkbox, including nested tasks, as one
+coherent delivery-only unit. A unit must be completable and provable without
+leaving materially independent work unfinished. Split independent work into
+separate tasks or selective subtasks; retain a parent checkbox only for real
+integration or closure work. Keep a flat task when it is already coherent,
+and keep independent review, finding disposition, Human Acceptance,
+completion, archive, and roadmap transitions out of the delivery ledger. This
+rule imposes no fixed hierarchy, task size, or task count.
 
 The [OpenSpec integration guide](../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy)
 explains how to use Status and schema-reported paths. The [documentation
 standard](documentation.md#record-the-documentation-plan) owns
 the Documentation Plan. The [testing and evidence
 standard](testing-and-evidence.md#observable-evidence-and-completion) owns the
-Evidence and Acceptance Plan. Change Initiate performs these checks before its
-checkpoint. Plan Review repeats them independently before stability or an
-acceptance preview. The Governance Qualification report may help as optional
-advice, but neither workflow requires it or treats it as a gate.
+Evidence and Acceptance Plan. Change Initiate performs this reconciliation
+immediately before its first-plan checkpoint. Plan Review repeats it
+independently before substantive assessment, rigor selection, or isolated
+Stage 1 packet dispatch. A producer failure leaves the first plan incomplete
+under Change Initiate; a defect found after a complete plan exists routes
+through Change Update. The Governance Qualification report may help as
+optional advice, but neither workflow requires it or treats it as a gate.
 
 ## Preserve the confirmed outcome through delivery
 

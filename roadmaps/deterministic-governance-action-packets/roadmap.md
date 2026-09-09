@@ -78,7 +78,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5B. Enforce the minimum-sufficiency challenge before and through delivery
 
-- **Status:** Active; the bounded Change Review recheck resolved its sole finding, and both planned Human Acceptance decisions remain pending.
+- **Status:** Active; the bounded Change Review recheck resolved its sole finding, Human Acceptance 1 is accepted, and Human Acceptance 2 remains pending.
 - **Outcome:** Restore Item 5's existing safeguard so OSGK chooses and preserves the smallest complete solution to the governing objective. Change Initiate challenges both the proposed outcome and plan before confirmation; Plan Review independently checks that comparison; Change Execute challenges material implementation overbuild within the reviewed plan; and Change Review rejects unjustified lasting complexity.
 - **Why here:** Two observed initiation runs passed the installed Item 5 rule without a credible minimum-complete comparison. Correcting the regression before Item 6 prevents proportional-evidence planning from absorbing work that belongs to another objective or later roadmap item.
 - **Dependencies and boundaries:** Depends on completed Item 5 and on Item 5A before activation. Adopts [`enforce-preapproval-simplicity-challenge`](../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md) as advisory support. Keep Change Boundaries as the canonical owner and use thin lifecycle-specific invocations. Do not add a skill, lifecycle stage, approval, registry, score, worksheet, mandatory form, service, hook, semantic evaluator, or persistent state model unless direct planning evidence proves one identical reusable producer operation cannot remain clear without it. Preserve necessary correctness, safety, permission, recovery, compatibility, migration, documentation, and truthful proof.
@@ -86,7 +86,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5C. Make first plans review-ready
 
-- **Status:** Proposed.
+- **Status:** Active; delivery awaits Change Review after the owner explicitly waived Item 5B completion as this execution's activation prerequisite.
 - **Outcome:** Before a first plan is frozen or sent to independent review, its actual artifacts contain the required sections in their canonical locations, its specification deltas reconcile with accepted requirement owners and scenarios, and its task ledger describes coherent delivery work without hiding materially independent unfinished work or assigning later lifecycle duties to delivery.
 - **Why here:** Recent substantive plans repeatedly needed late correction for section placement, delta operation choice, or delivery-ledger scope. Applying the existing responsibilities at the producer boundary should let independent review concentrate on consequential decisions and reduce avoidable owner and reviewer intervention before the remaining CLI preparation.
 - **Dependencies and boundaries:** Depends on completed Item 5B. Adopts [`reconcile-required-plan-sections-before-freeze`](../../improvements/archive/2026-09-09-reconcile-required-plan-sections-before-freeze/improvement.md), [`reconcile-spec-deltas-with-accepted-owners-before-freeze`](../../improvements/archive/2026-09-09-reconcile-spec-deltas-with-accepted-owners-before-freeze/improvement.md), and only the delivery-ledger outcome of [`decompose-composite-delivery-tasks`](../../improvements/archive/2026-09-09-decompose-composite-delivery-tasks/improvement.md). Keep canonical rules with their current owners and add only thin invocations where recurrence warrants them. Use the actual generated artifacts, accepted requirements and scenarios, and parsed delta inventory. Selective existing OpenSpec subtasks may clarify truthful progress. Do not add a skill, schema, checklist artifact, semantic evaluator, automatic delta classifier, task graph, review stage, registry, service, hook, or persistent state.
@@ -122,13 +122,13 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 ## Concurrency and dependency order
 
 Items 4, 5, and 5A are complete. Item 5B's bounded Change Review recheck has
-resolved its sole finding, but both planned Human Acceptance decisions remain
-pending under Change Review. Item 5B must complete before Item 5C activates.
-The owner has authorized planning Item 5C first under the existing planning-only
-dependency exception. Its Change Initiate work may provide Item 5B Human
-Acceptance 1's genuine later substantive-plan observation, but Item 5C remains
-Proposed and implementation-blocked until Item 5B completes. Item 5C then
-precedes substantive planning for Items 6 and 7. After those
+resolved its sole finding, Human Acceptance 1 is accepted, and Human
+Acceptance 2 remains pending under Change Review. The owner explicitly waived Item 5B completion as
+the activation prerequisite for this Item 5C execution so its genuine run can
+supply evidence for Item 5B Human Acceptance; the dependency is waived, not
+passed, and no Item 5B acceptance is inferred. Item 5C is Active and its
+delivery awaits Change Review. It still precedes substantive planning for
+Items 6 and 7. After those
 dependencies are available, Items 6 and 7 may proceed together when their
 write sets and assumptions do not overlap. Item 8 follows the accepted
 preparation that materially affects it.
@@ -197,11 +197,9 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is planning-only `osgk-change-initiate` for Item 5C,
-“Make first plans review-ready.” Item 5B remains Active after its bounded
-recheck, with both planned Human Acceptance decisions pending. Item 5C's
-initiation may supply the genuine later-plan observation for Item 5B Human
-Acceptance 1, but it does not infer acceptance. Item 5C remains Proposed and
-may not activate or enter implementation until Item 5B completes. This pointer
-grants no planning, implementation, acceptance, or completion authority and
-does not start Item 5C or Items 6–8.
+The exact next action is `change-review make-first-plans-review-ready`. Item 5B
+remains Active with Human Acceptance 1 accepted and Human Acceptance 2 pending;
+the Item 5C execution evidence may inform the remaining decision but does not
+infer it.
+Items 6–8 remain unstarted. This pointer grants no acceptance, completion,
+publication, release, or later-item authority.

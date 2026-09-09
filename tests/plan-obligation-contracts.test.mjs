@@ -3,10 +3,11 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = path => readFile(path, 'utf8');
-const [initiate, review, planning, testing, governedSpec, reviewSpec] = await Promise.all([
+const [initiate, review, planning, operations, testing, governedSpec, reviewSpec] = await Promise.all([
   read('.agents/skills/osgk-change-initiate/SKILL.md'),
   read('.agents/skills/osgk-plan-review/SKILL.md'),
   read('.openspec-kit/standards/planning-and-exploration.md'),
+  read('.openspec-kit/standards/operations-and-handoffs.md'),
   read('.openspec-kit/standards/testing-and-evidence.md'),
   read('openspec/specs/governed-work/spec.md'),
   read('openspec/specs/plan-review/spec.md')
@@ -23,6 +24,24 @@ test('one shared rule owns plan-section checks while lifecycle consumers stay th
     assert.match(text, /Governance Qualification report is advice only/u);
   }
   assert.doesNotMatch(initiate, /--action change-initiate/u);
+});
+
+test('first-plan reconciliation precedes freeze, review rigor, and isolated dispatch', () => {
+  assert.match(planning, /required governance object exactly once/u);
+  assert.match(planning, /sequential order for the complete\s+plan/u);
+  assert.match(planning, /archive-applicability protocol/u);
+  assert.match(planning, /CLI-reported tracked checkbox, including nested tasks/u);
+  assert.match(planning, /independent review, finding disposition, Human Acceptance,[\s\S]*roadmap transitions out of the delivery ledger/u);
+  assert.match(operations, /## Verify delta archive applicability/u);
+
+  assert.match(initiate, /Immediately before checkpointing[\s\S]*actual schema-reported proposal, design, deltas[\s\S]*full CLI-tracked\s+task ledger/u);
+  assert.match(initiate, /accepted-owner, scenario, operation,[\s\S]*validator disagreement/u);
+  assert.match(initiate, /Return an incomplete first plan[\s\S]*do not checkpoint or hand it to review/u);
+
+  const preflight = review.match(/## Preflight and Stage 1[\s\S]*?(?=\n## Stage 2)/u)?.[0] ?? '';
+  assert.match(preflight, /Before substantive assessment, rigor selection, or isolated\s+reviewer dispatch/u);
+  assert.match(preflight, /Block stability, acceptance preview, rigor\s+selection, and dispatch/u);
+  assert.match(preflight, /incomplete first plan returns\s+to Change Initiate[\s\S]*already complete plan routes through\s+Change Update/u);
 });
 
 test('recovery is identified by operational effect and routes to the canonical finite envelope', () => {

@@ -273,11 +273,21 @@ with these exact values:
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
    Record only Initiate's local planning trigger and consequence; link instead
    of duplicating either canonical method.
-4. Before checkpointing, apply the planning standard's [complete-plan
-   check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan).
-   Return an incomplete plan for correction when the check fails. The optional
-   Governance Qualification report is advice only; do not require it or use it
-   as a gate.
+4. Immediately before checkpointing, apply the planning standard's
+   [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
+   to the actual schema-reported proposal, design, deltas, and full CLI-tracked
+   task ledger. Verify every required governance object exists exactly once in
+   its canonical readable artifact with sequential full stable labels. Invoke
+   Operations' archive-applicability protocol for every planned delta
+   requirement, and fail closed on accepted-owner, scenario, operation,
+   direct-comparison, or validator disagreement. Reconcile each checkbox as a
+   coherent delivery-only unit; use selective subtasks only for materially
+   independent progress or proof, require real integration work for a parent,
+   and exclude review, finding disposition, Human Acceptance, completion,
+   archive, and roadmap transitions. Return an incomplete first plan for
+   correction when any check fails; do not checkpoint or hand it to review.
+   The optional Governance Qualification report is advice only; do not require
+   it or use it as a gate.
 5. When the plan reuses evidence from an earlier change, apply the testing
    standard's [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.

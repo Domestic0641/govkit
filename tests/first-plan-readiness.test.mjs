@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+const [planning, initiate, review, initiationSpec] = await Promise.all([
+  readFile('.openspec-kit/standards/planning-and-exploration.md', 'utf8'),
+  readFile('.agents/skills/osgk-change-initiate/SKILL.md', 'utf8'),
+  readFile('.agents/skills/osgk-plan-review/SKILL.md', 'utf8'),
+  readFile('openspec/changes/make-first-plans-review-ready/specs/change-initiation/spec.md', 'utf8'),
+]);
+
+const documentation = '## Documentation Plan';
+const evidence = '## Evidence and Acceptance Plan';
+
+function planningObjects({ proposal = evidence, design = documentation, readable = true } = {}) {
+  if (!readable) return false;
+  const documents = `${proposal}\n${design}`;
+  const count = heading => documents.split(heading).length - 1;
+  const canonical = design.includes(documentation) && proposal.includes(evidence);
+  const fullLabels = /### Automated Evidence 1: Claim/u.test(proposal)
+    && /### Human Acceptance 1: Decision/u.test(proposal);
+  return count(documentation) === 1 && count(evidence) === 1 && canonical && fullLabels;
+}
+
+test('required planning-object fixtures distinguish every deterministic failure', () => {
+  const conforming = `${evidence}\n\n### Automated Evidence 1: Claim\n\n### Human Acceptance 1: Decision`;
+  assert.equal(planningObjects({ proposal: conforming }), true);
+  const cases = [
+    ['missing', { proposal: '' }],
+    ['duplicate', { proposal: `${conforming}\n${evidence}` }],
+    ['misplaced', { proposal: documentation, design: evidence }],
+    ['unreadable', { proposal: conforming, readable: false }],
+    ['shorthand-labelled', { proposal: `${evidence}\n\n### AE1\n\n### HA1` }],
+  ];
+  for (const [name, fixture] of cases) assert.equal(planningObjects(fixture), false, name);
+  for (const term of ['missing', 'duplicate', 'misplaced', 'unreadable', 'shorthand']) {
+    assert.match(`${planning}\n${initiate}\n${initiationSpec}`, new RegExp(term, 'ui'), term);
+  }
+  assert.match(initiate, /Return an incomplete first plan[\s\S]*do not checkpoint or hand it to review/u);
+});
+
+function taskDecision({ independent = false, selectiveSubtasks = false, parentIntegration = false, laterLifecycle = false } = {}) {
+  if (laterLifecycle) return 'reject';
+  if (independent && !selectiveSubtasks) return 'split';
+  if (selectiveSubtasks) return parentIntegration ? 'integrate' : 'subtasks';
+  return parentIntegration ? 'integrate' : 'flat';
+}
+
+test('task-ledger fixtures preserve flat work, truthful splits, and real parents', () => {
+  assert.equal(taskDecision(), 'flat', 'coherent leaf');
+  assert.equal(taskDecision({ independent: true }), 'split', 'independent work hidden in one checkbox');
+  assert.equal(taskDecision({ independent: true, selectiveSubtasks: true }), 'subtasks', 'useful selective subtasks');
+  assert.equal(taskDecision({ selectiveSubtasks: true, parentIntegration: true }), 'integrate', 'genuine integration parent');
+  assert.notEqual(taskDecision({ selectiveSubtasks: true }), 'integrate', 'ceremonial parent');
+  for (const duty of ['independent review', 'finding disposition', 'Human Acceptance', 'completion', 'archive', 'roadmap transitions']) {
+    assert.match(`${planning}\n${initiate}`, new RegExp(duty, 'u'), duty);
+    assert.equal(taskDecision({ laterLifecycle: true }), 'reject', duty);
+  }
+});
+
+test('Plan Review reconciliation is ordered before rigor and dispatch', () => {
+  const preflight = review.match(/## Preflight and Stage 1[\s\S]*?(?=\n## Stage 2)/u)?.[0] ?? '';
+  const reconciliation = preflight.indexOf('Before substantive assessment');
+  const rigor = preflight.indexOf('Record factor evidence');
+  const dispatch = preflight.indexOf('For automatic isolation');
+  assert.ok(reconciliation >= 0 && rigor > reconciliation && dispatch > rigor);
+  assert.match(preflight, /incomplete first plan returns\s+to Change Initiate/u);
+  assert.match(preflight, /already complete plan routes through\s+Change Update/u);
+});

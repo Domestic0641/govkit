@@ -113,12 +113,22 @@ with these exact values:
 ## Preflight and Stage 1
 
 1. Run Preflight in the presiding context and independently apply the planning
-   standard's [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan).
-   Block stability and acceptance preview when it fails. The optional
-   Governance Qualification report is advice only; do not require it or use it
-   as a gate. Verify the target-specific review baseline and packet, and record
-   `automatic` or `human` entry provenance. Missing or conflicting provenance
-   stops without reviewer dispatch.
+   standard's [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
+   to the actual schema-reported proposal, design, deltas, and full CLI-tracked
+   task ledger. Before substantive assessment, rigor selection, or isolated
+   reviewer dispatch, reconcile exactly one canonically placed readable
+   Documentation Plan and Evidence and Acceptance Plan with sequential full
+   stable labels; invoke Operations' archive-applicability protocol for every
+   delta against its accepted owner and complete scenarios; and verify every
+   checkbox is coherent delivery-only work, with selective subtasks only for
+   materially independent progress or proof and parents only for real
+   integration or closure. Block stability, acceptance preview, rigor
+   selection, and dispatch when this fails. An incomplete first plan returns
+   to Change Initiate; a defect in an already complete plan routes through
+   Change Update. The optional Governance Qualification report is advice only;
+   do not require it or use it as a gate. Verify the target-specific review
+   baseline and packet, and record `automatic` or `human` entry provenance.
+   Missing or conflicting provenance stops without reviewer dispatch.
 2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
    always stays context-integrated; direct a user seeking fresh context to open

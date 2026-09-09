@@ -63,6 +63,12 @@ test('isolated OpenSpec canaries expose skip, conflict, nested progress, and sce
   assert.notEqual(loss.status, 0);
   assert.match(`${loss.stdout}\n${loss.stderr}`, /scenario/i);
 
+  await createChange(root, 'complete-modification', { delta: completeModification() });
+  assert.equal(command(root, ['validate', 'complete-modification', '--strict', '--json']).status, 0);
+
+  await createChange(root, 'supported-rename', { delta: renamedRequirement() });
+  assert.equal(command(root, ['validate', 'supported-rename', '--strict', '--json']).status, 0);
+
   await createChange(root, 'retirement-declared', { retireCapabilities: true, delta: removedRequirement() });
   await createChange(root, 'retirement-refused', { delta: removedRequirement() });
   const declared = await readFile(join(root, 'openspec', 'changes', 'retirement-declared', '.openspec.yaml'), 'utf8');
@@ -105,6 +111,14 @@ function addedDelta() {
 
 function modifiedWithScenarioLoss() {
   return '## MODIFIED Requirements\n\n### Requirement: Nested behavior\nThe system SHALL preserve nesting.\n\n#### Scenario: First\n- **WHEN** one\n- **THEN** preserve\n';
+}
+
+function completeModification() {
+  return '## MODIFIED Requirements\n\n### Requirement: Nested behavior\nThe system SHALL preserve nesting and report it.\n\n#### Scenario: First\n- **WHEN** one\n- **THEN** preserve\n\n#### Scenario: Second\n- **WHEN** two\n- **THEN** preserve\n';
+}
+
+function renamedRequirement() {
+  return '## RENAMED Requirements\n\n- FROM: `### Requirement: Nested behavior`\n- TO: `### Requirement: Renamed nested behavior`\n';
 }
 
 function removedRequirement() {
