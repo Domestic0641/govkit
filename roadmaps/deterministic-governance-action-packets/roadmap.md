@@ -4,7 +4,9 @@
 
 - **Audience:** Governance Kit owners and maintainers who want the CLI to reduce repeated reconstruction and handoff drift without adding another governance system.
 - **Functional outcome:** Correct the few recurring OSGK behaviors that would make the CLI experiment harder to plan, understand, prove, or checkpoint, then run a small CLI experiment around the existing Plan Review workflow.
-- **Next usable state:** Resolve Item 5C's Human Acceptance decisions from its reviewed delivery, then complete it honestly before substantive planning for Items 6 and 7.
+- **Next usable state:** Resolve Item 5C's Human Acceptance decisions and
+  complete it honestly while Item 7 proceeds through its separately authorized
+  initiation and Plan Review waiver; Item 6 still waits for Item 5C.
 - **Terminal truth:** The CLI experiment either shows that a small wrapper can start existing Plan Review correctly, preserve its exact result, and support later Execute admission without creating authority, or it is narrowed or removed. It does not automatically authorize workflow decomposition or a general runtime.
 
 Preparation is intentionally bounded. The goal is to reach the CLI experiment quickly with less owner correction, not to perfect OSGK first.
@@ -102,7 +104,10 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
 
-- **Status:** Proposed.
+- **Status:** Active. The owner waived Item 5C completion for this initiation
+  and its Plan Review result only; the prerequisite is waived, not passed, and
+  Item 5C's two Human Acceptance decisions remain pending.
+- **Change:** [`preserve-reviewed-checkpoints-and-trial-isolated-change-work`](../../openspec/changes/preserve-reviewed-checkpoints-and-trial-isolated-change-work/proposal.md)
 - **Outcome:** Decide and implement a checkpoint policy under which a governed checkpoint that has become a meaningful review or later-reliance boundary remains inspectable, with coherent corrections in successor commits. Trial one change in an ordinary linked worktree so unrelated active work is not silently included.
 - **Why here:** Durable CLI results should bind to stable, understandable reviewed states instead of compensating for a checkpoint convention likely to change.
 - **Dependencies and boundaries:** Depends on Items 5A and 5C and may proceed alongside Item 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
@@ -126,10 +131,14 @@ completion as the activation prerequisite for the Item 5C execution, whose
 genuine run later supplied accepted Item 5B Human Acceptance evidence. Item 5C
 is Active; its delivery passed independent Change Review and awaits its two
 Human Acceptance decisions. It still precedes substantive planning for Items
-6 and 7. After those
-dependencies are available, Items 6 and 7 may proceed together when their
-write sets and assumptions do not overlap. Item 8 follows the accepted
-preparation that materially affects it.
+6 and 7 under the normal sequence. The owner waived that prerequisite only for
+Item 7's current initiation and Plan Review result. After the normal
+dependencies are available, Item 6 may proceed and can overlap with Item 7
+when their write sets and assumptions do not conflict. The owner has waived
+Item 5C completion only for Item 7's initiation and Plan Review result; the
+dependency is waived, not passed, and this grants no Item 7 execution or wider
+dependency exception. Item 8 follows the accepted preparation that materially
+affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -197,5 +206,9 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 The exact next action is `change-review make-first-plans-review-ready` to
 resolve Item 5C's two Human Acceptance decisions. Item 5B is Done and archived.
-Items 6–8 remain unstarted. This pointer grants no acceptance, completion,
-publication, release, or later-item authority.
+Item 7's exact next action is
+`change-execute preserve-reviewed-checkpoints-and-trial-isolated-change-work`
+after its plan becomes stable through Plan Review. Item 5C remains Active and
+awaits its two Human Acceptance decisions; Item 6 and Item 8 remain unstarted.
+This pointer grants no execution, acceptance, completion, publication,
+release, or later-item authority.
