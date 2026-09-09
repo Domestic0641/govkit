@@ -82,7 +82,12 @@ fixtures, validation, or review.
   approach, alternative disposition, routed later work, and reasons for
   retained complexity without an owner simplicity diagnosis. The detailed
   decision evidence and limitations are recorded in `evidence.md`.
-- **Human Acceptance 2:** Pending. The accepted session does not exercise the
-  planned genuine Execute and Change Review delivery observation.
-- **Lifecycle result:** Item 5B remains reviewed but is not acceptance-complete
-  and is not ready for Change Complete until Human Acceptance 2 is decided.
+- **Human Acceptance 2:** Accepted by the owner on 2026-09-09. Session
+  `01a0840c-f8d6-73e2-b05f-05aeff25ff52` supplies the genuine Execute and
+  independent Change Review observation. Execute avoided plan-unrequired
+  production machinery; review found and corrected two material evidence
+  defects while preserving the smallest-complete architecture and required
+  safeguards. The detailed decision evidence and limitations are recorded in
+  `evidence.md`.
+- **Lifecycle result:** Both Human Acceptance decisions are explicit and
+  accepted. Item 5B is eligible for Change Complete.

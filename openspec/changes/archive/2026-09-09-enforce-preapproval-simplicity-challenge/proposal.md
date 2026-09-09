@@ -8,9 +8,9 @@ while absorbing state, recovery, portability, and proof owned by later roadmap
 items.
 
 This is Roadmap Item 5B in
-[`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md#5b-enforce-the-minimum-sufficiency-challenge-before-and-through-delivery).
+[`deterministic-governance-action-packets`](../../../../roadmaps/deterministic-governance-action-packets/roadmap.md#5b-enforce-the-minimum-sufficiency-challenge-before-and-through-delivery).
 It is a bounded regression correction supported by the adopted
-[`enforce-preapproval-simplicity-challenge`](../../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md)
+[`enforce-preapproval-simplicity-challenge`](../../../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md)
 packet. The owner authorized planning before Item 5A completed. Item 5A is now
 complete, Item 5B is Ready, and the dependency no longer blocks implementation.
 

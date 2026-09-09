@@ -320,6 +320,18 @@ minimum-sufficiency standard SHALL remain the owner of simpler-complete-
 alternative comparison. Improvement Capture SHALL reference and consume those
 rules rather than duplicate them.
 
+Before asking for exact capture approval, Improvement Capture SHALL apply the
+minimum-sufficiency comparison to the proposed improvement outcome and
+recommendation and SHALL show a brief reviewable result. The result SHALL name
+the credible smallest-complete baseline, material differences, work
+removed or routed, and concrete reasons for retained complexity. It MAY omit
+categories with no material result. A bare assertion that the procedure ran or
+that the proposal is minimal SHALL NOT satisfy this requirement. When review,
+feedback, or evidence materially expands the proposed outcome, recommendation,
+proof, risk, operational burden, maintenance, or intended packet effects,
+Improvement Capture SHALL reapply and show the affected comparison before
+asking for approval.
+
 The shared assessment SHALL compare expected value and risk reduction with
 introduced risk, implementation effort, routine operational overhead,
 maintenance burden, reversibility, and the simplest credible complete
@@ -384,6 +396,14 @@ SHALL require a new exact owner decision before another material write.
 #### Scenario: Written packet diverges from the reviewed approved result
 - **WHEN** the post-write fidelity check finds a material difference in content, path, files, boundaries, or effects
 - **THEN** the workflow stops later and remote effects, reports the exact residual local state, does not represent the packet as the approved reviewed result, and either reconciles only to that result under existing authority or obtains a new exact owner decision before another material write
+
+#### Scenario: Capture preview exposes the minimum-sufficiency result
+- **WHEN** Improvement Capture is ready to request exact capture approval
+- **THEN** its preview states the credible baseline, material differences, removed or routed work, and reasons for retained complexity instead of reporting only a minimality conclusion
+
+#### Scenario: Proposed improvement expands materially
+- **WHEN** review, feedback, or evidence materially expands the proposed outcome, recommendation, proof, risk, operational burden, maintenance, or intended packet effects
+- **THEN** Improvement Capture reapplies and emits the affected comparison before requesting exact capture approval
 
 ### Requirement: Shared improvement proposal procedure has one canonical owner
 

@@ -197,9 +197,9 @@ predates the corrected instructions.
 
 ## Human Acceptance 2: Delivery preserves the minimum complete reviewed plan
 
-**Status:** Pending. The genuine Execute comparison above is available for the
-later owner observation, but independent Change Review must complete before
-Human Acceptance is requested or inferred.
+**Status:** Accepted by the owner on 2026-09-09. The qualifying execution,
+review observation, and decision are recorded in the Human Acceptance 2
+decision section below.
 
 ## Change Review Stage 1 and Stage 2
 
@@ -383,3 +383,64 @@ Review for independent assessment.
 - **Limitations:** This decision does not accept Human Acceptance 2, which still
   requires genuine Execute and Change Review delivery evidence. It also does
   not establish a qualifying Improvement Capture run or accept Item 5C.
+
+## Human Acceptance 2 decision
+
+- **Decision:** Accepted by the owner on 2026-09-09 with “HA 2 pass and
+  complete change,” after receiving the evidence assessment and recommendation
+  to pass.
+- **Observed run:** Codex session
+  `01a0840c-f8d6-73e2-b05f-05aeff25ff52` executed and reviewed the substantive
+  Item 5C delivery. The accepted delivery and bounded-review result are at
+  `a509823`, which descends from Item 5B's accepted HA1 checkpoint `ea56753`.
+- **Execute result:** The delivery used one shared planning rule, thin Change
+  Initiate and Plan Review invocations, and focused fixtures. It added no
+  production parser, classifier, task graph, schema, service, registry, hook,
+  state model, or lifecycle stage.
+- **Independent review result:** Isolated Change Review found two material
+  evidence defects: stale Item 5B acceptance provenance and insufficient
+  focused negative-case coverage. Stage 2 required a bounded correction using
+  one fixture file, extensions to existing tests, and corrected evidence. The
+  bounded recheck resolved both findings and confirmed that the delivery still
+  preserved the reviewed plan and smallest-complete architecture.
+- **Verification:** The focused command passed 10/10. The repository-wide suite
+  passed 219/220; the sole failure was the previously recorded, unrelated
+  managed-kernel word-count baseline. Item 5C's evidence and findings preserve
+  the commands, results, findings, corrections, and limitations.
+- **Assessment:** The genuine Execute run did not silently add plan-unrequired
+  machinery. Independent Change Review challenged material delivery evidence,
+  required only the minimum correction, and accepted the required safeguards.
+  This satisfies Human Acceptance 2 without manufacturing architecture or
+  substituting a fixture for the observed workflow.
+
+## Change Complete
+
+- **Authority:** The owner explicitly accepted Human Acceptance 2 and directed
+  completion on 2026-09-09. Human Acceptance 1 was already accepted at
+  `ea56753`; the accepted delivery base for completion was `a509823`.
+- **Completion guard:** OpenSpec 1.8.0 Preflight was healthy, structured Status
+  reported complete planning, structured Apply reported 30/30 tasks complete,
+  strict change validation passed, all blocking review findings were resolved,
+  and the worktree and exact completion paths had no overlap.
+- **Specification result:** `openspec archive
+  enforce-preapproval-simplicity-challenge --json --yes` succeeded once with
+  zero additions, three modifications, zero removals, and zero renames. It
+  updated `change-initiation`, `improvement-reporting`, and `plan-review` and
+  reported no warning.
+- **Archive and links:** The active change was removed and archived as
+  `openspec/changes/archive/2026-09-09-enforce-preapproval-simplicity-challenge/`.
+  Its two outbound proposal links were adjusted for the archive depth; the
+  relative `design.md` link remains valid without change.
+- **Roadmap result:** Item 5B is Done. Already-Active Item 5C remains the sole
+  successor, its reviewed delivery awaits Human Acceptance, and no successor
+  work, later roadmap item, publication, or push was started.
+- **Final verification:** Strict validation passed all 22 current OpenSpec
+  items. The focused minimum-sufficiency, roadmap, documentation, link, and
+  evidence suite passed 17/17. The archived change exists only at the reported
+  archive path, its internal and outbound link targets resolve, and `git diff
+  --check` passed after removing three archive-generated trailing blank lines
+  from the synchronized specifications.
+- **Limitation:** The repository-wide suite was not repeated because completion
+  changed only accepted specifications, archive placement, links, evidence, and
+  roadmap lifecycle text. The applicable delivery result remains 219/220 with
+  the unrelated managed-kernel word-count baseline recorded above.
