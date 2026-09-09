@@ -345,6 +345,16 @@ force push or replace an earlier relied-upon remote checkpoint. An accepted
 repository publication policy supplies standing authority for its exact
 routine effects; absent that policy, each push remains separately authorized.
 
+Use one deterministic declaration location: a `Repository publication policy`
+heading in the project-owned portion of root `AGENTS.md`, outside the managed
+OSGK block. On the first Change Initiate after installation, if that declaration
+is absent, ask for the owner's preferred policy for the current change and ask
+separately whether to write the preference there as standing repository policy.
+If persistence is declined, retain the choice only for the current change and
+do not infer it later. Installation itself does not silently select or write a
+policy. A policy selection does not establish credentials or authorize effects
+beyond its expressly accepted scope.
+
 Initial creation, first publication, and resumption are distinct cases within
 this procedure. Initial creation uses the qualified base and does not imply
 publication. First publication resolves the authorized repository and
@@ -355,16 +365,15 @@ materializes the established branch at its qualified published checkpoint. An
 unavailable unpublished checkpoint is reported as such and is never replaced
 by a new branch from the default branch.
 
-At entry and resumption, use a read-only inventory to reconcile bound branches,
-worktrees, remote refs, and their active, published, acceptance-pending,
-integration-pending, cleanup-eligible, retained-for-recovery, or cleaned
-disposition. Successful completion performs the existing exact integration
+At entry and resumption, rediscover bound branches, worktrees, remote refs, and
+current OpenSpec state rather than relying on copied disposition labels.
+Successful completion performs the existing exact integration
 and local cleanup checks, then deletes the remote branch only under explicit
 authority or the accepted repository policy, including qualified GitHub
 automatic head-branch deletion. Verify deletion. `git worktree prune` is only
 for inspected stale administrative records after a worktree directory is
 already missing; use dry-run first, and never treat pruning as ordinary
-worktree removal or branch closure. The inventory is not a registry, daemon,
+worktree removal or branch closure. The inspection is not a registry, daemon,
 garbage collector, or authority to delete historical state.
 
 ## Documentation Plan

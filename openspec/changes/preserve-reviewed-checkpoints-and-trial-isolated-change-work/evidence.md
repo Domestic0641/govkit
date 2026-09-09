@@ -168,6 +168,17 @@ a database, registry, controller, runtime broker, automatic publication, or
 new external effect. This technical result does not satisfy either pending
 Human Acceptance observation.
 
+## Publication-policy discovery correction scope
+
+Owner review identified that the corrected publication rule still named only
+an unspecified project-owned policy or configuration surface. The accepted
+`CR7-11` correction names the project-owned portion of root `AGENTS.md` as the
+sole durable declaration location and adds a first-change prompt with a
+separate persistence decision. This invalidates only publication-policy
+discovery, Change Initiate timing, owner-guide clarity, and their focused proof;
+all unrelated lineage, composition, integration, cleanup, and recovery evidence
+remains applicable.
+
 ## Review-origin correction status
 
 External Change Review Stage 1 at `3a21423` produced `CR7-01` through

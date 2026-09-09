@@ -75,7 +75,12 @@ historical cleanup, or force operation.
   evidence, downstream reliance, and remote integration, and publish any cited
   successor without rewriting earlier remote checkpoints. Verify the explicit
   local-to-remote ref and resulting remote tip; stop on divergence and never
-  force push.
+  force push. On the first Change Initiate after installation, when no policy
+  is declared, ask for the owner's preferred policy for that change and
+  separately whether to preserve it under `Repository publication policy` in
+  the project-owned portion of root `AGENTS.md`. A non-persisted choice remains
+  change-scoped, and neither choice grants credentials or unrelated external
+  authority.
 - Remove a successfully integrated temporary local worktree and branch only
   after exact cleanliness, containment, parent, integration, active-workspace,
   and ambiguity checks pass. Retain and report incomplete, dirty, untracked,

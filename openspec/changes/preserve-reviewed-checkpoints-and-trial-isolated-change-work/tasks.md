@@ -64,3 +64,10 @@
 - [x] 8.5 Define repository-level publication-policy ownership, recommendation-versus-default behavior, and the separate authority boundary.
 - [x] 8.6 Split publication, completion integration, cleanup, and recovery into precise anchors and make Change Complete link directly to the applicable mechanics.
 - [x] 8.7 Update focused tests, guide/navigation, evidence, and exact-checkpoint validation for CR7-05 through CR7-10.
+
+## 9. Publication-policy discovery correction
+
+- [ ] 9.1 Define `Repository publication policy` in the project-owned portion of root `AGENTS.md` as the sole durable declaration location and remove the undefined generic configuration-surface reference.
+- [ ] 9.2 Make the first Change Initiate after installation ask for a change-scoped policy preference when no declaration exists, then separately ask whether to persist it as repository policy.
+- [ ] 9.3 Preserve recommendation, credentials, standing-authority, non-persistence, and later-change boundaries in Operations, Change Initiate, the owner guide, specifications, and focused tests.
+- [ ] 9.4 Reconcile evidence and rerun exact-checkpoint validation through the originating Change Review.

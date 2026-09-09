@@ -171,13 +171,17 @@ state SHALL be retained and reported without force cleanup.
 Operations SHALL support local-only, publish-on-reliance, and pull-request
 collaboration policies without making remote publication mandatory. Under the
 recommended publish-on-reliance policy, speculative working commits SHALL stay
-local. The selected policy SHALL be a repository-level decision in an existing
-project-owned policy or configuration surface. A user preference MAY recommend
-a choice but SHALL NOT override repository policy or grant external-effect
-authority. When no repository policy is recorded, Operations SHALL recommend
-publish-on-reliance and obtain one explicit bounded owner decision before the
-first publication-dependent action; it SHALL NOT treat the recommendation as a
-default or as push authority. The agent SHALL publish the exact bound branch before cross-machine
+local. The selected policy SHALL be a repository-level decision in a
+`Repository publication policy` declaration in the project-owned portion of
+root `AGENTS.md`, outside the managed OSGK block. On the first Change Initiate
+after installation, when that declaration is absent, the workflow SHALL ask
+for the owner's preferred policy for the current change and SHALL ask
+separately whether to persist that preference in the named declaration. If the
+owner declines persistence, the selection SHALL remain change-scoped and SHALL
+NOT be inferred for a later change. A user preference MAY recommend a choice
+but SHALL NOT override repository policy, establish credentials, or grant
+external-effect authority. The workflow SHALL recommend publish-on-reliance
+without treating it as a default or as push authority. The agent SHALL publish the exact bound branch before cross-machine
 review or handoff, pull-request use, remote-cited evidence, downstream
 reliance, or remote integration, and SHALL publish any successor that becomes
 the relied-upon tip.
@@ -192,6 +196,14 @@ effects; otherwise each external effect requires explicit authority.
 #### Scenario: Local speculative work continues
 - **WHEN** a working commit has no cross-machine, pull-request, remote-evidence, downstream, or remote-integration reliance
 - **THEN** publish-on-reliance leaves it local and creates no remote branch merely because the governed branch exists
+
+#### Scenario: First change has no repository publication declaration
+- **WHEN** Change Initiate runs for the first governed change after installation and root `AGENTS.md` contains no project-owned `Repository publication policy` declaration
+- **THEN** the workflow asks for the owner's policy preference for that change and separately asks whether to preserve it in the named declaration without treating either answer as credentials or broader external-effect authority
+
+#### Scenario: Owner declines repository persistence
+- **WHEN** the owner selects a publication policy for the current change but declines to record it in root `AGENTS.md`
+- **THEN** the workflow keeps the selection scoped to that change and does not infer it for a later change
 
 #### Scenario: Checkpoint needs remote reliance
 - **WHEN** an exact checkpoint will be used for cross-machine review or handoff, a pull request, remote-cited evidence, downstream work, or remote integration

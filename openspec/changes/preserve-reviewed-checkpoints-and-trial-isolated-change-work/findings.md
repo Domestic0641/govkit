@@ -156,3 +156,20 @@ presented after technical stability.
   remains.
 - **Acceptance status:** Technical review is stable. Human Acceptance 1 and 2
   remain pending; neither is inferred from automated proof.
+
+## Publication-policy discovery finding
+
+- **CR7-11 — Undefined policy-location defect:** Accepted. The phrase
+  "existing project-owned policy or configuration surface" names no
+  deterministic discovery or storage location and incorrectly assumes an
+  installed project already has one. Use a `Repository publication policy`
+  declaration in the project-owned portion of root `AGENTS.md`. When it is
+  absent on the first Change Initiate after installation, ask for the owner's
+  policy preference for the current change and separately whether to persist
+  it there. A declined write leaves the choice change-scoped. Neither selection
+  nor persistence supplies credentials or unlisted external-effect authority.
+- **Authority and route:** The owner directed this addition during originating
+  Change Review. Apply it through Change Update -> Plan Review -> Change
+  Execute -> originating Change Review. Human Acceptance, publication,
+  completion, integration, cleanup, archive, and roadmap effects remain
+  unauthorized.
