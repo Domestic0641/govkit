@@ -199,3 +199,40 @@ unrelated managed-kernel 450-word baseline.
 The delivery is acceptance-ready. Item 5C Human Acceptance 1 and Human
 Acceptance 2 remain pending and must be decided explicitly; review does not
 infer either result.
+
+## Thin-wrapper correction evidence
+
+Owner Direction exposed a bounded defect in Automated Evidence 1: the shared
+rule was canonical, but both lifecycle consumers repeated too much of its
+policy. The correction leaves Planning and Exploration unchanged and reduces
+Change Initiate and Plan Review to the information each consumer owns: the
+shared-rule invocation, actual schema-reported artifact and full tracked-ledger
+scope, lifecycle timing, local stop, and correction route.
+
+`tests/plan-obligation-contracts.test.mjs` now rejects duplicated accepted-
+owner factor lists, selective-subtask policy, and stable-label syntax in both
+consumers while retaining positive assertions for the shared link, timing,
+input scope, blocking consequence, and routes. The directly affected focused
+command passed 10 of 10 tests:
+
+`node --test tests/plan-obligation-contracts.test.mjs tests/first-plan-readiness.test.mjs tests/openspec-feature-policy.test.mjs`
+
+Strict validation of `make-first-plans-review-ready` passed with no issue, and
+`git diff --check` passed. The repository-wide command `node --test
+tests/*.test.mjs` retains only the previously recorded unrelated failure in
+`managed kernel remains synchronized, bounded, and linked`: the reusable
+template remains above its historical 450-word bound. The changed ownership,
+readiness, and feature-policy cases passed.
+
+Same-context rewrite reconciliation removed copied method detail without
+changing the consumers' inputs, ordering, stops, or routes. Automated Evidence
+1 was invalidated and re-proved by this correction; Automated Evidence 2-5,
+the archive rehearsal, and both pending Human Acceptance claims remain
+unchanged.
+
+Bounded Change Review inspected the complete `2ee2627..fc56ac9` correction,
+confirmed that no shared-standard or plan artifact changed, and reran the
+10-case focused command, strict selected-change validation, and `git diff
+--check`. The correction resolves `CR5C-H-01`; the known unrelated managed-
+kernel word-count failure remains unchanged. The reviewed correction is stable
+and Item 5C is acceptance-ready at `fc56ac9`.

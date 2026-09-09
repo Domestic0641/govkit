@@ -22,6 +22,9 @@ test('one shared rule owns plan-section checks while lifecycle consumers stay th
   for (const text of [initiate, review]) {
     assert.match(text, /complete-a-governed-plan/u);
     assert.match(text, /Governance Qualification report is advice only/u);
+    assert.doesNotMatch(text, /accepted-owner, scenario, operation/u);
+    assert.doesNotMatch(text, /selective subtasks only/u);
+    assert.doesNotMatch(text, /sequential full stable labels/u);
   }
   assert.doesNotMatch(initiate, /--action change-initiate/u);
 });
@@ -34,14 +37,13 @@ test('first-plan reconciliation precedes freeze, review rigor, and isolated disp
   assert.match(planning, /independent review, finding disposition, Human Acceptance,[\s\S]*roadmap transitions out of the delivery ledger/u);
   assert.match(operations, /## Verify delta archive applicability/u);
 
-  assert.match(initiate, /Immediately before checkpointing[\s\S]*actual schema-reported proposal, design, deltas[\s\S]*full CLI-tracked\s+task ledger/u);
-  assert.match(initiate, /accepted-owner, scenario, operation,[\s\S]*validator disagreement/u);
-  assert.match(initiate, /Return an incomplete first plan[\s\S]*do not checkpoint or hand it to review/u);
+  assert.match(initiate, /Immediately before checkpointing[\s\S]*actual schema-reported artifacts[\s\S]*full CLI-tracked task ledger/u);
+  assert.match(initiate, /Return an incomplete first plan[\s\S]*shared check fails[\s\S]*do not checkpoint or hand it to review/u);
 
   const preflight = review.match(/## Preflight and Stage 1[\s\S]*?(?=\n## Stage 2)/u)?.[0] ?? '';
-  assert.match(preflight, /Before substantive assessment, rigor selection, or isolated\s+reviewer dispatch/u);
-  assert.match(preflight, /Block stability, acceptance preview, rigor\s+selection, and dispatch/u);
-  assert.match(preflight, /incomplete first plan returns\s+to Change Initiate[\s\S]*already complete plan routes through\s+Change Update/u);
+  assert.match(preflight, /actual schema-reported artifacts[\s\S]*before substantive assessment, rigor selection, or isolated reviewer\s+dispatch/u);
+  assert.match(preflight, /Block stability, acceptance preview, rigor selection, and\s+dispatch when the shared check fails/u);
+  assert.match(preflight, /incomplete first plan returns to\s+Change Initiate[\s\S]*already complete plan routes through Change\s+Update/u);
 });
 
 test('recovery is identified by operational effect and routes to the canonical finite envelope', () => {

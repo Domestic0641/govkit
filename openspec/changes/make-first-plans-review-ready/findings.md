@@ -61,3 +61,34 @@ word-count failure.
 - **Stage 2 result:** The bounded correction preserves the reviewed plan and
   smallest-complete architecture. No material finding remains. Delivery is
   stable and ready for Item 5C's two planned Human Acceptance decisions.
+
+## Owner-directed bounded correction: thin consumer wrappers
+
+### Review Finding CR5C-H-01: Consumer wrappers duplicate shared policy
+
+- **Source:** Owner Direction after the reviewed delivery, asking that consumer
+  wrappers not absorb too much of the underlying shared rule.
+- **Concern:** Change Initiate and Plan Review repeated label syntax, delta-
+  applicability factors, and task-decomposition policy already owned by the
+  complete-plan rule in Planning and Exploration. The repetition was
+  behaviorally consistent but created avoidable drift risk and contradicted
+  the plan's thin-wrapper intent.
+- **Stage 2 disposition:** Accepted as a bounded implementation defect. Preserve
+  the shared rule unchanged. Reduce each consumer to its shared-rule link,
+  concrete input scope, lifecycle timing, local blocking consequence, and
+  failure route. Add direct negative assertions preventing the removed policy
+  details from returning to either wrapper.
+- **Route:** Change Execute correction from current checkpoint `2ee2627`, then
+  bounded context-integrated Change Review. The correction preserves the plan,
+  roadmap meaning, capability deltas, and pending Human Acceptance decisions.
+
+### Bounded correction recheck
+
+- **CR5C-H-01:** Resolved at `fc56ac9`. Both consumers retain their exact
+  shared-rule link, input scope, lifecycle timing, blocking consequence, and
+  failure route. The label, delta-applicability, and task-shaping details occur
+  only in their canonical shared owners.
+- **Stage 2 result:** The correction is smaller than the reviewed delivery,
+  preserves all three modified requirements, and adds regression protection
+  against renewed wrapper duplication. No blocking finding remains. Item 5C is
+  again acceptance-ready with both Human Acceptance decisions pending.

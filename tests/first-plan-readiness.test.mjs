@@ -60,10 +60,10 @@ test('task-ledger fixtures preserve flat work, truthful splits, and real parents
 
 test('Plan Review reconciliation is ordered before rigor and dispatch', () => {
   const preflight = review.match(/## Preflight and Stage 1[\s\S]*?(?=\n## Stage 2)/u)?.[0] ?? '';
-  const reconciliation = preflight.indexOf('Before substantive assessment');
+  const reconciliation = preflight.indexOf('before substantive assessment');
   const rigor = preflight.indexOf('Record factor evidence');
   const dispatch = preflight.indexOf('For automatic isolation');
   assert.ok(reconciliation >= 0 && rigor > reconciliation && dispatch > rigor);
-  assert.match(preflight, /incomplete first plan returns\s+to Change Initiate/u);
-  assert.match(preflight, /already complete plan routes through\s+Change Update/u);
+  assert.match(preflight, /incomplete first plan returns to\s+Change Initiate/u);
+  assert.match(preflight, /already complete plan routes through Change\s+Update/u);
 });
