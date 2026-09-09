@@ -105,3 +105,32 @@ presented after technical stability.
   outcome is demonstrated within the recorded Git and harness limitations.
 - **Acceptance status:** Technical review is stable. Human Acceptance 1 and 2
   remain pending and must be decided explicitly by the owner.
+
+## Owner walkthrough findings CR7-05 through CR7-10
+
+- **CR7-05 — State-model defect:** Accepted. Remove the flat branch
+  disposition enumeration. Git and OpenSpec remain live truth; persist only the
+  initial binding, relied-upon checkpoints, consequential results, and exact
+  recovery exceptions.
+- **CR7-06 — Harness composition defect:** Accepted. Keep universal Git rules
+  in Operations and isolated-review semantics with their current owners; add a
+  narrow workspace/session adapter owner that explains nested and concurrent
+  Codex, Pi, and Paseo use.
+- **CR7-07 — Composition clarity defect:** Accepted. Replace overly abstract
+  prose with simple general language while retaining pinned inputs, unchanged
+  canonical refs, evidence-only meaning, and safe cleanup/retention.
+- **CR7-08 — Completion reference defect:** Accepted. Split the broad
+  publication/closure section into precise anchors and link Change Complete
+  directly to integration, cleanup, and recovery mechanics.
+- **CR7-09 — Publication-policy defect:** Accepted. Define repository-level
+  ownership, distinguish recommendation from a default, and require a bounded
+  decision when no policy exists without treating policy as credentials or
+  authority.
+- **CR7-10 — Owner-journey defect:** Accepted. Document what happens after
+  Change Initiate, when the current session may continue, when a fresh session
+  is required, what configuration can improve the transfer, and how Paseo may
+  host Codex or Pi.
+- **Authority and route:** The owner approved this complete correction batch
+  and the existing Change Update -> Plan Review -> Change Execute -> originating
+  Change Review route. No roadmap change, registry, database, controller, or
+  automatic external effect is authorized.

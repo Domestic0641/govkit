@@ -182,6 +182,13 @@ No rule assumes `.git` is a directory or uses a guessed parent checkout.
 
 ### 4. Compose each harness without transferring governance
 
+Keep universal Git identity, lineage, authority, and safety in Operations.
+Keep isolated-review role, model, packet, and tool restrictions in the
+isolated-agent profile and review standards. Put only version-sensitive
+workspace/session adapters and their concurrent or nested use in one harness
+workspace standard. Paseo may host Codex or Pi; these are not mutually
+exclusive alternatives.
+
 - **Codex:** Treat a managed worktree as detached until Git proves otherwise.
   Attach the governed branch in that worktree only when authorized and not
   checked out elsewhere. Use Handoff when the branch must move to Local.
@@ -409,6 +416,25 @@ garbage collector, or authority to delete historical state.
   duplicate full upstream manuals.
 - **Proof:** Current-source link inspection, installed-version observations,
   and only the materially distinct focused harness cases.
+
+### Harness workspace adapters
+
+- **Audience and need:** Agents need a short version-qualified operating path
+  for selecting or creating the governed workspace, continuing in the same
+  session when supported, and returning one exact fresh-session handoff when it
+  is not. They also need to understand that Paseo may host Codex or Pi and that
+  agents on separate machines require publication before shared reliance.
+- **Owner and location:** Add one agent-facing harness workspace standard.
+  Operations retains universal Git safeguards; isolated-agent profiles retain
+  reviewer semantics and tool restrictions; the owner guide summarizes the
+  user journey and configuration choices.
+- **Treatment:** Define the Change Initiate journey, capability detection,
+  adoption, Codex Handoff, Pi fresh-session fallback, Paseo branch-off versus
+  checkout-branch behavior, optional setup files, and the boundary that no
+  harness grants governance authority. Do not add a runtime broker or promise
+  unsupported transparent session movement.
+- **Proof:** Links, structural ownership assertions, and focused text checks for
+  nested/concurrent harness use and the fallback handoff.
 
 ## Risks / Trade-offs
 

@@ -54,3 +54,13 @@
 - [x] 7.2 Restore the latest-frame selector in the managed `AGENTS.md` kernel and its synchronized template.
 - [x] 7.3 Reconcile the stale generic Plan Review scenario so Verification-tier first plans remain context-integrated and higher-rigor first plans may use isolated Stage 1.
 - [x] 7.4 Strengthen focused thin-consumer proof, correct the overbroad evidence claim, and record the final exact-checkpoint distribution, link, scope, test, strict OpenSpec, and diff-check results.
+
+## 8. Owner-review correction batch
+
+- [ ] 8.1 Remove the flat branch-disposition vocabulary; make Git/OpenSpec live truth and limit durable records to initial binding, relied-upon checkpoints, consequential results, and recovery exceptions.
+- [ ] 8.2 Separate universal Git rules, isolated-review semantics, and version-sensitive harness workspace adapters; define nested/concurrent Codex, Pi, and Paseo use without adding a broker.
+- [ ] 8.3 Document the Change Initiate owner journey, supported seamless continuation, configuration options, and exact fresh-session fallback without promising universal out-of-box automation.
+- [ ] 8.4 Simplify the cross-change composition explanation while preserving its exact safety and evidence boundaries.
+- [ ] 8.5 Define repository-level publication-policy ownership, recommendation-versus-default behavior, and the separate authority boundary.
+- [ ] 8.6 Split publication, completion integration, cleanup, and recovery into precise anchors and make Change Complete link directly to the applicable mechanics.
+- [ ] 8.7 Update focused tests, guide/navigation, evidence, and exact-checkpoint validation for CR7-05 through CR7-10.

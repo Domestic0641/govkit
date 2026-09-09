@@ -86,10 +86,14 @@ directory. It SHALL repeat repository, worktree, branch, and `HEAD` inspection
 before final handoff.
 
 Qualification SHALL bind exactly one ordinary Git branch to one governed
-change at Change Initiate. The binding SHALL include the exact change name,
-branch name, trusted base checkpoint, current branch tip, and whether the
-branch is local, published, integrated, retained for recovery, or eligible for
-cleanup. The default name SHALL be `change/<change-name>` unless a verified
+change at Change Initiate. The initial binding SHALL include the exact change
+name, branch name, trusted base checkpoint, and initial branch tip in the first
+plan handoff. Later workflows SHALL rediscover live branch, tip, worktree,
+cleanliness, and OpenSpec state rather than drive behavior from a copied
+disposition label. Handoffs SHALL carry the refreshed branch, checkpoint,
+current worktree location when available on that machine, cleanliness or exact
+exception, and exact remote ref and tip only when publication is consequential.
+The default name SHALL be `change/<change-name>` unless a verified
 repository constraint requires another deterministic human-readable form. A
 tool-created branch or detached worktree SHALL NOT become the governed branch
 without explicit adoption. Another agent, chat, lifecycle phase, correction,
@@ -127,6 +131,12 @@ explicitly non-governed test-only branch. It SHALL record both change names and
 tips, the trusted or common base, combination method and order, conflicts,
 cleanliness, test result, limitations, publication state, and recovery owner.
 
+Sometimes two unfinished changes may affect the same behavior. Operations MAY
+create a temporary workspace containing both exact current versions to check
+whether they work together. It SHALL leave both original branches unchanged,
+classify the result as evidence only, remove clean reproducible temporary
+state, and retain and report dirty, conflicted, failed, or unclear state.
+
 The result SHALL be classified as optional compatibility evidence or as
 evidence for a bounded deferred-acceptance observation owned by the earlier
 change. A suitable later change SHALL be selected during ordinary qualification
@@ -161,7 +171,13 @@ state SHALL be retained and reported without force cleanup.
 Operations SHALL support local-only, publish-on-reliance, and pull-request
 collaboration policies without making remote publication mandatory. Under the
 recommended publish-on-reliance policy, speculative working commits SHALL stay
-local. The agent SHALL publish the exact bound branch before cross-machine
+local. The selected policy SHALL be a repository-level decision in an existing
+project-owned policy or configuration surface. A user preference MAY recommend
+a choice but SHALL NOT override repository policy or grant external-effect
+authority. When no repository policy is recorded, Operations SHALL recommend
+publish-on-reliance and obtain one explicit bounded owner decision before the
+first publication-dependent action; it SHALL NOT treat the recommendation as a
+default or as push authority. The agent SHALL publish the exact bound branch before cross-machine
 review or handoff, pull-request use, remote-cited evidence, downstream
 reliance, or remote integration, and SHALL publish any successor that becomes
 the relied-upon tip.
@@ -206,10 +222,11 @@ explicit authority or an already-qualified repository policy. Failure or
 uncertainty SHALL retain the branch and worktree and report exact branch, tip,
 cleanliness, publication state, failed operation, and recovery owner.
 
-Operations SHALL reconcile each governed branch and worktree at entry,
-resumption, completion, and cleanup as active, published,
-acceptance-pending, integration-pending, cleanup-eligible,
-retained-for-recovery, or cleaned. `git worktree prune` SHALL be limited to
+Git and OpenSpec SHALL remain the live operational and lifecycle sources.
+Operations SHALL durably record only the initial binding, relied-upon
+checkpoints, consequential publication/integration/cleanup results, and exact
+facts required to recover from an abnormal stop. It SHALL NOT maintain a
+parallel disposition state machine in prose. `git worktree prune` SHALL be limited to
 inspected stale administrative records for already-missing directories, use a
 dry-run before mutation, and SHALL NOT substitute for ordinary worktree
 removal, branch deletion, or historical cleanup.

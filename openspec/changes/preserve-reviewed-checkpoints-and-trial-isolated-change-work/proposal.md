@@ -35,9 +35,11 @@ historical cleanup, or force operation.
   restarting complete review or broad verification.
 - Bind one stable, human-readable `change/<change-name>` branch to each
   governed change at Change Initiate. Record the change name, branch, trusted
-  base, current tip, and local/published/integrated/recovery/cleanup state in
-  existing change records and handoffs rather than a registry or hidden
-  controller.
+  base, and initial tip in the first plan handoff. Rediscover live Git and
+  OpenSpec state at each later entry; record only relied-upon checkpoints,
+  consequential publication/integration/cleanup results, and abnormal recovery
+  facts rather than maintaining a registry, hidden controller, or prose state
+  database.
 - Require a common detection-and-adoption procedure before workspace creation.
   It resolves the repository and worktree with supported Git commands, reuses
   an existing matching workspace, explicitly adopts an eligible tool-created
@@ -79,11 +81,12 @@ historical cleanup, or force operation.
   and ambiguity checks pass. Retain and report incomplete, dirty, untracked,
   unmerged, failed, or ambiguous state. Remote deletion remains a separate
   external effect.
-- Give every branch a visible active, published, acceptance-pending,
-  integration-pending, cleanup-eligible, retained-for-recovery, or cleaned
-  disposition. Use completion-time cleanup and read-only entry inventories;
-  reserve `git worktree prune` for inspected stale administrative records, not
-  ordinary workspace or branch closure.
+- Use Git and OpenSpec as the live operational and lifecycle sources. Carry a
+  refreshed branch/checkpoint/worktree snapshot in handoffs, and durably record
+  only consequential results or exact recovery exceptions. Use completion-time
+  cleanup and read-only entry inventories; reserve `git worktree prune` for
+  inspected stale administrative records, not ordinary workspace or branch
+  closure.
 - Add one concise canonical human guide and configuration matrix covering Git,
   GitHub, Codex, Pi, Paseo, OSGK ownership, normal use, and recovery without
   exposing secrets or making the user the routine Git operator.
