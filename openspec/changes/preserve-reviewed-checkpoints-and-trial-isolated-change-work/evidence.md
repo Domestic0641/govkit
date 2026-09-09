@@ -159,3 +159,21 @@ approved Execute remediation finishes.
 - **Preserved evidence:** Existing Git worktree, checkpoint, publication,
   integration, composition, isolation, cleanup, and retention fixtures were
   unaffected and remain supported within their recorded disposable conditions.
+
+## Terminal corrected-checkpoint verification
+
+**Result: passed at `80b572fcec6d48c8028a1af13cdd009f0382f880`.**
+The bound worktree was clean on the exact corrected delivery checkpoint.
+Change Review reran `node --test tests/*.test.mjs` with 229/229 passing, checked
+generated governance-qualification projections, ran strict OpenSpec validation,
+verified 36/36 CLI-tracked tasks, inspected the exact ten-path remediation diff,
+and ran `git diff --check`. The complete suite includes distribution inventory,
+fidelity, documentation-link, managed-copy, and focused Git checks. No CI status
+context is claimed; these are local results under the recorded runtime and
+platform conditions.
+
+The correction changes only lifecycle instructions, the managed entry wording,
+focused assertions, and owning records. Existing Git fixture evidence remains
+supported because its implementation, inputs, assumptions, and claims did not
+change. `CR7-01` through `CR7-04` are resolved. No technical or roadmap blocker
+remains; Human Acceptance 1 and 2 remain pending.

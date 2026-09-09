@@ -11,8 +11,11 @@
 - **Disposition:** Accepted. Add only lifecycle timing, inputs, consequences,
   authority, and stops; keep all common Git commands and predicates in
   Operations.
-- **Route/status:** Owner approved bounded remediation through Plan Review ->
-  Change Execute -> this Change Review. Open.
+- **Resolution:** Corrected delivery `80b572f` adds the required lifecycle-local
+  invocation to all five affected consumers and an ordered Completion path from
+  **A** through **C**, **M**, integration verification, and cleanup. Focused
+  checks prove invocation timing and absence of copied shared mechanics.
+- **Route/status:** Resolved by bounded Change Review.
 
 ## CR7-02: Managed kernel weakened latest-frame selection
 
@@ -22,7 +25,9 @@
   for Item 7.
 - **Disposition:** Accepted. Restore `latest visible governed frame` in both
   synchronized copies without broader rewriting.
-- **Route/status:** Bounded Execute remediation approved. Open.
+- **Resolution:** Corrected delivery `80b572f` restores `latest visible governed
+  frame` in both byte-identical 450-word managed copies.
+- **Route/status:** Resolved by bounded Change Review.
 
 ## CR7-03: Plan Review delta carries contradictory first-plan scenarios
 
@@ -48,7 +53,10 @@
   result while leaving final checks prospective.
 - **Disposition:** Accepted. Strengthen the affected focused assertions, correct
   the claim, and record final results against the successor delivery checkpoint.
-- **Route/status:** Bounded Execute remediation approved. Open.
+- **Resolution:** Corrected delivery `80b572f` strengthens the focused assertion,
+  corrects the original evidence classification, and supplies terminal checks
+  bound to the exact clean checkpoint.
+- **Route/status:** Resolved by bounded Change Review.
 
 ## Combined impact
 
@@ -75,3 +83,25 @@ presented after technical stability.
   framework, new permission, external effect, or roadmap change is introduced.
 - **Result:** Stable corrected plan. The owner-approved sequence supplies
   authority to continue to Change Execute remediation and then return here.
+
+## Bounded delivery review return
+
+- **Baseline:** Corrected delivery
+  `80b572fcec6d48c8028a1af13cdd009f0382f880`; clean bound branch.
+- **Coverage/rigor:** `bounded`; Focused; context-integrated Stage 1. The review
+  repeated lifecycle invocation, managed-kernel fidelity, Plan Review scenario
+  coherence, task state, and terminal validation. Unaffected Git-mechanics
+  evidence was reused under its recorded conditions.
+- **Upstream Verify result:** Completeness passes at 36/36 CLI-tracked tasks.
+  The changed requirements and scenarios map to Operations, the lifecycle
+  invocations, Governance, the owner guide, and focused fixtures. Delivery now
+  follows the reviewed shared-owner design without added infrastructure.
+- **Validation:** All 229 repository tests pass. Strict OpenSpec validation,
+  generated governance-qualification projection check, documentation links,
+  exact changed-path inspection, clean status, and `git diff --check` pass at
+  the exact delivery checkpoint.
+- **Stage 2 result:** `CR7-01` through `CR7-04` are resolved. No new finding,
+  roadmap effect, or remaining technical correction exists. The confirmed
+  outcome is demonstrated within the recorded Git and harness limitations.
+- **Acceptance status:** Technical review is stable. Human Acceptance 1 and 2
+  remain pending and must be decided explicitly by the owner.
