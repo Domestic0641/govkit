@@ -73,3 +73,16 @@ fixtures, validation, or review.
 - **Stage 2 result:** No material finding. The corrected delivery is stable and
   ready for the two existing Human Acceptance decisions. Neither is inferred
   from instruction fixtures or this bounded review.
+
+## Human Acceptance status
+
+- **Human Acceptance 1:** Accepted by the owner on 2026-09-09. Codex session
+  `01a083e7-d9ed-7b91-b34a-895df2ad53ca` is a qualifying post-delivery Change
+  Initiate observation: it emitted the objective, credible minimum-complete
+  approach, alternative disposition, routed later work, and reasons for
+  retained complexity without an owner simplicity diagnosis. The detailed
+  decision evidence and limitations are recorded in `evidence.md`.
+- **Human Acceptance 2:** Pending. The accepted session does not exercise the
+  planned genuine Execute and Change Review delivery observation.
+- **Lifecycle result:** Item 5B remains reviewed but is not acceptance-complete
+  and is not ready for Change Complete until Human Acceptance 2 is decided.

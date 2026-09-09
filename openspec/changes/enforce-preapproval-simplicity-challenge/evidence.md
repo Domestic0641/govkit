@@ -190,9 +190,10 @@ managed/distributed surface checks, and `git diff --check`.
 
 ## Human Acceptance 1: A later substantive plan is narrowed or justified without owner diagnosis
 
-**Status:** Pending. This delivery cannot honestly manufacture a later
-substantive Change Initiate run. The current initiation remains baseline and
-diagnostic evidence because it predates the corrected instructions.
+**Status:** Accepted by the owner on 2026-09-09. The qualifying observation and
+decision are recorded in the Human Acceptance 1 decision section below. The
+earlier Item 5B initiation remains baseline and diagnostic evidence because it
+predates the corrected instructions.
 
 ## Human Acceptance 2: Delivery preserves the minimum complete reviewed plan
 
@@ -353,3 +354,32 @@ Review for independent assessment.
   proof defect remains.
 - **Acceptance:** Human Acceptance 1 and Human Acceptance 2 remain pending and
   require their planned genuine observations; this review does not infer them.
+
+## Human Acceptance 1 decision
+
+- **Decision:** Accepted by the owner on 2026-09-09 with “pass ha.” The
+  immediately preceding recommendation identified Human Acceptance 1 as the
+  supported decision and Human Acceptance 2 as still pending, so this approval
+  applies only to Human Acceptance 1.
+- **Observed run:** Codex session
+  `01a083e7-d9ed-7b91-b34a-895df2ad53ca` performed the substantive Item 5C
+  Change Initiate run after Item 5B delivery commit `b041b07`. The session's
+  repository base `8549d2e` contains that delivery commit.
+- **Observed result:** Before protected confirmation, the run identified the
+  Item 5C objective, proposed the smallest credible complete approach, compared
+  a prose-only alternative, rejected that alternative as insufficient, routed
+  later work out of scope, and gave concrete reasons for retaining canonical
+  rules and independent review. It also excluded a new skill, schema, artifact,
+  checklist, parser, classifier, task graph, registry, service, hook, and stage.
+  The owner invoked Item 5C and approved the resulting plan without first
+  diagnosing overengineering or asking for simplification.
+- **Corroboration:** Item 5C Plan Review independently records that this
+  initiation may supply Item 5B Human Acceptance 1 because Item 5B was
+  delivered before the observation. Its later Item 5C plan corrections do not
+  change the observed Item 5B behavior or turn the run into Item 5C acceptance.
+- **Assessment:** The observation satisfies the planned Human Acceptance 1
+  result. It is direct behavioral evidence, not an inference from fixtures or
+  structural validation.
+- **Limitations:** This decision does not accept Human Acceptance 2, which still
+  requires genuine Execute and Change Review delivery evidence. It also does
+  not establish a qualifying Improvement Capture run or accept Item 5C.
