@@ -79,9 +79,10 @@ not load it merely because it is listed.
 - The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)
   and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):
   first-plan scope packet and Plan Review handoff.
-- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally)
+- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [governed Git lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
   and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
-  records, working commit, and handoff.
+  branch creation or adoption, records, working commit, and handoff.
 - Installed `openspec-propose`: default complete-plan artifact cadence after a
   new target's bootstrap, scaffold, and ordinary-admission sequence.
 - Installed `openspec-continue-change`: an existing incomplete artifact set.

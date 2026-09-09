@@ -35,13 +35,12 @@ Orient before acting:
 ## OpenSpec Governance Kit
 
 [Governance](.openspec-kit/GOVERNANCE.md) owns authority, scope, routing,
-declarations, stops, and handoffs. Continue from this kernel only with a
-reliable governed frame.
+declarations, stops, and handoffs. Continue only with a reliable governed frame.
 
 - Classify input as Question, Feedback, or Direction. Questions are read-only;
   Feedback requests assessment; Direction still requires qualified scope,
   permission, and safety.
-- Before looking for a governed frame, the agent classifies requested action.
+- Classify requested action before frame discovery.
   BUILD/CHANGE alters source, architecture, governed behavior, defining
   configuration, specifications, workflows, policy, or deployment contracts
   and continues through Governance.
@@ -50,13 +49,13 @@ reliable governed frame.
   phase, or development mode; project permission and
   safety apply. Reclassify an
   operation before changing its contract. Classification grants no permission.
-- Preserve the latest visible governed frame. It contains the target, lifecycle
-  gate and phase, mode, authority, approved scope, evidence dependencies,
+- Preserve the visible governed frame: target, lifecycle gate and phase,
+  mode, authority, approved scope, evidence dependencies,
   trusted checkpoint, authorized sequence, and outstanding owner decisions.
   Repository state is evidence, not phase or authority.
 - With a reliable frame, handle related read-only input, resume authorized
   active-phase work, apply a recorded owner decision, or hand off an explicit
-  request for the recorded next action. The selected skill checks exact
+  request for the recorded next action. The skill checks exact
   eligibility, authority, overlap, safety, evidence, declaration, checkpoint,
   and stops. Frame reuse grants nothing and skips no gate.
 - Read full Governance before reconstructing or requalifying a missing, stale,

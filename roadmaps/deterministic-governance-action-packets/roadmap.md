@@ -207,8 +207,8 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 The exact next action is `change-review make-first-plans-review-ready` to
 resolve Item 5C's two Human Acceptance decisions. Item 5B is Done and archived.
 Item 7's exact next action is
-`change-execute preserve-reviewed-checkpoints-and-trial-isolated-change-work`
-after its plan becomes stable through Plan Review. Item 5C remains Active and
+`change-review preserve-reviewed-checkpoints-and-trial-isolated-change-work`
+after Execute delivers its reviewed scope. Item 5C remains Active and
 awaits its two Human Acceptance decisions; Item 6 and Item 8 remain unstarted.
 This pointer grants no execution, acceptance, completion, publication,
 release, or later-item authority.

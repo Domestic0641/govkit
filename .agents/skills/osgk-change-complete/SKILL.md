@@ -49,6 +49,8 @@ not load it merely because it is listed.
 - The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design):
   accepted capability ownership and migration coherence.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
+  [publication, integration, and closure](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-integrate-and-close-deliberately),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
   exact-path completion checkpoint and return.

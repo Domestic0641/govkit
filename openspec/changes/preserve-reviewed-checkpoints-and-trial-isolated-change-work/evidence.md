@@ -1,0 +1,123 @@
+# Delivery Evidence
+
+## Delivery scope and lineage
+
+- **Reviewed-plan base:** `b87a34541b18e3499b4827e97dd6d202e86149ba`.
+- **Branch:** `change/preserve-reviewed-checkpoints-and-trial-isolated-change-work`.
+- **Workspace:** the repository root was clean at entry, resolved to the expected
+  top level and common Git directory, and was the only worktree using the bound
+  branch. Other listed worktrees use unrelated branches and were excluded.
+- **Delivery disposition:** active and local. The published predecessor is
+  `7a06d600bf7ba6b5d8f7ddb4b5e0f944eb65e8e8`; publication of this delivery was
+  neither required nor authorized.
+- **Delivery:** canonical policy preserves relied-upon checkpoints, binds and
+  resumes one Git lineage, supports detached cross-change trials, qualifies
+  publication/integration/cleanup, and reports the current branch in the
+  ordinary footer. Thin lifecycle skills invoke that owner; the human guide
+  explains the journey and decisions.
+
+## Automated Evidence 1: Relied-upon checkpoints keep their exact identities
+
+**Result: passed.** `tests/governed-git-lineage.test.mjs` creates an unpublished
+working `HEAD`, proves a pre-reliance amend changes its identity, then records a
+substantive-review successor whose parent is the preserved reviewed checkpoint.
+Static assertions cover narration versus substantive reliance and the single
+successor/affected-check contract.
+
+## Automated Evidence 2: One change keeps one detected and adopted lineage
+
+**Result: passed.** A genuine linked-worktree fixture verifies top-level and
+common-directory discovery, parses NUL-delimited porcelain records, observes
+branch-backed and detached worktrees, and proves Git refuses an occupied
+duplicate branch. Publication fixtures cover exact-ref first publication,
+remote-only resumption, and divergence refusal. Policy assertions cover initial
+creation, unsuitable upstreams, unavailable unpublished state, binding-tip
+refresh, ambiguity stops, and final branch reporting.
+
+## Automated Evidence 3: Isolation excludes unrelated active work
+
+**Result: passed.** The linked-worktree fixture leaves an untracked file in the
+main checkout, commits only `change.txt` in the governed worktree, and verifies
+the unrelated dirt remains outside the change commit and evidence boundary.
+
+## Automated Evidence 4: Cross-change trials preserve both governed lineages
+
+**Result: passed.** A detached composition worktree pins two branch tips,
+combines them without moving either ref, and verifies both identities remain
+exact. Injected untracked recovery state makes ordinary removal fail. Static
+checks cover optional compatibility evidence, earlier-change ownership of a
+deferred observation, independent later-change value, successor-bounded
+rechecks, and truthful limitations.
+
+## Automated Evidence 5: Integration cleans only conclusively safe local state
+
+**Result: passed.** On Linux, the genuine ordinary linked-worktree fixture
+records trusted base **T**, reviewed checkpoint **A**, completion descendant
+**C**, and no-fast-forward merge **M**. It verifies **M** parents are **T** then
+**C**, **A** remains reachable, ordinary clean worktree removal succeeds, and
+merged local-branch deletion succeeds. The dirty composition case proves
+non-force retention; policy assertions cover untracked, unmerged, failed,
+occupied, missing, and ambiguous recovery states.
+
+## Automated Evidence 6: Canonical and distributed contracts remain coherent
+
+**Result: passed.** OpenSpec 1.8.0 reports eight delta capabilities and 15
+operations. Direct comparison retains the accepted scenario inventories
+recorded by Plan Review for `governed-review` (15 plus one), `plan-review` (9),
+`change-completion` (14 plus one), and `governed-work` (4 plus the existing
+detached case). Strict validation passes. Focused footer, policy, thin-consumer,
+documentation, distribution, release-bundle, feature-policy, and link suites
+pass. The managed `AGENTS.md` block and template remain byte-identical and at
+their 450-word bound.
+
+Installed observations are Git 2.43.0, Linux 6.17.0-1020-oracle aarch64,
+Codex CLI 0.153.4, Pi package 0.84.4 (compatibility preflight: current), and
+Paseo 0.6.1. Windows behavior is limited to existing native path/launcher tests
+and documented path, locking, and removal differences. This Linux run makes no
+universal Windows, Codex managed-worktree, Pi mid-session-directory, or Paseo
+0.7 claim.
+
+## Automated Evidence 7: Publication and closure are deliberate
+
+**Result: passed.** A disposable bare remote proves local speculative work has
+no automatic publication, first publication uses an explicit same-named
+refspec, `ls-remote` returns the exact tip, another clone resumes the remote-only
+branch, and a diverged local push is rejected without force. Static checks cover
+successor publication, standing policy versus per-effect authority, remote
+deletion, retained remote state, disposition reconciliation, and dry-run-first
+stale-record pruning.
+
+## Documentation target reconciliation
+
+The same-context rewrite covered the owner guide, four new Operations sections,
+footer explanation, thin lifecycle invocations, navigation, and managed entry
+block. Owners need a short journey and clear decisions; agents need exact
+commands, conditions, stops, and state names. The rewrite led with the practical
+branch/worktree model, removed repeated background, shortened the managed block
+to 450 words, and split the footer explanation into direct sentences. Exact
+commands, identifiers, permission boundaries, recovery stops, detached/non-Git
+forms, and **A/C/T/M** meanings were retained because their precision is
+normative. Every target was reconciled; no meaning ambiguity remains.
+
+## Validation and limitations
+
+- Focused Git lineage and documentation tests: passed.
+- Complete repository test suite: passed after the directly affected managed
+  block projection was synchronized and reduced to its established size bound.
+- Strict OpenSpec validation: passed.
+- Distribution inventory/fidelity, documentation links, staged-scope inspection,
+  and `git diff --check`: repeat immediately before the Execute checkpoint.
+- Fixtures establish behavior only under their recorded disposable conditions;
+  they do not prove historical non-publication, concurrent-process exclusion,
+  remote deletion authority, GitHub settings, or universal harness behavior.
+- No push of this change, pull request, setting change, remote deletion,
+  acceptance, completion, archive, real-change integration, or historical
+  cleanup was performed.
+
+## Human Acceptance 1: Owner operates a change without routine Git administration
+
+**Result: pending.** Change Review must present the planned owner observation.
+
+## Human Acceptance 2: Guide makes configuration and recovery decisions clear
+
+**Result: pending.** Change Review must present the planned owner walkthrough.
