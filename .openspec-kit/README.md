@@ -115,6 +115,8 @@ setup or repair.
   effects, and strategy corrections.
 - [Operations and handoffs](standards/operations-and-handoffs.md) — overlap,
   checkpoints, governed Git lineage, records, and exact workflow handoffs.
+- [Harness workspace adapters](standards/harness-workspaces.md) —
+  version-sensitive Codex, Pi, and Paseo placement, transfer, and concurrency.
 - [Improvement proposals](standards/improvement-proposals.md) — shared packet
   classification, topology, capture, adoption, disposition, and validation.
 - [OpenSpec integration](docs/openspec-integration.md) — exact runtime,

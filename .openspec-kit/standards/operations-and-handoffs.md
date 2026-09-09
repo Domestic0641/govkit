@@ -44,12 +44,12 @@ inventory, hidden state file, controller, or default managed worktree.
 ## Keep one governed Git lineage
 
 A governed change uses one ordinary branch from Initiate through Completion.
-Its deterministic default is `change/<change-name>`. Existing records and
-handoffs, rather than a registry, record the change name, branch, trusted base,
-current tip, repository and worktree identity, publication state, and one of
-`active`, `published`, `acceptance-pending`, `integration-pending`,
-`cleanup-eligible`, `retained-for-recovery`, or `cleaned`. Refresh these facts
-at entry, resumption, handoff, completion, and cleanup. A branch reports
+Its deterministic default is `change/<change-name>`. The first plan handoff
+records the change name, branch, trusted base, and initial tip. Git and OpenSpec
+remain the live sources for later operational and lifecycle state: rediscover
+the current tip, worktree, cleanliness, and relevant OpenSpec status at entry,
+resumption, handoff, completion, and cleanup. Do not maintain a registry,
+controller, or parallel disposition state machine in prose. A branch reports
 location; it is not authority, a lock, or proof that its tip is trusted.
 
 Before creating, adopting, switching, publishing, integrating, or removing a
@@ -80,13 +80,10 @@ workspace:
    unpublished checkpoint is unavailable on this machine, stop instead of
    recreating it from the default branch.
 
-Codex managed worktrees are treated as detached until Git proves otherwise;
-attach or use Handoff only under the checks above. Pi work begins in a fresh
-session whose initial directory is the selected worktree; do not depend on
-mid-session directory changes without version-qualified proof. Paseo uses
-branch-off from an explicitly fetched origin ref only for initial creation,
-checkout-branch for an established change, and its qualified `paseo.json` and
-archive lifecycle. Harness convenience never overrides the common checks.
+Apply version-sensitive Codex, Pi, and Paseo workspace and session behavior
+through the [harness workspace adapters](harness-workspaces.md). These tools may
+be nested or concurrent rather than mutually exclusive. Harness convenience
+never overrides the common checks.
 
 ## Preserve relied-upon checkpoints and correct with successors
 
@@ -109,14 +106,14 @@ review and update route.
 
 ## Compose two changes without moving either lineage
 
-For optional compatibility evidence or one bounded deferred-acceptance
-observation, pin both change names and exact tips plus their common or trusted
-base. Create a disposable detached worktree (or a verified test-only branch
-when a tool requires one), combine the tips in a recorded order without moving
-either canonical ref, and record commands, conflicts, dirt, result,
-limitations, publication state, and recovery owner. The result proves only the
-named composition condition; it grants neither change correctness, acceptance,
-completion, dependency, or integration.
+Sometimes two unfinished changes may affect the same behavior. To check whether
+their exact current versions work together, pin both change names and tips plus
+their common or trusted base, then combine them in a temporary detached
+worktree (or a verified test-only branch when a tool requires one). Do not move
+either change's branch. Record the inputs, method, order, result, limitations,
+publication facts, and any conflict, dirt, or recovery owner. The result is
+evidence only; it does not establish correctness, acceptance, completion,
+dependency, or integration for either change.
 
 The earlier change owns a deferred observation. Ordinary qualification may
 select a later independently valuable change to satisfy it, without a
@@ -129,8 +126,15 @@ failed, conflicted, or ambiguous state with exact recovery facts.
 
 ## Publish, integrate, and close deliberately
 
+### Select a repository publication policy
+
 Qualify one repository policy: `local-only`, `publish-on-reliance`, or
-`pull-request`. Publication is never implied. Under the recommended
+`pull-request`. The selection belongs in an existing project-owned policy or
+configuration surface. A user preference may recommend a choice but cannot
+override repository policy or grant authority. If the repository records no
+choice, recommend `publish-on-reliance` and obtain one bounded owner decision
+before the first publication-dependent action; the recommendation is neither a
+default nor push authority. Publication is never implied. Under the selected
 publish-on-reliance policy, keep speculative work local and publish before
 cross-machine review or handoff, pull-request use, remote-cited evidence,
 downstream reliance, or remote integration. Push an exact mapping such as
@@ -140,6 +144,8 @@ and publish each relied-upon successor. Refuse divergence and never force
 push. Standing repository policy may authorize only its named routine effect;
 otherwise obtain authority for each push, pull request, merge, or remote
 deletion.
+
+### Integrate accepted change checkpoints
 
 Completion names accepted checkpoint **A**, authorized completion descendant
 **C**, qualified target **T**, and no-fast-forward merge **M** with parents
@@ -151,6 +157,8 @@ exact. Squash and rebase do not satisfy this governed-change integration
 boundary, though the rule changes no repository setting and governs no
 unrelated branch.
 
+### Clean integrated local state
+
 Local cleanup is eligible only when the integrated identities above pass, the
 worktree is contained in the intended repository and clean including untracked
 files, no operation or ambiguity remains, and no active workspace needs the
@@ -160,10 +168,14 @@ separate effect requiring exact authority or a verified standing policy.
 GitHub automatic head-branch deletion counts only when that repository policy
 is accepted, applicable, and its result is verified.
 
-At entry and completion, inventory relevant dispositions read-only. Dirty,
-untracked, failed, unmerged, occupied, missing, or ambiguous state becomes
-`retained-for-recovery`; report repository, worktree, branch, tip, cleanliness,
-publication, failed operation, and recovery owner. `git worktree prune` is
+### Retain and report recovery state
+
+At entry and completion, inventory relevant state read-only. Durably record
+only the initial binding, relied-upon checkpoints, consequential publication,
+integration, and cleanup results, and facts needed to recover from an abnormal
+stop. For dirty, untracked, failed, unmerged, occupied, missing, or ambiguous
+state, report repository, worktree, branch, tip, cleanliness, publication,
+failed operation, and recovery owner. `git worktree prune` is
 reserved for inspected administrative records whose directories are already
 missing: run `git worktree prune --dry-run` first and mutate only under exact
 cleanup authority. Pruning never replaces worktree removal or branch deletion.

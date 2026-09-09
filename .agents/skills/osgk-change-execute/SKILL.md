@@ -64,6 +64,7 @@ not load it merely because it is listed.
   [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
   [composition](../../../.openspec-kit/standards/operations-and-handoffs.md#compose-two-changes-without-moving-either-lineage),
   [publication and closure](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-integrate-and-close-deliberately),
+  [harness workspace adapters](../../../.openspec-kit/standards/harness-workspaces.md),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
   records, working commit, finalization, and exact return.

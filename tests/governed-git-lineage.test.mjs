@@ -47,6 +47,29 @@ test('shared owner contains lineage, reliance, composition, publication, and cle
   assert.match(operations, /\*\*A\*\*[\s\S]*\*\*C\*\*[\s\S]*\*\*T\*\*[\s\S]*\*\*M\*\*/u);
   assert.match(operations, /git worktree prune --dry-run/u);
   assert.match(operations, /never force cleanup/u);
+  assert.match(operations, /Git and OpenSpec[\s\S]*live sources/u);
+  assert.match(operations, /Do not maintain a registry,[\s\S]*parallel disposition state machine/u);
+  assert.doesNotMatch(operations, /`active`, `published`, `acceptance-pending`/u);
+});
+
+test('harness adapters separate placement from review semantics and support composition', async () => {
+  const adapters = await readFile('.openspec-kit/standards/harness-workspaces.md', 'utf8');
+  const profiles = await readFile('.openspec-kit/standards/isolated-agent-profiles.md', 'utf8');
+  assert.match(adapters, /Paseo may host either or both/u);
+  assert.match(adapters, /Codex and Pi may operate at the same time/u);
+  assert.match(adapters, /fresh-session handoff/u);
+  assert.match(adapters, /branch-off[\s\S]*checkout-branch/u);
+  assert.match(adapters, /never grants lifecycle authority/u);
+  assert.match(profiles, /owns semantic profile fields[\s\S]*model-selection authority/u);
+});
+
+test('Completion links directly to integration, cleanup, and recovery mechanics', async () => {
+  const completion = await readFile('.agents/skills/osgk-change-complete/SKILL.md', 'utf8');
+  for (const anchor of [
+    '#integrate-accepted-change-checkpoints',
+    '#clean-integrated-local-state',
+    '#retain-and-report-recovery-state',
+  ]) assert.match(completion, new RegExp(anchor, 'u'));
 });
 
 test('lifecycle consumers remain thin and invoke the canonical owner', async () => {
@@ -196,4 +219,6 @@ test('guide distinguishes required, recommended, optional, recovery, and tool li
   assert.match(guide, /fixture, probe, example, or\s+test application/u);
   assert.match(guide, /worktree prune[\s\S]*not a[\s\S]*substitute/u);
   assert.match(guide, /does not force cleanup/u);
+  assert.match(guide, /not an automatic default/u);
+  assert.match(guide, /one exact handoff for\s+a fresh session/u);
 });

@@ -16,12 +16,16 @@ name is deleted.
 
 ## What happens during a change
 
-Initiate creates or adopts the governed branch at the verified base and records
-its repository, worktree, base, and tip. Plan Review, Update, Execute, and
-Change Review reuse it; another agent or tool does not create a phase-specific
-branch. Completion creates its authorized descendant, verifies an explicit
-merge boundary into the qualified target, and removes local temporary state
-only when every cleanliness and reachability check passes.
+When you ask to initiate a change, the agent verifies the repository and base,
+then finds, adopts, or creates `change/<change-name>`. If the current session can
+continue safely in that workspace, it does. If the active tool cannot transfer
+there safely, the agent prepares the workspace and returns one exact handoff for
+a fresh session; you do not reconstruct the Git state. Plan Review, Update,
+Execute, and Change Review rediscover and reuse that branch rather than trusting
+a copied status label or creating phase-specific branches. Completion creates
+its authorized descendant, verifies an explicit merge boundary into the
+qualified target, and removes local temporary state only when every cleanliness
+and reachability check passes.
 
 The Governance footer reports `Branch: <name>`. For detached work it reports
 `none (detached HEAD at <commit>)`; outside Git it reports `not applicable
@@ -37,13 +41,19 @@ come from their own fields.
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
 | Paseo | Use the exact established branch for resumption | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
-| OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Use publish-on-reliance | Local-only or pull-request collaboration policy |
+| OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select publish-on-reliance as repository policy | Local-only or pull-request repository policy |
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.
 Tool versions and behavior must be checked where the result depends on them.
 
 ## Choose publication deliberately
+
+The collaboration policy is a repository-level decision recorded in an
+existing project-owned policy or configuration surface. A user preference can
+recommend but cannot override it or authorize a push. If the repository has no
+selection, the agent recommends `publish-on-reliance` and asks once before the
+first action that needs publication; it is not an automatic default.
 
 `local-only` keeps the branch on one machine. `publish-on-reliance` keeps
 speculative work local, then pushes the exact same-named ref before
@@ -54,17 +64,20 @@ remote tip; successors are published without rewriting predecessors. Divergence
 stops for a decision. Publication, pull requests, settings, merging, and remote
 deletion are separate authorized effects.
 
-A branch is visibly `active`, `published`, `acceptance-pending`,
-`integration-pending`, `cleanup-eligible`, `retained-for-recovery`, or
-`cleaned`. GitHub may automatically delete an integrated head branch only
-under an accepted repository policy. Deleting a remote branch cannot retract
-objects already fetched elsewhere.
+Git and OpenSpec provide current branch, workspace, and lifecycle state. The
+agent records the initial branch/base binding, exact checkpoints that become
+relied upon, consequential publication/integration/cleanup results, and enough
+detail to recover from an abnormal stop. It does not maintain a second state
+database in prose. GitHub may automatically delete an integrated head branch
+only under an accepted repository policy. Deleting a remote branch cannot
+retract objects already fetched elsewhere.
 
 ## Trial two exact changes safely
 
-An optional compatibility trial combines two pinned candidate tips in a
-disposable detached composition worktree. It does not move either governed
-branch and does not establish either change's acceptance or integration. A
+Sometimes two unfinished changes may affect the same behavior. The agent can
+check their exact current versions together in a temporary workspace without
+moving either original branch. The result is evidence only: it does not accept,
+complete, or integrate either change. A
 bounded deferred-acceptance observation stays with the earlier change until a
 later independently valuable change can demonstrate the named composition
 condition. If the proposed later change is only a fixture, probe, example, or
@@ -89,4 +102,7 @@ choosing to preserve, repair, integrate, or remove the state.
 
 The canonical command-level rules live in
 [Operations and handoffs](../standards/operations-and-handoffs.md); this guide
-explains the owner journey and does not replace those safeguards.
+explains the owner journey and does not replace those safeguards. The
+[harness workspace adapters](../standards/harness-workspaces.md) explain
+version-sensitive Codex, Pi, and Paseo placement, concurrent use, and
+fresh-session fallback.

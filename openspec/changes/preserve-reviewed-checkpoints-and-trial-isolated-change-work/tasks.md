@@ -57,10 +57,10 @@
 
 ## 8. Owner-review correction batch
 
-- [ ] 8.1 Remove the flat branch-disposition vocabulary; make Git/OpenSpec live truth and limit durable records to initial binding, relied-upon checkpoints, consequential results, and recovery exceptions.
-- [ ] 8.2 Separate universal Git rules, isolated-review semantics, and version-sensitive harness workspace adapters; define nested/concurrent Codex, Pi, and Paseo use without adding a broker.
-- [ ] 8.3 Document the Change Initiate owner journey, supported seamless continuation, configuration options, and exact fresh-session fallback without promising universal out-of-box automation.
-- [ ] 8.4 Simplify the cross-change composition explanation while preserving its exact safety and evidence boundaries.
-- [ ] 8.5 Define repository-level publication-policy ownership, recommendation-versus-default behavior, and the separate authority boundary.
-- [ ] 8.6 Split publication, completion integration, cleanup, and recovery into precise anchors and make Change Complete link directly to the applicable mechanics.
-- [ ] 8.7 Update focused tests, guide/navigation, evidence, and exact-checkpoint validation for CR7-05 through CR7-10.
+- [x] 8.1 Remove the flat branch-disposition vocabulary; make Git/OpenSpec live truth and limit durable records to initial binding, relied-upon checkpoints, consequential results, and recovery exceptions.
+- [x] 8.2 Separate universal Git rules, isolated-review semantics, and version-sensitive harness workspace adapters; define nested/concurrent Codex, Pi, and Paseo use without adding a broker.
+- [x] 8.3 Document the Change Initiate owner journey, supported seamless continuation, configuration options, and exact fresh-session fallback without promising universal out-of-box automation.
+- [x] 8.4 Simplify the cross-change composition explanation while preserving its exact safety and evidence boundaries.
+- [x] 8.5 Define repository-level publication-policy ownership, recommendation-versus-default behavior, and the separate authority boundary.
+- [x] 8.6 Split publication, completion integration, cleanup, and recovery into precise anchors and make Change Complete link directly to the applicable mechanics.
+- [x] 8.7 Update focused tests, guide/navigation, evidence, and exact-checkpoint validation for CR7-05 through CR7-10.

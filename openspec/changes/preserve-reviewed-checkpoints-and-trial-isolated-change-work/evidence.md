@@ -124,6 +124,42 @@ normative. Every target was reconciled; no meaning ambiguity remains.
 
 **Result: pending.** Change Review must present the planned owner walkthrough.
 
+## Owner-walkthrough correction evidence
+
+Approved findings `CR7-05` through `CR7-10` were delivered as one bounded
+successor. Operations now treats Git and OpenSpec as live truth and records no
+parallel branch-disposition state machine. The initial binding, relied-upon
+checkpoints, consequential publication/integration/cleanup results, and exact
+recovery exceptions are the only durable lineage facts required.
+
+The new harness-workspace standard contains only version-sensitive placement,
+transfer, concurrent/nested use, and configuration boundaries. Universal Git
+safety remains in Operations; isolated-review role, model, packet, tools, and
+fallback remain in the profile and review standards. The owner guide now starts
+where the owner says Change Initiate, explains same-session versus exact
+fresh-session handoff, identifies Paseo as a possible host for Codex or Pi, and
+does not promise universal out-of-box transfer.
+
+Composition wording was simplified without weakening pinned-input,
+non-moving-ref, evidence-only, cleanup, or recovery rules. Publication policy
+is explicitly repository-level; publish-on-reliance is a recommendation rather
+than an automatic default or authority. Completion links directly to the new
+publication-policy, integration, cleanup, and recovery anchors.
+
+The same-context rewrite covered the materially revised Operations passages,
+harness standard, owner guide, navigation summaries, and plan/evidence text.
+It led with the owner action and removed unnecessary state vocabulary while
+retaining exact commands, authority boundaries, version limits, failure stops,
+and **A/C/T/M** identities.
+
+Focused `node --test tests/governed-git-lineage.test.mjs` passes 11/11. The
+complete `node --test tests/*.test.mjs` suite passes 175/175, including live
+documentation links, distribution boundaries, managed projections, and the
+new ownership and direct-anchor assertions. OpenSpec 1.8.0 strict validation
+and `git diff --check` pass. Existing Git mechanics fixtures remain applicable
+because this correction changes ownership and explanation rather than their
+command or graph basis. Human Acceptance 1 and 2 remain pending.
+
 ## Review-origin correction status
 
 External Change Review Stage 1 at `3a21423` produced `CR7-01` through

@@ -50,7 +50,10 @@ not load it merely because it is listed.
   accepted capability ownership and migration coherence.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
-  [publication, integration, and closure](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-integrate-and-close-deliberately),
+  [publication policy](../../../.openspec-kit/standards/operations-and-handoffs.md#select-a-repository-publication-policy),
+  [integration](../../../.openspec-kit/standards/operations-and-handoffs.md#integrate-accepted-change-checkpoints),
+  [cleanup](../../../.openspec-kit/standards/operations-and-handoffs.md#clean-integrated-local-state),
+  [recovery](../../../.openspec-kit/standards/operations-and-handoffs.md#retain-and-report-recovery-state),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
   exact-path completion checkpoint and return.
