@@ -50,13 +50,18 @@ test('shared owner contains lineage, reliance, composition, publication, and cle
 });
 
 test('lifecycle consumers remain thin and invoke the canonical owner', async () => {
-  const files = [
-    'osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update',
-    'osgk-change-execute', 'osgk-change-review', 'osgk-change-complete',
-  ];
-  for (const name of files) {
+  const requiredInvocations = new Map([
+    ['osgk-change-initiate', /after the first protected plan write|before the first protected plan write/u],
+    ['osgk-plan-review', /before fixing the review baseline[\s\S]*before final handoff/u],
+    ['osgk-change-update', /detect and resume the exact bound branch and worktree/u],
+    ['osgk-change-execute', /distinguish initial[\s\S]*first publication[\s\S]*resumption/u],
+    ['osgk-change-review', /same bound branch, worktree, trusted base, and delivered tip/u],
+    ['osgk-change-complete', /completion checkpoint \*\*C\*\*[\s\S]*no-fast-forward merge[\s\S]*cleanup procedure/u],
+  ]);
+  for (const [name, invocation] of requiredInvocations) {
     const skill = await readFile(`.agents/skills/${name}/SKILL.md`, 'utf8');
     assert.match(skill, /operations-and-handoffs\.md#keep-one-governed-git-lineage/u, name);
+    assert.match(skill, invocation, `${name} must state its lifecycle-local invocation`);
     assert.doesNotMatch(skill, /git worktree list --porcelain -z/u, name);
   }
 });

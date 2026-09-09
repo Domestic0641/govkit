@@ -114,7 +114,10 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context and independently apply the planning
+1. Run Preflight in the presiding context. Invoke Operations to verify the
+   bound branch, trusted base, current tip, worktree identity, and cleanliness
+   before fixing the review baseline; repeat those facts before final handoff
+   and stop rather than create or move a workspace when they conflict. Then independently apply the planning
    standard's [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
    to the actual schema-reported artifacts and full CLI-tracked task ledger
    before substantive assessment, rigor selection, or isolated reviewer

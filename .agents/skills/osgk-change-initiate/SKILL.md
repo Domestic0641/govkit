@@ -209,6 +209,13 @@ with these exact values:
    after scaffolding, run ordinary existing-change preflight before writing any
    planning artifact. Bootstrap admission never substitutes for that check or
    for a later mutation admission.
+   After ordinary admission and before the first protected plan write, invoke
+   Operations' governed-lineage procedure. Create `change/<change-name>` at the
+   verified default-branch checkpoint or explicitly adopt the one eligible
+   existing tool workspace; stop on ambiguity, occupancy, dirt, or mismatched
+   identity. Carry the exact repository, worktree, branch, trusted base, and
+   tip into the first plan and Plan Review handoff. Do not publish or authorize
+   implementation.
 2. Select the upstream artifact cadence in this order, then compose it through
    every required existing schema artifact:
    - when an incomplete artifact set already exists, use

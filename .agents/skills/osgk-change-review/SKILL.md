@@ -111,7 +111,10 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context, verify the target-specific baseline
+1. Run Preflight in the presiding context. Invoke Operations to verify and use
+   the same bound branch, worktree, trusted base, and delivered tip before
+   fixing the review baseline; repeat those facts before final handoff and stop
+   rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline
    and full scope packet, and record `automatic` or `human` provenance plus
    factor evidence and `new`, `bounded`, `effectively new`, or `unbounded`
    coverage. Human entry always stays context-integrated; direct a user seeking

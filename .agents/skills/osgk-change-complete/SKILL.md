@@ -65,7 +65,10 @@ not load it merely because it is listed.
   bounded review passes; blocking
   items are resolved and re-reviewed; owner acceptance is current; dependencies
   are closed; Git state is safe; sync, archive, roadmap, link, and checkpoint
-  paths and authority are exact.
+  paths and authority are exact. Operations also resolves accepted checkpoint
+  **A**, proposed completion descendant **C**, qualified target **T**, intended
+  no-fast-forward merge **M**, repository policy, and exact integration and
+  cleanup authority before any completion mutation.
 - **Feature-policy pass:** Status reports `isPlanningComplete`; every
   CLI-reported tracked task, including nested tasks, is complete; all
   schema-reported paths and action context remain consistent; and the reviewed
@@ -101,7 +104,7 @@ with these exact values:
 - **Approval evidence:** `<exact completion instruction and Human Acceptance>`
 - **Mode:** `<change-driven or roadmap-driven>`
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
-- **Approved scope:** `<exact sync, archive, roadmap, link, evidence, and checkpoint paths>`
+- **Approved scope:** `<exact sync, archive, roadmap, link, evidence, checkpoint, integration, and cleanup paths/effects>`
 - **Checkpoint / commit:** `<trusted accepted-delivery base and current status>`
 
 ## Procedure
@@ -149,15 +152,29 @@ with these exact values:
    realized final objective, invoke the roadmap standard's complete
    intact-collection archive procedure for the one prequalified roadmap
    folder. Do not assemble or broaden the archive set here.
-8. Record every actual success, failure, validation, roadmap effect, link
-   result, and limitation in `evidence.md` at its current active or archived
-   path.
+8. Record every actual archive, specification, roadmap, link, and validation
+   result and limitation in `evidence.md` at its current active or archived path.
+9. Create completion checkpoint **C** as the authorized descendant of accepted
+   checkpoint **A** through the checkpoint procedure. Verify **A** remains
+   unchanged and **A..C** contains only the authorized completion effects.
+10. Immediately re-invoke Operations' integration guards. Re-read target **T**,
+    repository policy, authority, overlap, cleanliness, active workspaces, and
+    Git-operation state. When every guard passes, create no-fast-forward merge
+    **M** with first parent **T** and second parent **C**, then verify both
+    parents, **C** containment, and the integrated result. Stop and retain exact
+    recovery state on conflict, drift, prohibited merge commits, failure, or
+    ambiguity; do not squash, rebase, force, or auto-resolve.
+11. Invoke Operations' cleanup procedure only after successful integration.
+    Remove the exact clean temporary worktree and merged local branch through
+    ordinary non-force operations; treat remote deletion separately. Record
+    **A**, **C**, **T**, **M**, integration, cleanup or retained-recovery state,
+    and every actual success, failure, and limitation in `evidence.md`.
 
 ## Permitted writes
 
 - Write only the exact accepted-spec sync, selected change archive, precomputed
-  archive-link, authorized roadmap, evidence, validation-support, and
-  checkpoint paths.
+  archive-link, authorized roadmap, evidence, validation-support, checkpoint,
+  integration, and cleanup paths or effects.
 - Do not edit delivered implementation or documentation, revise the plan,
   perform a fallback documentation sweep, infer strategy, abandon or supersede
   an objective, start a successor, install, upgrade, push, publish, or deploy.
@@ -199,8 +216,8 @@ authority needed.
 
 ## Stop and next action
 
-- Stop after the exact completion checkpoint or at the first unresolved
-  completion guard or partial-failure boundary.
+- Stop after the exact integration and cleanup or retained-recovery result, or
+  at the first unresolved completion guard or partial-failure boundary.
 - Recommend one next governed action only when separately authorized work
   remains.
 - Do not start a successor, documentation management, installation, upgrade,

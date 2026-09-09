@@ -50,7 +50,7 @@
 
 ## 7. Change Review correction
 
-- [ ] 7.1 Add lifecycle-specific lineage invocation timing, inputs, consequences, authority, and stops to Initiate, Plan Review, Update, Change Review, and Completion while leaving common Git mechanics in Operations.
-- [ ] 7.2 Restore the latest-frame selector in the managed `AGENTS.md` kernel and its synchronized template.
-- [ ] 7.3 Reconcile the stale generic Plan Review scenario so Verification-tier first plans remain context-integrated and higher-rigor first plans may use isolated Stage 1.
-- [ ] 7.4 Strengthen focused thin-consumer proof, correct the overbroad evidence claim, and record the final exact-checkpoint distribution, link, scope, test, strict OpenSpec, and diff-check results.
+- [x] 7.1 Add lifecycle-specific lineage invocation timing, inputs, consequences, authority, and stops to Initiate, Plan Review, Update, Change Review, and Completion while leaving common Git mechanics in Operations.
+- [x] 7.2 Restore the latest-frame selector in the managed `AGENTS.md` kernel and its synchronized template.
+- [x] 7.3 Reconcile the stale generic Plan Review scenario so Verification-tier first plans remain context-integrated and higher-rigor first plans may use isolated Stage 1.
+- [x] 7.4 Strengthen focused thin-consumer proof, correct the overbroad evidence claim, and record the final exact-checkpoint distribution, link, scope, test, strict OpenSpec, and diff-check results.

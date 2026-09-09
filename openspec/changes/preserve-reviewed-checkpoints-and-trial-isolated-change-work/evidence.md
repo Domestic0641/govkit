@@ -61,14 +61,16 @@ occupied, missing, and ambiguous recovery states.
 
 ## Automated Evidence 6: Canonical and distributed contracts remain coherent
 
-**Result: passed.** OpenSpec 1.8.0 reports eight delta capabilities and 15
+**Original result: superseded by CR7-01 and CR7-04.** OpenSpec 1.8.0 reports eight delta capabilities and 15
 operations. Direct comparison retains the accepted scenario inventories
 recorded by Plan Review for `governed-review` (15 plus one), `plan-review` (9),
 `change-completion` (14 plus one), and `governed-work` (4 plus the existing
 detached case). Strict validation passes. Focused footer, policy, thin-consumer,
 documentation, distribution, release-bundle, feature-policy, and link suites
-pass. The managed `AGENTS.md` block and template remain byte-identical and at
-their 450-word bound.
+passed at the first delivery, but the original thin-consumer assertion proved
+only canonical-link presence and did not prove lifecycle-local invocation. The
+managed `AGENTS.md` block and template remained byte-identical and at their
+450-word bound. The corrected result is recorded below.
 
 Installed observations are Git 2.43.0, Linux 6.17.0-1020-oracle aarch64,
 Codex CLI 0.153.4, Pi package 0.84.4 (compatibility preflight: current), and
@@ -131,3 +133,29 @@ the corrected scenario and remediation tasks are coherent, minimum-sufficient,
 strict-valid, and archive-applicable. Git-mechanics evidence remains preserved;
 thin-consumer and terminal exact-checkpoint claims remain invalidated until the
 approved Execute remediation finishes.
+
+## Corrected delivery evidence
+
+- **CR7-01:** The focused thin-consumer assertion now checks each lifecycle's
+  required invocation: Initiate before its first protected plan write; Plan
+  Review before baseline and handoff; Update at exact resumption; Execute at
+  creation/publication/resumption; Change Review before baseline and handoff;
+  and Completion from **A** through **C**, **M**, and cleanup. It separately
+  proves consumers do not copy the shared porcelain command.
+- **CR7-02:** `AGENTS.md` and `.openspec-kit/templates/agents-block.md` again
+  say `latest visible governed frame`, remain byte-identical, and remain at the
+  established 450-word bound.
+- **CR7-03:** The delta retains all nine accepted Plan Review scenario names.
+  The generic first-plan scenario now applies only to Focused, Deep, or
+  Adversarial rigor, so it no longer conflicts with the Verification-tier
+  bounded scenario. Strict OpenSpec validation passes.
+- **CR7-04 candidate validation:** `node --test tests/*.test.mjs` passed all
+  229 tests after the correction. Focused lineage, documentation, and plan-
+  obligation tests passed 18/18. The complete suite covers distribution
+  inventory/fidelity and documentation links; generated qualification
+  projections remained stable. `git diff --check` passed. Change Review must
+  bind terminal proof to the resulting exact Execute checkpoint and repeat
+  only checks affected by final evidence-record or task-ledger edits.
+- **Preserved evidence:** Existing Git worktree, checkpoint, publication,
+  integration, composition, isolation, cleanup, and retention fixtures were
+  unaffected and remain supported within their recorded disposable conditions.

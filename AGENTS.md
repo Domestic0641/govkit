@@ -40,7 +40,7 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
 - Classify input as Question, Feedback, or Direction. Questions are read-only;
   Feedback requests assessment; Direction still requires qualified scope,
   permission, and safety.
-- Classify requested action before frame discovery.
+- Classify action before frame discovery.
   BUILD/CHANGE alters source, architecture, governed behavior, defining
   configuration, specifications, workflows, policy, or deployment contracts
   and continues through Governance.
@@ -49,7 +49,7 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   phase, or development mode; project permission and
   safety apply. Reclassify an
   operation before changing its contract. Classification grants no permission.
-- Preserve the visible governed frame: target, lifecycle gate and phase,
+- Preserve the latest visible governed frame: target, lifecycle gate and phase,
   mode, authority, approved scope, evidence dependencies,
   trusted checkpoint, authorized sequence, and outstanding owner decisions.
   Repository state is evidence, not phase or authority.
