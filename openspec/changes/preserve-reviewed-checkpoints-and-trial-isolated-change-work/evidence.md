@@ -251,3 +251,15 @@ focused assertions, and owning records. Existing Git fixture evidence remains
 supported because its implementation, inputs, assumptions, and claims did not
 change. `CR7-01` through `CR7-04` are resolved. No technical or roadmap blocker
 remains; Human Acceptance 1 and 2 remain pending.
+
+## CR7-12 proof correction
+
+External Stage 1 at published checkpoint `fb4ba47` found that the focused
+Change Initiate timing assertion accepted both `after` and `before` the first
+protected plan write. The implementation and changed specification already
+require `before`; the owner approved narrowing only the assertion and its
+review records. Existing implementation and unrelated evidence remain
+applicable. Focused lineage tests pass 12/12 and the complete suite passes
+232/232. Generated qualification projection checks, strict OpenSpec validation,
+and `git diff --check` pass. Originating Change Review must bind these results
+to the exact successor before resolving the finding.

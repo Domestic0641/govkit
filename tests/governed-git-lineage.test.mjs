@@ -89,7 +89,7 @@ test('Change Initiate owns absent publication-policy selection and optional pers
 
 test('lifecycle consumers remain thin and invoke the canonical owner', async () => {
   const requiredInvocations = new Map([
-    ['osgk-change-initiate', /after the first protected plan write|before the first protected plan write/u],
+    ['osgk-change-initiate', /before the first protected plan write/u],
     ['osgk-plan-review', /before fixing the review baseline[\s\S]*before final handoff/u],
     ['osgk-change-update', /detect and resume the exact bound branch and worktree/u],
     ['osgk-change-execute', /distinguish initial[\s\S]*first publication[\s\S]*resumption/u],

@@ -211,3 +211,16 @@ presented after technical stability.
   strict OpenSpec validation pass, and `git diff --check` is clean.
 - **Acceptance status:** Technical review is stable. Human Acceptance 1 and 2
   remain pending and are not inferred from this correction.
+
+## External re-review finding CR7-12
+
+- **CR7-12 — Permissive Change Initiate timing assertion:** Accepted. The
+  implementation and specification correctly require lineage binding before
+  the first protected plan write, but the focused assertion also accepted the
+  incorrect word `after`. Narrow the assertion to the required `before`
+  wording; no implementation, specification, architecture, or roadmap change
+  is needed.
+- **Authority and route:** The owner approved the exact proof correction and
+  bounded Change Execute -> originating Change Review route. Human Acceptance,
+  completion, integration, cleanup, archive, and roadmap effects remain
+  unauthorized.
