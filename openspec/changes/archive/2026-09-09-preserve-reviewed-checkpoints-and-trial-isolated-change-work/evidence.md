@@ -302,3 +302,33 @@ false. No implementation, acceptance result, roadmap, accepted specification,
 archive, integration, publication, or cleanup effect occurred during the
 correction. Strict selected-change validation and `git diff --check` pass; the
 bounded Plan Review return records the final archive-applicability result.
+
+## Completion
+
+The owner directed Item 7 completion after Item 5C completed. Human Acceptance
+1 remains waived with its unobserved ordinary post-integration-use limitation;
+Human Acceptance 2 remains passed by explicit owner observation. Neither result
+is broadened by completion.
+
+OpenSpec 1.8.0 archived the change as
+`2026-09-09-preserve-reviewed-checkpoints-and-trial-isolated-change-work` and
+reported 11 added requirements, four modified requirements, no removals or
+renames, and accepted-spec synchronization. The active change path is absent
+and the archived path contains the prior artifact set. Synchronization also
+preserves Item 5C's accepted Change Initiate and Plan Review behavior from the
+qualified target rather than reverting it to Item 7's older branch baseline.
+
+The roadmap marks Item 7 Done, retains both Human Acceptance dispositions,
+marks Item 6 as the one Ready successor, and leaves Item 8 Proposed. Accepted
+checkpoint **A** is `a07382bc2e4ef4ae67fabb53a73a548a5220d1cc` and qualified
+local target **T** is `e6ba60d3adb8eec6ce8903ad9131e003b596a8f1`.
+Completion checkpoint **C**, merge **M**, integrated validation, cleanup, and
+any retained publication state are recorded below when known. No push, remote
+deletion, settings change, publication, release, or Item 6 initiation is
+authorized by this completion.
+
+Post-archive validation passed all 22 strict OpenSpec items and all 176 tests
+in `node --test tests/*.test.mjs`; `git diff --check` also passed. Direct
+comparison with **T** shows that accepted Change Initiate differs only by Item
+7's new governed-branch requirement and accepted Plan Review preserves the Item
+5C producer boundary while adding Item 7's lineage behavior.

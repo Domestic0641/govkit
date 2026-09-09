@@ -4,9 +4,9 @@
 
 - **Audience:** Governance Kit owners and maintainers who want the CLI to reduce repeated reconstruction and handoff drift without adding another governance system.
 - **Functional outcome:** Correct the few recurring OSGK behaviors that would make the CLI experiment harder to plan, understand, prove, or checkpoint, then run a small CLI experiment around the existing Plan Review workflow.
-- **Next usable state:** Resolve Item 5C's Human Acceptance decisions and
-  complete it honestly while Item 7 proceeds through its separately authorized
-  initiation and Plan Review waiver; Item 6 still waits for Item 5C.
+- **Next usable state:** Initiate Item 6 when authorized, then use its
+  proportionate evidence plan to constrain the Item 8 CLI experiment. Items
+  5C and 7 are complete with their Human Acceptance limitations preserved.
 - **Terminal truth:** The CLI experiment either shows that a small wrapper can start existing Plan Review correctly, preserve its exact result, and support later Execute admission without creating authority, or it is narrowed or removed. It does not automatically authorize workflow decomposition or a general runtime.
 
 Preparation is intentionally bounded. The goal is to reach the CLI experiment quickly with less owner correction, not to perfect OSGK first.
@@ -88,7 +88,13 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5C. Make first plans review-ready
 
-- **Status:** Active; delivery passed independent Change Review and awaits its two Human Acceptance decisions. The owner had explicitly waived Item 5B completion as this execution's activation prerequisite; Item 5B has since completed.
+- **Status:** Done. Delivery and independent Change Review passed. Human
+  Acceptance 1 and 2 were explicitly waived with their observed limitations:
+  required-section placement and the delivery-only ledger were supported in
+  the first later plan, accepted-owner delta reconciliation was contradicted,
+  and reduced review burden remained inconclusive. The change was synchronized
+  and archived without converting either waiver into a pass.
+- **Change:** [`make-first-plans-review-ready`](../../openspec/changes/archive/2026-09-09-make-first-plans-review-ready/proposal.md)
 - **Outcome:** Before a first plan is frozen or sent to independent review, its actual artifacts contain the required sections in their canonical locations, its specification deltas reconcile with accepted requirement owners and scenarios, and its task ledger describes coherent delivery work without hiding materially independent unfinished work or assigning later lifecycle duties to delivery.
 - **Why here:** Recent substantive plans repeatedly needed late correction for section placement, delta operation choice, or delivery-ledger scope. Applying the existing responsibilities at the producer boundary should let independent review concentrate on consequential decisions and reduce avoidable owner and reviewer intervention before the remaining CLI preparation.
 - **Dependencies and boundaries:** Depends on completed Item 5B. Adopts [`reconcile-required-plan-sections-before-freeze`](../../improvements/archive/2026-09-09-reconcile-required-plan-sections-before-freeze/improvement.md), [`reconcile-spec-deltas-with-accepted-owners-before-freeze`](../../improvements/archive/2026-09-09-reconcile-spec-deltas-with-accepted-owners-before-freeze/improvement.md), and only the delivery-ledger outcome of [`decompose-composite-delivery-tasks`](../../improvements/archive/2026-09-09-decompose-composite-delivery-tasks/improvement.md). Keep canonical rules with their current owners and add only thin invocations where recurrence warrants them. Use the actual generated artifacts, accepted requirements and scenarios, and parsed delta inventory. Selective existing OpenSpec subtasks may clarify truthful progress. Do not add a skill, schema, checklist artifact, semantic evaluator, automatic delta classifier, task graph, review stage, registry, service, hook, or persistent state.
@@ -96,7 +102,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 6. Make retained testing and evidence proportionate
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
 - **Dependencies and boundaries:** Depends on Items 5A, 5B, and 5C so its plan uses the corrected writing, minimum-sufficiency, and first-plan controls. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
@@ -104,10 +110,12 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
 
-- **Status:** Active. The owner waived Item 5C completion for this initiation
-  and its Plan Review result only; the prerequisite is waived, not passed, and
-  Item 5C's two Human Acceptance decisions remain pending.
-- **Change:** [`preserve-reviewed-checkpoints-and-trial-isolated-change-work`](../../openspec/changes/preserve-reviewed-checkpoints-and-trial-isolated-change-work/proposal.md)
+- **Status:** Done. Delivery and independent Change Review passed. Human
+  Acceptance 1 was explicitly waived because ordinary post-integration use
+  could not be observed before integration; Human Acceptance 2 passed through
+  the owner walkthrough. Completion preserves that limitation without
+  converting the waiver into a pass.
+- **Change:** [`preserve-reviewed-checkpoints-and-trial-isolated-change-work`](../../openspec/changes/archive/2026-09-09-preserve-reviewed-checkpoints-and-trial-isolated-change-work/proposal.md)
 - **Outcome:** Decide and implement a checkpoint policy under which a governed checkpoint that has become a meaningful review or later-reliance boundary remains inspectable, with coherent corrections in successor commits. Trial one change in an ordinary linked worktree so unrelated active work is not silently included.
 - **Why here:** Durable CLI results should bind to stable, understandable reviewed states instead of compensating for a checkpoint convention likely to change.
 - **Dependencies and boundaries:** Depends on Items 5A and 5C and may proceed alongside Item 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
@@ -126,19 +134,12 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ## Concurrency and dependency order
 
-Items 4, 5, 5A, and 5B are complete. The owner explicitly waived Item 5B
-completion as the activation prerequisite for the Item 5C execution, whose
-genuine run later supplied accepted Item 5B Human Acceptance evidence. Item 5C
-is Active; its delivery passed independent Change Review and awaits its two
-Human Acceptance decisions. It still precedes substantive planning for Items
-6 and 7 under the normal sequence. The owner waived that prerequisite only for
-Item 7's current initiation and Plan Review result. After the normal
-dependencies are available, Item 6 may proceed and can overlap with Item 7
-when their write sets and assumptions do not conflict. The owner has waived
-Item 5C completion only for Item 7's initiation and Plan Review result; the
-dependency is waived, not passed, and this grants no Item 7 execution or wider
-dependency exception. Item 8 follows the accepted preparation that materially
-affects it.
+Items 4, 5, 5A, 5B, 5C, and 7 are complete. Item 5C completed with both Human
+Acceptance decisions waived and preserved limitations; its accepted-owner
+delta-reconciliation failure remains advisory input to a separate improvement.
+Item 7 completed with Human Acceptance 1 waived and Human Acceptance 2 passed.
+Item 6 is the one Ready successor. Item 8 remains Proposed and follows the
+accepted preparation that materially affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -204,11 +205,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is `change-review make-first-plans-review-ready` to
-resolve Item 5C's two Human Acceptance decisions. Item 5B is Done and archived.
-Item 7's exact next action is
-`change-review preserve-reviewed-checkpoints-and-trial-isolated-change-work`
-after Execute delivers its reviewed scope. Item 5C remains Active and
-awaits its two Human Acceptance decisions; Item 6 and Item 8 remain unstarted.
-This pointer grants no execution, acceptance, completion, publication,
-release, or later-item authority.
+The exact next action is `change-initiate` for Item 6 when the owner authorizes
+it. Items 5C and 7 are Done and archived. Item 8 remains Proposed. This pointer
+grants no Item 6 planning, Item 8 initiation, publication, release, or unrelated
+authority.

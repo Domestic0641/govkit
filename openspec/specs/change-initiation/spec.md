@@ -210,18 +210,60 @@ effect.
 - **THEN** the proposal records change-driven status and initiation edits no roadmap
 
 ### Requirement: Apply-readiness quality gate
-Before inviting `change-execute`, the planning workflow SHALL confirm that the
-proposal, design when applicable, delta specifications, tasks, documentation
-plan, evidence plan, research, roadmap trace, and affected capability set are
-complete, internally consistent, and strictly valid; no unresolved planning
-decision remains; autonomous independent review has been classified and, when
-required or accepted, completed once; findings have governing dispositions;
-human decisions are resolved; and the exact current checkpoint and limitations
-are recorded. It SHALL NOT begin implementation.
+Before freezing or handing off a first plan, Change Initiate SHALL reconcile
+the actual schema-reported artifacts rather than relying on artifact existence
+or strict validation alone. It SHALL confirm that the proposal, design when
+applicable, delta specifications, tasks, documentation plan, evidence plan,
+research, roadmap trace, and affected capability set are complete and
+internally consistent. It SHALL verify exactly one Documentation Plan in the
+canonical design artifact, exactly one Evidence and Acceptance Plan in the
+proposal, and sequential full stable Automated Evidence and Human Acceptance
+labels.
+
+For every planned delta requirement, Initiation SHALL invoke the canonical
+archive-applicability protocol before the first-plan checkpoint. It SHALL
+identify the accepted requirement owner and complete scenario set, select
+`ADDED`, `MODIFIED`, supported retirement or rename operations, or no delta
+from the intended archive effect, preserve every still-valid accepted
+scenario, and fail closed when direct comparison and validation disagree.
+
+This pre-review gate SHALL also require strict validation and no unresolved
+planning decision. When it passes, Change Initiate SHALL checkpoint the first
+complete plan and hand it automatically to Plan Review; it SHALL NOT claim
+post-review Apply readiness or invite execution.
+
+After Plan Review returns a stable result and before the plan can be presented
+for separate execution approval, the planning workflow SHALL confirm that
+independent review is complete, findings have governing dispositions, every
+planning-stage owner decision is resolved, and the exact current checkpoint
+and limitations are recorded. Neither gate SHALL begin implementation.
 
 #### Scenario: First complete plan passes
-- **WHEN** all required artifacts are coherent, strict validation passes, the review requirement is satisfied, and no owner decision remains
-- **THEN** Change Initiate checkpoints the unchanged Apply-ready plan and returns control for execution approval
+- **WHEN** every schema-reported artifact and required governance object is
+  reconciled, each planned delta operation preserves its intended accepted-spec
+  effect, strict validation passes, and no planning decision remains
+- **THEN** Change Initiate checkpoints the complete first plan and hands it
+  automatically to Plan Review without inviting execution
+
+#### Scenario: Reviewed plan reaches the execution-approval boundary
+- **WHEN** Plan Review returns a stable plan whose findings are dispositioned,
+  planning-stage owner decisions are resolved, and current checkpoint and
+  limitations are recorded
+- **THEN** the planning workflow may return the unchanged Apply-ready plan for
+  separate execution approval without beginning implementation
+
+#### Scenario: Required planning object is misplaced
+- **WHEN** the required Documentation Plan or Evidence and Acceptance Plan is
+  missing, duplicated, unreadable, placed outside its canonical artifact, or
+  uses non-stable shorthand labels
+- **THEN** Change Initiate leaves the first plan incomplete and corrects the
+  schema-reported artifacts before checkpointing or review handoff
+
+#### Scenario: Delta operation conflicts with accepted ownership
+- **WHEN** a planned delta operation does not match its accepted requirement
+  owner, complete scenario set, or intended archive effect
+- **THEN** Change Initiate corrects the delta before checkpointing and does not
+  treat strict validator success as semantic proof
 
 #### Scenario: Owner correction follows completion
 - **WHEN** owner feedback requires a planning-artifact edit after the first complete plan exists
@@ -290,10 +332,19 @@ available for a later invocation.
 
 ### Requirement: Delivery-only tasks and evidence dependencies
 Initiation SHALL map only implementation, required documentation, cleanup,
-validation, and evidence work into `tasks.md`. It SHALL keep independent
-review, decisions about findings, human acceptance, completion, archive, and
-roadmap changes with the workflows that perform them rather than presenting
-them as unfinished Apply work.
+validation, and evidence work into `tasks.md`. Each tracked checkbox SHALL
+represent one coherent delivery unit that can be completed and proved without
+leaving a materially independent part unfinished. When independently
+executable or provable work would otherwise be hidden, Initiation SHALL split
+it into separate tracked tasks or selective OpenSpec subtasks. A parent
+checkbox SHALL represent real integration or closure work rather than merely
+labeling its children.
+
+Initiation SHALL keep independent review, decisions about findings, human
+acceptance, completion, archive, and roadmap changes with the workflows that
+perform them rather than presenting them as unfinished Apply work. It SHALL
+NOT require hierarchy, a fixed task size or count, or subtasks where one
+coherent task remains truthful.
 
 Every proposal SHALL contain an `Evidence and Acceptance Plan` section with
 one readable section per full stable numbered label rather than a Markdown
@@ -327,6 +378,19 @@ changes.
 - **THEN** its tasks end with delivery evidence while the proposal and handoff
   describe later review, acceptance, completion, and archive work without
   adding review or archive checkboxes
+
+#### Scenario: Composite checkbox hides independent work
+- **WHEN** parts of one proposed checkbox can be implemented or proved
+  independently and completing one part would leave materially distinct work
+  unfinished
+- **THEN** initiation represents those parts as separate tracked tasks or
+  selective subtasks and uses a parent checkbox only for genuine integration
+  or closure work
+
+#### Scenario: One task is already coherent
+- **WHEN** one delivery action and its proof form a coherent unit without
+  materially independent unfinished work
+- **THEN** initiation keeps one checkbox without adding ceremonial hierarchy
 
 #### Scenario: Evidence depends on state another action may change
 - **WHEN** the primary real-use scenario depends on an active roadmap,
@@ -992,3 +1056,26 @@ the existing protected-planning confirmation route.
 #### Scenario: Complete plan is ready to freeze
 - **WHEN** the schema-reported planning artifacts are complete but contain materially new or revised writing
 - **THEN** initiation rewrites and reconciles those targets before the plan is frozen for automatic Plan Review
+
+### Requirement: Change Initiate binds the governed branch
+
+After bootstrap/scaffold admission and before the first protected plan write,
+Change Initiate SHALL detect existing repository and worktree state through
+Operations and create or explicitly adopt exactly one governed branch from the
+verified current default-branch checkpoint. It SHALL use the deterministic
+human-readable branch name, preserve the binding facts in the proposal and
+handoff, and keep the first plan and Plan Review on that branch. It SHALL NOT
+create a nested worktree, adopt an unrelated tool branch implicitly, publish
+the branch, or authorize implementation.
+
+#### Scenario: New initiation starts from verified default branch
+- **WHEN** a new eligible change has no governed branch or matching workspace and branch creation is within exact initiation authority
+- **THEN** Change Initiate creates `change/<change-name>` from the verified current default-branch checkpoint and binds the plan to it
+
+#### Scenario: Initiation begins in a harness workspace
+- **WHEN** the harness has already placed the session in a worktree
+- **THEN** Change Initiate inspects and either explicitly adopts that workspace for the governed branch or resumes the existing bound workspace without creating a second worktree
+
+#### Scenario: First Plan Review begins
+- **WHEN** Initiate freezes and checkpoints the complete first plan
+- **THEN** the Plan Review handoff names the same governed branch, trusted base, and current tip without creating a review branch
