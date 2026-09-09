@@ -341,3 +341,30 @@ archive, or roadmap-transition authority.
   sequence Change Update -> Plan Review -> Change Execute -> Change Review.
   No publication, acceptance, completion, integration, cleanup, archive, or
   roadmap-transition effect is authorized.
+
+## Owner-walkthrough correction review
+
+- **Baseline:** `60164c9`, the consolidated plan successor to reviewed delivery
+  `60e221b` for approved findings `CR7-05` through `CR7-10`.
+- **Coverage/rigor:** `bounded`; Focused; context-integrated Stage 1. The
+  correction affects operational-state recording, harness workspace ownership,
+  owner journey, composition wording, repository publication policy, and
+  Completion links plus their direct proof.
+- **Protected meaning:** Git and OpenSpec remain live truth; no registry,
+  database, broker, controller, mandatory publication, automatic external
+  effect, or unsupported session transfer is introduced. Isolated-review role,
+  selection, packet, and tool restrictions remain with their existing owners.
+- **Archive applicability:** Passed. The modified governed-work requirement and
+  scenarios remain complete; the correction narrows duplicated state rather
+  than removing lineage, publication, composition, integration, cleanup, or
+  recovery safeguards.
+- **Minimum sufficiency:** One narrow harness-workspace standard is justified
+  because version-sensitive session placement otherwise obscures the universal
+  Operations contract and the isolated-review semantic contract. Lifecycle
+  consumers remain thin; the guide owns the owner journey.
+- **Validation:** OpenSpec 1.8.0 Doctor, structured Status, delta inventory,
+  strict validation, and `git diff --check` pass on a clean bound worktree.
+- **Result:** Stable corrected plan. The approved route continues to bounded
+  Change Execute and then the originating Change Review. Human Acceptance,
+  publication, integration, cleanup, completion, archive, and roadmap effects
+  remain unauthorized.
