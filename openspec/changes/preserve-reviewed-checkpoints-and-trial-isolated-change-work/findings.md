@@ -36,7 +36,9 @@
 - **Authority:** Owner approved the exact correction and Change Update -> Plan
   Review -> Change Execute -> Change Review sequence.
 - **Route/status:** Change Update applied the plan correction; bounded Plan
-  Review pending.
+  Review confirmed the corrected scenario is coherent and archive-applicable.
+  Resolved in the plan; delivery remediation remains open under `CR7-01`,
+  `CR7-02`, and `CR7-04`.
 
 ## CR7-04: Thin-consumer and exact-checkpoint evidence is incomplete
 
@@ -56,3 +58,20 @@ roadmap change. Existing Git fixture results remain reusable because their code
 basis and assumptions do not change. Acceptance is blocked until all four
 findings resolve and the two planned Human Acceptance observations are
 presented after technical stability.
+
+## Bounded Plan Review return
+
+- **Baseline:** `b36580407e8a2015fec3563a1c2aae91aa273909`, the linked
+  plan-correction successor to published delivery `3a21423`.
+- **Coverage/rigor:** `bounded`; Focused; context-integrated Stage 1. Only the
+  corrected Plan Review scenario, four remediation tasks, and their direct
+  evidence consequences changed.
+- **Archive applicability:** Passed. The `MODIFIED` requirement retains all
+  nine accepted scenario names; `First complete plan arrives` now has a
+  higher-rigor condition consistent with the existing simple and higher-rigor
+  scenarios. Strict OpenSpec validation passes.
+- **Minimum sufficiency:** The plan retains common Git mechanics in Operations
+  and adds only lifecycle-local timing plus focused proof. No registry, helper,
+  framework, new permission, external effect, or roadmap change is introduced.
+- **Result:** Stable corrected plan. The owner-approved sequence supplies
+  authority to continue to Change Execute remediation and then return here.

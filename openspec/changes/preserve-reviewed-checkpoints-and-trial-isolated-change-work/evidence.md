@@ -121,3 +121,13 @@ normative. Every target was reconciled; no meaning ambiguity remains.
 ## Human Acceptance 2: Guide makes configuration and recovery decisions clear
 
 **Result: pending.** Change Review must present the planned owner walkthrough.
+
+## Review-origin correction status
+
+External Change Review Stage 1 at `3a21423` produced `CR7-01` through
+`CR7-04`. The owner approved their exact correction packet and sequence.
+Change Update created plan successor `b365804`; bounded Plan Review confirmed
+the corrected scenario and remediation tasks are coherent, minimum-sufficient,
+strict-valid, and archive-applicable. Git-mechanics evidence remains preserved;
+thin-consumer and terminal exact-checkpoint claims remain invalidated until the
+approved Execute remediation finishes.
