@@ -332,3 +332,29 @@ in `node --test tests/*.test.mjs`; `git diff --check` also passed. Direct
 comparison with **T** shows that accepted Change Initiate differs only by Item
 7's new governed-branch requirement and accepted Plan Review preserves the Item
 5C producer boundary while adding Item 7's lineage behavior.
+
+### Integration and recovery result
+
+Completion checkpoint **C** is
+`8b4d4099492887acb71663ca37a718a3f8ef6f92`. The first no-fast-forward
+integration attempt stopped with conflicts in only
+`openspec/specs/plan-review/spec.md` and the roadmap. No merge commit was
+created and no automatic resolution or abort occurred. Recovery facts were
+preserved on the governed branch at `fdc818d` before the owner explicitly
+approved resolving those two paths.
+
+The approved resolution retained Item 5C's producer-boundary requirements and
+all 11 accepted Plan Review scenarios, added Item 7's reviewed lineage
+semantics, marked Items 5C and 7 Done, made Item 6 Ready, and left Item 8
+Proposed. Merge **M** is `6961fd83bfcf2545c92eff644e62120113b1bc7f`,
+with first parent **T** `e6ba60d3adb8eec6ce8903ad9131e003b596a8f1` and
+second parent **C**. Parent identity and **C** containment were verified.
+
+Integrated strict OpenSpec validation passed all 21 accepted specifications,
+the conflict-affected lineage and first-plan checks passed, the Pi adapter's
+initial missing-dependency result was traced to the disposable worktree lacking
+its ignored `node_modules` directory, and the isolated Pi test plus the full
+repository suite passed after linking the existing project dependencies for
+validation. `git diff --check` passed. The temporary dependency link is removed
+during cleanup. No push, remote deletion, settings change, publication, or
+release occurred.
