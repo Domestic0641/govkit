@@ -49,11 +49,24 @@ Tool versions and behavior must be checked where the result depends on them.
 
 ## Choose publication deliberately
 
-The collaboration policy is a repository-level decision recorded in an
-existing project-owned policy or configuration surface. A user preference can
-recommend but cannot override it or authorize a push. If the repository has no
-selection, the agent recommends `publish-on-reliance` and asks once before the
-first action that needs publication; it is not an automatic default.
+The durable collaboration policy has one location: a `Repository publication
+policy` heading in the project-owned portion of root `AGENTS.md`, outside the
+managed OSGK block, with one of these values:
+
+```markdown
+## Repository publication policy
+
+Policy: publish-on-reliance
+```
+
+When Change Initiate finds no declaration—including on the first governed
+change after installation—the agent recommends `publish-on-reliance`, asks
+which policy you want for that change, and separately asks whether to write it
+there for later changes. If you decline, the choice applies only to the current
+change and a later Change Initiate asks again. No installation flag or hidden
+preference is created. A preference or recorded policy does not supply
+credentials or authorize an otherwise unapproved push. The recommendation is
+not an automatic default.
 
 `local-only` keeps the branch on one machine. `publish-on-reliance` keeps
 speculative work local, then pushes the exact same-named ref before

@@ -181,6 +181,16 @@ discovery, Change Initiate timing, owner-guide clarity, and their focused proof;
 all unrelated lineage, composition, integration, cleanup, and recovery evidence
 remains applicable.
 
+The delivery replaces the undefined location in Operations with the exact
+root-`AGENTS.md` heading and `Policy: <value>` form. Change Initiate performs
+the absence check and the two owner questions before completing the first plan.
+The owner guide provides a copyable declaration and explains repeat prompting
+after declined persistence. Focused lineage tests pass 12/12 and the complete
+repository suite passes 232/232. Strict OpenSpec validation and
+`git diff --check` pass. Originating Change Review must bind these results to
+the exact delivery checkpoint before resolving `CR7-11`; Human Acceptance 1
+and 2 remain pending.
+
 ## Review-origin correction status
 
 External Change Review Stage 1 at `3a21423` produced `CR7-01` through

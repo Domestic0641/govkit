@@ -67,7 +67,7 @@
 
 ## 9. Publication-policy discovery correction
 
-- [ ] 9.1 Define `Repository publication policy` in the project-owned portion of root `AGENTS.md` as the sole durable declaration location and remove the undefined generic configuration-surface reference.
-- [ ] 9.2 Whenever no declaration exists, make Change Initiate ask for a change-scoped policy preference and then separately ask whether to persist it; document that this covers the first change after installation and repeats on later changes after declined persistence without an installation flag.
-- [ ] 9.3 Preserve recommendation, credentials, standing-authority, non-persistence, and later-change boundaries in Operations, Change Initiate, the owner guide, specifications, and focused tests.
-- [ ] 9.4 Reconcile evidence and rerun exact-checkpoint validation through the originating Change Review.
+- [x] 9.1 Define `Repository publication policy` in the project-owned portion of root `AGENTS.md` as the sole durable declaration location and remove the undefined generic configuration-surface reference.
+- [x] 9.2 Whenever no declaration exists, make Change Initiate ask for a change-scoped policy preference and then separately ask whether to persist it; document that this covers the first change after installation and repeats on later changes after declined persistence without an installation flag.
+- [x] 9.3 Preserve recommendation, credentials, standing-authority, non-persistence, and later-change boundaries in Operations, Change Initiate, the owner guide, specifications, and focused tests.
+- [x] 9.4 Reconcile evidence and rerun exact-checkpoint validation through the originating Change Review.

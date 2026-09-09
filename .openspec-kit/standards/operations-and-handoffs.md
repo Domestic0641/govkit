@@ -129,12 +129,19 @@ failed, conflicted, or ambiguous state with exact recovery facts.
 ### Select a repository publication policy
 
 Qualify one repository policy: `local-only`, `publish-on-reliance`, or
-`pull-request`. The selection belongs in an existing project-owned policy or
-configuration surface. A user preference may recommend a choice but cannot
-override repository policy or grant authority. If the repository records no
-choice, recommend `publish-on-reliance` and obtain one bounded owner decision
-before the first publication-dependent action; the recommendation is neither a
-default nor push authority. Publication is never implied. Under the selected
+`pull-request`. A durable selection has one location: a `Repository publication
+policy` heading in the project-owned portion of root `AGENTS.md`, outside the
+managed OSGK block, containing `Policy: <value>`. Whenever Change Initiate finds
+no such declaration—including on the first governed change after
+installation—recommend `publish-on-reliance`, ask which policy the owner wants
+for the current change, and separately ask whether to write that selection to
+the named location as standing repository policy. If the owner declines the
+write, keep the choice scoped to the current change and ask again on a later
+Change Initiate while the declaration remains absent. Do not add an installation
+flag or hidden policy record. A preference or selection cannot establish
+credentials, override a declared repository policy, or grant unlisted external
+authority. The recommendation is neither a default nor push authority.
+Publication is never implied. Under the selected
 publish-on-reliance policy, keep speculative work local and publish before
 cross-machine review or handoff, pull-request use, remote-cited evidence,
 downstream reliance, or remote integration. Push an exact mapping such as

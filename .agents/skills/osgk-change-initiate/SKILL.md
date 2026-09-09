@@ -81,8 +81,10 @@ not load it merely because it is listed.
   first-plan scope packet and Plan Review handoff.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [governed Git lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
+  [repository publication policy](../../../.openspec-kit/standards/operations-and-handoffs.md#select-a-repository-publication-policy),
   and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
-  branch creation or adoption, records, working commit, and handoff.
+  branch creation or adoption, publication-policy selection, records, working
+  commit, and handoff.
 - Installed `openspec-propose`: default complete-plan artifact cadence after a
   new target's bootstrap, scaffold, and ordinary-admission sequence.
 - Installed `openspec-continue-change`: an existing incomplete artifact set.
@@ -214,8 +216,13 @@ with these exact values:
    verified default-branch checkpoint or explicitly adopt the one eligible
    existing tool workspace; stop on ambiguity, occupancy, dirt, or mismatched
    identity. Carry the exact repository, worktree, branch, trusted base, and
-   tip into the first plan and Plan Review handoff. Do not publish or authorize
-   implementation.
+   tip into the first plan and Plan Review handoff. Inspect the project-owned
+   portion of root `AGENTS.md` for `Repository publication policy` and its
+   `Policy: <value>`. When absent, recommend `publish-on-reliance`, ask which
+   policy applies to this change, and separately ask whether to persist it
+   there. A declined write keeps the answer change-scoped, so a later Initiate
+   asks again while the declaration remains absent. Do not create an
+   installation flag, infer credentials, publish, or authorize implementation.
 2. Select the upstream artifact cadence in this order, then compose it through
    every required existing schema artifact:
    - when an incomplete artifact set already exists, use

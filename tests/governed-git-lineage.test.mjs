@@ -50,6 +50,12 @@ test('shared owner contains lineage, reliance, composition, publication, and cle
   assert.match(operations, /Git and OpenSpec[\s\S]*live sources/u);
   assert.match(operations, /Do not maintain a registry,[\s\S]*parallel disposition state machine/u);
   assert.doesNotMatch(operations, /`active`, `published`, `acceptance-pending`/u);
+  assert.match(operations, /Repository publication\s+policy[\s\S]*project-owned portion of root `AGENTS\.md`/u);
+  assert.match(operations, /Policy: <value>/u);
+  assert.match(operations, /first governed change after\s+installation/u);
+  assert.match(operations, /separately ask whether to write/u);
+  assert.match(operations, /later\s+Change Initiate while the declaration remains absent/u);
+  assert.doesNotMatch(operations, /existing project-owned policy or\s+configuration surface/u);
 });
 
 test('harness adapters separate placement from review semantics and support composition', async () => {
@@ -70,6 +76,15 @@ test('Completion links directly to integration, cleanup, and recovery mechanics'
     '#clean-integrated-local-state',
     '#retain-and-report-recovery-state',
   ]) assert.match(completion, new RegExp(anchor, 'u'));
+});
+
+test('Change Initiate owns absent publication-policy selection and optional persistence', async () => {
+  const initiate = await readFile('.agents/skills/osgk-change-initiate/SKILL.md', 'utf8');
+  assert.match(initiate, /#select-a-repository-publication-policy/u);
+  assert.match(initiate, /project-owned[\s\S]*root `AGENTS\.md`[\s\S]*Policy: <value>/u);
+  assert.match(initiate, /ask which[\s\S]*separately ask whether to persist/u);
+  assert.match(initiate, /declined write[\s\S]*later Initiate\s+asks again/u);
+  assert.match(initiate, /Do not create an\s+installation flag/u);
 });
 
 test('lifecycle consumers remain thin and invoke the canonical owner', async () => {
@@ -221,4 +236,7 @@ test('guide distinguishes required, recommended, optional, recovery, and tool li
   assert.match(guide, /does not force cleanup/u);
   assert.match(guide, /not an automatic default/u);
   assert.match(guide, /one exact handoff for\s+a fresh session/u);
+  assert.match(guide, /## Repository publication policy[\s\S]*Policy: publish-on-reliance/u);
+  assert.match(guide, /first governed\s+change after installation/u);
+  assert.match(guide, /later Change Initiate asks again/u);
 });
