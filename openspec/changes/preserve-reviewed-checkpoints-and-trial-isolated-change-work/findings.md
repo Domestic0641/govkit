@@ -239,4 +239,6 @@ presented after technical stability.
   pass, and `git diff --check` is clean.
 - **Acceptance status:** Technical review is stable. Human Acceptance 2 passed
   after the guide walkthrough by explicit owner response `accept HA2`. Human
-  Acceptance 1 remains pending; no waiver or completion is inferred.
+  Acceptance 1 was explicitly waived because ordinary post-integration
+  behavior cannot be observed while the change remains unintegrated. The
+  waiver is not a pass and does not infer completion.

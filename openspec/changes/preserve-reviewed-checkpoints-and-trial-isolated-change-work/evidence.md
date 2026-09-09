@@ -118,7 +118,15 @@ normative. Every target was reconciled; no meaning ambiguity remains.
 
 ## Human Acceptance 1: Owner operates a change without routine Git administration
 
-**Result: pending.** Change Review must present the planned owner observation.
+**Result: waived.** The owner explicitly directed: `waive HA1 truthfully
+because ordinary post-integration behavior cannot be observed while this
+change remains unintegrated.` Item 7 cannot be exercised through an ordinary
+subsequent change until its instructions are integrated. Automated, fixture,
+linked-worktree, and in-change evidence support the implementation, but the
+complete post-integration owner experience has not been observed. A later
+genuine governed change may supply field evidence and route any observed defect
+through a separate focused correction; it does not retroactively turn this
+waiver into a pass.
 
 ## Human Acceptance 2: Guide makes configuration and recovery decisions clear
 
@@ -274,5 +282,6 @@ Originating bounded Change Review verified exact clean delivery successor
 `bd8d811`. `CR7-12` is resolved: the assertion now permits only the required
 `before` timing. Focused tests pass 12/12, the complete suite passes 232/232,
 generated qualification projection checks and strict OpenSpec validation pass,
-and `git diff --check` is clean. Human Acceptance 1 remains pending; Human
-Acceptance 2 subsequently passed by explicit owner observation.
+and `git diff --check` is clean. Human Acceptance 1 was subsequently waived
+with its post-integration observation limitation; Human Acceptance 2 passed by
+explicit owner observation.
