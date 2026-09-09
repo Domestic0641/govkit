@@ -176,3 +176,21 @@ presented after technical stability.
   Execute -> originating Change Review. Human Acceptance, publication,
   completion, integration, cleanup, archive, and roadmap effects remain
   unauthorized.
+
+## Publication-policy discovery Plan Review
+
+- **Baseline:** `1f0341b`, the consolidated absence-driven plan successor to
+  reviewed delivery `d976645` and the initial correction checkpoint `1de63a1`.
+- **Coverage/rigor:** `bounded`; Focused; context-integrated Stage 1. Review
+  covered the declaration location, Change Initiate timing, persistence choice,
+  repeated prompting after declined persistence, and authority boundaries.
+- **Minimum sufficiency:** Absence of the named declaration is the only trigger.
+  It naturally covers the first governed change after installation and avoids
+  an installation flag, registry, or hidden record. A declined write requires
+  a later Change Initiate to ask again because no standing preference exists.
+- **Archive applicability:** Passed. The modified publication requirement
+  retains its accepted scenarios and adds two complete scenarios for absent
+  declaration and declined persistence. OpenSpec 1.8.0 strict validation and
+  `git diff --check` pass.
+- **Result:** Stable corrected plan. Continue through the owner-directed
+  Change Execute remediation and return to the originating Change Review.
