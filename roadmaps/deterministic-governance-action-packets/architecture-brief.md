@@ -8,6 +8,11 @@ deferred architecture reasoning behind this synthesis, consult the
 Ordinary readers do not need to load it by default, and it supplies no hidden
 roadmap requirement or authority.
 
+The later [portfolio advisory](references/2026-09-08-cli-optimization-portfolio-external-advisory.md)
+preserves the evidence, alternatives, all eleven improvement dispositions,
+residual defects, and limitations behind the bounded first-plan correction.
+It is also noncanonical and need not be loaded for ordinary roadmap use.
+
 ## Why the first boundary changed
 
 The earlier roadmap selected `plan-review.preflight` as a shadow task-contract candidate. The proposed five-part contract—identity, objective, inputs, owner-readable procedure, and output schema—was intentionally small and kept shared policy with its canonical owners.
@@ -112,6 +117,11 @@ from scratch.
 
 ## Relationship to the preparatory items
 
-The communication item should make the CLI proposal and output understandable. The objective-preservation item should remove machinery that serves no current CLI need. The testing item should keep wrapper proof proportional. The checkpoint item should give durable results a stable state to name.
+The communication item should make the CLI proposal and output understandable.
+The objective-preservation and minimum-sufficiency items should remove
+machinery that serves no current CLI need. The first-plan item should make the
+actual artifacts ready for meaningful independent review. The testing item
+should keep wrapper proof proportional. The checkpoint item should give
+durable results a stable state to name.
 
 These are targeted safeguards, not a programme to complete all OSGK improvements before experimenting with the CLI.

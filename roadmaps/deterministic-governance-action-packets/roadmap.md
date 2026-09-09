@@ -4,7 +4,7 @@
 
 - **Audience:** Governance Kit owners and maintainers who want the CLI to reduce repeated reconstruction and handoff drift without adding another governance system.
 - **Functional outcome:** Correct the few recurring OSGK behaviors that would make the CLI experiment harder to plan, understand, prove, or checkpoint, then run a small CLI experiment around the existing Plan Review workflow.
-- **Next usable state:** OSGK produces substantial communication in clear language and keeps reusable documentation with its proper owner. This gives the remaining preparatory changes and the CLI design a simpler foundation.
+- **Next usable state:** Item 5B resolves its two Human Acceptance decisions and completes honestly, after which Item 5C can make the next substantive first plan ready for meaningful independent review.
 - **Terminal truth:** The CLI experiment either shows that a small wrapper can start existing Plan Review correctly, preserve its exact result, and support later Execute admission without creating authority, or it is narrowed or removed. It does not automatically authorize workflow decomposition or a general runtime.
 
 Preparation is intentionally bounded. The goal is to reach the CLI experiment quickly with less owner correction, not to perfect OSGK first.
@@ -78,18 +78,26 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 5B. Enforce the minimum-sufficiency challenge before and through delivery
 
-- **Status:** Active; delivery now awaits Change Review.
+- **Status:** Active; the bounded Change Review recheck resolved its sole finding, and both planned Human Acceptance decisions remain pending.
 - **Outcome:** Restore Item 5's existing safeguard so OSGK chooses and preserves the smallest complete solution to the governing objective. Change Initiate challenges both the proposed outcome and plan before confirmation; Plan Review independently checks that comparison; Change Execute challenges material implementation overbuild within the reviewed plan; and Change Review rejects unjustified lasting complexity.
 - **Why here:** Two observed initiation runs passed the installed Item 5 rule without a credible minimum-complete comparison. Correcting the regression before Item 6 prevents proportional-evidence planning from absorbing work that belongs to another objective or later roadmap item.
 - **Dependencies and boundaries:** Depends on completed Item 5 and on Item 5A before activation. Adopts [`enforce-preapproval-simplicity-challenge`](../../improvements/archive/2026-09-08-enforce-preapproval-simplicity-challenge/improvement.md) as advisory support. Keep Change Boundaries as the canonical owner and use thin lifecycle-specific invocations. Do not add a skill, lifecycle stage, approval, registry, score, worksheet, mandatory form, service, hook, semantic evaluator, or persistent state model unless direct planning evidence proves one identical reusable producer operation cannot remain clear without it. Preserve necessary correctness, safety, permission, recovery, compatibility, migration, documentation, and truthful proof.
 - **Primary real-use proof:** A substantive initiation identifies credible minimum-complete outcome and plan baselines, removes or routes unsupported scope without an owner simplicity prompt, and explains necessary complexity; execution avoids plan-unrequired machinery; independent review catches unjustified delivered complexity while accepting complexity that a concrete requirement makes necessary.
+
+### 5C. Make first plans review-ready
+
+- **Status:** Proposed.
+- **Outcome:** Before a first plan is frozen or sent to independent review, its actual artifacts contain the required sections in their canonical locations, its specification deltas reconcile with accepted requirement owners and scenarios, and its task ledger describes coherent delivery work without hiding materially independent unfinished work or assigning later lifecycle duties to delivery.
+- **Why here:** Recent substantive plans repeatedly needed late correction for section placement, delta operation choice, or delivery-ledger scope. Applying the existing responsibilities at the producer boundary should let independent review concentrate on consequential decisions and reduce avoidable owner and reviewer intervention before the remaining CLI preparation.
+- **Dependencies and boundaries:** Depends on completed Item 5B. Adopts [`reconcile-required-plan-sections-before-freeze`](../../improvements/archive/2026-09-09-reconcile-required-plan-sections-before-freeze/improvement.md), [`reconcile-spec-deltas-with-accepted-owners-before-freeze`](../../improvements/archive/2026-09-09-reconcile-spec-deltas-with-accepted-owners-before-freeze/improvement.md), and only the delivery-ledger outcome of [`decompose-composite-delivery-tasks`](../../improvements/archive/2026-09-09-decompose-composite-delivery-tasks/improvement.md). Keep canonical rules with their current owners and add only thin invocations where recurrence warrants them. Use the actual generated artifacts, accepted requirements and scenarios, and parsed delta inventory. Selective existing OpenSpec subtasks may clarify truthful progress. Do not add a skill, schema, checklist artifact, semantic evaluator, automatic delta classifier, task graph, review stage, registry, service, hook, or persistent state.
+- **Primary real-use proof:** One genuine governed first plan with material choices reaches independent review with its required sections correctly placed, its intended delta operations reconciled against accepted owners, and a delivery-only ledger whose tracked work can be completed and proved truthfully. Focused conforming and nonconforming cases protect deterministic boundaries without claiming universal agent compliance.
 
 ### 6. Make retained testing and evidence proportionate
 
 - **Status:** Proposed.
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
-- **Dependencies and boundaries:** Depends on Items 5A and 5B so its plan uses the corrected writing mechanism and restored minimum-sufficiency challenge. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
+- **Dependencies and boundaries:** Depends on Items 5A, 5B, and 5C so its plan uses the corrected writing, minimum-sufficiency, and first-plan controls. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
 - **Primary real-use proof:** A real plan or review keeps broad verification only where a named changed assumption or boundary requires it and reuses unaffected evidence elsewhere.
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
@@ -97,7 +105,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 - **Status:** Proposed.
 - **Outcome:** Decide and implement a checkpoint policy under which a governed checkpoint that has become a meaningful review or later-reliance boundary remains inspectable, with coherent corrections in successor commits. Trial one change in an ordinary linked worktree so unrelated active work is not silently included.
 - **Why here:** Durable CLI results should bind to stable, understandable reviewed states instead of compensating for a checkpoint convention likely to change.
-- **Dependencies and boundaries:** Depends on Item 5A and may proceed alongside Item 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
+- **Dependencies and boundaries:** Depends on Items 5A and 5C and may proceed alongside Item 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
 - **Recheck boundary:** A successor correction commit does not by itself
   require complete re-review or broad verification. Repeat only the checks
   that the correction invalidates.
@@ -108,12 +116,18 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 - **Status:** Proposed.
 - **Outcome:** A small start operation helps an agent enter the existing Plan Review with the current governed work, workflow, authority limits, exact target and checkpoint, relevant predecessor evidence, canonical instructions, verified facts, required result, and completion instructions. Completion retains the exact result, validates only mechanical properties, and binds it to the exact target/checkpoint and existing review record.
 - **Why last:** Items 4–7 directly constrain the experiment's communication, scope, proof, and checkpoint design. Other desirable improvements do not block it.
-- **Dependencies and boundaries:** Depends on Items 4–7, including Item 5A, only to the extent their accepted results affect this experiment. The existing written Plan Review remains authoritative and may require inspection beyond supplied facts. Typed fields do not turn semantic judgments into machine truth. A later Execute pilot may treat an applicable completed review plus current owner execution authority as a candidate for its normal gate; review or repository evidence alone never grants execution authority. Preserve exact results with the smallest repository-local or invocation-local mechanism. Do not build a lifecycle database, workflow engine, orchestration service, task registry, DSL, rule database, result broker, or universal receipt system.
+- **Dependencies and boundaries:** Depends on Items 4–7, including Items 5A–5C, only to the extent their accepted results affect this experiment. The existing written Plan Review remains authoritative and may require inspection beyond supplied facts. Typed fields do not turn semantic judgments into machine truth. A later Execute pilot may treat an applicable completed review plus current owner execution authority as a candidate for its normal gate; review or repository evidence alone never grants execution authority. Preserve exact results with the smallest repository-local or invocation-local mechanism. Do not build a lifecycle database, workflow engine, orchestration service, task registry, DSL, rule database, result broker, or universal receipt system.
 - **Primary real-use proof:** Verify correct task and target binding, exact result identity, malformed and wrong-target rejection, stale predecessor rejection, repeat completion, current-authority separation, and one mixed case where supplied mechanical facts omit an important semantic issue. If those mechanics are safe enough, run one genuine authorized installed-consumer Plan Review. Reuse existing evidence for unchanged Plan Review semantics.
 
 ## Concurrency and dependency order
 
-Items 4, 5, and 5A are complete. Item 5B comes next, and its completed delivery awaits Change Review. Item 5B precedes Item 6. After the applicable dependencies are available, Items 6 and 7 may proceed together when their write sets and assumptions do not overlap. Item 8 follows the accepted preparation that materially affects it.
+Items 4, 5, and 5A are complete. Item 5B's bounded Change Review recheck has
+resolved its sole finding, but both planned Human Acceptance decisions remain
+pending under Change Review. Item 5B must complete before Item 5C activates.
+Item 5C then precedes substantive planning for Items 6 and 7. After those
+dependencies are available, Items 6 and 7 may proceed together when their
+write sets and assumptions do not overlap. Item 8 follows the accepted
+preparation that materially affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -138,9 +152,38 @@ Success does not authorize Plan Review decomposition, Preflight activation, Stag
 
 ## Portfolio boundaries
 
-`complete-capture-with-draft-pr-approval` remains active and outside this roadmap. Later improvement-intake work may have addressed part of it; resolve that residual question in its own workflow.
+`force-compatible-openspec-workflow-generation` is the highest-priority
+independent consumer repair, but it is not a CLI prerequisite unless a
+selected consumer cannot perform the required generated workflow correctly.
+`restore-composed-roadmap-transition-guards` and
+`require-external-advisory-preservation-decision` remain narrow independent
+corrections. Their existing canonical duties apply now without making their
+residual repairs part of this sequence.
+
+`complete-capture-with-draft-pr-approval` remains active and outside this roadmap. Current source addresses its principal wording concerns; reconcile the accepted contract, focused proof, and later real use before proposing closure or narrower residual work.
+
+`governed-change-git-lineage` supports only Item 7's bounded checkpoint and
+ordinary linked-worktree trial. Its broader branch, lifecycle, integration,
+cleanup, publication, recovery, and portability topology remains unadopted.
+`evaluate-luna-change-execution` remains an optional, explicitly owner-selected
+experiment on naturally occurring low-risk work, never a CLI prerequisite or
+default-model decision. `durable-agent-session-provenance` remains outside
+this sequence.
 
 `variant-upgrades` remains active and outside this roadmap unless a chosen CLI pilot consumer cannot participate through a currently supported installation path.
+
+Item 5A's deferred inherited Pi aggregate-web-time finding `CR-S1-008` and
+Item 5B's two recorded unrelated broad-suite failures remain separate
+unresolved evidence. They are not newly reproduced defects, grounds to reopen
+completed changes, or automatic CLI prerequisites. The previously rejected
+`bounded-adaptive-experiment-authority` proposal remains rejected.
+
+The attributed [2026-09-08 external portfolio advisory](references/2026-09-08-cli-optimization-portfolio-external-advisory.md)
+is retained as checkpoint-bound noncanonical support because its alternatives,
+eleven-packet dispositions, limitations, residual defects, and sequencing
+rationale would be expensive to reconstruct. This roadmap and later qualified
+decisions remain canonical; the reference creates no hidden requirement or
+lifecycle authority.
 
 No other improvement becomes a CLI prerequisite through this correction.
 
@@ -152,6 +195,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 The exact next action is
 `change-review enforce-preapproval-simplicity-challenge` for Item 5B.
-Item 5B remains Active with completed delivery awaiting independent review.
-This pointer grants no acceptance or completion authority and does not start
-Items 6–8.
+Item 5B remains Active after its bounded recheck, with both planned Human
+Acceptance decisions pending. This pointer grants no acceptance or completion
+authority and does not start Item 5C or Items 6–8.
