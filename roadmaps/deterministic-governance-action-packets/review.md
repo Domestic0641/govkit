@@ -155,3 +155,72 @@ selection, test repair, Git-policy delivery, or Dagster authority.
 The sole recommended next action remains
 `change-review enforce-preapproval-simplicity-challenge` to resolve Item 5B's
 two planned Human Acceptance decisions. This review does not start it.
+
+## Item 5C planning-only pointer correction
+
+The owner clarified that Item 5C is the next change and approved the exact
+roadmap correction. Local requalification found that Item 5B had since received
+one reviewed observable-result correction at `b041b07`; that work preserves
+both pending Human Acceptance obligations and does not change the requested
+roadmap result.
+
+The correction makes planning-only `osgk-change-initiate` for Item 5C the next
+action under the existing dependency exception. Item 5C remains Proposed and
+implementation-blocked until Item 5B completes. Its genuine substantive
+initiation may supply the planned observation for Item 5B Human Acceptance 1,
+but neither that observation nor this pointer infers acceptance. After Item 5C
+planning, control returns to Item 5B Change Review for the two owner decisions;
+Item 5C may activate only after Item 5B completion.
+
+The previous pointer to immediate Item 5B acceptance review was locally
+consistent but operationally premature because the required later-plan
+observation did not yet exist. No item outcome, accepted requirement,
+implementation surface, proof claim, or broader sequence changes. The owner
+approved only this roadmap explanation, pointer correction, checkpoint, and
+automatic Roadmap Review; no Item 5C planning or later lifecycle work is
+authorized by this record.
+
+### Authoring handoff
+
+- **Immutable base:** `b041b07b6556952b84c54594ae726c69582cdc73`.
+- **Changed paths:** `roadmap.md` and this dedicated `review.md`.
+- **Direct effect:** Permit Item 5C planning before Item 5B completion, retain
+  its Proposed status and activation gate, and make that planning the next
+  roadmap action and candidate Human Acceptance 1 observation.
+- **Preserved claims:** Item 5B remains Active with both acceptance decisions
+  pending; Item 5C depends on completed Item 5B for activation; Items 6–8 stay
+  unstarted; no implementation or acceptance is inferred.
+- **Excluded effects:** OpenSpec planning, Item 5B acceptance or completion,
+  Item 5C activation or implementation, publication, release, and unrelated
+  work.
+
+### Automatic Roadmap Review
+
+- **Entry:** Automatic from Authoring checkpoint `4508337`.
+- **Baseline:** Stable roadmap and reviewed Item 5B delivery at
+  `b041b07b6556952b84c54594ae726c69582cdc73`.
+- **Coverage:** Bounded. Only the next-action pointer, planning-only exception,
+  and their dedicated review record changed.
+- **Rigor and mode:** Verification, context-integrated Stage 1. The owner chose
+  the exact route, and the existing roadmap dependency rule directly supplies
+  the Proposed-status and activation boundaries.
+- **Overlap:** The worktree contained only this run's two roadmap paths. The
+  intervening Item 5B correction is committed, reviewed, and preserves the two
+  pending Human Acceptance obligations on which this correction relies.
+
+Stage 1 verified that the roadmap now distinguishes planning from activation.
+Item 5C is the next planned change and can provide a genuine later substantive
+initiation for Item 5B Human Acceptance 1. It remains Proposed, cannot enter
+implementation before Item 5B completes, and does not manufacture or infer
+either acceptance decision. Items 6–8 remain unstarted, and no accepted
+requirement, item outcome, or broader sequence changed.
+
+No material finding remains. Roadmap links resolve, the focused roadmap suite
+passes 4 of 4 tests, and `git diff --check` passes. The roadmap is stable at
+this bounded correction. Roadmap Review grants no Item 5C planning,
+implementation, Item 5B acceptance, completion, publication, or later
+lifecycle authority.
+
+The next governed action is owner-invoked planning-only
+`osgk-change-initiate` for Item 5C, “Make first plans review-ready.” This review
+does not start it.

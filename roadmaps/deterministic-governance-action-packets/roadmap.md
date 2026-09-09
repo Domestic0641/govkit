@@ -124,7 +124,11 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 Items 4, 5, and 5A are complete. Item 5B's bounded Change Review recheck has
 resolved its sole finding, but both planned Human Acceptance decisions remain
 pending under Change Review. Item 5B must complete before Item 5C activates.
-Item 5C then precedes substantive planning for Items 6 and 7. After those
+The owner has authorized planning Item 5C first under the existing planning-only
+dependency exception. Its Change Initiate work may provide Item 5B Human
+Acceptance 1's genuine later substantive-plan observation, but Item 5C remains
+Proposed and implementation-blocked until Item 5B completes. Item 5C then
+precedes substantive planning for Items 6 and 7. After those
 dependencies are available, Items 6 and 7 may proceed together when their
 write sets and assumptions do not overlap. Item 8 follows the accepted
 preparation that materially affects it.
@@ -193,8 +197,11 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is
-`change-review enforce-preapproval-simplicity-challenge` for Item 5B.
-Item 5B remains Active after its bounded recheck, with both planned Human
-Acceptance decisions pending. This pointer grants no acceptance or completion
-authority and does not start Item 5C or Items 6–8.
+The exact next action is planning-only `osgk-change-initiate` for Item 5C,
+“Make first plans review-ready.” Item 5B remains Active after its bounded
+recheck, with both planned Human Acceptance decisions pending. Item 5C's
+initiation may supply the genuine later-plan observation for Item 5B Human
+Acceptance 1, but it does not infer acceptance. Item 5C remains Proposed and
+may not activate or enter implementation until Item 5B completes. This pointer
+grants no planning, implementation, acceptance, or completion authority and
+does not start Item 5C or Items 6–8.
