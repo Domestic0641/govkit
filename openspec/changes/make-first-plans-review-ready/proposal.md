@@ -112,17 +112,18 @@ None.
 
 ### Human Acceptance
 
-#### Human Acceptance 1: A genuine first plan reaches meaningful independent review
+#### Human Acceptance 1: A post-delivery first plan reaches meaningful independent review
 
-- **Observation or decision:** Inspect this Item 5C Change Initiate and Plan
-  Review run from the schema-reported artifacts and review record.
+- **Observation or decision:** Inspect the first genuine substantive Change
+  Initiate run performed after Item 5C is delivered.
 - **Expected result:** The required sections are correctly placed and labeled,
   delta operations are reconciled against accepted owners and scenarios, the
   ledger contains coherent delivery-only work, and independent review does not
   need to correct those three defect classes.
-- **Timing:** After Item 5C delivery and independent Change Review; use the
-  preserved initiation as the natural observation and do not infer acceptance
-  during planning.
+- **Timing:** After Item 5C delivery and independent Change Review, when the
+  first qualifying later initiation occurs. Preserve the obligation as pending
+  if no such run has occurred. This Item 5C initiation is baseline evidence
+  only and may separately inform Item 5B Human Acceptance 1.
 
 #### Human Acceptance 2: The producer checks improve review focus without adding ceremony
 

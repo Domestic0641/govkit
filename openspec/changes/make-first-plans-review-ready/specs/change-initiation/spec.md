@@ -18,18 +18,30 @@ identify the accepted requirement owner and complete scenario set, select
 from the intended archive effect, preserve every still-valid accepted
 scenario, and fail closed when direct comparison and validation disagree.
 
-The quality gate SHALL also require strict validation, no unresolved planning
-decision, a classified and when required or accepted completed independent
-review, governing dispositions for findings, resolved human decisions, and an
-exact current checkpoint and limitations. It SHALL NOT begin implementation.
+This pre-review gate SHALL also require strict validation and no unresolved
+planning decision. When it passes, Change Initiate SHALL checkpoint the first
+complete plan and hand it automatically to Plan Review; it SHALL NOT claim
+post-review Apply readiness or invite execution.
+
+After Plan Review returns a stable result and before the plan can be presented
+for separate execution approval, the planning workflow SHALL confirm that
+independent review is complete, findings have governing dispositions, every
+planning-stage owner decision is resolved, and the exact current checkpoint
+and limitations are recorded. Neither gate SHALL begin implementation.
 
 #### Scenario: First complete plan passes
 - **WHEN** every schema-reported artifact and required governance object is
   reconciled, each planned delta operation preserves its intended accepted-spec
-  effect, strict validation passes, the review requirement is satisfied, and
-  no owner decision remains
-- **THEN** Change Initiate checkpoints the unchanged Apply-ready plan and
-  returns control for execution approval
+  effect, strict validation passes, and no planning decision remains
+- **THEN** Change Initiate checkpoints the complete first plan and hands it
+  automatically to Plan Review without inviting execution
+
+#### Scenario: Reviewed plan reaches the execution-approval boundary
+- **WHEN** Plan Review returns a stable plan whose findings are dispositioned,
+  planning-stage owner decisions are resolved, and current checkpoint and
+  limitations are recorded
+- **THEN** the planning workflow may return the unchanged Apply-ready plan for
+  separate execution approval without beginning implementation
 
 #### Scenario: Required planning object is misplaced
 - **WHEN** the required Documentation Plan or Evidence and Acceptance Plan is

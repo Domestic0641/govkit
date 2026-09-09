@@ -39,7 +39,6 @@
 - [ ] 7.1 Update only owner- or agent-facing documentation and navigation made inaccurate by the new producer and Preflight ordering, preserving canonical ownership and thin consumers.
 - [ ] 7.2 Regenerate or synchronize directly affected managed and distributed projections through their owning mechanism.
 - [ ] 7.3 Verify the distributable payload boundary and every affected canonical-to-consumer projection.
-- [ ] 7.4 Apply same-context rewrite to every materially revised durable prose target and reconcile each result without changing protected plan meaning.
 
 ## 8. Validate and preserve delivery evidence
 
@@ -49,5 +48,5 @@
 - [ ] 8.4 Run the complete source suite and record its result and any unrelated baseline failures in `evidence.md`.
 - [ ] 8.5 Run documentation, link, synchronization, and distribution checks and record their result and limitations in `evidence.md`.
 - [ ] 8.6 Run `git diff --check` and reconcile the final run-owned diff.
-- [ ] 8.7 Record the natural Item 5C initiation observation against Human Acceptance 1's three defect classes without treating planning, fixtures, or producer self-assessment as acceptance.
+- [ ] 8.7 Record this Item 5C initiation as pre-delivery baseline evidence and a candidate Item 5B Human Acceptance 1 observation, while preserving Item 5C Human Acceptance 1 for a qualifying post-delivery initiation.
 - [ ] 8.8 Reconcile the delivered result with the confirmed Item 5C outcome and prepare the complete factual delivery packet for independent Change Review without adding review or acceptance work to this ledger.

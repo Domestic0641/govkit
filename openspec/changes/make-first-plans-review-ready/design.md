@@ -145,9 +145,11 @@ Materially revised prose receives same-context rewrite before stabilization.
 The two archived evidence records establish observable recurrence and direct
 repository examples but do not prove private reasoning, population rates, or
 universal model failure. Focused fixtures will protect the published contracts
-and deterministic ordering. This genuine Item 5C plan is the natural later
-observation for whether the producer boundary worked, but it remains planning
-evidence until delivery, independent Change Review, and owner acceptance.
+and deterministic ordering. This Item 5C initiation predates delivery, so it is
+baseline evidence for Item 5C and may provide the later-plan observation
+required by Item 5B. It cannot prove Item 5C's corrected producer behavior.
+That acceptance obligation remains pending until the first qualifying
+substantive initiation after Item 5C delivery.
 
 The least elaborate faithful proof is source and artifact inspection, parsed
 OpenSpec delta inventory, direct accepted-scenario comparison, strict
