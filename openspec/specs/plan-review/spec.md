@@ -144,18 +144,39 @@ returns one labeled advisory packet and SHALL NOT be resumed or followed up.
 The presiding main-agent context SHALL perform every bounded Plan Review
 without dispatching a reviewer.
 
-The initial complete-plan mutation, Plan Review record, every successive Change
+Before substantive review fixes a checkpoint as its baseline or result, the
+initial complete-plan mutation, Plan Review record, every successive Change
 Update correction, bounded recheck, and permitted follow-up for the same plan
 SHALL share one governed run and one unpublished working commit. Plan Review
 SHALL NOT finalize an intermediate commit merely to route an authorized
-correction to Change Update. While amendment remains safe, Change Update SHALL
-amend that working commit and return it to Plan Review; the loop SHALL finalize
-one durable commit only when stable or stopped. If publication, a dependent
-commit, or another verified safety condition prevents amendment, the workflows
-SHALL preserve the predecessor and consolidate all remaining corrections in
-one explicitly linked successor. Plan Review SHALL record execution permission
-and same-session continuation policy separately and SHALL NOT infer either from
-plan stability.
+correction to Change Update. While amendment remains safe and no substantive
+review has relied on its identity, Change Update SHALL amend that working
+commit and return it to Plan Review. When substantive review uses the identity
+as its baseline or result, or publication, a dependent commit, or another
+verified safety condition makes amendment unsafe, the workflows SHALL preserve
+the predecessor and consolidate all remaining corrections in one explicitly
+linked successor. Plan Review SHALL record execution permission and same-session
+continuation policy separately and SHALL NOT infer either from plan stability.
+
+#### Scenario: Successive plan corrections remain one commit
+- **WHEN** Plan Review routes authorized corrections before substantive review relies on the working identity and every amendment-safety predicate passes
+- **THEN** every Update return and review record amends the same working commit
+
+#### Scenario: Published plan checkpoint cannot be amended
+- **WHEN** a correction follows substantive review, publication, dependency, or another reliance on the plan checkpoint
+- **THEN** the checkpoint remains unchanged and all remaining corrections converge in one explicitly linked successor commit
+
+#### Scenario: First-plan boundary is incomplete
+- **WHEN** a first plan has a missing, duplicate, misplaced, unreadable, or
+  shorthand-labeled required planning object, an unreconciled delta operation,
+  a materially composite task checkbox, or later lifecycle work in `tasks.md`
+- **THEN** Plan Review blocks substantive review and isolated dispatch and
+  returns the incomplete plan to Change Initiate
+
+#### Scenario: Complete-plan boundary fails after initiation
+- **WHEN** a later complete plan fails the same reconciliation
+- **THEN** Plan Review records the defect and routes the exact correction
+  through Change Update before selecting or dispatching Stage 1
 
 Plan Review Stage 1 SHALL compare every roadmap-linked complete plan with the
 roadmap layer and identify current misalignment, uncertainty, or defects while
@@ -768,3 +789,20 @@ plan is stable.
 #### Scenario: Review presents a consequential correction
 - **WHEN** Stage 2 has prepared a substantial owner-facing correction recommendation
 - **THEN** the presiding agent rewrites the explanation before presentation while preserving the canonical review structures
+
+### Requirement: Plan Review preserves the governed lineage and relied-upon baseline
+
+Plan Review SHALL verify the exact governed branch, trusted base, current tip,
+worktree identity, and cleanliness before review and final handoff. Its review
+baseline and result SHALL become immutable reliance boundaries. Corrections
+SHALL stay on the same branch through Change Update, use a linked successor,
+and repeat only invalidated review checks. Plan Review SHALL NOT create a new
+branch or worktree for a reviewer, phase, correction, or resumed session.
+
+#### Scenario: Review begins on the bound branch
+- **WHEN** Preflight receives a complete first plan on its governed branch
+- **THEN** Plan Review records that exact tip as the review baseline and keeps every review and correction return on the same branch
+
+#### Scenario: One finding causes a successor correction
+- **WHEN** Stage 2 routes a correction that invalidates only named checks
+- **THEN** the original reviewed checkpoint remains inspectable, Change Update creates one linked successor on the same branch, and bounded recheck repeats only those named checks

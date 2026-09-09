@@ -41,6 +41,152 @@ unreliable, repeat only the affected check. If work cannot be separated safely,
 sequence it or return one owner decision. Do not create a repository-wide lock,
 inventory, hidden state file, controller, or default managed worktree.
 
+## Keep one governed Git lineage
+
+A governed change uses one ordinary branch from Initiate through Completion.
+Its deterministic default is `change/<change-name>`. The first plan handoff
+records the change name, branch, trusted base, and initial tip. Git and OpenSpec
+remain the live sources for later operational and lifecycle state: rediscover
+the current tip, worktree, cleanliness, and relevant OpenSpec status at entry,
+resumption, handoff, completion, and cleanup. Do not maintain a registry,
+controller, or parallel disposition state machine in prose. A branch reports
+location; it is not authority, a lock, or proof that its tip is trusted.
+
+Before creating, adopting, switching, publishing, integrating, or removing a
+workspace:
+
+1. Resolve the repository with `git rev-parse --show-toplevel` and the shared
+   repository identity with `git rev-parse --git-common-dir`. Inspect
+   `git symbolic-ref --quiet --short HEAD` (or record detached HEAD),
+   `git rev-parse HEAD`, active Git operations, and
+   `git status --porcelain=v1 --untracked-files=all`.
+2. Parse `git worktree list --porcelain -z` as NUL-delimited records. Compare
+   canonical paths, exact `HEAD`s, branches, detached state, and prunable
+   annotations; do not parse the human display.
+3. Reuse exactly one matching workspace. An eligible current detached
+   tool-created worktree may attach the governed branch only when its `HEAD`
+   is the qualified tip and the branch is not checked out elsewhere. An
+   eligible tool-created branch may be adopted only after its base, tip,
+   ownership, and name are reconciled and recorded.
+4. Refuse duplicate or nested worktrees, an occupied branch, wrong repository
+   or common directory, missing path, dirty or ambiguous ownership, unresolved
+   Git operation, divergent tip, or more than one plausible workspace. Retain
+   and report state; never force a second checkout or silently move a ref.
+5. Create a workspace only when none can be adopted. Initial creation starts
+   the default branch at the verified trusted base. First publication and
+   resumption are different operations: publication resolves and verifies an
+   authorized same-named destination independently of any unsuitable upstream;
+   resumption uses the qualified local or published change checkpoint. If an
+   unpublished checkpoint is unavailable on this machine, stop instead of
+   recreating it from the default branch.
+
+Apply version-sensitive Codex, Pi, and Paseo workspace and session behavior
+through the [harness workspace adapters](harness-workspaces.md). These tools may
+be nested or concurrent rather than mutually exclusive. Harness convenience
+never overrides the common checks.
+
+## Preserve relied-upon checkpoints and correct with successors
+
+One lifecycle workflow normally produces one working commit. Amendment remains
+allowed only while the expected working commit is unpublished `HEAD`, has its
+expected parent and tree, has no dependent commit, contains only run-owned
+paths, passes validation, and has not become a substantive review or other
+reliance boundary. Narrating a provisional hash before substantive review is
+not reliance. Substantive review using it as a baseline or result, publication,
+reference, acceptance, handoff, downstream use, or any other dependency makes
+the identity immutable.
+
+After reliance, keep the predecessor reachable and put the workflow's remaining
+authorized corrections into one explicitly linked successor on the same
+governed branch. Do not create a commit per finding or restart complete review
+by default. Record which assumptions and checks the batch invalidates and
+repeat only those checks; preserve unaffected evidence. Apply the rule to the
+combined correction batch and return plan-changing effects through the owning
+review and update route.
+
+## Compose two changes without moving either lineage
+
+Sometimes two unfinished changes may affect the same behavior. To check whether
+their exact current versions work together, pin both change names and tips plus
+their common or trusted base, then combine them in a temporary detached
+worktree (or a verified test-only branch when a tool requires one). Do not move
+either change's branch. Record the inputs, method, order, result, limitations,
+publication facts, and any conflict, dirt, or recovery owner. The result is
+evidence only; it does not establish correctness, acceptance, completion,
+dependency, or integration for either change.
+
+The earlier change owns a deferred observation. Ordinary qualification may
+select a later independently valuable change to satisfy it, without a
+reciprocal dependency, scheduler, or future-change registry. A fixture, probe,
+example, or test application with no independent outcome stays inside the
+change it verifies. After a successor, repeat only composition checks whose
+inputs or assumptions changed. Remove a clean reproducible composition
+worktree only after verifying both canonical refs are unchanged; retain dirty,
+failed, conflicted, or ambiguous state with exact recovery facts.
+
+## Publish, integrate, and close deliberately
+
+### Select a repository publication policy
+
+Qualify one repository policy: `local-only`, `publish-on-reliance`, or
+`pull-request`. A durable selection has one location: a `Repository publication
+policy` heading in the project-owned portion of root `AGENTS.md`, outside the
+managed OSGK block, containing `Policy: <value>`. Whenever Change Initiate finds
+no such declaration—including on the first governed change after
+installation—recommend `publish-on-reliance`, ask which policy the owner wants
+for the current change, and separately ask whether to write that selection to
+the named location as standing repository policy. If the owner declines the
+write, keep the choice scoped to the current change and ask again on a later
+Change Initiate while the declaration remains absent. Do not add an installation
+flag or hidden policy record. A preference or selection cannot establish
+credentials, override a declared repository policy, or grant unlisted external
+authority. The recommendation is neither a default nor push authority.
+Publication is never implied. Under the selected
+publish-on-reliance policy, keep speculative work local and publish before
+cross-machine review or handoff, pull-request use, remote-cited evidence,
+downstream reliance, or remote integration. Push an exact mapping such as
+`refs/heads/<branch>:refs/heads/<branch>`, verify the expected remote
+predecessor before the push and the exact resulting tip with `git ls-remote`,
+and publish each relied-upon successor. Refuse divergence and never force
+push. Standing repository policy may authorize only its named routine effect;
+otherwise obtain authority for each push, pull request, merge, or remote
+deletion.
+
+### Integrate accepted change checkpoints
+
+Completion names accepted checkpoint **A**, authorized completion descendant
+**C**, qualified target **T**, and no-fast-forward merge **M** with parents
+**T** then **C**. Before completion mutation, qualify every available target,
+policy, authority, overlap, and safety guard; immediately before integration,
+re-read them. Verify **A** is unchanged, **A..C** contains only authorized
+completion effects, **C** is contained in **M**, and the parents and target are
+exact. Squash and rebase do not satisfy this governed-change integration
+boundary, though the rule changes no repository setting and governs no
+unrelated branch.
+
+### Clean integrated local state
+
+Local cleanup is eligible only when the integrated identities above pass, the
+worktree is contained in the intended repository and clean including untracked
+files, no operation or ambiguity remains, and no active workspace needs the
+branch. Use ordinary `git worktree remove <exact-path>` followed by ordinary
+merged local-branch deletion; never force cleanup. Remote deletion is a
+separate effect requiring exact authority or a verified standing policy.
+GitHub automatic head-branch deletion counts only when that repository policy
+is accepted, applicable, and its result is verified.
+
+### Retain and report recovery state
+
+At entry and completion, inventory relevant state read-only. Durably record
+only the initial binding, relied-upon checkpoints, consequential publication,
+integration, and cleanup results, and facts needed to recover from an abnormal
+stop. For dirty, untracked, failed, unmerged, occupied, missing, or ambiguous
+state, report repository, worktree, branch, tip, cleanliness, publication,
+failed operation, and recovery owner. `git worktree prune` is
+reserved for inspected administrative records whose directories are already
+missing: run `git worktree prune --dry-run` first and mutate only under exact
+cleanup authority. Pruning never replaces worktree removal or branch deletion.
+
 ## Reuse owner-operated external advisory work
 
 An owner may ask an external, owner-operated advisory agent to perform the

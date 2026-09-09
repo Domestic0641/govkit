@@ -365,6 +365,7 @@ standard. Then add one thematic break and this concise footer:
 - **Approval evidence:** `<concise instruction or approval reference>`
 - **Mode:** `<prompt-driven | change-driven | roadmap-driven>`
 - **Change / roadmap:** `<selected target; None when none>`
+- **Branch:** `<exact current branch name | none (detached HEAD at <commit>) | not applicable outside Git>`
 - **Checkpoint / commit:** `<trusted checkpoint and remaining dirt>`
 - **Next recommended action:** `<one eligible next action; None when none>`
 
@@ -383,9 +384,10 @@ final response contains no ordinary Governance footer, owner-only commentary,
 or instruction to extract part of the response. This changes presentation
 only; it omits no qualification and grants no authority.
 
-The footer omits `Approved scope`; keep each value and the control-return
-reason to one concise line. It reports the frame but activates no phase,
-qualifies no skill, approves nothing, and grants no mutation.
+The footer omits `Approved scope`. Re-read the branch at control return and
+report location only; it supplies neither authority nor checkpoint trust. Keep
+each value and the control-return reason to one concise line. The footer
+activates no phase, qualifies no skill, approves nothing, and grants no mutation.
 
 ## Apply exact owner overrides
 

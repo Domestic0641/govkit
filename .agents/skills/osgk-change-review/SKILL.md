@@ -77,6 +77,8 @@ not load it merely because it is listed.
   local evidence.
 - The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
   [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
+  [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
   changed delta review, working commit, cross-owner successor, and
@@ -109,7 +111,10 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context, verify the target-specific baseline
+1. Run Preflight in the presiding context. Invoke Operations to verify and use
+   the same bound branch, worktree, trusted base, and delivered tip before
+   fixing the review baseline; repeat those facts before final handoff and stop
+   rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline
    and full scope packet, and record `automatic` or `human` provenance plus
    factor evidence and `new`, `bounded`, `effectively new`, or `unbounded`
    coverage. Human entry always stays context-integrated; direct a user seeking

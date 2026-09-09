@@ -61,6 +61,10 @@ not load it merely because it is listed.
 - The roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):
   roadmap relationship and effects.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
+  [composition](../../../.openspec-kit/standards/operations-and-handoffs.md#compose-two-changes-without-moving-either-lineage),
+  [publication and closure](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-integrate-and-close-deliberately),
+  [harness workspace adapters](../../../.openspec-kit/standards/harness-workspaces.md),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
   records, working commit, finalization, and exact return.
@@ -82,6 +86,12 @@ with these exact values:
 - **Change / roadmap:** `<change and roadmap item, or standalone change>`
 - **Approved scope:** `<exact implementation, documentation, evidence, and record paths>`
 - **Checkpoint / commit:** `<trusted reviewed-plan base and current status>`
+
+Before this gate, use the shared lineage procedure to distinguish initial
+creation, first publication, and resumption. Execute resumes the qualified
+bound checkpoint and excludes unrelated active-checkout state; it never
+recreates an established change from the default branch. Apply Codex, Pi, and
+Paseo entry behavior only through that shared procedure.
 
 ## Procedure
 

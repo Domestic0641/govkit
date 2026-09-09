@@ -822,29 +822,34 @@ One lifecycle mutation owner SHALL own each roadmap, plan, or delivery
 **governed workflow run**. A run begins with an owner invocation or automatic
 handoff, includes the mutation, required review, and same-owner authorized
 corrections, and ends at a stable result, qualified stop, or cross-owner
-handoff. The run SHALL finalize one durable commit containing its initial
-mutation, review records, consolidated correction batch, bounded recheck, and
-any permitted newly introduced-defect follow-up.
+handoff. Before substantive review relies on a checkpoint identity, the run
+SHALL finalize one durable commit containing its initial mutation, review
+records, consolidated correction batch, bounded recheck, and any permitted
+newly introduced-defect follow-up. Once substantive review uses the identity
+as its baseline or result, that relied-upon checkpoint SHALL remain immutable
+and qualified correction SHALL use the one consolidated successor rule below.
 
 The operations-and-handoffs standard SHALL exclusively own one instructional
 checkpoint decision table, placed before the numbered commit procedure so it
 visibly selects the action that procedure performs, covering staging,
 working-commit creation, safe amendment, conservative current-ref
-publication/dependency checks, validation, finalization, and the manual
-record-only review exception. Each lifecycle workflow
-SHALL supply only its exact path set, evidence dependencies, prefix, message,
-handoff, stop conditions, and thin reference to that table. Missing required
-operational evidence SHALL fail closed.
+publication/dependency checks, validation, finalization, reliance, and the
+manual record-only review exception. Each lifecycle workflow SHALL supply only
+its exact path set, evidence dependencies, prefix, message, handoff, stop
+conditions, and thin reference to that table. Missing required operational
+evidence SHALL fail closed.
 
 When the current working commit is unpublished `HEAD`, no actual dependent
-commit names it as parent, all dirt is run-owned, and the remaining
-amendment-safety checks pass, every automatic review record and same-run
-correction SHALL amend that commit while preserving its mutation prefix and
-message. Crossing between mutation and automatic review, mentioning the
-provisional hash in commentary or a review packet, or creating the commit on
-the default branch SHALL NOT by itself make the commit depended upon, final,
-or unsafe to amend. The final commit identity SHALL be reported only after the
-last amendment and stable return.
+commit names it as parent, all dirt is run-owned, no substantive review,
+evidence, acceptance, handoff, downstream work, publication, or other
+meaningful reliance has used its identity, and the remaining amendment-safety
+checks pass, every automatic review record and same-run correction SHALL amend
+that commit while preserving its mutation prefix and message. Crossing between
+mutation and automatic review, creating the commit on the default branch, or
+merely narrating its provisional hash before substantive review SHALL NOT by
+itself make the commit depended upon, final, relied upon, or unsafe to amend.
+The final commit identity SHALL be reported only after the last amendment and
+stable return.
 
 Immediately before amendment, the workflow SHALL capture the predecessor commit
 and intended tree and resolve one publishing remote using the branch's
@@ -870,23 +875,26 @@ The fresh publication-evidence check SHALL be a distinct numbered procedure
 action immediately before final safety verification and amendment. The
 complete numbered ordinary-Git procedure SHALL be its own section, sibling to
 the detailed publication-evidence section, and SHALL link to that detail from
-the pre-amendment action. The
-workflow SHALL NOT perform a second publication recheck after amendment or
-claim to close the interval in which another process may publish. It SHALL
-state that concurrency limitation. Fast-forward-only pull guidance may stop
-rather than merge when later synchronization discovers divergence, but it does
-not replace the pre-amendment check.
+the pre-amendment action. The workflow SHALL NOT perform a second publication
+recheck after amendment or claim to close the interval in which another
+process may publish. It SHALL state that concurrency limitation.
+Fast-forward-only pull guidance may stop rather than merge when later
+synchronization discovers divergence, but it does not replace the
+pre-amendment check.
 
-A cross-owner mutation handoff or qualified stop SHALL finalize the current
-run. When a working commit is genuinely published, has an actual dependent
-commit, has unreliable publication evidence, or otherwise cannot be amended
-safely, the current run SHALL stop without rewriting it. One qualified
-remaining correction MAY open one explicitly linked consolidated successor
-run; every later correction covered by that successor SHALL amend its safe
-working commit. If that successor also becomes unsafe, the workflow SHALL stop
-rather than create another correction commit. A separate `review:` commit
-SHALL be permitted only for a manual record-only review outside an active
-mutation/review run.
+A substantive review baseline or result, cross-owner mutation handoff, or
+qualified stop SHALL finalize and preserve the current checkpoint. When a
+working commit is reviewed, published, referenced by evidence, acceptance,
+handoff, or downstream work, has an actual dependent commit, has unreliable
+publication evidence, or otherwise cannot be amended safely, the current run
+SHALL stop without rewriting it. One qualified remaining correction MAY open
+one explicitly linked consolidated successor run on the same governed lineage;
+every later correction covered by that successor SHALL amend its safe working
+commit until that successor itself becomes relied upon. If the successor also
+becomes unsafe before correction converges, the workflow SHALL stop rather than
+create another correction commit. A separate `review:` commit SHALL be
+permitted only for a manual record-only review outside an active mutation and
+review run.
 
 The canonical Operations mechanics MAY note fast-forward-only pull behavior as
 a user-controlled defense so editor synchronization stops on divergence
@@ -898,10 +906,10 @@ only pull does not replace amendment-safety checks.
 
 This release SHALL strengthen instructions, user guidance, and representative
 regression checks only. It SHALL NOT add a post-amendment publication recheck,
-automatic publication-race recovery,
-a checkpoint helper, Git wrapper, hook, controller, hidden state, default kit-
-managed worktree, or claim that structural or disposable-remote tests certify
-historical non-publication or universal agent or concurrent-process behavior.
+automatic publication-race recovery, a checkpoint helper, Git wrapper, hook,
+controller, hidden state, default kit-managed worktree, or claim that
+structural or disposable-remote tests certify historical non-publication or
+universal agent or concurrent-process behavior.
 
 The table SHALL identify an immutable package-source commit whose package
 manifest depends on its hash as a concrete genuine-dependency example: preserve
@@ -913,16 +921,20 @@ rather than amend the source or create one successor per record.
 - **THEN** that invocation ends and Stage 2 dispositions and routes the result
 
 #### Scenario: Review record changes during an active run
-- **WHEN** the working commit is scope-clean, dependency-free `HEAD`, and conservative fresh evidence establishes that it is not currently reachable from the declared publishing refs
+- **WHEN** the working commit is scope-clean, dependency-free `HEAD`, no substantive review has used its identity, and conservative fresh evidence establishes that it is not currently reachable from the declared publishing refs
 - **THEN** Stage 2 follows Operations to amend the review record into that commit rather than creating a record-only commit
 
 #### Scenario: Change Review enters automatically from Change Execute
-- **WHEN** Change Review adds findings or evidence during the active automatic review of a safe `execute:` working commit
+- **WHEN** Change Review has not yet fixed the working identity as its substantive baseline or result and adds records during automatic review of a safe `execute:` working commit
 - **THEN** it amends those records into that commit, preserves the `execute:` prefix and message, and does not create a separate `review:` commit
 
 #### Scenario: Provisional hash was mentioned during the run
-- **WHEN** commentary or the automatic review packet names the current working hash but no actual dependent commit or publishing ref exists
-- **THEN** the mention does not justify a successor and the workflow amends the safe working commit
+- **WHEN** commentary or an automatic packet merely narrates the current working hash before substantive review uses it and no other reliance, dependent commit, or publishing ref exists
+- **THEN** the narration does not justify a successor and the workflow amends the safe working commit
+
+#### Scenario: Substantive review relies on the checkpoint
+- **WHEN** Plan Review or Change Review uses a checkpoint identity as its substantive baseline or result
+- **THEN** the workflow preserves that identity and places qualified later correction in one linked consolidated successor
 
 #### Scenario: Published predecessor is detected before amendment
 - **WHEN** a fresh publication check finds that the working commit is an ancestor of a declared publishing ref
@@ -945,12 +957,12 @@ rather than amend the source or create one successor per record.
 - **THEN** the workflow reports only the bounded current-ref result and limitation and does not claim that Git proved the commit was never published
 
 #### Scenario: Working commit cannot be amended safely
-- **WHEN** the working commit is published, is not `HEAD`, has an actual dependent commit, contains unrelated paths, has an unreliable base, or lacks reliable current publication evidence
+- **WHEN** the working commit is relied upon, published, is not `HEAD`, has an actual dependent commit, contains unrelated paths, has an unreliable base, or lacks reliable current publication evidence
 - **THEN** the workflow stops the current run with the exact boundary and does not rewrite history
 
 #### Scenario: Qualified work follows an unsafe finalized commit
 - **WHEN** remaining same-owner correction is qualified after the unsafe predecessor run stops
-- **THEN** it opens at most one consolidated successor run and amends that successor through stability
+- **THEN** it opens at most one consolidated successor run and amends that successor through stability or until it becomes relied upon
 
 #### Scenario: Correction crosses lifecycle owners
 - **WHEN** Change Review routes a roadmap or plan correction before delivery resumes

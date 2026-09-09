@@ -36,10 +36,12 @@ Documentation for people using OSGK in their projects belongs under
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
 | Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
+| Maintain Codex, Pi, and Paseo workspace/session adapters | [Harness workspace standard](../.openspec-kit/standards/harness-workspaces.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Inspect deterministic Plan Review structure without granting authority | [Governance qualification guide](../.openspec-kit/docs/governance-qualification.md) |
 | Install, upgrade, or recover OSGK as a user | [Canonical installed guide](../.openspec-kit/docs/install-or-upgrade.md) |
 | Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |
+| Understand governed branches, worktrees, publication, and recovery | [Governed Git lineage guide](../.openspec-kit/docs/governed-git-lineage.md) |
 | Maintain installation, upgrade, and recovery architecture | [Toolkit setup reference](toolkit-setup.md) |
 | Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
 | Find current or closed roadmap-review episodes | Open the applicable folder under [`roadmaps/`](../roadmaps/); each roadmap keeps its review and owned history together |

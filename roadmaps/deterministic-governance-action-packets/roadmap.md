@@ -4,9 +4,9 @@
 
 - **Audience:** Governance Kit owners and maintainers who want the CLI to reduce repeated reconstruction and handoff drift without adding another governance system.
 - **Functional outcome:** Correct the few recurring OSGK behaviors that would make the CLI experiment harder to plan, understand, prove, or checkpoint, then run a small CLI experiment around the existing Plan Review workflow.
-- **Next usable state:** Complete the separately reviewed and accepted Item 7,
-  then initiate Item 6 when authorized. Item 5C is complete with both Human
-  Acceptance decisions waived and its contradicted behavior routed separately.
+- **Next usable state:** Initiate Item 6 when authorized, then use its
+  proportionate evidence plan to constrain the Item 8 CLI experiment. Items
+  5C and 7 are complete with their Human Acceptance limitations preserved.
 - **Terminal truth:** The CLI experiment either shows that a small wrapper can start existing Plan Review correctly, preserve its exact result, and support later Execute admission without creating authority, or it is narrowed or removed. It does not automatically authorize workflow decomposition or a general runtime.
 
 Preparation is intentionally bounded. The goal is to reach the CLI experiment quickly with less owner correction, not to perfect OSGK first.
@@ -102,7 +102,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 6. Make retained testing and evidence proportionate
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
 - **Dependencies and boundaries:** Depends on Items 5A, 5B, and 5C so its plan uses the corrected writing, minimum-sufficiency, and first-plan controls. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Do not repeat the completed proof-overbuild investigation or promise comprehensive OSGK or Dagster test cleanup, universal re-tiering, automatic deletion, quotas, or registries.
@@ -110,10 +110,12 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
 
-- **Status:** Active. Delivery passed independent Change Review. Human
-  Acceptance 1 was waived because ordinary post-integration behavior could not
-  be observed before integration; Human Acceptance 2 passed by explicit owner
-  observation. The owner has directed completion.
+- **Status:** Done. Delivery and independent Change Review passed. Human
+  Acceptance 1 was explicitly waived because ordinary post-integration use
+  could not be observed before integration; Human Acceptance 2 passed through
+  the owner walkthrough. Completion preserves that limitation without
+  converting the waiver into a pass.
+- **Change:** [`preserve-reviewed-checkpoints-and-trial-isolated-change-work`](../../openspec/changes/archive/2026-09-09-preserve-reviewed-checkpoints-and-trial-isolated-change-work/proposal.md)
 - **Outcome:** Decide and implement a checkpoint policy under which a governed checkpoint that has become a meaningful review or later-reliance boundary remains inspectable, with coherent corrections in successor commits. Trial one change in an ordinary linked worktree so unrelated active work is not silently included.
 - **Why here:** Durable CLI results should bind to stable, understandable reviewed states instead of compensating for a checkpoint convention likely to change.
 - **Dependencies and boundaries:** Depends on Items 5A and 5C and may proceed alongside Item 6 when overlap permits. The active [`governed-change-git-lineage`](../../improvements/features/governed-change-git-lineage/improvement.md) packet is supporting evidence, not adopted in full. Branches reduce workspace interference but do not remove semantic conflicts. The user works with a change rather than managing routine Git mechanics. A bounded ordinary-Git pilot is enough; full branch creation, integration, cleanup, recovery, publication, and policy automation are not CLI prerequisites. Until a governed change is accepted, current amendment policy remains in force.
@@ -132,14 +134,12 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ## Concurrency and dependency order
 
-Items 4, 5, 5A, 5B, and 5C are complete. Item 5C completed with both Human
-Acceptance decisions waived and preserved limitations; the accepted-owner
-delta-reconciliation failure is advisory input to a separate improvement and
-does not become Item 6 or Item 7 scope. Item 7 is Active through its separately
-authorized and reviewed lineage and is ready for the owner-directed completion
-attempt. Item 6 remains Proposed and may be initiated separately when
-authorized. Item 8 follows the accepted preparation that materially affects
-it.
+Items 4, 5, 5A, 5B, 5C, and 7 are complete. Item 5C completed with both Human
+Acceptance decisions waived and preserved limitations; its accepted-owner
+delta-reconciliation failure remains advisory input to a separate improvement.
+Item 7 completed with Human Acceptance 1 waived and Human Acceptance 2 passed.
+Item 6 is the one Ready successor. Item 8 remains Proposed and follows the
+accepted preparation that materially affects it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -205,9 +205,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is
-`change-complete preserve-reviewed-checkpoints-and-trial-isolated-change-work`
-under the owner's current direction. Item 5C is Done and archived with both
-Human Acceptance decisions waived and their limitations preserved. Item 6
-remains Proposed; Item 8 remains unstarted. This pointer grants no Item 6 or
-Item 8 initiation, publication, release, or unrelated authority.
+The exact next action is `change-initiate` for Item 6 when the owner authorizes
+it. Items 5C and 7 are Done and archived. Item 8 remains Proposed. This pointer
+grants no Item 6 planning, Item 8 initiation, publication, release, or unrelated
+authority.

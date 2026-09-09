@@ -73,6 +73,8 @@ not load it merely because it is listed.
   plan, roadmap, design, documentation, and proof quality.
 - The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
   [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
+  [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
   changed delta review, working commit, handoffs, and finalization.
@@ -112,7 +114,10 @@ with these exact values:
 
 ## Preflight and Stage 1
 
-1. Run Preflight in the presiding context and independently apply the planning
+1. Run Preflight in the presiding context. Invoke Operations to verify the
+   bound branch, trusted base, current tip, worktree identity, and cleanliness
+   before fixing the review baseline; repeat those facts before final handoff
+   and stop rather than create or move a workspace when they conflict. Then independently apply the planning
    standard's [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
    to the actual schema-reported artifacts and full CLI-tracked task ledger
    before substantive assessment, rigor selection, or isolated reviewer

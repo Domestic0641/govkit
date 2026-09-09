@@ -62,6 +62,8 @@ not load it merely because it is listed.
   correction briefings before the existing confirmation and materially revised
   planning targets before returning the plan to Review.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
+  [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
   changed delta plans, records, working commit, cross-owner successor, and
@@ -90,7 +92,10 @@ with these exact values:
 
 ## Procedure
 
-1. Verify the qualified correction packet and that no unresolved strategic
+1. Invoke Operations to detect and resume the exact bound branch and worktree,
+   verify the trusted base and current tip, and stop on unavailable,
+   conflicting, occupied, dirty, or ambiguous state. Do not create a branch or
+   workspace for the correction. Then verify the qualified correction packet and that no unresolved strategic
    choice, independent outcome, path, effect, or risk remains. A review-origin
    packet must contain the complete confirmed changed and preserved protected
    meaning, affected paths and consequences, authority, validation and evidence

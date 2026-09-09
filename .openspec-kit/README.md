@@ -15,6 +15,8 @@ This copy is already installed in the current project.
   current state.
 - [Get started using OSGK](docs/getting-started.md) — begin governed work after
   installation.
+- [Use governed branches and worktrees](docs/governed-git-lineage.md) — understand
+  routine workspace mechanics, publication choices, integration, and recovery.
 - [Pi package guide](pi/package/README.md) — understand the separately
   installed Pi extension and its bounded tools.
 
@@ -112,7 +114,9 @@ setup or repair.
 - [Roadmaps](standards/roadmaps.md) — roadmap items, canonical state, lifecycle
   effects, and strategy corrections.
 - [Operations and handoffs](standards/operations-and-handoffs.md) — overlap,
-  checkpoints, records, and exact workflow handoffs.
+  checkpoints, governed Git lineage, records, and exact workflow handoffs.
+- [Harness workspace adapters](standards/harness-workspaces.md) —
+  version-sensitive Codex, Pi, and Paseo placement, transfer, and concurrency.
 - [Improvement proposals](standards/improvement-proposals.md) — shared packet
   classification, topology, capture, adoption, disposition, and validation.
 - [OpenSpec integration](docs/openspec-integration.md) — exact runtime,
