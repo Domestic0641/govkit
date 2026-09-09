@@ -6,7 +6,7 @@ const [planning, initiate, review, initiationSpec] = await Promise.all([
   readFile('.openspec-kit/standards/planning-and-exploration.md', 'utf8'),
   readFile('.agents/skills/osgk-change-initiate/SKILL.md', 'utf8'),
   readFile('.agents/skills/osgk-plan-review/SKILL.md', 'utf8'),
-  readFile('openspec/changes/make-first-plans-review-ready/specs/change-initiation/spec.md', 'utf8'),
+  readFile('openspec/specs/change-initiation/spec.md', 'utf8'),
 ]);
 
 const documentation = '## Documentation Plan';
