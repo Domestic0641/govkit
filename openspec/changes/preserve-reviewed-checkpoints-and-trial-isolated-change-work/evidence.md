@@ -263,3 +263,9 @@ applicable. Focused lineage tests pass 12/12 and the complete suite passes
 232/232. Generated qualification projection checks, strict OpenSpec validation,
 and `git diff --check` pass. Originating Change Review must bind these results
 to the exact successor before resolving the finding.
+
+Originating bounded Change Review verified exact clean delivery successor
+`bd8d811`. `CR7-12` is resolved: the assertion now permits only the required
+`before` timing. Focused tests pass 12/12, the complete suite passes 232/232,
+generated qualification projection checks and strict OpenSpec validation pass,
+and `git diff --check` is clean. Human Acceptance 1 and 2 remain pending.

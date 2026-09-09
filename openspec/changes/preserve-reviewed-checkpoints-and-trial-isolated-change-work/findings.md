@@ -224,3 +224,18 @@ presented after technical stability.
   bounded Change Execute -> originating Change Review route. Human Acceptance,
   completion, integration, cleanup, archive, and roadmap effects remain
   unauthorized.
+
+## CR7-12 bounded delivery review
+
+- **Baseline:** Exact clean delivery successor `bd8d811` to published review
+  checkpoint `fb4ba47`.
+- **Coverage/rigor:** `bounded`; Focused; context-integrated Stage 1. Only the
+  corrected assertion and its evidence claims were rechecked.
+- **Stage 2 result:** `CR7-12` is resolved. The test now accepts only `before
+  the first protected plan write`, matching both Change Initiate and its
+  changed specification.
+- **Validation:** Focused tests pass 12/12, the complete suite passes 232/232,
+  generated qualification projection checks and strict OpenSpec validation
+  pass, and `git diff --check` is clean.
+- **Acceptance status:** Technical review is stable. Human Acceptance 1 and 2
+  remain pending; no waiver is inferred.
