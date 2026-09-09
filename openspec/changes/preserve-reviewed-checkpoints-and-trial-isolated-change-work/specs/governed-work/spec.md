@@ -173,12 +173,15 @@ collaboration policies without making remote publication mandatory. Under the
 recommended publish-on-reliance policy, speculative working commits SHALL stay
 local. The selected policy SHALL be a repository-level decision in a
 `Repository publication policy` declaration in the project-owned portion of
-root `AGENTS.md`, outside the managed OSGK block. On the first Change Initiate
-after installation, when that declaration is absent, the workflow SHALL ask
-for the owner's preferred policy for the current change and SHALL ask
-separately whether to persist that preference in the named declaration. If the
-owner declines persistence, the selection SHALL remain change-scoped and SHALL
-NOT be inferred for a later change. A user preference MAY recommend a choice
+root `AGENTS.md`, outside the managed OSGK block. Whenever Change Initiate finds
+that declaration absent, including on the first governed change after
+installation, the workflow SHALL ask for the owner's preferred policy for the
+current change and SHALL ask separately whether to persist that preference in
+the named declaration. If the owner declines persistence, the selection SHALL
+remain change-scoped; a later Change Initiate SHALL ask again while the
+declaration remains absent and SHALL NOT infer the earlier choice. This
+behavior SHALL NOT require an installation flag or hidden policy record. A
+user preference MAY recommend a choice
 but SHALL NOT override repository policy, establish credentials, or grant
 external-effect authority. The workflow SHALL recommend publish-on-reliance
 without treating it as a default or as push authority. The agent SHALL publish the exact bound branch before cross-machine
@@ -197,13 +200,13 @@ effects; otherwise each external effect requires explicit authority.
 - **WHEN** a working commit has no cross-machine, pull-request, remote-evidence, downstream, or remote-integration reliance
 - **THEN** publish-on-reliance leaves it local and creates no remote branch merely because the governed branch exists
 
-#### Scenario: First change has no repository publication declaration
-- **WHEN** Change Initiate runs for the first governed change after installation and root `AGENTS.md` contains no project-owned `Repository publication policy` declaration
+#### Scenario: Change has no repository publication declaration
+- **WHEN** Change Initiate runs and root `AGENTS.md` contains no project-owned `Repository publication policy` declaration, including on the first governed change after installation
 - **THEN** the workflow asks for the owner's policy preference for that change and separately asks whether to preserve it in the named declaration without treating either answer as credentials or broader external-effect authority
 
 #### Scenario: Owner declines repository persistence
 - **WHEN** the owner selects a publication policy for the current change but declines to record it in root `AGENTS.md`
-- **THEN** the workflow keeps the selection scoped to that change and does not infer it for a later change
+- **THEN** the workflow keeps the selection scoped to that change and asks again on a later Change Initiate while the declaration remains absent
 
 #### Scenario: Checkpoint needs remote reliance
 - **WHEN** an exact checkpoint will be used for cross-machine review or handoff, a pull request, remote-cited evidence, downstream work, or remote integration

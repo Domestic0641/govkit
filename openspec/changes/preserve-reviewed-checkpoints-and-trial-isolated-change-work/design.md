@@ -347,13 +347,15 @@ routine effects; absent that policy, each push remains separately authorized.
 
 Use one deterministic declaration location: a `Repository publication policy`
 heading in the project-owned portion of root `AGENTS.md`, outside the managed
-OSGK block. On the first Change Initiate after installation, if that declaration
-is absent, ask for the owner's preferred policy for the current change and ask
-separately whether to write the preference there as standing repository policy.
-If persistence is declined, retain the choice only for the current change and
-do not infer it later. Installation itself does not silently select or write a
-policy. A policy selection does not establish credentials or authorize effects
-beyond its expressly accepted scope.
+OSGK block. Whenever Change Initiate finds that declaration absent—including
+on the first governed change after installation—ask for the owner's preferred
+policy for the current change and ask separately whether to write the
+preference there as standing repository policy. If persistence is declined,
+retain the choice only for the current change and ask again on a later Change
+Initiate while the declaration remains absent. This absence-driven rule needs
+no installation flag or hidden record. Installation itself does not silently
+select or write a policy. A policy selection does not establish credentials or
+authorize effects beyond its expressly accepted scope.
 
 Initial creation, first publication, and resumption are distinct cases within
 this procedure. Initial creation uses the qualified base and does not imply

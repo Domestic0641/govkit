@@ -173,8 +173,10 @@ Human Acceptance observation.
 Owner review identified that the corrected publication rule still named only
 an unspecified project-owned policy or configuration surface. The accepted
 `CR7-11` correction names the project-owned portion of root `AGENTS.md` as the
-sole durable declaration location and adds a first-change prompt with a
-separate persistence decision. This invalidates only publication-policy
+sole durable declaration location and adds an absence-driven Change Initiate
+prompt with a separate persistence decision. This naturally covers the first
+governed change after installation and repeats after declined persistence
+without an installation flag. This invalidates only publication-policy
 discovery, Change Initiate timing, owner-guide clarity, and their focused proof;
 all unrelated lineage, composition, integration, cleanup, and recovery evidence
 remains applicable.
