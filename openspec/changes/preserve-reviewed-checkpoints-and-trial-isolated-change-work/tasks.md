@@ -1,6 +1,6 @@
 ## 1. Canonical checkpoint and workspace policy
 
-- [ ] 1.1 Update Operations to make review, publication, reference, acceptance, handoff, downstream use, and other reliance immutable checkpoint boundaries while retaining the existing complete safe-amend predicate for an unpublished dependency-free working `HEAD`.
+- [ ] 1.1 Update Operations and `governed-review` so substantive review, publication, reference, acceptance, handoff, downstream use, and other reliance are immutable checkpoint boundaries while retaining the complete pre-reliance safe-amend predicate for an unpublished dependency-free working `HEAD`.
 - [ ] 1.2 Define one linked-successor correction batch on the same governed lineage and the affected-check-only invalidation rule without adding a correction-per-commit or complete-re-review default.
 - [ ] 1.3 Add the common Git detection-and-adoption procedure using repository/common-dir resolution, branch/detached and `HEAD` inspection, porcelain status, and NUL-delimited stable worktree records; fail closed on duplicate, nested, occupied, dirty, missing, or ambiguous workspace state.
 - [ ] 1.4 Define the exact branch binding facts, deterministic `change/<change-name>` default, state vocabulary, resumption/handoff behavior, and no-registry/no-controller boundary in the shared owner.
@@ -10,10 +10,10 @@
 ## 2. Lifecycle continuity
 
 - [ ] 2.1 Update Change Initiate to create or explicitly adopt the governed branch at the verified default-branch checkpoint after admission, persist the initial binding in existing records, and hand the same branch/tip to Plan Review.
-- [ ] 2.2 Update Plan Review and Change Update to preserve reviewed plan identities, keep corrections on the same branch, create one successor when reliance makes amendment unsafe, and repeat only invalidated checks.
-- [ ] 2.3 Update Change Execute to resume the existing bound workspace, exclude unrelated active-checkout state, and apply the Codex, Pi, and Paseo entry rules without creating another branch or worktree.
+- [ ] 2.2 Reconcile Plan Review's accepted same-run working-commit contract with Change Update so narration alone remains provisional, substantive review preserves its exact baseline/result, corrections stay on the same branch in one successor, and only invalidated checks repeat.
+- [ ] 2.3 Update Change Execute to distinguish initial creation, first publication, and resumption at the qualified change checkpoint; exclude unrelated active-checkout state; and apply Codex, Pi, and Paseo entry rules without recreating an established change from the default branch.
 - [ ] 2.4 Update Change Review to preserve delivered/reviewed identities and keep remediation and still-required Human Acceptance evidence on the same governed lineage.
-- [ ] 2.5 Update Change Complete to qualify changed-base semantics, create and verify the governed no-fast-forward integration boundary when eligible, and retain rather than auto-resolve conflicts or uncertainty.
+- [ ] 2.5 Reconcile Change Complete's accepted effect boundary and define accepted checkpoint **A**, authorized completion descendant **C**, target **T**, and merge **M** with parents **T** and **C**; qualify available guards before completion mutation, recheck current facts before integration, and retain rather than auto-resolve uncertainty.
 - [ ] 2.6 Update planning, Execute, Review, and Completion contracts for a bounded deferred-acceptance observation owned by the earlier change: select a suitable later real change during ordinary qualification, avoid reciprocal dependency machinery, preserve each change's lifecycle state, and repeat only invalidated composition checks after a successor.
 
 ## 3. Footer, cleanup, and recovery
@@ -33,17 +33,17 @@
 
 ## 5. Focused proof and genuine use
 
-- [ ] 5.1 Add focused Git fixtures for safe-amend versus relied-upon immutability, one successor correction, exact identity reachability, and affected-check-only revalidation.
-- [ ] 5.2 Add fixtures for `.git` file/common-dir discovery, existing-workspace adoption, detached attachment, occupied-branch and duplicate/nested-worktree refusal, exact binding-tip refresh, and final branch reporting.
-- [ ] 5.3 Add an unrelated-dirt isolation fixture proving exact staging and evidence boundaries, plus clean integration/parent verification and safe local cleanup cases.
+- [ ] 5.1 Add focused Git fixtures for pre-reliance safe amendment, narration versus substantive review reliance, one successor correction, exact identity reachability, and affected-check-only revalidation.
+- [ ] 5.2 Add fixtures for `.git` file/common-dir discovery, existing-workspace adoption, detached attachment, occupied-branch and duplicate/nested-worktree refusal, initial creation, first publication, remote-only resumption, unavailable unpublished checkpoints, exact binding-tip refresh, and final branch reporting.
+- [ ] 5.3 Add an unrelated-dirt isolation fixture proving exact staging and evidence boundaries, plus accepted **A** -> completion **C** -> merge **M** parent/effect verification and safe local cleanup cases.
 - [ ] 5.4 Add dirty, untracked, failed, unmerged, branch-in-use, and ambiguous-operation retention cases that verify exact recovery facts and prohibit routine force deletion.
 - [ ] 5.5 Exercise one genuine ordinary linked worktree end to end on Linux, recording repository/worktree/branch/HEAD observations, unrelated-state exclusion, a relied-upon checkpoint and successor, verified no-fast-forward graph, and safe cleanup or honest retained recovery state.
 - [ ] 5.6 Add only the materially different Windows path/locking/removal cases and version-qualified Codex detached/Handoff, Pi initial-cwd, and Paseo origin-based branch-off/checkout/archive cases; preserve unsupported installed-version limitations rather than simulating universal parity.
 - [ ] 5.7 Add focused two-change fixtures for unchanged canonical refs, exact composition provenance, optional compatibility evidence, an outstanding-then-satisfied deferred observation, successor-triggered bounded recheck, clean composition cleanup, and dirty/failed/ambiguous retention.
-- [ ] 5.8 Add focused publication and closure fixtures for local-only behavior, reliance-triggered explicit push, successor publication, remote divergence refusal, accepted-policy remote deletion, retained remote state, disposition reconciliation, and dry-run-first stale-record pruning.
+- [ ] 5.8 Add focused publication and closure fixtures for local-only behavior, first publication with no upstream, inappropriate-upstream handling, reliance-triggered explicit push, remote-only resumption, unavailable unpublished state, successor publication, remote divergence refusal, authorized remote deletion, retained remote state, disposition reconciliation, and dry-run-first stale-record pruning.
 
 ## 6. Specification and release-surface validation
 
-- [ ] 6.1 Reconcile the seven accepted capability specifications with each delta's complete requirement/scenario set and intended archive effect, then run strict OpenSpec validation.
+- [ ] 6.1 Reconcile the eight accepted capability specifications, including `governed-review` and directly affected Plan Review and Completion requirements, with each delta's complete requirement/scenario set and intended archive effect, then run strict OpenSpec validation.
 - [ ] 6.2 Run focused policy, footer, worktree, integration, cleanup, recovery, documentation-link, and generated-distribution checks; run broader suites only for named shared assumptions invalidated by the implementation.
 - [ ] 6.3 Run distribution inventory/fidelity validation and `git diff --check`, inspect every changed path and staged diff, and prepare the stable Automated Evidence and Human Acceptance evidence locations without performing review, acceptance, completion, archive, roadmap transition, push, merge, settings change, or historical cleanup tasks.

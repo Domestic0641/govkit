@@ -105,6 +105,9 @@ capabilities rather than creating a branch-management product.
   governed branch/worktree lineage, report the active branch, and own common
   composition, publication, integration, cleanup, disposition, and recovery
   safeguards.
+- `governed-review`: Reconcile the one-working-commit rule so a hash remains
+  provisional only before substantive review relies on it; preserve a reviewed
+  baseline or result and correct it in one linked successor.
 - `change-initiation`: Create or adopt the governed change branch at Initiate
   and hand the same exact lineage to Plan Review.
 - `plan-review`: Review and correct a plan on its bound branch while preserving
@@ -125,7 +128,7 @@ The primary owners are `.openspec-kit/GOVERNANCE.md` for the canonical footer;
 `.openspec-kit/standards/operations-and-handoffs.md` for shared Git detection,
 branch binding, checkpoint, integration, cleanup, and recovery rules; and the
 thin `osgk-change-*` lifecycle skills for their local entry, continuity, and
-handoff duties. Accepted specifications for the seven modified capabilities,
+handoff duties. Accepted specifications for the eight modified capabilities,
 distribution projections, focused tests, and a project/kit guide under
 `.openspec-kit/docs/` are directly affected.
 
@@ -150,15 +153,20 @@ Use a focused temporary Git fixture to distinguish an unpublished,
 dependency-free amendable `HEAD` from reviewed, published, referenced,
 accepted, handed-off, and dependent checkpoints. Verify that the first can use
 the existing safe-amend path only when every predicate passes, while each
-relied-upon identity remains reachable and receives one linked successor.
+relied-upon identity remains reachable and receives one linked successor. Cover
+the concrete boundary between a hash merely narrated before review and the
+same identity used as the substantive review baseline or result.
 
 ### Automated Evidence 2: One change keeps one detected and adopted lineage
 
 Exercise repository-root resolution, `.git` file handling, stable
 `git worktree list --porcelain -z` parsing, detached and branch-backed entry,
 existing-workspace adoption, duplicate-worktree refusal, current-tip updates,
-and final branch reporting. Verify that another agent, phase, correction, or
-resumed session does not create another branch.
+and final branch reporting. Distinguish initial creation, first publication,
+and resumption. Cover no upstream, an inappropriate default-branch upstream,
+remote-only resumption, and an unavailable unpublished checkpoint. Verify that
+another agent, phase, correction, or resumed session does not create another
+branch or reconstruct an established change from the default branch.
 
 ### Automated Evidence 3: Isolation excludes unrelated active work
 
@@ -180,9 +188,11 @@ recoverable state.
 
 ### Automated Evidence 5: Integration cleans only conclusively safe local state
 
-Exercise a genuine ordinary linked worktree and focused fixtures for a clean
-no-fast-forward integration with exact target and parents, branch-tip
-containment, clean worktree removal, and merged local-branch deletion. Cover
+Exercise a genuine ordinary linked worktree and focused fixtures that preserve
+accepted checkpoint **A**, create authorized completion descendant **C**, and
+produce no-fast-forward merge **M** whose parents are qualified target **T**
+and **C**. Verify the authorized **A..C** effects, **C** containment, clean
+worktree removal, and merged local-branch deletion. Cover
 dirty, untracked, unmerged, failed, branch-in-use, and ambiguous Git-operation
 states and verify they are retained with complete recovery facts and no force
 cleanup.
@@ -190,7 +200,8 @@ cleanup.
 ### Automated Evidence 6: Canonical and distributed contracts remain coherent
 
 Run strict OpenSpec validation, archive-applicability comparison for every
-delta, distribution/integration checks, footer ownership checks, focused
+delta including the reconciled `governed-review`, Plan Review, and Completion
+owners, distribution/integration checks, footer ownership checks, focused
 Codex/Pi/Paseo and Linux/Windows cases with materially different behavior, link
 checks, and `git diff --check`. Qualify exact installed versions and do not
 generalize issue reports or documentation examples beyond their tested
@@ -199,8 +210,10 @@ conditions.
 ### Automated Evidence 7: Publication and closure are deliberate
 
 Use disposable remotes to verify local-only and reliance-triggered behavior,
-explicit ref mapping, expected-predecessor and resulting-tip checks, successor
-publication without rewrite, divergence refusal, policy-authorized remote
+first publication without an upstream, inappropriate-upstream handling under
+exact authority, explicit same-named ref mapping, remote-only resumption,
+unavailable-unpublished reporting, expected-predecessor and resulting-tip
+checks, successor publication without rewrite, divergence refusal, policy-authorized remote
 deletion, retained remote state without authority, disposition reconciliation,
 and dry-run-first pruning limited to stale worktree administration records.
 

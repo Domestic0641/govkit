@@ -110,8 +110,10 @@ commit remains amendable only when it is the expected unpublished,
 dependency-free `HEAD`, its base/tree/publication evidence are reliable, every
 changed path is run-owned, and all existing safety checks pass.
 
-Add an objective negative rule: the exact identity becomes immutable when it
-is used by review, evidence, acceptance, handoff, downstream work, external
+Add an objective negative rule: merely narrating a provisional hash before
+substantive review does not end amendment eligibility, but the exact identity
+becomes immutable when it is used as a substantive review baseline or result,
+or by evidence, acceptance, handoff, downstream work, external
 publication, or another explicit reliance decision. “Reviewed” includes a
 review baseline or result even when no remote ref exists. Corrections are
 consolidated in one linked successor per workflow run on the same change
@@ -187,8 +189,11 @@ No rule assumes `.git` is a directory or uses a guessed parent checkout.
   credentials or broad secret copying are prohibited. Codex-managed snapshot
   cleanup does not replace OSGK integration/cleanup proof.
 - **Paseo:** Prefer branch-off from the freshly fetched explicit
-  `origin/<default>` when creating the governed branch, or checkout-branch when
-  resuming it. Search existing workspaces first. Add committed `paseo.json`
+  `origin/<default>` only when initially creating the governed branch. For an
+  established change, search existing workspaces first and use checkout-branch
+  at the qualified published change checkpoint. If that checkpoint is
+  unavailable because it was never published, stop and report that limitation;
+  never recreate the change from the default branch. Add committed `paseo.json`
   setup/teardown only when this project actually needs dependencies or ignored
   local files, and never copy credentials into tracked content. Paseo archive
   cleanup is used only after OSGK's retention predicates pass.
@@ -213,8 +218,21 @@ unchanged. Recovery handoffs may additionally report the worktree path.
 
 ### 6. Integrate with a no-fast-forward boundary and retain uncertainty
 
-For governed change integration, a merge commit with exact first parent
-(qualified integration target) and second parent (accepted branch tip)
+Name four distinct identities. **A** is the reviewed-and-accepted delivery
+checkpoint and remains unchanged. **C** is its descendant containing only the
+authorized Completion effects. **T** is the qualified integration target.
+**M** is the merge commit whose exact first parent is **T** and second parent
+is **C**. The **A..C** range is recorded and verified rather than treating the
+accepted and completion checkpoints as interchangeable.
+
+Before any Completion mutation, qualify every available integration-policy,
+target, overlap, authority, dependency, and evidence guard. Recheck relevant
+current facts immediately before integration. A known inability to integrate
+stops before specification synchronization or archive mutation. Record actual
+integration and cleanup results in durable completion evidence without
+amending **A** or deleting their only durable evidence.
+
+For governed change integration, **M**
 preserves the branch commits and creates the understandable boundary. Local
 integration may use ordinary `git merge --no-ff`; a GitHub PR may use the
 merge-commit method. Squash/rebase replace commit identities and cannot satisfy
@@ -231,7 +249,8 @@ lifecycle owners; no automatic merge-from-main or rebase is introduced.
 
 ### 7. Clean only after exact success; otherwise retain
 
-Local cleanup requires all of: accepted tip present in the intended merge;
+Local cleanup requires all of: completion tip **C** and preserved accepted
+checkpoint **A** present in the intended merge; authorized **A..C** effects;
 exact target, tree, and parents; clean worktree; no untracked recovery
 artifacts; no other active workspace need; no unresolved Git operation; and
 ordinary non-force removal/deletion eligibility. Then remove the linked
@@ -318,6 +337,16 @@ divergence, a mismatched ref, or unavailable authority stops the push. Never
 force push or replace an earlier relied-upon remote checkpoint. An accepted
 repository publication policy supplies standing authority for its exact
 routine effects; absent that policy, each push remains separately authorized.
+
+Initial creation, first publication, and resumption are distinct cases within
+this procedure. Initial creation uses the qualified base and does not imply
+publication. First publication resolves the authorized repository and
+same-named destination independently of an absent or inappropriate upstream,
+configures only that qualified association when needed, and uses the existing
+exact-ref non-force verification. Resumption reuses a matching workspace or
+materializes the established branch at its qualified published checkpoint. An
+unavailable unpublished checkpoint is reported as such and is never replaced
+by a new branch from the default branch.
 
 At entry and resumption, use a read-only inventory to reconcile bound branches,
 worktrees, remote refs, and their active, published, acceptance-pending,

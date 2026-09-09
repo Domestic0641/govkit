@@ -195,8 +195,9 @@ SHALL scope the rule to governed change integration and SHALL NOT change
 repository settings, mandate a pull request, publish a branch, or impose the
 method on unrelated branches.
 
-Local cleanup MAY occur only after verifying the accepted branch tip is present
-in the intended integration result; the integration target and parents are
+Local cleanup MAY occur only after verifying the integrated completion tip
+**C** and preserved accepted checkpoint **A** are present in the intended
+integration result; the integration target and parents are
 exact; the worktree is clean; no untracked recovery artifacts exist; no other
 active workspace needs the branch; and no unresolved or ambiguous Git
 operation remains. It SHALL then use ordinary Git worktree removal and merged
@@ -214,7 +215,7 @@ dry-run before mutation, and SHALL NOT substitute for ordinary worktree
 removal, branch deletion, or historical cleanup.
 
 #### Scenario: Clean local integration completes
-- **WHEN** the accepted tip, exact no-fast-forward merge parents and target, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
+- **WHEN** accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
 - **THEN** the workflow removes the temporary worktree through ordinary Git and deletes the merged local governed branch
 
 #### Scenario: Dirty worktree blocks cleanup

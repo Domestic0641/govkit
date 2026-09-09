@@ -212,3 +212,101 @@ owner confirmation remains before Change Update.
   `specs/governed-review/spec.md` in this correction. Every other workflow,
   scope, validation, archive-applicability, successor-checkpoint, and bounded-
   review requirement remains unchanged.
+
+## Change Update correction return
+
+- **Authority:** The owner replied `waive`, waiving the completed-glob new-file
+  restriction only for `specs/governed-review/spec.md`. The earlier correction
+  scope and all other boundaries remain unchanged.
+- **Implemented findings:** PR7-01, PR7-02, and PR7-03.
+- **Prior checkpoints:** Reviewed and published plan `7a06d60`; manual Stage 2
+  record `50db7c6`. Both remain unchanged. The correction creates one linked
+  `update:` successor.
+- **Changed paths:** Proposal capability inventory and evidence plan; Design
+  decisions 1, 4, 6, 7, and 10; Tasks 1.1, 2.2, 2.3, 2.5, 5.1, 5.2, 5.3,
+  5.8, and 6.1; `governed-review`, `plan-review`, `change-execution`,
+  `change-completion`, and `governed-work` deltas; this review record.
+- **Direct effects:** Substantive review reliance now preserves its exact
+  checkpoint while narration before reliance remains amendable; the accepted
+  Plan Review contract agrees. Completion preserves **A**, creates authorized
+  descendant **C**, qualifies **T**, integrates **C** as **M**'s second parent,
+  and records **A..C**, integration, and cleanup results; its accepted effect
+  boundary agrees. Execute treats creation, first publication, and resumption
+  as distinct cases and never recreates an established change from default.
+- **Preserved claims:** One change and branch, Initiate binding, narrow
+  pre-reliance safe amendment, one consolidated correction successor,
+  affected-check-only review, conditional non-force publication, explicit
+  merge boundary, retained recovery state, bounded cross-change trials, and
+  every no-registry/no-controller/non-goal boundary.
+- **Invalidated proof and assumptions:** Evidence 1 must distinguish narration
+  from substantive review reliance; Evidence 2 and 7 must cover publication
+  association and remote resumption cases; Evidence 5 must prove **A/C/T/M**;
+  Evidence 6 must cover eight capability owners and the three modified accepted
+  requirements. Human Acceptance labels remain unchanged and pending.
+- **Archive applicability:** OpenSpec 1.8.0 Show reports eight capabilities and
+  fifteen delta operations. The three corrected accepted owners are complete
+  `MODIFIED` requirements: `governed-review` preserves all 15 accepted scenario
+  names and adds one; `plan-review` preserves all nine; `change-completion`
+  preserves all 14 and adds one. The existing `governed-work` modification
+  preserves all four accepted scenarios and its prior added detached-HEAD case.
+  Strict validation passes after direct comparison.
+- **Limitations:** Update performed no implementation, fixture, genuine
+  worktree exercise, harness observation, publication, integration, cleanup,
+  settings change, acceptance, archive, or roadmap mutation. Planned evidence
+  remains prospective.
+- **Return route:** Automatic bounded Plan Review against `7a06d60`, the
+  external findings, and the accepted-spec scenario inventories.
+
+## Bounded correction recheck
+
+- **Entry / coverage / rigor:** Automatic return from Change Update;
+  `bounded`; Focused; context-integrated Stage 1. The correction changes only
+  the three dispositioned contracts and their direct plan, task, and evidence
+  consumers. No isolated reviewer is dispatched.
+- **PR7-01:** Resolved. `governed-review` now preserves every accepted
+  scenario name, keeps narration alone provisional before substantive review,
+  and makes substantive review baseline/result use an immutable reliance
+  boundary. The complete modified Plan Review owner agrees and preserves its
+  nine accepted scenario names. The proposal inventory, Tasks 1.1, 2.2, 5.1,
+  and 6.1, and Automated Evidence 1 and 6 name the corrected boundary.
+- **PR7-02:** Resolved. Design and both Completion deltas distinguish accepted
+  checkpoint **A**, authorized completion descendant **C**, target **T**, and
+  merge **M** with parents **T** and **C**. The complete modified Completion
+  qualification preserves all 14 accepted scenarios, adds the pre-mutation
+  integration-guard stop, expands the accepted effect boundary explicitly,
+  requires durable **A..C** and integration/cleanup results, and bases cleanup
+  on **C** while preserving **A**.
+- **PR7-03:** Resolved. Execute and Design distinguish initial creation, first
+  publication, and resumption. First publication resolves the authorized
+  same-named destination independently of upstream state; resumption uses the
+  qualified change checkpoint; unavailable unpublished state stops rather than
+  branching from default. Tasks and Automated Evidence 2 and 7 cover no
+  upstream, inappropriate upstream, remote-only, and unavailable cases.
+- **Minimum sufficiency:** Initiate binding, conditional publication, one
+  explicit no-fast-forward integration boundary, bounded trials, retained
+  recovery, one guide, thin lifecycle duties, and focused proof remain. The
+  correction adds no branch manager, registry, scheduler, service, mandatory
+  publication, settings change, force operation, historical cleanup, new
+  lifecycle, or proof framework. No roadmap correction is warranted.
+- **Archive applicability:** OpenSpec 1.8.0 Show reports eight delta
+  capabilities and 15 operations. Direct accepted-to-delta comparison
+  preserves all scenario names for the three corrected `MODIFIED`
+  requirements; the `governed-review` and Completion modifications each add
+  one reviewed scenario, while Plan Review adds none. Strict validation passes.
+- **Evidence and acceptance preview:** Automated Evidence 1, 2, 5, 6, and 7
+  now cover the corrected claims without inferring results. Automated Evidence
+  3 and 4 remain unchanged and proportionate. Human Acceptance 1 and 2 remain
+  necessary and pending. Item 5C's waiver remains limited to its recorded
+  prerequisite effect.
+- **Validation:** Exact-version admission and Doctor health pass; structured
+  Status reports proposal, eight delta paths, design, and tasks complete;
+  strict validation and `git diff --check` pass. All 32 delivery tasks remain
+  pending, as required before execution.
+- **Findings:** No newly introduced or exposed blocking defect remains.
+
+## Stable result
+
+The corrected plan is coherent, archive-applicable, aligned with Roadmap Item
+7, and Apply-ready under Plan Review. This stability result grants no Change
+Execute, publication, settings, acceptance, integration, cleanup, completion,
+archive, or roadmap-transition authority.
