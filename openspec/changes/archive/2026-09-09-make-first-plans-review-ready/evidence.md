@@ -383,3 +383,19 @@ integration target **T** is now
 commits remain non-overlapping with the completion write and evidence sets.
 Checkpoint creation, integration, parent verification, and cleanup results are
 recorded below when known.
+
+Completion checkpoint **C** is
+`1124febe5a167c66257b50c346fe9f8e6c59ad67`. The no-fast-forward integration
+merge **M** is `1ce3e95fcf55fee844a80a5f19201fabc859d2a0`, with first parent **T**
+`1f8cf3e7768dd9ec8b0d0044e30db89692e57737` and second parent **C**. Parent
+identity and **C** containment were verified. Strict validation again passed
+all 21 specifications on the integrated tree, and all 15 focused Node cases
+passed.
+
+One preliminary fast-forward command was issued from the Item 7 worktree after
+the dedicated `main` worktree had been created. It stopped because that branch
+diverged and changed no files or refs. The integration then ran only in the
+dedicated clean `main` worktree. Item 7 remained unchanged during Item 5C
+integration. Local Item 5C worktree and branch cleanup follows this durable
+record; no remote deletion, push, publication, or release is part of the
+completion.
