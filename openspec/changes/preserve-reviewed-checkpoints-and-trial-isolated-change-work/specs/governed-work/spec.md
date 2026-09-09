@@ -117,6 +117,40 @@ automatic conflict resolution.
 - **WHEN** repository identity, branch ownership, worktree identity, base, tip, dirt, or an active Git operation cannot be reconciled exactly
 - **THEN** the agent retains state and reports the ambiguity without creating, switching, deleting, pruning, or force-moving a branch or worktree
 
+### Requirement: Cross-change trials preserve independent governed lineages
+
+Operations SHALL permit exact candidate checkpoints from two governed changes
+to be tested in one disposable composition worktree without moving, merging,
+rebasing, rewriting, or replacing either change's canonical branch. The
+composition workspace SHALL be detached unless a verified tool requires an
+explicitly non-governed test-only branch. It SHALL record both change names and
+tips, the trusted or common base, combination method and order, conflicts,
+cleanliness, test result, limitations, publication state, and recovery owner.
+
+The result SHALL be classified as optional compatibility evidence or as
+evidence for an acceptance dependency already declared by both affected plans.
+It SHALL NOT by itself establish either change's independent correctness,
+acceptance, completion, or integration. Clean reproducible composition state
+MAY be removed only after verifying that neither governed ref moved and no
+recovery artifact remains. Failed, dirty, unresolved, or ambiguous composition
+state SHALL be retained and reported without force cleanup.
+
+#### Scenario: Two incomplete changes need compatibility testing
+- **WHEN** exact candidate tips from two governed changes must be exercised together without an acceptance dependency
+- **THEN** Operations creates or adopts a disposable composition workspace, records the exact inputs and result, and leaves both canonical branches and lifecycle states unchanged
+
+#### Scenario: Later change supplies earlier acceptance evidence
+- **WHEN** Change B's independently valuable behavior is declared as required evidence for one acceptance criterion of Change A
+- **THEN** Change A remains unaccepted until the exact composed checkpoints pass that criterion, while Change B retains its own independent review and acceptance state
+
+#### Scenario: Composition fails or becomes dirty
+- **WHEN** the combined checkout has conflicts, failed tests, untracked recovery artifacts, an unresolved Git operation, or ambiguous provenance
+- **THEN** Operations leaves both governed branches unchanged and retains and reports the composition workspace and recovery owner
+
+#### Scenario: Proposed second change is only a test vehicle
+- **WHEN** the proposed Change B has no independently valuable governed outcome and exists only as a fixture, example, probe, or test application for Change A
+- **THEN** planning keeps that work inside Change A's delivery and evidence scope rather than creating a second governed change
+
 ### Requirement: Governed integration cleans only verified safe local state
 
 Integration of a governed change branch SHALL preserve its relied-upon commit

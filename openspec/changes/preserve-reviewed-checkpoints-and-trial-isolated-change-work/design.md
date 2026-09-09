@@ -82,6 +82,9 @@ dispositioned.
   lineage from Initiate through verified integration.
 - Let Codex, Pi, and Paseo detect, adopt, resume, hand off, and complete that
   lineage without routine human Git administration.
+- Let exact checkpoints from two governed changes be composed for temporary
+  compatibility or acceptance-evidence trials without conflating their
+  branches, lifecycle states, or integration results.
 - Keep unrelated active work outside the change workspace and preserve dirty or
   ambiguous recovery state.
 - Keep branch reporting canonical, minimal, and visibly separate from
@@ -258,6 +261,42 @@ is planned. External documentation establishes candidate behavior, while
 installed-version checks and the genuine exercise establish local
 applicability.
 
+### 9. Compose changes without combining their governed identities
+
+When two changes must be exercised together before either ordinary integration
+boundary, keep each change on its own bound branch and pin both candidate tips.
+Create a disposable detached composition worktree from a recorded trusted base
+and combine only those exact commits there. The composition may use an
+uncommitted merge, temporary merge commit, or cherry-pick sequence selected for
+the test, but it must not move, merge, rebase, rewrite, publish, or replace
+either canonical branch. A test-only branch is permitted only when the verified
+tool requires one; it remains an explicitly non-governed disposable artifact
+and must not be mistaken for either change branch.
+
+Record both change names, branch tips, trusted/common base, composition method
+and order, conflicts, dirt, test commands and result, limitations, publication
+state, and recovery owner. Optional compatibility evidence does not establish
+independent correctness, acceptance, completion, or integration for either
+change. Clean reproducible composition state may be removed after confirming
+that neither governed ref moved and no recovery artifact remains; failed,
+dirty, unresolved, or ambiguous state is retained and reported.
+
+When Change B delivers independently valuable behavior that is required to
+demonstrate an acceptance criterion of Change A, both plans record an explicit
+acceptance-evidence dependency on exact candidate checkpoints. Change A may
+reach review with that obligation outstanding, but it remains unaccepted and
+cannot complete until the composed result passes and Change Review evaluates
+the named criterion. Change B retains its own review and acceptance state; its
+successful demonstration does not accept Change B automatically. If Change A
+needs a successor correction, only the invalidated composition and acceptance
+checks repeat against the new exact tip.
+
+If the second body of work has no independently valuable governed outcome and
+exists only as a fixture, example, probe, or test application for Change A, it
+belongs in Change A's delivery and evidence scope. If the outcomes cannot be
+reviewed, accepted, integrated, or reverted meaningfully on their own, plan one
+combined change rather than manufacturing an interdependent pair.
+
 ## Documentation Plan
 
 ### Canonical owner guide
@@ -273,7 +312,10 @@ applicability.
 - **Treatment:** The guide owns the human journey and recovery inspection. It
   includes a compact matrix for required, recommended, and optional Git,
   GitHub, Codex, Pi, Paseo, and OSGK configuration. It warns against tracked
-  secrets and copied credentials.
+  secrets and copied credentials. It also explains optional cross-change
+  compatibility trials, explicit acceptance-evidence dependencies, why the
+  composition workspace is not another governed branch, and when a test-only
+  fixture belongs inside one change instead.
 - **Proof:** Link/navigation checks plus an owner acceptance walk-through that
   starts with a change name and distinguishes routine mechanics from decisions.
 
@@ -327,6 +369,10 @@ applicability.
 - **Default branch can advance after acceptance** → Inspect semantic and
   evidence drift, not only textual conflicts, and route only affected work
   through existing lifecycle owners.
+- **A composed trial can be mistaken for integration or acceptance** → Keep
+  both canonical refs fixed, label the composition disposable and
+  non-authoritative, record exact inputs, and leave each lifecycle gate
+  independent except for a declared acceptance-evidence dependency.
 - **Branch metadata can become stale** → Treat Git as the live location source,
   refresh current tip/state in existing handoffs and records, and add no
   independent registry.

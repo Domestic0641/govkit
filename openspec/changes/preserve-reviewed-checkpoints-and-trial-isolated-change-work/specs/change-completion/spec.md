@@ -28,3 +28,7 @@ external effects requiring their applicable authority.
 #### Scenario: Cleanup is ambiguous or fails
 - **WHEN** any integration or cleanup predicate is absent, contradictory, unresolved, or fails
 - **THEN** Change Complete reports the exact branch, tip, cleanliness, publication state, failed operation, and recovery owner and performs no force deletion
+
+#### Scenario: Acceptance-evidence dependency remains outstanding
+- **WHEN** another change's exact candidate checkpoint has not yet supplied passing evidence for a declared acceptance criterion
+- **THEN** Change Complete does not integrate, complete, or clean up the dependent change and preserves its governed branch and recovery state

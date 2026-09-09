@@ -25,3 +25,7 @@ establishes a complete safe mid-session move.
 #### Scenario: Unrelated checkout is dirty
 - **WHEN** unrelated active work exists outside the governed worktree and does not affect the change's paths or evidence
 - **THEN** Execute leaves it untouched and excludes it from staging, validation claims, and the delivery checkpoint
+
+#### Scenario: Execution supplies a declared cross-change trial candidate
+- **WHEN** the stable plan declares that this change participates in optional compatibility evidence or supplies evidence for another change's acceptance criterion
+- **THEN** Execute preserves its own bound branch, checkpoints an exact candidate tip, and hands the composition inputs and evidence obligations to the shared disposable-trial procedure without integrating either change

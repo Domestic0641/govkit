@@ -46,6 +46,18 @@ historical cleanup, or force operation.
   Change Review, and Completion across Codex, Pi, and Paseo. Harnesses manage
   routine branch/worktree mechanics; the owner normally supplies only the
   change name and lifecycle decision.
+- Support a disposable cross-change composition workspace that tests exact
+  candidate checkpoints without moving, merging, rebasing, or replacing either
+  change's canonical branch. Record the inputs, combination procedure, result,
+  limitations, and recovery state; the experiment grants neither change
+  acceptance or completion.
+- When one independently valuable change must demonstrate behavior required to
+  accept another, record an explicit acceptance-evidence dependency. Keep the
+  earlier change unaccepted until the later change supplies passing evidence
+  against exact checkpoints, and route any correction through preserved
+  successors with only affected checks repeated. Keep a mere fixture, probe,
+  example, or test application inside the change it verifies instead of
+  manufacturing a second governed change.
 - Add `Branch: <exact current branch name | none (detached HEAD at <commit>) |
   not applicable outside Git>` to the canonical ordinary Governance footer,
   after Change / roadmap and before Checkpoint / commit. The value is re-read
@@ -141,7 +153,18 @@ Create unrelated tracked and untracked dirt in a separate checkout, perform a
 governed planning/delivery fixture in the intended linked worktree, and verify
 exact staging, validation, and handoff contain only change-owned paths.
 
-### Automated Evidence 4: Integration cleans only conclusively safe local state
+### Automated Evidence 4: Cross-change trials preserve both governed lineages
+
+Create two exact candidate tips and combine them only in a disposable detached
+composition worktree. Verify that neither governed branch moves, the evidence
+records both changes, tips, common base, combination procedure, conflicts or
+dirt, and result, and cleanup occurs only for a clean reproducible experiment.
+Cover both optional compatibility evidence and a declared acceptance-evidence
+dependency in which the earlier change remains unaccepted until the later
+candidate demonstrates the named behavior. A failed or ambiguous experiment
+must retain and report recoverable state.
+
+### Automated Evidence 5: Integration cleans only conclusively safe local state
 
 Exercise a genuine ordinary linked worktree and focused fixtures for a clean
 no-fast-forward integration with exact target and parents, branch-tip
@@ -150,7 +173,7 @@ dirty, untracked, unmerged, failed, branch-in-use, and ambiguous Git-operation
 states and verify they are retained with complete recovery facts and no force
 cleanup.
 
-### Automated Evidence 5: Canonical and distributed contracts remain coherent
+### Automated Evidence 6: Canonical and distributed contracts remain coherent
 
 Run strict OpenSpec validation, archive-applicability comparison for every
 delta, distribution/integration checks, footer ownership checks, focused
