@@ -194,3 +194,20 @@ presented after technical stability.
   `git diff --check` pass.
 - **Result:** Stable corrected plan. Continue through the owner-directed
   Change Execute remediation and return to the originating Change Review.
+
+## Publication-policy discovery delivery review
+
+- **Baseline:** Exact clean delivery checkpoint `c440342`.
+- **Coverage/rigor:** `bounded`; Focused; context-integrated Stage 1. Review
+  repeated only policy-location, Change Initiate prompt timing, persistence and
+  non-persistence behavior, guide clarity, and focused structural proof.
+- **Stage 2 result:** `CR7-11` is resolved. Operations names the exact durable
+  declaration and syntax; Change Initiate asks both questions whenever it is
+  absent; the guide explains the first-change experience and later repeat; no
+  installer flag, hidden state, credentials, publication, or broadened
+  authority was introduced.
+- **Validation:** All 47 tasks are complete. Focused tests pass 12/12, the
+  complete suite passes 232/232, generated qualification projections and
+  strict OpenSpec validation pass, and `git diff --check` is clean.
+- **Acceptance status:** Technical review is stable. Human Acceptance 1 and 2
+  remain pending and are not inferred from this correction.
