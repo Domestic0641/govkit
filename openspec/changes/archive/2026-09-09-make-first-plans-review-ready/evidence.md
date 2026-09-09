@@ -304,3 +304,82 @@ an affected accepted owner was absent—requires a separate improvement proposal
 The proposal may reuse the Item 7 Git and session evidence but must not merge
 the two defects or imply that a creation-capable Update route would prevent the
 original planning failure.
+
+## Completion
+
+The owner directed completion after explicitly waiving Human Acceptance 1 and
+Human Acceptance 2 with the limitations above. Completion preserves those
+results as waivers: it does not claim that the contradicted delta-reconciliation
+behavior passed or that reduced review burden was established.
+
+OpenSpec 1.8.0 archived the active change as
+`2026-09-09-make-first-plans-review-ready` and reported three modified
+requirements, no additions, removals, or renames, and accepted-spec updates for
+`change-initiation` and `plan-review`. The active change path is absent and the
+archived change contains the complete prior artifact set. Strict validation,
+archive-link checks, roadmap checks, and the exact completion diff are repeated
+before checkpointing.
+
+The roadmap marks Item 5C Done, preserves the accepted limitations, leaves
+Item 6 Proposed, and preserves separately reviewed Item 7 as Active for its
+owner-directed completion. The active
+`prevent-first-plan-delta-reconciliation-false-passes` improvement remains
+advisory and supplies no roadmap or implementation scope.
+
+Accepted checkpoint **A** is
+`b8cb3c3e860053402017fdf1a7dba3d8239ed603`. Completion checkpoint **C** will
+contain only the OpenSpec archive transaction, accepted-spec synchronization,
+roadmap transition, link reconciliation, and this completion evidence. The
+qualified local integration target **T** is
+`4db9632ef445f1e77ba1bfa8ab3da1a6d2331385`. Integration and cleanup remain
+pending until **C** is created and the guards are repeated; no push,
+publication, remote deletion, or release is authorized.
+
+### Interrupted completion recovery record
+
+The archive transaction succeeded, but the completion did not reach checkpoint
+creation or integration. Repository-wide strict OpenSpec validation passed for
+all 21 specifications. The focused 13-case Node command then stopped because
+`tests/first-plan-readiness.test.mjs` still reads the former active delta path,
+`openspec/changes/make-first-plans-review-ready/specs/change-initiation/spec.md`,
+at module initialization. The successful archive correctly removed that path,
+so the test failed with `ENOENT`; the other 12 focused cases passed. This is a
+post-archive validation failure, not evidence that the archived transaction or
+the waived Human Acceptance behaviors passed.
+
+Before a completion checkpoint was created, `origin/main` also advanced from
+the recorded **T** to
+`1f8cf3e7768dd9ec8b0d0044e30db89692e57737`. The six intervening commits merge
+only the three improvement packets `restore-roadmap-pointer-state`,
+`allow-new-files-in-completed-glob-artifacts`, and
+`prevent-first-plan-delta-reconciliation-false-passes`; their changed paths do
+not overlap the Item 5C archive, accepted specifications, roadmap, or this
+evidence. That observation does not silently replace **T** or authorize
+integration.
+
+Recoverable state is intentionally preserved uncommitted on
+`change/make-first-plans-review-ready`: the active change is absent, the archive
+is present, accepted specs are synchronized, and the roadmap and evidence edits
+remain in the worktree. No completion checkpoint **C** exists; no integration,
+cleanup, push, publication, remote deletion, or Item 7 completion began. Resume
+requires a governed recovery that corrects or explicitly resolves the retained
+archive-sensitive test, repeats validation, and requalifies the integration
+target. The archive must not be manually reversed or reported as a completed
+change meanwhile.
+
+### Recovery resolution
+
+The owner subsequently authorized the narrow archive-sensitive test correction,
+validation rerun, target requalification, Item 5C completion, and then Item 7
+completion. The retained test now reads the synchronized accepted
+`openspec/specs/change-initiation/spec.md` instead of the lifecycle-temporary
+active delta path. This preserves the test's intended contract assertions after
+archive without changing their expected behavior.
+
+After that correction, strict OpenSpec validation passed all 21 specifications,
+all 15 focused Node cases passed, and `git diff --check` passed. The qualified
+integration target **T** is now
+`1f8cf3e7768dd9ec8b0d0044e30db89692e57737`. The intervening improvement-only
+commits remain non-overlapping with the completion write and evidence sets.
+Checkpoint creation, integration, parent verification, and cleanup results are
+recorded below when known.
