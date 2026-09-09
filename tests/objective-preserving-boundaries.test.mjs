@@ -14,7 +14,7 @@ test('actual instruction contracts cover every representative decision', async (
 
 test('canonical ownership is complete and lifecycle consumers stay thin', async () => {
   const read = path => readFile(path, 'utf8');
-  const [boundaries, research, planning, roadmaps, review, initiate, planReview, execute, changeReview] = await Promise.all([
+  const [boundaries, research, planning, roadmaps, review, initiate, planReview, improvementCapture, execute, changeReview] = await Promise.all([
     read('.openspec-kit/standards/change-boundaries.md'),
     read('.openspec-kit/standards/research-and-decisions.md'),
     read('.openspec-kit/standards/planning-and-exploration.md'),
@@ -22,6 +22,7 @@ test('canonical ownership is complete and lifecycle consumers stay thin', async 
     read('.openspec-kit/standards/review-and-response.md'),
     read('.agents/skills/osgk-change-initiate/SKILL.md'),
     read('.agents/skills/osgk-plan-review/SKILL.md'),
+    read('.agents/skills/osgk-improvement-capture/SKILL.md'),
     read('.agents/skills/osgk-change-execute/SKILL.md'),
     read('.agents/skills/osgk-change-review/SKILL.md')
   ]);
@@ -32,7 +33,7 @@ test('canonical ownership is complete and lifecycle consumers stay thin', async 
   assert.match(boundaries, /Making supporting work its own outcome is a different decision/u);
   assert.match(boundaries, /Consider the combined effect of corrections/u);
   for (const consumer of [research, planning, roadmaps, review]) assert.match(consumer, /change-boundaries\.md/u);
-  for (const consumer of [initiate, planReview, execute, changeReview]) assert.match(consumer, /objective|outcome|combined effect/u);
+  for (const consumer of [initiate, planReview, improvementCapture, execute, changeReview]) assert.match(consumer, /objective|outcome|combined effect/u);
 });
 
 test('the contract adds no semantic judge or prohibited governance machinery', async () => {

@@ -121,6 +121,15 @@ decisions.
   boundaries, and authority, then recheck affected claims.
 - Stop for one exact owner decision when a finding changes the intended result,
   paths, files, effects, or authority, or leaves consequential options open.
+- Before asking for exact capture approval, apply the minimum-sufficiency
+  comparison to the proposed improvement outcome and recommendation. Briefly
+  show the credible smallest-complete baseline, material differences, work
+  removed or routed, and concrete reasons for retained complexity. Omit
+  categories with no material result if useful, but do not substitute a bare
+  claim that the procedure ran or the proposal is minimal. When review,
+  feedback, or evidence materially expands the proposed outcome,
+  recommendation, proof, risk, operational burden, maintenance, or intended
+  packet effects, reapply and show the affected comparison before approval.
 
 This review is always context-integrated:
 

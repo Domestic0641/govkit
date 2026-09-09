@@ -221,6 +221,14 @@ with these exact values:
   inspects only the affected plan and primary evidence.
   Record recommendation, disposition, correction class, affected surfaces,
   authority, and route separately from reviewer advice.
+- When Stage 2 accepts feedback or a correction that materially changes
+  protected plan meaning, reapply the affected objective/outcome or
+  outcome/plan minimum-sufficiency comparison before authorizing correction.
+  In the disposition, briefly show the resulting baseline, material
+  difference, work removed or routed, and reason for retained complexity.
+  Omit categories with no material result if useful, but do not substitute a
+  bare claim that the corrected plan remains minimal. Immaterial wording repair
+  or restoration of already-reviewed meaning does not trigger reapplication.
 - When the completed assessment selects a protected-plan correction, load and
   apply the planning standard's
   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)

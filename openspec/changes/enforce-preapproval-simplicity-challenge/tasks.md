@@ -46,8 +46,8 @@
 
 ## 8. Emit minimum-sufficiency results at the remaining decision points
 
-- [ ] 8.1 Update Change Initiate so its existing protected preview emits the credible outcome and plan baselines, material differences, removed or routed work, and concrete reasons for retained complexity; permit omission of empty categories but reject a bare completion claim.
-- [ ] 8.2 Update Plan Review so Stage 2 reapplies and emits the affected comparison before authorizing a material plan correction, without triggering ceremony for immaterial wording repair or restoration of already-reviewed meaning.
-- [ ] 8.3 Update Improvement Capture and its complete owning `improvement-reporting` requirement so the existing capture preview emits the proportional comparison before exact capture approval and repeats the affected comparison after material expansion, without adding a new packet type, form, receipt, lifecycle stage, or approval.
-- [ ] 8.4 Extend focused negative and positive fixtures for all three invocations, apply same-context rewrite to materially revised durable prose, and rerun strict OpenSpec, focused, documentation, distribution, and diff checks.
-- [ ] 8.5 Reconcile delivery evidence and return the corrected implementation to the originating Change Review with both Human Acceptance obligations still pending unless genuinely observed.
+- [x] 8.1 Update Change Initiate so its existing protected preview emits the credible outcome and plan baselines, material differences, removed or routed work, and concrete reasons for retained complexity; permit omission of empty categories but reject a bare completion claim.
+- [x] 8.2 Update Plan Review so Stage 2 reapplies and emits the affected comparison before authorizing a material plan correction, without triggering ceremony for immaterial wording repair or restoration of already-reviewed meaning.
+- [x] 8.3 Update Improvement Capture and its complete owning `improvement-reporting` requirement so the existing capture preview emits the proportional comparison before exact capture approval and repeats the affected comparison after material expansion, without adding a new packet type, form, receipt, lifecycle stage, or approval.
+- [x] 8.4 Extend focused negative and positive fixtures for all three invocations, apply same-context rewrite to materially revised durable prose, and rerun strict OpenSpec, focused, documentation, distribution, and diff checks.
+- [x] 8.5 Reconcile delivery evidence and return the corrected implementation to the originating Change Review with both Human Acceptance obligations still pending unless genuinely observed.

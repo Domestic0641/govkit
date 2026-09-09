@@ -155,6 +155,11 @@ authority declaration, scaffold, or artifact mutation.
    reconciliation before invoking same-context rewrite for the protected-
    meaning preview; rewriting communicates the settled decision and does not
    establish minimum sufficiency.
+   In the protected-meaning preview, briefly show the credible outcome and plan baselines,
+   material differences, work removed or routed, and concrete reasons for
+   retained complexity. Omit categories with no material result if useful, but
+   do not substitute a bare claim that the procedure ran or the plan is
+   minimal.
 
 ## Confirm the protected planning meaning
 

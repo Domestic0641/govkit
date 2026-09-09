@@ -270,3 +270,86 @@ Human Acceptance is requested or inferred.
 - **Review result:** No material finding remains. The corrected delivery is
   ready for the planned Human Acceptance decisions, but neither decision is
   inferred or recorded as passed.
+
+## Observable-result correction delivery
+
+### Implementation comparison
+
+- **Plan baseline:** Add only the three missing thin invocations and focused
+  contract cases while keeping Change Boundaries as the complete procedure
+  owner.
+- **Material additions:** Change Initiate now shows its reconciliation in the
+  protected-meaning preview; Plan Review Stage 2 reapplies and shows the
+  affected comparison before authorizing a material plan correction;
+  Improvement Capture shows its proportional comparison before exact capture
+  approval and repeats it after material expansion.
+- **Removed or routed work:** No new skill, shared helper, output schema,
+  receipt, worksheet, artifact, stage, approval, state, or roadmap item was
+  added. Accepted behavior is expressed through the three reviewed modified
+  capability deltas.
+- **Retained complexity:** Three short lifecycle-specific passages are needed
+  because each consumer has different inputs, timing, authority, and output
+  location. One fixture set covers the distinct triggers and exclusions
+  without implementing a semantic judge.
+
+### Same-context rewrite reconciliation
+
+- `.agents/skills/osgk-change-initiate/SKILL.md`: simplified to identify the
+  existing protected-meaning preview directly while preserving every emitted
+  result field and the bare-claim exclusion.
+- `.agents/skills/osgk-plan-review/SKILL.md`: retained the material-change and
+  restoration distinctions because they control when Stage 2 must reapply the
+  comparison.
+- `.agents/skills/osgk-improvement-capture/SKILL.md`: simplified the approval
+  timing language while preserving reapplication triggers and the prohibition
+  on a bare completion claim.
+- Fixture wording was reconciled to the final instruction text. No unresolved
+  meaning remained.
+
+### Verification
+
+- Focused instruction, confirmation, Improvement Capture, and plan-obligation
+  tests passed 19/19.
+- The complete source suite `node --test tests/*.test.mjs` passed 215/216. The
+  sole failure, `managed kernel remains synchronized, bounded, and linked`, is
+  an inherited word-count failure in the reusable AGENTS template; this
+  correction changes neither that template nor its managed block.
+- Structured OpenSpec Show reports exactly three `MODIFIED` capabilities:
+  `change-initiation`, `improvement-reporting`, and `plan-review`.
+- Strict OpenSpec validation passed 1/1. Plan Review's disposable archive
+  rehearsal applied exactly three modifications, preserved all prior
+  scenarios, and strictly validated all 21 resulting specifications.
+- Distribution, generated-copy, documentation-link, and prohibited-machinery
+  checks passed within the complete and focused suites. `git diff --check`
+  passed.
+
+### Acceptance and handoff
+
+The implementation changes the published instruction contract and does not
+claim universal agent behavior. Human Acceptance 1 and Human Acceptance 2
+remain pending; no fixture or this correction run substitutes for either
+genuine observation. The corrected delivery returns to the originating Change
+Review for independent assessment.
+
+## Observable-result correction Change Review
+
+- **Checkpoint:** `b7c3232` against stable corrected plan `0b78909`.
+- **Review mode:** Bounded context-integrated Stage 1 and presiding Stage 2,
+  following the automatic Change Execute return.
+- **Requirement mapping:** Change Initiate shows both credible baselines and
+  reconciliation before protected confirmation. Plan Review Stage 2 shows the
+  affected comparison before authorizing a material correction and explicitly
+  excludes immaterial wording repair and restoration of reviewed meaning.
+  Improvement Capture shows its proportional comparison before exact capture
+  approval and repeats it after material expansion.
+- **Independent evidence check:** The focused 19-test result covers all three
+  triggers, bare-claim rejection, reapplication, thin ownership, and prohibited
+  machinery. The complete source result remains 215/216 with only the unrelated
+  inherited managed-template word-count failure. Strict validation, three-
+  delta structured output, preserved accepted scenarios, and archive rehearsal
+  remain applicable.
+- **Disposition:** Supported within the tested instruction-contract conditions.
+  No material implementation, plan, specification, roadmap, documentation, or
+  proof defect remains.
+- **Acceptance:** Human Acceptance 1 and Human Acceptance 2 remain pending and
+  require their planned genuine observations; this review does not infer them.

@@ -50,3 +50,26 @@ specification, plan update, or strategic roadmap decision. The corrected
 delivery is ready for its two planned Human Acceptance decisions; Human
 Acceptance 1 and Human Acceptance 2 remain pending and are not inferred from
 fixtures, validation, or review.
+
+## Observable-result correction review
+
+- **Entry:** Automatic bounded Change Execute return at `b7c3232` from the
+  stable corrected plan at `0b78909`.
+- **Scope:** The three thin instruction additions, their focused fixtures,
+  three modified capability contracts, tasks, evidence, and directly dependent
+  documentation and distribution checks.
+- **Completeness:** Structured Apply reports 30/30 tasks complete. Change
+  Initiate, Plan Review, and Improvement Capture each implement their planned
+  timing, visible result, bare-claim rejection, and applicable reapplication
+  behavior.
+- **Correctness:** The delivered wording keeps Change Boundaries canonical,
+  uses each workflow's existing preview or disposition, excludes immaterial
+  restoration from Stage 2 reapplication, and adds no form, receipt, artifact,
+  state, stage, or approval.
+- **Coherence:** Focused tests passed 19/19; the complete source suite passed
+  215/216 with one inherited managed-template word-count failure outside the
+  changed paths. Strict OpenSpec validation and archive applicability remain
+  sound for exactly three modified capabilities.
+- **Stage 2 result:** No material finding. The corrected delivery is stable and
+  ready for the two existing Human Acceptance decisions. Neither is inferred
+  from instruction fixtures or this bounded review.
