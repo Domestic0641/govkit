@@ -236,3 +236,71 @@ confirmed that no shared-standard or plan artifact changed, and reran the
 --check`. The correction resolves `CR5C-H-01`; the known unrelated managed-
 kernel word-count failure remains unchanged. The reviewed correction is stable
 and Item 5C is acceptance-ready at `fc56ac9`.
+
+## Human Acceptance disposition from the first post-delivery plan
+
+The owner directed truthful waivers for both remaining Human Acceptance
+decisions after reviewing the first qualifying post-delivery substantive plan,
+`preserve-reviewed-checkpoints-and-trial-isolated-change-work`, its Git history,
+and its local Codex session records. A waiver records the observed result and
+limitation; it is not a pass.
+
+### Human Acceptance 1: A post-delivery first plan reaches meaningful independent review
+
+**Result: waived; the complete expected result was contradicted.** The Item 7
+initiation session reported all four required planning artifacts complete,
+seven capability deltas, and a delivery-only task ledger before the plan was
+sent to independent review. The plan contained its Documentation Plan and
+Evidence and Acceptance Plan in their canonical artifacts, used full labels,
+and produced no review finding for missing or misplaced required sections,
+shorthand labels, composite delivery tasks, or later-lifecycle work in the
+delivery ledger. Those behaviors are supported within this one observed run.
+
+The delta-reconciliation behavior did not succeed. Independent Plan Review at
+published checkpoint `7a06d600bf7ba6b5d8f7ddb4b5e0f944eb65e8e8` found that
+the plan changed the accepted checkpoint contract without a corresponding
+`governed-review` delta. The omission left contradictory accepted and proposed
+requirements in force. The correction later added
+`specs/governed-review/spec.md` at `b87a34541b18e3499b4827e97dd6d202e86149ba`.
+Change Review also found that the carried Plan Review modification contained
+overlapping scenarios with incompatible Stage 1 behavior. These are direct
+counterexamples to the expected result that intended delta operations are
+reconciled with accepted owners and scenarios before independent review.
+
+The observed first plan therefore supports two of the three planned defect
+boundaries—required-object placement and a coherent delivery-only ledger—but
+contradicts the accepted-owner and scenario-reconciliation boundary. No other
+post-delivery first-plan run was inspected, and this one run does not establish
+a general incidence rate or universal producer behavior.
+
+### Human Acceptance 2: The producer checks improve review focus without adding ceremony
+
+**Result: waived; partially supported and inconclusive.** The delivered control
+added no artifact, lifecycle stage, service, schema, semantic classifier, task
+manager, or persistent state. Independent Plan Review concentrated much of its
+assessment on consequential checkpoint, integration, and resumption decisions,
+and it did not spend review effort correcting section placement or the task
+ledger. Those observations support the intended lightweight architecture and
+some improvement in review focus.
+
+The same review still had to discover and correct an omitted accepted
+requirement owner, and later review found an incompatible carried scenario.
+No controlled before-and-after comparison or separate owner decision
+establishes that reviewer or owner intervention was materially reduced. The
+observed value claim is therefore inconclusive rather than passed.
+
+### Related but separate completed-glob limitation
+
+After Plan Review found the missing `governed-review` delta and the owner
+approved its correction, the installed OpenSpec 1.8.0 Update workflow refused
+to create the new file beneath the already-completed `specs/**/*.md` artifact.
+The owner had to waive that one-file workflow restriction before the correction
+could proceed. This was a downstream correction-route limitation, not the cause
+of the first plan's omission. It is preserved separately by the active
+`allow-new-files-in-completed-glob-artifacts` improvement packet.
+
+The upstream producer false pass—declaring delta reconciliation complete while
+an affected accepted owner was absent—requires a separate improvement proposal.
+The proposal may reuse the Item 7 Git and session evidence but must not merge
+the two defects or imply that a creation-capable Update route would prevent the
+original planning failure.
