@@ -310,3 +310,34 @@ The corrected plan is coherent, archive-applicable, aligned with Roadmap Item
 7, and Apply-ready under Plan Review. This stability result grants no Change
 Execute, publication, settings, acceptance, integration, cleanup, completion,
 archive, or roadmap-transition authority.
+
+## Change Review correction admission
+
+- **Source:** External owner-operated Change Review Stage 1 at published
+  delivery `3a21423039907a3d057d2b1d018a7eff070e3543`, followed by presiding
+  Stage 2 verification and owner approval.
+- **Implemented plan finding:** `CR7-03`. The carried generic `First complete
+  plan arrives` scenario overlapped the more specific Verification-tier and
+  higher-rigor scenarios and required isolated Stage 1 where the reviewed
+  contract and implementation require bounded Stage 1. OpenSpec's supported
+  archive contract requires a `MODIFIED` requirement to retain accepted
+  scenario names, so the generic scenario now explicitly applies only when
+  proportional factors select Focused, Deep, or Adversarial rigor. The
+  specific Verification-tier scenario remains controlling.
+- **Preserved protected meaning:** Verification-tier first plans stay
+  context-integrated; Focused, Deep, and Adversarial first or effectively-new
+  plans may use one isolated read-only Stage 1. Plan Review remains the owner of
+  Preflight, rigor, mode, and stability.
+- **Delivery correction tasks:** Add lifecycle-local invocation timing without
+  copying Git mechanics; restore the latest-frame selector; strengthen focused
+  proof; correct contradicted evidence; and record terminal validation against
+  the corrected delivery checkpoint.
+- **Evidence impact:** The Git-mechanics fixtures remain valid. Thin-consumer
+  invocation and exact-checkpoint evidence are invalidated and must be repeated.
+  Human Acceptance remains pending.
+- **Roadmap impact:** None. The correction completes the approved Item 7 design
+  and changes no objective, sequence, dependency, status, or pointer.
+- **Authority and route:** The owner approved `CR7-01` through `CR7-04` and the
+  sequence Change Update -> Plan Review -> Change Execute -> Change Review.
+  No publication, acceptance, completion, integration, cleanup, archive, or
+  roadmap-transition effect is authorized.

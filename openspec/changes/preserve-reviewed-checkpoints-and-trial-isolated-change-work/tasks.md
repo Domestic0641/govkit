@@ -47,3 +47,10 @@
 - [x] 6.1 Reconcile the eight accepted capability specifications, including `governed-review` and directly affected Plan Review and Completion requirements, with each delta's complete requirement/scenario set and intended archive effect, then run strict OpenSpec validation.
 - [x] 6.2 Run focused policy, footer, worktree, integration, cleanup, recovery, documentation-link, and generated-distribution checks; run broader suites only for named shared assumptions invalidated by the implementation.
 - [x] 6.3 Run distribution inventory/fidelity validation and `git diff --check`, inspect every changed path and staged diff, and prepare the stable Automated Evidence and Human Acceptance evidence locations without performing review, acceptance, completion, archive, roadmap transition, push, merge, settings change, or historical cleanup tasks.
+
+## 7. Change Review correction
+
+- [ ] 7.1 Add lifecycle-specific lineage invocation timing, inputs, consequences, authority, and stops to Initiate, Plan Review, Update, Change Review, and Completion while leaving common Git mechanics in Operations.
+- [ ] 7.2 Restore the latest-frame selector in the managed `AGENTS.md` kernel and its synchronized template.
+- [ ] 7.3 Reconcile the stale generic Plan Review scenario so Verification-tier first plans remain context-integrated and higher-rigor first plans may use isolated Stage 1.
+- [ ] 7.4 Strengthen focused thin-consumer proof, correct the overbroad evidence claim, and record the final exact-checkpoint distribution, link, scope, test, strict OpenSpec, and diff-check results.

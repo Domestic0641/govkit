@@ -92,7 +92,7 @@ procedure rather than copy it into the skill.
 - **THEN** the Operations protocol exposes the mismatch and Plan Review records a blocking plan defect and routes the exact delta correction before declaring the plan stable
 
 #### Scenario: First complete plan arrives
-- **WHEN** Change Initiate checkpoints its first complete Apply-ready plan
+- **WHEN** Change Initiate checkpoints its first complete Apply-ready plan and proportional factors select Focused, Deep, or Adversarial rigor
 - **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
 
 ## ADDED Requirements
