@@ -122,7 +122,13 @@ normative. Every target was reconciled; no meaning ambiguity remains.
 
 ## Human Acceptance 2: Guide makes configuration and recovery decisions clear
 
-**Result: pending.** Change Review must present the planned owner walkthrough.
+**Result: passed.** After the reviewed technical result, Change Review walked
+the owner through the canonical guide's required, recommended, and optional
+configuration; publication-policy choices, location, persistence, and separate
+authority; Codex, Pi, and Paseo workspace roles; and dirty, ambiguous, cleanup,
+remote-deletion, and recovery decisions. The owner explicitly responded
+`accept HA2`. This records the owner observation and does not infer HA1,
+credentials, publication authority, or completion.
 
 ## Owner-walkthrough correction evidence
 
@@ -268,4 +274,5 @@ Originating bounded Change Review verified exact clean delivery successor
 `bd8d811`. `CR7-12` is resolved: the assertion now permits only the required
 `before` timing. Focused tests pass 12/12, the complete suite passes 232/232,
 generated qualification projection checks and strict OpenSpec validation pass,
-and `git diff --check` is clean. Human Acceptance 1 and 2 remain pending.
+and `git diff --check` is clean. Human Acceptance 1 remains pending; Human
+Acceptance 2 subsequently passed by explicit owner observation.

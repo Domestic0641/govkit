@@ -237,5 +237,6 @@ presented after technical stability.
 - **Validation:** Focused tests pass 12/12, the complete suite passes 232/232,
   generated qualification projection checks and strict OpenSpec validation
   pass, and `git diff --check` is clean.
-- **Acceptance status:** Technical review is stable. Human Acceptance 1 and 2
-  remain pending; no waiver is inferred.
+- **Acceptance status:** Technical review is stable. Human Acceptance 2 passed
+  after the guide walkthrough by explicit owner response `accept HA2`. Human
+  Acceptance 1 remains pending; no waiver or completion is inferred.
