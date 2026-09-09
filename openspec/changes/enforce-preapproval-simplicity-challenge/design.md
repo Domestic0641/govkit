@@ -17,7 +17,7 @@ mechanism.
 
 - Turn the existing objective-preservation and minimum-sufficiency rule into a
   concrete decision pattern with observable lifecycle consequences.
-- Keep one canonical decision model and four authority-correct thin consumers.
+- Keep one canonical decision model and five authority-correct thin consumers.
 - Detect both overbroad outcomes and overbuilt plans or implementations while
   retaining complexity necessary for complete, safe, truthful delivery.
 - Prove negative and positive behavior at producer and independent-review
@@ -62,9 +62,15 @@ ceremony and fixed surface without ensuring a credible baseline.
 ### 2. Lifecycle consumers remain thin and authority-specific
 
 - Change Initiate runs the complete planning comparison before protected
-  confirmation and repeats the affected comparison after material expansion.
+  confirmation, emits its brief result in the protected preview, and repeats
+  the affected comparison after material expansion.
 - Plan Review independently challenges the producer result, including vacuous
-  alternatives and later-item absorption.
+  alternatives and later-item absorption. If Stage 2 accepts a material plan
+  change, it reapplies and emits the affected comparison before authorizing the
+  correction.
+- Improvement Capture runs the proportional comparison before exact capture
+  approval, emits the result with the proposed capture, and repeats the affected
+  comparison after material expansion.
 - Change Execute compares material implementation decisions only with the
   reviewed plan. It can simplify implementation but cannot reopen planning.
 - Change Review remains read-only, compares delivery with objective and plan,
@@ -76,6 +82,11 @@ different inputs, authority, and consequences. A skill would centralize
 lifecycle-specific policy or become a shallow link wrapper. Reconsider only if
 implementation exposes unavoidable duplication of one identical executable
 producer operation.
+
+Each workflow shows the result in its existing preview or review record. The
+result is not a receipt, worksheet, new artifact, or proof of independent
+agreement. Empty categories may be omitted, but a bare claim that the
+procedure ran is insufficient.
 
 ### 3. Baselines must be credible and complete
 
@@ -99,12 +110,13 @@ meaning; later durable planning prose receives its existing rewrite pass.
 Execute and Review retain their existing rewrite timing without using rewrite
 as proof that the selected work is minimal.
 
-### 5. Two deltas state newly explicit observable behavior
+### 5. Three deltas state newly explicit observable behavior
 
 Accepted specifications already contain the broad Item 5 responsibilities.
-Direct comparison shows two observable gaps: credible baselines and
-reapplication in initiation, plus an explicit non-vacuous independent planning
-review. Execute and Change Review already require minimum-sufficient delivery,
+Direct comparison shows three observable gaps: credible baselines and an
+emitted result in initiation; non-vacuous independent planning review and an
+emitted Stage 2 reapplication; and an emitted Improvement Capture comparison
+with reapplication after material expansion. Execute and Change Review already require minimum-sufficient delivery,
 cumulative reconsideration, objective/plan comparison, necessary-complexity
 preservation, and correction routing. Their operational instructions may be
 made more reliable, but duplicate accepted requirements would add drift rather
@@ -116,11 +128,12 @@ do not create further capabilities.
 | Surface | Audience and need | Owner / action | Proof |
 | --- | --- | --- | --- |
 | Minimum-sufficiency decision model | Agents choosing or challenging governed work | `.openspec-kit/standards/change-boundaries.md` — update as canonical owner | Semantic comparison, link/anchor checks, negative and positive fixtures |
-| Initiation invocation | Agents preparing protected planning meaning | `.agents/skills/osgk-change-initiate/SKILL.md` — thin update | Narrow restoration and roadmap-boundary fixtures; real-use initiation record |
-| Independent planning challenge | Plan reviewers | `.agents/skills/osgk-plan-review/SKILL.md` — thin update | Vacuous-alternative and necessary-complexity review cases |
+| Initiation invocation | Agents preparing protected planning meaning | `.agents/skills/osgk-change-initiate/SKILL.md` — thin update, including the emitted reconciliation before confirmation | Narrow restoration and roadmap-boundary fixtures; real-use initiation record |
+| Independent planning challenge | Plan reviewers | `.agents/skills/osgk-plan-review/SKILL.md` — thin update, including emitted Stage 2 reapplication after accepted material change | Vacuous-alternative, material-correction, and necessary-complexity review cases |
+| Improvement capture invocation | Agents investigating and presenting improvement proposals | `.agents/skills/osgk-improvement-capture/SKILL.md` — thin timing, emitted-result, and reapplication update | Capture timing and bare-claim rejection fixtures |
 | Implementation challenge | Executing agents | `.agents/skills/osgk-change-execute/SKILL.md` — thin update | Smaller-boundary and required-coordination cases; one real decision record |
 | Delivered-result challenge | Change reviewers | `.agents/skills/osgk-change-review/SKILL.md` — thin update | Passing-tests overbuild and necessary-complexity cases; review routing record |
-| Accepted contracts | Maintainers and installed consumers | `change-initiation` and `plan-review` delta paths — modify; `change-execution` and `change-review` — no delta | Direct accepted-requirement comparison, strict validation, archive rehearsal where useful |
+| Accepted contracts | Maintainers and installed consumers | `change-initiation`, `plan-review`, and `improvement-reporting` delta paths — modify; `change-execution` and `change-review` — no delta | Direct accepted-requirement comparison, strict validation, archive rehearsal |
 | Owner guidance and navigation | Maintainers and users | Assess directly affected existing guides, generated copies, maps, and links; update only stale behavior or navigation | Documentation journey, synchronization, distribution, and link checks |
 | Historical and unrelated material | Historical readers and other objectives | No change | Scoped diff and link checks |
 
@@ -142,10 +155,11 @@ composition but cannot substitute for minimum-sufficiency acceptance.
 ## Risks / Trade-offs
 
 - **Ceremonial compliance survives new wording** → Require credible complete
-  baselines, material reconciliation, negative/positive fixtures, and real-use
-  observations rather than a bare “already minimal” conclusion.
+  baselines, an emitted material reconciliation at the decision point,
+  negative/positive fixtures, and real-use observations rather than a bare
+  “already minimal” conclusion.
 - **The correction becomes its own complexity framework** → Keep one standard
-  owner, four thin consumers, and the explicit no-new-skill and no-new-state
+  owner, five thin consumers, and the explicit no-new-skill and no-new-state
   boundaries.
 - **Simplicity removes necessary safeguards** → Require a complete baseline and
   positive cases that retain correctness, safety, recovery, compatibility,
@@ -153,7 +167,7 @@ composition but cannot substitute for minimum-sufficiency acceptance.
 - **Lifecycle authority blurs** → State each consumer's allowed action and use
   the existing Update/review routes for plan-changing discoveries.
 - **Specification deltas restate existing behavior too broadly** → Modify only
-  the two accepted requirements with demonstrated gaps, preserve every
+  the three accepted requirements with demonstrated gaps, preserve every
   accepted scenario, and verify archive applicability directly.
 - **Item 5A completion changes accepted contracts** → Recheck its archived
   result and current accepted specifications before Item 5B execution.
@@ -162,7 +176,7 @@ composition but cannot substitute for minimum-sufficiency acceptance.
 
 1. Verify Item 5A completion and freeze accepted Item 5 behavior, affected
    instructions, tests, generated copies, and current baselines before editing.
-2. Strengthen Change Boundaries, then update the four thin lifecycle consumers
+2. Strengthen Change Boundaries, then update the five thin lifecycle consumers
    and only directly affected guidance or generated copies.
 3. Add focused negative and positive fixtures alongside the behavior they
    protect; record genuine lifecycle observations when the relevant decisions

@@ -10,6 +10,8 @@ The review SHALL identify credible simpler outcomes or approaches and compare th
 
 Review SHALL inspect the producer's comparison and evidence rather than repeat the producer step as a substitute. A bare conclusion that a plan is already minimal, alternatives that are all obviously incomplete, or comparison only with an obviously larger service, database, framework, registry, or platform SHALL NOT establish minimum sufficiency. Review SHALL reject later-item or independently optional work absorbed without the required comparison and consequence assessment. Every retained material addition beyond a credible minimum-complete baseline SHALL have a concrete current justification in the outcome, safeguards, delivery, compatibility, migration, recovery, documentation, or truthful proof.
 
+When Stage 2 accepts feedback or a correction that materially changes protected plan meaning, it SHALL reapply the affected objective/outcome or outcome/plan comparison before authorizing correction. Its disposition SHALL emit the resulting baseline, material difference, removed or routed work, and justification for retained complexity. It MAY omit categories with no material result. Immaterial wording repair or restoration of already-reviewed meaning does not trigger reapplication. A bare assertion that the corrected plan remains minimal SHALL NOT satisfy a triggered comparison.
+
 #### Scenario: A simpler complete approach exists
 - **WHEN** a credible approach delivers the same settled outcome with less complexity or risk and preserves required closure and proof
 - **THEN** Plan Review records the alternative as a material finding and routes any accepted plan correction through Change Update
@@ -45,3 +47,7 @@ Review SHALL inspect the producer's comparison and evidence rather than repeat t
 #### Scenario: Retained complexity has a concrete current basis
 - **WHEN** a material plan element is traceable to the current outcome, a necessary safeguard, delivery, compatibility, migration, recovery, documentation, or truthful proof
 - **THEN** Plan Review preserves it and does not treat fewer files, tasks, tests, or components as sufficient by itself
+
+#### Scenario: Stage 2 accepts a material plan change
+- **WHEN** Stage 2 accepts feedback or a correction that materially changes protected plan meaning
+- **THEN** it reapplies and emits the affected minimum-sufficiency comparison before authorizing Change Update

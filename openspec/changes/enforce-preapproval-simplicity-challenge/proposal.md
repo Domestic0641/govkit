@@ -24,9 +24,17 @@ Plan Review. That confirmation grants planning only.
 
 - Make Change Initiate establish credible smallest-complete outcome and plan
   baselines, compare material differences, reconcile each addition, and repeat
-  the relevant comparison after material expansion before confirmation.
+  the relevant comparison after material expansion. Before confirmation, make
+  the result visible: name the baselines, material differences, removed or
+  routed work, and concrete reasons for retained complexity. A bare completion
+  claim is insufficient.
 - Make Plan Review independently reject objective drift, vacuous alternatives,
   later-item absorption, and complexity without a concrete current reason.
+  When Stage 2 accepts a material plan change, require it to reapply and emit
+  the affected comparison before it authorizes correction.
+- Before Improvement Capture requests exact capture approval, make it run and
+  show the proportional comparison. Repeat the affected comparison after the
+  proposed improvement outcome or recommendation expands materially.
 - Make Change Execute challenge material implementation machinery against the
   stable reviewed plan, remove unnecessary complexity, and route plan-changing
   complexity through the existing correction sequence.
@@ -52,6 +60,7 @@ None.
 
 - `change-initiation`: Require credible complete baselines, material-difference reconciliation, and reapplication after material planning expansion.
 - `plan-review`: Reject vacuous minimum-sufficiency claims and require concrete justification for retained current-plan complexity.
+- `improvement-reporting`: Require Improvement Capture to show its proportional minimum-sufficiency result before exact capture approval and repeat the affected comparison after material expansion.
 
 Change Execute and Change Review retain lifecycle responsibility, but their
 accepted specifications already require the intended behavior. Their thin
@@ -64,13 +73,13 @@ behavioral requirements.
 
 #### Automated Evidence 1: Canonical ownership and thin lifecycle routing are preserved
 
-- **Check:** Inspect Change Boundaries, the four lifecycle skills, their direct links, and focused ownership tests.
-- **Expected result:** One complete minimum-sufficiency procedure remains in Change Boundaries; Initiate, Plan Review, Execute, and Change Review contain only authority-correct triggers, actions, consequences, and routes.
+- **Check:** Inspect Change Boundaries, the five lifecycle skills, their direct links, and focused ownership tests.
+- **Expected result:** One complete minimum-sufficiency procedure remains in Change Boundaries; Initiate, Plan Review, Improvement Capture, Execute, and Change Review contain only authority-correct triggers, actions, consequences, and routes.
 
 #### Automated Evidence 2: Planning regression fixtures protect the instruction contract
 
-- **Check:** Run focused fixtures for the narrow accepted-behavior case, roadmap-boundary case, and necessary-complexity case.
-- **Expected result:** The published instruction contract requires credible complete baselines, rejects incomplete or oversized comparison substitutes, routes later-item work, and retains concretely necessary complexity. The result claims instruction-contract coverage, not universal agent behavior.
+- **Check:** Run focused fixtures for the narrow accepted-behavior case, roadmap-boundary case, necessary-complexity case, Stage 2 material-correction case, and Improvement Capture timing, bare-claim, and material-expansion cases.
+- **Expected result:** The published instruction contracts require credible complete baselines and visible results at the three corrected decision points, reject incomplete, oversized, or bare comparison substitutes, route unsupported work, reapply after material expansion, and retain concretely necessary complexity without adding an artifact or approval. The result claims instruction-contract coverage, not universal agent behavior.
 
 #### Automated Evidence 3: Execution regression fixtures protect the instruction contract
 
@@ -85,7 +94,7 @@ behavioral requirements.
 #### Automated Evidence 5: Specifications and repository integration remain coherent
 
 - **Check:** Run direct accepted-requirement comparison, OpenSpec Show and strict validation, archive-applicability rehearsal where useful, focused and complete tests, generated/managed synchronization, documentation links, distribution checks, and `git diff --check`.
-- **Expected result:** Only the two demonstrated specification modifications remain; all planned integrations pass or retain an explicit bounded baseline limitation.
+- **Expected result:** Exactly three demonstrated specification modifications remain, preserve every accepted scenario, and apply coherently on archive; all planned integrations pass or retain an explicit bounded baseline limitation.
 
 ### Human Acceptance
 
@@ -104,7 +113,7 @@ behavioral requirements.
 ## Impact
 
 The likely implementation surface is
-`.openspec-kit/standards/change-boundaries.md`, the four lifecycle skills named
+`.openspec-kit/standards/change-boundaries.md`, the five lifecycle skills named
 above, their directly affected generated or distributed copies, focused
 fixtures and tests, and existing owner-facing guidance only where its journey
 would otherwise become inaccurate. The change adds no skill, lifecycle stage,

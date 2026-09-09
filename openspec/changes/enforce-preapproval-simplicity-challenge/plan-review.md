@@ -98,3 +98,129 @@ PR5B-01 through PR5B-04 are resolved, no new material finding remains, and the
 corrected plan is stable. The approved bounded pointer update may now record
 the stable lifecycle position. No additional internal or external reviewer is
 dispatched.
+
+## Owner correction after delivery review
+
+The owner clarified that the approved observable-result correction belongs to
+this still-active Item 5B change rather than a separate improvement packet and
+directed that correction now. The correction preserves the Item 5B outcome and
+canonical Change Boundaries procedure while adding three missing thin
+invocations: an emitted Change Initiate result before protected confirmation,
+an emitted Stage 2 reapplication before authorization of a material plan
+change, and an emitted Improvement Capture result before exact capture
+approval. It adds no new outcome, skill, stage, approval, form, receipt, or
+roadmap effect.
+
+Change Update is authorized to revise the existing proposal, design,
+`change-initiation` and `plan-review` deltas, tasks, and this record, then return
+the corrected plan automatically to Plan Review. Stable review is required
+before Change Execute may remediate the delivered instructions, fixtures, and
+evidence and return them to the originating Change Review. Both existing Human
+Acceptance obligations remain pending.
+
+## Focused review of the observable-result correction
+
+- **Entry:** Automatic Change Update handoff at `9097c97`.
+- **Coverage and rigor:** Effectively-new bounded correction; isolated Focused
+  Stage 1 with presiding local Preflight and Stage 2.
+- **Local checks:** Exact OpenSpec 1.8.0 admission, structured Status and Show,
+  strict validation, focused contract tests, and `git diff --check` passed.
+
+### PR5B-R1 — Evidence and implementation scope omit Improvement Capture
+
+- **Severity:** Blocking.
+- **Assessment:** Accepted. The canonical Evidence and Acceptance Plan and
+  Impact still describe four consumers and do not require proof of Capture's
+  timing, emitted result, material-expansion reapplication, or no-new-artifact
+  boundary.
+- **Required correction:** Reconcile the proposal evidence plan and Impact with
+  the five-consumer design and tasks. Preserve the two existing genuine-use
+  Human Acceptance obligations.
+
+### PR5B-R2 — Improvement Capture's accepted contract is undispositioned
+
+- **Severity:** Blocking.
+- **Assessment:** Accepted. `openspec/specs/improvement-reporting/spec.md` owns
+  Improvement Capture review and confirmation behavior, but it does
+  not explicitly require the new emitted baseline, material-difference,
+  removed-or-routed-work, and retained-complexity result or reapplication after
+  material expansion.
+- **Required correction:** Add a complete `MODIFIED` delta for the owning
+  `improvement-reporting` requirement, preserving every accepted scenario and
+  adding only the observable-result and reapplication behavior. Update the
+  proposal, design, tasks, and proof plan for three coherent modified
+  capabilities and rehearse archive applicability.
+- **Blocker:** The installed `openspec-update-change` workflow forbids creating
+  a new file under an already-complete glob artifact. The required owning delta
+  does not currently exist, so Change Update cannot apply this correction
+  without an exact owner waiver of that repository-required prerequisite.
+
+### Stage 2 minimum-sufficiency reconciliation
+
+- **Objective and baseline:** Complete Item 5B by showing the existing
+  procedure's result at the three missing decision points. The smallest complete plan
+  changes three thin consumers, their three owning accepted contracts, focused
+  fixtures, and existing evidence; it adds no new workflow or durable result
+  type.
+- **Material difference:** The first correction correctly covers Change
+  Initiate and Plan Review but treats Improvement Capture as instruction-only.
+  That would make mandatory accepted behavior diverge from its canonical
+  capability contract.
+- **Removed or routed work:** No new improvement packet, skill, stage, approval,
+  form, receipt, roadmap item, or acceptance obligation is retained. The
+  Improvement Capture behavior remains inside Item 5B but must be routed to its
+  owning `improvement-reporting` delta.
+- **Retained complexity:** One additional modified requirement and its focused
+  proof are necessary for truthful archive applicability and canonical
+  ownership; omitting them would leave the corrected outcome incomplete.
+
+The corrected plan is not stable while PR5B-R1 and PR5B-R2 remain open. No
+implementation remediation or Human Acceptance decision is authorized from
+this review state.
+
+## Change Update correction for PR5B-R1 and PR5B-R2
+
+The owner waived the completed-glob new-file restriction only for the required
+`improvement-reporting` delta. Change Update added that complete modified
+requirement, preserving every accepted scenario and adding only Capture's
+emitted result and material-expansion reapplication. The proposal now covers
+all five consumers, the three corrected decision points, exactly three
+modified capability contracts, archive applicability, and the no-new-artifact
+and no-new-approval boundaries. Design and tasks now agree with those owners
+and proof obligations.
+
+The correction removes no required behavior and adds no outcome, skill, stage,
+approval, form, receipt, roadmap effect, or Human Acceptance obligation. It
+returns automatically to bounded Plan Review; PR5B-R1 and PR5B-R2 remain open
+until that recheck verifies the corrected plan and archive applicability.
+
+## Bounded correction recheck
+
+- **PR5B-R1:** Resolved. The proposal's evidence plan and Impact now cover all
+  five consumers and explicitly prove Capture timing, visible output, bare-
+  claim rejection, material-expansion reapplication, and the no-new-artifact
+  and no-new-approval boundaries.
+- **PR5B-R2:** Resolved after one residual proposal classification correction.
+  The complete `improvement-reporting` modification preserves the accepted
+  requirement and all seven existing scenarios, adds only the requested
+  emitted-result paragraph and two scenarios, and is now named consistently in
+  proposal, design, tasks, and structured OpenSpec output.
+- **Archive applicability:** A disposable rehearsal applied exactly three
+  modified capabilities and no additions, removals, or renames; all 21
+  resulting specifications validated strictly.
+- **Plan result:** The corrected plan is complete, aligned with Item 5B, and
+  stable for Change Execute remediation. Both existing Human Acceptance
+  obligations remain pending and are not inferred by this review.
+
+## Execute-entry coherence correction
+
+Reading every Apply context file exposed two stale pre-correction statements:
+the design risk still counted two modified requirements, and the completed
+baseline tasks did not identify their four-consumer inventory as the original
+freeze. Change Update corrected the count to three and labeled those completed
+tasks as original baseline evidence preserved for Task 8. No requirement,
+implementation scope, proof obligation, or roadmap meaning changed.
+
+Bounded Plan Review verified the corrected count against structured OpenSpec's
+three modified capabilities and confirmed that the historical task labels and
+current Task 8 scope are now coherent. The plan remains stable for execution.

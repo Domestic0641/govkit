@@ -1,8 +1,8 @@
 ## 1. Requalify and freeze the delivery baseline
 
 - [x] 1.1 Verify the completed Item 5A archive and accepted result; verify the Item 5B roadmap relationship, reviewed plan checkpoint, branch/worktree overlap, exact OpenSpec 1.8.0 admission, and implementation authority.
-- [x] 1.2 Inventory accepted requirements and scenarios for `change-initiation`, `plan-review`, `change-execution`, and `change-review`; preserve the two reviewed modifications and record why Execute and Change Review require no delta.
-- [x] 1.3 Freeze the current Change Boundaries rule, four lifecycle invocations, generated/distributed copies, relevant guidance, focused test results, complete-suite result, links, and distribution state in `evidence.md`.
+- [x] 1.2 Inventory the original accepted requirements and scenarios for `change-initiation`, `plan-review`, `change-execution`, and `change-review`; preserve the original two reviewed modifications and record why Execute and Change Review require no delta. Task 8 owns the later `improvement-reporting` correction.
+- [x] 1.3 Freeze the original Change Boundaries rule, four lifecycle invocations, generated/distributed copies, relevant guidance, focused test results, complete-suite result, links, and distribution state in `evidence.md`; preserve that evidence as the pre-correction baseline for Task 8.
 
 ## 2. Strengthen the canonical decision model
 
@@ -43,3 +43,11 @@
 - [x] 7.2 Record one genuine material Change Execute comparison that removes unnecessary complexity or retains necessary complexity for a concrete plan-relative reason; do not manufacture architecture solely for evidence.
 - [x] 7.3 Run strict OpenSpec validation, direct delta/archive-applicability comparison, focused behavioral tests, complete source suite, documentation/link checks, managed/generated synchronization, distribution checks, and `git diff --check`; disposition every result and limitation in `evidence.md`.
 - [x] 7.4 Stabilize the complete delivery checkpoint and hand it automatically to Change Review with all Automated Evidence results recorded and both Human Acceptance obligations preserved but not performed or inferred.
+
+## 8. Emit minimum-sufficiency results at the remaining decision points
+
+- [ ] 8.1 Update Change Initiate so its existing protected preview emits the credible outcome and plan baselines, material differences, removed or routed work, and concrete reasons for retained complexity; permit omission of empty categories but reject a bare completion claim.
+- [ ] 8.2 Update Plan Review so Stage 2 reapplies and emits the affected comparison before authorizing a material plan correction, without triggering ceremony for immaterial wording repair or restoration of already-reviewed meaning.
+- [ ] 8.3 Update Improvement Capture and its complete owning `improvement-reporting` requirement so the existing capture preview emits the proportional comparison before exact capture approval and repeats the affected comparison after material expansion, without adding a new packet type, form, receipt, lifecycle stage, or approval.
+- [ ] 8.4 Extend focused negative and positive fixtures for all three invocations, apply same-context rewrite to materially revised durable prose, and rerun strict OpenSpec, focused, documentation, distribution, and diff checks.
+- [ ] 8.5 Reconcile delivery evidence and return the corrected implementation to the originating Change Review with both Human Acceptance obligations still pending unless genuinely observed.
