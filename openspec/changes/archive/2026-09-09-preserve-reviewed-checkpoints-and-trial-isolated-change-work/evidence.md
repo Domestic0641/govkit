@@ -358,3 +358,11 @@ repository suite passed after linking the existing project dependencies for
 validation. `git diff --check` passed. The temporary dependency link is removed
 during cleanup. No push, remote deletion, settings change, publication, or
 release occurred.
+
+The dedicated integration worktree and its temporary dependency link were
+removed, and the primary workspace now has clean `main` checked out. Ordinary
+non-force deletion of the local governed branch was refused because recovery
+evidence checkpoint `fdc818d` is not an ancestor of `main`, even though its
+material recovery facts are preserved in this integrated record. The branch is
+therefore retained; no force deletion or remote deletion was attempted. Local
+`main` contains the completed result and remains unpublished.
