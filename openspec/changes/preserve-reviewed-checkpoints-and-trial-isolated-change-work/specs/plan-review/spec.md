@@ -3,11 +3,21 @@
 ### Requirement: Plan Review owns every complete-plan mutation gate
 
 Plan Review SHALL automatically receive the first complete plan from Change
-Initiate and every later complete-plan mutation from Change Update. It SHALL
-run Preflight from the result and its verified review-scope packet, establish
-the plan-specific review baseline, calibrate proportional rigor, select
-isolated or bounded Stage 1, complete both review stages, and return only a
-stable plan, exact correction route, owner decision, or requalification.
+Initiate and every later complete-plan mutation from Change Update. Preflight
+SHALL independently reconcile the schema-reported artifacts before substantive
+assessment, rigor selection, or isolated Stage 1 packet dispatch. It SHALL
+verify canonical required-section placement and full stable labels, planned
+delta operations against their accepted requirement owners and complete
+scenario sets through the canonical archive-applicability protocol, and a
+task ledger whose checkboxes represent coherent delivery-only work. A failure
+SHALL block stability and isolated dispatch; an incomplete first plan SHALL
+return to Change Initiate, while a complete-plan correction SHALL route through
+Change Update.
+
+After that reconciliation, Plan Review SHALL establish the plan-specific
+review baseline, calibrate proportional rigor, select isolated or bounded
+Stage 1, complete both review stages, and return only a stable plan, exact
+correction route, owner decision, or requalification.
 
 Eligible human Feedback, Direction, comments, or a review request concerning a
 complete plan SHALL be an explicit Plan Review entry and SHALL enter Stage 2
@@ -50,6 +60,18 @@ continuation policy separately and SHALL NOT infer either from plan stability.
 - **WHEN** a correction follows substantive review, publication, dependency, or another reliance on the plan checkpoint
 - **THEN** the checkpoint remains unchanged and all remaining corrections converge in one explicitly linked successor commit
 
+#### Scenario: First-plan boundary is incomplete
+- **WHEN** a first plan has a missing, duplicate, misplaced, unreadable, or
+  shorthand-labeled required planning object, an unreconciled delta operation,
+  a materially composite task checkbox, or later lifecycle work in `tasks.md`
+- **THEN** Plan Review blocks substantive review and isolated dispatch and
+  returns the incomplete plan to Change Initiate
+
+#### Scenario: Complete-plan boundary fails after initiation
+- **WHEN** a later complete plan fails the same reconciliation
+- **THEN** Plan Review records the defect and routes the exact correction
+  through Change Update before selecting or dispatching Stage 1
+
 Plan Review Stage 1 SHALL compare every roadmap-linked complete plan with the
 roadmap layer and identify current misalignment, uncertainty, or defects while
 treating the initiated OpenSpec change as canonical for change-layer detail.
@@ -68,11 +90,11 @@ block plan stability on any defect. Plan Review SHALL link that shared
 procedure rather than copy it into the skill.
 
 #### Scenario: Simple first complete plan arrives
-- **WHEN** Change Initiate automatically hands off its first complete Apply-ready plan, Preflight records `new` coverage, and proportional factors select Verification
+- **WHEN** Change Initiate automatically hands off a reconciled first complete Apply-ready plan, Preflight records `new` coverage, and proportional factors select Verification
 - **THEN** Plan Review Preflight selects bounded Stage 1 and dispatches no reviewer
 
 #### Scenario: Higher-rigor first complete plan arrives
-- **WHEN** Change Initiate or Change Update automatically hands off a plan with `new` or `effectively new` coverage and proportional factors select Focused, Deep, or Adversarial rigor
+- **WHEN** Change Initiate or Change Update automatically hands off a reconciled plan with `new` or `effectively new` coverage and proportional factors select Focused, Deep, or Adversarial rigor
 - **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
 
 #### Scenario: Bounded Update returns
@@ -92,8 +114,9 @@ procedure rather than copy it into the skill.
 - **THEN** the Operations protocol exposes the mismatch and Plan Review records a blocking plan defect and routes the exact delta correction before declaring the plan stable
 
 #### Scenario: First complete plan arrives
-- **WHEN** Change Initiate checkpoints its first complete Apply-ready plan and proportional factors select Focused, Deep, or Adversarial rigor
-- **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
+- **WHEN** Change Initiate checkpoints a reconciled first complete Apply-ready plan
+- **THEN** Plan Review Preflight verifies the producer boundary before selecting
+  context-integrated or isolated Stage 1 from the recorded proportional rigor
 
 ## ADDED Requirements
 

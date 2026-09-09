@@ -368,3 +368,22 @@ archive, or roadmap-transition authority.
   Change Execute and then the originating Change Review. Human Acceptance,
   publication, integration, cleanup, completion, archive, and roadmap effects
   remain unauthorized.
+
+## Item 5C completion-drift bounded return
+
+- **Entry:** Automatic return from Change Update during the owner-authorized
+  Item 7 completion sequence.
+- **Baseline:** Reviewed and accepted delivery checkpoint `e697bc1`; current
+  accepted-spec target `e6ba60d` after Item 5C completion.
+- **Coverage and rigor:** Bounded Verification. Only the Plan Review delta and
+  directly affected archive applicability, evidence, and lifecycle records
+  changed; no isolated Stage 1 is warranted.
+- **Finding:** `CR7-13` is resolved. The corrected `MODIFIED` requirement
+  preserves every paragraph and all 11 scenario names from the current
+  accepted owner while retaining Item 7's reviewed lineage semantics.
+- **Archive applicability:** Passed by direct accepted-to-delta comparison and
+  strict validation. `skip_specs` remains false. No other delta owner or
+  delivery claim was invalidated.
+- **Result:** Stable corrected plan. Existing technical review and Human
+  Acceptance dispositions remain applicable. Return to the already authorized
+  Item 7 completion guard; no new implementation or owner decision is needed.

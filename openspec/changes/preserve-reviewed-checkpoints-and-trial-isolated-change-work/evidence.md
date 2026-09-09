@@ -285,3 +285,20 @@ generated qualification projection checks and strict OpenSpec validation pass,
 and `git diff --check` is clean. Human Acceptance 1 was subsequently waived
 with its post-integration observation limitation; Human Acceptance 2 passed by
 explicit owner observation.
+
+## Item 5C completion-drift reconciliation
+
+Completion preflight compared Item 7's deltas with local `main` at `e6ba60d`,
+which contains the completed Item 5C accepted-spec synchronization. The Item 7
+`MODIFIED` Plan Review requirement omitted four newly accepted Item 5C
+scenarios and their producer-boundary reconciliation text. `CR7-13` therefore
+blocked archive before any Item 7 completion mutation.
+
+The owner-authorized completion sequence supplied the narrow correction
+authority. Change Update preserved all 11 accepted scenario names and the Item
+5C reconciliation behavior while retaining Item 7's checkpoint-lineage
+behavior. The change continues to require specifications; `skip_specs` remains
+false. No implementation, acceptance result, roadmap, accepted specification,
+archive, integration, publication, or cleanup effect occurred during the
+correction. Strict selected-change validation and `git diff --check` pass; the
+bounded Plan Review return records the final archive-applicability result.

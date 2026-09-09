@@ -242,3 +242,22 @@ presented after technical stability.
   Acceptance 1 was explicitly waived because ordinary post-integration
   behavior cannot be observed while the change remains unintegrated. The
   waiver is not a pass and does not infer completion.
+
+## CR7-13: Item 5C accepted Plan Review scenarios would be lost at archive
+
+- **Source:** Item 7 completion guard after local completion of roadmap Item
+  5C, comparing Item 7's `MODIFIED` Plan Review delta with accepted checkpoint
+  `e6ba60d`.
+- **Assessment:** Confirmed blocking archive-applicability defect. Item 7's
+  reviewed delta predates Item 5C and omitted Item 5C's producer-boundary
+  reconciliation paragraphs and four scenarios. Archiving it unchanged would
+  silently remove accepted behavior.
+- **Disposition:** Correct within the existing Item 7 plan. Preserve every
+  currently accepted Item 5C paragraph and scenario while retaining Item 7's
+  reviewed checkpoint-lineage wording. This changes no delivered runtime or
+  owner-visible outcome; it restores the intended cumulative accepted-spec
+  effect.
+- **Result:** Resolved through Change Update. Direct scenario inventory now
+  matches all 11 accepted scenario names, Item 7's lineage wording remains,
+  and strict selected-change validation passes. The bounded Plan Review return
+  records final stability separately.
