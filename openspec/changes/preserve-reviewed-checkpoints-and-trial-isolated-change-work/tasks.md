@@ -5,6 +5,7 @@
 - [ ] 1.3 Add the common Git detection-and-adoption procedure using repository/common-dir resolution, branch/detached and `HEAD` inspection, porcelain status, and NUL-delimited stable worktree records; fail closed on duplicate, nested, occupied, dirty, missing, or ambiguous workspace state.
 - [ ] 1.4 Define the exact branch binding facts, deterministic `change/<change-name>` default, state vocabulary, resumption/handoff behavior, and no-registry/no-controller boundary in the shared owner.
 - [ ] 1.5 Define the disposable cross-change composition procedure with exact pinned inputs, non-moving canonical refs, detached-by-default workspace identity, evidence classification, safe cleanup, and dirty/failed/ambiguous retention.
+- [ ] 1.6 Define local-only, publish-on-reliance, and pull-request collaboration policies; explicit-ref push and remote-tip verification; successor publication; divergence refusal; and standing-policy versus per-effect authority without mandatory publication or force push.
 
 ## 2. Lifecycle continuity
 
@@ -13,20 +14,22 @@
 - [ ] 2.3 Update Change Execute to resume the existing bound workspace, exclude unrelated active-checkout state, and apply the Codex, Pi, and Paseo entry rules without creating another branch or worktree.
 - [ ] 2.4 Update Change Review to preserve delivered/reviewed identities and keep remediation and still-required Human Acceptance evidence on the same governed lineage.
 - [ ] 2.5 Update Change Complete to qualify changed-base semantics, create and verify the governed no-fast-forward integration boundary when eligible, and retain rather than auto-resolve conflicts or uncertainty.
-- [ ] 2.6 Update planning, Execute, Review, and Completion contracts for an explicit acceptance-evidence dependency: keep the earlier change unaccepted until the later independently valuable change demonstrates the named criterion, preserve each change's separate lifecycle state, and repeat only invalidated composition checks after a successor.
+- [ ] 2.6 Update planning, Execute, Review, and Completion contracts for a bounded deferred-acceptance observation owned by the earlier change: select a suitable later real change during ordinary qualification, avoid reciprocal dependency machinery, preserve each change's lifecycle state, and repeat only invalidated composition checks after a successor.
 
 ## 3. Footer, cleanup, and recovery
 
 - [ ] 3.1 Add the canonical `Branch` field to every ordinary Governance footer in `.openspec-kit/GOVERNANCE.md`, with exact order, detached/non-Git forms, control-return re-read, location-only meaning, and the unchanged external-handoff exception.
 - [ ] 3.2 Replace copied footer definitions in thin lifecycle consumers with canonical invocation and local value duties; update directly affected generated distribution projections through the repository's supported synchronization path.
 - [ ] 3.3 Implement or document the shared successful-local-cleanup predicates, ordinary worktree removal and merged local-branch deletion, separate remote-deletion authority, and exact dirty/failed/ambiguous recovery report without force cleanup.
+- [ ] 3.4 Add read-only entry/completion disposition inventory, verified policy-authorized remote closure, and dry-run-first stale worktree-record pruning that never substitutes for ordinary worktree removal or branch deletion.
 
 ## 4. Human guide and configuration
 
 - [ ] 4.1 Write one concise canonical guide under `.openspec-kit/docs/` explaining branch/worktree concepts, invisible routine mechanics, full branch lifecycle, preserved integrated history, footer meaning, owner decisions, and retained-state inspection/recovery.
 - [ ] 4.2 Add the compact required/recommended/optional matrix for Git, GitHub merge/protection/automatic deletion, Codex managed/permanent worktrees and Handoff/`.worktreeinclude`, Pi initial cwd and version limits, Paseo origin-based creation/checkout/`paseo.json`/archive, and OSGK's governing layer without tracked secrets or copied credentials.
 - [ ] 4.3 Update the installed-kit README and project documentation index with purpose-bearing links, and keep directly affected agent/human entry points thin and consistent with the canonical owners.
-- [ ] 4.4 Explain optional compatibility trials, declared cross-change acceptance dependencies, disposable composition worktrees, and the fixture-versus-independent-change decision without making the owner administer routine Git.
+- [ ] 4.4 Explain optional compatibility trials, bounded deferred-acceptance observations, disposable composition worktrees, and the fixture-versus-independent-change decision without making the owner administer routine Git.
+- [ ] 4.5 Explain publication modes, exact push points, branch dispositions, remote closure authority, GitHub automatic head-branch deletion, and worktree removal versus stale-record pruning.
 
 ## 5. Focused proof and genuine use
 
@@ -36,7 +39,8 @@
 - [ ] 5.4 Add dirty, untracked, failed, unmerged, branch-in-use, and ambiguous-operation retention cases that verify exact recovery facts and prohibit routine force deletion.
 - [ ] 5.5 Exercise one genuine ordinary linked worktree end to end on Linux, recording repository/worktree/branch/HEAD observations, unrelated-state exclusion, a relied-upon checkpoint and successor, verified no-fast-forward graph, and safe cleanup or honest retained recovery state.
 - [ ] 5.6 Add only the materially different Windows path/locking/removal cases and version-qualified Codex detached/Handoff, Pi initial-cwd, and Paseo origin-based branch-off/checkout/archive cases; preserve unsupported installed-version limitations rather than simulating universal parity.
-- [ ] 5.7 Add focused two-change fixtures for unchanged canonical refs, exact composition provenance, optional compatibility evidence, an outstanding-then-satisfied acceptance dependency, successor-triggered bounded recheck, clean composition cleanup, and dirty/failed/ambiguous retention.
+- [ ] 5.7 Add focused two-change fixtures for unchanged canonical refs, exact composition provenance, optional compatibility evidence, an outstanding-then-satisfied deferred observation, successor-triggered bounded recheck, clean composition cleanup, and dirty/failed/ambiguous retention.
+- [ ] 5.8 Add focused publication and closure fixtures for local-only behavior, reliance-triggered explicit push, successor publication, remote divergence refusal, accepted-policy remote deletion, retained remote state, disposition reconciliation, and dry-run-first stale-record pruning.
 
 ## 6. Specification and release-surface validation
 

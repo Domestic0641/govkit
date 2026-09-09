@@ -30,5 +30,9 @@ external effects requiring their applicable authority.
 - **THEN** Change Complete reports the exact branch, tip, cleanliness, publication state, failed operation, and recovery owner and performs no force deletion
 
 #### Scenario: Acceptance-evidence dependency remains outstanding
-- **WHEN** another change's exact candidate checkpoint has not yet supplied passing evidence for a declared acceptance criterion
-- **THEN** Change Complete does not integrate, complete, or clean up the dependent change and preserves its governed branch and recovery state
+- **WHEN** a later suitable change has not yet supplied passing evidence for the change's bounded deferred-acceptance observation
+- **THEN** Change Complete does not integrate, complete, or clean up the earlier change and preserves its governed branch and recovery state
+
+#### Scenario: Remote branch cleanup is governed
+- **WHEN** local cleanup is eligible and a published governed branch remains
+- **THEN** Change Complete deletes and verifies the exact remote ref only under explicit authority or an accepted repository policy and otherwise records it as retained

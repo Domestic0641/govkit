@@ -18,8 +18,8 @@ change to another workspace.
 - **THEN** Change Review preserves that acceptance result and repeats only the invalidated review or acceptance obligations
 
 #### Scenario: Acceptance depends on a later change's demonstration
-- **WHEN** the stable plan declares that an exact candidate from Change B must demonstrate one acceptance criterion of Change A
-- **THEN** Change Review keeps Change A unaccepted until the recorded composition evidence passes that criterion and does not treat the result as acceptance of Change B
+- **WHEN** Change A's stable plan records a bounded deferred observation that a later suitable change must demonstrate
+- **THEN** Change Review keeps Change A unaccepted until exact composition evidence passes that criterion and does not require a reciprocal dependency or treat the result as acceptance of the later change
 
 #### Scenario: Dependent candidate receives a successor
 - **WHEN** a correction creates a successor to either exact checkpoint used by required composition evidence

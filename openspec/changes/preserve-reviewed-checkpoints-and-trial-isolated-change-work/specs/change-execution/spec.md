@@ -27,5 +27,5 @@ establishes a complete safe mid-session move.
 - **THEN** Execute leaves it untouched and excludes it from staging, validation claims, and the delivery checkpoint
 
 #### Scenario: Execution supplies a declared cross-change trial candidate
-- **WHEN** the stable plan declares that this change participates in optional compatibility evidence or supplies evidence for another change's acceptance criterion
+- **WHEN** the stable plan declares optional compatibility work or ordinary qualification selects this change to satisfy another change's bounded deferred observation
 - **THEN** Execute preserves its own bound branch, checkpoints an exact candidate tip, and hands the composition inputs and evidence obligations to the shared disposable-trial procedure without integrating either change

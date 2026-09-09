@@ -51,13 +51,13 @@ historical cleanup, or force operation.
   change's canonical branch. Record the inputs, combination procedure, result,
   limitations, and recovery state; the experiment grants neither change
   acceptance or completion.
-- When one independently valuable change must demonstrate behavior required to
-  accept another, record an explicit acceptance-evidence dependency. Keep the
-  earlier change unaccepted until the later change supplies passing evidence
-  against exact checkpoints, and route any correction through preserved
-  successors with only affected checks repeated. Keep a mere fixture, probe,
-  example, or test application inside the change it verifies instead of
-  manufacturing a second governed change.
+- When a later real change is needed to demonstrate behavior required to accept
+  an earlier OSGK change, keep one bounded deferred-acceptance observation on
+  the earlier change. Select a suitable later change during ordinary
+  qualification, record exact paired checkpoints, and leave the later change's
+  lifecycle independent unless it genuinely depends on the earlier result.
+  Keep a mere fixture, probe, example, or test application inside the change it
+  verifies instead of manufacturing a second governed change.
 - Add `Branch: <exact current branch name | none (detached HEAD at <commit>) |
   not applicable outside Git>` to the canonical ordinary Governance footer,
   after Change / roadmap and before Checkpoint / commit. The value is re-read
@@ -67,11 +67,23 @@ historical cleanup, or force operation.
   branch integration when repository policy permits it. Squash and rebase
   integration cannot stand in for checkpoint-preserving integration. Pull
   requests and remote publication remain optional and separately authorized.
+- Define a repository-qualified publication policy. Recommend
+  publish-on-reliance: keep speculative work local, then push the exact bound
+  branch before cross-machine review, handoff, pull-request use, remote-cited
+  evidence, downstream reliance, and remote integration, and publish any cited
+  successor without rewriting earlier remote checkpoints. Verify the explicit
+  local-to-remote ref and resulting remote tip; stop on divergence and never
+  force push.
 - Remove a successfully integrated temporary local worktree and branch only
   after exact cleanliness, containment, parent, integration, active-workspace,
   and ambiguity checks pass. Retain and report incomplete, dirty, untracked,
   unmerged, failed, or ambiguous state. Remote deletion remains a separate
   external effect.
+- Give every branch a visible active, published, acceptance-pending,
+  integration-pending, cleanup-eligible, retained-for-recovery, or cleaned
+  disposition. Use completion-time cleanup and read-only entry inventories;
+  reserve `git worktree prune` for inspected stale administrative records, not
+  ordinary workspace or branch closure.
 - Add one concise canonical human guide and configuration matrix covering Git,
   GitHub, Codex, Pi, Paseo, OSGK ownership, normal use, and recovery without
   exposing secrets or making the user the routine Git operator.
@@ -91,7 +103,8 @@ capabilities rather than creating a branch-management product.
 
 - `governed-work`: Preserve relied-upon checkpoints, bind and detect one
   governed branch/worktree lineage, report the active branch, and own common
-  integration, cleanup, and recovery safeguards.
+  composition, publication, integration, cleanup, disposition, and recovery
+  safeguards.
 - `change-initiation`: Create or adopt the governed change branch at Initiate
   and hand the same exact lineage to Plan Review.
 - `plan-review`: Review and correct a plan on its bound branch while preserving
@@ -159,10 +172,11 @@ Create two exact candidate tips and combine them only in a disposable detached
 composition worktree. Verify that neither governed branch moves, the evidence
 records both changes, tips, common base, combination procedure, conflicts or
 dirt, and result, and cleanup occurs only for a clean reproducible experiment.
-Cover both optional compatibility evidence and a declared acceptance-evidence
-dependency in which the earlier change remains unaccepted until the later
-candidate demonstrates the named behavior. A failed or ambiguous experiment
-must retain and report recoverable state.
+Cover both optional compatibility evidence and a bounded deferred observation
+in which the earlier change remains unaccepted until a suitable later real
+change demonstrates the named behavior without acquiring a reciprocal plan
+dependency. A failed or ambiguous experiment must retain and report
+recoverable state.
 
 ### Automated Evidence 5: Integration cleans only conclusively safe local state
 
@@ -181,6 +195,14 @@ Codex/Pi/Paseo and Linux/Windows cases with materially different behavior, link
 checks, and `git diff --check`. Qualify exact installed versions and do not
 generalize issue reports or documentation examples beyond their tested
 conditions.
+
+### Automated Evidence 7: Publication and closure are deliberate
+
+Use disposable remotes to verify local-only and reliance-triggered behavior,
+explicit ref mapping, expected-predecessor and resulting-tip checks, successor
+publication without rewrite, divergence refusal, policy-authorized remote
+deletion, retained remote state without authority, disposition reconciliation,
+and dry-run-first pruning limited to stale worktree administration records.
 
 ### Human Acceptance 1: The owner can operate a change without routine Git administration
 

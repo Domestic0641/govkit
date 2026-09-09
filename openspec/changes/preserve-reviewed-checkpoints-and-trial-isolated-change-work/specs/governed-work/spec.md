@@ -128,7 +128,12 @@ tips, the trusted or common base, combination method and order, conflicts,
 cleanliness, test result, limitations, publication state, and recovery owner.
 
 The result SHALL be classified as optional compatibility evidence or as
-evidence for an acceptance dependency already declared by both affected plans.
+evidence for a bounded deferred-acceptance observation owned by the earlier
+change. A suitable later change SHALL be selected during ordinary qualification
+and need only acknowledge the observation in its evidence scope unless it
+genuinely depends on the earlier result. OSGK SHALL NOT add a dependency
+registry, scheduler, reciprocal plan dependency, or automatic future-change
+discovery for this uncommon case.
 It SHALL NOT by itself establish either change's independent correctness,
 acceptance, completion, or integration. Clean reproducible composition state
 MAY be removed only after verifying that neither governed ref moved and no
@@ -140,8 +145,8 @@ state SHALL be retained and reported without force cleanup.
 - **THEN** Operations creates or adopts a disposable composition workspace, records the exact inputs and result, and leaves both canonical branches and lifecycle states unchanged
 
 #### Scenario: Later change supplies earlier acceptance evidence
-- **WHEN** Change B's independently valuable behavior is declared as required evidence for one acceptance criterion of Change A
-- **THEN** Change A remains unaccepted until the exact composed checkpoints pass that criterion, while Change B retains its own independent review and acceptance state
+- **WHEN** Change A records a bounded deferred observation and ordinary qualification finds a later independently valuable Change B that can demonstrate it
+- **THEN** Change A remains unaccepted until the exact composed checkpoints pass that criterion, while Change B acknowledges the evidence duty and otherwise retains its independent plan, review, and acceptance state
 
 #### Scenario: Composition fails or becomes dirty
 - **WHEN** the combined checkout has conflicts, failed tests, untracked recovery artifacts, an unresolved Git operation, or ambiguous provenance
@@ -150,6 +155,35 @@ state SHALL be retained and reported without force cleanup.
 #### Scenario: Proposed second change is only a test vehicle
 - **WHEN** the proposed Change B has no independently valuable governed outcome and exists only as a fixture, example, probe, or test application for Change A
 - **THEN** planning keeps that work inside Change A's delivery and evidence scope rather than creating a second governed change
+
+### Requirement: Governed publication uses a qualified repository policy
+
+Operations SHALL support local-only, publish-on-reliance, and pull-request
+collaboration policies without making remote publication mandatory. Under the
+recommended publish-on-reliance policy, speculative working commits SHALL stay
+local. The agent SHALL publish the exact bound branch before cross-machine
+review or handoff, pull-request use, remote-cited evidence, downstream
+reliance, or remote integration, and SHALL publish any successor that becomes
+the relied-upon tip.
+
+Every push SHALL use explicit local and remote refs, verify the expected remote
+predecessor and resulting remote tip, record publication state, and stop on
+divergence, a mismatched ref, or missing authority. It SHALL NOT force push or
+replace a relied-upon remote checkpoint. An accepted repository policy MAY
+supply standing authority for its exact routine push and remote-cleanup
+effects; otherwise each external effect requires explicit authority.
+
+#### Scenario: Local speculative work continues
+- **WHEN** a working commit has no cross-machine, pull-request, remote-evidence, downstream, or remote-integration reliance
+- **THEN** publish-on-reliance leaves it local and creates no remote branch merely because the governed branch exists
+
+#### Scenario: Checkpoint needs remote reliance
+- **WHEN** an exact checkpoint will be used for cross-machine review or handoff, a pull request, remote-cited evidence, downstream work, or remote integration
+- **THEN** the agent explicitly pushes the bound local ref, verifies the expected predecessor and resulting remote tip, and records the branch as published
+
+#### Scenario: Remote branch diverged
+- **WHEN** the remote ref does not have the expected predecessor or cannot be reconciled with the bound lineage
+- **THEN** the agent performs no force push or automatic reconciliation and retains and reports both tips for qualified recovery
 
 ### Requirement: Governed integration cleans only verified safe local state
 
@@ -171,6 +205,14 @@ explicit authority or an already-qualified repository policy. Failure or
 uncertainty SHALL retain the branch and worktree and report exact branch, tip,
 cleanliness, publication state, failed operation, and recovery owner.
 
+Operations SHALL reconcile each governed branch and worktree at entry,
+resumption, completion, and cleanup as active, published,
+acceptance-pending, integration-pending, cleanup-eligible,
+retained-for-recovery, or cleaned. `git worktree prune` SHALL be limited to
+inspected stale administrative records for already-missing directories, use a
+dry-run before mutation, and SHALL NOT substitute for ordinary worktree
+removal, branch deletion, or historical cleanup.
+
 #### Scenario: Clean local integration completes
 - **WHEN** the accepted tip, exact no-fast-forward merge parents and target, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
 - **THEN** the workflow removes the temporary worktree through ordinary Git and deletes the merged local governed branch
@@ -182,3 +224,11 @@ cleanliness, publication state, failed operation, and recovery owner.
 #### Scenario: Remote branch exists without deletion authority
 - **WHEN** local cleanup is eligible but a published branch exists and neither explicit remote-deletion authority nor a qualified automatic-deletion policy applies
 - **THEN** the local result may complete while the remote branch is retained and reported
+
+#### Scenario: Qualified automatic remote deletion applies
+- **WHEN** verified integration and cleanup predicates pass and an accepted repository policy authorizes automatic deletion of the exact merged remote head branch
+- **THEN** the agent or repository service deletes that remote ref and the agent verifies and records its cleaned disposition
+
+#### Scenario: Stale worktree metadata is reported
+- **WHEN** read-only inventory finds a missing worktree directory whose administrative record is reported as prunable
+- **THEN** Operations distinguishes it from an active workspace or branch, inspects a prune dry-run, and prunes only under exact cleanup authority

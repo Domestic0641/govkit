@@ -281,21 +281,55 @@ change. Clean reproducible composition state may be removed after confirming
 that neither governed ref moved and no recovery artifact remains; failed,
 dirty, unresolved, or ambiguous state is retained and reported.
 
-When Change B delivers independently valuable behavior that is required to
-demonstrate an acceptance criterion of Change A, both plans record an explicit
-acceptance-evidence dependency on exact candidate checkpoints. Change A may
-reach review with that obligation outstanding, but it remains unaccepted and
-cannot complete until the composed result passes and Change Review evaluates
-the named criterion. Change B retains its own review and acceptance state; its
-successful demonstration does not accept Change B automatically. If Change A
-needs a successor correction, only the invalidated composition and acceptance
-checks repeat against the new exact tip.
+For the uncommon OSGK case where a later real change must demonstrate an
+acceptance criterion of Change A, Change A records one bounded deferred
+observation: the behavior to observe, why a later change is necessary, and the
+selection conditions for a suitable consumer. Change A may reach review with
+that obligation outstanding, but remains unaccepted and cannot complete. A
+later Change B is selected during its ordinary qualification, acknowledges the
+observation in its evidence scope, and otherwise keeps an independent plan and
+lifecycle unless B genuinely depends on A. The composed result is returned to
+Change A's Review for the bounded acceptance decision and does not accept
+Change B. If A receives a successor correction, repeat only the invalidated
+composition and acceptance checks against the new exact tip. Do not add a
+dependency registry, scheduler, reciprocal plan dependency, or automatic
+future-change discovery.
 
 If the second body of work has no independently valuable governed outcome and
 exists only as a fixture, example, probe, or test application for Change A, it
 belongs in Change A's delivery and evidence scope. If the outcomes cannot be
 reviewed, accepted, integrated, or reverted meaningfully on their own, plan one
 combined change rather than manufacturing an interdependent pair.
+
+### 10. Publish on reliance and close every branch deliberately
+
+Remote publication remains optional until the repository adopts a policy.
+Support local-only, publish-on-reliance, and pull-request collaboration modes;
+recommend publish-on-reliance for OSGK. Under that policy, speculative working
+commits remain local. Publish the exact governed branch before any
+cross-machine review or handoff, pull request, remote-cited evidence,
+downstream reliance, or remote integration, and publish a later successor when
+that successor becomes the relied-upon tip. A local-only same-machine review
+does not require publication.
+
+Each push names the explicit local and remote refs, verifies the expected
+remote predecessor and resulting tip, and records publication state. Remote
+divergence, a mismatched ref, or unavailable authority stops the push. Never
+force push or replace an earlier relied-upon remote checkpoint. An accepted
+repository publication policy supplies standing authority for its exact
+routine effects; absent that policy, each push remains separately authorized.
+
+At entry and resumption, use a read-only inventory to reconcile bound branches,
+worktrees, remote refs, and their active, published, acceptance-pending,
+integration-pending, cleanup-eligible, retained-for-recovery, or cleaned
+disposition. Successful completion performs the existing exact integration
+and local cleanup checks, then deletes the remote branch only under explicit
+authority or the accepted repository policy, including qualified GitHub
+automatic head-branch deletion. Verify deletion. `git worktree prune` is only
+for inspected stale administrative records after a worktree directory is
+already missing; use dry-run first, and never treat pruning as ordinary
+worktree removal or branch closure. The inventory is not a registry, daemon,
+garbage collector, or authority to delete historical state.
 
 ## Documentation Plan
 
@@ -313,9 +347,11 @@ combined change rather than manufacturing an interdependent pair.
   includes a compact matrix for required, recommended, and optional Git,
   GitHub, Codex, Pi, Paseo, and OSGK configuration. It warns against tracked
   secrets and copied credentials. It also explains optional cross-change
-  compatibility trials, explicit acceptance-evidence dependencies, why the
+  compatibility trials, bounded deferred-acceptance observations, why the
   composition workspace is not another governed branch, and when a test-only
-  fixture belongs inside one change instead.
+  fixture belongs inside one change instead. It also explains publication
+  modes, push boundaries, branch dispositions, remote closure, and the
+  difference between worktree removal and stale-record pruning.
 - **Proof:** Link/navigation checks plus an owner acceptance walk-through that
   starts with a change name and distinguishes routine mechanics from decisions.
 
@@ -372,7 +408,11 @@ combined change rather than manufacturing an interdependent pair.
 - **A composed trial can be mistaken for integration or acceptance** → Keep
   both canonical refs fixed, label the composition disposable and
   non-authoritative, record exact inputs, and leave each lifecycle gate
-  independent except for a declared acceptance-evidence dependency.
+  independent while the earlier change owns any deferred observation.
+- **Automatic publication or cleanup can create unintended external effects**
+  → Require an accepted repository policy or exact authority, explicit refs,
+  before/after verification, and fail-closed divergence handling; never force
+  push or use pruning as branch deletion.
 - **Branch metadata can become stale** → Treat Git as the live location source,
   refresh current tip/state in existing handoffs and records, and add no
   independent registry.
