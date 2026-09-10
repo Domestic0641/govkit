@@ -71,7 +71,8 @@ linked successor. Plan Review SHALL record execution permission and same-session
 #### Scenario: First-plan boundary is incomplete
 - **WHEN** a first plan has a missing, duplicate, misplaced, unreadable, or
   shorthand-labeled required planning object, an unreconciled delta operation,
-  a materially composite task checkbox, or later lifecycle work in `tasks.md`
+  a materially composite task checkbox, or later lifecycle work such as
+  requesting, inferring, or recording Human Acceptance in `tasks.md`
 - **THEN** Plan Review blocks substantive review and isolated dispatch and
   returns the incomplete plan to Change Initiate
 
@@ -116,7 +117,8 @@ procedure rather than copy it into the skill.
 #### Scenario: First-plan boundary is incomplete
 - **WHEN** a first plan has a missing, duplicate, misplaced, unreadable, or
   shorthand-labeled required planning object, an unreconciled delta operation,
-  a materially composite task checkbox, or later lifecycle work in `tasks.md`
+  a materially composite task checkbox, or later lifecycle work such as
+  requesting, inferring, or recording Human Acceptance in `tasks.md`
 - **THEN** Plan Review blocks substantive review and isolated dispatch and
   returns the incomplete plan to Change Initiate
 

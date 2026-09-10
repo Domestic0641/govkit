@@ -31,10 +31,10 @@
 - [ ] 3.9 Add repeated-scenario-name detection and direct comparison of the four known duplicate blocks.
 - [ ] 3.10 Implement the reviewed Completion-owned post-synchronization normalization: retain the corrected first occurrences, remove only the four named later duplicate scenario blocks, preserve intervening normative paragraphs, and verify the specified 12-title final inventory.
 - [ ] 3.11 Record why the pre-archive delta temporarily preserves duplicate multiplicity and why the prior composition evidence claim was narrower than reported.
-- [ ] 3.12 Add bounded workflow evidence for misplaced-section and composite-task failures, including pre-dispatch detection, correction routing, repeated Preflight, and the limits of the observation.
+- [ ] 3.12 Add bounded workflow evidence for misplaced-section, composite-task, and owner-acceptance-in-the-delivery-ledger failures, including pre-dispatch detection, correction routing, repeated Preflight, and the limits of the observation.
 
 ## 4. Validate and prepare acceptance evidence
 
 - [ ] 4.1 Run focused Git lineage, archive/reference, delta reconciliation, documentation, distribution, and link checks plus strict OpenSpec validation and `git diff --check`.
 - [ ] 4.2 Run the full repository suite and record exact results, environment limits, prior-evidence limitations, and any retained recovery state in `evidence.md`.
-- [ ] 4.3 Present the concrete publication and recovery prompts produced by the focused temporary fixtures for Human Acceptance 1; record whether the owner can identify each choice and consequence without inferring universal agent compliance.
+- [ ] 4.3 Prepare the concrete publication and recovery prompts and relevant evidence for Change Review to present under Human Acceptance 1, without requesting, inferring, or recording owner acceptance during execution.

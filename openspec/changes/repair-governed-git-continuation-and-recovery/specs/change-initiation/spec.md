@@ -19,7 +19,7 @@ Immediately before checkpointing a first complete plan, Change Initiate SHALL ap
 When this reconciliation fails, Change Initiate SHALL keep the first plan incomplete, apply an already authorized correction through the current planning run, and repeat the reconciliation before checkpointing or handoff. It SHALL return an unresolved consequential choice to the owner, but SHALL NOT present an internally correctable eligibility defect as an owner decision.
 
 #### Scenario: Producer detects a first-plan defect
-- **WHEN** the readiness record finds a misplaced required section or a checkbox containing materially independent work
+- **WHEN** the readiness record finds a misplaced required section, a checkbox containing materially independent work, or an execution checkbox that requests, infers, or records Human Acceptance
 - **THEN** Change Initiate corrects the incomplete first plan within its qualified scope and repeats readiness without checkpointing or handing it to Plan Review
 
 #### Scenario: First-plan readiness passes

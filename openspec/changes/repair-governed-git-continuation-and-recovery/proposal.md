@@ -53,7 +53,7 @@ Static and Git fixtures will prove that the accepted Plan Review requirement con
 
 ### Automated Evidence 4: First-plan defects stop before reviewer dispatch and recover internally
 
-A bounded workflow observation will use the two failures from this planning run: a Documentation Plan in the wrong artifact and one checkbox containing independently provable work. It will show Change Initiate recording its complete-plan reconciliation before checkpointing, Plan Review independently recording the same gate before rigor or reviewer selection, both defects stopping before isolated dispatch, and correction returning through the current planning owner before preflight repeats. The result will establish these representative cases only; it will not treat strict OpenSpec validation or a static wording assertion as proof of agent compliance.
+A bounded workflow observation will use three failures from this planning run: a Documentation Plan in the wrong artifact, one checkbox containing independently provable work, and an execution checkbox that requests and records Human Acceptance. It will show Change Initiate recording its complete-plan reconciliation before checkpointing, Plan Review independently recording the same gate before rigor or reviewer selection, each defect stopping before isolated dispatch, and correction returning through the current planning owner before preflight repeats. The result will establish these representative cases only; it will not treat strict OpenSpec validation or a static wording assertion as proof of agent compliance.
 
 ### Human Acceptance 1: Routine continuation is understandable and needs no artificial approval
 
