@@ -189,6 +189,7 @@ test('publication uses exact refs, supports remote-only resumption, and refuses 
   run(root, 'git', ['add', 'published.txt']);
   run(root, 'git', ['commit', '-m', 'execute: publish']);
   const first = run(root, 'git', ['rev-parse', 'HEAD']);
+  assert.throws(() => run(root, 'git', ['rev-parse', '--abbrev-ref', '@{upstream}']), 'first publication does not require tracking');
   run(root, 'git', ['push', 'origin', 'refs/heads/change/publish:refs/heads/change/publish']);
   assert.match(run(root, 'git', ['ls-remote', 'origin', 'refs/heads/change/publish']), new RegExp(`^${first}`));
   run(resumed, 'git', ['clone', remote, '.']);
@@ -207,22 +208,80 @@ test('publication uses exact refs, supports remote-only resumption, and refuses 
   assert.throws(() => run(root, 'git', ['push', 'origin', 'refs/heads/change/publish:refs/heads/change/publish']));
 });
 
+test('local reliance does not publish and later coherent batches preserve every predecessor', async t => {
+  const root = await repository();
+  const remote = await mkdtemp(join(tmpdir(), 'osgk-local-reliance-'));
+  t.after(() => Promise.all([root, remote].map(path => rm(path, { recursive: true, force: true }))));
+  run(remote, 'git', ['init', '--bare']);
+  run(root, 'git', ['remote', 'add', 'origin', remote]);
+  run(root, 'git', ['switch', '-c', 'change/local-review']);
+  await writeFile(join(root, 'review.txt'), 'reviewed locally\n');
+  run(root, 'git', ['add', 'review.txt']);
+  run(root, 'git', ['commit', '-m', 'execute: reviewed locally']);
+  const reviewed = run(root, 'git', ['rev-parse', 'HEAD']);
+  assert.equal(run(root, 'git', ['ls-remote', 'origin', 'refs/heads/change/local-review']), '');
+  await writeFile(join(root, 'review.txt'), 'reviewed locally\ncorrection batch\n');
+  run(root, 'git', ['add', 'review.txt']); run(root, 'git', ['commit', '-m', 'execute: correction batch']);
+  const correction = run(root, 'git', ['rev-parse', 'HEAD']);
+  await writeFile(join(root, 'acceptance.txt'), 'explicit acceptance\n');
+  run(root, 'git', ['add', 'acceptance.txt']); run(root, 'git', ['commit', '-m', 'review: acceptance record']);
+  const acceptance = run(root, 'git', ['rev-parse', 'HEAD']);
+  assert.equal(run(root, 'git', ['rev-parse', `${correction}^`]), reviewed);
+  assert.equal(run(root, 'git', ['rev-parse', `${acceptance}^`]), correction);
+  for (const commit of [reviewed, correction, acceptance]) assert.equal(run(root, 'git', ['show', '-s', '--format=%H', commit]), commit);
+});
+
 test('composition keeps canonical refs fixed and dirty state blocks ordinary cleanup', async t => {
   const root = await repository();
   t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, 'a.txt'), 'A\n'); run(root, 'git', ['add', 'a.txt']); run(root, 'git', ['commit', '-m', 'change A']);
   run(root, 'git', ['branch', 'change/a']);
-  run(root, 'git', ['branch', 'change/b']);
+  run(root, 'git', ['switch', '-c', 'change/b', 'main']);
+  await writeFile(join(root, 'b.txt'), 'B\n'); run(root, 'git', ['add', 'b.txt']); run(root, 'git', ['commit', '-m', 'change B']);
   const a = run(root, 'git', ['rev-parse', 'change/a']);
   const b = run(root, 'git', ['rev-parse', 'change/b']);
   const composition = `${root}-composition`;
   t.after(() => rm(composition, { recursive: true, force: true }));
   run(root, 'git', ['worktree', 'add', '--detach', composition, a]);
   run(composition, 'git', ['merge', '--no-commit', '--no-ff', b]);
+  assert.equal(await readFile(join(composition, 'a.txt'), 'utf8'), 'A\n');
+  assert.equal(await readFile(join(composition, 'b.txt'), 'utf8'), 'B\n');
   assert.equal(run(root, 'git', ['rev-parse', 'change/a']), a);
   assert.equal(run(root, 'git', ['rev-parse', 'change/b']), b);
   await writeFile(join(composition, 'recovery.txt'), 'retain me\n');
   assert.match(run(composition, 'git', ['status', '--porcelain']), /\?\? recovery\.txt/u);
   assert.throws(() => run(root, 'git', ['worktree', 'remove', composition]));
+});
+
+test('terminal merge message finalization preserves tree and parents', async t => {
+  const root = await repository();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  run(root, 'git', ['switch', '-c', 'change/terminal']);
+  await writeFile(join(root, 'delivery.txt'), 'done\n'); run(root, 'git', ['add', 'delivery.txt']); run(root, 'git', ['commit', '-m', 'execute: delivery']);
+  const completion = run(root, 'git', ['rev-parse', 'HEAD']);
+  run(root, 'git', ['switch', 'main']); const target = run(root, 'git', ['rev-parse', 'HEAD']);
+  run(root, 'git', ['merge', '--no-ff', '-m', 'complete: provisional', completion]);
+  const provisional = run(root, 'git', ['rev-parse', 'HEAD']); const tree = run(root, 'git', ['rev-parse', `${provisional}^{tree}`]);
+  const parents = run(root, 'git', ['show', '-s', '--format=%P', provisional]);
+  run(root, 'git', ['commit', '--amend', '-m', 'complete: integration and cleanup verified']);
+  const finalMerge = run(root, 'git', ['rev-parse', 'HEAD']);
+  assert.equal(run(root, 'git', ['rev-parse', `${finalMerge}^{tree}`]), tree);
+  assert.equal(run(root, 'git', ['show', '-s', '--format=%P', finalMerge]), parents);
+  assert.equal(parents, `${target} ${completion}`);
+});
+
+test('completion guards retiring paths, recovery ancestry, and exact duplicate normalization', async () => {
+  const [operations, completion, delta] = await Promise.all([
+    readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8'),
+    readFile('.agents/skills/osgk-change-complete/SKILL.md', 'utf8'),
+    readFile('openspec/changes/repair-governed-git-continuation-and-recovery/specs/plan-review/spec.md', 'utf8'),
+  ]);
+  assert.match(operations, /incoming\s+references to the exact retiring active-change path/u);
+  assert.match(operations, /Necessary recovery ancestry\s+must be in \*\*C\*\*/u);
+  assert.match(completion, /incoming links and\s+executable dependencies to the retiring active-change path/u);
+  for (const title of ['Successive plan corrections remain one commit', 'Published plan checkpoint cannot be amended', 'First-plan boundary is incomplete', 'Complete-plan boundary fails after initiation']) {
+    assert.equal(delta.split(`#### Scenario: ${title}`).length - 1, 2, `${title} remains duplicated only in the pre-archive delta`);
+  }
 });
 
 test('guide distinguishes required, recommended, optional, recovery, and tool limits', async () => {

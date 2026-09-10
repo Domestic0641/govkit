@@ -157,17 +157,25 @@ with these exact values:
    folder. Do not assemble or broaden the archive set here.
 8. Record every actual archive, specification, roadmap, link, and validation
    result and limitation in `evidence.md` at its current active or archived path.
-9. Create completion checkpoint **C** as the authorized descendant of accepted
+9. Before archive and again before integration, inspect exact incoming links and
+   executable dependencies to the retiring active-change path. Precompute only
+   durable replacements, and reconcile every completion-journey recovery tip
+   into **C** or retain it explicitly as unfinished recovery state.
+10. Create completion checkpoint **C** as the authorized descendant of accepted
    checkpoint **A** through the checkpoint procedure. Verify **A** remains
    unchanged and **A..C** contains only the authorized completion effects.
-10. Immediately re-invoke Operations' integration guards. Re-read target **T**,
+11. Immediately re-invoke Operations' integration guards. Re-read target **T**,
     repository policy, authority, overlap, cleanliness, active workspaces, and
     Git-operation state. When every guard passes, create no-fast-forward merge
     **M** with first parent **T** and second parent **C**, then verify both
     parents, **C** containment, and the integrated result. Stop and retain exact
     recovery state on conflict, drift, prohibited merge commits, failure, or
     ambiguity; do not squash, rebase, force, or auto-resolve.
-11. Invoke Operations' cleanup procedure only after successful integration.
+12. While the merge is unpublished and dependency-free `HEAD`, amend only its
+    message with the verified integration and cleanup result after proving its
+    tree and both parents are unchanged; otherwise retain exact recovery facts.
+    Do not add a later change-specific integration-branch commit.
+13. Invoke Operations' cleanup procedure only after successful integration.
     Remove the exact clean temporary worktree and merged local branch through
     ordinary non-force operations; treat remote deletion separately. Record
     **A**, **C**, **T**, **M**, integration, cleanup or retained-recovery state,

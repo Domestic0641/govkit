@@ -39,8 +39,9 @@ test('required planning-object fixtures distinguish every deterministic failure'
   assert.match(initiate, /Return an incomplete first plan[\s\S]*do not checkpoint or hand it to review/u);
 });
 
-function taskDecision({ independent = false, selectiveSubtasks = false, parentIntegration = false, laterLifecycle = false } = {}) {
-  if (laterLifecycle) return 'reject';
+function taskDecision({ independent = false, selectiveSubtasks = false, parentIntegration = false, laterLifecycle = false, preparesAcceptance = false, collectsAcceptance = false } = {}) {
+  if (laterLifecycle || collectsAcceptance) return 'reject';
+  if (preparesAcceptance) return 'flat';
   if (independent && !selectiveSubtasks) return 'split';
   if (selectiveSubtasks) return parentIntegration ? 'integrate' : 'subtasks';
   return parentIntegration ? 'integrate' : 'flat';
@@ -56,6 +57,10 @@ test('task-ledger fixtures preserve flat work, truthful splits, and real parents
     assert.match(`${planning}\n${initiate}`, new RegExp(duty, 'u'), duty);
     assert.equal(taskDecision({ laterLifecycle: true }), 'reject', duty);
   }
+  assert.equal(taskDecision({ preparesAcceptance: true }), 'flat', 'execution may prepare acceptance material');
+  assert.equal(taskDecision({ collectsAcceptance: true }), 'reject', 'execution may not collect owner acceptance');
+  assert.match(planning, /requesting, inferring, or recording the owner's Human Acceptance/u);
+  assert.match(planning, /execution may still prepare the concrete prompts and evidence/u);
 });
 
 test('Plan Review reconciliation is ordered before rigor and dispatch', () => {

@@ -35,6 +35,8 @@ test('first-plan reconciliation precedes freeze, review rigor, and isolated disp
   assert.match(planning, /archive-applicability protocol/u);
   assert.match(planning, /CLI-reported tracked checkbox, including nested tasks/u);
   assert.match(planning, /independent review, finding disposition, Human Acceptance,[\s\S]*roadmap transitions out of the delivery ledger/u);
+  assert.match(planning, /requesting, inferring, or recording the owner's Human Acceptance/u);
+  assert.match(planning, /execution may still prepare the concrete prompts and evidence/u);
   assert.match(operations, /## Verify delta archive applicability/u);
 
   assert.match(initiate, /Immediately before checkpointing[\s\S]*actual schema-reported artifacts[\s\S]*full CLI-tracked task ledger/u);

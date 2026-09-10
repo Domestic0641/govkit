@@ -222,10 +222,13 @@ with these exact values:
    identity. Carry the exact repository, worktree, branch, trusted base, and
    tip into the first plan and Plan Review handoff. Inspect the project-owned
    portion of root `AGENTS.md` for `Repository publication policy` and its
-   `Policy: <value>`. When absent, recommend `publish-on-reliance`, ask which
-   policy applies to this change, and separately ask whether to persist it
-   there. A declined write keeps the answer change-scoped, so a later Initiate
-   asks again while the declaration remains absent. Do not create an
+   `Policy: <value>`. When absent, explain the practical choices (one-machine,
+   publish when another environment needs it, or pull-request collaboration),
+   recommend `publish-on-reliance`, ask which outcome applies to this change,
+   and separately ask whether to persist it there. A declined write keeps the
+   answer change-scoped, so a later Initiate asks again while the declaration
+   remains absent. Once recorded, reuse the standing policy without asking the
+   owner to decode remote tracking. Do not create an
    installation flag, infer credentials, publish, or authorize implementation.
 2. Select the upstream artifact cadence in this order, then compose it through
    every required existing schema artifact:
@@ -293,9 +296,10 @@ with these exact values:
    Record only Initiate's local planning trigger and consequence; link instead
    of duplicating either canonical method.
 4. Immediately before checkpointing, apply the planning standard's
-   [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
+   [complete-plan readiness result](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
    to the actual schema-reported artifacts and full CLI-tracked task ledger.
-   Return an incomplete first plan for correction when the shared check fails;
+   Record the shared result in the handoff. Return an incomplete first plan for
+   correction when the shared check fails;
    do not checkpoint or hand it to review.
    The optional Governance Qualification report is advice only; do not require
    it or use it as a gate.

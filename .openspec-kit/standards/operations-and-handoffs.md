@@ -96,13 +96,17 @@ not reliance. Substantive review using it as a baseline or result, publication,
 reference, acceptance, handoff, downstream use, or any other dependency makes
 the identity immutable.
 
-After reliance, keep the predecessor reachable and put the workflow's remaining
-authorized corrections into one explicitly linked successor on the same
-governed branch. Do not create a commit per finding or restart complete review
-by default. Record which assumptions and checks the batch invalidates and
-repeat only those checks; preserve unaffected evidence. Apply the rule to the
-combined correction batch and return plan-changing effects through the owning
-review and update route.
+After reliance, keep every predecessor reachable and put each coherent,
+qualified correction or explicit acceptance-record batch into one explicitly
+linked successor on the same governed branch. Do not create a commit per
+finding or restart complete review by default. Keep known pending review and
+acceptance records in the current safe tip until a qualified remote consumer
+needs that exact tip. If that tip has itself become relied upon, preserve it
+and use the next normal linked batch; this is ordinary continuation, not an
+override or a lineage-wide successor quota. Record which assumptions and
+checks the batch invalidates and repeat only those checks; preserve unaffected
+evidence. Apply the rule to the combined correction batch and return
+plan-changing effects through the owning review and update route.
 
 ## Compose two changes without moving either lineage
 
@@ -141,28 +145,43 @@ Change Initiate while the declaration remains absent. Do not add an installation
 flag or hidden policy record. A preference or selection cannot establish
 credentials, override a declared repository policy, or grant unlisted external
 authority. The recommendation is neither a default nor push authority.
-Publication is never implied. Under the selected
-publish-on-reliance policy, keep speculative work local and publish before
-cross-machine review or handoff, pull-request use, remote-cited evidence,
-downstream reliance, or remote integration. Push an exact mapping such as
+Publication is never implied. Under the selected publish-on-reliance policy,
+keep speculative work local and publish only before cross-machine review or
+handoff, pull-request use, remote-cited evidence, downstream reliance, or
+remote integration. Local review makes an identity immutable but does not
+itself require a push. For first publication, resolve the canonical repository
+and exactly one qualified remote destination independently of branch tracking:
+require one matching fetch and push endpoint, a complete remote-head mapping,
+the same named branch, and the applicable standing or explicit publication
+authority. Push an exact mapping such as
 `refs/heads/<branch>:refs/heads/<branch>`, verify the expected remote
 predecessor before the push and the exact resulting tip with `git ls-remote`,
-and publish each relied-upon successor. Refuse divergence and never force
-push. Standing repository policy may authorize only its named routine effect;
-otherwise obtain authority for each push, pull request, merge, or remote
-deletion.
+and publish each later remotely relied-upon successor. Refuse ambiguous
+destinations or divergence and never force push. Tracking may be configured
+for later convenience but is not a first-publication prerequisite. Standing
+repository policy may authorize only its named routine effect; otherwise obtain
+authority for each push, pull request, merge, or remote deletion.
 
 ### Integrate accepted change checkpoints
 
 Completion names accepted checkpoint **A**, authorized completion descendant
 **C**, qualified target **T**, and no-fast-forward merge **M** with parents
-**T** then **C**. Before completion mutation, qualify every available target,
-policy, authority, overlap, and safety guard; immediately before integration,
-re-read them. Verify **A** is unchanged, **A..C** contains only authorized
-completion effects, **C** is contained in **M**, and the parents and target are
-exact. Squash and rebase do not satisfy this governed-change integration
-boundary, though the rule changes no repository setting and governs no
-unrelated branch.
+**T** then **C**. Before archive, inspect executable dependencies and incoming
+references to the exact retiring active-change path; use a durable accepted or
+archived source after the move, or stop before the transaction. Before
+integration and cleanup, reconcile the live change tip, **A**, **C**, and every
+recovery checkpoint from this completion journey. Necessary recovery ancestry
+must be in **C**; intentionally excluded recovery content remains an explicit
+retained recovery container rather than a closure claim. Immediately before
+integration, re-read every target, policy, authority, overlap, and safety
+guard. Verify **A** is unchanged, **A..C** contains only authorized completion
+effects, **C** is contained in **M**, and the parents and target are exact.
+While **M** is unpublished, dependency-free `HEAD`, Completion may amend only
+its message to record verified integration and cleanup facts, after proving
+its tree and both parents are unchanged. No later change-specific commit may
+be added to the integration branch. Squash and rebase do not satisfy this
+governed-change integration boundary, though the rule changes no repository
+setting and governs no unrelated branch.
 
 ### Clean integrated local state
 
