@@ -29,3 +29,15 @@
 - **Consequence:** Maintainers cannot tell what the default command omits or when to run integration.
 - **Stage 2 disposition:** Accepted as a blocking within-plan documentation defect. Change Execute must add concise command and trigger guidance in existing maintainer documentation.
 - **Status:** Resolved by the source-maintainer test-tier guidance and its focused regression check.
+
+## Feedback Item 1: The rule and proof do not adequately cover test apparatus or prose-assertion limits
+
+- **Source:** Owner feedback after the bounded review at `1aab754`, followed by the direction `proceed with review & update`.
+- **Claim:** The proportional-verification rule should explicitly cover tests and common supporting apparatus, particularly fixtures and temporary or canary repositories. Tests that merely look for words or phrases in documents should not be retained as proof that writing standards, workflow rules, decisions, or claimed observations were respected.
+- **Evidence:** The canonical heading and opening use the abstract term “verification”; the separate Fixtures section permits a “safe representative canary” without explicitly applying the complete recurring-cost account to its repository setup and lifecycle. `tests/retained-testing-evidence.test.mjs` primarily asserts that prescribed phrases and headings occur, including an assertion that the evidence record says the installed rule preceded assessment. Such checks establish text presence, not procedural compliance, decision quality, or historical sequence.
+- **Affected surfaces:** The change proposal, four delta specifications, design, tasks, `plan-review.md`, canonical Testing and Evidence delivery target, lifecycle consumers, focused tests, evidence, and retained-family assessment.
+- **Consequence:** The current plan can preserve expensive fixture or canary apparatus outside the complete account and can count self-referential prose assertions as behavioral evidence, undermining the intended proportionality safeguard.
+- **Stage 2 disposition:** Accepted as a blocking plan defect. Update the plan to name tests and representative apparatus, assess their combined lifecycle burden, constrain fixture and canary-repository use, and distinguish machine-consumed text contracts from prose-presence assertions. Replace or remove ongoing checks whose only claim is that human-facing prose contains expected wording; use actual work inspection or observed behavior for procedural and writing-quality claims.
+- **Roadmap effect:** None. The correction clarifies and strengthens the existing Item 6 outcome and proof boundary.
+- **Authority and route:** The owner's direction authorizes Change Update, then automatic Plan Review. Stable Plan Review is required before implementation correction resumes and returns to Change Review.
+- **Status:** Accepted; pending Change Update and Plan Review.

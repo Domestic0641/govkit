@@ -277,3 +277,25 @@ reviewer support outside this change. It was not part of the delivery or
 bounded correction and is excluded from every Item 6 result above. Completion
 must preserve that explicit overlap boundary rather than treating the commit as
 reviewed Item 6 scope.
+
+## Owner feedback after bounded Change Review
+
+The owner challenged two linked claims in the reviewed delivery. First, the
+canonical rule's abstract “verification” wording did not clearly place unit
+and integration tests, fixtures, mocks, snapshots, harnesses, and temporary or
+canary repositories under the same construction, setup, execution, diagnosis,
+cleanup, and maintenance-cost decision. Second, the retained focused test
+asserted that words and headings occur in documents and treated that as proof
+of rule application and chronology.
+
+Stage 2 confirmed the counterexample. Exact prose can be a legitimate contract
+when software consumes it, such as a parser-required marker, machine-readable
+field, command, or resolvable link. Presence of ordinary human-facing prose
+does not prove writing quality, workflow compliance, sound judgment, or that a
+recorded event occurred. This contradicts the prior conclusion that Review
+Finding 2 was fully resolved and invalidates Automated Evidence 1 and the
+affected family-retention decisions until the plan and delivery are corrected.
+
+`Feedback Item 1` is accepted as a plan defect with no roadmap-layer effect.
+The owner authorized Change Update and its automatic Plan Review return. Human
+Acceptance remains unopened while the correction proceeds.
