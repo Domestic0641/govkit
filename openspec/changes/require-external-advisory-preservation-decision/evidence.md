@@ -44,6 +44,8 @@
 
 ## Human Acceptance 1: The completion rule is clear and proportional
 
-- **Status:** Pending after independent Change Review.
+- **Status:** Accepted by the owner on 2026-09-10 (`Ha passes`).
 - **Observation or decision:** Inspect one substantial and one routine completed external-advisory incorporation and decide whether the instructions make the preservation decision clear and practically unavoidable without implying that every packet must be retained.
 - **Expected result:** The owner can identify the selected result and, when applicable, the retained packet locator from the existing workflow record; routine results require no redundant packet.
+- **Observed basis:** The substantial external Plan Review incorporation recorded that its owning review and corrected plan preserved the useful reasoning, so no separate packet was retained. The routine isolated Change Review incorporation recorded its one finding, correction, limitations, and route in `findings.md` and `evidence.md`, again without redundant packet retention.
+- **Owner result:** Pass. The owner accepted that the completion rule is clear, proportional, and practically unavoidable without requiring every packet to be retained.

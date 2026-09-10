@@ -28,4 +28,4 @@ Normal owning records preserve the isolated Stage 1 packet's useful reasoning, s
 - **Result:** The focused test now reads the reviewed delta and asserts both valid recorded outcomes plus the missing-decision stop. The focused suite passed 7 of 7, the full suite passed 232 of 232, strict OpenSpec validation passed, and `git diff --check` passed.
 - **Disposition:** Review Finding 1 is resolved. No newly introduced or exposed defect was found.
 - **Outcome:** The delivery implements the confirmed proportional preservation policy without universal retention or new infrastructure. Automated evidence remains explicitly limited to the written contract and repository consistency.
-- **Acceptance readiness:** Automated evidence is stable. Human Acceptance 1 remains pending and must not be inferred.
+- **Acceptance readiness:** Automated evidence is stable. Human Acceptance 1 passed by explicit owner decision on 2026-09-10. The delivered change is accepted and ready for Change Complete when separately invoked.
