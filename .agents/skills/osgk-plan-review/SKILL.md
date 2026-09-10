@@ -38,6 +38,10 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   The presiding governed agent retains Preflight applicability, current and
   local evidence, coverage and rigor, Stage 2, records, checkpointing, routing,
   and the stability decision.
+  Before Plan Review reports durable incorporation of returned external Stage
+  1 work complete, it must record the source-preservation result required by
+  Operations in `plan-review.md` or its existing support-material decision.
+  Without that result, Plan Review remains incomplete.
 
 ## Consult when applicable
 

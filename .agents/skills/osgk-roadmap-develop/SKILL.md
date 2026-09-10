@@ -33,6 +33,10 @@ description: Research, author, maintain, and internally review one strategic roa
   qualification, protected-meaning and mutation admission, Authoring and
   review-record writes, Stage 2, validation, checkpointing, lifecycle effects,
   and later routing.
+  Before Roadmap Develop reports durable incorporation of returned external
+  work complete, it must record the source-preservation result required by
+  Operations in its existing review or support-material decision. Without that
+  result, Roadmap Develop remains incomplete.
 
 ## Consult when applicable
 

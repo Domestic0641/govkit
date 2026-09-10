@@ -23,6 +23,10 @@ on a new opportunity with no existing artifact. The presiding governed agent
 retains repository qualification, privacy, fidelity, final same-context
 responsibility, approval, writes, validation, checkpointing, and remote-effect
 decisions.
+Before Capture reports durable incorporation of returned external work
+complete, it must record the source-preservation result required by Operations
+in its existing packet or support-material decision. Without that result,
+Capture remains incomplete.
 
 ## 1. Qualify the request
 

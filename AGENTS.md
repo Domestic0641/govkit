@@ -31,6 +31,10 @@ Orient before acting:
   kit guidance, OpenSpec changes, and roadmaps, read
   `docs/README.md`.
 
+## Repository publication policy
+
+Policy: publish-on-reliance
+
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
