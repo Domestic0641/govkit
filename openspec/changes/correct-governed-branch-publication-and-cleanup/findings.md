@@ -56,3 +56,60 @@
 - **Finding:** Operations required a branch-specific push remote for the outbound handoff even though the accepted change requirement already says first publication must automatically use the sole compatible repository remote and same-named remote branch when no upstream exists.
 - **Disposition:** Accepted as an implementation-only correction within the existing plan. It changes no publication authority or ambiguity stop.
 - **Resolution:** Outbound handoff and amendment-safety instructions now apply the plan's sole-compatible-remote fallback and ask the owner only when no unique compatible destination can be established. Focused structural proof covers both the automatic selection and same-named destination.
+
+## Consolidated Stage 2 simplification assessment
+
+- **Source:** Owner-supplied `Consolidated Change Review and Simplification Handoff` assessed against published checkpoint `a02113785244c15eb1f41f94b073849026ca05a3`.
+- **Combined-correction result:** Accepted as one blocking correction set. Successive fixes materially increased protected architecture, proof machinery, and completion burden beyond the smallest complete owner experience. The prior acceptance-ready result is withdrawn. Human Acceptance and Completion remain closed.
+- **Response class and route:** Plan correction with no roadmap-layer effect. The required route is Change Update -> Plan Review -> Change Execute -> this originating Change Review. Review authorizes no planning or implementation mutation.
+
+### Finding 1 — preserve the no-upstream fallback and consolidate its owner
+
+- **Disposition:** Accept. Preserve configured `pushRemote`, `remote.pushDefault`, and branch-remote precedence; the sole compatible repository-remote fallback; the same-named remote branch; repository identity; exact non-force ref updates; expected-predecessor and resulting-tip verification; and ambiguity/divergence stops.
+- **Classification:** The behavior is correct. Repeating its full resolution rule in outbound handoff and amendment safety is implementation/documentation overbuild. Operations should state one canonical destination-resolution rule and consumers should reference it. No generalized runtime helper is justified merely to deduplicate prose.
+
+### Finding 2 — disclose deletion at policy selection
+
+- **Disposition:** Accept as a blocking implementation/documentation defect under the existing reviewed plan. Change Initiate says `reconciliation`, although task 2.1, the initiation delta, and Human Acceptance already require explicit disclosure that OSGK may delete an eligible integrated remote topic branch.
+- **Required result:** State the practical `manual | balanced | always` effects in plain language and distinguish GitHub automatic PR-head deletion as separate repository automation. Keep routine ref mechanics out of the owner-facing choice.
+
+### Finding 3 — fail closed on unresolved classic protection
+
+- **Disposition:** Accept as a blocking implementation defect under existing plan authority. The resolver currently converts HTTP 404 from classic-protection inspection into absence whenever any active ruleset rule exists. GitHub documents that branch `protected` includes classic protection or rulesets, while the classic-protection endpoint requires Administration-read permission and documents 404 only as `Resource not found`. Active rules do not provide the missing discriminator. Therefore 404 is not proof that classic protection is absent.
+- **Required result:** Treat unresolved classic-protection evidence as unresolved whenever classic state could affect the route or merge compatibility. Add the focused 404-plus-active-rules case. Do not infer direct eligibility or merge-commit compatibility from partial visibility.
+
+### Finding 4 — retain a bounded resolver, simplify its decision model
+
+- **Disposition:** Accept in part as a plan correction; reject wholesale resolver removal. A read-only resolver is necessary to avoid bypassing protection and to determine whether the required checkpoint-preserving merge commit is compatible. Repository metadata, active rules-for-branch, and applicable classic protection are the minimum present inputs for that decision; `delete_branch_on_merge` is needed only to anticipate and interpret PR-head cleanup.
+- **Required simplification:** Define the conservative output around four results only: confidently direct-eligible, PR-required, incompatible, or unresolved. Default uncertainty toward PR consideration, but stop before integration when unavailable classic constraints could make the merge-commit contract incompatible. Do not reconstruct irrelevant GitHub policy or add a settings engine, bypass model, or generalized orchestration framework.
+
+### Finding 5 — remove ordinary-prose assertions
+
+- **Disposition:** Accept as an implementation-only test correction. Remove the assertions for `automatically select the sole compatible remote` and `same-named remote branch`. They violate the testing standard and do not establish behavior. Retain direct semantic review and the bounded Git fixture where repository topology is faithfully exercised. Do not add a parser or helper for prose testability.
+
+### Finding 6 — remove the direct-route evidence-only successor
+
+- **Disposition:** Accept as a protected-plan correction. The successor and second default publication are overbuild relative to the owner outcome. They add a default-branch commit and remote write solely to record observations that the verified merge/default ref and verified topic-ref presence or absence already establish.
+- **Required result:** End a successful direct completion after the verified integration/default publication and qualified topic reconciliation. Preserve merge/checkpoint identities, independently verified refs, and exact failure/recovery reporting. A retained remote ref is itself recoverable state; successful absence requires no parallel durable mechanism. Do not replace the successor with tags, notes, side branches, registries, or hidden state.
+- **Invalidation:** The plan's successor requirements, completion sequence, tasks 1.2, 2.3, and 4.2, successor-specific risks, scenarios, documentation, and fixture claims must be revised. The existing topology observations before and after the artificial successor remain reusable; the claim that the successor is necessary or should be the final default tip is superseded.
+
+### Finding 7 — separate historical maintenance from ordinary completion
+
+- **Disposition:** Accept as a protected-plan ownership correction. Historical inventory and cleanup remain useful as an explicitly invoked Operations maintenance procedure, but are not a prerequisite or conceptual stage of ordinary Change Complete.
+- **Required result:** Ordinary completion cleans only the current change's eligible local worktree/branch and qualified remote topic ref. Historical cleanup retains its exact inventory, containment, cleanliness, reachability, authority, dry-run, non-force, and retain-on-uncertainty predicates as a separate operation. Remove historical inventory/recovery concepts from ordinary completion proof and acceptance where they do not protect the current change.
+
+### Finding 8 — retain safeguards that earn their complexity
+
+- **Disposition:** Accept and preserve. One branch/lineage, immutable relied-upon checkpoints and successor corrections, same-named publication, exact non-force refs, predecessor and resulting-tip checks, repository identity, ambiguity/divergence stops, retained recovery state, safe current-change cleanup, current published default under authorized cadence, cadence/PR separation, and GitHub deletion as external observable behavior remain necessary for correctness, safety, recovery, and truthful remote comparison.
+
+### Finding 9 — retain policy names
+
+- **Disposition:** Accept as no change. Keep `manual | balanced | always`; no present defect justifies another nomenclature migration.
+
+### Smallest complete target architecture
+
+The corrected plan should contain one governed branch and immutable lineage; one Operations-owned destination rule referenced by every publisher; one `manual | balanced | always` cadence; one bounded conservative GitHub route resolver; and one completion sequence that integrates through the qualified route, verifies and publishes the default result where authorized, reconciles only the current topic ref safely, and reports retained recovery state. Keep the existing bounded Git topology fixture after removing successor-only and prose-presence claims. Keep historical cleanup only as explicit maintenance. Add no registry, generalized branch manager, state machine, policy engine, prose harness, or parallel evidence store.
+
+### Evidence and acceptance consequence
+
+Reusable evidence includes exact-ref/non-force publication, predecessor/divergence handling, default-base truthfulness, current-topic containment/deletion predicates, policy cadence distinctions, rules pagination, repository/branch identity, merge-method incompatibility, PR routing, and cleanup retain-on-uncertainty cases whose assumptions do not depend on the successor or 404 inference. Invalidated evidence includes acceptance readiness, 404-plus-active-rules safety, successor necessity/final-tip claims, literal-prose assertions, and any ordinary-completion claim that depends on historical cleanup coverage. Human Acceptance must be regenerated only after the corrected plan is reviewed, delivered, and re-reviewed.
