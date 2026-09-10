@@ -171,15 +171,17 @@ with these exact values:
     parents, **C** containment, and the integrated result. Stop and retain exact
     recovery state on conflict, drift, prohibited merge commits, failure, or
     ambiguity; do not squash, rebase, force, or auto-resolve.
-12. While the merge is unpublished and dependency-free `HEAD`, amend only its
-    message with the verified integration and cleanup result after proving its
-    tree and both parents are unchanged; otherwise retain exact recovery facts.
-    Do not add a later change-specific integration-branch commit.
-13. Invoke Operations' cleanup procedure only after successful integration.
+12. Invoke Operations' cleanup procedure only after successful integration.
     Remove the exact clean temporary worktree and merged local branch through
-    ordinary non-force operations; treat remote deletion separately. Record
-    **A**, **C**, **T**, **M**, integration, cleanup or retained-recovery state,
-    and every actual success, failure, and limitation in `evidence.md`.
+    ordinary non-force operations; treat remote deletion separately. Preserve
+    the actual cleanup or retained-recovery result for terminal finalization.
+13. After cleanup finishes, while the merge is still unpublished and
+    dependency-free `HEAD`, amend only its message with the verified
+    integration and cleanup result after proving its tree and both parents are
+    unchanged; otherwise retain exact recovery facts. Do not add a later
+    change-specific integration-branch commit. Record **A**, **C**, **T**,
+    **M**, integration, cleanup or retained-recovery state, and every actual
+    success, failure, and limitation in `evidence.md`.
 
 ## Permitted writes
 

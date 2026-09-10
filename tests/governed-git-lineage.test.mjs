@@ -279,6 +279,9 @@ test('completion guards retiring paths, recovery ancestry, and exact duplicate n
   assert.match(operations, /incoming\s+references to the exact retiring active-change path/u);
   assert.match(operations, /Necessary recovery ancestry\s+must be in \*\*C\*\*/u);
   assert.match(completion, /incoming links and\s+executable dependencies to the retiring active-change path/u);
+  const cleanup = completion.indexOf("Invoke Operations' cleanup procedure");
+  const finalization = completion.indexOf('After cleanup finishes');
+  assert.ok(cleanup >= 0 && finalization > cleanup, 'cleanup precedes terminal merge-message finalization');
   for (const title of ['Successive plan corrections remain one commit', 'Published plan checkpoint cannot be amended', 'First-plan boundary is incomplete', 'Complete-plan boundary fails after initiation']) {
     assert.equal(delta.split(`#### Scenario: ${title}`).length - 1, 2, `${title} remains duplicated only in the pre-archive delta`);
   }

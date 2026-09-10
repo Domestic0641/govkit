@@ -46,20 +46,74 @@ the editorial pass.
 
 ## Validation
 
-Focused lineage, readiness, and plan-obligation checks passed: 23 tests, 23
-passed. Strict OpenSpec validation and `git diff --check` also passed. The
-complete repository suite ran 217 tests: 216 passed and one failed. The retained
-full-suite environment limit is
+Reviewed delivery checkpoint: `3e329b6180697e99daf3312c2d0cb0ee0b125442`.
+The bounded correction produces a linked successor and repeats affected checks
+against that successor.
+
+The focused command was:
+
+`node --test tests/first-plan-readiness.test.mjs tests/plan-obligation-contracts.test.mjs tests/governed-git-lineage.test.mjs`
+
+It ran 23 tests and all 23 passed. The lineage fixture observed exact-ref first
+publication and divergence refusal, local reliance without publication,
+successive immutable correction batches, fixed-ref composition, dirty cleanup
+refusal, and merge-message amendment with unchanged tree and parents. The
+readiness fixtures observed rejection of misplaced sections, composite tasks,
+and acceptance collection in the delivery ledger while allowing acceptance-
+packet preparation.
+
+OpenSpec admission reported `@fission-ai/openspec@1.8.0`. The validation
+commands were:
+
+`node .openspec-kit/bin/openspec-preflight.mjs --change repair-governed-git-continuation-and-recovery`
+
+`openspec validate repair-governed-git-continuation-and-recovery --strict`
+
+`git diff --check`
+
+All three passed. The complete repository command was:
+
+`node --test tests/*.test.mjs`
+
+It ran 217 tests: 216 passed and one failed. The retained full-suite
+environment limit is
 `tests/pi-isolated-review.test.mjs`: its disposable fixture cannot resolve
 `node_modules/jiti/lib/jiti.mjs` (`ERR_MODULE_NOT_FOUND`). This is unrelated to
 the changed governed-Git surfaces; the suite cannot yet be called wholly green.
 
 ## Human Acceptance 1: Routine continuation is understandable and needs no artificial approval
 
-Prepared for Change Review presentation; owner response remains pending. The
-owner must assess these concrete prompts: work stays local until another
-environment needs it; an ambiguous destination stops rather than guessing; a
-relied checkpoint is preserved and a coherent later batch is linked; and a
-recovery branch is either included before integration or retained with its
-exact state. This assesses understandability only, not universal agent
-compliance.
+Prepared for Change Review presentation; owner response remains pending.
+
+1. **Publication:** The fixture kept a local checkpoint unpublished until a
+   remote consumer was named and refused a destination when the remote mapping
+   was ambiguous. Prompt: “Does this make the choice clear: keep this work on
+   this machine for now, or publish this exact branch because another machine,
+   pull request, or downstream consumer needs it?” Expected observation: the
+   owner can identify when publication is needed and that ambiguity stops the
+   operation. Safe alternatives: keep the checkpoint local or explicitly name
+   and qualify the remote destination; no push is inferred.
+2. **Correction:** The fixture preserved each relied checkpoint and created a
+   linked successor for each later coherent correction batch. Prompt: “If an
+   earlier checkpoint has already been used, is it clear that it stays fixed
+   and the correction becomes a linked new checkpoint?” Expected observation:
+   the owner can identify preservation and continuation without an exceptional
+   override. Safe alternative: stop before mutation when successor scope or
+   ancestry is ambiguous.
+3. **Acceptance continuation:** The fixture permits a later coherent batch for
+   an explicit acceptance record while preserving every predecessor. Prompt:
+   “Is it clear that recording a later acceptance result continues the same
+   governed lineage without rewriting the checkpoint you reviewed?” Expected
+   observation: the owner can distinguish explicit acceptance from checkpoint
+   mutation. Safe alternative: leave acceptance pending and do not enter
+   Change Complete.
+4. **Recovery:** The fixture and Completion guards require necessary recovery
+   ancestry in the completion result and retain intentionally excluded work as
+   named recovery state. Prompt: “When recovery work exists, is the choice
+   clear between including the needed commits before integration and retaining
+   the branch with its exact unfinished state?” Expected observation: the owner
+   can identify the consequence of each choice. Safe alternative: stop before
+   integration or cleanup while the recovery relationship is unresolved.
+
+Change Review presents these prompts and records the owner's explicit result.
+Execution does not present them, infer comprehension, or record acceptance.
