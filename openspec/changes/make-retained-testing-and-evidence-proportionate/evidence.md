@@ -299,3 +299,100 @@ affected family-retention decisions until the plan and delivery are corrected.
 `Feedback Item 1` is accepted as a plan defect with no roadmap-layer effect.
 The owner authorized Change Update and its automatic Plan Review return. Human
 Acceptance remains unopened while the correction proceeds.
+
+## Corrected execution after owner feedback
+
+The reviewed correction was executed against checkpoint `7174dd0`. The
+canonical standard now names tests and supporting apparatus, counts combined
+construction, setup, execution, failure-diagnosis, cleanup, and maintenance
+burden, constrains repository-shaped fixtures, and limits exact-text tests to
+stable machine-consumed interfaces. Change Initiate, Plan Review, Change
+Execute, and Change Review retain only their local invocation and consequence.
+
+### Concrete cleanup
+
+The prior delivered inventory contained 26 fast and 7 integration families.
+The corrected inventory contains 4 fast and 8 integration families. Twenty-two
+fast families were removed; `openspec-feature-policy` moved to integration
+because its isolated OpenSpec repositories are repository-shaped apparatus.
+Twenty fixture or test files associated with removed families were also
+deleted. The delivery removes 2,825 lines of test and fixture code before the
+evidence and task-record edits in this section.
+
+The removed families primarily searched human-authored standards, skills,
+guides, plans, or evidence for prescribed headings, words, phrases, or
+preselected concepts, or executed test-local decision models that no product
+code consumed. They were `adaptive-confirmations`,
+`documentation-human-readability`, `evidence-driven-exploration`,
+`experiment-readiness`, `external-governed-work`, `first-plan-readiness`,
+`governed-git-lineage`, `governed-review-selection`,
+`objective-preserving-boundaries`, `openspec-documentation`,
+`outcome-preservation`, `plan-obligation-contracts`,
+`planning-artifact-readability`, `planning-project-evidence`,
+`procedural-writing`, `proof-method-selection`, `retained-testing-evidence`,
+`review-evidence-traces`, `same-context-rewrite`,
+`simple-communication-ownership`, and `toolkit-documentation`. The former
+`documentation-consumer-references` family had already been consolidated in
+the first delivery. No replacement classifier, scorer, prose linter, or test
+registry was added. Governance prose and agent judgment are assessed by actual
+artifact and record inspection in lifecycle review and Human Acceptance.
+
+### Current family oversight ledger
+
+This table is the single current rationale ledger for the 12 executable
+families. `scripts/test-inventory.mjs` remains the machine-consumed source for
+their tier membership; this table records why each family exists and when that
+decision should be revisited.
+
+| Family / tier | Purpose and protected risk | Scope, apparatus, and total burden | Decision and reconsideration |
+| --- | --- | --- | --- |
+| `distribution-boundary` / fast | Protect the exact distributable roots, custom-skill namespace, and skill manifest names consumed by installation and discovery. | Reads the distribution manifest and filesystem; no repository fixture or subprocess. | Retain as the cheapest structural check; revisit if payload or discovery format changes. |
+| `documentation-target-review` / fast | Protect resolvable Documentation anchors and generated governance-qualification locators. | Parses headings, links, and generated JSON fields that machines consume; no claim about prose quality. | Retain; revisit if locator generation or link ownership changes. |
+| `improvement-organization` / fast | Protect packet classes, required structured metadata, collision handling, paths, anchors, and archive links. | Filesystem and structured-field inspection; no temporary repository. | Retain; revisit if improvement storage or metadata contracts change. |
+| `roadmap-organization` / fast | Protect active-roadmap folder topology, owned history, and resolvable migrated links. | Filesystem and link resolution only; no repository fixture. | Retain; revisit if roadmap storage or archival topology changes. |
+| `governance-qualification` / integration | Protect structured supplier results, manifest validation, deterministic generation, fail-closed diagnostics, and read-only behavior. | Invokes production qualification code, subprocess suppliers, temporary directories, and generated-output comparisons; setup and diagnosis are material. | Retain for qualification/configuration/release changes; narrow if suppliers gain a smaller stable in-process contract. |
+| `guidance-evaluation-harness` / integration | Protect the accepted evaluation harness's matrix, provenance, aggregation, adapter arguments, and golden evaluator results. | Uses registered JSON inputs, temporary projections, subprocess adapters, and golden outputs; maintenance is material. | Retain while the evaluation capability remains accepted; retire with that capability or when a smaller production boundary covers the same calculations. |
+| `openspec-feature-policy` / integration | Protect `skip_specs`, conflict, nested-task, and scenario-preservation behavior against the supported OpenSpec runtime. | Creates short-lived isolated OpenSpec repositories and invokes the real preflight/runtime; about four seconds in this checkout. | Retain but keep out of fast; revisit when OpenSpec exposes a smaller stable policy API. |
+| `openspec-archive-transaction` / integration | Protect archive synchronization, warnings, collision handling, rollback, partial-state recovery, and cross-device failure. | Creates bounded temporary repositories and invokes the transaction; destructive-recovery semantics require real filesystem state. | Retain for archive/OpenSpec/release changes; narrow only if upstream supplies equivalent transactional proof. |
+| `openspec-preflight` / integration | Protect exact runtime identity, Doctor and structured contracts, Windows launchers, ambiguity handling, and fail-closed diagnostics. | Many subprocess and temporary-project cases; setup and execution dominate the tier runtime. | Retain for runtime/preflight/platform/release changes; narrow if OpenSpec provides a smaller stable admission API. |
+| `pi-isolated-review` / integration | Protect profile inputs, authentication, tools, timeout, cancellation, cleanup, hosted search, and Pi protocol compatibility. | Uses a prepared dependency fixture, temporary roots, and adapter sessions; setup, dependency synchronization, and diagnosis are material. | Retain for Pi/profile/adapter/release changes; narrow when the supported Pi runtime exposes a smaller native conformance boundary. |
+| `osgk-updater` / integration | Protect acquisition, manifest safety, installation, upgrade, user-content preservation, collision refusal, and recovery. | Uses temporary targets, bundles, archives, and one isolated Git project; repository shape is required by installation and upgrade behavior. | Retain for installer/updater/platform/release changes; consolidate when supported predecessor and platform paths shrink. |
+| `osgk-release-bundle` / integration | Protect predecessor identities, bundle contents, publication stops, tag selection, launchers, and Pi release binding. | Builds and inspects temporary bundles and release candidates; packaging and identity diagnosis are material. | Retain for payload/release/predecessor changes; reconsider if packaging is replaced by a smaller accepted boundary. |
+
+### Exact-text and fixture disposition
+
+The four fast families retain exact strings only where paths, headings used as
+link anchors, YAML/JSON fields, manifest names, or archive locators are
+machine-consumed. The integration families retain exact values for command
+arguments, serialized output, protocol fields, file contents, hashes, ref
+names, and error codes consumed by production code. No current family is
+retained to prove that ordinary governance prose is well written, that an
+agent followed a procedure, that judgment was sound, or that a historical
+event occurred.
+
+Temporary directories and repositories remain only in the eight integration
+families listed above. Their lifetime is bounded by each test process and its
+cleanup hooks. `openspec-feature-policy`, `openspec-archive-transaction`, and
+`osgk-updater` need repository shape to exercise OpenSpec state, rollback, or
+installation/upgrade behavior. The other integration fixtures exercise
+production supplier, adapter, packaging, or compatibility boundaries. No
+standalone canary repository is retained in the source tree.
+
+### Corrected execution observations
+
+- `./osgk-test` passed all 12 cases in the 4 fast families in 0.42 seconds.
+- `./osgk-test --integration` ran 101 cases in the 8 integration families:
+  100 passed and `osgk-release-bundle` failed one existing
+  `pi-release-binding-mismatch` check. Neither this correction nor its changed
+  paths modify the Pi package surface, release builder, release test, or
+  binding metadata. The focused release-family rerun reproduced the same 9/10
+  result. This is an unrelated branch-overlap limitation, not a green result.
+- The inventory contains all 12 current `tests/*.test.mjs` files exactly once.
+- No pre-correction 26/7 run is reused to claim the corrected 4/8 suite passes;
+  both corrected tiers were run because the inventory and apparatus boundary
+  changed.
+
+Automated evidence is limited to these machine-consumed behaviors. This
+record's explanation of why families were removed or retained is execution
+evidence for independent Change Review, not automated proof of its own
+quality. Human Acceptance 1 and 2 remain pending.

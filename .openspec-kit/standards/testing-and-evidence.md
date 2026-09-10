@@ -76,20 +76,24 @@ remain unchanged. Rerun it only for a named affected shared risk or an
 invalidated assumption, and record the reuse or invalidation rationale in the
 ordinary evidence record; do not create an evidence-lease system.
 
-### Keep verification proportionate from proposal through retention
+### Keep tests and verification proportionate from proposal through retention
 
-For proposed or materially revised automated verification, record the
-accepted behavior, credible regression risk, and cheapest faithful method.
-Size the explanation and implementation to the behavior's importance and the
-check's construction and recurring burden. Ordinary cheap focused checks need
-only a brief risk-and-method explanation.
+Apply this rule to tests and their supporting apparatus, including unit and
+integration tests, fixtures, mocks, snapshots, harnesses, and temporary or
+canary repositories. For proposed or materially revised verification, record
+the accepted behavior, credible regression risk, and cheapest faithful method.
+Size the explanation and implementation to the behavior's importance and its
+combined construction, setup, execution, failure-diagnosis, cleanup, and
+maintenance burden. Fast runtime alone does not make a check or its apparatus
+cheap. Ordinary cheap focused checks need only a brief risk-and-method
+explanation.
 
 Keep a materially expensive verification family only when its distinct
 protection still earns its cost; its existence and prior construction cost do
 not make it permanent. Before retaining such a family or promoting
 decision-investigation apparatus into durable verification, also record its
 accepted claim, credible recurring regression risk, distinct value beyond
-other evidence, cheapest faithful level, total recurring burden, intentional
+other evidence, cheapest faithful level, total lifecycle burden, intentional
 execution trigger, and condition for narrowing, consolidation, slower
 placement, or retirement.
 
@@ -107,6 +111,22 @@ record why that reuse remains valid. Family assessment is proportionate: it
 does not require a registry, score, quota, per-test form, universal tier, or
 that every family change.
 
+Retain a fixture tree or temporary or canary repository only when a named
+behavior genuinely depends on repository shape or lifecycle and a direct
+check, inline input, or existing bounded environment is not faithful. Examples
+include discovery, installation, upgrade, migration, and recovery. Keep its
+contents and lifetime to the minimum needed for that behavior and count
+authoring, synchronization, diagnosis, and cleanup in its burden.
+
+An exact-text assertion is appropriate only when a machine consumes the exact
+token, marker, command, field, link, or syntax as a stable interface. Finding
+prescribed words or phrases in ordinary human-authored prose proves only their
+presence. It does not prove writing quality, procedural compliance, sound
+judgment, or that a governed event occurred. Verify those claims by inspecting
+the actual artifact or record, exercising the behavior, or performing the
+required review; do not replace the prose search with a semantic classifier or
+another proof harness.
+
 ## Automated checks
 
 - Test deterministic logic when a real failure mode, edge case, state
@@ -122,8 +142,9 @@ that every family change.
 ## Fixtures
 
 Use a fixture only when it protects a named risk or stable contract better than
-a smaller inline example, focused real invocation, or safe representative
-canary.
+a smaller inline example, focused real invocation, or existing bounded
+environment. A canary repository is fixture apparatus and follows the same
+rule.
 
 - Use the smallest faithful input and record non-obvious provenance.
 - Do not build a fake ecosystem or duplicate production decision logic; keep

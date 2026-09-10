@@ -175,8 +175,13 @@ with these exact values:
    Reuse prior evidence when its code basis, assumptions, and claims remain
    unchanged. Require a broader rerun only for a named affected shared risk or
    invalidated assumption, following the canonical [reset and reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).
-   Verify that delivered automated verification applies the canonical
-   proportional-verification rule. For repository-wide cleanup, verify that
+   Verify that delivered tests and supporting apparatus apply the canonical
+   proportional tests-and-verification rule, including total lifecycle burden.
+   Verify that repository-shaped fixtures protect a named repository-level
+   behavior and remain bounded. Treat exact-text checks only as evidence of a
+   stable machine-consumed interface; do not infer writing quality, procedural
+   compliance, sound judgment, or a governed event from ordinary prose
+   presence. For repository-wide cleanup, verify that
    the rule and thin consumers preceded assessment, every in-scope family has
    one current evidence-backed decision, concrete cleanup exists, before-and-
    after evidence is truthful, and retained or replacement checks preserve

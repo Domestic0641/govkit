@@ -133,9 +133,14 @@ Paseo entry behavior only through that shared procedure.
    meaning change returns through Change Update and stable Plan Review.
 6. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
-   Build approved automated verification through the testing standard's
-   proportional-verification rule, using the cheapest faithful implementation
-   for the accepted behavior and credible regression risk.
+   Build approved tests and supporting apparatus through the testing
+   standard's proportional tests-and-verification rule, using the cheapest
+   faithful implementation for the accepted behavior and credible regression
+   risk. Count construction, setup, execution, diagnosis, cleanup, and
+   maintenance burden. Keep repository-shaped fixtures bounded to a named
+   repository-level behavior. Retain exact-text tests only for stable
+   machine-consumed interfaces; ordinary prose presence is not evidence of
+   writing, procedure, judgment, or a governed event.
    For an approved repository-wide verification cleanup, first make the shared
    rule and thin lifecycle invocations usable. Then reconcile every in-scope
    family against current source and accepted behavior, deliver justified

@@ -188,12 +188,16 @@ execution authority or decide roadmap strategy.
 
 ## Authority gate and declaration
 
-When an Evidence and Acceptance Plan proposes automated verification, apply
-the testing standard's proportional-verification rule. Before the first plan
-is frozen, require the complete family account for a materially expensive
-retained family or a promotion of decision apparatus into durable
-verification. Keep ordinary cheap checks lightweight; do not introduce a
-registry, score, quota, or per-test form.
+When an Evidence and Acceptance Plan proposes or retains tests or supporting
+apparatus, apply the testing standard's proportional tests-and-verification
+rule. Before the first plan is frozen, require the complete family account for
+a materially expensive retained family or a promotion of decision apparatus
+into durable verification. Require repository-shaped fixtures to protect a
+named repository-level behavior and remain bounded. Accept exact-text tests
+only for stable machine-consumed interfaces; ordinary prose presence is not
+proof of writing, procedure, judgment, or a governed event. Keep ordinary
+cheap checks lightweight; do not introduce a registry, score, quota, or
+per-test form.
 
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
 planning paths, evidence, overlap, and planning authority are exact. Planning
