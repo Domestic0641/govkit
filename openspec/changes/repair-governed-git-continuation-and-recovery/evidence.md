@@ -124,33 +124,3 @@ requested completion route.
 
 Change Review presents these prompts and records the owner's explicit result.
 Execution does not present them, infer comprehension, or record acceptance.
-
-## Completion
-
-`openspec archive repair-governed-git-continuation-and-recovery --json --yes`
-succeeded on 2026-09-10. The transaction synchronized five added capabilities
-and four modified requirements, moved this active change to
-`openspec/changes/archive/2026-09-10-repair-governed-git-continuation-and-recovery/`,
-and reported no warning. The incoming archived-improvement link now targets the
-archived proposal. Integration and cleanup results will be recorded in the
-terminal completion checkpoint.
-
-### Completion blocker: final scenario-inventory conflict
-
-The planned post-synchronization normalization removed exactly the four named
-later duplicate blocks and preserved the reviewed first occurrences and all
-intervening normative text. `tests/governed-git-lineage.test.mjs` and
-`openspec validate --specs --strict` pass on the resulting accepted
-specification. It contains 14 scenarios in the affected requirement: the four
-retained repeated-name scenarios, two non-duplicate preflight scenarios, and
-eight additional reviewed scenarios.
-
-The design's stated 12-title inventory omitted the two non-duplicate scenarios
-`Preflight fails before reviewer selection` and `Isolated reviewer exposes a
-missed eligibility defect`. Removing them would change accepted Plan Review
-behavior and exceeds this Completion-owned mechanical normalization. Completion
-therefore stops before creating the completion checkpoint, integration, or
-cleanup. The archived change and accepted-spec synchronization remain intact;
-the owner must choose whether the correct final inventory is 14 titles or
-whether a reviewed plan correction should remove or otherwise change the two
-omitted scenarios.
