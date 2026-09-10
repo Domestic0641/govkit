@@ -72,3 +72,10 @@
 - **Claim:** The shared rule only governed projects that already maintained family guidance, while this repository's guide duplicated the admission procedure. Hosted projects could therefore miss the guidance entirely.
 - **Disposition:** Accepted as a blocking plan and documentation-ownership defect. Put admission and the proportional creation threshold in the shared rule; keep project guides factual; update the local and reusable documentation maps.
 - **Status:** Resolved at `c7c8843`. The shared rule now tells hosted projects when to create or reuse guidance, allows omission for a few cheap tests, permits an existing suitable document, and names `docs/testing.md` only as a default. This repository's guide contains family rationale only, and both maps now identify the appropriate surface.
+
+## Feedback Item 3: The canonical proportional-testing section was too long
+
+- **Source:** Owner feedback after the portable-admission correction.
+- **Claim:** The section combined too many distinct decisions in one long sequence and needed shorter subsections or bullets.
+- **Disposition:** Accepted as an implementation-only documentation correction. Preserve the reviewed policy while reorganizing it around the actions readers perform.
+- **Status:** Resolved. The section now has five short subsections for method choice, expensive-family retention, broad verification and evidence reuse, project guidance, and fixture/text constraints. The expensive-family account is a four-item list.

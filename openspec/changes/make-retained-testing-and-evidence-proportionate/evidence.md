@@ -510,3 +510,9 @@ OpenSpec validation passed, all delivery tasks are complete, and
 `git diff --check` passed. No integration behavior changed, so the applicable
 integration evidence and its recorded release-binding limitation were reused.
 Human Acceptance 1 and 2 remain open.
+
+The owner then identified that the canonical proportional-testing section had
+become too long. A same-context rewrite preserved its conditions while dividing
+it into five task-oriented subsections and one four-item family-account list.
+No admission threshold, protection, exception, evidence limit, or lifecycle
+responsibility changed.

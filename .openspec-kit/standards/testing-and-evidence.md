@@ -78,72 +78,70 @@ ordinary evidence record; do not create an evidence-lease system.
 
 ### Keep tests and verification proportionate from proposal through retention
 
-Apply this rule to tests and their supporting apparatus, including unit and
-integration tests, fixtures, mocks, snapshots, harnesses, and temporary or
-canary repositories. For proposed or materially revised verification, record
-the accepted behavior, credible regression risk, and cheapest faithful method.
-Size the explanation and implementation to the behavior's importance and its
-combined construction, setup, execution, failure-diagnosis, cleanup, and
-maintenance burden. Fast runtime alone does not make a check or its apparatus
-cheap. Ordinary cheap focused checks need only a brief risk-and-method
-explanation.
+This rule covers tests and supporting apparatus: unit and integration tests,
+fixtures, mocks, snapshots, harnesses, and temporary or canary repositories.
 
-Keep a materially expensive verification family only when its distinct
-protection still earns its cost; its existence and prior construction cost do
-not make it permanent. Before retaining such a family or promoting
-decision-investigation apparatus into durable verification, also record its
-accepted claim, credible recurring regression risk, distinct value beyond
-other evidence, cheapest faithful level, total lifecycle burden, intentional
-execution trigger, and condition for narrowing, consolidation, slower
-placement, or retirement.
+#### Choose the cheapest faithful method
 
-Decision apparatus is disposable by default. Retain it only when that complete
-account ties it to accepted behavior and recurring risk. One successful
-investigation, apparent rigor, or a higher test count is not justification.
-Keep the smallest focused check that protects any promoted durable contract
-instead of retaining a synthetic runtime or test-management system by default.
+For proposed or materially revised verification, name the accepted behavior,
+credible regression risk, and cheapest faithful method. Match the explanation
+and implementation to the behavior's importance and total burden: construction,
+setup, execution, failure diagnosis, cleanup, and maintenance. Fast runtime
+alone does not make a check cheap. A cheap focused check needs only a brief
+risk-and-method explanation.
 
-Run broad verification only when a named changed shared assumption, component,
+#### Make expensive families earn retention
+
+For each materially expensive family, record:
+
+- its accepted claim and credible recurring risk;
+- its distinct value and cheapest faithful level;
+- its total lifecycle burden and intentional trigger; and
+- when to narrow, consolidate, run less often, or retire it.
+
+Prior cost, apparent rigor, or test count does not justify retention. Treat
+decision-investigation apparatus as disposable unless this account supports
+promotion. Preserve only the smallest focused check needed for a durable
+contract.
+
+#### Limit broad verification and reuse valid evidence
+
+Run broad verification only for a named affected shared assumption, component,
 integration or release boundary, migration risk, test-infrastructure surface,
-or comparable risk makes narrower evidence insufficient. Otherwise reuse
-unaffected evidence whose basis, assumptions, and claims still apply, and
-record why that reuse remains valid. Family assessment is proportionate: it
-does not require a registry, score, quota, per-test form, universal tier, or
-that every family change.
+or similar risk that narrower evidence cannot cover. Otherwise reuse evidence
+whose basis, assumptions, and claims still apply, and record why.
 
-Create or reuse discoverable project-owned test-family guidance when the
-project retains materially expensive families or repository-shaped apparatus,
-or when several families need durable explanation for safe maintenance. A
-project with only a few straightforward cheap tests may omit a separate guide.
-Use an existing suitable testing document when one already serves the purpose;
-`docs/testing.md` is a default location, not a required filename.
+Do not require a registry, score, quota, per-test form, universal tier, or a
+change to every family.
 
-Before proposing or changing tests, consult that guidance and any executable
-inventory. Name the accepted behavior and credible risk, decide whether an
-existing family faithfully covers it, select the cheapest faithful method, and
-justify any new family or materially heavier apparatus by its distinct value
-and intentional trigger. Do not treat family membership as justification for
-a redundant case. Keep current purpose, risk, apparatus, trigger, limitations,
-and reconsideration conditions in the project guide. Keep file and tier
-membership in the executable inventory rather than duplicating it. Update the
-guide when family meaning changes, not for every ordinary case added within an
-unchanged family.
+#### Maintain project family guidance when needed
 
-Retain a fixture tree or temporary or canary repository only when a named
-behavior genuinely depends on repository shape or lifecycle and a direct
-check, inline input, or existing bounded environment is not faithful. Examples
-include discovery, installation, upgrade, migration, and recovery. Keep its
-contents and lifetime to the minimum needed for that behavior and count
-authoring, synchronization, diagnosis, and cleanup in its burden.
+Create or reuse discoverable project-owned guidance when the project retains
+materially expensive families or repository-shaped apparatus, or when several
+families need durable explanation. A few straightforward cheap tests need no
+separate guide. An existing suitable document is valid; `docs/testing.md` is a
+default location, not a required filename.
 
-An exact-text assertion is appropriate only when a machine consumes the exact
-token, marker, command, field, link, or syntax as a stable interface. Finding
-prescribed words or phrases in ordinary human-authored prose proves only their
-presence. It does not prove writing quality, procedural compliance, sound
-judgment, or that a governed event occurred. Verify those claims by inspecting
-the actual artifact or record, exercising the behavior, or performing the
-required review; do not replace the prose search with a semantic classifier or
-another proof harness.
+Before changing tests, consult the guidance and any executable inventory. Use
+an existing family when it faithfully covers the risk, but do not add redundant
+cases merely because the family exists. Keep family purpose, risk, apparatus,
+trigger, limitations, and reconsideration conditions in the guide. Keep file
+and tier membership in the executable inventory. Update the guide only when
+family meaning changes.
+
+#### Constrain fixtures and exact-text checks
+
+Retain a fixture tree or temporary or canary repository only when the behavior
+depends on repository shape or lifecycle and no direct check, inline input, or
+existing bounded environment is faithful. Keep its contents and lifetime to
+the minimum needed; include authoring, synchronization, diagnosis, and cleanup
+in its burden.
+
+Use exact-text assertions only for stable machine-consumed tokens, markers,
+commands, fields, links, or syntax. Ordinary prose presence does not prove
+writing quality, compliance, judgment, or an event. Inspect the artifact or
+record, exercise the behavior, or perform the required review. Do not replace
+a prose search with a semantic classifier or another proof harness.
 
 ## Automated checks
 
