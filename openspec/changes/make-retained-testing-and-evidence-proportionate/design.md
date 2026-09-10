@@ -24,7 +24,7 @@ OSGK currently keeps explicit fast and integration inventories in `scripts/test-
 
 ### Keep one canonical proportional-verification rule
 
-Extend `.openspec-kit/standards/testing-and-evidence.md` so its existing rule for adding tests and the new retained-family account form one complete proportional-verification rule. Proposed and built verification is justified by the accepted behavior, credible regression risk, cheapest faithful method, and effort proportionate to importance and burden. Materially expensive retained families also require distinct value, total recurring burden, execution trigger, and reconsideration condition. Change Initiate and Plan Review invoke the rule while plans are formed and assessed. Change Execute and Change Review state only their local application and verification duties.
+Extend `.openspec-kit/standards/testing-and-evidence.md` so its existing rule for adding tests and the new retained-family account form one complete proportional tests-and-verification rule. It applies to tests and supporting apparatus, including unit and integration tests, fixtures, mocks, snapshots, harnesses, and temporary or canary repositories. Proposed and built verification is justified by the accepted behavior, credible regression risk, cheapest faithful method, and effort proportionate to importance and total lifecycle burden. That burden includes construction, setup, execution, diagnosis, cleanup, and maintenance; a fast-running check can still be materially expensive. Materially expensive retained families also require distinct value, execution trigger, and reconsideration condition. Change Initiate and Plan Review invoke the rule while plans are formed and assessed. Change Execute and Change Review state only their local application and verification duties.
 
 The alternative was to repeat the account in every lifecycle skill. That would make later corrections drift across several owners and burden ordinary focused checks. One canonical rule with thin invocations preserves current ownership.
 
@@ -40,13 +40,21 @@ Delivery may simplify fixtures and phrase coupling, consolidate duplicate journe
 
 The archived assessment identifies credible candidates, especially synthetic experiment-readiness machinery and setup overlap, but it does not authorize those exact edits. Rechecking current source prevents stale evidence from driving removal.
 
+### Constrain repository-shaped test apparatus
+
+Prefer direct checks, inline data, or an existing bounded environment when they faithfully exercise the risk. Retain a fixture tree or temporary or canary repository only for a named behavior that genuinely depends on repository shape or lifecycle, such as discovery, installation, upgrade, migration, or recovery. Keep its contents and lifetime to the minimum needed for that claim, and include authoring, synchronization, failure diagnosis, and cleanup in its burden. A convenient reusable repository is not self-justifying test infrastructure.
+
+### Do not use prose presence as evidence of compliance
+
+An exact-text assertion is legitimate when the exact token, marker, command, field, link, or syntax is a stable machine-consumed interface. Otherwise, a passing search for prescribed words or phrases proves only that the text is present. It does not prove that writing is clear, a rule was followed, judgment was sound, or a governed event occurred. Verify those claims by inspecting the artifact or record, exercising the behavior, or performing the required review. Existing prose-coupled tests whose only claim is wording presence must be removed or replaced; this change does not replace them with a semantic classifier or another proof harness.
+
 ### Treat execution tiers as project-owned triggers
 
 Keep the existing fast/integration mechanism unless evidence shows that a smaller project-owned adjustment is needed. A family's trigger follows its risk: ordinary fast verification, affected-surface verification, intentional integration, release qualification, or real-use/Human Acceptance. Do not create a universal taxonomy or runtime policy in the reusable standard.
 
 ### Use the repository-wide cleanup as primary real-use proof
 
-The shared rule and thin lifecycle invocations must be usable before the family assessment begins. The assessment is an implementation task and durable evidence belongs in `evidence.md`, not a new registry. Capture the baseline inventory and meaningful cost signals before edits, then record how the rule determined retention and cleanup decisions and the resulting after-state. Run focused tests first and broaden only where the cleanup changes shared test infrastructure or an integration/release assumption. This repository-wide application is the primary real-use proof that the rule can guide useful decisions; Human Acceptance remains a separate owner decision about that usefulness and preserved protection.
+The shared rule and thin lifecycle invocations must be usable before the family assessment begins. The assessment is an implementation task and durable evidence belongs in `evidence.md`, not a new registry. Capture the baseline inventory and meaningful cost signals before edits, then record how the rule determined retention and cleanup decisions and the resulting after-state. Run focused behavioral tests only for affected machine-consumed contracts and broaden only where the cleanup changes shared test infrastructure or an integration/release assumption. Change Review inspects the actual artifacts and decisions rather than treating an automated prose proxy as proof. This repository-wide application is the primary real-use proof that the rule can guide useful decisions; Human Acceptance remains a separate owner decision about that usefulness and preserved protection.
 
 ## Documentation Plan
 
@@ -54,7 +62,7 @@ The shared rule and thin lifecycle invocations must be usable before the family 
 - **Direct consumers:** Update only the local timing, action, consequence, and canonical link in `.agents/skills/osgk-change-initiate/`, `osgk-plan-review/`, `osgk-change-execute/`, and `osgk-change-review/` where their existing text is insufficient.
 - **User-facing guidance:** Update `.openspec-kit/README.md`, `.openspec-kit/docs/README.md`, or test command documentation only if the delivered execution-tier or supported-command behavior changes. Do not add documentation merely to repeat the standard.
 - **Distribution:** Reconcile every changed distributable source with `.openspec-kit/distribution.txt` and generated installed fixtures through the existing synchronization path.
-- **Proof:** Run focused ownership, link, documentation, distribution, and test-inventory checks plus strict OpenSpec validation. Review the actual resulting text for owner and maintainer usability.
+- **Proof:** Run focused ownership, link, documentation, distribution, and test-inventory checks plus strict OpenSpec validation. Use exact-text assertions only for stable machine-consumed contracts, and review the actual resulting text and records for owner and maintainer usability.
 
 ## Risks / Trade-offs
 
@@ -66,7 +74,7 @@ The shared rule and thin lifecycle invocations must be usable before the family 
 
 ## Migration Plan
 
-1. Implement the canonical proposed, built, and retained verification rule and thin lifecycle invocations described by the four proposed contract deltas, and add focused contract tests; accepted-spec synchronization remains a Change Complete responsibility.
+1. Implement the canonical proposed, built, and retained tests-and-verification rule and thin lifecycle invocations described by the four proposed contract deltas. Add focused behavioral evidence for stable machine-consumed contracts and use artifact or record inspection for prose and judgment claims; accepted-spec synchronization remains a Change Complete responsibility.
 2. Confirm the installed rule and thin invocations are usable, then capture the current suite inventory and proportionate family baseline through that rule.
 3. Apply coherent cleanup batches through the same rule, preserving or replacing named protection and updating inventory or test commands only when justified.
 4. Record how the rule produced the before-and-after decisions, run affected and risk-required broader verification, and reconcile distributable surfaces.

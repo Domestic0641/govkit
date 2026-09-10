@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
-### Requirement: Execution applies proportional verification and an approved repository-wide cleanup
-Change Execute SHALL apply the canonical proportional-verification rule when building approved tests, keeping their implementation and recurring burden proportionate to the importance of the accepted behavior and its credible regression risk. When an approved plan requires repository-wide verification cleanup, Change Execute SHALL first make the shared rule and its thin lifecycle invocations usable, then reconcile every in-scope test family with current source and accepted behavior, apply the approved retention criteria, and deliver concrete simplification, consolidation, re-tiering, or removal wherever retained cost no longer earns distinct protection. It SHALL preserve risk-justified coverage and SHALL record the before-and-after family result, affected evidence, and limitations. Repository-wide scope SHALL NOT require every family to change.
+### Requirement: Execution applies proportionate tests and verification and an approved repository-wide cleanup
+Change Execute SHALL apply the canonical proportional tests-and-verification rule when building approved tests or supporting apparatus, including unit or integration tests, fixtures, mocks, snapshots, harnesses, and temporary or canary repositories. Their implementation and combined construction, setup, execution, diagnosis, cleanup, and maintenance burden SHALL remain proportionate to the importance of the accepted behavior and its credible regression risk. Repository-shaped apparatus SHALL protect a named repository-level behavior and remain bounded to its necessary contents and lifecycle. Exact-text assertions SHALL be retained only for stable machine-consumed contracts; checks whose only claim is that ordinary prose contains prescribed wording SHALL be removed or replaced with evidence of the actual artifact, behavior, record, or review. When an approved plan requires repository-wide cleanup, Change Execute SHALL first make the shared rule and its thin lifecycle invocations usable, then reconcile every in-scope family with current source and accepted behavior, apply the approved retention criteria, and deliver concrete simplification, consolidation, re-tiering, or removal wherever retained cost no longer earns distinct protection. It SHALL preserve risk-justified coverage and SHALL record the before-and-after family result, affected evidence, and limitations. Repository-wide scope SHALL NOT require every family to change.
 
 #### Scenario: Execution builds approved verification
 - **WHEN** delivery adds or materially revises an approved automated check
@@ -14,6 +14,14 @@ Change Execute SHALL apply the canonical proportional-verification rule when bui
 #### Scenario: A family contains removable decision apparatus
 - **WHEN** current evidence shows that test machinery serves a completed investigation and no longer uniquely protects accepted behavior
 - **THEN** execution simplifies, consolidates, re-tiers, or removes it while preserving any focused checks that still earn retention
+
+#### Scenario: A test only asserts ordinary prose wording
+- **WHEN** a retained check searches a human-authored document for prescribed words or phrases without a stable machine consumer
+- **THEN** execution removes or replaces it and uses inspection, behavioral evidence, or the required review for the underlying claim
+
+#### Scenario: Repository-shaped apparatus is retained
+- **WHEN** a fixture or temporary or canary repository is the cheapest faithful protection for discovery, installation, upgrade, migration, recovery, or another named repository-level behavior
+- **THEN** execution retains only the necessary contents and lifecycle and records its total burden and reconsideration condition
 
 #### Scenario: The inventory finds no justified change in one family
 - **WHEN** one assessed family already has proportionate cost and distinct regression value

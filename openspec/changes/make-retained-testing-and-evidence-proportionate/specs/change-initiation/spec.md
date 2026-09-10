@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
-### Requirement: Initiation plans proportionate proposed and retained verification
-When a plan proposes new automated verification, retains a materially expensive verification family, or promotes decision-investigation apparatus into permanent product verification, Change Initiate SHALL require its Evidence and Acceptance Plan to apply the canonical proportional-verification rule. A proposed test SHALL identify the accepted behavior, credible regression risk, and cheapest faithful method with detail proportionate to its burden and importance. A materially expensive retained or promoted family SHALL also identify its distinct value beyond other evidence, recurring burden, intentional execution trigger, and condition for narrowing, consolidation, slower placement, or retirement. Change Initiate SHALL keep ordinary cheap checks lightweight and SHALL NOT require a registry, score, quota, or per-test form.
+### Requirement: Initiation plans proportionate proposed and retained tests and verification
+When a plan proposes or retains tests or supporting apparatus—including unit or integration tests, fixtures, mocks, snapshots, harnesses, or temporary or canary repositories—or promotes decision-investigation apparatus into permanent product verification, Change Initiate SHALL require its Evidence and Acceptance Plan to apply the canonical proportional tests-and-verification rule. A proposed test or apparatus SHALL identify the accepted behavior, credible regression risk, and cheapest faithful method with detail proportionate to its importance and combined construction, setup, execution, diagnosis, cleanup, and maintenance burden. A materially expensive retained or promoted family SHALL also identify its distinct value beyond other evidence, intentional execution trigger, and condition for narrowing, consolidation, slower placement, or retirement. Repository-shaped apparatus SHALL protect a named repository-level behavior and be bounded to its necessary contents and lifecycle. Change Initiate SHALL keep ordinary cheap checks lightweight, SHALL accept exact-text assertions as tests only for stable machine-consumed contracts, and SHALL NOT accept ordinary prose presence as proof of writing quality, procedural compliance, judgment, or a governed event. It SHALL NOT require a registry, score, quota, or per-test form.
 
 #### Scenario: A plan proposes new automated verification
 - **WHEN** a plan proposes building a new test or verification family
@@ -14,6 +14,14 @@ When a plan proposes new automated verification, retains a materially expensive 
 #### Scenario: Decision apparatus is proposed as permanent verification
 - **WHEN** a plan would retain experiment-specific fixtures, validators, scorers, or runtime simulation after their decision is resolved
 - **THEN** initiation requires an explicit promotion justification tied to accepted product behavior and recurring risk
+
+#### Scenario: A fixture or canary repository is proposed
+- **WHEN** a plan proposes repository-shaped test apparatus
+- **THEN** initiation requires a named repository-level behavior, rejects a cheaper faithful direct or inline method, and bounds the apparatus contents and lifecycle
+
+#### Scenario: A plan proposes prose presence as proof
+- **WHEN** a proposed check only finds prescribed words or phrases in ordinary human-authored guidance
+- **THEN** initiation rejects it as proof of compliance unless the exact text is a stable machine-consumed contract
 
 #### Scenario: Ordinary focused verification is sufficient
 - **WHEN** a cheap focused check faithfully protects a named regression risk without material recurring burden

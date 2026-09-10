@@ -1,21 +1,21 @@
 ## 1. Establish the proportional-verification contract
 
-- [x] 1.1 Unify the existing new-test rule with the materially-expensive-family, apparatus-promotion, and broad-evidence reuse rules in Testing and Evidence; add only the required lifecycle timing and consequence links in Change Initiate, Plan Review, Change Execute, and Change Review.
-- [x] 1.2 Implement the four proposed capability requirements in their canonical standards and lifecycle instructions, and add focused conforming/nonconforming tests covering proposed, built, and retained verification so the new planning, execution, and review behavior is observable without creating test-management machinery; leave accepted-spec synchronization to Change Complete.
+- [ ] 1.1 Correct the canonical rule and thin lifecycle consumers to name tests and supporting apparatus, account for combined lifecycle burden, constrain repository-shaped fixtures, and distinguish machine-consumed text contracts from ordinary prose evidence.
+- [ ] 1.2 Implement the four corrected capability requirements and focused behavioral evidence. Do not use prescribed-word or phrase-presence assertions to claim that prose, procedure, judgment, or a governed event complies; leave accepted-spec synchronization to Change Complete.
 
 ## 2. Reconcile the current repository suite
 
-- [x] 2.1 After the canonical rule and thin consumers are usable, capture the current explicit test inventory, supported commands, meaningful setup/runtime signals, and accepted-contract ownership, then apply the rule to record one evidence-backed decision for every OSGK test family.
-- [x] 2.2 Identify concrete cleanup candidates from current evidence, including duplicated journeys, fixture or exact-prose coupling, synthetic decision apparatus, and execution-tier mismatch; preserve the named protection and reconsideration condition for every unchanged family.
+- [ ] 2.1 Reassess every OSGK test family under the corrected rule, including construction, setup, diagnosis, cleanup, and maintenance burden and all unit/integration tests, fixtures, mocks, snapshots, harnesses, and temporary or canary repositories in scope.
+- [ ] 2.2 Identify concrete cleanup candidates, explicitly separating stable machine-consumed text contracts from tests that merely search ordinary prose, and preserve the named protection and reconsideration condition for every unchanged family.
 
 ## 3. Apply focused cleanup across the portfolio
 
-- [x] 3.1 Simplify or consolidate cheap structural and deterministic families where incidental fixtures, prose coupling, or overlapping cases add maintenance burden without distinct regression value; run the affected checks.
-- [x] 3.2 Simplify, replace, re-tier, or remove experiment and other synthetic apparatus that no longer uniquely protects accepted behavior, retaining focused checks for every promoted durable contract; run the affected checks.
-- [x] 3.3 Consolidate setup or wrapper overlap and align intentional integration or release triggers where current evidence supports a smaller faithful family, preserving risk-justified installation, upgrade, archive, release, privacy, recovery, preflight, and platform proof; run the affected integration checks.
+- [ ] 3.1 Remove or replace ordinary-prose presence tests and simplify structural families where incidental fixtures, wording coupling, or overlapping cases add burden without distinct regression value; retain exact-text checks only for named stable machine-consumed interfaces.
+- [ ] 3.2 Simplify, replace, re-tier, or remove fixtures, temporary or canary repositories, experiment machinery, and other synthetic apparatus that do not uniquely protect accepted behavior; bound any retained repository-shaped apparatus to its necessary behavior and lifecycle.
+- [ ] 3.3 Recheck setup and wrapper overlap and intentional integration or release triggers under the total-burden account, preserving risk-justified installation, upgrade, archive, release, privacy, recovery, preflight, and platform proof.
 
 ## 4. Reconcile the delivered suite and evidence
 
-- [x] 4.1 Update the explicit test inventory, supported test-command documentation, canonical rules, lifecycle consumers, and distributed copies to match the delivered family decisions without duplicating canonical guidance.
-- [x] 4.2 Record the complete before-and-after family assessment, how the shared rule produced each material retention or cleanup decision, concrete cleanup, retained protection, evidence reuse or invalidation rationale, executed checks, and limitations in `evidence.md` for independent Change Review and Human Acceptance.
-- [x] 4.3 Run strict OpenSpec validation, focused contract/inventory/documentation/distribution checks, `git diff --check`, and only the broader suite or release checks required by changed shared assumptions, test infrastructure, or integration boundaries.
+- [ ] 4.1 Update the explicit test inventory, supported test-command documentation, canonical rules, lifecycle consumers, and distributed copies to match the corrected family decisions without duplicating canonical guidance.
+- [ ] 4.2 Correct the before-and-after family assessment and retention decisions, explicitly identifying removed prose-presence proof, retained machine-consumed text contracts, bounded repository apparatus, total burden, evidence reuse or invalidation, and limitations.
+- [ ] 4.3 Run strict OpenSpec validation, focused behavioral/inventory/documentation/distribution checks, `git diff --check`, and only the broader suite or release checks required by changed shared assumptions, test infrastructure, or integration boundaries.

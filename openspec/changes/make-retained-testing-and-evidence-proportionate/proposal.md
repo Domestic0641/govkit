@@ -6,10 +6,13 @@ The owner confirmed the repository-wide cleanup requirement and approved the roa
 
 ## What Changes
 
-- Require governed planning, execution, and review to apply one proportional verification rule when tests are proposed, built, and retained: match the evidence effort and recurring cost to the importance of the accepted behavior and its credible regression risk, use the cheapest faithful method, and keep ordinary cheap checks lightweight.
-- Require planning and review to justify each materially expensive retained verification family by its accepted claim, credible recurring regression risk, distinct value, cheapest faithful level, recurring burden, intentional execution trigger, and reconsideration or retirement condition.
+- Require governed planning, execution, and review to apply one proportional tests-and-verification rule when tests or their supporting apparatus are proposed, built, and retained. Named examples include unit and integration tests, fixtures, mocks, snapshots, harnesses, and temporary or canary repositories; the examples are illustrative, not exhaustive.
+- Match the evidence effort and combined construction, setup, execution, diagnosis, cleanup, and maintenance burden to the importance of the accepted behavior and its credible regression risk. Use the cheapest faithful method and keep ordinary cheap checks lightweight; fast runtime alone does not establish low burden.
+- Require planning and review to justify each materially expensive retained test or verification family by its accepted claim, credible recurring regression risk, distinct value, cheapest faithful level, combined recurring burden, intentional execution trigger, and reconsideration or retirement condition.
 - Require an explicit promotion decision before decision-investigation apparatus becomes permanent product verification.
 - Require broad verification only for a named changed shared assumption, component, integration or release boundary, migration risk, test-infrastructure surface, or comparable risk that narrower evidence cannot cover; otherwise reuse applicable evidence.
+- Permit retained fixture trees and temporary or canary repositories only when they are the cheapest faithful way to exercise a named behavior or risk. Repository-shaped apparatus must protect repository-level behavior such as discovery, installation, upgrade, or recovery, and remain bounded to the necessary contents and lifecycle.
+- Treat an exact word, phrase, heading, or prose pattern as an automated-test contract only when a machine consumes that exact text or stable syntax. Finding ordinary prose in a document does not prove writing quality, procedural compliance, sound judgment, or that a governed event occurred; verify those claims through the actual artifact, behavior, record, or review.
 - Apply the new responsibility to every OSGK repository test family. Recheck the current suite and accepted contracts, record a proportionate family-level decision, and simplify, consolidate, re-tier, or remove tests where recurring cost no longer earns distinct protection.
 - Preserve risk-justified installation, upgrade, archive, release, privacy, recovery, platform, and integration coverage. Repository-wide assessment does not require every family to change.
 - Keep decision investigation, retained automated verification, and Human Acceptance separate. Add no test registry, quota, score, classifier, automatic deletion policy, or orchestration system.
@@ -31,10 +34,10 @@ None.
 
 ### Automated Evidence
 
-#### Automated Evidence 1: Proposed, built, and retained verification decisions are proportionate
+#### Automated Evidence 1: Machine-consumed test contracts remain focused and behavioral
 
-- **Check:** Run focused conforming and nonconforming cases against the canonical testing standard and thin lifecycle consumers for tests proposed in a plan, built during execution, retained as a materially expensive family, or promoted from decision apparatus.
-- **Expected result:** Each lifecycle point applies the shared proportional rule. Proposed and built tests identify the accepted behavior, credible risk, and cheapest faithful method without burdening ordinary cheap checks; a materially expensive family cannot be retained or promoted without the complete family justification and reconsideration condition.
+- **Check:** Run focused executable cases only for stable machine-consumed interfaces affected by the correction, such as parsers, commands, required markers or fields, and resolvable links. Exercise the behavior the consumer depends on rather than encoding the canonical writing guidance as a list of required words or phrases.
+- **Expected result:** Each affected machine interface behaves under conforming and relevant nonconforming inputs. The result claims only that interface behavior; it does not claim that plans or reviews applied the proportional rule, that prose is good, or that a governed event occurred. Change Review verifies actual application from the completed artifacts, family decisions, delivery, and evidence record; Human Acceptance remains separate.
 
 #### Automated Evidence 2: Repository-wide OSGK family coverage is explicit
 
@@ -61,12 +64,12 @@ None.
 
 #### Human Acceptance 2: The repository cleanup demonstrates the shared rule in use
 
-- **Observation or decision:** Inspect this change's repository-wide family assessment, cleanup decisions, lifecycle application of the shared rule, and evidence for proposed, built, retained, simplified, consolidated, re-tiered, or removed verification.
+- **Observation or decision:** Inspect this change's repository-wide family assessment, cleanup decisions, lifecycle application of the shared rule, and evidence for proposed, built, retained, simplified, consolidated, re-tiered, or removed tests and apparatus, including the treatment of fixtures, temporary or canary repositories, and prose-presence assertions.
 - **Expected result:** The owner accepts that the installed shared rule and thin consumers produced useful proportional decisions across the current suite: broad verification remains only for a named changed assumption or boundary, unaffected evidence is reused without obscuring an important risk, and concrete cleanup preserves necessary protection.
 - **Timing:** After delivery and independent Change Review, before completion.
 
 ## Impact
 
-The planned implementation affects the canonical testing-and-evidence standard, thin Change Initiate, Plan Review, Change Execute, and Change Review instructions, the four corresponding accepted capabilities, directly affected documentation and distributed copies, the repository test inventory and test suite, and focused verification for the new contracts. Exact family changes remain evidence-led delivery decisions within this approved repository-wide boundary.
+The planned implementation affects the canonical testing-and-evidence standard, thin Change Initiate, Plan Review, Change Execute, and Change Review instructions, the four corresponding accepted capabilities, directly affected documentation and distributed copies, the repository test inventory and test suite, and focused evidence for the new contracts. Exact family changes remain evidence-led delivery decisions within this approved repository-wide boundary. The correction specifically requires reassessment of fixtures, mocks, snapshots, harnesses, temporary or canary repositories, and tests whose only assertion is that ordinary prose contains prescribed wording.
 
 Dagster and other repositories remain outside scope. The change does not weaken safety, permission, privacy, migration, recovery, integration, platform, or release proof; impose universal tiers or thresholds; or initiate Item 8.
