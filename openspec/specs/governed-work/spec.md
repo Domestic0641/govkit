@@ -1871,54 +1871,67 @@ state SHALL be retained and reported without force cleanup.
 
 ### Requirement: Governed publication uses a qualified repository policy
 
-Operations SHALL support local-only, publish-on-reliance, and pull-request
-collaboration policies without making remote publication mandatory. Under the
-recommended publish-on-reliance policy, speculative working commits SHALL stay
-local. The selected policy SHALL be a repository-level decision in a
-`Repository publication policy` declaration in the project-owned portion of
-root `AGENTS.md`, outside the managed OSGK block. Whenever Change Initiate finds
-that declaration absent, including on the first governed change after
-installation, the workflow SHALL ask for the owner's preferred policy for the
-current change and SHALL ask separately whether to persist that preference in
-the named declaration. If the owner declines persistence, the selection SHALL
-remain change-scoped; a later Change Initiate SHALL ask again while the
-declaration remains absent and SHALL NOT infer the earlier choice. This
-behavior SHALL NOT require an installation flag or hidden policy record. A
-user preference MAY recommend a choice
-but SHALL NOT override repository policy, establish credentials, or grant
-external-effect authority. The workflow SHALL recommend publish-on-reliance
-without treating it as a default or as push authority. The agent SHALL publish the exact bound branch only when a consumer requires remote availability for cross-machine review or handoff, pull-request use, remote-cited evidence, downstream work on another machine or repository, or remote integration, and SHALL publish any successor that becomes the remotely relied-upon tip. Substantive local review MAY make a checkpoint immutable without requiring publication. For first publication, one qualified repository identity and exactly one compatible publishing remote SHALL permit the same-named destination to be resolved independently of missing branch tracking configuration; true destination ambiguity SHALL stop.
+Operations SHALL support `manual`, `balanced`, and `always` publication policies. The selected policy SHALL be recorded under `Repository publication policy` in the project-owned portion of root `AGENTS.md`, outside the managed OSGK block, or explicitly scoped to one change when the owner declines persistence. `Balanced` SHALL be the recommended policy for a new selection, but the recommendation SHALL NOT act as a default, establish credentials, or supply authority before the owner selects it.
 
-Every push SHALL use explicit local and remote refs, verify the expected remote
-predecessor and resulting remote tip, record publication state, and stop on
-divergence, a mismatched ref, or missing authority. It SHALL NOT force push or
-replace a relied-upon remote checkpoint. An accepted repository policy MAY
-supply standing authority for its exact routine push and remote-cleanup
-effects; otherwise each external effect requires explicit authority.
+`Manual` SHALL perform no push, pull request, merge, repository-setting change, or remote deletion without exact authority for that action. It SHALL NOT determine whether a remote comparison base is current. `Balanced` SHALL keep speculative working commits local, publish and verify an exact governed checkpoint when Paseo or another remote consumer needs it, and after successful completion publish and verify the integrated repository default branch and delete a verified integrated remote change branch when one exists. `Always` SHALL publish and verify every durable governed checkpoint and SHALL perform the same completion publication and cleanup as `balanced`. Pull-request collaboration SHALL be an independent repository requirement or owner choice rather than a publication-policy value.
+
+The legacy values `local-only`, `publish-on-reliance`, and `pull-request` SHALL NOT be interpreted as any new policy or as authority for the new completion effects. An existing repository using one of those values SHALL require explicit owner migration. An absent declaration SHALL cause Change Initiate to explain the three practical outcomes, recommend `balanced`, ask which policy applies to the current change, and separately ask whether to persist it. A declined persistence request SHALL leave the selection change-scoped and cause a later Initiate to ask again while no valid declaration exists.
+
+A Paseo or other remote-aware comparison, view, or review that derives change identity from a published default branch SHALL count as remote reliance. Before representing a governed branch as bounded to its own change, the workflow SHALL verify that the consumer's comparison base contains the qualified local base. Under `balanced` or `always`, the workflow SHALL publish the exact authorized checkpoint needed to make the view truthful. Under `manual`, it SHALL perform an exact publication only when separately authorized. Under every policy, a verified sufficient relationship SHALL be reported as current; only an insufficient or unknown relationship that cannot be corrected safely SHALL be reported as unable to establish a bounded diff.
+
+Every push SHALL resolve one qualified repository and destination, use explicit local and remote refs without force, verify the expected remote predecessor and exact resulting remote tip, and stop on ambiguity, divergence, missing authority, or failed verification. A policy SHALL authorize only its named routine effects. It SHALL NOT authorize pull-request creation, repository-setting changes, history rewriting, force deletion, or a remote operation outside the qualified repository and refs.
+
+#### Scenario: Manual leaves speculative and completion state local
+- **WHEN** `manual` is selected and no exact remote action is separately authorized
+- **THEN** the workflow performs no remote mutation and reports an insufficient or unknown remote-aware comparison relationship without mislabeling a verified current base
+
+#### Scenario: Manual separately authorizes publication
+- **WHEN** `manual` is selected and the owner supplies exact authority for one safe publication
+- **THEN** the workflow performs and verifies only that publication without treating the policy as standing authority for another remote effect
 
 #### Scenario: Local speculative work continues
-- **WHEN** a working commit has no cross-machine, pull-request, remote-evidence, downstream, or remote-integration reliance
-- **THEN** publish-on-reliance leaves it local and creates no remote branch merely because the governed branch exists
+- **WHEN** `balanced` is selected and a working commit has no remote consumer or durable-checkpoint publication requirement
+- **THEN** the workflow leaves it local and creates no remote branch merely because the governed branch exists
+
+#### Scenario: Balanced publishes on remote reliance
+- **WHEN** `balanced` is selected and an exact checkpoint is needed for Paseo, cross-machine review or handoff, remote-cited evidence, downstream work, a pull request, or remote integration
+- **THEN** the workflow publishes and verifies that checkpoint without publishing earlier speculative commits as separate remote tips
+
+#### Scenario: Checkpoint needs remote reliance
+- **WHEN** an exact checkpoint will be used by a qualified remote-aware consumer, cross-machine review or handoff, remote-cited evidence, downstream work, a pull request, or remote integration
+- **THEN** `balanced` or `always` publishes and verifies the bound ref according to its cadence, while `manual` requires separate exact authority
+
+#### Scenario: Always publishes each durable checkpoint
+- **WHEN** `always` is selected and a governed workflow creates a durable checkpoint
+- **THEN** the workflow publishes and verifies that exact checkpoint before a remote consumer or later lifecycle action relies on it
+
+#### Scenario: New selection recommends balanced
+- **WHEN** Change Initiate finds no valid repository publication declaration
+- **THEN** it explains `manual`, `balanced`, and `always`, recommends `balanced`, and asks separately whether the owner's selection should be persisted
 
 #### Scenario: Change has no repository publication declaration
-- **WHEN** Change Initiate runs and root `AGENTS.md` contains no project-owned `Repository publication policy` declaration, including on the first governed change after installation
-- **THEN** the workflow asks for the owner's policy preference for that change and separately asks whether to preserve it in the named declaration without treating either answer as credentials or broader external-effect authority
+- **WHEN** Change Initiate runs and root `AGENTS.md` contains no valid project-owned `Repository publication policy` declaration
+- **THEN** the workflow asks for the owner's policy selection for that change and separately asks whether to preserve it in the named declaration without treating either answer as credentials or broader external-effect authority
 
 #### Scenario: Owner declines repository persistence
 - **WHEN** the owner selects a publication policy for the current change but declines to record it in root `AGENTS.md`
-- **THEN** the workflow keeps the selection scoped to that change and asks again on a later Change Initiate while the declaration remains absent
+- **THEN** the workflow keeps the selection scoped to that change and asks again on a later Change Initiate while the declaration remains absent or invalid
 
 #### Scenario: Local review needs no remote availability
-- **WHEN** a substantive reviewer can inspect the exact local checkpoint in the same repository and no other declared remote consumer exists
-- **THEN** the checkpoint becomes immutable through review reliance but publish-on-reliance performs no push
+- **WHEN** `balanced` is selected, a substantive reviewer can inspect the exact local checkpoint in the same repository, and no remote-aware or other declared remote consumer exists
+- **THEN** the checkpoint becomes immutable through review reliance but the policy performs no push
+
+#### Scenario: Legacy declaration requires explicit migration
+- **WHEN** Change Initiate finds `local-only`, `publish-on-reliance`, or `pull-request` in the repository publication declaration
+- **THEN** it treats the value as migration input rather than new remote authority and obtains an explicit `manual`, `balanced`, or `always` selection before relying on the policy
+
+#### Scenario: Pull request is independent
+- **WHEN** a repository rule or owner decision requires a pull request
+- **THEN** the workflow applies that collaboration requirement alongside the selected publication cadence without changing the cadence's other effects
 
 #### Scenario: First publication has no upstream
-- **WHEN** the governed branch has no tracking configuration, the repository identity is qualified, and exactly one compatible publishing remote exists
-- **THEN** the workflow resolves the same-named remote branch, performs the authorized exact-ref push and verification, and does not ask the owner to choose routine Git mechanics
-
-#### Scenario: Checkpoint needs remote reliance
-- **WHEN** an exact checkpoint will be used for cross-machine review or handoff, a pull request, remote-cited evidence, downstream work, or remote integration
-- **THEN** the agent explicitly pushes the bound local ref, verifies the expected predecessor and resulting remote tip, and records the branch as published
+- **WHEN** publication is authorized, the governed branch has no tracking configuration, the repository identity is qualified, and exactly one compatible publishing remote exists
+- **THEN** the workflow resolves the same-named remote branch, performs the exact-ref push and verification, and does not ask the owner to choose routine Git mechanics
 
 #### Scenario: Remote branch diverged
 - **WHEN** the remote ref does not have the expected predecessor or cannot be reconciled with the bound lineage
@@ -1926,37 +1939,21 @@ effects; otherwise each external effect requires explicit authority.
 
 ### Requirement: Governed integration cleans only verified safe local state
 
-Integration of a governed change branch SHALL preserve its relied-upon commit
-identities and create a verified no-fast-forward merge boundary when the
-qualified integration target permits merge commits. Squash or rebase SHALL
-NOT satisfy this checkpoint-preserving integration contract. The workflow
-SHALL scope the rule to governed change integration and SHALL NOT change
-repository settings, mandate a pull request, publish a branch, or impose the
-method on unrelated branches.
+Integration of a governed change branch SHALL preserve its relied-upon commit identities and create a verified no-fast-forward merge boundary when the qualified integration target permits merge commits. Squash or rebase SHALL NOT satisfy this checkpoint-preserving integration contract. The workflow SHALL scope the rule to governed change integration and SHALL NOT change repository settings, mandate a pull request, or impose the method on unrelated branches.
 
-Local cleanup MAY occur only after verifying the integrated completion tip
-**C** and preserved accepted checkpoint **A** are present in the intended
-integration result; the integration target and parents are
-exact; the worktree is clean; no untracked recovery artifacts exist; no other
-active workspace needs the branch; and no unresolved or ambiguous Git
-operation remains. It SHALL then use ordinary Git worktree removal and merged
-local-branch deletion without force. Remote deletion SHALL require separate
-explicit authority or an already-qualified repository policy. Failure or
-uncertainty SHALL retain the branch and worktree and report exact branch, tip,
-cleanliness, publication state, failed operation, and recovery owner.
+Local cleanup SHALL occur only after verifying the integrated completion tip **C** and preserved accepted checkpoint **A** are present in the intended integration result; the integration target and parents are exact; the worktree is clean; no untracked recovery artifacts exist; no other active workspace needs the branch; and no unresolved or ambiguous Git operation remains. It SHALL then use ordinary Git worktree removal and merged local-branch deletion without force. Failure or uncertainty SHALL retain the branch and worktree and report exact branch, tip, cleanliness, publication state, failed operation, and recovery owner.
 
 Before integration, the completion tip SHALL contain or descend from every recovery checkpoint whose content remains necessary to the completed result. A recovery checkpoint left outside the proposed integration ancestry SHALL block cleanup until it is incorporated through an authorized descendant or retained through an explicitly qualified continuing branch.
 
 The final no-fast-forward merge commit SHALL be the terminal Git boundary for the governed change. Before that merge identity becomes relied upon or published, Completion MAY finalize its message without changing its tree or parents after verified local cleanup so the durable Git record can name the actual integration and cleanup result. It SHALL NOT create a later change-specific lifecycle commit directly on the integration branch merely to record facts learned after the merge.
 
-Git and OpenSpec SHALL remain the live operational and lifecycle sources.
-Operations SHALL durably record only the initial binding, relied-upon
-checkpoints, consequential publication/integration/cleanup results, and exact
-facts required to recover from an abnormal stop. It SHALL NOT maintain a
-parallel disposition state machine in prose. `git worktree prune` SHALL be limited to
-inspected stale administrative records for already-missing directories, use a
-dry-run before mutation, and SHALL NOT substitute for ordinary worktree
-removal, branch deletion, or historical cleanup.
+After successful local integration and local cleanup, `balanced` and `always` SHALL publish and verify the exact integrated default-branch tip and SHALL delete and verify the exact remote governed branch when that branch exists, is fully contained in the published integration result, matches the expected tip, and no retained recovery state depends on it. `Manual` SHALL require separate exact authority for either operation. Any failed predicate SHALL retain the remote ref and report the exact recovery condition; no policy SHALL authorize force deletion.
+
+Because remote completion results become known after the merge is published, Completion SHALL create exactly one successor on the default branch when remote completion effects are attempted. That successor SHALL change only the durable completion evidence needed to record the verified default publication and the remote deletion or retained-ref result. The workflow SHALL publish and verify the successor as the final default-branch tip. The no-fast-forward merge SHALL remain the integration boundary, and the completion-record successor SHALL be the terminal governed checkpoint. A partial remote failure SHALL be recorded in that successor without force, automatic retry, rollback of a safe publication, another lifecycle commit, tag, note, side branch, or parallel state registry.
+
+Git and OpenSpec SHALL remain the live operational and lifecycle sources. Operations SHALL durably record only the initial binding, relied-upon checkpoints, consequential publication, integration, and cleanup results, and exact facts required to recover from an abnormal stop. It SHALL NOT maintain a parallel disposition state machine in prose.
+
+Historical cleanup SHALL begin with an exact read-only inventory. It SHALL remove only a clean worktree contained in the intended repository and a local branch already merged into the selected local target, using ordinary worktree removal followed by merged branch deletion. Remote deletion SHALL additionally require exact or standing authority, current remote inspection, and proof that the remote branch tip is contained in the published default branch. Dirty, occupied, unmerged, divergent, missing, or ambiguous state SHALL be retained and reported. `git worktree prune` SHALL be limited to inspected administrative records for already-missing directories, use a dry-run before mutation, and SHALL NOT substitute for worktree removal or branch deletion.
 
 #### Scenario: Recovery checkpoint is outside the integration tip
 - **WHEN** a recovery checkpoint contains necessary facts or changes but is not an ancestor of proposed completion tip **C**
@@ -1970,17 +1967,45 @@ removal, branch deletion, or historical cleanup.
 - **WHEN** accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
 - **THEN** the workflow removes the temporary worktree through ordinary Git and deletes the merged local governed branch
 
+#### Scenario: Balanced completion advances the remote base
+- **WHEN** `balanced` is selected and local integration and cleanup succeed
+- **THEN** Completion publishes and verifies the integrated default-branch tip, deletes and verifies an eligible contained remote governed branch, records both results in one evidence-only successor, and publishes and verifies that final default tip
+
+#### Scenario: Always completion advances the remote base
+- **WHEN** `always` is selected and local integration and cleanup succeed
+- **THEN** Completion publishes and verifies the integrated default-branch tip, deletes and verifies an eligible contained remote governed branch, records both results in one evidence-only successor, and publishes and verifies that final default tip
+
+#### Scenario: Remote topic deletion fails after default publication
+- **WHEN** the integrated default branch is published but eligible remote topic deletion fails or cannot be verified
+- **THEN** Completion preserves the safe default publication, retains the remote ref, records the exact failure in the one completion-record successor, publishes that result, and performs no force deletion or automatic retry
+
+#### Scenario: Manual completion lacks remote authority
+- **WHEN** `manual` is selected and no exact completion push or remote-deletion authority exists
+- **THEN** local completion performs no remote mutation and reports the retained remote state and any stale remote-aware comparison consequence
+
+#### Scenario: Remote branch exists without deletion authority
+- **WHEN** local cleanup is eligible, a published branch exists, and `manual` supplies no exact remote-deletion authority
+- **THEN** the local result may complete while the remote branch is retained and reported
+
+#### Scenario: Qualified automatic remote deletion applies
+- **WHEN** verified integration and cleanup predicates pass and `balanced` or `always` authorizes deletion of the exact expected remote governed branch contained in the published default branch
+- **THEN** the workflow deletes that remote ref, independently verifies its absence, and records its cleaned disposition
+
 #### Scenario: Dirty worktree blocks cleanup
 - **WHEN** the worktree contains modified, deleted, staged, or untracked recovery state
 - **THEN** cleanup retains the branch and worktree and reports their exact recovery facts without force deletion
 
-#### Scenario: Remote branch exists without deletion authority
-- **WHEN** local cleanup is eligible but a published branch exists and neither explicit remote-deletion authority nor a qualified automatic-deletion policy applies
-- **THEN** the local result may complete while the remote branch is retained and reported
+#### Scenario: Historical clean merged container is eligible
+- **WHEN** an authorized historical-cleanup run verifies a contained clean worktree and its branch is already merged into the selected local target
+- **THEN** it removes that exact worktree and deletes that exact local branch through ordinary non-force operations
 
-#### Scenario: Qualified automatic remote deletion applies
-- **WHEN** verified integration and cleanup predicates pass and an accepted repository policy authorizes automatic deletion of the exact merged remote head branch
-- **THEN** the agent or repository service deletes that remote ref and the agent verifies and records its cleaned disposition
+#### Scenario: Historical remote branch is eligible
+- **WHEN** an authorized historical-cleanup run verifies the expected remote branch tip is contained in the published default branch
+- **THEN** it deletes and verifies only that exact remote ref under applicable standing or explicit authority
+
+#### Scenario: Historical state is unsafe or ambiguous
+- **WHEN** a historical worktree or branch is dirty, occupied, unmerged, divergent, missing, or ambiguous
+- **THEN** cleanup preserves it and reports the exact unresolved state without force or an age-based deletion decision
 
 #### Scenario: Stale worktree metadata is reported
 - **WHEN** read-only inventory finds a missing worktree directory whose administrative record is reported as prunable

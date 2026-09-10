@@ -239,13 +239,18 @@ with these exact values:
    identity. Carry the exact repository, worktree, branch, trusted base, and
    tip into the first plan and Plan Review handoff. Inspect the project-owned
    portion of root `AGENTS.md` for `Repository publication policy` and its
-   `Policy: <value>`. When absent, explain the practical choices (one-machine,
-   publish when another environment needs it, or pull-request collaboration),
-   recommend `publish-on-reliance`, ask which outcome applies to this change,
-   and separately ask whether to persist it there. A declined write keeps the
-   answer change-scoped, so a later Initiate asks again while the declaration
-   remains absent. Once recorded, reuse the standing policy without asking the
-   owner to decode remote tracking. Do not create an
+   `Policy: <value>`. Treat `local-only`, `publish-on-reliance`, and
+   `pull-request` as legacy values that require explicit migration. Otherwise,
+   when no valid policy exists, explain `manual`, `balanced`, and `always`:
+   `manual` asks before every remote action; `balanced` publishes for remote
+   reliance and, after successful completion, the integrated default branch
+   plus an eligible integrated remote topic deletion; `always` publishes every
+   durable checkpoint and has the same completion effects. Recommend
+   `balanced`, ask which outcome applies to this change, and separately ask
+   whether to persist it there. A declined write keeps the answer change-scoped,
+   so a later Initiate asks again while the declaration remains absent. Once a
+   valid policy is recorded, reuse it without asking the owner to decode remote
+   tracking. Do not create an
    installation flag, infer credentials, publish, or authorize implementation.
 2. Select the upstream artifact cadence in this order, then compose it through
    every required existing schema artifact:

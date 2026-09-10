@@ -173,15 +173,17 @@ with these exact values:
     ambiguity; do not squash, rebase, force, or auto-resolve.
 12. Invoke Operations' cleanup procedure only after successful integration.
     Remove the exact clean temporary worktree and merged local branch through
-    ordinary non-force operations; treat remote deletion separately. Preserve
-    the actual cleanup or retained-recovery result for terminal finalization.
-13. After cleanup finishes, while the merge is still unpublished and
-    dependency-free `HEAD`, amend only its message with the verified
-    integration and cleanup result after proving its tree and both parents are
-    unchanged; otherwise retain exact recovery facts. Do not add a later
-    change-specific integration-branch commit. Record **A**, **C**, **T**,
-    **M**, integration, cleanup or retained-recovery state, and every actual
-    success, failure, and limitation in `evidence.md`.
+    ordinary non-force operations. Under `balanced` or `always`, publish and
+    verify the integrated default tip, then delete and verify only an eligible
+    contained remote change ref; `manual` needs exact separate authority.
+13. When remote completion effects are attempted, create exactly one successor
+    whose only tree change is completion evidence of the verified default
+    publication and deleted or retained remote ref. Publish and verify it as
+    the final default tip. A failed deletion after safe default publication
+    retains exact recovery facts without force, automatic retry, rollback, or
+    another successor. Record **A**, **C**, **T**, **M**, integration, cleanup,
+    remote state, and every actual success, failure, and limitation in
+    `evidence.md`.
 
 ## Permitted writes
 
@@ -190,7 +192,8 @@ with these exact values:
   integration, and cleanup paths or effects.
 - Do not edit delivered implementation or documentation, revise the plan,
   perform a fallback documentation sweep, infer strategy, abandon or supersede
-  an objective, start a successor, install, upgrade, push, publish, or deploy.
+  an objective, start a successor, install, upgrade, or deploy. Completion may
+  perform only the qualified publication and remote-cleanup effects above.
 
 ## Review and correction gate
 
