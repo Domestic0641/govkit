@@ -49,12 +49,7 @@ For initial creation, use `branch-off` from an explicitly fetched origin ref.
 For an established change, search existing workspaces first and use
 `checkout-branch` at the qualified published checkpoint. If an unpublished
 checkpoint is unavailable on this machine, stop rather than recreate it from
-the default branch. Before Paseo presents or reviews a branch as bounded, verify
-that its published comparison base contains the qualified local base. Report a
-verified sufficient base as current; when the relationship is insufficient or
-unknown and cannot safely be corrected, report that the view cannot establish a
-bounded diff. Operations owns the policy and Git mechanics for any correction.
-A project may use `paseo.json` for non-secret setup,
+the default branch. A project may use `paseo.json` for non-secret setup,
 teardown, scripts, or services. Paseo archive or teardown runs only when OSGK's
 integration, cleanup, and recovery guards permit it.
 

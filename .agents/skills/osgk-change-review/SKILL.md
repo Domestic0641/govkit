@@ -84,10 +84,9 @@ not load it merely because it is listed.
   [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
   [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
-  [publication policy](../../../.openspec-kit/standards/operations-and-handoffs.md#select-a-repository-publication-policy),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
-  changed delta review, selected cadence, remote-base truthfulness, working
-  commit, cross-owner successor, and finalization.
+  changed delta review, working commit, cross-owner successor, and
+  finalization.
 - Installed `openspec-verify-change`: Stage 1 delivery verification. Discover
   its context by running status and supported Apply instructions first.
 - The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite

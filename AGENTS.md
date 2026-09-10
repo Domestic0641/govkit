@@ -33,7 +33,7 @@ Orient before acting:
 
 ## Repository publication policy
 
-Policy: balanced
+Policy: publish-on-reliance
 
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit

@@ -48,7 +48,7 @@ come from their own fields.
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
 | Paseo | Use the exact established branch for resumption | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
-| OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
+| OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select publish-on-reliance as repository policy | Local-only or pull-request repository policy |
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.
@@ -63,39 +63,29 @@ managed OSGK block, with one of these values:
 ```markdown
 ## Repository publication policy
 
-Policy: balanced
+Policy: publish-on-reliance
 ```
 
-When Change Initiate finds no valid declaration—including on the first
-governed change after installation—it recommends `balanced`, asks which policy
-you want for that change, and separately asks whether to write it there for
-later changes. If you decline, the choice applies only to the current change
-and a later Initiate asks again. No installation flag or hidden preference is
-created. A preference or recorded policy does not supply credentials or
-authorize an otherwise unapproved operation.
+When Change Initiate finds no declaration—including on the first governed
+change after installation—the agent recommends `publish-on-reliance`, asks
+which policy you want for that change, and separately asks whether to write it
+there for later changes. If you decline, the choice applies only to the current
+change and a later Change Initiate asks again. No installation flag or hidden
+preference is created. A preference or recorded policy does not supply
+credentials or authorize an otherwise unapproved push. The recommendation is
+not an automatic default.
 
-`manual` requires exact authority for every remote action. `balanced` keeps
-speculative work local and publishes an exact checkpoint when a remote consumer
-needs it. `always` publishes every durable checkpoint. After successful local
-completion, `balanced` and `always` publish and verify the integrated default
-branch, then delete and verify an eligible integrated remote topic branch. The
-completion record is one evidence-only successor and is itself published and
-verified as the final default tip. A pull request is a separate collaboration
-and merge rule, not a policy value.
-
-`local-only`, `publish-on-reliance`, and `pull-request` are legacy declarations.
-They require an explicit migration because the new policies can publish the
-default branch and delete an eligible remote topic branch. No legacy value is
-silently mapped or used as authority. First publication finds one compatible
-repository remote and matching destination even if the branch has no upstream;
-ambiguity stops. Each push verifies its expected predecessor and exact resulting
-tip. No policy permits force, automatic conflict resolution, or settings changes.
-
-For a Paseo-style remote view, the published comparison base must contain the
-branch's qualified local base. A verified sufficient base is current under all
-policies. Only an insufficient or unknown relationship that cannot be safely
-corrected means the displayed diff cannot establish the change's bounded
-contents.
+`local-only` keeps the branch on one machine. `publish-on-reliance` keeps
+speculative work local, then pushes the exact same-named ref only when another
+environment needs it—for cross-machine review or handoff, pull-request use,
+remote-cited evidence, downstream reliance, or remote integration.
+`pull-request` adds the repository's review and merge policy. First publication
+finds one compatible repository remote and matching destination even if the
+branch has no upstream tracking configuration; ambiguity stops rather than
+asking you to translate Git settings. Each push verifies the expected
+predecessor and exact remote tip; successors are published without rewriting
+predecessors. Publication, pull requests, settings, merging, and remote
+deletion are separate authorized effects.
 
 Git and OpenSpec provide current branch, workspace, and lifecycle state. The
 agent records the initial branch/base binding, exact checkpoints that become
@@ -123,12 +113,9 @@ exact inputs, commands, result, and recovery owner.
 ## Inspect retained state
 
 When cleanup is safe, OSGK uses ordinary worktree removal and then deletes the
-merged local branch. Historical cleanup starts with an exact inventory. A local
-container must be clean, contained, and merged into the selected target; a
-remote ref also needs authority, current inspection, and containment in the
-published default branch. `git worktree prune` only removes inspected stale
-administrative records for directories already missing; it runs dry first and
-is not a substitute for either operation.
+merged local branch. `git worktree prune` only removes stale administrative
+records for directories already missing; it runs dry first and is not a
+substitute for either operation. Remote deletion requires separate authority.
 
 If anything is dirty, untracked, unmerged, occupied, failed, missing, or
 ambiguous, OSGK does not force cleanup. Its recovery report identifies the

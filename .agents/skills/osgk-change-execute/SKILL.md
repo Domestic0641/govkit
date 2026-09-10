@@ -103,10 +103,6 @@ Paseo entry behavior only through that shared procedure.
    runs Change Update and returns to Plan Review before execution resumes.
 2. Follow upstream Apply through every approved implementation,
    documentation, cleanup, validation, evidence, and ledger task.
-   Apply the selected `manual`, `balanced`, or `always` cadence through
-   Operations. Before representing a Paseo-style remote view or review as
-   bounded, verify that the published comparison base contains the qualified
-   branch base; a verified sufficient base is current under every policy.
 3. For each material implementation addition, apply Change Boundaries' plan-
    relative BASELINE -> CHALLENGE -> RECONCILE procedure. Compare it with the
    smallest credible implementation that completely satisfies the stable
