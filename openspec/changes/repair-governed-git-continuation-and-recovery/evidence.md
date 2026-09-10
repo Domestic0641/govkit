@@ -22,8 +22,8 @@ The composition fixture creates two distinct observable tips, verifies both
 contents in a detached composition worktree, verifies both canonical refs remain
 fixed, and separately retains dirty cleanup refusal. The duplicate-name check
 identifies the four reviewed temporary duplicates in the pre-archive delta;
-Completion alone owns their post-synchronization removal and final 12-title
-inventory check.
+Completion alone owns their post-synchronization removal and final 14-title
+inventory check after delivery proves the result derived from the actual source.
 
 ## Automated Evidence 4: First-plan defects stop before reviewer dispatch and recover internally
 
