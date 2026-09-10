@@ -14,6 +14,7 @@ These are the normal documentation locations in a project using the kit:
 | Human orientation and small-project index | `README.md` | Explain the project, basic setup and use, and link to deeper material. |
 | Larger documentation index | `docs/README.md` or another project-owned location | Catalog important durable documents by purpose and audience when the root README is no longer sufficient. |
 | Durable project knowledge | `docs/` | Hold guides, architecture, decisions, operations, and troubleshooting. |
+| Test-family rationale when required by the [Testing and Evidence standard](testing-and-evidence.md#keep-tests-and-verification-proportionate-from-proposal-through-retention) | `docs/testing.md` or an existing suitable project-owned testing document | Record current family purpose, risk, apparatus, trigger, limitations, and reconsideration conditions; keep executable membership in the project's test inventory. |
 | Always-loaded agent routing | Project-owned portions of `AGENTS.md` | Keep startup instructions, constraints, and links concise; link the project index when one exists. |
 | Code-facing reference | The relevant source or project-configured reference location | Explain public use near the interface when that is the clearest location. |
 

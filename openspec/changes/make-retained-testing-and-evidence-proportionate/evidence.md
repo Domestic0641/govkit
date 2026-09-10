@@ -482,3 +482,31 @@ Concrete cleanup, family rationale, apparatus bounds, evidence reuse, and the
 known integration limitation are ready for owner assessment. Human Acceptance
 1 and 2 remain open: Change Review does not decide whether the owner finds the
 cleanup useful or the maintained oversight surface adequate.
+
+## Portable admission and documentation-map correction
+
+The shared Testing and Evidence rule now owns the complete admission procedure
+and tells hosted projects when to create or reuse project-owned family
+guidance. The threshold covers materially expensive families,
+repository-shaped apparatus, and suites whose several families need durable
+explanation. Projects with only a few straightforward cheap tests may omit a
+separate guide, and an existing suitable testing document is valid.
+
+This repository's `docs/testing.md` now contains only current family rationale
+and links to the shared rule. `docs/documentation-map.md` identifies that local
+surface and its executable inventory relationship.
+`.openspec-kit/standards/documentation-map.md` gives hosted projects the
+default `docs/testing.md` location while allowing another suitable
+project-owned document. The four lifecycle skills apply the shared threshold.
+Direct inspection confirmed that admission rules are no longer repeated in
+the local guide and that file and tier membership remains solely in
+`scripts/test-inventory.mjs`.
+
+Bounded Change Review found no defect in the correction. The shared rule is
+distributed to hosted projects, the four lifecycle skills enforce its
+threshold, and both maps resolve to their intended owner. The fast
+documentation and structural suite passed 9 of 9 in about 0.42 seconds, strict
+OpenSpec validation passed, all delivery tasks are complete, and
+`git diff --check` passed. No integration behavior changed, so the applicable
+integration evidence and its recorded release-binding limitation were reused.
+Human Acceptance 1 and 2 remain open.

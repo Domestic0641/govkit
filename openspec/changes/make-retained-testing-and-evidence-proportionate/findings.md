@@ -65,3 +65,10 @@
 - **Consequence:** The deletion rationale did not show whether those important behaviors remained protected.
 - **Stage 2 disposition:** Accepted as a material evidence gap. Inspect the deleted tests and current implementation boundary, then either retain a smaller faithful family or record why the cases do not test production OSGK behavior and identify current protection.
 - **Status:** Resolved by explicit retirement evidence. The deleted cases executed raw Git commands in test-created repositories and did not invoke an OSGK Git implementation; they restated Git's own semantics rather than testing project code. Exact updater publication behavior remains covered by `osgk-updater`, while release-source and publication stops remain covered by `osgk-release-bundle`. Governance procedures themselves remain subject to direct review, not prose tests or synthetic Git reenactments.
+
+## Feedback Item 2: Hosted projects lacked a portable guidance-creation rule
+
+- **Source:** Owner feedback after Change Review, followed by “agree” and the direction to include `testing.md` in the appropriate documentation maps.
+- **Claim:** The shared rule only governed projects that already maintained family guidance, while this repository's guide duplicated the admission procedure. Hosted projects could therefore miss the guidance entirely.
+- **Disposition:** Accepted as a blocking plan and documentation-ownership defect. Put admission and the proportional creation threshold in the shared rule; keep project guides factual; update the local and reusable documentation maps.
+- **Status:** Resolved at `c7c8843`. The shared rule now tells hosted projects when to create or reuse guidance, allows omission for a few cheap tests, permits an existing suitable document, and names `docs/testing.md` only as a default. This repository's guide contains family rationale only, and both maps now identify the appropriate surface.

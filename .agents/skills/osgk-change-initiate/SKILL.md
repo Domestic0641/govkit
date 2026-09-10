@@ -198,8 +198,10 @@ only for stable machine-consumed interfaces; ordinary prose presence is not
 proof of writing, procedure, judgment, or a governed event. Keep ordinary
 cheap checks lightweight; do not introduce a registry, score, quota, or
 per-test form.
-When the project maintains current test-family guidance, consult it with the
-executable inventory. Prefer an existing family when it faithfully covers the
+Apply the shared rule's proportional threshold: require creation or reuse of
+discoverable project-owned family guidance when it applies, and permit its
+omission for a few straightforward cheap tests. When guidance exists, consult
+it with the executable inventory. Prefer an existing family when it faithfully covers the
 risk, reject redundant cases justified only by family membership, and plan a
 guide update only when family meaning or apparatus changes.
 

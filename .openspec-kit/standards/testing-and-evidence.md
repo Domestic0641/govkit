@@ -111,14 +111,23 @@ record why that reuse remains valid. Family assessment is proportionate: it
 does not require a registry, score, quota, per-test form, universal tier, or
 that every family change.
 
-When a project maintains current test-family guidance, consult it with the
-executable inventory before proposing or changing tests. Use an existing
-family when it faithfully covers the risk, but do not treat family membership
-as justification for a redundant case. Keep current purpose, risk, apparatus,
-trigger, limitations, and reconsideration conditions in the project guide.
-Keep file and tier membership in the executable inventory rather than
-duplicating it. Update the guide when family meaning changes, not for every
-ordinary case added within an unchanged family.
+Create or reuse discoverable project-owned test-family guidance when the
+project retains materially expensive families or repository-shaped apparatus,
+or when several families need durable explanation for safe maintenance. A
+project with only a few straightforward cheap tests may omit a separate guide.
+Use an existing suitable testing document when one already serves the purpose;
+`docs/testing.md` is a default location, not a required filename.
+
+Before proposing or changing tests, consult that guidance and any executable
+inventory. Name the accepted behavior and credible risk, decide whether an
+existing family faithfully covers it, select the cheapest faithful method, and
+justify any new family or materially heavier apparatus by its distinct value
+and intentional trigger. Do not treat family membership as justification for
+a redundant case. Keep current purpose, risk, apparatus, trigger, limitations,
+and reconsideration conditions in the project guide. Keep file and tier
+membership in the executable inventory rather than duplicating it. Update the
+guide when family meaning changes, not for every ordinary case added within an
+unchanged family.
 
 Retain a fixture tree or temporary or canary repository only when a named
 behavior genuinely depends on repository shape or lifecycle and a direct

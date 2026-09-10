@@ -5,31 +5,13 @@ OpenSpec Governance Kit source repository. It records why each current family
 exists and when its cost should be reconsidered. The reusable rule is
 [Testing and Evidence](../.openspec-kit/standards/testing-and-evidence.md#keep-tests-and-verification-proportionate-from-proposal-through-retention).
 
-The executable file and tier membership lives only in
+The shared standard owns test admission and decides when project guidance is
+required. This document contains only this repository's current family
+rationale. The executable file and tier membership lives only in
 [`scripts/test-inventory.mjs`](../scripts/test-inventory.mjs). Do not duplicate
 that mapping here. Update this guide when a family's purpose, protected risk,
 apparatus, trigger, limitation, or reconsideration condition changes—not for
 every ordinary case added within an unchanged family.
-
-## Admit or change a test
-
-1. Name the accepted behavior and credible regression risk.
-2. Check this guide and the executable inventory. Use an existing family when
-   it faithfully covers the risk, but do not add a redundant case merely
-   because the family exists.
-3. Select the cheapest faithful method. Count construction, setup, execution,
-   failure diagnosis, cleanup, and maintenance—not runtime alone.
-4. Justify a new family or materially heavier apparatus by its distinct value
-   and intentional trigger. Explain why real repository shape or lifecycle is
-   necessary for any fixture or temporary repository, and keep it bounded.
-5. Update this guide only if family meaning changes. Put change-specific proof
-   and before-and-after facts in the owning OpenSpec change.
-
-Exact-text tests are appropriate for machine-consumed tokens, markers,
-commands, fields, links, or syntax. Searching ordinary prose for prescribed
-wording does not prove writing quality, governance compliance, judgment, or an
-event. Inspect the actual artifact or record, exercise the behavior, or perform
-the required review instead.
 
 ## Current structural families
 
