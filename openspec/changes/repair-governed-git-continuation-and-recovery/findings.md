@@ -78,3 +78,26 @@
   validation and version, checkpoint, relevant observations, and the precise
   environment limitation. The full-suite failure remains a limitation unless
   independently resolved.
+
+## Bounded correction review
+
+Correction checkpoint: `c1602a05ec3ec695e6ff902731bf20fb7ef60ce3`.
+
+- Review Finding 1 resolved: Change Complete now performs cleanup before
+  terminal merge-message finalization, and the focused test asserts that order.
+- Review Finding 2 resolved: Human Acceptance 1 now contains four concrete
+  prompts with their fixture observation, requested owner observation,
+  expected result, and safe alternative. Presentation and response recording
+  remain with Change Review.
+- Review Finding 3 resolved: the evidence record now contains exact commands,
+  checkpoint identities, fixture observations, OpenSpec 1.8.0 identity, and the
+  initial environment limitation. The dependency-correct full-suite rerun
+  passed 235 of 235 tests.
+- Revalidation: 23 of 23 affected focused tests passed; structured OpenSpec
+  preflight, strict validation, and `git diff --check` passed. The full suite
+  passed 235 of 235 tests with the linked worktree using the repository's
+  installed dependencies through a temporary symlink removed after the run.
+- Stage 2 disposition: all findings resolved. Automated Evidence 1–4 are
+  supported within their recorded conditions. No blocking delivery, plan,
+  roadmap, proof, or acceptance-readiness finding remains. Human Acceptance 1
+  is ready for explicit owner assessment and remains pending.

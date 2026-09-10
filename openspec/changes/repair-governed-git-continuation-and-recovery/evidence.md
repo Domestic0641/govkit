@@ -46,9 +46,9 @@ the editorial pass.
 
 ## Validation
 
-Reviewed delivery checkpoint: `3e329b6180697e99daf3312c2d0cb0ee0b125442`.
-The bounded correction produces a linked successor and repeats affected checks
-against that successor.
+Initial reviewed delivery checkpoint:
+`3e329b6180697e99daf3312c2d0cb0ee0b125442`. The bounded correction checkpoint
+is `c1602a05ec3ec695e6ff902731bf20fb7ef60ce3`.
 
 The focused command was:
 
@@ -75,11 +75,14 @@ All three passed. The complete repository command was:
 
 `node --test tests/*.test.mjs`
 
-It ran 217 tests: 216 passed and one failed. The retained full-suite
-environment limit is
-`tests/pi-isolated-review.test.mjs`: its disposable fixture cannot resolve
-`node_modules/jiti/lib/jiti.mjs` (`ERR_MODULE_NOT_FOUND`). This is unrelated to
-the changed governed-Git surfaces; the suite cannot yet be called wholly green.
+The first run executed 217 tests: 216 passed and one failed because the linked
+worktree did not expose the repository's installed `node_modules` to
+`tests/pi-isolated-review.test.mjs`. The suite was rerun with an exact temporary
+worktree symlink to `/home/ubuntu/Dev/openspec-governance-kit/node_modules`,
+removed automatically after the command. That run executed 235 tests: all 235
+passed. The difference in discovered test count comes from the Pi module loading
+successfully in the second run; no dependency or repository file was changed by
+the environment preparation.
 
 ## Human Acceptance 1: Routine continuation is understandable and needs no artificial approval
 
