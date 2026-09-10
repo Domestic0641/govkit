@@ -54,7 +54,9 @@ Keep the existing fast/integration mechanism unless evidence shows that a smalle
 
 ### Keep current family rationale in one maintained project guide
 
-Create `docs/testing.md` as the human-readable oversight surface for current OSGK test families. For each family, explain its purpose, credible regression risk, apparatus and total burden, intentional trigger, known limitations, and reconsideration condition. A future change that proposes a test must consult this guide and `scripts/test-inventory.mjs`, decide whether an existing family faithfully covers the risk, and justify a new family or heavier apparatus when it does not. Existing family membership never makes a redundant case self-justifying.
+Put the complete admission procedure in the reusable Testing and Evidence rule. That rule requires a project to create or reuse discoverable project-owned family guidance when it retains materially expensive families or repository-shaped apparatus, or when several families need durable explanation for safe maintenance. It exempts projects whose few straightforward cheap tests need no separate guide and permits an existing suitable testing document instead of requiring one filename.
+
+Create `docs/testing.md` as this repository's human-readable oversight surface for current OSGK test families. It records family purpose, credible regression risk, apparatus and total burden, intentional trigger, known limitations, and reconsideration condition, and links to the shared admission rule rather than repeating its procedure.
 
 Keep file and tier membership solely in `scripts/test-inventory.mjs`; the guide links to that executable source instead of copying its mapping. Update the guide only when a family’s purpose, protected risk, apparatus, trigger, limitation, or reconsideration condition changes. Adding an ordinary case within an unchanged family does not require a new governance record. Change-local `evidence.md` remains the historical delivery record rather than the current oversight surface.
 
@@ -68,7 +70,8 @@ The shared rule and thin lifecycle invocations must be usable before the family 
 
 - **Canonical owner:** Update `.openspec-kit/standards/testing-and-evidence.md` for the reusable retained-family and broad-evidence rule.
 - **Direct consumers:** Update only the local timing, action, consequence, and canonical link in `.agents/skills/osgk-change-initiate/`, `osgk-plan-review/`, `osgk-change-execute/`, and `osgk-change-review/` where their existing text is insufficient.
-- **Project testing guidance:** Create `docs/testing.md` for maintainers and future agents, link it from `docs/README.md`, and promote the validated current-family rationale from delivery evidence. Do not duplicate the inventory's file or tier mapping.
+- **Project testing guidance:** Create `docs/testing.md` for maintainers and future agents, link it from `docs/README.md`, list it in `docs/documentation-map.md`, and promote the validated current-family rationale from delivery evidence. Do not duplicate the shared admission procedure or the inventory's file or tier mapping.
+- **Reusable placement guidance:** Add proportionate project test-family guidance to `.openspec-kit/standards/documentation-map.md`, using `docs/testing.md` as a suggested location rather than a required filename.
 - **User-facing kit guidance:** Update `.openspec-kit/README.md`, `.openspec-kit/docs/README.md`, or test command documentation only if the delivered execution-tier or supported-command behavior changes. Do not add documentation merely to repeat the standard.
 - **Distribution:** Reconcile every changed distributable source with `.openspec-kit/distribution.txt` and generated installed fixtures through the existing synchronization path.
 - **Proof:** Run focused ownership, link, documentation, distribution, and test-inventory checks plus strict OpenSpec validation. Use exact-text assertions only for stable machine-consumed contracts, and review the actual resulting text and records for owner and maintainer usability.
