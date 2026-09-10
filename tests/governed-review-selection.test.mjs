@@ -14,7 +14,7 @@ test('one canonical owner-selection authority exposes supported Codex choices', 
   const standard = await readFile(profilePath, 'utf8');
   assert.match(standard, /The owner chooses the model for an isolated lifecycle review/);
   assert.match(standard, /sole model-selection authority/);
-  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol']) assert.match(standard, new RegExp(model));
+  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-astra']) assert.match(standard, new RegExp(model));
   assert.match(standard, /`low`, `medium`, `high`, and `xhigh`/);
   assert.match(standard, /fresh-context and\s+exactly `read-only`/);
   assert.doesNotMatch(standard, /^\| Producer model \|/m);

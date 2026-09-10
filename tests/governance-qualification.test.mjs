@@ -40,6 +40,7 @@ test('missing planning object and incomplete planning are deterministic blockers
 test('supported, unsupported, malformed, and ambiguous reviewer configurations are exact', async () => {
   for (const [reviewer,status,cls] of [
     ['- **Isolated Stage 1 reviewer:** gpt-5.6-sol, reasoning medium','supported','fact'],
+    ['- **Isolated Stage 1 reviewer:** gpt-6-astra, reasoning xhigh','supported','fact'],
     ['- **Isolated Stage 1 reviewer:** future-model, reasoning medium','invalid','deterministic_blocker'],
     ['- **Isolated Stage 1 reviewer:** malformed','invalid','deterministic_blocker'],
     ['- **Isolated Stage 1 reviewer:** gpt-5.6-sol, reasoning medium\n- **Isolated Stage 1 reviewer:** gpt-5.6-terra, reasoning low','invalid','deterministic_blocker']]) {
