@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 
@@ -15,10 +16,21 @@ const adapterRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-adapter-test-'));
 await cp('.openspec-kit/pi/package/extensions/index.ts', join(adapterRoot, 'adapter.ts'));
 await mkdir(join(adapterRoot, 'node_modules', '@earendil-works'), { recursive: true });
 const directoryLinkType = process.platform === 'win32' ? 'junction' : 'dir';
-const localPi = join(process.cwd(), 'node_modules', '@earendil-works', 'pi-coding-agent');
+const commonGitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim();
+const dependencyRoots = [join(process.cwd(), 'node_modules'), join(dirname(commonGitDir), 'node_modules')];
+let dependencyRoot;
+for (const candidate of dependencyRoots) {
+  try {
+    await access(join(candidate, '@earendil-works', 'pi-coding-agent', 'node_modules', 'jiti', 'lib', 'jiti.mjs'));
+    dependencyRoot = candidate;
+    break;
+  } catch {}
+}
+assert.ok(dependencyRoot, `Pi fixture dependencies are unavailable; checked: ${dependencyRoots.join(', ')}`);
+const localPi = join(dependencyRoot, '@earendil-works', 'pi-coding-agent');
 await symlink(localPi, join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), directoryLinkType);
 await symlink(join(localPi, 'node_modules', 'typebox'), join(adapterRoot, 'node_modules', 'typebox'), directoryLinkType);
-await symlink(join(process.cwd(), 'node_modules', 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), directoryLinkType);
+await symlink(join(dependencyRoot, 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), directoryLinkType);
 await symlink(join(localPi, 'node_modules', 'jiti'), join(adapterRoot, 'node_modules', 'jiti'), directoryLinkType);
 const { createJiti } = await import(pathToFileURL(join(adapterRoot, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
 const jiti = createJiti(import.meta.url);
