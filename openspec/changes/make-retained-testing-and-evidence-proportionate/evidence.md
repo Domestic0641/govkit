@@ -107,3 +107,34 @@ integrity contract. Human Acceptance 1 remains the owner's decision that the
 cleanup is useful and preserves necessary protection. Human Acceptance 2
 remains the owner's inspection of whether this repository-wide application
 demonstrates the shared rule in use.
+
+## Change Review at `f7285bc`
+
+Preflight classified the first delivery as `new` coverage and selected one
+isolated Stage 1 review. The owner explicitly waived the repository's supported-
+model prerequisite for this review and selected `gpt-6-astra`, reasoning
+`low`. The harness accepted the requested configuration; actual runtime
+identity was not independently observable. The waiver is recorded, never
+treated as a pass, and grants no mutation, disposition, acceptance,
+publication, or completion authority.
+
+Stage 1 independently reproduced the 13 focused proportional/documentation
+checks, the 15-check distribution-inclusive run, the 26/7/33 inventory result,
+strict OpenSpec validation, 10/10 task status, and `git diff --check`. It found
+three blocking gaps, recorded in `findings.md`: incomplete material-family
+accounts, phrase-only behavioral proof, and missing maintainer guidance for
+the changed test tiers. It did not rerun the integration tier because review
+was read-only and one family deliberately rewrites tracked generated fixtures;
+the execution result remains evidence, not independent review proof.
+
+Stage 2 accepted Review Findings 1–3 as within-plan delivery defects. Canonical
+ownership, thin consumers, concrete cleanup, exact inventory coverage, four
+ADDED delta requirements, and pending Human Acceptance remain preserved. No
+roadmap or plan correction is required. The original execution authority
+covers the exact evidence, focused-test, and documentation corrections, which
+return to Change Execute before bounded Change Review.
+
+Review communication rewrite reconciliation: the owner-facing assessment was
+rewritten to lead with the three concrete gaps and the exact correction route.
+The finding labels, evidence limits, preserved claims, pending Human Acceptance,
+and authority boundaries were retained. No protected-meaning ambiguity remained.
