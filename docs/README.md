@@ -26,7 +26,7 @@ The explicit file-to-tier mapping lives in
 and faithful execution trigger rather than runtime alone.
 
 Before adding, expanding, re-tiering, or retiring tests, use the maintained
-[test-family guide](testing.md) to assess accepted behavior, regression risk,
+[test-group guide](testing.md) to assess accepted behavior, regression risk,
 apparatus burden, triggers, limitations, and reconsideration conditions.
 
 ## Maintain this repository
@@ -37,7 +37,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.agents/skills/openspec-*/`](../README.md#generated-openspec-integration) |
 | Maintain the exact OpenSpec runtime, generation, and compatibility contract | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Build and verify an exact release candidate | [Release-readiness commands](release-readiness.md) |
-| Add, change, assess, or retire repository tests | [Test families and proportional maintenance](testing.md) |
+| Add, change, assess, or retire repository tests | [Test groups and proportional maintenance](testing.md) |
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Review the completed V1 strategy | [Archived OpenSpec Governance Kit v1 roadmap](../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md) |

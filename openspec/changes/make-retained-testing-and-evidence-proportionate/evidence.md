@@ -516,3 +516,26 @@ become too long. A same-context rewrite preserved its conditions while dividing
 it into five task-oriented subsections and one four-item family-account list.
 No admission threshold, protection, exception, evidence limit, or lifecycle
 responsibility changed.
+
+The owner then identified that the rewritten rule remained nested beneath
+`Choose evidence by risk` even though it governs the full test lifecycle, and
+that “family” was never defined for readers. The approved correction promotes
+the rule to the level-two section `Keep tests and verification proportionate
+over time`, retains its five decisions as level-three children, and explains
+that related tests are assessed together when they protect the same behavior or
+share substantial setup and maintenance costs. The reusable standard, project
+guide, documentation maps, and four lifecycle consumers now use “group of
+tests” or “testing guidance” in owner-facing instructions. Executable inventory
+identifiers remain unchanged. This is a writing and navigation correction; it
+changes no test, tier, fixture, runtime behavior, retained protection, or prior
+evidence result.
+
+Context-integrated bounded review directly inspected the canonical hierarchy,
+project guide, lifecycle consumers, documentation maps, and navigation links.
+The fast suite passed all 9 cases, and the focused distribution and
+documentation-target checks passed all 3 cases. Strict OpenSpec validation and
+structured preflight passed with OpenSpec 1.8.0; `git diff --check` passed. The
+review reused prior integration evidence because this correction changes no
+runtime, test, tier, fixture, or integration behavior. Feedback Item 4 is
+resolved with no remaining delivery or evidence defect; Human Acceptance 1 and
+2 remain open.

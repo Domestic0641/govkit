@@ -76,12 +76,20 @@ remain unchanged. Rerun it only for a named affected shared risk or an
 invalidated assumption, and record the reuse or invalidation rationale in the
 ordinary evidence record; do not create an evidence-lease system.
 
-### Keep tests and verification proportionate from proposal through retention
+## Keep tests and verification proportionate over time
 
-This rule covers tests and supporting apparatus: unit and integration tests,
-fixtures, mocks, snapshots, harnesses, and temporary or canary repositories.
+Apply this rule when proposing, adding, running, maintaining, or removing tests
+and their supporting tools. It covers unit and integration tests, fixtures,
+mocks, snapshots, harnesses, and temporary or canary repositories. Consider the
+total effort required to build, set up, run, diagnose, clean up, and maintain
+them, not just execution time.
 
-#### Choose the cheapest faithful method
+Assess related tests together when they protect the same behavior or share
+substantial setup and maintenance costs. For example, installation tests might
+share a temporary repository and package-building setup. Grouping them helps
+assess their combined cost; it does not justify keeping redundant tests.
+
+### Choose verification that earns its cost
 
 For proposed or materially revised verification, name the accepted behavior,
 credible regression risk, and cheapest faithful method. Match the explanation
@@ -90,9 +98,9 @@ setup, execution, failure diagnosis, cleanup, and maintenance. Fast runtime
 alone does not make a check cheap. A cheap focused check needs only a brief
 risk-and-method explanation.
 
-#### Make expensive families earn retention
+### Keep expensive groups of tests only when justified
 
-For each materially expensive family, record:
+For each materially expensive group of tests, record:
 
 - its accepted claim and credible recurring risk;
 - its distinct value and cheapest faithful level;
@@ -104,7 +112,7 @@ decision-investigation apparatus as disposable unless this account supports
 promotion. Preserve only the smallest focused check needed for a durable
 contract.
 
-#### Limit broad verification and reuse valid evidence
+### Run broader checks only when needed
 
 Run broad verification only for a named affected shared assumption, component,
 integration or release boundary, migration risk, test-infrastructure surface,
@@ -112,24 +120,25 @@ or similar risk that narrower evidence cannot cover. Otherwise reuse evidence
 whose basis, assumptions, and claims still apply, and record why.
 
 Do not require a registry, score, quota, per-test form, universal tier, or a
-change to every family.
+change to every group of tests.
 
-#### Maintain project family guidance when needed
+### Maintain useful project testing guidance
 
 Create or reuse discoverable project-owned guidance when the project retains
-materially expensive families or repository-shaped apparatus, or when several
-families need durable explanation. A few straightforward cheap tests need no
-separate guide. An existing suitable document is valid; `docs/testing.md` is a
-default location, not a required filename.
+materially expensive groups of tests or repository-shaped apparatus, or when
+several groups need durable explanation. A few straightforward cheap tests
+need no separate guide. An existing suitable document is valid;
+`docs/testing.md` is a default location, not a required filename.
 
 Before changing tests, consult the guidance and any executable inventory. Use
-an existing family when it faithfully covers the risk, but do not add redundant
-cases merely because the family exists. Keep family purpose, risk, apparatus,
-trigger, limitations, and reconsideration conditions in the guide. Keep file
-and tier membership in the executable inventory. Update the guide only when
-family meaning changes.
+existing tests when they faithfully cover the risk, but do not add redundant
+cases merely because related tests exist. Keep their shared purpose, risk,
+apparatus, trigger, limitations, and reconsideration conditions in the guide.
+Keep file and tier membership in the executable inventory. Update the guidance
+when the tests' purpose, covered risks, shared setup, or conditions for running
+them change.
 
-#### Constrain fixtures and exact-text checks
+### Keep fixtures and exact-text checks focused
 
 Retain a fixture tree or temporary or canary repository only when the behavior
 depends on repository shape or lifecycle and no direct check, inline input, or

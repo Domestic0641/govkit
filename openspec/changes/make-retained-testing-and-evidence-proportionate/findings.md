@@ -79,3 +79,22 @@
 - **Claim:** The section combined too many distinct decisions in one long sequence and needed shorter subsections or bullets.
 - **Disposition:** Accepted as an implementation-only documentation correction. Preserve the reviewed policy while reorganizing it around the actions readers perform.
 - **Status:** Resolved. The section now has five short subsections for method choice, expensive-family retention, broad verification and evidence reuse, project guidance, and fixture/text constraints. The expensive-family account is a four-item list.
+
+## Feedback Item 4: The proportional-testing rule was nested and used undefined terminology
+
+- **Source:** Owner feedback after the subsection rewrite, followed by explicit approval of the reviewed correction.
+- **Claim:** The rule governs test creation and long-term maintenance, so nesting it under `Choose evidence by risk` makes it appear to be only an evidence-selection detail. The repeated term “family” was not defined and made the guidance difficult to understand.
+- **Disposition:** Accepted as an implementation-only documentation correction. Promote the rule to a level-two section, retain its decisions as child sections, and describe related groups of tests in ordinary language.
+- **Status:** Resolved. The canonical rule is now `Keep tests and verification proportionate over time`; its five action-oriented sections are level-three children. The rule explains when related tests are assessed together, and the standard, project guide, documentation maps, and lifecycle consumers use “group of tests” or “testing guidance” instead of the undefined term.
+
+### Feedback Item 4 bounded review
+
+Context-integrated review of checkpoint `c77db52` found no change to the
+reviewed retention threshold, evidence limits, fixture constraints, or
+lifecycle responsibilities. The canonical section is a level-two peer of
+evidence selection, all five decisions remain its level-three children, and
+the project guide defines a group through shared behavior or substantial
+shared setup and maintenance cost. Direct consumers use the same plain terms,
+and machine-consumed inventory identifiers remain unchanged. One awkward line
+wrap in the Change Review consumer was corrected within the same wording-only
+scope. No further finding remains.

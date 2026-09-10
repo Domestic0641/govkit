@@ -190,8 +190,8 @@ execution authority or decide roadmap strategy.
 
 When an Evidence and Acceptance Plan proposes or retains tests or supporting
 apparatus, apply the testing standard's proportional tests-and-verification
-rule. Before the first plan is frozen, require the complete family account for
-a materially expensive retained family or a promotion of decision apparatus
+rule. Before the first plan is frozen, require the complete retention account
+for a materially expensive group of tests or a promotion of decision apparatus
 into durable verification. Require repository-shaped fixtures to protect a
 named repository-level behavior and remain bounded. Accept exact-text tests
 only for stable machine-consumed interfaces; ordinary prose presence is not
@@ -199,11 +199,11 @@ proof of writing, procedure, judgment, or a governed event. Keep ordinary
 cheap checks lightweight; do not introduce a registry, score, quota, or
 per-test form.
 Apply the shared rule's proportional threshold: require creation or reuse of
-discoverable project-owned family guidance when it applies, and permit its
+discoverable project-owned testing guidance when it applies, and permit its
 omission for a few straightforward cheap tests. When guidance exists, consult
-it with the executable inventory. Prefer an existing family when it faithfully covers the
-risk, reject redundant cases justified only by family membership, and plan a
-guide update only when family meaning or apparatus changes.
+it with the executable inventory. Prefer existing tests when they faithfully cover the
+risk, reject redundant cases justified only by belonging to a group, and plan a
+guide update only when a group's purpose, risk, shared setup, or trigger changes.
 
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
 planning paths, evidence, overlap, and planning authority are exact. Planning

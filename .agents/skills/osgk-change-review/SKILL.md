@@ -182,11 +182,11 @@ with these exact values:
    stable machine-consumed interface; do not infer writing quality, procedural
    compliance, sound judgment, or a governed event from ordinary prose
    presence. For repository-wide cleanup, verify that
-   the rule and thin consumers preceded assessment, every in-scope family has
-   one current evidence-backed decision, concrete cleanup exists, before-and-
-   after evidence is truthful, and retained or replacement checks preserve
-   their named protection. Do not infer Human Acceptance or treat an inventory
-   without delivered cleanup as completion.
+   the rule and thin consumers preceded assessment, every in-scope group of
+   related tests has one current evidence-backed decision, concrete cleanup
+   exists, before-and-after evidence is truthful, and retained or replacement
+   checks preserve their named protection. Do not infer Human Acceptance or
+   treat an inventory without delivered cleanup as completion.
    Verify that the shared rule's proportional guidance threshold was applied.
    When guidance exists or is required, verify by direct inspection that it is
    usable, current, and coherent with the executable

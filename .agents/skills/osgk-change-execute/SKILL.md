@@ -141,18 +141,18 @@ Paseo entry behavior only through that shared procedure.
    repository-level behavior. Retain exact-text tests only for stable
    machine-consumed interfaces; ordinary prose presence is not evidence of
    writing, procedure, judgment, or a governed event.
-   When the shared rule requires project test-family guidance, create or reuse
+   When the shared rule requires project testing guidance, create or reuse
    a discoverable project-owned guide. Use it with the executable inventory
-   and update it when delivery changes family purpose, risk,
+   and update it when delivery changes a group's purpose, risk,
    apparatus, trigger, limitation, or reconsideration condition. Keep file and
    tier membership solely in the executable inventory.
    For an approved repository-wide verification cleanup, first make the shared
    rule and thin lifecycle invocations usable. Then reconcile every in-scope
-   family against current source and accepted behavior, deliver justified
-   simplification, consolidation, re-tiering, or removal, and record
+   group of tests against current source and accepted behavior, deliver
+   justified simplification, consolidation, re-tiering, or removal, and record
    before-and-after results, affected evidence, and limitations. Retain
    risk-justified protection; the repository-wide assessment does not require
-   every family to change.
+   every group to change.
    Apply the
    [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
    Preserve the confirmed outcome, carry out and record the workflow checks
