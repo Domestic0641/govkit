@@ -56,7 +56,7 @@ it is not acceptance or authority to change the live declaration.
 
 ## Change Review recheck
 
-The isolated Stage 1 finding was accepted and corrected in successor `763eac0`.
+The isolated Stage 1 finding was accepted and corrected in successor `4477a15`.
 The recheck found the correction bounded to the planned disposable-fixture and
 evidence surfaces: it preserves the policy outcome, documentation, happy-path
 proof, no-live-remote boundary, and Human Acceptance requirement. Strict
@@ -66,11 +66,14 @@ OpenSpec validation and the 13-test fast suite passed after the correction.
 review does not select this repository's policy, migrate its legacy declaration,
 push, delete a ref, integrate, archive, or complete the change.
 
-## Human Acceptance 1
+## Policy selection pending Human Acceptance 1
 
-The owner selected `balanced` for this repository. The owner thereby accepts
-the documented routine completion effects: after successful local integration
-and cleanup, publish and verify the integrated default tip, then delete and
-verify only an eligible integrated remote topic branch. This decision supplies
-no immediate push, deletion, integration, archive, or live-policy write; Change
-Complete remains responsible for its qualified next action and guards.
+The owner selected `balanced` as the repository policy choice. That selection
+does not constitute Human Acceptance, approval to complete, or authority to
+migrate the live declaration, archive, integrate, push, or delete a ref. Human
+Acceptance 1 and an exact Change Complete instruction remain outstanding.
+
+The unauthorized completion was reversed by the history-preserving corrective
+commit `61f0e5e` on `main`; its tree exactly matches the pre-completion target
+tree at `b6d560a`. The active change branch was restored at its reviewed
+delivery lineage. Published history was not rewritten.
