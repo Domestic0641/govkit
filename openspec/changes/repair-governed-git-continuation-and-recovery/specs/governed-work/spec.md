@@ -1,3 +1,19 @@
+## ADDED Requirements
+
+### Requirement: Complete-plan readiness has one shared result contract
+
+The canonical complete-plan rule SHALL define one readiness result used by Change Initiate and Plan Review. The result SHALL identify the schema-reported artifacts and complete tracked task ledger inspected and state the outcome for canonical planning-object placement, stable evidence and acceptance labels, delta archive applicability, coherent delivery-only tasks, and the applicable failure route. OpenSpec status and strict validation SHALL remain required inputs but SHALL NOT substitute for these observations.
+
+Change Initiate SHALL invoke the shared rule immediately before its first-plan checkpoint. Plan Review SHALL invoke it independently in the presiding context before rigor selection, isolated-reviewer configuration, packet freeze, or dispatch. Each lifecycle consumer SHALL retain only its local trigger, consequence, and reference to this shared contract.
+
+#### Scenario: Shared readiness result passes at both gates
+- **WHEN** Change Initiate and presiding Plan Review inspect the same eligible complete-plan candidate
+- **THEN** each records the shared result at its own gate without copying the result contract into its lifecycle procedure
+
+#### Scenario: Shared readiness result fails
+- **WHEN** the shared check finds a misplaced planning object, unstable label, inapplicable delta, composite task, or later lifecycle work in the task ledger
+- **THEN** the invoking workflow records the failed observation and applies the shared failure route before checkpointing or reviewer dispatch
+
 ## MODIFIED Requirements
 
 ### Requirement: Meaningful reliance makes a checkpoint immutable

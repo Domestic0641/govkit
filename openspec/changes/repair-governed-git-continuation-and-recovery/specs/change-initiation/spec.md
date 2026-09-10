@@ -11,3 +11,17 @@ When no repository publication policy is recorded, Change Initiate SHALL explain
 #### Scenario: Standing policy already exists
 - **WHEN** the project-owned root instructions contain a valid repository publication policy
 - **THEN** Initiate applies that policy without asking the owner to select it again or decode remote tracking configuration
+
+### Requirement: Change Initiate records first-plan readiness before handoff
+
+Immediately before checkpointing a first complete plan, Change Initiate SHALL apply the canonical complete-plan readiness rule and carry its result into the handoff.
+
+When this reconciliation fails, Change Initiate SHALL keep the first plan incomplete, apply an already authorized correction through the current planning run, and repeat the reconciliation before checkpointing or handoff. It SHALL return an unresolved consequential choice to the owner, but SHALL NOT present an internally correctable eligibility defect as an owner decision.
+
+#### Scenario: Producer detects a first-plan defect
+- **WHEN** the readiness record finds a misplaced required section or a checkbox containing materially independent work
+- **THEN** Change Initiate corrects the incomplete first plan within its qualified scope and repeats readiness without checkpointing or handing it to Plan Review
+
+#### Scenario: First-plan readiness passes
+- **WHEN** the shared readiness result and required OpenSpec diagnostics all pass
+- **THEN** Change Initiate checkpoints the plan and hands the shared result to Plan Review

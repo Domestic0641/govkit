@@ -11,8 +11,9 @@ This standalone change adopts the owner-actionability packet at [Make completion
 - Give review corrections, explicit Human Acceptance records, and later corrections normal linked checkpoints without a lifetime one-successor dead end or exceptional owner override.
 - Make owner-facing publication and recovery decisions lead with the practical choice, consequence, proposed action, validation, and risk while retaining exact Git identities in technical evidence.
 - Make Completion detect dependencies and incoming links to the retiring active-change path, include necessary recovery commits before integration, and preserve integration and cleanup facts inside the documented change boundary.
-- Reconcile accepted Plan Review requirements by semantic scenario identity so preservation cannot create duplicate scenarios with overlapping rules.
+- Reconcile the four duplicated accepted Plan Review scenarios so preservation leaves one reviewed occurrence of each.
 - Correct the cross-change fixture to combine two distinct observable tips and narrow any prior claim not established by its evidence.
+- Make first-plan readiness observable before checkpointing and reviewer selection, and return a missed eligibility defect through the existing planning owner without turning it into an owner-facing blocker.
 - Preserve non-force history, divergence refusal, exact checkpoint evidence, proportional validation, and owner decisions for material ambiguity. No pull request, remote deletion, mandatory separate worktree, registry, controller, or rewriting of completed history is introduced.
 
 ## Capabilities
@@ -23,16 +24,16 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: Reconcile checkpoint reliance, first publication, remote availability, successor continuation, integration boundaries, semantic delta reconciliation, and faithful cross-change proof.
-- `change-initiation`: Make initial remote and publication-policy handling operationally resolvable and owner-readable while preserving standalone qualification and branch binding.
-- `plan-review`: Remove duplicate checkpoint scenarios and define semantic reconciliation plus correction continuation without weakening relied identity preservation.
+- `governed-work`: Reconcile checkpoint reliance, first publication, remote availability, successor continuation, integration boundaries, shared first-plan readiness, exact duplicate-scenario normalization, and faithful cross-change proof.
+- `change-initiation`: Make initial remote and publication-policy handling operationally resolvable and owner-readable, and apply the shared readiness rule before checkpointing or handoff.
+- `plan-review`: Remove the four duplicate checkpoint scenarios, define correction continuation, and apply the shared readiness rule before reviewer selection or dispatch.
 - `change-review`: Keep correction and explicit acceptance recording on the governed lineage without premature publication or exceptional successor overrides.
 - `change-completion`: Add archive-transition dependency checks, recovery-tip reconciliation, owner-actionable recovery, and an explicit durable home for integration and cleanup results.
 
 ## Impact
 
 - Affected procedures: Operations and handoffs; Change Initiate, Plan Review, Change Review, and Change Complete; related owner guidance.
-- Affected proof: governed Git lineage fixtures, archive/reference checks, accepted-delta reconciliation tests, and bounded real-use acceptance of routine continuation.
+- Affected proof: governed Git lineage fixtures, archive/reference checks, accepted-delta reconciliation tests, bounded first-plan eligibility observations, and bounded real-use acceptance of routine continuation.
 - Affected accepted specifications: `governed-work`, `change-initiation`, `plan-review`, `change-review`, and `change-completion`.
 - External effects during delivery: none. Publication remains governed by the repository's accepted `publish-on-reliance` policy and exact remote safety checks.
 
@@ -50,9 +51,13 @@ Focused repository fixtures will prove detection of an executable dependency and
 
 Static and Git fixtures will prove that the accepted Plan Review requirement contains each still-valid scenario once, two composition branches have distinct observable tips, the composed worktree contains both results, and neither canonical ref moves. Existing strict OpenSpec, distribution, documentation-link, and full regression checks must remain green.
 
+### Automated Evidence 4: First-plan defects stop before reviewer dispatch and recover internally
+
+A bounded workflow observation will use the two failures from this planning run: a Documentation Plan in the wrong artifact and one checkbox containing independently provable work. It will show Change Initiate recording its complete-plan reconciliation before checkpointing, Plan Review independently recording the same gate before rigor or reviewer selection, both defects stopping before isolated dispatch, and correction returning through the current planning owner before preflight repeats. The result will establish these representative cases only; it will not treat strict OpenSpec validation or a static wording assertion as proof of agent compliance.
+
 ### Human Acceptance 1: Routine continuation is understandable and needs no artificial approval
 
-In one representative governed-change journey, the owner should identify the practical publication or recovery choice without translating policy tokens or checkpoint letters, and the workflow should move through local review, correction, explicit acceptance, archive, integration, and cleanup without requesting an override created only by its checkpoint rules. Genuine ambiguity or irreversible external effects may still require an owner decision.
+Before this change enters Change Complete, present the owner with the actual publication, correction, acceptance, and recovery prompts produced from the focused temporary Git fixtures. The owner should identify each practical choice and consequence without translating policy tokens or checkpoint letters. Automated fixtures establish the underlying Git transitions; this acceptance checks the owner-facing decisions only and does not require a second end-to-end repository or claim universal agent compliance. Genuine ambiguity or irreversible external effects may still require an owner decision.
 
 ## Confirmed Outcome and Authority
 

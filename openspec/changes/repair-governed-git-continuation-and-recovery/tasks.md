@@ -5,11 +5,12 @@
 - [ ] 1.3 Define archive-transition dependency and incoming-reference inspection against the retiring active-change path.
 - [ ] 1.4 Define recovery-tip ancestry reconciliation before integration and cleanup.
 - [ ] 1.5 Define terminal merge-message finalization with unchanged tree and parents and no later change-specific integration-branch commit.
+- [ ] 1.6 Extend the shared complete-plan rule with one readiness-result contract used by both Change Initiate and Plan Review.
 
 ## 2. Align lifecycle consumers and owner guidance
 
-- [ ] 2.1 Update Change Initiate and its owner-facing policy selection so practical collaboration outcomes lead, standing policy is reused, and routine destination resolution stays with Operations.
-- [ ] 2.2 Update Plan Review for semantic scenario reconciliation and affected-check-only revalidation.
+- [ ] 2.1 Update Change Initiate to present practical publication outcomes and invoke the shared readiness rule before checkpointing or handoff.
+- [ ] 2.2 Update Plan Review to invoke the shared readiness rule before reviewer selection or dispatch, reconcile the four duplicate scenarios, and repeat only checks affected by a correction.
 - [ ] 2.3 Update Change Review for local review without automatic publication and ordinary correction or acceptance continuation.
 - [ ] 2.4 Update Change Complete to preflight retiring-path dependencies and incoming links.
 - [ ] 2.5 Update Change Complete to require necessary recovery ancestry before integration and cleanup.
@@ -27,12 +28,13 @@
 - [ ] 3.6 Add terminal-merge fixtures for message finalization, unchanged tree and parents, and absence of a follow-up lifecycle commit on the integration branch.
 - [ ] 3.7 Replace the no-op cross-change composition case with distinct observable branch tips, assert both results in the composition workspace, and assert both canonical refs remain fixed.
 - [ ] 3.8 Keep dirty composition-worktree cleanup refusal as a separate fixture.
-- [ ] 3.9 Add semantic duplicate and overlap checks for modified requirements.
-- [ ] 3.10 Prepare the exact Completion-owned post-synchronization normalization required by OpenSpec 1.8 to remove the four repeated accepted Plan Review scenario blocks.
+- [ ] 3.9 Add repeated-scenario-name detection and direct comparison of the four known duplicate blocks.
+- [ ] 3.10 Implement the reviewed Completion-owned post-synchronization normalization: retain the corrected first occurrences, remove only the four named later duplicate scenario blocks, preserve intervening normative paragraphs, and verify the specified 12-title final inventory.
 - [ ] 3.11 Record why the pre-archive delta temporarily preserves duplicate multiplicity and why the prior composition evidence claim was narrower than reported.
+- [ ] 3.12 Add bounded workflow evidence for misplaced-section and composite-task failures, including pre-dispatch detection, correction routing, repeated Preflight, and the limits of the observation.
 
 ## 4. Validate and prepare acceptance evidence
 
 - [ ] 4.1 Run focused Git lineage, archive/reference, delta reconciliation, documentation, distribution, and link checks plus strict OpenSpec validation and `git diff --check`.
 - [ ] 4.2 Run the full repository suite and record exact results, environment limits, prior-evidence limitations, and any retained recovery state in `evidence.md`.
-- [ ] 4.3 Prepare the bounded Human Acceptance 1 walkthrough using a genuine governed-change continuation, without inferring acceptance or claiming universal agent compliance.
+- [ ] 4.3 Present the concrete publication and recovery prompts produced by the focused temporary fixtures for Human Acceptance 1; record whether the owner can identify each choice and consequence without inferring universal agent compliance.

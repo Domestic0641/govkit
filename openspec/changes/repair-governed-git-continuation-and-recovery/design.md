@@ -59,7 +59,9 @@ Alternatives were rejected: a post-merge evidence commit recreates default-branc
 
 ### Reconcile semantic scenario identity and prove distinct composition
 
-Plan Review's delta applicability check will compare scenario names and meaning, flagging duplicates and overlapping formulations as well as omissions. OpenSpec 1.8 currently treats the four duplicated accepted scenario names as required multiplicity, so the planning delta must temporarily preserve them to pass truthful pre-archive validation. Completion will perform one explicitly reviewed post-synchronization normalization that removes only the repeated blocks, then run strict validation and exact scenario comparison against the intended unique inventory. The plan and review record will identify this migration rather than presenting the delta alone as sufficient.
+Plan Review's delta applicability check will detect repeated scenario names and compare the repeated blocks before choosing the reviewed occurrence to retain. OpenSpec 1.8 currently treats the four duplicated accepted scenario names as required multiplicity, so the planning delta must temporarily preserve them to pass truthful pre-archive validation. Completion will perform one explicitly reviewed post-synchronization normalization that removes only the repeated blocks, then run strict validation and exact scenario comparison against the intended unique inventory. The plan does not add a general semantic-overlap detector.
+
+The exact post-synchronization normalization retains the first, corrected occurrence of each duplicated scenario and removes only the later duplicate blocks titled `Successive plan corrections remain one commit`, `Published plan checkpoint cannot be amended`, `First-plan boundary is incomplete`, and `Complete-plan boundary fails after initiation`. It preserves every intervening normative paragraph. The resulting requirement must contain exactly these 12 unique scenario titles: `Modified requirement contains duplicate scenario meaning`; the four titles just named; `Simple first complete plan arrives`; `Higher-rigor first complete plan arrives`; `Bounded Update returns`; `Update makes the plan effectively new`; `Plan becomes stable`; `Delta validation and archive applicability disagree`; and `First complete plan arrives`. Final comparison is bound to that inventory and to the retained first-occurrence wording, so delivery prepares an already reviewed mechanical removal rather than choosing protected meaning.
 
 The cross-change fixture will create two distinct branch tips with independently observable content, compose both in a disposable worktree, verify the combined contents, and verify both canonical refs remain unchanged. Dirty-state cleanup refusal stays a separate case. Prior evidence will be described as limited rather than rewritten as a historical pass.
 
@@ -67,25 +69,33 @@ The cross-change fixture will create two distinct branch tips with independently
 
 Publication-policy selection will describe whether work stays on one machine, is published when another environment needs it, or uses pull-request collaboration. Recovery requests will state what failed, what result will be preserved, what the agent proposes, which checks follow, and the relevant risk. Exact refs and checkpoint identities remain mandatory in durable evidence and subordinate details.
 
+### Make first-plan readiness visible before review dispatch
+
+The shared complete-plan rule in `planning-and-exploration.md` will own one readiness-result contract: the checked schema-reported artifacts and task ledger, canonical section placement, stable evidence labels, delta applicability, coherent delivery-only tasks, result, and failure route. Change Initiate will invoke it immediately before checkpointing. Plan Review will invoke it independently in the presiding context before selecting rigor, resolving an isolated-reviewer configuration, freezing a packet, or dispatching Stage 1. Each consumer will retain only its local trigger, consequence, and link to the shared rule.
+
+When either preflight finds a defect, the current planning owner corrects it under the existing qualified scope and preflight repeats. A defect missed by the presiding context and returned by an isolated reviewer retains its evidence and its limitation that substantive coverage did not begin, but it does not become an owner-facing decision when the correction is already authorized. A first-plan eligibility failure returns to Change Initiate; a defect introduced by a later Change Update returns to that Update route. This correction adds no new lifecycle stage or general task-scoring system.
+
 ## Risks / Trade-offs
 
 - **[A merge-message amendment could change an already relied identity]** → Permit it only while the provisional merge is unpublished, dependency-free `HEAD`; reverify its unchanged tree and parents and report only the final identity.
 - **[Later checkpoints recreate commit noise]** → Require one checkpoint per coherent later correction or acceptance record, never one per finding, and keep known pending records in the current safe tip.
 - **[Incoming-reference discovery becomes an unbounded repository sweep]** → Search only for the exact retiring active-change path and inspect matched owners and executable consumers.
 - **[A unique remote name is mistaken for qualified authority]** → Require canonical repository identity, matching fetch/push endpoints, complete head mapping, exact-ref safety, and standing or explicit publication authority.
-- **[Semantic duplicate detection becomes subjective]** → Use exact duplicate names as deterministic evidence and require Plan Review judgment only for materially overlapping scenario meaning.
+- **[Duplicate reconciliation expands into an unbounded semantic checker]** → Limit detection to repeated scenario names and direct comparison of those blocks against the reviewed final inventory.
 - **[OpenSpec rejects removal of existing duplicate scenarios]** → Preserve current multiplicity in the pre-archive delta, authorize one exact post-synchronization normalization, and verify the final accepted requirement contains every intended scenario exactly once.
-- **[The change overclaims user experience]** → Use a bounded real governed-change observation for publication, correction, acceptance, archive, integration, and cleanup; preserve environment and harness limitations.
+- **[The change overclaims user experience]** → Let focused fixtures prove Git behavior and ask the owner only to assess the concrete prompts and consequences produced from those cases.
+- **[A recorded preflight result is mistaken for proof of all semantic judgment]** → Exercise the two observed failure cases and keep the claim limited to their correct detection, routing, and redispatch prevention.
 
 ## Migration Plan
 
-Delivery updates the shared Operations and lifecycle skills first, then owner guidance and focused fixtures. Accepted specifications synchronize only during Change Complete. Existing commits and archived evidence remain unchanged; the plan records their limitations and uses them as regression inputs.
+Delivery updates the shared Operations and complete-plan rules first, then lifecycle consumers, owner guidance, and focused fixtures. Before formal acceptance, Human Acceptance 1 uses the concrete prompts and results produced by those temporary fixtures; it does not create a second end-to-end repository. Accepted specifications synchronize only during Change Complete. Existing commits and archived evidence remain unchanged; the plan records their limitations and uses them as regression inputs.
 
 Rollback is an ordinary revert before later changes rely on the corrected contracts. Once a later governed change relies on the new continuation behavior, any rollback must preserve that change's published and reviewed identities and assess its recovery state.
 
 ## Documentation Plan
 
 - **Canonical procedure:** Revise `.openspec-kit/standards/operations-and-handoffs.md` as the single owner of remote resolution, reliance, successor, archive-transition, integration-record, and cleanup mechanics.
+- **Shared plan readiness:** Revise `.openspec-kit/standards/planning-and-exploration.md` as the single owner of the complete-plan readiness result and failure route.
 - **Lifecycle consumers:** Update only the local trigger and consequence in Change Initiate, Plan Review, Change Review, and Change Complete. Keep shared Git criteria out of consumer skills.
 - **Owner guide:** Revise `.openspec-kit/docs/governed-git-lineage.md` so publication and recovery choices begin with practical outcomes and accurately describe the terminal merge record and retained recovery cases.
 - **Navigation and other guides:** Inspect affected references during delivery; update only a directly invalidated route or explanation. No new guide or glossary is planned.
