@@ -8,8 +8,8 @@
 - [ ] 2.2 Update Plan Review and Change Review with the same local consequence at their durable external Stage 1 incorporation boundary.
 - [ ] 2.3 Inspect the directly affected owner-facing guides and navigation and record `NONE` in delivery evidence if their current routes and actions remain accurate.
 
-## 3. Focused behavioral evidence
+## 3. Focused evidence
 
-- [ ] 3.1 Add the smallest deterministic completion-contract fixture or helper needed to cover the two valid preservation results and reject a missing result or a retention result without its locator.
-- [ ] 3.2 Add a substantial Roadmap Develop case and a routine-result case that exercise the completion contract, plus structural assertions that all five consumers invoke it without copying Operations' complete rule.
+- [ ] 3.1 Add focused static assertions that Operations and the accepted requirement define both valid recorded results and the missing-decision stop.
+- [ ] 3.2 Add focused static assertions that all five consumers state the local incomplete-until-recorded consequence and canonical reference without copying Operations' complete criteria.
 - [ ] 3.3 Run the focused external-governed-work tests, strict OpenSpec validation, relevant distribution checks, and `git diff --check`; record actual results and limitations in `evidence.md`.

@@ -27,7 +27,7 @@ None.
 - Accepted behavior: `openspec/specs/governed-work/spec.md` after later synchronization and archival.
 - Canonical procedure: `.openspec-kit/standards/operations-and-handoffs.md`.
 - Consumer workflows: `.agents/skills/osgk-improvement-capture/SKILL.md`, `.agents/skills/osgk-roadmap-develop/SKILL.md`, `.agents/skills/osgk-change-initiate/SKILL.md`, `.agents/skills/osgk-plan-review/SKILL.md`, and `.agents/skills/osgk-change-review/SKILL.md`.
-- Focused validation: `tests/external-governed-work.test.mjs` and the smallest additional fixture or test helper needed to exercise both decision branches.
+- Focused validation: `tests/external-governed-work.test.mjs` static contract and ownership assertions, with Human Acceptance or bounded real use covering practical workflow behavior.
 - Distribution: changed Kit-owned files remain within the existing payload; no new runtime dependency, storage service, or publication mechanism is introduced.
 
 ## Confirmed Outcome and Authority
@@ -40,25 +40,20 @@ The authorized sequence is bootstrap admission, scaffold, ordinary diagnostics, 
 
 ### Automated Evidence
 
-#### Automated Evidence 1: Both preservation decisions are required before consumer completion
+#### Automated Evidence 1: The written completion contract requires one valid recorded result
 
-- **Check:** Run focused external-governed-work tests that exercise a substantial Roadmap Develop incorporation and a routine incorporation through a representative completion contract shared by all five named consumers.
-- **Expected result:** Completion fails when no decision is recorded, succeeds with a no-retention decision when owning records preserve useful reasoning, and succeeds with a retained-packet decision only when its locator is recorded.
+- **Check:** Run focused static assertions over Operations, the accepted requirement delta, and all five consumer skills.
+- **Expected result:** Operations and the delta contain both valid recorded outcomes and the missing-decision stop; every consumer states its local incomplete-until-recorded consequence and canonical reference; no consumer copies the complete shared criteria.
 
-#### Automated Evidence 2: Shared ownership and consumer composition remain coherent
+#### Automated Evidence 2: The distributed Kit and accepted OpenSpec delta remain valid
 
-- **Check:** Run focused structural assertions over Operations, the accepted requirement delta, and all five consumer skills.
-- **Expected result:** Operations owns the complete proportional rule; each consumer states its local completion consequence and points to Operations without copying the full decision procedure.
-
-#### Automated Evidence 3: The distributed Kit and accepted OpenSpec delta remain valid
-
-- **Check:** Run strict OpenSpec validation, the relevant distribution checks, and `git diff --check`.
+- **Check:** Run strict OpenSpec validation, direct archive-applicability comparison, the relevant distribution checks, and `git diff --check`.
 - **Expected result:** The delta applies to the existing `governed-work` capability, all changed distributable files remain inside the payload boundary, and no structural or whitespace error is reported.
 
 ### Human Acceptance
 
 #### Human Acceptance 1: The completion rule is clear and proportional
 
-- **Observation or decision:** After independent Change Review, inspect one substantial and one routine example and decide whether the workflows make the decision unavoidable without implying that every packet must be retained.
+- **Observation or decision:** After independent Change Review, inspect one substantial and one routine completed external-advisory incorporation and decide whether the instructions make the preservation decision clear and practically unavoidable without implying that every packet must be retained.
 - **Expected result:** The owner can identify the selected branch and, when applicable, the retained packet locator from the existing workflow record; routine results require no redundant packet.
 - **Timing:** After independent review.

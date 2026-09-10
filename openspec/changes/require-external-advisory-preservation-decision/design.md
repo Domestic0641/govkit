@@ -32,16 +32,16 @@ The selected branch will be recorded where the workflow already records its dura
 
 The smallest complete correction is an explicit result at the completion boundary. A new artifact would add storage and lifecycle obligations without improving the decision.
 
-### Add behavioral fixtures around a small shared completion contract
+### Prove written contracts statically and practical behavior through observation
 
-Focused tests will represent the observable inputs that decide whether completion is allowed: eligible consumer, durable incorporation, recorded result, and optional retained-packet locator. Fixtures will cover a substantial Roadmap Develop result, a routine result, and a missing decision. Structural assertions will separately ensure canonical ownership and all five consumer references.
+Focused static tests will verify that Operations and the accepted requirement define both recorded outcomes and the missing-decision stop, and that all five consumers invoke that rule at their completion boundary without copying it. These checks prove the written contract and ownership structure; they do not prove universal agent compliance.
 
-Exact-prose matching alone is rejected because it cannot establish that completion depends on the result. A generalized workflow simulator is also rejected; the focused contract needs only enough deterministic logic to exercise the two branches and their invalid states. If implementation inspection shows that a smaller direct test can faithfully exercise the same behavior without a helper, use that smaller method.
+Human Acceptance will inspect one substantial and one routine completed incorporation to judge whether the instructions make the decision clear and practically unavoidable. A bounded representative workflow observation may support that judgment when available. Test-only decision logic and a generalized workflow simulator are rejected because they would prove invented behavior rather than the five Markdown workflows.
 
 ## Risks / Trade-offs
 
 - **[Consumer wording drifts into copied policy]** → Keep criteria and branch definitions only in Operations; consumer skills state timing, local consequence, and reference.
-- **[A fixture proves invented helper behavior rather than workflow behavior]** → Bind assertions to the actual consumer instructions and require the test to fail if any consumer omits the completion consequence.
+- **[Static checks are mistaken for proof of agent compliance]** → Label them as proof of written contracts only and use Human Acceptance or bounded real use for practical workflow behavior.
 - **[The no-retention branch becomes a meaningless checkbox]** → Require the existing record to state that owning records preserve useful reasoning; preserve normal review and evidence duties.
 - **[The change expands into generalized preservation infrastructure]** → Retain explicit non-goals in the requirement, design, and tasks; stop if implementation needs a registry, scoring, transcript, or semantic-diff system.
 
@@ -65,7 +65,7 @@ This is an instruction and contract correction with no stored-state migration. D
 - **Canonical owner and location:** `.openspec-kit/standards/operations-and-handoffs.md`.
 - **Consumer treatment:** Retain the full rule and add an explicit completion condition and valid recorded results.
 - **Action:** Modify.
-- **Proof:** Focused behavioral and ownership assertions.
+- **Proof:** Focused static contract and ownership assertions plus Human Acceptance of representative completed incorporations.
 
 ### Five consuming workflow skills
 
