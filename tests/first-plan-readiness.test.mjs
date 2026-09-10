@@ -10,7 +10,7 @@ const [planning, initiate, review, initiationSpec] = await Promise.all([
 ]);
 
 const planReviewDelta = await readFile(
-  'openspec/changes/repair-governed-git-continuation-and-recovery/specs/plan-review/spec.md',
+  'openspec/changes/archive/2026-09-10-repair-governed-git-continuation-and-recovery/specs/plan-review/spec.md',
   'utf8',
 );
 

@@ -150,3 +150,29 @@ requested completion route.
 
 Change Review presents these prompts and records the owner's explicit result.
 Execution does not present them, infer comprehension, or record acceptance.
+
+## Completion result
+
+OpenSpec 1.8.0 archived the change transactionally as
+`2026-09-10-repair-governed-git-continuation-and-recovery`, synchronized five
+capabilities, and reported five added and four modified requirements with no
+removals or renames. The active change path is absent and the complete change
+record is present at this archived location.
+
+The reviewed post-synchronization normalization removed only the later complete
+blocks for the four named duplicate Plan Review scenarios. The accepted
+requirement retains the reviewed first blocks, every non-scenario paragraph,
+and exactly 14 unique scenario titles. The two executable fixtures and one
+archived disposition link that referenced the retiring active path now resolve
+to this dated archive. Focused post-archive tests passed 19 of 19; strict
+validation passed for all 21 accepted specifications. Validator length notices
+remain informational and pre-existing in kind. `git diff --check` passes after
+removing four archive-generated trailing blank lines.
+
+The complete post-archive repository suite passed all 236 tests using the same
+temporary worktree `node_modules` symlink, which was removed automatically.
+
+This standalone change has no roadmap effect and no remote publication was
+required. The completion checkpoint is the `complete:` commit carrying this
+record; its exact identity, integration result, and local cleanup result are
+recorded in the final Git handoff and merge message.

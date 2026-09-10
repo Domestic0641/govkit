@@ -274,7 +274,7 @@ test('completion guards retiring paths, recovery ancestry, and exact duplicate n
   const [operations, completion, delta] = await Promise.all([
     readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8'),
     readFile('.agents/skills/osgk-change-complete/SKILL.md', 'utf8'),
-    readFile('openspec/changes/repair-governed-git-continuation-and-recovery/specs/plan-review/spec.md', 'utf8'),
+    readFile('openspec/changes/archive/2026-09-10-repair-governed-git-continuation-and-recovery/specs/plan-review/spec.md', 'utf8'),
   ]);
   assert.match(operations, /incoming\s+references to the exact retiring active-change path/u);
   assert.match(operations, /Necessary recovery ancestry\s+must be in \*\*C\*\*/u);

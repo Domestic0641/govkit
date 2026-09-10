@@ -1759,8 +1759,7 @@ from a meaningful reliance boundary. The working `HEAD` MAY be amended only
 when every existing safe-amend predicate passes. A checkpoint SHALL remain
 immutable once it has been reviewed, published, referenced by evidence,
 acceptance, a handoff, or downstream work, accepted, or otherwise relied upon.
-Later correction SHALL use at most one coherent linked successor for the
-current correction run on the same governed change lineage. Review and
+Later correction SHALL preserve every relied-upon predecessor and use one coherent linked successor for each qualified correction batch on the same governed change lineage. A previously published successor SHALL NOT create a lifetime limit that blocks a later required acceptance record or newly discovered within-plan correction; the owning lifecycle SHALL classify and checkpoint that later result normally while preserving all earlier identities. Review and
 validation SHALL repeat only the checks whose code basis, assumptions, claims,
 or evidence dependencies the correction invalidates.
 
@@ -1771,6 +1770,10 @@ or evidence dependencies the correction invalidates.
 #### Scenario: Review relies on the checkpoint
 - **WHEN** a checkpoint identity is used as the review baseline or result
 - **THEN** later correction preserves that identity and creates a linked successor instead of amending, rebasing, squashing, or otherwise replacing it
+
+#### Scenario: Published correction is followed by explicit acceptance
+- **WHEN** a reviewed correction successor was published before the owner records a still-required Human Acceptance result
+- **THEN** the workflow preserves the published successor and records acceptance in a normal linked lifecycle checkpoint without requiring an override of checkpoint safety
 
 #### Scenario: Successor affects one check
 - **WHEN** a successor correction changes only the basis of one focused check and preserves all other reviewed claims and assumptions
@@ -1884,10 +1887,7 @@ behavior SHALL NOT require an installation flag or hidden policy record. A
 user preference MAY recommend a choice
 but SHALL NOT override repository policy, establish credentials, or grant
 external-effect authority. The workflow SHALL recommend publish-on-reliance
-without treating it as a default or as push authority. The agent SHALL publish the exact bound branch before cross-machine
-review or handoff, pull-request use, remote-cited evidence, downstream
-reliance, or remote integration, and SHALL publish any successor that becomes
-the relied-upon tip.
+without treating it as a default or as push authority. The agent SHALL publish the exact bound branch only when a consumer requires remote availability for cross-machine review or handoff, pull-request use, remote-cited evidence, downstream work on another machine or repository, or remote integration, and SHALL publish any successor that becomes the remotely relied-upon tip. Substantive local review MAY make a checkpoint immutable without requiring publication. For first publication, one qualified repository identity and exactly one compatible publishing remote SHALL permit the same-named destination to be resolved independently of missing branch tracking configuration; true destination ambiguity SHALL stop.
 
 Every push SHALL use explicit local and remote refs, verify the expected remote
 predecessor and resulting remote tip, record publication state, and stop on
@@ -1907,6 +1907,14 @@ effects; otherwise each external effect requires explicit authority.
 #### Scenario: Owner declines repository persistence
 - **WHEN** the owner selects a publication policy for the current change but declines to record it in root `AGENTS.md`
 - **THEN** the workflow keeps the selection scoped to that change and asks again on a later Change Initiate while the declaration remains absent
+
+#### Scenario: Local review needs no remote availability
+- **WHEN** a substantive reviewer can inspect the exact local checkpoint in the same repository and no other declared remote consumer exists
+- **THEN** the checkpoint becomes immutable through review reliance but publish-on-reliance performs no push
+
+#### Scenario: First publication has no upstream
+- **WHEN** the governed branch has no tracking configuration, the repository identity is qualified, and exactly one compatible publishing remote exists
+- **THEN** the workflow resolves the same-named remote branch, performs the authorized exact-ref push and verification, and does not ask the owner to choose routine Git mechanics
 
 #### Scenario: Checkpoint needs remote reliance
 - **WHEN** an exact checkpoint will be used for cross-machine review or handoff, a pull request, remote-cited evidence, downstream work, or remote integration
@@ -1937,6 +1945,10 @@ explicit authority or an already-qualified repository policy. Failure or
 uncertainty SHALL retain the branch and worktree and report exact branch, tip,
 cleanliness, publication state, failed operation, and recovery owner.
 
+Before integration, the completion tip SHALL contain or descend from every recovery checkpoint whose content remains necessary to the completed result. A recovery checkpoint left outside the proposed integration ancestry SHALL block cleanup until it is incorporated through an authorized descendant or retained through an explicitly qualified continuing branch.
+
+The final no-fast-forward merge commit SHALL be the terminal Git boundary for the governed change. Before that merge identity becomes relied upon or published, Completion MAY finalize its message without changing its tree or parents after verified local cleanup so the durable Git record can name the actual integration and cleanup result. It SHALL NOT create a later change-specific lifecycle commit directly on the integration branch merely to record facts learned after the merge.
+
 Git and OpenSpec SHALL remain the live operational and lifecycle sources.
 Operations SHALL durably record only the initial binding, relied-upon
 checkpoints, consequential publication/integration/cleanup results, and exact
@@ -1945,6 +1957,14 @@ parallel disposition state machine in prose. `git worktree prune` SHALL be limit
 inspected stale administrative records for already-missing directories, use a
 dry-run before mutation, and SHALL NOT substitute for ordinary worktree
 removal, branch deletion, or historical cleanup.
+
+#### Scenario: Recovery checkpoint is outside the integration tip
+- **WHEN** a recovery checkpoint contains necessary facts or changes but is not an ancestor of proposed completion tip **C**
+- **THEN** Completion blocks integration or cleanup until the result uses an authorized descendant that preserves it or records an exact continuing recovery branch
+
+#### Scenario: Integration and cleanup facts become known after merge
+- **WHEN** local integration and cleanup succeed and the provisional merge commit remains unpublished, dependency-free `HEAD`
+- **THEN** Completion finalizes that merge commit's message with the actual integration and cleanup result, re-verifies its unchanged tree and exact parents, and creates no follow-up lifecycle commit on the integration branch
 
 #### Scenario: Clean local integration completes
 - **WHEN** accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
@@ -1965,3 +1985,21 @@ removal, branch deletion, or historical cleanup.
 #### Scenario: Stale worktree metadata is reported
 - **WHEN** read-only inventory finds a missing worktree directory whose administrative record is reported as prunable
 - **THEN** Operations distinguishes it from an active workspace or branch, inspects a prune dry-run, and prunes only under exact cleanup authority
+
+### Requirement: Complete-plan readiness has one shared result contract
+
+The canonical complete-plan rule SHALL define one readiness result used by Change Initiate and Plan Review. The result SHALL identify the schema-reported artifacts and complete tracked task ledger inspected and state the outcome for canonical planning-object placement, stable evidence and acceptance labels, delta archive applicability, coherent delivery-only tasks, and the applicable failure route. When a plan states the specification result of its proposed delta operations, the readiness result SHALL compare that result with the actual accepted requirements, their complete scenarios, and the proposed operations before recording readiness, including any planned removal of duplicate scenarios. A later lifecycle phase MAY apply the reviewed operation but SHALL NOT be the first phase to discover a discrepancy already visible in those planning sources. Readiness SHALL NOT require planning to predict results that depend on implementation or runtime state. OpenSpec status and strict validation SHALL remain required inputs but SHALL NOT substitute for these observations.
+
+Change Initiate SHALL invoke the shared rule immediately before its first-plan checkpoint. Plan Review SHALL invoke it independently in the presiding context before rigor selection, isolated-reviewer configuration, packet freeze, or dispatch. Each lifecycle consumer SHALL retain only its local trigger, consequence, and reference to this shared contract.
+
+#### Scenario: Shared readiness result passes at both gates
+- **WHEN** Change Initiate and presiding Plan Review inspect the same eligible complete-plan candidate
+- **THEN** each records the shared result at its own gate without copying the result contract into its lifecycle procedure
+
+#### Scenario: Shared readiness result fails
+- **WHEN** the shared check finds a misplaced planning object, unstable label, inapplicable delta, composite task, or later lifecycle work in the task ledger
+- **THEN** the invoking workflow records the failed observation and applies the shared failure route before checkpointing or reviewer dispatch
+
+#### Scenario: Stated specification result contradicts the planning sources
+- **WHEN** a plan states that removing four duplicate scenarios will leave 12 titles but the accepted requirement, complete scenarios, and proposed delta operation show that 14 valid scenarios will remain
+- **THEN** readiness fails with the two omitted titles identified before the plan is checkpointed or dispatched for substantive review
