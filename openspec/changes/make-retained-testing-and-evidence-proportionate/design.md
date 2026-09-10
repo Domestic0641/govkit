@@ -1,6 +1,6 @@
 ## Context
 
-See `proposal.md` for the outcome. The canonical testing standard already selects evidence by risk, prefers narrow checks, and permits reuse of broader evidence while its basis remains unchanged. The missing responsibility is a durable family-level retention decision, followed in this change by repository-wide application to OSGK's suite. The archived family assessment provides detailed starting evidence, but it predates the current tree and cannot decide present changes by itself.
+See `proposal.md` for the outcome. The canonical testing standard already says that a new automated test must protect a named risk and earn its cost, prefers narrow checks, and permits reuse of broader evidence while its basis remains unchanged. The design makes that principle one explicit proportional-verification rule across proposing, building, and retaining tests, adds the missing durable family-level retention decision, and then applies the installed rule repository-wide to OSGK's suite as its primary real-use proof. The archived family assessment provides detailed starting evidence, but it predates the current tree and cannot decide present changes by itself.
 
 OSGK currently keeps explicit fast and integration inventories in `scripts/test-inventory.mjs`, invoked through `osgk-test`. Test files mix cheap structural contracts, focused deterministic behavior, Git and process integration, release and archive proof, and some synthetic apparatus originally built for decision investigation.
 
@@ -8,7 +8,7 @@ OSGK currently keeps explicit fast and integration inventories in `scripts/test-
 
 **Goals:**
 
-- Put the complete retained-family decision with the canonical testing-and-evidence owner and keep lifecycle consumers thin.
+- Put the complete proposed, built, and retained verification rule with the canonical testing-and-evidence owner and keep lifecycle consumers thin.
 - Reconcile every current OSGK test family against accepted behavior and current implementation.
 - Deliver useful cleanup with truthful before-and-after evidence while preserving necessary protection.
 - Leave a simple inventory and execution arrangement that maintainers can understand without a parallel test-governance system.
@@ -22,9 +22,9 @@ OSGK currently keeps explicit fast and integration inventories in `scripts/test-
 
 ## Decisions
 
-### Keep one canonical family-retention rule
+### Keep one canonical proportional-verification rule
 
-Extend `.openspec-kit/standards/testing-and-evidence.md` with the complete family account: accepted claim, credible recurring risk, distinct value, cheapest faithful level, total recurring burden, execution trigger, and reconsideration condition. Change Initiate and Plan Review invoke it while plans are formed and assessed. Change Execute and Change Review state only their local application and verification duties.
+Extend `.openspec-kit/standards/testing-and-evidence.md` so its existing rule for adding tests and the new retained-family account form one complete proportional-verification rule. Proposed and built verification is justified by the accepted behavior, credible regression risk, cheapest faithful method, and effort proportionate to importance and burden. Materially expensive retained families also require distinct value, total recurring burden, execution trigger, and reconsideration condition. Change Initiate and Plan Review invoke the rule while plans are formed and assessed. Change Execute and Change Review state only their local application and verification duties.
 
 The alternative was to repeat the account in every lifecycle skill. That would make later corrections drift across several owners and burden ordinary focused checks. One canonical rule with thin invocations preserves current ownership.
 
@@ -44,9 +44,9 @@ The archived assessment identifies credible candidates, especially synthetic exp
 
 Keep the existing fast/integration mechanism unless evidence shows that a smaller project-owned adjustment is needed. A family's trigger follows its risk: ordinary fast verification, affected-surface verification, intentional integration, release qualification, or real-use/Human Acceptance. Do not create a universal taxonomy or runtime policy in the reusable standard.
 
-### Prove the cleanup from the same repository-wide application
+### Use the repository-wide cleanup as primary real-use proof
 
-The family assessment is an implementation task and durable evidence belongs in `evidence.md`, not a new registry. Capture the baseline inventory and meaningful cost signals before edits, then record decisions and after-state results. Run focused tests first and broaden only where the cleanup changes shared test infrastructure or an integration/release assumption. Human Acceptance remains a separate owner decision about usefulness and preserved protection.
+The shared rule and thin lifecycle invocations must be usable before the family assessment begins. The assessment is an implementation task and durable evidence belongs in `evidence.md`, not a new registry. Capture the baseline inventory and meaningful cost signals before edits, then record how the rule determined retention and cleanup decisions and the resulting after-state. Run focused tests first and broaden only where the cleanup changes shared test infrastructure or an integration/release assumption. This repository-wide application is the primary real-use proof that the rule can guide useful decisions; Human Acceptance remains a separate owner decision about that usefulness and preserved protection.
 
 ## Documentation Plan
 
@@ -66,8 +66,8 @@ The family assessment is an implementation task and durable evidence belongs in 
 
 ## Migration Plan
 
-1. Implement the canonical rule and thin lifecycle invocations described by the four proposed contract deltas, and add focused contract tests; accepted-spec synchronization remains a Change Complete responsibility.
-2. Capture the current suite inventory and proportionate family baseline.
-3. Apply coherent cleanup batches, preserving or replacing named protection and updating inventory or test commands only when justified.
-4. Record before-and-after evidence, run affected and risk-required broader verification, and reconcile distributable surfaces.
+1. Implement the canonical proposed, built, and retained verification rule and thin lifecycle invocations described by the four proposed contract deltas, and add focused contract tests; accepted-spec synchronization remains a Change Complete responsibility.
+2. Confirm the installed rule and thin invocations are usable, then capture the current suite inventory and proportionate family baseline through that rule.
+3. Apply coherent cleanup batches through the same rule, preserving or replacing named protection and updating inventory or test commands only when justified.
+4. Record how the rule produced the before-and-after decisions, run affected and risk-required broader verification, and reconcile distributable surfaces.
 5. If a cleanup batch weakens necessary protection, restore the last reviewed behavior through ordinary Git correction and retain the family pending better evidence. No data or external-system migration is involved.

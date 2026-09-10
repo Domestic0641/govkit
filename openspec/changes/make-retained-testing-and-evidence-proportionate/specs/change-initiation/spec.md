@@ -1,7 +1,11 @@
 ## ADDED Requirements
 
-### Requirement: Initiation justifies materially expensive retained verification
-When a plan retains a materially expensive verification family or promotes decision-investigation apparatus into permanent product verification, Change Initiate SHALL require its Evidence and Acceptance Plan to identify the accepted behavior, credible recurring regression risk, distinct value beyond other evidence, cheapest faithful level, recurring burden, intentional execution trigger, and condition for narrowing, consolidation, slower placement, or retirement. It SHALL keep ordinary cheap checks proportionate and SHALL NOT require a registry, score, quota, or per-test form.
+### Requirement: Initiation plans proportionate proposed and retained verification
+When a plan proposes new automated verification, retains a materially expensive verification family, or promotes decision-investigation apparatus into permanent product verification, Change Initiate SHALL require its Evidence and Acceptance Plan to apply the canonical proportional-verification rule. A proposed test SHALL identify the accepted behavior, credible regression risk, and cheapest faithful method with detail proportionate to its burden and importance. A materially expensive retained or promoted family SHALL also identify its distinct value beyond other evidence, recurring burden, intentional execution trigger, and condition for narrowing, consolidation, slower placement, or retirement. Change Initiate SHALL keep ordinary cheap checks lightweight and SHALL NOT require a registry, score, quota, or per-test form.
+
+#### Scenario: A plan proposes new automated verification
+- **WHEN** a plan proposes building a new test or verification family
+- **THEN** its Evidence and Acceptance Plan ties that verification to accepted behavior and a credible risk, selects the cheapest faithful method, and sizes the explanation to its importance and recurring burden
 
 #### Scenario: A costly family remains in the plan
 - **WHEN** a proposed plan retains a materially expensive test family

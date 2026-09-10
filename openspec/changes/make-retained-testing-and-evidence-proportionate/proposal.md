@@ -1,11 +1,12 @@
 ## Why
 
-OSGK already asks changes to choose narrow evidence and reuse unaffected broad results, but it does not require planning and review to justify the continuing cost of materially expensive retained test families. Roadmap Item 6 now also requires those rules to be applied across OSGK's own repository suite so this change delivers concrete cleanup before the CLI experiment adds more tests.
+OSGK already asks changes to add tests only for named risks, choose narrow evidence, and reuse unaffected broad results, but governed development does not apply one complete proportional rule across proposing, building, and retaining verification. In particular, planning and review do not require a durable justification for the continuing cost of materially expensive retained test families. Roadmap Item 6 requires the strengthened shared rule to be installed through its thin lifecycle consumers and then applied across OSGK's own repository suite, producing concrete cleanup and direct evidence that the rule works before the CLI experiment adds more tests.
 
 The owner confirmed the repository-wide cleanup requirement and approved the roadmap-correction-to-Change-Initiate sequence. The archived [`proportional-test-evidence-architecture`](../../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md) packet and its family assessment are advisory starting evidence; current source and accepted contracts remain decisive.
 
 ## What Changes
 
+- Require governed planning, execution, and review to apply one proportional verification rule when tests are proposed, built, and retained: match the evidence effort and recurring cost to the importance of the accepted behavior and its credible regression risk, use the cheapest faithful method, and keep ordinary cheap checks lightweight.
 - Require planning and review to justify each materially expensive retained verification family by its accepted claim, credible recurring regression risk, distinct value, cheapest faithful level, recurring burden, intentional execution trigger, and reconsideration or retirement condition.
 - Require an explicit promotion decision before decision-investigation apparatus becomes permanent product verification.
 - Require broad verification only for a named changed shared assumption, component, integration or release boundary, migration risk, test-infrastructure surface, or comparable risk that narrower evidence cannot cover; otherwise reuse applicable evidence.
@@ -21,19 +22,19 @@ None.
 
 ### Modified Capabilities
 
-- `change-initiation`: Require materially expensive retained verification families and apparatus promotion to be justified in the Evidence and Acceptance Plan.
-- `plan-review`: Independently challenge retained-family value, broad-rerun necessity, and the proposed reconsideration conditions before declaring a plan stable.
-- `change-execution`: Apply the approved family decisions across the repository suite while preserving named regression protection and truthful evidence.
-- `change-review`: Verify repository-wide coverage, concrete cleanup, before-and-after evidence, and justified retention without inferring Human Acceptance.
+- `change-initiation`: Require proposed tests and materially expensive retained families or apparatus promotions to receive a proportionate justification in the Evidence and Acceptance Plan.
+- `plan-review`: Independently challenge proposed-test proportionality, retained-family value, broad-rerun necessity, and reconsideration conditions before declaring a plan stable.
+- `change-execution`: Build approved tests proportionately, install the shared rule before applying it to the repository suite, and preserve named regression protection and truthful evidence.
+- `change-review`: Verify proportionate delivery, repository-wide application of the installed rule, concrete cleanup, before-and-after evidence, and justified retention without inferring Human Acceptance.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence
 
-#### Automated Evidence 1: Retained-family decisions are complete and proportionate
+#### Automated Evidence 1: Proposed, built, and retained verification decisions are proportionate
 
-- **Check:** Run focused conforming and nonconforming cases against the canonical testing standard and thin lifecycle consumers.
-- **Expected result:** A materially expensive family cannot be retained or promoted from decision apparatus without the protected claim, recurring risk, distinct value, cheapest faithful level, burden, trigger, and reconsideration condition; ordinary cheap checks remain lightweight.
+- **Check:** Run focused conforming and nonconforming cases against the canonical testing standard and thin lifecycle consumers for tests proposed in a plan, built during execution, retained as a materially expensive family, or promoted from decision apparatus.
+- **Expected result:** Each lifecycle point applies the shared proportional rule. Proposed and built tests identify the accepted behavior, credible risk, and cheapest faithful method without burdening ordinary cheap checks; a materially expensive family cannot be retained or promoted without the complete family justification and reconsideration condition.
 
 #### Automated Evidence 2: Repository-wide OSGK family coverage is explicit
 
@@ -58,11 +59,11 @@ None.
 - **Expected result:** The owner accepts that the OSGK suite received useful repository-wide cleanup and that the result preserves necessary regression protection. An inventory or recommendations without delivered cleanup do not satisfy this acceptance requirement.
 - **Timing:** After delivery and independent Change Review, before completion.
 
-#### Human Acceptance 2: The rules improve a genuine evidence decision
+#### Human Acceptance 2: The repository cleanup demonstrates the shared rule in use
 
-- **Observation or decision:** Inspect one genuine plan or review that applies the new rule to broad verification or evidence reuse.
-- **Expected result:** Broad verification is retained only for a named changed assumption or boundary, and unaffected evidence is reused without obscuring an important risk.
-- **Timing:** After delivery and independent Change Review, using this change's repository-wide cleanup plan or the first qualifying later plan or review.
+- **Observation or decision:** Inspect this change's repository-wide family assessment, cleanup decisions, lifecycle application of the shared rule, and evidence for proposed, built, retained, simplified, consolidated, re-tiered, or removed verification.
+- **Expected result:** The owner accepts that the installed shared rule and thin consumers produced useful proportional decisions across the current suite: broad verification remains only for a named changed assumption or boundary, unaffected evidence is reused without obscuring an important risk, and concrete cleanup preserves necessary protection.
+- **Timing:** After delivery and independent Change Review, before completion.
 
 ## Impact
 
