@@ -65,6 +65,86 @@ condition; the shared rule produced the cleanup and re-tiering decisions.
 - `osgk-updater`: retain installation, upgrade, drift, and recovery proof; intentional integration/release; reconsider with supported state or schema changes.
 - `osgk-release-bundle`: retain bundle and release-contract proof; intentional integration/release; reconsider with release-publication changes.
 
+## Material family accounts
+
+The installed rule preceded the family assessment in this execution: the
+canonical section and thin consumers were written and focused first, then the
+current inventory and suite were inspected, then cleanup and tier decisions
+were applied. The pre-change inventory itself is the truthful baseline signal:
+it listed 23 fast and 3 integration files while seven current files were
+unlisted. No pre-change runtime was captured in this corrected execution, so
+the record makes no before/after speedup claim. The current 8.19-second fast
+and 23.42-second integration observations are after-state burden signals only.
+
+The ordinary fast structural families above use small static or deterministic
+checks and do not require the expanded account. The following synthetic,
+process, platform, installation, recovery, and release families have material
+recurring burden and therefore receive the complete account.
+
+### `experiment-readiness`
+
+- **Accepted claim and recurring risk:** The accepted experiment-integrity rules in Change Initiation and Testing and Evidence reject malformed schedules, unsafe recovery, invalid evidence admission, and unsupported runtime claims.
+- **Distinct value:** This family exercises interacting validation and terminal-state examples that the smaller ownership tests do not cover.
+- **Cheapest faithful level:** Retain the current deterministic in-process simulation; isolated phrase checks cannot prove the interacting state and evidence paths, while no external runtime is required.
+- **Recurring burden and trigger:** Synthetic fixtures increase maintenance but run in the fast tier; trigger when experiment-integrity standards, examples, or lifecycle consumers change.
+- **Reconsideration condition:** Replace or narrow the simulation when focused checks cover every accepted state, recovery, and evidence-admission contract without duplicating production decision logic.
+
+### `guidance-evaluation-harness`
+
+- **Accepted claim and recurring risk:** The accepted evaluation-harness contracts require frozen conditions, independently checked expectations, and accurate derived results.
+- **Distinct value:** It alone protects the C01/C02 evaluation path and projection comparisons; ordinary documentation checks do not exercise those calculations.
+- **Cheapest faithful level:** Keep the existing synthetic harness but run it intentionally; removing it would leave accepted evaluation behavior untested, while the default tier need not bear its setup cost.
+- **Recurring burden and trigger:** Fixture generation and matrix evaluation are materially heavier; run for evaluation-harness/config changes and release qualification.
+- **Reconsideration condition:** Narrow or retire it when the accepted evaluation capability retires or a smaller deterministic path covers the same calculations and provenance.
+
+### `governance-qualification`
+
+- **Accepted claim and recurring risk:** The governance-qualification capability must preserve structured supplier facts, fail closed, and keep generated projections coherent.
+- **Distinct value:** It exercises process suppliers and generated projection drift that static consumer tests cannot establish.
+- **Cheapest faithful level:** Keep the current process-backed family in intentional integration; static checks remain useful but cannot replace supplier and generation behavior.
+- **Recurring burden and trigger:** It launches subprocesses and rewrites generated fixtures during its controlled cases; run for qualification manifest, supplier, generated-projection, or release changes.
+- **Reconsideration condition:** Consolidate when supplier contracts share a smaller faithful integration fixture or retire with the qualification capability.
+
+### `openspec-preflight`
+
+- **Accepted claim and recurring risk:** Runtime admission must enforce exact OpenSpec identity, Doctor health, structured contracts, platform launchers, and fail-closed diagnostics before governed mutation.
+- **Distinct value:** It uniquely protects real executable and Windows-launcher boundaries; configuration text tests cannot establish them.
+- **Cheapest faithful level:** Retain the current process integration and move it out of the default tier; a mock-only replacement would lose executable and platform evidence.
+- **Recurring burden and trigger:** Many subprocess and temporary-project cases are materially slow; run for preflight/runtime/config/platform changes and release qualification.
+- **Reconsideration condition:** Consolidate when OpenSpec exposes a smaller stable admission API that preserves executable identity and platform failure coverage.
+
+### `pi-isolated-review`
+
+- **Accepted claim and recurring risk:** Pi review must honor the prepared package, exact profile, authentication, tool, timeout, cleanup, and hosted-search boundaries.
+- **Distinct value:** It uniquely covers the dependency-sensitive Pi adapter contract; generic review-selection checks do not execute that adapter surface.
+- **Cheapest faithful level:** Retain the prepared-package/runtime integration tier; static source checks alone cannot establish adapter setup, timeout, and cleanup behavior.
+- **Recurring burden and trigger:** Prepared dependencies and runtime fixtures add setup cost; run for Pi package, profile, adapter, or release changes.
+- **Reconsideration condition:** Narrow when the supported Pi runtime provides a smaller stable native conformance boundary covering the same risks.
+
+### `openspec-archive-transaction`
+
+- **Accepted claim and recurring risk:** Archive must synchronize supported deltas, preserve warnings, roll back failures, and recover cross-device moves without losing active change or accepted specs.
+- **Distinct value:** It uniquely protects a destructive transaction and recovery boundary.
+- **Cheapest faithful level:** Retain real temporary-repository integration; static checks cannot prove rollback or filesystem transaction behavior.
+- **Recurring burden and trigger:** Multiple archive subprocesses and repositories are materially expensive; run for archive, rollback, OpenSpec integration, or release changes.
+- **Reconsideration condition:** Narrow only if upstream exposes a smaller transaction contract that preserves rollback and recovery proof.
+
+### `osgk-updater`
+
+- **Accepted claim and recurring risk:** Installation and upgrade must recognize supported predecessors, reject collisions, preserve user content, and recover safely.
+- **Distinct value:** It uniquely protects filesystem transformation and platform installation journeys.
+- **Cheapest faithful level:** Retain temporary-project integration; structural manifest checks cannot establish safe transformation and recovery.
+- **Recurring burden and trigger:** Filesystem fixtures and platform journeys are materially heavier; run for installation, upgrade, recognition, schema, or release changes.
+- **Reconsideration condition:** Consolidate when supported predecessor states or platform paths shrink enough for a smaller faithful fixture set.
+
+### `osgk-release-bundle`
+
+- **Accepted claim and recurring risk:** Release construction must select the declared payload, preserve predecessor identity, and reject unsafe or incomplete candidates.
+- **Distinct value:** It uniquely protects the distributable archive and release contract rather than individual source files.
+- **Cheapest faithful level:** Retain bundle integration in the intentional tier; distribution-boundary static tests cannot prove archive contents and release-candidate behavior.
+- **Recurring burden and trigger:** Bundle creation and manifest inspection add filesystem cost; run for payload, release tooling, predecessor, or release changes.
+- **Reconsideration condition:** Narrow if release construction is replaced by a smaller accepted packaging boundary with equivalent content and identity proof.
+
 ## Automated Evidence 3: Cleanup preserves accepted protection
 
 The cheap structural cleanup moved three consumer-link, generated-locator, and
@@ -138,3 +218,29 @@ Review communication rewrite reconciliation: the owner-facing assessment was
 rewritten to lead with the three concrete gaps and the exact correction route.
 The finding labels, evidence limits, preserved claims, pending Human Acceptance,
 and authority boundaries were retained. No protected-meaning ambiguity remained.
+
+## Execute correction for Review Findings 1–3
+
+The correction adds complete, proportionate accounts for the eight materially
+burdensome families, records the pre-change 23/3 listed inventory as the
+baseline signal, and explicitly preserves that no pre-change runtime was
+measured. It adds focused real-use checks over the nonconforming Stage 1 finding
+and the corrected conforming account instead of introducing a semantic
+classifier. It also adds maintainer guidance for the fast and intentional-
+integration commands, their triggers, and the fact that neither command runs
+the other tier.
+
+The correction passed 15 focused proportional and documentation checks, then
+17 checks with distribution coverage. Strict OpenSpec validation and `git diff
+--check` passed. The prior 139-check fast and 99-check integration results
+remain applicable to runtime behavior because this correction changes only
+documentation, evidence, findings, and the focused evidence test. Concurrent
+unrelated isolated-review profile work was present in the shared checkout and
+was excluded from the correction paths and claims.
+
+Correction-writing reconciliation: the maintainer section was rewritten to
+lead with the two commands and when each is needed, then identify the canonical
+inventory. The family accounts use one repeated field order so maintainers can
+compare protection, alternatives, burden, triggers, and retirement conditions.
+Required limitations and risk-preserving triggers were retained. No protected-
+meaning ambiguity remained.

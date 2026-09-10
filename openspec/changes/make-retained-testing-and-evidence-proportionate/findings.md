@@ -8,7 +8,7 @@
 - **Affected surfaces:** `evidence.md`; Tasks 2.1, 2.2, and 4.2; materially expensive and synthetic family decisions.
 - **Consequence:** Inventory completeness alone does not prove that the installed rule produced the retention and cleanup decisions.
 - **Stage 2 disposition:** Accepted as a blocking within-plan evidence defect. Change Execute must add proportionate complete accounts and truthful baseline, comparison, chronology, and limitations without inventing historical observations.
-- **Status:** Open for authorized Execute correction.
+- **Status:** Resolved by the material-family accounts, baseline and chronology limits, and focused real-use check added after Stage 2.
 
 ## Review Finding 2: Claimed conforming and nonconforming verification only matches phrases
 
@@ -18,7 +18,7 @@
 - **Affected surfaces:** `tests/retained-testing-evidence.test.mjs`, `evidence.md`, and Task 1.2.
 - **Consequence:** The tests support textual contract presence but not the planned behavioral discrimination.
 - **Stage 2 disposition:** Accepted as a blocking within-plan implementation/evidence defect. Change Execute must add the smallest faithful conforming and nonconforming observations without a classifier or elaborate harness.
-- **Status:** Open for authorized Execute correction.
+- **Status:** Resolved by focused checks over this change's real nonconforming review finding and corrected conforming family account.
 
 ## Review Finding 3: Changed test tiers lack maintainer guidance
 
@@ -28,4 +28,4 @@
 - **Affected surfaces:** `scripts/test-inventory.mjs`, `osgk-test`, source documentation, and Task 4.1.
 - **Consequence:** Maintainers cannot tell what the default command omits or when to run integration.
 - **Stage 2 disposition:** Accepted as a blocking within-plan documentation defect. Change Execute must add concise command and trigger guidance in existing maintainer documentation.
-- **Status:** Open for authorized Execute correction.
+- **Status:** Resolved by the source-maintainer test-tier guidance and its focused regression check.

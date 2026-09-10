@@ -41,3 +41,26 @@ test('thin lifecycle consumers apply the rule at their local boundary', async ()
   assert.match(changeReview, /Verify that delivered automated verification applies/);
   assert.match(changeReview, /one current evidence-backed decision/);
 });
+
+test('the current change preserves real conforming and nonconforming applications', async () => {
+  const [evidence, findings] = await Promise.all([
+    read('openspec/changes/make-retained-testing-and-evidence-proportionate/evidence.md'),
+    read('openspec/changes/make-retained-testing-and-evidence-proportionate/findings.md'),
+  ]);
+  assert.match(findings, /Review Finding 1: The family assessment does not demonstrate the complete retention rule/);
+  assert.match(findings, /omit accepted-contract ownership, distinct value beyond other evidence, cheaper alternatives, or recurring burden/);
+  assert.match(evidence, /## Material family accounts/);
+  for (const field of [
+    'Accepted claim and recurring risk', 'Distinct value', 'Cheapest faithful level',
+    'Recurring burden and trigger', 'Reconsideration condition',
+  ]) assert.match(evidence, new RegExp(`\\*\\*${field}:\\*\\*`));
+  assert.match(evidence, /The installed rule preceded the family assessment/);
+});
+
+test('maintainer guidance makes both execution tiers explicit', async () => {
+  const guidance = await read('docs/README.md');
+  assert.match(guidance, /Run `\.\/osgk-test` for the fast deterministic suite/);
+  assert.match(guidance, /Run `\.\/osgk-test --integration` separately/);
+  assert.match(guidance, /integration option runs the intentional\s+integration tier only/);
+  assert.match(guidance, /scripts\/test-inventory\.mjs/);
+});

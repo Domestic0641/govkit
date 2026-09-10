@@ -10,6 +10,21 @@ Documentation under `docs/` is for maintainers of this source repository.
 Documentation for people using OSGK in their projects belongs under
 `.openspec-kit/`; begin with the [installed Kit overview](../.openspec-kit/README.md).
 
+## Run source tests
+
+Run `./osgk-test` for the fast deterministic suite used during ordinary local
+changes. Run `./osgk-test --integration` separately when a change affects
+process suppliers, executable or platform behavior, prepared package/runtime
+integration, installation, upgrade, archive, release, or the test inventory
+and tier boundary itself. The integration option runs the intentional
+integration tier only; it does not include the fast tier. Run both commands
+for release qualification and whenever a named shared risk spans both tiers.
+
+The explicit file-to-tier mapping lives in
+[`scripts/test-inventory.mjs`](../scripts/test-inventory.mjs). Keep each current
+`tests/*.test.mjs` file in exactly one tier, and choose its tier from the risk
+and faithful execution trigger rather than runtime alone.
+
 ## Maintain this repository
 
 | Need | Start here |
