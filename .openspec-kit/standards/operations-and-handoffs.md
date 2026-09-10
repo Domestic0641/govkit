@@ -136,12 +136,14 @@ Qualify one repository policy: `manual`, `balanced`, or `always`. A durable
 selection has one location: a `Repository publication policy` heading in the
 project-owned portion of root `AGENTS.md`, outside the managed OSGK block,
 containing `Policy: <value>`. `balanced` is recommended, never selected by
-default. `manual` needs exact authority for every remote action; `balanced`
+default. `manual` needs exact authority for every OSGK-issued remote action; `balanced`
 keeps speculative work local and publishes only for remote reliance; `always`
 publishes each durable checkpoint. Both `balanced` and `always` close a
-successful completion by publishing the integrated default tip and deleting an
-eligible remote topic branch. Pull-request collaboration is a separate
-repository rule or owner choice, not a publication policy.
+successful completion by publishing the integrated default tip and reconciling
+an eligible remote topic branch. Pull-request collaboration is a separate
+repository rule or owner choice, not a publication policy. Repository-configured
+automatic head deletion may occur during an authorized pull-request merge under
+any cadence and must be disclosed before that merge.
 
 The legacy values `local-only`, `publish-on-reliance`, and `pull-request` are
 migration inputs only. They do not authorize the new completion publication or
@@ -158,6 +160,24 @@ relationship that cannot safely be corrected makes the displayed diff unable to
 establish bounded change contents. `balanced` and `always` publish the exact
 authorized checkpoint needed for that reliance; `manual` needs separate exact
 authority.
+
+For a qualified GitHub repository, inspect its effective integration policy
+with:
+
+```sh
+node .openspec-kit/bin/github-repository-policy.mjs --repository OWNER/REPO
+```
+
+The read-only report resolves the default branch, repository merge strategies,
+all active rules GitHub returns for that branch, applicable classic branch
+protection, and `delete_branch_on_merge`. Active rules include applicable
+organization rulesets. An empty repository-ruleset list is insufficient by
+itself because classic protection is separate. Stop before direct integration
+when the report is unresolved, or before any integration when it is
+incompatible with the required checkpoint-preserving merge commit. Re-run it
+immediately before integration; settings constrain the route but grant no
+credentials, acceptance, push, pull-request, merge, bypass, deletion, or
+setting-change authority.
 
 For every authorized push, resolve the canonical repository and exactly one
 qualified remote destination independently of branch tracking: require one
@@ -181,30 +201,41 @@ recovery checkpoint from this completion journey. Necessary recovery ancestry
 must be in **C**; intentionally excluded recovery content remains an explicit
 retained recovery container rather than a closure claim. Immediately before
 integration, re-read every target, policy, authority, overlap, and safety
-guard. Verify **A** is unchanged, **A..C** contains only authorized completion
-effects, **C** is contained in **M**, and the parents and target are exact.
-Squash and rebase do not satisfy this governed-change integration boundary,
-though the rule changes no repository setting and governs no unrelated branch.
+guard. On a permitted direct route, create and verify **M** locally. On a
+required-pull-request route, publish **C** according to its cadence and
+separate authority, use an authorized merge-commit pull request, then verify
+the host-created **M**, its exact parents **T** then **C**, and the published
+default tip. Squash, rebase, linear history, a disabled merge-commit strategy,
+or an unverifiable result does not satisfy this governed-change integration
+boundary. Do not change settings or bypass a rule.
 
 ### Clean integrated local state
 
-Local cleanup is eligible only when the integrated identities above pass, the
+Local cleanup is eligible only when the actual local or remote integration
+identities above pass, the
 worktree is contained in the intended repository and clean including untracked
 files, no operation or ambiguity remains, and no active workspace needs the
-branch. Use ordinary `git worktree remove <exact-path>` followed by ordinary
-merged local-branch deletion; never force cleanup. After successful local
-integration and cleanup, `balanced` and `always` push and verify the exact
-integrated default tip, then delete and verify only an existing remote topic
-ref whose expected tip is contained in that published result and is not needed
-for recovery. `manual` needs separate exact authority for either action.
-Whenever remote completion effects are attempted, create exactly one successor
-on the default branch whose only tree change is durable completion evidence of
-the verified default publication and deleted or retained remote ref. Publish
-and independently verify that successor as the final default tip. If default
-publication succeeds but deletion fails, retain the ref and recovery facts in
-that successor: do not force, retry automatically, roll back the safe push, or
-create another completion record. GitHub automatic deletion counts only when
-the applicable policy is accepted and its result is independently verified.
+branch. Update the qualified local target to a verified remote merge when
+needed and safe, then use ordinary `git worktree remove <exact-path>` followed
+by ordinary merged local-branch deletion; never force cleanup.
+
+Before an authorized GitHub pull-request merge, inspect
+`delete_branch_on_merge`. If it is enabled and recovery still depends on the
+topic ref, stop until another qualified recovery container preserves that
+state. After merge, inspect the actual remote ref. Record verified absence
+without sending a duplicate deletion. If it remains, `balanced`, `always`, or
+separate exact `manual` authority may delete it only after expected-tip,
+containment, protection, and recovery checks pass. Configuration alone never
+proves deletion; an unknown or unsafe result retains the ref.
+
+On a permitted direct route, `balanced` and `always` push and verify the exact
+integrated default tip, reconcile the remote topic ref, create exactly one
+successor whose only tree change is durable completion evidence, and publish
+and verify that successor as the final default tip. A required-pull-request
+route sends no bypassing default or successor push and opens no second
+change-specific pull request; the durable GitHub pull-request and merge record
+plus independently verified refs carry facts learned after merge. Never force,
+retry automatically, or roll back a safe integration publication.
 
 ### Retain and report recovery state
 

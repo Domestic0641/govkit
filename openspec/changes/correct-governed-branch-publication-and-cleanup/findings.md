@@ -25,6 +25,7 @@
 - **Disposition:** Accepted as a plan-changing correction. GitHub rules constrain the integration route without granting OSGK authority; `delete_branch_on_merge` is optional observable automation; recovery eligibility is checked before merge; actual post-merge refs are independently verified; and a protected default branch receives no bypassing direct push.
 - **Invalidated evidence:** The existing static guidance and disposable Git fixture do not prove GitHub policy discovery, required-PR routing, automatic-deletion timing, or protected-route completion. The earlier acceptance-ready result is withdrawn pending corrected implementation and review.
 - **Return route:** Change Update -> Plan Review -> Change Execute remediation -> originating Change Review.
+- **Resolution:** The remediated delivery adds the read-only resolver and CLI, direct/ruleset/classic/incompatible/unresolved fixtures, pre-merge recovery checks, post-merge cleanup decisions, canonical workflow guidance, and owner-facing GitHub settings instructions. Final acceptance readiness remains owned by the originating Change Review.
 
 ## Review Finding 3 — corrected plan retained a transitional readiness label
 
@@ -41,3 +42,10 @@
 - **Disposition:** Exact within-plan correction. Add both inputs, stop on incompatibility, and add the focused fixture case. Publication cadence, authority, cleanup, and roadmap meaning remain unchanged.
 - **Return route:** Change Update -> automatic bounded Plan Review recheck.
 - **Resolution:** Resolved in the consolidated `update:` checkpoint. The design, governed-work and completion deltas, and tasks now require repository merge-strategy settings, effective allowed merge methods, incompatibility stops, and matching fixture proof.
+
+## Review Finding 5 — active GitHub rules were read from only one page
+
+- **Source:** Automatic bounded Change Review at delivery checkpoint `3e60d70`.
+- **Finding:** The production resolver requested GitHub's active-rules endpoint once. Because that endpoint is paginated, a later page could contain a required-PR or linear-history rule and make a reported direct route unsafe.
+- **Disposition:** Accepted as a blocking implementation-only correction within task 6.1 and existing execution authority. Paginate and flatten the active-rule response and prove the command and combined result with an injected subprocess fixture.
+- **Resolution:** The GitHub reader now invokes `gh api --paginate --slurp` for active rules, flattens all pages, and leaves non-paginated repository and branch requests unchanged. The focused and fast reruns cover the correction.

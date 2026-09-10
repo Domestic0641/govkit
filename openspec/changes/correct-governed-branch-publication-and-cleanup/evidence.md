@@ -101,3 +101,63 @@ Review verifies the new evidence.
 - **Limitations:** Delivery and new automated evidence remain outstanding. No live GitHub setting, branch, pull request, merge, push, deletion, acceptance, archive, or repository policy was changed by this plan review.
 
 **Plan Review Stage 2 result:** stable and Apply-ready. Review Findings 2–4 are resolved in the corrected plan. Change Execute remediation is the next lifecycle action; execution remains separately gated and must return to the originating Change Review.
+
+## Automated Evidence 4 — GitHub settings constrain route and cleanup
+
+`node --test tests/governed-publication-policy.test.mjs` passed all ten cases.
+The new cases use fixture GitHub API responses to prove direct eligibility,
+repository and organization ruleset PR requirements, classic protection,
+unavailable protection evidence, repository and branch identity conflicts,
+repository-level and rule-level merge-commit incompatibility, linear-history
+incompatibility, automatic deletion enabled and disabled, pre-merge recovery
+blocking, already absent ref recording without duplicate deletion, eligible
+remaining-ref deletion, and retained unauthorized, unsafe, or unknown refs.
+
+The production read-only CLI was also run against
+`Domestic0641/openspec-governance-kit`. It resolved `main`, reported
+`direct-eligible`, found no required PR, confirmed merge-commit compatibility,
+and reported `deleteBranchOnMerge: false` with no problems. This observation
+proves current discovery against GitHub but does not mutate a setting, ref, or
+pull request and does not guarantee future configuration.
+
+The first affected run exposed one stale exact-text assertion because Markdown
+wrapped `exactly one successor` across lines. The assertion was narrowed to the
+same stable phrase with whitespace tolerance; all behavioral cases had passed.
+The focused rerun passed ten of ten, and the full fast tier passed 19 of 19,
+including documentation links and distribution-boundary checks. OpenSpec 1.8.0
+strict validation and `git diff --check` passed. The integration tier remains
+reused because the correction does not change the updater, release bundle,
+OpenSpec runtime, archive transaction, Pi adapter, or qualification runtime.
+
+## Remediation documentation rewrite reconciliation
+
+The revised Operations rule, Change Initiate and Change Complete instructions,
+and governed Git owner guide were rewritten around the practical route,
+authority boundary, setting location, and cleanup consequence. The API field
+`delete_branch_on_merge`, command, policy tokens, checkpoint identities, and
+failure stops remain exact because operators and tests depend on them. The
+owner guide now separates required settings, recommended merge compatibility,
+and optional automatic deletion without duplicating the canonical mechanics.
+
+## Human Acceptance 1 — corrected presentation material
+
+The repository's previously selected `balanced` value remains only a policy
+selection. Human Acceptance must now confirm all of these owner-visible facts:
+publication cadence is separate from integration route; effective GitHub rules
+can require a PR; governed PR integration requires merge commits; automatic
+head deletion is optional GitHub automation that may occur under any cadence;
+OSGK checks recovery before merge, verifies the actual ref afterward, and
+never sends a duplicate or unsafe deletion; and the sequential Git fixture
+still leaves the next change's remote-base diff limited to its own work.
+
+## Corrected Change Review result
+
+- **Entry and scope:** Automatic bounded return from Change Execute at the `execute: follow GitHub integration and cleanup settings` checkpoint. Review covered the new resolver and CLI, pagination correction, Operations and lifecycle consumers, owner guidance, test rationale, tasks, findings, and evidence while reusing unchanged earlier Git-topology proof.
+- **Completeness:** OpenSpec Apply reports 25 of 25 tasks complete. The resolver, command, documentation, lifecycle behavior, cleanup decisions, fixtures, and evidence required by tasks 6.1–6.6 are present.
+- **Correctness:** The resolver qualifies repository and branch identity, reads all active rules across pages, checks classic protection, combines repository and rule-level merge-method constraints, and returns direct, PR, incompatible, or unresolved outcomes. Cleanup decisions stop before an automatically destructive merge when recovery still depends on the head and never duplicate deletion of an already absent ref.
+- **Coherence:** Operations owns canonical mechanics; Change Initiate explains the owner-visible consequence; Change Complete applies the route; the governed Git guide explains GitHub settings; and `docs/testing.md` records the expanded group purpose and limit. The earlier contradiction claiming Completion performs no publication is removed.
+- **Evidence:** The final focused suite passed 10/10 and the fast tier passed 19/19. The production CLI read this repository as `direct-eligible`, merge-commit compatible, with no required PR and `deleteBranchOnMerge: false`. Strict OpenSpec validation, documentation-link and distribution checks, archive-applicability comparison, and `git diff --check` pass. The broader integration tier is reused because no shared updater, release, archive, OpenSpec runtime, Pi, or qualification assumption changed.
+- **Finding disposition:** Review Finding 5 was a blocking implementation-only pagination defect and was corrected within existing execution authority. No remaining critical issue, warning, plan defect, roadmap effect, or unresolved implementation choice remains.
+- **Limitations:** Fixture API responses prove policy calculations and failure handling; the live command proves read-only discovery for this repository. They do not mutate a GitHub rule, perform a live PR merge, or guarantee future settings. GitHub remains the enforcement source at operation time, so Completion re-runs discovery immediately before integration.
+
+**Review result:** acceptance-ready with Human Acceptance 1 outstanding. The review does not treat the earlier `balanced` selection as acceptance and grants no migration, push, PR, merge, deletion, archive, or completion authority.

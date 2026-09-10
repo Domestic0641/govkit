@@ -14,7 +14,8 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 - An exact Governance owner override may mark a named repository prerequisite
   `waived`; it never makes a failed operation or false claim successful.
 - Completion performs no implementation, remediation, planning revision,
-  inferred acceptance, successor initiation, push, or publication.
+  inferred acceptance, or successor-change initiation. It performs only the
+  integration, publication, and cleanup effects qualified below.
 
 ## Required context
 
@@ -165,25 +166,30 @@ with these exact values:
    checkpoint **A** through the checkpoint procedure. Verify **A** remains
    unchanged and **A..C** contains only the authorized completion effects.
 11. Immediately re-invoke Operations' integration guards. Re-read target **T**,
-    repository policy, authority, overlap, cleanliness, active workspaces, and
-    Git-operation state. When every guard passes, create no-fast-forward merge
-    **M** with first parent **T** and second parent **C**, then verify both
-    parents, **C** containment, and the integrated result. Stop and retain exact
-    recovery state on conflict, drift, prohibited merge commits, failure, or
-    ambiguity; do not squash, rebase, force, or auto-resolve.
-12. Invoke Operations' cleanup procedure only after successful integration.
-    Remove the exact clean temporary worktree and merged local branch through
-    ordinary non-force operations. Under `balanced` or `always`, publish and
-    verify the integrated default tip, then delete and verify only an eligible
-    contained remote change ref; `manual` needs exact separate authority.
-13. When remote completion effects are attempted, create exactly one successor
-    whose only tree change is completion evidence of the verified default
-    publication and deleted or retained remote ref. Publish and verify it as
-    the final default tip. A failed deletion after safe default publication
-    retains exact recovery facts without force, automatic retry, rollback, or
-    another successor. Record **A**, **C**, **T**, **M**, integration, cleanup,
-    remote state, and every actual success, failure, and limitation in
-    `evidence.md`.
+    repository policy, effective GitHub integration report when applicable,
+    authority, overlap, cleanliness, active workspaces, and Git-operation
+    state. On a permitted direct route, create no-fast-forward merge **M** with
+    first parent **T** and second parent **C**. On a required-PR route, require
+    separate PR and merge authority, publish **C**, use an allowed merge commit,
+    and verify the host-created **M** has those exact parents. Stop on an
+    unresolved route, incompatible merge method, conflict, drift, failure, or
+    ambiguity; do not squash, rebase, bypass, force, change settings, or
+    auto-resolve.
+12. Before an authorized GitHub PR merge, inspect automatic head-branch
+    deletion and stop while recovery depends on that ref. Invoke Operations'
+    cleanup procedure only after successful integration. Verify the actual
+    remote ref, record an already absent ref without duplicate deletion, and
+    apply normal authority and safety checks to a remaining ref. Update the
+    qualified local target when needed, then remove only the exact clean
+    temporary worktree and merged local branch through ordinary operations.
+13. On a direct route, when remote completion effects are attempted, create
+    exactly one evidence-only successor and publish and verify it as the final
+    default tip. On a required-PR route, create no bypassing direct successor
+    or second change-specific PR; use the durable GitHub PR/merge record and
+    independently verified refs for post-merge facts. Preserve partial failure
+    without force, automatic retry, rollback, or another successor. Record
+    **A**, **C**, **T**, **M**, integration, cleanup, remote state, and every
+    actual success, failure, and limitation in `evidence.md`.
 
 ## Permitted writes
 
