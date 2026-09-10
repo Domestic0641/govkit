@@ -175,6 +175,10 @@ with these exact values:
    Reuse prior evidence when its code basis, assumptions, and claims remain
    unchanged. Require a broader rerun only for a named affected shared risk or
    invalidated assumption, following the canonical [reset and reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).
+   For repository-wide cleanup, verify one current evidence-backed decision
+   per in-scope family, concrete cleanup, truthful before-and-after evidence,
+   and retained or replacement protection. Do not infer Human Acceptance or
+   treat an inventory without delivered cleanup as completion.
    For a selected controlled scored experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
    and assess each evidence claim separately. The linked standard owns the

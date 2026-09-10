@@ -76,6 +76,32 @@ remain unchanged. Rerun it only for a named affected shared risk or an
 invalidated assumption, and record the reuse or invalidation rationale in the
 ordinary evidence record; do not create an evidence-lease system.
 
+### Retain verification families only when their protection earns the cost
+
+Keep a materially expensive verification family only when it still earns its
+cost; its existence does not make it permanent. Before retaining a family or
+promoting decision-investigation apparatus into durable verification, record
+the accepted claim, credible recurring regression risk, distinct value beyond
+other evidence, cheapest faithful level, recurring burden, intentional
+execution trigger, and condition for narrowing, consolidation, slower
+placement, or retirement. Ordinary cheap focused checks need only a brief
+risk-and-method explanation.
+
+Decision apparatus is disposable by default. Retain it only when that account
+ties it to accepted behavior and recurring risk; prior construction cost,
+one successful investigation, apparent rigor, or a higher test count is not a
+justification. Keep the smallest focused check that protects any promoted
+durable contract instead of retaining a synthetic runtime or test-management
+system by default.
+
+Run broad verification only when a named changed shared assumption, component,
+integration or release boundary, migration risk, test-infrastructure surface,
+or comparable risk makes narrower evidence insufficient. Otherwise reuse
+unaffected evidence whose basis, assumptions, and claims still apply, and
+record why that reuse remains valid. Family assessment is proportionate: it
+does not require a registry, score, quota, per-test form, universal tier, or
+that every family change.
+
 ## Automated checks
 
 - Test deterministic logic when a real failure mode, edge case, state
