@@ -1965,4 +1965,3 @@ removal, branch deletion, or historical cleanup.
 #### Scenario: Stale worktree metadata is reported
 - **WHEN** read-only inventory finds a missing worktree directory whose administrative record is reported as prunable
 - **THEN** Operations distinguishes it from an active workspace or branch, inspects a prune dry-run, and prunes only under exact cleanup authority
-

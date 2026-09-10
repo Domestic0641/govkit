@@ -271,8 +271,8 @@ test('representative Git fixtures prove fast-forward safety and exact-ref verifi
 
 test('Operations owns faithful incorporation and conditional source preservation', async () => {
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
-  const delta = await readFile(
-    'openspec/changes/require-external-advisory-preservation-decision/specs/governed-work/spec.md',
+  const acceptedRequirement = await readFile(
+    'openspec/specs/governed-work/spec.md',
     'utf8',
   );
   const packetSource = await readFile(
@@ -288,9 +288,9 @@ test('Operations owns faithful incorporation and conditional source preservation
   assert.match(operations, /remains incomplete[\s\S]*must not report durable incorporation complete until[\s\S]*result is recorded/);
   assert.doesNotMatch(operations, /fidelity score[\s\S]*SHALL calculate/i);
 
-  assert.match(delta, /normal owning records are sufficient[\s\S]*without creating a redundant permanent packet/);
-  assert.match(delta, /retains the complete packet[\s\S]*records that preservation result and locator/);
-  assert.match(delta, /Scenario: Preservation decision is absent[\s\S]*workflow remains incomplete until it records either/);
+  assert.match(acceptedRequirement, /normal owning records are sufficient[\s\S]*without creating a redundant permanent packet/);
+  assert.match(acceptedRequirement, /retains the complete packet[\s\S]*records that preservation result and locator/);
+  assert.match(acceptedRequirement, /Scenario: Preservation decision is absent[\s\S]*workflow remains incomplete until it records either/);
 
   assert.match(packetSource, /noncanonical and advisory/);
   assert.match(packetSource, /Original inspected repository checkpoint/);

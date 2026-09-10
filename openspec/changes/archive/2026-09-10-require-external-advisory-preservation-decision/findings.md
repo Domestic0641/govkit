@@ -29,3 +29,10 @@ Normal owning records preserve the isolated Stage 1 packet's useful reasoning, s
 - **Disposition:** Review Finding 1 is resolved. No newly introduced or exposed defect was found.
 - **Outcome:** The delivery implements the confirmed proportional preservation policy without universal retention or new infrastructure. Automated evidence remains explicitly limited to the written contract and repository consistency.
 - **Acceptance readiness:** Automated evidence is stable. Human Acceptance 1 passed by explicit owner decision on 2026-09-10. The delivered change is accepted and ready for Change Complete when separately invoked.
+
+## Completion recovery
+
+- **Finding:** Post-archive validation exposed a stale active-change delta path in the focused test and archive-generated EOF whitespace in the accepted specification.
+- **Disposition:** Implementation-only surgical correction, explicitly approved by the owner. No protected plan, accepted behavior, architecture, documentation, or roadmap meaning changed.
+- **Resolution:** The test reads the durable accepted specification, the whitespace defect is removed, focused and full tests pass, strict validation passes, and bounded context-integrated re-review found no new defect.
+- **Route:** Return to the interrupted Change Complete integration guard.
