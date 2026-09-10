@@ -114,3 +114,34 @@ validation and `git diff --check` passed. This wording-only correction changes
 none of the four Human Acceptance prompts, their evidence, their consequences,
 or the owner's explicit acceptance recorded at `324a871`; that acceptance
 remains valid. No new finding or acceptance-readiness issue remains.
+
+## Exact-inventory correction review
+
+Correction checkpoint: `64ab85b7e0345898e547faa40a00256f84b2e6d2`.
+
+Automatic Preflight classified the correction as `bounded` against reviewed
+plan checkpoint `76cd131`. The four changed paths and their direct effects are
+fully known, the task ledger is complete at 31 of 31, and the change remains a
+standalone result with no roadmap effect. Context-integrated Stage 1 verified
+that the shared readiness owner now requires exact inventories and
+content-preserving transformation results to be derived from actual source
+artifacts before a later lifecycle operation applies them.
+
+The focused case applies the reviewed normalization to the actual Plan Review
+delta. It rejects the stale 12-title declaration by identifying `Preflight
+fails before reviewer selection` and `Isolated reviewer exposes a missed
+eligibility defect`, removes only the later occurrences of the four reviewed
+duplicate scenarios, and preserves the first occurrences, scenario order,
+intervening requirement paragraphs, and all 14 unique titles. This is the
+smallest implementation that closes the approved defect; it adds no helper,
+runtime state, generalized semantic analyzer, user burden, or new acceptance
+decision.
+
+The affected focused suite passed 24 of 24 tests, the full repository suite
+passed 236 of 236, and OpenSpec 1.8.0 preflight, strict validation, and `git
+diff --check` passed. Automated Evidence 4 is supported within its recorded
+bounded conditions. The correction changes none of the four Human Acceptance
+prompts, their practical consequences, or the owner's explicit acceptance
+recorded at `324a871`; that acceptance remains applicable. Stage 2 has no new
+item to disposition, and no blocking delivery, plan, roadmap, proof, or
+acceptance-readiness issue remains.

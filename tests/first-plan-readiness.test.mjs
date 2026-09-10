@@ -9,6 +9,11 @@ const [planning, initiate, review, initiationSpec] = await Promise.all([
   readFile('openspec/specs/change-initiation/spec.md', 'utf8'),
 ]);
 
+const planReviewDelta = await readFile(
+  'openspec/changes/repair-governed-git-continuation-and-recovery/specs/plan-review/spec.md',
+  'utf8',
+);
+
 const documentation = '## Documentation Plan';
 const evidence = '## Evidence and Acceptance Plan';
 
@@ -71,4 +76,44 @@ test('Plan Review reconciliation is ordered before rigor and dispatch', () => {
   assert.ok(reconciliation >= 0 && rigor > reconciliation && dispatch > rigor);
   assert.match(preflight, /incomplete first plan returns to\s+Change Initiate/u);
   assert.match(preflight, /already complete plan routes through Change\s+Update/u);
+});
+
+test('readiness derives the exact transformed inventory before later normalization', () => {
+  const requirement = planReviewDelta.match(
+    /### Requirement: Plan Review owns every complete-plan mutation gate([\s\S]*?)(?=\n### Requirement:|$)/u,
+  )?.[1] ?? '';
+  const titles = [...requirement.matchAll(/^#### Scenario: (.+)$/gmu)].map(match => match[1]);
+  const derived = [...new Set(titles)];
+  const repeated = [
+    'Successive plan corrections remain one commit',
+    'Published plan checkpoint cannot be amended',
+    'First-plan boundary is incomplete',
+    'Complete-plan boundary fails after initiation',
+  ];
+  let normalized = requirement;
+  for (const title of repeated) {
+    let occurrence = 0;
+    normalized = normalized.replace(
+      new RegExp(`^#### Scenario: ${title}\\n[\\s\\S]*?(?=^#### Scenario:|$)`, 'gmu'),
+      block => (++occurrence === 1 ? block : ''),
+    );
+    assert.equal(occurrence, 2, `${title} has one reviewed duplicate to remove`);
+  }
+  const normalizedTitles = [...normalized.matchAll(/^#### Scenario: (.+)$/gmu)].map(match => match[1]);
+  const declaredTwelve = derived.filter(title => ![
+    'Preflight fails before reviewer selection',
+    'Isolated reviewer exposes a missed eligibility defect',
+  ].includes(title));
+
+  assert.equal(declaredTwelve.length, 12, 'the rejected declaration contains 12 titles');
+  assert.equal(derived.length, 14, 'retaining first occurrences yields 14 unique scenarios');
+  assert.deepEqual(normalizedTitles, derived, 'mechanical removal preserves the first occurrence and exact order');
+  assert.match(normalized, /Plan Review Stage 1 SHALL compare every roadmap-linked complete plan/u);
+  assert.match(normalized, /When the reviewed plan contains changed delta specifications/u);
+  assert.deepEqual(
+    derived.filter(title => !declaredTwelve.includes(title)),
+    ['Preflight fails before reviewer selection', 'Isolated reviewer exposes a missed eligibility defect'],
+  );
+  assert.match(planning, /derive the expected result from the actual\s+source artifacts/u);
+  assert.match(planning, /must not be the first place where its checkable result is established/u);
 });

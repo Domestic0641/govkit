@@ -270,6 +270,13 @@ and either `ready` or the exact failure route. This is the shared result
 consumed by Change Initiate and Plan Review; it is an observable reconciliation,
 not a claim that a static check enforces every future agent judgment.
 
+When the plan declares an exact resulting inventory or a transformation that
+must preserve existing content, derive the expected result from the actual
+source artifacts and compare it with the plan's claim before recording
+readiness. Record any omitted, added, or changed item in the failure result. A
+later lifecycle owner may apply the reviewed operation, but that later phase
+must not be the first place where its checkable result is established.
+
 Reconcile every required governance object exactly once in its schema-reported
 canonical artifact. Inspect the actual readable proposal and design rather
 than accepting artifact existence, a shorthand label, a summary, or a copy in

@@ -6,7 +6,7 @@
 - [x] 1.4 Define recovery-tip ancestry reconciliation before integration and cleanup.
 - [x] 1.5 Define terminal merge-message finalization with unchanged tree and parents and no later change-specific integration-branch commit.
 - [x] 1.6 Extend the shared complete-plan rule with one readiness-result contract used by both Change Initiate and Plan Review.
-- [ ] 1.7 Require that readiness derive and compare exact inventories or content-preserving transformation results from the actual source artifacts before a later lifecycle operation applies them.
+- [x] 1.7 Require that readiness derive and compare exact inventories or content-preserving transformation results from the actual source artifacts before a later lifecycle operation applies them.
 
 ## 2. Align lifecycle consumers and owner guidance
 
@@ -30,10 +30,10 @@
 - [x] 3.7 Replace the no-op cross-change composition case with distinct observable branch tips, assert both results in the composition workspace, and assert both canonical refs remain fixed.
 - [x] 3.8 Keep dirty composition-worktree cleanup refusal as a separate fixture.
 - [x] 3.9 Add repeated-scenario-name detection and direct comparison of the four known duplicate blocks.
-- [ ] 3.10 Prepare and prove the reviewed Completion-owned post-synchronization normalization: retain the corrected first occurrences, remove only the four named later duplicate scenario blocks, preserve intervening normative paragraphs, and verify the specified 14-title final inventory before Completion applies it.
+- [x] 3.10 Prepare and prove the reviewed Completion-owned post-synchronization normalization: retain the corrected first occurrences, remove only the four named later duplicate scenario blocks, preserve intervening normative paragraphs, and verify the specified 14-title final inventory before Completion applies it.
 - [x] 3.11 Record why the pre-archive delta temporarily preserves duplicate multiplicity and why the prior composition evidence claim was narrower than reported.
 - [x] 3.12 Add bounded workflow evidence for misplaced-section, composite-task, and owner-acceptance-in-the-delivery-ledger failures, including pre-dispatch detection, correction routing, repeated Preflight, and the limits of the observation.
-- [ ] 3.13 Add a focused regression case that rejects a declared 12-title result when deriving the content-preserving transformation from the actual source yields 14 valid scenarios.
+- [x] 3.13 Add a focused regression case that rejects a declared 12-title result when deriving the content-preserving transformation from the actual source yields 14 valid scenarios.
 
 ## 4. Validate and prepare acceptance evidence
 

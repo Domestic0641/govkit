@@ -31,9 +31,13 @@ inventory check after delivery proves the result derived from the actual source.
 unreadable, shorthand-label, composite-task, and owner-acceptance-in-the-
 delivery-ledger observations. It distinguishes preparing an acceptance packet
 during execution from requesting or recording acceptance, and proves the
-documented ordering of presiding reconciliation before rigor and dispatch. It
-is bounded evidence of these observed cases, not universal proof of agent
-compliance.
+documented ordering of presiding reconciliation before rigor and dispatch. The
+focused inventory case derives the normalization from the actual Plan Review
+delta, rejects the stale 12-title declaration with its two omitted titles, and
+proves that removing only the four later duplicate blocks retains the reviewed
+first occurrences, the intervening requirement paragraphs, and all 14 unique
+scenario titles in order. It is bounded evidence of these observed cases, not
+universal proof of agent compliance.
 
 ## Rewrite reconciliation
 
@@ -83,6 +87,13 @@ removed automatically after the command. That run executed 235 tests: all 235
 passed. The difference in discovered test count comes from the Pi module loading
 successfully in the second run; no dependency or repository file was changed by
 the environment preparation.
+
+The approved exact-inventory correction reran the focused command after adding
+the derived-result case. It executed 24 tests and all 24 passed. OpenSpec 1.8.0
+preflight, strict validation, and `git diff --check` also passed. The complete
+repository suite then ran with the same temporary worktree `node_modules`
+symlink and removed it automatically; all 236 tests passed. The additional test
+is the focused inventory case described under Automated Evidence 4.
 
 ## Human Acceptance 1: Routine continuation is understandable and needs no artificial approval
 
