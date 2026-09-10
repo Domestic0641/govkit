@@ -44,7 +44,7 @@ test('first-plan reconciliation precedes freeze, review rigor, and isolated disp
 
   const preflight = review.match(/## Preflight and Stage 1[\s\S]*?(?=\n## Stage 2)/u)?.[0] ?? '';
   assert.match(preflight, /actual schema-reported artifacts[\s\S]*before substantive assessment, rigor selection, or isolated reviewer\s+dispatch/u);
-  assert.match(preflight, /Block stability, acceptance preview, rigor selection, and\s+dispatch when the shared check fails/u);
+  assert.match(preflight, /Block stability, acceptance preview, rigor selection, and\s+reviewer configuration, packet freeze, and dispatch when the shared result\s+fails/u);
   assert.match(preflight, /incomplete first plan returns to\s+Change Initiate[\s\S]*already complete plan routes through Change\s+Update/u);
 });
 

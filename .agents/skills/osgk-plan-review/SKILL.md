@@ -127,8 +127,7 @@ with these exact values:
    before substantive assessment, rigor selection, or isolated reviewer
    dispatch. Block stability, acceptance preview, rigor selection, and
    reviewer configuration, packet freeze, and dispatch when the shared result
-   fails. Block stability, acceptance preview, rigor selection, and dispatch when the shared check fails.
-   An incomplete first plan returns to
+   fails. An incomplete first plan returns to
    Change Initiate; a defect in an already complete plan routes through Change
    Update. The optional Governance Qualification report is advice only; do not
    require it or use it as a gate. Verify the target-specific review baseline
