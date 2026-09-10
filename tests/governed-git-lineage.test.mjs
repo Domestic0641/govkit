@@ -271,10 +271,10 @@ test('terminal merge message finalization preserves tree and parents', async t =
 });
 
 test('completion guards retiring paths, recovery ancestry, and exact duplicate normalization', async () => {
-  const [operations, completion, delta] = await Promise.all([
+  const [operations, completion, planReview] = await Promise.all([
     readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8'),
     readFile('.agents/skills/osgk-change-complete/SKILL.md', 'utf8'),
-    readFile('openspec/changes/repair-governed-git-continuation-and-recovery/specs/plan-review/spec.md', 'utf8'),
+    readFile('openspec/specs/plan-review/spec.md', 'utf8'),
   ]);
   assert.match(operations, /incoming\s+references to the exact retiring active-change path/u);
   assert.match(operations, /Necessary recovery ancestry\s+must be in \*\*C\*\*/u);
@@ -282,9 +282,24 @@ test('completion guards retiring paths, recovery ancestry, and exact duplicate n
   const cleanup = completion.indexOf("Invoke Operations' cleanup procedure");
   const finalization = completion.indexOf('After cleanup finishes');
   assert.ok(cleanup >= 0 && finalization > cleanup, 'cleanup precedes terminal merge-message finalization');
-  for (const title of ['Successive plan corrections remain one commit', 'Published plan checkpoint cannot be amended', 'First-plan boundary is incomplete', 'Complete-plan boundary fails after initiation']) {
-    assert.equal(delta.split(`#### Scenario: ${title}`).length - 1, 2, `${title} remains duplicated only in the pre-archive delta`);
-  }
+  const requirement = planReview.match(/### Requirement: Plan Review owns every complete-plan mutation gate[\s\S]*?(?=\n### Requirement:)/u)?.[0] ?? '';
+  const titles = [...requirement.matchAll(/^#### Scenario: (.+)$/gmu)].map(([, title]) => title);
+  assert.deepEqual(titles, [
+    'Modified requirement contains duplicate scenario meaning',
+    'Successive plan corrections remain one commit',
+    'Published plan checkpoint cannot be amended',
+    'First-plan boundary is incomplete',
+    'Complete-plan boundary fails after initiation',
+    'Preflight fails before reviewer selection',
+    'Isolated reviewer exposes a missed eligibility defect',
+    'Simple first complete plan arrives',
+    'Higher-rigor first complete plan arrives',
+    'Bounded Update returns',
+    'Update makes the plan effectively new',
+    'Plan becomes stable',
+    'Delta validation and archive applicability disagree',
+    'First complete plan arrives',
+  ]);
 });
 
 test('guide distinguishes required, recommended, optional, recovery, and tool limits', async () => {
