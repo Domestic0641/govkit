@@ -65,3 +65,68 @@ test('a disposable remote proves integrated-base publication and eligible topic 
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test('manual retains remote state until an exact authorized update and refuses divergence', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-manual-'));
+  const remote = join(root, 'remote.git');
+  const local = join(root, 'local');
+  const rival = join(root, 'rival');
+  try {
+    git(root, ['init', '--bare', remote]);
+    git(root, ['clone', remote, local]);
+    git(local, ['config', 'user.email', 'fixture@example.test']);
+    git(local, ['config', 'user.name', 'Fixture']);
+    await writeFile(join(local, 'base.txt'), 'base\n');
+    git(local, ['add', 'base.txt']);
+    git(local, ['commit', '-m', 'base']);
+    git(local, ['branch', '-M', 'main']);
+    git(local, ['push', 'origin', 'main']);
+    git(remote, ['symbolic-ref', 'HEAD', 'refs/heads/main']);
+    const base = git(local, ['rev-parse', 'HEAD']);
+    git(local, ['checkout', '-b', 'change/manual']);
+    await writeFile(join(local, 'manual.txt'), 'local only\n');
+    git(local, ['add', 'manual.txt']);
+    git(local, ['commit', '-m', 'manual checkpoint']);
+    assert.equal(git(local, ['ls-remote', '--heads', 'origin', 'refs/heads/change/manual']), '');
+    assert.equal(git(local, ['merge-base', '--is-ancestor', base, 'origin/main']), '');
+    git(local, ['push', 'origin', 'HEAD:refs/heads/change/manual']);
+    const published = git(local, ['rev-parse', 'HEAD']);
+    assert.match(git(local, ['ls-remote', '--heads', 'origin', 'refs/heads/change/manual']), new RegExp(`^${published}\\s`));
+    git(root, ['clone', remote, rival]);
+    git(rival, ['checkout', '-b', 'rival', 'origin/change/manual']);
+    await writeFile(join(rival, 'rival.txt'), 'rival\n');
+    git(rival, ['add', 'rival.txt']);
+    git(rival, ['-c', 'user.email=fixture@example.test', '-c', 'user.name=Fixture', 'commit', '-m', 'rival']);
+    git(rival, ['push', 'origin', 'HEAD:refs/heads/change/manual']);
+    git(local, ['fetch', 'origin']);
+    assert.notEqual(git(local, ['rev-parse', 'origin/change/manual']), published);
+    assert.throws(
+      () => git(local, ['push', 'origin', 'HEAD:refs/heads/change/manual']),
+      /non-fast-forward/u,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('historical-cleanup predicates distinguish eligible and retained temporary state', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-cleanup-'));
+  const worktree = join(root, 'clean-worktree');
+  try {
+    git(root, ['init']);
+    git(root, ['config', 'user.email', 'fixture@example.test']);
+    git(root, ['config', 'user.name', 'Fixture']);
+    await writeFile(join(root, 'base.txt'), 'base\n');
+    git(root, ['add', 'base.txt']);
+    git(root, ['commit', '-m', 'base']);
+    git(root, ['branch', 'merged']);
+    git(root, ['worktree', 'add', worktree, 'merged']);
+    assert.equal(git(worktree, ['status', '--porcelain=v1', '--untracked-files=all']), '');
+    assert.equal(git(root, ['merge-base', '--is-ancestor', 'merged', 'HEAD']), '');
+    await writeFile(join(worktree, 'dirty.txt'), 'retain\n');
+    assert.match(git(worktree, ['status', '--porcelain=v1', '--untracked-files=all']), /\?\? dirty.txt/u);
+    assert.equal(git(root, ['worktree', 'prune', '--dry-run']), '');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
