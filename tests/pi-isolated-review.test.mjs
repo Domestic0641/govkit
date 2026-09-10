@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
-import { access, cp, mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, mkdtemp as makeTemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import test from 'node:test';
+import test, { after } from 'node:test';
+
+const tempRoots = new Set();
+const mkdtemp = async (...args) => {
+  const root = await makeTemp(...args);
+  tempRoots.add(root);
+  return root;
+};
+after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 
 const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
 const packageManifest = JSON.parse(await readFile('package.json', 'utf8'));

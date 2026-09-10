@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp as makeTemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import test from 'node:test';
+import test, { after } from 'node:test';
+
+const tempRoots = new Set();
+const mkdtemp = async (...args) => {
+  const root = await makeTemp(...args);
+  tempRoots.add(root);
+  return root;
+};
+after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 import { resolveExecutable, run, serializeWindowsCommand } from '../.openspec-kit/bin/openspec-preflight.mjs';
 
 const script = resolve('.openspec-kit/bin/openspec-preflight.mjs');
@@ -315,16 +323,6 @@ test('executable identity drift during preflight fails with complete facts', asy
   assertFailure(result, 'executable_changed', { failedContract: 'executable.identity' });
   const failure = JSON.parse(result.stderr);
   assert.notEqual(failure.before, failure.after);
-});
-
-test('every OpenSpec mutation owner requires fresh shared admission', async () => {
-  const standard = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
-  assert.match(standard, /fresh kit compatibility preflight/);
-  assert.match(standard, /admits only that mutation boundary/);
-  for (const name of ['change-initiate', 'change-update', 'plan-review', 'change-execute', 'change-review', 'change-complete']) {
-    const skill = await readFile(`.agents/skills/osgk-${name}/SKILL.md`, 'utf8');
-    assert.match(skill, /structured\s+OpenSpec diagnostics/i, `${name} bypasses shared admission`);
-  }
 });
 
 async function createFixture(version, options = {}) {

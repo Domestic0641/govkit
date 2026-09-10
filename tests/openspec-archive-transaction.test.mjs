@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, stat, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp as makeTemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import test from 'node:test';
+import test, { after } from 'node:test';
+
+const tempRoots = new Set();
+const mkdtemp = async (...args) => {
+  const root = await makeTemp(...args);
+  tempRoots.add(root);
+  return root;
+};
+after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 
 test('OpenSpec archive transaction covers success, warnings, blocking, and retirement', async () => {
   const success = await fixture('success', { delta: addedDelta() });

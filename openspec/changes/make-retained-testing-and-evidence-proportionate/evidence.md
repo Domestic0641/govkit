@@ -430,3 +430,55 @@ adequacy, so that still-applicable result was reused rather than repeated.
 Guide usefulness and semantic coherence are review claims, not automated text
 contracts. Change Review inspects them directly, and Human Acceptance 2 remains
 the owner's decision.
+
+## Independent-review correction evidence
+
+Isolated Astra Stage 1 found that four retained families still contained
+ordinary-prose assertions. Delivery removed the prose-contract cases from
+`improvement-organization`, `roadmap-organization`, `openspec-feature-policy`,
+and `governance-qualification`. The retained cases now check structured
+metadata, topology, links and anchors, generated data, executable OpenSpec
+policy, or production qualification behavior. The fast tier consequently
+contains 9 cases rather than 12; all 9 pass in about 0.38 seconds.
+
+Stage 1 also disproved the prior claim that temporary roots were bounded by
+cleanup hooks. Six integration test files now register every root returned by
+`mkdtemp` and remove it recursively through failure-safe `node:test` teardown,
+including archive roots created under `/dev/shm`. The focused run of those six
+affected families passed all 74 retained cases; the first 75-case run and a
+focused 26-case preflight rerun both passed before the final remaining prose
+case was removed. The untouched
+`osgk-updater` and `osgk-release-bundle` family results remain applicable; the
+known unrelated `pi-release-binding-mismatch` limitation remains open and is
+not reported as green.
+
+Direct history inspection also separated genuine-looking Git scenarios from
+the prose assertions deleted earlier. `governed-git-lineage.test.mjs` created
+repositories and called raw Git to reenact linked-worktree ancestry, exact-ref
+push, divergence refusal, dirty-worktree cleanup refusal, and merge parent/tree
+behavior. `external-governed-work.test.mjs` similarly implemented its own
+publication-selector helper and raw-Git remote checks. Neither exercised a
+production OSGK Git component, so retaining them would test Git and test-local
+models rather than the governed procedures they claimed to prove. Exact
+updater publication behavior remains in `osgk-updater`; release-source and
+publication stops remain in `osgk-release-bundle`. Human-authored Git procedure
+quality remains verified by direct lifecycle review. This narrower account
+supports retirement without claiming that every former assertion has an
+automated replacement.
+
+## Change Review Stage 2 result
+
+Stage 2 accepted all three isolated Stage 1 items and verified their correction
+as one bounded implementation batch. No further material delivery defect was
+found. The final suite contains 4 fast and 8 integration families; the fast
+tier has 9 retained cases, and the corrected six-family integration subset has
+74. The maintained guide accounts for all 12 families without duplicating the
+inventory's file or tier mapping. Direct inspection confirms that retained
+documentation assertions are limited to machine-consumed metadata, names,
+anchors, links, generated fields, or executable interfaces rather than claims
+about prose quality, permission, judgment, or lifecycle events.
+
+Concrete cleanup, family rationale, apparatus bounds, evidence reuse, and the
+known integration limitation are ready for owner assessment. Human Acceptance
+1 and 2 remain open: Change Review does not decide whether the owner finds the
+cleanup useful or the maintained oversight surface adequate.

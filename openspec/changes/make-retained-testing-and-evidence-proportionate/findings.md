@@ -41,3 +41,27 @@
 - **Roadmap effect:** None. The correction clarifies and strengthens the existing Item 6 outcome and proof boundary.
 - **Authority and route:** The owner's direction authorizes Change Update, then automatic Plan Review. Stable Plan Review is required before implementation correction resumes and returns to Change Review.
 - **Status:** Implemented after stable Change Update and Plan Review. The canonical rule and four thin consumers now cover named apparatus and total lifecycle burden; the phrase-only family and other ordinary-prose test families were removed, repository-shaped OpenSpec canaries moved to integration, and the current family rationale is maintained in `docs/testing.md` with file and tier membership left solely in the executable inventory. `evidence.md` preserves the historical delivery ledger and limitations. Independent Change Review remains pending.
+
+## Review Finding 4: Ordinary-prose assertions remained in retained families
+
+- **Source:** Isolated Astra Stage 1 at delivery checkpoint `7eecd37`.
+- **Claim:** Retained `improvement-organization`, `roadmap-organization`, `openspec-feature-policy`, and `governance-qualification` cases still searched human-authored guidance for permission, judgment, or workflow wording.
+- **Consequence:** The delivery contradicted the exact-text boundary and overstated the retained fast families as machine-interface checks.
+- **Stage 2 disposition:** Accepted as a blocking within-plan implementation and evidence defect. Remove the prose cases while retaining structural, link, serialized-field, runtime-policy, and production behavior protection.
+- **Status:** Resolved in one correction batch. The prose-contract cases were removed; the affected fast suite passes 9 of 9 and the six affected integration families pass 74 of 74.
+
+## Review Finding 5: Retained temporary apparatus lacked claimed cleanup
+
+- **Source:** Isolated Astra Stage 1 at delivery checkpoint `7eecd37`.
+- **Claim:** Six integration families created temporary roots without removal hooks, while `evidence.md` claimed process-bounded cleanup.
+- **Consequence:** The apparatus lifecycle was not bounded and the evidence claim was false.
+- **Stage 2 disposition:** Accepted as a blocking within-plan implementation and evidence defect. Add failure-safe teardown for every owned temporary root, including `/dev/shm` archive apparatus, and rerun the affected families.
+- **Status:** Resolved in one correction batch. Each affected file now registers every `mkdtemp` root and removes it recursively in `node:test` teardown; all 74 affected integration cases pass.
+
+## Review Finding 6: Removed Git behavior lacked a specific retirement account
+
+- **Source:** Isolated Astra Stage 1 at delivery checkpoint `7eecd37`.
+- **Claim:** The deleted lineage and external-advisory families included real Git scenarios—linked-worktree ancestry, exact refs, divergence refusal, dirty cleanup refusal, merge parent/tree preservation, publication-selector ambiguity, and remote verification—but the evidence grouped their removal with prose and test-local models.
+- **Consequence:** The deletion rationale did not show whether those important behaviors remained protected.
+- **Stage 2 disposition:** Accepted as a material evidence gap. Inspect the deleted tests and current implementation boundary, then either retain a smaller faithful family or record why the cases do not test production OSGK behavior and identify current protection.
+- **Status:** Resolved by explicit retirement evidence. The deleted cases executed raw Git commands in test-created repositories and did not invoke an OSGK Git implementation; they restated Git's own semantics rather than testing project code. Exact updater publication behavior remains covered by `osgk-updater`, while release-source and publication stops remain covered by `osgk-release-bundle`. Governance procedures themselves remain subject to direct review, not prose tests or synthetic Git reenactments.
