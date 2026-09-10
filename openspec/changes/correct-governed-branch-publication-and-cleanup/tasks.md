@@ -1,14 +1,14 @@
 ## 1. Establish the publication-policy contract
 
 - [x] 1.1 Replace the canonical Operations policy values and semantics with `manual | balanced | always`, keep pull-request collaboration independent, require explicit legacy migration, and preserve exact-ref, non-force, verification, ambiguity, and recovery safeguards.
-- [x] 1.2 Define remote-aware comparison-base reliability and the completion order for local integration, initial default-branch publication, remote verification, eligible topic-branch deletion, one evidence-only completion-record successor, final default-tip publication and verification, and retained partial-failure state.
-- [x] 1.3 Define the inspected historical-cleanup procedure for clean merged local containers, separately authorized contained remote refs, stale administrative records, and every retain-without-force condition.
+- [ ] 1.2 Define remote-aware comparison-base reliability and the completion order for local integration, one verified default-branch publication, eligible topic-branch deletion, no post-merge evidence successor or second publication, and retained partial-failure state.
+- [ ] 1.3 Define historical cleanup as a separately invoked maintenance procedure for clean merged local containers, separately authorized contained remote refs, stale administrative records, and every retain-without-force condition; keep it outside ordinary completion.
 
 ## 2. Reconcile lifecycle and harness consumers
 
-- [x] 2.1 Update Change Initiate to explain the three practical choices including automatic eligible remote-topic deletion under `balanced` and `always`, recommend `balanced`, record change-scoped or standing selection, and stop for explicit migration when it encounters a legacy value.
+- [ ] 2.1 Update Change Initiate to explain plainly that `balanced` and `always` may delete an eligible integrated remote topic branch after verification, distinguish GitHub automatic deletion, recommend `balanced`, record change-scoped or standing selection, and stop for explicit migration when it encounters a legacy value.
 - [x] 2.2 Update Change Execute and Change Review to apply the selected checkpoint cadence and require a current published comparison base before treating a Paseo-style remote view or review as bounded.
-- [x] 2.3 Update Change Complete to apply `balanced` and `always` completion publication and verified remote-topic cleanup only after successful local integration and cleanup, create one evidence-only successor for the observed remote result, publish and verify that final default tip, while `manual` retains per-action authority and all failure paths preserve exact recovery state.
+- [ ] 2.3 Update Change Complete to apply `balanced` and `always` completion publication and verified remote-topic cleanup only after successful local integration and cleanup, create no post-merge evidence successor or second default publication, while `manual` retains per-action authority and all failure paths preserve exact recovery state.
 - [x] 2.4 Update harness workspace guidance only with the remote-base trigger and consequence, leaving Git mechanics with Operations.
 
 ## 3. Update owner, installation, and migration guidance
@@ -21,7 +21,7 @@
 ## 4. Add proportionate regression evidence
 
 - [x] 4.1 Extend the smallest existing bounded Git fixture owner to prove `manual`, `balanced`, and `always` checkpoint cadence, exact non-force updates, predecessor and resulting-tip verification, and ambiguity or divergence refusal.
-- [x] 4.2 Add one disposable-remote two-change case proving that `balanced` and `always` publish the completed default base, delete only an eligible integrated remote topic branch, publish one evidence-only completion-record successor, and leave the second branch's remote-base diff containing only its own work.
+- [ ] 4.2 Revise the disposable-remote two-change case to prove that `balanced` and `always` publish the completed default base once, delete only an eligible integrated remote topic branch, create no post-merge evidence successor, and leave the second branch's remote-base diff containing only its own work.
 - [x] 4.3 Prove that `manual` reports a verified current base as current, leaves remote state unchanged without exact authority, permits a separately authorized exact update, and reports only an actually insufficient or unknown comparison relationship as unable to establish a bounded change.
 - [x] 4.4 Add focused legacy-value migration and historical-cleanup cases covering clean merged eligibility, separate remote authority and containment, stale-record dry run, and preservation of dirty, occupied, unmerged, divergent, missing, or ambiguous state.
 - [x] 4.5 Update `docs/testing.md` only if the chosen test family's purpose, risk, shared apparatus, trigger, limitation, or reconsideration condition changes, and keep file and tier membership only in `scripts/test-inventory.mjs`.
@@ -34,9 +34,15 @@
 
 ## 6. Correct GitHub rule and automatic-cleanup composition
 
-- [x] 6.1 Add a bounded read-only GitHub policy resolver for the qualified repository and default branch that combines repository merge-strategy and `delete_branch_on_merge` settings, active rules-for-branch and allowed merge methods, and classic branch protection when applicable; stop on unavailable, contradictory, incompatible, or identity-ambiguous results.
-- [x] 6.2 Revise Operations and Change Complete so a required PR governs the complete integration route, no direct default or evidence-successor push bypasses that rule, and post-merge facts use the durable GitHub PR/merge record plus independently verified refs.
+- [ ] 6.1 Keep the bounded read-only GitHub resolver limited to `direct-eligible | pull-request | incompatible | unresolved`; combine only the settings and rules needed for that decision, and treat missing classic-protection evidence—including HTTP 404 on a protected branch—as unresolved rather than absent.
+- [ ] 6.2 Revise Operations and Change Complete so a required PR governs the complete integration route, no direct default push bypasses that rule, and independently verified merge/default and topic refs carry post-merge facts without an evidence successor.
 - [x] 6.3 Inspect automatic head-branch deletion before merge, block while the topic ref is still needed for recovery, verify actual post-merge absence or retention, avoid duplicate deletion, and retain protected or unverifiable refs without force.
 - [x] 6.4 Document the GitHub settings owners should configure or may leave optional, including required-PR discovery, compatible merge methods, automatic deletion, permissions, and conservative fallback behavior.
-- [x] 6.5 Add fixture cases for repository and organization rulesets, classic protection, no PR requirement, repository-level or rule-level merge-commit incompatibility, unavailable or ambiguous discovery, auto-deletion enabled and disabled, deletion prevented by a rule, already absent refs, remaining eligible refs, and retained recovery dependencies.
-- [x] 6.6 Reconcile prior evidence and Human Acceptance material, run focused and affected suites plus strict validation and archive-applicability comparison, and return the remediated delivery to the originating Change Review.
+- [ ] 6.5 Add or revise fixture cases for repository and organization rulesets, classic protection including 404 plus active rules, no PR requirement, repository-level or rule-level merge-commit incompatibility, unavailable or ambiguous discovery, auto-deletion enabled and disabled, deletion prevented by a rule, already absent refs, remaining eligible refs, and retained recovery dependencies.
+- [ ] 6.6 Reconcile prior evidence and Human Acceptance material, run focused and affected suites plus strict validation and archive-applicability comparison, and return the remediated delivery to the originating Change Review.
+
+## 7. Consolidate the corrected delivery
+
+- [ ] 7.1 Make Operations the single owner of publishing-destination resolution and replace repeated consumer procedures with references while preserving configured precedence, sole-compatible fallback, same-named branches, and all safety stops.
+- [ ] 7.2 Remove ordinary-prose assertions for the destination rule without adding a parser, helper, or replacement prose harness; retain semantic review and existing bounded behavioral Git proof.
+- [ ] 7.3 Reconcile every affected implementation, documentation, distribution, test, finding, and evidence surface; run strict OpenSpec validation, focused and affected checks, archive applicability, and `git diff --check`.
