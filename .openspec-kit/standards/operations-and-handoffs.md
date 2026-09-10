@@ -366,10 +366,13 @@ substantial original reasoning would otherwise be expensive to reconstruct,
 or would make the canonical artifact difficult to use if included there,
 preserve the complete curated External Governed Work Packet as a linked,
 attributed, checkpoint-bound, noncanonical source in an existing support or
-reference boundary appropriate to the workflow. Record this lightweight
-choice in the workflow's existing record or support-material decision. Do not
-create a universal packet store, registry, completeness matrix, semantic-diff
-process, fidelity score, transcript archive, or raw chain-of-thought record.
+reference boundary appropriate to the workflow. Record one of these two
+results in the workflow's existing record or support-material decision, and
+include the packet locator in a retention result. The consuming workflow
+remains incomplete and must not report durable incorporation complete until
+that result is recorded. Do not create a universal packet store, registry,
+completeness matrix, semantic-diff process, fidelity score, transcript archive,
+or raw chain-of-thought record.
 
 ## Use structured OpenSpec diagnostics
 

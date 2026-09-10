@@ -36,6 +36,10 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   retains local OpenSpec admission, schema-path resolution, roadmap or
   improvement effects, protected-meaning and mutation admission, writes,
   validation, checkpointing, and the Plan Review handoff.
+  Before Change Initiate reports durable incorporation of returned external
+  work complete, it must record the source-preservation result required by
+  Operations in its existing plan or support-material decision. Without that
+  result, Change Initiate remains incomplete.
 
 ## Consult when applicable
 

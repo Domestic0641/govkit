@@ -280,6 +280,8 @@ test('Operations owns faithful incorporation and conditional source preservation
   assert.match(operations, /normal\s+records are sufficient[\s\S]*no separate packet needs to be retained/);
   assert.match(operations, /complete curated External Governed Work Packet[\s\S]*noncanonical source/);
   assert.match(operations, /Put every current constraint in its normal canonical owner/);
+  assert.match(operations, /Record one of these two\s+results[\s\S]*include the packet locator in a retention result/);
+  assert.match(operations, /remains incomplete[\s\S]*must not report durable incorporation complete until[\s\S]*result is recorded/);
   assert.doesNotMatch(operations, /fidelity score[\s\S]*SHALL calculate/i);
 
   assert.match(packetSource, /noncanonical and advisory/);
@@ -288,5 +290,9 @@ test('Operations owns faithful incorporation and conditional source preservation
   for (const name of eligible) {
     const skill = await readFile(`.agents/skills/${name}/SKILL.md`, 'utf8');
     assert.doesNotMatch(skill, /normal records are sufficient/);
+    assert.match(skill, /source-preservation result required by\s+Operations/);
+    assert.match(skill, /Without that\s+result,/);
+    assert.match(skill, /remains\s+incomplete/);
+    assert.doesNotMatch(skill, /substantial original reasoning would otherwise be expensive to reconstruct/);
   }
 });

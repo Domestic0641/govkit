@@ -42,6 +42,10 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   The presiding governed agent retains Preflight applicability, current local
   and runtime evidence, coverage and rigor, Stage 2, records, acceptance,
   correction routing, checkpointing, and all governed effects.
+  Before Change Review reports durable incorporation of returned external Stage
+  1 work complete, it must record the source-preservation result required by
+  Operations in `findings.md`, `evidence.md`, or its existing support-material
+  decision. Without that result, Change Review remains incomplete.
 
 ## Consult when applicable
 
