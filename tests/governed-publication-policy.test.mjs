@@ -14,7 +14,7 @@ import {
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
 const response = (status, body = null) => ({ status, body });
-const githubFixture = ({ metadata = {}, rules = [], branch = {}, protection = response(404) } = {}) => {
+const githubFixture = ({ metadata = {}, rules = [], branch = {}, protection = response(200, {}) } = {}) => {
   const values = new Map([
     ['/repos/acme/project', response(200, { full_name: 'acme/project', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false, ...metadata })],
     ['/repos/acme/project/rules/branches/main', response(200, rules)],
@@ -81,6 +81,17 @@ test('GitHub policy discovery stops on missing protection evidence and incompati
   assert.equal(unresolved.route, 'unresolved');
   assert.match(unresolved.problems.join('\n'), /classic branch protection unavailable/u);
 
+  const hiddenClassicProtection = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({
+      rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['merge'] } }],
+      branch: { protected: true },
+      protection: response(404),
+    }),
+  });
+  assert.equal(hiddenClassicProtection.route, 'unresolved');
+  assert.match(hiddenClassicProtection.problems.join('\n'), /classic branch protection unavailable \(HTTP 404\)/u);
+
   for (const request of [
     githubFixture({ metadata: { allow_merge_commit: false }, rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['merge'] } }], branch: { protected: true } }),
     githubFixture({ rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['squash'] } }], branch: { protected: true } }),
@@ -144,10 +155,7 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
     assert.match(text, /`local-only`, `publish-on-reliance`, and `pull-request`/u);
     assert.match(text, /never force|No policy permits force/u);
   }
-  assert.match(operations, /exactly one\s+successor/u);
   assert.match(operations, /comparison base/u);
-  assert.match(operations, /automatically select the sole compatible remote/u);
-  assert.match(operations, /same-named remote branch/u);
 });
 
 test('a disposable remote proves integrated-base publication and eligible topic cleanup', async () => {
@@ -179,12 +187,7 @@ test('a disposable remote proves integrated-base publication and eligible topic 
     assert.equal(git(first, ['merge-base', '--is-ancestor', topic, integrated]), '');
     git(first, ['push', 'origin', ':refs/heads/change/first']);
     assert.equal(git(first, ['ls-remote', '--heads', 'origin', 'refs/heads/change/first']), '');
-    await writeFile(join(first, 'completion-evidence.md'), 'published first completion\n');
-    git(first, ['add', 'completion-evidence.md']);
-    git(first, ['commit', '-m', 'completion evidence']);
-    const finalTip = git(first, ['rev-parse', 'HEAD']);
-    git(first, ['push', 'origin', 'HEAD:refs/heads/main']);
-    assert.match(git(first, ['ls-remote', '--heads', 'origin', 'refs/heads/main']), new RegExp(`^${finalTip}\\s`));
+    assert.match(git(first, ['ls-remote', '--heads', 'origin', 'refs/heads/main']), new RegExp(`^${integrated}\\s`));
     git(root, ['clone', remote, second]);
     git(second, ['checkout', '-b', 'change/second', 'origin/main']);
     await writeFile(join(second, 'second.txt'), 'second\n');

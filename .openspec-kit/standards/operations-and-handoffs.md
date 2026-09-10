@@ -139,9 +139,10 @@ containing `Policy: <value>`. `balanced` is recommended, never selected by
 default. `manual` needs exact authority for every OSGK-issued remote action; `balanced`
 keeps speculative work local and publishes only for remote reliance; `always`
 publishes each durable checkpoint. Both `balanced` and `always` close a
-successful completion by publishing the integrated default tip and reconciling
-an eligible remote topic branch. Pull-request collaboration is a separate
-repository rule or owner choice, not a publication policy. Repository-configured
+successful completion by publishing the integrated default tip and may delete
+an eligible integrated remote topic branch after verification. Pull-request
+collaboration is a separate repository rule or owner choice, not a publication
+policy. Repository-configured
 automatic head deletion may occur during an authorized pull-request merge under
 any cadence and must be disclosed before that merge.
 
@@ -161,6 +162,24 @@ establish bounded change contents. `balanced` and `always` publish the exact
 authorized checkpoint needed for that reliance; `manual` needs separate exact
 authority.
 
+### Resolve one publishing destination
+
+Every publisher uses this one rule. Resolve the canonical repository, then
+select `branch.<name>.pushRemote`, `remote.pushDefault`, or
+`branch.<name>.remote`, in that order. If none is configured, use the sole
+remote whose fetch and push endpoints match the already-qualified repository.
+Use the same-named remote branch. Require exactly one fetch URL, one push URL,
+matching endpoints, and the complete remote-head mapping. Stop when no unique
+safe destination exists, including multiple compatible remotes, incomplete
+mappings, differing endpoints, or detached or conflicting state. Do not ask
+the owner to choose routine Git mechanics.
+
+Every authorized push uses explicit local and remote refs without force,
+verifies the expected remote predecessor and exact resulting tip, and stops on
+ambiguity, divergence, missing authority, or failed verification. Tracking may
+be configured afterward for convenience but is not a first-publication
+prerequisite. Consumers reference this rule instead of restating it.
+
 For a qualified GitHub repository, inspect its effective integration policy
 with:
 
@@ -171,23 +190,15 @@ node .openspec-kit/bin/github-repository-policy.mjs --repository OWNER/REPO
 The read-only report resolves the default branch, repository merge strategies,
 all active rules GitHub returns for that branch, applicable classic branch
 protection, and `delete_branch_on_merge`. Active rules include applicable
-organization rulesets. An empty repository-ruleset list is insufficient by
-itself because classic protection is separate. Stop before direct integration
-when the report is unresolved, or before any integration when it is
+organization rulesets. The result is only `direct-eligible`, `pull-request`,
+`incompatible`, or `unresolved`. An empty repository-ruleset list is
+insufficient by itself because classic protection is separate. A 404 from
+classic-protection inspection does not establish absence for a branch reported
+as protected. Stop before integration when the report is unresolved or
 incompatible with the required checkpoint-preserving merge commit. Re-run it
 immediately before integration; settings constrain the route but grant no
 credentials, acceptance, push, pull-request, merge, bypass, deletion, or
 setting-change authority.
-
-For every authorized push, resolve the canonical repository and exactly one
-qualified remote destination independently of branch tracking: require one
-matching fetch and push endpoint, a complete remote-head mapping, the same
-named branch where applicable, and the required authority. Push an exact mapping such as
-`refs/heads/<branch>:refs/heads/<branch>`, verify the expected remote
-predecessor before the push and the exact resulting tip with `git ls-remote`,
-and refuse ambiguity, divergence, or failed verification. Never force push.
-Tracking may be configured for later convenience but is not a first-publication
-prerequisite.
 
 ### Integrate accepted change checkpoints
 
@@ -229,13 +240,13 @@ containment, protection, and recovery checks pass. Configuration alone never
 proves deletion; an unknown or unsafe result retains the ref.
 
 On a permitted direct route, `balanced` and `always` push and verify the exact
-integrated default tip, reconcile the remote topic ref, create exactly one
-successor whose only tree change is durable completion evidence, and publish
-and verify that successor as the final default tip. A required-pull-request
-route sends no bypassing default or successor push and opens no second
-change-specific pull request; the durable GitHub pull-request and merge record
-plus independently verified refs carry facts learned after merge. Never force,
-retry automatically, or roll back a safe integration publication.
+integrated default tip once, then reconcile the remote topic ref. The verified
+merge/default ref and independently verified topic-ref presence or absence are
+the completion result; do not create another evidence commit or publication.
+A required-pull-request route sends no bypassing default push and opens no
+second change-specific pull request; the durable GitHub pull-request and merge
+record plus independently verified refs carry the result. Never force, retry
+automatically, or roll back a safe integration publication.
 
 ### Retain and report recovery state
 
@@ -244,8 +255,13 @@ only the initial binding, relied-upon checkpoints, consequential publication,
 integration, and cleanup results, and facts needed to recover from an abnormal
 stop. For dirty, untracked, failed, unmerged, occupied, missing, or ambiguous
 state, report repository, worktree, branch, tip, cleanliness, publication,
-failed operation, and recovery owner. Historical cleanup begins with an exact
-read-only inventory of worktree paths, branches, tips, occupancy, dirt, merge
+failed operation, and recovery owner.
+
+### Maintain historical containers explicitly
+
+Historical cleanup is a separately invoked maintenance operation, not an
+ordinary Change Complete stage, prerequisite, or proof obligation. It begins
+with an exact read-only inventory of worktree paths, branches, tips, occupancy, dirt, merge
 reachability, remote refs, and recovery dependencies. Remove only a clean,
 contained worktree and then its branch when that branch is merged into the
 selected local target. A remote ref additionally needs standing or exact
@@ -328,17 +344,9 @@ Immediately before returning an outbound handoff, perform this sequence:
 1. Capture the exact committed checkpoint that the handoff will name. A dirty
    worktree, uncommitted content, or prompt text is never included in the
    publication.
-2. Resolve the attached branch and one publishing remote using the existing
-   precedence: `branch.<name>.pushRemote`, `remote.pushDefault`, then
-   `branch.<name>.remote`. If none is configured, inspect the repository
-   remotes and automatically select the sole compatible remote for the
-   already-qualified repository; use the same-named remote branch and do not
-   ask the owner to choose routine Git mechanics. Require one matching remote
-   and branch, one fetch URL, one push URL, identical fetch and push endpoints,
-   and the complete remote-head ref mapping. Differing endpoints are ambiguous
-   even when they are intended to represent the same repository. A detached,
-   conflicting, multiply compatible, absent-compatible, or otherwise
-   ambiguous destination stops before handoff production.
+2. Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
+   to the attached branch. A detached, conflicting, absent, or ambiguous
+   destination stops before handoff production.
 3. Inspect the committed reachability that the update would expose. Fetch the
    selected remote when the topology permits it, enumerate commits not yet
    reachable from its mapped heads, and reject unintended, sensitive, or
@@ -554,16 +562,9 @@ authority grants no branch, push, merge, publication, or lifecycle effect.
 ### Establish current publication evidence before amendment
 
 Immediately before amendment, capture the predecessor commit and intended tree.
-Resolve one publishing remote by this precedence: the current branch's
-`branch.<name>.pushRemote`, `remote.pushDefault`, then its
-`branch.<name>.remote`. If none is configured, inspect the repository remotes
-and automatically select the sole compatible remote for the already-qualified
-repository; use the same-named remote branch without asking the owner to choose
-routine Git mechanics. A repository with no compatible remote may proceed as
-local-only. Stop as ambiguous when more than one destination remains plausible,
-fetch and push endpoints differ, either endpoint has multiple URLs, the fetch
-refspec restricts or excludes remote heads, or the remote lacks the complete
-`refs/heads/*:refs/remotes/<remote>/*` mapping.
+Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
+to the current branch. A repository with no compatible remote may proceed as
+local-only; any ambiguous destination makes amendment unsafe.
 
 For the supported common topology, run one fresh fetch of the selected named
 remote and test whether the captured predecessor is an ancestor of any mapped

@@ -182,12 +182,13 @@ with these exact values:
     apply normal authority and safety checks to a remaining ref. Update the
     qualified local target when needed, then remove only the exact clean
     temporary worktree and merged local branch through ordinary operations.
-13. On a direct route, when remote completion effects are attempted, create
-    exactly one evidence-only successor and publish and verify it as the final
-    default tip. On a required-PR route, create no bypassing direct successor
-    or second change-specific PR; use the durable GitHub PR/merge record and
-    independently verified refs for post-merge facts. Preserve partial failure
-    without force, automatic retry, rollback, or another successor. Record
+13. On a direct route, publish and verify the integrated default tip once, then
+    reconcile the qualified topic ref. Use the verified merge/default and topic
+    refs as the result; create no post-merge evidence successor or second
+    publication. On a required-PR route, create no bypassing direct push or
+    second change-specific PR; use the durable GitHub PR/merge record and
+    independently verified refs. Preserve partial failure without force,
+    automatic retry, or rollback. Record
     **A**, **C**, **T**, **M**, integration, cleanup, remote state, and every
     actual success, failure, and limitation in `evidence.md`.
 

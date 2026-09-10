@@ -242,10 +242,12 @@ with these exact values:
    `Policy: <value>`. Treat `local-only`, `publish-on-reliance`, and
    `pull-request` as legacy values that require explicit migration. Otherwise,
    when no valid policy exists, explain `manual`, `balanced`, and `always`:
-   `manual` asks before every OSGK-issued remote action; `balanced` publishes
-   for remote reliance and, after successful completion, the integrated default
-   branch plus eligible remote-topic reconciliation; `always` publishes every
-   durable checkpoint and has the same completion effects. Explain that a
+   `manual` asks before every OSGK-issued remote action; `balanced` keeps
+   speculative work local, publishes required remote checkpoints, keeps the
+   default branch current after successful completion, and may delete an
+   eligible integrated remote topic branch after verification; `always` also
+   publishes durable checkpoints routinely and uses the same safe completion
+   cleanup. Explain separately that a
    required pull request changes the integration route without changing cadence
    and that GitHub automatic head deletion may occur during an authorized merge
    under any cadence. Recommend

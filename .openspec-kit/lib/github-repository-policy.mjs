@@ -26,8 +26,7 @@ export async function inspectGitHubRepositoryPolicy({ repository, branch, reques
     if (branchState?.protected === false && Array.isArray(rules) && rules.length > 0) problems.push('branch protection state contradicts active branch rules');
     if (branchState?.protected) {
       const protectionResult = await request(`/repos/${repository}/branches/${encodeURIComponent(targetBranch)}/protection`);
-      if (protectionResult?.status === 404 && Array.isArray(rules) && rules.length > 0) classicProtection = null;
-      else classicProtection = requireObject(protectionResult, 'classic branch protection', problems);
+      classicProtection = requireObject(protectionResult, 'classic branch protection', problems);
     }
   }
 

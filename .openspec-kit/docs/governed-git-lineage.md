@@ -30,10 +30,10 @@ the qualified target. Necessary recovery work must be in that descendant or
 remain clearly retained recovery state. A direct route creates and verifies
 the merge locally. A repository that requires a pull request uses an
 authorized merge commit and OSGK verifies the host-created merge and its
-parents. Direct completion may add one evidence-only successor for facts
-learned after publication. A required-PR route uses the durable pull-request
-and merge record plus verified refs and sends no bypassing default-branch or
-successor push. Local temporary state is removed only after the actual
+parents. Direct completion publishes and verifies the integrated default tip
+once and uses the verified default and topic refs as its result. A required-PR
+route uses the durable pull-request and merge record plus verified refs and
+sends no bypassing default-branch push. Local temporary state is removed only after the actual
 integration, cleanliness, reachability, and recovery checks pass.
 
 The Governance footer reports `Branch: <name>`. For detached work it reports
@@ -80,10 +80,10 @@ authorize an otherwise unapproved operation.
 speculative work local and publishes an exact checkpoint when a remote consumer
 needs it. `always` publishes every durable checkpoint. After successful local
 completion, `balanced` and `always` publish and verify the integrated default
-branch through the permitted route, then reconcile an eligible integrated
-remote topic branch. A direct route publishes one evidence-only successor as
-the final default tip. A required-PR route uses GitHub's durable pull-request
-and merge record plus independently verified refs. A pull request is a
+branch through the permitted route, then may delete an eligible integrated
+remote topic branch after verification. Direct completion creates no
+post-merge evidence commit or second default publication. A required-PR route
+uses GitHub's durable pull-request and merge record plus independently verified refs. A pull request is a
 separate collaboration and merge rule, not a policy value.
 
 `local-only`, `publish-on-reliance`, and `pull-request` are legacy declarations.
@@ -122,9 +122,10 @@ node .openspec-kit/bin/github-repository-policy.mjs \
 The report returns `direct-eligible`, `pull-request`, `incompatible`, or
 `unresolved`. Organization rulesets are included in GitHub's active rules for
 the branch. Classic protection is checked separately, so an empty repository
-ruleset list does not by itself permit a direct push. OSGK stops rather than
-guessing when access, repository identity, branch identity, or protection
-evidence is incomplete or contradictory.
+ruleset list does not by itself permit a direct push, and a 404 from classic-
+protection inspection does not prove absence when GitHub reports the branch
+protected. OSGK stops rather than guessing when access, repository identity,
+branch identity, or protection evidence is incomplete or contradictory.
 
 To require pull requests in GitHub, open **Settings -> Rules -> Rulesets**, add
 or edit a branch ruleset targeting the default branch, enable **Require a pull
@@ -161,7 +162,8 @@ exact inputs, commands, result, and recovery owner.
 ## Inspect retained state
 
 When cleanup is safe, OSGK uses ordinary worktree removal and then deletes the
-merged local branch. Historical cleanup starts with an exact inventory. A local
+current change's merged local branch. Historical cleanup is a separate,
+explicitly invoked maintenance operation that starts with an exact inventory. A local
 container must be clean, contained, and merged into the selected target; a
 remote ref also needs authority, current inspection, and containment in the
 published default branch. `git worktree prune` only removes inspected stale
