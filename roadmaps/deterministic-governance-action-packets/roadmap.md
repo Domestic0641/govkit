@@ -102,13 +102,13 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 6. Make retained testing and evidence proportionate
 
-- **Status:** Active. Delivery awaiting Change Review.
+- **Status:** Active. Complete plan awaiting Plan Review.
 - **Change:** [`make-retained-testing-and-evidence-proportionate`](../../openspec/changes/make-retained-testing-and-evidence-proportionate/proposal.md)
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed. Apply that responsibility across the OSGK repository test suite and deliver justified cleanup wherever retained cost no longer earns distinct regression protection.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
 - **Dependencies and boundaries:** Depends on Items 5A, 5B, and 5C so its plan uses the corrected writing, minimum-sufficiency, and first-plan controls. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Use the packet's completed family inventory as evidence, but recheck current source and accepted contracts before changing a family. Repository-wide scope means every OSGK test family receives a proportionate retention decision; it does not require every family to change. Preserve tests whose safety, permission, privacy, migration, recovery, integration, platform, or release value earns their cost. Do not modify Dagster, repeat the completed proof-overbuild investigation, impose universal tiering or deletion, or add quotas, registries, classifiers, or orchestration.
 - **Primary real-use proof:** The delivered OSGK suite has a repository-wide family assessment and concrete cleanup, with before-and-after evidence showing what was retained, simplified, consolidated, slowed, or removed and why. A genuine plan or review keeps broad verification only where a named changed assumption or boundary requires it and reuses unaffected evidence elsewhere. Human Acceptance confirms that the cleanup is useful and preserves necessary protection.
-- **Next action:** `change-review make-retained-testing-and-evidence-proportionate`.
+- **Next action:** `change-execute make-retained-testing-and-evidence-proportionate` after Plan Review returns a stable plan and the owner authorizes execution.
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
 

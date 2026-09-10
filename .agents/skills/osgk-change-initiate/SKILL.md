@@ -188,12 +188,6 @@ execution authority or decide roadmap strategy.
 
 ## Authority gate and declaration
 
-When an Evidence and Acceptance Plan retains a materially expensive
-verification family or promotes decision apparatus into durable verification,
-require the testing standard's complete family account before the first plan
-is frozen. Keep ordinary cheap checks proportionate; do not introduce a
-registry, score, quota, or per-test form.
-
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
 planning paths, evidence, overlap, and planning authority are exact. Planning
 authority never authorizes implementation. Before mutation emit Governance's

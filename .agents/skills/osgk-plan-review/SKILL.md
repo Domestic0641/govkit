@@ -100,11 +100,6 @@ controlled scoring is selected, apply the shared
 Keep Plan Review's text to this review timing and consequence; the linked
 standard owns the specialist checks.
 
-For every materially expensive retained family or proposed apparatus
-promotion, independently challenge the testing standard's complete family
-account. Reject a broad rerun without a named affected shared risk or
-invalidated assumption, and require applicable evidence reuse instead.
-
 Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is
 read-only for planning and delivery and never authorizes execution.
