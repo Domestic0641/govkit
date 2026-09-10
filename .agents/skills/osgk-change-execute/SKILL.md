@@ -141,6 +141,10 @@ Paseo entry behavior only through that shared procedure.
    repository-level behavior. Retain exact-text tests only for stable
    machine-consumed interfaces; ordinary prose presence is not evidence of
    writing, procedure, judgment, or a governed event.
+   When current project test-family guidance exists, use it with the executable
+   inventory and update it when delivery changes family purpose, risk,
+   apparatus, trigger, limitation, or reconsideration condition. Keep file and
+   tier membership solely in the executable inventory.
    For an approved repository-wide verification cleanup, first make the shared
    rule and thin lifecycle invocations usable. Then reconcile every in-scope
    family against current source and accepted behavior, deliver justified

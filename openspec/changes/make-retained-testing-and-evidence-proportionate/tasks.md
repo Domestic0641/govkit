@@ -1,7 +1,7 @@
 ## 1. Establish the proportional-verification contract
 
-- [ ] 1.1 Correct the canonical rule and thin lifecycle consumers to name tests and supporting apparatus, account for combined lifecycle burden, constrain repository-shaped fixtures, distinguish machine-consumed text contracts from ordinary prose evidence, and consult maintained project family guidance when it exists.
-- [ ] 1.2 Implement the four corrected capability requirements and focused behavioral evidence, including maintained-guidance duties. Do not use prescribed-word or phrase-presence assertions to claim that prose, procedure, judgment, or a governed event complies; leave accepted-spec synchronization to Change Complete.
+- [x] 1.1 Correct the canonical rule and thin lifecycle consumers to name tests and supporting apparatus, account for combined lifecycle burden, constrain repository-shaped fixtures, distinguish machine-consumed text contracts from ordinary prose evidence, and consult maintained project family guidance when it exists.
+- [x] 1.2 Implement the four corrected capability requirements and focused behavioral evidence, including maintained-guidance duties. Do not use prescribed-word or phrase-presence assertions to claim that prose, procedure, judgment, or a governed event complies; leave accepted-spec synchronization to Change Complete.
 
 ## 2. Reconcile the current repository suite
 
@@ -16,7 +16,7 @@
 
 ## 4. Reconcile the delivered suite and evidence
 
-- [ ] 4.1 Update the explicit test inventory, maintained project testing guidance, supported test-command documentation, canonical rules, lifecycle consumers, and distributed copies to match the corrected family decisions without duplicating canonical guidance or executable membership.
-- [ ] 4.2 Correct the before-and-after family assessment and retention decisions, explicitly identifying removed prose-presence proof, retained machine-consumed text contracts, bounded repository apparatus, total burden, evidence reuse or invalidation, limitations, and the rationale promoted into current project guidance.
-- [ ] 4.3 Run strict OpenSpec validation, focused behavioral/inventory/documentation/distribution checks, `git diff --check`, and only the broader suite or release checks required by changed shared assumptions, test infrastructure, or integration boundaries.
-- [ ] 4.4 Create `docs/testing.md`, link it from `docs/README.md`, and verify by inspection that it gives future changes usable family purpose, risk, apparatus, trigger, limitation, and reconsideration guidance while leaving file and tier membership solely in `scripts/test-inventory.mjs`.
+- [x] 4.1 Update the explicit test inventory, maintained project testing guidance, supported test-command documentation, canonical rules, lifecycle consumers, and distributed copies to match the corrected family decisions without duplicating canonical guidance or executable membership.
+- [x] 4.2 Correct the before-and-after family assessment and retention decisions, explicitly identifying removed prose-presence proof, retained machine-consumed text contracts, bounded repository apparatus, total burden, evidence reuse or invalidation, limitations, and the rationale promoted into current project guidance.
+- [x] 4.3 Run strict OpenSpec validation, focused behavioral/inventory/documentation/distribution checks, `git diff --check`, and only the broader suite or release checks required by changed shared assumptions, test infrastructure, or integration boundaries.
+- [x] 4.4 Create `docs/testing.md`, link it from `docs/README.md`, and verify by inspection that it gives future changes usable family purpose, risk, apparatus, trigger, limitation, and reconsideration guidance while leaving file and tier membership solely in `scripts/test-inventory.mjs`.

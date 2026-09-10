@@ -198,6 +198,10 @@ only for stable machine-consumed interfaces; ordinary prose presence is not
 proof of writing, procedure, judgment, or a governed event. Keep ordinary
 cheap checks lightweight; do not introduce a registry, score, quota, or
 per-test form.
+When the project maintains current test-family guidance, consult it with the
+executable inventory. Prefer an existing family when it faithfully covers the
+risk, reject redundant cases justified only by family membership, and plan a
+guide update only when family meaning or apparatus changes.
 
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
 planning paths, evidence, overlap, and planning authority are exact. Planning

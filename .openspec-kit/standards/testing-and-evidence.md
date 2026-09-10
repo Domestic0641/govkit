@@ -111,6 +111,15 @@ record why that reuse remains valid. Family assessment is proportionate: it
 does not require a registry, score, quota, per-test form, universal tier, or
 that every family change.
 
+When a project maintains current test-family guidance, consult it with the
+executable inventory before proposing or changing tests. Use an existing
+family when it faithfully covers the risk, but do not treat family membership
+as justification for a redundant case. Keep current purpose, risk, apparatus,
+trigger, limitations, and reconsideration conditions in the project guide.
+Keep file and tier membership in the executable inventory rather than
+duplicating it. Update the guide when family meaning changes, not for every
+ordinary case added within an unchanged family.
+
 Retain a fixture tree or temporary or canary repository only when a named
 behavior genuinely depends on repository shape or lifecycle and a direct
 check, inline input, or existing bounded environment is not faithful. Examples

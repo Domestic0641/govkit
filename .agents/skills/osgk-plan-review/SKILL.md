@@ -110,6 +110,10 @@ governed event; exact-text tests are appropriate only for stable
 machine-consumed interfaces. Reject a broad rerun without a named affected
 shared risk or invalidated assumption, and require applicable evidence reuse
 instead.
+When current project test-family guidance exists, verify that the plan used it
+with the executable inventory. Challenge unnecessary new families or cases,
+and require a planned guide update when family purpose, risk, apparatus,
+trigger, limitation, or reconsideration condition changes.
 
 Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is

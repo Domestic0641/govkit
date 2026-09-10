@@ -187,6 +187,10 @@ with these exact values:
    after evidence is truthful, and retained or replacement checks preserve
    their named protection. Do not infer Human Acceptance or treat an inventory
    without delivered cleanup as completion.
+   When current project test-family guidance exists, verify by direct
+   inspection that it is usable, current, and coherent with the executable
+   inventory, and that it does not duplicate file or tier membership. Do not
+   use prescribed-word searches as proof of that qualitative judgment.
    For a selected controlled scored experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)
    and assess each evidence claim separately. The linked standard owns the

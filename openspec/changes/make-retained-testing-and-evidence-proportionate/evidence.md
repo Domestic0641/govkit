@@ -339,10 +339,11 @@ artifact and record inspection in lifecycle review and Human Acceptance.
 
 ### Current family oversight ledger
 
-This table is the single current rationale ledger for the 12 executable
-families. `scripts/test-inventory.mjs` remains the machine-consumed source for
-their tier membership; this table records why each family exists and when that
-decision should be revisited.
+This table records the execution-time rationale for the 12 executable
+families. The maintained current rationale is now in `docs/testing.md`, while
+`scripts/test-inventory.mjs` remains the machine-consumed source for file and
+tier membership. This historical table preserves what delivery assessed and
+why each decision was made at that point.
 
 | Family / tier | Purpose and protected risk | Scope, apparatus, and total burden | Decision and reconsideration |
 | --- | --- | --- | --- |
@@ -396,3 +397,36 @@ Automated evidence is limited to these machine-consumed behaviors. This
 record's explanation of why families were removed or retained is execution
 evidence for independent Change Review, not automated proof of its own
 quality. Human Acceptance 1 and 2 remain pending.
+
+## Maintained-guidance correction execution
+
+The owner-approved correction promoted the validated 12-family rationale into
+`docs/testing.md` and linked it from `docs/README.md`. The guide gives future
+changes one current admission path and records each family's purpose, credible
+risk, apparatus and total burden, trigger, limitation, and reconsideration
+condition. It deliberately omits file and tier membership; that executable
+mapping remains solely in `scripts/test-inventory.mjs`.
+
+The canonical Testing and Evidence rule and the four thin lifecycle consumers
+now require agents to consult the guide and inventory, prefer an existing
+family when it faithfully covers the risk, reject redundant cases justified
+only by family membership, and update the guide only when family meaning
+changes. This adds no registry, score, quota, per-test form, classifier, or
+automated prose-compliance check.
+
+The guide and inventory were reconciled by direct source inspection. Every one
+of the 12 inventory families has one guide account, the guide contains no test
+file paths or tier-membership table, and the prior family decisions and fixture
+limits remain unchanged. `./osgk-test` passed 12 of 12 cases in about 0.40
+seconds; the inventory reconciliation found all 12 current test files exactly
+once; strict OpenSpec validation and `git diff --check` passed. The earlier
+integration result remains applicable because this correction changes no test,
+inventory, runtime, fixture, production integration, or release surface: 100
+of 101 integration cases passed, with the same unrelated pre-existing
+`pi-release-binding-mismatch` limitation in `osgk-release-bundle`. Rerunning the
+whole integration tier would not test the documentation's qualitative
+adequacy, so that still-applicable result was reused rather than repeated.
+
+Guide usefulness and semantic coherence are review claims, not automated text
+contracts. Change Review inspects them directly, and Human Acceptance 2 remains
+the owner's decision.
