@@ -26,3 +26,55 @@
   `git diff --check` pass, and no new choice or blocking finding remains. The
   corrected plan is stable for resumed execution; Human Acceptance remains
   pending in Change Review.
+
+## Change Review configuration
+
+- Entry provenance: automatic handoff from Change Execute.
+- Coverage and rigor: new delivery, Focused.
+- Stage 1 mode: isolated, fresh-context, read-only.
+- Owner selection source: current owner Direction, `Sol low`.
+- Selected and requested configuration: `gpt-5.6-sol`, reasoning `low`.
+- Actual runtime identity: unavailable; the harness exposed no independent
+  runtime model or reasoning identity.
+- Reviewed checkpoint: `3e329b6180697e99daf3312c2d0cb0ee0b125442`.
+
+## Review Finding 1: Cleanup follows terminal merge-message finalization
+
+- Evidence: Change Complete step 12 finalizes the merge message with a verified
+  cleanup result, while step 13 performs cleanup. The design, governed-work
+  delta, and canonical Operations procedure require cleanup to finish first.
+- Assessment and disposition: blocking correctness defect; accepted as an
+  implementation-only correction.
+- Route: one bounded Change Execute correction, then return to this Change
+  Review.
+- Required resolution: perform successful cleanup before finalizing the still-
+  unpublished, dependency-free merge message; reverify its tree and parents;
+  add a focused ordering assertion.
+
+## Review Finding 2: Human Acceptance packet is incomplete
+
+- Evidence: task 4.3 and Human Acceptance 1 require concrete prompts from the
+  focused fixtures. The delivered evidence has outcome summaries but omits the
+  full requested observation, expected result, supporting observation, and
+  safe alternatives for publication, correction, acceptance continuation, and
+  recovery.
+- Assessment and disposition: blocking evidence defect; accepted as an
+  implementation-only evidence correction.
+- Route: include it in the same bounded Change Execute correction and return to
+  this Change Review.
+- Required resolution: complete the durable acceptance packet while leaving
+  presentation, response collection, inference, and acceptance recording in
+  Change Review.
+
+## Review Finding 3: Validation evidence is not reproducible enough
+
+- Evidence: the evidence record reports aggregate results but omits the exact
+  commands, reviewed checkpoint, and fixture-level observations needed to
+  reproduce the claims.
+- Assessment and disposition: evidence warning; accepted into the same bounded
+  correction because it directly supports acceptance readiness.
+- Route: Change Execute, then return to this Change Review.
+- Required resolution: record exact focused and full-suite commands, OpenSpec
+  validation and version, checkpoint, relevant observations, and the precise
+  environment limitation. The full-suite failure remains a limitation unless
+  independently resolved.
