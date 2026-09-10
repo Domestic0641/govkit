@@ -11,6 +11,8 @@
 - **Claim:** Supported within tested conditions.
 - **Check:** `node --test tests/external-governed-work.test.mjs`
 - **Result:** Passed 7 of 7 focused tests. Static assertions verified the two-result and missing-decision completion contract in Operations, the local consequence and canonical reference in all five consumers, and absence of copied shared criteria.
+- **Change Review correction:** Isolated Stage 1 found that the focused test did not read or assert the delta despite Task 3.1. The corrected test now also asserts the delta's routine no-retention result, substantial-retention result and locator, and missing-decision stop.
+- **Correction result:** Passed 7 of 7 focused tests after the added delta assertions.
 - **Limitation:** These static checks prove the written contract and ownership structure, not universal agent compliance or practical clarity.
 
 ## Automated Evidence 2: The distributed Kit and accepted OpenSpec delta remain valid
@@ -20,8 +22,11 @@
 - **Result:** Passed 2 of 2 tests. The changed standard and five skills remain within the declared Kit payload.
 - **Full regression check:** `node --test tests/*.test.mjs`
 - **Result:** Passed 232 of 232 tests with no failures, cancellations, skips, or todos.
+- **Correction rerun:** Passed 232 of 232 tests again with no failures, cancellations, skips, or todos.
 - **Strict OpenSpec validation:** `openspec validate require-external-advisory-preservation-decision --strict --json` passed.
+- **Correction validation:** Strict OpenSpec validation passed again after the focused-test and review-record correction.
 - **Whitespace validation:** `git diff --check` passed.
+- **Correction whitespace validation:** `git diff --check` passed.
 - **Delta applicability:** The implementation did not change the reviewed `governed-work` delta. Its complete accepted-scenario comparison and OpenSpec 1.8.0 applicability result remain unchanged from stable Plan Review.
 - **Limitation:** Distribution and regression checks establish repository consistency and the static written contract; they do not establish universal instruction-following behavior.
 

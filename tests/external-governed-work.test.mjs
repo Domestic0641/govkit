@@ -271,6 +271,10 @@ test('representative Git fixtures prove fast-forward safety and exact-ref verifi
 
 test('Operations owns faithful incorporation and conditional source preservation', async () => {
   const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  const delta = await readFile(
+    'openspec/changes/require-external-advisory-preservation-decision/specs/governed-work/spec.md',
+    'utf8',
+  );
   const packetSource = await readFile(
     'roadmaps/deterministic-governance-action-packets/references/2026-09-06-cli-experiment-preparation-external-advisory.md',
     'utf8',
@@ -283,6 +287,10 @@ test('Operations owns faithful incorporation and conditional source preservation
   assert.match(operations, /Record one of these two\s+results[\s\S]*include the packet locator in a retention result/);
   assert.match(operations, /remains incomplete[\s\S]*must not report durable incorporation complete until[\s\S]*result is recorded/);
   assert.doesNotMatch(operations, /fidelity score[\s\S]*SHALL calculate/i);
+
+  assert.match(delta, /normal owning records are sufficient[\s\S]*without creating a redundant permanent packet/);
+  assert.match(delta, /retains the complete packet[\s\S]*records that preservation result and locator/);
+  assert.match(delta, /Scenario: Preservation decision is absent[\s\S]*workflow remains incomplete until it records either/);
 
   assert.match(packetSource, /noncanonical and advisory/);
   assert.match(packetSource, /Original inspected repository checkpoint/);
