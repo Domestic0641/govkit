@@ -161,3 +161,44 @@ still leaves the next change's remote-base diff limited to its own work.
 - **Limitations:** Fixture API responses prove policy calculations and failure handling; the live command proves read-only discovery for this repository. They do not mutate a GitHub rule, perform a live PR merge, or guarantee future settings. GitHub remains the enforcement source at operation time, so Completion re-runs discovery immediately before integration.
 
 **Review result:** acceptance-ready with Human Acceptance 1 outstanding. The review does not treat the earlier `balanced` selection as acceptance and grants no migration, push, PR, merge, deletion, archive, or completion authority.
+
+## Post-review remote-selection correction
+
+The published external-handoff checkpoint exposed a mismatch between the
+accepted first-publication requirement and Operations' outbound-handoff
+procedure. Although repository `origin` was present and uniquely matched the
+qualified GitHub repository, the procedure stopped because the new branch had
+no branch-specific remote configuration. The owner directed that routine
+branches use the GitHub remote automatically.
+
+Operations now preserves configured-remote precedence and, when none is
+configured, automatically selects the sole compatible remote for the already-
+qualified repository and uses the same-named remote branch. Multiple or absent
+compatible destinations, differing endpoints, incomplete ref mappings, and
+other ambiguity still stop. This is an implementation-only correction of the
+existing `First publication has no upstream` scenario; it creates no new push,
+PR, merge, cleanup, or repository-setting authority.
+
+The previously issued external Stage 1 handoff remains bound to `2d5834c` and
+does not cover this successor correction. Any returned packet from that
+checkpoint must be treated as limited accordingly or replaced with a handoff
+for the corrected published checkpoint.
+
+The focused publication-policy suite passed 10/10, the repository fast tier
+passed 19/19, strict OpenSpec validation passed, and `git diff --check` passed.
+An initial attempt referenced a nonexistent `scripts/run-test-tier.mjs`; no
+product test ran or failed in that attempt, and the fast tier was then invoked
+from its canonical inventory in `scripts/test-inventory.mjs`.
+
+## Corrected Change Review result — automatic remote selection
+
+Change Review compared the successor directly with published checkpoint
+`2d5834c`. The correction implements the already accepted no-upstream
+scenario in both affected Operations procedures, preserves configured-remote
+precedence and every ambiguity stop, and adds focused structural coverage.
+No plan, cadence, permission, cleanup, PR, or GitHub-setting meaning changed.
+The focused suite passed 10/10, the fast tier passed 19/19, strict OpenSpec
+validation passed, and `git diff --check` passed. Review Finding 6 is resolved.
+The corrected delivery is acceptance-ready, with Human Acceptance 1 still
+outstanding; any external Stage 1 assessment must inspect the corrected
+successor rather than rely solely on `2d5834c`.

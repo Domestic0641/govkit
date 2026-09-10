@@ -49,3 +49,10 @@
 - **Finding:** The production resolver requested GitHub's active-rules endpoint once. Because that endpoint is paginated, a later page could contain a required-PR or linear-history rule and make a reported direct route unsafe.
 - **Disposition:** Accepted as a blocking implementation-only correction within task 6.1 and existing execution authority. Paginate and flatten the active-rule response and prove the command and combined result with an injected subprocess fixture.
 - **Resolution:** The GitHub reader now invokes `gh api --paginate --slurp` for active rules, flattens all pages, and leaves non-paginated repository and branch requests unchanged. The focused and fast reruns cover the correction.
+
+## Review Finding 6 — outbound handoff ignored the no-upstream fallback
+
+- **Source:** Owner direction after preparing the external Change Review handoff from published checkpoint `2d5834c`.
+- **Finding:** Operations required a branch-specific push remote for the outbound handoff even though the accepted change requirement already says first publication must automatically use the sole compatible repository remote and same-named remote branch when no upstream exists.
+- **Disposition:** Accepted as an implementation-only correction within the existing plan. It changes no publication authority or ambiguity stop.
+- **Resolution:** Outbound handoff and amendment-safety instructions now apply the plan's sole-compatible-remote fallback and ask the owner only when no unique compatible destination can be established. Focused structural proof covers both the automatic selection and same-named destination.

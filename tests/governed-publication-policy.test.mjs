@@ -146,6 +146,8 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
   }
   assert.match(operations, /exactly one\s+successor/u);
   assert.match(operations, /comparison base/u);
+  assert.match(operations, /automatically select the sole compatible remote/u);
+  assert.match(operations, /same-named remote branch/u);
 });
 
 test('a disposable remote proves integrated-base publication and eligible topic cleanup', async () => {

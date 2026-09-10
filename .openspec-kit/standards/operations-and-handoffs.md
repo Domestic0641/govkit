@@ -330,12 +330,15 @@ Immediately before returning an outbound handoff, perform this sequence:
    publication.
 2. Resolve the attached branch and one publishing remote using the existing
    precedence: `branch.<name>.pushRemote`, `remote.pushDefault`, then
-   `branch.<name>.remote`. Require one matching remote and branch, one fetch
-   URL, one push URL, identical fetch and push endpoints, and the complete
-   remote-head ref mapping. Differing endpoints are ambiguous even when they
-   are intended to represent the same repository. An absent, detached,
-   conflicting, or otherwise ambiguous destination stops before handoff
-   production.
+   `branch.<name>.remote`. If none is configured, inspect the repository
+   remotes and automatically select the sole compatible remote for the
+   already-qualified repository; use the same-named remote branch and do not
+   ask the owner to choose routine Git mechanics. Require one matching remote
+   and branch, one fetch URL, one push URL, identical fetch and push endpoints,
+   and the complete remote-head ref mapping. Differing endpoints are ambiguous
+   even when they are intended to represent the same repository. A detached,
+   conflicting, multiply compatible, absent-compatible, or otherwise
+   ambiguous destination stops before handoff production.
 3. Inspect the committed reachability that the update would expose. Fetch the
    selected remote when the topology permits it, enumerate commits not yet
    reachable from its mapped heads, and reject unintended, sensitive, or
@@ -553,7 +556,10 @@ authority grants no branch, push, merge, publication, or lifecycle effect.
 Immediately before amendment, capture the predecessor commit and intended tree.
 Resolve one publishing remote by this precedence: the current branch's
 `branch.<name>.pushRemote`, `remote.pushDefault`, then its
-`branch.<name>.remote`. A repository with no configured remote may proceed as
+`branch.<name>.remote`. If none is configured, inspect the repository remotes
+and automatically select the sole compatible remote for the already-qualified
+repository; use the same-named remote branch without asking the owner to choose
+routine Git mechanics. A repository with no compatible remote may proceed as
 local-only. Stop as ambiguous when more than one destination remains plausible,
 fetch and push endpoints differ, either endpoint has multiple URLs, the fetch
 refspec restricts or excludes remote heads, or the remote lacks the complete
