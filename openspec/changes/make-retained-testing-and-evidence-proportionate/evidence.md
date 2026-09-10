@@ -89,12 +89,12 @@ applicable after the final documentation-only wording correction.
 ## Automated Evidence 4: Source, specifications, and distribution remain coherent
 
 Focused rule, inventory, and consolidated-documentation tests passed. The
-inventory import reported 27 fast, 6 integration, and 33 unique files.
-`git diff --check` passed before final checkpoint preparation. Strict OpenSpec
-validation, distribution-boundary validation, and final inventory checks remain
-required before Change Review. The changed distributable sources are covered by
-the existing distribution root (`.openspec-kit/`) and custom-skill projection
-entry (`.agents/skills/osgk-*/`); no generated upstream skill was edited.
+final inventory import reports 26 fast, 7 integration, and 33 unique files.
+`git diff --check`, strict OpenSpec validation, focused distribution-boundary
+validation, and the final inventory check passed. The changed distributable
+sources are covered by the existing distribution root (`.openspec-kit/`) and
+custom-skill projection entry (`.agents/skills/osgk-*/`); no generated upstream
+skill was edited.
 
 ## Limitations and Human Acceptance preparation
 
@@ -105,3 +105,23 @@ Human Acceptance 1 remains the owner's decision that this cleanup is useful
 and preserves necessary protection. Human Acceptance 2 remains the owner's
 inspection of this plan's named broad-trigger/evidence-reuse decision after
 independent Change Review.
+
+## Change Review return: Review Finding 1 resolved
+
+The isolated Stage 1 review at `0b8480e` used the owner-selected
+`gpt-5.6-sol`, low-reasoning profile. The packet requested that pair; the
+actual runtime identity was not independently observable. It found one
+blocking evidence-record contradiction. Its bounded Execute correction at
+`327dea1` changed only the stale 27/6 and pending-check wording to the
+observed 26/7 final state. The focused contract, documentation, distribution,
+and inventory checks passed; strict OpenSpec validation and `git diff --check`
+passed. No accepted requirement, retained-family decision, test
+implementation, or Human Acceptance claim changed. Automated Evidence 1
+through 4 are supported within the recorded test conditions. Human Acceptance
+1 and 2 remain pending.
+
+Review communication rewrite reconciliation: the owner-facing review summary
+was rewritten to lead with the delivered cleanup, the resolved evidence
+finding, and the two remaining acceptance decisions. Required checkpoint,
+validation, limitation, and acceptance-boundary facts were retained. No
+protected-meaning ambiguity remained.
