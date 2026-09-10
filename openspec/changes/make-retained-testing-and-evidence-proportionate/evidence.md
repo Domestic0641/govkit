@@ -539,3 +539,48 @@ review reused prior integration evidence because this correction changes no
 runtime, test, tier, fixture, or integration behavior. Feedback Item 4 is
 resolved with no remaining delivery or evidence defect; Human Acceptance 1 and
 2 remain open.
+
+## Human Acceptance and release-binding correction
+
+The owner passed Human Acceptance 2. For Human Acceptance 1, the owner required
+the recurring `pi-release-binding-mismatch` test failure to be fixed or removed
+and stated that HA1 passes once it is fixed.
+
+The failing regression used fixed `v1.10.0` and `v1.10.1` predecessors but let
+`sourceCommit` default to the current branch `HEAD`. This branch contains later
+Pi-owned edits while its release identity remains `v1.10.1`, so the production
+guard correctly rejected it as a release candidate. That made the test depend
+on development-branch state rather than only on the three release-binding
+cases it intended to verify.
+
+The correction retains the production guard and binds the test's unchanged,
+changed-valid, and changed-invalid cases to immutable source commit `v1.10.1`.
+The regression can therefore fail only when release-binding behavior changes,
+while actual release construction still validates its selected source commit
+and rejects a real mismatched candidate. Verification results follow after the
+bounded correction run.
+
+`node --test tests/osgk-release-bundle.test.mjs` passed all 10 release cases.
+`./osgk-test --integration` passed all 98 integration cases, including the
+release-binding case that had failed on the current branch. Strict OpenSpec
+validation and `git diff --check` passed. The changed-valid and changed-invalid
+cases both remain: the former accepts the `v1.10.1` identity at its immutable
+source commit, and the latter still produces `pi-release-binding-mismatch` for
+an inconsistent `v2.0.0` candidate. The production release path is unchanged.
+
+## Human Acceptance results
+
+- **Human Acceptance 1:** Passed. The owner stated that HA1 passes once the
+  recurring environment- and Git-dependent release-binding failure is fixed.
+  The bounded correction removed that dependency, the focused release suite
+  passes 10 of 10, and the complete integration tier passes 98 of 98. The
+  retained release test still fails for a real inconsistent candidate.
+- **Human Acceptance 2:** Passed explicitly by the owner after reviewing the
+  shared rule, project testing guide, repository cleanup, and walkthrough.
+
+Context-integrated review of `2624be7` found no remaining implementation,
+evidence, or acceptance-readiness defect. The correction changes only the
+regression test's explicit historical source commit and preserves the
+production release guard. Both Human Acceptance requirements are satisfied;
+the reviewed delivery is ready for Change Complete when the owner authorizes
+that separate lifecycle action.

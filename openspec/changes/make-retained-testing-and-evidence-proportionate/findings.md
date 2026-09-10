@@ -98,3 +98,22 @@ shared setup and maintenance cost. Direct consumers use the same plain terms,
 and machine-consumed inventory identifiers remain unchanged. One awkward line
 wrap in the Change Review consumer was corrected within the same wording-only
 scope. No further finding remains.
+
+## Feedback Item 5: Release-binding regression depended on the current branch
+
+- **Source:** Owner assessment of Human Acceptance 1 after the completed documentation correction.
+- **Claim:** The recurring `pi-release-binding-mismatch` failure must be fixed or removed because ordinary tests should fail for a real product regression, not because the current development branch is not a release candidate.
+- **Evidence:** The regression case omitted `sourceCommit`, so `validatePiReleaseBinding` compared fixed predecessor tags with the current `HEAD`. Any unrelated Pi-owned development change made the supposedly passing historical case depend on the branch's unreleased plugin identity. The production release guard correctly rejected that state, but the test could not distinguish the intended fixed scenarios from current branch contents.
+- **Disposition:** Accepted as a blocking within-plan test defect. Keep the production release guard and bind the regression's unchanged, changed-valid, and changed-invalid cases to the immutable `v1.10.1` source commit.
+- **Acceptance:** Human Acceptance 2 passed explicitly. Human Acceptance 1 passes after this defect is corrected and verified, as directed by the owner.
+- **Status:** Resolved. Context-integrated review verified that the test now uses immutable historical inputs, continues exercising valid and invalid Pi-binding behavior, and leaves the production release guard unchanged. The focused release suite passes 10 of 10 and the complete integration tier passes 98 of 98.
+
+### Feedback Item 5 bounded review
+
+The correction at `2624be7` is limited to the test's explicit source commit and
+its execution evidence. The formerly passing case no longer treats the current
+development branch as an implicit release candidate. The same production
+validator still accepts the fixed changed-valid case and rejects the fixed
+changed-invalid case with `pi-release-binding-mismatch`. No product, release,
+Git, remote, or repository-environment behavior changed. No further finding
+remains.
