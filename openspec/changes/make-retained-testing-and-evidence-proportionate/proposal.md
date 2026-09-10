@@ -14,6 +14,7 @@ The owner confirmed the repository-wide cleanup requirement and approved the roa
 - Permit retained fixture trees and temporary or canary repositories only when they are the cheapest faithful way to exercise a named behavior or risk. Repository-shaped apparatus must protect repository-level behavior such as discovery, installation, upgrade, or recovery, and remain bounded to the necessary contents and lifecycle.
 - Treat an exact word, phrase, heading, or prose pattern as an automated-test contract only when a machine consumes that exact text or stable syntax. Finding ordinary prose in a document does not prove writing quality, procedural compliance, sound judgment, or that a governed event occurred; verify those claims through the actual artifact, behavior, record, or review.
 - Apply the new responsibility to every OSGK repository test family. Recheck the current suite and accepted contracts, record a proportionate family-level decision, and simplify, consolidate, re-tier, or remove tests where recurring cost no longer earns distinct protection.
+- Maintain one project-owned testing guide that explains each current family’s purpose, credible risk, apparatus and burden, execution trigger, limitations, and reconsideration condition. Future test changes must consult that guide and the executable inventory, prefer an existing family when it faithfully covers the risk, and update the guide when family meaning changes. The executable inventory remains the sole owner of file and tier membership; the guide is not a second registry.
 - Preserve risk-justified installation, upgrade, archive, release, privacy, recovery, platform, and integration coverage. Repository-wide assessment does not require every family to change.
 - Keep decision investigation, retained automated verification, and Human Acceptance separate. Add no test registry, quota, score, classifier, automatic deletion policy, or orchestration system.
 
@@ -25,10 +26,10 @@ None.
 
 ### Modified Capabilities
 
-- `change-initiation`: Require proposed tests and materially expensive retained families or apparatus promotions to receive a proportionate justification in the Evidence and Acceptance Plan.
-- `plan-review`: Independently challenge proposed-test proportionality, retained-family value, broad-rerun necessity, and reconsideration conditions before declaring a plan stable.
-- `change-execution`: Build approved tests proportionately, install the shared rule before applying it to the repository suite, and preserve named regression protection and truthful evidence.
-- `change-review`: Verify proportionate delivery, repository-wide application of the installed rule, concrete cleanup, before-and-after evidence, and justified retention without inferring Human Acceptance.
+- `change-initiation`: Require proposed tests and materially expensive retained families or apparatus promotions to receive a proportionate justification in the Evidence and Acceptance Plan, informed by current project testing guidance when it exists.
+- `plan-review`: Independently challenge proposed-test proportionality, retained-family value, family placement, broad-rerun necessity, and reconsideration conditions before declaring a plan stable.
+- `change-execution`: Build approved tests proportionately, maintain current project family guidance when its meaning changes, install the shared rule before applying it to the repository suite, and preserve named regression protection and truthful evidence.
+- `change-review`: Verify proportionate delivery, current guidance and inventory coherence, repository-wide application of the installed rule, concrete cleanup, before-and-after evidence, and justified retention without inferring Human Acceptance.
 
 ## Evidence and Acceptance Plan
 
@@ -41,8 +42,8 @@ None.
 
 #### Automated Evidence 2: Repository-wide OSGK family coverage is explicit
 
-- **Check:** Reconcile the current test inventory and all repository test files with the delivered family assessment and cleanup decisions.
-- **Expected result:** Every OSGK test family is covered exactly once by a current retention, simplification, consolidation, re-tiering, or removal decision, with no claim that every family must change.
+- **Check:** Reconcile the executable test inventory and all repository test files with the maintained project testing guide and delivered cleanup decisions.
+- **Expected result:** Every OSGK test family is covered exactly once by a current retention, simplification, consolidation, re-tiering, or removal decision; the guide explains current family meaning while the inventory alone owns file and tier membership.
 
 #### Automated Evidence 3: Cleanup preserves accepted protection
 
@@ -51,8 +52,8 @@ None.
 
 #### Automated Evidence 4: Source, specifications, and distribution remain coherent
 
-- **Check:** Run strict OpenSpec validation, focused standards/specification and inventory checks, distribution synchronization and validation, link checks, and `git diff --check`.
-- **Expected result:** Canonical rules, thin lifecycle invocations, accepted behavior deltas, test inventory, and distributed surfaces agree without new test-management machinery.
+- **Check:** Run strict OpenSpec validation, focused standards/specification and inventory checks, documentation and distribution validation, link checks, and `git diff --check`.
+- **Expected result:** Canonical rules, thin lifecycle invocations, accepted behavior deltas, maintained project testing guidance, executable inventory, and distributed surfaces agree without duplicate membership data or new test-management machinery.
 
 ### Human Acceptance
 
@@ -64,12 +65,12 @@ None.
 
 #### Human Acceptance 2: The repository cleanup demonstrates the shared rule in use
 
-- **Observation or decision:** Inspect this change's repository-wide family assessment, cleanup decisions, lifecycle application of the shared rule, and evidence for proposed, built, retained, simplified, consolidated, re-tiered, or removed tests and apparatus, including the treatment of fixtures, temporary or canary repositories, and prose-presence assertions.
+- **Observation or decision:** Inspect the maintained project testing guide, this change's repository-wide family assessment, cleanup decisions, lifecycle application of the shared rule, and evidence for proposed, built, retained, simplified, consolidated, re-tiered, or removed tests and apparatus, including the treatment of fixtures, temporary or canary repositories, and prose-presence assertions.
 - **Expected result:** The owner accepts that the installed shared rule and thin consumers produced useful proportional decisions across the current suite: broad verification remains only for a named changed assumption or boundary, unaffected evidence is reused without obscuring an important risk, and concrete cleanup preserves necessary protection.
 - **Timing:** After delivery and independent Change Review, before completion.
 
 ## Impact
 
-The planned implementation affects the canonical testing-and-evidence standard, thin Change Initiate, Plan Review, Change Execute, and Change Review instructions, the four corresponding accepted capabilities, directly affected documentation and distributed copies, the repository test inventory and test suite, and focused evidence for the new contracts. Exact family changes remain evidence-led delivery decisions within this approved repository-wide boundary. The correction specifically requires reassessment of fixtures, mocks, snapshots, harnesses, temporary or canary repositories, and tests whose only assertion is that ordinary prose contains prescribed wording.
+The planned implementation affects the canonical testing-and-evidence standard, thin Change Initiate, Plan Review, Change Execute, and Change Review instructions, the four corresponding accepted capabilities, `docs/testing.md` and its documentation-index entry, directly affected distributed copies, the repository test inventory and test suite, and focused evidence for the new contracts. Exact family changes remain evidence-led delivery decisions within this approved repository-wide boundary. The correction specifically requires reassessment of fixtures, mocks, snapshots, harnesses, temporary or canary repositories, and tests whose only assertion is that ordinary prose contains prescribed wording.
 
 Dagster and other repositories remain outside scope. The change does not weaken safety, permission, privacy, migration, recovery, integration, platform, or release proof; impose universal tiers or thresholds; or initiate Item 8.

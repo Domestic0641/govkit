@@ -11,7 +11,7 @@ OSGK currently keeps explicit fast and integration inventories in `scripts/test-
 - Put the complete proposed, built, and retained verification rule with the canonical testing-and-evidence owner and keep lifecycle consumers thin.
 - Reconcile every current OSGK test family against accepted behavior and current implementation.
 - Deliver useful cleanup with truthful before-and-after evidence while preserving necessary protection.
-- Leave a simple inventory and execution arrangement that maintainers can understand without a parallel test-governance system.
+- Leave a simple inventory, maintained family guide, and execution arrangement that maintainers can understand without a parallel test-governance system.
 
 **Non-Goals:**
 
@@ -52,6 +52,14 @@ An exact-text assertion is legitimate when the exact token, marker, command, fie
 
 Keep the existing fast/integration mechanism unless evidence shows that a smaller project-owned adjustment is needed. A family's trigger follows its risk: ordinary fast verification, affected-surface verification, intentional integration, release qualification, or real-use/Human Acceptance. Do not create a universal taxonomy or runtime policy in the reusable standard.
 
+### Keep current family rationale in one maintained project guide
+
+Create `docs/testing.md` as the human-readable oversight surface for current OSGK test families. For each family, explain its purpose, credible regression risk, apparatus and total burden, intentional trigger, known limitations, and reconsideration condition. A future change that proposes a test must consult this guide and `scripts/test-inventory.mjs`, decide whether an existing family faithfully covers the risk, and justify a new family or heavier apparatus when it does not. Existing family membership never makes a redundant case self-justifying.
+
+Keep file and tier membership solely in `scripts/test-inventory.mjs`; the guide links to that executable source instead of copying its mapping. Update the guide only when a family’s purpose, protected risk, apparatus, trigger, limitation, or reconsideration condition changes. Adding an ordinary case within an unchanged family does not require a new governance record. Change-local `evidence.md` remains the historical delivery record rather than the current oversight surface.
+
+The alternative was either to leave rationale only in historical change evidence or to create a formal registry. Historical evidence is hard for future agents to discover and becomes stale as the suite changes; a second registry would duplicate executable membership and add ceremony. One maintained guide plus the existing inventory supplies oversight without a database, score, or per-test approval system.
+
 ### Use the repository-wide cleanup as primary real-use proof
 
 The shared rule and thin lifecycle invocations must be usable before the family assessment begins. The assessment is an implementation task and durable evidence belongs in `evidence.md`, not a new registry. Capture the baseline inventory and meaningful cost signals before edits, then record how the rule determined retention and cleanup decisions and the resulting after-state. Run focused behavioral tests only for affected machine-consumed contracts and broaden only where the cleanup changes shared test infrastructure or an integration/release assumption. Change Review inspects the actual artifacts and decisions rather than treating an automated prose proxy as proof. This repository-wide application is the primary real-use proof that the rule can guide useful decisions; Human Acceptance remains a separate owner decision about that usefulness and preserved protection.
@@ -60,7 +68,8 @@ The shared rule and thin lifecycle invocations must be usable before the family 
 
 - **Canonical owner:** Update `.openspec-kit/standards/testing-and-evidence.md` for the reusable retained-family and broad-evidence rule.
 - **Direct consumers:** Update only the local timing, action, consequence, and canonical link in `.agents/skills/osgk-change-initiate/`, `osgk-plan-review/`, `osgk-change-execute/`, and `osgk-change-review/` where their existing text is insufficient.
-- **User-facing guidance:** Update `.openspec-kit/README.md`, `.openspec-kit/docs/README.md`, or test command documentation only if the delivered execution-tier or supported-command behavior changes. Do not add documentation merely to repeat the standard.
+- **Project testing guidance:** Create `docs/testing.md` for maintainers and future agents, link it from `docs/README.md`, and promote the validated current-family rationale from delivery evidence. Do not duplicate the inventory's file or tier mapping.
+- **User-facing kit guidance:** Update `.openspec-kit/README.md`, `.openspec-kit/docs/README.md`, or test command documentation only if the delivered execution-tier or supported-command behavior changes. Do not add documentation merely to repeat the standard.
 - **Distribution:** Reconcile every changed distributable source with `.openspec-kit/distribution.txt` and generated installed fixtures through the existing synchronization path.
 - **Proof:** Run focused ownership, link, documentation, distribution, and test-inventory checks plus strict OpenSpec validation. Use exact-text assertions only for stable machine-consumed contracts, and review the actual resulting text and records for owner and maintainer usability.
 
@@ -71,11 +80,12 @@ The shared rule and thin lifecycle invocations must be usable before the family 
 - **Family grouping could hide distinct mechanisms.** → Split a family decision where checks protect different claims or have different triggers; avoid per-test ceremony elsewhere.
 - **Before-and-after timing can vary by environment.** → Use runtime as one burden signal, preserve environment and command context, and avoid absolute performance claims unsupported by repeated evidence.
 - **Test changes can invalidate the proof used to assess them.** → Run affected checks after each coherent cleanup batch and broaden when shared test infrastructure or a covered boundary changes.
+- **A maintained guide can drift or become a second registry.** → Make lifecycle workflows consult and update it only when family meaning changes, keep executable membership solely in the inventory, and verify their semantic coherence by inspection rather than prose-presence tests.
 
 ## Migration Plan
 
 1. Implement the canonical proposed, built, and retained tests-and-verification rule and thin lifecycle invocations described by the four proposed contract deltas. Add focused behavioral evidence for stable machine-consumed contracts and use artifact or record inspection for prose and judgment claims; accepted-spec synchronization remains a Change Complete responsibility.
 2. Confirm the installed rule and thin invocations are usable, then capture the current suite inventory and proportionate family baseline through that rule.
 3. Apply coherent cleanup batches through the same rule, preserving or replacing named protection and updating inventory or test commands only when justified.
-4. Record how the rule produced the before-and-after decisions, run affected and risk-required broader verification, and reconcile distributable surfaces.
+4. Promote the validated current-family rationale into `docs/testing.md`, link it from the project documentation index, record how the rule produced the before-and-after decisions, run affected and risk-required broader verification, and reconcile distributable surfaces.
 5. If a cleanup batch weakens necessary protection, restore the last reviewed behavior through ordinary Git correction and retain the family pending better evidence. No data or external-system migration is involved.
