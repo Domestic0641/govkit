@@ -244,3 +244,36 @@ inventory. The family accounts use one repeated field order so maintainers can
 compare protection, alternatives, burden, triggers, and retirement conditions.
 Required limitations and risk-preserving triggers were retained. No protected-
 meaning ambiguity remained.
+
+## Bounded Change Review return at `043b3f7`
+
+Preflight treated the correction as `bounded`: the evidence, focused test, and
+maintainer guidance paths and their direct effects were exact; the stable plan,
+canonical rule, suite cleanup, inventory, execution tiers, roadmap meaning,
+and accepted specifications were unchanged. Context-integrated Stage 1
+verified Review Findings 1–3 against the correction and found no introduced or
+remaining material defect.
+
+Automated Evidence 1 is supported within the real plan/review conditions: the
+canonical rule and thin consumers remain structurally covered, while this
+change's initial incomplete family account and corrected complete account
+provide the promised nonconforming and conforming application. Automated
+Evidence 2 is supported within the current repository: all 33 files map once,
+and materially burdensome families now have complete proportionate accounts.
+Automated Evidence 3 is supported within the recorded execution conditions:
+consolidation and re-tiering are concrete, retained protection is named, and
+the record distinguishes inventory and burden observations from unmeasured
+speedup. Automated Evidence 4 remains supported within tested conditions.
+
+The bounded return passed 17 focused proportional, documentation, and
+distribution checks; strict OpenSpec validation; the 26/7/33 inventory and
+filesystem reconciliation; and `git diff --check`. Earlier 139-check fast and
+99-check integration results remain applicable because the correction did not
+change their implementations or tier membership. Human Acceptance 1 and 2
+remain pending and are not inferred.
+
+The current branch also contains successor commit `3f0c3d4`, which adds Astra
+reviewer support outside this change. It was not part of the delivery or
+bounded correction and is excluded from every Item 6 result above. Completion
+must preserve that explicit overlap boundary rather than treating the commit as
+reviewed Item 6 scope.
