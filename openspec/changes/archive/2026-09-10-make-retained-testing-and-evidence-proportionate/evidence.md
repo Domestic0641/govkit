@@ -584,3 +584,19 @@ regression test's explicit historical source commit and preserves the
 production release guard. Both Human Acceptance requirements are satisfied;
 the reviewed delivery is ready for Change Complete when the owner authorizes
 that separate lifecycle action.
+
+## Completion
+
+The owner explicitly authorized Change Complete after both Human Acceptance
+checks passed. The accepted clean checkpoint was
+`6f3600fda2d2530ee371502f436ab6c10e236161`; local `main` remained at its
+trusted base `61cf6735c245689c8f595a1eec382fdee6c3ea12`, so no changed-base decision
+was required.
+
+The exact OpenSpec archive transaction synchronized four added requirements—
+one each for Change Initiation, Plan Review, Change Execution, and Change
+Review—with no modified, removed, or renamed requirements. It archived the
+change as `2026-09-10-make-retained-testing-and-evidence-proportionate`.
+The roadmap transition marks Item 6 Done, repairs its link to this archive,
+makes dependent Item 8 Ready, and names Item 8 initiation as the next governed
+action. Publication and release remain outside this completion.

@@ -4,9 +4,10 @@
 
 - **Audience:** Governance Kit owners and maintainers who want the CLI to reduce repeated reconstruction and handoff drift without adding another governance system.
 - **Functional outcome:** Correct the few recurring OSGK behaviors that would make the CLI experiment harder to plan, understand, prove, or checkpoint, then run a small CLI experiment around the existing Plan Review workflow.
-- **Next usable state:** Initiate Item 6 when authorized, then use its
-  proportionate evidence plan to constrain the Item 8 CLI experiment. Items
-  5C and 7 are complete with their Human Acceptance limitations preserved.
+- **Next usable state:** Initiate Item 8 when authorized, using Item 6's
+  accepted proportionate evidence rules and repository cleanup to constrain
+  the CLI experiment. Items 5C and 7 retain their Human Acceptance
+  limitations.
 - **Terminal truth:** The CLI experiment either shows that a small wrapper can start existing Plan Review correctly, preserve its exact result, and support later Execute admission without creating authority, or it is narrowed or removed. It does not automatically authorize workflow decomposition or a general runtime.
 
 Preparation is intentionally bounded. The goal is to reach the CLI experiment quickly with less owner correction, not to perfect OSGK first.
@@ -102,13 +103,16 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 6. Make retained testing and evidence proportionate
 
-- **Status:** Active. Delivery awaiting Change Review.
-- **Change:** [`make-retained-testing-and-evidence-proportionate`](../../openspec/changes/make-retained-testing-and-evidence-proportionate/proposal.md)
+- **Status:** Done; delivery, review, Human Acceptance, and completion passed.
+- **Change:** [`make-retained-testing-and-evidence-proportionate`](../../openspec/changes/archive/2026-09-10-make-retained-testing-and-evidence-proportionate/proposal.md)
 - **Outcome:** Planning and review justify every materially expensive retained test family by the accepted behavior and credible regression it uniquely protects, why it is the cheapest faithful level, when it runs, and when it should be narrowed, consolidated, slowed, or removed. Apply that responsibility across the OSGK repository test suite and deliver justified cleanup wherever retained cost no longer earns distinct regression protection.
 - **Why here:** The safeguard must shape the CLI evidence plan before wrapper tests become a second product.
 - **Dependencies and boundaries:** Depends on Items 5A, 5B, and 5C so its plan uses the corrected writing, minimum-sufficiency, and first-plan controls. Adopts [`proportional-test-evidence-architecture`](../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md). Preserve the separation between decision investigation, retained automated verification, and Human Acceptance. Use the packet's completed family inventory as evidence, but recheck current source and accepted contracts before changing a family. Repository-wide scope means every OSGK test family receives a proportionate retention decision; it does not require every family to change. Preserve tests whose safety, permission, privacy, migration, recovery, integration, platform, or release value earns their cost. Do not modify Dagster, repeat the completed proof-overbuild investigation, impose universal tiering or deletion, or add quotas, registries, classifiers, or orchestration.
 - **Primary real-use proof:** The delivered OSGK suite has a repository-wide family assessment and concrete cleanup, with before-and-after evidence showing what was retained, simplified, consolidated, slowed, or removed and why. A genuine plan or review keeps broad verification only where a named changed assumption or boundary requires it and reuses unaffected evidence elsewhere. Human Acceptance confirms that the cleanup is useful and preserves necessary protection.
-- **Next action:** `change-review make-retained-testing-and-evidence-proportionate`.
+- **Completion result:** Four accepted lifecycle specifications now require
+  proportionate proposed and retained verification. The repository-wide test
+  assessment delivered concrete cleanup while preserving named protections;
+  both Human Acceptance checks passed.
 
 ### 7. Preserve reviewed checkpoints and trial isolated change work
 
@@ -128,7 +132,7 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ### 8. Wrap the existing Plan Review workflow in the first CLI experiment
 
-- **Status:** Proposed.
+- **Status:** Ready.
 - **Outcome:** A small start operation helps an agent enter the existing Plan Review with the current governed work, workflow, authority limits, exact target and checkpoint, relevant predecessor evidence, canonical instructions, verified facts, required result, and completion instructions. Completion retains the exact result, validates only mechanical properties, and binds it to the exact target/checkpoint and existing review record.
 - **Why last:** Items 4–7 directly constrain the experiment's communication, scope, proof, and checkpoint design. Other desirable improvements do not block it.
 - **Dependencies and boundaries:** Depends on Items 4–7, including Items 5A–5C, only to the extent their accepted results affect this experiment. The existing written Plan Review remains authoritative and may require inspection beyond supplied facts. Typed fields do not turn semantic judgments into machine truth. A later Execute pilot may treat an applicable completed review plus current owner execution authority as a candidate for its normal gate; review or repository evidence alone never grants execution authority. Preserve exact results with the smallest repository-local or invocation-local mechanism. Do not build a lifecycle database, workflow engine, orchestration service, task registry, DSL, rule database, result broker, or universal receipt system.
@@ -136,12 +140,13 @@ The linked [architecture brief](architecture-brief.md) preserves why the earlier
 
 ## Concurrency and dependency order
 
-Items 4, 5, 5A, 5B, 5C, and 7 are complete. Item 5C completed with both Human
+Items 4, 5, 5A, 5B, 5C, 6, and 7 are complete. Item 5C completed with both Human
 Acceptance decisions waived and preserved limitations; its accepted-owner
 delta-reconciliation failure remains advisory input to a separate improvement.
 Item 7 completed with Human Acceptance 1 waived and Human Acceptance 2 passed.
-Item 6 is the one Ready successor. Item 8 remains Proposed and follows the
-accepted preparation that materially affects it.
+Item 6 completed with both Human Acceptance checks passed. Item 8 is the one
+Ready successor and follows the accepted preparation that materially affects
+it.
 
 This roadmap is not a repository lock. Overlapping changes remain sequenced through ordinary overlap checks. Separate work does not gain independent value merely because it has its own change.
 
@@ -207,7 +212,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is `change-initiate` for Item 6 when the owner authorizes
-it. Items 5C and 7 are Done and archived. Item 8 remains Proposed. This pointer
-grants no Item 6 planning, Item 8 initiation, publication, release, or unrelated
-authority.
+The exact next action is `change-initiate` for Item 8 when the owner authorizes
+it. Items 5C, 6, and 7 are Done and archived. This pointer grants no Item 8
+initiation, publication, release, or unrelated authority.
