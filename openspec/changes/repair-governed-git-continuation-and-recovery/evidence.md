@@ -86,7 +86,11 @@ the environment preparation.
 
 ## Human Acceptance 1: Routine continuation is understandable and needs no artificial approval
 
-Prepared for Change Review presentation; owner response remains pending.
+Presented in Change Review. On 2026-09-10, the owner responded “HA pass and
+complete,” explicitly accepting the four prompts below as clear and acceptable.
+This acceptance covers understandability only; it does not grant publication,
+integration, cleanup, or other Completion effects beyond the separately
+requested completion route.
 
 1. **Publication:** The fixture kept a local checkpoint unpublished until a
    remote consumer was named and refused a destination when the remote mapping
