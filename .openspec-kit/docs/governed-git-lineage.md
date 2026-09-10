@@ -10,9 +10,10 @@ routine Git commands.
 Meaningful checkpoints are never rewritten. Before anyone substantively
 reviews, publishes, references, accepts, hands off, or depends on a working
 commit, a narrowly safe local correction may amend it. After reliance, the
-commit stays inspectable and corrections form one linked successor. A later
-no-fast-forward merge preserves both commits even after the temporary branch
-name is deleted.
+commit stays inspectable and each coherent correction or acceptance batch forms
+one linked successor. A local review preserves identity but does not by itself
+mean another machine needs the commit. A later no-fast-forward merge preserves
+all of those commits even after the temporary branch name is deleted.
 
 ## What happens during a change
 
@@ -23,9 +24,15 @@ there safely, the agent prepares the workspace and returns one exact handoff for
 a fresh session; you do not reconstruct the Git state. Plan Review, Update,
 Execute, and Change Review rediscover and reuse that branch rather than trusting
 a copied status label or creating phase-specific branches. Completion creates
-its authorized descendant, verifies an explicit merge boundary into the
-qualified target, and removes local temporary state only when every cleanliness
-and reachability check passes.
+its authorized descendant, verifies incoming links and post-archive consumers
+before the active path retires, then verifies an explicit merge boundary into
+the qualified target. Necessary recovery work must be in that descendant or
+remain clearly retained recovery state. The merge itself is the terminal record:
+while it is still safe and unpublished, its message may be finalized with
+verified integration and cleanup facts without changing its tree or parents.
+Completion never adds a later change-specific commit to the integration branch,
+and removes local temporary state only when every cleanliness and reachability
+check passes.
 
 The Governance footer reports `Branch: <name>`. For detached work it reports
 `none (detached HEAD at <commit>)`; outside Git it reports `not applicable
@@ -69,12 +76,15 @@ credentials or authorize an otherwise unapproved push. The recommendation is
 not an automatic default.
 
 `local-only` keeps the branch on one machine. `publish-on-reliance` keeps
-speculative work local, then pushes the exact same-named ref before
-cross-machine review or handoff, pull-request use, remote-cited evidence,
-downstream reliance, or remote integration. `pull-request` adds the repository's
-review and merge policy. Each push verifies the expected predecessor and exact
-remote tip; successors are published without rewriting predecessors. Divergence
-stops for a decision. Publication, pull requests, settings, merging, and remote
+speculative work local, then pushes the exact same-named ref only when another
+environment needs it—for cross-machine review or handoff, pull-request use,
+remote-cited evidence, downstream reliance, or remote integration.
+`pull-request` adds the repository's review and merge policy. First publication
+finds one compatible repository remote and matching destination even if the
+branch has no upstream tracking configuration; ambiguity stops rather than
+asking you to translate Git settings. Each push verifies the expected
+predecessor and exact remote tip; successors are published without rewriting
+predecessors. Publication, pull requests, settings, merging, and remote
 deletion are separate authorized effects.
 
 Git and OpenSpec provide current branch, workspace, and lifecycle state. The

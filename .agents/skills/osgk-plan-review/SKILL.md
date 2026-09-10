@@ -122,11 +122,12 @@ with these exact values:
    bound branch, trusted base, current tip, worktree identity, and cleanliness
    before fixing the review baseline; repeat those facts before final handoff
    and stop rather than create or move a workspace when they conflict. Then independently apply the planning
-   standard's [complete-plan check](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
+   standard's [complete-plan readiness result](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
    to the actual schema-reported artifacts and full CLI-tracked task ledger
    before substantive assessment, rigor selection, or isolated reviewer
    dispatch. Block stability, acceptance preview, rigor selection, and
-   dispatch when the shared check fails. An incomplete first plan returns to
+   reviewer configuration, packet freeze, and dispatch when the shared result
+   fails. An incomplete first plan returns to
    Change Initiate; a defect in an already complete plan routes through Change
    Update. The optional Governance Qualification report is advice only; do not
    require it or use it as a gate. Verify the target-specific review baseline

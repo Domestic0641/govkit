@@ -35,6 +35,8 @@ test('first-plan reconciliation precedes freeze, review rigor, and isolated disp
   assert.match(planning, /archive-applicability protocol/u);
   assert.match(planning, /CLI-reported tracked checkbox, including nested tasks/u);
   assert.match(planning, /independent review, finding disposition, Human Acceptance,[\s\S]*roadmap transitions out of the delivery ledger/u);
+  assert.match(planning, /requesting, inferring, or recording the owner's Human Acceptance/u);
+  assert.match(planning, /execution may still prepare the concrete prompts and evidence/u);
   assert.match(operations, /## Verify delta archive applicability/u);
 
   assert.match(initiate, /Immediately before checkpointing[\s\S]*actual schema-reported artifacts[\s\S]*full CLI-tracked task ledger/u);
@@ -42,7 +44,7 @@ test('first-plan reconciliation precedes freeze, review rigor, and isolated disp
 
   const preflight = review.match(/## Preflight and Stage 1[\s\S]*?(?=\n## Stage 2)/u)?.[0] ?? '';
   assert.match(preflight, /actual schema-reported artifacts[\s\S]*before substantive assessment, rigor selection, or isolated reviewer\s+dispatch/u);
-  assert.match(preflight, /Block stability, acceptance preview, rigor selection, and\s+dispatch when the shared check fails/u);
+  assert.match(preflight, /Block stability, acceptance preview, rigor selection, and\s+reviewer configuration, packet freeze, and dispatch when the shared result\s+fails/u);
   assert.match(preflight, /incomplete first plan returns to\s+Change Initiate[\s\S]*already complete plan routes through Change\s+Update/u);
 });
 

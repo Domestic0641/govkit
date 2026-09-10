@@ -263,6 +263,22 @@ required artifact set, artifact paths and dependencies, action context, and
 it must not guess paths or replace Status with a Markdown parser. Stop when
 OpenSpec reports incomplete planning or a required artifact cannot be resolved.
 
+Record one **complete-plan readiness result** with the schema-reported
+artifacts and task ledger inspected, canonical section placement, stable
+evidence labels, delta-applicability result, delivery-task coherence result,
+and either `ready` or the exact failure route. This is the shared result
+consumed by Change Initiate and Plan Review; it is an observable reconciliation,
+not a claim that a static check enforces every future agent judgment.
+
+When a plan states the specification result of its proposed delta operations,
+compare that result with the actual accepted requirements, their complete
+scenarios, and the proposed operations before recording readiness. Include any
+planned removal of duplicate scenarios and record every visible omission or
+contradiction in the failure result. A later lifecycle phase may apply the
+reviewed operation, but it must not be the first phase to discover a
+discrepancy already visible in those planning sources. Do not require planning
+to predict results that depend on implementation or runtime state.
+
 Reconcile every required governance object exactly once in its schema-reported
 canonical artifact. Inspect the actual readable proposal and design rather
 than accepting artifact existence, a shorthand label, a summary, or a copy in
@@ -292,20 +308,26 @@ separate tasks or selective subtasks; retain a parent checkbox only for real
 integration or closure work. Keep a flat task when it is already coherent,
 and keep independent review, finding disposition, Human Acceptance,
 completion, archive, and roadmap transitions out of the delivery ledger. This
-rule imposes no fixed hierarchy, task size, or task count.
+excludes requesting, inferring, or recording the owner's Human Acceptance;
+execution may still prepare the concrete prompts and evidence that Change
+Review will present. This rule imposes no fixed hierarchy, task size, or task
+count.
 
 The [OpenSpec integration guide](../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy)
 explains how to use Status and schema-reported paths. The [documentation
 standard](documentation.md#record-the-documentation-plan) owns
 the Documentation Plan. The [testing and evidence
 standard](testing-and-evidence.md#observable-evidence-and-completion) owns the
-Evidence and Acceptance Plan. Change Initiate performs this reconciliation
-immediately before its first-plan checkpoint. Plan Review repeats it
-independently before substantive assessment, rigor selection, or isolated
-Stage 1 packet dispatch. A producer failure leaves the first plan incomplete
-under Change Initiate; a defect found after a complete plan exists routes
-through Change Update. The Governance Qualification report may help as
-optional advice, but neither workflow requires it or treats it as a gate.
+Evidence and Acceptance Plan. Change Initiate records this readiness result
+immediately before its first-plan checkpoint. Plan Review independently records
+the same result before substantive assessment, rigor selection, reviewer
+configuration, packet freeze, or isolated Stage 1 dispatch. A producer failure
+leaves the first plan incomplete under Change Initiate; a defect found after a
+complete plan exists routes through Change Update. An internally correctable
+failure records its observation and repeats the appropriate preflight after
+correction rather than becoming an owner-facing decision. The Governance
+Qualification report may help as optional advice, but neither workflow requires
+it or treats it as a gate.
 
 ## Preserve the confirmed outcome through delivery
 
