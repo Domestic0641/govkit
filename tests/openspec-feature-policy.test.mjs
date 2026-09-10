@@ -1,31 +1,18 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp as makeTemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import test from 'node:test';
+import test, { after } from 'node:test';
 import { resolveExecutable, run } from '../.openspec-kit/bin/openspec-preflight.mjs';
 
 const openspecExecutable = await resolveExecutable('openspec');
-
-const skills = {
-  initiate: '.agents/skills/osgk-change-initiate/SKILL.md',
-  planReview: '.agents/skills/osgk-plan-review/SKILL.md',
-  update: '.agents/skills/osgk-change-update/SKILL.md',
-  execute: '.agents/skills/osgk-change-execute/SKILL.md',
-  changeReview: '.agents/skills/osgk-change-review/SKILL.md',
-  complete: '.agents/skills/osgk-change-complete/SKILL.md'
+const tempRoots = new Set();
+const mkdtemp = async (...args) => {
+  const root = await makeTemp(...args);
+  tempRoots.add(root);
+  return root;
 };
-
-test('lifecycle owners preserve the reviewed feature-policy chain', async () => {
-  const text = Object.fromEntries(await Promise.all(Object.entries(skills).map(async ([name, path]) => [name, await readFile(path, 'utf8')])));
-  assert.match(text.initiate, /Set `skip_specs: true` only when the outcome preserves every\s+accepted behavior contract/);
-  assert.match(text.planReview, /Verify the plan's `skip_specs` classification against accepted behavior/);
-  assert.match(text.update, /Reassess `skip_specs` after every complete-plan correction/);
-  assert.match(text.execute, /compare actual behavior with the reviewed\r?\n   `skip_specs` classification/);
-  assert.match(text.changeReview, /compare delivered behavior with the `skip_specs`\r?\n   classification approved by the latest valid Plan Review/);
-  assert.match(text.complete, /`retire_capabilities: true` is consumed only for an\r?\n  explicitly planned and accepted retirement/);
-  for (const value of Object.values(text)) assert.doesNotMatch(value, /readdir.*tasks|glob.*specs|top-level task parser/i);
-});
+after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 
 test('isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss', async () => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-feature-policy-'));

@@ -22,3 +22,4 @@ of that same roadmap; they are not reviews of separate roadmap collections.
 - [Improvement portfolio reconciliation](2026-09-01-improvement-portfolio-reconciliation-review.md)
 - [Prior improvement-portfolio baseline](2026-09-06-improvement-portfolio-reconciliation-baseline.md)
 - [Same-context rewrite and Item 5B roadmap review](2026-09-08-item-5b-roadmap-review.md) — preserved intact at the CLI optimization portfolio Authoring checkpoint.
+- [Item 5C planning pointer review](2026-09-10-item-5c-planning-pointer-review.md) — preserved before Item 6's repository-wide cleanup correction.

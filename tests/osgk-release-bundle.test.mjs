@@ -124,12 +124,12 @@ test('prompted and explicit candidates propagate the canonical predecessor ident
   assert.equal(SUPPORTED_COMPATIBILITY_TAGS.includes(selection.predecessor.tag), false);
 });
 
-test('current release builder enforces Pi surface identity only when that surface changed', () => {
+test('release builder enforces Pi surface identity only when that surface changed', () => {
   const v1101 = execFileSync('git', ['rev-parse', 'v1.10.1^{commit}'], { encoding: 'utf8' }).trim();
   const v1100 = execFileSync('git', ['rev-parse', 'v1.10.0^{commit}'], { encoding: 'utf8' }).trim();
-  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.1', predecessorCommit: v1101, candidateTag: 'v1.10.2' }).changed, false);
-  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v1.10.1' }).changed, true);
-  assert.throws(() => validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v2.0.0' }), /pi-release-binding-mismatch/u);
+  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.1', predecessorCommit: v1101, candidateTag: 'v1.10.2', sourceCommit: v1101 }).changed, false);
+  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v1.10.1', sourceCommit: v1101 }).changed, true);
+  assert.throws(() => validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v2.0.0', sourceCommit: v1101 }), /pi-release-binding-mismatch/u);
 });
 
 test('release builder rejects invalid predecessor identities before writing a bundle', async () => {

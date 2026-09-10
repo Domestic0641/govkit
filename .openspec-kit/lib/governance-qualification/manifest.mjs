@@ -55,7 +55,7 @@ export function validateManifest(value) {
   if(!value.failureMapping||typeof value.failureMapping!=='object'||Object.keys(value.failureMapping).length!==7)valueError('failureMapping');
   for(const [condition,mapping] of Object.entries(value.failureMapping)){if(!mapping||!classes.includes(mapping.class)||typeof mapping.attentionRequired!=='boolean'||![0,1].includes(mapping.exit))valueError(`failureMapping.${condition}`);}
   objectExact(value.supportedReviewers, ['models','reasoning','source'], 'supportedReviewers');
-  if(JSON.stringify(value.supportedReviewers.models)!==JSON.stringify(['gpt-5.6-luna','gpt-5.6-terra','gpt-5.6-sol'])||JSON.stringify(value.supportedReviewers.reasoning)!==JSON.stringify(['low','medium','high','xhigh','max'])||typeof value.supportedReviewers.source!=='string')throw new Error('unsupported reviewer contract');
+  if(JSON.stringify(value.supportedReviewers.models)!==JSON.stringify(['gpt-5.6-luna','gpt-5.6-terra','gpt-5.6-sol','gpt-6-astra'])||JSON.stringify(value.supportedReviewers.reasoning)!==JSON.stringify(['low','medium','high','xhigh','max'])||typeof value.supportedReviewers.source!=='string')throw new Error('unsupported reviewer contract');
   objectExact(value.publicFields,inventory.map(item=>item[1]),'publicFields');
   for(const [field,definition] of Object.entries(value.publicFields)){objectExact(definition,['valueSchema','inputs'],`publicFields.${field}`);if(typeof definition.valueSchema!=='string'||!definition.valueSchema||!stringArray(definition.inputs))valueError(`publicFields.${field}`);}
   if (!Array.isArray(value.rules) || value.rules.length === 0) throw new Error('rules must be a non-empty array');

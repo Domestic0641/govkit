@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
-import { access, cp, mkdir, mkdtemp, readFile, symlink, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, mkdtemp as makeTemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import test from 'node:test';
+import test, { after } from 'node:test';
+
+const tempRoots = new Set();
+const mkdtemp = async (...args) => {
+  const root = await makeTemp(...args);
+  tempRoots.add(root);
+  return root;
+};
+after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 
 const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
 const packageManifest = JSON.parse(await readFile('package.json', 'utf8'));
@@ -102,7 +110,7 @@ test('Pi isolated-review adapter fixes provider, tools, session, timeout, and ro
 });
 
 test('Pi exposes only the canonical Stage 1 selector matrix', () => {
-  assert.match(source, /STAGE_1_MODELS = \["gpt-5\.6-luna", "gpt-5\.6-terra", "gpt-5\.6-sol"\]/u);
+  assert.match(source, /STAGE_1_MODELS = \["gpt-5\.6-luna", "gpt-5\.6-terra", "gpt-5\.6-sol", "gpt-6-astra"\]/u);
   assert.match(source, /STAGE_1_REASONING = \["low", "medium", "high", "xhigh"\]/u);
   assert.doesNotMatch(source, /const FRESH_READER/u);
   assert.doesNotMatch(source, /Fresh Reader|fresh-reader/u);
@@ -196,8 +204,8 @@ test('adapter executes AuthCheck presence and absence known answers', async () =
   await assert.rejects(() => harness({ auth: null }).execute(), /required-provider-unavailable/u);
 });
 
-test('adapter deterministically accepts all twelve canonical Stage 1 pairs', async () => {
-  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol']) for (const reasoning of ['low', 'medium', 'high', 'xhigh']) {
+test('adapter deterministically accepts all sixteen canonical Stage 1 pairs', async () => {
+  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-astra']) for (const reasoning of ['low', 'medium', 'high', 'xhigh']) {
     const runtime = harness();
     const result = await runtime.invoke({ profile: 'stage-1-reviewer', model, reasoning });
     assert.equal(result.details.requested.model, model);

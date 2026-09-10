@@ -10,6 +10,25 @@ Documentation under `docs/` is for maintainers of this source repository.
 Documentation for people using OSGK in their projects belongs under
 `.openspec-kit/`; begin with the [installed Kit overview](../.openspec-kit/README.md).
 
+## Run source tests
+
+Run `./osgk-test` for the fast deterministic suite used during ordinary local
+changes. Run `./osgk-test --integration` separately when a change affects
+process suppliers, executable or platform behavior, prepared package/runtime
+integration, installation, upgrade, archive, release, or the test inventory
+and tier boundary itself. The integration option runs the intentional
+integration tier only; it does not include the fast tier. Run both commands
+for release qualification and whenever a named shared risk spans both tiers.
+
+The explicit file-to-tier mapping lives in
+[`scripts/test-inventory.mjs`](../scripts/test-inventory.mjs). Keep each current
+`tests/*.test.mjs` file in exactly one tier, and choose its tier from the risk
+and faithful execution trigger rather than runtime alone.
+
+Before adding, expanding, re-tiering, or retiring tests, use the maintained
+[test-group guide](testing.md) to assess accepted behavior, regression risk,
+apparatus burden, triggers, limitations, and reconsideration conditions.
+
 ## Maintain this repository
 
 | Need | Start here |
@@ -18,6 +37,7 @@ Documentation for people using OSGK in their projects belongs under
 | Distinguish generated upstream OpenSpec integration from custom kit workflows | [Generated OpenSpec integration in `.agents/skills/openspec-*/`](../README.md#generated-openspec-integration) |
 | Maintain the exact OpenSpec runtime, generation, and compatibility contract | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Build and verify an exact release candidate | [Release-readiness commands](release-readiness.md) |
+| Add, change, assess, or retire repository tests | [Test groups and proportional maintenance](testing.md) |
 | Give an agent kit-source maintenance context, then enter reusable governance | [Root AGENTS.md](../AGENTS.md) |
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Review the completed V1 strategy | [Archived OpenSpec Governance Kit v1 roadmap](../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md) |

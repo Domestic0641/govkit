@@ -100,6 +100,22 @@ controlled scoring is selected, apply the shared
 Keep Plan Review's text to this review timing and consequence; the linked
 standard owns the specialist checks.
 
+Independently challenge proposed tests and supporting apparatus against the
+testing standard's proportional tests-and-verification rule. For every
+materially expensive retained group of tests or proposed apparatus promotion,
+challenge the complete lifecycle-burden account. Require repository-shaped
+fixtures to protect a named repository-level behavior and remain bounded.
+Reject ordinary prose presence as proof of writing, procedure, judgment, or a
+governed event; exact-text tests are appropriate only for stable
+machine-consumed interfaces. Reject a broad rerun without a named affected
+shared risk or invalidated assumption, and require applicable evidence reuse
+instead.
+Verify that the shared rule's proportional guidance threshold was applied.
+When guidance exists or is required, verify that the plan uses or creates it
+with the executable inventory. Challenge unnecessary new groups or cases and
+require a planned guide update when a group's purpose, risk, apparatus,
+trigger, limitation, or reconsideration condition changes.
+
 Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is
 read-only for planning and delivery and never authorizes execution.

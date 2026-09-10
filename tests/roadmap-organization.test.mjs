@@ -49,37 +49,6 @@ test('active roadmaps are self-contained collections', async () => {
   await assert.rejects(stat(path.join(roadmaps, 'reviews')), { code: 'ENOENT' });
 });
 
-test('roadmap standard owns collection topology and intact archival', async () => {
-  const standard = await readFile(
-    path.join(root, '.openspec-kit/standards/roadmaps.md'),
-    'utf8',
-  );
-  const roadmapSkill = await readFile(
-    path.join(root, '.agents/skills/osgk-roadmap-develop/SKILL.md'),
-    'utf8',
-  );
-  const completeSkill = await readFile(
-    path.join(root, '.agents/skills/osgk-change-complete/SKILL.md'),
-    'utf8',
-  );
-
-  assert.match(standard, /roadmaps\/<roadmap-name>\//);
-  assert.match(standard, /`roadmap\.md` for the canonical strategy/);
-  assert.match(standard, /`review\.md` for the current dedicated review record/);
-  assert.match(standard, /^### Archive one roadmap collection intact$/m);
-  assert.match(standard, /Stop when\s+ownership is ambiguous/);
-  assert.match(standard, /destination exists/);
-  assert.match(standard, /Do not merge or overwrite a collection/);
-  assert.match(standard, /exact active source no longer\s+exists/);
-  assert.match(standard, /unrelated collections\s+are unchanged/);
-  assert.match(standard, /Do not delete residual material/);
-
-  for (const consumer of [roadmapSkill, completeSkill]) {
-    assert.match(consumer, /roadmap\s+standard's complete\s+intact-collection archive procedure/);
-    assert.doesNotMatch(consumer, /^### Archive one roadmap collection intact$/m);
-  }
-});
-
 test('roadmap-owned review and reference history remains with its collection', async () => {
   const active = path.join(roadmaps, 'deterministic-governance-action-packets');
   const activeReferences = await readdir(path.join(active, 'references'));

@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp as makeTemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import test from 'node:test';
+import test, { after } from 'node:test';
+
+const tempRoots = new Set();
+const mkdtemp = async (...args) => {
+  const root = await makeTemp(...args);
+  tempRoots.add(root);
+  return root;
+};
+after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
 import { loadManifest, stableJson, validateManifest, validateSourceAnchors } from '../.openspec-kit/lib/governance-qualification/manifest.mjs';
 import { qualify, serializeReport } from '../.openspec-kit/lib/governance-qualification/report.mjs';
 
@@ -40,6 +48,7 @@ test('missing planning object and incomplete planning are deterministic blockers
 test('supported, unsupported, malformed, and ambiguous reviewer configurations are exact', async () => {
   for (const [reviewer,status,cls] of [
     ['- **Isolated Stage 1 reviewer:** gpt-5.6-sol, reasoning medium','supported','fact'],
+    ['- **Isolated Stage 1 reviewer:** gpt-6-astra, reasoning xhigh','supported','fact'],
     ['- **Isolated Stage 1 reviewer:** future-model, reasoning medium','invalid','deterministic_blocker'],
     ['- **Isolated Stage 1 reviewer:** malformed','invalid','deterministic_blocker'],
     ['- **Isolated Stage 1 reviewer:** gpt-5.6-sol, reasoning medium\n- **Isolated Stage 1 reviewer:** gpt-5.6-terra, reasoning low','invalid','deterministic_blocker']]) {
@@ -100,34 +109,6 @@ test('generated projections are stable and check mode rejects drift', async () =
   const catalog='.openspec-kit/docs/generated/governance-qualification-rules.md'; const original=await readFile(catalog,'utf8');
   await writeFile(catalog,`${original}\ndrift\n`); try { const drift=spawnSync(process.execPath,[generator,'--check'],{encoding:'utf8'}); assert.notEqual(drift.status,0); assert.match(drift.stderr,/drift/); } finally { await writeFile(catalog,original); }
   await writeFile(jsonPath,`${json1.trim()} `); try { const drift=spawnSync(process.execPath,[generator,'--check'],{encoding:'utf8'}); assert.notEqual(drift.status,0); assert.match(drift.stderr,/rules.generated.json/); } finally { await writeFile(jsonPath,json1); }
-});
-
-test('human projection is a lifecycle-neutral fact catalog', async () => {
-  const catalog=await readFile('.openspec-kit/docs/generated/governance-qualification-rules.md','utf8');
-  const guide=await readFile('.openspec-kit/docs/governance-qualification.md','utf8');
-  assert.match(catalog,/# Governance qualification fact catalog/);
-  assert.match(catalog,/## Fact catalog/);
-  assert.match(catalog,/### Requested operation/);
-  assert.match(catalog,/\*\*Fact-definition ID:\*\* `request-identity`/);
-  assert.match(catalog,/\*\*Report field:\*\* `request\.identity`/);
-  assert.match(catalog,/\*\*Meaning and rationale:\*\*/);
-  assert.match(catalog,/\*\*Provenance:\*\*/);
-  assert.match(catalog,/No current Plan Review procedure consumes this report automatically/);
-  assert.doesNotMatch(catalog,/## Rule catalog|Purpose \/ first-slice use/);
-  assert.match(guide,/## How future shadow checks work/);
-  assert.match(guide,/report\s+cannot serve as its own verification source/);
-  assert.match(guide,/## Qualify a translated packet in three stages/);
-  assert.match(guide,/## Qualify[\s\S]*### 2\. Admit the CLI route before dispatch/);
-  assert.match(guide,/terminal status against the predicted result classes/);
-  assert.match(guide,/Control\s+receives no packet, catalog, or packet prompt/);
-  assert.match(guide,/`useful`, `neutral`, `burdensome`, or/);
-  assert.match(guide,/never determines entry provenance, coverage, rigor, or routing/);
-  assert.match(guide,/### 5\. Run a fresh blind behavioral pair/);
-  assert.match(guide,/verifier-supported treatment-only material finding is no regression/);
-  assert.match(guide,/control-only finding fails parity unless treatment has an/);
-  assert.match(guide,/preserve the original result without rescoring/);
-  assert.match(guide,/The first admissible blind comparison ends blind-successor authority/);
-  assert.doesNotMatch(guide,/## Shadow qualification contract/);
 });
 
 test('architecture stays read-only, one-policy, and dependent on existing commands', async () => {

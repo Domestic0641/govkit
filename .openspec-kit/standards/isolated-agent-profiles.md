@@ -71,8 +71,8 @@ choice governs and the record names its source.
 ### Supported Codex choices
 
 Codex accepts every pairing of the supported models and reasoning levels listed
-here. The current supported models are
-`gpt-5.6-luna`, `gpt-5.6-terra`, and `gpt-5.6-sol`; the supported reasoning
+here. The current supported models are `gpt-5.6-luna`, `gpt-5.6-terra`,
+`gpt-5.6-sol`, and `gpt-6-astra`; the supported reasoning
 levels are `low`, `medium`, `high`, and `xhigh`. Selection does not request
 `max`. An absent or incomplete harness definition, an unsupported plan choice,
 or an ambiguous or unsupported interactive answer stops before dispatch
@@ -87,9 +87,10 @@ validates the owner-selected configuration.
 Pi 0.84.4 is qualified only in a trusted repository with ready
 `openai-codex` OAuth and the exact user-installed canonical OSGK Git package
 required by the compatible project protocol. The compatibility preflight owns
-the current immutable installation instruction. `stage-1-reviewer` accepts the same twelve combinations as Codex:
-`gpt-5.6-luna`, `gpt-5.6-terra`, or `gpt-5.6-sol`, each with low, medium,
-high, or xhigh reasoning. Resolve the controlling plan first, a current exact
+the current immutable installation instruction. `stage-1-reviewer` accepts the
+same sixteen combinations as Codex: `gpt-5.6-luna`, `gpt-5.6-terra`,
+`gpt-5.6-sol`, or `gpt-6-astra`, each with low, medium, high, or xhigh
+reasoning. Resolve the controlling plan first, a current exact
 owner choice only when the plan is silent, and ask when neither supplies one.
 Never infer or substitute a pair.
 The registered tool fixes provider, cwd, read-only tools, one in-memory fresh
