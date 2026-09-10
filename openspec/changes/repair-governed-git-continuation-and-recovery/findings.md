@@ -145,3 +145,24 @@ prompts, their practical consequences, or the owner's explicit acceptance
 recorded at `324a871`; that acceptance remains applicable. Stage 2 has no new
 item to disposition, and no blocking delivery, plan, roadmap, proof, or
 acceptance-readiness issue remains.
+
+## Review Finding 4: Exact-inventory correction exceeded Item 5C and overstated proof
+
+- Evidence: the shared rule at delivery checkpoint `0623e69` covered any
+  content-preserving transformation, although Item 5C is bounded to actual
+  planning artifacts, accepted requirements and scenarios, and parsed delta
+  operations. The focused test used a multiline end anchor that removed only
+  the duplicate heading and `WHEN` line while leaving the duplicate `THEN`
+  text, so its title assertions did not prove complete-block normalization.
+- Assessment and disposition: blocking plan-and-proof defect; accepted as a
+  bounded plan correction by the owner's “Approve.”
+- Route: Change Update -> Plan Review -> Change Execute -> this Change Review.
+- Required resolution: scope readiness to a plan's stated specification result
+  against accepted requirements, complete scenarios, and proposed delta
+  operations; exclude implementation- or runtime-dependent prediction; repair
+  the fixture to remove and compare complete blocks and detect leftover removed
+  text; supersede the overstated evidence claim and rerun affected proof.
+- Preserved meaning: Completion still owns the reviewed four-block
+  normalization, the final inventory remains 14 titles, Item 5C's canonical
+  owners and thin consumers remain intact, and the existing Human Acceptance
+  result and standalone roadmap relationship do not change.

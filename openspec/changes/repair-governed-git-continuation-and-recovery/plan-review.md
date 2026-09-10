@@ -20,7 +20,7 @@ Accepted. The original acceptance statement used a journey through archive, inte
 
 Accepted as corrected. OpenSpec 1.8 requires temporary multiplicity in the pre-archive `MODIFIED` delta, but delivery must not choose which differing duplicate wording survives. Direct derivation from the accepted source shows that retaining the four corrected first occurrences, removing the four named later blocks, and preserving intervening normative paragraphs produces 14 unique scenarios. Delivery must prove that exact result before Completion applies the reviewed mechanical post-synchronization normalization.
 
-The earlier 12-title inventory omitted `Preflight fails before reviewer selection` and `Isolated reviewer exposes a missed eligibility defect`. The approved correction requires the shared readiness result to derive exact inventories or content-preserving transformation results from the actual source and compare them with the plan before readiness. The focused regression case covers this exact discrepancy and adds no new owner-visible behavior or acceptance decision.
+The earlier 12-title inventory omitted `Preflight fails before reviewer selection` and `Isolated reviewer exposes a missed eligibility defect`. The approved correction requires the shared readiness result to compare a plan's stated specification result with the actual accepted requirements, their complete scenarios, and the proposed delta operations before readiness. The focused regression case covers this exact discrepancy and adds no new owner-visible behavior or acceptance decision.
 
 ### Finding 3: First-plan eligibility checks were not enforced before dispatch
 
@@ -38,6 +38,32 @@ The complete Stage 1 packet need not be retained separately. This record preserv
 
 Bounded re-review passed on the correction successor to `b3ddb3b`. The complete-plan readiness result now has one shared owner, and Change Initiate and Plan Review retain only their lifecycle timing and consequences. Focused temporary Git fixtures prove the mechanics; Human Acceptance assesses only the concrete owner-facing prompts they produce. Duplicate reconciliation is limited to the four proven repeated scenario names and their exact final inventory. The proposal, design, 31 coherent delivery tasks, five delta paths, four Automated Evidence labels, and Human Acceptance obligation agree.
 
-The bounded return at `923efa3` rechecked only the approved exact-inventory correction and its direct effects. Deriving the reviewed content-preserving normalization from the accepted Plan Review requirement and its delta retains 14 unique scenarios; the former 12-title claim omitted `Preflight fails before reviewer selection` and `Isolated reviewer exposes a missed eligibility defect`. The added shared readiness requirement, one delivery task, normalization-proof task, and focused regression task close that defect without changing the accepted normalization owner, Human Acceptance obligation, roadmap status, or other delivery architecture. The correction is directly provable, reversible before execution, and introduces no credible simpler complete alternative beyond the selected shared rule plus focused case, so coverage is `bounded`, rigor is Verification, and Stage 1 remains context-integrated. No new finding or owner decision remains.
+The bounded return at `923efa3` rechecked only the approved exact-inventory correction and its direct effects. Direct comparison of the accepted Plan Review requirement and its delta established the 14-title result and the two omissions. Later Change Review found that this correction's general transformation wording exceeded Item 5C and that its fixture did not remove complete duplicate blocks. The owner approved the narrower specification-result contract and full-block proof repair; those corrections now await bounded Plan Review.
 
-OpenSpec 1.8 preflight and strict validation pass. Direct archive-applicability comparison found every modified requirement owner and no missing accepted scenario. Focused ownership searches and `git diff --check` also pass. No blocking finding, stale claim, or unresolved owner decision remains. The corrected plan is stable. Stability grants no execution, acceptance, completion, or publication authority.
+OpenSpec 1.8 preflight and strict validation pass. Direct archive-applicability comparison found every modified requirement owner and no missing accepted scenario. Focused ownership searches and `git diff --check` also pass. The latest approved correction is pending bounded Plan Review; the earlier stability conclusion does not apply to the corrected plan until that review finishes.
+
+## Item 5C scope and proof correction
+
+Bounded Plan Review passed at `65546ba` against delivery checkpoint `0623e69`.
+The corrected readiness contract is limited to a plan's stated specification
+result and the planning sources Item 5C already requires: accepted
+requirements, their complete scenarios, and proposed delta operations. It
+includes the planned duplicate-scenario removal because that result is visible
+in those sources, and explicitly excludes predictions that depend on
+implementation or runtime state.
+
+The plan preserves the reviewed Completion-owned operation and 14-title final
+inventory. Its reopened tasks require complete first-occurrence blocks,
+complete later-block removal, preservation of all non-scenario requirement
+text, and a negative assertion that detects leftover removed-block text. The
+overstated evidence is explicitly superseded pending that proof. These are the
+smallest changes that address Review Finding 4; they add no semantic evaluator,
+parser, lifecycle stage, artifact, state, roadmap effect, or acceptance
+decision.
+
+OpenSpec 1.8.0 preflight and strict validation pass, the 31-task ledger contains
+five coherent remaining delivery and validation tasks, and `git diff --check`
+passes. Coverage is `bounded`, rigor is Verification, and Stage 1 is
+context-integrated. No blocking plan finding or owner decision remains. The
+corrected plan is stable for the already authorized Execute correction and
+return to the originating Change Review.

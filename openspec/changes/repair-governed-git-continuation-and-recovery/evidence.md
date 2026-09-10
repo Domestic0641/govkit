@@ -32,12 +32,12 @@ unreadable, shorthand-label, composite-task, and owner-acceptance-in-the-
 delivery-ledger observations. It distinguishes preparing an acceptance packet
 during execution from requesting or recording acceptance, and proves the
 documented ordering of presiding reconciliation before rigor and dispatch. The
-focused inventory case derives the normalization from the actual Plan Review
-delta, rejects the stale 12-title declaration with its two omitted titles, and
-proves that removing only the four later duplicate blocks retains the reviewed
-first occurrences, the intervening requirement paragraphs, and all 14 unique
-scenario titles in order. It is bounded evidence of these observed cases, not
-universal proof of agent compliance.
+first focused inventory case correctly exposed the stale 12-title declaration
+and its two omitted titles, but its multiline end anchor removed only each
+duplicate heading and `WHEN` line. The passing title and paragraph assertions
+therefore did not prove complete-block normalization. Review Finding 4
+supersedes that proof claim; the approved correction requires a full-block
+fixture and an assertion that no removed-block text remains.
 
 ## Rewrite reconciliation
 
