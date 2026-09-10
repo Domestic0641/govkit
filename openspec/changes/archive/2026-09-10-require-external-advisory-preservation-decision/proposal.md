@@ -2,7 +2,7 @@
 
 The shared external-advisory procedure already requires a proportional source-preservation decision, but a consuming workflow can still report durable incorporation complete without recording which branch it chose. One observed Roadmap Develop Review lost substantial reusable source reasoning, and the current structural test does not exercise this completion behavior.
 
-This standalone correction adopts the advisory improvement packet at [Require an explicit external-advisory preservation decision](../../../improvements/archive/2026-09-09-require-external-advisory-preservation-decision/improvement.md). The active deterministic-governance-action-packets roadmap explicitly keeps this repair independent, so this plan creates no roadmap relationship or roadmap lifecycle effect.
+This standalone correction adopts the advisory improvement packet at [Require an explicit external-advisory preservation decision](../../../../improvements/archive/2026-09-09-require-external-advisory-preservation-decision/improvement.md). The active deterministic-governance-action-packets roadmap explicitly keeps this repair independent, so this plan creates no roadmap relationship or roadmap lifecycle effect.
 
 ## What Changes
 

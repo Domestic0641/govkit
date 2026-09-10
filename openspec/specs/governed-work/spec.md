@@ -1597,7 +1597,7 @@ The presiding governed agent SHALL treat applicable substantive work as complete
 
 When incorporating external work into a durable governed result, the presiding governed agent SHALL preserve material conclusions, supporting reasons, credible alternatives and trade-offs, boundaries, deferrals, limitations, applicable owner decisions, and revisit conditions to the extent needed for the current decision and reasonably foreseeable reuse. It MAY simplify or summarize when meaning is preserved. When current evidence, Governance, or an owner decision changes an external conclusion, it SHALL preserve useful unaffected reasoning and make the material divergence visible.
 
-Every current governing constraint SHALL remain in its canonical owning artifact. Separately, before completing durable incorporation, the presiding governed agent SHALL decide proportionately whether normal owning records preserve the packet's useful source reasoning. When they do, no separate packet retention SHALL be required. When substantial original reasoning would otherwise be expensive to reconstruct, or would overload the canonical artifact if included there, the complete curated packet SHALL be retained as a linked, attributed, checkpoint-bound, noncanonical source in an existing workflow-appropriate support or reference boundary. This decision SHALL NOT create a universal packet store, registry, completeness matrix, semantic-diff process, fidelity score, transcript archive, or raw chain-of-thought record.
+Every current governing constraint SHALL remain in its canonical owning artifact. Separately, before completing durable incorporation, the presiding governed agent SHALL decide proportionately whether normal owning records preserve the packet's useful source reasoning and SHALL record the selected result in the workflow's existing record or support-material decision. When they do, the recorded result SHALL state that no separate packet retention is needed. When substantial original reasoning would otherwise be expensive to reconstruct, or would overload the canonical artifact if included there, the complete curated packet SHALL be retained as a linked, attributed, checkpoint-bound, noncanonical source in an existing workflow-appropriate support or reference boundary, and the recorded result SHALL include that packet locator. The applicable consumer workflow SHALL NOT report durable incorporation complete until one valid result is recorded. This decision SHALL NOT create a universal packet store, registry, completeness matrix, semantic-diff process, fidelity score, transcript archive, or raw chain-of-thought record.
 
 The presiding governed agent SHALL proportionately inspect relevant local HEAD, branch or worktree, dirty or untracked state, unpublished commits, installed versions, harness or provider configuration, platform or runtime constraints, dependencies, private or generated artifacts, actual test capability, and project configuration when those facts can change the result. This SHALL remain a gap check rather than a second cognitive review, and SHALL NOT expose private state merely to erase the boundary.
 
@@ -1643,11 +1643,15 @@ The exact repository checkpoint the external agent inspected SHALL remain distin
 
 #### Scenario: Concise incorporation would lose substantial source reasoning
 - **WHEN** a durable canonical result cannot retain substantial useful packet reasoning without becoming difficult to use
-- **THEN** the presiding governed agent puts current constraints in their canonical owner and retains the complete packet as a linked noncanonical source in an existing appropriate reference boundary
+- **THEN** the presiding governed agent puts current constraints in their canonical owner, retains the complete packet as a linked noncanonical source in an existing appropriate reference boundary, records that preservation result and locator, and only then completes durable incorporation
 
 #### Scenario: Normal records fully preserve a simple result
 - **WHEN** the useful content of a routine external result is fully represented in its owning records
-- **THEN** the presiding governed agent completes incorporation without creating a redundant permanent packet
+- **THEN** the presiding governed agent records that normal owning records are sufficient and only then completes incorporation without creating a redundant permanent packet
+
+#### Scenario: Preservation decision is absent
+- **WHEN** an eligible consumer reaches its durable incorporation boundary without a recorded preservation result
+- **THEN** the workflow remains incomplete until it records either that owning records are sufficient or the retained complete packet locator
 
 #### Scenario: Current evidence changes one external conclusion
 - **WHEN** current evidence, Governance, or an owner decision changes one conclusion in an otherwise useful packet
@@ -1961,3 +1965,4 @@ removal, branch deletion, or historical cleanup.
 #### Scenario: Stale worktree metadata is reported
 - **WHEN** read-only inventory finds a missing worktree directory whose administrative record is reported as prunable
 - **THEN** Operations distinguishes it from an active workspace or branch, inspects a prune dry-run, and prunes only under exact cleanup authority
+

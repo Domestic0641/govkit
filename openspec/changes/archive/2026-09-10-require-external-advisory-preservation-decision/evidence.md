@@ -49,3 +49,14 @@
 - **Expected result:** The owner can identify the selected result and, when applicable, the retained packet locator from the existing workflow record; routine results require no redundant packet.
 - **Observed basis:** The substantial external Plan Review incorporation recorded that its owning review and corrected plan preserved the useful reasoning, so no separate packet was retained. The routine isolated Change Review incorporation recorded its one finding, correction, limitations, and route in `findings.md` and `evidence.md`, again without redundant packet retention.
 - **Owner result:** Pass. The owner accepted that the completion rule is clear, proportional, and practically unavoidable without requiring every packet to be retained.
+
+## Completion
+
+- **Accepted checkpoint A:** `992e05bc4a43ea6025543c6ace0e1ffd07c6de03`.
+- **Archive transaction:** `openspec archive require-external-advisory-preservation-decision --json --yes` succeeded on 2026-09-10. OpenSpec modified one accepted capability, moved the complete change to `openspec/changes/archive/2026-09-10-require-external-advisory-preservation-decision/`, and reported no additions, removals, renames, or warnings.
+- **Accepted specification:** The `governed-work` requirement now contains the reviewed proportional preservation decision, both valid recorded outcomes, and the missing-decision stop while preserving the previously accepted scenarios.
+- **Archived links:** The improvement-packet link was adjusted for the archived directory depth; relative links and destinations were verified from their archived locations.
+- **Roadmap effect:** Not applicable. This is an explicitly standalone change.
+- **Completion validation:** Blocked after the successful archive transaction. `openspec validate --all --strict --json` passed all 21 accepted specifications, and archived link destinations resolved. `node --test tests/external-governed-work.test.mjs` passed 6 of 7 tests but failed because the focused preservation test reads the retired active-change delta path `openspec/changes/require-external-advisory-preservation-decision/specs/governed-work/spec.md`. `git diff --check` also reported a new blank line at EOF in `openspec/specs/governed-work/spec.md` produced by the archive merge.
+- **Partial state:** The active change is absent, the complete archive exists at the path above, and the accepted `governed-work` specification contains the synchronized requirement. No completion checkpoint, integration merge, cleanup, remote deletion, or publication was performed.
+- **Recovery boundary:** Preserve this archive result; do not move it back or broaden completion. Change Execute must correct the focused test to use a durable post-archive contract source and remove the accepted-spec whitespace defect, rerun affected evidence, and return through Change Review before Completion can resume. The owner retains recovery authority.
