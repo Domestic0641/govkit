@@ -1,0 +1,73 @@
+## Context
+
+See `proposal.md` for the outcome. The canonical testing standard already selects evidence by risk, prefers narrow checks, and permits reuse of broader evidence while its basis remains unchanged. The missing responsibility is a durable family-level retention decision, followed in this change by repository-wide application to OSGK's suite. The archived family assessment provides detailed starting evidence, but it predates the current tree and cannot decide present changes by itself.
+
+OSGK currently keeps explicit fast and integration inventories in `scripts/test-inventory.mjs`, invoked through `osgk-test`. Test files mix cheap structural contracts, focused deterministic behavior, Git and process integration, release and archive proof, and some synthetic apparatus originally built for decision investigation.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Put the complete retained-family decision with the canonical testing-and-evidence owner and keep lifecycle consumers thin.
+- Reconcile every current OSGK test family against accepted behavior and current implementation.
+- Deliver useful cleanup with truthful before-and-after evidence while preserving necessary protection.
+- Leave a simple inventory and execution arrangement that maintainers can understand without a parallel test-governance system.
+
+**Non-Goals:**
+
+- Modify Dagster or another consumer repository.
+- Predetermine deletion, require every family to change, or optimize toward a numeric test-count or runtime target.
+- Weaken risk-justified safety, permission, privacy, migration, recovery, integration, platform, installation, upgrade, archive, or release proof.
+- Add a registry, database, score, quota, semantic classifier, automatic deletion mechanism, or orchestration service.
+
+## Decisions
+
+### Keep one canonical family-retention rule
+
+Extend `.openspec-kit/standards/testing-and-evidence.md` with the complete family account: accepted claim, credible recurring risk, distinct value, cheapest faithful level, total recurring burden, execution trigger, and reconsideration condition. Change Initiate and Plan Review invoke it while plans are formed and assessed. Change Execute and Change Review state only their local application and verification duties.
+
+The alternative was to repeat the account in every lifecycle skill. That would make later corrections drift across several owners and burden ordinary focused checks. One canonical rule with thin invocations preserves current ownership.
+
+### Assess the suite by behavioral family, not individual test form
+
+Start from the current explicit test inventory, then group checks only where they protect the same accepted claim and share an execution trigger. Reconcile every file to exactly one primary family decision while allowing a file to contain separately treated mechanisms when current evidence requires it. Use accepted specifications, source, directly relevant history, and measured setup/runtime or maintenance burden proportionately.
+
+The alternative was a mandatory per-test worksheet. It would add considerable administrative work and mistake uniform documentation for sound judgment. Family-level decisions preserve the useful unit from the archived assessment while allowing focused inspection where a family mixes durable contracts with disposable apparatus.
+
+### Cleanup follows evidence instead of a preset target
+
+Delivery may simplify fixtures and phrase coupling, consolidate duplicate journeys, move intentionally expensive checks out of the default tier, or remove apparatus that no longer uniquely protects accepted behavior. Each change must preserve or replace any accepted claim it affects. A family may remain unchanged when it already earns its cost.
+
+The archived assessment identifies credible candidates, especially synthetic experiment-readiness machinery and setup overlap, but it does not authorize those exact edits. Rechecking current source prevents stale evidence from driving removal.
+
+### Treat execution tiers as project-owned triggers
+
+Keep the existing fast/integration mechanism unless evidence shows that a smaller project-owned adjustment is needed. A family's trigger follows its risk: ordinary fast verification, affected-surface verification, intentional integration, release qualification, or real-use/Human Acceptance. Do not create a universal taxonomy or runtime policy in the reusable standard.
+
+### Prove the cleanup from the same repository-wide application
+
+The family assessment is an implementation task and durable evidence belongs in `evidence.md`, not a new registry. Capture the baseline inventory and meaningful cost signals before edits, then record decisions and after-state results. Run focused tests first and broaden only where the cleanup changes shared test infrastructure or an integration/release assumption. Human Acceptance remains a separate owner decision about usefulness and preserved protection.
+
+## Documentation Plan
+
+- **Canonical owner:** Update `.openspec-kit/standards/testing-and-evidence.md` for the reusable retained-family and broad-evidence rule.
+- **Direct consumers:** Update only the local timing, action, consequence, and canonical link in `.agents/skills/osgk-change-initiate/`, `osgk-plan-review/`, `osgk-change-execute/`, and `osgk-change-review/` where their existing text is insufficient.
+- **User-facing guidance:** Update `.openspec-kit/README.md`, `.openspec-kit/docs/README.md`, or test command documentation only if the delivered execution-tier or supported-command behavior changes. Do not add documentation merely to repeat the standard.
+- **Distribution:** Reconcile every changed distributable source with `.openspec-kit/distribution.txt` and generated installed fixtures through the existing synchronization path.
+- **Proof:** Run focused ownership, link, documentation, distribution, and test-inventory checks plus strict OpenSpec validation. Review the actual resulting text for owner and maintainer usability.
+
+## Risks / Trade-offs
+
+- **Repository-wide scope could become an open-ended rewrite.** → Bound decisions to the current inventory and accepted claims, require concrete value for each edit, and stop once every family is reconciled and justified cleanup is delivered.
+- **Cleanup could delete slow but necessary integration proof.** → Treat cost only as a reason to assess; retain or replace checks according to credible risk and cheapest faithful protection.
+- **Family grouping could hide distinct mechanisms.** → Split a family decision where checks protect different claims or have different triggers; avoid per-test ceremony elsewhere.
+- **Before-and-after timing can vary by environment.** → Use runtime as one burden signal, preserve environment and command context, and avoid absolute performance claims unsupported by repeated evidence.
+- **Test changes can invalidate the proof used to assess them.** → Run affected checks after each coherent cleanup batch and broaden when shared test infrastructure or a covered boundary changes.
+
+## Migration Plan
+
+1. Implement the canonical rule and thin lifecycle invocations described by the four proposed contract deltas, and add focused contract tests; accepted-spec synchronization remains a Change Complete responsibility.
+2. Capture the current suite inventory and proportionate family baseline.
+3. Apply coherent cleanup batches, preserving or replacing named protection and updating inventory or test commands only when justified.
+4. Record before-and-after evidence, run affected and risk-required broader verification, and reconcile distributable surfaces.
+5. If a cleanup batch weakens necessary protection, restore the last reviewed behavior through ordinary Git correction and retain the family pending better evidence. No data or external-system migration is involved.
