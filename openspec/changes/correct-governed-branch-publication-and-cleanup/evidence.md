@@ -239,3 +239,62 @@ Fresh Plan Review admission passed with OpenSpec 1.8.0 at update checkpoint `34c
 At delivery checkpoint `a8d44d887194fd502fdc7d51a5f6a7a679b8b03e`, fresh OpenSpec 1.8.0 admission passed, Status remained repository-local and complete, and Apply reported 28/28 tasks complete. Independent reruns passed the focused suite 10/10 and the inventory-driven fast tier 19/19. Strict validation and `git diff --check` passed. Direct inspection confirmed the 404 fail-closed branch, canonical destination owner and references, single-publication completion, absence of successor/prose assertions, explicit deletion wording, and historical-maintenance boundary. The production resolver's current read-only result for `Domestic0641/openspec-governance-kit` remained `direct-eligible`, merge-commit compatible, with no required PR and `deleteBranchOnMerge: false`; operation-time revalidation remains mandatory.
 
 **Review result:** acceptance-ready. Human Acceptance 1 must confirm that `balanced` keeps speculative work local, publishes required remote checkpoints, keeps the default branch current after successful completion, and may delete an eligible integrated remote topic branch after verification; `always` additionally publishes durable checkpoints routinely; `manual` asks before each OSGK-issued remote action; repository-required PR routing is separate; and GitHub automatic head deletion is separate repository automation. Acceptance grants no Completion authority unless the owner separately gives the exact completion instruction.
+
+## External Stage 1 applicability and Stage 2 evidence
+
+- **Returned source:** Owner-operated external `osgk-change-review` Stage 1
+  packet for repository `Domestic0641/openspec-governance-kit`, branch
+  `change/correct-governed-branch-publication-and-cleanup`, and exact published
+  checkpoint `fd1be9a9a4fc7cadd04a9d91c78f7b84755a32ae`.
+- **Source preservation:** The packet's material conclusions, reasoning,
+  limitations, reusable evidence, and route recommendation are summarized in
+  this evidence record and Findings 7–10. Those owning records preserve the
+  useful source content without burdening the change with a separate packet
+  artifact, so no additional support copy is retained.
+- **Current local agreement:** `HEAD` and the attached branch match the packet;
+  the worktree is clean; OpenSpec 1.8.0 reports a complete repository-local
+  plan and 28/28 tasks; and exact-version admission passed with healthy Doctor,
+  Status, Apply, and Archive diagnostics. The packet truthfully states that
+  its recorded 10/10 focused, 19/19 fast, strict-validation, and diff-check
+  results were inspected rather than independently rerun externally.
+- **Resolver observation:** Direct inspection of
+  `.openspec-kit/lib/github-repository-policy.mjs` shows active-rule route
+  logic considers only `pull_request` and `required_linear_history` before it
+  can return `direct-eligible`. It has no stop for `merge_queue` or `update`.
+  This contradicts the current fail-closed/no-bypass contract for known
+  route-affecting rules. The earlier live observation that this repository was
+  `direct-eligible` remains valid only for the then-observed unprotected
+  configuration and does not prove the generic resolver safe.
+- **Current GitHub primary evidence:** GitHub's current ruleset documentation
+  says Restrict updates permits pushes only by actors with bypass permission
+  and describes merge queue as a distinct protected-branch integration
+  mechanism. Its current Get branch protection documentation requires
+  fine-grained `Administration` repository permission with read access. These
+  facts support the conservative stop and permission-guidance dispositions:
+  <https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets>
+  and <https://docs.github.com/en/rest/branches/branch-protection>.
+- **Proof-record observation:** The opening Automated Evidence 1 section still
+  names a completion-evidence successor, final successor tip, and
+  one-successor limit, while the terminal simplification evidence correctly
+  says there is no successor. Task 4.4 and proposal Automated Evidence 3 claim
+  dirty, occupied, unmerged, divergent, missing, ambiguous, remote-authority,
+  and stale-record coverage; the delivered historical fixture establishes
+  only its narrower clean/dirty/merged/prune observations. These claims are
+  `contradicted` as current terminal evidence until the plan and record are
+  reconciled; successor-era results are `superseded`, not erased.
+- **Documentation/test observations:** The owner guide's generic read-access
+  prerequisite does not name the Administration-read permission used by the
+  classic-protection endpoint. The focused test retains qualitative prose
+  assertions for force wording and `comparison base`; those assertions prove
+  only text presence and should be removed without replacement apparatus.
+- **Reuse:** Canonical destination resolution, explicit deletion disclosure,
+  classic-protection 404 fail-closed behavior, one-publication/no-successor
+  topology, exact-ref and divergence safeguards, rules pagination,
+  repository/branch identity, understood PR/direct route cases, automatic
+  deletion handling, and the historical clean/dirty/prune observations remain
+  reusable within their tested conditions.
+- **Stage 2 result:** Not acceptance-ready. The required route is Change Update
+  -> Plan Review -> Change Execute -> originating Change Review after exact
+  owner confirmation of the protected proof narrowing. No acceptance,
+  completion, plan mutation, implementation mutation, merge, deletion, cleanup,
+  or repository-setting effect occurred in this review record.

@@ -136,3 +136,85 @@ All accepted correction findings are implemented. Operations now owns one publis
 - **Coherence and minimum sufficiency:** The implementation matches the simplified plan without a new helper, parser, state store, lifecycle concept, or generalized policy engine. Exact Git keys, route tokens, ref checks, and recovery stops remain only where operational precision requires them.
 - **Proof:** Focused tests passed 10/10 and the affected fast tier passed 19/19. Strict OpenSpec validation, documentation links, distribution boundaries, direct archive-applicability comparison, and `git diff --check` pass. The live read-only resolver currently reports this repository `direct-eligible`; that observation is not future integration authority.
 - **Disposition:** No remaining critical issue, warning, plan defect, roadmap effect, or unresolved implementation choice. The corrected delivery is acceptance-ready. Human Acceptance 1 remains explicit and outstanding; no completion or external effect is authorized.
+
+## External Stage 1 return — unsupported GitHub rules and proof reconciliation
+
+- **Source:** Owner-operated external Change Review Stage 1 packet returned for
+  published checkpoint `fd1be9a9a4fc7cadd04a9d91c78f7b84755a32ae`.
+  The packet inspected the exact GitHub branch and the three-commit successor
+  lineage from `a021137`; its test results were record inspection rather than
+  independent local execution.
+- **Applicability:** Accepted. Repository, workflow, change, branch, target,
+  checkpoint, eligible read-only scope, authority boundary, evidence, and
+  limitations match the current clean local frame. The material conclusions
+  and their rationale are preserved here and in `evidence.md`; those canonical
+  records are sufficient, so no separate packet copy is retained.
+- **Combined result:** Not acceptance-ready. The architectural simplification
+  remains supported, but two blocking corrections and two directly related
+  bounded corrections form one newly exposed defect batch. Human Acceptance
+  and Completion remain closed.
+
+### Finding 7 — unsupported active rules can select an unsafe direct route
+
+- **Disposition:** Accept as blocking now; `local correction` within the
+  existing fail-closed, no-bypass plan meaning, carried with the combined plan
+  correction below.
+- **Verified defect:** The resolver interprets only `pull_request` and
+  `required_linear_history`. Active `merge_queue` and `update` rules can
+  therefore fall through to `direct-eligible`, even though the current OSGK
+  route cannot satisfy a merge queue and must not depend on bypass-only update
+  authority.
+- **Required result:** Fail closed for those two route-affecting rules and for
+  any unsupported active rule whose known semantics require bypass or an
+  unsupported integration route. Return `incompatible` or `unresolved` within
+  the existing four-result contract and add only the smallest fixture cases.
+  Do not add merge-queue support or generalize the resolver into a policy
+  engine.
+
+### Finding 8 — current proof records overstate historical-maintenance coverage
+
+- **Disposition:** Accept as blocking now; `plan correction`.
+- **Verified defect:** The stable opening Automated Evidence 1 text still
+  presents the removed completion-evidence successor and one-successor limit
+  as current proof. Task 4.4 and Automated Evidence 3 claim a substantially
+  broader historical-cleanup matrix than the delivered fixture establishes.
+- **Required result:** Mark superseded successor-era results as historical,
+  give Automated Evidence 3 an honest current terminal result, and narrow task
+  4.4 plus the proposal's protected proof claim to the cheapest faithful
+  evidence required for separately invoked historical maintenance. Preserve
+  direct semantic review for non-executable agent instructions. Do not grow a
+  fixture merely to satisfy stale prose.
+
+### Finding 9 — GitHub read-permission guidance is incomplete
+
+- **Disposition:** Accept as a bounded documentation correction in the same
+  batch. The owner guide must state that classic-protection inspection may
+  require GitHub Administration read permission and that insufficient access
+  yields an unresolved route. This changes no permission or architecture.
+
+### Finding 10 — residual qualitative prose assertions remain
+
+- **Disposition:** Accept as a bounded test deletion in the same batch. Remove
+  the qualitative `never force`/`No policy permits force` and `comparison
+  base` prose-presence assertions while retaining machine-consumed policy-token
+  checks and behavioral Git fixtures. Add no parser or replacement prose test.
+
+### Stage 2 route and preserved meaning
+
+- **Response class:** One consolidated plan correction with no roadmap-layer
+  effect.
+- **Required route:** Change Update -> Plan Review -> Change Execute -> this
+  originating Change Review. Review authorizes none of those mutations.
+- **Preserved meaning:** Keep `manual | balanced | always`, one governed
+  lineage, the canonical destination resolver, exact non-force refs,
+  predecessor/result verification, ambiguity and divergence stops, immutable
+  relied-upon checkpoints, one default publication, current-topic cleanup,
+  historical cleanup as explicit maintenance, four conservative GitHub route
+  outcomes, no bypass, and no post-merge evidence successor or parallel proof
+  mechanism.
+- **Owner confirmation required:** The protected-plan narrowing must be
+  confirmed before Change Update. The exact proposal is to reduce the
+  historical-maintenance proof promise to what is necessary and truthfully
+  demonstrable, while the resolver correction, permission sentence, stale
+  evidence reconciliation, and prose-test deletions remain bounded delivery
+  work in the same correction batch.
