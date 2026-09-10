@@ -31,3 +31,12 @@
 - [x] 5.1 Run strict OpenSpec validation and compare each delta operation with its complete accepted requirement and scenario inventory.
 - [x] 5.2 Run focused publication, workspace, documentation-link, and distribution checks, then run broader tests only for a named affected shared boundary and record any evidence reuse or limitation.
 - [x] 5.3 Run `git diff --check`, verify that no implementation step mutated a live remote or cleaned current repository containers, and record the delivered paths, commands, observable results, limitations, and Human Acceptance material in `evidence.md`.
+
+## 6. Correct GitHub rule and automatic-cleanup composition
+
+- [ ] 6.1 Add a bounded read-only GitHub policy resolver for the qualified repository and default branch that combines repository merge-strategy and `delete_branch_on_merge` settings, active rules-for-branch and allowed merge methods, and classic branch protection when applicable; stop on unavailable, contradictory, incompatible, or identity-ambiguous results.
+- [ ] 6.2 Revise Operations and Change Complete so a required PR governs the complete integration route, no direct default or evidence-successor push bypasses that rule, and post-merge facts use the durable GitHub PR/merge record plus independently verified refs.
+- [ ] 6.3 Inspect automatic head-branch deletion before merge, block while the topic ref is still needed for recovery, verify actual post-merge absence or retention, avoid duplicate deletion, and retain protected or unverifiable refs without force.
+- [ ] 6.4 Document the GitHub settings owners should configure or may leave optional, including required-PR discovery, compatible merge methods, automatic deletion, permissions, and conservative fallback behavior.
+- [ ] 6.5 Add fixture cases for repository and organization rulesets, classic protection, no PR requirement, repository-level or rule-level merge-commit incompatibility, unavailable or ambiguous discovery, auto-deletion enabled and disabled, deletion prevented by a rule, already absent refs, remaining eligible refs, and retained recovery dependencies.
+- [ ] 6.6 Reconcile prior evidence and Human Acceptance material, run focused and affected suites plus strict validation and archive-applicability comparison, and return the remediated delivery to the originating Change Review.

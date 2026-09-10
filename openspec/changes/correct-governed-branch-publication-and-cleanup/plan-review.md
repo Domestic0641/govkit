@@ -114,3 +114,15 @@ If approved, Change Update will revise only `proposal.md`, `design.md`, `tasks.m
 ## Stage 2 Result
 
 All three findings are resolved within the owner-approved correction. No new material finding, unresolved consequential choice, roadmap effect, or execution authority remains. The corrected plan is stable and Apply-ready. Automated Evidence 1–3 and Human Acceptance 1 remain required exactly as revised; no acceptance is inferred.
+
+## Change Review correction — GitHub settings composition
+
+Owner feedback after delivered Change Review exposed a later plan defect: the plan separated pull requests from cadence but did not define effective GitHub rule discovery or a completion route compatible with protected default branches, and it did not account for GitHub deleting a PR head during merge. The owner directed the correction by saying `continue` after receiving the concrete assessment and recommended route.
+
+The corrected protected meaning keeps `manual | balanced | always` as publication cadence and keeps pull requests as a separate integration requirement. It adds a bounded read-only GitHub-policy resolver; requires active branch rules and applicable classic protection to constrain the route; treats unresolved rule evidence as a stop for direct integration; and treats `delete_branch_on_merge` as optional observable automation rather than authority or proof. Recovery dependency checks move before an authorized PR merge. After merge, OSGK verifies actual refs, avoids duplicate deletion, and applies its guarded cleanup only to a remaining eligible ref.
+
+The prior evidence-only successor remains part of the direct-integration route. A required-PR route performs no bypassing direct successor push and creates no second change-specific PR; GitHub's durable PR/merge record and independently verified refs carry facts that arise only after the merge. Repository settings grant no credentials, Human Acceptance, publication, PR, merge, bypass, deletion, or setting-change authority.
+
+This correction remains within the same outcome: truthful remote comparisons and safe governed-lineage closure across repository-supported integration routes. It adds no branch manager, hidden preference, settings mutation, force operation, live GitHub mutation during delivery, or roadmap effect. Tasks 6.1–6.6 identify the invalidated implementation and evidence work. The route is Change Update -> Plan Review -> Change Execute remediation -> originating Change Review.
+
+The materially revised proposal, design, three affected delta requirements, task ledger, finding, and evidence status were rewritten around the owner-visible route and consequence. Exact policy names, GitHub API field `delete_branch_on_merge`, checkpoint symbols, authority boundaries, and failure stops remain because removing them would weaken the contract. No unresolved wording ambiguity remains for Plan Review.

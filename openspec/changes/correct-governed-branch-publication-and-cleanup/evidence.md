@@ -62,9 +62,10 @@ evidence surfaces: it preserves the policy outcome, documentation, happy-path
 proof, no-live-remote boundary, and Human Acceptance requirement. Strict
 OpenSpec validation and the 13-test fast suite passed after the correction.
 
-**Review result:** acceptance-ready with Human Acceptance 1 outstanding. The
-review does not select this repository's policy, migrate its legacy declaration,
-push, delete a ref, integrate, archive, or complete the change.
+**Prior review result withdrawn:** the earlier acceptance-ready result did not
+cover effective GitHub policy discovery, required-PR completion, or automatic
+head-branch deletion timing. The recorded tests remain evidence for their
+local Git cases, but they do not establish the corrected GitHub behavior.
 
 ## Policy selection pending Human Acceptance 1
 
@@ -77,3 +78,26 @@ The unauthorized completion was reversed by the history-preserving corrective
 commit `61f0e5e` on `main`; its tree exactly matches the pre-completion target
 tree at `b6d560a`. The active change branch was restored at its reviewed
 delivery lineage. Published history was not rewritten.
+
+## Change Review Finding 2 correction status
+
+The owner directed a plan correction after reviewing how GitHub repository
+settings should interact with OSGK. Implementation and proof for effective
+ruleset and classic-protection discovery, PR-governed completion, and optional
+`delete_branch_on_merge` handling remain outstanding. Human Acceptance cannot
+proceed until the corrected plan is stable, delivery is remediated, and Change
+Review verifies the new evidence.
+
+## Corrected Plan Review result
+
+- **Entry and baseline:** Automatic return from Change Update. The immutable pre-correction delivery checkpoint is `7e23835`; the consolidated correction checkpoint is the current `update: compose GitHub rules with governed cleanup` commit.
+- **Coverage and rigor:** Bounded, context-integrated Focused review. The correction changes only GitHub integration-route discovery, merge-method compatibility, automatic head-branch deletion timing, documentation, and their proof. The existing cadence, comparison-base, migration, and historical-cleanup meaning remains unchanged.
+- **Complete-plan readiness:** OpenSpec 1.8.0 reports the proposal, four delta-spec paths, design, and tasks complete in the repository-local action context. Apply instructions report 25 tasks: 19 prior delivery tasks complete and six coherent remediation tasks outstanding. The design contains one Documentation Plan; the proposal contains sequential `Automated Evidence 1` through `Automated Evidence 4` plus `Human Acceptance 1` in the canonical Evidence and Acceptance Plan.
+- **Archive applicability:** Direct comparison covers the five `MODIFIED` accepted requirements. All 29 accepted scenario titles remain present: seven each in both governed-work requirements and change execution, two in change initiation, and six in change completion. The corrected deltas add only route discovery, compatible PR integration, and automatic-cleanup cases; strict validation passes.
+- **Architecture:** GitHub effective rules constrain the integration route but grant no OSGK authority. Required PRs use merge commits that preserve **A**, **C**, and exact merge parents; incompatible merge settings stop. Direct routes retain the one evidence-successor design. PR routes use the durable GitHub PR/merge record and verified refs and issue no bypassing default-branch or successor push.
+- **Cleanup:** `delete_branch_on_merge` is optional observable automation. Recovery dependence is resolved before merge; actual ref absence or retention is checked afterward; already absent refs receive no duplicate deletion; remaining refs retain OSGK's expected-tip, containment, protection, recovery, and authority checks.
+- **Proof method:** A bounded read-only resolver with fixture GitHub API responses is the least elaborate faithful method for combined repository metadata, organization or repository rules, classic protection, access failures, merge-method incompatibility, and automatic deletion. Live repository mutation would add risk without improving deterministic route-selection proof.
+- **Documentation and acceptance:** The Documentation Plan now assigns a focused GitHub settings section to the governed Git owner guide and canonical mechanics to Operations. Human Acceptance must distinguish cadence from PR routing and GitHub automation from OSGK cleanup; the earlier `balanced` selection is still not Human Acceptance.
+- **Limitations:** Delivery and new automated evidence remain outstanding. No live GitHub setting, branch, pull request, merge, push, deletion, acceptance, archive, or repository policy was changed by this plan review.
+
+**Plan Review Stage 2 result:** stable and Apply-ready. Review Findings 2–4 are resolved in the corrected plan. Change Execute remediation is the next lifecycle action; execution remains separately gated and must return to the originating Change Review.

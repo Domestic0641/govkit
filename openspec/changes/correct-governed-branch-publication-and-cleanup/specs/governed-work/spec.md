@@ -4,7 +4,11 @@
 
 Operations SHALL support `manual`, `balanced`, and `always` publication policies. The selected policy SHALL be recorded under `Repository publication policy` in the project-owned portion of root `AGENTS.md`, outside the managed OSGK block, or explicitly scoped to one change when the owner declines persistence. `Balanced` SHALL be the recommended policy for a new selection, but the recommendation SHALL NOT act as a default, establish credentials, or supply authority before the owner selects it.
 
-`Manual` SHALL perform no push, pull request, merge, repository-setting change, or remote deletion without exact authority for that action. It SHALL NOT determine whether a remote comparison base is current. `Balanced` SHALL keep speculative working commits local, publish and verify an exact governed checkpoint when Paseo or another remote consumer needs it, and after successful completion publish and verify the integrated repository default branch and delete a verified integrated remote change branch when one exists. `Always` SHALL publish and verify every durable governed checkpoint and SHALL perform the same completion publication and cleanup as `balanced`. Pull-request collaboration SHALL be an independent repository requirement or owner choice rather than a publication-policy value.
+`Manual` SHALL perform no push, pull request, merge, repository-setting change, or remote deletion without exact authority for that action. It SHALL NOT determine whether a remote comparison base is current. `Balanced` SHALL keep speculative working commits local, publish and verify an exact governed checkpoint when Paseo or another remote consumer needs it, and after successful completion publish and verify the integrated repository default branch and reconcile a verified integrated remote change branch when one exists. `Always` SHALL publish and verify every durable governed checkpoint and SHALL perform the same completion publication and cleanup as `balanced`. Pull-request collaboration SHALL be an independent repository requirement or owner choice rather than a publication-policy value, while an effective repository rule SHALL constrain the permitted integration route.
+
+For a qualified GitHub repository, Operations SHALL resolve the repository and default branch, inspect repository merge-strategy settings, inspect all active rules returned for that branch including applicable organization rulesets and their allowed merge methods, and inspect classic branch protection when it may apply. A ruleset `pull_request` rule or classic required-pull-request protection SHALL require the pull-request route. An empty repository-ruleset listing alone SHALL NOT establish that direct integration is allowed. Unavailable, contradictory, incomplete, or identity-ambiguous rule evidence SHALL stop direct integration and report the unresolved rule. A required-PR route SHALL stop when merge commits are disabled at repository level or disallowed by an effective rule. Repository settings SHALL NOT grant credentials, publication authority, Human Acceptance, merge authority, bypass authority, or permission for another external effect.
+
+Operations SHALL treat GitHub's `delete_branch_on_merge` as optional observable automation. Before an authorized pull-request merge, it SHALL inspect the setting and verify that no retained recovery dependency requires the topic ref. After merge it SHALL inspect the actual ref: verified absence attributable to the merge SHALL be recorded without a duplicate deletion; a remaining ref SHALL receive the ordinary expected-tip, containment, protection, recovery, and authority checks; and an unknown or unsafe result SHALL retain the ref. The setting alone SHALL NOT prove that deletion occurred or authorize OSGK deletion.
 
 The legacy values `local-only`, `publish-on-reliance`, and `pull-request` SHALL NOT be interpreted as any new policy or as authority for the new completion effects. An existing repository using one of those values SHALL require explicit owner migration. An absent declaration SHALL cause Change Initiate to explain the three practical outcomes, recommend `balanced`, ask which policy applies to the current change, and separately ask whether to persist it. A declined persistence request SHALL leave the selection change-scoped and cause a later Initiate to ask again while no valid declaration exists.
 
@@ -60,6 +64,18 @@ Every push SHALL resolve one qualified repository and destination, use explicit 
 - **WHEN** a repository rule or owner decision requires a pull request
 - **THEN** the workflow applies that collaboration requirement alongside the selected publication cadence without changing the cadence's other effects
 
+#### Scenario: Effective GitHub rule requires a pull request
+- **WHEN** active rules for the qualified default branch or applicable classic branch protection require pull-request integration
+- **THEN** the workflow publishes the governed topic checkpoint according to its cadence and uses the authorized pull-request route without a direct default-branch push or bypass
+
+#### Scenario: GitHub integration rule is unresolved
+- **WHEN** effective rules cannot be tied reliably to the qualified repository and default branch or protected-branch evidence is incomplete or contradictory
+- **THEN** the workflow stops direct integration and reports the unresolved rule without treating an empty repository-ruleset list as permission
+
+#### Scenario: GitHub required PR disallows merge commits
+- **WHEN** a pull request is required and repository metadata or an effective rule disables or disallows the merge-commit method needed to preserve governed checkpoints
+- **THEN** the workflow reports the incompatible setting and performs no merge, bypass, setting change, or cleanup
+
 #### Scenario: First publication has no upstream
 - **WHEN** publication is authorized, the governed branch has no tracking configuration, the repository identity is qualified, and exactly one compatible publishing remote exists
 - **THEN** the workflow resolves the same-named remote branch, performs the exact-ref push and verification, and does not ask the owner to choose routine Git mechanics
@@ -70,17 +86,17 @@ Every push SHALL resolve one qualified repository and destination, use explicit 
 
 ### Requirement: Governed integration cleans only verified safe local state
 
-Integration of a governed change branch SHALL preserve its relied-upon commit identities and create a verified no-fast-forward merge boundary when the qualified integration target permits merge commits. Squash or rebase SHALL NOT satisfy this checkpoint-preserving integration contract. The workflow SHALL scope the rule to governed change integration and SHALL NOT change repository settings, mandate a pull request, or impose the method on unrelated branches.
+Integration of a governed change branch SHALL preserve its relied-upon commit identities and create a verified no-fast-forward merge boundary when the qualified integration target permits merge commits. A permitted direct route SHALL create and verify that boundary locally before publication. A required-PR route SHALL require an allowed merge-commit method and SHALL verify the resulting remote merge identity, exact parents, and preserved checkpoints before cleanup. Squash, rebase, an incompatible linear-history rule, or a merge result whose parents cannot be verified SHALL NOT satisfy this checkpoint-preserving integration contract. The workflow SHALL scope the rule to governed change integration and SHALL NOT change repository settings, mandate a pull request, bypass a rule, or impose the method on unrelated branches.
 
-Local cleanup SHALL occur only after verifying the integrated completion tip **C** and preserved accepted checkpoint **A** are present in the intended integration result; the integration target and parents are exact; the worktree is clean; no untracked recovery artifacts exist; no other active workspace needs the branch; and no unresolved or ambiguous Git operation remains. It SHALL then use ordinary Git worktree removal and merged local-branch deletion without force. Failure or uncertainty SHALL retain the branch and worktree and report exact branch, tip, cleanliness, publication state, failed operation, and recovery owner.
+Local cleanup SHALL occur only after verifying the integrated completion tip **C** and preserved accepted checkpoint **A** are present in the actual local or remote integration result; the integration target and parents are exact; the worktree is clean; no untracked recovery artifacts exist; no other active workspace needs the branch; and no unresolved or ambiguous Git operation remains. It SHALL then update the qualified local target to the verified integration result when necessary and safe, and use ordinary Git worktree removal and merged local-branch deletion without force. Failure or uncertainty SHALL retain the branch and worktree and report exact branch, tip, cleanliness, publication state, failed operation, and recovery owner.
 
 Before integration, the completion tip SHALL contain or descend from every recovery checkpoint whose content remains necessary to the completed result. A recovery checkpoint left outside the proposed integration ancestry SHALL block cleanup until it is incorporated through an authorized descendant or retained through an explicitly qualified continuing branch.
 
-The final no-fast-forward merge commit SHALL be the terminal Git boundary for the governed change. Before that merge identity becomes relied upon or published, Completion MAY finalize its message without changing its tree or parents after verified local cleanup so the durable Git record can name the actual integration and cleanup result. It SHALL NOT create a later change-specific lifecycle commit directly on the integration branch merely to record facts learned after the merge.
+The final no-fast-forward merge commit SHALL be the integration boundary for the governed change. On a direct route, before that merge identity becomes relied upon or published, Completion MAY finalize its message without changing its tree or parents after verified local cleanup so the durable Git record can name the actual local integration and cleanup result. On a PR route, the host creates the merge identity, so OSGK SHALL verify rather than amend it. Completion SHALL NOT bypass the qualified route merely to record facts learned after the merge.
 
-After successful local integration and local cleanup, `balanced` and `always` SHALL publish and verify the exact integrated default-branch tip and SHALL delete and verify the exact remote governed branch when that branch exists, is fully contained in the published integration result, matches the expected tip, and no retained recovery state depends on it. `Manual` SHALL require separate exact authority for either operation. Any failed predicate SHALL retain the remote ref and report the exact recovery condition; no policy SHALL authorize force deletion.
+After successful integration and eligible local cleanup, `balanced` and `always` SHALL publish and verify the exact integrated default-branch result through the permitted direct or pull-request route and SHALL reconcile the exact remote governed branch when it exists, is fully contained in the published integration result, matches the expected tip, and no retained recovery state depends on it. `Manual` SHALL require separate exact authority for OSGK-issued remote operations. Any failed predicate SHALL retain the remote ref and report the exact recovery condition; no policy SHALL authorize force deletion. A configured GitHub merge may itself remove the head branch after an authorized merge, so that possible effect SHALL be disclosed and recovery-qualified before merge under every cadence.
 
-Because remote completion results become known after the merge is published, Completion SHALL create exactly one successor on the default branch when remote completion effects are attempted. That successor SHALL change only the durable completion evidence needed to record the verified default publication and the remote deletion or retained-ref result. The workflow SHALL publish and verify the successor as the final default-branch tip. The no-fast-forward merge SHALL remain the integration boundary, and the completion-record successor SHALL be the terminal governed checkpoint. A partial remote failure SHALL be recorded in that successor without force, automatic retry, rollback of a safe publication, another lifecycle commit, tag, note, side branch, or parallel state registry.
+Because remote completion results become known after the merge is published, a direct-integration route SHALL create exactly one successor on the default branch when remote completion effects are attempted. That successor SHALL change only the durable completion evidence needed to record the verified default publication and the remote deletion or retained-ref result, and the workflow SHALL publish and verify it as the final default-branch tip. When an effective rule requires a pull request, Completion SHALL create no bypassing direct successor or second change-specific pull request; the durable GitHub pull-request and merge record plus independently verified refs SHALL carry the post-merge result. A partial remote failure SHALL be preserved in the route's durable evidence without force, automatic retry, rollback of a safe publication, tag, note, side branch, or parallel state registry.
 
 Git and OpenSpec SHALL remain the live operational and lifecycle sources. Operations SHALL durably record only the initial binding, relied-upon checkpoints, consequential publication, integration, and cleanup results, and exact facts required to recover from an abnormal stop. It SHALL NOT maintain a parallel disposition state machine in prose.
 
@@ -95,15 +111,23 @@ Historical cleanup SHALL begin with an exact read-only inventory. It SHALL remov
 - **THEN** Completion finalizes that merge commit's message with the actual integration and cleanup result, re-verifies its unchanged tree and exact parents, and creates no follow-up lifecycle commit on the integration branch
 
 #### Scenario: Clean local integration completes
-- **WHEN** accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
+- **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
 - **THEN** the workflow removes the temporary worktree through ordinary Git and deletes the merged local governed branch
 
+#### Scenario: Pull-request integration preserves governed checkpoints
+- **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
+- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, and only then performs eligible local cleanup
+
+#### Scenario: Repository merge method is incompatible
+- **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
+- **THEN** the workflow reports the incompatibility and performs no merge, bypass, setting change, or cleanup
+
 #### Scenario: Balanced completion advances the remote base
-- **WHEN** `balanced` is selected and local integration and cleanup succeed
+- **WHEN** `balanced` is selected, the direct-integration route is permitted, and local integration and cleanup succeed
 - **THEN** Completion publishes and verifies the integrated default-branch tip, deletes and verifies an eligible contained remote governed branch, records both results in one evidence-only successor, and publishes and verifies that final default tip
 
 #### Scenario: Always completion advances the remote base
-- **WHEN** `always` is selected and local integration and cleanup succeed
+- **WHEN** `always` is selected, the direct-integration route is permitted, and local integration and cleanup succeed
 - **THEN** Completion publishes and verifies the integrated default-branch tip, deletes and verifies an eligible contained remote governed branch, records both results in one evidence-only successor, and publishes and verifies that final default tip
 
 #### Scenario: Remote topic deletion fails after default publication
@@ -121,6 +145,18 @@ Historical cleanup SHALL begin with an exact read-only inventory. It SHALL remov
 #### Scenario: Qualified automatic remote deletion applies
 - **WHEN** verified integration and cleanup predicates pass and `balanced` or `always` authorizes deletion of the exact expected remote governed branch contained in the published default branch
 - **THEN** the workflow deletes that remote ref, independently verifies its absence, and records its cleaned disposition
+
+#### Scenario: GitHub automatically deletes the merged head branch
+- **WHEN** an authorized pull-request merge occurs after recovery eligibility is verified and the expected remote topic ref is absent afterward
+- **THEN** the workflow verifies and records the absent ref from the GitHub merge result and sends no duplicate deletion
+
+#### Scenario: GitHub automatic deletion is configured but prevented
+- **WHEN** `delete_branch_on_merge` is enabled but a repository rule or another observable condition leaves the topic ref present
+- **THEN** the workflow treats the ref as present and applies normal cleanup authority and safety checks without claiming that configuration proves deletion
+
+#### Scenario: Recovery needs the topic ref before merge
+- **WHEN** GitHub may automatically delete the PR head branch and retained recovery state still depends on that ref
+- **THEN** the workflow blocks merge until the dependency is preserved in another qualified recovery container
 
 #### Scenario: Dirty worktree blocks cleanup
 - **WHEN** the worktree contains modified, deleted, staged, or untracked recovery state
