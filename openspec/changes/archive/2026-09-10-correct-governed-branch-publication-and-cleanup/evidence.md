@@ -74,3 +74,12 @@ and cleanup, publish and verify the integrated default tip, then delete and
 verify only an eligible integrated remote topic branch. This decision supplies
 no immediate push, deletion, integration, archive, or live-policy write; Change
 Complete remains responsible for its qualified next action and guards.
+
+## Completion remote result
+
+Local no-fast-forward integration commit `8e41417` has parents local `main`
+`b6d560a` and completion checkpoint `13f3751`. Under the accepted `balanced`
+policy, `refs/heads/main` was updated without force and independently verified
+at remote tip `8e41417`. No remote topic branch existed for this change, so no
+remote deletion was attempted. This evidence-only successor is the final
+default-branch completion record and must itself be published and verified.
