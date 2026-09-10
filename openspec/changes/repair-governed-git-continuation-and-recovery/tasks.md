@@ -6,7 +6,7 @@
 - [x] 1.4 Define recovery-tip ancestry reconciliation before integration and cleanup.
 - [x] 1.5 Define terminal merge-message finalization with unchanged tree and parents and no later change-specific integration-branch commit.
 - [x] 1.6 Extend the shared complete-plan rule with one readiness-result contract used by both Change Initiate and Plan Review.
-- [ ] 1.7 Require readiness to compare a plan's stated specification result with the accepted requirements, their complete scenarios, and its proposed delta operations before a later lifecycle phase applies the reviewed operation.
+- [x] 1.7 Require readiness to compare a plan's stated specification result with the accepted requirements, their complete scenarios, and its proposed delta operations before a later lifecycle phase applies the reviewed operation.
 
 ## 2. Align lifecycle consumers and owner guidance
 
@@ -30,13 +30,13 @@
 - [x] 3.7 Replace the no-op cross-change composition case with distinct observable branch tips, assert both results in the composition workspace, and assert both canonical refs remain fixed.
 - [x] 3.8 Keep dirty composition-worktree cleanup refusal as a separate fixture.
 - [x] 3.9 Add repeated-scenario-name detection and direct comparison of the four known duplicate blocks.
-- [ ] 3.10 Prepare and prove the reviewed Completion-owned post-synchronization normalization: retain the four complete first-occurrence blocks, remove only the four complete later duplicate blocks, preserve all non-scenario requirement text, and verify the specified 14-title final inventory before Completion applies it.
+- [x] 3.10 Prepare and prove the reviewed Completion-owned post-synchronization normalization: retain the four complete first-occurrence blocks, remove only the four complete later duplicate blocks, preserve all non-scenario requirement text, and verify the specified 14-title final inventory before Completion applies it.
 - [x] 3.11 Record why the pre-archive delta temporarily preserves duplicate multiplicity and why the prior composition evidence claim was narrower than reported.
 - [x] 3.12 Add bounded workflow evidence for misplaced-section, composite-task, and owner-acceptance-in-the-delivery-ledger failures, including pre-dispatch detection, correction routing, repeated Preflight, and the limits of the observation.
-- [ ] 3.13 Add a focused regression case that rejects the stated 12-title specification result, verifies complete duplicate-block removal, and detects leftover text from a removed block.
+- [x] 3.13 Add a focused regression case that rejects the stated 12-title specification result, verifies complete duplicate-block removal, and detects leftover text from a removed block.
 
 ## 4. Validate and prepare acceptance evidence
 
-- [ ] 4.1 Run focused Git lineage, archive/reference, delta reconciliation, documentation, distribution, and link checks plus strict OpenSpec validation and `git diff --check`.
-- [ ] 4.2 Run the full repository suite and record exact results, environment limits, prior-evidence limitations, and any retained recovery state in `evidence.md`.
+- [x] 4.1 Run focused Git lineage, archive/reference, delta reconciliation, documentation, distribution, and link checks plus strict OpenSpec validation and `git diff --check`.
+- [x] 4.2 Run the full repository suite and record exact results, environment limits, prior-evidence limitations, and any retained recovery state in `evidence.md`.
 - [x] 4.3 Prepare the concrete publication and recovery prompts and relevant evidence for Change Review to present under Human Acceptance 1, without requesting, inferring, or recording owner acceptance during execution.

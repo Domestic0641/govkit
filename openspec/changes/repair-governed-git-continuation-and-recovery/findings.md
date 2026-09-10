@@ -166,3 +166,27 @@ acceptance-readiness issue remains.
   normalization, the final inventory remains 14 titles, Item 5C's canonical
   owners and thin consumers remain intact, and the existing Human Acceptance
   result and standalone roadmap relationship do not change.
+
+### Review Finding 4 bounded return
+
+Correction checkpoint: `c0d211cd034f397dc3db4f6973f245e6f62decf5`.
+
+- Plan scope resolved: the shared rule now covers only a plan's stated
+  specification result and compares it with accepted requirements, their
+  complete scenarios, and proposed delta operations. It includes the reviewed
+  duplicate removal and explicitly excludes implementation- or runtime-
+  dependent prediction.
+- Proof resolved: the fixture matches complete `WHEN`/`THEN` scenario blocks,
+  removes each second block by its exact position, verifies one complete first
+  block remains, compares all non-scenario requirement text byte for byte, and
+  rejects wording unique to a removed later block.
+- Evidence: 31 of 31 affected tests and 236 of 236 repository tests passed;
+  OpenSpec 1.8.0 preflight, strict validation, and `git diff --check` passed.
+  The temporary worktree dependency link was removed after the full suite.
+- Stage 2 disposition: Review Finding 4 is resolved. The delivery matches the
+  stable corrected plan and Item 5C's original boundary. No new implementation,
+  plan, roadmap, proof, or acceptance finding remains.
+- Acceptance: the correction does not alter the four owner-facing prompts or
+  their consequences, so the explicit Human Acceptance recorded at `324a871`
+  remains applicable. Completion remains authorized by the owner's existing
+  instruction.

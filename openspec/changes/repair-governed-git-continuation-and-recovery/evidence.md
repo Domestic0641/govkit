@@ -36,8 +36,12 @@ first focused inventory case correctly exposed the stale 12-title declaration
 and its two omitted titles, but its multiline end anchor removed only each
 duplicate heading and `WHEN` line. The passing title and paragraph assertions
 therefore did not prove complete-block normalization. Review Finding 4
-supersedes that proof claim; the approved correction requires a full-block
-fixture and an assertion that no removed-block text remains.
+supersedes that proof claim. The corrected fixture identifies complete scenario
+blocks through their `WHEN` and `THEN` clauses, removes the second block by its
+exact position, verifies exactly one complete first occurrence remains for each
+reviewed title, compares all non-scenario requirement text byte for byte, and
+rejects wording unique to a removed later block. It confirms the 14-title
+inventory and the two omissions within this exact delta fixture.
 
 ## Rewrite reconciliation
 
@@ -93,7 +97,18 @@ the derived-result case. It executed 24 tests and all 24 passed. OpenSpec 1.8.0
 preflight, strict validation, and `git diff --check` also passed. The complete
 repository suite then ran with the same temporary worktree `node_modules`
 symlink and removed it automatically; all 236 tests passed. The additional test
-is the focused inventory case described under Automated Evidence 4.
+was the first inventory case described under Automated Evidence 4; Review
+Finding 4 supersedes its complete-block proof claim.
+
+The Item 5C scope and proof correction ran 31 affected tests covering the
+repaired specification-result fixture, governed Git behavior, planning
+obligations, documentation links, and planning-artifact readability; all 31
+passed. OpenSpec 1.8.0 preflight, strict validation, and `git diff --check`
+passed. The complete repository suite ran with the same temporary worktree
+`node_modules` symlink, removed it automatically, and passed all 236 tests. The
+fixture now removes each later complete scenario block by its exact position,
+retains each complete first block, preserves all non-scenario requirement text,
+and rejects wording unique to a removed later block.
 
 ## Human Acceptance 1: Routine continuation is understandable and needs no artificial approval
 

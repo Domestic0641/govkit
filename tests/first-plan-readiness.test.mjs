@@ -78,7 +78,7 @@ test('Plan Review reconciliation is ordered before rigor and dispatch', () => {
   assert.match(preflight, /already complete plan routes through Change\s+Update/u);
 });
 
-test('readiness derives the exact transformed inventory before later normalization', () => {
+test('readiness reconciles the stated specification result before later normalization', () => {
   const requirement = planReviewDelta.match(
     /### Requirement: Plan Review owns every complete-plan mutation gate([\s\S]*?)(?=\n### Requirement:|$)/u,
   )?.[1] ?? '';
@@ -90,14 +90,20 @@ test('readiness derives the exact transformed inventory before later normalizati
     'First-plan boundary is incomplete',
     'Complete-plan boundary fails after initiation',
   ];
+  const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+  const scenarioBlock = title => new RegExp(
+    `^#### Scenario: ${escapeRegExp(title)}\\n(?:- \\*\\*(?:WHEN|THEN)\\*\\*.*(?:\\n {2}.*)*\\n?){2}`,
+    'gmu',
+  );
+  const anyScenarioBlock = /^#### Scenario: .+\n(?:- \*\*(?:WHEN|THEN)\*\*.*(?:\n {2}.*)*\n?){2}/gmu;
   let normalized = requirement;
   for (const title of repeated) {
-    let occurrence = 0;
-    normalized = normalized.replace(
-      new RegExp(`^#### Scenario: ${title}\\n[\\s\\S]*?(?=^#### Scenario:|$)`, 'gmu'),
-      block => (++occurrence === 1 ? block : ''),
-    );
-    assert.equal(occurrence, 2, `${title} has one reviewed duplicate to remove`);
+    const blocks = [...normalized.matchAll(scenarioBlock(title))];
+    assert.equal(blocks.length, 2, `${title} has one complete reviewed duplicate to remove`);
+    normalized = `${normalized.slice(0, blocks[1].index)}${normalized.slice(blocks[1].index + blocks[1][0].length)}`;
+    const retained = [...normalized.matchAll(scenarioBlock(title))];
+    assert.equal(retained.length, 1, `${title} retains exactly one complete occurrence`);
+    assert.equal(retained[0][0], blocks[0][0], `${title} retains its complete first occurrence`);
   }
   const normalizedTitles = [...normalized.matchAll(/^#### Scenario: (.+)$/gmu)].map(match => match[1]);
   const declaredTwelve = derived.filter(title => ![
@@ -108,12 +114,20 @@ test('readiness derives the exact transformed inventory before later normalizati
   assert.equal(declaredTwelve.length, 12, 'the rejected declaration contains 12 titles');
   assert.equal(derived.length, 14, 'retaining first occurrences yields 14 unique scenarios');
   assert.deepEqual(normalizedTitles, derived, 'mechanical removal preserves the first occurrence and exact order');
-  assert.match(normalized, /Plan Review Stage 1 SHALL compare every roadmap-linked complete plan/u);
-  assert.match(normalized, /When the reviewed plan contains changed delta specifications/u);
+  assert.equal(
+    normalized.replace(anyScenarioBlock, ''),
+    requirement.replace(anyScenarioBlock, ''),
+    'mechanical removal preserves every non-scenario requirement paragraph',
+  );
+  assert.doesNotMatch(
+    normalized,
+    /Plan Review routes multiple authorized corrections through Change Update/u,
+    'wording unique to a removed later block does not remain',
+  );
   assert.deepEqual(
     derived.filter(title => !declaredTwelve.includes(title)),
     ['Preflight fails before reviewer selection', 'Isolated reviewer exposes a missed eligibility defect'],
   );
-  assert.match(planning, /derive the expected result from the actual\s+source artifacts/u);
-  assert.match(planning, /must not be the first place where its checkable result is established/u);
+  assert.match(planning, /compare that result with the actual accepted requirements/u);
+  assert.match(planning, /Do not require planning\s+to predict results that depend on implementation or runtime state/u);
 });
