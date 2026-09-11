@@ -396,3 +396,28 @@ only for this repository's presently unprotected configuration; generic
 resolver safety is supported within the two new fixture conditions and the
 previously tested rule conditions. Superseded successor claims remain
 historical. No Human Acceptance or Completion is inferred.
+
+## Human Acceptance
+
+On 2026-09-11, after the completed correction returned acceptance-ready and
+the owner received the requested plain-language explanation of automatic
+remote visibility and cleanup behavior, the owner stated: “Ok ha pass and
+complete”. This is the explicit Human Acceptance decision for delivery
+checkpoint `172761505f70cc1994cd53482d9f5a0ccb738dee` and a separate direction
+to run Change Complete. Acceptance does not itself prove or perform archival,
+integration, publication, or cleanup; those effects remain governed by the
+completion procedure and are recorded separately when observed.
+
+## Completion archive and specification synchronization
+
+The exact-version completion guard passed with OpenSpec 1.8.0, 33/33 Apply
+tasks complete, strict validation passing, a clean accepted checkpoint, and
+local and remote `main` both at expected predecessor
+`61f0e5e8dbe0b11058992a4c4ee8e915d1dd9966`. The archive transaction ran
+exactly once and returned structured success: five requirements were modified,
+none were added, removed, or renamed, and the change moved to
+`openspec/changes/archive/2026-09-11-correct-governed-branch-publication-and-cleanup/`.
+The two predecessor links in the archived proposal were then adjusted for the
+new directory depth. Integration, publication, remote-branch reconciliation,
+and local-branch cleanup remain subsequent completion steps and are not
+claimed by this record.

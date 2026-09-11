@@ -2,7 +2,7 @@
 
 Paseo compares a governed branch with the published default branch, but the current `publish-on-reliance` policy can leave accepted integrations only on local `main`. A later branch then appears to contain earlier changes, while completed remote topic branches and historical local workspaces can accumulate without a clear owner-facing cleanup policy.
 
-This is a standalone correction to the accepted behavior delivered by [`preserve-reviewed-checkpoints-and-trial-isolated-change-work`](../archive/2026-09-09-preserve-reviewed-checkpoints-and-trial-isolated-change-work/proposal.md) and [`repair-governed-git-continuation-and-recovery`](../archive/2026-09-10-repair-governed-git-continuation-and-recovery/proposal.md). Those archives remain unchanged historical evidence. The active deterministic-governance-action-packets roadmap has completed its governed-Git item and expressly leaves broader publication and cleanup topology outside its objective, so this change has no roadmap lifecycle effect.
+This is a standalone correction to the accepted behavior delivered by [`preserve-reviewed-checkpoints-and-trial-isolated-change-work`](../2026-09-09-preserve-reviewed-checkpoints-and-trial-isolated-change-work/proposal.md) and [`repair-governed-git-continuation-and-recovery`](../2026-09-10-repair-governed-git-continuation-and-recovery/proposal.md). Those archives remain unchanged historical evidence. The active deterministic-governance-action-packets roadmap has completed its governed-Git item and expressly leaves broader publication and cleanup topology outside its objective, so this change has no roadmap lifecycle effect.
 
 ## What Changes
 
