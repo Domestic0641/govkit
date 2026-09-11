@@ -138,3 +138,38 @@ The materially revised proposal, design, three affected delta requirements, task
 - **Evidence effects:** Existing cadence, exact-ref, divergence, remote-base, current-topic cleanup, pagination, identity, PR-route, and merge-method evidence remains reusable where independent of the successor and 404 inference. Successor/final-second-tip claims, ordinary-prose assertions, 404-plus-rules safety, acceptance readiness, and ordinary-completion reliance on historical cleanup are invalidated. Reopened tasks require only affected proof to be revised or repeated.
 - **Specification classification:** Remains behavior-changing with four delta capability paths; `skip_specs` remains absent. The governed-work delta adds one explicit 404 ambiguity scenario and preserves the accepted scenario inventory.
 - **Authority and route:** This update authorizes no implementation or external effect. Return automatically to bounded Plan Review; if stable, recommend Change Execute, which remains separately gated and must return to the originating Change Review.
+
+## Unsupported-rule and proof-scope Plan Review result
+
+- **Entry and coverage:** Automatic bounded return from Change Update based on
+  owner-approved review checkpoint `b9a1605008781ba4dfa06999ec821c837207a52c`.
+  Context-integrated Focused review covered the five revised plan/evidence
+  paths, the known unsupported-rule safety gap, historical-maintenance proof
+  scope, documentation permission guidance, qualitative prose assertions, and
+  the originating Change Review return.
+- **Complete-plan readiness:** OpenSpec 1.8.0 reports every schema artifact
+  complete and Apply reports 33 tasks with 28 complete and five coherent
+  remediation tasks outstanding. Strict validation passes.
+- **Minimum sufficiency:** Stable. The plan adds no merge-queue capability,
+  policy engine, parser, or expanded fixture matrix. It makes the existing
+  four-result resolver conservative for known bypass-only or unsupported
+  routes and reduces historical-maintenance proof to representative executable
+  boundaries plus direct semantic review.
+- **Coherence:** Proposal, design, governed-work delta, and tasks agree on
+  `update` and `merge_queue` fail-closed behavior, the Administration-read
+  guidance correction, current evidence reconciliation, and deletion of the
+  two residual qualitative prose assertions. Existing publication, completion,
+  cleanup, recovery, and authority meaning remains unchanged.
+- **Archive applicability:** The change retains five `MODIFIED` requirements
+  across the same four accepted capability paths. The governed-work delta
+  preserves the full previously reviewed requirement and scenarios and adds
+  one unsupported-route scenario. `skip_specs` remains absent and correct.
+- **Evidence and acceptance:** Resolver safety and the overstated historical
+  proof remain invalidated pending delivery. All unaffected topology,
+  publication, cleanup, 404, and understood-route evidence remains reusable
+  within its recorded conditions. Human Acceptance remains closed.
+- **Disposition:** No new finding, roadmap effect, or consequential choice.
+  The corrected plan is stable and Apply-ready. The owner-approved sequence
+  permits Change Execute to implement tasks 8.1–8.5 and return automatically
+  to the originating Change Review; it grants no acceptance, completion, or
+  live external effect.

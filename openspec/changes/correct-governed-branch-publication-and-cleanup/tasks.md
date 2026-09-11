@@ -23,7 +23,7 @@
 - [x] 4.1 Extend the smallest existing bounded Git fixture owner to prove `manual`, `balanced`, and `always` checkpoint cadence, exact non-force updates, predecessor and resulting-tip verification, and ambiguity or divergence refusal.
 - [x] 4.2 Revise the disposable-remote two-change case to prove that `balanced` and `always` publish the completed default base once, delete only an eligible integrated remote topic branch, create no post-merge evidence successor, and leave the second branch's remote-base diff containing only its own work.
 - [x] 4.3 Prove that `manual` reports a verified current base as current, leaves remote state unchanged without exact authority, permits a separately authorized exact update, and reports only an actually insufficient or unknown comparison relationship as unable to establish a bounded change.
-- [x] 4.4 Add focused legacy-value migration and historical-cleanup cases covering clean merged eligibility, separate remote authority and containment, stale-record dry run, and preservation of dirty, occupied, unmerged, divergent, missing, or ambiguous state.
+- [x] 4.4 Add focused legacy-value migration cases and a bounded historical-maintenance fixture for clean merged eligibility, dirty-state retention, and stale-record prune dry run; use direct semantic review for the remaining authority, containment, non-force, and retain-on-uncertainty instructions rather than manufacturing every prose-described topology.
 - [x] 4.5 Update `docs/testing.md` only if the chosen test family's purpose, risk, shared apparatus, trigger, limitation, or reconsideration condition changes, and keep file and tier membership only in `scripts/test-inventory.mjs`.
 
 ## 5. Validate and prepare review evidence
@@ -46,3 +46,11 @@
 - [x] 7.1 Make Operations the single owner of publishing-destination resolution and replace repeated consumer procedures with references while preserving configured precedence, sole-compatible fallback, same-named branches, and all safety stops.
 - [x] 7.2 Remove ordinary-prose assertions for the destination rule without adding a parser, helper, or replacement prose harness; retain semantic review and existing bounded behavioral Git proof.
 - [x] 7.3 Reconcile every affected implementation, documentation, distribution, test, finding, and evidence surface; run strict OpenSpec validation, focused and affected checks, archive applicability, and `git diff --check`.
+
+## 8. Fail closed and reconcile proof
+
+- [ ] 8.1 Make the bounded GitHub resolver return `incompatible` or `unresolved` for active `merge_queue`, `update`, and other known rules that require bypass or an unsupported integration route; add only the smallest fixture cases and do not implement merge-queue support or a general policy engine.
+- [ ] 8.2 Document that classic-protection inspection may require GitHub Administration read permission and insufficient access leaves the integration route unresolved.
+- [ ] 8.3 Reconcile `evidence.md` so successor-era observations are historical or superseded, Automated Evidence 3 has an honest current terminal result, and every current proof claim matches its actual tested conditions.
+- [ ] 8.4 Remove the residual qualitative force-wording and comparison-base prose assertions without adding replacement prose machinery; retain stable machine-consumed token checks and behavioral fixtures.
+- [ ] 8.5 Run strict OpenSpec validation, the focused resolver/Git fixture, the affected fast tier, archive applicability, documentation links, distribution checks, and `git diff --check`; record invalidated and reused evidence and return to the originating Change Review.

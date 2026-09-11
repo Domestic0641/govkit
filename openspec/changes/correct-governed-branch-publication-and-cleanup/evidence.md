@@ -298,3 +298,43 @@ At delivery checkpoint `a8d44d887194fd502fdc7d51a5f6a7a679b8b03e`, fresh OpenSpe
   owner confirmation of the protected proof narrowing. No acceptance,
   completion, plan mutation, implementation mutation, merge, deletion, cleanup,
   or repository-setting effect occurred in this review record.
+
+## Unsupported-rule and proof-scope plan update
+
+Owner `Approve` confirmed the exact protected-plan correction recorded at
+review checkpoint `b9a1605008781ba4dfa06999ec821c837207a52c` and the Change
+Update -> Plan Review -> Change Execute -> originating Change Review sequence.
+The corrected plan now fails closed for active rules such as `update` and
+`merge_queue` that require bypass or an unsupported route, without adding
+merge-queue support or a general policy engine. Automated Evidence 3 and task
+4.4 now require a bounded representative historical-maintenance fixture plus
+direct semantic review, rather than claiming an exhaustive topology matrix.
+Section 8 reopens the resolver, permission guidance, evidence reconciliation,
+prose-test deletion, and affected validation work.
+
+OpenSpec 1.8.0 reports all schema artifacts complete and Apply reports 33 tasks
+with 28 complete and five remaining. Strict validation passed. The change still
+has five `MODIFIED` requirements across the same four capability paths; the
+governed-work delta preserves its existing modified requirement content and
+adds one unsupported-route scenario. `skip_specs` remains absent because the
+correction makes fail-closed behavior explicit. `git diff --check` passed.
+Earlier evidence remains reusable only within the conditions recorded above;
+the generic resolver-safety and overstated proof claims remain invalidated.
+No implementation, acceptance, publication, merge, deletion, cleanup,
+repository-setting, or roadmap effect occurred during Update.
+
+## Unsupported-rule and proof-scope Plan Review evidence
+
+Fresh exact-version admission passed with OpenSpec 1.8.0 at the unpublished
+`update:` working commit. Status reports the repository-local spec-driven plan
+complete; Apply reports 33 tasks with 28 complete and five remaining. Strict
+validation and `git diff --check` passed. Direct inspection found the plan
+coherent across proposal, design, governed-work, and tasks: it preserves the
+four-result route contract while failing closed for known unsupported routes,
+narrows historical-maintenance proof without weakening its safety rules, and
+adds no new apparatus. Archive applicability remains five `MODIFIED`
+requirements in the same four capability paths; the affected governed-work
+requirement retains its prior full content and scenarios and adds the explicit
+unsupported-route case. No implementation evidence, Human Acceptance,
+publication, merge, deletion, cleanup, setting change, or roadmap effect was
+inferred from plan stability.
