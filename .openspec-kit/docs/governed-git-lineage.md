@@ -121,11 +121,16 @@ node .openspec-kit/bin/github-repository-policy.mjs \
 
 The report returns `direct-eligible`, `pull-request`, `incompatible`, or
 `unresolved`. Organization rulesets are included in GitHub's active rules for
-the branch. Classic protection is checked separately, so an empty repository
+the branch. Inspecting classic protection may require GitHub `Administration`
+repository permission with read access; insufficient access leaves the route
+`unresolved`. Classic protection is checked separately, so an empty repository
 ruleset list does not by itself permit a direct push, and a 404 from classic-
 protection inspection does not prove absence when GitHub reports the branch
 protected. OSGK stops rather than guessing when access, repository identity,
-branch identity, or protection evidence is incomplete or contradictory.
+branch identity, or protection evidence is incomplete or contradictory. An
+active rule that restricts updates to bypass actors or requires an unsupported
+route such as merge queue also stops integration; OSGK does not use bypass
+authority or silently substitute another route.
 
 To require pull requests in GitHub, open **Settings -> Rules -> Rulesets**, add
 or edit a branch ruleset targeting the default branch, enable **Require a pull

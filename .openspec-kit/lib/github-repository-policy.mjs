@@ -37,11 +37,16 @@ export async function inspectGitHubRepositoryPolicy({ repository, branch, reques
   const allowedByRules = pullRequestRules.every(rule => rule.parameters?.allowed_merge_methods?.includes('merge'));
   const linearHistory = (Array.isArray(rules) && rules.some(rule => rule?.type === 'required_linear_history'))
     || classicProtection?.required_linear_history?.enabled === true;
+  const unsupportedIntegrationRules = Array.isArray(rules)
+    ? rules.filter(rule => rule?.type === 'update' || rule?.type === 'merge_queue').map(rule => rule.type)
+    : [];
   const repositoryAllowsMergeCommit = metadata?.allow_merge_commit;
   if (metadata && typeof repositoryAllowsMergeCommit !== 'boolean') problems.push('repository merge-commit setting is unavailable');
   if (metadata && typeof metadata.delete_branch_on_merge !== 'boolean') problems.push('automatic head-branch deletion setting is unavailable');
 
-  const mergeCommitCompatible = !linearHistory && (!requiresPullRequest || (repositoryAllowsMergeCommit === true && allowedByRules));
+  const mergeCommitCompatible = unsupportedIntegrationRules.length === 0
+    && !linearHistory
+    && (!requiresPullRequest || (repositoryAllowsMergeCommit === true && allowedByRules));
   const route = problems.length > 0
     ? 'unresolved'
     : !mergeCommitCompatible
@@ -63,6 +68,7 @@ export async function inspectGitHubRepositoryPolicy({ repository, branch, reques
       rulesetRequiresPullRequest,
       classicProtectionInspected: branchState?.protected === true,
       classicRequiresPullRequest,
+      unsupportedIntegrationRules,
       protected: typeof branchState?.protected === 'boolean' ? branchState.protected : null,
     },
     problems,

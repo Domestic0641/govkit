@@ -98,6 +98,8 @@ test('GitHub policy discovery stops on missing protection evidence and incompati
     githubFixture({ rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['merge'] } }, { type: 'required_linear_history' }], branch: { protected: true } }),
     githubFixture({ branch: { protected: true }, protection: response(200, { required_pull_request_reviews: null, required_linear_history: { enabled: true } }) }),
     githubFixture({ rules: [{ type: 'required_linear_history' }], branch: { protected: true } }),
+    githubFixture({ rules: [{ type: 'update' }], branch: { protected: true } }),
+    githubFixture({ rules: [{ type: 'merge_queue' }], branch: { protected: true } }),
   ]) {
     const result = await inspectGitHubRepositoryPolicy({ repository: 'acme/project', request });
     assert.equal(result.route, 'incompatible');
@@ -153,9 +155,7 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
   for (const text of [operations, guide]) {
     for (const policy of ['manual', 'balanced', 'always']) assert.match(text, new RegExp('`' + policy + '`', 'u'));
     assert.match(text, /`local-only`, `publish-on-reliance`, and `pull-request`/u);
-    assert.match(text, /never force|No policy permits force/u);
   }
-  assert.match(operations, /comparison base/u);
 });
 
 test('a disposable remote proves integrated-base publication and eligible topic cleanup', async () => {

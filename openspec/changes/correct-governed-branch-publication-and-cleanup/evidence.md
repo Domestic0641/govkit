@@ -1,37 +1,39 @@
 ## Automated Evidence 1 — publication and cleanup fixture
 
-`node --test tests/governed-publication-policy.test.mjs` passed. Its disposable
-bare remote proved a non-force first topic publication, no-fast-forward local
-integration, default-branch publication, eligible remote-topic deletion, one
-completion-evidence successor, final default-tip verification, and a second
-branch whose `origin/main...HEAD` diff contains only `second.txt`. The fixture
-is created under the system temporary directory and removed after each run; it
-does not use credentials, a network remote, or this repository's refs.
-
-The static portion covers the three policy names, legacy migration refusal,
-comparison-base wording, no-force safeguard, and one-successor limit. It does
-not execute an agent workflow, a Paseo UI, or a live remote. The policy is
-guidance rather than a runtime implementation; those limits remain explicit.
-
-After isolated Stage 1 found the first fixture incomplete, the bounded
-successor fixture added a manual local-state case, explicitly authorized exact
-topic publication, current-base containment, non-force refusal after another
-writer advances the same remote ref, and clean-versus-dirty historical
-worktree predicates with `git worktree prune --dry-run`. The focused suite then
-passed four cases and the fast suite passed 13 cases. See `findings.md` for the
-preserved limits and disposition.
+The current focused fixture proves the three policy declarations and legacy
+migration tokens, manual local state and exact publication, non-force refusal
+after divergence, one integrated-default publication, eligible topic deletion,
+and a later branch whose `origin/main...HEAD` diff contains only `second.txt`.
+It creates no post-merge evidence successor. The historical-maintenance case
+proves clean status, merged ancestry, dirty-state detection, and
+`git worktree prune --dry-run`. It does not prove agent judgment, every
+documented unsafe topology, a Paseo UI, or a credentialed remote. Earlier
+successor and one-successor-limit observations later in this record are
+historical and superseded by this terminal behavior.
 
 ## Automated Evidence 2 — affected project checks
 
-`node --test $(node -e "import('./scripts/test-inventory.mjs').then(m => console.log(m.FAST_TEST_FILES.join(' ')))")` passed all 11 fast tests, including
-the new fixture, documentation-link, and distribution checks. `openspec validate
-correct-governed-branch-publication-and-cleanup --strict` passed, and `git diff
---check` passed before this evidence and task-ledger update.
+The current affected run uses the focused publication-policy test, the
+inventory-driven fast tier, strict OpenSpec validation, documentation-link and
+distribution checks, archive-applicability comparison, and `git diff --check`.
+Its terminal counts and results are recorded in the latest execution section
+below rather than inferred from the older 11-test run.
 
 The integration tier was not rerun: this change does not alter updater,
 release-bundle, OpenSpec runtime, archive transaction, Pi, or qualification
 code. The named affected shared boundary is distributable governed Git guidance
 and its bounded local Git fixture.
+
+## Automated Evidence 3 — migration and historical maintenance
+
+The focused fixture verifies legacy policy-token migration boundaries and the
+representative historical-maintenance observations named by the corrected
+plan: clean merged eligibility, dirty-state retention, and stale-record prune
+dry run. Direct semantic inspection verifies that Operations separately
+requires remote authority, containment, non-force behavior, and retention of
+occupied, unmerged, divergent, missing, or ambiguous state. This is sufficient
+for the maintenance instruction boundary; it is not an executable claim that
+every prose-described topology was constructed.
 
 ## Documentation rewrite reconciliation
 
@@ -338,3 +340,59 @@ requirement retains its prior full content and scenarios and adds the explicit
 unsupported-route case. No implementation evidence, Human Acceptance,
 publication, merge, deletion, cleanup, setting change, or roadmap effect was
 inferred from plan stability.
+
+## Unsupported-rule and proof-scope delivery evidence
+
+- **Implementation:** The existing resolver now treats active `update` and
+  `merge_queue` rules as incompatible with its supported integration routes
+  and exposes those rule types in its source report. It adds no route, policy
+  engine, or bypass model. The owner guide now names GitHub Administration read
+  permission for classic-protection inspection and explains that insufficient
+  access or an unsupported route stops integration.
+- **Focused proof:** `node --test
+  tests/governed-publication-policy.test.mjs` passed 10/10. Two fixture inputs
+  in the existing incompatible-route case prove `update` and `merge_queue`
+  stop. The qualitative force-wording and comparison-base prose assertions
+  are removed; stable policy-token checks and behavioral Git cases remain.
+- **Affected proof:** The inventory-driven fast tier passed 19/19, including
+  documentation links and distribution boundaries. Strict OpenSpec validation
+  and `git diff --check` passed. Direct archive-applicability inspection found
+  the five `MODIFIED` requirements unchanged in identity and the governed-work
+  requirement changed only by its reviewed additive unsupported-route rule and
+  scenario.
+- **Current read-only observation:** The production CLI still reports this
+  repository's presently unprotected `main` as `direct-eligible`, with no
+  unsupported active rules. This does not prove another configuration safe or
+  authorize a later integration; Completion must inspect current policy again.
+- **Evidence reconciliation:** Automated Evidence 1 now states the current
+  one-publication/no-successor behavior and limits the historical fixture to
+  what it exercises. Automated Evidence 2 points to terminal counts rather
+  than retaining an obsolete fast-tier count. Automated Evidence 3 now records
+  representative executable observations and the remaining direct semantic
+  review boundary. Earlier successor-era observations remain historical and
+  explicitly superseded.
+- **Rewrite reconciliation:** The materially revised owner guide leads with
+  the practical permission and stop. Exact GitHub permission, rule, and route
+  tokens remain because they are operational interfaces. The evidence labels
+  were simplified around current results while retaining historical limits.
+- **External effects and limits:** Tests used disposable local repositories;
+  the GitHub command was read-only. Execution performed no push, pull request,
+  merge, deletion, cleanup, setting change, policy migration, acceptance,
+  completion, or roadmap mutation. Fixture responses prove resolver decisions,
+  not live GitHub enforcement.
+
+## Unsupported-rule and proof-scope Change Review evidence
+
+Fresh exact-version admission passed at delivery checkpoint
+`fe7785861de3515c3154602998026c15e7313f50`; OpenSpec reports 33/33 tasks
+complete. Independent Change Review reruns passed the focused publication
+suite 10/10 and the inventory-driven fast tier 19/19. Strict validation and
+`git diff --check` passed. Direct source inspection confirmed that `update` and
+`merge_queue` cannot produce `direct-eligible`, the output stays within the
+four reviewed route values, the guide names Administration read access and the
+unresolved consequence, and no qualitative prose assertions or replacement
+apparatus remain. The current live read-only route observation is supported
+only for this repository's presently unprotected configuration; generic
+resolver safety is supported within the two new fixture conditions and the
+previously tested rule conditions. Superseded successor claims remain
+historical. No Human Acceptance or Completion is inferred.

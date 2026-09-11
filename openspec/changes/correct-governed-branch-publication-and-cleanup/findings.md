@@ -218,3 +218,43 @@ All accepted correction findings are implemented. Operations now owns one publis
   demonstrable, while the resolver correction, permission sentence, stale
   evidence reconciliation, and prose-test deletions remain bounded delivery
   work in the same correction batch.
+
+## Unsupported-rule and proof-scope execution result
+
+Findings 7–10 are implemented under the reviewed correction. The resolver now
+fails closed for `update` and `merge_queue` without adding support or a general
+policy engine; the owner guide names the required classic-protection read
+permission; stale and overstated evidence is reconciled; and the two residual
+qualitative prose assertions are removed without replacement apparatus. All
+33 tasks are complete. Focused tests passed 10/10, the affected fast tier
+passed 19/19, strict validation and `git diff --check` passed, and the changed
+delta remains archive-applicable. The completed delivery returns to the
+originating Change Review; no Human Acceptance, Completion, or live external
+effect is inferred.
+
+## Unsupported-rule and proof-scope Change Review result
+
+- **Entry and coverage:** Automatic bounded return from Change Execute at
+  `fe7785861de3515c3154602998026c15e7313f50`. Context-integrated review
+  covered the resolver, owner guide, focused fixture, tasks, findings, and
+  evidence plus their directly affected safety and archive claims.
+- **Correctness:** `update` and `merge_queue` now make merge-commit
+  compatibility false and return `incompatible`; neither can fall through to
+  `direct-eligible`. Existing unavailable or contradictory evidence still
+  returns `unresolved`. The resolver remains limited to four route results and
+  introduces no new integration capability or bypass path.
+- **Minimum sufficiency:** The correction reuses one calculation and one
+  existing fixture loop. It adds no helper, parser, policy engine, route,
+  registry, state, or broad test matrix. The retained resolver and Git fixture
+  continue to earn their complexity through protection and topology checks.
+- **Documentation and evidence:** The guide states the actual permission and
+  consequence in owner-facing language. Automated Evidence 1–3 now distinguish
+  current proof from superseded history and limit historical-maintenance claims
+  to representative executable observations plus semantic review.
+- **Proof:** Independent review reruns passed the focused suite 10/10 and the
+  inventory-driven fast tier 19/19. Strict OpenSpec validation and
+  `git diff --check` passed. The five modified requirements remain
+  archive-applicable, with one additive unsupported-route scenario.
+- **Disposition:** Findings 7–10 are resolved. No new material defect,
+  roadmap-layer effect, or consequential choice remains. The delivery is
+  acceptance-ready; Human Acceptance 1 remains explicit and outstanding.

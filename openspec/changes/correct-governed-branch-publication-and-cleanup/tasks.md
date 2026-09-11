@@ -49,8 +49,8 @@
 
 ## 8. Fail closed and reconcile proof
 
-- [ ] 8.1 Make the bounded GitHub resolver return `incompatible` or `unresolved` for active `merge_queue`, `update`, and other known rules that require bypass or an unsupported integration route; add only the smallest fixture cases and do not implement merge-queue support or a general policy engine.
-- [ ] 8.2 Document that classic-protection inspection may require GitHub Administration read permission and insufficient access leaves the integration route unresolved.
-- [ ] 8.3 Reconcile `evidence.md` so successor-era observations are historical or superseded, Automated Evidence 3 has an honest current terminal result, and every current proof claim matches its actual tested conditions.
-- [ ] 8.4 Remove the residual qualitative force-wording and comparison-base prose assertions without adding replacement prose machinery; retain stable machine-consumed token checks and behavioral fixtures.
-- [ ] 8.5 Run strict OpenSpec validation, the focused resolver/Git fixture, the affected fast tier, archive applicability, documentation links, distribution checks, and `git diff --check`; record invalidated and reused evidence and return to the originating Change Review.
+- [x] 8.1 Make the bounded GitHub resolver return `incompatible` or `unresolved` for active `merge_queue`, `update`, and other known rules that require bypass or an unsupported integration route; add only the smallest fixture cases and do not implement merge-queue support or a general policy engine.
+- [x] 8.2 Document that classic-protection inspection may require GitHub Administration read permission and insufficient access leaves the integration route unresolved.
+- [x] 8.3 Reconcile `evidence.md` so successor-era observations are historical or superseded, Automated Evidence 3 has an honest current terminal result, and every current proof claim matches its actual tested conditions.
+- [x] 8.4 Remove the residual qualitative force-wording and comparison-base prose assertions without adding replacement prose machinery; retain stable machine-consumed token checks and behavioral fixtures.
+- [x] 8.5 Run strict OpenSpec validation, the focused resolver/Git fixture, the affected fast tier, archive applicability, documentation links, distribution checks, and `git diff --check`; record invalidated and reused evidence and return to the originating Change Review.
