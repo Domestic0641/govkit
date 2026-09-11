@@ -1,0 +1,265 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import test from 'node:test';
+import {
+  assessPreMergeHeadCleanup,
+  createGhApiReader,
+  decidePostMergeHeadCleanup,
+  inspectGitHubRepositoryPolicy,
+} from '../.openspec-kit/lib/github-repository-policy.mjs';
+
+const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+
+const response = (status, body = null) => ({ status, body });
+const githubFixture = ({ metadata = {}, rules = [], branch = {}, protection = response(200, {}) } = {}) => {
+  const values = new Map([
+    ['/repos/acme/project', response(200, { full_name: 'acme/project', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false, ...metadata })],
+    ['/repos/acme/project/rules/branches/main', response(200, rules)],
+    ['/repos/acme/project/branches/main', response(200, { name: 'main', protected: false, ...branch })],
+    ['/repos/acme/project/branches/main/protection', protection],
+  ]);
+  return endpoint => Promise.resolve(values.get(endpoint) ?? response(404));
+};
+
+test('GitHub policy discovery distinguishes direct, ruleset PR, and classic PR routes', async () => {
+  const direct = await inspectGitHubRepositoryPolicy({ repository: 'acme/project', request: githubFixture() });
+  assert.equal(direct.route, 'direct-eligible');
+  assert.equal(direct.requiresPullRequest, false);
+  assert.equal(direct.deleteBranchOnMerge, false);
+
+  const ruleset = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({
+      rules: [{ type: 'pull_request', ruleset_source_type: 'Organization', parameters: { allowed_merge_methods: ['merge'] } }],
+      branch: { protected: true },
+    }),
+  });
+  assert.equal(ruleset.route, 'pull-request');
+  assert.equal(ruleset.sources.rulesetRequiresPullRequest, true);
+
+  const repositoryRuleset = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({
+      rules: [{ type: 'pull_request', ruleset_source_type: 'Repository', parameters: { allowed_merge_methods: ['merge'] } }],
+      branch: { protected: true },
+    }),
+  });
+  assert.equal(repositoryRuleset.route, 'pull-request');
+
+  const classic = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({
+      branch: { protected: true },
+      protection: response(200, { required_pull_request_reviews: { required_approving_review_count: 0 } }),
+    }),
+  });
+  assert.equal(classic.route, 'pull-request');
+  assert.equal(classic.sources.classicRequiresPullRequest, true);
+});
+
+test('GitHub API reader paginates and flattens every active-rules page', async () => {
+  let observed;
+  const request = createGhApiReader({
+    spawn: (command, args) => {
+      observed = { command, args };
+      return { status: 0, stdout: '[[{"type":"required_status_checks"}],[{"type":"pull_request"}]]', stderr: '' };
+    },
+  });
+  const result = await request('/repos/acme/project/rules/branches/main', { paginate: true });
+  assert.deepEqual(observed.args, ['api', '--paginate', '--slurp', '/repos/acme/project/rules/branches/main']);
+  assert.deepEqual(result.body.map(rule => rule.type), ['required_status_checks', 'pull_request']);
+});
+
+test('GitHub policy discovery stops on missing protection evidence and incompatible merge methods', async () => {
+  const unresolved = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({ branch: { protected: true }, protection: response(403) }),
+  });
+  assert.equal(unresolved.route, 'unresolved');
+  assert.match(unresolved.problems.join('\n'), /classic branch protection unavailable/u);
+
+  const hiddenClassicProtection = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({
+      rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['merge'] } }],
+      branch: { protected: true },
+      protection: response(404),
+    }),
+  });
+  assert.equal(hiddenClassicProtection.route, 'unresolved');
+  assert.match(hiddenClassicProtection.problems.join('\n'), /classic branch protection unavailable \(HTTP 404\)/u);
+
+  for (const request of [
+    githubFixture({ metadata: { allow_merge_commit: false }, rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['merge'] } }], branch: { protected: true } }),
+    githubFixture({ rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['squash'] } }], branch: { protected: true } }),
+    githubFixture({ rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['merge'] } }, { type: 'required_linear_history' }], branch: { protected: true } }),
+    githubFixture({ branch: { protected: true }, protection: response(200, { required_pull_request_reviews: null, required_linear_history: { enabled: true } }) }),
+    githubFixture({ rules: [{ type: 'required_linear_history' }], branch: { protected: true } }),
+    githubFixture({ rules: [{ type: 'update' }], branch: { protected: true } }),
+    githubFixture({ rules: [{ type: 'merge_queue' }], branch: { protected: true } }),
+  ]) {
+    const result = await inspectGitHubRepositoryPolicy({ repository: 'acme/project', request });
+    assert.equal(result.route, 'incompatible');
+    assert.equal(result.attentionRequired, true);
+  }
+});
+
+test('GitHub policy discovery rejects repository or branch identity contradictions', async () => {
+  const repositoryMismatch = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({ metadata: { full_name: 'other/project' } }),
+  });
+  assert.equal(repositoryMismatch.route, 'unresolved');
+
+  const branchMismatch = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({ branch: { name: 'trunk' } }),
+  });
+  assert.equal(branchMismatch.route, 'unresolved');
+
+  const contradictoryProtection = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({ rules: [{ type: 'pull_request', parameters: { allowed_merge_methods: ['merge'] } }] }),
+  });
+  assert.equal(contradictoryProtection.route, 'unresolved');
+});
+
+test('GitHub automatic deletion is anticipated before merge and never duplicated afterward', () => {
+  assert.deepEqual(
+    assessPreMergeHeadCleanup({ deleteBranchOnMerge: true, recoveryNeeded: true }),
+    { action: 'stop', reason: 'preserve required recovery state before merge' },
+  );
+  assert.equal(assessPreMergeHeadCleanup({ deleteBranchOnMerge: false, recoveryNeeded: true }).action, 'merge-eligible');
+  assert.deepEqual(decidePostMergeHeadCleanup({ refState: 'absent', cleanupAuthorized: true, eligible: true }), { action: 'record-absent', issueDelete: false });
+  assert.deepEqual(decidePostMergeHeadCleanup({ refState: 'present', cleanupAuthorized: true, eligible: true }), { action: 'delete', issueDelete: true });
+  assert.equal(decidePostMergeHeadCleanup({ refState: 'present', cleanupAuthorized: true, eligible: false }).action, 'retain');
+  assert.equal(decidePostMergeHeadCleanup({ refState: 'present', cleanupAuthorized: false, eligible: true }).action, 'retain');
+  assert.equal(decidePostMergeHeadCleanup({ refState: 'unknown', cleanupAuthorized: true, eligible: true }).action, 'retain');
+});
+
+test('GitHub policy discovery reports the repository automatic-deletion setting', async () => {
+  const result = await inspectGitHubRepositoryPolicy({
+    repository: 'acme/project',
+    request: githubFixture({ metadata: { delete_branch_on_merge: true } }),
+  });
+  assert.equal(result.deleteBranchOnMerge, true);
+});
+
+test('publication policy retains its bounded cadence and recovery safeguards', async () => {
+  const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  const guide = await readFile('.openspec-kit/docs/governed-git-lineage.md', 'utf8');
+  assert.match(operations, /`manual`, `balanced`, or `always`/u);
+  for (const text of [operations, guide]) {
+    for (const policy of ['manual', 'balanced', 'always']) assert.match(text, new RegExp('`' + policy + '`', 'u'));
+    assert.match(text, /`local-only`, `publish-on-reliance`, and `pull-request`/u);
+  }
+});
+
+test('a disposable remote proves integrated-base publication and eligible topic cleanup', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-publication-'));
+  const remote = join(root, 'remote.git');
+  const first = join(root, 'first');
+  const second = join(root, 'second');
+  try {
+    git(root, ['init', '--bare', remote]);
+    git(root, ['clone', remote, first]);
+    git(first, ['config', 'user.email', 'fixture@example.test']);
+    git(first, ['config', 'user.name', 'Fixture']);
+    await writeFile(join(first, 'base.txt'), 'base\n');
+    git(first, ['add', 'base.txt']);
+    git(first, ['commit', '-m', 'base']);
+    git(first, ['branch', '-M', 'main']);
+    git(first, ['push', 'origin', 'main']);
+    git(remote, ['symbolic-ref', 'HEAD', 'refs/heads/main']);
+    git(first, ['checkout', '-b', 'change/first']);
+    await writeFile(join(first, 'first.txt'), 'first\n');
+    git(first, ['add', 'first.txt']);
+    git(first, ['commit', '-m', 'first change']);
+    const topic = git(first, ['rev-parse', 'HEAD']);
+    git(first, ['push', 'origin', 'HEAD:refs/heads/change/first']);
+    git(first, ['checkout', 'main']);
+    git(first, ['merge', '--no-ff', 'change/first', '-m', 'merge first']);
+    const integrated = git(first, ['rev-parse', 'HEAD']);
+    git(first, ['push', 'origin', 'HEAD:refs/heads/main']);
+    assert.equal(git(first, ['merge-base', '--is-ancestor', topic, integrated]), '');
+    git(first, ['push', 'origin', ':refs/heads/change/first']);
+    assert.equal(git(first, ['ls-remote', '--heads', 'origin', 'refs/heads/change/first']), '');
+    assert.match(git(first, ['ls-remote', '--heads', 'origin', 'refs/heads/main']), new RegExp(`^${integrated}\\s`));
+    git(root, ['clone', remote, second]);
+    git(second, ['checkout', '-b', 'change/second', 'origin/main']);
+    await writeFile(join(second, 'second.txt'), 'second\n');
+    git(second, ['add', 'second.txt']);
+    git(second, ['-c', 'user.email=fixture@example.test', '-c', 'user.name=Fixture', 'commit', '-m', 'second change']);
+    assert.equal(git(second, ['diff', '--name-only', 'origin/main...HEAD']), 'second.txt');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('manual retains remote state until an exact authorized update and refuses divergence', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-manual-'));
+  const remote = join(root, 'remote.git');
+  const local = join(root, 'local');
+  const rival = join(root, 'rival');
+  try {
+    git(root, ['init', '--bare', remote]);
+    git(root, ['clone', remote, local]);
+    git(local, ['config', 'user.email', 'fixture@example.test']);
+    git(local, ['config', 'user.name', 'Fixture']);
+    await writeFile(join(local, 'base.txt'), 'base\n');
+    git(local, ['add', 'base.txt']);
+    git(local, ['commit', '-m', 'base']);
+    git(local, ['branch', '-M', 'main']);
+    git(local, ['push', 'origin', 'main']);
+    git(remote, ['symbolic-ref', 'HEAD', 'refs/heads/main']);
+    const base = git(local, ['rev-parse', 'HEAD']);
+    git(local, ['checkout', '-b', 'change/manual']);
+    await writeFile(join(local, 'manual.txt'), 'local only\n');
+    git(local, ['add', 'manual.txt']);
+    git(local, ['commit', '-m', 'manual checkpoint']);
+    assert.equal(git(local, ['ls-remote', '--heads', 'origin', 'refs/heads/change/manual']), '');
+    assert.equal(git(local, ['merge-base', '--is-ancestor', base, 'origin/main']), '');
+    git(local, ['push', 'origin', 'HEAD:refs/heads/change/manual']);
+    const published = git(local, ['rev-parse', 'HEAD']);
+    assert.match(git(local, ['ls-remote', '--heads', 'origin', 'refs/heads/change/manual']), new RegExp(`^${published}\\s`));
+    git(root, ['clone', remote, rival]);
+    git(rival, ['checkout', '-b', 'rival', 'origin/change/manual']);
+    await writeFile(join(rival, 'rival.txt'), 'rival\n');
+    git(rival, ['add', 'rival.txt']);
+    git(rival, ['-c', 'user.email=fixture@example.test', '-c', 'user.name=Fixture', 'commit', '-m', 'rival']);
+    git(rival, ['push', 'origin', 'HEAD:refs/heads/change/manual']);
+    git(local, ['fetch', 'origin']);
+    assert.notEqual(git(local, ['rev-parse', 'origin/change/manual']), published);
+    assert.throws(
+      () => git(local, ['push', 'origin', 'HEAD:refs/heads/change/manual']),
+      /non-fast-forward/u,
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('historical-cleanup predicates distinguish eligible and retained temporary state', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-cleanup-'));
+  const worktree = join(root, 'clean-worktree');
+  try {
+    git(root, ['init']);
+    git(root, ['config', 'user.email', 'fixture@example.test']);
+    git(root, ['config', 'user.name', 'Fixture']);
+    await writeFile(join(root, 'base.txt'), 'base\n');
+    git(root, ['add', 'base.txt']);
+    git(root, ['commit', '-m', 'base']);
+    git(root, ['branch', 'merged']);
+    git(root, ['worktree', 'add', worktree, 'merged']);
+    assert.equal(git(worktree, ['status', '--porcelain=v1', '--untracked-files=all']), '');
+    assert.equal(git(root, ['merge-base', '--is-ancestor', 'merged', 'HEAD']), '');
+    await writeFile(join(worktree, 'dirty.txt'), 'retain\n');
+    assert.match(git(worktree, ['status', '--porcelain=v1', '--untracked-files=all']), /\?\? dirty.txt/u);
+    assert.equal(git(root, ['worktree', 'prune', '--dry-run']), '');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

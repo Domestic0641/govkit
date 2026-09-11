@@ -27,12 +27,14 @@ a copied status label or creating phase-specific branches. Completion creates
 its authorized descendant, verifies incoming links and post-archive consumers
 before the active path retires, then verifies an explicit merge boundary into
 the qualified target. Necessary recovery work must be in that descendant or
-remain clearly retained recovery state. The merge itself is the terminal record:
-while it is still safe and unpublished, its message may be finalized with
-verified integration and cleanup facts without changing its tree or parents.
-Completion never adds a later change-specific commit to the integration branch,
-and removes local temporary state only when every cleanliness and reachability
-check passes.
+remain clearly retained recovery state. A direct route creates and verifies
+the merge locally. A repository that requires a pull request uses an
+authorized merge commit and OSGK verifies the host-created merge and its
+parents. Direct completion publishes and verifies the integrated default tip
+once and uses the verified default and topic refs as its result. A required-PR
+route uses the durable pull-request and merge record plus verified refs and
+sends no bypassing default-branch push. Local temporary state is removed only after the actual
+integration, cleanliness, reachability, and recovery checks pass.
 
 The Governance footer reports `Branch: <name>`. For detached work it reports
 `none (detached HEAD at <commit>)`; outside Git it reports `not applicable
@@ -44,11 +46,11 @@ come from their own fields.
 | Area | Required | Recommended | Optional |
 | --- | --- | --- | --- |
 | Git | A supported repository, exact commit identity, stable porcelain worktree inspection, and ordinary non-force operations | Keep each governed change on `change/<change-name>` and permit merge commits on its integration target | Additional local worktrees |
-| GitHub | Explicit authority for pushes, pull requests, merges, settings, and remote deletion | Permit merge commits and protect relied-upon refs from force updates | Pull requests and verified automatic head-branch deletion |
+| GitHub | Read access to effective default-branch rules; explicit authority for pushes, pull requests, merges, settings, and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Require pull requests; automatically delete merged head branches |
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
 | Paseo | Use the exact established branch for resumption | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
-| OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select publish-on-reliance as repository policy | Local-only or pull-request repository policy |
+| OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.
@@ -63,37 +65,89 @@ managed OSGK block, with one of these values:
 ```markdown
 ## Repository publication policy
 
-Policy: publish-on-reliance
+Policy: balanced
 ```
 
-When Change Initiate finds no declaration—including on the first governed
-change after installation—the agent recommends `publish-on-reliance`, asks
-which policy you want for that change, and separately asks whether to write it
-there for later changes. If you decline, the choice applies only to the current
-change and a later Change Initiate asks again. No installation flag or hidden
-preference is created. A preference or recorded policy does not supply
-credentials or authorize an otherwise unapproved push. The recommendation is
-not an automatic default.
+When Change Initiate finds no valid declaration—including on the first
+governed change after installation—it recommends `balanced`, asks which policy
+you want for that change, and separately asks whether to write it there for
+later changes. If you decline, the choice applies only to the current change
+and a later Initiate asks again. No installation flag or hidden preference is
+created. A preference or recorded policy does not supply credentials or
+authorize an otherwise unapproved operation.
 
-`local-only` keeps the branch on one machine. `publish-on-reliance` keeps
-speculative work local, then pushes the exact same-named ref only when another
-environment needs it—for cross-machine review or handoff, pull-request use,
-remote-cited evidence, downstream reliance, or remote integration.
-`pull-request` adds the repository's review and merge policy. First publication
-finds one compatible repository remote and matching destination even if the
-branch has no upstream tracking configuration; ambiguity stops rather than
-asking you to translate Git settings. Each push verifies the expected
-predecessor and exact remote tip; successors are published without rewriting
-predecessors. Publication, pull requests, settings, merging, and remote
-deletion are separate authorized effects.
+`manual` requires exact authority for every OSGK-issued remote action. `balanced` keeps
+speculative work local and publishes an exact checkpoint when a remote consumer
+needs it. `always` publishes every durable checkpoint. After successful local
+completion, `balanced` and `always` publish and verify the integrated default
+branch through the permitted route, then may delete an eligible integrated
+remote topic branch after verification. Direct completion creates no
+post-merge evidence commit or second default publication. A required-PR route
+uses GitHub's durable pull-request and merge record plus independently verified refs. A pull request is a
+separate collaboration and merge rule, not a policy value.
+
+`local-only`, `publish-on-reliance`, and `pull-request` are legacy declarations.
+They require an explicit migration because the new policies can publish the
+default branch and delete an eligible remote topic branch. No legacy value is
+silently mapped or used as authority. First publication finds one compatible
+repository remote and matching destination even if the branch has no upstream;
+ambiguity stops. Each push verifies its expected predecessor and exact resulting
+tip. No policy permits force, automatic conflict resolution, or settings changes.
+
+For a Paseo-style remote view, the published comparison base must contain the
+branch's qualified local base. A verified sufficient base is current under all
+policies. Only an insufficient or unknown relationship that cannot be safely
+corrected means the displayed diff cannot establish the change's bounded
+contents.
 
 Git and OpenSpec provide current branch, workspace, and lifecycle state. The
 agent records the initial branch/base binding, exact checkpoints that become
 relied upon, consequential publication/integration/cleanup results, and enough
 detail to recover from an abnormal stop. It does not maintain a second state
-database in prose. GitHub may automatically delete an integrated head branch
-only under an accepted repository policy. Deleting a remote branch cannot
-retract objects already fetched elsewhere.
+database in prose. Deleting a remote branch cannot retract objects already
+fetched elsewhere.
+
+## Configure GitHub repository settings
+
+OSGK follows the effective rule for the qualified default branch. It does not
+require a separate OSGK `merge versus PR` preference. Before integration it
+reads repository metadata, all active rules GitHub returns for that branch,
+and applicable classic branch protection:
+
+```sh
+node .openspec-kit/bin/github-repository-policy.mjs \
+  --repository OWNER/REPO
+```
+
+The report returns `direct-eligible`, `pull-request`, `incompatible`, or
+`unresolved`. Organization rulesets are included in GitHub's active rules for
+the branch. Inspecting classic protection may require GitHub `Administration`
+repository permission with read access; insufficient access leaves the route
+`unresolved`. Classic protection is checked separately, so an empty repository
+ruleset list does not by itself permit a direct push, and a 404 from classic-
+protection inspection does not prove absence when GitHub reports the branch
+protected. OSGK stops rather than guessing when access, repository identity,
+branch identity, or protection evidence is incomplete or contradictory. An
+active rule that restricts updates to bypass actors or requires an unsupported
+route such as merge queue also stops integration; OSGK does not use bypass
+authority or silently substitute another route.
+
+To require pull requests in GitHub, open **Settings -> Rules -> Rulesets**, add
+or edit a branch ruleset targeting the default branch, enable **Require a pull
+request before merging**, and keep merge commits allowed. OSGK's governed merge
+boundary is incompatible with a repository or rule that permits only squash,
+rebase, or linear history. GitHub rules determine the permitted route; they do
+not grant OSGK publication, pull-request, merge, bypass, or settings authority.
+
+**Automatically delete head branches** is optional under **Settings -> General
+-> Pull Requests**. If enabled, GitHub may remove a same-repository PR head as
+part of the merge, and branch rules may still prevent deletion. OSGK therefore
+checks for recovery dependencies before merge and verifies the actual ref
+afterward. An already absent ref is recorded without another delete request. A
+remaining ref receives OSGK's normal authority, expected-tip, containment,
+protection, and recovery checks. Under `manual`, authorizing the merge includes
+understanding GitHub's configured automatic side effect but does not authorize
+OSGK to issue a later deletion.
 
 ## Trial two exact changes safely
 
@@ -113,9 +167,13 @@ exact inputs, commands, result, and recovery owner.
 ## Inspect retained state
 
 When cleanup is safe, OSGK uses ordinary worktree removal and then deletes the
-merged local branch. `git worktree prune` only removes stale administrative
-records for directories already missing; it runs dry first and is not a
-substitute for either operation. Remote deletion requires separate authority.
+current change's merged local branch. Historical cleanup is a separate,
+explicitly invoked maintenance operation that starts with an exact inventory. A local
+container must be clean, contained, and merged into the selected target; a
+remote ref also needs authority, current inspection, and containment in the
+published default branch. `git worktree prune` only removes inspected stale
+administrative records for directories already missing; it runs dry first and
+is not a substitute for either operation.
 
 If anything is dirty, untracked, unmerged, occupied, failed, missing, or
 ambiguous, OSGK does not force cleanup. Its recovery report identifies the

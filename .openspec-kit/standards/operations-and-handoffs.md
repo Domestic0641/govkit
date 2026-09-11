@@ -132,35 +132,73 @@ failed, conflicted, or ambiguous state with exact recovery facts.
 
 ### Select a repository publication policy
 
-Qualify one repository policy: `local-only`, `publish-on-reliance`, or
-`pull-request`. A durable selection has one location: a `Repository publication
-policy` heading in the project-owned portion of root `AGENTS.md`, outside the
-managed OSGK block, containing `Policy: <value>`. Whenever Change Initiate finds
-no such declaration—including on the first governed change after
-installation—recommend `publish-on-reliance`, ask which policy the owner wants
-for the current change, and separately ask whether to write that selection to
-the named location as standing repository policy. If the owner declines the
-write, keep the choice scoped to the current change and ask again on a later
-Change Initiate while the declaration remains absent. Do not add an installation
-flag or hidden policy record. A preference or selection cannot establish
-credentials, override a declared repository policy, or grant unlisted external
-authority. The recommendation is neither a default nor push authority.
-Publication is never implied. Under the selected publish-on-reliance policy,
-keep speculative work local and publish only before cross-machine review or
-handoff, pull-request use, remote-cited evidence, downstream reliance, or
-remote integration. Local review makes an identity immutable but does not
-itself require a push. For first publication, resolve the canonical repository
-and exactly one qualified remote destination independently of branch tracking:
-require one matching fetch and push endpoint, a complete remote-head mapping,
-the same named branch, and the applicable standing or explicit publication
-authority. Push an exact mapping such as
-`refs/heads/<branch>:refs/heads/<branch>`, verify the expected remote
-predecessor before the push and the exact resulting tip with `git ls-remote`,
-and publish each later remotely relied-upon successor. Refuse ambiguous
-destinations or divergence and never force push. Tracking may be configured
-for later convenience but is not a first-publication prerequisite. Standing
-repository policy may authorize only its named routine effect; otherwise obtain
-authority for each push, pull request, merge, or remote deletion.
+Qualify one repository policy: `manual`, `balanced`, or `always`. A durable
+selection has one location: a `Repository publication policy` heading in the
+project-owned portion of root `AGENTS.md`, outside the managed OSGK block,
+containing `Policy: <value>`. `balanced` is recommended, never selected by
+default. `manual` needs exact authority for every OSGK-issued remote action; `balanced`
+keeps speculative work local and publishes only for remote reliance; `always`
+publishes each durable checkpoint. Both `balanced` and `always` close a
+successful completion by publishing the integrated default tip and may delete
+an eligible integrated remote topic branch after verification. Pull-request
+collaboration is a separate repository rule or owner choice, not a publication
+policy. Repository-configured
+automatic head deletion may occur during an authorized pull-request merge under
+any cadence and must be disclosed before that merge.
+
+The legacy values `local-only`, `publish-on-reliance`, and `pull-request` are
+migration inputs only. They do not authorize the new completion publication or
+remote deletion. Change Initiate obtains an explicit change-scoped or standing
+selection before treating a legacy declaration as authority. An absent
+declaration follows the same choice; a declined persistent selection remains
+change-scoped. A selection never supplies credentials, permits a pull request,
+repository-setting change, force operation, or an unlisted remote effect.
+
+A remote-aware view or review relies on both the published topic tip and a
+published comparison base that contains the qualified local base. A verified
+sufficient base is current under every policy. Only an insufficient or unknown
+relationship that cannot safely be corrected makes the displayed diff unable to
+establish bounded change contents. `balanced` and `always` publish the exact
+authorized checkpoint needed for that reliance; `manual` needs separate exact
+authority.
+
+### Resolve one publishing destination
+
+Every publisher uses this one rule. Resolve the canonical repository, then
+select `branch.<name>.pushRemote`, `remote.pushDefault`, or
+`branch.<name>.remote`, in that order. If none is configured, use the sole
+remote whose fetch and push endpoints match the already-qualified repository.
+Use the same-named remote branch. Require exactly one fetch URL, one push URL,
+matching endpoints, and the complete remote-head mapping. Stop when no unique
+safe destination exists, including multiple compatible remotes, incomplete
+mappings, differing endpoints, or detached or conflicting state. Do not ask
+the owner to choose routine Git mechanics.
+
+Every authorized push uses explicit local and remote refs without force,
+verifies the expected remote predecessor and exact resulting tip, and stops on
+ambiguity, divergence, missing authority, or failed verification. Tracking may
+be configured afterward for convenience but is not a first-publication
+prerequisite. Consumers reference this rule instead of restating it.
+
+For a qualified GitHub repository, inspect its effective integration policy
+with:
+
+```sh
+node .openspec-kit/bin/github-repository-policy.mjs --repository OWNER/REPO
+```
+
+The read-only report resolves the default branch, repository merge strategies,
+all active rules GitHub returns for that branch, applicable classic branch
+protection, and `delete_branch_on_merge`. Active rules include applicable
+organization rulesets. The result is only `direct-eligible`, `pull-request`,
+`incompatible`, or `unresolved`. An empty repository-ruleset list is
+insufficient by itself because classic protection is separate. A 404 from
+classic-protection inspection does not establish absence for a branch reported
+as protected. Stop before integration when the report is unresolved or
+incompatible with the required checkpoint-preserving merge commit. Re-run it
+immediately before integration; settings constrain the route but grant no
+credentials, acceptance, push, pull-request, merge, bypass, deletion, or
+setting-change authority.
 
 ### Integrate accepted change checkpoints
 
@@ -174,25 +212,41 @@ recovery checkpoint from this completion journey. Necessary recovery ancestry
 must be in **C**; intentionally excluded recovery content remains an explicit
 retained recovery container rather than a closure claim. Immediately before
 integration, re-read every target, policy, authority, overlap, and safety
-guard. Verify **A** is unchanged, **A..C** contains only authorized completion
-effects, **C** is contained in **M**, and the parents and target are exact.
-While **M** is unpublished, dependency-free `HEAD`, Completion may amend only
-its message to record verified integration and cleanup facts, after proving
-its tree and both parents are unchanged. No later change-specific commit may
-be added to the integration branch. Squash and rebase do not satisfy this
-governed-change integration boundary, though the rule changes no repository
-setting and governs no unrelated branch.
+guard. On a permitted direct route, create and verify **M** locally. On a
+required-pull-request route, publish **C** according to its cadence and
+separate authority, use an authorized merge-commit pull request, then verify
+the host-created **M**, its exact parents **T** then **C**, and the published
+default tip. Squash, rebase, linear history, a disabled merge-commit strategy,
+or an unverifiable result does not satisfy this governed-change integration
+boundary. Do not change settings or bypass a rule.
 
 ### Clean integrated local state
 
-Local cleanup is eligible only when the integrated identities above pass, the
+Local cleanup is eligible only when the actual local or remote integration
+identities above pass, the
 worktree is contained in the intended repository and clean including untracked
 files, no operation or ambiguity remains, and no active workspace needs the
-branch. Use ordinary `git worktree remove <exact-path>` followed by ordinary
-merged local-branch deletion; never force cleanup. Remote deletion is a
-separate effect requiring exact authority or a verified standing policy.
-GitHub automatic head-branch deletion counts only when that repository policy
-is accepted, applicable, and its result is verified.
+branch. Update the qualified local target to a verified remote merge when
+needed and safe, then use ordinary `git worktree remove <exact-path>` followed
+by ordinary merged local-branch deletion; never force cleanup.
+
+Before an authorized GitHub pull-request merge, inspect
+`delete_branch_on_merge`. If it is enabled and recovery still depends on the
+topic ref, stop until another qualified recovery container preserves that
+state. After merge, inspect the actual remote ref. Record verified absence
+without sending a duplicate deletion. If it remains, `balanced`, `always`, or
+separate exact `manual` authority may delete it only after expected-tip,
+containment, protection, and recovery checks pass. Configuration alone never
+proves deletion; an unknown or unsafe result retains the ref.
+
+On a permitted direct route, `balanced` and `always` push and verify the exact
+integrated default tip once, then reconcile the remote topic ref. The verified
+merge/default ref and independently verified topic-ref presence or absence are
+the completion result; do not create another evidence commit or publication.
+A required-pull-request route sends no bypassing default push and opens no
+second change-specific pull request; the durable GitHub pull-request and merge
+record plus independently verified refs carry the result. Never force, retry
+automatically, or roll back a safe integration publication.
 
 ### Retain and report recovery state
 
@@ -201,10 +255,22 @@ only the initial binding, relied-upon checkpoints, consequential publication,
 integration, and cleanup results, and facts needed to recover from an abnormal
 stop. For dirty, untracked, failed, unmerged, occupied, missing, or ambiguous
 state, report repository, worktree, branch, tip, cleanliness, publication,
-failed operation, and recovery owner. `git worktree prune` is
-reserved for inspected administrative records whose directories are already
-missing: run `git worktree prune --dry-run` first and mutate only under exact
-cleanup authority. Pruning never replaces worktree removal or branch deletion.
+failed operation, and recovery owner.
+
+### Maintain historical containers explicitly
+
+Historical cleanup is a separately invoked maintenance operation, not an
+ordinary Change Complete stage, prerequisite, or proof obligation. It begins
+with an exact read-only inventory of worktree paths, branches, tips, occupancy, dirt, merge
+reachability, remote refs, and recovery dependencies. Remove only a clean,
+contained worktree and then its branch when that branch is merged into the
+selected local target. A remote ref additionally needs standing or exact
+authority, current inspection, and containment in the published default branch.
+Dirty, occupied, unmerged, divergent, missing, or ambiguous state is retained
+and reported. `git worktree prune` is reserved for inspected administrative
+records whose directories are already missing: run `git worktree prune --dry-run`
+first and mutate only under exact cleanup authority. Pruning never replaces
+worktree removal or branch deletion.
 
 ## Reuse owner-operated external advisory work
 
@@ -278,14 +344,9 @@ Immediately before returning an outbound handoff, perform this sequence:
 1. Capture the exact committed checkpoint that the handoff will name. A dirty
    worktree, uncommitted content, or prompt text is never included in the
    publication.
-2. Resolve the attached branch and one publishing remote using the existing
-   precedence: `branch.<name>.pushRemote`, `remote.pushDefault`, then
-   `branch.<name>.remote`. Require one matching remote and branch, one fetch
-   URL, one push URL, identical fetch and push endpoints, and the complete
-   remote-head ref mapping. Differing endpoints are ambiguous even when they
-   are intended to represent the same repository. An absent, detached,
-   conflicting, or otherwise ambiguous destination stops before handoff
-   production.
+2. Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
+   to the attached branch. A detached, conflicting, absent, or ambiguous
+   destination stops before handoff production.
 3. Inspect the committed reachability that the update would expose. Fetch the
    selected remote when the topology permits it, enumerate commits not yet
    reachable from its mapped heads, and reject unintended, sensitive, or
@@ -501,13 +562,9 @@ authority grants no branch, push, merge, publication, or lifecycle effect.
 ### Establish current publication evidence before amendment
 
 Immediately before amendment, capture the predecessor commit and intended tree.
-Resolve one publishing remote by this precedence: the current branch's
-`branch.<name>.pushRemote`, `remote.pushDefault`, then its
-`branch.<name>.remote`. A repository with no configured remote may proceed as
-local-only. Stop as ambiguous when more than one destination remains plausible,
-fetch and push endpoints differ, either endpoint has multiple URLs, the fetch
-refspec restricts or excludes remote heads, or the remote lacks the complete
-`refs/heads/*:refs/remotes/<remote>/*` mapping.
+Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
+to the current branch. A repository with no compatible remote may proceed as
+local-only; any ambiguous destination makes amendment unsafe.
 
 For the supported common topology, run one fresh fetch of the selected named
 remote and test whether the captured predecessor is an ancestor of any mapped
