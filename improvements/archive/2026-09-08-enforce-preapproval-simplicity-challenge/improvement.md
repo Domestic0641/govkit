@@ -166,7 +166,7 @@ This packet does not compete with them; it records a concrete failure of their
 accepted pre-approval behavior.
 
 The active
-[`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
+[`deterministic-governance-action-packets`](../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md)
 roadmap is a credible fit because completed Item 5 owns that behavior and later
 proposed items depend on it. Roadmap Develop should decide whether the
 counterevidence requires one bounded corrective item and how it affects the

@@ -36,7 +36,7 @@ test('active roadmaps are self-contained collections', async () => {
   const active = activeEntries.filter((entry) => entry.isDirectory());
 
   assert.deepEqual(active.map((entry) => entry.name).sort(), [
-    'deterministic-governance-action-packets',
+    'cli-agent-actions',
   ]);
 
   for (const entry of active) {
@@ -50,12 +50,22 @@ test('active roadmaps are self-contained collections', async () => {
 });
 
 test('roadmap-owned review and reference history remains with its collection', async () => {
-  const active = path.join(roadmaps, 'deterministic-governance-action-packets');
+  const active = path.join(roadmaps, 'cli-agent-actions');
   const activeReferences = await readdir(path.join(active, 'references'));
   const activeHistory = await readdir(path.join(active, 'review-history'));
-  assert.ok(activeReferences.includes('2026-09-06-cli-experiment-preparation-external-advisory.md'));
-  assert.ok(activeHistory.includes('2026-08-27-deterministic-governance-action-packets-review.md'));
-  assert.ok(activeHistory.includes('2026-09-06-improvement-portfolio-reconciliation-baseline.md'));
+  assert.ok(activeReferences.includes('2026-09-12-cli-agent-actions-architecture-source.md'));
+  assert.ok(activeReferences.includes('2026-09-12-cli-agent-actions-evidence-and-feasibility.md'));
+
+  const preparation = path.join(
+    roadmaps,
+    'archive/2026-09-12-deterministic-governance-action-packets',
+  );
+  const preparationReferences = await readdir(path.join(preparation, 'references'));
+  const preparationHistory = await readdir(path.join(preparation, 'review-history'));
+  assert.ok(preparationReferences.includes('2026-09-06-cli-experiment-preparation-external-advisory.md'));
+  assert.ok(preparationHistory.includes('2026-08-27-deterministic-governance-action-packets-review.md'));
+  assert.ok(preparationHistory.includes('2026-09-06-improvement-portfolio-reconciliation-baseline.md'));
+  assert.ok(preparationHistory.includes('2026-09-10-item-6-roadmap-review.md'));
 
   const v1 = path.join(roadmaps, 'archive/2026-08-11-openspec-governance-kit-v1');
   await stat(path.join(v1, 'references/openspec-governance-kit-rebuild-brief-v4.md'));
@@ -76,7 +86,8 @@ test('roadmap-owned review and reference history remains with its collection', a
 
 test('migrated roadmap links resolve from their final locations', async () => {
   const movedCollections = [
-    path.join(roadmaps, 'deterministic-governance-action-packets'),
+    path.join(roadmaps, 'cli-agent-actions'),
+    path.join(roadmaps, 'archive/2026-09-12-deterministic-governance-action-packets'),
     path.join(roadmaps, 'archive/2026-08-11-openspec-governance-kit-v1/references'),
     path.join(roadmaps, 'archive/2026-08-11-openspec-governance-kit-v1/review-history'),
     path.join(roadmaps, 'archive/2026-08-24-evidence-driven-experimentation/review-history'),

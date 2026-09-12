@@ -105,7 +105,7 @@ target against the stable plan:
 - `.agents/skills/osgk-change-review/SKILL.md` — materially simplified to the
   five delivery classifications, read-only routing, and necessary-complexity
   protection.
-- `roadmaps/deterministic-governance-action-packets/roadmap.md` — substantially
+- `roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md` — substantially
   retained because Item 5B identity, status, sequence, and downstream
   boundaries are protected; its phase-caused status, concurrency, and
   next-action wording consistently identify Change Review.

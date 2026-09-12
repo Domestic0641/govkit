@@ -9,7 +9,7 @@
 
 ### Automated Evidence 1: Roadmap topology
 
-At delivery checkpoint `b05d7b4`, `node --test tests/roadmap-organization.test.mjs` passed four tests. Direct inspection used `find roadmaps -maxdepth 3 -type f` and established the one active collection at `roadmaps/deterministic-governance-action-packets/`, its `roadmap.md` and `review.md`, collection-local support, and absence of the former shared active `roadmaps/references/` and `roadmaps/reviews/` directories. Review Finding 2 exposed a missing arbitrary-loose-file assertion; the bounded correction now rejects every non-directory top-level entry other than `archive/`.
+At delivery checkpoint `b05d7b4`, `node --test tests/roadmap-organization.test.mjs` passed four tests. Direct inspection used `find roadmaps -maxdepth 3 -type f` and established the one active collection at `roadmaps/archive/2026-09-12-deterministic-governance-action-packets/`, its `roadmap.md` and `review.md`, collection-local support, and absence of the former shared active `roadmaps/references/` and `roadmaps/reviews/` directories. Review Finding 2 exposed a missing arbitrary-loose-file assertion; the bounded correction now rejects every non-directory top-level entry other than `archive/`.
 
 ### Automated Evidence 2: Intact archival contracts
 
@@ -67,7 +67,7 @@ The technical delivery is complete and ready for Change Review. Accepted-spec sy
 
 Owner inspection found that the newly introduced collection folder made its
 inherited review history look unrelated. `git log --follow --
-roadmaps/deterministic-governance-action-packets/roadmap.md` traced the
+roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md` traced the
 canonical file through its former loose path to its 2026-08-27 creation, and
 the moved episodes directly named that canonical roadmap or its successive
 roadmap topics. The collection-local review-history index now explains that

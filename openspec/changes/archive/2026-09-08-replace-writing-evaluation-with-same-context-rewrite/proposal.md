@@ -7,7 +7,7 @@ direct same-context rewrite immediately produced materially clearer faithful
 wording.
 
 This is Roadmap Item 5A in
-`roadmaps/deterministic-governance-action-packets/roadmap.md`. Its protected
+`roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md`. Its protected
 meaning and route were confirmed by the owner's approval of the external
 advisory packet and the exact direction: Roadmap Develop followed by Change
 Initiate. That authority covers this first plan; it does not authorize delivery.

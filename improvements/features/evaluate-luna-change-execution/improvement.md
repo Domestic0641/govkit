@@ -114,8 +114,8 @@ does not depend on new provenance machinery. Historical evidence-driven
 experimentation packets supply useful discipline without reopening their
 completed scope.
 
-The active `deterministic-governance-action-packets` roadmap concerns a bounded
-CLI experiment and its prerequisites. Executor-model selection is neither a
+The active `cli-agent-actions` roadmap concerns bounded CLI-mediated semantic
+actions. Executor-model selection is neither a
 required prerequisite nor a direct part of that objective, so this packet has
 no selected roadmap relationship. A later owner may evaluate portfolio fit
 through Roadmap Develop.

@@ -3,7 +3,7 @@
 - **Date:** 2026-09-09
 - **Authority:** The owner approved the disclosed Roadmap Item 5C correction and intact packet adoption with “Approve.”
 - **Result:** Partially adopted as advisory support for Roadmap Item 5C, “Make first plans review-ready.”
-- **Destination:** [Prepare OSGK for the CLI experiment](../../../roadmaps/deterministic-governance-action-packets/roadmap.md#5c-make-first-plans-review-ready)
+- **Destination:** [Prepare OSGK for the CLI experiment](../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md#5c-make-first-plans-review-ready)
 
 Item 5C adopts only the packet's delivery-ledger outcome: each checkbox must
 represent coherent delivery work that can be completed and proved without

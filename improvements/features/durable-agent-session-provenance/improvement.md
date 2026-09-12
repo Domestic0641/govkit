@@ -202,8 +202,8 @@ record.
 
 The active
 [`governed-change-git-lineage`](../governed-change-git-lineage/improvement.md)
-packet and Item 7 of the
-[`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
+packet and completed Item 7 of the archived
+[`deterministic-governance-action-packets`](../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md)
 roadmap are complementary. They address durable Git lineage, reviewed
 checkpoint identity, and isolated change work. They do not own native harness
 archives or commit-to-session lookup, so enhancing that packet would combine
@@ -214,7 +214,9 @@ supports proportional evidence, harness qualification, and external evidence
 ownership. It does not establish demand for session archival or make this
 proposal a prerequisite for the current CLI roadmap.
 
-No current roadmap adoption is recommended. Roadmap Develop or Change
+The active [`cli-agent-actions`](../../../roadmaps/cli-agent-actions/roadmap.md)
+roadmap keeps durable external session archival outside its live frame-continuity
+objective. No current roadmap adoption is recommended. Roadmap Develop or Change
 Initiate becomes credible only after both initial harnesses expose a supported
 precise-enough point, retrieval survives local-state loss, privacy and failure
 semantics are acceptable, and a real investigation demonstrates useful value.

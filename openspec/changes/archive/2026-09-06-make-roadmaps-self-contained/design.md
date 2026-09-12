@@ -66,7 +66,7 @@ It stops if the source is ambiguous, the destination exists, ownership is unreso
 
 ### 5. Migrate the repository by roadmap ownership
 
-Implementation first creates the active `roadmaps/deterministic-governance-action-packets/` collection, moves its canonical roadmap and current review to `roadmap.md` and `review.md`, and moves its owned brief and references into collection-local locations.
+Implementation first creates the active `roadmaps/archive/2026-09-12-deterministic-governance-action-packets/` collection, moves its canonical roadmap and current review to `roadmap.md` and `review.md`, and moves its owned brief and references into collection-local locations.
 
 It then classifies material currently under shared `roadmaps/references/` and `roadmaps/reviews/archive/`. Unambiguously owned material moves into the corresponding active or archived roadmap collection without semantic rewriting. Existing archived canonical files keep their current filenames; they need not be renamed to `roadmap.md`. Shared indexes are replaced by direct collection-local navigation or removed when no longer needed. Ambiguous or genuinely cross-roadmap material blocks removal of its shared directory and must be reported rather than guessed.
 
