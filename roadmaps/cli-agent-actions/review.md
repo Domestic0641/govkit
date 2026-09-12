@@ -1,15 +1,7 @@
-# CLI agent actions roadmap review
+# CLI agent actions roadmap review baseline
 
-## Authoring handoff
+The initial Roadmap Review is complete and preserved in [review history](review-history/2026-09-12-cli-agent-actions-roadmap-review.md). It reviewed working checkpoint `ae5673a695e7f580589d7ff0ad2d5ad686ec4d18`, accepted two bounded corrections, and found no remaining material defect after recheck.
 
-- **Entry:** Automatic Roadmap Develop Review after owner-confirmed Authoring.
-- **Owner confirmation:** “Ok I approve,” following confirmation of the corrected four-item sequence and the previously disclosed archive, support, link, and validation effects.
-- **Target:** “Develop small CLI-mediated agent actions.”
-- **Immutable base:** `99d7a8eb0a65c8ca216e3aa3f071a859024b3ed1` on clean `roadmap/cli-agent-actions`.
-- **Authoring result:** A four-item successor roadmap; an intact, truthful predecessor archive; a concise architecture brief; two attributed noncanonical sources; and only directly affected link and roadmap-organization validation updates.
-- **Protected sequence:** Confirm governed work across sessions and commits; support read-only Change Initiate proposed meaning; create exact confirmed Change Initiate artifacts; then reconcile the preserved Initiate-to-Plan-Review plan through Change Update and Plan Review.
-- **Excluded effects:** No OpenSpec planning, plan correction, implementation, harness probe, model evaluation, policy mutation, consumer mutation, publication, deployment, or branch integration.
+The stable roadmap has four sequenced items. Item 1 is Ready. Its next eligible action is Change Initiate only after explicit owner authority; this review grants no planning, probe, implementation, policy, consumer, publication, or later-item authority.
 
-The frozen review packet consists of this collection, the archived predecessor collection, exact changed inbound links, `tests/roadmap-organization.test.mjs`, the owner-confirmed explanation, main checkpoint `99d7a8e`, and transition checkpoint `477af53`.
-
-Roadmap Review Preflight begins automatically after the Authoring working checkpoint. Until Stage 2 completes, this record makes no stability claim and grants no later lifecycle authority.
+Future roadmap feedback or strategy changes enter Roadmap Develop Review through their current qualified source.

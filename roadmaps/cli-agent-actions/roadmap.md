@@ -79,4 +79,4 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The exact next action is owner-authorized `osgk-change-initiate` for Item 1. This pointer grants no planning, feasibility probe, implementation, publication, policy, consumer, or later-item authority.
+The next recommended eligible action is `osgk-change-initiate` for Item 1, pending explicit owner authority. Item 1 is Ready, but readiness and this pointer grant no planning, feasibility probe, implementation, publication, policy, consumer, or later-item authority.

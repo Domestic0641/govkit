@@ -13,7 +13,7 @@
 ## 3. Migrate roadmap-owned records
 
 - [x] 3.1 Inventory every loose active roadmap, support file, reference, review record, and closed review episode; classify each by one unambiguous roadmap owner or an external canonical owner before moving it.
-- [x] 3.2 Move the active deterministic-governance roadmap, current review, owned brief, references, and review history into `roadmaps/archive/2026-09-12-deterministic-governance-action-packets/` using the new canonical inner layout without changing roadmap strategy.
+- [x] 3.2 Move the active deterministic-governance roadmap, current review, owned brief, references, and review history into `roadmaps/deterministic-governance-action-packets/` using the new canonical inner layout without changing roadmap strategy.
 - [x] 3.3 Move unambiguously owned material from shared reference and review-history directories into its applicable existing archived roadmap folder without semantically rewriting historical records.
 - [x] 3.4 Remove only shared roadmap holding directories and indexes proven empty and obsolete; stop and report any ambiguous or nonempty residual state instead of deleting it.
 - [x] 3.5 Update affected inbound and outbound repository-local links, the documentation index, and the documentation map for all final active and archived paths.

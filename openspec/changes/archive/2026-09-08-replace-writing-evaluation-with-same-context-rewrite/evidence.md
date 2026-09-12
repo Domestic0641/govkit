@@ -3,7 +3,7 @@
 ## Execution admission and boundary
 
 - **Change:** `replace-writing-evaluation-with-same-context-rewrite`.
-- **Roadmap:** Item 5A in `roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md`; it remains `Active` and its delivery pointer is the only planned roadmap effect.
+- **Roadmap:** Item 5A in `roadmaps/deterministic-governance-action-packets/roadmap.md`; it remains `Active` and its delivery pointer is the only planned roadmap effect.
 - **Reviewed-plan base:** `5848a10` (`update: complete same-context rewrite retirement plan`).
 - **Delivery checkpoint:** `af8ec32` (`execute: replace writing evaluation with same-context rewrite`).
 - **Runtime:** OpenSpec `1.8.0`; structured existing-change diagnostics and exact-version preflight passed before mutation.
