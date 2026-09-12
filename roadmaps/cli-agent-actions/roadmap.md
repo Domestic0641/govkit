@@ -21,7 +21,7 @@ The same checkpoint preserves the owner's `balanced` publication-policy selectio
 
 ### 1. Confirm governed work across sessions and commits
 
-- **Status:** Ready.
+- **Status:** Active.
 - **Outcome:** One supported everyday CLI path can adopt or reconstruct the applicable governed frame at session entry, interpret current input under canonical Governance, retain the qualified frame across ordinary turns without footer parsing, bind a governed checkpoint to the frame that authorized its effects, and render the required owner-visible footer from structured frame, workspace, and session-disposition data.
 - **Why first:** Every later semantic action needs one reliable frame input. Live continuity and durable checkpoint adoption are interdependent: a new session needs a durable anchor, while a checkpoint snapshot needs the confirmed-frame contract it preserves.
 - **Dependencies and boundaries:** Planning must make the bounded feasibility decision among host-owned live state, harness-native session persistence, and a small session-scoped runtime-file fallback using the installed Codex/Pi/Paseo path. Deliver one small YAML action definition, one frame/result contract, a reviewed minimum existing-fact subset, and one canonical confirmation/routing instruction bundle. Distinguish observations from agent determinations, authority evidence from interpreted scope, candidate from admitted action, session record from commit snapshot, canonical rule source from assembled prompt, and footer rendering from actual invocation. Ordinary conversational turns must not dirty tracked files merely to retain state. Do not build all-harness support, a service, general runtime, transcript archive, generic invalidation engine, or broad mode/QFD migration.
@@ -79,4 +79,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The next recommended eligible action is `osgk-change-initiate` for Item 1, pending explicit owner authority. Item 1 is Ready, but readiness and this pointer grant no planning, feasibility probe, implementation, publication, policy, consumer, or later-item authority.
+The next recommended eligible action is `change-execute confirm-governed-frame`
+for Item 1 after its complete plan passes Plan Review and receives separate exact
+execution authority. Item 1 is Active, but status and this pointer grant no
+implementation, publication, consumer, or later-item authority.
