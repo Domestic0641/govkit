@@ -9,9 +9,11 @@ installed Codex thread metadata accepts Git fields but no arbitrary frame
 object. Pi 0.84.4 exposes richer extension persistence, but changing the daily
 harness is not justified by the planning probe.
 
-The probe established one narrower fact: a permission-restricted local record
-could be read and updated by separate CLI processes across two actual owner
-messages under matching Codex-thread and Paseo-agent bindings. Agent invocation,
+The probe established one narrower fact under unrestricted local execution: a
+permission-restricted temporary record could be read and updated by separate CLI
+processes across two actual owner messages under matching Codex-thread and
+Paseo-agent bindings. It did not qualify writes inside the Git common directory
+under a workspace sandbox. Agent invocation,
 current-input interpretation, response placement, resume, compaction, and fork
 remain semantic or delivery obligations to prove during execution.
 
@@ -41,17 +43,27 @@ remain semantic or delivery obligations to prove during execution.
 ### 1. Use a shared core with one file-backed Codex/Paseo adapter
 
 The core owns schemas, YAML loading, supplier/rule resolution, result
-validation, checkpoint association, and footer rendering. The first adapter
+validation, checkpoint-frame validation, and header/footer rendering. The first adapter
 owns only session identity, local storage, revision control, and the invocation
 inputs exposed to the agent.
 
-Store records under the repository's Git common directory in an OSGK runtime
-subdirectory, partitioned by a digest of canonical worktree path, Codex thread,
-and Paseo agent. This keeps conversational state untracked and prevents another
-worktree from inheriting it unless an explicit adoption operation validates and
-rebinds the record. Use user-only directory and file permissions. Store no raw
-prompt or transcript; retain only an agent-supplied bounded input reference or
-digest and the structured determination needed for continuity.
+Store records in a private OSGK subdirectory of the supported environment's
+temporary runtime location, partitioned by a digest of user, repository,
+canonical worktree path, Codex thread, and Paseo agent. Validate ownership,
+user-only directory and file permissions, and safe resolved paths. Refuse an
+unsafe or inaccessible location without changing sandbox settings or requiring
+recurring escalation. Store no raw prompt or transcript.
+
+The supported agent invokes `governance.confirm-frame` at the start of every
+governed response before consequential work. The action returns the prior frame
+as an inheritance candidate plus current observations and canonical instructions;
+the agent supplies the qualified current frame. If new owner input or
+contradictory consequential evidence arrives during the response, the agent
+reconfirms the affected meaning before relying on it. The adapter validates the
+declared repository/session bindings and revision, but does not claim it can
+independently prove which host message is newest. An identical resubmission of
+the same revision and result is a retry; a later occurrence of identical text is
+new input and requires confirmation.
 
 Alternatives: Codex thread metadata is rejected because its installed schema
 has no arbitrary state field. Pi-native persistence is deferred because it
@@ -69,8 +81,12 @@ review; it does not silently add another adapter.
 The envelope contains:
 
 - binding and revision metadata;
-- a governed frame: target, active action, authority, qualified relationships,
-  and validity dependencies;
+- a governed frame: target, current action, current authority, the authorized
+  governed sequence inherited from predecessor work with its conditions,
+  returns, stops and provenance, qualified relationships, and validity
+  dependencies;
+- compatibility context: agent-qualified lifecycle gate, current phase, mode,
+  approved scope and trusted checkpoint needed by current Governance consumers;
 - observation references and qualification provenance;
 - a semantic result identifying inherited and requalified determinations,
   contradictions, and candidate versus admitted action; and
@@ -89,7 +105,7 @@ into authority. Separate continuation permission is rejected because later
 permission already belongs in authority. Storing semantic conclusions in the
 fact catalog is rejected because suppliers cannot prove their truth.
 
-### 3. Make YAML an assembly contract rather than a workflow language
+### 3. Use YAML with one small shared fact catalog
 
 One `governance.confirm-frame` definition names the input/result schema,
 admitted fact definitions, canonical Governance rule reference, context order,
@@ -98,11 +114,20 @@ small safe YAML subset and resolves only registered identities and
 project-contained canonical paths. It provides no arbitrary commands,
 conditions, templating language, routing graph, or dynamic imports.
 
-The initial fact set is limited to repository/common-directory identity,
+The initial fact set is limited to repository identity,
 canonical worktree identity, branch and HEAD, worktree changes, Codex/Paseo
-runtime and session bindings, current-input reference, and the latest verified
-frame-snapshot association when present. Existing neutral suppliers are reused
-where their derivation fits; the existing Plan Review report remains unchanged.
+runtime and session bindings, and the latest committed frame snapshot when
+present. Existing neutral suppliers are reused where their derivation fits.
+Authority, current action, sequence, routing and readiness remain semantic
+determinations.
+
+The existing Plan Review qualification report was an advisory pilot, not a
+compatibility target for this architecture. Replace or revise its fixed
+manifest, generator and report as needed so one owner-readable definition source
+can expose explicit consumer selections. Preserve Plan Review's useful
+read-only observations and safe failure behavior, but retire its v1 wire format
+and fixed inventory with explicit documentation and test migration. Do not
+create a parallel second catalog.
 
 The canonical instruction unit is the current Governance confirmation and
 routing contract resolved by stable source identity. The generated bundle
@@ -110,40 +135,43 @@ includes full source content or a supported exact file reference that the model
 actually reads; execution evidence must distinguish complete source resolution
 from model-context delivery.
 
-### 4. Separate live records from commit snapshots
+### 4. Make the confirmed frame required checkpoint input
 
 The durable snapshot path is `.osgk/governed-frame.yaml`, a project-owned path
-outside `.openspec-kit/` distribution. Before an authorized checkpoint, the
-agent supplies the frame that governed the pending effects. Code validates the
-snapshot and relevant bindings; the existing workflow creates the scoped
-commit; code then records or verifies an association between the new commit and
-the snapshot blob without attempting to write the new commit SHA into its own
-tree.
+outside `.openspec-kit/` distribution. Before every governed checkpoint, the
+existing checkpoint procedure requires the confirmed frame that governed the
+pending effects, validates its current action, authority, authorized sequence,
+scope and relevant bindings, writes the root snapshot, and includes that exact
+file in the scoped commit. After commit, it verifies the expected snapshot blob
+from the commit tree. The snapshot does not contain its own commit SHA.
 
-The association uses an untracked, Git-common-directory record keyed by commit
-and snapshot blob plus a stable commit trailer produced by the governed
-checkpoint. The trailer is an observable marker, not semantic authentication.
-Verification requires both the expected trailer and exact blob relationship;
-review and owner acceptance remain separate records. Ordinary commits that
-inherit the file without that relationship are reported as unverified.
+Git supplies the durable commit-to-frame-file association. The first slice adds
+no sidecar, trailer, note or extra ref. File presence alone cannot authenticate
+that an arbitrary commit followed the governed checkpoint procedure; workflow
+records, review and owner acceptance remain distinct. A later roadmap item may
+make checkpointing a separately invoked governed action that takes the confirmed
+frame as required input. This change establishes that input boundary in the
+existing procedure without adding another active action.
 
-Alternatives: self-naming the commit is impossible without a successor commit.
-Git notes or a new ref create separate synchronization and publication
-lifecycles. Per-change snapshots conflict with the owner's root-owned frame
-decision. A commit per conversational update would checkpoint incomplete work.
+Alternatives: a sidecar, trailer, Git note or new ref adds another record or
+publication lifecycle without authenticating semantic judgment. Per-change
+snapshots conflict with the owner's root-owned frame decision. A commit per
+conversational update would checkpoint incomplete work.
 
-### 5. Render, then require explicit agent placement
+### 5. Render a confirmation header and control-return footer
 
-The renderer consumes a validated current frame, freshly observed workspace
-state, and agent-supplied disposition. It checks contradictions, renders the
-canonical field order and status distinctions, and returns exact text plus
-input identities. The action instructions require the supported agent to place
-that text at the end of its assistant response.
+After frame confirmation, the renderer consumes the qualified frame and fresh
+workspace state and returns a concise header showing whether the frame was
+inherited, requalified or unresolved, plus current action, authority and
+authorized sequence. The supported agent places it at the start of the visible
+governed response. At control return, the renderer combines the latest frame,
+fresh workspace state and agent-supplied disposition into the canonical footer.
+The two projections can differ because governed work may advance between them.
 
-This claim is deliberately narrower than automatic display. A host hook or TUI
-status line is not an assistant response. Human Acceptance observes the actual
-Paseo client. Repeated omission is evidence that the design fails its burden
-objective, not a documentation issue to waive casually.
+The action instructions require exact visible placement. A host hook, raw CLI
+output or TUI status line is not the assistant response. Human Acceptance
+observes both surfaces in the actual Paseo client. Repeated omission is evidence
+that the design fails its burden objective.
 
 ### 6. Preserve installed-project ownership
 
@@ -161,14 +189,15 @@ The project-root snapshot is created only by an authorized governed checkpoint.
   redesign if burden remains high.
 - **Thread or agent identifiers may be absent outside Paseo** → Fail with an
   unsupported-adapter diagnostic; do not fall back to a shared worktree file.
-- **Runtime files can outlive their useful authority** → Require current-input
-  semantic confirmation, revision and binding checks, explicit adoption, and
+- **Runtime files can disappear or outlive their useful authority** → Require
+  per-response semantic confirmation, revision and binding checks, explicit adoption, and
   changed-Git reconciliation before reliance.
 - **Dirty work may not match the last durable snapshot** → Preserve the dirty
   observation and require reconstruction or stop; never let a commit snapshot
   erase uncommitted history.
-- **Commit trailers can be copied** → Treat them only as one checked binding and
-  retain semantic provenance, independent review, and acceptance separately.
+- **A frame file can be inherited by an ordinary commit** → Treat Git as the
+  content association only and retain checkpoint procedure, semantic provenance,
+  independent review, and acceptance separately.
 - **Canonical Governance content may be large** → Verify the exact bounded
   source and actual model delivery; do not replace it with an incomplete local
   paraphrase merely to reduce size.
@@ -180,13 +209,14 @@ The project-root snapshot is created only by an authorized governed checkpoint.
 ## Migration Plan
 
 1. Add the contracts, action definition, neutral facts, storage adapter,
-   checkpoint association, renderer, CLI dispatch, and focused tests behind the
+   checkpoint input, renderer, CLI dispatch, and focused tests behind the
    single explicit action; existing workflows retain direct entry.
 2. Update canonical Governance and thin consumers only where needed to describe
    result reuse and the supported invocation duty.
 3. Update distribution, installation, and owner documentation without enabling
    hooks or creating session state during installation.
-4. Exercise the focused mechanics, then one genuine governed source-repository
+4. Qualify the selected temporary runtime location and ordinary access without
+   changing sandbox policy, then exercise one genuine governed source-repository
    sequence through the current Codex/Paseo client. Record supported,
    contradicted, and inconclusive observations separately.
 5. Roll back by removing the new explicit action and adapter files before any

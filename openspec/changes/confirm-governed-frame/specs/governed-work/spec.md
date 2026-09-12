@@ -23,9 +23,12 @@ remain an inheritance candidate rather than perpetual permission.
 
 ### Requirement: Frame authority and session status have separate owners
 
-The governed frame SHALL represent current authority, preauthorized later
-actions or sequences, retained gates, conditions, exclusions, pauses,
-revocations, and provenance. The live session record SHALL separately represent
+The governed frame SHALL represent the current action, current authority, and
+the authorized governed sequence inherited from predecessor work, including
+preauthorized later actions, retained gates, required returns, conditions,
+exclusions, pauses, revocations, and provenance. A receiving action SHALL take
+that sequence as input and preserve its applicable constraints while adding
+only its genuinely distinct admission checks. The live session record SHALL separately represent
 outstanding decisions, blockers, recommended next action, and control-return
 reason. When a status item limits permission, its normative limitation SHALL
 also appear in authority or its canonical durable owner; session state SHALL
@@ -34,6 +37,10 @@ NOT become a second decision ledger.
 #### Scenario: Later action is preauthorized
 - **WHEN** exact owner direction permits a later action subject to retained gates
 - **THEN** that prospective permission is represented inside frame authority while session status may describe it without duplicating a continuation grant
+
+#### Scenario: Update inherits its return route
+- **WHEN** Plan Review or Change Review routes an authorized correction into Change Update
+- **THEN** Update receives the predecessor's applicable sequence requirements and preserves the correct return and later-action constraints without inferring them from the action name
 
 #### Scenario: Blocker limits current permission
 - **WHEN** a current blocker prevents an otherwise authorized effect
@@ -48,14 +55,18 @@ and SHALL reconcile session adoption, changed branch or HEAD, missing state,
 and dirty work before relying on prior context.
 
 #### Scenario: Unchanged ordinary turn
-- **WHEN** the current input is related and no relevant binding or validity dependency changed
+- **WHEN** the agent invokes confirmation at the beginning of a governed response and the current input is related with no relevant binding or validity dependency changed
 - **THEN** confirmation reuses the applicable frame and refreshes only facts required by the selected action
+
+#### Scenario: Steering changes an active response
+- **WHEN** the agent observes new owner input during a response that may change target, authority, sequence, scope, or applicability
+- **THEN** it reconfirms the affected meaning before consequential reliance and does not claim the runtime independently detected the host's newest input
 
 #### Scenario: State is absent while work is dirty
 - **WHEN** live session state is missing or unusable and tracked or untracked work cannot be explained by the last verified governed checkpoint
 - **THEN** the agent reports the ambiguity and reconstructs or stops without reviving old authority
 
-### Requirement: Canonical governance surfaces support rendered projection
+### Requirement: Canonical governance surfaces support rendered projections
 
 Governance SHALL remain the canonical owner of frame, authority, routing,
 continuation, stop, declaration, and footer semantics. The managed root kernel
@@ -68,6 +79,10 @@ replace them.
 #### Scenario: Supported agent prepares its final response
 - **WHEN** the selected workflow reaches a control-return point on the supported path
 - **THEN** the agent supplies its semantic disposition, obtains fresh workspace observations, invokes the deterministic renderer, and includes the rendered footer without treating it as storage or authority
+
+#### Scenario: Supported agent confirms the frame
+- **WHEN** frame confirmation completes at the beginning of a governed response
+- **THEN** the agent includes the rendered confirmation header before its substantive response without treating the header as storage or authority
 
 #### Scenario: Non-pilot workflow is entered
 - **WHEN** an existing lifecycle action runs outside the supported frame-confirmation integration

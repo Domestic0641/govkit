@@ -25,15 +25,21 @@ YAML as executable shell or a general expression language.
 
 The supported adapter SHALL retain a versioned session record containing or
 referencing the current governed frame, qualification provenance, observation
-bindings, and session status. The frame SHALL keep target, active action,
-authority, qualified relationships, and validity dependencies distinct from
+bindings, compatibility context, and session status. The frame SHALL keep
+target, current action, current authority, authorized governed sequence with
+its inherited conditions, required returns, stops and provenance, qualified
+relationships, and validity dependencies distinct from
 observations and provenance. Outstanding decisions, blockers, recommended next
 action, and control-return reason SHALL remain session status unless their
 normative effect is also represented in authority or its canonical owner.
 
 #### Scenario: Later input inherits an applicable frame
-- **WHEN** the same supported repository, worktree, Codex thread, and Paseo agent submit a new current-input reference against the latest record revision and no relevant validity dependency changed
-- **THEN** the adapter returns the prior frame as reusable input while requiring a new semantic applicability result for the current input
+- **WHEN** the supported agent begins a governed response in the same repository, worktree, Codex thread, and Paseo agent
+- **THEN** the adapter returns the prior frame as an inheritance candidate and the action requires a current semantic applicability result before consequential work
+
+#### Scenario: New input arrives during work
+- **WHEN** the agent observes intervening owner input or consequential evidence that may change applicability
+- **THEN** it reconfirms the affected frame meaning before relying on it and leaves unaffected determinations available for reuse
 
 #### Scenario: Authority is narrowed
 - **WHEN** the agent determines that current owner input pauses, narrows, redirects, or revokes prior authority
@@ -45,10 +51,11 @@ normative effect is also represented in authority or its canonical owner.
 
 ### Requirement: Session state is isolated and conflict-safe
 
-The initial supported adapter SHALL store local session state outside tracked
-project files, restrict access to the current user, bind the record to exact
-repository, worktree, Codex-thread, Paseo-agent, and agent-supplied current-input
-references, and accept updates only against the latest revision. A stored frame
+The initial supported adapter SHALL store local session state in a private,
+permission-compatible temporary runtime location outside tracked project files,
+restrict access to the current user, bind the record to exact user, repository,
+worktree, Codex-thread, and Paseo-agent identities, and accept updates only
+against the latest revision. A stored frame
 or successful update SHALL NOT grant authority, prove current applicability, or
 activate an action.
 
@@ -64,37 +71,47 @@ activate an action.
 - **WHEN** frame continuity changes without a governed project checkpoint
 - **THEN** the adapter may update untracked session state without dirtying tracked project files
 
+#### Scenario: Temporary state is missing
+- **WHEN** cleanup, restart, compaction, or another supported boundary removes the live record
+- **THEN** the action reconstructs from current evidence and the applicable committed frame or stops truthfully without reviving prior authority
+
 ### Requirement: Governed commits retain truthful frame association
 
-The kit SHALL support one project-root governed-frame snapshot describing the
-frame that governed the effects being committed and an explicit association
-between the resulting commit and the exact snapshot blob. The snapshot SHALL
-NOT embed the unknown SHA of its containing commit. Association SHALL preserve
+Every governed checkpoint SHALL take the confirmed frame as required input,
+write one project-root governed-frame snapshot describing the frame that
+governed the effects being committed, include that exact file in the scoped
+commit, and verify its blob from the resulting commit tree. The snapshot SHALL
+NOT embed the unknown SHA of its containing commit. The process SHALL preserve
 the difference among an unverified inherited file, a verified governed
 checkpoint, independent review, and owner acceptance.
 
 #### Scenario: Governed checkpoint succeeds
-- **WHEN** an authorized workflow snapshots its governing frame, creates its scoped commit, and verifies the resulting commit-to-blob association
+- **WHEN** an authorized workflow supplies its confirmed frame, creates its scoped commit, and verifies the resulting frame blob
 - **THEN** later inspection can reconstruct the frame associated with those committed effects without relabeling it as the next action's frame
 
 #### Scenario: Ordinary commit inherits a frame file
-- **WHEN** a commit contains an unchanged snapshot but lacks the required verified checkpoint association
-- **THEN** the kit reports only an unverified file association and does not claim a governed event
+- **WHEN** an ordinary commit contains an inherited snapshot outside the governed checkpoint procedure
+- **THEN** the file identifies its committed content but does not authenticate a governed event, review, or acceptance
 
 #### Scenario: Commit creation fails
 - **WHEN** the governed checkpoint command does not create the expected commit
 - **THEN** the kit preserves the prior session truth and does not report a successful frame publication or association
 
-### Requirement: Footer output is a deterministic projection
+### Requirement: Header and footer output are deterministic projections
 
 The renderer SHALL accept a currently qualified frame, fresh relevant
 workspace observations, and agent-supplied session disposition. It SHALL render
-the canonical owner-facing footer without selecting semantic values, and the
-supported integration SHALL require the agent to place the exact rendered
-output in the assistant response. The renderer SHALL distinguish recommended,
+a confirmation header after each frame-confirmation run and the canonical
+owner-facing footer at control return without selecting semantic values. The
+supported integration SHALL require the agent to place both exact rendered
+outputs in the assistant response. The renderer SHALL distinguish recommended,
 preauthorized subject to retained gates, eligible, and active actions.
 
-#### Scenario: Complete valid inputs are rendered
+#### Scenario: Confirmation result is rendered
+- **WHEN** frame confirmation produces an inherited, requalified, or unresolved result
+- **THEN** the agent places a header at the start of the governed response showing that result, the current action, applicable authority, and authorized sequence
+
+#### Scenario: Control return is rendered
 - **WHEN** the agent supplies a qualified frame and disposition and the runtime supplies fresh workspace observations
 - **THEN** the renderer returns the canonical ordered footer with provenance sufficient to identify its inputs
 

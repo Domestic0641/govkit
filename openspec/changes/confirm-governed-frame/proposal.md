@@ -30,20 +30,21 @@ implementation or later-item authority.
   remains distinct from outstanding decisions, blockers, recommended action, and
   control-return reason.
 - Add a session-scoped runtime-file adapter for the supported Codex-through-Paseo
-  path. It binds state to the repository/worktree, Codex thread, Paseo agent, and
-  agent-supplied current-input reference; detects stale revisions; and never
-  treats stored state as perpetual permission.
-- Add a root-owned governed-frame snapshot and explicit checkpoint association
-  that bind a commit to the frame governing its effects without embedding the
-  commit's unknown SHA in its own tree or treating inherited file presence as
-  authenticated governance.
-- Add a deterministic footer renderer that receives the current frame, fresh
-  workspace observations, and agent-supplied session disposition. The supported
-  integration requires the agent to invoke it and place its exact output in the
-  assistant response.
-- Extend the existing neutral fact catalog only with the minimum Git, worktree,
-  runtime, and current-input bindings needed by this action. Authority and
-  semantic readiness remain agent determinations.
+  path. The agent invokes frame confirmation at the start of every governed
+  response and again before affected consequential work when intervening input
+  or evidence changes applicability. Stored state remains only an inheritance
+  candidate.
+- Require every governed checkpoint to consume the confirmed frame and include
+  its root-owned snapshot in the resulting commit. Git binds the commit to that
+  file; the first slice adds no sidecar, trailer, note, or extra ref.
+- Add a deterministic renderer for a visible confirmation header and
+  control-return footer. Both receive agent-qualified meaning and fresh
+  observations; neither is machine storage or a source of authority.
+- **BREAKING:** Replace or revise the advisory Plan Review qualification pilot
+  and its fixed catalog/report contract as needed to create one small shared
+  fact catalog with consumer-specific selections. Preserve useful suppliers and
+  Plan Review behavior, but do not preserve the pilot's v1 wire format merely
+  for compatibility.
 - Preserve current Question/Feedback/Direction behavior, operating modes,
   action-specific admission, independent review, installer/updater behavior, and
   non-pilot workflow entry points.
@@ -60,9 +61,9 @@ implementation or later-item authority.
 
 ### Modified Capabilities
 
-- `governance-action-qualification`: Expands the reusable neutral fact substrate
-  with the small observable binding subset needed by frame confirmation while
-  preserving its non-authorizing boundary and existing Plan Review policy.
+- `governance-action-qualification`: Replaces the fixed advisory pilot contract
+  with a small shared fact catalog and explicit consumer selections while
+  preserving the non-authorizing boundary and useful supplier behavior.
 - `governed-work`: Makes a certified governed frame reusable input to a selected
   action, defines current-input requalification and session-status separation,
   and connects the canonical declaration/footer semantics to the supported
@@ -81,7 +82,8 @@ content or global harness settings.
 
 The live state is local, session-scoped, permission-restricted, and excluded from
 Git. The durable project snapshot uses one project-owned root path outside the
-managed distribution payload. No production hook, Pi migration, Paseo plugin,
+managed distribution payload and is required input to governed checkpointing.
+No production hook, Pi migration, Paseo plugin,
 consumer-project mutation, transition-plan revision, broad rules migration,
 telemetry, daemon, service, session archive, or multi-harness guarantee is in
 scope.
@@ -92,9 +94,9 @@ scope.
 
 Focused deterministic checks will cover schema identity, malformed data,
 unknown references, qualified absence versus unknown relationships, stale
-record revisions, wrong repository/worktree/session/current-input bindings,
-exact repeat behavior, and safe recovery diagnostics. Passing establishes only
-the mechanical contract and failure behavior.
+record revisions, wrong repository/worktree/session bindings, exact repeat
+behavior, and safe recovery diagnostics. Passing establishes only the
+mechanical contract and failure behavior; the agent owns current-input notice.
 
 ### Automated Evidence 2: YAML drives bounded canonical context assembly
 
@@ -104,17 +106,18 @@ freshness limitations, reject unsafe configuration, and verify that the complete
 bounded bundle reaches the supported model context without preview or truncation.
 No exact-prose test will stand in for semantic use.
 
-### Automated Evidence 3: Governed checkpoint association is truthful
+### Automated Evidence 3: Governed commits contain their confirmed frame
 
-A bounded temporary Git repository will prove frame-blob association, wrong or
-stale frame rejection, ordinary inherited-file distinction, failed-commit
-behavior, and exact idempotent recheck. It will not claim that a Git marker
-authenticates semantic permission, review, or acceptance.
+A bounded temporary Git repository will prove that the checkpoint procedure
+requires the confirmed frame, commits its exact root snapshot, preserves
+failed-commit truth, and handles exact repeat verification. It will also show
+that an inherited frame file identifies content but cannot authenticate that an
+ordinary commit followed Governance, received review, or was accepted.
 
-### Automated Evidence 4: Footer rendering preserves semantic boundaries
+### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
 
 Focused renderer checks will combine authority, fresh workspace observations,
-and session status; preserve required field order and exact machine-consumed
+authorized sequence, and session status; preserve required field order and exact machine-consumed
 tokens; distinguish recommended, preauthorized, eligible, and active actions;
 and reject contradictory or incomplete inputs. The renderer does not select a
 route or prove display.
@@ -123,9 +126,9 @@ route or prove display.
 
 Affected distribution, generated-catalog, installer/updater, documentation-link,
 and governance-qualification checks will show that the new files are shipped and
-that existing Plan Review qualification and non-pilot lifecycle paths retain
-their accepted behavior. Broader suites run only for the shared surfaces actually
-changed.
+that the retired pilot interface has an explicit migration result and Plan
+Review and non-pilot lifecycle behavior remain usable. Broader suites run only
+for the shared surfaces actually changed.
 
 ### Human Acceptance 1: The supported owner workflow reduces reconstruction
 
@@ -133,7 +136,7 @@ After independent Change Review, the owner will use one genuine governed
 Codex-through-Paseo sequence starting from the ordinary user entry point. It
 must show unchanged-frame inheritance, a material owner input that causes
 targeted requalification, non-authorizing feedback without an incidental tracked
-write, a truthful governed checkpoint, and the expected footer in the real
+write, a truthful governed checkpoint, and the expected confirmation header and footer in the real
 client. The owner will decide whether the interaction requires less repeated
 context reconstruction and fewer corrective prompts without weakening authority
 handling.
@@ -146,7 +149,7 @@ case. The expected result is a clear reconstruction or stop, no silent revival
 of prior authority, and documentation that accurately states the supported
 lifetime and recovery limits.
 
-If the agent repeatedly omits retrieval or footer rendering, native host support
+If the agent repeatedly omits retrieval or header/footer rendering, native host support
 becomes available at materially lower cost, or the runtime file cannot isolate
 ordinary presiding sessions, the selected path must be reconsidered through the
 plan-change route rather than silently adding a hook, adapter, or second harness.
