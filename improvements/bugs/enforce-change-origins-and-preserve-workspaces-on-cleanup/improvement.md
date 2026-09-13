@@ -149,6 +149,15 @@ cleanup, retained recovery state, and original-diff reconstruction. Version-
 qualified end-to-end checks should then cover native Codex, native Pi, native
 Paseo, and Pi and Codex hosted by Paseo.
 
+Run cleanup and restoration checks on supported Windows and Linux paths,
+including paths with spaces, filesystem locks, executable-mode differences,
+shell-independent invocation, and delayed cleanup. Every adapter should treat
+`.git` as either a file or directory, resolve repository and worktree roots
+through Git rather than assume an original checkout, and contain per-worktree
+setup, teardown, and generated state. Services and other processes must release
+the worktree before removal. No live agent may be left with a removed directory
+as its working directory.
+
 Human acceptance should start in the normal workspace UI, complete and
 integrate one representative change, and confirm that eligible Git resources
 are gone while the workspace, conversations, completion evidence, and
@@ -172,6 +181,30 @@ delivered, its original evidence preserved intact, and its remaining
 default-origin, cross-harness cleanup, workspace-continuity, and portability
 questions carried only here. The later adopting or dispositioning lifecycle
 owner should archive the intact predecessor and link this successor.
+
+### Predecessor scope account
+
+| Predecessor concern | Recommended disposition |
+| --- | --- |
+| One governed change has one durable Git identity from Initiate through Completion | **Delivered.** Preserve the accepted lifecycle and do not reopen it. |
+| The earlier Execute-only pilot boundary | **Superseded.** The accepted Initiate-through-Completion model is the stronger governing boundary. |
+| Active-checkout isolation and exact workspace reuse | **Delivered baseline; carried proof.** Keep the accepted behavior and prove host continuity during release and restoration here. |
+| Trusted checkpoints, amend restrictions, and published-dependency protection | **Delivered.** Preserve unchanged. |
+| Visible merge boundaries, drift detection, reconciliation, and containment | **Delivered.** Preserve unchanged. |
+| Publication, optional pull requests, release, and tag handling | **Delivered.** Preserve unchanged. |
+| Success cleanup and failure recovery | **Delivered contract; carried execution.** Preserve the guards and add automatic host-owned execution, pending reasons, and retry proof here. |
+| Stale and historical containers | **Retained maintenance boundary; carried evidence question.** Keep historical maintenance separate, while allowing a later plan to consider bounded automatic reconciliation only if evidence warrants it. |
+| Default origin and qualified non-default bases | **Carried.** Resolve the fetched published default explicitly and record every eligible exception here. |
+| Codex, Pi, Paseo, and nested-host portability | **Carried.** Prove workspace, session, conversation, and original-diff continuity here. |
+| Windows/Linux and linked-worktree runtime hazards | **Carried.** Prove path, lock, executable-mode, `.git`, process, and setup/teardown behavior here. |
+| Owner experience without routine Git repair | **Carried.** Make normal creation, completion, cleanup, restoration, and blocked-retry behavior acceptance criteria here. |
+| No new controller, registry, lock protocol, mandatory pull request, or universal session store | **Retained boundary.** Do not introduce these mechanisms without separate evidence and authority. |
+
+This accounts for every relevant predecessor recommendation: implemented scope
+remains delivered, residual scope is carried here, obsolete pilot framing is
+superseded, and intentional exclusions remain boundaries. The predecessor's
+evidence should remain intact in its archive rather than being duplicated or
+discarded.
 
 No active roadmap has a confirmed relationship to this residual correction.
 It should remain standalone advisory input until an owning workflow adopts it.

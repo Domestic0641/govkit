@@ -112,9 +112,16 @@ interfaces to verify:
 5. continued access to the Paseo workspace, conversations, accepted result,
    and original-base diff after release and after restoration;
 6. native Pi and Codex session resumption after eligible cleanup;
-7. nested Pi and Codex behavior when Paseo owns the backing worktree; and
+7. nested Pi and Codex behavior when Paseo owns the backing worktree;
 8. retained dirty, running, shared, ambiguous, and recovery-dependent state
-   with an exact pending reason and successful later retry.
+   with an exact pending reason and successful later retry;
+9. cleanup and restoration on supported Windows and Linux paths, including
+   spaces, filesystem locks, executable-mode differences, shell-independent
+   invocation, and delayed release; and
+10. linked-worktree runtime safety when `.git` is a file or directory,
+    including Git-based root resolution, per-worktree setup and teardown,
+    generated state, stopped services, and confirmation that no live agent
+    remains in a removed working directory.
 
 ## Limitations
 
