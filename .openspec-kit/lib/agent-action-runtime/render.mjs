@@ -1,9 +1,14 @@
-import { validateFrame, validateResult } from './contracts.mjs';
+import { validateCompatibility, validateFrame, validateResult } from './contracts.mjs';
 
 function line(label, value) { return `- **${label}:** ${value}`; }
 function action(frame) { return `${frame.currentAction.id} (${frame.currentAction.status})`; }
 function authority(frame) { return `${frame.authority.permission}; scope entries: ${frame.authority.scope.length}`; }
-function sequence(frame) { return frame.authority.sequence.length ? frame.authority.sequence.map((item) => item.action ?? item.id ?? 'unnamed').join(' -> ') : 'None'; }
+function sequence(frame) {
+  return frame.authority.sequence.length ? frame.authority.sequence.map((item) => {
+    const details = Object.entries(item).filter(([key]) => key !== 'action').map(([key, value]) => `${key}=${typeof value === 'string' ? value : JSON.stringify(value)}`);
+    return details.length ? `${item.action} [${details.join('; ')}]` : item.action;
+  }).join(' -> ') : 'None';
+}
 function observed(observations, id) { return observations.find((item) => item.definition === id)?.value; }
 
 export function renderConfirmationHeader({ result, observations }) {
@@ -27,18 +32,19 @@ export function renderControlReturnFooter({ frame, observations, disposition }) 
   if (!disposition || !['Complete','Approval required','Blocked'].includes(disposition.kind)) throw new Error('control-return-disposition-invalid');
   if (!Array.isArray(observations) || !observed(observations, 'git.head')) throw new Error('fresh-observations-required');
   if (disposition.activeAction && frame.authority.permission === 'none') throw new Error('session-authority-contradiction');
-  const compatibility = disposition.compatibility ?? {};
+  const compatibility = validateCompatibility(disposition.compatibility, frame);
+  for (const key of ['approvalEvidence','changeRoadmap','recommendedNextAction','reason']) if (typeof disposition[key] !== 'string' || !disposition[key]) throw new Error('control-return-disposition-incomplete');
   return [
     '---',
     '',
-    line('Phase', compatibility.phase ?? 'None'),
-    line('Lifecycle position / gate', compatibility.lifecycleGate ?? 'unresolved'),
-    line('Approval evidence', disposition.approvalEvidence ?? 'None'),
-    line('Mode', compatibility.mode ?? 'prompt-driven'),
-    line('Change / roadmap', disposition.changeRoadmap ?? frame.target),
+    line('Phase', compatibility.phase),
+    line('Lifecycle position / gate', compatibility.lifecycleGate),
+    line('Approval evidence', disposition.approvalEvidence),
+    line('Mode', compatibility.mode),
+    line('Change / roadmap', disposition.changeRoadmap),
     line('Branch', observed(observations, 'git.branch') || `none (detached HEAD at ${observed(observations, 'git.head')})`),
-    line('Checkpoint / commit', `${compatibility.trustedCheckpoint ?? 'unresolved'}; observed HEAD ${observed(observations, 'git.head')}`),
-    line('Next recommended action', disposition.recommendedNextAction ?? 'None'),
+    line('Checkpoint / commit', `${compatibility.trustedCheckpoint}; observed HEAD ${observed(observations, 'git.head')}`),
+    line('Next recommended action', disposition.recommendedNextAction),
     '',
     `**Control returned because:** ${disposition.kind} — ${disposition.reason}`,
   ].join('\n');

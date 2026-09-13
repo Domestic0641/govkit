@@ -286,8 +286,10 @@ with these exact values:
   predecessor mutation-owner prefix/message, handoff, and stop conditions.
 - Apply Operations' canonical [checkpoint decision
   table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
-  Automatic review amends `findings.md` and `evidence.md` into the safe
-  `execute:` working commit and preserves its prefix/message. Only a human
+  Automatic review amends `findings.md` and `evidence.md` into the safe,
+  unrelied-upon `execute:` working commit and preserves its prefix/message.
+  After publication, substantive review, handoff, or another reliance boundary,
+  preserve that checkpoint and use Operations' linked-successor rule. Only a human
   record-only review outside an active Execute/Review run may use `review:`.
 
 ## Stop and return

@@ -11,32 +11,33 @@ position, and the agent's authority. Keep it visible and reconstructable from
 durable records. Do not create hidden session state, a controller, or a
 lifecycle database.
 
-The frame contains these fields:
+The governed frame contains these semantic fields:
 
 - **Target:** Exact objective, OpenSpec change, documentation surface, or
   prompt-driven subject. The owner message proposes it; the selected artifact
   or action skill verifies it.
-- **Lifecycle position or gate:** Broad current condition: no plan, incomplete
-  plan, complete pre-execution plan, active execution, delivery awaiting
-  review, or accepted delivery awaiting completion. OpenSpec status, tasks,
-  evidence, review records, and checkpoints establish it.
-- **Current phase:** Formally entered or directly continued roadmap
-  development, planning, update, execution, review, or completion. Only the
-  current conversation enters a phase; repository files do not.
-- **Operating mode:** Prompt-driven, change-driven, or roadmap-driven, as
-  defined below; the qualified target and roadmap relationship determine it.
 - **Authority:** Current permission: read-only assessment, bounded mutation,
-  exact correction, or exact sequence. Use current Direction and durable
-  approval or decision records.
+  exact correction, or exact sequence. Authority is the sole owner of current
+  permission and prospective or pre-authorized sequences, including retained
+  gates, conditions, required returns, stops, exclusions, pauses, revocations,
+  and provenance. Use current Direction and durable approval or decision records.
 - **Approved scope and evidence dependencies:** Permitted effects and paths,
   plus the minimum state that could invalidate proof. Use the qualified
   request, approved plan, selected skill, and applicable standards.
-- **Trusted checkpoint:** Exact Git commit or verified baseline. Confirm it
-  from Git and the action record, not memory.
-- **Authorized sequence:** Exact approved action order with retained gates.
-  Without one, no later action is implied.
-- **Outstanding owner decisions:** Unresolved approval, choice, acceptance,
-  override, or blocker only the owner can supply.
+
+The live session record separately owns outstanding owner decisions, current
+blockers, the recommended next action, and the control-return reason. If one of
+those values limits permission, reflect that restriction in authority or its
+canonical durable owner.
+
+Lifecycle position or gate, current phase, operating mode, approved scope,
+trusted checkpoint, and an Authorized sequence shown to current consumers form
+the qualified compatibility projection. The sequence is projected from
+authority; these fields are not another writable authority or status source.
+OpenSpec status, tasks, evidence, review records, checkpoints, the qualified
+target, and roadmap relationships support their qualification. Only the current
+conversation enters a phase, and observed HEAD remains distinct from the trusted
+checkpoint.
 
 Roadmaps, OpenSpec artifacts, support records, owner decisions, and Git
 checkpoints provide evidence for the frame. They never activate a phase,
@@ -66,7 +67,9 @@ gate.
 
 On the supported Codex-through-Paseo path, the agent invokes `osgk
 governance.confirm-frame retrieve` at the beginning of every governed response.
-It interprets the returned candidate and complete canonical context, submits
+It reads every canonical rule marked `exact-file-read-required` from its exact
+project-contained path and verifies the supplied hash before interpretation. It
+then interprets the returned candidate and complete canonical context, submits
 its explicit semantic result with compare-and-swap revision, and places the
 deterministic confirmation header before substantive response content. If the
 agent observes steering, new owner input, or contradictory consequential

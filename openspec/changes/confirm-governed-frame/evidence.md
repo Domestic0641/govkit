@@ -37,6 +37,86 @@ authority, deferred acceptance and return routes were retained for precision.
 Source-preservation rationale is in `findings.md`. No implementation tests or
 concurrency experiment were run by this Review assessment.
 
+## Execute correction evidence
+
+The owner directed “Please continue” after receiving the complete six-part
+Stage 2 recommendation. That direction authorizes the within-plan correction
+and return to Change Review; it does not establish review success, Human
+Acceptance, completion, publication, integration, release, or another roadmap
+item.
+
+### Automated Evidence 1: Structured contracts reject unsafe or stale input
+
+**Corrected result: supported within tested conditions.** `node --test
+tests/agent-action-runtime.test.mjs` passes 13 cases. Public submission now
+binds `sourceRevision` and a context digest covering the prior revision,
+selected observations and canonical rule identities. A per-session exclusive
+file claim serializes the read/check/replace boundary. The public path accepts
+an exact retry and refuses changed context; a simultaneous same-revision case
+admits one writer only. Full binding, compatibility, status, observation and
+frame validation runs before storage. An older incompatible temporary record
+returns an explicit reconstruction diagnostic. These checks do not prove host
+newest-message detection or authority.
+
+### Automated Evidence 2: YAML drives bounded canonical context assembly
+
+**Corrected result: supported within tested conditions.** The first real
+retrieve with embedded Governance was truncated at the model-visible tool
+boundary despite a large requested output budget. That contradicts the former
+embedded-content transport claim. The reviewed fallback now supplies a
+project-contained path, anchor, SHA-256 and `exact-file-read-required` marker.
+A second real retrieve arrived intact; the subsequent complete file read arrived
+intact and `sha256sum .openspec-kit/GOVERNANCE.md` matched the supplied
+`c2574259462b71e05600c4ee4dd5574fa1ef2feff5335b9c74633bd05adf24f2`.
+This supports complete canonical delivery through the two-step Codex/Paseo path
+observed here, not automatic invocation or other harnesses.
+
+The shared catalog now includes a bounded value contract, supplier, truthful
+source, freshness, failure and limitation for each definition. Observations
+carry supplier/source/freshness and must exactly match the declared consumer
+selection and catalog provenance. `git.changes` now names the command actually
+used. The combined runtime/catalog run passes 17 tests, including the six-fact
+Plan Review consumer; generated check mode passes. Semantic judgment remains
+with the agent.
+
+### Automated Evidence 3: Governed commits contain their confirmed frame
+
+**Corrected implementation:** Operations and the Execute/Review consumers now
+preserve every published, reviewed, handed-off or otherwise relied-upon
+checkpoint and place the next qualified correction batch in a linked successor.
+They permit amendment only before reliance and remove the conflicting
+lineage-wide successor stop. The bounded Git case continues to pass for exact
+snapshot blobs, failed commits, inherited-file limitation and successor
+attribution. Final real checkpoint/blob evidence follows after commit.
+
+### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
+
+**Corrected result: supported within tested conditions.** Validators require
+all compatibility fields and their types and require the compatibility sequence
+to equal authority. Footer rendering has no semantic fallback defaults.
+Sequence display retains every supplied condition, gate and required return.
+Focused cases reject incomplete/bad compatibility and preserve distinct
+inherit/requalify outcomes for an identical frame. Rendering still does not
+prove beginning/end placement or owner usability.
+
+### Automated Evidence 5: Packaging and existing workflows remain compatible
+
+**Corrected result: supported within affected conditions.** `./osgk-test`
+passes 19/19. The affected updater/release pair passes 24/24 after synchronized
+Governance kernel, template and skill changes. Strict OpenSpec validation,
+generated catalog drift check and `git diff --check` pass. The first combined
+runtime/catalog run exposed one stale fixture expectation; after binding that
+fixture's semantic source revision correctly, the runtime group passed 13/13.
+No broad archive, Pi, evaluation or transaction suite was rerun because the
+correction did not change their owned behavior.
+
+The revised Governance ownership passage, managed kernel/template, runtime
+guide, checkpoint rules and lifecycle consumers were rewritten for their agent,
+owner or maintainer reader. The final wording leads with the state owner or
+required action, removes the obsolete peer-field model, and retains authority,
+recovery, hash verification, checkpoint reliance and acceptance boundaries.
+No unresolved protected-meaning ambiguity remains in those passages.
+
 ## Automated Evidence 1: Structured contracts reject unsafe or stale input
 
 **Result: supported within tested conditions.** `node --test

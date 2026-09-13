@@ -4,26 +4,24 @@
     "schema": "osgk-governed-frame/v1",
     "target": "confirm-governed-frame",
     "currentAction": {
-      "id": "change-review",
+      "id": "change-execute",
       "status": "active"
     },
     "authority": {
       "permission": "bounded-mutation",
       "scope": [
-        "openspec/changes/confirm-governed-frame/findings.md",
-        "openspec/changes/confirm-governed-frame/evidence.md",
-        ".osgk/governed-frame.yaml",
-        "local Review checkpoint"
+        "review-approved within-plan correction for confirm-governed-frame implementation, documentation, tests, evidence, and checkpoint"
       ],
       "provenance": [
-        "owner returned external Stage 1 at 0828cc3765f34f4e9be0ebfbfada3d06588e3436",
-        "original Item 1 Execute-to-Review authority"
+        "owner direction: Please continue",
+        "Stage 2 correction dispositions at a5738fef3df67346c69dbaaadeafe3219b849b0a",
+        "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
       ],
       "sequence": [
         {
-          "action": "change-execute",
-          "condition": "Stage 2 checkpoint complete; unchanged plan and exact correction admission pass",
-          "requiredReturn": "change-review, then owner Human Acceptance; no completion or later Item execution"
+          "action": "change-review",
+          "condition": "correction checkpoint and evidence complete",
+          "requiredReturn": "owner Human Acceptance after stable review; no completion or later Item execution"
         }
       ]
     },

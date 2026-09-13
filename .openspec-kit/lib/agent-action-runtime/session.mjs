@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
-import { chmod, lstat, mkdir, readFile, realpath, rename, stat, writeFile } from 'node:fs/promises';
+import { chmod, lstat, mkdir, open, readFile, realpath, rename, stat, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir, userInfo } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import process from 'node:process';
-import { validateRecord } from './contracts.mjs';
+import { validateBinding, validateRecord } from './contracts.mjs';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
 function digest(value) { return createHash('sha256').update(value).digest('hex'); }
@@ -35,7 +35,12 @@ async function readExisting(path) {
 export async function retrieveSession(binding, env = process.env) {
   if (!binding.user || !binding.repository || !binding.worktree || !binding.codexThread || !binding.paseoAgent) return { status: 'unsupported', diagnostic: 'complete Codex-through-Paseo binding required', record: null };
   const path = sessionPath(binding, env); await safeDirectory(dirname(path));
-  const record = await readExisting(path);
+  let record;
+  try { record = await readExisting(path); }
+  catch (error) {
+    if (['record-invalid','frame-invalid','observation-invalid','compatibility-invalid','session-status-incomplete','session-status-invalid','confirmation-result-invalid','confirmation-context-invalid'].includes(error.code)) return { status: 'unusable', diagnostic: `${error.code}; reconstruct from current evidence and committed frame`, record: null, path };
+    throw error;
+  }
   if (!record) return { status: 'missing', diagnostic: 'reconstruct from current evidence and committed frame', record: null, path };
   if (JSON.stringify(record.binding) !== JSON.stringify(binding)) return { status: 'wrong-session', diagnostic: 'ordinary inheritance refused; reconstruct or explicitly adopt', record: null, path };
   return { status: 'candidate', diagnostic: 'semantic confirmation required before reliance', record, path };
@@ -49,17 +54,19 @@ export async function inspectSessionRecord(path, expectedBinding) {
 }
 
 export async function compareAndSwapSession({ binding, expectedRevision, record, env = process.env }) {
-  validateRecord(record); if (JSON.stringify(record.binding) !== JSON.stringify(binding)) throw coded('wrong-session');
-  const path = sessionPath(binding, env); await safeDirectory(dirname(path)); const prior = await readExisting(path);
-  const actual = prior?.revision ?? 0;
-  if (actual !== expectedRevision) {
-    if (prior && record.revision === prior.revision && JSON.stringify(record) === JSON.stringify(prior)) return { status: 'exact-retry', revision: actual, path };
-    throw coded('stale-session-revision');
-  }
-  if (record.revision !== expectedRevision + 1) throw coded('next-session-revision-required');
-  const temporary = `${path}.${process.pid}.tmp`;
-  await writeFile(temporary, `${JSON.stringify(record, null, 2)}\n`, { mode: 0o600, flag: 'wx' }); await chmod(temporary, 0o600);
-  try { await rename(temporary, path); } catch (error) { throw error; }
-  const mode = (await stat(path)).mode & 0o777; if (mode !== 0o600) throw coded('unsafe-session-file');
-  return { status: 'updated', revision: record.revision, path };
+  validateBinding(binding); validateRecord(record); if (JSON.stringify(record.binding) !== JSON.stringify(binding)) throw coded('wrong-session');
+  const path = sessionPath(binding, env); await safeDirectory(dirname(path)); const lockPath = `${path}.lock`; let lock;
+  try { lock = await open(lockPath, 'wx', 0o600); } catch (error) { if (error.code === 'EEXIST') throw coded('session-update-in-progress'); throw error; }
+  try {
+    const prior = await readExisting(path); const actual = prior?.revision ?? 0;
+    const retry = prior && record.revision === prior.revision && JSON.stringify(record.semanticResult) === JSON.stringify(prior.semanticResult) && JSON.stringify(record.compatibility) === JSON.stringify(prior.compatibility) && JSON.stringify(record.sessionStatus) === JSON.stringify(prior.sessionStatus);
+    if (retry) return { status: 'exact-retry', revision: actual, path, record: prior };
+    if (actual !== expectedRevision) throw coded('stale-session-revision');
+    if (record.revision !== expectedRevision + 1) throw coded('next-session-revision-required');
+    const temporary = `${path}.${process.pid}.tmp`;
+    await writeFile(temporary, `${JSON.stringify(record, null, 2)}\n`, { mode: 0o600, flag: 'wx' }); await chmod(temporary, 0o600);
+    await rename(temporary, path);
+    const mode = (await stat(path)).mode & 0o777; if (mode !== 0o600) throw coded('unsafe-session-file');
+    return { status: 'updated', revision: record.revision, path, record };
+  } finally { await lock.close(); await unlink(lockPath).catch(() => {}); }
 }

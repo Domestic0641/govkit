@@ -29,31 +29,45 @@ async function contained(root, path) {
   if (rel === '..' || rel.startsWith('../')) throw new Error('unsafe-canonical-rule-path');
   return full;
 }
+async function containedFile(root, path) {
+  const full = await contained(root, path); const [actualRoot, actual] = await Promise.all([realpath(root), realpath(full)]); const rel = relative(actualRoot, actual);
+  if (rel === '..' || rel.startsWith('../')) throw new Error('unsafe-canonical-rule-path');
+  return actual;
+}
 
 export async function loadAction(root, id = 'governance.confirm-frame') {
   if (id !== 'governance.confirm-frame') throw new Error('unknown-action');
-  const path = await contained(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
+  const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
   const action = parseActionYaml(await readFile(path, 'utf8'));
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== 'osgk-governed-frame-record/v1' || action.resultSchema !== 'osgk-frame-confirmation-result/v1' || action.failureRoute !== 'governance-requalification') throw new Error('unsupported-action-contract');
   if (action.permittedEffects.some((effect) => !EFFECTS.has(effect))) throw new Error('unsupported-action-effect');
-  const catalog = JSON.parse(await readFile(await contained(root, '.openspec-kit/config/agent-actions/facts.json'), 'utf8'));
-  const rules = JSON.parse(await readFile(await contained(root, '.openspec-kit/config/agent-actions/rules.json'), 'utf8'));
+  const catalog = JSON.parse(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.json'), 'utf8'));
+  const rules = JSON.parse(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/rules.json'), 'utf8'));
   const factIds = new Set(catalog.facts.map(({ id: fact }) => fact));
+  for (const definition of catalog.facts) for (const key of ['id','valueContract','supplier','source','freshness','failure','limitation']) if (typeof definition[key] !== 'string' || !definition[key]) throw new Error('fact-definition-incomplete');
   const selected = catalog.consumers[action.consumer];
   if (!selected || action.facts.some((fact) => !factIds.has(fact) || !selected.includes(fact))) throw new Error('unknown-or-inapplicable-fact');
   const ruleMap = new Map(rules.rules.map((rule) => [rule.id, rule]));
   const canonicalRules = [];
   for (const id2 of action.rules) {
     const rule = ruleMap.get(id2); if (!rule) throw new Error('unknown-canonical-rule');
-    const sourcePath = await contained(root, rule.path); const content = await readFile(sourcePath, 'utf8');
+    const sourcePath = await containedFile(root, rule.path); const content = await readFile(sourcePath, 'utf8');
     if (!content.includes(rule.anchor)) throw new Error('canonical-rule-anchor-missing');
-    canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, sha256: createHash('sha256').update(content).digest('hex'), content });
+    canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, sha256: createHash('sha256').update(content).digest('hex'), delivery: 'exact-file-read-required' });
   }
   return { action, catalog, canonicalRules, source: await realpath(path) };
 }
 
 export async function assembleContext({ root, priorRecord = null, observations }) {
   const loaded = await loadAction(root);
+  if (!Array.isArray(observations) || JSON.stringify(observations.map(({ definition }) => definition)) !== JSON.stringify(loaded.action.facts)) throw new Error('observation-selection-mismatch');
+  const definitions = new Map(loaded.catalog.facts.map((definition) => [definition.id, definition]));
+  for (const observation of observations) {
+    const definition = definitions.get(observation.definition);
+    if (!definition || observation.supplier !== definition.supplier || observation.source !== definition.source || observation.freshness !== definition.freshness || observation.limitation !== definition.limitation) throw new Error('observation-provenance-mismatch');
+  }
   const values = { action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules };
-  return { schema: 'osgk-agent-context/v1', action: loaded.action.id, order: loaded.action.contextOrder, sections: loaded.action.contextOrder.map((id) => ({ id, value: values[id] })), complete: true };
+  const sections = loaded.action.contextOrder.map((id) => ({ id, value: values[id] }));
+  const digestInput = { action: loaded.action.id, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ id, path, anchor, sha256 }) => ({ id, path, anchor, sha256 })) };
+  return { schema: 'osgk-agent-context/v1', action: loaded.action.id, order: loaded.action.contextOrder, sections, contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true };
 }

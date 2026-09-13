@@ -236,8 +236,10 @@ Paseo entry behavior only through that shared procedure.
   exact-scope inspection, and `git diff --check`.
 - Follow Operations for the governed workflow run. Supply exact paths,
   dependencies, `execute:` message, handoff, and stops. Shared Change Review
-  Stage 2 may amend review records into the safe working commit and route
-  already-authorized remediation back to Execute for bounded recheck. Review
+  Stage 2 may amend review records into the safe, unrelied-upon working commit.
+  After publication, substantive review, handoff, or another reliance boundary,
+  it preserves that checkpoint and uses Operations' linked-successor rule.
+  Stage 2 may route already-authorized remediation back to Execute for bounded recheck. Review
   every changed surface and repeat only proof whose evidence or assumptions
   changed.
 

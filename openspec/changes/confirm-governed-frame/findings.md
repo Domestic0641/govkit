@@ -116,6 +116,38 @@ under the stable plan's reliance-preservation rule. Execute must preserve that
 review boundary and return exact changed paths, affected proof, limitations and
 checkpoint for bounded Change Review. No finding is yet implemented or resolved.
 
+## Authorized correction return
+
+After receiving the complete Stage 2 recommendation, the owner directed
+“Please continue.” Execute implemented the six accepted items without changing
+the stable plan, roadmap, supported harness, temporary-file architecture, pilot
+retirement, or acceptance boundary.
+
+- External Finding 1 is implemented: Governance now defines the semantic frame,
+  session status and compatibility projection consistently, and the managed
+  kernel/template follow that owner.
+- External Finding 2 is implemented: result revision and retrieval context are
+  bound, public exact retry works, an exclusive per-session claim serializes
+  writers, incomplete bindings fail before storage, and changed context is
+  refused.
+- External Finding 3 is implemented: the single catalog carries value and
+  provenance contracts, observations carry selected metadata, assembly checks
+  exact selection/provenance, and the Git changes source is truthful.
+- External Finding 4 is implemented: public semantic inputs fail closed and
+  rendering preserves conditional sequence meaning without invented defaults.
+- External Finding 5 is implemented through the reviewed exact-file fallback
+  after embedded output was observed truncated. The real retrieve, full file
+  read and matching hash are recorded in `evidence.md`.
+- Local Finding 3 is implemented: checkpoint instructions and Execute/Review
+  consumers now preserve reliance boundaries and use linked correction batches
+  without a lineage-wide successor quota.
+
+The correction invalidates and repeats the affected runtime, fact-catalog,
+distribution, updater/release, documentation and checkpoint checks only.
+Automated correction evidence is ready for bounded Change Review. Actual
+beginning-of-response placement, owner workflow burden, recovery usability and
+Human Acceptance remain pending; none is inferred here.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

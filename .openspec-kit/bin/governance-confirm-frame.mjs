@@ -29,10 +29,13 @@ export async function run(args = process.argv.slice(2), root = process.cwd()) {
   if (operation === 'submit') {
     const result = validateResult(await jsonFile(args, '--result')); const expectedRevision = Number(value(args, '--expected-revision'));
     const prior = await retrieveSession(currentBinding);
-    if ((prior.record?.revision ?? 0) !== expectedRevision) throw Object.assign(new Error('stale-session-revision'), { code: 'stale-session-revision' });
+    if (result.sourceRevision !== expectedRevision) throw Object.assign(new Error('confirmation-source-revision-mismatch'), { code: 'confirmation-source-revision-mismatch' });
+    const context = await assembleContext({ root, priorRecord: (prior.record?.revision ?? 0) === expectedRevision ? prior.record : null, observations });
+    if (result.contextDigest !== context.contextDigest) throw Object.assign(new Error('confirmation-context-changed'), { code: 'confirmation-context-changed' });
     const compatibility = await jsonFile(args, '--compatibility'); const sessionStatus = await jsonFile(args, '--session-status');
     const record = { schema: 'osgk-governed-frame-record/v1', revision: expectedRevision + 1, binding: currentBinding, frame: result.resultingFrame, compatibility: { ...compatibility, authorizedSequence: result.resultingFrame.authority.sequence }, observations, semanticResult: result, sessionStatus };
-    return { schema: 'osgk-frame-confirmation-submission/v1', update: await compareAndSwapSession({ binding: currentBinding, expectedRevision, record }), record };
+    const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision, record });
+    return { schema: 'osgk-frame-confirmation-submission/v1', update: { status: update.status, revision: update.revision, path: update.path }, record: update.record };
   }
   if (operation === 'render-header') return { rendered: renderConfirmationHeader({ result: await jsonFile(args, '--result'), observations }) };
   if (operation === 'render-footer') return { rendered: renderControlReturnFooter({ frame: await jsonFile(args, '--frame'), observations, disposition: await jsonFile(args, '--disposition') }) };

@@ -557,8 +557,8 @@ dependency evidence.
 | The expected working commit is dependency-free `HEAD`, its base and tree are reliable, all dirt is run-owned, no substantive review or relied-upon checkpoint would be rewritten, and the current-ref publication procedure below passes | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message and refresh the current frame snapshot truthfully. |
 | Commentary or a review packet names that safe working hash, but no substantive review or reliance is attached and no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
 | The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. A package manifest that embeds the source commit is a genuine dependency: preserve that immutable source and put package evidence plus automatic review into the one successor. |
-| A safe consolidated successor already exists | Amend that successor through stability. |
-| The consolidated successor also fails amendment safety | Stop; do not create another correction commit. |
+| A safe consolidated successor already exists and has not become a reliance boundary | Amend that successor through stability. |
+| The current successor has become published, depended on, reviewed, handed off, or otherwise relied upon | Preserve it. Put any separately qualified remaining correction batch in the next explicitly linked successor. Stop if its scope or attribution is ambiguous. |
 | A human invokes review outside an active mutation/review run and only the review record changes | The manual record-only exception may create one `review:` commit. |
 
 Automatic review never creates a separate `review:` commit. Immediately before
@@ -638,9 +638,9 @@ After selecting the action, use these ordinary, inspectable Git commands:
     relied-upon predecessor merely to keep a workflow run in one commit.
     Finalize when the plan becomes stable or the run stops. For other
     cross-owner handoffs, finalize before the next workflow begins.
-    **Published, depended-on, or otherwise unsafe-to-amend working commit ->
-    preserve it; create one explicitly linked consolidated successor for all
-    remaining plan corrections; never create one commit per correction.**
+    **Published, depended-on, reviewed, handed-off, or otherwise relied-upon
+    checkpoint -> preserve it; create one explicitly linked successor for the
+    next qualified correction batch; never create one commit per correction.**
 12. Report final commit, evidence, predecessor/successor links, limitations,
     and remaining dirty paths.
 

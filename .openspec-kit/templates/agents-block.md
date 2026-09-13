@@ -16,9 +16,12 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   phase, or development mode; project permission and
   safety apply. Reclassify an
   operation before changing its contract. Classification grants no permission.
-- Preserve the latest visible governed frame: target, lifecycle gate and phase,
-  mode, authority, approved scope, evidence dependencies,
-  trusted checkpoint, authorized sequence, and outstanding owner decisions.
+- Preserve the latest visible governed frame: target, current action, authority,
+  qualified relationships, and validity dependencies. Authority solely owns
+  permission and prospective sequences. Preserve lifecycle gate, phase, mode,
+  approved scope, trusted checkpoint, and displayed sequence as compatibility
+  projections; preserve decisions, blockers, recommendation, and return reason
+  in session status.
   Repository state is evidence, not phase or authority.
 - On the supported Codex-through-Paseo path, invoke `osgk
   governance.confirm-frame retrieve` at the beginning of each governed

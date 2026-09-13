@@ -12,6 +12,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `repository.identity`
 
+- Value contract: absolute repository-root path string
 - Supplier: `git`
 - Source: git rev-parse --show-toplevel
 - Freshness: `session-binding`
@@ -20,6 +21,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `worktree.identity`
 
+- Value contract: canonical absolute worktree path string
 - Supplier: `git`
 - Source: realpath(repository root)
 - Freshness: `session-binding`
@@ -28,6 +30,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `git.branch`
 
+- Value contract: branch-name string or null for detached HEAD
 - Supplier: `git`
 - Source: git branch --show-current
 - Freshness: `every-confirmation`
@@ -36,6 +39,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `git.head`
 
+- Value contract: 40-character lowercase hexadecimal commit ID
 - Supplier: `git`
 - Source: git rev-parse HEAD
 - Freshness: `every-confirmation`
@@ -44,14 +48,16 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `git.changes`
 
+- Value contract: array of Git porcelain-v1 status lines
 - Supplier: `git`
-- Source: git status --porcelain=v1 -z
+- Source: git status --porcelain=v1 --untracked-files=all
 - Freshness: `every-confirmation`
 - Failure: `blocker`
 - Limitation: Dirt requires semantic attribution; presence alone proves no authority.
 
 ### `runtime.codex-paseo`
 
+- Value contract: status plus nullable Codex-thread and Paseo-agent identifiers
 - Supplier: `environment`
 - Source: CODEX_THREAD_ID and PASEO_AGENT_ID
 - Freshness: `every-confirmation`
@@ -60,6 +66,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `session.binding`
 
+- Value contract: repository/worktree and nullable Codex-thread/Paseo-agent object
 - Supplier: `caller`
 - Source: current user, repository, worktree, Codex thread, Paseo agent
 - Freshness: `every-confirmation`
@@ -68,14 +75,16 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `checkpoint.frame`
 
-- Supplier: `filesystem`
-- Source: .osgk/governed-frame.yaml at observed HEAD
+- Value contract: qualified absent status or committed UTF-8 snapshot content
+- Supplier: `git`
+- Source: git show <observed-head>:.osgk/governed-frame.yaml
 - Freshness: `head-bound`
 - Failure: `qualified-absence`
 - Limitation: File presence associates committed content only; it authenticates no governed event.
 
 ### `openspec.runtime`
 
+- Value contract: structured OpenSpec version and compatibility status
 - Supplier: `osgk-preflight`
 - Source: OpenSpec compatibility preflight
 - Freshness: `invocation`
@@ -84,6 +93,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `openspec.health`
 
+- Value contract: structured Doctor health status
 - Supplier: `osgk-preflight`
 - Source: OpenSpec Doctor
 - Freshness: `invocation`
@@ -92,6 +102,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `openspec.schema`
 
+- Value contract: selected schema identity and source
 - Supplier: `osgk-preflight`
 - Source: OpenSpec schema diagnostics
 - Freshness: `invocation`
@@ -100,6 +111,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `change.identity`
 
+- Value contract: matching selected change identity and root
 - Supplier: `openspec`
 - Source: Status and Apply Instructions
 - Freshness: `invocation`
@@ -108,6 +120,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `plan.artifacts`
 
+- Value contract: ordered structured artifact inventory
 - Supplier: `openspec-status`
 - Source: Status artifact inventory
 - Freshness: `invocation`
@@ -116,6 +129,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `plan.progress`
 
+- Value contract: structured total, complete, remaining, tasks and state
 - Supplier: `openspec-apply`
 - Source: Apply task progress
 - Freshness: `invocation`

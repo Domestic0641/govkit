@@ -10,7 +10,8 @@ test('one catalog has explicit non-overclaiming consumer selections', async () =
   assert.deepEqual(Object.keys(catalog.consumers).sort(), ['frame-confirmation','plan-review.preflight']);
   const ids = new Set(catalog.facts.map(({ id }) => id)); assert.equal(ids.size, catalog.facts.length);
   for (const facts of Object.values(catalog.consumers)) for (const id of facts) assert(ids.has(id), id);
-  for (const fact of catalog.facts) { assert(fact.source); assert(fact.limitation); assert(fact.freshness); assert(fact.failure); }
+  for (const fact of catalog.facts) { assert(fact.valueContract); assert(fact.supplier); assert(fact.source); assert(fact.limitation); assert(fact.freshness); assert(fact.failure); }
+  assert.equal(catalog.facts.find(({ id }) => id === 'git.changes').source, 'git status --porcelain=v1 --untracked-files=all');
   assert.doesNotMatch(JSON.stringify(catalog), /authority\.(permission|sequence)|lifecycle\.readiness/);
 });
 

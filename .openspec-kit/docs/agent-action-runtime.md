@@ -13,8 +13,10 @@ osgk governance.confirm-frame retrieve
 
 The command returns fresh repository, worktree, Git, runtime, session, and
 committed-frame observations; any prior session record as an inheritance
-candidate; and the complete canonical Governance source selected by the YAML
-action. The agent decides whether the frame is inherited, requalified, or
+candidate; and the exact path, anchor, and SHA-256 identity of the canonical
+Governance source selected by the YAML action. The agent reads the source from
+that project-contained path and verifies its hash before interpretation. The
+agent then decides whether the frame is inherited, requalified, or
 unresolved and submits that explicit semantic result. It then renders and puts
 the returned confirmation header at the beginning of its actual assistant
 response. At control return it supplies the latest frame and disposition,
@@ -26,8 +28,13 @@ Session records live below the current user's permission-restricted temporary
 runtime directory. Their key isolates user, repository, canonical worktree,
 Codex thread, and Paseo agent. Records contain structured frame, observation,
 result, and session-status data only—never the raw prompt or transcript.
-Updates require the latest revision; stale or wrong-session updates fail
-without replacing the prior record.
+Retrieval returns a digest of the prior revision, selected observations, and
+canonical rule identities. Submission binds the semantic result to that
+revision and digest. A private per-session exclusive claim serializes writers;
+an exact repeat returns the stored result, while a competing writer, wrong
+session, or changed decision-relevant observation is refused without replacing
+the prior record. An unusable older temporary record returns to reconstruction
+from current evidence and the committed frame.
 
 Temporary state may disappear. Missing state triggers reconstruction from
 current evidence and the committed `.osgk/governed-frame.yaml` snapshot, or a

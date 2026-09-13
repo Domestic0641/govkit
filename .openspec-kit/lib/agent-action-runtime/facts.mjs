@@ -5,6 +5,8 @@ import process from 'node:process';
 
 function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
 export async function observeFrameFacts(root = process.cwd(), env = process.env) {
+  const catalog = JSON.parse(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.json'), 'utf8'));
+  const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
   const repository = git(root, ['rev-parse','--show-toplevel']);
   const worktree = await realpath(repository);
   const head = git(root, ['rev-parse','HEAD']);
@@ -19,7 +21,10 @@ export async function observeFrameFacts(root = process.cwd(), env = process.env)
   const paseoAgent = env.PASEO_AGENT_ID ?? env.PASEO_AGENT ?? null;
   const runtime = codexThread && paseoAgent ? { status: 'supported', codexThread, paseoAgent } : { status: 'unsupported', codexThread, paseoAgent };
   const observedAt = new Date().toISOString();
-  const make = (definition, value, dependencies, limitation) => ({ schema: 'osgk-observation/v1', definition, value, source: definition, observedAt, dependencies, limitation });
+  const make = (definition, value, dependencies) => {
+    const contract = definitions.get(definition); if (!contract) throw new Error('unknown-fact-definition');
+    return { schema: 'osgk-observation/v1', definition, value, supplier: contract.supplier, source: contract.source, freshness: contract.freshness, observedAt, dependencies, limitation: contract.limitation };
+  };
   return [
     make('repository.identity', repository, { repository }, 'Identity does not establish authority.'),
     make('worktree.identity', worktree, { repository, worktree }, 'Identity does not establish authority.'),

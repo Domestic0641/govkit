@@ -9,6 +9,8 @@ import { validateFrame, validateRecord, validateResult } from '../.openspec-kit/
 import { compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
+import { observeFrameFacts } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
+import { run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
 
 const roots = new Set();
 async function temporary(prefix) { const root = await mkdtemp(join(tmpdir(), prefix)); roots.add(root); return root; }
@@ -21,9 +23,11 @@ const frame = (target = 'confirm-governed-frame') => ({
   relationships: [{ kind: 'roadmap', status: 'qualified', identity: 'roadmaps/cli-agent-actions#item-1' }, { kind: 'other', status: 'absent' }, { kind: 'unknown', status: 'unknown' }],
   validity: { dependencies: [{ kind: 'git-head', value: 'a'.repeat(40) }] },
 });
-const result = (outcome = 'requalified') => ({ schema: 'osgk-frame-confirmation-result/v1', outcome, source: 'agent', sourceRevision: 0, resultingFrame: frame(), contradictions: [] });
-const observations = [{ definition: 'git.branch', value: 'change/example' }, { definition: 'git.head', value: 'a'.repeat(40) }];
+const result = (outcome = 'requalified') => ({ schema: 'osgk-frame-confirmation-result/v1', outcome, source: 'agent', sourceRevision: 0, contextDigest: 'b'.repeat(64), resultingFrame: frame(), contradictions: [] });
+const observation = (definition, value) => ({ schema: 'osgk-observation/v1', definition, value, supplier: 'test', source: 'fixture', freshness: 'invocation', observedAt: '2026-09-13T00:00:00.000Z', dependencies: {}, limitation: 'fixture only' });
+const observations = [observation('git.branch', 'change/example'), observation('git.head', 'a'.repeat(40))];
 const status = { outstandingDecisions: [], blockers: [], recommendedNextAction: 'change-review', controlReturnReason: 'delivery complete' };
+const compatibility = () => ({ lifecycleGate: 'active execution', phase: 'execution', mode: 'roadmap-driven', approvedScope: '.openspec-kit/', trustedCheckpoint: 'a'.repeat(40), authorizedSequence: frame().authority.sequence });
 
 test('all versioned public schemas are valid JSON with distinct identities', async () => {
   const names = ['authority','relationship','validity','compatibility','observation','session-status','governed-frame','confirmation-result','record'];
@@ -36,9 +40,11 @@ test('owner-readable action resolves exact full Governance context and explicit 
   const loaded = await loadAction(resolve('.'));
   assert.equal(loaded.action.id, 'governance.confirm-frame');
   assert.deepEqual(loaded.catalog.consumers['frame-confirmation'], loaded.action.facts);
-  assert.match(loaded.canonicalRules[0].content, /## Understand the governed frame/);
-  const context = await assembleContext({ root: resolve('.'), observations, priorRecord: null });
-  assert.equal(context.complete, true); assert.equal(context.sections.at(-1).value[0].content, loaded.canonicalRules[0].content);
+  assert.equal(loaded.canonicalRules[0].delivery, 'exact-file-read-required');
+  const context = await assembleContext({ root: resolve('.'), observations: await observeFrameFacts(resolve('.')), priorRecord: null });
+  assert.equal(context.complete, true); assert.deepEqual(context.sections.at(-1).value, loaded.canonicalRules);
+  const governance = await readFile(loaded.canonicalRules[0].path, 'utf8');
+  assert.equal((await import('node:crypto')).createHash('sha256').update(governance).digest('hex'), loaded.canonicalRules[0].sha256);
 });
 
 test('action definition rejects executable configuration, unknown fields, references, and effects', async () => {
@@ -66,15 +72,27 @@ test('semantic results are explicit and renderer never infers inheritance from i
   const requalified = renderConfirmationHeader({ result: result('requalified'), observations });
   assert.match(inherited, /inherited/); assert.match(requalified, /requalified/); assert.notEqual(inherited, requalified);
   assert.throws(() => validateResult({ ...result(), outcome: 'inherited', contradictions: ['changed head'] }), /contradiction/);
-  const footer = renderControlReturnFooter({ frame: frame(), observations, disposition: { kind: 'Approval required', reason: 'Human Acceptance remains', compatibility: { phase: 'review', lifecycleGate: 'passing review', mode: 'roadmap-driven', trustedCheckpoint: 'a'.repeat(40) }, approvalEvidence: 'owner execution direction', changeRoadmap: 'confirm-governed-frame / Item 1', recommendedNextAction: 'owner Human Acceptance' } });
+  const footerCompatibility = compatibility(); footerCompatibility.phase = 'review'; footerCompatibility.lifecycleGate = 'passing review';
+  const footer = renderControlReturnFooter({ frame: frame(), observations, disposition: { kind: 'Approval required', reason: 'Human Acceptance remains', compatibility: footerCompatibility, approvalEvidence: 'owner execution direction', changeRoadmap: 'confirm-governed-frame / Item 1', recommendedNextAction: 'owner Human Acceptance' } });
   assert.match(footer, /Control returned because.*Approval required/); assert.match(footer, /Next recommended action/);
+  assert.match(inherited, /retainedGate=true/);
+  assert.throws(() => renderControlReturnFooter({ frame: frame(), observations, disposition: { kind: 'Complete', reason: 'done', compatibility: {}, approvalEvidence: 'owner', changeRoadmap: 'change', recommendedNextAction: 'None' } }), /compatibility-invalid/);
+  assert.throws(() => validateRecord({ schema: 'osgk-governed-frame-record/v1', revision: 1, binding: { user: '1', repository: '/r', worktree: '/w', codexThread: 't', paseoAgent: 'a' }, frame: frame(), compatibility: { ...compatibility(), mode: 'wrong' }, observations, semanticResult: result(), sessionStatus: status }), /compatibility-invalid/);
+});
+
+test('canonical Governance describes one authority sequence owner and a separate session status', async () => {
+  const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
+  assert.match(governance, /Authority is the sole owner/);
+  assert.match(governance, /live session record separately owns outstanding owner decisions/);
+  assert.doesNotMatch(governance.slice(governance.indexOf('The governed frame contains'), governance.indexOf('Roadmaps, OpenSpec')), /\*\*Authorized sequence:\*\*/);
+  const canonical = frame(); assert.equal(validateFrame(canonical), canonical);
 });
 
 test('session adapter isolates identities, enforces CAS and permissions, recovers missing state, and preserves prior state', async () => {
   const base = await temporary('osgk-runtime-'); const env = { XDG_RUNTIME_DIR: base };
   const binding = { user: '1001', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread-a', paseoAgent: 'agent-a' };
   assert.equal((await retrieveSession(binding, env)).status, 'missing');
-  const record = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: { authorizedSequence: frame().authority.sequence }, observations, semanticResult: result(), sessionStatus: status };
+  const record = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: compatibility(), observations, semanticResult: result(), sessionStatus: status };
   const update = await compareAndSwapSession({ binding, expectedRevision: 0, record, env }); assert.equal(update.status, 'updated');
   assert.equal((await stat(runtimeRoot(env))).mode & 0o777, 0o700); assert.equal((await stat(update.path)).mode & 0o777, 0o600);
   assert.equal((await retrieveSession(binding, env)).status, 'candidate');
@@ -89,11 +107,41 @@ test('session adapter isolates identities, enforces CAS and permissions, recover
 test('malformed state and unsafe permissions fail closed', async () => {
   const base = await temporary('osgk-unsafe-runtime-'); const env = { XDG_RUNTIME_DIR: base };
   const binding = { user: '1001', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread', paseoAgent: 'agent' };
-  const record = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: { authorizedSequence: frame().authority.sequence }, observations, semanticResult: result(), sessionStatus: status };
+  const record = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: compatibility(), observations, semanticResult: result(), sessionStatus: status };
   const update = await compareAndSwapSession({ binding, expectedRevision: 0, record, env }); await writeFile(update.path, '{bad');
   await assert.rejects(retrieveSession(binding, env), /malformed-session-state/);
   await rm(update.path); await import('node:fs/promises').then(({ chmod }) => chmod(runtimeRoot(env), 0o755));
   await assert.rejects(retrieveSession(binding, env), /unsafe-session-directory/);
+});
+
+test('same-revision concurrent writers admit only one update', async () => {
+  const base = await temporary('osgk-concurrent-runtime-'); const env = { XDG_RUNTIME_DIR: base };
+  const binding = { user: '1001', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread', paseoAgent: 'agent' };
+  const first = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame('first'), compatibility: compatibility(), observations, semanticResult: { ...result(), resultingFrame: frame('first') }, sessionStatus: status };
+  first.compatibility.authorizedSequence = first.frame.authority.sequence;
+  const second = structuredClone(first); second.frame.target = 'second'; second.semanticResult.resultingFrame.target = 'second';
+  const outcomes = await Promise.allSettled([compareAndSwapSession({ binding, expectedRevision: 0, record: first, env }), compareAndSwapSession({ binding, expectedRevision: 0, record: second, env })]);
+  assert.equal(outcomes.filter(({ status: state }) => state === 'fulfilled').length, 1);
+  assert.equal((await retrieveSession(binding, env)).record.revision, 1);
+});
+
+test('public submit binds context and preserves exact retry', async () => {
+  const base = await temporary('osgk-public-runtime-');
+  const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'public-thread', PASEO_AGENT_ID: 'public-agent' });
+  try {
+    const retrieval = await runConfirmFrame(['retrieve'], resolve('.'));
+    const semantic = { ...result(), contextDigest: retrieval.context.contextDigest };
+    const resultPath = join(base, 'result.json'); const compatibilityPath = join(base, 'compatibility.json'); const statusPath = join(base, 'status.json');
+    await writeFile(resultPath, JSON.stringify(semantic)); await writeFile(compatibilityPath, JSON.stringify(compatibility())); await writeFile(statusPath, JSON.stringify(status));
+    const args = ['submit','--expected-revision','0','--result',resultPath,'--compatibility',compatibilityPath,'--session-status',statusPath];
+    assert.equal((await runConfirmFrame(args, resolve('.'))).update.status, 'updated');
+    assert.equal((await runConfirmFrame(args, resolve('.'))).update.status, 'exact-retry');
+    semantic.sourceRevision = 1; semantic.contextDigest = retrieval.context.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
+    await assert.rejects(runConfirmFrame(['submit', ...args.slice(1).map((item) => item === '0' ? '1' : item)], resolve('.')), /confirmation-context-changed/);
+  } finally {
+    for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value;
+  }
 });
 
 test('snapshot excludes transient and unknown commit state and records contribution attribution', async () => {
@@ -121,8 +169,8 @@ test('post-commit session bookkeeping failure preserves both commit and prior se
   const root = await temporary('osgk-post-commit-'); execFileSync('git', ['init','-b','main'], { cwd: root }); execFileSync('git', ['config','user.name','Test'], { cwd: root }); execFileSync('git', ['config','user.email','test@example.com'], { cwd: root });
   await writeFile(join(root, 'effect'), 'effect\n'); execFileSync('git', ['add','effect'], { cwd: root }); execFileSync('git', ['commit','-m','execute: effect'], { cwd: root }); const committed = execFileSync('git', ['rev-parse','HEAD'], { cwd: root, encoding: 'utf8' }).trim();
   const base = await temporary('osgk-post-commit-state-'); const env = { XDG_RUNTIME_DIR: base }; const binding = { user: '1001', repository: root, worktree: root, codexThread: 'thread', paseoAgent: 'agent' };
-  const record = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: { authorizedSequence: frame().authority.sequence }, observations, semanticResult: result(), sessionStatus: status };
-  await compareAndSwapSession({ binding, expectedRevision: 0, record, env }); const changed = structuredClone(record); changed.revision = 2; changed.frame.target = 'wrong'; changed.semanticResult.resultingFrame.target = 'wrong';
+  const record = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: compatibility(), observations, semanticResult: result(), sessionStatus: status };
+  await compareAndSwapSession({ binding, expectedRevision: 0, record, env }); const changed = structuredClone(record); changed.revision = 2; changed.semanticResult.sourceRevision = 1; changed.frame.target = 'wrong'; changed.semanticResult.resultingFrame.target = 'wrong';
   await assert.rejects(compareAndSwapSession({ binding, expectedRevision: 0, record: changed, env }), /stale-session-revision/);
   assert.equal(execFileSync('git', ['rev-parse','HEAD'], { cwd: root, encoding: 'utf8' }).trim(), committed); assert.equal((await retrieveSession(binding, env)).record.frame.target, frame().target);
 });
