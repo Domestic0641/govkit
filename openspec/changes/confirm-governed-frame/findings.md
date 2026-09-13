@@ -239,6 +239,44 @@ and verify that copy if any expected section or completion marker is absent.
 Measured oversized packets still use the same file route directly. No paginator,
 prompt archive, service, hook, plugin, or second task protocol is added.
 
+## External Plan Review of the acceptance-correction plan
+
+External owner-operated Stage 1 inspected published checkpoint
+`16df7a4e92757c7a65ce850c41b2c0fff28d875e` against the complete change
+history, roadmap Item 1, implementation, deltas, and the owner-feedback record.
+It separated two plan defects, one retained implementation defect, and pending
+evidence or acceptance work. Local Stage 2 accepts all three findings:
+
+1. **Conditional fact selection:** repository, worktree, Git, runtime, session,
+   and committed-frame facts are the base selection, not a closed ceiling.
+   Applicable target-dependent facts from the audited inventory use the same
+   catalog and authoritative suppliers. Irrelevant suppliers do not run, and an
+   unavailable applicable value remains unknown rather than becoming inferred
+   lifecycle state, readiness, or authority.
+2. **Accepted-result recovery:** the existing canonical private session record
+   and bounded-output approach cover the response after a successful
+   submission. If persistence succeeds but output is incomplete, recovery
+   returns the accepted revision and deterministic rendering without applying
+   the judgment again or creating a second result store.
+3. **Nonzero exact retry:** the public path must recognize an identical replay
+   after a successful submission from a nonzero predecessor revision and return
+   the already accepted record without advancing state. New stale, changed, or
+   conflicting submissions retain strict rejection.
+
+The first two findings correct protected plan meaning; the third makes an
+existing promised guarantee explicit for remediation. They reuse the selected
+catalog, private temporary boundary, serialization, and output-recovery design.
+They add no second consumer, history database, service, paginator, or general
+retry protocol. Real transport proof, owner output approval, worktree-overlap
+explanation, and separate Pi production qualification remain evidence or
+acceptance work rather than additional implementation findings.
+
+The normal change records preserve the external packet's material findings,
+evidence, limitations, remedies, rejected larger mechanisms, and relationship
+to owner intent. That is sufficient source preservation; retaining the complete
+transport packet separately would duplicate the owner-feedback record and these
+canonical dispositions without preserving additional consequential reasoning.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

@@ -135,12 +135,17 @@ The action, rule, and fact catalogs are human-oriented YAML. Machine records
 and JSON Schema contracts may remain JSON. The project snapshot is serialized
 as readable YAML rather than relying on JSON's technical validity as YAML.
 
-The initial fact set is limited to repository identity,
-canonical worktree identity, branch and HEAD, worktree changes, Codex/Paseo
-runtime and session bindings, and the latest committed frame snapshot when
-present. Existing neutral suppliers are reused where their derivation fits.
-Authority, current action, sequence, routing and readiness remain semantic
-determinations.
+The base fact selection contains repository identity, canonical worktree
+identity, branch and HEAD, worktree changes, Codex/Paseo runtime and session
+bindings, and the latest committed frame snapshot when present. For a selected
+governed target, the same catalog also supplies only the additional
+target-dependent facts from the audited inventory that are applicable and
+useful to the current frame judgment. Existing authoritative suppliers are
+reused where their derivation fits; the action does not run every OpenSpec
+supplier on every response. An unavailable applicable value remains unknown
+under its declared failure behavior. Authority, current action, sequence,
+routing and readiness remain semantic determinations even when structural
+OpenSpec facts inform the agent's judgment.
 
 The existing Plan Review qualification report was an advisory pilot, not a
 compatibility target. Retire its command and consumer. Audit its complete fact
@@ -207,7 +212,15 @@ revision and context identity, outcome, concise rationale, affected semantic
 replacements, contradictions, and session disposition. The runtime adds
 binding, revision, fresh observations, storage metadata, and mechanically
 derivable presentation values; validates the complete resulting frame; stores
-one canonical record; and returns that exact record plus rendered output.
+one canonical record; and returns that exact record plus rendered output. It
+uses that canonical private session record as the recovery source and places
+the accepted revision and recovery instruction before the potentially long
+response content. If the response is truncated after storage succeeds, the
+agent retrieves that accepted revision and regenerates its deterministic
+rendering. If no success response is visible, an identical replay returns the
+already accepted record at the same revision instead of applying the judgment
+again, including after a nonzero predecessor revision. A stale or conflicting
+new submission remains rejected. This adds no second result store.
 
 The rationale explains why the complete frame remains applicable or why named
 parts changed. It does not require repetitive field-by-field prose and never

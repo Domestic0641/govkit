@@ -300,3 +300,29 @@ confirm-governed-frame --json` reported 32 tasks, 21 complete and 11 remaining,
 and `git diff --check` passed. These are plan-structure checks only; they do not
 prove the later runtime implementation, actual transport recovery, or Human
 Acceptance.
+
+The subsequent external Plan Review identified two plan gaps and one retained
+public-command retry defect at published checkpoint
+`16df7a4e92757c7a65ce850c41b2c0fff28d875e`. Source inspection supports the
+retry defect: after a nonzero revision advances, the current command rebuilds
+retry context without the predecessor record and can produce a revision-zero
+digest before the session writer's exact-retry branch. This is source evidence,
+not a reproduced runtime result. The corrected evidence plan therefore requires
+a public nonzero-revision replay test and post-acceptance output recovery at the
+same stored revision.
+
+The external reviewer did not run local commands, tests, OpenSpec, harness,
+installation, or concurrency checks. Actual packet and accepted-result recovery
+through Codex/Paseo, complete model-visible receipt, owner comprehension, and Pi
+compatibility remain pending under their existing evidence and acceptance
+owners.
+
+Change Update ran the exact OpenSpec 1.8.0 preflight successfully, with healthy
+Doctor output and matching repository, schema, Status, Apply, and Archive
+relationships. Strict validation passes; Apply still reports 32 tasks, 21
+complete and 11 remaining; and `git diff --check` passes. Delta Show reports 25
+operations after the two additive scenario clarifications. Direct archive-
+applicability comparison confirms that the fact-selection and runtime additions
+extend their new requirements, the eight explicit pilot retirements remain
+unchanged, and the complete governed-work modification is untouched. These
+checks establish planning coherence only, not implementation or acceptance.

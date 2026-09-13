@@ -109,8 +109,10 @@ required before production readiness and must reuse the same semantic contract.
 Focused deterministic checks will cover schema identity, malformed data,
 unknown references, qualified absence versus unknown relationships, stale
 record revisions, wrong repository/worktree/session bindings, exact repeat
-behavior, and safe recovery diagnostics. Passing establishes only the
-mechanical contract and failure behavior; the agent owns current-input notice.
+behavior from both zero and nonzero predecessor revisions, accepted-result
+recovery from the canonical session record without another state change, and
+safe recovery diagnostics. Passing establishes only the mechanical contract
+and failure behavior; the agent owns current-input notice.
 
 ### Automated Evidence 2: YAML drives bounded canonical context assembly
 
@@ -159,7 +161,8 @@ handling.
 The owner will also inspect and explicitly approve the complete agent-visible
 CLI output for initial reconstruction, unchanged inheritance, material
 requalification, successful submission, validation failure, stale-state
-refusal, recovery, oversized-packet fallback, and rendering. Each captured
+refusal, retrieval recovery, recovery after an accepted submission response is
+truncated, oversized-packet fallback, and rendering. Each captured
 output must be clear, accurate, complete, correctly ordered, and usable as an
 agent instruction; automated tests or producer-side assembly do not substitute
 for this review.

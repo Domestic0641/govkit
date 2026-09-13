@@ -12,7 +12,15 @@ universe.
 
 #### Scenario: Frame confirmation selects facts
 - **WHEN** the frame-confirmation action requests its declared consumer selection
-- **THEN** the catalog supplies only its admitted repository, worktree, Git, runtime, session, and committed-frame observations with their provenance and limitations
+- **THEN** the catalog supplies its admitted base repository, worktree, Git, runtime, session, and committed-frame observations plus only applicable target-dependent observations selected from the audited inventory, with their provenance and limitations
+
+#### Scenario: Target-dependent fact does not apply
+- **WHEN** an admitted OpenSpec or other target-dependent fact is unnecessary for the current frame judgment or its applicability dependencies do not match
+- **THEN** the action does not invoke that supplier or include its value merely because the definition exists in the shared catalog
+
+#### Scenario: Applicable target-dependent value is unavailable
+- **WHEN** an applicable target-dependent supplier cannot determine its value
+- **THEN** the observation remains unknown or follows its declared bounded failure behavior and the action does not infer lifecycle state, readiness, or authority
 
 #### Scenario: Former Plan Review fact is assessed
 - **WHEN** migration considers a fact from the retired Plan Review pilot

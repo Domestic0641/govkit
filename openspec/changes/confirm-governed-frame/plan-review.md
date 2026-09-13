@@ -527,3 +527,78 @@ Apply-ready at the final checkpoint reported in the handoff. This conclusion
 grants no implementation, acceptance, completion, publication, release, or
 roadmap-advancement authority; Change Execute requires separate owner direction
 for that exact checkpoint.
+
+## External Stage 1 return after the third correction
+
+An owner-operated external Stage 1 reviewed published checkpoint
+`16df7a4e92757c7a65ce850c41b2c0fff28d875e` with the complete durable change
+record and the owner's acceptance feedback. Local Preflight confirmed the same
+clean branch and checkpoint, OpenSpec 1.8.0, a healthy repository relationship,
+complete schema-reported planning artifacts, and strict validity.
+
+Stage 2 accepts the review's three findings. The plan must clarify that the
+repository/session list is the base fact selection and may be extended with
+only applicable target-dependent facts from the audited inventory. It must
+recover an exact accepted submission result when storage succeeds but its
+response is truncated or unavailable. It must also preserve exact retry through
+the public command after a nonzero predecessor revision, returning the same
+accepted record without another state change.
+
+These are blocking current corrections because ambiguity in selected facts can
+omit mechanically available evidence, and ambiguous post-storage recovery can
+cause an agent to confuse a successful update with a rejected one. The nonzero
+retry path is a concrete retained defect in an existing guarantee and directly
+affects that recovery. The correction remains within Item 1 and reuses the
+catalog, temporary record, serialized update boundary, and exact-output recovery
+mechanism. No roadmap or architecture expansion is required.
+
+Pending real transport evidence, owner inspection of every material output,
+the distinction between session-record isolation and worktree coordination,
+and later Pi-through-Paseo qualification retain their existing evidence and
+acceptance status. They are not converted into additional implementation
+findings.
+
+The owner approved this complete three-finding disposition. Change Update owns
+the bounded plan mutation and returns the result automatically to Plan Review.
+
+## Bounded recheck after external findings
+
+Plan Review rechecked the owner-approved correction working tree based on
+published checkpoint `16df7a4e92757c7a65ce850c41b2c0fff28d875e`
+against the external findings, owner intent, roadmap Item 1, complete plan,
+changed deltas, proof plan, and existing implementation constraints. The
+correction is bounded and coherent.
+
+Repository, worktree, Git, runtime, session, and committed-frame observations
+now form the base fact selection. The audited catalog may add only applicable
+target-dependent facts through existing authoritative suppliers. This preserves
+the owner's requirement to supply useful determinable facts without running all
+OpenSpec suppliers on every response or turning structural evidence into
+semantic readiness or authority.
+
+The canonical private session record is the single accepted-result recovery
+source. Submission output begins with its accepted revision and recovery
+instruction; truncated output can recover the same record and deterministic
+rendering. If no success response was visible, an identical replay returns the
+same accepted revision. The public-path nonzero-revision test now required by
+the plan distinguishes that replay from a stale, changed, or conflicting new
+submission. No second result store or broader retry protocol is introduced.
+
+The changed delta scenarios are additive within their existing new
+requirements. The eight explicit pilot retirements and the complete
+governed-work modification remain unchanged, so archive applicability is
+preserved. OpenSpec 1.8.0 Preflight and strict validation pass, Apply reports 32
+tasks with 21 complete and 11 remaining, and whitespace validation passes.
+
+The external packet's material reasoning, limitations, remedies, and rejected
+larger mechanisms are preserved in `findings.md`, `evidence.md`, and this review
+record. Those normal owners are sufficient; a separate packet copy would add no
+consequential source meaning.
+
+No further material plan, roadmap, archive-applicability, evidence,
+documentation, governance-integrity, or complexity defect remains. The plan is
+stable and Apply-ready at the final checkpoint reported in the handoff. Actual
+implementation, real transport recovery, owner review of all outputs, Human
+Acceptance, Pi production qualification, completion, publication, release, and
+roadmap advancement remain unestablished. Execution requires separate exact
+owner authority for the stable checkpoint.

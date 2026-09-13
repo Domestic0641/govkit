@@ -83,6 +83,10 @@ activate an action.
 - **WHEN** an update names a revision older than the current session record
 - **THEN** the adapter rejects it without overwriting the newer record
 
+#### Scenario: Successful nonzero-revision submission is replayed exactly
+- **WHEN** a submission already advanced a nonzero predecessor revision and the identical judgment is retried because its response may have been lost
+- **THEN** the serialized update boundary returns the exact accepted record at its existing revision without another state change, while stale or conflicting new submissions remain rejected
+
 #### Scenario: Another session attempts adoption
 - **WHEN** an agent or thread identity differs from the record binding
 - **THEN** the adapter refuses ordinary inheritance and returns the exact reconstruction or explicit-adoption requirement
@@ -104,7 +108,14 @@ The submission SHALL contain only semantic judgment and disposition values that
 cannot be derived safely. The runtime SHALL add binding, revision, fresh
 observations, storage metadata, and mechanically derivable presentation values,
 validate the complete resulting record, and return the exact accepted record and
-rendered governed-frame text.
+rendered governed-frame text. Before responding, it SHALL preserve an exact
+recoverable accepted record inside the existing private session boundary and
+place its revision and recovery instruction before potentially long response
+content. If storage succeeds but the response is incomplete, recovery SHALL
+return that same record and deterministic rendering. If no success response is
+visible, an identical replay SHALL return the same accepted revision without
+advancing session state. The recovery path SHALL NOT create a second canonical
+result store.
 
 #### Scenario: Agent submits inheritance
 - **WHEN** the agent supplies the current revision, context identity, inherited outcome, and applicability rationale
@@ -113,6 +124,10 @@ rendered governed-frame text.
 #### Scenario: Submission is invalid
 - **WHEN** the submitted judgment is incomplete, stale, contradictory, or cannot produce a complete valid frame
 - **THEN** the command returns a field-specific failure without replacing the prior record
+
+#### Scenario: Accepted submission response is truncated
+- **WHEN** a valid submission is stored but the agent cannot observe the complete success response
+- **THEN** the agent uses the early accepted-revision recovery instruction to obtain and verify the same canonical record and deterministic rendering without applying the judgment again
 
 ### Requirement: Complete packet delivery is explicit and recoverable
 

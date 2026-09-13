@@ -10,18 +10,18 @@
     "authority": {
       "permission": "read-only",
       "scope": [
-        "review the complete corrected confirm-governed-frame plan against roadmap Item 1 and the approved Human Acceptance corrections"
+        "review the complete confirm-governed-frame plan after the owner-approved conditional-fact and recovery corrections"
       ],
       "provenance": [
         "owner direction: Approve",
-        "automatic Plan Review return from correction checkpoint f70f73c6995f72a3778dcff7b98020a837140ce9",
+        "automatic Plan Review return from the owner-approved correction working tree based on 16df7a4e92757c7a65ce850c41b2c0fff28d875e",
         "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
       ],
       "sequence": [
         {
           "action": "change-execute",
           "condition": "the corrected plan is stable and the owner separately authorizes execution of its exact checkpoint",
-          "requiredReturn": "implement only the corrected Item 1 plan, then return through Change Review and owner Human Acceptance"
+          "requiredReturn": "implement only the remaining Item 1 correction tasks, then return to the originating Change Review and owner Human Acceptance"
         }
       ]
     },
@@ -57,6 +57,10 @@
         {
           "kind": "correction-checkpoint",
           "value": "f70f73c6995f72a3778dcff7b98020a837140ce9"
+        },
+        {
+          "kind": "external-plan-review-input",
+          "value": "16df7a4e92757c7a65ce850c41b2c0fff28d875e"
         },
         {
           "kind": "branch",
