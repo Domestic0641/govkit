@@ -123,6 +123,9 @@ setup or repair.
   generated versus governed workflows, structured diagnostics, and archive.
 - [Governance qualification](docs/governance-qualification.md) — invoke and
   interpret the optional advisory Plan Review structural report.
+- [Governed frame confirmation](docs/agent-action-runtime.md) — use the
+  supported agent-invoked Codex-through-Paseo continuity, checkpoint, header,
+  footer, privacy, and recovery path.
 - [Documentation](standards/documentation.md) and [documentation
   map](standards/documentation-map.md) — prospective understandable-document
   rules, same-context rewriting, placement, and relationships. The

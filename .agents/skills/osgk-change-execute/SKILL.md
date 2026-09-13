@@ -5,6 +5,15 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 
 # Execute a change
 
+## Supported governed-frame integration
+
+On Codex through Paseo, retrieve and semantically confirm the frame at the
+beginning of the response, visibly place its rendered header, and reconfirm
+affected meaning after observed steering or contradictory evidence. Supply the
+confirmed frame to governed checkpointing and render control return from fresh
+observations and the agent's disposition. This does not replace admission or
+direct entry.
+
 ## Eligibility and inputs
 
 - Use for one complete stable Plan-Reviewed plan under exact execution

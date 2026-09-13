@@ -93,6 +93,7 @@ installed it:
 | --- | --- |
 | Governance, shared standards, guides, and templates | `.openspec-kit/` |
 | Kit-delivered workflow skills named in the installed kit README | Their `.agents/skills/osgk-*/` directories |
+| Supported governed-frame action, temporary session boundary, and recovery guidance | `.openspec-kit/docs/agent-action-runtime.md` |
 
 A project using the kit leaves those kit-owned files unchanged. Project-owned
 skills may share `.agents/skills/`. The documentation standard owns the

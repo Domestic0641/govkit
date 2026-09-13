@@ -20,6 +20,13 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   mode, authority, approved scope, evidence dependencies,
   trusted checkpoint, authorized sequence, and outstanding owner decisions.
   Repository state is evidence, not phase or authority.
+- On the supported Codex-through-Paseo path, invoke `osgk
+  governance.confirm-frame retrieve` at the beginning of each governed
+  response, submit the agent's semantic result, and place the rendered header
+  before substantive content. Reconfirm affected meaning after observed
+  steering or contradictory consequential evidence. This is agent-invoked,
+  not automatic host message detection; stored state and rendered output grant
+  no authority.
 - With a reliable frame, handle related read-only input, resume authorized
   active-phase work, apply a recorded owner decision, or hand off an explicit
   request for the recorded next action. The skill checks exact

@@ -5,6 +5,13 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 
 # Update a complete change plan
 
+## Supported governed-frame integration
+
+On Codex through Paseo, retrieve and semantically confirm the frame at the
+beginning of the response and visibly place its rendered header. Preserve the
+authority-owned return sequence and pass the latest frame to checkpointing.
+Direct entry and Plan Review ownership remain unchanged.
+
 ## Eligibility and inputs
 
 - Use only for an authorized correction to one existing complete plan, before

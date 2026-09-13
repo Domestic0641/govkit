@@ -1,0 +1,26 @@
+schema: osgk-agent-action/v1
+id: governance.confirm-frame
+purpose: Confirm the governed frame before a governed response.
+inputSchema: osgk-governed-frame-record/v1
+resultSchema: osgk-frame-confirmation-result/v1
+consumer: frame-confirmation
+facts:
+  - repository.identity
+  - worktree.identity
+  - git.branch
+  - git.head
+  - git.changes
+  - runtime.codex-paseo
+  - session.binding
+  - checkpoint.frame
+rules:
+  - governance.frame-and-route
+contextOrder:
+  - action
+  - prior-record
+  - observations
+  - canonical-rules
+permittedEffects:
+  - session-read
+  - session-compare-and-swap
+failureRoute: governance-requalification

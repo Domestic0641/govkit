@@ -64,6 +64,18 @@ sequence. Frame reuse preserves qualified facts; by itself it never supplies
 missing approval, invokes a skill, enters a phase, or skips that skill's exact
 gate.
 
+On the supported Codex-through-Paseo path, the agent invokes `osgk
+governance.confirm-frame retrieve` at the beginning of every governed response.
+It interprets the returned candidate and complete canonical context, submits
+its explicit semantic result with compare-and-swap revision, and places the
+deterministic confirmation header before substantive response content. If the
+agent observes steering, new owner input, or contradictory consequential
+evidence during the response, it reconfirms the affected meaning before
+relying on it. This duty does not claim automatic host-level newest-message
+detection. Missing or unsupported temporary state returns to reconstruction or
+an explicit stop; persisted state, command success, and rendered text never
+grant authority.
+
 ### 1. Identify the message and apparent target
 
 Identify the message's operative meaning, apparent target, and focus before
@@ -383,6 +395,11 @@ precede it only when higher-priority runtime instructions require them. The
 final response contains no ordinary Governance footer, owner-only commentary,
 or instruction to extract part of the response. This changes presentation
 only; it omits no qualification and grants no authority.
+
+On the supported Codex-through-Paseo path, obtain fresh workspace observations,
+supply the qualified frame and control-return disposition to the deterministic
+renderer, and place its exact footer in the assistant response. CLI or TUI
+display is not response-placement proof.
 
 The footer omits `Approved scope`. Re-read the branch at control return and
 report location only; it supplies neither authority nor checkpoint trust. Keep

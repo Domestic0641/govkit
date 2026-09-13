@@ -1,0 +1,57 @@
+{
+  "contributionRecords": [
+    {
+      "action": "change-initiate",
+      "path": "openspec/changes/confirm-governed-frame/proposal.md"
+    },
+    {
+      "action": "plan-review",
+      "path": "openspec/changes/confirm-governed-frame/plan-review.md"
+    }
+  ],
+  "frame": {
+    "authority": {
+      "permission": "bounded-mutation",
+      "provenance": [
+        "owner execution prompt",
+        "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
+      ],
+      "scope": [
+        "reviewed confirm-governed-frame implementation, documentation, evidence, checkpoint, and Item 1 mechanical review pointer"
+      ],
+      "sequence": [
+        {
+          "action": "change-review",
+          "condition": "delivery checkpoint and evidence complete",
+          "requiredReturn": "owner Human Acceptance"
+        }
+      ]
+    },
+    "currentAction": {
+      "id": "change-execute",
+      "status": "active"
+    },
+    "relationships": [
+      {
+        "identity": "roadmaps/cli-agent-actions#item-1",
+        "kind": "roadmap",
+        "status": "qualified"
+      }
+    ],
+    "schema": "osgk-governed-frame/v1",
+    "target": "confirm-governed-frame",
+    "validity": {
+      "dependencies": [
+        {
+          "kind": "reviewed-plan",
+          "value": "29ee8898ed2f25f437311b907760e1bc2a669eb0"
+        },
+        {
+          "kind": "branch",
+          "value": "change/confirm-governed-frame"
+        }
+      ]
+    }
+  },
+  "schema": "osgk-governed-frame-snapshot/v1"
+}

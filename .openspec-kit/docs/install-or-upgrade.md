@@ -35,6 +35,13 @@ trust, an authenticated `openai-codex` provider, and the separately installed
 user-level OSGK Pi extension. [Install the Pi extension](#install-the-pi-extension)
 after the project installation is applied.
 
+Installation and upgrade project the governed-frame action files but do not
+create `.osgk/governed-frame.yaml`, temporary session records, hooks, plugins,
+credentials, or global harness settings. The supported Codex-through-Paseo
+adapter creates private temporary state only when the agent explicitly invokes
+frame confirmation during governed work. See [governed frame
+confirmation](agent-action-runtime.md) for cleanup and recovery limits.
+
 ## Fresh or new installation
 
 Use this section when the target has no OSGK-managed installation. This covers

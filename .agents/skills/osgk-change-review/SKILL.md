@@ -5,6 +5,14 @@ description: Verify one completed OpenSpec delivery through context-integrated o
 
 # Review completed delivery
 
+## Supported governed-frame integration
+
+On Codex through Paseo, retrieve and semantically confirm the frame at the
+beginning of the response and visibly place its rendered header. The record and
+output do not admit Review or prove Human Acceptance. Render control return
+from fresh observations and the presiding agent's disposition; direct Review
+entry and independent review remain available.
+
 ## Eligibility and inputs
 
 - Use after Change Execute completes first delivery or a later correction, or

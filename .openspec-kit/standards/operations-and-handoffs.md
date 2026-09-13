@@ -531,6 +531,19 @@ or handed to another lifecycle workflow. Its initial mutation, review record,
 consolidated correction batch, bounded recheck in the presiding context, and at
 most one newly introduced-defect follow-up finalize as one durable commit.
 
+Every governed checkpoint requires the applicable confirmed governed frame as
+input. Before staging, write `.osgk/governed-frame.yaml`, include that exact
+path in the scoped commit, and after commit verify its expected blob with `git
+show HEAD:.osgk/governed-frame.yaml`. The snapshot describes the frame for the
+current checkpoint. When a batch contains materially different earlier
+planning, review, or correction contributions, reference their existing
+governed records so attribution remains reconstructable; stop if attribution is
+missing or conflicting. Preserve predecessor snapshots through successors.
+Neither a successor nor an amendment retroactively authorizes predecessor
+effects. Git provides only commit/tree/blob content association: file presence
+does not authenticate Governance, review, or acceptance. Add no sidecar,
+trailer, note, extra ref, receipt, ledger, or commit-per-action mechanism.
+
 ### Choose the checkpoint action
 
 Choose the action below before performing the numbered procedure. A hash
@@ -541,8 +554,8 @@ dependency evidence.
 | --- | --- |
 | No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
 | An approved non-lifecycle local write has no checkpoint yet | After its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor. |
-| The expected working commit is dependency-free `HEAD`, its base and tree are reliable, all dirt is run-owned, and the current-ref publication procedure below passes | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
-| Commentary or a review packet names that safe working hash, but no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
+| The expected working commit is dependency-free `HEAD`, its base and tree are reliable, all dirt is run-owned, no substantive review or relied-upon checkpoint would be rewritten, and the current-ref publication procedure below passes | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message and refresh the current frame snapshot truthfully. |
+| Commentary or a review packet names that safe working hash, but no substantive review or reliance is attached and no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
 | The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. A package manifest that embeds the source commit is a genuine dependency: preserve that immutable source and put package evidence plus automatic review into the one successor. |
 | A safe consolidated successor already exists | Amend that successor through stability. |
 | The consolidated successor also fails amendment safety | Stop; do not create another correction commit. |
@@ -618,13 +631,13 @@ After selecting the action, use these ordinary, inspectable Git commands:
    working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
-11. A first-plan mutation, its Plan Review record, and successive Change Update
-    corrections for that same unpublished plan are one governed correction
-    run. While amendment remains safe, every Update return and bounded recheck
-    amends the same working commit; do not finalize merely to cross between
-    Plan Review and Change Update. Finalize when the plan becomes stable or the
-    run stops. For other cross-owner handoffs, finalize before the next
-    workflow begins.
+11. A first-plan mutation may be amended only until substantive review or
+    reliance makes that checkpoint durable. After that boundary, preserve it
+    and put Plan Review or Change Update contributions in the one explicitly
+    linked consolidated successor allowed above. Do not rewrite a reviewed or
+    relied-upon predecessor merely to keep a workflow run in one commit.
+    Finalize when the plan becomes stable or the run stops. For other
+    cross-owner handoffs, finalize before the next workflow begins.
     **Published, depended-on, or otherwise unsafe-to-amend working commit ->
     preserve it; create one explicitly linked consolidated successor for all
     remaining plan corrections; never create one commit per correction.**

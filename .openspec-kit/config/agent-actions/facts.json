@@ -1,0 +1,23 @@
+{
+  "schema": "osgk-fact-catalog/v1",
+  "consumers": {
+    "frame-confirmation": ["repository.identity", "worktree.identity", "git.branch", "git.head", "git.changes", "runtime.codex-paseo", "session.binding", "checkpoint.frame"],
+    "plan-review.preflight": ["openspec.runtime", "openspec.health", "openspec.schema", "change.identity", "plan.artifacts", "plan.progress"]
+  },
+  "facts": [
+    {"id":"repository.identity","supplier":"git","source":"git rev-parse --show-toplevel","freshness":"session-binding","failure":"unknown","limitation":"Identifies a repository; it does not establish authority or readiness."},
+    {"id":"worktree.identity","supplier":"git","source":"realpath(repository root)","freshness":"session-binding","failure":"blocker","limitation":"Identifies the canonical worktree only."},
+    {"id":"git.branch","supplier":"git","source":"git branch --show-current","freshness":"every-confirmation","failure":"unknown","limitation":"Branch identity does not activate a phase."},
+    {"id":"git.head","supplier":"git","source":"git rev-parse HEAD","freshness":"every-confirmation","failure":"blocker","limitation":"Observed HEAD is distinct from the trusted checkpoint."},
+    {"id":"git.changes","supplier":"git","source":"git status --porcelain=v1 -z","freshness":"every-confirmation","failure":"blocker","limitation":"Dirt requires semantic attribution; presence alone proves no authority."},
+    {"id":"runtime.codex-paseo","supplier":"environment","source":"CODEX_THREAD_ID and PASEO_AGENT_ID","freshness":"every-confirmation","failure":"unsupported","limitation":"Environment bindings identify only the supported adapter."},
+    {"id":"session.binding","supplier":"caller","source":"current user, repository, worktree, Codex thread, Paseo agent","freshness":"every-confirmation","failure":"blocker","limitation":"A matching binding permits lookup, not inheritance or authority."},
+    {"id":"checkpoint.frame","supplier":"filesystem","source":".osgk/governed-frame.yaml at observed HEAD","freshness":"head-bound","failure":"qualified-absence","limitation":"File presence associates committed content only; it authenticates no governed event."},
+    {"id":"openspec.runtime","supplier":"osgk-preflight","source":"OpenSpec compatibility preflight","freshness":"invocation","failure":"unknown","limitation":"Runtime identity does not establish plan quality."},
+    {"id":"openspec.health","supplier":"osgk-preflight","source":"OpenSpec Doctor","freshness":"invocation","failure":"blocker","limitation":"Health does not establish readiness."},
+    {"id":"openspec.schema","supplier":"osgk-preflight","source":"OpenSpec schema diagnostics","freshness":"invocation","failure":"conflict","limitation":"Schema identity does not establish plan quality."},
+    {"id":"change.identity","supplier":"openspec","source":"Status and Apply Instructions","freshness":"invocation","failure":"conflict","limitation":"Identity agreement grants no authority."},
+    {"id":"plan.artifacts","supplier":"openspec-status","source":"Status artifact inventory","freshness":"invocation","failure":"unknown","limitation":"Artifact presence is structural only."},
+    {"id":"plan.progress","supplier":"openspec-apply","source":"Apply task progress","freshness":"invocation","failure":"unknown","limitation":"Task state is not proof, review, or acceptance."}
+  ]
+}

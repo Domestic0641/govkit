@@ -5,6 +5,13 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
 
 # Initiate a change plan
 
+## Supported governed-frame integration
+
+On Codex through Paseo, retrieve and semantically confirm the frame at the
+beginning of the response and visibly place its rendered header. Pass the
+latest confirmed frame to governed checkpointing; persisted state supplies no
+proposal or authoring authority. Direct entry remains available.
+
 ## Eligibility and inputs
 
 - Use for one authorized roadmap item or standalone outcome that needs its

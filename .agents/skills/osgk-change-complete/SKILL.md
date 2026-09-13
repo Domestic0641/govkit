@@ -5,6 +5,13 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 # Complete a change
 
+## Supported governed-frame integration
+
+On Codex through Paseo, retrieve and semantically confirm the frame at the
+beginning of the response and visibly place its rendered header. Stored state
+and output cannot establish Human Acceptance or completion authority. Pass the
+latest frame to checkpointing and render control return from fresh observations.
+
 ## Eligibility
 
 - Use this skill for exactly one executed change after fresh independent

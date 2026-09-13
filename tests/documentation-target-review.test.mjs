@@ -16,11 +16,11 @@ const documentationConsumers = [
 ];
 
 test('Documentation links and generated locators resolve to the canonical owner', async () => {
-  const [documentation, sourceText, generatedText, catalog] = await Promise.all([
+  const [documentation, sourceText, actionText, catalog] = await Promise.all([
     read('.openspec-kit/standards/documentation.md'),
-    read('.openspec-kit/config/governance-qualification/rules.json'),
-    read('.openspec-kit/config/governance-qualification/rules.generated.json'),
-    read('.openspec-kit/docs/generated/governance-qualification-rules.md'),
+    read('.openspec-kit/config/agent-actions/facts.json'),
+    read('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'),
+    read('.openspec-kit/docs/generated/agent-action-facts.md'),
   ]);
   const anchors = new Set([...documentation.matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => slug(match[1])));
   for (const path of documentationConsumers) {
@@ -30,10 +30,8 @@ test('Documentation links and generated locators resolve to the canonical owner'
     }
   }
   const source = JSON.parse(sourceText);
-  const generated = JSON.parse(generatedText);
-  const rule = source.rules.find(item => item.id === 'documentation-plan');
-  assert.match(rule.source, /#record-the-documentation-plan$/);
-  assert.equal(rule.nextLookup, rule.source);
-  assert.ok(generated.rules.some(item => item.id === 'documentation-plan' && item.source === rule.source && item.nextLookup === rule.nextLookup));
-  assert.match(catalog, /#record-the-documentation-plan\)/);
+  assert.equal(source.schema, 'osgk-fact-catalog/v1');
+  for (const facts of Object.values(source.consumers)) for (const id of facts) assert.ok(source.facts.some((fact) => fact.id === id), id);
+  assert.match(actionText, /governance\.frame-and-route/);
+  assert.match(catalog, /# Agent-action fact catalog/);
 });
