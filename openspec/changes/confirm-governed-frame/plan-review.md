@@ -485,3 +485,45 @@ outcome, verify the full former-fact inventory and direct/file packet boundary,
 and decide whether the combined correction remains the smallest coherent Item 1
 experiment. No correction implementation or Human Acceptance is implied by this
 Update record.
+
+## Third Change Update — bounded Plan Review result
+
+Plan Review compared correction checkpoint
+`f70f73c6995f72a3778dcff7b98020a837140ce9` and its predecessor
+updates with roadmap Item 1, the stable reviewed plan, the external Change
+Review findings, and the owner's Human Acceptance corrections. The corrected
+plan remains one coherent Item 1 vertical slice. It does not implement a later
+roadmap action, a second harness, automatic host invocation, a service, a
+database, a permanent transcript store, or a general pagination or patch
+framework.
+
+The complete former Plan Review fact inventory is explicitly routed for
+migration, canonical retention, or reasoned retirement before its separate
+consumer is removed. Applicable determinable facts and applicable shared rules
+are mechanically assembled, while authority and frame applicability remain
+semantic judgments. The two-stage inheritance/requalification procedure reduces
+routine context without mechanically selecting inheritance, and the single
+judgment submission avoids requiring the agent to author multiple record files.
+
+The bounded exposed-defect correction is sufficient. The packet now instructs
+the agent to interpret the newest owner message already present in conversation
+without ingesting raw prompt content. Every exact packet is privately preserved;
+direct output exposes an early recovery reference, measured oversized output
+uses that file route immediately, and an absent section or end marker prevents
+submission until the exact copy is read and verified. This closes the silent
+truncation case without adding a general paginator.
+
+Strict OpenSpec validation passes, Apply reports 32 tasks with 21 complete and
+11 remaining, and the plan diff passes whitespace validation. The remaining
+tasks explicitly preserve owner inspection of all agent-visible paths, exact
+before/after documentation quotations, authority behavior, audit behavior,
+transport recovery, and real Codex-through-Paseo use for Human Acceptance.
+Pi-through-Paseo remains a separate production-readiness dependency.
+
+No further material completeness, correctness, governance-integrity,
+archive-applicability, roadmap-alignment, evidence, documentation, or lasting-
+complexity finding remains in the corrected plan. The plan is stable and
+Apply-ready at the final checkpoint reported in the handoff. This conclusion
+grants no implementation, acceptance, completion, publication, release, or
+roadmap-advancement authority; Change Execute requires separate owner direction
+for that exact checkpoint.

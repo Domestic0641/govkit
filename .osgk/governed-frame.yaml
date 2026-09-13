@@ -4,24 +4,24 @@
     "schema": "osgk-governed-frame/v1",
     "target": "confirm-governed-frame",
     "currentAction": {
-      "id": "change-update",
+      "id": "plan-review",
       "status": "active"
     },
     "authority": {
-      "permission": "bounded-mutation",
+      "permission": "read-only",
       "scope": [
-        "correct the confirm-governed-frame plan so the packet refers to conversation input truthfully and every direct packet has an early private-file recovery path"
+        "review the complete corrected confirm-governed-frame plan against roadmap Item 1 and the approved Human Acceptance corrections"
       ],
       "provenance": [
         "owner direction: Approve",
-        "Plan Review finding at 43388a8cb459485d9a6826a9b109d0861101bcd3",
+        "automatic Plan Review return from correction checkpoint f70f73c6995f72a3778dcff7b98020a837140ce9",
         "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
       ],
       "sequence": [
         {
-          "action": "plan-review",
-          "condition": "the bounded correction is checkpointed and validation passes",
-          "requiredReturn": "review the complete corrected plan; no implementation before stability and separate execution authority"
+          "action": "change-execute",
+          "condition": "the corrected plan is stable and the owner separately authorizes execution of its exact checkpoint",
+          "requiredReturn": "implement only the corrected Item 1 plan, then return through Change Review and owner Human Acceptance"
         }
       ]
     },
@@ -53,6 +53,10 @@
         {
           "kind": "plan-review-finding",
           "value": "43388a8cb459485d9a6826a9b109d0861101bcd3"
+        },
+        {
+          "kind": "correction-checkpoint",
+          "value": "f70f73c6995f72a3778dcff7b98020a837140ce9"
         },
         {
           "kind": "branch",
