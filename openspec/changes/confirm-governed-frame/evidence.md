@@ -117,6 +117,34 @@ validate observation envelopes. The follow-up adds that validation and the
 focused runtime suite remains 13/13. This is the sole newly exposed-defect
 batch for the correction cycle.
 
+## Final bounded Change Review evidence
+
+Correction checkpoints are
+`fcd093e4946aadef0ea3c20d3f01f62995dd6932` and
+`d0ffeb8b5a12b900f5a86c1d357a2c46c366af9e`, linked after the preserved
+external-review disposition `a5738fef3df67346c69dbaaadeafe3219b849b0a`.
+Each predecessor remains reachable. The committed root snapshot at `d0ffeb8`
+matches the worktree bytes and references the correction predecessor.
+
+Final affected checks: runtime and fact catalog 17/17; fast suite 19/19;
+updater/release 24/24; strict OpenSpec validation; generated catalog drift;
+and Git whitespace checks. A fresh OpenSpec 1.8.0 preflight reports healthy
+Doctor and matching repo-local Status/Apply/Archive context. The deltas did not
+change after stable Plan Review, so its direct 21-operation archive comparison
+is reused; implementation corrections cannot omit an accepted delta scenario.
+
+Human Acceptance 1 remains pending for the owner's actual Paseo observation of
+beginning-of-response confirmation, unchanged inheritance, targeted
+requalification, non-authorizing feedback without tracked writes, truthful
+checkpoint provenance, visible header/footer, and whether routine reconstruction
+burden is materially reduced without weaker authority handling.
+
+Human Acceptance 2 remains pending for absent/unusable state, changed HEAD,
+available resume or compaction behavior, one unsupported adoption case, and the
+clarity of the resulting reconstruction or stop. Other harnesses, automatic host
+message detection, and unobserved fork/compaction behavior remain unsupported or
+inconclusive as documented.
+
 The revised Governance ownership passage, managed kernel/template, runtime
 guide, checkpoint rules and lifecycle consumers were rewritten for their agent,
 owner or maintainer reader. The final wording leads with the state owner or
