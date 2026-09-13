@@ -118,18 +118,21 @@ rendered governed-frame text.
 
 The runtime SHALL begin every packet with a compact ordered instruction that
 identifies the agent's task and how to use the included rules, facts, prior
-frame, current owner input, result contract, and failure route. It SHALL include
+frame, the newest owner message already present in the conversation, result
+contract, and failure route. It SHALL include
 applicable canonical Governance and shared-rule text directly, identify each
 source, refer to mechanical facts by stable identity, list every expected packet
 section, and end with a unique completion marker.
 
-The runtime SHALL measure the encoded packet before output against a
-conservative budget qualified for the actual supported launch. It SHALL return a
-complete direct packet when within that budget and SHALL atomically preserve an
-oversized packet in the private temporary session boundary and return an
-explicit bounded-read fallback otherwise. Missing sections, a missing marker, a
-truncation notice, or an unverified fallback read SHALL be treated as incomplete
-delivery and SHALL prevent semantic submission.
+The runtime SHALL atomically preserve an exact copy of every assembled packet
+in the private temporary session boundary and measure the encoded packet before
+output against a conservative budget qualified for the actual supported launch.
+It SHALL return a complete direct packet when within that budget, with the
+packet identity and forced-file recovery reference early enough to survive
+unexpected downstream truncation. It SHALL return an explicit bounded-read
+fallback instead of the full packet when the packet exceeds the budget. Missing
+sections, a missing marker, a truncation notice, or an unverified fallback read
+SHALL be treated as incomplete delivery and SHALL prevent semantic submission.
 
 The same canonical confirmation procedure SHALL support a compact inheritance
 assessment followed by full requalification only when the prior frame is
@@ -140,7 +143,7 @@ facts SHALL NOT select inheritance.
 
 #### Scenario: Packet fits the qualified direct limit
 - **WHEN** the complete encoded packet is within the supported conservative budget
-- **THEN** one response contains every declared section and the completion marker
+- **THEN** one response contains the early packet identity and recovery reference, every declared section, and the completion marker, while the exact packet is also available at the private recovery path
 
 #### Scenario: Existing frame remains applicable
 - **WHEN** the compact packet is complete and the agent judges the prior frame applicable to the newest owner input and current evidence
@@ -156,7 +159,7 @@ facts SHALL NOT select inheritance.
 
 #### Scenario: Downstream output is unexpectedly truncated
 - **WHEN** the agent cannot observe every declared section and completion marker
-- **THEN** it uses the supplied fallback or stops and does not claim complete context delivery
+- **THEN** it reads and verifies the already identified exact packet copy or stops and does not claim complete context delivery
 
 ### Requirement: Optional audit mode preserves a temporary inspectable trace
 

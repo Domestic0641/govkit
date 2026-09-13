@@ -4,24 +4,24 @@
     "schema": "osgk-governed-frame/v1",
     "target": "confirm-governed-frame",
     "currentAction": {
-      "id": "plan-review",
+      "id": "change-update",
       "status": "active"
     },
     "authority": {
-      "permission": "read-only",
+      "permission": "bounded-mutation",
       "scope": [
-        "review of the corrected confirm-governed-frame plan and its packet-delivery boundary"
+        "correct the confirm-governed-frame plan so the packet refers to conversation input truthfully and every direct packet has an early private-file recovery path"
       ],
       "provenance": [
         "owner direction: Approve",
-        "automatic Plan Review handoff from third Change Update",
+        "Plan Review finding at 43388a8cb459485d9a6826a9b109d0861101bcd3",
         "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
       ],
       "sequence": [
         {
-          "action": "change-update",
-          "condition": "Plan Review identifies an implementation-relevant defect within the approved correction meaning",
-          "requiredReturn": "return the corrected complete plan to this Plan Review; no implementation before stability and separate execution authority"
+          "action": "plan-review",
+          "condition": "the bounded correction is checkpointed and validation passes",
+          "requiredReturn": "review the complete corrected plan; no implementation before stability and separate execution authority"
         }
       ]
     },
@@ -49,6 +49,10 @@
         {
           "kind": "reviewed-update-checkpoint",
           "value": "5a77962ffda869c8e16ad6f8ff805f87dd28cf5e"
+        },
+        {
+          "kind": "plan-review-finding",
+          "value": "43388a8cb459485d9a6826a9b109d0861101bcd3"
         },
         {
           "kind": "branch",

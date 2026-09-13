@@ -227,6 +227,18 @@ assembled packet and expose its identity and forced-file recovery near the
 beginning of direct output, while still requiring the section manifest and end
 marker. This is the one bounded exposed-defect batch for the third correction.
 
+### Plan Review finding correction
+
+The bounded Change Update resolves both defects without changing the approved
+privacy or architecture boundaries. The packet now tells the agent to interpret
+the newest owner message already present in its conversation; the CLI neither
+accepts nor claims to embed raw owner input. The runtime must atomically preserve
+an exact private copy of every assembled packet, put its identity and recovery
+reference near the beginning of direct output, and require the agent to recover
+and verify that copy if any expected section or completion marker is absent.
+Measured oversized packets still use the same file route directly. No paginator,
+prompt archive, service, hook, plugin, or second task protocol is added.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

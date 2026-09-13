@@ -166,7 +166,8 @@ identity and applicability; the assembler includes each applicable source once
 and does not recursively import irrelevant linked documents.
 
 Confirmation uses one canonical procedure with two proportional paths. The
-first response contains the prior frame, current owner-input instruction,
+first response contains the prior frame, an instruction to interpret the newest
+owner message already present in the conversation,
 volatile observations, and the compact applicability rule needed to decide
 whether inheritance is still defensible. When the frame is absent, changed, or
 uncertain, the runtime supplies the full requalification packet with all
@@ -174,13 +175,17 @@ applicable canonical and shared rules. The first path cannot mechanically infer
 inheritance from matching Git or session facts; it exists only to let the agent
 make an explicit semantic applicability judgment with less repeated context.
 
-The producer removes duplication and measures the encoded packet against a
-conservative budget qualified for the actual supported launch. A packet within
-that budget is returned completely. An oversized packet is atomically written
-inside the private temporary session boundary and retrieval returns its path,
-identity, ordered section manifest, bounded-read instruction, and end marker.
-Both paths require the agent to verify all expected sections and the final
-marker. A producer flag or hash alone does not prove model-context delivery.
+The producer removes duplication, atomically preserves an exact copy of every
+assembled packet inside the private temporary session boundary, and measures
+the encoded packet against a conservative budget qualified for the actual
+supported launch. A packet within that budget is returned completely, with its
+packet identity and forced-file recovery reference near the beginning so they
+remain available if a downstream layer unexpectedly truncates later output. An
+oversized packet returns only its path, identity, ordered section manifest,
+bounded-read instruction, and end marker. Both paths require the agent to
+verify all expected sections and the final marker. If a direct response is
+incomplete, the agent reads the already identified exact packet copy before
+reasoning. A producer flag or hash alone does not prove model-context delivery.
 
 Alternatives: relying only on larger model context or a configurable tool-output
 limit is rejected because another transport layer may truncate; general cursor
@@ -298,8 +303,10 @@ The project-root snapshot is created only by an authorized governed checkpoint.
   independent review, and acceptance separately.
 - **Canonical instructions or action output may exceed a tool boundary** →
   qualify a conservative direct-output budget, require a manifest and end
-  marker, automatically use the private file fallback for measured oversized
-  packets, and treat any missing section or marker as incomplete delivery.
+  marker, preserve every exact packet privately, automatically use the private
+  file fallback for measured oversized packets, expose an early recovery
+  reference for unexpectedly truncated direct packets, and treat any missing
+  section or marker as incomplete delivery.
 - **Field reuse may become unexamined inheritance** → Require one explicit
   whole-frame applicability judgment and concise rationale; replace affected
   semantic sections completely and ask the owner when authority is uncertain.

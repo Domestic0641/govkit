@@ -292,3 +292,11 @@ conversation message but cannot claim to supply it. Producer-side byte/token
 measurement cannot prove an unknown downstream limit. A private exact packet
 copy and early forced-file recovery reference close that silent-failure path
 without a general paginator, service, or transcript store.
+
+The resulting bounded plan correction passed
+`npx openspec validate confirm-governed-frame --strict`, which reported the
+change valid. `npx openspec instructions apply --change
+confirm-governed-frame --json` reported 32 tasks, 21 complete and 11 remaining,
+and `git diff --check` passed. These are plan-structure checks only; they do not
+prove the later runtime implementation, actual transport recovery, or Human
+Acceptance.
