@@ -1,50 +1,48 @@
 {
-  "contributionRecords": [
-    {
-      "action": "change-initiate",
-      "path": "openspec/changes/confirm-governed-frame/proposal.md"
-    },
-    {
-      "action": "plan-review",
-      "path": "openspec/changes/confirm-governed-frame/plan-review.md"
-    }
-  ],
+  "schema": "osgk-governed-frame-snapshot/v1",
   "frame": {
+    "schema": "osgk-governed-frame/v1",
+    "target": "confirm-governed-frame",
+    "currentAction": {
+      "id": "change-review",
+      "status": "active"
+    },
     "authority": {
       "permission": "bounded-mutation",
-      "provenance": [
-        "owner execution prompt",
-        "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
-      ],
       "scope": [
-        "reviewed confirm-governed-frame implementation, documentation, evidence, checkpoint, and Item 1 mechanical review pointer"
+        "openspec/changes/confirm-governed-frame/findings.md",
+        "openspec/changes/confirm-governed-frame/evidence.md",
+        ".osgk/governed-frame.yaml",
+        "local Review checkpoint"
+      ],
+      "provenance": [
+        "owner returned external Stage 1 at 0828cc3765f34f4e9be0ebfbfada3d06588e3436",
+        "original Item 1 Execute-to-Review authority"
       ],
       "sequence": [
         {
-          "action": "change-review",
-          "condition": "delivery checkpoint and evidence complete",
-          "requiredReturn": "owner Human Acceptance"
+          "action": "change-execute",
+          "condition": "Stage 2 checkpoint complete; unchanged plan and exact correction admission pass",
+          "requiredReturn": "change-review, then owner Human Acceptance; no completion or later Item execution"
         }
       ]
     },
-    "currentAction": {
-      "id": "change-execute",
-      "status": "active"
-    },
     "relationships": [
       {
-        "identity": "roadmaps/cli-agent-actions#item-1",
         "kind": "roadmap",
-        "status": "qualified"
+        "status": "qualified",
+        "identity": "roadmaps/cli-agent-actions#item-1"
       }
     ],
-    "schema": "osgk-governed-frame/v1",
-    "target": "confirm-governed-frame",
     "validity": {
       "dependencies": [
         {
           "kind": "reviewed-plan",
           "value": "29ee8898ed2f25f437311b907760e1bc2a669eb0"
+        },
+        {
+          "kind": "reviewed-delivery",
+          "value": "0828cc3765f34f4e9be0ebfbfada3d06588e3436"
         },
         {
           "kind": "branch",
@@ -53,5 +51,18 @@
       ]
     }
   },
-  "schema": "osgk-governed-frame-snapshot/v1"
+  "contributionRecords": [
+    {
+      "action": "change-execute",
+      "path": "openspec/changes/confirm-governed-frame/evidence.md"
+    },
+    {
+      "action": "change-review",
+      "path": "openspec/changes/confirm-governed-frame/findings.md"
+    },
+    {
+      "action": "plan-review",
+      "path": "openspec/changes/confirm-governed-frame/plan-review.md"
+    }
+  ]
 }

@@ -1,5 +1,121 @@
 # Delivery findings
 
+## External Change Review — Stage 2
+
+The owner returned external Stage 1 against delivery
+`0828cc3765f34f4e9be0ebfbfada3d06588e3436`, directly above stable plan
+`29ee8898ed2f25f437311b907760e1bc2a669eb0`. Local inspection confirms that
+binding, a clean `change/confirm-governed-frame` worktree, and unchanged proposal,
+design and deltas. Human entry incorporates the external whole-delivery review
+without redispatch. This is new delivery coverage, with interacting authority,
+storage, recovery and evidence risks; the plan is the normative baseline, not
+a prior reviewed implementation. OpenSpec reports 21 checked tasks, correcting
+the packet's incidental count of 20. Checkboxes do not resolve the defects.
+
+All five external findings are accepted, blocking now, with response class
+`local correction` through Change Execute and return to Change Review. Their
+combined remedy restores the unchanged plan under the original execution
+authority. It introduces no roadmap effect, new harness, service, database,
+host-message protocol, or acceptance permission. Human Acceptance remains closed
+until correction and review stabilize.
+
+### External Review Finding 1 — canonical ownership
+
+Governance's peer-field frame definition, managed root kernel and distributable
+template contradict the reviewed authority/session/compatibility separation.
+The runtime rejects top-level `authorizedSequence` while canonical context
+teaches it. Correct the canonical owner and synchronize its consumers, preserving
+declarations as projections. Authority owns permission, sequence, gates,
+conditions, required returns, exclusions, pauses, revocations and provenance;
+session status owns decisions, blockers, recommendation and return reason.
+Normative status restrictions remain in authority or their durable owner.
+Check a canonical example against the contract. This restores tasks 1.1/4.4
+and invalidates the semantic-consistency claim in Automated Evidence 2.
+
+### External Review Finding 2 — submission consistency
+
+The CLI rejects a literal successful retry before reaching CAS, does not bind
+`sourceRevision` to `expectedRevision`, and stores freshly observed Git facts
+beside a result without checking its retrieval basis. Session storage performs
+read/check/write/rename without atomic writer serialization. Two writers can
+both accept the same prior revision; local inspection confirms this control
+flow, but no concurrency reproduction has yet run.
+
+Correct the existing file adapter with an atomic per-session update boundary,
+complete identity checks before writing, result/revision binding, genuine public
+retry handling and decision-relevant retrieval-observation comparison. Preserve
+the old record on refusal and use bounded public CLI retry/concurrency/drift
+checks. No host newest-message claim follows. Tasks 3.1–3.3/6.1 and Automated
+Evidence 1 need affected revalidation. Retain the private temporary location
+and existing permission boundary; a daemon or second harness is unwarranted.
+
+### External Review Finding 3 — fact contracts and provenance
+
+The sole catalog omits value contracts; observations omit supplier/freshness
+and use definition IDs as source descriptions. Selected definitions are absent
+from assembled context. The Git changes source claims NUL output while the
+supplier parses newline output. Complete the existing definitions and selected
+observation provenance, validate exact consumer selection and value shapes,
+and make source descriptions agree with commands. Revalidate tasks 2.1–2.3,
+6.2 and Automated Evidence 2 plus affected generated consumer evidence. Preserve
+the reviewed pilot v1 retirement and useful Plan Review suppliers.
+
+### External Review Finding 4 — validation and rendering
+
+Manual record validation does not enforce the declared compatibility/status
+schemas. Missing footer values become semantic defaults, and sequence rendering
+drops conditions and required returns. Schema-ID parsing proves neither input
+validation nor fail-closed rendering. Enforce the public contracts and projection
+consistency, reject missing qualified fields, and preserve conditional sequence
+meaning in display. Check missing fields, bad types/mode, conflicting projection
+and gated preauthorization. Tasks 1.3/4.3/6.1/6.2 and Automated Evidence 1/4
+need revalidation; renderer correctness remains separate from visible placement.
+
+### External Review Finding 5 — actual context delivery
+
+The direct assembly test establishes source assembly only. It cannot support
+the recorded claim of complete transport into Codex/Paseo context. Withdraw
+that claim and observe the real retrieve boundary with enough output capacity
+to inspect source identity/hash and complete source content. If that path
+truncates, use the already-reviewed exact file-reference/read alternative;
+do not replace the architecture. Tasks 2.3/6.2/6.5 and Automated Evidence 2
+remain unproved at this boundary. Owner acceptance and model judgment remain
+separate even after successful transport.
+
+### Local Review Finding 3 — incomplete checkpoint reconciliation
+
+Task 4.2 explicitly requires reconciliation to the relied-upon-checkpoint rule.
+Operations still combines that rule's ordinary linked successor batches with
+a later lineage-wide successor stop, and skill consumers still prescribe
+automatic amendment without its reliance qualification. Accept as a blocking
+local correction in the same Execute batch. Follow the stable Plan Review's
+Second review, Finding 2: preserve reviewed predecessors, attribute accumulated
+contributions through existing records, and reconcile only conflicting clauses.
+Revalidate the planned mutation/review/correction Git scenario; blob presence
+alone proves content association, not procedural compliance or acceptance.
+
+### Source preservation and correction handoff
+
+These normal owning records preserve all five external findings, mechanisms,
+consequences, remedies, rejected expansion, local dispositions, evidence limits
+and revisit conditions. No separate packet copy is needed. Source: the
+owner-supplied External Governed Work Packet bound to `0828cc3`; external model
+identity is unavailable. The reviewer ran no local tests, OpenSpec CLI,
+installer/updater, Codex/Paseo or concurrency experiments. Its source inspection
+is reused; private temporary records were not remotely inspected.
+
+No new archive-delta omission was reported; the explicit pilot removals and
+governed-work modification remain unchanged. Direct archive applicability must
+still be checked locally before acceptance readiness. Preserve unaffected
+distribution and installer evidence until a changed payload or consumer claim
+requires repetition. All changes remain Item 1; later roadmap items, completion,
+integration and publication are outside this correction.
+
+The published delivery is immutable. This Review record uses a linked successor
+under the stable plan's reliance-preservation rule. Execute must preserve that
+review boundary and return exact changed paths, affected proof, limitations and
+checkpoint for bounded Change Review. No finding is yet implemented or resolved.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

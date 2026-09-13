@@ -1,5 +1,42 @@
 # Delivery evidence
 
+## Current Review qualification
+
+The external Stage 1 and local Stage 2 in `findings.md` supersede the broad
+support conclusions below where contradicted. Automated Evidence 1 is
+contradicted for public retry, revision binding and complete validation;
+concurrent writer safety is unsupported by the existing implementation.
+Automated Evidence 2 supports in-process assembly only; complete transport is
+inconclusive and provenance/canonical consistency are contradicted. Automated
+Evidence 4 is contradicted for incomplete input rejection and gated sequence
+display. Automated Evidence 3's committed-blob observation remains narrower
+than proof of the whole checkpoint procedure. Automated Evidence 5 is retained
+as historical affected-suite evidence, not independently rerun or acceptance.
+
+Local commands: `git status --short --branch`, `git log -2
+--format='%H %P %s'`, `git worktree list --porcelain -z`, exact plan-path diff,
+`node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame`,
+`openspec status --change confirm-governed-frame --json`, and `openspec
+instructions apply --change confirm-governed-frame --json`. The bound worktree
+was clean at `0828cc3`, parent `29ee889`; proposal/design/deltas are unchanged.
+OpenSpec 1.8.0 reports healthy Doctor, the intended repo-local spec-driven
+artifacts, and 21/21 checked tasks. These are applicability facts, not correctness.
+
+An exploratory real `./osgk governance.confirm-frame retrieve` returned the
+existing session candidate at revision 3. The tool output was truncated with
+the caller's 1000-token output budget. This does not establish an inherent
+Paseo limit, and does not prove complete model-context delivery. No permission
+or sandbox setting was changed. The beginning-of-response rendered header
+was not placed in this Review response; that is a failed invocation/placement
+observation, not owner acceptance or evidence of automatic enforcement.
+
+The Stage 2 record and handoff were rewritten for the owner and correcting
+agent: the initial finding inventory was simplified into mechanism, exact
+remedy and affected proof per finding. Stable labels, hashes, source limits,
+authority, deferred acceptance and return routes were retained for precision.
+Source-preservation rationale is in `findings.md`. No implementation tests or
+concurrency experiment were run by this Review assessment.
+
 ## Automated Evidence 1: Structured contracts reject unsafe or stale input
 
 **Result: supported within tested conditions.** `node --test
