@@ -1,0 +1,6 @@
+schema: osgk-canonical-rule-catalog/v1
+rules:
+  - id: governance.frame-and-route
+    path: .openspec-kit/GOVERNANCE.md
+    anchor: "## Understand the governed frame"
+    applicability: always

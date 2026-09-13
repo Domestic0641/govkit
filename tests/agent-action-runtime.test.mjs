@@ -11,6 +11,7 @@ import { renderConfirmationHeader, renderControlReturnFooter } from '../.openspe
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
 import { observeFrameFacts } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
+import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 
 const roots = new Set();
 async function temporary(prefix) { const root = await mkdtemp(join(tmpdir(), prefix)); roots.add(root); return root; }
@@ -26,11 +27,12 @@ const frame = (target = 'confirm-governed-frame') => ({
 const result = (outcome = 'requalified') => ({ schema: 'osgk-frame-confirmation-result/v1', outcome, source: 'agent', sourceRevision: 0, contextDigest: 'b'.repeat(64), resultingFrame: frame(), contradictions: [] });
 const observation = (definition, value) => ({ schema: 'osgk-observation/v1', definition, value, supplier: 'test', source: 'fixture', freshness: 'invocation', observedAt: '2026-09-13T00:00:00.000Z', dependencies: {}, limitation: 'fixture only' });
 const observations = [observation('git.branch', 'change/example'), observation('git.head', 'a'.repeat(40))];
+async function deliveredContext(retrieval) { const text = retrieval.delivery.content ?? await readFile(retrieval.delivery.recovery.path, 'utf8'); return JSON.parse(text.slice(0, text.lastIndexOf('\nOSGK_CONFIRM_FRAME_PACKET_COMPLETE'))); }
 const status = { outstandingDecisions: [], blockers: [], recommendedNextAction: 'change-review', controlReturnReason: 'delivery complete' };
 const compatibility = () => ({ lifecycleGate: 'active execution', phase: 'execution', mode: 'roadmap-driven', approvedScope: '.openspec-kit/', trustedCheckpoint: 'a'.repeat(40), authorizedSequence: frame().authority.sequence });
 
 test('all versioned public schemas are valid JSON with distinct identities', async () => {
-  const names = ['authority','relationship','validity','compatibility','observation','session-status','governed-frame','confirmation-result','record'];
+  const names = ['authority','relationship','validity','compatibility','observation','session-status','governed-frame','confirmation-result','judgment','record'];
   const ids = [];
   for (const name of names) ids.push(JSON.parse(await readFile(`.openspec-kit/config/agent-actions/schemas/${name}.schema.json`, 'utf8')).$id);
   assert.equal(new Set(ids).size, names.length);
@@ -39,10 +41,10 @@ test('all versioned public schemas are valid JSON with distinct identities', asy
 test('owner-readable action resolves exact full Governance context and explicit consumer facts', async () => {
   const loaded = await loadAction(resolve('.'));
   assert.equal(loaded.action.id, 'governance.confirm-frame');
-  assert.deepEqual(loaded.catalog.consumers['frame-confirmation'], loaded.action.facts);
+  assert.deepEqual(loaded.catalog.baseSelection, loaded.action.facts);
   assert.equal(loaded.canonicalRules[0].delivery, 'exact-file-read-required');
   const context = await assembleContext({ root: resolve('.'), observations: await observeFrameFacts(resolve('.')), priorRecord: null });
-  assert.equal(context.complete, true); assert.deepEqual(context.sections.at(-1).value, loaded.canonicalRules);
+  assert.equal(context.complete, true); assert.deepEqual(context.sections.find(({ id }) => id === 'canonical-rules').value, loaded.canonicalRules);
   const governance = await readFile(loaded.canonicalRules[0].path, 'utf8');
   assert.equal((await import('node:crypto')).createHash('sha256').update(governance).digest('hex'), loaded.canonicalRules[0].sha256);
 });
@@ -53,8 +55,8 @@ test('action definition rejects executable configuration, unknown fields, refere
   assert.doesNotMatch(source, /command:|shell:|script:|expression:/);
   const root = await temporary('osgk-action-'); await mkdir(join(root, '.openspec-kit/config/agent-actions'), { recursive: true });
   await writeFile(join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'), source.replace('session-read', 'execute-shell'));
-  await writeFile(join(root, '.openspec-kit/config/agent-actions/facts.json'), await readFile('.openspec-kit/config/agent-actions/facts.json'));
-  await writeFile(join(root, '.openspec-kit/config/agent-actions/rules.json'), await readFile('.openspec-kit/config/agent-actions/rules.json'));
+  await writeFile(join(root, '.openspec-kit/config/agent-actions/facts.yaml'), await readFile('.openspec-kit/config/agent-actions/facts.yaml'));
+  await writeFile(join(root, '.openspec-kit/config/agent-actions/rules.yaml'), await readFile('.openspec-kit/config/agent-actions/rules.yaml'));
   await mkdir(join(root, '.openspec-kit'), { recursive: true }); await writeFile(join(root, '.openspec-kit/GOVERNANCE.md'), '# Understand the governed frame\n');
   await assert.rejects(loadAction(root), /unsupported-action-effect/);
 });
@@ -131,17 +133,45 @@ test('public submit binds context and preserves exact retry', async () => {
   Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'public-thread', PASEO_AGENT_ID: 'public-agent' });
   try {
     const retrieval = await runConfirmFrame(['retrieve'], resolve('.'));
-    const semantic = { ...result(), contextDigest: retrieval.context.contextDigest };
-    const resultPath = join(base, 'result.json'); const compatibilityPath = join(base, 'compatibility.json'); const statusPath = join(base, 'status.json');
-    await writeFile(resultPath, JSON.stringify(semantic)); await writeFile(compatibilityPath, JSON.stringify(compatibility())); await writeFile(statusPath, JSON.stringify(status));
-    const args = ['submit','--expected-revision','0','--result',resultPath,'--compatibility',compatibilityPath,'--session-status',statusPath];
+    const context = await deliveredContext(retrieval);
+    const semantic = { outcome: 'requalified', sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'No prior frame exists; reconstruct the complete frame.', frame: frame(), compatibility: compatibility(), sessionStatus: status, contradictions: [] };
+    const resultPath = join(base, 'judgment.json'); await writeFile(resultPath, JSON.stringify(semantic));
+    const args = ['submit','--expected-revision','0','--judgment',resultPath];
     assert.equal((await runConfirmFrame(args, resolve('.'))).update.status, 'updated');
     assert.equal((await runConfirmFrame(args, resolve('.'))).update.status, 'exact-retry');
-    semantic.sourceRevision = 1; semantic.contextDigest = retrieval.context.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
+    semantic.sourceRevision = 1; semantic.contextDigest = context.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
     await assert.rejects(runConfirmFrame(['submit', ...args.slice(1).map((item) => item === '0' ? '1' : item)], resolve('.')), /confirmation-context-changed/);
   } finally {
     for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value;
   }
+});
+
+test('packet delivery is complete or uses an exact private fallback and optional audit', async () => {
+  const base = await temporary('osgk-packet-runtime-');
+  const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_DIRECT_BUDGET: process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET, OSGK_CONFIRM_FRAME_AUDIT: process.env.OSGK_CONFIRM_FRAME_AUDIT };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'packet-thread', PASEO_AGENT_ID: 'packet-agent', OSGK_CONFIRM_FRAME_AUDIT: '1', OSGK_CONFIRM_FRAME_DIRECT_BUDGET: '1000000' });
+  try {
+    const direct = await runConfirmFrame(['retrieve'], resolve('.'));
+    assert.equal(direct.delivery.mode, 'direct'); assert.match(direct.delivery.content, /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\n$/); assert.deepEqual(direct.delivery.manifest, ['procedure','action','prior-record','observations','canonical-rules','submission']);
+    process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET = '1'; const fallback = await runConfirmFrame(['retrieve'], resolve('.'));
+    assert.equal(fallback.delivery.mode, 'file'); assert.equal('content' in fallback.delivery, false); assert.match(await readFile(fallback.delivery.recovery.path, 'utf8'), /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\n$/);
+    const auditRoot = join(base, `osgk-${process.getuid()}`, 'sessions', 'audit'); const files = await import('node:fs/promises').then(({ readdir }) => readdir(auditRoot)); assert.equal(files.length, 1); assert.doesNotMatch(await readFile(join(auditRoot, files[0]), 'utf8'), /rawPrompt|transcript/);
+  } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
+});
+
+test('public exact replay preserves an accepted nonzero predecessor revision', async () => {
+  const base = await temporary('osgk-nonzero-retry-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_DIRECT_BUDGET: process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'retry-thread', PASEO_AGENT_ID: 'retry-agent' }); delete process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET;
+  try {
+    const firstRetrieval = await runConfirmFrame(['retrieve'], resolve('.')); const firstContext = await deliveredContext(firstRetrieval);
+    const first = { outcome: 'requalified', sourceRevision: 0, contextDigest: firstContext.contextDigest, rationale: 'Establish the complete frame.', frame: frame(), compatibility: compatibility(), sessionStatus: status };
+    const path = join(base, 'judgment.json'); await writeFile(path, JSON.stringify(first)); await runConfirmFrame(['submit','--expected-revision','0','--judgment',path], resolve('.'));
+    const secondRetrieval = await runConfirmFrame(['retrieve'], resolve('.')); const secondContext = await deliveredContext(secondRetrieval);
+    const second = { outcome: 'inherited', sourceRevision: 1, contextDigest: secondContext.contextDigest, rationale: 'The whole frame remains applicable.', compatibility: compatibility(), sessionStatus: status };
+    await writeFile(path, JSON.stringify(second)); const accepted = await runConfirmFrame(['submit','--expected-revision','1','--judgment',path], resolve('.')); assert.equal(accepted.acceptedRevision, 2);
+    const replay = await runConfirmFrame(['submit','--expected-revision','1','--judgment',path], resolve('.')); assert.equal(replay.update.status, 'exact-retry'); assert.equal(replay.acceptedRevision, 2);
+    assert.equal((await runConfirmFrame(['recover','--revision','2'], resolve('.'))).acceptedRevision, 2);
+  } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
 test('public submit atomically reconstructs an unusable legacy session record', async () => {
@@ -150,17 +180,18 @@ test('public submit atomically reconstructs an unusable legacy session record', 
   Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'recovery-thread', PASEO_AGENT_ID: 'recovery-agent' });
   try {
     const initial = await runConfirmFrame(['retrieve'], resolve('.'));
-    const semantic = { ...result(), contextDigest: initial.context.contextDigest };
-    const resultPath = join(base, 'result.json'); const compatibilityPath = join(base, 'compatibility.json'); const statusPath = join(base, 'status.json');
-    await writeFile(resultPath, JSON.stringify(semantic)); await writeFile(compatibilityPath, JSON.stringify(compatibility())); await writeFile(statusPath, JSON.stringify(status));
-    const args = ['submit','--expected-revision','0','--result',resultPath,'--compatibility',compatibilityPath,'--session-status',statusPath];
+    const initialContext = await deliveredContext(initial);
+    const semantic = { outcome: 'requalified', sourceRevision: 0, contextDigest: initialContext.contextDigest, rationale: 'Reconstruct complete state.', frame: frame(), compatibility: compatibility(), sessionStatus: status, contradictions: [] };
+    const resultPath = join(base, 'judgment.json'); await writeFile(resultPath, JSON.stringify(semantic));
+    const args = ['submit','--expected-revision','0','--judgment',resultPath];
     const first = await runConfirmFrame(args, resolve('.'));
     const legacy = structuredClone(first.record); delete legacy.semanticResult.contextDigest;
     await writeFile(first.update.path, `${JSON.stringify(legacy, null, 2)}\n`, { mode: 0o600 });
 
     const recovery = await runConfirmFrame(['retrieve'], resolve('.'));
     assert.equal(recovery.session.status, 'unusable'); assert.equal(recovery.session.revision, 0);
-    semantic.contextDigest = recovery.context.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
+    const recoveryContext = await deliveredContext(recovery);
+    semantic.contextDigest = recoveryContext.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
     const reconstructed = await runConfirmFrame(args, resolve('.'));
     assert.equal(reconstructed.update.status, 'updated'); assert.equal(reconstructed.update.revision, 1);
     assert.equal((await runConfirmFrame(['retrieve'], resolve('.'))).session.status, 'candidate');
@@ -171,7 +202,7 @@ test('public submit atomically reconstructs an unusable legacy session record', 
 
 test('snapshot excludes transient and unknown commit state and records contribution attribution', async () => {
   const snapshot = { schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [{ action: 'change-initiate', path: 'openspec/changes/confirm-governed-frame/proposal.md' }, { action: 'plan-review', path: 'openspec/changes/confirm-governed-frame/plan-review.md' }] };
-  validateSnapshot(snapshot); const root = await temporary('osgk-snapshot-'); const path = await writeSnapshot(root, snapshot); assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), snapshot);
+  validateSnapshot(snapshot); const root = await temporary('osgk-snapshot-'); const path = await writeSnapshot(root, snapshot); assert.deepEqual(parseReadableYaml(await readFile(path, 'utf8')), snapshot);
   assert.throws(() => validateSnapshot({ ...snapshot, containingCommit: 'unknown' }), /transient-or-unknown/);
 });
 

@@ -58,7 +58,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Maintain Codex, Pi, and Paseo workspace/session adapters | [Harness workspace standard](../.openspec-kit/standards/harness-workspaces.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
-| Inspect deterministic Plan Review structure without granting authority | [Governance qualification guide](../.openspec-kit/docs/governance-qualification.md) |
+| Inspect frame-confirmation facts without granting authority | [Generated agent-action fact catalog](../.openspec-kit/docs/generated/agent-action-facts.md) |
 | Use or maintain the supported Codex-through-Paseo governed-frame action | [Agent-action runtime guide](../.openspec-kit/docs/agent-action-runtime.md) |
 | Install, upgrade, or recover OSGK as a user | [Canonical installed guide](../.openspec-kit/docs/install-or-upgrade.md) |
 | Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |

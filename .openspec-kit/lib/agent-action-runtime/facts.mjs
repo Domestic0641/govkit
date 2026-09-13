@@ -2,10 +2,12 @@ import { execFileSync } from 'node:child_process';
 import { readFile, realpath } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
+import { parseReadableYaml } from './yaml.mjs';
+import { observeProduction } from '../governance-qualification/suppliers.mjs';
 
 function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
 export async function observeFrameFacts(root = process.cwd(), env = process.env) {
-  const catalog = JSON.parse(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.json'), 'utf8'));
+  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
   const repository = git(root, ['rev-parse','--show-toplevel']);
   const worktree = await realpath(repository);
@@ -38,3 +40,17 @@ export async function observeFrameFacts(root = process.cwd(), env = process.env)
 }
 
 export function observationValue(observations, id) { return observations.find(({ definition }) => definition === id)?.value; }
+
+export async function observeTargetFacts(root, change) {
+  if (!change) return [];
+  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8')); const definitions = new Map(catalog.facts.map((item) => [item.id, item]));
+  const observed = observeProduction(change, root); const values = {
+    'openspec.runtime': observed.preflight.value ? { executable: observed.preflight.value.executable, version: observed.preflight.value.version } : null,
+    'openspec.health': observed.preflight.value?.doctor ?? null,
+    'openspec.schema': { preflight: observed.preflight.value?.schema?.name ?? null, status: observed.status.value?.schemaName ?? null, apply: observed.apply.value?.schemaName ?? null },
+    'change.identity': { requested: change, status: observed.status.value?.changeName ?? null, apply: observed.apply.value?.changeName ?? null },
+    'plan.artifacts': observed.status.value?.artifacts ?? null,
+    'plan.progress': observed.apply.value?.progress ?? null,
+  }; const observedAt = new Date().toISOString();
+  return Object.entries(values).map(([id, value]) => { const definition = definitions.get(id); return { schema: 'osgk-observation/v1', definition: id, value, supplier: definition.supplier, source: definition.source, freshness: definition.freshness, observedAt, dependencies: { change }, limitation: definition.limitation }; });
+}

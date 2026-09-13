@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openspec-governance-kit.local/schemas/frame-judgment-v1.json",
+  "title": "Governed frame judgment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["outcome", "sourceRevision", "contextDigest", "rationale", "sessionStatus"],
+  "properties": {
+    "outcome": { "enum": ["inherited", "requalified", "unresolved"] },
+    "sourceRevision": { "type": "integer", "minimum": 0 },
+    "contextDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "rationale": { "type": "string", "minLength": 1 },
+    "frame": { "$ref": "governed-frame.schema.json" },
+    "compatibility": { "$ref": "compatibility.schema.json" },
+    "sessionStatus": { "$ref": "session-status.schema.json" },
+    "contradictions": { "type": "array", "items": { "type": "string" } }
+  }
+}

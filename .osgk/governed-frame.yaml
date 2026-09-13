@@ -1,86 +1,39 @@
-{
-  "schema": "osgk-governed-frame-snapshot/v1",
-  "frame": {
-    "schema": "osgk-governed-frame/v1",
-    "target": "confirm-governed-frame",
-    "currentAction": {
-      "id": "plan-review",
-      "status": "active"
-    },
-    "authority": {
-      "permission": "read-only",
-      "scope": [
-        "review the complete confirm-governed-frame plan after the owner-approved conditional-fact and recovery corrections"
-      ],
-      "provenance": [
-        "owner direction: Approve",
-        "automatic Plan Review return from the owner-approved correction working tree based on 16df7a4e92757c7a65ce850c41b2c0fff28d875e",
-        "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
-      ],
-      "sequence": [
-        {
-          "action": "change-execute",
-          "condition": "the corrected plan is stable and the owner separately authorizes execution of its exact checkpoint",
-          "requiredReturn": "implement only the remaining Item 1 correction tasks, then return to the originating Change Review and owner Human Acceptance"
-        }
-      ]
-    },
-    "relationships": [
-      {
-        "kind": "roadmap",
-        "status": "qualified",
-        "identity": "roadmaps/cli-agent-actions#item-1"
-      }
-    ],
-    "validity": {
-      "dependencies": [
-        {
-          "kind": "reviewed-plan",
-          "value": "29ee8898ed2f25f437311b907760e1bc2a669eb0"
-        },
-        {
-          "kind": "reviewed-delivery",
-          "value": "0828cc3765f34f4e9be0ebfbfada3d06588e3436"
-        },
-        {
-          "kind": "correction-predecessor",
-          "value": "fcd093e4946aadef0ea3c20d3f01f62995dd6932"
-        },
-        {
-          "kind": "reviewed-update-checkpoint",
-          "value": "5a77962ffda869c8e16ad6f8ff805f87dd28cf5e"
-        },
-        {
-          "kind": "plan-review-finding",
-          "value": "43388a8cb459485d9a6826a9b109d0861101bcd3"
-        },
-        {
-          "kind": "correction-checkpoint",
-          "value": "f70f73c6995f72a3778dcff7b98020a837140ce9"
-        },
-        {
-          "kind": "external-plan-review-input",
-          "value": "16df7a4e92757c7a65ce850c41b2c0fff28d875e"
-        },
-        {
-          "kind": "branch",
-          "value": "change/confirm-governed-frame"
-        }
-      ]
-    }
-  },
-  "contributionRecords": [
-    {
-      "action": "change-execute",
-      "path": "openspec/changes/confirm-governed-frame/evidence.md"
-    },
-    {
-      "action": "change-review",
-      "path": "openspec/changes/confirm-governed-frame/findings.md"
-    },
-    {
-      "action": "plan-review",
-      "path": "openspec/changes/confirm-governed-frame/plan-review.md"
-    }
-  ]
-}
+contributionRecords:
+  - action: "change-initiate"
+    path: "openspec/changes/confirm-governed-frame/proposal.md"
+  - action: "plan-review"
+    path: "openspec/changes/confirm-governed-frame/plan-review.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-review"
+    path: "openspec/changes/confirm-governed-frame/findings.md"
+frame:
+  authority:
+    permission: "bounded-mutation"
+    provenance:
+      - "owner direction: Execute confirm-governed-frame; roadmaps/cli-agent-actions"
+      - "stable reviewed correction checkpoint 20ac1f1ead646c57e62de2e7648ccb3aaf490c1e"
+    scope:
+      - "implement tasks 7.1 through 7.11 and their documentation, tests, evidence, task ledger, checkpoint snapshot, and mechanical roadmap review pointer"
+    sequence:
+      - action: "change-review"
+        condition: "delivery checkpoint and evidence are frozen"
+        requiredReturn: "independent review, then owner Human Acceptance"
+  currentAction:
+    id: "change-execute"
+    status: "complete"
+  relationships:
+    - kind: "roadmap"
+      status: "qualified"
+      identity: "roadmaps/cli-agent-actions#item-1"
+  schema: "osgk-governed-frame/v1"
+  target: "confirm-governed-frame"
+  validity:
+    dependencies:
+      - kind: "reviewed-plan"
+        value: "20ac1f1ead646c57e62de2e7648ccb3aaf490c1e"
+      - kind: "branch"
+        value: "change/confirm-governed-frame"
+      - kind: "openspec-runtime"
+        value: "@fission-ai/openspec@1.8.0"
+schema: "osgk-governed-frame-snapshot/v1"

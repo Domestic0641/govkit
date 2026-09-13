@@ -121,8 +121,9 @@ setup or repair.
   classification, topology, capture, adoption, disposition, and validation.
 - [OpenSpec integration](docs/openspec-integration.md) — exact runtime,
   generated versus governed workflows, structured diagnostics, and archive.
-- [Governance qualification](docs/governance-qualification.md) — invoke and
-  interpret the optional advisory Plan Review structural report.
+- [Agent-action fact catalog](docs/generated/agent-action-facts.md) — inspect
+  shared structural observations and their limits; there is no separate Plan
+  Review fact command or authority-bearing consumer.
 - [Governed frame confirmation](docs/agent-action-runtime.md) — use the
   supported agent-invoked Codex-through-Paseo continuity, checkpoint, header,
   footer, privacy, and recovery path.

@@ -65,19 +65,22 @@ sequence. Frame reuse preserves qualified facts; by itself it never supplies
 missing approval, invokes a skill, enters a phase, or skips that skill's exact
 gate.
 
-On the supported Codex-through-Paseo path, the agent invokes `osgk
+On the supported Codex-through-Paseo development path, the agent invokes `osgk
 governance.confirm-frame retrieve` at the beginning of every governed response.
-It reads every canonical rule marked `exact-file-read-required` from its exact
-project-contained path and verifies the supplied hash before interpretation. It
-then interprets the returned candidate and complete canonical context, submits
-its explicit semantic result with compare-and-swap revision, and places the
-deterministic confirmation header before substantive response content. If the
+It verifies every declared packet section and the completion marker, recovering
+the exact private copy when direct output is incomplete. It reads every
+canonical rule from its identified project-contained source, interprets the
+newest owner message already present in the conversation, submits one explicit
+judgment with a whole-frame rationale, and places the returned text beginning
+`Governed Frame` before substantive response content. If permission is
+materially ambiguous, ask the owner rather than guessing. If the
 agent observes steering, new owner input, or contradictory consequential
 evidence during the response, it reconfirms the affected meaning before
 relying on it. This duty does not claim automatic host-level newest-message
 detection. Missing or unsupported temporary state returns to reconstruction or
-an explicit stop; persisted state, command success, and rendered text never
-grant authority.
+an explicit stop. Recover an accepted revision or replay the identical judgment
+after an uncertain response; do not apply the judgment twice. Persisted state,
+command success, and rendered text never grant authority.
 
 ### 1. Identify the message and apparent target
 

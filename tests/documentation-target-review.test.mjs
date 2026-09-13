@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 
 const read = path => readFile(path, 'utf8');
 const slug = heading => heading.toLowerCase().trim().replace(/[`*_]/g, '').replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
@@ -18,7 +19,7 @@ const documentationConsumers = [
 test('Documentation links and generated locators resolve to the canonical owner', async () => {
   const [documentation, sourceText, actionText, catalog] = await Promise.all([
     read('.openspec-kit/standards/documentation.md'),
-    read('.openspec-kit/config/agent-actions/facts.json'),
+    read('.openspec-kit/config/agent-actions/facts.yaml'),
     read('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'),
     read('.openspec-kit/docs/generated/agent-action-facts.md'),
   ]);
@@ -29,9 +30,9 @@ test('Documentation links and generated locators resolve to the canonical owner'
       assert.ok(anchors.has(match[1]), `${path} has stale Documentation anchor #${match[1]}`);
     }
   }
-  const source = JSON.parse(sourceText);
+  const source = parseReadableYaml(sourceText);
   assert.equal(source.schema, 'osgk-fact-catalog/v1');
-  for (const facts of Object.values(source.consumers)) for (const id of facts) assert.ok(source.facts.some((fact) => fact.id === id), id);
+  for (const id of source.baseSelection) assert.ok(source.facts.some((fact) => fact.id === id), id);
   assert.match(actionText, /governance\.frame-and-route/);
   assert.match(catalog, /# Agent-action fact catalog/);
 });

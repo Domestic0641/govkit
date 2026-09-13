@@ -1,6 +1,7 @@
 import { readFile, realpath } from 'node:fs/promises';
 import { resolve, relative, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
+import { parseReadableYaml } from './yaml.mjs';
 
 const ACTION_KEYS = new Set(['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute']);
 const LIST_KEYS = new Set(['facts','rules','contextOrder','permittedEffects']);
@@ -41,33 +42,35 @@ export async function loadAction(root, id = 'governance.confirm-frame') {
   const action = parseActionYaml(await readFile(path, 'utf8'));
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== 'osgk-governed-frame-record/v1' || action.resultSchema !== 'osgk-frame-confirmation-result/v1' || action.failureRoute !== 'governance-requalification') throw new Error('unsupported-action-contract');
   if (action.permittedEffects.some((effect) => !EFFECTS.has(effect))) throw new Error('unsupported-action-effect');
-  const catalog = JSON.parse(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.json'), 'utf8'));
-  const rules = JSON.parse(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/rules.json'), 'utf8'));
+  const catalog = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
+  const rules = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/rules.yaml'), 'utf8'));
   const factIds = new Set(catalog.facts.map(({ id: fact }) => fact));
-  for (const definition of catalog.facts) for (const key of ['id','valueContract','supplier','source','freshness','failure','limitation']) if (typeof definition[key] !== 'string' || !definition[key]) throw new Error('fact-definition-incomplete');
-  const selected = catalog.consumers[action.consumer];
-  if (!selected || action.facts.some((fact) => !factIds.has(fact) || !selected.includes(fact))) throw new Error('unknown-or-inapplicable-fact');
+  for (const definition of catalog.facts) for (const key of ['id','valueContract','supplier','source','freshness','failure','applicability','limitation']) if (typeof definition[key] !== 'string' || !definition[key]) throw new Error(`fact-definition-incomplete:${definition.id ?? 'unknown'}:${key}`);
+  if (catalog.schema !== 'osgk-fact-catalog/v1' || !Array.isArray(catalog.baseSelection) || action.facts.some((fact) => !factIds.has(fact) || !catalog.baseSelection.includes(fact))) throw new Error('unknown-or-inapplicable-fact');
   const ruleMap = new Map(rules.rules.map((rule) => [rule.id, rule]));
   const canonicalRules = [];
   for (const id2 of action.rules) {
     const rule = ruleMap.get(id2); if (!rule) throw new Error('unknown-canonical-rule');
     const sourcePath = await containedFile(root, rule.path); const content = await readFile(sourcePath, 'utf8');
-    if (!content.includes(rule.anchor)) throw new Error('canonical-rule-anchor-missing');
+    if (!rule.applicability || !content.includes(rule.anchor)) throw new Error('canonical-rule-anchor-missing');
     canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, sha256: createHash('sha256').update(content).digest('hex'), delivery: 'exact-file-read-required' });
   }
   return { action, catalog, canonicalRules, source: await realpath(path) };
 }
 
-export async function assembleContext({ root, priorRecord = null, observations }) {
+export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [] }) {
   const loaded = await loadAction(root);
-  if (!Array.isArray(observations) || JSON.stringify(observations.map(({ definition }) => definition)) !== JSON.stringify(loaded.action.facts)) throw new Error('observation-selection-mismatch');
+  const selectedFacts = [...loaded.action.facts, ...targetFacts];
+  if (!Array.isArray(observations) || JSON.stringify(observations.map(({ definition }) => definition)) !== JSON.stringify(selectedFacts)) throw new Error('observation-selection-mismatch');
   const definitions = new Map(loaded.catalog.facts.map((definition) => [definition.id, definition]));
   for (const observation of observations) {
     const definition = definitions.get(observation.definition);
     if (!definition || observation.supplier !== definition.supplier || observation.source !== definition.source || observation.freshness !== definition.freshness || observation.limitation !== definition.limitation) throw new Error('observation-provenance-mismatch');
   }
-  const values = { action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules };
-  const sections = loaded.action.contextOrder.map((id) => ({ id, value: values[id] }));
+  const procedure = ['Interpret the newest owner message already present in this conversation.','Inspect every declared packet section and the completion marker.','Decide explicitly whether the whole prior frame remains applicable; facts never decide inheritance or authority.','Submit one judgment. If permission is materially ambiguous, ask the owner instead of guessing.'];
+  const values = { procedure, action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules, submission: { interface: 'one structured judgment on standard input or one file', outcomes: ['inherited','requalified','unresolved'] } };
+  const order = ['procedure', ...loaded.action.contextOrder, 'submission'];
+  const sections = order.map((id) => ({ id, value: values[id] }));
   const digestInput = { action: loaded.action.id, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ id, path, anchor, sha256 }) => ({ id, path, anchor, sha256 })) };
-  return { schema: 'osgk-agent-context/v1', action: loaded.action.id, order: loaded.action.contextOrder, sections, contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true };
+  return { schema: 'osgk-agent-context/v1', action: loaded.action.id, order, sections, contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' };
 }

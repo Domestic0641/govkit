@@ -21,8 +21,7 @@ export function renderConfirmationHeader({ result, observations }) {
   validateWorkspaceObservations(observations);
   const frame = result.resultingFrame;
   return [
-    '### Governed frame confirmation',
-    '',
+    'Governed Frame',
     line('Confirmation result', `${result.outcome}; ${result.source} revision ${result.sourceRevision}`),
     line('Target', frame.target),
     line('Current action', action(frame)),

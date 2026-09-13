@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { validateFrame } from './contracts.mjs';
+import { renderReadableYaml } from './yaml.mjs';
 
 function ordered(value) { if (Array.isArray(value)) return value.map(ordered); if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map((key) => [key, ordered(value[key])])); return value; }
 export function validateSnapshot(snapshot) {
@@ -12,5 +13,5 @@ export function validateSnapshot(snapshot) {
 }
 export async function writeSnapshot(root, snapshot) {
   validateSnapshot(snapshot); const path = resolve(root, '.osgk/governed-frame.yaml'); await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, `${JSON.stringify(ordered(snapshot), null, 2)}\n`); return path;
+  await writeFile(path, renderReadableYaml(ordered(snapshot))); return path;
 }

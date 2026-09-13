@@ -326,3 +326,61 @@ applicability comparison confirms that the fact-selection and runtime additions
 extend their new requirements, the eight explicit pilot retirements remain
 unchanged, and the complete governed-work modification is untouched. These
 checks establish planning coherence only, not implementation or acceptance.
+## Correction delivery: agent journey and acceptance boundary
+
+### Former Plan Review fact inventory
+
+The former separate consumer is removed. Every earlier inventory entry has one
+explicit disposition:
+
+- Migrated to the shared catalog when applicable to an OpenSpec change:
+  request/change identity; OpenSpec runtime, health, and schema; plan artifact
+  inventory; and task/Apply progress. Repository, worktree, Git, runtime,
+  session, and committed-frame observations remain the base selection.
+- Retained with canonical owners: template resolution and action context remain
+  with OpenSpec preflight/Status; planning-complete state and Apply state remain
+  with Status/Instructions; Documentation Plan and Evidence and Acceptance Plan
+  semantics remain with Change Initiate and Plan Review; reviewer configuration
+  remains with the isolated-agent profile standard.
+- Retired: the request-identity duplicate, fixed report envelope, report summary,
+  separate `plan-review.preflight` consumer selection, and its command-specific
+  readiness vocabulary. They duplicated current inputs or promoted an advisory
+  pilot wire format without supplying semantic authority.
+
+Unavailable applicable catalog values retain their declared `unknown`,
+`blocker`, `conflict`, `unsupported`, or `qualified-absence` behavior. No
+supplier is invoked merely because it exists in the catalog.
+
+### Documentation rewrite record
+
+The execution-owned rewrite targeted the runtime guide and the changed
+Governance invocation paragraph for owners and governed agents. Exact excerpts
+preserved for Human Acceptance are:
+
+- Before: “The command returns fresh repository, worktree, Git, runtime,
+  session, and committed-frame observations; any prior session record as an
+  inheritance candidate”. After: “The command starts with a short procedure:
+  interpret the newest owner message already present in the conversation,
+  inspect every declared packet section, make an explicit frame judgment, and
+  ask the owner when uncertainty changes permission.”
+- Before: “submits its explicit semantic result with compare-and-swap revision”.
+  After: “submits one explicit judgment with a whole-frame rationale”.
+- Before visible heading: `### Governed frame confirmation`. After visible
+  first line: `Governed Frame`.
+
+The rewrite preserved privacy, exact-retry, recovery, direct-entry, authority,
+checkpoint, and production-readiness limits. It added no new semantic route.
+
+### Human Acceptance preparation
+
+Human Acceptance remains pending. The owner must inspect complete actual CLI
+outputs for reconstruction, inheritance, requalification, successful
+submission, validation failure, stale refusal, accepted-result recovery,
+oversized fallback, audit mode, and visible rendering. The same review covers
+the action/rule/fact YAML, the migration inventory above, documentation
+before/after excerpts, operating burden, and authority handling. No automated
+test substitutes for that decision.
+
+Codex-through-Paseo is recorded as development/experiment support. A separate
+planned and reviewed Pi-through-Paseo compatibility change is required before
+any production-readiness claim; this delivery implements no Pi adapter.

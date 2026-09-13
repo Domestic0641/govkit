@@ -1,12 +1,18 @@
-<!-- Generated from .openspec-kit/config/agent-actions/facts.json; do not edit. -->
+<!-- Generated from .openspec-kit/config/agent-actions/facts.yaml; do not edit. -->
 # Agent-action fact catalog
 
-This is an observation catalog, not an authority or readiness source. Consumers select only the facts they admit.
+This catalog supplies observations, not authority or readiness. The base selection is used for every frame confirmation; target-dependent facts are added only when their applicability matches.
 
-## Consumer selections
+## Base selection
 
-- `frame-confirmation`: `repository.identity`, `worktree.identity`, `git.branch`, `git.head`, `git.changes`, `runtime.codex-paseo`, `session.binding`, `checkpoint.frame`
-- `plan-review.preflight`: `openspec.runtime`, `openspec.health`, `openspec.schema`, `change.identity`, `plan.artifacts`, `plan.progress`
+- `repository.identity`
+- `worktree.identity`
+- `git.branch`
+- `git.head`
+- `git.changes`
+- `runtime.codex-paseo`
+- `session.binding`
+- `checkpoint.frame`
 
 ## Facts
 
@@ -62,7 +68,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 - Source: CODEX_THREAD_ID and PASEO_AGENT_ID
 - Freshness: `every-confirmation`
 - Failure: `unsupported`
-- Limitation: Environment bindings identify only the supported adapter.
+- Limitation: Environment bindings identify only the supported development adapter.
 
 ### `session.binding`
 
@@ -77,7 +83,7 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 - Value contract: qualified absent status or committed UTF-8 snapshot content
 - Supplier: `git`
-- Source: git show <observed-head>:.osgk/governed-frame.yaml
+- Source: git show observed HEAD root governed-frame snapshot
 - Freshness: `head-bound`
 - Failure: `qualified-absence`
 - Limitation: File presence associates committed content only; it authenticates no governed event.
@@ -129,9 +135,9 @@ This is an observation catalog, not an authority or readiness source. Consumers 
 
 ### `plan.progress`
 
-- Value contract: structured total, complete, remaining, tasks and state
+- Value contract: structured total complete remaining tasks and state
 - Supplier: `openspec-apply`
 - Source: Apply task progress
 - Freshness: `invocation`
 - Failure: `unknown`
-- Limitation: Task state is not proof, review, or acceptance.
+- Limitation: Task state is not proof review or acceptance.
