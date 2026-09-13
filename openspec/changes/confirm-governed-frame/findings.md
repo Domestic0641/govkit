@@ -214,6 +214,19 @@ temporary JSONL audit output; subtle rendering; and Pi-through-Paseo as a
 separate production dependency. These findings change protected plan meaning
 and therefore return through Plan Review before implementation.
 
+### Plan Review Finding — packet input and unexpected truncation recovery
+
+The third Update correctly requires an ordered packet and automatic fallback
+for producer-measured oversized output, but two implementation-relevant details
+remain incomplete. The CLI cannot embed or retrieve the newest owner message
+under the retained no-raw-prompt boundary; its opening procedure must direct the
+agent to interpret the current message already present in conversation. Also, a
+packet measured below the qualified producer budget can still be truncated by
+an unknown downstream layer. Preserve one private temporary copy of every exact
+assembled packet and expose its identity and forced-file recovery near the
+beginning of direct output, while still requiring the section manifest and end
+marker. This is the one bounded exposed-defect batch for the third correction.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

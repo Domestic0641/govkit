@@ -284,3 +284,11 @@ direct output, section and end-marker verification, and automatic private-file
 fallback rather than assuming one configurable number proves delivery. Human
 Acceptance will inspect the complete outputs from every named path. No new
 implementation evidence exists yet.
+
+Plan Review's packet-boundary challenge is source-derived rather than a new
+runtime experiment. The action has no current-message input and the accepted
+privacy boundary excludes raw prompts, so the packet can instruct use of the
+conversation message but cannot claim to supply it. Producer-side byte/token
+measurement cannot prove an unknown downstream limit. A private exact packet
+copy and early forced-file recovery reference close that silent-failure path
+without a general paginator, service, or transcript store.
