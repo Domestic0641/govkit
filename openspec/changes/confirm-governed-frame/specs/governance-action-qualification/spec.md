@@ -1,20 +1,26 @@
 ## ADDED Requirements
 
-### Requirement: One fact catalog serves explicit consumers
+### Requirement: One YAML fact catalog supplies applicable Governance facts
 
-The capability SHALL maintain one owner-readable definition source for admitted
+The capability SHALL maintain one owner-readable YAML definition source for admitted
 mechanical facts. Each definition SHALL have a stable identity, value contract,
 supplier, source, limitation, freshness rule, failure behavior, and explicit
-consumer applicability. Each consumer SHALL select only its admitted definitions
-and SHALL NOT imply that the catalog is a closed evidence universe.
+applicability. Catalog validation SHALL enforce supported value contracts,
+freshness classes, failure classes, suppliers, and agreement with actual
+supplier behavior. The catalog SHALL NOT imply that it is a closed evidence
+universe.
 
 #### Scenario: Frame confirmation selects facts
 - **WHEN** the frame-confirmation action requests its declared consumer selection
 - **THEN** the catalog supplies only its admitted repository, worktree, Git, runtime, session, and committed-frame observations with their provenance and limitations
 
-#### Scenario: Plan Review selects facts
-- **WHEN** Plan Review requests its declared consumer selection
-- **THEN** it receives its useful read-only structural observations and safe failure results without pretending to invoke frame confirmation
+#### Scenario: Former Plan Review fact is assessed
+- **WHEN** migration considers a fact from the retired Plan Review pilot
+- **THEN** it records whether the fact is supplied when applicable to governed-frame judgment, retained with its existing canonical workflow owner, or retired with a reason, and it creates no separate Plan Review consumer
+
+#### Scenario: Catalog contract is misspelled or unsupported
+- **WHEN** a definition names an unsupported value contract, freshness class, failure class, supplier, or applicability
+- **THEN** validation fails with the affected definition and field rather than accepting descriptive text that runtime behavior does not implement
 
 ### Requirement: Observation provenance controls reuse
 
@@ -53,7 +59,7 @@ evidence references.
 ### Requirement: Catalog projections remain generated and testable
 
 Machine and human catalog views SHALL be generated deterministically from the
-same authoritative definitions. Unknown references, duplicate identities,
+same authoritative YAML definitions. Unknown references, duplicate identities,
 unsupported suppliers, unsafe paths, schema drift, or projection drift SHALL
 fail closed. The implementation SHALL preserve useful supplier code where its
 contract remains applicable.
@@ -70,7 +76,7 @@ contract remains applicable.
 
 ### Requirement: Qualification begins from an explicit operation request
 **Reason**: The fixed `plan-review.preflight` entry contract is replaced by explicit consumer selections in the shared catalog.
-**Migration**: Route Plan Review and frame confirmation through their named selections; do not preserve the pilot request envelope as a compatibility API.
+**Migration**: Remove the separate Plan Review command and consumer; route frame confirmation through the shared catalog and keep Plan Review's structural discovery with its existing workflow owners.
 
 ### Requirement: Neutral facts compose authoritative structured suppliers
 **Reason**: Its Plan Review-only source restrictions prevent the catalog from serving the confirmed-frame action.
@@ -82,7 +88,7 @@ contract remains applicable.
 
 ### Requirement: The first policy checks only Plan Review Preflight structure
 **Reason**: A single fixed policy is replaced by bounded consumer selections.
-**Migration**: Preserve useful Plan Review structural checks in its selection and keep semantic review with Plan Review.
+**Migration**: Audit each former structural fact, migrate applicable mechanically determinable evidence to the shared catalog, retain workflow-owned evidence with that owner, and record retirement reasons; keep semantic review with Plan Review.
 
 ### Requirement: One manifest owns the deterministic fact definitions
 **Reason**: Its intent is retained but its fixed Plan Review schema prevents the required shared catalog.

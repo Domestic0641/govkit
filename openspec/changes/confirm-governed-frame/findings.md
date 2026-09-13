@@ -201,6 +201,19 @@ new material finding, plan change, architecture replacement, or later-roadmap
 scope was identified. The delivery may return to owner Human Acceptance; that
 disposition is not acceptance or completion.
 
+## Human Acceptance correction disposition
+
+The owner did not accept the delivered interface after inspecting its actual
+agent journey. The owner approved the consolidated Stage 2 corrections recorded
+in the third Change Update: complete owner review of agent-visible outputs and
+documentation changes; a Governance and former-fact audit; YAML owner catalogs;
+one ordered packet and one judgment submission; explicit semantic judgment
+before inheritance; concise authority evidence and direct clarification on
+permission uncertainty; detectable oversized-packet fallback; optional
+temporary JSONL audit output; subtle rendering; and Pi-through-Paseo as a
+separate production dependency. These findings change protected plan meaning
+and therefore return through Plan Review before implementation.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

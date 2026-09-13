@@ -37,6 +37,14 @@ and dirty work before relying on prior context.
 - **WHEN** the agent observes new owner input during a response that may change target, authority, sequence, scope, or applicability
 - **THEN** it reconfirms the affected meaning before consequential reliance and does not claim the runtime independently detected the host's newest input
 
+#### Scenario: Agent knows when to invoke confirmation
+- **WHEN** root instructions or an applicable lifecycle skill governs the response
+- **THEN** that instruction explicitly directs the agent to invoke frame retrieval before substantive governed work and the returned packet begins with the ordered confirmation procedure
+
+#### Scenario: Workflow is entered during a response
+- **WHEN** the agent enters another governed workflow after confirming the frame in the same response
+- **THEN** it reuses that confirmation only after judging all relevant meaning and dependencies still applicable and reconfirms any affected current action, authority, scope, sequence, condition, or route before reliance
+
 #### Scenario: State is absent while work is dirty
 - **WHEN** live session state is missing or unusable and tracked or untracked work cannot be explained by the last verified governed checkpoint
 - **THEN** the agent reports the ambiguity and reconstructs or stops without reviving old authority
@@ -75,6 +83,14 @@ conditions, required returns, stops, exclusions, pauses, revocations, and
 provenance. An `Authorized sequence` shown in a declaration, header, footer, or
 compatibility view SHALL be a projection from authority rather than a second
 writable source.
+
+Authority SHALL record a reasonable, sufficiently confident interpretation of
+owner intent and only the evidence needed to support it. That evidence MAY be a
+short exact owner excerpt or a precise reference to the applicable confirmed
+recommendation or durable decision. It SHALL NOT accumulate an owner-statement
+database or internal reasoning transcript. When unresolved ambiguity could
+change permission, scope, sequence, conditions, exclusions, or required return,
+the agent SHALL ask the owner directly before consequential work.
 
 The live session record SHALL contain or reference that frame and SHALL
 separately hold outstanding owner decisions, current blockers, recommended next
@@ -125,7 +141,8 @@ practical examples without changing their precedence or authority.
 
 The declaration before state-changing work SHALL retain all canonical fields,
 including exact `Approved scope`, and SHALL include `Lifecycle position / gate`.
-Every confirmation header SHALL show the supplied confirmation result, current
+Every governed-frame display SHALL begin `Governed Frame` without a Markdown
+heading and SHALL show the supplied confirmation result, current
 action, applicable authority, and the authority-owned sequence projection. Every
 final response SHALL omit `Approved scope`, retain the other canonical state and
 checkpoint fields, include `Lifecycle position / gate`, and include a `Next

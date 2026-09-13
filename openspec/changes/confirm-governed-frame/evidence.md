@@ -265,3 +265,22 @@ snapshot equality, and the actual recovery observation support the remedy.
 Previously unaffected broad-suite results are reused. No new material finding
 was identified, so the next boundary is the two existing owner Human Acceptance
 observations—not completion or roadmap advancement.
+
+## Human Acceptance correction evidence
+
+The owner reviewed concrete retrieval, submission, session, rendering, and
+transport explanations rather than accepting automated proof. The observed
+retrieval was about 31 KB even after Governance text was replaced by a file
+reference, the agent-visible invocation was missed on at least one governed
+response, and the three-file submission and free-text authority/catalog
+contracts required substantial explanation. These observations contradict
+acceptance readiness for clarity and ordinary burden while leaving the prior
+mechanical tests valid for their narrower claims.
+
+Official Codex documentation identifies `tool_output_token_limit` as the budget
+for retaining an individual tool output, but the actual Codex/Paseo path may
+contain additional limits. The corrected plan therefore requires measured
+direct output, section and end-marker verification, and automatic private-file
+fallback rather than assuming one configurable number proves delivery. Human
+Acceptance will inspect the complete outputs from every named path. No new
+implementation evidence exists yet.

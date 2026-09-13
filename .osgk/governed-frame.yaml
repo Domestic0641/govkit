@@ -4,24 +4,24 @@
     "schema": "osgk-governed-frame/v1",
     "target": "confirm-governed-frame",
     "currentAction": {
-      "id": "change-review",
+      "id": "change-update",
       "status": "active"
     },
     "authority": {
-      "permission": "read-only",
+      "permission": "bounded-mutation",
       "scope": [
-        "owner Human Acceptance observation and decision for corrected confirm-governed-frame delivery"
+        "existing confirm-governed-frame planning artifacts and correction records for the approved Human Acceptance disposition"
       ],
       "provenance": [
         "owner direction: Approve",
-        "bounded Change Review after legacy-session correction",
+        "consolidated Human Acceptance Stage 2 correction disposition",
         "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
       ],
       "sequence": [
         {
-          "action": "human-acceptance",
-          "condition": "owner performs or evaluates the two planned acceptance observations",
-          "requiredReturn": "change-review records explicit acceptance or rejection; no completion or later Item execution"
+          "action": "plan-review",
+          "condition": "the corrected complete plan is checkpointed and validated",
+          "requiredReturn": "Plan Review determines stability before any correction implementation; execution requires its own qualified authority"
         }
       ]
     },
@@ -47,8 +47,8 @@
           "value": "fcd093e4946aadef0ea3c20d3f01f62995dd6932"
         },
         {
-          "kind": "correction-checkpoint",
-          "value": "4c3f3d896c4c46d4cfa473d152cb820fa7abae99"
+          "kind": "superseded-acceptance-ready-tip",
+          "value": "609937def1fc5d9f2dfac8c33a17e518f88ff751"
         },
         {
           "kind": "branch",

@@ -460,3 +460,28 @@ and diff checks pass at the final checkpoint reported in the handoff. Plan
 Review marks the corrected plan stable and Apply-ready. This stability grants
 no execution authority; Change Execute requires separate exact owner direction
 for this unchanged checkpoint.
+
+## Third Change Update return — owner acceptance corrections
+
+During Human Acceptance, the owner inspected the real agent journey and
+approved a consolidated plan correction. The corrected plan now requires one
+ordered agent instruction packet; mechanically supplied applicable facts and
+shared rules; human-readable YAML catalogs and snapshot; a complete former-pilot
+fact disposition; one judgment submission; explicit judgment before reuse;
+minimal evidence for authority interpretation; direct owner clarification when
+permission is uncertain; detectable direct-output completion with automatic
+private-file fallback; optional temporary JSONL audit output; subtle `Governed
+Frame` rendering; and owner review of every agent-visible CLI path and changed
+documentation passage.
+
+The Codex-through-Paseo path remains the bounded development experiment. A
+separately reviewed Pi-through-Paseo compatibility change is now an explicit
+production-readiness dependency and is not implemented by this change. The
+correction adds no hook, plugin, daemon, service, authority database, permanent
+archive, general patch engine, or general pagination framework.
+
+Plan Review must compare this corrected meaning with the Item 1 roadmap
+outcome, verify the full former-fact inventory and direct/file packet boundary,
+and decide whether the combined correction remains the smallest coherent Item 1
+experiment. No correction implementation or Human Acceptance is implied by this
+Update record.

@@ -22,9 +22,10 @@ implementation or later-item authority.
 
 ## What Changes
 
-- Add one owner-readable YAML action definition that assembles the prior session
-  record, a small admitted observation set, and the canonical Governance
-  confirmation and routing instructions for agent interpretation.
+- Add owner-readable YAML action, rule, and fact definitions. Assemble one
+  clearly ordered confirmation packet that starts with the agent's task,
+  mechanically supplies every applicable determinable fact, and includes the
+  applicable canonical Governance and shared-rule text with source identities.
 - Add a versioned frame, qualification-result, observation, and session-status
   contract. Authority, including later preauthorization and its conditions,
   remains distinct from outstanding decisions, blockers, recommended action, and
@@ -34,17 +35,28 @@ implementation or later-item authority.
   response and again before affected consequential work when intervening input
   or evidence changes applicability. Stored state remains only an inheritance
   candidate.
+- Give the agent one simple judgment submission rather than three coordinated
+  JSON files. The runtime reuses unchanged frame content only after an explicit
+  applicability judgment, derives storage and presentation fields mechanically
+  where possible, and returns the complete accepted frame.
+- Deliver a complete packet directly up to a tested conservative transport
+  budget. Detect larger packets before output, preserve them in the same private
+  temporary boundary, and return an explicit bounded-read fallback with section
+  manifest and completion marker so truncation cannot silently count as success.
+- Add an optional temporary JSONL audit mode for owner inspection of the packet,
+  operation, submitted judgment, accepted result or error, and rendering. It is
+  not an authority database or transcript archive.
 - Require every governed checkpoint to consume the confirmed frame and include
   its root-owned snapshot in the resulting commit. Git binds the commit to that
   file; the first slice adds no sidecar, trailer, note, or extra ref.
 - Add a deterministic renderer for a visible confirmation header and
   control-return footer. Both receive agent-qualified meaning and fresh
   observations; neither is machine storage or a source of authority.
-- **BREAKING:** Replace or revise the advisory Plan Review qualification pilot
-  and its fixed catalog/report contract as needed to create one small shared
-  fact catalog with consumer-specific selections. Preserve useful suppliers and
-  Plan Review behavior, but do not preserve the pilot's v1 wire format merely
-  for compatibility.
+- **BREAKING:** Retire the advisory Plan Review qualification command, consumer,
+  fixed catalog, and v1 report. Audit every former fact and either migrate it to
+  the shared Governance fact catalog when it can inform frame judgment, retain
+  it with its existing canonical workflow owner, or retire it with a recorded
+  reason. Do not preserve a separate Plan Review fact interface.
 - Preserve current Question/Feedback/Direction behavior, operating modes,
   action-specific admission, independent review, installer/updater behavior, and
   non-pilot workflow entry points.
@@ -83,10 +95,12 @@ content or global harness settings.
 The live state is local, session-scoped, permission-restricted, and excluded from
 Git. The durable project snapshot uses one project-owned root path outside the
 managed distribution payload and is required input to governed checkpointing.
-No production hook, Pi migration, Paseo plugin,
+No production hook, Paseo plugin,
 consumer-project mutation, transition-plan revision, broad rules migration,
-telemetry, daemon, service, session archive, or multi-harness guarantee is in
-scope.
+telemetry, daemon, service, permanent session archive, or multi-harness
+guarantee is in scope. Codex-through-Paseo remains the development and
+experiment path. A separately planned Pi-through-Paseo compatibility change is
+required before production readiness and must reuse the same semantic contract.
 
 ## Evidence and Acceptance Plan
 
@@ -142,6 +156,14 @@ client. The owner will decide whether the interaction requires less repeated
 context reconstruction and fewer corrective prompts without weakening authority
 handling.
 
+The owner will also inspect and explicitly approve the complete agent-visible
+CLI output for initial reconstruction, unchanged inheritance, material
+requalification, successful submission, validation failure, stale-state
+refusal, recovery, oversized-packet fallback, and rendering. Each captured
+output must be clear, accurate, complete, correctly ordered, and usable as an
+agent instruction; automated tests or producer-side assembly do not substitute
+for this review.
+
 ### Human Acceptance 2: Recovery and limits are understandable
 
 The owner will inspect or exercise absent state, changed HEAD, resume or
@@ -149,6 +171,22 @@ compaction where the installed path exposes it, and one unsupported adoption
 case. The expected result is a clear reconstruction or stop, no silent revival
 of prior authority, and documentation that accurately states the supported
 lifetime and recovery limits.
+
+### Human Acceptance 3: Governance and fact migration are complete
+
+The owner will review and approve the Governance instruction audit, every
+owner-maintained action/rule/fact definition, the disposition of every former
+Plan Review pilot fact, and exact before/after quotations for all changed
+owner-facing documentation. The expected result is that every applicable
+determinable fact is supplied mechanically, semantic judgments and uncertainty
+remain explicit agent responsibilities, applicable shared rules are included
+without conflicting ownership or unnecessary duplication, and the resulting
+instructions remain understandable as one coherent journey.
+
+Production acceptance is unavailable until the separately reviewed
+Pi-through-Paseo compatibility dependency passes its own real-use evidence and
+Human Acceptance. Codex-through-Paseo evidence may support continued
+development and this bounded experiment without making a production claim.
 
 If the agent repeatedly omits retrieval or header/footer rendering, native host support
 becomes available at materially lower cost, or the runtime file cannot isolate

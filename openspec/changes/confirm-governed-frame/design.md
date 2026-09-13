@@ -28,11 +28,15 @@ remain semantic or delivery obligations to prove during execution.
   provenance.
 - Reuse canonical Governance and the minimum neutral observation substrate.
 - Make failure, recovery, unsupported adoption, and reconsideration explicit.
+- Make the complete agent journey inspectable: invocation source, ordered
+  instructions, supplied facts and rules, concise semantic judgment, accepted
+  result, rendering, and optional temporary audit trace.
 
 **Non-Goals:**
 
-- Automatic host enforcement, a Pi or Paseo extension, or simultaneous
-  multi-harness support.
+- Automatic host enforcement, a Paseo extension, or simultaneous multi-harness
+  delivery in this change. Pi-through-Paseo is a separate production-readiness
+  dependency rather than part of this correction implementation.
 - A daemon, database, global cache, event ledger, transcript parser or archive,
   generic invalidation engine, workflow graph, or arbitrary action runtime.
 - Migration of all rule bodies, modes, Question/Feedback/Direction semantics,
@@ -54,10 +58,11 @@ user-only directory and file permissions, and safe resolved paths. Refuse an
 unsafe or inaccessible location without changing sandbox settings or requiring
 recurring escalation. Store no raw prompt or transcript.
 
-The supported agent invokes `governance.confirm-frame` at the start of every
-governed response before consequential work. The action returns the prior frame
-as an inheritance candidate plus current observations and canonical instructions;
-the agent supplies the qualified current frame. If new owner input or
+Root `AGENTS.md` and the selected lifecycle skill tell the supported agent to
+invoke `governance.confirm-frame` at the start of every governed response before
+consequential work. The action returns the prior frame as an inheritance
+candidate plus current observations and a compact ordered procedure explaining
+how to use every packet section. If new owner input or
 contradictory consequential evidence arrives during the response, the agent
 reconfirms the affected meaning before relying on it. The adapter validates the
 declared repository/session bindings and revision, but does not claim it can
@@ -75,6 +80,12 @@ Reconsider when agent invocation or footer placement repeatedly fails in real
 use, session isolation proves inadequate, or a native host API can provide the
 same route with less ongoing burden. Reconsideration returns through plan
 review; it does not silently add another adapter.
+
+When a workflow is entered later in a response, reuse the confirmation already
+performed for that response only when the agent judges every relevant field and
+dependency still applicable. Reconfirm affected meaning when the transition or
+intervening input changes the current action, permission, scope, sequence,
+conditions, or applicability. Skill invocation itself does not run the command.
 
 ### 2. Use one versioned envelope with explicit semantic partitions
 
@@ -99,7 +110,10 @@ The envelope contains:
 Relationships use explicit `unknown`, `absent`, or qualified identities. Null
 does not carry both meanings. Authority includes current scope, later
 preauthorization, retained gates, required returns, exclusions, conditions,
-pauses, revocations, and exact evidence references. Schema validity confirms shape only. Updates use
+pauses, revocations, and only the evidence needed to support the interpretation.
+When uncertainty could change permission, the agent asks the owner directly.
+The record does not accumulate an owner-statement database or internal reasoning
+transcript. Schema validity confirms shape only. Updates use
 compare-and-swap revision semantics and preserve exact previous state on
 failure.
 
@@ -108,7 +122,7 @@ into authority. Separate continuation permission is rejected because later
 permission already belongs in authority. Storing semantic conclusions in the
 fact catalog is rejected because suppliers cannot prove their truth.
 
-### 3. Use YAML with one small shared fact catalog
+### 3. Use YAML for every owner-maintained definition
 
 One `governance.confirm-frame` definition names the input/result schema,
 admitted fact definitions, canonical Governance rule reference, context order,
@@ -116,6 +130,10 @@ permitted read-only session effects, and failure route. The loader accepts a
 small safe YAML subset and resolves only registered identities and
 project-contained canonical paths. It provides no arbitrary commands,
 conditions, templating language, routing graph, or dynamic imports.
+
+The action, rule, and fact catalogs are human-oriented YAML. Machine records
+and JSON Schema contracts may remain JSON. The project snapshot is serialized
+as readable YAML rather than relying on JSON's technical validity as YAML.
 
 The initial fact set is limited to repository identity,
 canonical worktree identity, branch and HEAD, worktree changes, Codex/Paseo
@@ -125,20 +143,72 @@ Authority, current action, sequence, routing and readiness remain semantic
 determinations.
 
 The existing Plan Review qualification report was an advisory pilot, not a
-compatibility target for this architecture. Replace or revise its fixed
-manifest, generator and report as needed so one owner-readable definition source
-can expose explicit consumer selections. Preserve Plan Review's useful
-read-only observations and safe failure behavior, but retire its v1 wire format
-and fixed inventory with explicit documentation and test migration. Do not
-create a parallel second catalog.
+compatibility target. Retire its command and consumer. Audit its complete fact
+inventory: move each mechanically determinable fact into the shared catalog
+only when it can inform governed-frame judgment, leave it with an existing
+canonical workflow owner when that owner already supplies it, or retire it with
+a recorded reason. The shared catalog is not a closed evidence universe and no
+parallel Plan Review interface remains.
 
-The canonical instruction unit is the current Governance confirmation and
-routing contract resolved by stable source identity. The generated bundle
-includes full source content or a supported exact file reference that the model
-actually reads; execution evidence must distinguish complete source resolution
-from model-context delivery.
+The migration inventory is explicit: request identity; OpenSpec runtime,
+health, schema, and template sources; change identity; plan schema, artifact
+paths, artifact inventory, planning-complete state, and action context; task
+progress, task items, and Apply state; Documentation Plan and Evidence and
+Acceptance Plan locators; and reviewer configuration. Execution records one
+retain/migrate/retire disposition for every item before deleting the separate
+consumer.
 
-### 4. Make the confirmed frame required checkpoint input
+The packet begins with a compact imperative procedure, then includes the
+applicable canonical Governance instruction unit, selected facts, prior frame,
+required shared-rule text, and one submission contract. Mechanical facts are
+referenced by stable identity from the instructions. Each rule retains source
+identity and applicability; the assembler includes each applicable source once
+and does not recursively import irrelevant linked documents.
+
+Confirmation uses one canonical procedure with two proportional paths. The
+first response contains the prior frame, current owner-input instruction,
+volatile observations, and the compact applicability rule needed to decide
+whether inheritance is still defensible. When the frame is absent, changed, or
+uncertain, the runtime supplies the full requalification packet with all
+applicable canonical and shared rules. The first path cannot mechanically infer
+inheritance from matching Git or session facts; it exists only to let the agent
+make an explicit semantic applicability judgment with less repeated context.
+
+The producer removes duplication and measures the encoded packet against a
+conservative budget qualified for the actual supported launch. A packet within
+that budget is returned completely. An oversized packet is atomically written
+inside the private temporary session boundary and retrieval returns its path,
+identity, ordered section manifest, bounded-read instruction, and end marker.
+Both paths require the agent to verify all expected sections and the final
+marker. A producer flag or hash alone does not prove model-context delivery.
+
+Alternatives: relying only on larger model context or a configurable tool-output
+limit is rejected because another transport layer may truncate; general cursor
+pagination is rejected until actual file-fallback evidence requires it.
+
+### 4. Use one judgment submission and derive mechanical fields
+
+Retrieval returns the existing frame as a draft. For explicit inheritance, the
+agent supplies the outcome and a concise whole-frame applicability rationale;
+the runtime reuses the prior frame only after that judgment. For
+requalification, the agent supplies one complete replacement for each affected
+semantic section, including the whole small authority section when authority
+changes. The runtime performs no permissive deep merge and provides no general
+patch language.
+
+The submission is one structured document accepted through standard input, with
+an optional single-file form for inspection or recovery. It contains the source
+revision and context identity, outcome, concise rationale, affected semantic
+replacements, contradictions, and session disposition. The runtime adds
+binding, revision, fresh observations, storage metadata, and mechanically
+derivable presentation values; validates the complete resulting frame; stores
+one canonical record; and returns that exact record plus rendered output.
+
+The rationale explains why the complete frame remains applicable or why named
+parts changed. It does not require repetitive field-by-field prose and never
+substitutes omission for judgment.
+
+### 5. Make the confirmed frame required checkpoint input
 
 The durable snapshot path is `.osgk/governed-frame.yaml`, a project-owned path
 outside `.openspec-kit/` distribution. Before every governed checkpoint, the
@@ -171,11 +241,12 @@ publication lifecycle without authenticating semantic judgment. Per-change
 snapshots conflict with the owner's root-owned frame decision. A commit per
 conversational update would checkpoint incomplete work.
 
-### 5. Render a confirmation header and control-return footer
+### 6. Render subtle governed-frame text and the control-return footer
 
 After frame confirmation, the renderer consumes the explicit semantic
 confirmation result with its source and revision identity, the resulting frame,
-and fresh required workspace observations. It returns a concise header showing
+and fresh required workspace observations. It returns concise text beginning
+`Governed Frame` and showing
 whether the frame was inherited, requalified or unresolved, plus current action,
 authority and authority-owned sequence. The supported agent places it at the
 start of the visible governed response. It never infers the confirmation result
@@ -188,13 +259,25 @@ output or TUI status line is not the assistant response. Human Acceptance
 observes both surfaces in the actual Paseo client. Repeated omission is evidence
 that the design fails its burden objective.
 
-### 6. Preserve installed-project ownership
+### 7. Add optional temporary audit output
+
+An opt-in debug mode appends sanitized JSONL events beside the private session
+record. It records retrieval identity, packet reference, submission judgment,
+accepted revision or failure, and rendered output. The exact assembled packet
+is preserved once and referenced by later events when owner prompt evaluation
+requires it. The trace has the same temporary lifetime and permission boundary
+as session state, stores no raw prompt or transcript, is never loaded into
+ordinary confirmation context, and is not an authority source, service,
+database, or permanent archive.
+
+### 8. Preserve installed-project ownership
 
 New runtime code, schemas, YAML, and user guidance live inside the distributable
 `.openspec-kit/` payload, with the `osgk` launchers composing the accepted
 updater rather than replacing it. The distribution manifest, generated views,
 and relevant installer/updater tests change coherently. Installation creates no
-global hooks, Pi extensions, credentials, telemetry, or project frame snapshot.
+global hooks, Pi extensions, credentials, telemetry, audit trace, session
+record, or project frame snapshot.
 The project-root snapshot is created only by an authorized governed checkpoint.
 
 ## Risks / Trade-offs
@@ -213,9 +296,16 @@ The project-root snapshot is created only by an authorized governed checkpoint.
 - **A frame file can be inherited by an ordinary commit** → Treat Git as the
   content association only and retain checkpoint procedure, semantic provenance,
   independent review, and acceptance separately.
-- **Canonical Governance content may be large** → Verify the exact bounded
-  source and actual model delivery; do not replace it with an incomplete local
-  paraphrase merely to reduce size.
+- **Canonical instructions or action output may exceed a tool boundary** →
+  qualify a conservative direct-output budget, require a manifest and end
+  marker, automatically use the private file fallback for measured oversized
+  packets, and treat any missing section or marker as incomplete delivery.
+- **Field reuse may become unexamined inheritance** → Require one explicit
+  whole-frame applicability judgment and concise rationale; replace affected
+  semantic sections completely and ask the owner when authority is uncertain.
+- **Temporary audit data may be mistaken for authority or a transcript** → Keep
+  audit mode opt-in, sanitized, private, temporary, excluded from ordinary
+  context and Git, and clearly non-authoritative.
 - **Qualification tests could become a second conformance suite** → Add focused
   cases to the existing governance-qualification and project test inventory,
   reuse established temporary-Git setup, and keep genuine semantic behavior in
