@@ -81,12 +81,15 @@ review; it does not silently add another adapter.
 The envelope contains:
 
 - binding and revision metadata;
-- a governed frame: target, current action, current authority, the authorized
-  governed sequence inherited from predecessor work with its conditions,
-  returns, stops and provenance, qualified relationships, and validity
-  dependencies;
-- compatibility context: agent-qualified lifecycle gate, current phase, mode,
-  approved scope and trusted checkpoint needed by current Governance consumers;
+- a governed frame: target, current action, authority, qualified relationships,
+  and validity dependencies; authority is the sole owner of current scope and
+  prospective or preauthorized sequences, including their inherited gates,
+  conditions, required returns, stops, exclusions, pauses, revocations and
+  provenance;
+- a compatibility projection carrying agent-qualified lifecycle gate, current
+  phase, mode, approved scope, trusted checkpoint, and the authority-owned
+  sequence needed by current Governance consumers without becoming another
+  semantic owner;
 - observation references and qualification provenance;
 - a semantic result identifying inherited and requalified determinations,
   contradictions, and candidate versus admitted action; and
@@ -95,8 +98,8 @@ The envelope contains:
 
 Relationships use explicit `unknown`, `absent`, or qualified identities. Null
 does not carry both meanings. Authority includes current scope, later
-preauthorization, retained gates, exclusions, conditions, pauses, revocations,
-and exact evidence references. Schema validity confirms shape only. Updates use
+preauthorization, retained gates, required returns, exclusions, conditions,
+pauses, revocations, and exact evidence references. Schema validity confirms shape only. Updates use
 compare-and-swap revision semantics and preserve exact previous state on
 failure.
 
@@ -139,11 +142,21 @@ from model-context delivery.
 
 The durable snapshot path is `.osgk/governed-frame.yaml`, a project-owned path
 outside `.openspec-kit/` distribution. Before every governed checkpoint, the
-existing checkpoint procedure requires the confirmed frame that governed the
-pending effects, validates its current action, authority, authorized sequence,
-scope and relevant bindings, writes the root snapshot, and includes that exact
-file in the scoped commit. After commit, it verifies the expected snapshot blob
-from the commit tree. The snapshot does not contain its own commit SHA.
+existing checkpoint procedure requires the confirmed frame governing that
+checkpoint, validates its current action, authority-owned sequence, scope and
+relevant bindings, writes the root snapshot, and includes that exact file in the
+scoped commit. After commit, it verifies the expected snapshot blob from the
+commit tree. The snapshot does not contain its own commit SHA.
+
+The snapshot describes the current checkpoint and references the existing
+proposal, review, evidence, or other governed records that attribute earlier
+material contributions in the accumulated change. It does not claim that the
+current action authored or authorized every predecessor effect. A successor
+preserves the predecessor snapshot and records its own current frame; it neither
+overwrites nor retroactively authorizes the predecessor. When an unpublished
+batch contains materially different planning and review contributions, its
+record references must make that attribution reconstructable or checkpointing
+stops.
 
 Git supplies the durable commit-to-frame-file association. The first slice adds
 no sidecar, trailer, note or extra ref. File presence alone cannot authenticate
@@ -160,11 +173,13 @@ conversational update would checkpoint incomplete work.
 
 ### 5. Render a confirmation header and control-return footer
 
-After frame confirmation, the renderer consumes the qualified frame and fresh
-workspace state and returns a concise header showing whether the frame was
-inherited, requalified or unresolved, plus current action, authority and
-authorized sequence. The supported agent places it at the start of the visible
-governed response. At control return, the renderer combines the latest frame,
+After frame confirmation, the renderer consumes the explicit semantic
+confirmation result with its source and revision identity, the resulting frame,
+and fresh required workspace observations. It returns a concise header showing
+whether the frame was inherited, requalified or unresolved, plus current action,
+authority and authority-owned sequence. The supported agent places it at the
+start of the visible governed response. It never infers the confirmation result
+by comparing frames. At control return, the renderer combines the latest frame,
 fresh workspace state and agent-supplied disposition into the canonical footer.
 The two projections can differ because governed work may advance between them.
 

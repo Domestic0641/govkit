@@ -1,6 +1,6 @@
 ## 1. Define the bounded action and data contracts
 
-- [ ] 1.1 Add the versioned frame, authority, authorized-sequence, relationship, validity, compatibility-context, observation, semantic-result, session-status, and record-envelope schemas with explicit unknown/absence and candidate/admitted distinctions.
+- [ ] 1.1 Add the versioned frame, authority-owned-sequence, relationship, validity, compatibility-projection, observation, semantic-result, session-status, and record-envelope schemas with explicit unknown/absence and candidate/admitted distinctions and no duplicate sequence owner.
 - [ ] 1.2 Add one safe owner-readable `governance.confirm-frame` YAML definition that names the admitted schemas, facts, canonical Governance source, ordered context, permitted session effects, result, and failure route.
 - [ ] 1.3 Implement YAML and schema validation that rejects unknown identities, unsafe paths, executable configuration, unsupported effects, and authority or readiness represented as mechanical facts.
 
@@ -18,9 +18,9 @@
 
 ## 4. Associate governed checkpoints and render control return
 
-- [ ] 4.1 Implement validation and writing of the project-owned `.osgk/governed-frame.yaml` snapshot for the frame governing the pending effects, excluding the containing commit's unknown SHA and transient session status.
-- [ ] 4.2 Update the existing governed checkpoint procedure to require the confirmed frame, include its exact root snapshot in the scoped commit, and verify the blob from the resulting tree without a sidecar, trailer, note, or extra ref; preserve the distinction among file association, governed procedure, review, and acceptance.
-- [ ] 4.3 Implement deterministic confirmation-header and control-return-footer rendering from qualified current action, authority, authorized sequence, compatibility context, fresh workspace observations, and agent-supplied session disposition, with contradiction checks and exact status distinctions.
+- [ ] 4.1 Implement validation and writing of the project-owned `.osgk/governed-frame.yaml` snapshot for the current checkpoint, excluding the containing commit's unknown SHA and transient session status while referencing existing governed records that attribute earlier material contributions.
+- [ ] 4.2 Reconcile the conflicting amendment/successor instructions to the relied-upon-checkpoint rule, then update the checkpoint procedure to require the confirmed frame, include its exact root snapshot in the scoped commit, verify the blob from the resulting tree, preserve predecessor snapshots, and stop when accumulated contribution attribution is missing or conflicting; add no sidecar, trailer, note, extra ref, ledger, or commit-per-action rule.
+- [ ] 4.3 Implement deterministic confirmation-header rendering from the explicit semantic confirmation result with source/revision identity, resulting frame, authority-owned sequence, compatibility projection, and fresh required observations; implement footer rendering from the latest frame, fresh observations and agent-supplied control-return disposition, with contradiction checks and exact status distinctions.
 - [ ] 4.4 Update the managed kernel and affected governed workflow instructions with only the supported beginning-of-response retrieval, result submission, checkpoint-frame input, renderer invocation, and exact header/footer placement duties while preserving direct entry and existing gates.
 
 ## 5. Integrate distribution and documentation
@@ -32,7 +32,7 @@
 ## 6. Prove the supported slice
 
 - [ ] 6.1 Add focused contract and adapter checks for format, unknown references, stale revisions, identity isolation, qualified absence, exact retries, malformed/missing state, changed Git bindings, and no incidental tracked write; verify declared consistency without claiming host-level newest-input proof.
-- [ ] 6.2 Add focused assembly and renderer checks proving YAML-driven source resolution, complete bounded model-context delivery, supplier limitations, canonical header/footer output, contradiction rejection, explicit consumer selection, and usable Plan Review behavior after pilot-contract retirement.
-- [ ] 6.3 Add a bounded temporary-Git check proving required confirmed-frame input, exact committed snapshot, inherited-file limitation, failed commit, post-commit session-bookkeeping failure, and repeat verification, reusing existing repository-shaped apparatus where faithful.
+- [ ] 6.2 Add focused assembly and renderer checks proving YAML-driven source resolution, complete bounded model-context delivery, supplier limitations, canonical header/footer output, identical resulting frames rendered with distinct supplied inherit/requalify outcomes, contradiction rejection, explicit consumer selection, and usable Plan Review behavior after pilot-contract retirement.
+- [ ] 6.3 Add a bounded temporary-Git check proving required confirmed-frame input, exact committed snapshot, inherited-file limitation, failed commit, post-commit session-bookkeeping failure, repeat verification, and mutation-to-review-to-correction successor attribution, reusing existing repository-shaped apparatus where faithful.
 - [ ] 6.4 Run affected distribution, generated-catalog, installer/updater, documentation-link, governance-qualification, and strict OpenSpec checks, broadening only for an identified shared risk and recording reused versus invalidated evidence.
 - [ ] 6.5 First qualify the selected temporary runtime path, ownership, permissions, and ordinary access under the actual launch configuration without changing sandbox policy; then exercise one authorized source-repository Codex-through-Paseo sequence far enough to observe beginning-of-response confirmation, unchanged inheritance, material requalification, feedback without tracked mutation, truthful committed frame, exact rendered header/footer placement, and any available resume/compaction behavior, recording supported, contradicted, and inconclusive results without claiming Human Acceptance.

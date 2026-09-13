@@ -25,11 +25,14 @@ YAML as executable shell or a general expression language.
 
 The supported adapter SHALL retain a versioned session record containing or
 referencing the current governed frame, qualification provenance, observation
-bindings, compatibility context, and session status. The frame SHALL keep
-target, current action, current authority, authorized governed sequence with
-its inherited conditions, required returns, stops and provenance, qualified
-relationships, and validity dependencies distinct from
-observations and provenance. Outstanding decisions, blockers, recommended next
+bindings, a compatibility projection, and session status. The frame SHALL keep
+target, current action, authority, qualified relationships, and validity
+dependencies distinct from observations and provenance. Authority SHALL be the
+sole owner of current permission and prospective or preauthorized sequences,
+including inherited conditions, required returns, stops, exclusions, pauses,
+revocations, and provenance. A compatibility projection MAY transport these
+qualified values but SHALL NOT become another semantic owner. Outstanding
+decisions, blockers, recommended next
 action, and control-return reason SHALL remain session status unless their
 normative effect is also represented in authority or its canonical owner.
 
@@ -78,8 +81,9 @@ activate an action.
 ### Requirement: Governed commits retain truthful frame association
 
 Every governed checkpoint SHALL take the confirmed frame as required input,
-write one project-root governed-frame snapshot describing the frame that
-governed the effects being committed, include that exact file in the scoped
+write one project-root governed-frame snapshot describing the current
+checkpoint and referencing existing governed records that attribute earlier
+material contributions, include that exact file in the scoped
 commit, and verify its blob from the resulting commit tree. The snapshot SHALL
 NOT embed the unknown SHA of its containing commit. The process SHALL preserve
 the difference among an unverified inherited file, a verified governed
@@ -88,6 +92,10 @@ checkpoint, independent review, and owner acceptance.
 #### Scenario: Governed checkpoint succeeds
 - **WHEN** an authorized workflow supplies its confirmed frame, creates its scoped commit, and verifies the resulting frame blob
 - **THEN** later inspection can reconstruct the frame associated with those committed effects without relabeling it as the next action's frame
+
+#### Scenario: Checkpoint includes contributions from different actions
+- **WHEN** a checkpoint accumulates planning, review, or correction contributions governed by materially different actions
+- **THEN** its current frame references existing records that attribute those contributions and does not claim the final action authorized all predecessor effects
 
 #### Scenario: Ordinary commit inherits a frame file
 - **WHEN** an ordinary commit contains an inherited snapshot outside the governed checkpoint procedure
@@ -99,8 +107,9 @@ checkpoint, independent review, and owner acceptance.
 
 ### Requirement: Header and footer output are deterministic projections
 
-The renderer SHALL accept a currently qualified frame, fresh relevant
-workspace observations, and agent-supplied session disposition. It SHALL render
+The renderer SHALL accept an explicit semantic confirmation result with source
+and revision identity, its resulting qualified frame, fresh relevant workspace
+observations, and agent-supplied session disposition. It SHALL render
 a confirmation header after each frame-confirmation run and the canonical
 owner-facing footer at control return without selecting semantic values. The
 supported integration SHALL require the agent to place both exact rendered
@@ -110,6 +119,10 @@ preauthorized subject to retained gates, eligible, and active actions.
 #### Scenario: Confirmation result is rendered
 - **WHEN** frame confirmation produces an inherited, requalified, or unresolved result
 - **THEN** the agent places a header at the start of the governed response showing that result, the current action, applicable authority, and authorized sequence
+
+#### Scenario: Identical frames have different confirmation results
+- **WHEN** two supplied semantic results produce identical frame values through inheritance and requalification respectively
+- **THEN** each header renders its supplied result without the renderer inferring the outcome by comparing frames
 
 #### Scenario: Control return is rendered
 - **WHEN** the agent supplies a qualified frame and disposition and the runtime supplies fresh workspace observations

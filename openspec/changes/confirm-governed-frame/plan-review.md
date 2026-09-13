@@ -2,7 +2,8 @@
 
 ## Status and provenance
 
-Plan stability is blocked pending confirmation of the correction batch below.
+Plan stability is blocked by the second external review; see the final section
+for the current disposition. Earlier stability conclusions remain historical.
 No implementation or Human Acceptance has occurred.
 
 The owner returned an External Governed Work Packet for `osgk-plan-review`
@@ -294,3 +295,168 @@ Plan Review therefore marks the corrected plan stable and Apply-ready at the
 final checkpoint reported in the handoff. Stability grants no execution authority. The
 next eligible action is Change Execute only after separate exact owner direction
 for this unchanged plan.
+
+## Second external review — current Stage 2 disposition
+
+The owner returned external `osgk-plan-review` Stage 1 advice against published
+`7c454af372daf5ac576bca982a9c56f2cbdf5775`, correction baseline `b7a422c`, and
+roadmap baseline `f176e03`, then directed continuation. Local HEAD and the remote
+branch match the inspected checkpoint. The plan remains structurally complete;
+OpenSpec 1.8.0 compatibility preflight and strict validation pass. Those results
+do not cure the semantic defects below. The earlier stability and additive-
+delta compatibility conclusions are withdrawn where contradicted here.
+
+This is owner-operated external Stage 1, not an internally isolated run. The
+packet reports source inspection and no local CLI, probe, test, installation or
+merge execution; runtime identity is unavailable. Its reference to `Review
+Roadmap Changes.txt` is not an available repository source and is not relied
+upon. The local assessment uses the inspected plan, accepted owners, and actual
+owner messages. No second semantic review is dispatched.
+
+### Second review, Finding 1 — one authority owner
+
+Accept; response class: plan correction, blocking stability. Decision 2 and the
+additive governed-work delta list authority and authorized sequence separately
+while also placing preauthorization inside authority. The accepted
+`Phase-first operating-mode routing` requirement still locates outstanding
+decisions in the frame itself. The earlier declaration of no normative overlap
+was incorrect.
+
+The approved meaning already chooses authority as the sole owner of prospective
+sequence permission, gates, returns, stops, exclusions, pauses, revocations and
+provenance. Correct the representation accordingly: any displayed Authorized
+sequence is a projection, not another writable permission field. Keep decisions,
+blockers, recommendation and return reason in session status, mirroring only
+their normative restrictions into authority. Compatibility context transports
+qualified values rather than acquiring independent semantic ownership.
+
+Use a complete MODIFIED block for `Phase-first operating-mode routing`, preserving
+every still-valid scenario and expressly defining the frame/session projection.
+Reconcile design, tasks and renderer references. This restores approved meaning;
+it does not add a new state service or phase hierarchy.
+
+### Second review, Finding 2 — checkpoint attribution
+
+Accept the missing attribution semantics; response class: plan correction,
+pending the exact owner decision below. Narrow the external premise: Operations'
+`Preserve relied-upon checkpoints and correct with successors` makes substantive
+review/reliance checkpoints immutable and permits later coherent successor
+batches. Its later workflow-run section and skill consumers still prescribe
+amendment and bundled review under conflicting conditions. The reviewed checkout
+and freshly fetched main both contain these instructions. Separate successors
+help preserve history but do not alone assign the several action contributions
+that can remain in one batch.
+
+Recommended meaning: the root snapshot records the confirmed frame governing
+the current checkpoint, its current action and authority-owned sequence. It
+references the existing proposal/review/evidence records that identify earlier
+action contributions. It does not claim that the final action authored or
+authorized all accumulated edits. A successor neither overwrites nor
+retroactively authorizes predecessor meaning. For an unpublished combined batch,
+references must explain materially different planning/review contributions;
+missing or conflicting attribution stops the checkpoint.
+
+This narrows the snapshot's claim rather than adding a run ledger, sidecar,
+marker or commit per action. Plan the smallest reconciliation of the directly
+conflicting checkpoint instructions to the accepted reliance-preservation rule;
+leave unrelated publication and cleanup behavior unchanged. Add one bounded
+temporary-Git scenario covering mutation, review, correction and successor
+inspection, including a combined batch where supported. Scope this reconciliation
+through the existing governed-work delta, design and tasks before implementation.
+
+### Second review, Finding 3 — header input
+
+Accept; response class: plan correction, blocking stability. Decision 5, runtime
+requirements and task 4.3 omit the already-defined confirmation result from the
+header inputs. An identical frame can follow inheritance or requalification,
+so neither code nor workspace observations can infer that result.
+
+Restore the approved projection boundary: header input is the explicit semantic
+confirmation result with source/revision identity, resulting frame (including
+partial/unresolved status where applicable), and required fresh observations.
+Footer input is the latest qualified frame, observations and control-return
+disposition. Never infer inheritance by comparing frames. Add one focused case
+where identical frame values have different supplied confirmation outcomes.
+
+### Preservation, scope and return
+
+The external review supports the revised per-response model, temporary storage
+and disclosed probe limits, marker-free Git content association, deferred
+checkpoint action, pilot retirement, small shared catalog, inherited Update
+routes, and separation of mechanical evidence from real-client acceptance.
+Preserve those unaffected results. All eight qualification removals remain
+explicit breaking retirement with migrations; no v1 compatibility restoration
+is warranted. This review finds the archive conflict in governed-work instead.
+
+Normal owning records are sufficient for source preservation: this section
+retains all three findings with source, consequence, remedy, limits, narrower
+local interpretation and unaffected external conclusions. No separate packet,
+transcript, registry or inaccessible conversational artifact is needed.
+
+The proposed batch affects only this change's existing proposal, design, tasks,
+governed-work and runtime deltas, and review record; accepted behavior would
+change only during later approved implementation. Roadmap strategy, one pilot,
+fact-catalog retirement, native-state reconsideration, header/footer visibility
+and Human Acceptance remain unchanged. Repeat direct scenario comparison and
+strict validation, then bounded Plan Review. Prior approval covers restoration
+of Findings 1 and 3, but the changed checkpoint attribution claim and exact
+instruction reconciliation require confirmation before the consolidated batch.
+No execution or publication is authorized. The published reviewed checkpoint
+must remain immutable; this record is a local successor.
+
+## Second Change Update and bounded review return
+
+The owner approved the complete three-finding correction batch. Change Update
+revised the existing design, tasks, runtime delta, governed-work delta, proposal,
+and this record; it changed no implementation, roadmap, accepted specification,
+installation, harness, or consumer. Published `7c454af` remains immutable and
+local successor `71746b7` remains the correction container until finalization.
+
+The corrected representation has one semantic owner for sequence permission:
+authority. Compatibility and presentation fields project that value. Session
+status owns outstanding decisions, blockers, recommendation and control-return
+reason; a normative restriction is mirrored into authority or its canonical
+durable owner. The complete MODIFIED `Phase-first operating-mode routing` block
+preserves all 22 accepted scenarios and adds three scenarios for inherited
+Update routing, preauthorization, and blockers. This resolves Second Review
+Finding 1 without a second authority field or lifecycle hierarchy.
+
+The root snapshot now claims only the current checkpoint frame. It references
+existing governed records for materially different earlier contributions and
+does not attribute all accumulated work to the final action. Successors preserve
+predecessor snapshots and cannot retroactively authorize them. Task 4.2 requires
+the implementation to reconcile the conflicting amend/successor instructions
+to the accepted relied-upon-checkpoint rule and stop on missing or conflicting
+contribution attribution. The plan adds no ledger, marker, sidecar, or
+commit-per-action rule. The focused Git scenario covers mutation, review,
+correction, and successor inspection. This resolves the accepted, narrowed
+meaning of Second Review Finding 2.
+
+The header renderer now receives the explicit semantic confirmation result with
+source and revision identity, the resulting frame, and fresh required
+observations. The footer separately receives the latest frame, observations and
+control-return disposition. A focused case uses identical resulting frames with
+different supplied inherit/requalify results, preventing renderer inference.
+This resolves Second Review Finding 3.
+
+Bounded Plan Review classifies the correction as bounded: every changed surface
+implements an accepted finding, the objective and environment are unchanged,
+and the external Stage 1 already challenged the affected alternatives. No new
+reviewer is dispatched. Direct archive-applicability comparison confirms that
+the governed-work MODIFIED block contains every accepted scenario plus three
+explicit additions. The qualification retirement remains a complete eight-title
+removal with reasons and migrations. The runtime delta remains additive.
+
+The corrected plan remains the smallest complete result found: it retains the
+session record needed for inheritance, one committed frame snapshot, one small
+fact catalog, and deterministic visible projections. It removes duplicate
+sequence truth and avoids fine-grained provenance machinery. Automated Evidence
+now covers semantic-result renderer input and multi-action checkpoint attribution;
+Human Acceptance still owns actual Codex/Paseo placement, burden, recovery, and
+authority behavior. No acceptance is inferred.
+
+Exact-version OpenSpec diagnostics, strict validation, focused roadmap checks,
+and diff checks pass at the final checkpoint reported in the handoff. Plan
+Review marks the corrected plan stable and Apply-ready. This stability grants
+no execution authority; Change Execute requires separate exact owner direction
+for this unchanged checkpoint.

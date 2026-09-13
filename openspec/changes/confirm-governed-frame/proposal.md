@@ -116,8 +116,9 @@ ordinary commit followed Governance, received review, or was accepted.
 
 ### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
 
-Focused renderer checks will combine authority, fresh workspace observations,
-authorized sequence, and session status; preserve required field order and exact machine-consumed
+Focused renderer checks will combine authority, its projected sequence, fresh
+workspace observations, the explicit confirmation result, and session status;
+preserve required field order and exact machine-consumed
 tokens; distinguish recommended, preauthorized, eligible, and active actions;
 and reject contradictory or incomplete inputs. The renderer does not select a
 route or prove display.
