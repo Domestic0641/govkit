@@ -9,18 +9,17 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/findings.md"
 frame:
   authority:
-    permission: "bounded-mutation"
+    permission: "read-only"
     provenance:
-      - "owner direction: Execute confirm-governed-frame; roadmaps/cli-agent-actions"
-      - "stable reviewed correction checkpoint 20ac1f1ead646c57e62de2e7648ccb3aaf490c1e"
+      - "automatic Change Review handoff from delivery checkpoint e98d2cce2b8c5cf74b9c6462af10767acbc6fe0b"
     scope:
-      - "implement tasks 7.1 through 7.11 and their documentation, tests, evidence, task ledger, checkpoint snapshot, and mechanical roadmap review pointer"
+      - "review the completed Item 1 correction delivery and record bounded findings and evidence"
     sequence:
-      - action: "change-review"
-        condition: "delivery checkpoint and evidence are frozen"
-        requiredReturn: "independent review, then owner Human Acceptance"
+      - action: "human-acceptance"
+        condition: "bounded Change Review passes"
+        requiredReturn: "owner explicitly accepts or supplies correction feedback"
   currentAction:
-    id: "change-execute"
+    id: "change-review"
     status: "complete"
   relationships:
     - kind: "roadmap"
@@ -32,6 +31,8 @@ frame:
     dependencies:
       - kind: "reviewed-plan"
         value: "20ac1f1ead646c57e62de2e7648ccb3aaf490c1e"
+      - kind: "delivery-checkpoint"
+        value: "e98d2cce2b8c5cf74b9c6462af10767acbc6fe0b"
       - kind: "branch"
         value: "change/confirm-governed-frame"
       - kind: "openspec-runtime"

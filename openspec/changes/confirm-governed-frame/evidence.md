@@ -384,3 +384,23 @@ test substitutes for that decision.
 Codex-through-Paseo is recorded as development/experiment support. A separate
 planned and reviewed Pi-through-Paseo compatibility change is required before
 any production-readiness claim; this delivery implements no Pi adapter.
+## Bounded Change Review result
+
+Stage 1 was context-integrated because this was an automatic bounded correction
+return. Direct inspection found one audit-error omission; the already-authorized
+implementation correction added a public-boundary failure event and a focused
+regression assertion. The event contains only timestamp, operation, and error
+code and preserves the original exception.
+
+The focused agent-action, fact-catalog, documentation-link, distribution, and
+updater suite passed 36/36 before checkpointing the first delivery. The complete
+repository suite passed 106/106, strict OpenSpec validation passed, the generated
+catalog check passed, the committed-frame YAML parsed and validated, and Git
+whitespace checks passed. After the audit correction, the affected focused suite
+is repeated below; unaffected repository-wide evidence is reused because the
+correction changes only failure-path audit output.
+
+Human Acceptance remains the only acceptance gate. It must inspect actual
+agent-visible outputs and operating burden as listed in the preparation section;
+automated rendering and packet tests establish neither visible placement nor
+owner approval.

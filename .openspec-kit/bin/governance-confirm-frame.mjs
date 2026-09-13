@@ -25,7 +25,7 @@ function binding(observations) {
   return { user: process.getuid ? String(process.getuid()) : process.env.USER, repository: current.repository, worktree: current.worktree, codexThread: current.codexThread, paseoAgent: current.paseoAgent };
 }
 
-export async function run(args = process.argv.slice(2), root = process.cwd()) {
+async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   const operation = args[0]; const baseObservations = await observeFrameFacts(root); const currentBinding = binding(baseObservations); const change = args.includes('--change') ? value(args, '--change') : null; const targetFacts = change ? ['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress'] : []; const observations = [...baseObservations, ...await observeTargetFacts(root, change)];
   if (operation === 'retrieve') {
     const session = await retrieveSession(currentBinding); const context = await assembleContext({ root, priorRecord: session.record, observations, targetFacts }); const packet = await preservePacket(currentBinding, context); const delivery = deliverPacket(packet, context, Number(process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET) || undefined);
@@ -61,6 +61,14 @@ export async function run(args = process.argv.slice(2), root = process.cwd()) {
   if (operation === 'render-footer') return { rendered: renderControlReturnFooter({ frame: await jsonFile(args, '--frame'), observations, disposition: await jsonFile(args, '--disposition') }) };
   if (operation === 'write-snapshot') return { path: await writeSnapshot(root, await jsonFile(args, '--snapshot')) };
   throw Object.assign(new Error('unsupported-confirm-frame-operation'), { code: 'unsupported-confirm-frame-operation' });
+}
+
+export async function run(args = process.argv.slice(2), root = process.cwd()) {
+  try { return await runCore(args, root); }
+  catch (error) {
+    try { const observations = await observeFrameFacts(root); await auditEvent(binding(observations), { event: 'error', operation: args[0] ?? null, code: error.code ?? error.message }); } catch {}
+    throw error;
+  }
 }
 
 if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((result) => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)).catch((error) => { process.stderr.write(`${JSON.stringify({ status: 'failed', code: error.code ?? error.message })}\n`); process.exitCode = 1; });

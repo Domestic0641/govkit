@@ -155,7 +155,9 @@ test('packet delivery is complete or uses an exact private fallback and optional
     assert.equal(direct.delivery.mode, 'direct'); assert.match(direct.delivery.content, /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\n$/); assert.deepEqual(direct.delivery.manifest, ['procedure','action','prior-record','observations','canonical-rules','submission']);
     process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET = '1'; const fallback = await runConfirmFrame(['retrieve'], resolve('.'));
     assert.equal(fallback.delivery.mode, 'file'); assert.equal('content' in fallback.delivery, false); assert.match(await readFile(fallback.delivery.recovery.path, 'utf8'), /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\n$/);
+    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',join(base, 'missing.json')], resolve('.')), /ENOENT/);
     const auditRoot = join(base, `osgk-${process.getuid()}`, 'sessions', 'audit'); const files = await import('node:fs/promises').then(({ readdir }) => readdir(auditRoot)); assert.equal(files.length, 1); assert.doesNotMatch(await readFile(join(auditRoot, files[0]), 'utf8'), /rawPrompt|transcript/);
+    assert.match(await readFile(join(auditRoot, files[0]), 'utf8'), /"event":"error"/);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 

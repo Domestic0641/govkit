@@ -295,3 +295,18 @@ canonical dispositions without preserving additional consequential reasoning.
 - **Limit:** execution cannot decide whether the interaction reduces owner
   reconstruction or whether all expected surfaces are usable. CLI and test
   output are not substituted for that decision.
+## Bounded Change Review of the agent-journey correction
+
+### Review Finding 1: temporary audit omitted failed operations
+
+The delivered optional audit recorded successful retrieval and submission but
+allowed validation or stale-submission errors to escape without an audit event.
+That contradicted task 7.7 and the reviewed audit contract. The correction wraps
+the public action boundary, appends a sanitized operation/error-code event when
+audit mode is enabled, preserves the original failure, and stores no prompt or
+transcript. This is an implementation-only correction within the reviewed plan.
+
+The bounded recheck found no additional material correctness, completeness,
+documentation, roadmap-alignment, archive-applicability, security, privacy, or
+lasting-complexity defect. Human Acceptance remains pending and is not inferred
+from tests or this review.
