@@ -190,6 +190,17 @@ record missing the newer context binding and confirms that the replacement is a
 valid revision-one candidate. This finding is implemented but does not restore
 acceptance readiness until the successor is rechecked through Change Review.
 
+### Stage 2 disposition
+
+The correction checkpoint `4c3f3d896c4c46d4cfa473d152cb820fa7abae99`
+is accepted as the smallest implementation-only remedy to this finding. Review
+confirmed that recovery is restricted to validator-rejected records and an
+explicit revision-zero claim inside the existing exclusive update boundary.
+The actual supported session also recovered to a revision-one candidate. No
+new material finding, plan change, architecture replacement, or later-roadmap
+scope was identified. The delivery may return to owner Human Acceptance; that
+disposition is not acceptance or completion.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

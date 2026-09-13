@@ -249,3 +249,19 @@ reused because this correction changes only temporary-session replacement
 semantics and its focused test. Human Acceptance remains pending after bounded
 Change Review; no acceptance, completion, archive, roadmap advancement,
 publication, or later-item execution is inferred.
+
+The real supported Codex-through-Paseo binding then returned `unusable` at
+revision zero for the retained legacy record. Submission through the public CLI
+requalified and replaced it, and the following retrieval returned `candidate`
+at revision one. No session identifiers, prompt content, or transcript content
+are preserved in this evidence. This supports the selected recovery path in the
+observed launch only; compaction, forks, other harnesses, automatic invocation,
+and owner usability remain unproved or pending.
+
+Bounded Change Review compared the five-file correction with the contradicted
+`f9c3313` disposition and the stable plan. Strict OpenSpec validation, exact
+preflight, the 14/14 focused runtime suite, whitespace validation, committed
+snapshot equality, and the actual recovery observation support the remedy.
+Previously unaffected broad-suite results are reused. No new material finding
+was identified, so the next boundary is the two existing owner Human Acceptance
+observations—not completion or roadmap advancement.
