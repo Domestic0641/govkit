@@ -6,6 +6,8 @@ import process from 'node:process';
 import { validateBinding, validateRecord } from './contracts.mjs';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
+const unusableRecordCodes = new Set(['record-invalid','frame-invalid','observation-invalid','compatibility-invalid','session-status-incomplete','session-status-invalid','confirmation-result-invalid','confirmation-context-invalid']);
+function isUnusableRecordError(error) { return unusableRecordCodes.has(error.code); }
 function digest(value) { return createHash('sha256').update(value).digest('hex'); }
 export function bindingKey(binding) { return digest([binding.user, binding.repository, binding.worktree, binding.codexThread, binding.paseoAgent].join('\0')); }
 export function runtimeRoot(env = process.env) {
@@ -38,7 +40,7 @@ export async function retrieveSession(binding, env = process.env) {
   let record;
   try { record = await readExisting(path); }
   catch (error) {
-    if (['record-invalid','frame-invalid','observation-invalid','compatibility-invalid','session-status-incomplete','session-status-invalid','confirmation-result-invalid','confirmation-context-invalid'].includes(error.code)) return { status: 'unusable', diagnostic: `${error.code}; reconstruct from current evidence and committed frame`, record: null, path };
+    if (isUnusableRecordError(error)) return { status: 'unusable', diagnostic: `${error.code}; reconstruct from current evidence and committed frame`, record: null, path };
     throw error;
   }
   if (!record) return { status: 'missing', diagnostic: 'reconstruct from current evidence and committed frame', record: null, path };
@@ -58,7 +60,13 @@ export async function compareAndSwapSession({ binding, expectedRevision, record,
   const path = sessionPath(binding, env); await safeDirectory(dirname(path)); const lockPath = `${path}.lock`; let lock;
   try { lock = await open(lockPath, 'wx', 0o600); } catch (error) { if (error.code === 'EEXIST') throw coded('session-update-in-progress'); throw error; }
   try {
-    const prior = await readExisting(path); const actual = prior?.revision ?? 0;
+    let prior;
+    try { prior = await readExisting(path); }
+    catch (error) {
+      if (!isUnusableRecordError(error) || expectedRevision !== 0) throw error;
+      prior = null;
+    }
+    const actual = prior?.revision ?? 0;
     const retry = prior && record.revision === prior.revision && JSON.stringify(record.semanticResult) === JSON.stringify(prior.semanticResult) && JSON.stringify(record.compatibility) === JSON.stringify(prior.compatibility) && JSON.stringify(record.sessionStatus) === JSON.stringify(prior.sessionStatus);
     if (retry) return { status: 'exact-retry', revision: actual, path, record: prior };
     if (actual !== expectedRevision) throw coded('stale-session-revision');

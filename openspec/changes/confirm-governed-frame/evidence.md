@@ -230,3 +230,22 @@ boundaries, limitations, direct-entry fallback, and reconsideration route were
 retained; no unresolved protected-meaning ambiguity was introduced.
 
 Independent Change Review and both Human Acceptance items remain pending.
+
+## Superseding correction evidence — legacy temporary state
+
+The first post-review submission contradicted the earlier statement that the
+delivery was ready for Human Acceptance: an older incompatible temporary record
+was reported as unusable during retrieval but could not be replaced during
+submission. This is a temporary-session recovery defect, not evidence of Human
+Acceptance or a reason to change the selected integration.
+
+After the owner's bounded approval, the locked update boundary was changed to
+treat only validator-rejected legacy records as absent for an explicit
+revision-zero reconstruction. `node --test tests/agent-action-runtime.test.mjs`
+passes 14/14, including the public retrieve/submit reconstruction and the
+existing exact-retry, concurrent-writer, malformed-state, permission, and
+prior-record preservation cases. `git diff --check` passes. Broader suites are
+reused because this correction changes only temporary-session replacement
+semantics and its focused test. Human Acceptance remains pending after bounded
+Change Review; no acceptance, completion, archive, roadmap advancement,
+publication, or later-item execution is inferred.

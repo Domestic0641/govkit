@@ -144,6 +144,31 @@ test('public submit binds context and preserves exact retry', async () => {
   }
 });
 
+test('public submit atomically reconstructs an unusable legacy session record', async () => {
+  const base = await temporary('osgk-public-recovery-');
+  const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'recovery-thread', PASEO_AGENT_ID: 'recovery-agent' });
+  try {
+    const initial = await runConfirmFrame(['retrieve'], resolve('.'));
+    const semantic = { ...result(), contextDigest: initial.context.contextDigest };
+    const resultPath = join(base, 'result.json'); const compatibilityPath = join(base, 'compatibility.json'); const statusPath = join(base, 'status.json');
+    await writeFile(resultPath, JSON.stringify(semantic)); await writeFile(compatibilityPath, JSON.stringify(compatibility())); await writeFile(statusPath, JSON.stringify(status));
+    const args = ['submit','--expected-revision','0','--result',resultPath,'--compatibility',compatibilityPath,'--session-status',statusPath];
+    const first = await runConfirmFrame(args, resolve('.'));
+    const legacy = structuredClone(first.record); delete legacy.semanticResult.contextDigest;
+    await writeFile(first.update.path, `${JSON.stringify(legacy, null, 2)}\n`, { mode: 0o600 });
+
+    const recovery = await runConfirmFrame(['retrieve'], resolve('.'));
+    assert.equal(recovery.session.status, 'unusable'); assert.equal(recovery.session.revision, 0);
+    semantic.contextDigest = recovery.context.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
+    const reconstructed = await runConfirmFrame(args, resolve('.'));
+    assert.equal(reconstructed.update.status, 'updated'); assert.equal(reconstructed.update.revision, 1);
+    assert.equal((await runConfirmFrame(['retrieve'], resolve('.'))).session.status, 'candidate');
+  } finally {
+    for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value;
+  }
+});
+
 test('snapshot excludes transient and unknown commit state and records contribution attribution', async () => {
   const snapshot = { schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [{ action: 'change-initiate', path: 'openspec/changes/confirm-governed-frame/proposal.md' }, { action: 'plan-review', path: 'openspec/changes/confirm-governed-frame/plan-review.md' }] };
   validateSnapshot(snapshot); const root = await temporary('osgk-snapshot-'); const path = await writeSnapshot(root, snapshot); assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), snapshot);

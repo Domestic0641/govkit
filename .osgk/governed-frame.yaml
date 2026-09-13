@@ -4,24 +4,24 @@
     "schema": "osgk-governed-frame/v1",
     "target": "confirm-governed-frame",
     "currentAction": {
-      "id": "change-review",
+      "id": "change-execute",
       "status": "active"
     },
     "authority": {
-      "permission": "read-only",
+      "permission": "bounded-mutation",
       "scope": [
-        "owner Human Acceptance observation and decision for corrected confirm-governed-frame delivery"
+        "legacy temporary-session reconstruction correction, focused proof, review records, and successor checkpoint"
       ],
       "provenance": [
-        "owner direction: Please continue",
-        "bounded Change Review after correction",
+        "owner direction: Approve",
+        "bounded correction recommendation after contradicted Change Review disposition",
         "stable plan 29ee8898ed2f25f437311b907760e1bc2a669eb0"
       ],
       "sequence": [
         {
-          "action": "human-acceptance",
-          "condition": "owner performs or evaluates the two planned acceptance observations",
-          "requiredReturn": "change-review records explicit acceptance or rejection; no completion or later Item execution"
+          "action": "change-review",
+          "condition": "bounded correction and affected proof are checkpointed",
+          "requiredReturn": "review correction before Human Acceptance; no completion or later Item execution"
         }
       ]
     },
@@ -47,8 +47,8 @@
           "value": "fcd093e4946aadef0ea3c20d3f01f62995dd6932"
         },
         {
-          "kind": "reviewed-correction-tip",
-          "value": "d0ffeb8b5a12b900f5a86c1d357a2c46c366af9e"
+          "kind": "contradicted-review-tip",
+          "value": "f9c33133514e34b602def965871ae4ea7a766c16"
         },
         {
           "kind": "branch",

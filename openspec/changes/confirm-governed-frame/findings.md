@@ -171,6 +171,25 @@ corrected tip. This review result does not establish the two Human Acceptance
 items. It authorizes no completion, archive, roadmap advancement, publication,
 integration, release, or later-item execution.
 
+## Superseding correction review — legacy session reconstruction
+
+The preceding acceptance-readiness disposition was contradicted by the next
+real supported submission. Retrieval correctly classified the pre-correction
+temporary record as unusable, but submission re-read that record inside the
+locked compare-and-swap boundary and rejected it before the documented
+revision-zero reconstruction could replace it. The owner subsequently approved
+one bounded correction cycle for this defect, its evidence, affected tests and
+successor checkpoint.
+
+The correction keeps the reviewed private file-backed architecture. Under the
+exclusive per-session claim, only a record rejected by the semantic record
+validators may be treated as absent, and only for an explicit expected revision
+of zero. Malformed JSON, unsafe paths or permissions, and nonzero revision
+claims remain fail-closed. A public retrieve/submit test now replaces a legacy
+record missing the newer context binding and confirms that the replacement is a
+valid revision-one candidate. This finding is implemented but does not restore
+acceptance readiness until the successor is rechecked through Change Review.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.
