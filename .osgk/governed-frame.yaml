@@ -43,6 +43,10 @@
           "value": "0828cc3765f34f4e9be0ebfbfada3d06588e3436"
         },
         {
+          "kind": "correction-predecessor",
+          "value": "fcd093e4946aadef0ea3c20d3f01f62995dd6932"
+        },
+        {
           "kind": "branch",
           "value": "change/confirm-governed-frame"
         }

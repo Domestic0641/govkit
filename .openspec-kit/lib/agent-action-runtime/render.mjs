@@ -1,4 +1,4 @@
-import { validateCompatibility, validateFrame, validateResult } from './contracts.mjs';
+import { validateCompatibility, validateFrame, validateObservation, validateResult } from './contracts.mjs';
 
 function line(label, value) { return `- **${label}:** ${value}`; }
 function action(frame) { return `${frame.currentAction.id} (${frame.currentAction.status})`; }
@@ -10,10 +10,15 @@ function sequence(frame) {
   }).join(' -> ') : 'None';
 }
 function observed(observations, id) { return observations.find((item) => item.definition === id)?.value; }
+function validateWorkspaceObservations(observations) {
+  if (!Array.isArray(observations)) throw new Error('fresh-observations-required');
+  observations.forEach(validateObservation);
+  if (!observations.some(({ definition }) => definition === 'git.head') || !observations.some(({ definition }) => definition === 'git.branch')) throw new Error('fresh-observations-required');
+}
 
 export function renderConfirmationHeader({ result, observations }) {
   validateResult(result);
-  if (!Array.isArray(observations) || !observed(observations, 'git.head')) throw new Error('fresh-observations-required');
+  validateWorkspaceObservations(observations);
   const frame = result.resultingFrame;
   return [
     '### Governed frame confirmation',
@@ -30,7 +35,7 @@ export function renderConfirmationHeader({ result, observations }) {
 export function renderControlReturnFooter({ frame, observations, disposition }) {
   validateFrame(frame);
   if (!disposition || !['Complete','Approval required','Blocked'].includes(disposition.kind)) throw new Error('control-return-disposition-invalid');
-  if (!Array.isArray(observations) || !observed(observations, 'git.head')) throw new Error('fresh-observations-required');
+  validateWorkspaceObservations(observations);
   if (disposition.activeAction && frame.authority.permission === 'none') throw new Error('session-authority-contradiction');
   const compatibility = validateCompatibility(disposition.compatibility, frame);
   for (const key of ['approvalEvidence','changeRoadmap','recommendedNextAction','reason']) if (typeof disposition[key] !== 'string' || !disposition[key]) throw new Error('control-return-disposition-incomplete');

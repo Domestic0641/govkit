@@ -148,6 +148,13 @@ Automated correction evidence is ready for bounded Change Review. Actual
 beginning-of-response placement, owner workflow burden, recovery usability and
 Human Acceptance remain pending; none is inferred here.
 
+Bounded Change Review exposed one related defect in the first correction:
+renderers required branch/HEAD values but did not validate the supplied
+observation envelopes. The one permitted exposed-defect batch now validates
+each observation and requires explicit branch and HEAD definitions before
+rendering. This remains External Finding 4's fail-closed correction and changes
+no plan meaning.
+
 ## Finding 1: Temporary integration is supported only on the observed path
 
 - **Status:** limitation retained for Change Review and Human Acceptance.

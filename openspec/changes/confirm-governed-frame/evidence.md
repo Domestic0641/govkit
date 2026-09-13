@@ -110,6 +110,13 @@ fixture's semantic source revision correctly, the runtime group passed 13/13.
 No broad archive, Pi, evaluation or transaction suite was rerun because the
 correction did not change their owned behavior.
 
+The first correction checkpoint is
+`fcd093e4946aadef0ea3c20d3f01f62995dd6932`; its committed root snapshot blob
+matched the worktree file. Bounded review then found that renderers did not
+validate observation envelopes. The follow-up adds that validation and the
+focused runtime suite remains 13/13. This is the sole newly exposed-defect
+batch for the correction cycle.
+
 The revised Governance ownership passage, managed kernel/template, runtime
 guide, checkpoint rules and lifecycle consumers were rewritten for their agent,
 owner or maintainer reader. The final wording leads with the state owner or
