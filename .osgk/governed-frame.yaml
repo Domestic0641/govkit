@@ -18,13 +18,15 @@ frame:
       - "owner-supplied XCR external review of 7f6828208f27171176fbdcd96a8fc70a2572a512"
       - "owner direction: authorize plan update. then pause for execution authorityy."
       - "owner direction: execute"
+      - "owner-supplied ECR external review of 54718001c6ff74600b9ccad0e900d5b5dc55667a"
+      - "owner direction: approve record incorporation and consolidated ECR correction batch"
     scope:
-      - ".openspec-kit runtime, definitions, schemas, canonical and thin-consumer instructions, generated documentation, tests, task/evidence records, and this checkpoint snapshot for XCR-01 through XCR-11"
+      - "review records and checkpoint snapshot for ECR-01 through ECR-06, followed by the approved within-plan runtime, schema, fact registry, rule composition, documentation, tests, tasks, evidence, and snapshot correction"
     sequence:
       - action: "change-review"
         retainedGate: true
   currentAction:
-    id: "change-execute"
+    id: "change-review"
     status: "complete"
   relationships:
     - kind: "roadmap"
@@ -42,6 +44,8 @@ frame:
         value: "18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"
       - kind: "reviewed-delivery"
         value: "7f6828208f27171176fbdcd96a8fc70a2572a512"
+      - kind: "externally-reviewed-delivery"
+        value: "54718001c6ff74600b9ccad0e900d5b5dc55667a"
       - kind: "source-review"
         value: "6725ca91711a32ae964d7bff92c4c5b789dda5da"
       - kind: "branch"

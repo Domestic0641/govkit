@@ -855,3 +855,64 @@ The complete-plan readiness and validation results are in `evidence.md`.
 The next eligible action is owner-authorized Change Execute for this stable
 plan, followed by the originating Change Review. The owner has not granted that
 authority. Keep full-Governance safety active and pause here.
+
+## External Stage 1 return at 54718001
+
+The owner returned an External Governed Work Packet for whole-target Change
+Review Stage 1 at exact delivery checkpoint
+`54718001c6ff74600b9ccad0e900d5b5dc55667a`, against reviewed plan
+`d1cf21f2febac96f81b9a2e5f7d642cddec341e9`. The reviewer had read-only remote
+access and did not run the repository suites, OpenSpec diagnostics, or the real
+Codex-through-Paseo client. Its source-level findings remain independently
+useful; its references to 25/25 focused, 19/19 structural, and 109/109
+integration results are supplied delivery evidence rather than rerun proof.
+
+Stage 2 accepts six findings as one blocking, within-plan correction batch:
+
+- **ECR-01 — fact registry contracts (`accept`, high, local correction):** the
+  registry accepts supported-but-wrong freshness, failure, applicability, and
+  value-contract declarations; supplier implementation strings are not bound
+  to the registered collector; declared failure and freshness handlers are not
+  invoked; and the CLI duplicates target-fact selection. Bind every fact to its
+  exact declared and executable contract, derive selection from the registry,
+  and prove invalid and supported-but-wrong mutations plus unsuccessful
+  OpenSpec supplier results.
+- **ECR-02 — judgment validation (`accept`, high, local correction):** runtime
+  section checks accept values and properties forbidden by the public judgment
+  schema. Validate the complete judgment before semantic processing and prove
+  rejection of every schema-invalid root/section shape without session
+  mutation.
+- **ECR-03 — trusted checkpoint (`accept`, high, local correction):** submission
+  overwrites the semantic `trustedCheckpoint` with observed Git HEAD. Preserve
+  the explicitly qualified checkpoint and use HEAD only to detect agreement or
+  drift. Prove equal, advanced-but-untrusted, and explicitly requalified cases.
+- **ECR-04 — transitive schema meaning (`accept`, high, local correction):** the
+  packet digest binds three top-level schemas but omits their local `$ref`
+  dependency closure. Bind the finite deterministic closure and prove that a
+  referenced-only schema change invalidates the old packet.
+- **ECR-05 — triggered instructions and independent inventory (`accept`,
+  medium-high, local correction):** the original routing truncation is repaired
+  and all ten numbered core units are present, but triggered override and clear-
+  communication units plus independent inventory proof remain incomplete.
+  Preserve bounded composition, add the triggered units through the existing
+  rule mechanism, and prove missing/duplicate core and triggered identities.
+- **ECR-06 — completion evidence (`accept`, high, local correction):** the
+  all-complete task and AE posture is contradicted by ECR-01 through ECR-05.
+  Reopen only affected obligations, supersede broad claims, and preserve valid
+  transport, locking, YAML, snapshot, audit, fallback, recovery, and packaging
+  evidence within its tested scope.
+
+The findings preserve the accepted outcome, architecture, privacy, permission,
+roadmap relationship, and Human Acceptance boundary. No plan or roadmap change
+is indicated. The smallest complete implementation remains one action, one
+private session store, a finite fact registry, bounded canonical instruction
+composition, and deterministic packet/session contracts. If implementation
+would weaken an accepted contract or add a consequential dependency, return
+that decision to Review rather than extending this correction.
+
+Normal owning records preserve the packet's material reasoning, severities,
+consequences, remedies, proof criteria, positive observations, provenance, and
+limitations. A separate packet copy is unnecessary. The owner approved record
+incorporation and the consolidated correction batch after Stage 2 presented
+this disposition. Preserve `54718001` unchanged and correct only through a
+successor. Keep `governanceSafety: full-governance`; HA1–HA3 remain closed.

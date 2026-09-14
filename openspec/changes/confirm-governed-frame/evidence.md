@@ -1113,3 +1113,45 @@ current. After, fallback precedence and pre-retrieval exits are explicit,
 historical output is labelled, compatibility derivation is stated, and the
 guide supplies one complete judgment shape. Exact authority, safety, privacy,
 non-goals, Pi deferral and Human Acceptance boundaries are preserved.
+
+## External review evidence at 54718001
+
+The owner supplied an External Governed Work Packet produced through Change
+Review Stage 1 against exact checkpoint
+`54718001c6ff74600b9ccad0e900d5b5dc55667a`. The packet inspected the whole Item
+1 delivery and the prior XCR correction. It did not independently execute local
+tests, OpenSpec commands, or the client journey. Stage 2 checked its material
+claims against the clean local checkpoint and reproduced these counterexamples:
+
+- `validateFactDefinition` accepted `git.head` after replacing each of
+  `freshness`, `failure`, `applicability`, and `valueContract` with a different
+  supported value. This contradicts the complete per-fact-binding claim in AE2.
+- The production section-decision predicate accepted a retain decision with a
+  numeric rationale and an additional schema-forbidden property. This
+  contradicts AE1's complete public-contract claim. The probe exercised the
+  production predicate in memory; it did not submit or mutate a live session.
+- Direct inspection shows submission reconstructs compatibility with
+  `trustedCheckpoint` set unconditionally from `git.head`, contradicting the
+  design's semantic/mechanical boundary and AE4.
+- Direct schema inspection shows the context digest covers the top-level
+  record, result, and judgment schemas, while referenced authority,
+  compatibility, governed-frame, observation, relationship, validity, and
+  session-status schema bytes are outside that binding.
+- The rule catalog now includes the complete ten-part core route. Its selected
+  rules end before the conditional owner-override and clear-communication
+  units, and focused tests sample only some core headings rather than enforcing
+  an independent complete unit inventory.
+
+These observations support ECR-01 through ECR-05 and supersede the affected
+blanket completion statements above. They do not invalidate the recorded test
+counts or unrelated passing assertions. AE1 remains partial; AE2 is
+contradicted as a complete claim; AE3 remains supported within its stated
+snapshot and lineage limits; AE4 is contradicted for trusted-checkpoint
+semantics; AE5 remains supplied evidence within its tested packaging scope.
+
+The owner then approved the exact review-record incorporation and consolidated
+within-plan correction route. Change Execute may reopen only the affected
+tasks and dependent proof, implement the admitted corrections, and return to
+the originating Change Review. This approval creates no Human Acceptance,
+completion, archive, publication, roadmap advancement, or restoration of the
+ordinary confirmed-frame path.
