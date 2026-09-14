@@ -570,3 +570,44 @@ ordinary-operation submissions. Preserve their existing safeguards and consumer
 compatibility. Sources: roadmap.md, Selected and confirmed decisions; references/
 2026-09-12-cli-agent-actions-architecture-source.md, lines 74–88. This changes the
 proposed remedy, not the external report or its observed defects.
+
+## Delivery Review Finding — incomplete full-Governance fallback
+
+- **Source:** Context-integrated Change Review of execute checkpoint
+  `2a0f4eae22e48bbd4eeeab9ec28d05a5039b7a54` against Task 9.15 and the stable
+  design fallback contract.
+- **Status:** Accepted, blocking implementation defect; response class is one
+  bounded exposed-defect correction through Change Execute.
+- **Finding:** The delivery added the project configuration reader, safe
+  default, current-owner override, and runtime documentation, but canonical
+  Governance and the lifecycle entry kernel do not define when the fallback is
+  activated, how its affected scope and reliable sources persist across turns
+  and handoffs, or what exact owner decision restores confirmed-frame use.
+- **Correction:** Add the minimum canonical Governance rule and thin managed
+  kernel entry instruction. Full Governance is the absent/malformed safe
+  default, current owner safety direction takes precedence, affected scope and
+  last reliable sources survive turns and handoffs, the affected mechanism
+  cannot approve itself, and restoration requires an explicit scoped owner
+  decision after reviewed delivery and applicable acceptance. Add focused
+  source/config assertions and repeat only affected checks.
+- **Boundary:** No controller, registry, hook, service, authority source,
+  lifecycle phase, roadmap effect, or automatic restoration is authorized.
+  Existing execution authority covers this exact within-plan correction and
+  its return to the originating Change Review.
+
+### Bounded correction recheck
+
+The correction is resolved. Canonical Governance now owns activation, the
+absent/malformed safe default, current-owner precedence, persisted affected
+scope and reliable sources, self-approval prohibition, and the exact reviewed-
+delivery/acceptance/owner-decision restoration gate. The synchronized managed
+kernel is a thin entry summary. Focused runtime, documentation, distribution,
+strict OpenSpec, and whitespace checks pass. No second defect, plan change,
+roadmap effect, or lasting mechanism was introduced.
+
+Stage 2 finds the corrected delivery stable for Human Acceptance. The 44 delta
+operations remain unchanged and archive-applicable; all 56 CLI-tracked tasks
+are complete. Automated Evidence 1–5 supports the bounded claims recorded in
+`evidence.md`. Automatic invocation, host newest-input detection, compaction or
+fork recovery, other harnesses, production readiness, and owner-perceived
+burden remain explicit limitations rather than delivery claims.

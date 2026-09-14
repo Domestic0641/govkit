@@ -31,6 +31,14 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   steering or contradictory consequential evidence. This is agent-invoked,
   not automatic host message detection; stored state and rendered output grant
   no authority.
+- When changing or migrating a governed task, transition, CLI, or frame
+  confirmation, use the `full-governance` safety mode. Absent or malformed
+  configuration defaults to that mode; current owner safety direction takes
+  precedence. Preserve the affected scope, last reliable sources, activation
+  reason, and restoration condition across turns and handoffs. Consult those
+  sources directly and never let the affected mechanism approve itself.
+  Restore confirmed-frame use only after reviewed delivery, applicable Human
+  Acceptance, and an explicit scoped owner decision.
 - With a reliable frame, handle related read-only input, resume authorized
   active-phase work, apply a recorded owner decision, or hand off an explicit
   request for the recorded next action. The skill checks exact

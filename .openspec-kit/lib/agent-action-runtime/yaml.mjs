@@ -4,8 +4,10 @@ function scalar(text) {
   if (value === 'true') return true;
   if (value === 'false') return false;
   if (/^-?\d+$/u.test(value)) return Number(value);
-  if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) return JSON.parse(value.startsWith("'") ? `"${value.slice(1, -1).replaceAll('"', '\\"')}"` : value);
+  if (value.startsWith('"') && value.endsWith('"')) return JSON.parse(value);
+  if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replaceAll("''", "'");
   if (value.startsWith('[') || value.startsWith('{')) return JSON.parse(value);
+  if (/^[!&*|>]/u.test(value)) throw new Error('unsupported-yaml-syntax');
   return value;
 }
 
@@ -19,7 +21,9 @@ export function parseReadableYaml(text) {
     const parent = stack.at(-1).value; const line = raw.trim();
     if (line.startsWith('- ')) {
       if (!Array.isArray(parent)) throw new Error(`unsafe-yaml-list:${index + 1}`);
-      const body = line.slice(2); const pair = /^([^:]+):(?:\s+(.*))?$/u.exec(body);
+      const body = line.slice(2);
+      if (/^(?:["'\[{]|null$|true$|false$|-?\d+$)/u.test(body)) { parent.push(scalar(body)); continue; }
+      const pair = /^([^:]+):(?:\s+(.*))?$/u.exec(body);
       if (!pair) { parent.push(scalar(body)); continue; }
       const item = {}; parent.push(item); item[pair[1]] = pair[2] === undefined ? {} : scalar(pair[2]); stack.push({ indent, value: item });
       continue;
@@ -42,16 +46,18 @@ export function renderReadableYaml(value, indent = 0) {
   const pad = ' '.repeat(indent); const lines = [];
   for (const [key, item] of Object.entries(value)) {
     if (Array.isArray(item)) {
+      if (!item.length) { lines.push(`${pad}${key}: []`); continue; }
       lines.push(`${pad}${key}:`);
       for (const entry of item) {
-        if (entry && typeof entry === 'object') {
+        if (entry && typeof entry === 'object' && !Array.isArray(entry) && Object.keys(entry).length) {
           const [[firstKey, firstValue], ...rest] = Object.entries(entry);
           lines.push(`${pad}  - ${firstKey}: ${quote(firstValue)}`);
           for (const [subKey, subValue] of rest) lines.push(`${pad}    ${subKey}: ${quote(subValue)}`);
         } else lines.push(`${pad}  - ${quote(entry)}`);
       }
     } else if (item && typeof item === 'object') {
-      lines.push(`${pad}${key}:`); lines.push(renderReadableYaml(item, indent + 2));
+      if (!Object.keys(item).length) lines.push(`${pad}${key}: {}`);
+      else { lines.push(`${pad}${key}:`); lines.push(renderReadableYaml(item, indent + 2).trimEnd()); }
     } else lines.push(`${pad}${key}: ${quote(item)}`);
   }
   return `${lines.join('\n')}\n`;

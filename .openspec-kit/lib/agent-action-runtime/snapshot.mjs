@@ -1,5 +1,6 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { lstat, mkdir, realpath, rename, unlink, writeFile } from 'node:fs/promises';
+import { dirname, relative, resolve } from 'node:path';
+import process from 'node:process';
 import { validateFrame } from './contracts.mjs';
 import { renderReadableYaml } from './yaml.mjs';
 
@@ -7,11 +8,17 @@ function ordered(value) { if (Array.isArray(value)) return value.map(ordered); i
 export function validateSnapshot(snapshot) {
   if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v1') throw new Error('snapshot-invalid');
   validateFrame(snapshot.frame);
-  if (!Array.isArray(snapshot.contributionRecords) || snapshot.contributionRecords.some((item) => !item.path || !item.action)) throw new Error('checkpoint-attribution-required');
+  if (!Array.isArray(snapshot.contributionRecords) || snapshot.contributionRecords.some((item) => !item.path || !item.action || item.path.startsWith('/') || item.path.includes('\\') || item.path.split('/').includes('..'))) throw new Error('checkpoint-attribution-required');
   if ('sessionStatus' in snapshot || 'containingCommit' in snapshot) throw new Error('transient-or-unknown-snapshot-field');
   return snapshot;
 }
 export async function writeSnapshot(root, snapshot) {
-  validateSnapshot(snapshot); const path = resolve(root, '.osgk/governed-frame.yaml'); await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, renderReadableYaml(ordered(snapshot))); return path;
+  validateSnapshot(snapshot); const actualRoot = await realpath(root); const directory = resolve(actualRoot, '.osgk'); const path = resolve(directory, 'governed-frame.yaml');
+  if (relative(actualRoot, path).startsWith('../')) throw new Error('unsafe-snapshot-path');
+  await mkdir(directory, { recursive: true, mode: 0o755 }); const info = await lstat(directory);
+  if (!info.isDirectory() || info.isSymbolicLink() || (process.getuid && info.uid !== process.getuid()) || await realpath(directory) !== directory) throw new Error('unsafe-snapshot-path');
+  const temporary = `${path}.${process.pid}.tmp`;
+  try { await writeFile(temporary, renderReadableYaml(ordered(snapshot)), { mode: 0o644, flag: 'wx' }); await rename(temporary, path); }
+  catch (error) { await unlink(temporary).catch(() => {}); throw error; }
+  return path;
 }

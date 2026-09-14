@@ -693,3 +693,128 @@ Human Acceptance remains the only acceptance gate. It must inspect actual
 agent-visible outputs and operating burden as listed in the preparation section;
 automated rendering and packet tests establish neither visible placement nor
 owner approval.
+
+## Reconciled execution after the ER-01–ER-14 pause — 2026-09-14
+
+The owner resumed the unchanged stable plan with `EXECUTE
+change/confirm-governed-frame`. Exact-version admission resolved
+`@fission-ai/openspec@1.8.0`, healthy Doctor, the intended repository and
+`spec-driven` schema. The worktree was clean at reviewed checkpoint
+`18efa5783286fd6af3dddc7fcdc72d4de4fd7a33` before this correction. Full
+Governance remained active because this delivery changes the confirmation
+mechanism itself.
+
+### Automated Evidence 1: Structured contracts reject unsafe or stale input
+
+**Result: passed.** `node --test tests/agent-action-runtime.test.mjs
+tests/governance-fact-catalog.test.mjs` passed 24/24. New counterexamples cover
+typed non-admission for unresolved authority, malformed audit overrides,
+foreign or unissued packet paths, incompatible fact values, traversal in
+checkpoint attribution, and exact preservation of both Git porcelain status
+columns. Existing revision-zero and nonzero retry, concurrency, legacy-state
+reconstruction, wrong-session, stale-context, unsafe-permission, and
+prior-record-preservation cases also passed. The checks do not claim host-level
+newest-message detection.
+
+### Automated Evidence 2: YAML drives bounded canonical context assembly
+
+**Result: passed for assembly and exact file transport.** Supported YAML now
+round-trips empty arrays, empty objects, null, quoted colons, escapes, Unicode,
+and nested values and rejects executable tags. The runtime validates registered
+fact value shapes as well as supplier, source, freshness, failure,
+applicability, and limitation declarations. The live retrieval produced a
+17,748-byte private packet and the corrected retrieval a 17,816-byte packet;
+both complete file reads matched their reported SHA-256 digest, six-section
+manifest, and `OSGK_CONFIRM_FRAME_PACKET_COMPLETE` marker. The latter preserved
+the first porcelain line's leading space. This proves the observed file/read
+boundary, not hidden model receipt or judgment quality.
+
+### Automated Evidence 3: Governed commits contain their confirmed frame
+
+**Result: passed before the delivery checkpoint.** The temporary-Git cases
+proved exact root snapshot bytes, failed-commit preservation, inherited-file
+limitations, post-commit bookkeeping failure, and mutation/review successor
+attribution. Snapshot writes now validate owner-controlled non-symlink paths,
+write atomically, reject traversal attribution, preserve YAML meaning, and
+exclude transient session status and the containing commit's unknown SHA. The
+final checkpoint blob is verified separately after commit below.
+
+### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
+
+**Result: passed for deterministic rendering.** The real submission bound the
+current owner direction and reviewed checkpoint to all five frame sections,
+created accepted revision 1, and rendered `Governed Frame` with the explicit
+`requalified` result, authority-owned conditional sequence, branch, and HEAD.
+The header was placed at the beginning of the next substantive progress update.
+Focused cases continue to distinguish identical frames with supplied inherited
+and requalified outcomes and reject missing observations or contradictory
+projections. Owner-visible footer usefulness remains for Change Review and
+Human Acceptance.
+
+### Automated Evidence 5: Packaging and existing workflows remain compatible
+
+**Result: passed.** `./osgk-test` passed 19/19 fast tests and `./osgk-test
+--integration` passed 105/105 integration tests. `openspec validate
+confirm-governed-frame --strict`, generated-catalog check mode, focused
+distribution and documentation-link checks, and `git diff --check` passed.
+The new runtime modules remain inside the distributed `.openspec-kit/` root;
+installation creates neither session state nor a host hook.
+
+### Delivery reconciliation and limitations
+
+The final correction uses the existing architecture. It binds packet paths to
+the current private session, shares safe atomic file operations across packet
+and audit effects, adds safe snapshot containment, makes project audit override
+semantics explicit, exposes `governanceSafety: full-governance` with a safe
+absent/malformed default and current-owner precedence, validates catalogued
+fact values, distinguishes absent snapshot content from read failure, returns
+typed unresolved results, and removes the last direct-output-threshold guidance.
+The runtime guide received an execution-owned same-context rewrite; commands,
+privacy, authority, recovery, direct-entry, and production limits were retained.
+
+Earlier claims contradicted by ER-01–ER-14 remain historical. The complete
+current implementation and the results above supersede their transport,
+filesystem, YAML-fidelity, unresolved-result, audit-configuration, and
+porcelain-preservation claims. Existing unaffected proof for pilot retirement,
+consumer selection, checkpoint contribution records, conditional rendering,
+installer projection, and Pi deferral is preserved. Automatic invocation,
+automatic newest-input detection, compaction/fork recovery, other harnesses,
+owner-perceived burden, Human Acceptance, production readiness, publication,
+and completion remain unproved or pending with their named lifecycle owners.
+
+### Change Review correction route
+
+Context-integrated Stage 1 compared the delivery with Task 9.15 and found that
+the configuration reader and guide did not place the reusable fallback in
+canonical Governance or its thin lifecycle entry consumer. This invalidates
+only the fallback-completeness portion of the reconciled delivery and its
+  related documentation/distribution proof. Other AE1–AE5 results retain their
+  recorded scope. The accepted within-plan correction returns through Change
+  Execute under the owner's existing authority, then back to this Review.
+
+The bounded correction added the canonical Governance rule, synchronized thin
+kernel entry, and focused source/config assertions. `node --test
+tests/agent-action-runtime.test.mjs tests/documentation-target-review.test.mjs
+tests/distribution-boundary.test.mjs` passed 24/24; strict OpenSpec validation
+and `git diff --check` passed. The correction received an execution-owned
+same-context rewrite and preserves every activation, precedence, persistence,
+self-approval, restoration, and no-new-controller condition. The prior 24/24,
+19/19, and 105/105 results remain applicable because no runtime behavior other
+than the already-tested setting was changed.
+
+### Change Review result and acceptance boundary
+
+Context-integrated Stage 1 and presiding Stage 2 find the corrected delivery
+complete, plan-conformant, roadmap-aligned, and minimum-sufficient for the
+bounded Item 1 experiment. The complete OpenSpec delta view reports 44
+operations; the reviewed implementation did not mutate those deltas, and their
+explicit retirement, additions, and complete governed-work modification remain
+archive-applicable. The sole exposed implementation defect is resolved above.
+
+Human Acceptance 1 remains pending: the owner must inspect the supported
+Codex-through-Paseo journey and decide whether it reduces reconstruction and
+corrective prompting without weakening authority handling. Human Acceptance 2
+remains pending for recovery and stated limits. Human Acceptance 3 remains
+pending for the Governance/fact migration, YAML definitions, and changed
+owner-facing documentation. This review grants no acceptance, completion,
+archive, roadmap advancement, publication, release, or Pi production claim.

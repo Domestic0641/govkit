@@ -36,12 +36,15 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     await auditEvent(currentBinding, { event: 'retrieval', projectRoot: root, packet: packet.identity, mode: delivery.mode, revision: response.session.revision }); return response;
   }
   if (operation === 'submit') {
-    const judgment = await inputDocument(args, '--judgment'); const expectedRevision = Number(value(args, '--expected-revision')); await verifyPacket(judgment.packet); await auditEvent(currentBinding, { event: 'packet-verified', projectRoot: root, packet: judgment.packet.packet });
+    const judgment = await inputDocument(args, '--judgment'); const expectedRevision = Number(value(args, '--expected-revision')); const issuedPacket = await verifyPacket(judgment.packet, currentBinding); await auditEvent(currentBinding, { event: 'packet-verified', projectRoot: root, packet: judgment.packet.packet });
     const prior = await retrieveSession(currentBinding);
     if (judgment.classification === 'operate') return { schema: 'osgk-frame-confirmation-submission/v1', status: 'operate-exit', acceptedRevision: null };
     const sectionNames = ['target','currentAction','authority','relationships','validity']; const decisions = judgment.sections ?? [];
     if (decisions.length !== sectionNames.length || new Set(decisions.map(({ section }) => section)).size !== sectionNames.length || decisions.some(({ section, decision, rationale, value: replacement }) => !sectionNames.includes(section) || !['retain','replace','unresolved'].includes(decision) || (decision === 'retain' && (!rationale || !prior.record?.frame?.[section])) || (decision === 'replace' && replacement === undefined))) throw Object.assign(new Error('section-decisions-incomplete'), { code: 'section-decisions-incomplete' });
-    if (decisions.some(({ decision }) => decision === 'unresolved')) throw Object.assign(new Error('governed-frame-unresolved'), { code: 'governed-frame-unresolved' });
+    if (decisions.some(({ decision }) => decision === 'unresolved')) {
+      const unresolved = decisions.filter(({ decision }) => decision === 'unresolved').map(({ section, rationale }) => ({ section, reason: rationale, ownerDecision: `Clarify the current ${section} before consequential work.` }));
+      return { schema: 'osgk-frame-confirmation-submission/v1', status: 'unresolved', admitted: false, acceptedRevision: prior.record?.revision ?? 0, unresolved, permittedContinuation: 'Read-only work that does not rely on the unresolved meaning.' };
+    }
     const resultingFrame = { schema: 'osgk-governed-frame/v1', ...Object.fromEntries(decisions.map(({ section, decision, value: replacement }) => [section, decision === 'retain' ? prior.record.frame[section] : replacement])) };
     if (!judgment.rationale || !resultingFrame) throw Object.assign(new Error('judgment-incomplete'), { code: 'judgment-incomplete' });
     const result = validateResult({ schema: 'osgk-frame-confirmation-result/v1', outcome: judgment.outcome, source: 'agent-judgment', sourceRevision: judgment.sourceRevision, contextDigest: judgment.contextDigest, resultingFrame, contradictions: judgment.contradictions ?? [] });
@@ -54,7 +57,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
       return { acceptedRevision: prior.record.revision, recovery: `Retrieve accepted revision ${prior.record.revision} from ${prior.path}; do not apply the judgment again.`, schema: 'osgk-frame-confirmation-submission/v1', update: { status: 'exact-retry', revision: prior.record.revision, path: prior.path }, record: prior.record, rendered };
     }
     const context = await assembleContext({ root, priorRecord: (prior.record?.revision ?? 0) === expectedRevision ? prior.record : null, observations, targetFacts });
-    if (result.contextDigest !== context.contextDigest) throw Object.assign(new Error('confirmation-context-changed'), { code: 'confirmation-context-changed' });
+    if (issuedPacket.contextDigest !== result.contextDigest || result.contextDigest !== context.contextDigest || issuedPacket.sections?.find(({ id }) => id === 'prior-record')?.value?.revision !== (expectedRevision || undefined)) throw Object.assign(new Error('confirmation-context-changed'), { code: 'confirmation-context-changed' });
     const record = { schema: 'osgk-governed-frame-record/v1', revision: expectedRevision + 1, binding: currentBinding, frame: result.resultingFrame, compatibility: { ...compatibility, authorizedSequence: result.resultingFrame.authority.sequence }, observations, semanticResult: result, sessionStatus };
     const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision, record });
     const rendered = renderConfirmationHeader({ result: update.record.semanticResult, observations: update.record.observations });

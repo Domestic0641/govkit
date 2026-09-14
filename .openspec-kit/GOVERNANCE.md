@@ -65,6 +65,20 @@ sequence. Frame reuse preserves qualified facts; by itself it never supplies
 missing approval, invokes a skill, enters a phase, or skips that skill's exact
 gate.
 
+When work modifies or migrates a governed task, transition, CLI, or this
+confirmation path, use `governanceSafety: full-governance`. Treat absent or
+malformed project configuration as that safe mode. A current owner safety
+direction takes precedence. Record the affected mechanism, the last reliable
+Governance, skill, standard, and workflow-record sources, the activation reason,
+and the condition for restoration in the existing workflow record; preserve
+that scope across turns and handoffs. Consult those reliable sources directly:
+the affected mechanism, its stored frame, and its output cannot approve their
+own use or replace qualification, authority, declaration, stops, and handoffs.
+Restore ordinary confirmed-frame use only after reviewed delivery, applicable
+Human Acceptance, and an explicit scoped owner decision recorded in the
+existing workflow record. A later migration activates the fallback again. This
+rule adds no controller, registry, lifecycle phase, or automatic restoration.
+
 On the supported Codex-through-Paseo development path, the agent invokes `osgk
 governance.confirm-frame retrieve` at the beginning of every governed response.
 The command returns a private packet-file descriptor; the agent reads that file

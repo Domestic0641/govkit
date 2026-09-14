@@ -2,6 +2,7 @@ import { readFile, realpath } from 'node:fs/promises';
 import { resolve, relative, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
+import { validateFactValue } from './facts.mjs';
 
 const ACTION_KEYS = new Set(['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes']);
 const LIST_KEYS = new Set(['facts','rules','contextOrder','permittedEffects','procedure','frameSections','decisionModes']);
@@ -72,6 +73,7 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   for (const observation of observations) {
     const definition = definitions.get(observation.definition);
     if (!definition || observation.supplier !== definition.supplier || observation.source !== definition.source || observation.freshness !== definition.freshness || observation.limitation !== definition.limitation) throw new Error('observation-provenance-mismatch');
+    validateFactValue(observation.definition, observation.value);
   }
   const values = { procedure: loaded.action.procedure, action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules, submission: { interface: 'one structured judgment on standard input or one file', classification: ['operate','build-change'], sections: loaded.action.frameSections, decisions: loaded.action.decisionModes } };
   const order = ['procedure', ...loaded.action.contextOrder, 'submission'];

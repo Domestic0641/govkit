@@ -9,18 +9,17 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/findings.md"
 frame:
   authority:
-    permission: "bounded-mutation-and-review"
+    permission: "read-only"
     provenance:
-      - "owner approved the correction details and directed Proceed"
+      - "owner direction: EXECUTE change/confirm-governed-frame"
+      - "stable Plan Review checkpoint 18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"
+      - "automatic Change Review handoff from the completed execution"
     scope:
-      - "implement tasks 8.1 through 8.8 and perform Change Review"
-    sequence:
-      - action: "human-acceptance"
-        condition: "bounded Change Review passes"
-        requiredReturn: "owner explicitly accepts or supplies correction feedback"
+      - "review the completed Item 1 delivery and record findings and evidence"
+    sequence: []
   currentAction:
     id: "change-review"
-    status: "active"
+    status: "complete"
   relationships:
     - kind: "roadmap"
       status: "qualified"
@@ -30,11 +29,11 @@ frame:
   validity:
     dependencies:
       - kind: "reviewed-plan"
-        value: "ec710000913aa47376584172727d4c636ad31e42"
-      - kind: "delivery-predecessor"
-        value: "20716f875b65e5f6c1012946d86052aace21cc82"
+        value: "18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"
       - kind: "branch"
         value: "change/confirm-governed-frame"
       - kind: "openspec-runtime"
         value: "@fission-ai/openspec@1.8.0"
+      - kind: "governance-safety"
+        value: "full-governance"
 schema: "osgk-governed-frame-snapshot/v1"

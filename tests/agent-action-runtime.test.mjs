@@ -9,9 +9,10 @@ import { validateFrame, validateRecord, validateResult } from '../.openspec-kit/
 import { compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
-import { observeFrameFacts } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
+import { observeFrameFacts, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
-import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
+import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
+import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 
 const roots = new Set();
 async function temporary(prefix) { const root = await mkdtemp(join(tmpdir(), prefix)); roots.add(root); return root; }
@@ -38,6 +39,37 @@ test('all versioned public schemas are valid JSON with distinct identities', asy
   const ids = [];
   for (const name of names) ids.push(JSON.parse(await readFile(`.openspec-kit/config/agent-actions/schemas/${name}.schema.json`, 'utf8')).$id);
   assert.equal(new Set(ids).size, names.length);
+});
+
+test('readable YAML preserves supported scalar and collection meaning', () => {
+  const value = { emptyArray: [], emptyObject: {}, nothing: null, colon: 'a: b', escape: 'line\nnext', unicode: '雪', colonList: ['owner direction: execute'], nested: { values: [null, {}, [], 'x:y'] } };
+  assert.deepEqual(parseReadableYaml(renderReadableYaml(value)), value);
+  assert.throws(() => parseReadableYaml('unsafe: !include file\n'), /unsupported-yaml-syntax/);
+});
+
+test('governance safety defaults closed and current owner direction takes precedence', async () => {
+  const root = await temporary('osgk-safety-');
+  assert.deepEqual((await loadGovernanceSafety(root)).mode, 'full-governance');
+  await import('node:fs/promises').then(({ mkdir, writeFile }) => mkdir(join(root, '.osgk')).then(() => writeFile(join(root, '.osgk/config.yaml'), 'governanceSafety: broken\n')));
+  assert.equal((await loadGovernanceSafety(root)).mode, 'full-governance');
+  assert.deepEqual(await loadGovernanceSafety(root, 'confirmed-frame'), { mode: 'confirmed-frame', source: 'current-owner-direction', diagnostic: null });
+  const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8'); const kernel = await readFile('.openspec-kit/templates/agents-block.md', 'utf8');
+  for (const text of [governance, kernel]) { assert.match(text, /full-governance/); assert.match(text, /malformed/); assert.match(text, /owner.*precedence/s); assert.match(text, /across turns and handoffs/); assert.match(text, /approve (?:their|itself)/); assert.match(text, /explicit scoped owner decision/); }
+});
+
+test('Git porcelain observations preserve both status columns', async () => {
+  const root = await temporary('osgk-porcelain-'); execFileSync('git', ['init','-b','main'], { cwd: root }); execFileSync('git', ['config','user.name','Test'], { cwd: root }); execFileSync('git', ['config','user.email','test@example.com'], { cwd: root });
+  await writeFile(join(root, 'tracked'), 'one\n'); execFileSync('git', ['add','tracked'], { cwd: root }); execFileSync('git', ['commit','-m','base'], { cwd: root }); await writeFile(join(root, 'tracked'), 'two\n');
+  await mkdir(join(root, '.openspec-kit/config/agent-actions'), { recursive: true }); await writeFile(join(root, '.openspec-kit/config/agent-actions/facts.yaml'), await readFile('.openspec-kit/config/agent-actions/facts.yaml'));
+  const changes = (await observeFrameFacts(root, { CODEX_THREAD_ID: 'thread', PASEO_AGENT_ID: 'agent' })).find(({ definition }) => definition === 'git.changes').value;
+  assert.equal(changes[0], ' M tracked');
+});
+
+test('registered fact value contracts reject incompatible supplier output', () => {
+  assert.equal(validateFactValue('git.head', 'a'.repeat(40)), 'a'.repeat(40));
+  assert.throws(() => validateFactValue('git.head', 'HEAD'), /fact-value-invalid:git.head/);
+  assert.throws(() => validateFactValue('git.changes', ['M']), /fact-value-invalid:git.changes/);
+  assert.throws(() => validateFactValue('unknown.fact', null), /fact-value-invalid:unknown.fact/);
 });
 
 test('owner-readable action resolves exact full Governance context and explicit consumer facts', async () => {
@@ -149,8 +181,8 @@ test('public submit binds context and preserves exact retry', async () => {
 
 test('packet delivery is always an exact private file and audit is persistent', async () => {
   const base = await temporary('osgk-packet-runtime-');
-  const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_DIRECT_BUDGET: process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET, OSGK_CONFIRM_FRAME_AUDIT: process.env.OSGK_CONFIRM_FRAME_AUDIT };
-  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'packet-thread', PASEO_AGENT_ID: 'packet-agent', OSGK_CONFIRM_FRAME_AUDIT: '1', OSGK_CONFIRM_FRAME_DIRECT_BUDGET: '1000000' });
+  const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_AUDIT: process.env.OSGK_CONFIRM_FRAME_AUDIT };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'packet-thread', PASEO_AGENT_ID: 'packet-agent', OSGK_CONFIRM_FRAME_AUDIT: '1' });
   try {
     const direct = await runConfirmFrame(['retrieve'], resolve('.'));
     assert.equal(direct.delivery.mode, 'file'); assert.equal('content' in direct.delivery, false); assert.match(await readFile(direct.delivery.path, 'utf8'), /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\n$/); assert.deepEqual(direct.delivery.manifest, ['procedure','action','prior-record','observations','canonical-rules','submission']);
@@ -160,18 +192,28 @@ test('packet delivery is always an exact private file and audit is persistent', 
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'operate' }));
     assert.equal((await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'))).status, 'operate-exit');
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'unresolved', sections: sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved', rationale: 'Owner permission is unclear.' } : item), compatibility: compatibility() }));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /governed-frame-unresolved/);
+    const unresolved = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'));
+    assert.equal(unresolved.status, 'unresolved'); assert.equal(unresolved.admitted, false); assert.equal(unresolved.acceptedRevision, 0); assert.equal(unresolved.unresolved[0].section, 'authority');
     const bad = { ...common, packet: { ...packetDescriptor(direct), bytes: direct.delivery.bytes + 1 }, classification: 'operate' }; await writeFile(judgmentPath, JSON.stringify(bad));
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /packet-integrity-mismatch/);
+    const foreign = { ...common, packet: { ...packetDescriptor(direct), path: join(base, `${direct.delivery.packet}.packet`) }, classification: 'operate' }; await writeFile(judgmentPath, JSON.stringify(foreign));
+    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /foreign-or-unissued-packet/);
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',join(base, 'missing.json')], resolve('.')), /ENOENT/);
     const auditRoot = join(base, `osgk-${process.getuid()}`, 'sessions', 'audit'); const files = await import('node:fs/promises').then(({ readdir }) => readdir(auditRoot)); assert.equal(files.length, 1); assert.doesNotMatch(await readFile(join(auditRoot, files[0]), 'utf8'), /rawPrompt|transcript/);
     assert.match(await readFile(join(auditRoot, files[0]), 'utf8'), /"event":"error"/);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
+test('audit launch override has explicit precedence and malformed values fail closed', async () => {
+  const base = await temporary('osgk-audit-config-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_AUDIT: process.env.OSGK_CONFIRM_FRAME_AUDIT };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'audit-thread', PASEO_AGENT_ID: 'audit-agent', OSGK_CONFIRM_FRAME_AUDIT: 'bad' });
+  try { await assert.rejects(runConfirmFrame(['retrieve'], resolve('.')), /audit-override-invalid/); }
+  finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
+});
+
 test('public exact replay preserves an accepted nonzero predecessor revision', async () => {
-  const base = await temporary('osgk-nonzero-retry-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_DIRECT_BUDGET: process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET };
-  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'retry-thread', PASEO_AGENT_ID: 'retry-agent' }); delete process.env.OSGK_CONFIRM_FRAME_DIRECT_BUDGET;
+  const base = await temporary('osgk-nonzero-retry-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'retry-thread', PASEO_AGENT_ID: 'retry-agent' });
   try {
     const firstRetrieval = await runConfirmFrame(['retrieve'], resolve('.')); const firstContext = await deliveredContext(firstRetrieval);
     const first = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(firstRetrieval), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: firstContext.contextDigest, rationale: 'Establish the complete frame.', compatibility: compatibility(), sessionStatus: status };
@@ -214,6 +256,7 @@ test('snapshot excludes transient and unknown commit state and records contribut
   const snapshot = { schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [{ action: 'change-initiate', path: 'openspec/changes/confirm-governed-frame/proposal.md' }, { action: 'plan-review', path: 'openspec/changes/confirm-governed-frame/plan-review.md' }] };
   validateSnapshot(snapshot); const root = await temporary('osgk-snapshot-'); const path = await writeSnapshot(root, snapshot); assert.deepEqual(parseReadableYaml(await readFile(path, 'utf8')), snapshot);
   assert.throws(() => validateSnapshot({ ...snapshot, containingCommit: 'unknown' }), /transient-or-unknown/);
+  assert.throws(() => validateSnapshot({ ...snapshot, contributionRecords: [{ action: 'execute', path: '../foreign' }] }), /checkpoint-attribution-required/);
 });
 
 test('bounded Git proof associates the exact root snapshot and failed commit does not create an association', async () => {

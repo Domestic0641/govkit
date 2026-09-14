@@ -24,14 +24,18 @@ BUILD/CHANGE and accounts for every frame section with exactly one choice:
 section, or `unresolved` with the missing decision. Relevant unresolved meaning
 stops admission and consequential work.
 
-To enable the private temporary audit trace for all later invocations in a
-project, create `.osgk/config.yaml` containing:
+Project configuration is readable YAML. The governed-action safety fallback
+defaults to full Governance when configuration is absent or malformed. A
+current owner safety direction takes precedence. Configure the explicit safe
+mode and, when needed, enable the private temporary audit trace:
 
 ```yaml
+governanceSafety: full-governance
 confirmFrameAudit: true
 ```
 
-`OSGK_CONFIRM_FRAME_AUDIT=1` remains a launch-wide override. The trace records
+`OSGK_CONFIRM_FRAME_AUDIT=1` and `=0` are explicit launch-wide enable and
+disable overrides; any other value fails closed. The trace records
 correlated retrieval, packet, verification, judgment, error, acceptance,
 recovery, retry, and rendering events; it is evidence for inspection, never
 authority.
@@ -55,13 +59,9 @@ rule identities, and one submission contract. Structural facts never decide
 authority, readiness, or inheritance.
 
 Every exact packet is written atomically inside the private session boundary.
-The response gives its identity and recovery path near the beginning. Packets
-within the conservative 3,000-byte direct-output budget are returned in full;
-this sits below the observed 1,000-token Codex-through-Paseo boundary. Larger
-packets return only a file fallback, ordered manifest, bounded-read instruction,
-and expected completion marker. If direct output lacks any declared section or
-`OSGK_CONFIRM_FRAME_PACKET_COMPLETE`, read and verify the named private copy
-before judging the frame.
+The response returns only its bound file descriptor, ordered manifest,
+read-and-verify instruction, and expected completion marker. Read the complete
+file before judgment. Direct packet output and size thresholds are retired.
 
 Submit one JSON judgment through standard input or `--judgment <path>`.
 Inheritance requires a whole-frame applicability rationale; requalification
