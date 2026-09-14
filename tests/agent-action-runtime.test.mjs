@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -8,13 +8,14 @@ import test, { after } from 'node:test';
 import { loadAction, parseActionYaml, assembleContext } from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import { validateFrame, validateJudgment, validatePublicSchemaValue, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import { compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
-import { renderConfirmationHeader, renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
+import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
 import { factExecutionTrace, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { recordAcceptedAudit, recordSnapshotAudit, run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
 import { auditEvent } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
+import { atomicPrivateWrite, privateDirectory, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -265,6 +266,18 @@ test('judgment validation fails closed when an admitted schema uses an unsupport
   assert.throws(() => validatePublicSchemaValue('x', { type: 'string', pattern: '[' }), /unsupported-judgment-schema/);
   assert.equal(validatePublicSchemaValue(1, { type: 'number' }), 1);
   assert.deepEqual(validatePublicSchemaValue({ key: 'value' }, { const: { key: 'value' } }), { key: 'value' });
+  assert.deepEqual(validatePublicSchemaValue({ nested: { b: 2, a: 1 } }, { const: { nested: { a: 1, b: 2 } } }), { nested: { b: 2, a: 1 } });
+  assert.deepEqual(validatePublicSchemaValue({ b: 2, a: 1 }, { enum: [{ a: 1, b: 2 }] }), { b: 2, a: 1 });
+  assert.throws(() => validatePublicSchemaValue([2, 1], { const: [1, 2] }), /judgment-schema-invalid/);
+  assert.throws(() => validatePublicSchemaValue('😀', { type: 'string', minLength: 2 }), /judgment-schema-invalid/);
+  assert.equal(validatePublicSchemaValue('e\u0301', { type: 'string', minLength: 2 }), 'e\u0301');
+  assert.throws(() => validatePublicSchemaValue({}, { allOf: [] }), /unsupported-judgment-schema/);
+  assert.throws(() => validatePublicSchemaValue({}, { oneOf: [] }), /unsupported-judgment-schema/);
+  assert.throws(() => validatePublicSchemaValue({}, { enum: [{ a: 1, b: 2 }, { b: 2, a: 1 }] }), /unsupported-judgment-schema/);
+  assert.throws(() => validatePublicSchemaValue({}, { $schema: 'https://example.com/unknown-dialect', type: 'object' }), /unsupported-judgment-schema/);
+  assert.equal(validatePublicSchemaValue('not numeric', { minimum: 2 }), 'not numeric');
+  assert.equal(validatePublicSchemaValue(1, { minLength: 2 }), 1);
+  assert.equal(validatePublicSchemaValue([1, 2], { contains: { type: 'integer' }, minContains: 2, maxContains: 2 }).length, 2);
 });
 
 test('frame contracts distinguish unknown and absence, candidate and admitted, and one sequence owner', () => {
@@ -287,6 +300,39 @@ test('semantic results are explicit and renderer never infers inheritance from i
   assert.match(inherited, /retainedGate=true/);
   assert.throws(() => renderControlReturnFooter({ frame: frame(), observations, disposition: { kind: 'Complete', reason: 'done', compatibility: {}, approvalEvidence: 'owner', changeRoadmap: 'change', recommendedNextAction: 'None' } }), /compatibility-invalid/);
   assert.throws(() => validateRecord({ schema: 'osgk-governed-frame-record/v1', revision: 1, binding: { user: '1', repository: '/r', worktree: '/w', codexThread: 't', paseoAgent: 'a' }, frame: frame(), compatibility: { ...compatibility(), mode: 'wrong' }, observations, semanticResult: result(), sessionStatus: status }), /compatibility-invalid/);
+  const unresolved = renderUnresolvedHeader({ acceptedRevision: 2, unresolved: [{ section: 'authority', reason: 'Owner permission is unclear.', ownerDecision: 'Confirm permission.' }], permittedContinuation: 'Read-only work.', observations, historicalRecord: { revision: 2 } });
+  assert.match(unresolved, /Current action:\*\* Not currently qualified/);
+  assert.match(unresolved, /Applicable authority:\*\* Not currently qualified/);
+  assert.match(unresolved, /Authorized sequence:\*\* Not currently qualified/);
+  assert.match(unresolved, /Historical accepted frame:\*\* revision 2; not current qualification/);
+});
+
+test('filesystem containment rejects symlink ancestors before creation or chmod', async () => {
+  const root = await temporary('osgk-containment-'); const outside = join(root, 'outside'); await mkdir(outside, { mode: 0o700 });
+  const link = join(root, 'link'); await symlink(outside, link);
+  await assert.rejects(privateDirectory(join(link, 'child')), /unsafe-directory-path/);
+  assert.deepEqual(await readdir(outside), []);
+  const existing = join(outside, 'existing'); await mkdir(existing, { mode: 0o500 });
+  await assert.rejects(privateDirectory(join(link, 'existing')), /unsafe-directory-path/);
+  assert.equal((await stat(existing)).mode & 0o777, 0o500);
+  const file = join(outside, 'file'); await writeFile(file, 'unchanged', { mode: 0o400 });
+  await assert.rejects(privateFile(join(link, 'file')), /unsafe-file-path/);
+  assert.equal(await readFile(file, 'utf8'), 'unchanged'); assert.equal((await stat(file)).mode & 0o777, 0o400);
+  const missingParent = join(root, 'missing-parent'); await assert.rejects(privateFile(join(missingParent, 'file')), /ENOENT/);
+  await assert.rejects(stat(missingParent), /ENOENT/);
+  await assert.rejects(atomicPrivateWrite(join(link, 'private'), join(link, 'private', 'value'), 'changed'), /unsafe-directory-path/);
+  assert.deepEqual((await readdir(outside)).sort(), ['existing','file']);
+
+  const runtimeOutside = join(root, 'runtime-outside'); await mkdir(runtimeOutside, { mode: 0o700 }); const runtimeLink = join(root, 'runtime-link'); await symlink(runtimeOutside, runtimeLink);
+  const binding = { user: '1001', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread', paseoAgent: 'agent' };
+  await assert.rejects(retrieveSession(binding, { XDG_RUNTIME_DIR: runtimeLink }), /unsafe-session-directory/);
+  await assert.rejects(auditEvent(binding, { event: 'retrieval', correlation: 'containment' }, { XDG_RUNTIME_DIR: runtimeLink, OSGK_CONFIRM_FRAME_AUDIT: '1' }), /unsafe-directory-path/);
+  assert.deepEqual(await readdir(runtimeOutside), []);
+
+  const project = join(root, 'project'); const snapshotOutside = join(root, 'snapshot-outside'); await mkdir(project, { mode: 0o700 }); await mkdir(snapshotOutside, { mode: 0o700 }); await symlink(snapshotOutside, join(project, '.osgk'));
+  const snapshot = { schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [] };
+  await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/);
+  assert.deepEqual(await readdir(snapshotOutside), []);
 });
 
 test('canonical Governance describes one authority sequence owner and a separate session status', async () => {
@@ -381,6 +427,7 @@ test('packet delivery is always an exact private file and audit is persistent', 
     const unresolved = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'));
     assert.equal(unresolved.status, 'unresolved'); assert.equal(unresolved.admitted, false); assert.equal(unresolved.acceptedRevision, 0); assert.equal(unresolved.unresolved[0].section, 'authority');
     assert.match(unresolved.rendered, /^Governed Frame\n/); assert.match(unresolved.rendered, /unresolved; non-admitted/); assert.match(unresolved.rendered, /Historical accepted frame:\*\* None/);
+    assert.match(unresolved.rendered, /Current action:\*\* Not currently qualified/); assert.match(unresolved.rendered, /Applicable authority:\*\* Not currently qualified/); assert.match(unresolved.rendered, /Authorized sequence:\*\* Not currently qualified/);
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','99','--judgment',judgmentPath], resolve('.')), /confirmation-source-revision-mismatch/);
     await writeFile(join(resolve('.'), '.wcr-currentness-probe'), 'changed observation');
     try { await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /confirmation-context-changed/); }

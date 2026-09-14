@@ -88,7 +88,11 @@ file before judgment. Direct packet output and size thresholds are retired.
 
 Submit one JSON judgment through standard input or `--judgment <path>`. The
 runtime validates the complete object and every replacement value against the
-public judgment schema closure before semantic processing.
+public judgment schema closure before semantic processing. Its finite admitted
+Draft 2020-12 vocabulary preserves JSON structural equality, including
+property-order-independent objects, and counts string length by Unicode code
+point. Unsupported keywords and malformed or unsupported schema forms fail
+before instance validation.
 Inheritance requires a whole-frame applicability rationale; requalification
 supplies a complete affected frame, never a permissive patch. The response
 requires an explicit compatibility projection on every submission. It derives
@@ -109,7 +113,9 @@ transitive schema returns a stale-context failure and requires fresh retrieval.
 The unresolved response includes a deterministic display beginning `Governed
 Frame`; it names the missing decision, permitted read-only continuation, and
 any historical accepted revision without presenting that history as current
-qualification.
+qualification. It displays current action, applicable authority, and authorized
+sequence explicitly as not currently qualified and never fills those fields
+from historical state.
 
 Use the exact descriptor and digest returned by retrieval. A complete
 BUILD/CHANGE submission has this shape; copy descriptor values from retrieval
@@ -151,6 +157,12 @@ Session records live below the current user's permission-restricted temporary
 runtime directory. Their key isolates user, repository, canonical worktree,
 Codex thread, and Paseo agent. They contain structured frame, observation,
 result, and session-status data only—never the raw prompt or transcript.
+Before directory creation, permission repair, temporary-file writing, append,
+or replacement, the shared filesystem boundary checks every existing ancestor
+for directory type, symlinks, resolved-path agreement, unsafe writable access,
+and required ownership at the controlled boundary. Unsafe paths are rejected
+before changing their target. Repository snapshots use the same ancestor check
+with their public-file permission policy.
 
 A private per-session exclusive claim serializes updates. An exact replay
 returns the accepted record. A competing writer, wrong session, changed

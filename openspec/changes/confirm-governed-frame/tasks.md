@@ -144,3 +144,14 @@ proof.
 - [x] 11.4 Return a deterministic non-admitted `Governed Frame` display for current unresolved results, including the exact missing decision, permitted read-only continuation, and truthful historical/current distinction.
 - [x] 11.5 Audit successful public snapshot persistence and its actual command exit through the existing correlated trace, preserving the written path when a later audit append fails.
 - [x] 11.6 Reconcile WCR-01–WCR-06, AE1–AE5, historical checkpoint attribution, generated/documented fact behavior, affected focused and shared proof, and the root checkpoint snapshot at one immutable successor. Keep full-Governance safety and HA1–HA3 pending for Change Review.
+
+## 12. Close the cumulative FRESH-01–FRESH-03 defect batch
+
+These tasks implement the owner-approved Stage 2 invariant-family closure as
+one final correction batch. They preserve the review-convergence limit and do
+not treat passing supplied examples as whole-change review or Human Acceptance.
+
+- [x] 12.1 FRESH-01 — Close the admitted finite JSON Schema vocabulary across structural equality, Unicode length, schema-side forms, type applicability, Boolean and referenced subschemas, composition, conditionals, and array/object constraints; compare independent Draft 2020-12 expectations with positive, negative, adjacent, and stricter-admission controls.
+- [x] 12.2 FRESH-02 — Preserve the accepted unresolved-rendering requirement by displaying current action, applicable authority, and authorized sequence as explicitly not currently qualified, while retaining non-admission, exact owner decisions, permitted continuation, fresh observations, and historical/current separation.
+- [x] 12.3 FRESH-03 — Apply one shared ancestor, symlink, resolved-path, ownership, and permission boundary before directory creation, file verification, chmod, temporary writes, append, or replacement across session, packet, audit, and snapshot operations; prove unsafe paths leave external entries, bytes, and modes unchanged.
+- [x] 12.4 Reconcile WCR-01/AE1, WCR-04/AE4, ER-09/task 9.9, affected composite evidence, and preserved claims. Freeze one real immutable correction checkpoint under `full-governance`, keep HA1–HA3 pending, and return the whole target to exactly one fresh-context comprehensive Change Review.

@@ -1663,3 +1663,61 @@ Same-context rewrite covered the final findings, evidence, and control return.
 The text distinguishes corrected technical evidence, preserved historical
 limits, and pending owner observations; no protected meaning, identifier, or
 lifecycle authority was broadened.
+
+## FRESH-01–FRESH-03 cumulative correction evidence
+
+Execution began from clean published review checkpoint
+`c46c9f129c1c4fb8e208c695bd1a71cdd924e7e7` after the owner approved the one
+cumulative batch. OpenSpec 1.8.0 reported the repo-local `spec-driven` change
+complete at 68/68 before section 12 was added. The Stage 2 decision preserved
+the unresolved-output specification, required no Change Update, changed no
+roadmap meaning, and retained `full-governance` safety.
+
+Before correction, direct Node probes reproduced reordered-object `const` and
+`enum` rejection and astral-character `minLength` acceptance. The filesystem
+probe reproduced outside-child creation, outside-directory chmod from `0500`
+to `0700`, and outside-file chmod from `0400` to `0600` through a symlink
+ancestor. Direct delta inspection confirmed that unresolved output still owed
+current action, applicable authority, and authorized sequence.
+
+After correction, a Python `jsonschema` 4.26.0 Draft 2020-12 oracle and the
+exported Node evaluator agreed on reordered object equality, array order,
+astral and combining-character length, `contains` counts, and keyword type
+applicability. Empty `allOf`/`oneOf` forms are rejected by both schema
+admission paths. Duplicate structurally equal `enum` values are accepted by
+the independent library but intentionally rejected by OSGK's explicitly
+stricter finite admission boundary; this is not represented as oracle
+agreement.
+
+The focused tests independently specify reordered and nested object equality,
+ordered arrays, astral and combining characters, invalid compositions,
+unknown dialect, type applicability, required count constraints, resolved and
+unresolved renderer controls, and actual filesystem consumers. Unsafe
+symlink-ancestor tests assert no outside child, byte, or mode change for
+directory, file, atomic-write, session, audit, and snapshot paths. They also
+prove that file verification does not create a missing parent. Successful
+session CAS, packet/audit operation, snapshot write, currentness, fact, and
+resolved renderer controls remain in the same inventory.
+
+Validation results at the correction tree:
+
+- focused runtime and fact catalog: 39/39 passed;
+- structural suite: 19/19 passed;
+- integration suite: 120/120 passed;
+- documentation target: 1/1 passed;
+- generated fact catalog: stable;
+- strict OpenSpec validation and `git diff --check`: passed.
+
+The runtime-guide rewrite targeted the schema-subset boundary, unresolved
+display, and filesystem qualification. It now leads with observable semantics
+and failure behavior while preserving finite/offline operation, authority,
+privacy, history, recovery, and full-Governance limits. Findings and evidence
+were rewritten for the owner and fresh reviewer around the closure account,
+invalidated claims, preserved proof, immutable-checkpoint rule, and convergence
+stop. These targets were materially simplified; identifiers, counterexamples,
+limitations, and lifecycle boundaries were retained.
+
+The suite and local closure account establish delivery evidence only. They do
+not perform or substitute for the required fresh whole-target review. The
+frozen result is described only as: **correction delivered; pending independent
+whole-change review.**

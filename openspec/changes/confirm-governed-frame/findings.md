@@ -1264,3 +1264,48 @@ Codex-through-Paseo journey and owner assessment of burden, recovery, canonical
 instruction use, and fact migration. Per the owner's instruction to stop at
 review, Change Complete, archive, publication, roadmap advancement, and normal
 confirmed-frame restoration are not authorized or started.
+
+## FRESH-01–FRESH-03 cumulative correction
+
+The owner returned an external whole-target Stage 1 packet for checkpoint
+`c46c9f129c1c4fb8e208c695bd1a71cdd924e7e7`, imposed an explicit convergence
+limit, and then authorized the consolidated correction with “approve
+correction.” Stage 2 reproduced all three findings and accepted them as one
+newly exposed defect batch. The external source reasoning is preserved here
+and in the execution evidence; a separate copy is unnecessary because the
+requirements, counterexamples, limits, dispositions, and return conditions are
+all retained in their owning records.
+
+FRESH-01 reopens WCR-01, task 11.1, the affected part of 10.2, and AE1. Its
+invariant is correct semantics for every admitted keyword and combination in
+the finite Draft 2020-12 subset. FRESH-02 reopens WCR-04, task 11.4, affected
+renderer/journey proof, and AE4. Stage 2 preserved the accepted specification:
+unresolved output must represent action, authority, and sequence truthfully as
+not currently qualified. FRESH-03 reopens ER-09/task 9.9 and the affected
+filesystem evidence. Its invariant is containment and safety qualification
+before any creation, chmod, write, append, or replacement through every shared
+private-runtime and snapshot path.
+
+The implementation retains the finite evaluator and adds order-independent
+recursive JSON equality, Unicode-code-point length, stricter schema-form and
+dialect admission, and composition checks. Unresolved rendering now names all
+three required fields as not currently qualified, without borrowing historical
+values. Filesystem operations qualify every existing ancestor before mutation;
+session storage now uses the shared helpers, file inspection creates no parent,
+and repository snapshots use the same ancestor boundary with their public-file
+permission policy.
+
+WCR-02, WCR-03, WCR-05, current-successor WCR-06, F3, ECR-03/ECR-04, fact
+semantics, currentness, audit outcome semantics, CAS, binding, codec, and
+unaffected packaging evidence remain reusable within their existing limits.
+The new proof supports the corrected deterministic portions of AE1 and AE4 and
+replaces the invalidated ER-09 filesystem assumption. It does not establish
+Human Acceptance or prove resistance to hostile concurrent ancestor replacement
+beyond the bounded user-private threat model already recorded.
+
+**correction delivered; pending independent whole-change review.** HA1–HA3,
+normal-path restoration, completion, archive, roadmap advancement, and any
+claim of stability or acceptance readiness remain closed. Exactly one fresh
+comprehensive review must assess the whole target. Any later material defect
+family triggers the recorded convergence/requalification stop rather than
+another bounded correction cycle.

@@ -39,6 +39,9 @@ export function renderUnresolvedHeader({ acceptedRevision, unresolved, permitted
   return [
     'Governed Frame',
     line('Confirmation result', `unresolved; non-admitted; accepted revision unchanged at ${acceptedRevision}`),
+    line('Current action', 'Not currently qualified; confirmation is unresolved'),
+    line('Applicable authority', 'Not currently qualified by this submission'),
+    line('Authorized sequence', 'Not currently qualified by this submission'),
     line('Unresolved decisions', decisions),
     line('Permitted continuation', permittedContinuation),
     line('Historical accepted frame', historicalRecord ? `revision ${historicalRecord.revision}; not current qualification` : 'None'),

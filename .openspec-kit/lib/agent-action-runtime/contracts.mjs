@@ -20,7 +20,13 @@ function schemaTypesMatch(value, declared) {
   const actual = schemaType(value);
   return declared.includes(actual) || (actual === 'integer' && declared.includes('number'));
 }
-function schemaEqual(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
+function schemaEqual(left, right) {
+  if (left === right) return true;
+  if (Array.isArray(left) || Array.isArray(right)) return Array.isArray(left) && Array.isArray(right) && left.length === right.length && left.every((item, index) => schemaEqual(item, right[index]));
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
+  const leftKeys = Object.keys(left); const rightKeys = Object.keys(right);
+  return leftKeys.length === rightKeys.length && leftKeys.every((key) => own(right, key) && schemaEqual(left[key], right[key]));
+}
 function schemaTarget(reference) {
   if (typeof reference !== 'string' || !reference.endsWith('.schema.json')) fail('unsupported-judgment-schema-reference', { reference });
   const target = schemaMap[reference.replace('.schema.json', '')];
@@ -30,16 +36,17 @@ function schemaTarget(reference) {
 function admitSchema(schema, active = new Set()) {
   if (typeof schema === 'boolean') return;
   if (!schema || typeof schema !== 'object' || Array.isArray(schema)) fail('unsupported-judgment-schema');
-  if (active.has(schema)) return;
+  if (active.has(schema)) fail('unsupported-judgment-schema-reference');
   active.add(schema);
   const unsupported = Object.keys(schema).find((key) => !SCHEMA_KEYS.has(key));
   if (unsupported) fail('unsupported-judgment-schema-keyword', { keyword: unsupported });
   for (const keyword of ['$schema','$id','title']) if (keyword in schema && typeof schema[keyword] !== 'string') fail('unsupported-judgment-schema');
+  if ('$schema' in schema && schema.$schema !== 'https://json-schema.org/draft/2020-12/schema') fail('unsupported-judgment-schema');
   if ('type' in schema) {
     const types = Array.isArray(schema.type) ? schema.type : [schema.type];
     if (!types.length || types.some((type) => !['null','boolean','object','array','number','integer','string'].includes(type)) || new Set(types).size !== types.length) fail('unsupported-judgment-schema');
   }
-  if ('enum' in schema && (!Array.isArray(schema.enum) || !schema.enum.length)) fail('unsupported-judgment-schema');
+  if ('enum' in schema && (!Array.isArray(schema.enum) || !schema.enum.length || schema.enum.some((candidate, index) => schema.enum.slice(0, index).some((prior) => schemaEqual(prior, candidate))))) fail('unsupported-judgment-schema');
   if ('minimum' in schema && (typeof schema.minimum !== 'number' || !Number.isFinite(schema.minimum))) fail('unsupported-judgment-schema');
   for (const keyword of ['minLength','minItems','maxItems','minContains','maxContains']) if (keyword in schema && (!Number.isInteger(schema[keyword]) || schema[keyword] < 0)) fail('unsupported-judgment-schema');
   if ('pattern' in schema) {
@@ -54,7 +61,7 @@ function admitSchema(schema, active = new Set()) {
   if ('contains' in schema) admitSchema(schema.contains, active);
   for (const child of Object.values(schema.properties ?? {})) admitSchema(child, active);
   for (const keyword of ['allOf','oneOf']) if (keyword in schema) {
-    if (!Array.isArray(schema[keyword])) fail('unsupported-judgment-schema');
+    if (!Array.isArray(schema[keyword]) || !schema[keyword].length) fail('unsupported-judgment-schema');
     for (const child of schema[keyword]) admitSchema(child, active);
   }
   for (const keyword of ['if','then']) if (keyword in schema) admitSchema(schema[keyword], active);
@@ -67,7 +74,7 @@ function schemaValid(value, schema) {
   if (schema.enum && !schema.enum.some((candidate) => schemaEqual(value, candidate))) return false;
   if (schema.type && !schemaTypesMatch(value, Array.isArray(schema.type) ? schema.type : [schema.type])) return false;
   if (typeof value === 'number' && schema.minimum !== undefined && value < schema.minimum) return false;
-  if (typeof value === 'string' && ((schema.minLength && value.length < schema.minLength) || (schema.pattern && !new RegExp(schema.pattern, 'u').test(value)))) return false;
+  if (typeof value === 'string' && ((schema.minLength && [...value].length < schema.minLength) || (schema.pattern && !new RegExp(schema.pattern, 'u').test(value)))) return false;
   if (Array.isArray(value)) {
     if ((schema.minItems !== undefined && value.length < schema.minItems) || (schema.maxItems !== undefined && value.length > schema.maxItems)) return false;
     if ('items' in schema && value.some((item) => !schemaValid(item, schema.items))) return false;

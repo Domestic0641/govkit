@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
-import { chmod, lstat, mkdir, open, readFile, realpath, rename, stat, unlink, writeFile } from 'node:fs/promises';
+import { open, readFile, stat, unlink } from 'node:fs/promises';
 import { tmpdir, userInfo } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import process from 'node:process';
 import { validateBinding, validateRecord } from './contracts.mjs';
+import { atomicPrivateWrite, privateDirectory, privateFile } from './safe-files.mjs';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
 const unusableRecordCodes = new Set(['record-invalid','frame-invalid','observation-invalid','compatibility-invalid','session-status-incomplete','session-status-invalid','confirmation-result-invalid','confirmation-context-invalid']);
@@ -16,27 +17,16 @@ export function runtimeRoot(env = process.env) {
 }
 export function sessionPath(binding, env = process.env) { return join(runtimeRoot(env), `${bindingKey(binding)}.json`); }
 
-async function safeDirectory(path) {
-  const parent = dirname(path);
-  try { await lstat(parent); } catch (error) { if (error.code !== 'ENOENT') throw error; await mkdir(parent, { mode: 0o700 }); }
-  await mkdir(path, { mode: 0o700 }).catch((error) => { if (error.code !== 'EEXIST') throw error; });
-  for (const candidate of [parent, path]) {
-    const info = await lstat(candidate); if (!info.isDirectory() || info.isSymbolicLink() || (info.mode & 0o077) !== 0 || (process.getuid && info.uid !== process.getuid())) throw coded('unsafe-session-directory');
-  }
-  const info = await lstat(path); if (!info.isDirectory() || info.isSymbolicLink() || (info.mode & 0o077) !== 0 || (process.getuid && info.uid !== process.getuid())) throw coded('unsafe-session-directory');
-  const actual = await realpath(path); if (actual !== path) throw coded('unsafe-session-path');
-}
-
 async function readExisting(path) {
   try {
-    const info = await lstat(path); if (!info.isFile() || info.isSymbolicLink() || (info.mode & 0o077) !== 0 || (process.getuid && info.uid !== process.getuid())) throw coded('unsafe-session-file');
+    await privateFile(path);
     return validateRecord(JSON.parse(await readFile(path, 'utf8')));
   } catch (error) { if (error.code === 'ENOENT') return null; if (error instanceof SyntaxError) throw coded('malformed-session-state'); throw error; }
 }
 
 export async function retrieveSession(binding, env = process.env) {
   if (!binding.user || !binding.repository || !binding.worktree || !binding.codexThread || !binding.paseoAgent) return { status: 'unsupported', diagnostic: 'complete Codex-through-Paseo binding required', record: null };
-  const path = sessionPath(binding, env); await safeDirectory(dirname(path));
+  const path = sessionPath(binding, env); await privateDirectory(dirname(path), 'unsafe-session-directory');
   let record;
   try { record = await readExisting(path); }
   catch (error) {
@@ -57,7 +47,7 @@ export async function inspectSessionRecord(path, expectedBinding) {
 
 export async function compareAndSwapSession({ binding, expectedRevision, record, env = process.env }) {
   validateBinding(binding); validateRecord(record); if (JSON.stringify(record.binding) !== JSON.stringify(binding)) throw coded('wrong-session');
-  const path = sessionPath(binding, env); await safeDirectory(dirname(path)); const lockPath = `${path}.lock`; let lock;
+  const path = sessionPath(binding, env); await privateDirectory(dirname(path), 'unsafe-session-directory'); const lockPath = `${path}.lock`; let lock;
   try { lock = await open(lockPath, 'wx', 0o600); } catch (error) { if (error.code === 'EEXIST') throw coded('session-update-in-progress'); throw error; }
   try {
     let prior;
@@ -71,9 +61,7 @@ export async function compareAndSwapSession({ binding, expectedRevision, record,
     if (retry) return { status: 'exact-retry', revision: actual, path, record: prior };
     if (actual !== expectedRevision) throw coded('stale-session-revision');
     if (record.revision !== expectedRevision + 1) throw coded('next-session-revision-required');
-    const temporary = `${path}.${process.pid}.tmp`;
-    await writeFile(temporary, `${JSON.stringify(record, null, 2)}\n`, { mode: 0o600, flag: 'wx' }); await chmod(temporary, 0o600);
-    await rename(temporary, path);
+    await atomicPrivateWrite(dirname(path), path, `${JSON.stringify(record, null, 2)}\n`);
     const mode = (await stat(path)).mode & 0o777; if (mode !== 0o600) throw coded('unsafe-session-file');
     return { status: 'updated', revision: record.revision, path, record };
   } finally { await lock.close(); await unlink(lockPath).catch(() => {}); }
