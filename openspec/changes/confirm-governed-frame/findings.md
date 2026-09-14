@@ -977,3 +977,29 @@ with “Please proceed.” The authorized sequence is Change Update -> Plan Revi
 -> Change Execute -> originating Change Review. It grants no Human Acceptance,
 completion, archive, publication, roadmap advancement, or restoration of the
 ordinary confirmed-frame path.
+
+## Bounded Plan Review after F3 clarification
+
+Change Update returned corrected plan checkpoint `5e41147955401f79ade9453a1b46eb2c27b4d3c1`
+from Stage 2 checkpoint `bc52e3f53eb20a277f27a198509ecf4d12f637b3`.
+Automatic Preflight classified the correction as bounded Verification in the
+presiding context; no fresh-context reviewer was dispatched.
+
+The corrected plan is stable. Design, the `agent-action-runtime` delta, and
+tasks now agree that each packet always transports one copy of the bounded
+owner-override and clear-communication rule units, preserves and validates
+their applicability conditions, applies them only when those conditions hold,
+and binds condition changes into packet identity. The plan explicitly excludes
+a semantic pre-confirmation router. Tasks 10.1, 10.2, 10.5, and 10.6 are open
+and cover the accepted correction batch without reopening ECR-03 or ECR-04.
+
+The simpler implementation-only wording would leave the earlier plan
+ambiguity unresolved. The retained design paragraph, requirement scenarios,
+and task changes are the smallest complete planning surfaces needed to make
+the protected interpretation testable. No proposal, roadmap, dependency,
+architecture, permission, safety-mode, or Human Acceptance change is needed.
+
+The stable plan returns to the owner-authorized sequence: Change Execute ->
+originating Change Review. Execution must preserve `693f71f8` and this reviewed
+plan lineage, modify only the reopened correction surfaces and directly
+dependent evidence, and keep HA1–HA3 closed.

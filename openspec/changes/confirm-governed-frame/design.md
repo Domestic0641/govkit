@@ -418,8 +418,12 @@ The packet begins with a compact imperative procedure, then includes the
 applicable canonical Governance instruction unit, selected facts, prior frame,
 required shared-rule text, and one submission contract. Mechanical facts are
 referenced by stable identity from the instructions. Each rule retains source
-identity and applicability; the assembler includes each applicable source once
-and does not recursively import irrelevant linked documents.
+identity and applicability. The packet always carries one copy of the bounded
+owner-override and clear-communication units. Their declared conditions govern
+when the agent applies them. The assembler validates those conditions and
+binds them into packet identity, so changing only a condition makes an issued
+packet stale. It does not recursively import irrelevant linked documents or
+introduce a semantic pre-confirmation router.
 
 Confirmation uses the two stages defined above: mechanical discovery always
 produces the complete file-backed packet, and semantic confirmation always

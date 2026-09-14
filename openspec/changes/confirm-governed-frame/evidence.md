@@ -1267,3 +1267,26 @@ their prior scoped support; AE5 remains supported as supplied evidence within
 the reported structural and integration conditions. Normal owning records
 preserve the external packet's useful reasoning, so no separate source packet
 is retained.
+
+## Bounded Plan Review evidence after F3 clarification
+
+- Review baseline: `bc52e3f53eb20a277f27a198509ecf4d12f637b3`.
+- Update checkpoint: `5e41147955401f79ade9453a1b46eb2c27b4d3c1`.
+- Changed plan paths: `design.md`, `specs/agent-action-runtime/spec.md`, and
+  `tasks.md`.
+- Coverage: bounded Verification; context-integrated Stage 1.
+- OpenSpec 1.8.0 Status reports all four planning artifacts complete and 58/62
+  tasks complete after reopening 10.1, 10.2, 10.5, and 10.6.
+- Strict OpenSpec validation and `git diff --check` pass.
+
+Archive applicability was checked against the OpenSpec delta inventory. The
+changed `Complete packet content is YAML-owned and file-backed` requirement is
+an `ADDED` requirement with no accepted-spec counterpart. Its existing
+assembly scenario remains present, and the correction adds bounded-rule
+transport and applicability-only staleness scenarios. No accepted scenario is
+silently omitted or replaced.
+
+Direct comparison found the design, delta, and tasks coherent with the
+owner-approved always-transport/conditionally-apply interpretation. Roadmap
+Item 1 still calls for one bounded reliable frame-confirmation foundation and
+retains the same sequence and boundaries. No new Plan Review finding remains.

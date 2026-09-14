@@ -285,12 +285,25 @@ section, and end with a unique completion marker.
 
 The YAML SHALL also own the section order, required decision modes, failure
 route, fact selections, and bounded canonical rule selections. The runtime SHALL
-include each selected rule's actual verified text once and SHALL write the
-complete packet only to the private file transport defined above.
+always include the bounded owner-override and clear-communication rules once,
+carry and validate each rule's declared applicability condition, use that
+condition to govern application, and bind it into packet identity. A change to
+the applicability condition SHALL invalidate an issued packet even when its
+text, path, and anchors are unchanged. The runtime SHALL write the complete
+packet only to the private file transport defined above and SHALL NOT add a
+semantic pre-confirmation rule router.
 
 #### Scenario: YAML packet definition is assembled
 - **WHEN** retrieval loads a valid action definition
 - **THEN** the file contains every declared section in order, the selected verified rule text, and the completion marker
+
+#### Scenario: Bounded conditional rule is transported
+- **WHEN** retrieval assembles a packet and neither conditional rule is currently triggered
+- **THEN** the packet contains each bounded rule once with its validated applicability condition, and the agent applies the rule only when that condition holds
+
+#### Scenario: Rule applicability changes after packet issue
+- **WHEN** a selected rule's applicability condition changes without changing its text, path, or anchors
+- **THEN** the packet identity changes and submission under the earlier identity is refused as stale
 
 ### Requirement: Configured audit mode preserves a temporary inspectable trace
 
