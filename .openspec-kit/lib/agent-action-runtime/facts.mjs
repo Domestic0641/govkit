@@ -8,6 +8,8 @@ import { observeProduction } from '../governance-qualification/suppliers.mjs';
 function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
 function gitLines(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, '').split(/\r?\n/u).filter(Boolean); }
 function object(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
+function text(value) { return typeof value === 'string' && value.length > 0; }
+function integer(value) { return Number.isInteger(value) && value >= 0; }
 const validators = {
     'repository.identity': (value) => typeof value === 'string' && value.startsWith('/'),
     'worktree.identity': (value) => typeof value === 'string' && value.startsWith('/'),
@@ -17,9 +19,12 @@ const validators = {
     'runtime.codex-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status),
     'session.binding': (value) => object(value) && ['repository','worktree','codexThread','paseoAgent'].every((key) => key in value),
     'checkpoint.frame': (value) => object(value) && ['fact','absent','error'].includes(value.status) && (value.status === 'fact' ? typeof value.value === 'string' : value.value === null),
-    'openspec.runtime': (value) => value === null || object(value), 'openspec.health': (value) => value === null || object(value),
-    'openspec.schema': (value) => object(value), 'change.identity': (value) => object(value),
-    'plan.artifacts': (value) => value === null || Array.isArray(value), 'plan.progress': (value) => value === null || object(value),
+    'openspec.runtime': (value) => object(value) && text(value.executable) && text(value.version),
+    'openspec.health': (value) => object(value),
+    'openspec.schema': (value) => object(value) && ['identity','source','preflight','status','apply'].every((key) => text(value[key])) && value.identity === value.preflight && value.identity === value.status && value.identity === value.apply,
+    'change.identity': (value) => object(value) && ['requested','identity','root','status','apply'].every((key) => text(value[key])) && value.root.startsWith('/') && value.requested === value.identity && value.identity === value.status && value.identity === value.apply,
+    'plan.artifacts': (value) => Array.isArray(value) && value.every((item) => object(item) && text(item.id) && text(item.outputPath) && text(item.status) && Array.isArray(item.requires)),
+    'plan.progress': (value) => object(value) && integer(value.total) && integer(value.complete) && integer(value.remaining) && value.total === value.complete + value.remaining,
   };
 const always = () => true;
 const openspecTarget = ({ change }) => Boolean(change);
@@ -87,14 +92,30 @@ export function validateFactValue(id, value) {
   if (!valid || !valid(value)) throw Object.assign(new Error(`fact-value-invalid:${id}`), { code: 'fact-value-invalid', fact: id });
   return value;
 }
-export async function observeFrameFacts(root = process.cwd(), env = process.env) {
+export function factValueIsFresh(id, previousDependencies, currentDependencies) {
+  const registered = factRegistry.get(id);
+  if (!registered) throw Object.assign(new Error(`fact-value-invalid:${id}`), { code: 'fact-value-invalid', fact: id });
+  return registered.freshnessHandler({
+    bindingChanged: JSON.stringify(previousDependencies) !== JSON.stringify(currentDependencies),
+    headChanged: previousDependencies?.head !== currentDependencies?.head,
+  });
+}
+export async function observeFrameFacts(root = process.cwd(), env = process.env, collectors = {}) {
   const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
-  const repository = git(root, ['rev-parse','--show-toplevel']);
-  const worktree = await realpath(repository);
-  const head = git(root, ['rev-parse','HEAD']);
-  const branch = git(root, ['branch','--show-current']);
-  const changes = gitLines(root, ['status','--porcelain=v1','--untracked-files=all']);
+  const collect = async (id, fallback) => {
+    try { return await (collectors[id] ?? fallback)(); }
+    catch (cause) {
+      const registered = factRegistry.get(id); const error = Object.assign(new Error(`fact-supplier-failed:${id}`), { code: 'fact-supplier-failed', fact: id, cause });
+      error.failureResult = registered.failureHandler([{ supplier: registered.supplier, diagnostic: cause.code ?? cause.message }]);
+      throw error;
+    }
+  };
+  const repository = await collect('repository.identity', () => git(root, ['rev-parse','--show-toplevel']));
+  const worktree = await collect('worktree.identity', () => realpath(repository));
+  const head = await collect('git.head', () => git(root, ['rev-parse','HEAD']));
+  const branch = await collect('git.branch', () => git(root, ['branch','--show-current']));
+  const changes = await collect('git.changes', () => gitLines(root, ['status','--porcelain=v1','--untracked-files=all']));
   let checkpoint = { status: 'absent', value: null };
   const snapshotRead = spawnSync('git', ['-C', root, 'show', `${head}:.osgk/governed-frame.yaml`], { encoding: 'utf8' });
   if (snapshotRead.status === 0) checkpoint = { status: 'fact', value: snapshotRead.stdout };
@@ -134,9 +155,11 @@ export async function observeTargetFacts(root, change, productionObserver = obse
     const registered = validateFactDefinition(definition); const value = registered.projector({ observed, change });
     const supplierResults = { 'osgk-preflight': [observed.preflight], openspec: [observed.status, observed.apply], 'openspec-status': [observed.status], 'openspec-apply': [observed.apply] };
     const failed = (supplierResults[definition.supplier] ?? []).filter((result) => result && result.status !== 0);
-    const failureResult = failed.length ? registered.failureHandler(failed.map(({ supplier, status, raw }) => ({ supplier, status, diagnostic: raw })).slice(0, 3)) : null;
-    if (!failureResult) validateFactValue(definition.id, value);
-    registered.freshnessHandler({ invocation: true });
+    let failureResult = failed.length ? registered.failureHandler(failed.map(({ supplier, status, raw }) => ({ supplier, status, diagnostic: raw })).slice(0, 3)) : null;
+    if (!failureResult) {
+      try { validateFactValue(definition.id, value); }
+      catch (error) { failureResult = registered.failureHandler([{ supplier: definition.supplier, status: 0, diagnostic: error.code ?? error.message }]); }
+    }
     return { schema: 'osgk-observation/v1', definition: definition.id, value: failureResult ? null : value, ...registered.provenance({ definition }), freshness: definition.freshness, failure: definition.failure, applicability: definition.applicability, observedAt, dependencies: { change }, limitation: definition.limitation, ...(failureResult ? { failureResult } : {}) };
   });
 }

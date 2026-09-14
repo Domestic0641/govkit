@@ -1290,3 +1290,47 @@ Direct comparison found the design, delta, and tasks coherent with the
 owner-approved always-transport/conditionally-apply interpretation. Roadmap
 Item 1 still calls for one bounded reliable frame-confirmation foundation and
 retains the same sequence and boundaries. No new Plan Review finding remains.
+
+## F1–F4 correction execution after 6b6b336e
+
+The correction stays within the finite runtime and reviewed Item 1 architecture.
+
+- **F1 / ECR-01:** Target fact validators now enforce the declared structured
+  values. Successful but contradictory change or schema identities produce the
+  registered typed conflict; malformed successful results produce the affected
+  fact's declared failure result. Base supplier exceptions carry their
+  registered failure class. Context assembly now rejects reuse when the
+  registered session-, HEAD-, or invocation-bound freshness policy requires a
+  new observation.
+- **F2 / ECR-02:** `validateJudgment()` now evaluates the repository's admitted
+  public JSON Schema closure before semantic processing. The schema validates
+  each replacement section against its owning frame contract, requires exactly
+  one decision per section, requires compatibility for resolved submissions,
+  and rejects non-object sequence items and empty action IDs. Authority,
+  context agreement, and staleness remain separate semantic checks.
+- **F3 / ECR-05:** Every canonical rule object now carries its validated
+  applicability condition. The two bounded conditional rule texts remain
+  present once in every packet, and applicability contributes to context
+  identity. Unsupported applicability values fail loading; changing only an
+  applicability condition changes the digest and makes the earlier packet
+  stale. No semantic pre-confirmation router was added.
+- **F4 / ECR-06:** Tasks 10.1, 10.2, 10.5, and 10.6 are complete against the
+  corrected implementation and focused proof. ECR-03 and ECR-04 remain
+  unchanged and supported. AE1 and AE2 are supported within the deterministic
+  cases below; AE3–AE5 retain their prior scoped evidence.
+
+The focused runtime and catalog suites pass 33/33, including successful source
+conflicts, malformed success, base failure classification, freshness reuse,
+empty action IDs, invalid compatibility sequences, duplicate/missing sections,
+missing compatibility, unconditional bounded-rule transport, unsupported rule
+applicability, applicability-only digest changes, and public rejection before
+session mutation. `./osgk-test` passes 19/19, and `./osgk-test --integration`
+passes 114/114. Generated-catalog check mode, strict OpenSpec validation, and
+`git diff --check` pass.
+
+The runtime guide received a same-context rewrite covering typed failure,
+freshness reuse, rule transport/applicability, packet identity, and judgment
+schema validation. The rewrite retains privacy, authority, safety, recovery,
+and Human Acceptance boundaries. HA1–HA3 remain pending; no owner acceptance,
+ordinary-path restoration, completion, archive, publication, or roadmap
+advancement is inferred.

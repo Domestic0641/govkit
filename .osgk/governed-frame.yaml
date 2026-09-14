@@ -11,6 +11,12 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/design.md"
   - action: "plan-review"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-review"
+    path: "openspec/changes/confirm-governed-frame/findings.md"
+  - action: "change-update"
+    path: "openspec/changes/confirm-governed-frame/specs/agent-action-runtime/spec.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
 frame:
   authority:
     permission: "bounded-mutation"
@@ -20,8 +26,10 @@ frame:
       - "owner direction: execute"
       - "owner-supplied ECR external review of 54718001c6ff74600b9ccad0e900d5b5dc55667a"
       - "owner direction: approve record incorporation and consolidated ECR correction batch"
+      - "owner-supplied F1-F4 external review of 693f71f87b443f81922cd3ffe203696769f640c1"
+      - "owner direction: Please proceed"
     scope:
-      - "review records and checkpoint snapshot for ECR-01 through ECR-06, followed by the approved within-plan runtime, schema, fact registry, rule composition, documentation, tests, tasks, evidence, and snapshot correction"
+      - "F1-F4 review records, approved plan clarification, runtime fact and judgment corrections, canonical rule applicability, documentation, focused tests, tasks, evidence, and checkpoint snapshot"
     sequence:
       - action: "change-review"
         retainedGate: true
@@ -37,7 +45,7 @@ frame:
   validity:
     dependencies:
       - kind: "reviewed-plan"
-        value: "d1cf21f2febac96f81b9a2e5f7d642cddec341e9"
+        value: "6b6b336ee148c57a2f669a7b044204d28db897f7"
       - kind: "reviewed-plan-source"
         value: "2b704c5de2e233c861eed6b570be773e193213e9"
       - kind: "prior-reviewed-plan"
@@ -45,9 +53,9 @@ frame:
       - kind: "reviewed-delivery"
         value: "7f6828208f27171176fbdcd96a8fc70a2572a512"
       - kind: "externally-reviewed-delivery"
-        value: "54718001c6ff74600b9ccad0e900d5b5dc55667a"
+        value: "693f71f87b443f81922cd3ffe203696769f640c1"
       - kind: "correction-source-review"
-        value: "8b2b65d3c0af47afdc86086404039ac12d47c775"
+        value: "bc52e3f53eb20a277f27a198509ecf4d12f637b3"
       - kind: "source-review"
         value: "6725ca91711a32ae964d7bff92c4c5b789dda5da"
       - kind: "branch"

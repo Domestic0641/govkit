@@ -2,7 +2,7 @@ import { readFile, realpath } from 'node:fs/promises';
 import { dirname, resolve, relative, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
-import { validateFactDefinition, validateFactValue, supplierImplementations } from './facts.mjs';
+import { factValueIsFresh, validateFactDefinition, validateFactValue, supplierImplementations } from './facts.mjs';
 
 const ACTION_KEYS = new Set(['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes']);
 const LIST_KEYS = new Set(['facts','rules','contextOrder','permittedEffects','procedure','frameSections','decisionModes']);
@@ -12,6 +12,7 @@ const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonic
 const FRESHNESS = new Set(['session-binding','every-confirmation','head-bound','invocation']);
 const FAILURES = new Set(['unknown','blocker','unsupported','qualified-absence','conflict']);
 const APPLICABILITY = new Set(['always','openspec-target','openspec-change']);
+const RULE_APPLICABILITY = new Set(['always','owner-override-triggered','substantial-communication-triggered']);
 const REQUIRED_RULES = ['governance.frame-definition','governance.frame-and-route','governance.owner-overrides','governance.clear-communication'];
 const REQUIRED_CORE_UNITS = Array.from({ length: 10 }, (_, index) => `### ${index + 1}.`);
 
@@ -86,12 +87,13 @@ export async function loadAction(root, id = 'governance.confirm-frame') {
   for (const id2 of action.rules) {
     const rule = ruleMap.get(id2); if (!rule) throw new Error('unknown-canonical-rule');
     const sourcePath = await containedFile(root, rule.path); const content = await readFile(sourcePath, 'utf8');
-    if (!rule.applicability || !rule.endAnchor || !content.includes(rule.anchor) || (rule.endAnchor !== 'EOF' && !content.includes(rule.endAnchor))) throw new Error('canonical-rule-anchor-missing');
+    if (!RULE_APPLICABILITY.has(rule.applicability)) throw new Error(`unsupported-rule-applicability:${id2}`);
+    if (!rule.endAnchor || !content.includes(rule.anchor) || (rule.endAnchor !== 'EOF' && !content.includes(rule.endAnchor))) throw new Error('canonical-rule-anchor-missing');
     const start = content.indexOf(rule.anchor); const end = rule.endAnchor === 'EOF' ? content.length : content.indexOf(rule.endAnchor, start + rule.anchor.length);
     if (end <= start) throw new Error('canonical-rule-boundary-invalid');
     const text = content.slice(start, end).trim();
     if (id2 === 'governance.frame-and-route' && REQUIRED_CORE_UNITS.some((unit) => text.split(unit).length !== 2)) throw new Error('canonical-rule-inventory-invalid');
-    canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, endAnchor: rule.endAnchor, sha256: createHash('sha256').update(text).digest('hex'), text });
+    canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, endAnchor: rule.endAnchor, applicability: rule.applicability, sha256: createHash('sha256').update(text).digest('hex'), text });
   }
   return { action, catalog, canonicalRules, source: await realpath(path) };
 }
@@ -107,6 +109,8 @@ export async function assembleContext({ root, priorRecord = null, observations, 
     if (observation.failureResult) {
       if (observation.value !== null || observation.failureResult.kind !== definition.failure) throw new Error('observation-failure-mismatch');
     } else validateFactValue(observation.definition, observation.value);
+    const previous = priorRecord?.observations?.find(({ definition: id }) => id === observation.definition);
+    if (previous && previous.observedAt === observation.observedAt && !factValueIsFresh(observation.definition, previous.dependencies, observation.dependencies)) throw new Error(`stale-fact-observation:${observation.definition}`);
   }
   const submission = { interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: loaded.action.frameSections, decisions: loaded.action.decisionModes };
   const schemaPaths = ['.openspec-kit/config/agent-actions/schemas/record.schema.json', '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json', '.openspec-kit/config/agent-actions/schemas/judgment.schema.json'];

@@ -26,9 +26,21 @@
         "allOf": [
           { "if": { "properties": { "decision": { "const": "retain" } } }, "then": { "required": ["rationale"] } },
           { "if": { "properties": { "decision": { "const": "replace" } } }, "then": { "required": ["value"] } },
-          { "if": { "properties": { "decision": { "const": "unresolved" } } }, "then": { "required": ["rationale", "ownerDecision"] } }
+          { "if": { "properties": { "decision": { "const": "unresolved" } } }, "then": { "required": ["rationale", "ownerDecision"] } },
+          { "if": { "properties": { "section": { "const": "target" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "type": "string", "minLength": 1 } } } },
+          { "if": { "properties": { "section": { "const": "currentAction" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "type": "object", "required": ["status", "id"], "properties": { "status": { "enum": ["candidate", "admitted", "active", "complete", "unresolved"] }, "id": { "type": "string", "minLength": 1 } }, "additionalProperties": false } } } },
+          { "if": { "properties": { "section": { "const": "authority" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "$ref": "authority.schema.json" } } } },
+          { "if": { "properties": { "section": { "const": "relationships" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "type": "array", "items": { "$ref": "relationship.schema.json" } } } } },
+          { "if": { "properties": { "section": { "const": "validity" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "$ref": "validity.schema.json" } } } }
         ]
-      }
+      },
+      "allOf": [
+        { "contains": { "type": "object", "properties": { "section": { "const": "target" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "type": "object", "properties": { "section": { "const": "currentAction" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "type": "object", "properties": { "section": { "const": "authority" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "type": "object", "properties": { "section": { "const": "relationships" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "type": "object", "properties": { "section": { "const": "validity" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 }
+      ]
     },
     "outcome": { "enum": ["inherited", "requalified", "unresolved"] },
     "sourceRevision": { "type": "integer", "minimum": 0 },
@@ -38,5 +50,8 @@
     "compatibility": { "$ref": "compatibility.schema.json" },
     "sessionStatus": { "$ref": "session-status.schema.json" },
     "contradictions": { "type": "array", "items": { "type": "string" } }
-  }
+  },
+  "allOf": [
+    { "if": { "properties": { "outcome": { "enum": ["inherited", "requalified"] } }, "required": ["outcome"] }, "then": { "required": ["compatibility"] } }
+  ]
 }

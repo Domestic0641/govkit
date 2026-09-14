@@ -1,6 +1,9 @@
 const FRAME = 'osgk-governed-frame/v1';
 const RESULT = 'osgk-frame-confirmation-result/v1';
 const RECORD = 'osgk-governed-frame-record/v1';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const schemaMap = Object.fromEntries(['judgment','governed-frame','authority','relationship','validity','compatibility','session-status'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
 
 function fail(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); throw error; }
 function object(value, code) { if (!value || typeof value !== 'object' || Array.isArray(value)) fail(code); return value; }
@@ -10,6 +13,32 @@ function keys(value, required, code, optional = []) {
   if (required.some((key) => !(key in value)) || Object.keys(value).some((key) => !required.includes(key) && !optional.includes(key))) fail(code);
 }
 function text(value, code) { if (typeof value !== 'string' || !value.length) fail(code); }
+function schemaType(value) { if (value === null) return 'null'; if (Array.isArray(value)) return 'array'; if (Number.isInteger(value)) return 'integer'; return typeof value === 'object' ? 'object' : typeof value; }
+function schemaValid(value, schema) {
+  if (schema.$ref) return schemaValid(value, schemaMap[schema.$ref.replace('.schema.json', '')]);
+  if (schema.const !== undefined && value !== schema.const) return false;
+  if (schema.enum && !schema.enum.includes(value)) return false;
+  if (schema.type && !(Array.isArray(schema.type) ? schema.type : [schema.type]).includes(schemaType(value))) return false;
+  if (typeof value === 'number' && schema.minimum !== undefined && value < schema.minimum) return false;
+  if (typeof value === 'string' && ((schema.minLength && value.length < schema.minLength) || (schema.pattern && !new RegExp(schema.pattern, 'u').test(value)))) return false;
+  if (Array.isArray(value)) {
+    if ((schema.minItems !== undefined && value.length < schema.minItems) || (schema.maxItems !== undefined && value.length > schema.maxItems)) return false;
+    if (schema.items && value.some((item) => !schemaValid(item, schema.items))) return false;
+    if (schema.contains) {
+      const count = value.filter((item) => schemaValid(item, schema.contains)).length;
+      if (count < (schema.minContains ?? 1) || (schema.maxContains !== undefined && count > schema.maxContains)) return false;
+    }
+  }
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    if (schema.required?.some((key) => !(key in value))) return false;
+    if (schema.additionalProperties === false && Object.keys(value).some((key) => !(key in (schema.properties ?? {})))) return false;
+    for (const [key, child] of Object.entries(schema.properties ?? {})) if (key in value && !schemaValid(value[key], child)) return false;
+  }
+  if (schema.allOf?.some((item) => !schemaValid(value, item))) return false;
+  if (schema.oneOf && schema.oneOf.filter((item) => schemaValid(value, item)).length !== 1) return false;
+  if (schema.if && schemaValid(value, schema.if) && schema.then && !schemaValid(value, schema.then)) return false;
+  return true;
+}
 export function validateBinding(binding) {
   keys(binding, ['user','repository','worktree','codexThread','paseoAgent'], 'binding-invalid');
   for (const value of Object.values(binding)) text(value, 'binding-invalid');
@@ -40,6 +69,7 @@ export function validateObservation(value) {
 }
 
 export function validateJudgment(value) {
+  if (!schemaValid(value, schemaMap.judgment)) fail('judgment-schema-invalid');
   keys(value, ['classification','packet','sections','outcome','sourceRevision','contextDigest','rationale','sessionStatus'], 'judgment-schema-invalid', ['frame','compatibility','contradictions']);
   if (value.classification !== 'build-change' || !['inherited','requalified','unresolved'].includes(value.outcome) || !Number.isInteger(value.sourceRevision) || value.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(value.contextDigest)) fail('judgment-schema-invalid');
   text(value.rationale, 'judgment-schema-invalid');
@@ -73,7 +103,7 @@ export function validateFrame(frame) {
   keys(frame, ['schema','target','currentAction','authority','relationships','validity'], 'frame-invalid');
   keys(frame.currentAction, ['id','status'], 'action-state-invalid');
   if (frame.schema !== FRAME || typeof frame.target !== 'string' || !frame.target || !frame.currentAction) fail('frame-invalid');
-  if (!['candidate','admitted','active','complete','unresolved'].includes(frame.currentAction.status) || typeof frame.currentAction.id !== 'string') fail('action-state-invalid');
+  if (!['candidate','admitted','active','complete','unresolved'].includes(frame.currentAction.status) || typeof frame.currentAction.id !== 'string' || !frame.currentAction.id) fail('action-state-invalid');
   keys(frame.authority, ['permission','scope','sequence','provenance'], 'authority-invalid'); strings(frame.authority.scope, 'authority-scope-invalid'); strings(frame.authority.provenance, 'authority-provenance-invalid');
   if (!['read-only','bounded-mutation','exact-correction','none','unresolved'].includes(frame.authority.permission) || !Array.isArray(frame.authority.sequence)) fail('authority-invalid');
   if (['admitted','active'].includes(frame.currentAction.status) && ['none','unresolved'].includes(frame.authority.permission)) fail('action-permission-contradiction');
@@ -89,6 +119,7 @@ export function validateFrame(frame) {
   object(frame.validity, 'validity-invalid'); if (!Array.isArray(frame.validity.dependencies)) fail('validity-invalid');
   keys(frame.validity, ['dependencies'], 'validity-invalid');
   for (const dependency of frame.validity.dependencies) { object(dependency, 'validity-invalid'); if (!('kind' in dependency) || !('value' in dependency)) fail('validity-invalid'); }
+  if (!schemaValid(frame, schemaMap['governed-frame'])) fail('frame-invalid');
   return frame;
 }
 

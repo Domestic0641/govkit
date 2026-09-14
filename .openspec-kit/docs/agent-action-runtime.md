@@ -53,9 +53,12 @@ exact registered collector, selector, projector, validator, provenance,
 failure, freshness, and applicability contract. Startup rejects even another
 supported value when it is not the value registered for that fact, and rejects
 a supplier implementation path that differs from the collector. Applicability
-selects base facts and additional OpenSpec-target facts from the registry;
-unsuccessful selected suppliers produce the fact's declared typed failure
-instead of inferred semantic state.
+selects base facts and additional OpenSpec-target facts from the registry.
+Supplier errors, malformed successful results, and conflicting source
+identities produce the affected fact's declared failure result instead of
+invented semantic state. The registered freshness policy decides
+whether an earlier observation can be reused; invocation facts are always
+collected again.
 
 For an OpenSpec change, add `--change <name>` so the base repository/session
 observations are extended only with applicable change facts from their existing
@@ -66,18 +69,21 @@ already present in the conversation, inspect every declared packet section,
 make an explicit frame judgment, and ask the owner when uncertainty changes
 permission. The packet then supplies the prior frame, current facts, canonical
 rule identities, and one submission contract. Its bounded Governance units
-include the complete numbered frame procedure plus conditional owner-override
-and clear-communication rules. The submission identity binds the deterministic
-closure of every local schema referenced by its public record, result, and
-judgment schemas. Structural facts never decide authority, readiness, or
-inheritance.
+always include one copy of the complete numbered frame procedure, owner
+overrides, and clear communication. Each rule carries its applicability
+condition, which governs when the agent applies it and forms part of packet
+identity. The submission identity also binds the deterministic closure of every
+local schema referenced by its public record, result, and judgment schemas.
+Structural facts never decide authority, readiness, or inheritance.
 
 Every exact packet is written atomically inside the private session boundary.
 The response returns only its bound file descriptor, ordered manifest,
 read-and-verify instruction, and expected completion marker. Read the complete
 file before judgment. Direct packet output and size thresholds are retired.
 
-Submit one JSON judgment through standard input or `--judgment <path>`.
+Submit one JSON judgment through standard input or `--judgment <path>`. The
+runtime validates the complete object and every replacement value against the
+public judgment schema closure before semantic processing.
 Inheritance requires a whole-frame applicability rationale; requalification
 supplies a complete affected frame, never a permissive patch. The response
 requires an explicit compatibility projection on every submission. It derives
