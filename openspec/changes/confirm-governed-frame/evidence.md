@@ -2001,3 +2001,143 @@ actual consumers, resolve the named proof-policy questions without changing
 protected meaning, and return an External Governed Work Packet. Local Stage 2
 retains applicability, disposition and correction routing. One ordinary
 same-named non-force publication is authorized solely to expose that checkpoint.
+
+## Frozen independent ER-09 specification for option A
+
+Source: owner-supplied External Governed Work Packet, `osgk-change-review`,
+independent ER-09 proof-specification challenge at
+`26d65411df07bf7d17536cf5920de714d800ec94`. Local Stage 2 inspected safe-files,
+session, packet and snapshot consumers at that exact clean HEAD. The five
+reported implementation gaps are present. The independent result is accepted
+as complete, bounded and implementable within the approved contract. Its PASS
+is specification evidence only. External model/process identity is unspecified.
+
+This account is frozen before production mutation. Normal owning records
+preserve the packet's complete useful meaning, so no separate source copy is
+needed. It supersedes unresolved policy questions in the earlier local
+assessment, not the accepted requirements. The source's ten parts follow.
+
+1. **Boundary and ancestors.** Before any relevant read, chmod, creation,
+   append, temporary write or replacement, qualify existing directory entries:
+   actual directory, no symlink (including inside-boundary aliases), resolved
+   path agreement and no untrusted write access. Non-sticky group-write and
+   other-write ancestors are unsafe. The established sticky system temporary
+   root is permitted; controlled private storage is current-user-owned and
+   private. The canonical project root is the snapshot anchor; descendants
+   cannot escape or alias through links. Cover safe, escaping/dangling links,
+   wrong type, group/other-write and sticky-root positive cases. Rejection must
+   preserve outside entries, bytes and modes. Reuse helper proof only after
+   inspecting that callers reach it before the relevant effect.
+2. **Private directories.** Check type, link, resolved path, current-user
+   ownership and no group/other access. Create missing qualified directories
+   as 0700. Existing owner-only narrower modes may normalize to 0700 after
+   qualification. Exposed or foreign directories are refused unchanged, not
+   chmodded into apparent safety. Ownership mismatch uses direct inspection
+   and an explicit limitation if it cannot be exercised without privilege.
+3. **Private files.** Session, packet and audit targets must be regular,
+   non-symlink, owner-controlled, reached through qualified ancestors and have
+   no group/other access. Safe owner-only narrower modes may normalize to
+   0600. Unsafe modes/ownership/type refuse unchanged. Actual read-only
+   inspection preserves missing files and parents; packet verification must
+   not call creating containment to discover absence. Verify normal reads,
+   allowed normalization, unsafe modes, final symlinks/types and preservation.
+4. **Project snapshots.** `.osgk` is an owned, resolved, non-symlink directory
+   without group/other write. Existing final targets must be owned regular
+   non-symlink files without group/other write. Readability is permitted.
+   Refuse escaping, inside-boundary and dangling target links, wrong types
+   and unsafe permissions before temporary creation, preserving entries and
+   outside state. Safe ordinary targets may replace atomically. Creation
+   requests 0644; a stricter umask is safe and does not justify widening access
+   with chmod. Verify absence/success, safe replacement, refusals, prior bytes
+   on pre-replacement failure and safe final type/location/owner/mode.
+5. **Temporary ownership.** Ownership starts only after exclusive creation
+   succeeds. Foreign file, symlink, directory or valid-looking temporary
+   entries survive EEXIST unchanged. Both private and snapshot writers must
+   clean only operation-owned temporaries on failure after acquisition. Verify
+   foreign file bytes/mode/inode, foreign link text/outside state, successful
+   cleanup and a faithful controlled post-acquisition failure if available.
+   Freezing Date.now with the actual PID can exercise private-name collisions;
+   no new harness or dependency is needed.
+6. **Session locks.** Missing lock may be acquired exclusively; any existing
+   type refuses and survives. Only an acquired lock is cleaned on success or
+   controlled failure. The existing finally is entered after acquisition and
+   preserves this boundary. Verify foreign file/link preservation, successful
+   CAS cleanup and stale-revision rejection after acquisition preserving the
+   record and removing the owned lock. One EEXIST branch can cover wrong types
+   by inspection. Crash-created stale locks/unlink failures remain an explicit
+   availability limit, not grounds for a service or lease protocol.
+7. **Packets.** Content-addressed targets are created when absent, reused only
+   when qualified bytes match, and refused unchanged on conflict. Existing
+   valid packets are not replaced by the consumer. Cover create/reuse/conflict,
+   final link/type/unsafe-mode refusals, missing-root verification without
+   creation and successful verification with only allowed mode normalization.
+   Consumer-level read and create checks are both required.
+8. **Audit.** Append follows qualified private-directory/file checks. Cover
+   absent creation, preserving the prefix of existing 0600 data, normalization
+   from safe owner-only modes, and link/type/mode/ancestor refusal unchanged.
+   Admitted append is not transactional: an OS failure may leave a partial
+   suffix and must be reported truthfully. ER-10 preserves an already accepted
+   revision or written snapshot path when subsequent audit fails. Reuse the
+   existing accepted-state/snapshot-plus-audit-failure checks; add no journal.
+9. **Permission repair.** Only safely identified private owner-only files or
+   directories may normalize owner bits. Never repair links, unresolved paths,
+   foreign ownership or group/other exposure. Legitimate normalization need
+   not roll back after later failure; it is not a permission transaction.
+   Project snapshots retain their separate public-file policy with no widening
+   chmod and unsafe write access refused.
+10. **Persistence points.** Session, packet and snapshot commit at atomic
+    rename, after final-target qualification. Before that point preserve prior
+    state and foreign entries; clean owned temporaries/locks. Afterward report
+    real persistence even if later audit fails. A created packet may remain
+    after retrieval-audit failure and grants no authority. Audit persists at
+    append with no partial-write rollback promise. Locks are ephemeral claims,
+    not semantic state.
+
+### Frozen minimum validation claims
+
+The following retain the external numbering. They are claims, not 23 mandatory
+test functions or a Cartesian-product framework. Broader state branches in the
+ten-part specification still apply; source reuse must name the common branch.
+
+1. Non-sticky group-write ancestor refuses before mutation.
+2. Sticky shared temporary root positive control.
+3. Safe private mode normalization after qualification.
+4. Unsafe private mode refusal unchanged.
+5. Private final symlink/wrong-type refusal.
+6. Foreign private temporary file/symlink collision preservation.
+7. Successful private operation leaves no temporary residue.
+8. Pre-existing session lock file preservation.
+9. Pre-existing lock symlink/outside preservation.
+10. Successful CAS cleans owned lock.
+11. Post-lock stale-revision failure preserves record and cleans owned lock.
+12. Packet verification with missing storage root creates nothing.
+13. Final packet symlink refuses without outside mutation.
+14. Normal packet create/reuse/conflict controls.
+15. Missing audit target creation/append.
+16. Audit final symlink and unsafe-private-mode refusal.
+17. Retained accepted-state/snapshot-plus-audit-failure controls.
+18. Existing snapshot target symlink refusal and preservation.
+19. Dangling snapshot symlink refusal.
+20. Snapshot wrong-type/unsafe-permission refusal.
+21. Safe ordinary snapshot replacement.
+22. Foreign snapshot temporary file/symlink collision preservation.
+23. Successful snapshot leaves no temporary residue.
+
+Inapplicable combinations and limits: audit has no rename temporary; snapshot
+has no lock; packets do not replace valid existing content; session retrieval
+may initialize runtime directories but inspectSessionRecord and packet
+verification do not. Git blob reads do not traverse working snapshot links.
+Audit configuration reading does not extend this into a general project-read
+policy. Hostile path races, crash/stale-lock recovery, arbitrary fault injection,
+Windows permission equivalence and transactional append are outside this proof.
+Ownership mismatch without safe nonprivileged fixtures remains inspected code
+and an explicit test limitation. No new storage framework, service, lock
+manager or transaction log is authorized.
+
+Stage 2 preserves unaffected WCR/FRESH conclusions and reopens only ER-09 and
+its direct task/AE dependencies. The existing option-A authority routes one
+Execute batch against this frozen oracle, then one independent whole-target
+review; another material deterministic defect in that review ends the attempt.
+The current record-only successor preserves 26d65411 and 750ce16d unchanged.
+Full-Governance fallback attributes this review through owning records; the
+inherited snapshot does not assert this review. HA1–HA3 remain closed.

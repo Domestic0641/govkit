@@ -1480,3 +1480,29 @@ architecture or roadmap change, the preauthorized Execute route does not apply;
 Stage 2 returns the result through Change Update and Plan Review, or Roadmap
 Develop as applicable. If the specification is incomplete or cannot remain
 bounded, implementation stays stopped and the owner chooses B or C.
+
+### Independent ER-09 specification accepted; terminal Execute admitted
+
+The owner returned the independent proof-specification packet inspected at
+`26d65411df07bf7d17536cf5920de714d800ec94`. Local HEAD matches; there is no
+delivery drift or overlap. Stage 2 accepts its specification result within the
+stated Linux/current-user, non-hostile-race scope. The packet is external
+advisory work, not an internally isolated review or proof of corrected code.
+
+All five inspected gaps are one ER-09 local correction: final snapshot target
+qualification; packet verification creating missing storage; private and
+snapshot writers deleting foreign temporary entries after exclusive-create
+failure; and omission of group-write rejection at non-sticky ancestors. Lock
+ownership is structurally sound and needs regression proof, not a new protocol.
+The frozen specification in evidence resolves private mode normalization,
+project snapshot permissions, temporary/lock ownership and append failure
+semantics without changing protected meaning. No Change Update, Plan Review
+or roadmap change is required. ER-09/FRESH-03/CR-FRESH-04 and directly dependent
+task/AE claims reopen; other WCR/FRESH conclusions retain their recorded limits.
+
+The owner's existing option-A approval now routes one coherent terminal Execute
+batch, including all applicable frozen proof claims. After delivery, obtain the
+single independent whole-target review. Another material deterministic defect
+in that review ends the attempt without another repair cycle. HA1–HA3 remain
+closed, full-Governance remains controlling and Item 1 remains Active. This
+specification acceptance is not delivery acceptance or restoration authority.
