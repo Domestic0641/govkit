@@ -1721,3 +1721,265 @@ The suite and local closure account establish delivery evidence only. They do
 not perform or substitute for the required fresh whole-target review. The
 frozen result is described only as: **correction delivered; pending independent
 whole-change review.**
+
+## CR-FRESH-04 — Local Stage 2 evidence
+
+### Entry, applicability and source preservation
+
+Run: `CR-FRESH-04-stage2`; workflow: human-entry `osgk-change-review`, local
+Stage 2; session: current owner conversation. The owner explicitly directed
+use of the existing `confirm-governed-frame` worktree after an initial workspace
+mismatch, then supplied the external packet again. The qualified worktree is
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame`, on
+`change/confirm-governed-frame`, with common Git directory
+`/home/ubuntu/Dev/openspec-governance-kit/.git`. NUL-delimited worktree discovery
+found exactly one matching branch/worktree. The working tree was clean and no
+merge, rebase, cherry-pick or revert was active.
+
+The actual reviewed HEAD is
+`38b5b4f2b4fad54a024793d73c6882a3fa116752`; its direct parent is
+`c46c9f129c1c4fb8e208c695bd1a71cdd924e7e7`. The earlier whole-target review
+checkpoint `6ebe7245fa225dc75e2d57bfc0295b54651732a7` and historical comparison
+boundary `ae5673a695e7f580589d7ff0ad2d5ad686ec4d18` retain the packet's roles;
+none is substituted for current HEAD. The supplied report attributes external
+publication to 38b5b4f2. This local review verifies the existing objects and
+lineage, not a fresh remote publication observation; no fetch or push is needed
+to preserve the already relied-upon identity.
+
+Provenance is `human`; external whole-target Stage 1 is reused as completed
+advisory work. This is not an internally isolated reviewer run. External model,
+reasoning setting and hidden process are not asserted. Local work fills the
+production-reproduction and presiding-disposition gap, without redispatch or a
+second fresh whole-target review. The external packet names its procedure,
+source checkpoint, scope, reasons, limits and local duties consistently.
+
+Coverage of the returned correction is `bounded`, while the required external
+challenge covers the **whole target**. Scope/effects are known from the 11-path
+c46c9f1 -> 38b5b4f2 diff: finite schema semantics, unresolved rendering,
+filesystem helpers/callers, tests, guide and lifecycle/checkpoint evidence.
+Risk concerns authority-adjacent state and deterministic filesystem refusal;
+complexity remains the existing finite runtime. Uncertainty is the completeness
+of filesystem proof and real-use value, not unidentified changed paths. Effects
+are reversible local source changes, with immutable checkpoint preservation.
+ER-09/AE3 completeness is invalidated; unaffected semantic/audit proofs remain
+applicable. Credible alternatives are terminal correction, plan narrowing and
+stop. Direct production reproduction can decide the finding, but cannot certify
+all consumers or prove the owner journey. This requires substantive challenge,
+not a test-total acceptance criterion.
+
+Source-preservation result: **normal owning records are sufficient; no separate
+packet copy is needed**. This section and the linked findings preserve the
+external material conclusions, counterexample and severity limit, successful
+correction assessments, failure-of-closure explanation, bounded architecture,
+roadmap and archive conclusions, AE/HA limits, all three alternatives and their
+trade-offs, convergence condition and required local duties. The external probe
+used rename semantics; the stronger local probe below calls the actual function.
+There is no material divergence in disposition. The source is the owner-supplied
+External Governed Work Packet bound to 38b5b4f2, labelled CR-FRESH-04.
+
+### Production reproduction and preserved controls
+
+Before running the disposable probe, the stated prediction was: production
+`writeSnapshot` returns success, replaces an escaping final-target symlink, and
+leaves the outside file unchanged. Refusal with the link preserved would
+contradict that report; failure before the write for unrelated setup reasons
+would be inconclusive. Conditions: Node v22.22.2 on Linux, ordinary current-user
+filesystem access, real `.osgk` directory, valid synthetic snapshot, no concurrent
+filesystem replacement. No real session or project snapshot is used.
+
+The local command was `node --input-type=module` with a stdin script importing
+`writeSnapshot` directly from
+`.openspec-kit/lib/agent-action-runtime/snapshot.mjs`. It used `mkdtemp` below the
+OS temporary directory; created `project/.osgk` with mode 0755; wrote an outside
+sentinel file with mode 0600; and symlinked `governed-frame.yaml` to it. The
+synthetic frame used schema `osgk-governed-frame/v1`, an active `change-review`
+action, read-only authority with empty scope/sequence, explicit probe provenance,
+empty relationships and dependencies. The snapshot used
+`osgk-governed-frame-snapshot/v1` and empty contribution records.
+
+It captured `lstat` and `readlink` before calling the production function, then
+asserted successful return, regular-file replacement and loss of the link. It
+compared outside bytes (`outside sentinel\n`), mode and inode before/after;
+all were identical (mode 0600). Directory enumeration contained only the final
+snapshot, with no temporary entry remaining. Assertions passed. A `finally`
+block removed only that probe's newly created temporary directory.
+
+Result: CR-FRESH-04 **supported within tested conditions**; the accepted ER-09
+unsafe-target refusal requirement is **contradicted**. No outside overwrite,
+privilege escalation, race resistance or universal filesystem claim follows.
+The observed changed directory entry is enough to reject full ER-09 closure.
+
+Existing controls were run sequentially with:
+
+```sh
+node --test --test-name-pattern='filesystem containment|snapshot|governed commit' tests/agent-action-runtime.test.mjs
+```
+
+All five selected tests passed: ancestor containment; audit failure after
+snapshot persistence; public snapshot success/exit audit; snapshot validation
+and attribution; and bounded Git association/failed-commit behavior. These
+controls preserve their specific claims while the new disposable counterexample
+exposes the missing target position. No regression test or production code was
+added during Review.
+
+### ER-09 proof reset assessment
+
+This is a requirement-derived assessment for the owner decision, not a new
+normative contract, permanent framework or claim that the combinations below
+have passed. The complete supported invariant is: for each session, packet,
+audit and snapshot operation, establish its allowed boundary, path type,
+resolved location, symlink status, ownership and applicable permissions before
+its first affected read or mutation; refuse unsafe paths and preserve the
+required prior state. Atomic replacement does not substitute for target
+qualification. The accepted private-storage and public-snapshot policies differ
+and must not be flattened into one permission value.
+
+Consumer coverage to specify independently before any terminal correction:
+
+| Consumer | Controlled root and intermediate paths | Final targets and effects | Current proof boundary |
+| --- | --- | --- | --- |
+| Session | Runtime base, user/session directory and every intervening directory | Record read/recovery; directory creation; allowed chmod; lock creation/removal; temporary write and CAS replacement | Shared directory/private-file/atomic helpers are used. Existing positive CAS and ancestor controls are reusable, not proof of every target state or lock failure. |
+| Packet | Runtime/session root, `packets`, binding directory and ancestors | Issued packet read/verification, creation and atomic replacement; permitted mode normalization | Existing packet identity/integrity and shared helpers remain useful. Final target and temporary-entry state must have direct expectations. |
+| Audit | Runtime/session root, audit directory and ancestors | Existing JSONL read where supported, file qualification, create/append; failure reported distinctly after accepted state or snapshot persistence | Ancestor and normal audit outcomes are supported. They do not establish every append target and partial-write boundary. |
+| Snapshot | Canonical project root, `.osgk` and any intervening path; distinguish approved root canonicalization from an unsafe descendant link | Production target qualification, render/reparse, exclusive temporary creation and rename/replacement; committed reads through Git versus working-file access | Directory link refusal and round trip are supported. Existing final-target symlink refusal is contradicted. Git blob reads do not traverse the working-tree link. |
+
+For **each** consumer, cross the applicable root, intermediate ancestor and
+final-target positions with these states and outcomes. Do not enumerate
+impossible combinations as artificial tests; record why they are inapplicable.
+
+- **Missing:** a read-only inspection does not fabricate content or a missing
+  file. Session initialization may create its qualified runtime directories
+  under its existing contract. A write creates only allowed directories/files,
+  after validating existing ancestors and containment. Distinguish absent from
+  inaccessible; an access error must not become permission to create/replace.
+- **Ordinary directory or file:** directory positions require directories;
+  record/packet/audit/snapshot targets require ordinary files. Wrong types,
+  including a directory at a file target, must be refused before affected
+  writing. Exercise both normal reads and successful writes as positive controls.
+- **Symlink:** inspect the directory entry rather than relying on a following
+  read/stat or rename. Cover controlled root/ancestor links and the final file
+  separately, including escaping and dangling links; qualify within-boundary
+  links against the existing no-symlink policy. Do not confuse initial canonical
+  repository identity with permission for links inside the controlled subtree.
+- **Unsafe ownership/permissions:** preserve the private-versus-project policy.
+  Existing private files/directories must be owner-controlled without group/other
+  access; allowed owner-mode normalization to 0600/0700 happens only after safety
+  qualification. Project directories forbid group/other write and snapshot
+  output is public-readable 0644, not a private session file. Ancestor policy
+  includes the supported sticky temporary-directory exception. Independently
+  establish the accepted final-snapshot ownership/mode rules; present helper
+  omissions cannot define them. Any unresolved protected rule returns to Stage
+  2/plan qualification rather than being guessed in code.
+
+Effects must be assessed in their actual order: **read, create directory,
+chmod, temporary write, append, rename/replacement**, plus cleanup of the lock
+or temporary entry that the operation actually owns. A shared helper's unit
+check covers callers only when inspection shows that every relevant effect
+passes through it. Explicitly account for existing temporary/lock entries,
+exclusive-create failures and cleanup ownership so the reset does not repeat
+the omission at a different filename. Include command input/configuration reads
+only where they are dependencies of this accepted storage boundary; do not
+silently expand ER-09 into a new general filesystem policy.
+
+For unsafe-path refusal, compare the prior target's type, link text, bytes and
+mode as applicable, outside entries/bytes/modes, and absence of newly created
+children or temporary writes at the affected boundary. For operational failure,
+separately specify behavior before temporary creation, during writing/appending,
+before replacement and after persistence. Prior accepted session/snapshot state
+must survive failures before replacement; cleanup must not remove a pre-existing
+entry it does not own. An append is not an atomic rename: qualify its supported
+partial-failure behavior explicitly. Existing ER-10 accepted-state-plus-audit-
+failure truth remains required, rather than falsely reporting a rollback after
+successful persistence. These are proof obligations and interpretation checks,
+not newly verified defects or an assertion that all failures are transactional.
+
+The cheap faithful method is direct accepted-contract/call-site comparison plus
+focused real-filesystem cases in the existing test inventory. The absent final
+snapshot case already has a disposable production reproduction. Independent
+specification must identify each relevant combination, expected result and
+preservation assertion before mutation, including owner-ID cases achievable
+without privileged environment changes; an unavailable case stays a limitation.
+The next terminal review challenges the whole target once, preserving unaffected
+proof. No new harness, persistent matrix, service or security-model expansion is
+justified. This assessment alone does not satisfy the independent specification
+condition for option A.
+
+### Reused conclusions and remaining limits
+
+- WCR-01/FRESH-01: retain support within the admitted finite Draft 2020-12 subset.
+  Recursive object equality is order-independent, arrays remain ordered, string
+  length counts code points, and unsupported schema forms are refused. The
+  earlier independent oracle comparison and stricter-admission distinction are
+  preserved; no fresh semantic oracle run is claimed here.
+- WCR-02 facts and WCR-03 unresolved currentness: retain supported conclusions
+  within the external inspection and previously recorded deterministic limits.
+- WCR-04/FRESH-02: retain support for explicit not-currently-qualified action,
+  authority and sequence in unresolved rendering; no false historical authority
+  is inherited. Actual client placement remains owner-observation work.
+- WCR-05 snapshot/command audit: retain support, including locally rerun success
+  and post-persistence audit-failure controls. WCR-06 retains the current real
+  successor chain; unavailable historical-run limits remain unchanged.
+- FRESH-03/ER-09: partial/reopened, with CR-FRESH-04 accepted as blocking. Earlier
+  ancestor protections remain supported, but whole-filesystem closure does not.
+- AE1: supported portions remain; no whole-delivery pass. AE2: supported within
+  retained scope. AE3: partial/contradicted for filesystem qualification, with
+  actual lineage and snapshot association controls preserved. AE4: supported
+  deterministic rendering, with real-client placement unproved. AE5: prior
+  120/120 integration evidence reused, not independently rerun or certified here.
+
+Archive applicability is preserved to the external packet's scope. Direct local
+`git diff --name-only c46c9f129c1c4fb8e208c695bd1a71cdd924e7e7 HEAD --
+openspec/changes/confirm-governed-frame/specs` returned no changed deltas. The
+packet's earlier 44-operation inventory and accepted-capability comparison are
+retained evidence, not a newly rerun archive check. `skip_specs` remains false.
+This record adds no delta or acceptance eligibility; any future changed delta
+must receive the normal direct applicability comparison before acceptance.
+
+HA1 (real Codex-through-Paseo journey and burden), HA2 (recovery/limits) and HA3
+(Governance/fact migration) are closed, not passed. No real owner journey,
+installer/updater, full integration suite or production Pi qualification ran in
+this Stage 2. The packet's external limitations are preserved, with only the
+local production probe, selected controls and OpenSpec checks added. Technical
+component evidence cannot establish the promised owner benefit.
+
+### Record validation, rewrite and checkpoint boundary
+
+OpenSpec 1.8.0 compatibility preflight passed at entry and was repeated
+immediately before this record mutation: Doctor healthy, no warnings, expected
+repo-local `spec-driven` root. Status reports all four planning artifacts
+complete. Apply instructions report 72/72 complete and zero remaining; this
+mechanical result does not override the contradicted task/evidence obligations.
+
+Same-context rewrite targets were this findings disposition/convergence account,
+its owner options, this evidence/proof-boundary explanation, and the final owner
+handoff. For the owner and next governed agent, the rewrite leads with the
+reproduced behavior, the stopped authority and the decision needed. It replaces
+abstract closure language with the distinction between the directory and final
+file, and separates a proposed independent specification from completed proof.
+These explanatory targets were materially simplified. Identifiers, observations,
+severity limits, required state combinations, stop conditions and structured
+metadata were retained for precision. No unresolved wording grants authority;
+substantive permission/failure-policy questions remain explicitly for independent
+specification or the normal plan route. Reconciliation is editorial evidence,
+not independent technical review or acceptance.
+
+This human record-only run uses one local `review:` successor of 38b5b4f2 with
+message `review: record confirm-frame convergence stop`. Only `findings.md` and
+`evidence.md` are owned. The reviewed source, tests, plan, tasks, configuration,
+roadmap and snapshot are evidence dependencies and remain unchanged. The already
+relied-upon delivery is never amended. Under the accepted full-Governance
+fallback in design.md, these ordinary declarations and records supply current
+review attribution while snapshot handling is untrusted; the inherited root
+snapshot is historical content and does not assert this review. This preserves
+the earlier record-only review precedent without invoking the affected mechanism
+or repairing it during Review. No publication is included.
+
+Record checks passed: `openspec validate confirm-governed-frame --strict`,
+`node --test tests/documentation-target-review.test.mjs` (1/1), and
+`git diff --check`. Direct review of both appended records checked source
+preservation, links, severity, proof versus proposal, option routes and retained
+stops. Only the two declared record paths differ from 38b5b4f2. Broader suites
+were not repeated because record-only changes invalidate no implementation or
+packaging basis; the five targeted controls and production counterexample above
+answer the current local decision. Expected successor tree: 38b5b4f2 plus only
+these two append-only review records, verified through the staged diff.

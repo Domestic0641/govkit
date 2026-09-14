@@ -1309,3 +1309,142 @@ claim of stability or acceptance readiness remain closed. Exactly one fresh
 comprehensive review must assess the whole target. Any later material defect
 family triggers the recorded convergence/requalification stop rather than
 another bounded correction cycle.
+
+## CR-FRESH-04 — Stage 2 and convergence decision
+
+The owner returned the external whole-target Stage 1 packet for
+`38b5b4f2b4fad54a024793d73c6882a3fa116752` and directed local Stage 2 only.
+Stage 2 reproduced the reported defect by calling production `writeSnapshot`
+in a disposable project. An existing `.osgk/governed-frame.yaml` symlink was
+replaced with a regular file and the operation returned success. The outside
+file's bytes, permissions and inode were unchanged. See the
+[local proof and applicability record](evidence.md#cr-fresh-04--local-stage-2-evidence).
+
+**Disposition: accept; Medium, blocking; implementation and evidence overclaim.**
+The governing response is a `local correction`, but permission to implement it
+is **pending owner decision after convergence/requalification**. This is not an
+automatic Execute handoff. The accepted runtime delta's ER-09 scenario requires
+refusal before writing or changing permissions when an existing snapshot path
+contains an escaping symlink. Replacing that link contradicts the requirement
+even though it does not overwrite the outside file. No arbitrary outside-file
+overwrite, privilege escalation or hostile concurrent race is established.
+
+FRESH-03 / ER-09 remains partially implemented. The completion claims for task
+9.9, task 12.3 and their dependent reconciliation in 12.4 are contradicted to
+this extent; checked task marks remain historical implementation assertions,
+not current proof. Review does not edit tasks. AE3 is partial/contradicted for
+snapshot filesystem safety. The original ancestor protections remain useful.
+
+### Convergence stop and current authority
+
+The recorded condition following FRESH-01–03 required exactly one fresh
+comprehensive review, with another material defect family triggering a stop.
+This returned whole-target Stage 1 satisfies that review requirement and exposes
+an incomplete member of the same explicitly required invariant. **The
+convergence stop is triggered.** Small probable patch size does not grant a
+further correction allowance. The prior correction approval has been consumed.
+
+HA1–HA3 remain closed to presentation and unaccepted. Full Governance remains
+controlling for this mechanism; the reliable sources are the directly consulted
+Governance, Change Review skill, triggered standards, accepted plan and owning
+records at `38b5b4f2`. Diagnostic probes do not restore confirmed-frame reliance.
+Restoration still requires stable independent technical review, applicable
+Human Acceptance and an explicit scoped owner decision. No implementation,
+acceptance, restoration, completion, archive, publication or roadmap effect is
+authorized by this record.
+
+Roadmap classification: **no roadmap change**. Item 1 remains Active, with its
+outcome unfinished and dependent Items 2–4 blocked on that foundation. This
+finding changes neither the intended outcome nor the accepted bounded design.
+The current architecture still has one action, finite YAML definitions and fact
+registry, private live session state, explicit semantic judgment, file-only
+packets, compare-and-swap/recovery, a root checkpoint snapshot, deterministic
+rendering and full-Governance fallback. This defect supplies no reason to add a
+daemon, database, general runtime or wholesale rewrite.
+
+### Why the earlier closure account was insufficient
+
+The accepted scenario already named unsafe snapshot paths. FRESH-03 and its
+closure account named all four consumers and promised qualification before
+side effects. The new helper correctly addressed ancestor traversal and the
+session/private callers reused it. Snapshot writing, however, reused only the
+directory helper and retained its separate replacement path. The snapshot
+regression placed the link at `.osgk`; it never placed the link at the final
+`governed-frame.yaml` entry. A list of consumers and passing ancestor cases was
+therefore insufficient evidence for every path position and effect.
+
+The recorded 39/39 focused, 19/19 structural and 120/120 integration results
+remain observations of those inventories. They cannot establish a case absent
+from their assertions. Five existing filesystem/snapshot controls passed again
+locally while the production counterexample also reproduced. This demonstrates
+the coverage distinction, without inferring hidden reviewer reasoning or why
+any particular person missed it. Deeper causal attribution is unknown.
+
+The proof reset must start with the accepted requirements, then enumerate
+consumer, path position, existing state, first effect and failure preservation
+before comparing that account to the implementation. The
+[ER-09 assessment](evidence.md#er-09-proof-reset-assessment) below supplies that
+bounded account for the owner decision. It is not independently certified,
+implementation authority or a new permanent matrix framework.
+
+### Owner options and recommendation
+
+**A — One terminal correction after an independent proof reset (recommended,
+conditional).** Preserve Item 1 and the accepted requirements. First have the
+complete ER-09 account independently specified and challenged against the
+accepted plan, including final targets and operation-owned temporary/lock
+entries. Freeze expected outcomes and preservation assertions before production
+mutation. Only then may a newly authorized Execute attempt make one coherent
+ER-09 correction, reconcile its tests, guidance, tasks and evidence, and return
+for independent whole-target technical review. Expected implementation surfaces
+are the existing safe-files, snapshot, session and packet modules, their actual
+callers where affected, the existing runtime tests and guide, and owning
+change/checkpoint records. This is an area boundary, not permission to make
+unrelated changes or broaden the security model.
+
+A requires an explicit new exception to the consumed convergence allowance for
+this target and terminal result. It does not waive ER-09 or another lifecycle
+gate. The independent specification must resolve applicable permission repair,
+cleanup and partial-persistence behavior before implementation; any needed
+protected-meaning change returns to Change Review Stage 2 and the normal
+Change Update -> Plan Review route first. If the terminal independent delivery
+review finds another material deterministic defect, stop/defer Item 1 rather
+than authorize another repair loop. Full Governance and closed HA gates persist
+through the attempt. A successful review permits presenting acceptance, not
+inferring it or restoring the mechanism automatically.
+
+A best fits the present evidence: the missing check has a direct production
+counterexample, the architecture still serves the outcome, and the failed proof
+can be replaced with requirement-derived expectations using existing apparatus.
+Its remaining cost and risk are one complete safety assessment, coherent repair
+and independent review; there is no guarantee that this will establish stability
+or owner-visible value. Another patch followed only by the same test totals
+would not satisfy this option.
+
+**B — Narrow snapshot responsibility through a plan correction.** Consider
+keeping the root committed snapshot and its adoption contract while moving its
+writing responsibility to the already governed checkpoint procedure, reducing
+the public runtime surface. This is a candidate to investigate, not an approved
+replacement design. Removing the public writer could reduce duplicated control
+flow, but does not remove the need to refuse unsafe targets, preserve state and
+prove commit association. A manual workaround that shifts repeatable work to
+the owner would undermine the promised reduction in burden. Qualify the actual
+simpler design through Change Review Stage 2 -> Change Update -> Plan Review,
+then separately authorized Execute -> Change Review. Removing the durable anchor
+or changing Item 1's outcome/dependencies also needs Roadmap Develop. No such
+protected meaning or roadmap effect is selected now.
+
+**C — Defer or stop Item 1.** Preserve the branch, experiment and evidence; keep
+full-Governance operation and do not enable confirmed-frame governance. This
+avoids further development cost but leaves continuity/burden reduction unproved
+and Items 2–4 unable to proceed under the current dependency sequence. A formal
+status, dependency or strategic change belongs to Roadmap Develop after exact
+owner direction; it is not applied by this Review. No deletion, rollback,
+archive, or historical rewriting is implied. Reconsider only with a new explicit
+owner decision and a changed evidence basis, not a routine retry.
+
+The owner decision is whether to authorize A's new terminal sequence, investigate
+B's narrower plan, or choose C's deferral/stop. No option has been approved. The
+recommendation depends on independent proof specification remaining bounded and
+faithful to the existing contract; failure to establish that basis is a reason
+to choose B or C, not to begin implementation anyway.
