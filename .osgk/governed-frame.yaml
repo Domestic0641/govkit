@@ -32,7 +32,7 @@ frame:
       - kind: "reviewed-plan"
         value: "ec710000913aa47376584172727d4c636ad31e42"
       - kind: "delivery-predecessor"
-        value: "6afd24f060d3959b656dade309db99545d91c8aa"
+        value: "20716f875b65e5f6c1012946d86052aace21cc82"
       - kind: "branch"
         value: "change/confirm-governed-frame"
       - kind: "openspec-runtime"

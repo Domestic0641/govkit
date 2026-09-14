@@ -1,5 +1,16 @@
 # Delivery findings
 
+## Final bounded Change Review result
+
+Context-integrated Stage 1 compared `20716f875b65e5f6c1012946d86052aace21cc82`
+with the corrected plan and found one implementation defect: the catalog named
+supplier implementations, but the base and target fact lists were still fixed
+in JavaScript. The bounded correction now iterates the catalog’s
+`baseSelection` and applicability entries, refuses any entry without a matching
+implemented value, and retains registered-supplier validation. No further plan
+or roadmap defect was found. The other corrected surfaces conform to the plan
+within the tested Codex-through-Paseo adapter. Human Acceptance remains explicit.
+
 ## Owner journey correction — file transport and deliberate reconstruction
 
 The owner’s post-delivery questions exposed seven connected plan defects. The

@@ -1,5 +1,17 @@
 # Delivery evidence
 
+## Final owner-journey correction verification
+
+The final bounded review reran the 19 focused runtime/catalog tests, the 19-test
+fast suite, and the complete 119-test repository suite. All passed. Strict
+OpenSpec validation, generated-catalog check mode, and `git diff --check` also
+passed. Covered behavior includes file-only output without duplicated
+observations, descriptor integrity refusal, unresolved-authority refusal,
+OPERATE exit, complete per-section reconstruction and retention, exact retry,
+and catalog-driven base/target selection. This proves mechanics in the supported
+adapter; it does not prove automatic host invocation, visible header/footer
+placement, owner usability, or Human Acceptance.
+
 ## Evidence invalidated by the owner journey correction
 
 The owner’s inspection invalidates prior claims that direct-versus-file packet

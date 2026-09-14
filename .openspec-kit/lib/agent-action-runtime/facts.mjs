@@ -27,16 +27,20 @@ export async function observeFrameFacts(root = process.cwd(), env = process.env)
     const contract = definitions.get(definition); if (!contract) throw new Error('unknown-fact-definition');
     return { schema: 'osgk-observation/v1', definition, value, supplier: contract.supplier, source: contract.source, freshness: contract.freshness, observedAt, dependencies, limitation: contract.limitation };
   };
-  return [
-    make('repository.identity', repository, { repository }, 'Identity does not establish authority.'),
-    make('worktree.identity', worktree, { repository, worktree }, 'Identity does not establish authority.'),
-    make('git.branch', branch || null, { worktree }, 'A branch does not activate a phase.'),
-    make('git.head', head, { worktree }, 'Observed HEAD is distinct from a trusted checkpoint.'),
-    make('git.changes', changes, { worktree, head }, 'Dirt requires semantic attribution.'),
-    make('runtime.codex-paseo', runtime, { worktree }, 'Only explicit environment bindings are observed.'),
-    make('session.binding', { repository, worktree, codexThread, paseoAgent }, { repository, worktree }, 'Matching permits lookup only.'),
-    make('checkpoint.frame', checkpoint, { repository, head }, 'Committed presence authenticates no governed event.'),
-  ];
+  const supplied = {
+    'repository.identity': [repository, { repository }],
+    'worktree.identity': [worktree, { repository, worktree }],
+    'git.branch': [branch || null, { worktree }],
+    'git.head': [head, { worktree }],
+    'git.changes': [changes, { worktree, head }],
+    'runtime.codex-paseo': [runtime, { worktree }],
+    'session.binding': [{ repository, worktree, codexThread, paseoAgent }, { repository, worktree }],
+    'checkpoint.frame': [checkpoint, { repository, head }],
+  };
+  return catalog.baseSelection.map((id) => {
+    if (definitions.get(id)?.applicability !== 'always' || !supplied[id]) throw new Error(`base-fact-supplier-missing:${id}`);
+    return make(id, ...supplied[id]);
+  });
 }
 
 export function observationValue(observations, id) { return observations.find(({ definition }) => definition === id)?.value; }
@@ -52,5 +56,8 @@ export async function observeTargetFacts(root, change) {
     'plan.artifacts': observed.status.value?.artifacts ?? null,
     'plan.progress': observed.apply.value?.progress ?? null,
   }; const observedAt = new Date().toISOString();
-  return Object.entries(values).map(([id, value]) => { const definition = definitions.get(id); return { schema: 'osgk-observation/v1', definition: id, value, supplier: definition.supplier, source: definition.source, freshness: definition.freshness, observedAt, dependencies: { change }, limitation: definition.limitation }; });
+  return catalog.facts.filter(({ applicability }) => ['openspec-target','openspec-change'].includes(applicability)).map(({ id: id }) => {
+    const definition = definitions.get(id); if (!(id in values)) throw new Error(`target-fact-supplier-missing:${id}`); const value = values[id];
+    return { schema: 'osgk-observation/v1', definition: id, value, supplier: definition.supplier, source: definition.source, freshness: definition.freshness, observedAt, dependencies: { change }, limitation: definition.limitation };
+  });
 }
