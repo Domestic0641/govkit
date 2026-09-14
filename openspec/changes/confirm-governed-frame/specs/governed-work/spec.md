@@ -13,6 +13,18 @@ SHALL NOT enable reliance on the CLI. An explicit owner safety instruction SHALL
 take precedence. CLI output SHALL NOT replace governing qualification, authority,
 declarations, stops or handoffs. Only an explicit later owner decision after
 corrected delivery review and applicable Human Acceptance may remove the switch.
+Governance SHALL own the fallback; Operations SHALL own checkpoint/handoff
+mechanics. It SHALL override normal CLI invocation, rendering and no-reread
+shortcuts for affected work. When governing sources themselves change, consult
+their recorded last reliable checkpoint plus current owner direction. Untrusted
+snapshot/CLI handling SHALL use ordinary declarations and existing workflow
+records for checkpoint attribution, with the limitation explicit. A scoped,
+recorded owner restoration decision may override the safe default; a later
+migration SHALL activate the fallback anew.
+
+#### Scenario: The governing mechanism itself changes
+- **WHEN** a task, transition, CLI or fallback modification makes its governing mechanism untrusted
+- **THEN** activation works without that mechanism, the agent uses the recorded reliable sources, preserves fallback through handoff, and restores use only after the required owner decision
 
 #### Scenario: Current session proceeds while the CLI is defective
 - **WHEN** the owner enables the transitional safety switch and authorizes a plan update
@@ -43,6 +55,14 @@ this change SHALL NOT require a broad migration of their category vocabulary.
 #### Scenario: Current request is an operation
 - **WHEN** the agent determines that the request uses an accepted capability without changing its contract
 - **THEN** the agent uses the existing capability contract without a mandatory classification submission or creating a development frame
+
+#### Scenario: Mixed input narrows permission while asking a question
+- **WHEN** the owner asks for an explanation and also pauses previously authorized work
+- **THEN** the agent answers, preserves the pause before consequential work, and requires no separate message labels
+
+#### Scenario: Non-authorizing evidence invalidates an existing frame
+- **WHEN** feedback or tool evidence exposes a consequential contradiction
+- **THEN** the agent stops or requalifies affected work without treating that information as new permission
 
 #### Scenario: Current request changes a contract
 - **WHEN** the agent determines that the request changes source, governed behavior, policy, workflow, specification, or deployment contract
@@ -122,7 +142,9 @@ replace them.
 ## MODIFIED Requirements
 
 ### Requirement: Phase-first operating-mode routing
-Every response and action SHALL be attributable to one visible governed frame.
+Every governed response and development action SHALL be attributable to one
+visible governed frame. Ordinary accepted operations use their capability
+contract without requiring a development frame.
 The frame SHALL contain the exact target, current action, authority, approved
 scope and evidence dependencies, qualified relationships, validity dependencies,
 and trusted checkpoint. Authority SHALL be the sole owner of current permission
@@ -161,7 +183,7 @@ consequences, evidence dependencies, and checkpoint remain reliable.
 When the visible frame names one exact next lifecycle action through authority
 or its projected sequence and the owner supplies any required invocation or
 approval, the next skill SHALL inherit the reliable frame without rereading full
-Governance. The receiving action SHALL preserve applicable predecessor-supplied
+Governance unless the full-Governance safety fallback applies. The receiving action SHALL preserve applicable predecessor-supplied
 gates, conditions, return routes, stops, exclusions, and provenance while adding
 only its genuinely distinct admission checks. It SHALL update current action,
 lifecycle position, phase, authority evidence, scope, and checkpoint only after

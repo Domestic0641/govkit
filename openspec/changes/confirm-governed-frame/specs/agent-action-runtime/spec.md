@@ -4,6 +4,11 @@ Provide one bounded, owner-readable runtime contract for assembling semantic age
 
 ## ADDED Requirements
 
+The governed-work full-Governance fallback takes precedence while the affected
+mechanism is being changed or remains untrusted. Required CLI invocation,
+rendering and snapshot use below describe the trusted normal path; the fallback
+uses reliable governing sources and existing workflow records directly.
+
 ### Requirement: Validate the exact checkpoint frame
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-01):
@@ -61,7 +66,7 @@ Share safe ownership, ancestor, symlink and resolved-path checks across session,
 ### Requirement: Make audit configuration and outcomes reliable
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-10):
-Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, OPERATE, recovery and rendered inputs/outputs. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
+Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, actual command exits, recovery and rendered inputs/outputs. Ordinary operations handled without this CLI require no synthetic submission or audit event. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
 
 #### Scenario: ER-10 correction is verified
 - **WHEN** state persistence succeeds but recording its audit event fails
@@ -257,7 +262,7 @@ advancing session state. The recovery path SHALL NOT create a second canonical
 result store.
 
 #### Scenario: Agent submits inheritance
-- **WHEN** the agent supplies the current revision, context identity, inherited outcome, and applicability rationale
+- **WHEN** the agent supplies the current revision, context identity, inherited outcome, and a retain decision with current rationale for every core section
 - **THEN** the runtime reuses the exact prior frame, constructs one complete record, and returns the accepted revision without requiring the frame to be copied
 
 #### Scenario: Submission is invalid

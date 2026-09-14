@@ -1,5 +1,44 @@
 # Delivery evidence
 
+## Planning correction return — PR-F01–PR-F03
+
+From review checkpoint 8f762600, Change Update corrected the five existing plan
+surfaces named in the disposition. Tasks 2.2/7.4/7.5 now supply current instructions
+to Apply; 7.10 describes preparing acceptance, 9.14 prepares evidence for review,
+and 9.15/9.16 separate fallback delivery from integrated verification. Existing
+four historical checkmarks remain limited to their recorded claims.
+
+The safety override now has canonical ownership, precedence over normal CLI
+shortcuts, an independent checkpoint route, reliable-source recovery when
+Governance itself changes, and scoped owner restoration. Contextual input and
+ordinary operation handling remain lightweight. The Documentation Plan assigns
+owners, consumers, tasks and proof. AE2 now separates byte correctness from actual
+client receipt; the proposal adds its bounded Proof Method Gate and updates HA1
+to file-only large packets. These are approved-meaning corrections, not repairs
+to the delivered runtime.
+
+OpenSpec 1.8.0 preflight was healthy. Status supplies all four required artifacts
+and three nested deltas. Apply reports ready, 56 tasks, four historical complete
+and 52 pending. Show reports 44 operations, agreeing with direct source comparison:
+22 runtime additions, seven fact additions/eight explicit pilot removals, and six
+governed-work additions/one modification. Every added name is absent from its
+accepted owner; all removals exist. The routing modification preserves all 22
+accepted scenario names and their required behavior, with three additional
+authority/return/status scenarios. Full-Governance precedence is an explicit
+owner-approved exception to normal no-reread behavior. Strict validation and
+git diff --check pass. No accepted-spec or archive mutation was performed.
+
+Rewrite reconciliation: the task instructions, fallback explanation, proof gate,
+documentation responsibilities, delta exceptions and this correction return were
+rewritten for the owner and implementing agent. Obsolete operational wording was
+replaced in place; identifiers, owner conditions, evidence limits and historical
+results remain precise. No unresolved wording choice was used to expand scope.
+
+The current snapshot remains the known invalid historical artifact under the
+owner's active fallback; ordinary records preserve this planning contribution.
+Snapshot validation is not represented as passed. No implementation, external
+probe rerun, production qualification or Human Acceptance occurred.
+
 ## Final planning checks — 2026-09-14
 
 The final owner refinements are reflected in proposal, design, tasks, runtime

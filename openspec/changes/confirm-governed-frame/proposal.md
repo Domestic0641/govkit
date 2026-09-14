@@ -138,6 +138,33 @@ required before production readiness and must reuse the same semantic contract.
 
 ## Evidence and Acceptance Plan
 
+### Proof Method Gate
+
+Use existing focused runtime and fact tests for deterministic defects. Direct
+source comparison is the cheapest faithful instruction/migration audit; use the
+external inventories as questions and check final sources independently. Reuse
+existing temporary Git/private-directory fixtures only for commit association,
+concurrency and containment, which require real filesystem state. Add no harness,
+scorer, transcript service or permanent proof store.
+
+The governance-qualification group in `docs/testing.md` covers shared runtime
+risks. Run existing distribution/updater checks when payload or consumer changes
+invalidate compatibility claims; their setup is justified by installation
+preservation and collision risks. Reuse unrelated prior results. Narrow or stop
+apparatus work when it ceases to approach those claims. ER counterexamples
+invalidate affected AE1–AE4 assumptions; AE5 is reused only where its basis holds.
+
+At the first runnable corrected slice, observe the real owner request through
+packet retrieval, reading, judgment, result and visible response under the full
+Governance fallback. Repeat at final delivery only where later changes invalidate
+the observation. Cover retention, steering, unresolved input, no-action/accepted
+operation, checkpoint, retry/recovery and control return as applicable. Account
+for every public input/output and declared rationale; owner-input evidence may
+remain in the authorized conversation. Capture no hidden reasoning or raw chat
+in audit storage. Missing receipt, placement, ordinary access or burden evidence
+leaves the outcome unfinished. Formal HA1–HA3 follows independent Change Review;
+no quantitative saving or causal effect is promised.
+
 ### Automated Evidence 1: Structured contracts reject unsafe or stale input
 
 Focused deterministic checks will cover schema identity, malformed data,
@@ -152,9 +179,10 @@ and failure behavior; the agent owns current-input notice.
 
 Focused checks will load the actual YAML action, invoke the admitted suppliers,
 resolve the canonical Governance source by stable identity, preserve source and
-freshness limitations, reject unsafe configuration, and verify that the complete
-bounded bundle reaches the supported model context without preview or truncation.
-No exact-prose test will stand in for semantic use.
+freshness limitations, reject unsafe configuration, and verify issued packet bytes and section coverage against independently
+specified canonical sources. Actual complete receipt in model context and
+response placement require the supported-client observation below; byte
+integrity proves neither. No exact-prose test will stand in for semantic use.
 
 ### Automated Evidence 3: Governed commits contain their confirmed frame
 
@@ -196,7 +224,7 @@ The owner will also inspect and explicitly approve the complete agent-visible
 CLI output for initial reconstruction, unchanged inheritance, material
 requalification, successful submission, validation failure, stale-state
 refusal, retrieval recovery, recovery after an accepted submission response is
-truncated, oversized-packet fallback, and rendering. Each captured
+truncated, large file-backed packets, and rendering. Each captured
 output must be clear, accurate, complete, correctly ordered, and usable as an
 agent instruction; automated tests or producer-side assembly do not substitute
 for this review.

@@ -2,7 +2,7 @@
 ## Accepted external-review correction contract
 
 The owner accepted ER-01–ER-14 and directed Change Update followed by a pause
-before execution. These requirements control any conflicting older description.
+before execution. The requirements below and Decisions form the current plan; Earlier design context records its historical starting point.
 The outcome remains roadmap Item 1; no roadmap change or production claim is
 introduced. All corrections below are planned work, not completed repairs.
 
@@ -15,6 +15,13 @@ workflow record. Preserve that scope across turns and handoffs. Activation and
 direct consultation must work without the mechanism being changed, including
 when the safety mechanism itself is being modified. No new controller or registry
 is required. The project setting is named `governanceSafety: full-governance`.
+Governance owns activation, scope, precedence and restoration; Operations owns
+checkpoint and handoff mechanics. When either source is changing, consult its
+last reliable checkpoint plus current owner direction and record that reference.
+The edited mechanism cannot approve its own use. The fallback overrides normal
+CLI invocation, rendering and no-reread shortcuts for affected work. If snapshot
+or CLI handling is untrusted, ordinary declarations and existing workflow
+records preserve checkpoint attribution and its explicit limitation.
 
 The switch is ON for this session immediately by owner direction. Consult full
 `.openspec-kit/GOVERNANCE.md`, the selected lifecycle skill, and every triggered
@@ -32,7 +39,9 @@ An explicit current owner safety instruction takes precedence over configuration
 Malformed configuration fails closed to full Governance. No CLI success, test
 result or review automatically disables this switch. Any later removal requires
 an explicit owner decision after corrected delivery review and applicable Human
-Acceptance. The present run changes planning and records only; it does not
+Acceptance. A scoped owner restoration decision is recorded in the existing workflow
+record and takes precedence over the safe default. A later migration activates
+the fallback again. The present run changes planning and records only; it does not
 implement the setting, repair runtime files, or resume execution.
 
 ### ER-01: Validate the exact checkpoint frame
@@ -73,7 +82,7 @@ Share safe ownership, ancestor, symlink and resolved-path checks across session,
 
 ### ER-10: Make audit configuration and outcomes reliable
 
-Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, OPERATE, recovery and rendered inputs/outputs. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
+Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, actual command exits, recovery and rendered inputs/outputs. Ordinary operations handled without this CLI require no synthetic submission or audit event. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
 
 ### ER-11: Separate historical recovery from current qualification
 
@@ -491,6 +500,30 @@ The project-root snapshot is created only by an authorized governed checkpoint.
    safe fallback throughout.
 
 ## Documentation Plan
+
+Governance owns the reusable fallback and contextual authority/routing rules;
+Operations owns checkpoint and handoff details. Update canonical sources first.
+The managed kernel/template and affected osgk skills retain local triggers,
+pre-action safety and return conditions, with links to those owners. Preserve
+direct entry and replace obsolete pilot-report references. Tasks 4.4, 8.5, 8.7
+and 9.15 deliver this; source/consumer comparison and the real journey verify it.
+
+The runtime guide at `.openspec-kit/docs/agent-action-runtime.md` serves agents
+following the command path and owners inspecting it. It owns complete examples,
+file reading, unresolved results, recovery, audit settings and cleanup, while
+linking canonical policy. Generated `docs/generated/agent-action-facts.md`
+serves owners and maintainers tracing facts to collectors, selectors and
+validators; the catalog and generator own that projection. Tasks 5.2, 7.2, 7.9,
+8.7 and 9.12 cover executable examples, generation, instruction/fact migration
+comparisons and exact before/after evidence. Audit inventories stay in lifecycle
+records with maintained explanations linked from the guide.
+
+Kit README, installation/integration guidance and documentation maps provide
+audience-specific entry points, setup/upgrade consequences and links. Tasks 5.2,
+8.7 and 9.16 cover navigation and affected distribution proof; historical task
+5.3 does not certify new updates. Testing guidance and executable inventory keep
+their existing roles under the proposal Proof Method Gate. The destination list
+below supplies further implementation scope:
 
 - Update `.openspec-kit/README.md` and the project documentation map with the
   supported action, everyday entry, lifetime, recovery, and limitations.
