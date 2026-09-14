@@ -4,6 +4,7 @@ const RECORD = 'osgk-governed-frame-record/v1';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const schemaMap = Object.fromEntries(['judgment','governed-frame','authority','relationship','validity','compatibility','session-status'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
+const SCHEMA_KEYS = new Set(['$schema','$id','$ref','title','type','const','enum','minimum','minLength','pattern','required','properties','additionalProperties','items','minItems','maxItems','contains','minContains','maxContains','allOf','oneOf','if','then']);
 
 function fail(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); throw error; }
 function object(value, code) { if (!value || typeof value !== 'object' || Array.isArray(value)) fail(code); return value; }
@@ -15,6 +16,8 @@ function keys(value, required, code, optional = []) {
 function text(value, code) { if (typeof value !== 'string' || !value.length) fail(code); }
 function schemaType(value) { if (value === null) return 'null'; if (Array.isArray(value)) return 'array'; if (Number.isInteger(value)) return 'integer'; return typeof value === 'object' ? 'object' : typeof value; }
 function schemaValid(value, schema) {
+  const unsupported = Object.keys(schema).find((key) => !SCHEMA_KEYS.has(key));
+  if (unsupported) fail('unsupported-judgment-schema-keyword', { keyword: unsupported });
   if (schema.$ref) return schemaValid(value, schemaMap[schema.$ref.replace('.schema.json', '')]);
   if (schema.const !== undefined && value !== schema.const) return false;
   if (schema.enum && !schema.enum.includes(value)) return false;
@@ -38,6 +41,10 @@ function schemaValid(value, schema) {
   if (schema.oneOf && schema.oneOf.filter((item) => schemaValid(value, item)).length !== 1) return false;
   if (schema.if && schemaValid(value, schema.if) && schema.then && !schemaValid(value, schema.then)) return false;
   return true;
+}
+export function validatePublicSchemaValue(value, schema) {
+  if (!schemaValid(value, schema)) fail('judgment-schema-invalid');
+  return value;
 }
 export function validateBinding(binding) {
   keys(binding, ['user','repository','worktree','codexThread','paseoAgent'], 'binding-invalid');
@@ -69,7 +76,7 @@ export function validateObservation(value) {
 }
 
 export function validateJudgment(value) {
-  if (!schemaValid(value, schemaMap.judgment)) fail('judgment-schema-invalid');
+  validatePublicSchemaValue(value, schemaMap.judgment);
   keys(value, ['classification','packet','sections','outcome','sourceRevision','contextDigest','rationale','sessionStatus'], 'judgment-schema-invalid', ['frame','compatibility','contradictions']);
   if (value.classification !== 'build-change' || !['inherited','requalified','unresolved'].includes(value.outcome) || !Number.isInteger(value.sourceRevision) || value.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(value.contextDigest)) fail('judgment-schema-invalid');
   text(value.rationale, 'judgment-schema-invalid');

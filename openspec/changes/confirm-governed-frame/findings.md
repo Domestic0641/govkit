@@ -1003,3 +1003,37 @@ The stable plan returns to the owner-authorized sequence: Change Execute ->
 originating Change Review. Execution must preserve `693f71f8` and this reviewed
 plan lineage, modify only the reopened correction surfaces and directly
 dependent evidence, and keep HA1–HA3 closed.
+
+## Originating Change Review after F1–F4 correction
+
+Change Execute returned `98a17d015807736a50a55b4c5d2a7e921671aef4`
+for bounded review. Stage 1 found one remaining F2 hardening gap: the admitted
+schema evaluator could ignore an unfamiliar future keyword, and the packet
+descriptor schema required field names without defining their types. The
+existing correction authority covered this newly exposed defect. Execute
+preserved `98a17d01` and returned linked successor
+`61b96068c4ff8702ebfc833412f7b8609098e228` with unknown-keyword refusal,
+typed packet fields, and focused proof.
+
+Stage 2 finds the combined correction stable for Human Acceptance:
+
+- **F1 / ECR-01 (`accept`, resolved within tested conditions):** declared
+  value, conflict, failure, and freshness behavior now governs target results,
+  base failures, and attempted observation reuse.
+- **F2 / ECR-02 (`accept`, resolved within tested conditions):** the admitted
+  JSON Schema closure governs complete judgment and replacement structure;
+  unsupported schema keywords fail closed. Later authority, agreement,
+  staleness, packet-identity, and CAS checks remain semantic/runtime controls.
+- **F3 / ECR-05 (`accept`, resolved within tested conditions):** every packet
+  carries the two bounded conditional rules once, preserves their validated
+  applicability, and binds it into context identity. Conditions govern use;
+  no pre-confirmation semantic router was introduced.
+- **F4 / ECR-06 (`accept`, resolved):** all 62 tasks are complete, the affected
+  evidence claims match the corrected behavior, ECR-03/ECR-04 remain resolved,
+  and unaffected AE3–AE5 evidence retains its earlier limits.
+
+The final correction preserves the reviewed plan, roadmap Item 1, architecture,
+permissions, privacy, recovery, full-Governance safety, and production boundary.
+No roadmap change or further implementation correction is indicated. HA1–HA3
+remain explicit owner decisions because deterministic evidence cannot decide
+workflow usability, recovery clarity, instruction completeness, or burden.

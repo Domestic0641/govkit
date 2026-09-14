@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import test, { after } from 'node:test';
 import { loadAction, parseActionYaml, assembleContext } from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
-import { validateFrame, validateJudgment, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
+import { validateFrame, validateJudgment, validatePublicSchemaValue, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import { compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
@@ -198,6 +198,7 @@ test('public judgment schema rejects forbidden fields and incorrect types', () =
   const numericSequence = structuredClone(valid); numericSequence.compatibility.authorizedSequence = [1]; assert.throws(() => validateJudgment(numericSequence), /judgment-schema-invalid/);
   const duplicate = structuredClone(valid); duplicate.sections[4].section = 'target'; assert.throws(() => validateJudgment(duplicate), /judgment-schema-invalid/);
   const noCompatibility = structuredClone(valid); delete noCompatibility.compatibility; assert.throws(() => validateJudgment(noCompatibility), /judgment-schema-invalid/);
+  const invalidPacket = structuredClone(valid); invalidPacket.packet.bytes = '1'; assert.throws(() => validateJudgment(invalidPacket), /judgment-schema-invalid/);
 });
 
 test('accepted-state audit failure is reported without retracting acceptance', async () => {
@@ -227,6 +228,10 @@ test('action definition rejects executable configuration, unknown fields, refere
   await writeFile(join(root, '.openspec-kit/config/agent-actions/rules.yaml'), await readFile('.openspec-kit/config/agent-actions/rules.yaml'));
   await mkdir(join(root, '.openspec-kit'), { recursive: true }); await writeFile(join(root, '.openspec-kit/GOVERNANCE.md'), '# Understand the governed frame\n');
   await assert.rejects(loadAction(root), /unsupported-action-effect/);
+});
+
+test('judgment validation fails closed when an admitted schema uses an unsupported keyword', () => {
+  assert.throws(() => validatePublicSchemaValue({}, { type: 'object', unsupportedFutureKeyword: true }), /unsupported-judgment-schema-keyword/);
 });
 
 test('frame contracts distinguish unknown and absence, candidate and admitted, and one sequence owner', () => {

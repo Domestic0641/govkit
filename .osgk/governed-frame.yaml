@@ -28,13 +28,14 @@ frame:
       - "owner direction: approve record incorporation and consolidated ECR correction batch"
       - "owner-supplied F1-F4 external review of 693f71f87b443f81922cd3ffe203696769f640c1"
       - "owner direction: Please proceed"
+      - "bounded Change Review correction after 98a17d015807736a50a55b4c5d2a7e921671aef4"
     scope:
       - "F1-F4 review records, approved plan clarification, runtime fact and judgment corrections, canonical rule applicability, documentation, focused tests, tasks, evidence, and checkpoint snapshot"
     sequence:
       - action: "change-review"
         retainedGate: true
   currentAction:
-    id: "change-execute"
+    id: "change-review"
     status: "complete"
   relationships:
     - kind: "roadmap"
@@ -51,11 +52,11 @@ frame:
       - kind: "prior-reviewed-plan"
         value: "18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"
       - kind: "reviewed-delivery"
-        value: "7f6828208f27171176fbdcd96a8fc70a2572a512"
+        value: "61b96068c4ff8702ebfc833412f7b8609098e228"
       - kind: "externally-reviewed-delivery"
         value: "693f71f87b443f81922cd3ffe203696769f640c1"
       - kind: "correction-source-review"
-        value: "bc52e3f53eb20a277f27a198509ecf4d12f637b3"
+        value: "98a17d015807736a50a55b4c5d2a7e921671aef4"
       - kind: "source-review"
         value: "6725ca91711a32ae964d7bff92c4c5b789dda5da"
       - kind: "branch"

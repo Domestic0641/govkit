@@ -1319,13 +1319,15 @@ The correction stays within the finite runtime and reviewed Item 1 architecture.
   unchanged and supported. AE1 and AE2 are supported within the deterministic
   cases below; AE3–AE5 retain their prior scoped evidence.
 
-The focused runtime and catalog suites pass 33/33, including successful source
+The focused runtime and catalog suites pass 34/34, including successful source
 conflicts, malformed success, base failure classification, freshness reuse,
 empty action IDs, invalid compatibility sequences, duplicate/missing sections,
 missing compatibility, unconditional bounded-rule transport, unsupported rule
 applicability, applicability-only digest changes, and public rejection before
-session mutation. `./osgk-test` passes 19/19, and `./osgk-test --integration`
-passes 114/114. Generated-catalog check mode, strict OpenSpec validation, and
+session mutation. Packet descriptor types are schema-owned, and the admitted
+schema evaluator refuses unknown keywords rather than silently weakening a
+future contract. `./osgk-test` passes 19/19, and `./osgk-test --integration`
+passes 115/115. Generated-catalog check mode, strict OpenSpec validation, and
 `git diff --check` pass.
 
 The runtime guide received a same-context rewrite covering typed failure,
@@ -1334,3 +1336,46 @@ schema validation. The rewrite retains privacy, authority, safety, recovery,
 and Human Acceptance boundaries. HA1–HA3 remain pending; no owner acceptance,
 ordinary-path restoration, completion, archive, publication, or roadmap
 advancement is inferred.
+
+## Final Change Review evidence for F1–F4
+
+The final bounded delivery lineage is reviewed plan `6b6b336e`, first Execute
+correction `98a17d01`, and F2 hardening successor `61b96068`. Source inspection
+confirmed that the successor adds no mechanism outside the reviewed runtime:
+it defines concrete packet field types and makes the finite schema evaluator
+reject unsupported keywords.
+
+Final checks at `61b96068`:
+
+- focused runtime/catalog: 34/34 passed;
+- fast structural suite: 19/19 passed;
+- complete integration inventory: 115/115 passed;
+- generated fact catalog: stable;
+- OpenSpec 1.8.0 preflight: healthy with Status, Apply, and Archive contracts;
+- strict OpenSpec validation: passed;
+- task progress: 62/62 complete; and
+- whitespace and exact-scope checks: passed.
+
+The focused public journey rejects invalid classification, empty action ID,
+non-object compatibility sequence item, incomplete unresolved decision,
+resolved submission without compatibility, and packet identity mismatch before
+accepted session mutation. Direct fact cases cover nonzero suppliers,
+successful source conflicts, malformed successful values, typed base supplier
+failure, and stale observation reuse. Rule cases cover unconditional bounded
+transport, missing/duplicate inventory, unsupported applicability, and an
+applicability-only packet-digest change.
+
+These observations support AE1 and AE2 within the deterministic runtime and
+test conditions. AE3 and AE4 retain their earlier scoped support. AE5 is
+supported within the 19/19 structural and 115/115 integration inventory. The
+external review's lack of local test execution is superseded for these checks
+by the recorded local runs; its independent source analysis and limitations
+remain preserved in the owning records.
+
+Human Acceptance remains pending. HA1 covers the genuine owner workflow,
+complete CLI output, visible placement, reconstruction burden, and corrective
+prompt burden. HA2 covers recovery and stated support limits. HA3 covers the
+Governance/rule/fact migration, before/after owner guidance, and coherence of
+the complete instruction journey. Production acceptance and ordinary
+confirmed-frame restoration still require their separate evidence and owner
+decisions.

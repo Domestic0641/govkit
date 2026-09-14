@@ -7,7 +7,7 @@
   "required": ["classification", "packet", "sections", "outcome", "sourceRevision", "contextDigest", "rationale", "sessionStatus"],
   "properties": {
     "classification": { "const": "build-change" },
-    "packet": { "type": "object", "required": ["packet", "path", "bytes", "sha256", "manifest", "expectedMarker"] },
+    "packet": { "type": "object", "required": ["packet", "path", "bytes", "sha256", "manifest", "expectedMarker"], "properties": { "packet": { "type": "string", "minLength": 1 }, "path": { "type": "string", "minLength": 1 }, "bytes": { "type": "integer", "minimum": 0 }, "sha256": { "type": "string", "minLength": 1 }, "manifest": { "type": "array", "items": { "type": "string" } }, "expectedMarker": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
     "sections": {
       "type": "array",
       "minItems": 5,
