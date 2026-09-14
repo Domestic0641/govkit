@@ -611,3 +611,201 @@ are complete. Automated Evidence 1–5 supports the bounded claims recorded in
 `evidence.md`. Automatic invocation, host newest-input detection, compaction or
 fork recovery, other harnesses, production readiness, and owner-perceived
 burden remain explicit limitations rather than delivery claims.
+
+## XCR external return — superseding Stage 2 disposition
+
+The delivery at `7f6828208f27171176fbdcd96a8fc70a2572a512` is not
+acceptance-ready. This disposition supersedes the preceding blanket stability
+and completion conclusions, not valid narrower observations. The owner supplied
+an External Governed Work Packet for Change Review Stage 1, repository
+`Domestic0641/openspec-governance-kit`, against stable reviewed-plan baseline
+`18efa5783286fd6af3dddc7fcdc72d4de4fd7a33`. It is owner-operated read-only
+advice, not an internally dispatched reviewer or implementation authority.
+
+### Source, applicability, and authority
+
+Human entry reuses the external assessment without redispatch. Its scope was
+the complete Item 1 delivery, all 56 tasks, AE claims, 14 fact definitions,
+runtime, schemas, catalogs, documentation, Governance/entry consumers, snapshot,
+roadmap relationship and ER-01–ER-14 corrections. The external reviewer did not
+execute Node/OpenSpec suites or inspect private session data. Its model identity
+is unavailable. Local inspection confirms the clean named tip, its direct parent
+`18efa578`, the active full-Governance setting, and the source contradictions
+described below. The local probes and their limits are in `evidence.md`.
+
+All XCR items are accepted as current blockers to the affected delivery or proof
+claim. Their remedies preserve the approved outcome; the owner now expressly
+authorizes a plan-only reconciliation and renewed Plan Review, then a stop for
+execution authority. Exact direction: “authorize plan update. then pause for
+execution authorityy.” This replaces any earlier prospective Execute permission.
+The correction route is Change Update -> Plan Review -> owner execution decision
+-> authorized Change Execute -> originating Change Review. No implementation,
+Human Acceptance, completion, archive, publication or roadmap advancement is
+authorized now. This new plan-only run does not waive the review convergence
+limit for a later execution run.
+
+### XCR-01 — complete canonical procedure
+
+High/blocking; accept, local implementation correction with plan/proof
+clarification. `action.mjs` extracts the rule at `Understand the governed frame`
+only until the next level-two heading, omitting the actual frame/routing
+procedure. Byte integrity and a heading-presence test cannot establish semantic
+completeness. Require independently inventoried bounded canonical units, unique
+coverage and conditional lifecycle/standard retrieval. Removing or duplicating
+a required unit must fail; authority, requalification, lifecycle and stop
+scenarios separately challenge its meaning. A universal Governance dump is not
+the selected remedy. Affects 8.2, 8.7, 9.4, 9.12, 9.16 and AE2.
+
+### XCR-02 — executable per-fact registry
+
+High/blocking; accept, local implementation correction with plan/proof
+clarification. Catalog supplier categories and string paths do not bind the
+hardcoded supplied/values objects and validator switch to actual per-fact
+execution. The schema/change projections also omit promised identity/source
+meaning. Require the existing finite registry to bind each fact's collector,
+selection, projection, validation, provenance, failure, freshness and
+applicability to actual functions; YAML selects registered identities, never
+executes code. Mutated unsupported declarations must fail or yield the declared
+typed diagnostic, and generated documentation must trace fact ID to code.
+Affects 8.4, 8.7, 9.5, 9.6, 9.16 and AE2. No dynamic plugin or generic interpreter.
+
+### XCR-03 — decision-bearing packet binding
+
+High/blocking; accept, local implementation correction with plan/proof
+clarification. Current context identity covers facts, revision and selected rule
+hashes but not action/procedure, submission contract or schema contents. Preserve
+the repaired foreign-path and byte checks; bind the complete decision-bearing
+contract, including procedure order and schema identities/digests. Change only
+procedure or schema while keeping observed facts equivalent and require the old
+packet to be refused as stale. Affects 8.1, 8.2, 9.3, 9.16 and AE1–AE2.
+
+### XCR-04 — authority and unresolved invariants
+
+High/blocking; accept, local implementation correction with plan/proof
+clarification. Local validation accepts all four admitted/active × none/unresolved
+combinations. An unresolved section may also lack a reason and returns a generic
+clarification instead of the actual missing decision. Reject those combinations;
+require non-empty reason and exact missing owner decision, unchanged accepted
+revision and permitted read-only continuation. Check later resolution cannot
+inherit unresolved authority. Affects 8.3, 9.7, 9.11 and AE1/AE4.
+
+### XCR-05 — projection currentness and historical recovery
+
+High; accept, local implementation correction with plan/proof clarification.
+Omitted compatibility silently inherits the predecessor even after semantic
+replacement; equality of authority sequence alone does not establish scope,
+gate, phase, mode or checkpoint currentness. Require explicit reconsideration
+of affected projections or safe mechanical derivation. Independently change
+target, action, authority scope and HEAD and reject stale carry-forward. Label
+retry/recovery historical and qualify fresh observations, including dirt,
+before present reliance. Affects 4.3, 9.11 and AE1/AE4.
+
+### XCR-06 — no-action and ordinary-operation boundary
+
+High; accept, local implementation/documentation correction with plan/proof
+clarification. Governance allows no-action input without forced classification,
+but YAML/schema/guide describe only OPERATE or BUILD/CHANGE; runtime accepts
+OPERATE before validating its declared required fields and sends unknown
+classifications into development. Use the already-approved no-submission
+boundary for ordinary operations and questions, retain contextual handling of
+authority-changing mixed input, and reject unsupported submitted classifications.
+Align the kernel, YAML, schema, CLI and guide. Do not add a new message taxonomy
+or second classifier. Affects 8.5, 9.8, 9.12 and AE1/AE2/AE4.
+
+### XCR-07 — audit journey and partial success
+
+High; accept, local implementation correction with plan/proof clarification.
+Current events omit judgment attempts, unresolved/operation results, complete
+render references and actual exits; audit failure after persistence throws as
+if the operation simply failed. Inline YAML comments turn `true` into a string.
+Require a finite correlated event contract, actual command exits, packet and
+revision identity, validation/rejection/result and rendered input/output
+references. Return the accepted revision plus audit failure after storage
+succeeds. Check persistent configuration directly with LF/CRLF, full-line and
+inline comments, environment 1/0 and unset. An ordinary operation outside this
+CLI has no synthetic audit event. Preserve private temporary storage, redaction,
+retention/cleanup and no raw chat. Affects 7.7, 8.6, 8.8, 9.10, 9.16 and AE1–AE2.
+
+### XCR-08 — fallback precedence at thin consumers
+
+High/blocking; accept, local documentation/governance-consumer correction with
+plan/proof clarification. The canonical fallback exists, but the managed kernel,
+template and Review entry instruct unconditional CLI invocation before it.
+Every affected thin entry must put the exception before normal invocation and
+explicitly suppress qualification/rendering reliance on the affected mechanism.
+Inspect supported lifecycle entries under fallback without invoking it; test
+normal use separately only after explicit scoped restoration. Runtime probes
+under fallback are diagnostics, never governance qualification. Affects 4.4,
+8.7, 9.12, 9.15 and AE2/AE4/AE5.
+
+### XCR-09 — lost reviewed predecessor
+
+High governance/evidence defect; accept, record correction and future successor
+discipline. The preceding review cites `2a0f4eae22e48bbd4eeeab9ec28d05a5039b7a54`,
+but the externally inspectable lineage has `7f682820` directly above the plan
+baseline. The external reviewer could not obtain the earlier tree. It cannot
+serve as preserved review proof. Do not rewrite or recreate history: preserve
+published and now externally reviewed `7f682820`, use linked successors, and
+repeat the affected substantive review against an available exact checkpoint.
+This records the earlier preservation failure without retroactive authorization.
+Affects 4.2, 6.3, 9.14, AE3 and the prior review-completeness claim.
+
+### XCR-10 — production snapshot reparse guard
+
+Medium; accept as a current promised-contract/proof blocker, local implementation
+correction with plan/proof clarification. `writeSnapshot` validates the input,
+then writes rendered YAML without reparsing it. Existing round-trip tests remain
+useful but do not protect the production boundary. Require render -> parse ->
+validate and meaning equality before atomic replacement, preserving prior bytes
+on failure. Affects 4.1, 9.2 and AE3.
+
+### XCR-11 — overclaimed task and evidence completion
+
+High evidence defect; accept, plan/record correction followed by future delivery
+evidence reconciliation. The checked ledger and AE summaries overstate coverage
+of the contracts above. Reopen affected obligations, retain passing suites only
+for their actual assertions, supersede blanket completeness and defer HA1–HA3
+until deterministic blockers and independent delivery review are resolved.
+Affects 9.13, 9.14, 9.16 and AE1–AE5. Planning repairs no implementation defect.
+
+### Preserved evidence, alternatives, and source-preservation result
+
+The external report established no new defect in the corrected snapshot's
+permission shape, session partition/update lock, nonzero retry mechanism,
+foreign-path refusal, file transport/integrity, Git leading spaces,
+absent-versus-read-error distinction, extra sequence-condition rendering, or
+the existence and current selection of canonical full-Governance safety.
+ER-01 and ER-09 are substantially resolved within its inspected scope; ER-02,
+03, 06, 07, 11 and 12 are only partly resolved; ER-04, 05, 08, 10, 13 and 14
+remain incomplete or unproved. These positives are source observations, not
+independently repeated runtime results or acceptance.
+
+Normal owning records preserve the packet's useful reasoning: all eleven
+mechanisms, consequences, severities, affected obligations, remedies, proof
+criteria, positive observations, provenance, limits and revisit conditions are
+retained here and in the evidence/plan correction. No separate packet copy is
+needed; this is a curated attribution, not a verbatim transcript. No hidden
+reasoning or private session information is retained.
+
+One consolidated correction fits Item 1. Retain one action, one private session
+store, bounded instruction composition and the finite fact registry. Merely
+narrowing claims would leave already-approved safety and correctness unmet;
+isolated one-finding patches would miss shared contract interactions. Do not add
+a router, workflow engine, database, daemon, host integration or second harness.
+No roadmap change is indicated. Revisit that route only if a remedy changes the
+outcome, architecture, permission, burden or later-item ownership.
+
+### Qualified plan-only correction packet
+
+Change Update may revise existing `proposal.md`, `design.md`, `tasks.md` and
+the three existing delta specs only where necessary to express the accepted
+XCR corrections, plus these owning findings/evidence records and the root
+checkpoint snapshot. The smallest current correction clarifies the existing
+design and proof, reopens affected tasks and preserves the already-sufficient
+delta requirements unchanged. Preserve AE1–AE5 and HA1–HA3 identities, full
+Governance safety, source plan `18efa578`, published delivery `7f682820`,
+unchanged roadmap and all exclusions. Validate schema-reported planning
+completeness, task coherence, strict validity, delta applicability, documentation
+coherence and exact owned diffs. Finish this Review checkpoint before Update;
+finish Update before Plan Review. Stop after stable Plan Review for execution
+authority; do not infer it from this direction or earlier Execute instructions.

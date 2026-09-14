@@ -818,3 +818,88 @@ remains pending for recovery and stated limits. Human Acceptance 3 remains
 pending for the Governance/fact migration, YAML definitions, and changed
 owner-facing documentation. This review grants no acceptance, completion,
 archive, roadmap advancement, publication, release, or Pi production claim.
+
+## XCR return: completion evidence superseded
+
+The XCR Stage 2 disposition in `findings.md` supersedes the preceding claims
+that delivery is complete and acceptance-ready. The owner authorizes planning
+correction and Plan Review only, then a pause for execution authority. No
+implementation or current Human Acceptance result follows from that permission.
+
+### Local applicability checks
+
+At clean `7f6828208f27171176fbdcd96a8fc70a2572a512`, read-only source
+inspection confirmed rule extraction, missing contract-digest inputs, independent
+action/permission enum validation, omitted-compatibility inheritance, early
+OPERATE return, audit ordering and snapshot write behavior. A Node in-memory
+probe returned no routing procedure in the selected rule; accepted all four
+admitted/active × none/unresolved frame combinations; and parsed
+`confirmFrameAudit: true # temporary inspection` as the string
+`true # temporary inspection`. An initial probe had a syntax error; the corrected
+probe above ran successfully. These are exploratory counterexamples, not a
+repeated suite or a successful fix.
+
+`git log -2 --format='%H %P %s'` confirms that `7f682820` has the sole parent
+`18efa5783286fd6af3dddc7fcdc72d4de4fd7a33`. The externally unavailable
+`2a0f4eae` review tree is not a preserved predecessor in that published lineage.
+No history restoration, amendment, extra ref, push or remote mutation is used.
+
+Fresh `openspec status --change confirm-governed-frame --json` identifies all
+six existing planning files, `spec-driven`, repo-local ownership and complete
+planning. `node .openspec-kit/bin/openspec-preflight.mjs --change
+confirm-governed-frame` resolves exact `@fission-ai/openspec@1.8.0`, healthy
+Doctor and matching root/schema; admission passed. Git worktree records locate
+exactly one `change/confirm-governed-frame` checkout at the bound path. Other
+worktrees are outside the correction and are neither modified nor used as proof.
+
+### Claim-by-claim disposition
+
+- AE1: contradicted for semantic packet staleness, authority invariants,
+  unresolved reasons and projection currentness. Prior tested foreign-path,
+  revision, lock and isolation behavior remains supported only within its
+  recorded conditions; no blanket contract pass remains.
+- AE2: contradicted for complete canonical procedure, executable per-fact
+  declaration enforcement and complete persistent audit journey. File byte/hash
+  transport and the tested YAML shapes retain their bounded evidence.
+- AE3: production reparse enforcement is contradicted. Existing temporary-Git
+  results are not proof that this real lineage preserved a reviewed predecessor;
+  that procedural claim is contradicted by XCR-09. Exact final snapshot content
+  does not authenticate the lost review tree.
+- AE4: deterministic formatting results remain narrowly supported; current
+  authority/projection consistency and historical recovery claims are
+  contradicted. No test result establishes visible usability or acceptance.
+- AE5: retain recorded 19/19 and 105/105 results for the actual executed
+  compatibility assertions. They do not prove complete instruction, registry,
+  audit or fallback semantics. Repeat affected payload/consumer checks after
+  future authorized implementation changes their basis.
+
+The external reviewer did not repeat local suites. This plan-only return also
+does not rerun implementation suites merely to reproduce existing passing
+counts. HA1–HA3 remain pending and are not open as the next substantive gate.
+The next delivery review must assess interacting contracts against the whole
+Item 1 target and a reachable exact checkpoint, reusing only unaffected proof.
+
+### Source preservation and communication
+
+The attributed XCR sections in `findings.md` preserve the material external
+reasoning and its limits in the normal owning records. A separate packet store
+or transcript copy is unnecessary. Reader: the owner and next presiding agent;
+purpose: understand what remains false, what planning may change, and where
+authority stops. Same-context rewrite simplified the disposition and this
+evidence account from repeated report prose into finding-specific mechanisms,
+remedies and proof limits. Exact IDs, hashes, owner direction, severity,
+non-goals and the execution stop are substantially retained for precision;
+no unresolved meaning was filled in. This editorial reconciliation is not
+review success or acceptance.
+
+### Review-to-Update checkpoint
+
+Run: XCR human-entry Stage 2, current presiding conversation. Immutable base:
+`7f682820`. Local `review:` successor owns only findings, evidence and the
+current frame snapshot. The next plan-only `update:` batch must descend from
+that review checkpoint. Expected tree effects are those exact records; no
+implementation, plan delta, roadmap or external effect occurs in this source
+Review batch. Full-Governance fallback uses the current canonical Governance,
+skills, standards and these records directly, never the affected CLI as
+qualification authority. Snapshot bytes are written and inspected directly;
+the production writer's missing reparse guard remains unresolved.

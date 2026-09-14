@@ -9,14 +9,17 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/findings.md"
 frame:
   authority:
-    permission: "read-only"
+    permission: "bounded-mutation"
     provenance:
-      - "owner direction: EXECUTE change/confirm-governed-frame"
-      - "stable Plan Review checkpoint 18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"
-      - "automatic Change Review handoff from the completed execution"
+      - "owner-supplied XCR external review of 7f6828208f27171176fbdcd96a8fc70a2572a512"
+      - "owner direction: authorize plan update. then pause for execution authorityy."
     scope:
-      - "review the completed Item 1 delivery and record findings and evidence"
-    sequence: []
+      - "record XCR dispositions and evidence; checkpoint before the authorized plan-only update"
+    sequence:
+      - action: "change-update"
+        condition: "plan-only XCR reconciliation; preserve published predecessors"
+      - action: "plan-review"
+        condition: "return to owner for execution authority; no implementation permitted"
   currentAction:
     id: "change-review"
     status: "complete"
@@ -30,6 +33,8 @@ frame:
     dependencies:
       - kind: "reviewed-plan"
         value: "18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"
+      - kind: "reviewed-delivery"
+        value: "7f6828208f27171176fbdcd96a8fc70a2572a512"
       - kind: "branch"
         value: "change/confirm-governed-frame"
       - kind: "openspec-runtime"
