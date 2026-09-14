@@ -1237,3 +1237,30 @@ ECR-04, valid codec/filesystem/CAS behavior, and earlier packaging evidence are
 preserved within their recorded limits. HA1–HA3, normal confirmed-frame
 restoration, completion, archive, publication, and roadmap advancement remain
 closed.
+
+## Correction Change Review
+
+Change Review inspected immutable delivery
+`3fb2bdb8529961e2f5f636ca6deed4ef99955c27` against the complete
+`confirm-governed-frame` plan, the comprehensive external packet, and the
+preserved conclusions and limits above. The first exact-commit pass found one
+remaining WCR-01 gap: eager traversal did not yet reject malformed keyword
+values, and Boolean `contains` or `then` could be skipped. That defect was
+corrected within the approved contract family before the immutable delivery
+was established. Tests now cover those substitutions and the corresponding
+JSON Schema number and structural-equality semantics.
+
+No material technical finding remains in WCR-01–WCR-06 at the reviewed
+checkpoint. AE1, AE2, and AE4 are supported for the corrected deterministic
+conditions; AE3 is supported for this real successor and its preserved
+attribution without retroactively authenticating unavailable historical test
+runs; AE5 retains the fresh repository-suite evidence and its recorded
+platform limits. The narrower preserved F3, ECR-03, ECR-04, CAS, binding,
+recovery, codec, filesystem, and packaging conclusions remain unchanged.
+
+The delivery is technically stable for owner observation, but this review does
+not decide Human Acceptance. HA1–HA3 remain pending, including the real
+Codex-through-Paseo journey and owner assessment of burden, recovery, canonical
+instruction use, and fact migration. Per the owner's instruction to stop at
+review, Change Complete, archive, publication, roadmap advancement, and normal
+confirmed-frame restoration are not authorized or started.

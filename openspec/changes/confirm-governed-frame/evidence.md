@@ -1630,3 +1630,36 @@ behavior, removes the need to infer those consequences from implementation,
 and preserves authority, privacy, recovery, fallback, historical/current, and
 Human Acceptance boundaries. All three targets were materially simplified;
 no protected meaning or required identifier was changed.
+
+## Correction Change Review evidence
+
+The reviewed delivery is
+`3fb2bdb8529961e2f5f636ca6deed4ef99955c27`, a direct descendant of the
+presiding Stage 2 checkpoint
+`48301622fab8a151e5838532c36072053db5e8d2`. A fresh remote-ref check found no
+publication of the intermediate execution identity before its safe amendment;
+the published topic branch remained at `6ebe7245`. The final delivery tree was
+then reviewed as one cumulative correction rather than substituting any older
+or unavailable SHA.
+
+The review inspected the implementation, public schemas, focused tests,
+runtime guide, task reconciliation, evidence, and checkpoint attribution. Its
+only correction was the WCR-01 schema-side admission gap recorded in findings.
+After that correction, the focused runtime and fact-catalog inventory passed
+38/38; the structural suite passed 19/19; the integration inventory passed;
+the generated catalog was stable; the documentation target passed; strict
+OpenSpec validation and `git diff --check` passed. The earlier parallel-only
+focused failure was traced to simultaneous suites sharing the disposable
+`.wcr-currentness-probe`; the same focused inventory passed alone before and
+after the final evaluator correction.
+
+Review found WCR-01–WCR-06 resolved within the stated coverage. It preserves
+the external packet's limits: no claim is made that historical execution at
+the unavailable `61b96068` was reconstructed, that private retrospective logs
+were inspected, or that HA1–HA3 were mechanically decided. This review record
+is the requested stop.
+
+Same-context rewrite covered the final findings, evidence, and control return.
+The text distinguishes corrected technical evidence, preserved historical
+limits, and pending owner observations; no protected meaning, identifier, or
+lifecycle authority was broadened.
