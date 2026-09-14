@@ -1,5 +1,66 @@
 # Delivery findings
 
+## Plan Review of the accepted correction — 2026-09-14
+
+Human entry: owner direction “No Finish plan review now.” Target is the complete
+plan at 32edd452560dc8d8a29c07444adc32aaf3feb9eb, following the accepted external
+delivery review at fc82e922. The full-Governance fallback remains active and
+execution remains paused. Review records use findings/evidence because delivery
+has already begun historically. The previous plan-review handoff remains linked
+context, not a current stability result.
+
+### PR-F01 — The live task ledger still directs superseded work
+
+Readiness inspection found task 2.2 still creates a Plan Review consumer, 7.4
+still requires direct-output thresholds, and 7.5 still requires whole-frame
+rationale. The introductory supersession note does not repair what upstream
+Apply presents as individual pending tasks. Tasks 7.10 and 9.14 also mix delivery
+with owner acceptance or independent review, and 9.15 bundles fallback delivery
+with unrelated cross-contract proof. Accept as a blocking plan correction:
+replace obsolete instructions at their task locations, retain stable identifiers
+and historical evidence, and give separate delivery obligations separate boxes.
+No old result is upgraded to a pass.
+
+### PR-F02 — Fallback precedence and current intent need explicit exceptions
+
+The added safety requirement requires direct Governance consultation, while the
+modified routing requirement still unconditionally forbids rereading it on a
+qualified next action. Required CLI rendering/checkpoint paragraphs likewise
+lack an explicit fallback exception. Accept as a blocking plan correction:
+state fallback precedence, independent activation, use of the last reliable
+source if Governance itself changes, and the existing-record checkpoint route
+while the relevant mechanism is untrusted. Preserve ordinary direct entry,
+owner-controlled restoration, and the pause. Clarify that an ordinary question
+does not require a classification submission, but consequential new information
+can invalidate an existing frame. Audit only actual command exits; do not create
+ordinary-operation calls merely to log them.
+
+### PR-F03 — Documentation ownership and proof boundaries need completion
+
+The Documentation Plan lists destinations but does not assign the reusable
+fallback's canonical owner and consumer treatments. AE2 conflates assembly
+checks with complete model-context delivery; HA1 still names oversized fallback
+as if threshold transport remained. The repository-shaped checkpoint and
+distribution checks lack the proposal's required Proof Method Gate. Accept as
+a blocking plan correction: name canonical Governance/Operations ownership,
+thin kernel/skill consumers, guide and generated fact responsibilities, and
+their existing delivery/proof tasks. Separate byte correctness from observed
+client receipt and placement, update file-only acceptance wording, and justify
+bounded existing fixtures and affected suites against their actual risks.
+
+### Stage 2 correction packet
+
+All three corrections restore already-approved meaning: ER-04/08/12/13/14,
+file-only transport, section decisions, reusable safety and simple contextual
+intent. Authority is the owner's acceptance of all corrections, planning
+finalization, and current direction to finish review. Response: accept / plan
+correction; no roadmap change. Exact surfaces: existing proposal, design, tasks,
+agent-action-runtime and governed-work deltas, and owning lifecycle records.
+Preserve the fact delta, implementation, accepted specs, external source report,
+Pi boundary, owner acceptance and execution pause. Return through Change Update
+to Plan Review. This is the initial consolidated correction cycle. Readiness is
+not yet established; no Stage 1 rigor or stability is selected before correction.
+
 ## Accepted external review and owner-directed plan correction
 
 The owner accepted ER-01–ER-14 and authorized Change Update with a transitional
