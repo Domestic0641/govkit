@@ -22,6 +22,16 @@ implementation or later-item authority.
 
 ## What Changes
 
+The XCR-01–XCR-11 external return at delivery checkpoint `7f682820` shows that
+several already-required contracts remain unfinished. The owner authorizes this
+plan-only reconciliation followed by Plan Review, then a pause for separate
+execution authority. The correction retains Item 1, the existing delta
+requirements and the bounded architecture. It sharpens the implementation and
+proof obligations in the design, reopens contradicted tasks, and supersedes
+unsupported completion claims in findings/evidence. It does not implement fixes
+or open Human Acceptance. Published and substantively reviewed checkpoints
+remain immutable; future authorized repairs use linked successor commits.
+
 The accepted external review ER-01–ER-14 requires one coherent correction of
 snapshot validity, YAML fidelity, authoritative packet binding, canonical
 instruction coverage, executable facts and diagnostics, classification and
@@ -156,7 +166,11 @@ invalidate affected AE1–AE4 assumptions; AE5 is reused only where its basis ho
 
 At the first runnable corrected slice, observe the real owner request through
 packet retrieval, reading, judgment, result and visible response under the full
-Governance fallback. Repeat at final delivery only where later changes invalidate
+Governance fallback as a diagnostic exercise, not as authority for the governing
+workflow. Qualify that workflow directly from reliable sources. Normal reliance
+and its invocation/rendering duties resume only after reviewed delivery,
+applicable Human Acceptance and explicit scoped owner restoration. Repeat the
+diagnostic observation at final delivery only where later changes invalidate
 the observation. Cover retention, steering, unresolved input, no-action/accepted
 operation, checkpoint, retry/recovery and control return as applicable. Account
 for every public input/output and declared rationale; owner-input evidence may
@@ -175,6 +189,16 @@ recovery from the canonical session record without another state change, and
 safe recovery diagnostics. Passing establishes only the mechanical contract
 and failure behavior; the agent owns current-input notice.
 
+XCR-03–XCR-07 require counterexamples for contract-only packet staleness with
+equivalent observations; every admitted/active and none/unresolved permission
+combination; unresolved decisions missing a reason or exact requested decision;
+stale compatibility after target/action/scope/HEAD changes; historical
+retry/recovery; unknown submitted classifications; and audit failure after
+state acceptance. A refusal must leave prior state unchanged; partial success
+must name the accepted revision. Exercise persistent project audit configuration
+with comments and explicit 1/0/unset overrides, not only an environment-enabled
+error case. Ordinary operations and no-action input require no submission.
+
 ### Automated Evidence 2: YAML drives bounded canonical context assembly
 
 Focused checks will load the actual YAML action, invoke the admitted suppliers,
@@ -184,6 +208,17 @@ specified canonical sources. Actual complete receipt in model context and
 response placement require the supported-client observation below; byte
 integrity proves neither. No exact-prose test will stand in for semantic use.
 
+For XCR-01–XCR-02, use an expected canonical-unit inventory independent of the
+loader: missing or duplicated units fail coverage. Separately inspect authority,
+requalification, lifecycle and stop scenarios. For each of the 14 fact IDs,
+mutate supplier/implementation identity, value contract, freshness, failure and
+applicability declarations; require startup refusal or the declared typed
+result. Check that generated execution traces identify actual functions and
+that schema/change facts preserve their promised identities and sources.
+The finite audit event contract must account for every actually invoked path,
+including attempted judgment, unresolved result, rejection and command exit,
+with packet/revision correlation and rendered input/output references.
+
 ### Automated Evidence 3: Governed commits contain their confirmed frame
 
 A bounded temporary Git repository will prove that the checkpoint procedure
@@ -191,6 +226,13 @@ requires the confirmed frame, commits its exact root snapshot, preserves
 failed-commit truth, and handles exact repeat verification. It will also show
 that an inherited frame file identifies content but cannot authenticate that an
 ordinary commit followed Governance, received review, or was accepted.
+
+XCR-10 additionally requires the production snapshot boundary to render, parse,
+validate and compare meaning before replacing bytes, preserving the prior
+snapshot on failure. For XCR-09, inspect the real successor lineage and exact
+available review checkpoints separately from temporary-Git tests. Record the
+unavailable `2a0f4eae` baseline as a limitation, never reconstructed proof;
+preserve `7f682820` and every later relied-upon predecessor.
 
 ### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
 
@@ -200,6 +242,12 @@ preserve required field order and exact machine-consumed
 tokens; distinguish recommended, preauthorized, eligible, and active actions;
 and reject contradictory or incomplete inputs. The renderer does not select a
 route or prove display.
+
+For XCR-04–XCR-05, reject contradictory action/permission and stale semantic
+projections; label historical recovery rather than displaying it as current
+qualification. For XCR-08, inspect every affected thin entry under full
+Governance without invoking the affected mechanism. Keep fallback qualification
+and diagnostic rendering observations separate from normal restored reliance.
 
 ### Automated Evidence 5: Packaging and existing workflows remain compatible
 

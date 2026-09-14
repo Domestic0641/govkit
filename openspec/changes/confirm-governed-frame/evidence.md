@@ -903,3 +903,65 @@ Review batch. Full-Governance fallback uses the current canonical Governance,
 skills, standards and these records directly, never the affected CLI as
 qualification authority. Snapshot bytes are written and inspected directly;
 the production writer's missing reparse guard remains unresolved.
+
+## XCR plan-only Update return
+
+Source Review checkpoint: `6725ca91711a32ae964d7bff92c4c5b789dda5da`, a
+normal successor to immutable delivery `7f682820`. The current presiding
+conversation owns this `update:` run. The owner direction and exact authorized
+sequence remain those in the XCR Stage 2 packet; execution is explicitly
+withheld. The update changes existing proposal/design/tasks and this evidence,
+plus the root snapshot. No source code, tests, live configuration, generated
+catalog, skills, canonical Governance, accepted specs or roadmap changes.
+
+Before: the ledger claimed 56/56 completion while existing ER requirements
+remained contradicted and proof could pass without exercising those guarantees.
+After: the design spells out XCR closure within the same contracts, the proposal
+names independent negative checks and their expected outcomes, and Apply reports
+56 tasks, 11 complete, 45 remaining. Retained tasks have explicit bounded reuse
+reasons. XCR remedies remain planned, not implemented. HA1–HA3 and their timing
+are unchanged. All three delta specs remain byte-identical to `18efa578`.
+
+Current proof: exact-version preflight passed before Update; Status confirms
+complete repo-local `spec-driven` planning; Apply confirms `ready` with the
+progress above; `openspec validate confirm-governed-frame --strict` and
+`git diff --check` pass. Show reports 44 operations: 35 ADDED, eight REMOVED
+pilot requirements and one MODIFIED governed-work requirement. Direct reading
+of the complete deltas and accepted Phase-first operating-mode routing confirms
+the retained authority, entry, requalification, declaration and footer rules;
+the 22 accepted scenarios remain represented, with three explicit additions.
+The pilot removals remain explicit with reasons and migration; no implicit
+scenario retirement is introduced. `skip_specs` remains absent/false because
+the overall change modifies accepted behavior. Plan Review must independently
+check this applicability before stability; this is not archive execution.
+
+The minimum complete plan remains one action with one private session store,
+finite per-fact bindings and bounded canonical instructions. Reopening tasks
+alone would correct counts but leave the failed proof method unaddressed;
+clarifying the existing design and AE checks supplies the missing executable
+test expectations without rewriting requirements or adding apparatus. The
+instruction inventory checks coverage, not semantic judgment. The existing
+focused tests and direct inspection remain the least elaborate faithful proof;
+broader packaging runs await a changed payload or consumer risk.
+
+Same-context rewrite targets were proposal What Changes and affected AE
+paragraphs (owner: understand evidence and authority), design fallback and XCR
+closure details (implementer: know exact safeguards), tasks current status
+(executor: distinguish open obligations and reused work), and this handoff
+(reviewer: identify scope and limitations). The rewrite simplified authority
+and fallback wording, grouped related invariants and removed a redundant
+heading; exact IDs, exclusions, checkpoint identities and expected negative
+results were retained for precision. No protected ambiguity was guessed.
+Documentation inspection checked canonical proposal evidence/design
+documentation placement and the unchanged guide/consumer delivery ownership.
+
+Frozen Update packet: immutable base/source Review `6725ca91`; prior plan
+`18efa578`; prior delivery `7f682820`; affected labels XCR-01–XCR-11; exact
+paths are proposal.md, design.md, tasks.md, evidence.md and
+`.osgk/governed-frame.yaml`. Scope is clarification and truthful reopening, not
+new capability, permission, external effect, acceptance or roadmap strategy.
+Invalidated delivery proof is identified in the preceding AE disposition;
+unchanged delta and unrelated implementation evidence remain reusable within
+their scope. Update hands its exact committed tree immediately to Plan Review;
+that workflow alone decides coverage, rigor and plan stability. Stop after
+stable Plan Review for owner execution authority.

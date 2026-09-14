@@ -1,4 +1,11 @@
 ## Context
+
+Current planning authority is the owner's XCR plan-update direction recorded in
+`findings.md`. Execute is paused until the corrected plan is reviewed and the
+owner grants execution authority. All invocation duties below describe the
+normal trusted path only: ordinary no-action/accepted-operation handling needs
+no submission, and the full-Governance fallback takes precedence everywhere.
+
 ## Accepted external-review correction contract
 
 The owner accepted ER-01–ER-14 and directed Change Update followed by a pause
@@ -28,21 +35,24 @@ The switch is ON for this session immediately by owner direction. Consult full
 shared standard directly before relying on a governed action. CLI packets,
 accepted records, snapshots and rendered output are diagnostic candidates only;
 they cannot replace qualification, declaration, authority, stops or handoffs.
-The invalid snapshot at fc82e922 is evidence of failure, not current authority.
+The invalid snapshot at fc82e922 remains historical failure evidence, not current
+authority. Its permission defect was subsequently repaired at `7f682820`; that
+does not repair XCR-09's lineage defect or XCR-10's production reparse omission.
 CLI invocation/rendering is not a prerequisite for this plan update. Record the
-plan checkpoint and actual authority in ordinary lifecycle records; preserve the
-invalid snapshot unchanged for later authorized repair.
+current plan checkpoint and actual authority directly in ordinary lifecycle
+records and the checkpoint snapshot, preserving predecessor bytes in Git.
 
-Future implementation must expose `governanceSafety: full-governance` in the
-project-owned `.osgk/config.yaml`, defaulting to that safe mode when absent.
+The required project setting is `governanceSafety: full-governance` in
+`.osgk/config.yaml`, defaulting to that safe mode when absent.
 An explicit current owner safety instruction takes precedence over configuration.
 Malformed configuration fails closed to full Governance. No CLI success, test
 result or review automatically disables this switch. Any later removal requires
 an explicit owner decision after corrected delivery review and applicable Human
 Acceptance. A scoped owner restoration decision is recorded in the existing workflow
 record and takes precedence over the safe default. A later migration activates
-the fallback again. The present run changes planning and records only; it does not
-implement the setting, repair runtime files, or resume execution.
+the fallback again. This plan-only run changes no runtime files or setting and
+resumes no execution. The delivered project setting already selects full
+Governance; missing consumer precedence remains planned correction under XCR-08.
 
 ### ER-01: Validate the exact checkpoint frame
 
@@ -99,6 +109,81 @@ Reconcile every task and AE1–AE5 with current scoped evidence; reopen unfinish
 ### ER-14: Review interacting contracts together
 
 Reconcile the whole Item 1 operating contract and cumulative owner feedback. Use effectively-new whole-target review when shared assumptions were invalidated; preserve unrelated evidence. Add no workflow engine, host integration, permanent store or Pi implementation.
+
+### XCR closure details for the existing contracts
+
+These details resolve the ambiguities exposed at `7f682820`; they do not replace
+ER-01–ER-14 or create another runtime. Tasks retain their existing IDs. The
+proposal owns expected proof; findings/evidence preserve source and disposition.
+
+- **Instruction ownership (XCR-01):** define bounded canonical units for the
+  frame definition and the actual procedure: identification, contextual intent
+  and action boundary, current-frame discovery, reconstruction/requalification,
+  mode/lifecycle owner, skill prequalification, authority, mutation declaration,
+  selected action, continuation/stops and control return. Include applicable
+  safety/override/communication rules when triggered. Resolve each selected unit
+  once and verify against an inventory independent of the extraction algorithm.
+  Do not stop at the introductory heading or import all linked documents.
+  Selected skills and triggered standards are retrieved before their use.
+- **Fact execution (XCR-02):** each of the 14 fact IDs binds actual static
+  collector, selector, projection, validator, provenance, failure, freshness and
+  applicability functions. Shared functions may serve multiple facts, but a
+  supplier-category string is not execution proof. YAML may select only
+  registered supported identities/contracts; no dynamic import or expression
+  language. Preserve schema identity/source and change identity/root in their
+  actual values. Generate the readable fact-to-function trace from the validated
+  declarations and registry, not an unrelated documentation map.
+- **Packet meaning (XCR-03):** context identity covers the admitted action
+  definition/version, procedure/order, submission contract and input/result
+  schemas with exact identities and contents or digests, in addition to current
+  observations, source revision and selected canonical units. Verify those
+  components at new submission. A changed contract cannot be hidden by
+  equivalent repository facts; an exact historical retry is labelled as such
+  and cannot reauthorize present use.
+- **Authority and projections (XCR-04–XCR-05):** reject admitted/active actions
+  with none/unresolved permission. Require a non-empty unresolved reason and the
+  actual missing owner decision, not an automatically invented generic question.
+  Replaced target, action, authority, relationships or validity require explicit
+  reconsideration of every affected lifecycle/scope/checkpoint projection unless
+  it can be derived safely. Omission cannot silently inherit an affected
+  semantic projection. Authority sequence remains mechanically projected;
+  trusted checkpoint remains distinct from observed HEAD. Historical recovery
+  preserves the accepted record without presenting its observations as current.
+- **Public non-development boundary (XCR-06):** ordinary operations and
+  no-action input exit before development submission. They require neither a
+  development frame nor synthetic classification/audit submission. Related
+  read-only handling preserves any applicable reliable frame; mixed input that
+  changes authority still requalifies affected meaning. The development submit
+  schema, action definition and runtime must agree on accepted inputs and reject
+  unknown classifications instead of implicitly entering BUILD/CHANGE. No new
+  no-action message taxonomy or second router is needed.
+- **Audit contract (XCR-07):** one finite event definition covers each actually
+  invoked operation: retrieval, packet creation/check, judgment attempt,
+  validation/rejection, accepted or unresolved result, retry/recovery, rendering
+  and actual exit. Correlation identifies the session operation, packet and
+  relevant accepted revision; rendered inputs and outputs remain reconstructable
+  by safe references. Attempt precedes validation. After state persistence,
+  audit failure must still report the accepted revision and recovery route;
+  never falsely report an unchanged state. Parse inline/full-line comments and
+  LF/CRLF without changing values, preserving quoted comment characters. Keep
+  private temporary storage and existing redaction/cleanup boundaries.
+- **Fallback consumers (XCR-08):** place the full-Governance exception before
+  normal invocation in the managed root kernel, synchronized template and each
+  supported affected lifecycle skill. Explicitly suppress qualification and
+  rendering reliance on the untrusted mechanism. Direct source-based
+  qualification remains possible without calling it. Diagnostic test calls are
+  not normal reliance and cannot restore it.
+- **Snapshot and lineage (XCR-09–XCR-10):** render, parse, validate and compare
+  snapshot meaning before atomic replacement; preserve prior bytes on failure.
+  Keep `7f682820` and all relied-upon successors immutable. Document the
+  externally unavailable `2a0f4eae` review baseline without recreating it; repeat
+  only dependent review proof against available exact checkpoints. A test of
+  Git mechanics is not proof that the actual workflow obeyed those rules.
+- **Evidence closure (XCR-11):** reopened tasks remain open until their complete
+  obligations have scoped implementation and evidence. Preserve unaffected
+  passing results and identify their limits. No one-finding patch, passing
+  suite count or completed planning artifact establishes whole-target delivery
+  completeness. HA1–HA3 follow independent delivery review and remain pending.
 
 ### Minimum sufficient design and proof
 
