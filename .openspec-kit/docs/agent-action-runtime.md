@@ -58,7 +58,12 @@ Supplier errors, malformed successful results, and conflicting source
 identities produce the affected fact's declared failure result instead of
 invented semantic state. The registered freshness policy decides
 whether an earlier observation can be reused; invocation facts are always
-collected again.
+collected again. OpenSpec runtime observations preserve the executable,
+observed and required versions, preflight status, and compatibility result;
+Doctor observations preserve `healthy` and its structured status; Apply
+progress preserves its counters and state. Artifact dependency identities and
+session/runtime binding fields are type checked rather than accepted by key
+presence alone.
 
 For an OpenSpec change, add `--change <name>` so the base repository/session
 observations are extended only with applicable change facts from their existing
@@ -96,6 +101,15 @@ rendering without applying the judgment again. It also reports fresh
 observations and requires fresh qualification before present reliance. An identical retry, including from a
 nonzero predecessor, returns the same revision; changed or stale input fails
 closed.
+
+An unresolved judgment is also bound to the latest accepted revision and the
+current packet context before the CLI returns its non-admitted diagnosis. A
+wrong expected revision or changed observation, rule applicability, action, or
+transitive schema returns a stale-context failure and requires fresh retrieval.
+The unresolved response includes a deterministic display beginning `Governed
+Frame`; it names the missing decision, permitted read-only continuation, and
+any historical accepted revision without presenting that history as current
+qualification.
 
 Use the exact descriptor and digest returned by retrieval. A complete
 BUILD/CHANGE submission has this shape; copy descriptor values from retrieval
@@ -150,9 +164,10 @@ work.
 Set `OSGK_CONFIRM_FRAME_AUDIT=1` only for temporary owner inspection. It writes
 private correlated JSONL journey events, including packet identity, attempts,
 results or rejection, accepted revision, actual exits, recovery/retry, and
-rendered input/output references. If state is accepted but the audit append
-fails, the response says that the revision was accepted and separately reports
-the audit failure. The trace
+rendered input/output references. A successful public snapshot write records
+the written path and its command exit. If state or a snapshot is persisted but
+the following audit append fails, the response preserves the accepted revision
+or written path and separately reports the audit failure. The trace
 contains no raw prompt or transcript, is not loaded into ordinary context, and
 proves neither authority, model receipt, nor visible response placement.
 The owner who enables inspection also owns retention and cleanup of the private

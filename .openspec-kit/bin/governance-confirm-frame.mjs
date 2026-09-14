@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { assembleContext } from '../lib/agent-action-runtime/action.mjs';
 import { observeFrameFacts, observeTargetFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
 import { compareAndSwapSession, retrieveSession } from '../lib/agent-action-runtime/session.mjs';
-import { renderConfirmationHeader, renderControlReturnFooter } from '../lib/agent-action-runtime/render.mjs';
+import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from '../lib/agent-action-runtime/render.mjs';
 import { validateJudgment, validateResult } from '../lib/agent-action-runtime/contracts.mjs';
 import { writeSnapshot } from '../lib/agent-action-runtime/snapshot.mjs';
 import { auditEvent, deliverPacket, preservePacket, verifyPacket } from '../lib/agent-action-runtime/packet.mjs';
@@ -36,6 +36,16 @@ export async function recordAcceptedAudit({ response, currentBinding, correlatio
   return response;
 }
 
+export async function recordSnapshotAudit({ response, currentBinding, correlation, root, writer = auditEvent }) {
+  try {
+    await writer(currentBinding, { event: 'snapshot-written', correlation, projectRoot: root, path: response.path });
+    await writer(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation: 'write-snapshot', status: 'written', path: response.path });
+  } catch (error) {
+    response.audit = { status: 'failed-after-snapshot', code: error.code ?? error.message, path: response.path };
+  }
+  return response;
+}
+
 async function runCore(args = process.argv.slice(2), root = process.cwd(), correlation = randomUUID()) {
   const operation = args[0]; const baseObservations = await observeFrameFacts(root); const currentBinding = binding(baseObservations); const change = args.includes('--change') ? value(args, '--change') : null; const observedTargetFacts = await observeTargetFacts(root, change); const targetFacts = observedTargetFacts.map(({ definition }) => definition); const observations = [...baseObservations, ...observedTargetFacts];
   if (operation === 'retrieve') {
@@ -58,8 +68,12 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
     if (decisions.length !== sectionNames.length || new Set(decisions.map(({ section }) => section)).size !== sectionNames.length || decisions.some(({ section, decision, rationale, ownerDecision, value: replacement }) => !sectionNames.includes(section) || !['retain','replace','unresolved'].includes(decision) || (decision === 'retain' && (!rationale || !prior.record?.frame?.[section])) || (decision === 'replace' && replacement === undefined) || (decision === 'unresolved' && (!rationale || !ownerDecision)))) throw Object.assign(new Error('section-decisions-incomplete'), { code: 'section-decisions-incomplete' });
     if (decisions.some(({ decision }) => decision === 'unresolved')) {
       if (judgment.outcome !== 'unresolved') throw Object.assign(new Error('unresolved-outcome-required'), { code: 'unresolved-outcome-required' });
+      if (judgment.sourceRevision !== expectedRevision || (prior.record?.revision ?? 0) !== expectedRevision) throw Object.assign(new Error('confirmation-source-revision-mismatch'), { code: 'confirmation-source-revision-mismatch' });
+      const currentContext = await assembleContext({ root, priorRecord: prior.record, observations, targetFacts });
+      if (issuedPacket.contextDigest !== judgment.contextDigest || judgment.contextDigest !== currentContext.contextDigest || issuedPacket.sections?.find(({ id }) => id === 'prior-record')?.value?.revision !== (expectedRevision || undefined)) throw Object.assign(new Error('confirmation-context-changed'), { code: 'confirmation-context-changed' });
       const unresolved = decisions.filter(({ decision }) => decision === 'unresolved').map(({ section, rationale, ownerDecision }) => ({ section, reason: rationale, ownerDecision }));
       const response = { schema: 'osgk-frame-confirmation-submission/v1', status: 'unresolved', admitted: false, acceptedRevision: prior.record?.revision ?? 0, unresolved, permittedContinuation: 'Read-only work that does not rely on the unresolved meaning.' };
+      response.rendered = renderUnresolvedHeader({ acceptedRevision: response.acceptedRevision, unresolved, permittedContinuation: response.permittedContinuation, observations, historicalRecord: prior.record });
       await auditEvent(currentBinding, { event: 'unresolved-result', correlation, projectRoot: root, acceptedRevision: response.acceptedRevision, unresolved });
       await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'unresolved' }); return response;
     }
@@ -88,7 +102,10 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
   if (operation === 'recover') { const requested = Number(value(args, '--revision')); const session = await retrieveSession(currentBinding); if (session.record?.revision !== requested) throw Object.assign(new Error('accepted-revision-unavailable'), { code: 'accepted-revision-unavailable' }); const response = { acceptedRevision: requested, historical: true, presentReliance: 'Fresh qualification required.', record: session.record, renderedHistorical: renderConfirmationHeader({ result: session.record.semanticResult, observations: session.record.observations }), currentObservations: observations }; await auditEvent(currentBinding, { event: 'recovery', correlation, projectRoot: root, acceptedRevision: requested, historical: true }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'historical-recovery' }); return response; }
   if (operation === 'render-header') { const source = await jsonFile(args, '--result'); const response = { rendered: renderConfirmationHeader({ result: source, observations }) }; await auditEvent(currentBinding, { event: 'render-header', correlation, projectRoot: root, input: { resultSource: source.source, sourceRevision: source.sourceRevision }, output: response.rendered }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'rendered' }); return response; }
   if (operation === 'render-footer') { const frame = await jsonFile(args, '--frame'); const disposition = await jsonFile(args, '--disposition'); const response = { rendered: renderControlReturnFooter({ frame, observations, disposition }) }; await auditEvent(currentBinding, { event: 'render-footer', correlation, projectRoot: root, input: { target: frame.target, disposition }, output: response.rendered }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'rendered' }); return response; }
-  if (operation === 'write-snapshot') return { path: await writeSnapshot(root, await jsonFile(args, '--snapshot')) };
+  if (operation === 'write-snapshot') {
+    const response = { path: await writeSnapshot(root, await jsonFile(args, '--snapshot')) };
+    return recordSnapshotAudit({ response, currentBinding, correlation, root });
+  }
   throw Object.assign(new Error('unsupported-confirm-frame-operation'), { code: 'unsupported-confirm-frame-operation' });
 }
 

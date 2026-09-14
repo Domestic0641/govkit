@@ -1194,3 +1194,46 @@ Plan Review -> Execute -> originating Review. Keep full-Governance safety,
 HA1–HA3 pending, no normal-path restoration and no completion, archive,
 publication or roadmap advancement. After corrected review is independently
 stable, present the actual supported journey and remaining owner observations.
+
+## WCR-01–WCR-06 correction delivery
+
+The owner authorized the consolidated implementation with “approve correction
+but stop at review.” Change Execute implemented the six accepted findings
+without changing roadmap or protected plan meaning. The bounded runtime remains
+one finite offline schema evaluator, one static fact registry, one private
+session store, one dispatcher/renderer boundary, and the existing audit and
+snapshot mechanisms. No dependency, service, hook, plugin, general schema
+engine, retired Plan Review consumer, Pi implementation, or later roadmap item
+was added.
+
+- **WCR-01:** candidate resolved. Schema admission now walks the complete
+  supported transitive schema before instance validation, handles Boolean
+  schemas, evaluates `$ref` siblings, applies false `items`, uses own-property
+  membership, and aligns nonempty relationship kinds in the public schema.
+- **WCR-02:** candidate resolved. The selected fact family now enforces typed
+  runtime/session identifiers, Doctor health, runtime compatibility, artifact
+  dependency IDs, and Apply state. Projections preserve the fields promised by
+  their definitions; malformed success uses the existing typed failure route.
+- **WCR-03:** candidate resolved. An unresolved result is returned only after
+  the expected/source/latest revision and freshly assembled context agree.
+  Changed observations, applicability, or transitive schema content require a
+  fresh packet. Historical retry behavior remains separate.
+- **WCR-04:** candidate resolved. Current unresolved results now include a
+  deterministic non-admitted `Governed Frame` display with missing decisions,
+  permitted continuation, current observations, and truthful historical-frame
+  labeling.
+- **WCR-05:** candidate resolved. Successful public snapshot persistence and
+  its command exit use the existing correlated audit boundary. A later audit
+  failure preserves and reports the written path.
+- **WCR-06:** candidate resolved for current delivery provenance. The new
+  correction and its checks are bound to the real successor of Stage 2
+  checkpoint `48301622`; no earlier test result is reassigned. The preserved
+  historical object pack and prior limitation remain evidence. Historic
+  execution of the old `61b96068` tests remains inconclusive and is unnecessary
+  for the new correction claim.
+
+These are execution results awaiting automatic Change Review. F3, ECR-03,
+ECR-04, valid codec/filesystem/CAS behavior, and earlier packaging evidence are
+preserved within their recorded limits. HA1–HA3, normal confirmed-frame
+restoration, completion, archive, publication, and roadmap advancement remain
+closed.

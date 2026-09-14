@@ -130,3 +130,17 @@ the named ECR findings.
 - [x] 10.4 ECR-04 — Bind the deterministic local schema-reference closure into packet identity and prove that a referenced-only schema change invalidates an issued packet.
 - [x] 10.5 ECR-05 — Always transport the bounded owner-override and clear-communication units once, carry and validate each applicability condition, apply each unit only when its condition holds, bind condition changes into packet identity, independently inventory all ten core procedure units and bounded rule identities, and prove missing, duplicate, unsupported-applicability, and applicability-only stale-packet cases fail without a semantic pre-confirmation router.
 - [x] 10.6 ECR-06 — Reconcile AE1–AE5 and affected composite task claims after 10.1, 10.2, and 10.5 are complete, preserve ECR-03/ECR-04 and unaffected evidence, run only invalidated focused/shared checks, and keep HA1–HA3 closed pending stable independent review.
+
+## 11. Correct WCR-01–WCR-06 after comprehensive Stage 1
+
+The tasks below record the owner-authorized correction of the contradicted
+parts of 8.6, 8.8, 9.7, 9.10, 9.12, 9.13, 10.1, 10.2, and 10.6. They preserve
+their valid earlier results and do not reopen F3, ECR-03, ECR-04, or unrelated
+proof.
+
+- [x] 11.1 Make the finite public-schema evaluator eager and fail closed across its transitive closure; support Boolean schemas, apply `$ref` siblings and false `items`, use own-property membership, align relationship-kind constraints, and add positive, ordinary-negative, unvisited, transitive, and supported-but-wrong cases.
+- [x] 11.2 Reconcile all selected fact validators and projections with their declarations and actual suppliers, including Doctor health, OpenSpec compatibility, Apply state, runtime/session identifiers, and artifact dependency types; route malformed success through declared typed failures.
+- [x] 11.3 Bind unresolved submissions to the current accepted revision and freshly assembled context before returning a diagnosis; preserve unchanged-current non-admission and the separate historical retry contract.
+- [x] 11.4 Return a deterministic non-admitted `Governed Frame` display for current unresolved results, including the exact missing decision, permitted read-only continuation, and truthful historical/current distinction.
+- [x] 11.5 Audit successful public snapshot persistence and its actual command exit through the existing correlated trace, preserving the written path when a later audit append fails.
+- [x] 11.6 Reconcile WCR-01–WCR-06, AE1–AE5, historical checkpoint attribution, generated/documented fact behavior, affected focused and shared proof, and the root checkpoint snapshot at one immutable successor. Keep full-Governance safety and HA1–HA3 pending for Change Review.

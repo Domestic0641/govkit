@@ -7,6 +7,10 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/evidence.md"
   - action: "change-review"
     path: "openspec/changes/confirm-governed-frame/findings.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-review"
+    path: "openspec/changes/confirm-governed-frame/findings.md"
   - action: "change-update"
     path: "openspec/changes/confirm-governed-frame/design.md"
   - action: "plan-review"
@@ -29,13 +33,15 @@ frame:
       - "owner-supplied F1-F4 external review of 693f71f87b443f81922cd3ffe203696769f640c1"
       - "owner direction: Please proceed"
       - "bounded Change Review correction after 98a17d015807736a50a55b4c5d2a7e921671aef4"
+      - "owner-supplied comprehensive external Stage 1 review of 6ebe7245fa225dc75e2d57bfc0295b54651732a7"
+      - "owner direction: approve correction but stop at review"
     scope:
-      - "F1-F4 review records, approved plan clarification, runtime fact and judgment corrections, canonical rule applicability, documentation, focused tests, tasks, evidence, and checkpoint snapshot"
+      - "WCR-01-WCR-06 schema admission, fact semantics, unresolved currentness and presentation, snapshot audit, provenance records, documentation, focused tests, tasks, evidence, and checkpoint snapshot"
     sequence:
       - action: "change-review"
         retainedGate: true
   currentAction:
-    id: "change-review"
+    id: "change-execute"
     status: "complete"
   relationships:
     - kind: "roadmap"
@@ -51,8 +57,10 @@ frame:
         value: "2b704c5de2e233c861eed6b570be773e193213e9"
       - kind: "prior-reviewed-plan"
         value: "18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"
-      - kind: "reviewed-delivery"
-        value: "61b96068c4ff8702ebfc833412f7b8609098e228"
+      - kind: "delivery-base"
+        value: "6ebe7245fa225dc75e2d57bfc0295b54651732a7"
+      - kind: "correction-source-review"
+        value: "48301622fab8a151e5838532c36072053db5e8d2"
       - kind: "externally-reviewed-delivery"
         value: "693f71f87b443f81922cd3ffe203696769f640c1"
       - kind: "correction-source-review"

@@ -11,38 +11,83 @@ function object(value, code) { if (!value || typeof value !== 'object' || Array.
 function strings(value, code) { if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) fail(code); return value; }
 function keys(value, required, code, optional = []) {
   object(value, code);
-  if (required.some((key) => !(key in value)) || Object.keys(value).some((key) => !required.includes(key) && !optional.includes(key))) fail(code);
+  if (required.some((key) => !Object.prototype.hasOwnProperty.call(value, key)) || Object.keys(value).some((key) => !required.includes(key) && !optional.includes(key))) fail(code);
 }
 function text(value, code) { if (typeof value !== 'string' || !value.length) fail(code); }
 function schemaType(value) { if (value === null) return 'null'; if (Array.isArray(value)) return 'array'; if (Number.isInteger(value)) return 'integer'; return typeof value === 'object' ? 'object' : typeof value; }
-function schemaValid(value, schema) {
+function own(value, key) { return Object.prototype.hasOwnProperty.call(value, key); }
+function schemaTypesMatch(value, declared) {
+  const actual = schemaType(value);
+  return declared.includes(actual) || (actual === 'integer' && declared.includes('number'));
+}
+function schemaEqual(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
+function schemaTarget(reference) {
+  if (typeof reference !== 'string' || !reference.endsWith('.schema.json')) fail('unsupported-judgment-schema-reference', { reference });
+  const target = schemaMap[reference.replace('.schema.json', '')];
+  if (!target) fail('unsupported-judgment-schema-reference', { reference });
+  return target;
+}
+function admitSchema(schema, active = new Set()) {
+  if (typeof schema === 'boolean') return;
+  if (!schema || typeof schema !== 'object' || Array.isArray(schema)) fail('unsupported-judgment-schema');
+  if (active.has(schema)) return;
+  active.add(schema);
   const unsupported = Object.keys(schema).find((key) => !SCHEMA_KEYS.has(key));
   if (unsupported) fail('unsupported-judgment-schema-keyword', { keyword: unsupported });
-  if (schema.$ref) return schemaValid(value, schemaMap[schema.$ref.replace('.schema.json', '')]);
-  if (schema.const !== undefined && value !== schema.const) return false;
-  if (schema.enum && !schema.enum.includes(value)) return false;
-  if (schema.type && !(Array.isArray(schema.type) ? schema.type : [schema.type]).includes(schemaType(value))) return false;
+  for (const keyword of ['$schema','$id','title']) if (keyword in schema && typeof schema[keyword] !== 'string') fail('unsupported-judgment-schema');
+  if ('type' in schema) {
+    const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+    if (!types.length || types.some((type) => !['null','boolean','object','array','number','integer','string'].includes(type)) || new Set(types).size !== types.length) fail('unsupported-judgment-schema');
+  }
+  if ('enum' in schema && (!Array.isArray(schema.enum) || !schema.enum.length)) fail('unsupported-judgment-schema');
+  if ('minimum' in schema && (typeof schema.minimum !== 'number' || !Number.isFinite(schema.minimum))) fail('unsupported-judgment-schema');
+  for (const keyword of ['minLength','minItems','maxItems','minContains','maxContains']) if (keyword in schema && (!Number.isInteger(schema[keyword]) || schema[keyword] < 0)) fail('unsupported-judgment-schema');
+  if ('pattern' in schema) {
+    if (typeof schema.pattern !== 'string') fail('unsupported-judgment-schema');
+    try { new RegExp(schema.pattern, 'u'); } catch { fail('unsupported-judgment-schema'); }
+  }
+  if ('required' in schema && (!Array.isArray(schema.required) || schema.required.some((key) => typeof key !== 'string') || new Set(schema.required).size !== schema.required.length)) fail('unsupported-judgment-schema');
+  if ('properties' in schema && (!schema.properties || typeof schema.properties !== 'object' || Array.isArray(schema.properties))) fail('unsupported-judgment-schema');
+  if ('additionalProperties' in schema && typeof schema.additionalProperties !== 'boolean') fail('unsupported-judgment-schema');
+  if ('$ref' in schema) admitSchema(schemaTarget(schema.$ref), active);
+  if ('items' in schema) admitSchema(schema.items, active);
+  if ('contains' in schema) admitSchema(schema.contains, active);
+  for (const child of Object.values(schema.properties ?? {})) admitSchema(child, active);
+  for (const keyword of ['allOf','oneOf']) if (keyword in schema) {
+    if (!Array.isArray(schema[keyword])) fail('unsupported-judgment-schema');
+    for (const child of schema[keyword]) admitSchema(child, active);
+  }
+  for (const keyword of ['if','then']) if (keyword in schema) admitSchema(schema[keyword], active);
+  active.delete(schema);
+}
+function schemaValid(value, schema) {
+  if (typeof schema === 'boolean') return schema;
+  if (schema.$ref && !schemaValid(value, schemaTarget(schema.$ref))) return false;
+  if ('const' in schema && !schemaEqual(value, schema.const)) return false;
+  if (schema.enum && !schema.enum.some((candidate) => schemaEqual(value, candidate))) return false;
+  if (schema.type && !schemaTypesMatch(value, Array.isArray(schema.type) ? schema.type : [schema.type])) return false;
   if (typeof value === 'number' && schema.minimum !== undefined && value < schema.minimum) return false;
   if (typeof value === 'string' && ((schema.minLength && value.length < schema.minLength) || (schema.pattern && !new RegExp(schema.pattern, 'u').test(value)))) return false;
   if (Array.isArray(value)) {
     if ((schema.minItems !== undefined && value.length < schema.minItems) || (schema.maxItems !== undefined && value.length > schema.maxItems)) return false;
-    if (schema.items && value.some((item) => !schemaValid(item, schema.items))) return false;
-    if (schema.contains) {
+    if ('items' in schema && value.some((item) => !schemaValid(item, schema.items))) return false;
+    if ('contains' in schema) {
       const count = value.filter((item) => schemaValid(item, schema.contains)).length;
       if (count < (schema.minContains ?? 1) || (schema.maxContains !== undefined && count > schema.maxContains)) return false;
     }
   }
   if (value && typeof value === 'object' && !Array.isArray(value)) {
-    if (schema.required?.some((key) => !(key in value))) return false;
-    if (schema.additionalProperties === false && Object.keys(value).some((key) => !(key in (schema.properties ?? {})))) return false;
-    for (const [key, child] of Object.entries(schema.properties ?? {})) if (key in value && !schemaValid(value[key], child)) return false;
+    if (schema.required?.some((key) => !own(value, key))) return false;
+    if (schema.additionalProperties === false && Object.keys(value).some((key) => !own(schema.properties ?? {}, key))) return false;
+    for (const [key, child] of Object.entries(schema.properties ?? {})) if (own(value, key) && !schemaValid(value[key], child)) return false;
   }
   if (schema.allOf?.some((item) => !schemaValid(value, item))) return false;
   if (schema.oneOf && schema.oneOf.filter((item) => schemaValid(value, item)).length !== 1) return false;
-  if (schema.if && schemaValid(value, schema.if) && schema.then && !schemaValid(value, schema.then)) return false;
+  if ('if' in schema && schemaValid(value, schema.if) && 'then' in schema && !schemaValid(value, schema.then)) return false;
   return true;
 }
 export function validatePublicSchemaValue(value, schema) {
+  admitSchema(schema);
   if (!schemaValid(value, schema)) fail('judgment-schema-invalid');
   return value;
 }
@@ -80,7 +125,7 @@ export function validateJudgment(value) {
   keys(value, ['classification','packet','sections','outcome','sourceRevision','contextDigest','rationale','sessionStatus'], 'judgment-schema-invalid', ['frame','compatibility','contradictions']);
   if (value.classification !== 'build-change' || !['inherited','requalified','unresolved'].includes(value.outcome) || !Number.isInteger(value.sourceRevision) || value.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(value.contextDigest)) fail('judgment-schema-invalid');
   text(value.rationale, 'judgment-schema-invalid');
-  keys(value.packet, ['packet','path','bytes','sha256','manifest','expectedMarker'], 'judgment-schema-invalid', Object.keys(value.packet).filter((key) => !['packet','path','bytes','sha256','manifest','expectedMarker'].includes(key)));
+  keys(value.packet, ['packet','path','bytes','sha256','manifest','expectedMarker'], 'judgment-schema-invalid');
   if (!Array.isArray(value.sections) || value.sections.length !== 5) fail('judgment-schema-invalid');
   const names = ['target','currentAction','authority','relationships','validity'];
   if (new Set(value.sections.map(({ section }) => section)).size !== names.length) fail('judgment-schema-invalid');

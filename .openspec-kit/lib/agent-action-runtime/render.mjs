@@ -32,6 +32,20 @@ export function renderConfirmationHeader({ result, observations }) {
   ].join('\n');
 }
 
+export function renderUnresolvedHeader({ acceptedRevision, unresolved, permittedContinuation, observations, historicalRecord = null }) {
+  validateWorkspaceObservations(observations);
+  if (!Number.isInteger(acceptedRevision) || acceptedRevision < 0 || !Array.isArray(unresolved) || !unresolved.length) throw new Error('unresolved-render-input-invalid');
+  const decisions = unresolved.map(({ section, reason, ownerDecision }) => `${section}: ${reason}; owner decision: ${ownerDecision}`).join(' | ');
+  return [
+    'Governed Frame',
+    line('Confirmation result', `unresolved; non-admitted; accepted revision unchanged at ${acceptedRevision}`),
+    line('Unresolved decisions', decisions),
+    line('Permitted continuation', permittedContinuation),
+    line('Historical accepted frame', historicalRecord ? `revision ${historicalRecord.revision}; not current qualification` : 'None'),
+    line('Observed workspace', workspace(observations)),
+  ].join('\n');
+}
+
 export function renderControlReturnFooter({ frame, observations, disposition }) {
   validateFrame(frame);
   if (!disposition || !['Complete','Approval required','Blocked'].includes(disposition.kind)) throw new Error('control-return-disposition-invalid');

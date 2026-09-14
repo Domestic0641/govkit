@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import test, { after } from 'node:test';
 import { loadAction, parseActionYaml, assembleContext } from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import { validateFrame, validateJudgment, validatePublicSchemaValue, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
@@ -10,10 +11,12 @@ import { compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRo
 import { renderConfirmationHeader, renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
 import { factExecutionTrace, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
-import { recordAcceptedAudit, run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
+import { recordAcceptedAudit, recordSnapshotAudit, run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
 import { auditEvent } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
+
+const require = createRequire(import.meta.url);
 
 const roots = new Set();
 async function temporary(prefix) { const root = await mkdtemp(join(tmpdir(), prefix)); roots.add(root); return root; }
@@ -72,6 +75,23 @@ test('registered fact value contracts reject incompatible supplier output', () =
   assert.throws(() => validateFactValue('git.head', 'HEAD'), /fact-value-invalid:git.head/);
   assert.throws(() => validateFactValue('git.changes', ['M']), /fact-value-invalid:git.changes/);
   assert.throws(() => validateFactValue('unknown.fact', null), /fact-value-invalid:unknown.fact/);
+  assert.throws(() => validateFactValue('openspec.health', {}), /fact-value-invalid:openspec.health/);
+  assert.throws(() => validateFactValue('runtime.codex-paseo', { status: 'supported' }), /fact-value-invalid:runtime.codex-paseo/);
+  assert.throws(() => validateFactValue('session.binding', { repository: '/r', worktree: '/w', codexThread: 1, paseoAgent: null }), /fact-value-invalid:session.binding/);
+  assert.throws(() => validateFactValue('plan.artifacts', [{ id: 'tasks', outputPath: 'tasks.md', status: 'done', requires: [1] }]), /fact-value-invalid:plan.artifacts/);
+});
+
+test('successful OpenSpec projections retain their declared useful structure', async () => {
+  const success = (supplier, value) => ({ supplier, status: 0, value, raw: '' });
+  const observations = await observeTargetFacts(resolve('.'), 'example', () => ({
+    preflight: success('osgk-preflight', { ok: true, status: 'ready', executable: '/bin/openspec', version: '1.8.0', requiredVersion: '1.8.0', doctor: { healthy: true, status: [] }, schema: { name: 'spec-driven', source: 'package' } }),
+    status: success('openspec-status', { changeName: 'example', changeRoot: '/example', schemaName: 'spec-driven', artifacts: [{ id: 'tasks', outputPath: 'tasks.md', status: 'done', requires: [] }] }),
+    apply: success('openspec-apply-instructions', { changeName: 'example', schemaName: 'spec-driven', progress: { total: 1, complete: 1, remaining: 0 }, state: 'all_done' }),
+  }));
+  const value = (id) => observations.find(({ definition }) => definition === id).value;
+  assert.deepEqual(value('openspec.runtime'), { executable: '/bin/openspec', version: '1.8.0', requiredVersion: '1.8.0', status: 'ready', compatible: true });
+  assert.deepEqual(value('openspec.health'), { healthy: true, status: [] });
+  assert.deepEqual(value('plan.progress'), { total: 1, complete: 1, remaining: 0, state: 'all_done' });
 });
 
 test('every fact declaration binds to its executable registry contract', async () => {
@@ -199,6 +219,8 @@ test('public judgment schema rejects forbidden fields and incorrect types', () =
   const duplicate = structuredClone(valid); duplicate.sections[4].section = 'target'; assert.throws(() => validateJudgment(duplicate), /judgment-schema-invalid/);
   const noCompatibility = structuredClone(valid); delete noCompatibility.compatibility; assert.throws(() => validateJudgment(noCompatibility), /judgment-schema-invalid/);
   const invalidPacket = structuredClone(valid); invalidPacket.packet.bytes = '1'; assert.throws(() => validateJudgment(invalidPacket), /judgment-schema-invalid/);
+  const inheritedName = structuredClone(valid); inheritedName.packet.toString = 'undeclared own field'; assert.throws(() => validateJudgment(inheritedName), /judgment-schema-invalid/);
+  const emptyKind = frame(); emptyKind.relationships[0].kind = ''; assert.throws(() => validatePublicSchemaValue(emptyKind, require('../.openspec-kit/config/agent-actions/schemas/governed-frame.schema.json')), /judgment-schema-invalid/);
 });
 
 test('accepted-state audit failure is reported without retracting acceptance', async () => {
@@ -232,6 +254,17 @@ test('action definition rejects executable configuration, unknown fields, refere
 
 test('judgment validation fails closed when an admitted schema uses an unsupported keyword', () => {
   assert.throws(() => validatePublicSchemaValue({}, { type: 'object', unsupportedFutureKeyword: true }), /unsupported-judgment-schema-keyword/);
+  assert.throws(() => validatePublicSchemaValue({}, { type: 'object', properties: { optional: { unsupportedFutureKeyword: true } } }), /unsupported-judgment-schema-keyword/);
+  assert.throws(() => validatePublicSchemaValue({}, false), /judgment-schema-invalid/);
+  assert.throws(() => validatePublicSchemaValue([1], { type: 'array', items: false }), /judgment-schema-invalid/);
+  assert.throws(() => validatePublicSchemaValue([1], { type: 'array', contains: false }), /judgment-schema-invalid/);
+  assert.throws(() => validatePublicSchemaValue({}, { if: true, then: false }), /judgment-schema-invalid/);
+  assert.throws(() => validatePublicSchemaValue(frame().authority, { $ref: 'authority.schema.json', type: 'string' }), /judgment-schema-invalid/);
+  assert.throws(() => validatePublicSchemaValue({}, { type: 'object', additionalProperties: 'yes' }), /unsupported-judgment-schema/);
+  assert.throws(() => validatePublicSchemaValue({}, { type: 'object', properties: [] }), /unsupported-judgment-schema/);
+  assert.throws(() => validatePublicSchemaValue('x', { type: 'string', pattern: '[' }), /unsupported-judgment-schema/);
+  assert.equal(validatePublicSchemaValue(1, { type: 'number' }), 1);
+  assert.deepEqual(validatePublicSchemaValue({ key: 'value' }, { const: { key: 'value' } }), { key: 'value' });
 });
 
 test('frame contracts distinguish unknown and absence, candidate and admitted, and one sequence owner', () => {
@@ -347,6 +380,11 @@ test('packet delivery is always an exact private file and audit is persistent', 
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'unresolved', sections: sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved', rationale: 'Owner permission is unclear.', ownerDecision: 'Confirm whether execution is authorized.' } : item), compatibility: compatibility() }));
     const unresolved = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'));
     assert.equal(unresolved.status, 'unresolved'); assert.equal(unresolved.admitted, false); assert.equal(unresolved.acceptedRevision, 0); assert.equal(unresolved.unresolved[0].section, 'authority');
+    assert.match(unresolved.rendered, /^Governed Frame\n/); assert.match(unresolved.rendered, /unresolved; non-admitted/); assert.match(unresolved.rendered, /Historical accepted frame:\*\* None/);
+    await assert.rejects(runConfirmFrame(['submit','--expected-revision','99','--judgment',judgmentPath], resolve('.')), /confirmation-source-revision-mismatch/);
+    await writeFile(join(resolve('.'), '.wcr-currentness-probe'), 'changed observation');
+    try { await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /confirmation-context-changed/); }
+    finally { await rm(join(resolve('.'), '.wcr-currentness-probe')); }
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()) }));
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
     const complete = { ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()), compatibility: compatibility(), contradictions: [] };
@@ -365,6 +403,50 @@ test('audit launch override has explicit precedence and malformed values fail cl
   Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'audit-thread', PASEO_AGENT_ID: 'audit-agent', OSGK_CONFIRM_FRAME_AUDIT: 'bad' });
   try { await assert.rejects(runConfirmFrame(['retrieve'], resolve('.')), /audit-override-invalid/); }
   finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
+});
+
+test('snapshot audit preserves successful persistence when audit recording fails', async () => {
+  const response = { path: '/project/.osgk/governed-frame.yaml' };
+  const events = [];
+  assert.equal((await recordSnapshotAudit({ response: structuredClone(response), currentBinding: {}, correlation: 'snapshot', root: '/project', writer: async (_binding, event) => events.push(event) })).path, response.path);
+  assert.deepEqual(events.map(({ event }) => event), ['snapshot-written','command-exit']);
+  const failed = await recordSnapshotAudit({ response: structuredClone(response), currentBinding: {}, correlation: 'snapshot', root: '/project', writer: async () => { throw Object.assign(new Error('disk full'), { code: 'ENOSPC' }); } });
+  assert.deepEqual(failed.audit, { status: 'failed-after-snapshot', code: 'ENOSPC', path: response.path });
+});
+
+test('public snapshot write records its correlated success and command exit', async () => {
+  const root = await temporary('osgk-snapshot-command-'); await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
+  execFileSync('git', ['init','-b','main'], { cwd: root }); execFileSync('git', ['config','user.name','Test'], { cwd: root }); execFileSync('git', ['config','user.email','test@example.com'], { cwd: root });
+  execFileSync('git', ['add','.openspec-kit'], { cwd: root }); execFileSync('git', ['commit','-m','fixture'], { cwd: root });
+  const base = await temporary('osgk-snapshot-audit-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_AUDIT: process.env.OSGK_CONFIRM_FRAME_AUDIT };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'snapshot-thread', PASEO_AGENT_ID: 'snapshot-agent', OSGK_CONFIRM_FRAME_AUDIT: '1' });
+  try {
+    const input = join(base, 'snapshot.json'); await writeFile(input, JSON.stringify({ schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [] }));
+    const response = await runConfirmFrame(['write-snapshot','--snapshot',input], root); assert.equal(response.path, join(root, '.osgk/governed-frame.yaml'));
+    const auditRoot = join(base, `osgk-${process.getuid()}`, 'sessions', 'audit'); const files = await readdir(auditRoot); const trace = await readFile(join(auditRoot, files[0]), 'utf8');
+    assert.match(trace, /"event":"snapshot-written"/); assert.match(trace, /"operation":"write-snapshot","status":"written"/);
+  } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
+});
+
+test('unresolved submissions reject changed schema, applicability, and accepted revision', async () => {
+  const root = await temporary('osgk-unresolved-currentness-'); await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
+  execFileSync('git', ['init','-b','main'], { cwd: root }); execFileSync('git', ['config','user.name','Test'], { cwd: root }); execFileSync('git', ['config','user.email','test@example.com'], { cwd: root });
+  execFileSync('git', ['add','.openspec-kit'], { cwd: root }); execFileSync('git', ['commit','-m','fixture'], { cwd: root });
+  const base = await temporary('osgk-unresolved-session-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'unresolved-thread', PASEO_AGENT_ID: 'unresolved-agent' });
+  try {
+    const retrieval = await runConfirmFrame(['retrieve'], root); const context = await deliveredContext(retrieval);
+    const unresolved = { classification: 'build-change', packet: packetDescriptor(retrieval), sections: sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved', rationale: 'Permission needs confirmation.', ownerDecision: 'Confirm permission.' } : item), outcome: 'unresolved', sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'Current unresolved test.', compatibility: compatibility(), sessionStatus: status };
+    const input = join(base, 'unresolved.json'); await writeFile(input, JSON.stringify(unresolved));
+    const authorityPath = join(root, '.openspec-kit/config/agent-actions/schemas/authority.schema.json'); const authority = await readFile(authorityPath, 'utf8'); await writeFile(authorityPath, `${authority}\n`);
+    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root), /confirmation-context-changed/); await writeFile(authorityPath, authority);
+    const rulesPath = join(root, '.openspec-kit/config/agent-actions/rules.yaml'); const rules = await readFile(rulesPath, 'utf8'); await writeFile(rulesPath, rules.replace('applicability: owner-override-triggered', 'applicability: always'));
+    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root), /confirmation-context-changed/); await writeFile(rulesPath, rules);
+    const accepted = { ...unresolved, sections: sectionDecisions(frame()), outcome: 'requalified', rationale: 'Accept current synthetic frame.' }; await writeFile(input, JSON.stringify(accepted)); await runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root);
+    const nextRetrieval = await runConfirmFrame(['retrieve'], root); const nextContext = await deliveredContext(nextRetrieval); const nextAccepted = { ...accepted, packet: packetDescriptor(nextRetrieval), sourceRevision: 1, contextDigest: nextContext.contextDigest, rationale: 'Advance the synthetic frame.' };
+    const staleUnresolved = { ...unresolved, packet: packetDescriptor(nextRetrieval), sourceRevision: 1, contextDigest: nextContext.contextDigest }; await writeFile(input, JSON.stringify(nextAccepted)); await runConfirmFrame(['submit','--expected-revision','1','--judgment',input], root);
+    await writeFile(input, JSON.stringify(staleUnresolved)); await assert.rejects(runConfirmFrame(['submit','--expected-revision','1','--judgment',input], root), /confirmation-source-revision-mismatch/);
+  } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
 test('public exact replay preserves an accepted nonzero predecessor revision', async () => {

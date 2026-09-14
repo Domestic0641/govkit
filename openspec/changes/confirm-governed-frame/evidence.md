@@ -1548,3 +1548,85 @@ the inherited `.osgk/governed-frame.yaml` is unchanged historical content, not a
 snapshot asserting this review. No delivery, plan, task, roadmap or acceptance
 mutation occurred. The correction recommendation and exact owner decision are
 in findings; the consumed correction/follow-up allowance is not silently reset.
+
+## WCR-01–WCR-06 correction execution
+
+The owner authorized one requalified consolidated correction with “approve
+correction but stop at review.” Execution started from review checkpoint
+`48301622fab8a151e5838532c36072053db5e8d2`. The branch and single existing
+worktree were clean; OpenSpec 1.8.0 preflight was healthy and selected the same
+repo-local `spec-driven` change. The 62 prior tasks were mechanically complete;
+section 11 records the six corrected obligations without rewriting their
+history. The roadmap Item 1 remained Active and already pointed to Change
+Review, so no roadmap text changed.
+
+Implementation changed the finite schema evaluator and relationship schema,
+fact projections/validators, unresolved dispatcher/renderer path, audit event
+boundary, focused tests, runtime guide, task/evidence/findings records, and the
+root checkpoint snapshot. This is the smallest complete existing-architecture
+repair. A conforming third-party schema dependency was not selected because the
+current finite subset is directly correctable; adding dependency, packaging,
+and maintenance effects would require a separate decision without improving
+the bounded correction.
+
+### Corrected observations
+
+- Schema tests now reject the original own `packet.toString`, Boolean false,
+  false-items, `$ref` sibling, unvisited unsupported-keyword, and empty
+  relationship-kind cases while retaining the valid judgment and ordinary
+  undeclared-property controls. Review also exercised invalid keyword shapes,
+  false `contains`/`then`, integer-as-number, and structural `const` semantics.
+  Schema admission occurs before value-dependent traversal, including
+  referenced files.
+- Successful OpenSpec projection preserves executable, observed and required
+  versions, preflight status and compatibility; Doctor `healthy` and status;
+  and Apply counters plus `state`. Empty Doctor data, missing supported-runtime
+  identifiers, wrong session identifier types, and non-string artifact
+  dependencies are rejected. A live target-fact collection returned all six
+  target facts with no failure result and reported 68/68 task progress after
+  section 11 was added.
+- Public unresolved submission retains its unchanged-current positive path and
+  now returns rendered non-admission. Wrong expected revision, changed dirt,
+  transitive schema content, bounded-rule applicability, and an accepted
+  revision advanced after packet issue all reject before returning an obsolete
+  diagnosis.
+- A public snapshot command in a disposable Git project records
+  `snapshot-written` and its `write-snapshot` command exit. Injected audit
+  failure after successful persistence returns `failed-after-snapshot` with the
+  actual written path.
+
+### Validation and evidence status
+
+- Focused runtime plus fact-catalog tests: **38/38 passed** on Node 22.22.2.
+- Fast structural suite: **19/19 passed**.
+- Complete integration inventory: **119/119 passed**.
+- Generated fact catalog check: stable; the YAML contract text was already
+  accurate and required no generated-output change.
+- Documentation target review: **1/1 passed**; direct inspection confirms the
+  runtime guide describes the corrected fields, stale unresolved route,
+  non-admitted display, snapshot audit, and failure-after-persistence truth.
+- Live OpenSpec target-fact collection: six applicable facts returned their
+  declared structures without typed failure.
+- OpenSpec 1.8.0 exact-version preflight and strict change validation: passed.
+- Delta inventory: 44 delta requirements inspected from `openspec show
+  confirm-governed-frame --json --deltas-only`. The correction implements
+  existing ADDED runtime/fact requirements and changes no delta or accepted
+  specification. The existing archive-applicability conclusions remain valid.
+- Generated check, exact-scope inspection, and `git diff --check`: passed.
+
+The focused and integration runs bind to the new working tree and will be bound
+to its actual immutable successor after checkpointing. They supersede the
+contradicted AE1/AE2/AE4 claims only for the corrected deterministic conditions.
+AE3 is supported for the new successor lineage and preserved snapshot
+association; it does not retroactively verify old test execution. AE5 is
+supported by the fresh structural/integration run within its existing platform
+limits. The real Codex-through-Paseo placement and burden observations remain
+HA1–HA3 and were not inferred from fixtures.
+
+The runtime-guide same-context rewrite targeted the fact-contract, unresolved
+currentness/display, and snapshot-audit passages for agents and inspecting
+owners. The final text leads with the observable fields and stale/failure
+behavior, removes the need to infer those consequences from implementation,
+and preserves authority, privacy, recovery, fallback, historical/current, and
+Human Acceptance boundaries. All three targets were materially simplified;
+no protected meaning or required identifier was changed.

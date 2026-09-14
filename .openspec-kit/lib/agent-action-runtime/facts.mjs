@@ -13,18 +13,18 @@ function integer(value) { return Number.isInteger(value) && value >= 0; }
 const validators = {
     'repository.identity': (value) => typeof value === 'string' && value.startsWith('/'),
     'worktree.identity': (value) => typeof value === 'string' && value.startsWith('/'),
-    'git.branch': (value) => value === null || typeof value === 'string',
+    'git.branch': (value) => value === null || text(value),
     'git.head': (value) => typeof value === 'string' && /^[a-f0-9]{40}$/u.test(value),
     'git.changes': (value) => Array.isArray(value) && value.every((line) => typeof line === 'string' && line.length >= 3),
-    'runtime.codex-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status),
-    'session.binding': (value) => object(value) && ['repository','worktree','codexThread','paseoAgent'].every((key) => key in value),
-    'checkpoint.frame': (value) => object(value) && ['fact','absent','error'].includes(value.status) && (value.status === 'fact' ? typeof value.value === 'string' : value.value === null),
-    'openspec.runtime': (value) => object(value) && text(value.executable) && text(value.version),
-    'openspec.health': (value) => object(value),
+    'runtime.codex-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
+    'session.binding': (value) => object(value) && text(value.repository) && text(value.worktree) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
+    'checkpoint.frame': (value) => object(value) && ['fact','absent','error'].includes(value.status) && (value.status === 'fact' ? typeof value.value === 'string' : value.value === null) && (value.status !== 'error' || text(value.diagnostic)),
+    'openspec.runtime': (value) => object(value) && text(value.executable) && text(value.version) && text(value.requiredVersion) && ['ready','unsupported'].includes(value.status) && typeof value.compatible === 'boolean',
+    'openspec.health': (value) => object(value) && typeof value.healthy === 'boolean' && Array.isArray(value.status),
     'openspec.schema': (value) => object(value) && ['identity','source','preflight','status','apply'].every((key) => text(value[key])) && value.identity === value.preflight && value.identity === value.status && value.identity === value.apply,
     'change.identity': (value) => object(value) && ['requested','identity','root','status','apply'].every((key) => text(value[key])) && value.root.startsWith('/') && value.requested === value.identity && value.identity === value.status && value.identity === value.apply,
-    'plan.artifacts': (value) => Array.isArray(value) && value.every((item) => object(item) && text(item.id) && text(item.outputPath) && text(item.status) && Array.isArray(item.requires)),
-    'plan.progress': (value) => object(value) && integer(value.total) && integer(value.complete) && integer(value.remaining) && value.total === value.complete + value.remaining,
+    'plan.artifacts': (value) => Array.isArray(value) && value.every((item) => object(item) && text(item.id) && text(item.outputPath) && text(item.status) && Array.isArray(item.requires) && item.requires.every((required) => text(required))),
+    'plan.progress': (value) => object(value) && integer(value.total) && integer(value.complete) && integer(value.remaining) && text(value.state) && value.total === value.complete + value.remaining,
   };
 const always = () => true;
 const openspecTarget = ({ change }) => Boolean(change);
@@ -51,12 +51,12 @@ const provenanceContracts = {
 
 function baseProject(id) { return (context) => context[id][0]; }
 function targetProject(id) { return ({ observed, change }) => ({
-  'openspec.runtime': observed.preflight.value ? { executable: observed.preflight.value.executable, version: observed.preflight.value.version } : null,
+  'openspec.runtime': observed.preflight.value ? { executable: observed.preflight.value.executable, version: observed.preflight.value.version, requiredVersion: observed.preflight.value.requiredVersion, status: observed.preflight.value.status, compatible: observed.preflight.value.ok === true } : null,
   'openspec.health': observed.preflight.value?.doctor ?? null,
   'openspec.schema': { identity: observed.status.value?.schemaName ?? observed.preflight.value?.schema?.name ?? null, source: observed.preflight.value?.schema?.source ?? null, preflight: observed.preflight.value?.schema?.name ?? null, status: observed.status.value?.schemaName ?? null, apply: observed.apply.value?.schemaName ?? null },
   'change.identity': { requested: change, identity: observed.status.value?.changeName ?? null, root: observed.status.value?.changeRoot ?? null, status: observed.status.value?.changeName ?? null, apply: observed.apply.value?.changeName ?? null },
   'plan.artifacts': observed.status.value?.artifacts ?? null,
-  'plan.progress': observed.apply.value?.progress ?? null,
+  'plan.progress': observed.apply.value?.progress ? { ...observed.apply.value.progress, state: observed.apply.value.state } : null,
 }[id]); }
 function entry(id, supplier, valueContract, freshness, failure, applicability, projection) {
   const collector = projection === 'base' ? '.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts' : '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction';
