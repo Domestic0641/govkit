@@ -1506,3 +1506,13 @@ single independent whole-target review. Another material deterministic defect
 in that review ends the attempt without another repair cycle. HA1–HA3 remain
 closed, full-Governance remains controlling and Item 1 remains Active. This
 specification acceptance is not delivery acceptance or restoration authority.
+
+### Owner pause before execution
+
+After the independent specification was frozen at
+`06c40d89186e5097ff958052e4f51bdcc5365d6e`, the owner directed:
+**“Continue but stop before execution.”** Local Stage 2 is complete, but the
+automatic route into Execute above is now paused. No implementation has begun.
+Retain option A, the frozen proof obligations and terminal-review hard stop;
+wait for explicit owner resumption before entering Execute. HA1–HA3 remain
+closed, full-Governance remains controlling and Item 1 remains Active.

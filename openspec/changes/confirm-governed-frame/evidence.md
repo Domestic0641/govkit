@@ -2141,3 +2141,22 @@ review; another material deterministic defect in that review ends the attempt.
 The current record-only successor preserves 26d65411 and 750ce16d unchanged.
 Full-Governance fallback attributes this review through owning records; the
 inherited snapshot does not assert this review. HA1–HA3 remain closed.
+
+### Specification checkpoint and owner pause
+
+The specification was frozen before implementation in local review successor
+`06c40d89186e5097ff958052e4f51bdcc5365d6e`, directly following 26d65411.
+Strict OpenSpec validation and whitespace checks passed. The owner then said
+`Continue but stop before execution`; this supersedes automatic Execute
+continuation without discarding the accepted specification or option A.
+Only findings/evidence differ from 26d65411. Code, tests, tasks, plan, roadmap,
+configuration and snapshot are unchanged. No new publication occurred.
+
+Fresh OpenSpec 1.8.0 admission for the pause record passed with healthy Doctor.
+The same-context rewrite covered the specification disposition, preserved proof
+account and pause/handoff for the owner and next agent: the result distinguishes
+specification acceptance from corrected delivery and explicit resumption from
+the earlier conditional sequence. Explanations were simplified; proof numbers,
+permission policies, source checkpoint, limitations and stops were retained.
+This editorial operation supplies no independent delivery evidence. The pause
+record uses a linked local review successor, preserving the frozen oracle.
