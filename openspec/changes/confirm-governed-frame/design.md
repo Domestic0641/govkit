@@ -44,6 +44,49 @@ remain semantic or delivery obligations to prove during execution.
 
 ## Decisions
 
+### Correction: make confirmation mechanical at its transport boundaries
+
+The CLI always writes the exact packet to the private session directory and
+returns a small descriptor containing the path, byte count, SHA-256 digest,
+section manifest, and completion marker. The agent reads that file; submission
+names the packet digest and source revision. The CLI verifies the descriptor,
+file bytes, digest, manifest, and marker before accepting a judgment. Direct
+packet output and a size threshold are removed. This makes completeness a
+machine check and avoids asking the model to estimate truncation. It cannot
+prove that a host displayed later rendered text, which remains an observed
+delivery limitation.
+
+Confirmation has two stages. Stage 1 is mechanical discovery: load the YAML
+action, select applicable catalog entries, invoke their registered suppliers,
+copy the bounded applicable Governance/shared-rule sections, and write the
+packet. Stage 2 is semantic confirmation: for every frame section the judgment
+must choose `retain`, `replace`, or `unresolved`. `retain` carries the old value
+forward mechanically but requires a fresh applicability reason. `replace`
+supplies that section’s complete value. `unresolved` records the exact missing
+decision and prevents admission whenever the section can affect permission,
+scope, route, safety, or consequential work. Omission is invalid. The runtime
+assembles a complete resulting frame from these per-section decisions, so the
+agent reconsiders everything without retyping unchanged data or using a patch
+language.
+
+The action YAML owns the complete procedure, section definitions, order,
+required decision modes, failure route, and canonical rule selections. Rule
+entries identify bounded source sections; the loader verifies their anchors and
+digests and includes their actual text once in the packet. Fact entries identify
+registered supplier keys and applicability selectors. Startup validation proves
+that every selected fact maps to a supplier and that the supplier output matches
+the declared value, provenance, freshness, failure, and limitation contract.
+
+Audit mode is enabled once through a documented project setting, with a launch
+environment variable retained as an override. Every retrieval, packet write and
+verification, judgment attempt, validation error, accepted revision, recovery,
+retry, and render operation records a correlated event. The audit remains
+private temporary evidence and never becomes authority. The packet also places
+the semantic BUILD/CHANGE-versus-OPERATE decision before development-frame
+qualification. OPERATE exits this action without inventing a development frame;
+BUILD/CHANGE continues under Governance. The CLI validates the declared result
+but does not make that semantic choice.
+
 ### 1. Use a shared core with one file-backed Codex/Paseo adapter
 
 The core owns schemas, YAML loading, supplier/rule resolution, result
@@ -170,27 +213,18 @@ referenced by stable identity from the instructions. Each rule retains source
 identity and applicability; the assembler includes each applicable source once
 and does not recursively import irrelevant linked documents.
 
-Confirmation uses one canonical procedure with two proportional paths. The
-first response contains the prior frame, an instruction to interpret the newest
-owner message already present in the conversation,
-volatile observations, and the compact applicability rule needed to decide
-whether inheritance is still defensible. When the frame is absent, changed, or
-uncertain, the runtime supplies the full requalification packet with all
-applicable canonical and shared rules. The first path cannot mechanically infer
-inheritance from matching Git or session facts; it exists only to let the agent
-make an explicit semantic applicability judgment with less repeated context.
+Confirmation uses the two stages defined above: mechanical discovery always
+produces the complete file-backed packet, and semantic confirmation always
+accounts for every frame section. There is no compact inheritance packet or
+second retrieval. The per-section `retain` choice reduces retyping while its
+required current rationale prevents silent carry-forward.
 
-The producer removes duplication, atomically preserves an exact copy of every
-assembled packet inside the private temporary session boundary, and measures
-the encoded packet against a conservative budget qualified for the actual
-supported launch. A packet within that budget is returned completely, with its
-packet identity and forced-file recovery reference near the beginning so they
-remain available if a downstream layer unexpectedly truncates later output. An
-oversized packet returns only its path, identity, ordered section manifest,
-bounded-read instruction, and end marker. Both paths require the agent to
-verify all expected sections and the final marker. If a direct response is
-incomplete, the agent reads the already identified exact packet copy before
-reasoning. A producer flag or hash alone does not prove model-context delivery.
+The producer removes duplication and atomically preserves the packet inside the
+private temporary session boundary. Command output contains only the descriptor
+needed to locate and verify it. The agent reads the file, while the CLI verifies
+its bytes, digest, manifest, and marker again at submission. A descriptor alone
+does not prove model-context delivery, but completeness is no longer left to a
+model decision or downstream output-size assumption.
 
 Alternatives: relying only on larger model context or a configurable tool-output
 limit is rejected because another transport layer may truncate; general cursor
@@ -198,13 +232,10 @@ pagination is rejected until actual file-fallback evidence requires it.
 
 ### 4. Use one judgment submission and derive mechanical fields
 
-Retrieval returns the existing frame as a draft. For explicit inheritance, the
-agent supplies the outcome and a concise whole-frame applicability rationale;
-the runtime reuses the prior frame only after that judgment. For
-requalification, the agent supplies one complete replacement for each affected
-semantic section, including the whole small authority section when authority
-changes. The runtime performs no permissive deep merge and provides no general
-patch language.
+Retrieval returns the existing frame as a draft. The judgment accounts for
+every declared frame section with `retain`, `replace`, or `unresolved` as
+defined above. The runtime performs no permissive deep merge and provides no
+general patch language.
 
 The submission is one structured document accepted through standard input, with
 an optional single-file form for inspection or recovery. It contains the source
@@ -277,11 +308,11 @@ output or TUI status line is not the assistant response. Human Acceptance
 observes both surfaces in the actual Paseo client. Repeated omission is evidence
 that the design fails its burden objective.
 
-### 7. Add optional temporary audit output
+### 7. Add persistently enabled temporary audit output
 
-An opt-in debug mode appends sanitized JSONL events beside the private session
-record. It records retrieval identity, packet reference, submission judgment,
-accepted revision or failure, and rendered output. The exact assembled packet
+When enabled once in project configuration or by a launch-environment override,
+the debug mode appends sanitized JSONL events beside the private session record.
+It records the complete correlated journey described above. The exact assembled packet
 is preserved once and referenced by later events when owner prompt evaluation
 requires it. The trace has the same temporary lifetime and permission boundary
 as session state, stores no raw prompt or transcript, is never loaded into
@@ -314,17 +345,14 @@ The project-root snapshot is created only by an authorized governed checkpoint.
 - **A frame file can be inherited by an ordinary commit** → Treat Git as the
   content association only and retain checkpoint procedure, semantic provenance,
   independent review, and acceptance separately.
-- **Canonical instructions or action output may exceed a tool boundary** →
-  qualify a conservative direct-output budget, require a manifest and end
-  marker, preserve every exact packet privately, automatically use the private
-  file fallback for measured oversized packets, expose an early recovery
-  reference for unexpectedly truncated direct packets, and treat any missing
-  section or marker as incomplete delivery.
-- **Field reuse may become unexamined inheritance** → Require one explicit
-  whole-frame applicability judgment and concise rationale; replace affected
-  semantic sections completely and ask the owner when authority is uncertain.
+- **Canonical instructions may exceed a tool boundary** → Preserve the exact
+  packet privately, return only its small descriptor, and verify its bytes,
+  digest, manifest, and marker mechanically before accepting a judgment.
+- **Field reuse may become unexamined inheritance** → Require an explicit
+  decision for every section and a current rationale for each retained value;
+  stop on consequential unresolved meaning.
 - **Temporary audit data may be mistaken for authority or a transcript** → Keep
-  audit mode opt-in, sanitized, private, temporary, excluded from ordinary
+  audit mode explicitly configured, sanitized, private, temporary, excluded from ordinary
   context and Git, and clearly non-authoritative.
 - **Qualification tests could become a second conformance suite** → Add focused
   cases to the existing governance-qualification and project test inventory,

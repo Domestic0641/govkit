@@ -4,6 +4,55 @@ Provide one bounded, owner-readable runtime contract for assembling semantic age
 
 ## ADDED Requirements
 
+### Requirement: Packet transport is file-only and mechanically verified
+
+The runtime SHALL atomically store every complete instruction packet in the
+private bound session directory and SHALL return only a descriptor containing
+its safe path, encoded byte count, SHA-256 digest, ordered section manifest, and
+unique completion marker. Before accepting a judgment, it SHALL verify those
+properties against the stored file and bind the judgment to that packet digest
+and source revision. It SHALL NOT require the agent to decide whether command
+output was complete and SHALL NOT use a direct-output size threshold.
+
+#### Scenario: Packet is read intact
+- **WHEN** retrieval creates a packet and the agent submits a judgment naming its descriptor
+- **THEN** the runtime verifies path, bytes, digest, manifest, marker, binding, and revision before semantic validation
+
+#### Scenario: Packet file or descriptor differs
+- **WHEN** any descriptor property or packet byte differs from the preserved copy
+- **THEN** the runtime refuses submission without changing the accepted record and returns the exact recovery action
+
+### Requirement: Confirmation uses mechanical discovery and explicit section decisions
+
+The runtime SHALL first assemble current facts and applicable instructions, then
+require exactly one `retain`, `replace`, or `unresolved` decision for every
+declared frame section. It SHALL copy a retained value only with a fresh
+applicability rationale, accept a replacement only when the complete section is
+valid, reject omitted or duplicate decisions, and assemble the resulting whole
+frame mechanically. An unresolved decision that can affect permission, scope,
+route, safety, or consequential work SHALL prevent admission.
+
+#### Scenario: Unchanged section is intentionally retained
+- **WHEN** the judgment selects `retain` for a section and supplies a current applicability rationale
+- **THEN** the runtime copies the prior section value into the complete resulting frame
+
+#### Scenario: Any section is omitted or consequentially unresolved
+- **WHEN** a required section has no decision or its unresolved meaning can affect consequential work
+- **THEN** the runtime refuses admission and preserves the unresolved owner decision
+
+### Requirement: Audit activation is persistent and covers the complete journey
+
+The runtime SHALL support a documented project setting that enables private
+temporary audit recording for subsequent commands without requiring a flag on
+each invocation, with a documented launch-environment override. When enabled it
+SHALL correlate retrieval, packet creation and verification, judgment attempts,
+validation errors, accepted results, recovery, retries, and rendering, including
+the submitted applicability rationale. Audit data SHALL grant no authority.
+
+#### Scenario: Audit is enabled once
+- **WHEN** the project setting enables audit and later commands omit an audit flag
+- **THEN** all required events are recorded for those commands in the private correlated trace
+
 ### Requirement: Owner-readable YAML definitions drive context assembly
 
 The kit SHALL define the supported frame-confirmation action, canonical-rule
@@ -51,7 +100,7 @@ normative effect is also represented in authority or its canonical owner.
 
 #### Scenario: Existing frame is inherited
 - **WHEN** the agent judges the complete prior frame applicable to the current owner input and current evidence
-- **THEN** it submits an explicit inheritance outcome and concise whole-frame rationale without resending or reconstructing unchanged frame content
+- **THEN** it selects `retain` with a current applicability rationale for every unchanged section and the runtime carries those values forward
 
 #### Scenario: A semantic section changes
 - **WHEN** requalification changes authority or another semantic frame section
@@ -129,9 +178,9 @@ result store.
 - **WHEN** a valid submission is stored but the agent cannot observe the complete success response
 - **THEN** the agent uses the early accepted-revision recovery instruction to obtain and verify the same canonical record and deterministic rendering without applying the judgment again
 
-### Requirement: Complete packet delivery is explicit and recoverable
+### Requirement: Complete packet content is YAML-owned and file-backed
 
-The runtime SHALL begin every packet with a compact ordered instruction that
+The YAML action definition SHALL own the complete ordered instruction that
 identifies the agent's task and how to use the included rules, facts, prior
 frame, the newest owner message already present in the conversation, result
 contract, and failure route. It SHALL include
@@ -139,54 +188,26 @@ applicable canonical Governance and shared-rule text directly, identify each
 source, refer to mechanical facts by stable identity, list every expected packet
 section, and end with a unique completion marker.
 
-The runtime SHALL atomically preserve an exact copy of every assembled packet
-in the private temporary session boundary and measure the encoded packet before
-output against a conservative budget qualified for the actual supported launch.
-It SHALL return a complete direct packet when within that budget, with the
-packet identity and forced-file recovery reference early enough to survive
-unexpected downstream truncation. It SHALL return an explicit bounded-read
-fallback instead of the full packet when the packet exceeds the budget. Missing
-sections, a missing marker, a truncation notice, or an unverified fallback read
-SHALL be treated as incomplete delivery and SHALL prevent semantic submission.
+The YAML SHALL also own the section order, required decision modes, failure
+route, fact selections, and bounded canonical rule selections. The runtime SHALL
+include each selected rule's actual verified text once and SHALL write the
+complete packet only to the private file transport defined above.
 
-The same canonical confirmation procedure SHALL support a compact inheritance
-assessment followed by full requalification only when the prior frame is
-absent, changed, contradicted, or uncertain. The compact path SHALL contain
-enough instruction to detect changes in owner intent, target, authority, scope,
-sequence, lifecycle applicability, and volatile evidence; matching mechanical
-facts SHALL NOT select inheritance.
+#### Scenario: YAML packet definition is assembled
+- **WHEN** retrieval loads a valid action definition
+- **THEN** the file contains every declared section in order, the selected verified rule text, and the completion marker
 
-#### Scenario: Packet fits the qualified direct limit
-- **WHEN** the complete encoded packet is within the supported conservative budget
-- **THEN** one response contains the early packet identity and recovery reference, every declared section, and the completion marker, while the exact packet is also available at the private recovery path
+### Requirement: Configured audit mode preserves a temporary inspectable trace
 
-#### Scenario: Existing frame remains applicable
-- **WHEN** the compact packet is complete and the agent judges the prior frame applicable to the newest owner input and current evidence
-- **THEN** it may submit explicit inheritance without loading the full requalification packet
-
-#### Scenario: Compact assessment cannot support inheritance
-- **WHEN** a relevant value changed, conflicts, is absent, or remains uncertain
-- **THEN** the runtime supplies the full requalification packet under the same canonical procedure before the agent submits a changed or unresolved frame
-
-#### Scenario: Packet exceeds the qualified direct limit
-- **WHEN** the complete encoded packet exceeds the supported conservative budget
-- **THEN** retrieval returns the private packet identity, path, ordered manifest, bounded-read instructions, and expected completion marker without emitting a silently partial packet
-
-#### Scenario: Downstream output is unexpectedly truncated
-- **WHEN** the agent cannot observe every declared section and completion marker
-- **THEN** it reads and verifies the already identified exact packet copy or stops and does not claim complete context delivery
-
-### Requirement: Optional audit mode preserves a temporary inspectable trace
-
-The runtime SHALL offer an opt-in audit/debug mode that stores sanitized JSONL
-events and one referenced copy of the exact assembled packet inside the same
-private temporary boundary as session state. Events SHALL cover retrieval,
-submission, accepted result or failure, and rendering. Audit data SHALL contain
+The runtime SHALL use the persistent project setting and launch override
+defined above to store sanitized JSONL events and one referenced copy of the
+exact assembled packet inside the same private temporary boundary as session
+state. Events SHALL cover the complete correlated journey. Audit data SHALL contain
 no raw prompt or transcript, SHALL NOT enter ordinary confirmation context or
 Git, and SHALL NOT establish authority or model receipt.
 
-#### Scenario: Owner enables audit mode
-- **WHEN** the supported action runs with temporary audit enabled
+#### Scenario: Owner enables audit mode once
+- **WHEN** project configuration enables temporary audit and later commands omit an audit flag
 - **THEN** the owner can inspect the exact packet and ordered operation results needed to evaluate the agent journey without creating a service or permanent archive
 
 ### Requirement: Production readiness depends on Pi-through-Paseo compatibility

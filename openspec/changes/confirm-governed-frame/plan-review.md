@@ -1,5 +1,31 @@
 # Plan Review
 
+## Pending review of owner-directed correction
+
+Change Update has applied the owner’s accepted correction to the proposal,
+design, three delta specifications, tasks, and findings. The corrected plan
+removes direct packet output, defines persistent audit activation, makes the two
+stages mechanical-discovery then semantic-confirmation, requires a decision for
+every frame section, binds catalog facts to registered suppliers, includes
+bounded canonical rule text, and makes the OPERATE exit explicit. Tasks 8.1–8.8
+are open. Earlier completion and evidence remain historical and are superseded
+where `findings.md` says so. This packet now returns to Plan Review; it does not
+authorize implementation by itself.
+
+### Stage 1 and Stage 2 result
+
+The bounded context-integrated review finds the corrected plan Apply-ready.
+The delta requirements cover each owner correction and preserve the original
+privacy, authority, checkpoint, and non-production boundaries. File-only
+transport is simpler than output-size detection; per-section decisions are the
+least elaborate faithful way to combine deliberate reconsideration with
+mechanical reuse. The eight focused tasks name implementation, documentation,
+and observable proof without adding a host plugin or separate service.
+`skip_specs` remains false because accepted behavior changes and three coherent
+delta artifacts exist. Strict validation and archive-context generation pass.
+The original execution direction plus the owner’s “Proceed” authorizes the
+stable-plan-to-Execute sequence; Human Acceptance remains reserved.
+
 ## Status and provenance
 
 Plan stability is blocked by the second external review; see the final section

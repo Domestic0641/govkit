@@ -1,5 +1,22 @@
 ## ADDED Requirements
 
+### Requirement: Action classification precedes development-frame qualification
+
+The agent SHALL decide from current intent and Governance whether the requested
+action is OPERATE or BUILD/CHANGE before qualifying a development frame. The
+packet SHALL provide the applicable instruction and evidence, but the CLI SHALL
+not make that semantic decision. OPERATE SHALL exit the development-frame path
+and remain subject to its capability contract, permission, and safety;
+BUILD/CHANGE SHALL continue through Governance.
+
+#### Scenario: Current request is an operation
+- **WHEN** the agent determines that the request uses an accepted capability without changing its contract
+- **THEN** confirmation records the OPERATE exit and does not create or admit a development frame
+
+#### Scenario: Current request changes a contract
+- **WHEN** the agent determines that the request changes source, governed behavior, policy, workflow, specification, or deployment contract
+- **THEN** confirmation continues as BUILD/CHANGE through the governed lifecycle
+
 ### Requirement: A certified governed frame is reusable action input
 
 After canonical Governance establishes or requalifies a reliable frame, the

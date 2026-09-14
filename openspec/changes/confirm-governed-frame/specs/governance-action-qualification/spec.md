@@ -1,5 +1,21 @@
 ## ADDED Requirements
 
+### Requirement: Catalog facts resolve through a validated supplier registry
+
+Every fact definition SHALL name a registered supplier key and declared
+applicability selectors. The runtime SHALL reject an unknown or duplicate key,
+select base and target-dependent facts from those selectors, invoke only the
+selected suppliers, and validate each result against the fact's value,
+provenance, freshness, failure, and limitation contract.
+
+#### Scenario: A target-dependent fact applies
+- **WHEN** the selected target matches a fact's declared applicability
+- **THEN** the runtime invokes its registered supplier and includes the validated result and catalog identity in the packet
+
+#### Scenario: Supplier is unavailable
+- **WHEN** an applicable supplier cannot establish its declared value
+- **THEN** the runtime represents the value as unknown under the declared failure contract and does not infer authority, route, or readiness
+
 ### Requirement: One YAML fact catalog supplies applicable Governance facts
 
 The capability SHALL maintain one owner-readable YAML definition source for admitted

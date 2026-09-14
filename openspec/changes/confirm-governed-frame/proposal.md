@@ -22,6 +22,25 @@ implementation or later-item authority.
 
 ## What Changes
 
+The owner’s post-delivery inspection requires a further correction before
+acceptance. The packet will always travel by private file reference, audit
+recording will be a persistent project or launch setting rather than a flag the
+agent must remember on each call, and confirmation will use two explicit
+stages. Stage 1 mechanically assembles the current evidence and applicable
+instructions. Stage 2 requires one decision for every frame section: retain the
+previous value with a current applicability reason, replace it completely, or
+mark it unresolved. An unresolved permission-bearing section prevents admission
+and consequential work.
+
+The YAML definitions, rather than JavaScript literals, will own the complete
+packet procedure and section order. Each selected fact will name a registered
+supplier that the runtime validates and invokes; target-dependent facts will be
+selected from declared applicability. Applicable Governance and shared-rule
+text will be copied into the packet from bounded canonical sections with source
+and digest metadata. The CLI will classify neither owner intent nor
+BUILD/CHANGE versus OPERATE: its instructions make that required semantic
+decision explicit, and an OPERATE result exits the development-frame path.
+
 - Add owner-readable YAML action, rule, and fact definitions. Assemble one
   clearly ordered confirmation packet that starts with the agent's task,
   mechanically supplies every applicable determinable fact, and includes the
@@ -39,11 +58,12 @@ implementation or later-item authority.
   JSON files. The runtime reuses unchanged frame content only after an explicit
   applicability judgment, derives storage and presentation fields mechanically
   where possible, and returns the complete accepted frame.
-- Deliver a complete packet directly up to a tested conservative transport
-  budget. Detect larger packets before output, preserve them in the same private
-  temporary boundary, and return an explicit bounded-read fallback with section
-  manifest and completion marker so truncation cannot silently count as success.
-- Add an optional temporary JSONL audit mode for owner inspection of the packet,
+- Preserve every complete packet as a private file and return only its path,
+  byte count, SHA-256 digest, manifest, and completion marker. Retrieval verifies
+  those values mechanically before submission; there is no direct-output size
+  threshold and no model judgment about whether output was truncated.
+- Add a temporary JSONL audit mode enabled once through documented project or
+  launch configuration for owner inspection of the packet,
   operation, submitted judgment, accepted result or error, and rendering. It is
   not an authority database or transcript archive.
 - Require every governed checkpoint to consume the confirmed frame and include

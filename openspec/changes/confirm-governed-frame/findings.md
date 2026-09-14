@@ -1,5 +1,26 @@
 # Delivery findings
 
+## Owner journey correction — file transport and deliberate reconstruction
+
+The owner’s post-delivery questions exposed seven connected plan defects. The
+delivered interface made packet completeness partly an agent judgment, treated
+the intended two stages as packet-size variants, allowed carry-forward without
+an explicit decision for every section, exposed audit only through a launch
+environment convention, described facts without making catalog-to-supplier
+execution traceable, referenced canonical rules without including their bounded
+text, and left OPERATE versus BUILD/CHANGE too implicit in the action journey.
+
+The owner directed the exact correction: always use private file transport;
+enable audit once through configuration; mechanically verify packet bytes and
+identity; separate mechanical discovery from semantic confirmation; require
+`retain`, `replace`, or `unresolved` for every frame section; make YAML own the
+packet and supplier/rule selections; and stop consequential work on relevant
+unresolved meaning. These changes remain within roadmap Item 1 and return to
+Plan Review before implementation. They invalidate the earlier transport,
+two-stage, audit-completeness, and journey-readiness claims while preserving the
+session isolation, non-authorizing fact boundary, checkpoint association, and
+Pi deferral decisions.
+
 ## External Change Review — Stage 2
 
 The owner returned external Stage 1 against delivery

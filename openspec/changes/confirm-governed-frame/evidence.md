@@ -1,5 +1,17 @@
 # Delivery evidence
 
+## Evidence invalidated by the owner journey correction
+
+The owner’s inspection invalidates prior claims that direct-versus-file packet
+delivery, the implemented inheritance/requalification paths, per-launch audit
+activation, rule references, and labeled fact suppliers satisfy the intended
+agent journey. Those results remain useful implementation history but are not
+acceptance evidence. Tasks 8.1–8.8 require new focused proof and a new real
+Codex-through-Paseo journey before Change Review or Human Acceptance can rely on
+these surfaces. Existing session-isolation, snapshot-blob, and non-authorizing
+fact evidence may be reused only if the correction does not change their tested
+contracts.
+
 ## Current Review qualification
 
 The external Stage 1 and local Stage 2 in `findings.md` supersede the broad
