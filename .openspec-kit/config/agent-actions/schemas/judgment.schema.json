@@ -4,8 +4,25 @@
   "title": "Governed frame judgment",
   "type": "object",
   "additionalProperties": false,
-  "required": ["outcome", "sourceRevision", "contextDigest", "rationale", "sessionStatus"],
+  "required": ["classification", "packet", "sections", "outcome", "sourceRevision", "contextDigest", "rationale", "sessionStatus"],
   "properties": {
+    "classification": { "enum": ["operate", "build-change"] },
+    "packet": { "type": "object", "required": ["packet", "path", "bytes", "sha256", "manifest", "expectedMarker"] },
+    "sections": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["section", "decision"],
+        "properties": {
+          "section": { "enum": ["target", "currentAction", "authority", "relationships", "validity"] },
+          "decision": { "enum": ["retain", "replace", "unresolved"] },
+          "rationale": { "type": "string" },
+          "value": {}
+        }
+      }
+    },
     "outcome": { "enum": ["inherited", "requalified", "unresolved"] },
     "sourceRevision": { "type": "integer", "minimum": 0 },
     "contextDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },

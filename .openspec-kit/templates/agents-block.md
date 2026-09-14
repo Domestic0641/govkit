@@ -25,7 +25,8 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   Repository state is evidence, not phase or authority.
 - On the supported Codex-through-Paseo path, invoke `osgk
   governance.confirm-frame retrieve` at the beginning of each governed
-  response, submit the agent's semantic result, and place the rendered header
+  response, read its private packet file, submit an explicit decision for every
+  frame section, and place the rendered header
   before substantive content. Reconfirm affected meaning after observed
   steering or contradictory consequential evidence. This is agent-invoked,
   not automatic host message detection; stored state and rendered output grant

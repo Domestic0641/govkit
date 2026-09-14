@@ -1,4 +1,12 @@
 schema: osgk-fact-catalog/v1
+supplierImplementations:
+  git: .openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts
+  environment: .openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts
+  caller: .openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts
+  osgk-preflight: .openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction
+  openspec: .openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction
+  openspec-status: .openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction
+  openspec-apply: .openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction
 baseSelection: ["repository.identity","worktree.identity","git.branch","git.head","git.changes","runtime.codex-paseo","session.binding","checkpoint.frame"]
 facts:
   - id: repository.identity

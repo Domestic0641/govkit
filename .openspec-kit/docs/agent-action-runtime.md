@@ -10,6 +10,39 @@ At the beginning of every governed response, run:
 osgk governance.confirm-frame retrieve
 ```
 
+Retrieval always returns a small descriptor for a complete private packet file:
+its path, byte count, SHA-256 digest, ordered manifest, and completion marker.
+Read that file completely. Submission repeats the descriptor, and the CLI
+checks the file mechanically before accepting any judgment. There is no packet
+size threshold and no need for the agent to decide whether command output was
+truncated.
+
+The packet separates two stages. The CLI first discovers current facts and
+applicable instructions. The agent then classifies the request as OPERATE or
+BUILD/CHANGE and accounts for every frame section with exactly one choice:
+`retain` with a current applicability reason, `replace` with the complete new
+section, or `unresolved` with the missing decision. Relevant unresolved meaning
+stops admission and consequential work.
+
+To enable the private temporary audit trace for all later invocations in a
+project, create `.osgk/config.yaml` containing:
+
+```yaml
+confirmFrameAudit: true
+```
+
+`OSGK_CONFIRM_FRAME_AUDIT=1` remains a launch-wide override. The trace records
+correlated retrieval, packet, verification, judgment, error, acceptance,
+recovery, retry, and rendering events; it is evidence for inspection, never
+authority.
+
+The fact catalog is also the trace from a fact name to executable code. Its
+`supplierImplementations` map names the module and exported function used for
+each registered supplier key. Startup rejects a fact whose supplier has no
+registered implementation. `applicability` selects base facts and additional
+OpenSpec-target facts; unavailable selected values remain unknown under their
+declared failure contract.
+
 For an OpenSpec change, add `--change <name>` so the base repository/session
 observations are extended only with applicable change facts from their existing
 OpenSpec suppliers.

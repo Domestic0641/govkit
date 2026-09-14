@@ -67,11 +67,15 @@ gate.
 
 On the supported Codex-through-Paseo development path, the agent invokes `osgk
 governance.confirm-frame retrieve` at the beginning of every governed response.
-It verifies every declared packet section and the completion marker, recovering
-the exact private copy when direct output is incomplete. It reads every
-canonical rule from its identified project-contained source, interprets the
-newest owner message already present in the conversation, submits one explicit
-judgment with a whole-frame rationale, and places the returned text beginning
+The command returns a private packet-file descriptor; the agent reads that file
+and submission verifies its bytes, digest, manifest, and completion marker
+mechanically. The packet includes each applicable bounded canonical rule with
+its source identity. The agent interprets the newest owner message already
+present in the conversation, first decides OPERATE versus BUILD/CHANGE, then
+submits one `retain`, `replace`, or `unresolved` decision for every frame
+section. Retention requires a current applicability reason; replacement supplies
+the complete section; relevant unresolved meaning stops consequential work. The
+agent places the returned text beginning
 `Governed Frame` before substantive response content. If permission is
 materially ambiguous, ask the owner rather than guessing. If the
 agent observes steering, new owner input, or contradictory consequential

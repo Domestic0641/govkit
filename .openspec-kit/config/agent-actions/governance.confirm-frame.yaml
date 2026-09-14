@@ -24,3 +24,19 @@ permittedEffects:
   - session-read
   - session-compare-and-swap
 failureRoute: governance-requalification
+procedure:
+  - Interpret the newest owner message already present in the conversation.
+  - Decide whether the request is OPERATE or BUILD/CHANGE; exit this development-frame action for OPERATE.
+  - Read and consider every packet section.
+  - For every frame section submit exactly one retain, replace, or unresolved decision.
+  - Stop consequential work when unresolved meaning can affect permission, scope, route, or safety.
+frameSections:
+  - target
+  - currentAction
+  - authority
+  - relationships
+  - validity
+decisionModes:
+  - retain
+  - replace
+  - unresolved

@@ -12,6 +12,44 @@ these surfaces. Existing session-isolation, snapshot-blob, and non-authorizing
 fact evidence may be reused only if the correction does not change their tested
 contracts.
 
+## Owner journey correction evidence
+
+The corrected retrieval emitted only session status plus a file descriptor:
+17,954 bytes, SHA-256
+`fa88e5386a8719b4258f736ffcd5565d4aaca4d890368e6a93da7fcab8bff990`,
+the six-section manifest, and the completion marker. Reading the identified
+private file showed the complete YAML-owned procedure, observations, bounded
+Governance text, per-section decision contract, and final marker. The command
+no longer emits the large observations alongside the descriptor.
+
+The owner-facing before/after changes are specific:
+
+- Transport changed from “direct when small, file fallback when oversized” to
+  “always private file; descriptor and submission verify bytes, digest,
+  manifest, and marker.” This removes model judgment about completeness.
+- Inheritance changed from one whole-frame rationale or replacements for only
+  affected sections to one `retain`, `replace`, or `unresolved` decision for
+  each of target, current action, authority, relationships, and validity. This
+  makes reconsideration explicit without retyping retained values.
+- Audit changed from an environment flag remembered at launch to
+  `.osgk/config.yaml` with `confirmFrameAudit: true`, plus the environment
+  override. This makes activation durable for later calls.
+- Rule delivery changed from a path/hash reference to bounded rule text with a
+  digest of that exact text. Fact traceability changed from a supplier label to
+  a `supplierImplementations` mapping that identifies the module and exported
+  function the runtime validates.
+- Action classification is now first: OPERATE exits development-frame
+  qualification; BUILD/CHANGE continues through Governance. The CLI checks the
+  declared result but does not decide intent.
+
+The instruction audit found no need for a second rule owner. Governance remains
+canonical because the same frame/reuse/authority contract is consumed by the
+managed kernel and lifecycle skills. The action YAML selects and embeds only
+the bounded applicable section so the current agent receives executable
+instructions without duplicating policy ownership. Header/footer text is still
+mechanically rendered and semantically validated, but client placement remains
+an agent duty until a separately reviewed host integration exists.
+
 ## Current Review qualification
 
 The external Stage 1 and local Stage 2 in `findings.md` supersede the broad
