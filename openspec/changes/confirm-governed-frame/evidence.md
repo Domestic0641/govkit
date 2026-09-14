@@ -965,3 +965,73 @@ unchanged delta and unrelated implementation evidence remain reusable within
 their scope. Update hands its exact committed tree immediately to Plan Review;
 that workflow alone decides coverage, rigor and plan stability. Stop after
 stable Plan Review for owner execution authority.
+
+## XCR corrected-plan review evidence and stop
+
+Review target: exact Update checkpoint
+`2b704c5de2e233c861eed6b570be773e193213e9`; source Review
+`6725ca91711a32ae964d7bff92c4c5b789dda5da`; stable prior plan
+`18efa5783286fd6af3dddc7fcdc72d4de4fd7a33`. Provenance is automatic
+Update handoff, not a new external Stage 1 delivery run. Review inspected the
+complete updated plan and affected source/disposition context in the presiding
+conversation. The scope/rigor decision and substantive result are in findings.
+
+Complete-plan readiness: **ready**. Fresh exact OpenSpec 1.8.0 preflight passed
+with healthy Doctor and the same repo-local `spec-driven` root. Status reports
+proposal, design, tasks and all three concrete nested spec paths complete.
+Direct inspection and structural checks locate exactly one Evidence and
+Acceptance Plan in proposal, one Documentation Plan in design, sequential
+AE1–AE5 and HA1–HA3, and the full 56-task Apply ledger with 11 complete and 45
+remaining. Open tasks are delivery/evidence work, not review or acceptance
+checkboxes. Cumulative task rows share results rather than require duplicate
+implementation or one test per row. No artifact frontier was advanced.
+
+Archive applicability was independently reconsidered against the actual
+accepted Phase-first requirement and the complete delta text. The 22 accepted
+scenarios remain represented among 25 planned scenarios; the three additions
+cover inherited Update return, prospective authority and blocker effects.
+Changed body wording makes authority/compatibility ownership and safe fallback
+explicit without dropping the accepted entry, requalification, declaration or
+footer protections. All eight pilot requirement owners exist and have explicit
+REMOVED blocks with reasons/migrations; remaining additions have no silently
+omitted accepted scenario set. Show confirms 35 ADDED + 8 REMOVED + 1 MODIFIED
+= 44 operations. All three delta files are byte-identical to `18efa578`, so
+this plan correction adds no archive operation. `skip_specs` remains false in
+effect. No archive or accepted-spec mutation was run.
+
+Previewed proof: AE1 rejects unsafe/stale/contradictory submitted contracts and
+reports partial acceptance truthfully; AE2 independently checks unit coverage,
+per-fact execution and actual event coverage; AE3 distinguishes production
+snapshot validation and actual reachable lineage from fixture behavior; AE4
+checks current versus historical projections and fallback entry; AE5 reuses
+unchanged compatibility proof and reruns only affected payload/consumer risks.
+Existing focused tests, direct inspection and bounded filesystem fixtures are
+proportionate to the named risks; no new proof infrastructure or scored
+experiment is planned. These are reviewed future obligations, not new passes.
+
+HA1 remains the real supported owner journey, output usability and burden
+decision; HA2 covers recovery and supported limits; HA3 covers Governance/fact
+migration, definitions and changed documentation. All are pending until stable
+independent delivery review. The current fallback cannot approve its own
+restoration; diagnostic exercises do not enable normal reliance. Separate Pi
+production qualification remains deferred to its own change.
+
+Validation: fresh Status/Apply/Show inspection, direct accepted/delta comparison,
+focused label/scenario/removal/snapshot assertions, strict OpenSpec validation
+and whitespace checks passed. Git comparison confirms no changes to runtime,
+tests, skills, canonical Governance, accepted specs, roadmap or live project
+configuration. No implementation suite was rerun or promoted into delivery
+completeness. The root snapshot is directly parsed/validated and its committed
+bytes verified, not accepted through the mechanism under correction.
+
+Checkpoint effect: preserve the substantively reviewed Update `2b704c5d` and
+create one linked `update:` review-record successor carrying only findings,
+evidence and current checkpoint attribution. No amendment, push, extra ref or
+history recreation. The source Update message/prefix is retained. These final
+records add no planning meaning and do not reopen their own review.
+
+Same-context rewrite simplified the owner handoff to the practical result—plan
+updated and reviewed, execution paused—and separated plan stability from open
+delivery defects. Findings/evidence retain precise source, scope, proof limits
+and required stops. This accounts for the review explanation and final handoff;
+no reviewer identity, execution permission or acceptance was inferred.

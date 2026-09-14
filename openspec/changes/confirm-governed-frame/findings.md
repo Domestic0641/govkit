@@ -809,3 +809,49 @@ completeness, task coherence, strict validity, delta applicability, documentatio
 coherence and exact owned diffs. Finish this Review checkpoint before Update;
 finish Update before Plan Review. Stop after stable Plan Review for execution
 authority; do not infer it from this direction or earlier Execute instructions.
+
+## Plan Review return for the XCR planning correction
+
+Plan Review assessed `2b704c5de2e233c861eed6b570be773e193213e9`, the
+plan-only successor to source Review `6725ca91`, against the stable plan
+`18efa578`, the XCR disposition and roadmap Item 1. The revised plan is stable
+and Apply-ready; execution remains explicitly unauthorized. This result closes
+the planning clarification only. XCR implementation and delivery-proof defects
+remain open and Human Acceptance is not ready.
+
+The automatic Update handoff is bounded and uses context-integrated Focused
+review. Every changed planning surface and direct proof/documentation effect is
+known; requirements, architecture, deployment, privacy, environment, owner
+burden and acceptance meaning are preserved. The high-risk authority, packet
+and currentness interactions justify focused challenge of the proof plan, not
+relabeling unchanged requirements as new delivery. The code remains defective;
+that uncertainty is explicit future work rather than a hidden planning premise.
+Reversible planning/record changes add no external effects. File or task count
+does not determine this scope classification. No isolated reviewer was selected
+or dispatched, and this plan review does not replace independent delivery review.
+
+Stage 1 compared the complete revised proposal, design, task ledger and three
+unchanged delta specs with the exact XCR remedies and source objective. The
+closure details preserve the finite fact registry, source-bounded procedure,
+one judgment, private state and agent-owned authority. Packet-byte tests cannot
+substitute for contract binding or semantic coverage; explicit negative cases
+now state those missing obligations. Configuration audit proof includes actual
+persistent settings and partial success, rather than only error logging.
+Historical recovery and full-Governance qualification remain separate from
+current normal reliance. The task ledger no longer claims these repairs exist.
+
+Stage 2 retains all XCR dispositions. No new plan-blocking finding was identified
+in this bounded correction. The credible smaller alternative—reopening boxes
+without clarifying their proof—would preserve the source failure in which tests
+pass without exercising the contract. The added design details and AE expected
+results close that planning gap without another mechanism or test framework.
+Documentation ownership stays with canonical Governance/Operations, thin entry
+consumers, the focused runtime guide and the generated fact trace; the actual
+planning passages are readable and distinguish planned work from current truth.
+No roadmap change: Item 1 outcome, dependencies and later-item boundaries remain
+accurate. No acceptance, production, completion or publication claim follows.
+
+The complete-plan readiness and validation results are in `evidence.md`.
+The next eligible action is owner-authorized Change Execute for this stable
+plan, followed by the originating Change Review. The owner has not granted that
+authority. Keep full-Governance safety active and pause here.
