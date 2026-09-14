@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { runtimeRoot, bindingKey } from './session.mjs';
 import { atomicPrivateWrite, containedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
 import { parseReadableYaml } from './yaml.mjs';
+const AUDIT_EVENTS = new Set(['packet-created','retrieval','judgment-attempt','packet-verified','validation-rejected','unresolved-result','accepted-result','retry','recovery','render-header','render-footer','command-exit']);
 
 export function packetText(context) { return `${JSON.stringify(context, null, 2)}\n${context.completionMarker}\n`; }
 export async function preservePacket(binding, context, env = process.env) {
@@ -29,6 +30,7 @@ export async function verifyPacket(descriptor, binding, env = process.env) {
   return packet;
 }
 export async function auditEvent(binding, event, env = process.env) {
+  if (!AUDIT_EVENTS.has(event.event) || typeof event.correlation !== 'string' || !event.correlation) throw Object.assign(new Error('audit-event-invalid'), { code: 'audit-event-invalid' });
   let enabled;
   if (env.OSGK_CONFIRM_FRAME_AUDIT === '1') enabled = true;
   else if (env.OSGK_CONFIRM_FRAME_AUDIT === '0') enabled = false;

@@ -11,9 +11,25 @@ function scalar(text) {
   return value;
 }
 
+function withoutInlineComment(raw) {
+  let single = false; let double = false; let square = 0; let curly = 0;
+  for (let index = 0; index < raw.length; index += 1) {
+    const character = raw[index]; const previous = raw[index - 1];
+    if (character === '"' && !single && previous !== '\\') double = !double;
+    else if (character === "'" && !double) single = !single;
+    else if (!single && !double) {
+      if (character === '[') square += 1; else if (character === ']') square -= 1;
+      else if (character === '{') curly += 1; else if (character === '}') curly -= 1;
+      else if (character === '#' && square === 0 && curly === 0 && (index === 0 || /\s/u.test(previous))) return raw.slice(0, index).trimEnd();
+    }
+  }
+  return raw;
+}
+
 export function parseReadableYaml(text) {
   const root = {}; const stack = [{ indent: -1, value: root }];
-  for (const [index, raw] of text.split(/\r?\n/u).entries()) {
+  for (const [index, sourceLine] of text.split(/\r?\n/u).entries()) {
+    const raw = withoutInlineComment(sourceLine);
     if (!raw.trim() || raw.trimStart().startsWith('#')) continue;
     const indent = raw.length - raw.trimStart().length;
     if (indent % 2) throw new Error(`unsafe-yaml-indent:${index + 1}`);

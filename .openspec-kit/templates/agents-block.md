@@ -23,7 +23,13 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   projections; preserve decisions, blockers, recommendation, and return reason
   in session status.
   Repository state is evidence, not phase or authority.
-- On the supported Codex-through-Paseo path, invoke `osgk
+- Before normal invocation, inspect the recorded governance safety mode. When
+  `full-governance` applies to this mechanism, do not invoke or rely on it for
+  qualification or rendering. Consult the recorded reliable Governance,
+  selected skill, triggered standards, and workflow records directly. Resume
+  the normal path only after its explicit scoped restoration decision.
+- On the supported Codex-through-Paseo path, when the exception above does not
+  apply, invoke `osgk
   governance.confirm-frame retrieve` at the beginning of each governed
   response, read its private packet file, submit an explicit decision for every
   frame section, and place the rendered header

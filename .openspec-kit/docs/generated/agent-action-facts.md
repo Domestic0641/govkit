@@ -20,124 +20,222 @@ This catalog supplies observations, not authority or readiness. The base selecti
 
 - Value contract: absolute repository-root path string
 - Supplier: `git`
+- Implementation: `repository.identity`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.provenance`
 - Source: git rev-parse --show-toplevel
-- Freshness: `session-binding`
-- Failure: `unknown`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.freshness:session-binding`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.failure:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.applicability:always`
 - Limitation: Identifies a repository; it does not establish authority or readiness.
 
 ### `worktree.identity`
 
 - Value contract: canonical absolute worktree path string
 - Supplier: `git`
+- Implementation: `worktree.identity`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.provenance`
 - Source: realpath(repository root)
-- Freshness: `session-binding`
-- Failure: `blocker`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.freshness:session-binding`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.failure:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.applicability:always`
 - Limitation: Identifies the canonical worktree only.
 
 ### `git.branch`
 
 - Value contract: branch-name string or null for detached HEAD
 - Supplier: `git`
+- Implementation: `git.branch`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.provenance`
 - Source: git branch --show-current
-- Freshness: `every-confirmation`
-- Failure: `unknown`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.freshness:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.failure:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.applicability:always`
 - Limitation: Branch identity does not activate a phase.
 
 ### `git.head`
 
 - Value contract: 40-character lowercase hexadecimal commit ID
 - Supplier: `git`
+- Implementation: `git.head`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.provenance`
 - Source: git rev-parse HEAD
-- Freshness: `every-confirmation`
-- Failure: `blocker`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.freshness:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.failure:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.applicability:always`
 - Limitation: Observed HEAD is distinct from the trusted checkpoint.
 
 ### `git.changes`
 
 - Value contract: array of Git porcelain-v1 status lines
 - Supplier: `git`
+- Implementation: `git.changes`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.provenance`
 - Source: git status --porcelain=v1 --untracked-files=all
-- Freshness: `every-confirmation`
-- Failure: `blocker`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.freshness:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.failure:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.applicability:always`
 - Limitation: Dirt requires semantic attribution; presence alone proves no authority.
 
 ### `runtime.codex-paseo`
 
 - Value contract: status plus nullable Codex-thread and Paseo-agent identifiers
 - Supplier: `environment`
+- Implementation: `runtime.codex-paseo`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.provenance`
 - Source: CODEX_THREAD_ID and PASEO_AGENT_ID
-- Freshness: `every-confirmation`
-- Failure: `unsupported`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.freshness:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.failure:unsupported`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.applicability:always`
 - Limitation: Environment bindings identify only the supported development adapter.
 
 ### `session.binding`
 
 - Value contract: repository/worktree and nullable Codex-thread/Paseo-agent object
 - Supplier: `caller`
+- Implementation: `session.binding`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.provenance`
 - Source: current user, repository, worktree, Codex thread, Paseo agent
-- Freshness: `every-confirmation`
-- Failure: `blocker`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.freshness:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.failure:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.applicability:always`
 - Limitation: A matching binding permits lookup, not inheritance or authority.
 
 ### `checkpoint.frame`
 
 - Value contract: qualified absent status or committed UTF-8 snapshot content
 - Supplier: `git`
+- Implementation: `checkpoint.frame`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.provenance`
 - Source: git show observed HEAD root governed-frame snapshot
-- Freshness: `head-bound`
-- Failure: `qualified-absence`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.freshness:head-bound`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.failure:qualified-absence`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.applicability:always`
 - Limitation: File presence associates committed content only; it authenticates no governed event.
 
 ### `openspec.runtime`
 
 - Value contract: structured OpenSpec version and compatibility status
 - Supplier: `osgk-preflight`
+- Implementation: `openspec.runtime`
+- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.selector:openspec-target`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.provenance`
 - Source: OpenSpec compatibility preflight
-- Freshness: `invocation`
-- Failure: `unknown`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.freshness:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.failure:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.applicability:openspec-target`
 - Limitation: Runtime identity does not establish plan quality.
 
 ### `openspec.health`
 
 - Value contract: structured Doctor health status
 - Supplier: `osgk-preflight`
+- Implementation: `openspec.health`
+- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.selector:openspec-target`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.provenance`
 - Source: OpenSpec Doctor
-- Freshness: `invocation`
-- Failure: `blocker`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.freshness:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.failure:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.applicability:openspec-target`
 - Limitation: Health does not establish readiness.
 
 ### `openspec.schema`
 
 - Value contract: selected schema identity and source
 - Supplier: `osgk-preflight`
+- Implementation: `openspec.schema`
+- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.selector:openspec-target`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.provenance`
 - Source: OpenSpec schema diagnostics
-- Freshness: `invocation`
-- Failure: `conflict`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.freshness:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.failure:conflict`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.applicability:openspec-target`
 - Limitation: Schema identity does not establish plan quality.
 
 ### `change.identity`
 
 - Value contract: matching selected change identity and root
 - Supplier: `openspec`
+- Implementation: `change.identity`
+- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.selector:openspec-change`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.provenance`
 - Source: Status and Apply Instructions
-- Freshness: `invocation`
-- Failure: `conflict`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.freshness:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.failure:conflict`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.applicability:openspec-change`
 - Limitation: Identity agreement grants no authority.
 
 ### `plan.artifacts`
 
 - Value contract: ordered structured artifact inventory
 - Supplier: `openspec-status`
+- Implementation: `plan.artifacts`
+- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.selector:openspec-change`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.provenance`
 - Source: Status artifact inventory
-- Freshness: `invocation`
-- Failure: `unknown`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.freshness:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.failure:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.applicability:openspec-change`
 - Limitation: Artifact presence is structural only.
 
 ### `plan.progress`
 
 - Value contract: structured total complete remaining tasks and state
 - Supplier: `openspec-apply`
+- Implementation: `plan.progress`
+- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.selector:openspec-change`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.provenance`
 - Source: Apply task progress
-- Freshness: `invocation`
-- Failure: `unknown`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.freshness:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.failure:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.applicability:openspec-change`
 - Limitation: Task state is not proof review or acceptance.

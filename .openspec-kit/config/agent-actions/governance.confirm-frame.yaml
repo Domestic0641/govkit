@@ -14,6 +14,7 @@ facts:
   - session.binding
   - checkpoint.frame
 rules:
+  - governance.frame-definition
   - governance.frame-and-route
 contextOrder:
   - action
@@ -26,7 +27,8 @@ permittedEffects:
 failureRoute: governance-requalification
 procedure:
   - Interpret the newest owner message already present in the conversation.
-  - Decide whether the request is OPERATE or BUILD/CHANGE; exit this development-frame action for OPERATE.
+  - Before development-frame retrieval, handle an ordinary accepted operation under its own contract and handle no-action input read-only; neither uses this submission.
+  - For BUILD/CHANGE, read the complete bounded Governance procedure supplied here and retrieve the selected skill and only its triggered standards before use.
   - Read and consider every packet section.
   - For every frame section submit exactly one retain, replace, or unresolved decision.
   - Stop consequential work when unresolved meaning can affect permission, scope, route, or safety.

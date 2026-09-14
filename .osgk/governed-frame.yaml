@@ -17,11 +17,14 @@ frame:
     provenance:
       - "owner-supplied XCR external review of 7f6828208f27171176fbdcd96a8fc70a2572a512"
       - "owner direction: authorize plan update. then pause for execution authorityy."
+      - "owner direction: execute"
     scope:
-      - "review the corrected XCR plan and record the result; execution authority withheld"
-    sequence: []
+      - ".openspec-kit runtime, definitions, schemas, canonical and thin-consumer instructions, generated documentation, tests, task/evidence records, and this checkpoint snapshot for XCR-01 through XCR-11"
+    sequence:
+      - action: "change-review"
+        retainedGate: true
   currentAction:
-    id: "plan-review"
+    id: "change-execute"
     status: "complete"
   relationships:
     - kind: "roadmap"
@@ -32,6 +35,8 @@ frame:
   validity:
     dependencies:
       - kind: "reviewed-plan"
+        value: "d1cf21f2febac96f81b9a2e5f7d642cddec341e9"
+      - kind: "reviewed-plan-source"
         value: "2b704c5de2e233c861eed6b570be773e193213e9"
       - kind: "prior-reviewed-plan"
         value: "18efa5783286fd6af3dddc7fcdc72d4de4fd7a33"

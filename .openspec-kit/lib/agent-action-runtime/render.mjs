@@ -10,10 +10,11 @@ function sequence(frame) {
   }).join(' -> ') : 'None';
 }
 function observed(observations, id) { return observations.find((item) => item.definition === id)?.value; }
+function workspace(observations) { const dirt = observed(observations, 'git.changes'); return `${observed(observations, 'git.branch') ?? 'detached'} at ${observed(observations, 'git.head')}; dirt ${Array.isArray(dirt) ? dirt.length : 'unknown'}`; }
 function validateWorkspaceObservations(observations) {
   if (!Array.isArray(observations)) throw new Error('fresh-observations-required');
   observations.forEach(validateObservation);
-  if (!observations.some(({ definition }) => definition === 'git.head') || !observations.some(({ definition }) => definition === 'git.branch')) throw new Error('fresh-observations-required');
+  if (!['git.head','git.branch','git.changes'].every((id) => observations.some(({ definition }) => definition === id))) throw new Error('fresh-observations-required');
 }
 
 export function renderConfirmationHeader({ result, observations }) {
@@ -27,7 +28,7 @@ export function renderConfirmationHeader({ result, observations }) {
     line('Current action', action(frame)),
     line('Authority', authority(frame)),
     line('Authorized sequence', sequence(frame)),
-    line('Observed workspace', `${observed(observations, 'git.branch') ?? 'detached'} at ${observed(observations, 'git.head')}`),
+    line('Observed workspace', workspace(observations)),
   ].join('\n');
 }
 
@@ -47,7 +48,7 @@ export function renderControlReturnFooter({ frame, observations, disposition }) 
     line('Mode', compatibility.mode),
     line('Change / roadmap', disposition.changeRoadmap),
     line('Branch', observed(observations, 'git.branch') || `none (detached HEAD at ${observed(observations, 'git.head')})`),
-    line('Checkpoint / commit', `${compatibility.trustedCheckpoint}; observed HEAD ${observed(observations, 'git.head')}`),
+    line('Checkpoint / commit', `${compatibility.trustedCheckpoint}; observed ${workspace(observations)}`),
     line('Next recommended action', disposition.recommendedNextAction),
     '',
     `**Control returned because:** ${disposition.kind} — ${disposition.reason}`,

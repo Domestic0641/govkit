@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["classification", "packet", "sections", "outcome", "sourceRevision", "contextDigest", "rationale", "sessionStatus"],
   "properties": {
-    "classification": { "enum": ["operate", "build-change"] },
+    "classification": { "const": "build-change" },
     "packet": { "type": "object", "required": ["packet", "path", "bytes", "sha256", "manifest", "expectedMarker"] },
     "sections": {
       "type": "array",
@@ -14,13 +14,20 @@
       "maxItems": 5,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["section", "decision"],
         "properties": {
           "section": { "enum": ["target", "currentAction", "authority", "relationships", "validity"] },
           "decision": { "enum": ["retain", "replace", "unresolved"] },
-          "rationale": { "type": "string" },
+          "rationale": { "type": "string", "minLength": 1 },
+          "ownerDecision": { "type": "string", "minLength": 1 },
           "value": {}
-        }
+        },
+        "allOf": [
+          { "if": { "properties": { "decision": { "const": "retain" } } }, "then": { "required": ["rationale"] } },
+          { "if": { "properties": { "decision": { "const": "replace" } } }, "then": { "required": ["value"] } },
+          { "if": { "properties": { "decision": { "const": "unresolved" } } }, "then": { "required": ["rationale", "ownerDecision"] } }
+        ]
       }
     },
     "outcome": { "enum": ["inherited", "requalified", "unresolved"] },

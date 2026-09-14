@@ -1035,3 +1035,81 @@ updated and reviewed, execution paused—and separated plan stability from open
 delivery defects. Findings/evidence retain precise source, scope, proof limits
 and required stops. This accounts for the review explanation and final handoff;
 no reviewer identity, execution permission or acceptance was inferred.
+
+## Consolidated XCR correction execution
+
+The owner resumed the stable reviewed plan with the exact direction `execute`.
+This batch descends from `d1cf21f2febac96f81b9a2e5f7d642cddec341e9` and
+does not rewrite `7f682820`, recreate the unavailable `2a0f4eae` identity, push,
+publish, accept, archive, or advance the roadmap. The published-lineage defect
+therefore remains recorded truth rather than being disguised as recovered
+history.
+
+XCR-01 and XCR-03 are corrected by two independently bounded Governance units
+covering the frame definition and full operative routing procedure, and by a
+context digest over the action definition, ordered procedure, bounded rule
+identities/digests, submission contract, and exact record/result/judgment schema
+digests. A temporary-copy negative test changes only action procedure and then
+only judgment-schema bytes; both changes produce a different context identity.
+
+XCR-02 is corrected by a finite registry for all 14 fact IDs. Each declaration
+names its implementation identity and resolves to its collector, selector,
+projector, validator, provenance, failure, freshness and applicability handlers.
+Startup rejects duplicate IDs, unsupported vocabularies, or a changed binding;
+the generated reference names actual module/export and registry paths. Focused
+tests mutate every declared binding class and require refusal.
+
+XCR-04 through XCR-06 are corrected at the public boundary. Admitted or active
+actions cannot carry `none` or `unresolved` permission. An unresolved section
+requires both its reason and exact missing owner decision and leaves the prior
+revision unchanged. Every accepted BUILD/CHANGE judgment supplies a fresh
+compatibility projection; scope, trusted HEAD and authorized sequence are then
+derived from the accepted frame and current observations. Retry/recovery output
+is explicitly historical and requires fresh qualification for present reliance.
+Ordinary operations and no-action Questions/Feedback exit before this
+development interface; the CLI and schema accept only `build-change` and reject
+unknown classifications instead of routing them implicitly.
+
+XCR-07 is corrected by one finite correlated audit journey covering packet
+creation, retrieval, attempt, verification, rejection, unresolved or accepted
+result, retry/recovery, rendering input/output and actual command exit. Project
+YAML accepts LF/CRLF and inline comments; environment `1`/`0` has explicit
+precedence. A post-commit audit failure returns the accepted revision plus a
+separate `failed-after-acceptance` status. The guide records privacy,
+non-authority, retention and cleanup limits.
+
+XCR-08 is corrected in canonical Governance, the managed root/template kernel,
+and each of the five affected externally supported lifecycle skills. Every thin
+consumer now puts `full-governance` precedence before normal integration and
+directs the agent to reliable Governance, skill, standard and workflow records.
+The real bound diagnostic below was intentionally not used as qualification
+authority. XCR-10 is corrected by production render → parse → validate → exact
+meaning comparison before atomic snapshot replacement. XCR-11 is corrected by
+this claim-specific account and the reopened ledger only after the named
+implementation and proof completed.
+
+The focused runtime suite passes 25/25. The structural suite passes 19/19 and
+the complete integration suite passes 109/109, including generated-catalog,
+distribution, documentation, governance qualification, installer/updater and
+shared OpenSpec risks. Exact OpenSpec 1.8.0 preflight reports a healthy Doctor,
+matching `spec-driven` schema/root, and passed Status/Apply/Archive instruction
+checks. Final strict validation, generator check, Apply status, whitespace and
+committed snapshot checks are recorded with the frozen execution checkpoint.
+
+On the actual Codex-through-Paseo binding, diagnostic retrieval returned one
+43,286-byte private file packet with the exact six-section manifest, unique
+completion marker, both bounded rule IDs, three schema digests, and all 14
+selected base/change facts. The prior temporary record was unusable and the
+command truthfully required reconstruction. No diagnostic submission was used
+to authorize this work. Deterministic placement is tested; actual visible
+burden, recovery usability and owner acceptance remain HA1–HA3 and are not
+inferred here.
+
+Documentation reconciliation covered canonical Governance, both managed entry
+kernels, affected lifecycle skills, the focused runtime guide, generated fact
+trace, tasks and this evidence. Before, normal invocation and OPERATE submission
+could override the fallback/no-action boundary and recovery was presented as
+current. After, fallback precedence and pre-retrieval exits are explicit,
+historical output is labelled, compatibility derivation is stated, and the
+guide supplies one complete judgment shape. Exact authority, safety, privacy,
+non-goals, Pi deferral and Human Acceptance boundaries are preserved.

@@ -28,9 +28,9 @@ export function validateSessionStatus(value) {
   return value;
 }
 export function validateObservation(value) {
-  keys(value, ['schema','definition','value','supplier','source','freshness','observedAt','dependencies','limitation'], 'observation-invalid');
+  keys(value, ['schema','definition','value','supplier','source','freshness','failure','applicability','observedAt','dependencies','limitation'], 'observation-invalid');
   if (value.schema !== 'osgk-observation/v1') fail('observation-invalid');
-  for (const key of ['definition','supplier','source','freshness','observedAt','limitation']) text(value[key], 'observation-invalid');
+  for (const key of ['definition','supplier','source','freshness','failure','applicability','observedAt','limitation']) text(value[key], 'observation-invalid');
   object(value.dependencies, 'observation-invalid');
   return value;
 }
@@ -44,6 +44,7 @@ export function validateFrame(frame) {
   if (!['candidate','admitted','active','complete','unresolved'].includes(frame.currentAction.status) || typeof frame.currentAction.id !== 'string') fail('action-state-invalid');
   keys(frame.authority, ['permission','scope','sequence','provenance'], 'authority-invalid'); strings(frame.authority.scope, 'authority-scope-invalid'); strings(frame.authority.provenance, 'authority-provenance-invalid');
   if (!['read-only','bounded-mutation','exact-correction','none','unresolved'].includes(frame.authority.permission) || !Array.isArray(frame.authority.sequence)) fail('authority-invalid');
+  if (['admitted','active'].includes(frame.currentAction.status) && ['none','unresolved'].includes(frame.authority.permission)) fail('action-permission-contradiction');
   for (const item of frame.authority.sequence) { object(item, 'authority-sequence-invalid'); text(item.action, 'authority-sequence-invalid'); }
   if ('authorizedSequence' in frame) fail('duplicate-authority-owner');
   if (!Array.isArray(frame.relationships)) fail('relationships-invalid');

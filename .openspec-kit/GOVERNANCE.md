@@ -79,14 +79,17 @@ Human Acceptance, and an explicit scoped owner decision recorded in the
 existing workflow record. A later migration activates the fallback again. This
 rule adds no controller, registry, lifecycle phase, or automatic restoration.
 
-On the supported Codex-through-Paseo development path, the agent invokes `osgk
-governance.confirm-frame retrieve` at the beginning of every governed response.
+On the supported Codex-through-Paseo development path, first classify the
+newest input. An ordinary accepted operation or no-action Question/Feedback
+continues read-only under its own contract without development-frame retrieval
+or submission. For BUILD/CHANGE, and only when the full-Governance exception
+above does not apply, the agent invokes `osgk governance.confirm-frame
+retrieve` at the beginning of the governed response.
 The command returns a private packet-file descriptor; the agent reads that file
 and submission verifies its bytes, digest, manifest, and completion marker
 mechanically. The packet includes each applicable bounded canonical rule with
 its source identity. The agent interprets the newest owner message already
-present in the conversation, first decides OPERATE versus BUILD/CHANGE, then
-submits one `retain`, `replace`, or `unresolved` decision for every frame
+present in the conversation and submits one `retain`, `replace`, or `unresolved` decision for every frame
 section. Retention requires a current applicability reason; replacement supplies
 the complete section; relevant unresolved meaning stops consequential work. The
 agent places the returned text beginning

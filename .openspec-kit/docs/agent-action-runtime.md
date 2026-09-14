@@ -4,7 +4,10 @@ The first supported agent action carries a qualified governed frame between
 ordinary responses without parsing prior footers. It is agent-invoked: it does
 not install a hook, watch host messages, or make stored state authoritative.
 
-At the beginning of every governed response, run:
+First classify the newest input. Questions, feedback, and accepted operations
+that propose no development action exit through their existing contract; they
+do not retrieve or submit a development frame. For BUILD/CHANGE, when the
+configured safety mode is `confirmed-frame`, run:
 
 ```sh
 osgk governance.confirm-frame retrieve
@@ -18,8 +21,8 @@ size threshold and no need for the agent to decide whether command output was
 truncated.
 
 The packet separates two stages. The CLI first discovers current facts and
-applicable instructions. The agent then classifies the request as OPERATE or
-BUILD/CHANGE and accounts for every frame section with exactly one choice:
+applicable instructions. The already-classified BUILD/CHANGE request then
+accounts for every frame section with exactly one choice:
 `retain` with a current applicability reason, `replace` with the complete new
 section, or `unresolved` with the missing decision. Relevant unresolved meaning
 stops admission and consequential work.
@@ -34,16 +37,21 @@ governanceSafety: full-governance
 confirmFrameAudit: true
 ```
 
+While `full-governance` applies to this mechanism, do not invoke or rely on it
+for qualification or rendering. Read the recorded Governance, selected skill,
+and triggered standards directly. Normal CLI use resumes only after the
+recorded restoration conditions and an explicit scoped owner decision.
+
 `OSGK_CONFIRM_FRAME_AUDIT=1` and `=0` are explicit launch-wide enable and
 disable overrides; any other value fails closed. The trace records
-correlated retrieval, packet, verification, judgment, error, acceptance,
-recovery, retry, and rendering events; it is evidence for inspection, never
-authority.
+correlated packet creation, retrieval, verification, judgment attempt,
+validation rejection, accepted or unresolved result, command exit, recovery,
+retry, and rendering events; it is evidence for inspection, never authority.
 
-The fact catalog is also the trace from a fact name to executable code. Its
-`supplierImplementations` map names the module and exported function used for
-each registered supplier key. Startup rejects a fact whose supplier has no
-registered implementation. `applicability` selects base facts and additional
+The fact catalog and generated reference trace every fact name through its
+registered collector, selector, projector, validator, provenance, failure,
+freshness, and applicability handlers. Startup rejects a fact whose declaration
+does not match that finite executable registry. `applicability` selects base facts and additional
 OpenSpec-target facts; unavailable selected values remain unknown under their
 declared failure contract.
 
@@ -66,11 +74,45 @@ file before judgment. Direct packet output and size thresholds are retired.
 Submit one JSON judgment through standard input or `--judgment <path>`.
 Inheritance requires a whole-frame applicability rationale; requalification
 supplies a complete affected frame, never a permissive patch. The response
+requires an explicit compatibility projection on every submission, then
+derives approved scope, trusted HEAD, and authorized sequence from the accepted
+frame and fresh observations so predecessor projections cannot survive a
+semantic change silently. The response
 starts with the accepted revision and a recovery instruction. `recover
---revision <n>` returns that canonical result and deterministic rendering
-without applying the judgment again. An identical retry, including from a
+--revision <n>` returns that historical result and deterministic historical
+rendering without applying the judgment again. It also reports fresh
+observations and requires fresh qualification before present reliance. An identical retry, including from a
 nonzero predecessor, returns the same revision; changed or stale input fails
 closed.
+
+Use the exact descriptor and digest returned by retrieval. A complete
+BUILD/CHANGE submission has this shape; copy descriptor values from retrieval
+and replace the illustrative frame identities with current qualified values:
+
+```json
+{
+  "classification": "build-change",
+  "packet": { "packet": "<sha256>", "path": "<private path>", "bytes": 0, "sha256": "<sha256>", "manifest": ["procedure", "action", "prior-record", "observations", "canonical-rules", "submission"], "expectedMarker": "OSGK_CONFIRM_FRAME_PACKET_COMPLETE" },
+  "sections": [
+    { "section": "target", "decision": "replace", "value": "example-change" },
+    { "section": "currentAction", "decision": "replace", "value": { "status": "active", "id": "change-execute" } },
+    { "section": "authority", "decision": "replace", "value": { "permission": "bounded-mutation", "scope": ["documented paths"], "sequence": [{ "action": "change-review", "retainedGate": true }], "provenance": ["exact owner direction"] } },
+    { "section": "relationships", "decision": "replace", "value": [{ "kind": "roadmap", "status": "absent" }, { "kind": "other", "status": "absent" }, { "kind": "unknown", "status": "unknown" }] },
+    { "section": "validity", "decision": "replace", "value": { "dependencies": [{ "kind": "git-head", "value": "<observed 40-character HEAD>" }] } }
+  ],
+  "outcome": "requalified",
+  "sourceRevision": 0,
+  "contextDigest": "<retrieved context digest>",
+  "rationale": "Why this whole judgment is current",
+  "compatibility": { "lifecycleGate": "<gate>", "phase": "<phase>", "mode": "change-driven", "approvedScope": "<reconsidered scope>", "trustedCheckpoint": "<observed HEAD>", "authorizedSequence": [] },
+  "sessionStatus": { "outstandingDecisions": [], "blockers": [], "recommendedNextAction": "<next action>", "controlReturnReason": "<reason>" },
+  "contradictions": []
+}
+```
+
+For an unresolved section, omit `value` and provide both a non-empty
+`rationale` and the exact `ownerDecision` needed. The result is non-admitted and
+does not change the accepted revision.
 
 The returned display begins `Governed Frame`. Put it at the start of the actual
 assistant response. At control return, supply the latest frame and disposition,
@@ -94,10 +136,16 @@ authority. Never weaken sandbox or filesystem permissions to make the adapter
 work.
 
 Set `OSGK_CONFIRM_FRAME_AUDIT=1` only for temporary owner inspection. It writes
-private JSONL events for packet retrieval, judgment submission, accepted result
-or failure, and rendering, while referencing the one exact packet. The trace
+private correlated JSONL journey events, including packet identity, attempts,
+results or rejection, accepted revision, actual exits, recovery/retry, and
+rendered input/output references. If state is accepted but the audit append
+fails, the response says that the revision was accepted and separately reports
+the audit failure. The trace
 contains no raw prompt or transcript, is not loaded into ordinary context, and
 proves neither authority, model receipt, nor visible response placement.
+The owner who enables inspection also owns retention and cleanup of the private
+temporary trace; disable it after inspection and remove it under the same
+session boundary when it is no longer needed.
 
 ## Checkpoint meaning and fallback
 

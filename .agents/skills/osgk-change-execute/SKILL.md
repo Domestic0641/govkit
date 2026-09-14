@@ -7,6 +7,12 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 
 ## Supported governed-frame integration
 
+When `governanceSafety: full-governance` applies to this mechanism, do not
+invoke or rely on `governance.confirm-frame` for qualification or rendering.
+Use the recorded reliable Governance, this skill, triggered standards, and
+workflow records directly. The normal integration below applies only after the
+required explicit scoped restoration decision.
+
 On Codex through Paseo, retrieve and semantically confirm the frame at the
 beginning of the response, visibly place its rendered header, and reconfirm
 affected meaning after observed steering or contradictory evidence. Supply the
