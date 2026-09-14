@@ -2,7 +2,11 @@
 
 ### Requirement: Transitional full Governance safety mode
 
-While `confirmFrameSafety: full-governance` applies, the agent SHALL consult full
+The fallback SHALL apply to modifications or migrations of governed tasks,
+transitions and CLI capabilities, including future changes. Existing workflow
+records SHALL identify the affected scope and last reliable governing sources,
+and preserve them across turns and handoffs. Activation SHALL work without the
+affected mechanism. While `governanceSafety: full-governance` applies, the agent SHALL consult full
 Governance, the selected skill and all triggered shared standards directly.
 The mode SHALL default to full-governance when unset; malformed configuration
 SHALL NOT enable reliance on the CLI. An explicit owner safety instruction SHALL
@@ -24,18 +28,21 @@ consumer to retrieve applicable sources before relying on them.
 - **WHEN** canonical classification and route qualification select a candidate skill
 - **THEN** the agent retrieves that skill and its triggered shared standards before admission, without loading unrelated standards
 
-### Requirement: Action classification precedes development-frame qualification
+### Requirement: Contextual intent judgment includes routing
 
-The agent SHALL decide from current intent and Governance whether the requested
-action is OPERATE or BUILD/CHANGE before qualifying a development frame. The
-packet SHALL provide the applicable instruction and evidence, but the CLI SHALL
-not make that semantic decision. OPERATE SHALL exit the development-frame path
-and remain subject to its capability contract, permission, and safety;
-BUILD/CHANGE SHALL continue through Governance.
+The agent SHALL interpret current input once in context, including authority
+effects and routing. Mixed messages MAY have multiple effects. Non-authorizing
+information SHALL grant no permission but MAY require a stop. The workflow SHALL
+NOT require a second classifier, mandatory message labels, or submissions for
+ordinary questions and accepted operations. Existing capability contracts,
+permission and safety SHALL remain applicable. Contract-changing work SHALL
+continue through Governance. The CLI SHALL validate submitted frame decisions,
+not interpret owner intent. Existing consumers SHALL retain their safeguards;
+this change SHALL NOT require a broad migration of their category vocabulary.
 
 #### Scenario: Current request is an operation
 - **WHEN** the agent determines that the request uses an accepted capability without changing its contract
-- **THEN** confirmation records the OPERATE exit and does not create or admit a development frame
+- **THEN** the agent uses the existing capability contract without a mandatory classification submission or creating a development frame
 
 #### Scenario: Current request changes a contract
 - **WHEN** the agent determines that the request changes source, governed behavior, policy, workflow, specification, or deployment contract

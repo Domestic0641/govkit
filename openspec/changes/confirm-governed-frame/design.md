@@ -6,7 +6,15 @@ before execution. These requirements control any conflicting older description.
 The outcome remains roadmap Item 1; no roadmap change or production claim is
 introduced. All corrections below are planned work, not completed repairs.
 
-### Transitional safety switch
+### Reusable fallback for changes to governed tasks and transitions
+
+This is a shared, repeatable control for modifying or migrating any governed
+task, transition or CLI capability. Record the affected mechanism, last reliable
+governing sources, activation reason and restoration condition in the existing
+workflow record. Preserve that scope across turns and handoffs. Activation and
+direct consultation must work without the mechanism being changed, including
+when the safety mechanism itself is being modified. No new controller or registry
+is required. The project setting is named `governanceSafety: full-governance`.
 
 The switch is ON for this session immediately by owner direction. Consult full
 `.openspec-kit/GOVERNANCE.md`, the selected lifecycle skill, and every triggered
@@ -18,7 +26,7 @@ CLI invocation/rendering is not a prerequisite for this plan update. Record the
 plan checkpoint and actual authority in ordinary lifecycle records; preserve the
 invalid snapshot unchanged for later authorized repair.
 
-Future implementation must expose `confirmFrameSafety: full-governance` in the
+Future implementation must expose `governanceSafety: full-governance` in the
 project-owned `.osgk/config.yaml`, defaulting to that safe mode when absent.
 An explicit current owner safety instruction takes precedence over configuration.
 Malformed configuration fails closed to full Governance. No CLI success, test
@@ -55,9 +63,9 @@ Disposition all 17 former fields individually against the 14 current facts. Pres
 
 Return a typed non-admitted result with section, reason, exact owner decision, permitted read-only continuation and unchanged accepted revision. Reject admitted or active actions with none or unresolved permission; validate typed reasons and prevent unresolved inheritance.
 
-### ER-08: Align classification branches
+### ER-08: Interpret intent once
 
-Use one canonical Question/Feedback/Direction rule and explicit no-proposed-action, OPERATE and BUILD/CHANGE branches. Validate each minimal branch against its schema, context and revision. Reject unknown classifications; OPERATE grants no permission and creates no development frame.
+Interpret current input once in context and record consequential effects on authority and the frame: grant, confirm, narrow, redirect, pause or revoke. Non-authorizing information grants no permission but may require a stop. Mixed messages may have multiple effects. Routing belongs to this judgment; no separate classifier, mandatory message label or ordinary-operation submission is required. Preserve existing safeguards and consumer compatibility without a broad category migration. Validate actual submitted frame decisions, not a new taxonomy of user messages.
 
 ### ER-09: Enforce all filesystem boundaries
 
@@ -187,11 +195,11 @@ Audit mode is enabled once through a documented project setting, with a launch
 environment variable retained as an override. Every retrieval, packet write and
 verification, judgment attempt, validation error, accepted revision, recovery,
 retry, and render operation records a correlated event. The audit remains
-private temporary evidence and never becomes authority. The packet also places
-the semantic BUILD/CHANGE-versus-OPERATE decision before development-frame
-qualification. OPERATE exits this action without inventing a development frame;
-BUILD/CHANGE continues under Governance. The CLI validates the declared result
-but does not make that semantic choice.
+private temporary evidence and never becomes authority. The agent interprets
+current input once, including its effects on authority and routing. Ordinary
+questions and accepted operations require no classification submission or new
+development frame. Work that changes a capability contract follows Governance.
+The CLI validates submitted frame decisions; it does not interpret owner intent.
 
 ### 1. Use a shared core with one file-backed Codex/Paseo adapter
 

@@ -40,14 +40,14 @@ Return a typed non-admitted result with section, reason, exact owner decision, p
 - **WHEN** authority is unresolved or an admitted action declares unresolved permission
 - **THEN** the result is non-admitted and identifies the missing decision while preserving the prior revision
 
-### Requirement: Align classification branches
+### Requirement: Interpret intent once
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-08):
-Use one canonical Question/Feedback/Direction rule and explicit no-proposed-action, OPERATE and BUILD/CHANGE branches. Validate each minimal branch against its schema, context and revision. Reject unknown classifications; OPERATE grants no permission and creates no development frame.
+Interpret current input once in context and record consequential effects on authority and the frame: grant, confirm, narrow, redirect, pause or revoke. Non-authorizing information grants no permission but may require a stop. Mixed messages may have multiple effects. Routing belongs to this judgment; no separate classifier, mandatory message label or ordinary-operation submission is required. Preserve existing safeguards and consumer compatibility without a broad category migration. Validate actual submitted frame decisions, not a new taxonomy of user messages.
 
 #### Scenario: ER-08 correction is verified
 - **WHEN** the request is OPERATE or contains no proposed action
-- **THEN** the matching minimal schema is validated and no development frame is created
+- **THEN** existing permission and safety rules apply without a mandatory classification submission or creating a development frame
 
 ### Requirement: Enforce all filesystem boundaries
 

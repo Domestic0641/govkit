@@ -1,5 +1,22 @@
 # Plan Review
 
+## Final planning handoff — 2026-09-14
+
+The owner directed finalization and a pause before execution. This successor to
+a561ff51 incorporates two final refinements: a reusable fallback for changes to
+any governed task or transition, and one contextual intent judgment that includes
+routing. It does not introduce mandatory message labels or operation submissions.
+The latter follows roadmap.md's selected context-sensitive authority effects and
+the architecture source's “not a second classifier” decision. It refines ER-08's
+proposed remedy without dropping its permission, safety or validation concerns.
+
+Proposal, design, tasks and delta requirements now agree on those boundaries.
+All ER-01–ER-14 corrections remain in scope. Strict validation and whitespace
+checks pass; these are planning checks, not independent Plan Review or delivery
+evidence. The combined plan still requires the whole-target Plan Review described
+below. No new stability, execution readiness or Human Acceptance is declared.
+Return control at the planning checkpoint. Execution remains paused.
+
 ## Current handoff: accepted ER-01–ER-14 and transitional safety
 
 This supersedes earlier stability and execution-return statements for the current

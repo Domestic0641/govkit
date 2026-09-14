@@ -27,8 +27,10 @@ snapshot validity, YAML fidelity, authoritative packet binding, canonical
 instruction coverage, executable facts and diagnostics, classification and
 unresolved results, safe file effects, audit outcomes, recovery/currentness,
 documentation and evidence. The detailed accepted contract is in design.md.
-The transitional safety switch requires full Governance and applicable skills
-and standards to be consulted directly; the new CLI cannot substitute for them.
+The reusable safety fallback applies when modifying or migrating any governed
+task, transition or CLI. Full Governance and applicable skills and standards
+must be consulted directly; the mechanism under development cannot substitute
+for them. Its scope and restoration condition survive turns and handoffs.
 The owner authorized this plan update and explicitly paused before execution.
 Earlier completed-task claims are reopened where contradicted by the review.
 
@@ -47,9 +49,11 @@ packet procedure and section order. Each selected fact will name a registered
 supplier that the runtime validates and invokes; target-dependent facts will be
 selected from declared applicability. Applicable Governance and shared-rule
 text will be copied into the packet from bounded canonical sections with source
-and digest metadata. The CLI will classify neither owner intent nor
-BUILD/CHANGE versus OPERATE: its instructions make that required semantic
-decision explicit, and an OPERATE result exits the development-frame path.
+and digest metadata. The agent interprets input once in context, including
+authority effects and routing. No second classifier, mandatory message label,
+or ordinary-operation submission is introduced. Non-authorizing information
+grants no permission but may require a stop; mixed messages can have multiple
+effects. Existing permission and safety safeguards remain intact.
 
 - Add owner-readable YAML action, rule, and fact definitions. Assemble one
   clearly ordered confirmation packet that starts with the agent's task,

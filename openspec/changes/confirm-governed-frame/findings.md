@@ -368,3 +368,16 @@ The bounded recheck found no additional material correctness, completeness,
 documentation, roadmap-alignment, archive-applicability, security, privacy, or
 lasting-complexity defect. Human Acceptance remains pending and is not inferred
 from tests or this review.
+# Final owner refinements — 2026-09-14
+
+The safety correction is reusable across governed task and transition changes,
+not confirmation-specific. Existing workflow records carry its scope and reliable
+sources; activation cannot depend on the mechanism being changed.
+
+ER-08's remedy is refined by the owner's original simplification intent:
+interpret input and routing once, with potentially multiple authority effects.
+Do not add mandatory Question/Feedback/Direction labels, a second classifier or
+ordinary-operation submissions. Preserve their existing safeguards and consumer
+compatibility. Sources: roadmap.md, Selected and confirmed decisions; references/
+2026-09-12-cli-agent-actions-architecture-source.md, lines 74–88. This changes the
+proposed remedy, not the external report or its observed defects.

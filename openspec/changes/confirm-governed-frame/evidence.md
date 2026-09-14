@@ -1,5 +1,20 @@
 # Delivery evidence
 
+## Final planning checks — 2026-09-14
+
+The final owner refinements are reflected in proposal, design, tasks, runtime
+delta and governed-work delta. `openspec validate confirm-governed-frame --strict`
+passed, and `git diff --check` reported no whitespace errors. These checks do not
+prove implementation behavior or Plan Review stability. No runtime code, invalid
+checkpoint snapshot, or implementation completion checkmark was repaired here.
+
+Same-context rewrite covered the safety and intent explanations in those five
+artifacts and the current review handoff for the owner and implementing agent.
+The wording now explains the reusable fallback and single interpretation directly;
+ER labels, setting identity, permission boundaries and execution stop were retained
+for precision. Historical external evidence was not rewritten. Execution and
+Human Acceptance remain pending.
+
 ## Current evidence status after accepted external review
 
 The full [external review](evidence/external-review-fc82e922.md) controls the
