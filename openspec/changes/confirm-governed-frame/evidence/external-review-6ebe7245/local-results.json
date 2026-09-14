@@ -1,0 +1,139 @@
+{
+  "root": "/tmp/wcr-cli-22ytpQ",
+  "runtime": "/tmp/wcr-session-xXa114",
+  "out": [
+    {
+      "probe": "unresolved-expected-0",
+      "response": {
+        "schema": "osgk-frame-confirmation-submission/v1",
+        "status": "unresolved",
+        "admitted": false,
+        "acceptedRevision": 0,
+        "unresolved": [
+          {
+            "section": "authority",
+            "reason": "Synthetic missing decision",
+            "ownerDecision": "Decide diagnostic scope"
+          }
+        ],
+        "permittedContinuation": "Read-only work that does not rely on the unresolved meaning."
+      }
+    },
+    {
+      "probe": "unresolved-expected-99",
+      "response": {
+        "schema": "osgk-frame-confirmation-submission/v1",
+        "status": "unresolved",
+        "admitted": false,
+        "acceptedRevision": 0,
+        "unresolved": [
+          {
+            "section": "authority",
+            "reason": "Synthetic missing decision",
+            "ownerDecision": "Decide diagnostic scope"
+          }
+        ],
+        "permittedContinuation": "Read-only work that does not rely on the unresolved meaning."
+      }
+    },
+    {
+      "probe": "unresolved-changed-observations",
+      "response": {
+        "schema": "osgk-frame-confirmation-submission/v1",
+        "status": "unresolved",
+        "admitted": false,
+        "acceptedRevision": 0,
+        "unresolved": [
+          {
+            "section": "authority",
+            "reason": "Synthetic missing decision",
+            "ownerDecision": "Decide diagnostic scope"
+          }
+        ],
+        "permittedContinuation": "Read-only work that does not rely on the unresolved meaning."
+      }
+    },
+    {
+      "probe": "unresolved-changed-transitive-schema",
+      "response": {
+        "schema": "osgk-frame-confirmation-submission/v1",
+        "status": "unresolved",
+        "admitted": false,
+        "acceptedRevision": 0,
+        "unresolved": [
+          {
+            "section": "authority",
+            "reason": "Synthetic missing decision",
+            "ownerDecision": "Decide diagnostic scope"
+          }
+        ],
+        "permittedContinuation": "Read-only work that does not rely on the unresolved meaning."
+      }
+    },
+    {
+      "probe": "snapshot-audit",
+      "response": {
+        "path": "/tmp/wcr-cli-22ytpQ/.osgk/governed-frame.yaml"
+      },
+      "persisted": true,
+      "auditUnchanged": true
+    },
+    {
+      "probe": "selected-fact-values",
+      "facts": [
+        {
+          "schema": "osgk-observation/v1",
+          "definition": "openspec.runtime",
+          "value": {
+            "executable": "/bin/openspec",
+            "version": "1.8.0"
+          },
+          "supplier": "osgk-preflight",
+          "source": "OpenSpec compatibility preflight",
+          "limitation": "Runtime identity does not establish plan quality.",
+          "freshness": "invocation",
+          "failure": "unknown",
+          "applicability": "openspec-target",
+          "observedAt": "2026-09-14T20:58:56.793Z",
+          "dependencies": {
+            "change": "example"
+          }
+        },
+        {
+          "schema": "osgk-observation/v1",
+          "definition": "openspec.health",
+          "value": {},
+          "supplier": "osgk-preflight",
+          "source": "OpenSpec Doctor",
+          "limitation": "Health does not establish readiness.",
+          "freshness": "invocation",
+          "failure": "blocker",
+          "applicability": "openspec-target",
+          "observedAt": "2026-09-14T20:58:56.793Z",
+          "dependencies": {
+            "change": "example"
+          }
+        },
+        {
+          "schema": "osgk-observation/v1",
+          "definition": "plan.progress",
+          "value": {
+            "total": 1,
+            "complete": 1,
+            "remaining": 0
+          },
+          "supplier": "openspec-apply",
+          "source": "Apply task progress",
+          "limitation": "Task state is not proof review or acceptance.",
+          "freshness": "invocation",
+          "failure": "unknown",
+          "applicability": "openspec-change",
+          "observedAt": "2026-09-14T20:58:56.793Z",
+          "dependencies": {
+            "change": "example"
+          }
+        }
+      ]
+    }
+  ]
+}

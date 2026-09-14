@@ -1037,3 +1037,160 @@ permissions, privacy, recovery, full-Governance safety, and production boundary.
 No roadmap change or further implementation correction is indicated. HA1–HA3
 remain explicit owner decisions because deterministic evidence cannot decide
 workflow usability, recovery clarity, instruction completeness, or burden.
+
+
+## Comprehensive external review at 6ebe7245
+
+The delivery is **not ready for Human Acceptance**. This entry supersedes the
+blanket stability/closure conclusions in “Originating Change Review after
+F1–F4 correction”; it preserves earlier results only within their actual scope.
+The owner supplied comprehensive external Stage 1 advice at
+`6ebe7245fa225dc75e2d57bfc0295b54651732a7` and then supplied the requested
+attachments. This human entry authorizes local review, records and checkpointing,
+not another implementation batch. Stage 2 preserves the original WCR labels.
+
+The [complete external packet and coverage register](evidence/external-review-6ebe7245/README.md)
+are retained as attributed noncanonical sources alongside the independent
+reproduction bundle. Local reproduction and provenance are in
+[evidence](evidence.md#comprehensive-external-review-at-6ebe7245).
+
+### WCR-01 — Schema admission and runtime conformance
+
+**Accept; high; local correction; blocking and unresolved.** All ten supplied
+probes reproduce against eight files identical to the actual checkout. The
+public judgment accepts an undeclared own `packet.toString` field; the schema
+and frame validator disagree on empty relationship kind. Boolean false, false
+items and ref siblings are incorrectly admitted, while unsupported constructs
+are checked only on traversed branches. Ordinary valid/invalid controls behave
+correctly. Unknown extension keywords are a separate OSGK strict-subset promise,
+not a claim that standard JSON Schema must reject extensions.
+
+Correct `contracts.mjs` and the finite public schema closure together: use own
+properties, eagerly admit the entire supported closure, and either implement
+or explicitly refuse each construct. Preserve semantic authority validation,
+private packet binding and CAS. Recommend the bounded existing validator for
+this repair; a library could reduce standards-maintenance burden but adds a
+packaging/dependency decision and is not authorized here. Align the relationship
+schema with the existing nonempty runtime contract without weakening the latter.
+Prove both structural directions with valid, malformed and supported-but-wrong
+values, absent optional branches and transitive-only substitutions. Reopen
+F2/ECR-02 and dependent AE1 closure.
+
+### WCR-02 — Selected fact values
+
+**Accept; high; local correction; blocking and unresolved.** Local supplier
+fixtures reproduce ordinary `{}` health without typed failure, dropped runtime
+compatibility status and dropped Apply state. The actual successful preflight
+returns Doctor `healthy`/`status`, version and readiness information. The
+registry promises more than its projections and validators enforce.
+
+Reconcile all 14 selected definitions with real suppliers, projections,
+validators and failure behavior in `facts.mjs` and the existing fact catalog.
+Restore promised useful fields; retain workflow-owned discoveries with their
+owners. Include identifier types and artifact dependency entries in the same
+family check. Use valid, empty, wrong-type, contradictory-success and failed
+supplier cases. Preserve correct declaration binding, conflicts and freshness.
+Reopen F1/ECR-01 and dependent AE2, with generated fact documentation and the
+guide updated through their existing owners as needed. No retired pilot revival
+or unconditional supplier collection is approved.
+
+### WCR-03 — Currentness before unresolved return
+
+**Accept; medium; local correction; blocking and unresolved.** The public
+command dispatcher returns ordinary unresolved output for expected revision 99
+against source revision 0 and after observation/schema changes. It performs no
+accepted-state mutation; the defect is a stale diagnosis, not authority escalation.
+
+Move shared source-revision, issued-context and latest-revision validation ahead
+of unresolved response in `governance-confirm-frame.mjs`, while preserving the
+explicit historical exact-retry exception. A stale submission must identify the
+retrieval/reconstruction route. Prove unchanged-current unresolved, wrong
+expected revision, advanced accepted revision, applicability-only change,
+transitive schema change and consequential observation change. The latter
+fixture changes were sequential, not independent single-variable experiments;
+remaining variants are correction proof obligations. Preserve valid CAS and
+schema-closure hashing. Reopen affected AE1 and currentness proof only.
+
+### WCR-04 — Unresolved display
+
+**Accept; medium; local correction; blocking and unresolved.** Actual unresolved
+responses have no rendered display. The runtime delta, design rendering decision
+and guide require unresolved output beginning `Governed Frame`.
+
+Add a truthful non-admitted display to the existing dispatcher/renderer response,
+showing unresolved meaning and required decision without fabricating current
+authority. Distinguish any historical accepted frame. This fulfills the existing
+requirement; excluding unresolved rendering would change protected meaning and
+must return for plan assessment. Verify public output, then observe its placement
+in the supported client under the diagnostic fallback. Reopen affected AE4 and
+HA preparation; no automated check supplies HA1–HA3.
+
+### WCR-05 — Successful snapshot audit
+
+**Accept; medium; local correction; blocking and unresolved.** With audit enabled,
+a successful dispatcher snapshot write persists bytes but leaves the existing
+audit trace unchanged. The finite audit definition also lacks a snapshot event.
+
+Use the existing correlated audit boundary in the dispatcher and `packet.mjs`,
+recording snapshot outcome and command exit. After a successful write, report
+any audit failure separately and preserve the persisted-result truth. Prove
+success, correlation and failure after persistence; keep existing accepted-state
+plus audit-failure behavior. Reopen affected AE2/ER-10/XCR-07 only. No new audit
+service, permanent log or synthetic non-CLI event is needed.
+
+### WCR-06 — Historical checkpoint and proof attribution
+
+**Accept with narrowed local evidence; high; local correction; blocking and
+unresolved.** External unavailability remains the reviewer's reported observation.
+Locally `61b96068…` exists, has parent `98a17d01…`, has no containing ref, and is
+not an ancestor of the reviewed target. The reflog records its creation followed
+by amendment to `6ebe7245…`. The trees differ only in findings, evidence and
+snapshot attribution, so source equality supports reuse of narrowly matching
+code observations but cannot authenticate old test runs or repair ancestry.
+
+Also, referenced `5e411479…` and older `2a0f4eae…` resolve locally outside the
+reviewed ancestry. Their external availability is not newly established. The
+review preserves authentic extra objects in the linked evidence pack without
+creating refs or changing history. This closes local source-loss risk within
+this retained evidence, not the historic lineage or test-attribution defect.
+Reconcile owning records and snapshot attribution during authorized correction;
+repeat dependent proof at an actual immutable successor. Do not invent history,
+replace an old SHA silently, or force-push. Reopen real-lineage AE3 and dependent
+readiness; retain the valid production snapshot round trip and trusted-checkpoint
+separation. Historical test execution remains unverified beyond existing records.
+
+### Consolidated response, authority and return route
+
+All six are current approved-contract defects, not six new improvement projects.
+**No roadmap change** is indicated: Item 1 still owns the bounded complete
+journey; later CLI actions and Pi production qualification remain separate.
+The minimum sufficient repair retains one action, private session store, finite
+facts/rules, explicit semantic judgment, CAS, historical recovery and snapshot
+association. Splitting these repairs would not yield independently useful safe
+outcomes. A broader validator framework or new dependency is not necessary to
+close these examples; reconsider only if the finite admitted contract cannot
+be maintained coherently. Owner-led interface evolution remains legitimate;
+these failed existing promises are not relabelled as new preferences.
+
+The proposed single correction covers the runtime modules and schemas named
+above, existing focused tests, fact generation and affected runtime guidance,
+and owning task/evidence/snapshot attribution. Reconcile tasks 10.1, 10.2 and
+10.6, currentness obligations, unresolved rendering obligations and 8.6/9.10 audit
+claims against the complete plan; do not blindly uncheck all tasks or renumber
+prior findings. Review changes only its records. AE1 is contradicted in part;
+AE2 and AE4 are partial; AE3 lineage attribution remains blocked; AE5 retains
+supplied packaging evidence with its original limits. F3's implemented bounded
+rule transport and applicability identity, ECR-03/ECR-04 and unaffected codec,
+binding, recovery and filesystem evidence remain scoped support.
+
+The recorded F1–F4 sequence already used its initial correction (`98a17d01`) and
+newly exposed-defect follow-up (`61b96068`, later amended). Under Review's
+correction-limit rule, this return does not reset that history. **One owner
+decision remains:** authorize a requalified consolidated WCR-01–WCR-06 correction
+through Change Execute and return to originating Change Review. No execution
+starts from this advice alone. A new dependency, weakened requirement or other
+protected-meaning change returns to Stage 2 and, if authorized, Change Update ->
+Plan Review -> Execute -> originating Review. Keep full-Governance safety,
+HA1–HA3 pending, no normal-path restoration and no completion, archive,
+publication or roadmap advancement. After corrected review is independently
+stable, present the actual supported journey and remaining owner observations.

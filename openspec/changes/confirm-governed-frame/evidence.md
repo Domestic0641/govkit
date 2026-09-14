@@ -1379,3 +1379,172 @@ Governance/rule/fact migration, before/after owner guidance, and coherence of
 the complete instruction journey. Production acceptance and ordinary
 confirmed-frame restoration still require their separate evidence and owner
 decisions.
+
+
+## Comprehensive external review at 6ebe7245
+
+### Preflight, authority and source preservation
+
+Run: `wcr-stage2-6ebe7245-2026-09-14`; workflow: Change Review; human entry;
+mode: roadmap-driven; target: `confirm-governed-frame`, CLI Agent Actions Item 1.
+The owner returned external comprehensive Stage 1 and supplied its three
+attachments. This is context-integrated presiding Stage 2, not an internally
+dispatched reviewer. No reviewer model/profile or hidden process is inferred.
+
+The exact inspected and immutable local baseline is
+`6ebe7245fa225dc75e2d57bfc0295b54651732a7`. NUL-delimited worktree discovery found
+exactly one matching `change/confirm-governed-frame` worktree at
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame`, sharing the source
+repository's Git common directory. It was clean with no active Git operation.
+The unrelated initial session worktree was not switched or edited. All target
+commands explicitly selected the existing change worktree. Historical plan
+`6b6b336ee148c57a2f669a7b044204d28db897f7`, delivery `98a17d01` and earlier
+`7f682820`, `54718001`, `693f71f8`, `bc52e3f5`, `b7a422c0` and `ae5673a6` resolve
+as ancestors of the reviewed baseline. Non-ancestral cited objects are addressed
+separately below; no absent history is inferred from similar source bytes.
+
+Coverage is **effectively new whole-target assessment**, incorporating the
+external whole-change remit and its explicit selective-history limits. Shared
+structural, fact, currentness, display, audit and lineage claims are invalidated;
+this cannot be a review limited to F1–F4. Effects and affected paths are bounded
+by the existing runtime/plan. Risk concerns validation and truthful outcomes;
+complexity remains the finite current architecture; uncertainty concerns old
+proof attribution and actual client use; review-only changes are reversible;
+credible repair alternatives are the bounded validator or separately assessed
+dependency; direct deterministic reproduction resolves the current correction
+question. No unbounded implementation or strategy is admitted.
+
+OpenSpec exact-version preflight passed at 1.8.0, healthy Doctor, repo-local
+`spec-driven`, with Status/Apply/Archive contracts. Status reports four completed
+planning artifacts; Apply reports 62/62 checked tasks and `all_done`. Those
+mechanical values remain observations, not current correctness or acceptance.
+The material plan, three deltas, guide, prior dispositions and roadmap were
+compared with the six claims; the external register retains limits on complete
+historical/support coverage. Source, schemas, suppliers, dispatcher, tests and
+Git objects provide local claim-specific evidence. Full-Governance fallback
+remains the authority source; diagnostic records and the inherited root snapshot
+do not qualify this review or its checkpoint.
+
+**Source-preservation result: complete curated packet retained.** The linked
+[evidence directory](evidence/external-review-6ebe7245/README.md) preserves the
+primary report, coverage register and reproduction ZIP byte for byte, with
+SHA-256 identities. It also retains the bounded local diagnostic script/results
+and exact historical object pack. Source reasoning, alternatives, prior-family
+mapping, AE/HA distinctions, owner evolution and coverage limits would be costly
+to reconstruct from concise owning records. These sources are noncanonical and
+create no additional project capability, authority, permanent transcript or
+universal evidence store. The findings record owns current dispositions.
+
+### Local reproduction and its limits
+
+Claim before execution: the packet's counterexamples expose current contract
+failures even though ordinary controls pass. Cheapest faithful method: execute
+its exact exported-validator probes and a bounded dispatcher fixture; no
+repository implementation mutation or scored experiment. A discrepancy against
+the supplied expectation would reopen that finding. The observations below
+support the reported failure within these conditions; they are not corrected
+proof or a no-other-defects certificate.
+
+- Extracted `reproduction.zip` into `/tmp/wcr-stage2-hnxlop35/reproduction` after
+  checking archive paths. Compared every copied file byte for byte with the
+  actual checkout. All eight match. `python3 verify-source.py` independently
+  verified the eight Git blob identities at the exact target.
+- `node schema-probes.mjs` and `python3 schema-oracle.py` reproduced all ten
+  reported rows. Valid judgment passes both; ordinary undeclared field fails
+  both. Own `packet.toString`, empty relationship kind, Boolean false, false
+  items and ref sibling cases reproduce the structural disagreements.
+  Unsupported optional-branch and top-level controls reproduce OSGK's uneven
+  strict admission. The offline standard oracle accepts extension-only schemas;
+  that is distinguished from OSGK's chosen stricter policy.
+- `node /tmp/wcr-stage2-hnxlop35/local-probes.mjs` imported the unchanged actual
+  dispatcher and fact module. Disposable Git content copied from the target
+  and an isolated XDG runtime bound synthetic Codex/Paseo identifiers. Current
+  unresolved submission returned non-admission at revision 0. Expected revision
+  99 returned the same ordinary unresolved result. Subsequent workspace-dirt and
+  transitive schema-byte changes also returned unresolved instead of staleness.
+  Those latter changes accumulate; only the wrong-revision case isolates one
+  variable. No accepted session state or real owner authority was created.
+- Every returned unresolved response omitted `rendered`. This verifies actual
+  dispatcher output, not merely an isolated renderer with an invented complete
+  unresolved frame. Actual supported-client placement remains unobserved.
+- With audit enabled and an existing correlated trace from retrieval/submission,
+  `write-snapshot` successfully persisted a synthetic valid snapshot and returned
+  its path, while the audit bytes remained identical. The missing successful
+  path is confirmed; failure-after-persistence behavior is required repair proof,
+  not a newly executed failure test.
+- Injected status-zero supplier results into actual `observeTargetFacts`: empty
+  Doctor object remained ordinary `openspec.health`; preflight readiness and
+  compatibility inputs were lost from `openspec.runtime`; Apply `state: all_done`
+  was lost from `plan.progress`. Real preflight output independently confirms
+  the producer's structured Doctor and version/readiness shape. Other selected
+  fact validators were inspected, not all exhaustively executed.
+
+`node --test tests/agent-action-runtime.test.mjs` passed **31/31** at the exact
+baseline (Node 22.22.2; independent Python jsonschema 4.26.0). This rerun preserves
+its existing assertions while demonstrating their inability to establish the
+contradicted conformance claims. It is not the earlier combined runtime/catalog
+34-test run. `openspec validate confirm-governed-frame --strict` and
+`git diff --check` passed. Broader installer/integration suites, archive
+applicability, all supported-client checks, all 14 fact failure matrices and
+advanced-session/applicability-only unresolved variants were not rerun here:
+current counterexamples already decide against readiness, and those checks
+remain necessary where affected before a corrected readiness claim. Earlier
+AE5 suite counts remain supplied evidence, not fresh execution.
+
+### Real checkpoint provenance
+
+`git cat-file`/`rev-parse` resolve `61b96068c4ff8702ebfc833412f7b8609098e228`.
+Its parent is `98a17d015807736a50a55b4c5d2a7e921671aef4`, also the parent of
+`6ebe7245fa225dc75e2d57bfc0295b54651732a7`. `git merge-base --is-ancestor`
+returns false for 61 -> 6ebe; `git for-each-ref --contains=61b96068` is empty.
+The local reflog records `commit: execute: harden judgment schema admission`
+at 61 and `commit (amend)` at 6ebe. No actor, intent or hidden reasoning is
+inferred. `git diff --name-only 61b96068 6ebe7245` reports only the root snapshot,
+findings and evidence; runtime, schemas and test source are identical.
+
+Referenced `5e41147955401f79ade9453a1b46eb2c27b4d3c1` and
+`2a0f4eae22e48bbd4eeeab9ec28d05a5039b7a54` also exist outside reviewed ancestry.
+This narrows earlier unavailable-baseline language to external unavailability;
+it does not validate prior runs. The retained 73,179-byte Git pack exports their
+authentic extra objects relative to the reviewed baseline. `git index-pack`
+validated integrity; importing into an empty disposable bare repository and
+comparing raw commit bytes recovered all three exact commit identities.
+No active Git refs changed. No historical test results were invented or moved
+to another SHA. External visibility was not freshly tested or changed.
+
+This is local preservation and verified source comparison, not repaired historical
+lineage. The old test-execution attribution remains inconclusive beyond owning
+records. Fresh 31-test results above bind to 6ebe itself. A corrected delivery
+must use real immutable successors and reconcile dependent records/snapshot
+attribution before AE3 or a combined readiness claim can pass.
+
+### Current proof status and checkpoint
+
+AE1: contradicted in part (schema/currentness). AE2: partial (facts/audit).
+AE3: actual lineage/test attribution unresolved; codec and trust separation
+retain scoped support. AE4: partial (missing public unresolved display).
+AE5: unchanged supplied packaging evidence retains its limitations, no fresh
+complete-suite certification. HA1–HA3 remain pending and are not opened for
+acceptance. The prior blanket F1/F2/F4 closure and current readiness conclusion
+are superseded only to these extents; preserve F3, ECR-03/ECR-04 and other valid
+narrower evidence. Task marks are unchanged by Review; Execute must reconcile
+contradicted obligations under exact authority.
+
+Same-context rewrite covered this review's owner-facing disposition, correction
+recommendation, evidence explanation and handoff for the owner and next agent.
+The rewritten passages lead with failed behavior and its next action, replacing
+repeated procedure narration; identifiers, severity, observations, limits,
+permissions, retained findings and the owner-decision stop were preserved.
+These explanatory targets were materially simplified; structured metadata and
+immutable external attachments were substantially retained for exact provenance.
+No unresolved wording changes protected meaning, and editorial completion
+establishes neither review success nor acceptance.
+
+Checkpoint scope is `findings.md`, `evidence.md` and the seven named retained
+source/README files plus their checksum list under the linked evidence directory.
+Use one manual `review:` successor of 6ebe; never amend the relied-upon delivery.
+Full-Governance fallback uses this explicit record for current review attribution;
+the inherited `.osgk/governed-frame.yaml` is unchanged historical content, not a
+snapshot asserting this review. No delivery, plan, task, roadmap or acceptance
+mutation occurred. The correction recommendation and exact owner decision are
+in findings; the consumed correction/follow-up allowance is not silently reset.
