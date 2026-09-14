@@ -1,5 +1,133 @@
 # Delivery findings
 
+## Current Plan Review result — stable, execution paused
+
+Plan Review completed in the presiding context on 2026-09-14 against corrected
+plan checkpoint 681ef5d390f568c53afc5733f905071e537555e6. This supersedes the
+pending-review handoff in plan-review.md for this correction. Human entry remains
+the owner's “No Finish plan review now”; no isolated reviewer was dispatched.
+The initial readiness defects PR-F01–PR-F03 were accepted, corrected through
+Change Update, and rechecked. All three are resolved for the planning target.
+No delivery finding is marked repaired by this result.
+
+### Readiness, coverage and review basis
+
+Fresh OpenSpec 1.8.0 diagnostics are healthy. Status reports complete planning
+and the exact proposal, design, tasks and three delta paths. Review inspected
+all 56 Apply tasks (four historical complete, 52 pending), one correctly placed
+Documentation Plan, one proposal Evidence and Acceptance Plan, sequential
+AE1–AE5 and HA1–HA3, and all 44 parsed delta operations against accepted sources.
+The corrected ledger supplies current delivery obligations and leaves independent
+review and owner acceptance with their workflows. Readiness: ready; skip_specs
+remains false. Delta applicability and strict validation agree.
+
+Coverage: effectively new, whole target. The earlier independently reviewed plan
+source at 16df7a4e and its recorded recovery correction at 20ac1f1e are historical
+baselines, not current proof. The external delivery review at fc82e922 invalidated
+shared assumptions across serialization, identity, declarations, facts, files,
+recovery and audit; the accepted correction then added fallback and intent
+refinements. Scope and permissions are bounded, but interactions and uncertainty
+justify Deep challenge. Human entry keeps Stage 1 context-integrated. Read-only
+OpenSpec Explore was composed to challenge premises and alternatives; it created
+no artifacts. This is not a fresh-context or separate-agent assessment.
+
+Review used the complete corrected plan, canonical Governance and applicable
+standards, roadmap/architecture source, accepted affected specifications,
+preserved external report, relevant lifecycle history, current dispatcher,
+packet/assembly/fact/contract/snapshot sources, focused test inventory and
+distribution boundary. It did not execute the defective governance CLI, repeat
+external probes, or treat test titles as proof. Historical implementation and
+supported-client claims remain limited to their actual recorded conditions.
+
+### Whole-contract assessment
+
+ER-01/02/09: exact snapshot validation, lossless YAML and shared safe file handling
+are planned together. Existing storage boundaries can be reused; separate caller
+workarounds would leave known corruption and containment defects. Both failed
+publication and prior-state preservation remain required. The active fallback
+keeps current work governable before these repairs exist.
+
+ER-03/04: authoritative issued-packet identity and complete canonical instruction
+selection are separate obligations. The plan requires both, includes procedure
+and schema content in binding, and retains conditional skill/standard retrieval
+before use. It neither equates a hash with semantic coverage nor imports every
+downstream source indiscriminately. File transport still needs real receipt
+evidence; AE2 and HA1 now state that boundary consistently.
+
+ER-05/06: the finite per-fact registry, catalog validation and explicit selection
+are adequate responsibilities without executable YAML or dynamic imports.
+Migration must disposition all 17 former fields and trace all 14 current facts,
+including lost diagnostics and actual workflow-owned sources. The report's
+Audit C/D inventories guide that execution audit; the plan does not claim that
+current declarations already meet it. Git whitespace and qualified absence
+remain explicit deterministic repair obligations.
+
+ER-07/08: every section receives a typed decision, retained values are copied,
+and unresolved results identify the missing decision without advancing accepted
+state. Current uncertainty cannot reuse old permission as present authority.
+One contextual intent judgment includes mixed effects and routing. Ordinary
+questions/operations need no classification submission; consequential evidence
+can still stop work. Existing mode and permission safeguards remain compatible.
+This is the owner's approved refinement of ER-08, supported by the original
+architecture source, not a rejection of its implementation counterexamples.
+
+ER-10/11: audit configuration, actual attempts/exits, post-acceptance audit
+failure and rendered inputs/outputs have explicit proof obligations. Ordinary
+operations do not acquire calls solely for logging. Historical replay remains
+available while current footer/qualification use fresh observations and affected
+projections are reconsidered. No additional permanent state or message-tracking
+protocol is required. Privacy, retention and cleanup are implementation duties;
+no raw chat or hidden reasoning is authorized for audit storage.
+
+ER-12/13/14: the guide must expose the actual executable path and every public
+input/output, with maintained fact/rule definitions and exact before/after
+evidence. Tasks and stable evidence labels retain honest limitations. Whole
+delivery review must reassess the interacting contracts after execution, rather
+than treating individual repair tests as complete closure. The preserved Audits
+A–I retain all 12 comparisons, 23 owner requirements, K1–K24 and chronology;
+this plan accounts for them without claiming their delivery proof now exists.
+
+Reusable safety: canonical Governance owns activation/restoration, Operations
+owns checkpoint/handoff mechanics, and kernel/skills retain local triggers.
+Independent activation, reliable earlier sources, persistence across handoffs
+and explicit owner restoration satisfy the requested repeatable protection.
+No new controller, state registry or automatic self-approval is introduced.
+
+### Minimum sufficiency, documentation and roadmap result
+
+Objective: reduce repeated frame reconstruction while preserving qualified
+authority and a usable supported journey. The smallest credible complete
+baseline is the existing bounded action with safe session state, a checkpoint
+anchor, canonical instructions, exact transport and explicit section judgment.
+Full prose consultation alone remains the safety fallback but cannot establish
+the intended CLI burden benefit. Per-call manual repair or unconditional state
+reuse would leave the known failures. A finite registry and shared filesystem
+boundary are warranted by current consumers; dynamic configuration execution,
+another store, host integration and Pi delivery are unnecessary here.
+
+The reusable fallback supports safe delivery of this outcome and future changes
+through the same canonical instructions; it is not a new workflow product.
+No roadmap change is required: Item 1 remains the one confirmation foundation,
+Items 2–4 retain their responsibilities and ordering, and the Pi production
+boundary remains separately qualified. No roadmap status or pointer is advanced.
+
+Documentation responsibility now covers canonical owners, thin agent consumers,
+guide/examples, generated fact traces, installation/navigation and testing
+guidance with matching delivery/proof tasks. Actual planning text was inspected
+separately: corrected task instructions, fallback precedence and file-only
+acceptance agree; historical context is labelled. The outcome remains readable
+without treating a future guide, generated text or current code as delivered proof.
+
+### Stage 2 disposition and stop
+
+PR-F01, PR-F02 and PR-F03: accept / plan correction / resolved by 681ef5d3,
+with strict validation, direct delta comparison and semantic recheck. No further
+blocking planning finding remains after the consolidated correction. Prior
+external delivery findings remain accepted and open for implementation evidence.
+Plan result: stable and Apply-ready. Acceptance preview and proof limitations
+are recorded in evidence.md. Execution stays paused under the owner's explicit
+instruction; the next eligible action is Change Execute when the owner resumes.
+
 ## Plan Review of the accepted correction — 2026-09-14
 
 Human entry: owner direction “No Finish plan review now.” Target is the complete

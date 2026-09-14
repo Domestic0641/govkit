@@ -1,5 +1,155 @@
 # Delivery evidence
 
+## Completed Plan Review evidence and acceptance preview — 2026-09-14
+
+Reviewed planning checkpoint: 681ef5d390f568c53afc5733f905071e537555e6.
+Review-entry checkpoint: 32edd452560dc8d8a29c07444adc32aaf3feb9eb.
+Disposition checkpoint: 8f762600. These predecessors remain reachable; the
+record-only successor preserves the completed assessment. Current review
+findings and Stage 2 result are in findings.md. The old pending handoff in
+plan-review.md is superseded by that current result.
+
+Repository/branch/worktree matched the selected change. NUL-delimited worktree
+inspection found exactly one workspace for change/confirm-governed-frame.
+The worktree was clean at correction return, the reviewed external checkpoint
+fc82e922 remains an ancestor, and the preserved full external source is unchanged
+from a561ff51. No concurrent work changed this plan or its inspected dependencies.
+No workspace, remote, accepted specification, runtime or snapshot was mutated.
+
+### Evidence and acceptance preview
+
+AE1: contracts, isolation, serialization, issued identity, declarations, failures
+and retries have focused deterministic proof obligations. Existing private-file
+fixtures cover effects that pure values cannot. Passing will not establish
+semantic authority; current code still has accepted defects.
+
+AE2: catalog dispatch/projection, source selection and packet integrity are
+mechanical checks against independent expected sources. Complete instruction
+meaning, model receipt and invocation remain direct review/client observations.
+The corrected proof gate prevents a hash or selected-heading test from standing
+in for those claims.
+
+AE3: the existing bounded Git fixture is justified by actual blob association,
+failed commit and recovery behavior. Exact snapshot validation and contribution
+records are necessary; neither file presence nor fixture success authenticates
+a real governed event. The current invalid snapshot remains failure evidence.
+
+AE4: deterministic output checks preserve explicit result, authority, projection,
+freshness and dirt distinctions. Real response placement is observed separately;
+a renderer call alone is insufficient.
+
+AE5: payload, generated catalog and affected installed workflow checks use the
+existing inventory. Shared payload/consumer changes justify the relevant
+integration checks; unrelated suites need no rerun. Historical packaging evidence
+is retained only within its unchanged basis.
+
+HA1: after independent corrected-delivery review, the owner observes the full
+supported journey and decides whether reconstruction and corrective prompting
+are reduced. Every public invocation, file/descriptor, declared section decision,
+submission/result, steering, recovery, header/footer and control return must be
+inspectable. File-only transport has no threshold fallback. Failure or missing
+client evidence leaves this obligation unfinished.
+
+HA2: the owner inspects missing/stale state and recovery/adoption limits, with
+resume/compaction included only where actually available. An unsupported or
+inconclusive result does not silently qualify that environment or revive
+authority.
+
+HA3: the owner reviews rules/actions/facts, complete instruction and fact
+migration audits, and exact before/after documentation. Source reference alone
+does not prove retrieval or invocation. All three HA labels remain pending;
+review stability is no acceptance or production-readiness decision.
+
+No scored experiment is needed for these claims. The Proof Method Gate uses
+direct source comparison, existing focused tests, minimal filesystem/Git fixtures
+and a bounded supported-client observation. Its early observation can expose
+burden before all corrections are completed; repeat only invalidated parts.
+
+### Direct delta inventory
+
+OpenSpec 1.8.0 Show and direct source inspection agree on these 44 operations.
+Each entry is anchored by its exact requirement heading in the reviewed delta;
+the scenarios are preserved there. All ADDED targets are absent from accepted
+sources and every REMOVED target exists with explicit migration/reason text.
+For the MODIFIED routing block, review compared complete accepted scenario
+meaning, not titles alone: all 22 remain, with three additional scenarios.
+The no-reread rule now explicitly yields to the owner-approved safety fallback.
+The eight pilot removals retire their v1/experimental protocols explicitly;
+useful neutral derivation, diagnostic and semantic-boundary meaning is carried
+by the replacement fact contract and its required individual migration audit.
+
+- agent-action-runtime / ADDED / Validate the exact checkpoint frame: 1 scenarios.
+- agent-action-runtime / ADDED / Preserve YAML meaning: 1 scenarios.
+- agent-action-runtime / ADDED / Bind judgments to issued packets: 1 scenarios.
+- agent-action-runtime / ADDED / Return useful unresolved results: 1 scenarios.
+- agent-action-runtime / ADDED / Interpret intent once: 1 scenarios.
+- agent-action-runtime / ADDED / Enforce all filesystem boundaries: 1 scenarios.
+- agent-action-runtime / ADDED / Make audit configuration and outcomes reliable: 1 scenarios.
+- agent-action-runtime / ADDED / Separate historical recovery from current qualification: 1 scenarios.
+- agent-action-runtime / ADDED / Deliver one followable journey: 1 scenarios.
+- agent-action-runtime / ADDED / Correct completion evidence: 1 scenarios.
+- agent-action-runtime / ADDED / Packet transport is file-only and mechanically verified: 2 scenarios.
+- agent-action-runtime / ADDED / Confirmation uses mechanical discovery and explicit section decisions: 2 scenarios.
+- agent-action-runtime / ADDED / Audit activation is persistent and covers the complete journey: 1 scenarios.
+- agent-action-runtime / ADDED / Owner-readable YAML definitions drive context assembly: 3 scenarios.
+- agent-action-runtime / ADDED / Live continuity preserves frame, result, and session-status boundaries: 7 scenarios.
+- agent-action-runtime / ADDED / Session state is isolated and conflict-safe: 5 scenarios.
+- agent-action-runtime / ADDED / One judgment submission produces one accepted record: 3 scenarios.
+- agent-action-runtime / ADDED / Complete packet content is YAML-owned and file-backed: 1 scenarios.
+- agent-action-runtime / ADDED / Configured audit mode preserves a temporary inspectable trace: 1 scenarios.
+- agent-action-runtime / ADDED / Production readiness depends on Pi-through-Paseo compatibility: 1 scenarios.
+- agent-action-runtime / ADDED / Governed commits retain truthful frame association: 4 scenarios.
+- agent-action-runtime / ADDED / Governed-frame and footer output are deterministic projections: 4 scenarios.
+- governance-action-qualification / ADDED / Make fact declarations enforceable: 1 scenarios.
+- governance-action-qualification / ADDED / Preserve applicable facts and diagnostics: 1 scenarios.
+- governance-action-qualification / ADDED / Catalog facts resolve through a validated supplier registry: 2 scenarios.
+- governance-action-qualification / ADDED / One YAML fact catalog supplies applicable Governance facts: 5 scenarios.
+- governance-action-qualification / ADDED / Observation provenance controls reuse: 2 scenarios.
+- governance-action-qualification / ADDED / Facts never establish semantic authority: 2 scenarios.
+- governance-action-qualification / ADDED / Catalog projections remain generated and testable: 2 scenarios.
+- governance-action-qualification / REMOVED / Qualification begins from an explicit operation request: 0 scenarios.
+- governance-action-qualification / REMOVED / Neutral facts compose authoritative structured suppliers: 0 scenarios.
+- governance-action-qualification / REMOVED / The fact contract is versioned, neutral, and explainable: 0 scenarios.
+- governance-action-qualification / REMOVED / The first policy checks only Plan Review Preflight structure: 0 scenarios.
+- governance-action-qualification / REMOVED / One manifest owns the deterministic fact definitions: 0 scenarios.
+- governance-action-qualification / REMOVED / Generated machine and human fact projections cannot drift: 0 scenarios.
+- governance-action-qualification / REMOVED / Qualification is read-only and fail-closed: 0 scenarios.
+- governance-action-qualification / REMOVED / Later shadow qualification has a bounded evidence contract: 0 scenarios.
+- governed-work / ADDED / Transitional full Governance safety mode: 2 scenarios.
+- governed-work / ADDED / Complete canonical procedure and conditional consumers: 1 scenarios.
+- governed-work / ADDED / Contextual intent judgment includes routing: 4 scenarios.
+- governed-work / ADDED / A certified governed frame is reusable action input: 3 scenarios.
+- governed-work / ADDED / Current-input applicability is checked proportionately: 5 scenarios.
+- governed-work / ADDED / Canonical governance surfaces support rendered projections: 3 scenarios.
+- governed-work / MODIFIED / Phase-first operating-mode routing: 25 scenarios; 22 accepted scenarios retained.
+
+Strict validation passed after correction and again before the final review
+record. The direct comparison found no silently omitted accepted routing
+scenario. No archive simulation was performed or claimed. This is planning
+applicability proof, not completion or installation proof.
+
+### Limitations and final checkpoint scope
+
+This human-invoked review ran in the presiding authoring context. It does not
+claim a separate reviewer or independent model. It assessed the complete plan
+and relevant interacting implementation constraints, not every historical tree
+or every unrelated project file. External P01–P09/C01 results remain attributed
+external diagnostics; this run did not rerun them. Current implementation
+defects remain open.
+
+The owner-approved full-Governance fallback supplies current authority through
+direct sources and ordinary records. The invalid .osgk/governed-frame.yaml was
+deliberately left unchanged; its validation is not a pass or current authority.
+The final record checkpoint contains only findings.md and evidence.md.
+No runtime execution, publication, Human Acceptance or roadmap advancement is
+authorized by this review.
+
+Same-context rewrite covered the material findings, disposition, review result,
+evidence preview and final owner explanation. The revised text leads with the
+practical result, explains limits of each proof, and preserves source identities,
+scope, all outstanding delivery obligations and the execution pause. No hidden
+reasoning or new approval was inferred.
+
 ## Planning correction return — PR-F01–PR-F03
 
 From review checkpoint 8f762600, Change Update corrected the five existing plan
