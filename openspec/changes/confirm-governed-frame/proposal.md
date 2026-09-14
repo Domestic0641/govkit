@@ -139,6 +139,10 @@ content or global harness settings.
 The live state is local, session-scoped, permission-restricted, and excluded from
 Git. The durable project snapshot uses one project-owned root path outside the
 managed distribution payload and is required input to governed checkpointing.
+Private runtime state retains current-user ownership and private modes. The
+tracked snapshot instead relies on the qualified project boundary and accepts
+the supported worktree's normal collaborative permissions while continuing to
+reject links, path escape, wrong target types and foreign temporary entries.
 No production hook, Paseo plugin,
 consumer-project mutation, transition-plan revision, broad rules migration,
 telemetry, daemon, service, permanent session archive, or multi-harness
@@ -233,6 +237,12 @@ snapshot on failure. For XCR-09, inspect the real successor lineage and exact
 available review checkpoints separately from temporary-Git tests. Record the
 unavailable `2a0f4eae` baseline as a limitation, never reconstructed proof;
 preserve `7f682820` and every later relied-upon predecessor.
+
+The TERM-01 correction requires one genuine checkpoint write from the supported
+Codex-through-Paseo worktree, followed by exact committed-blob verification.
+Focused checks retain snapshot link/wrong-type refusal, foreign-temporary
+preservation, private runtime protection and truthful post-persistence failure.
+Do not replace this real-path result with an exhaustive permission matrix.
 
 ### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
 

@@ -2269,3 +2269,66 @@ path. HA1–HA3 remain closed until the corrected deterministic contract passes
 independent review. The owner then explicitly replied `Approve`, authorizing
 the recorded Change Update → Plan Review sequence and its conditional bounded
 delivery return.
+
+## TERM-01 Change Update evidence
+
+Run base: `33606a54e1b4c538aeab6b753f4ddc7123da288f`. Owner confirmation:
+`Approve`, referring to the complete minimum-sufficiency recommendation and
+the Change Update → Plan Review → bounded Execute → independent whole-target
+Change Review sequence.
+
+The correction revises only existing planning artifacts. ER-09 now separates
+private transient storage from the tracked project snapshot, removes blanket
+group-write rejection only from the project policy, preserves the accepted
+link/type/containment/atomicity/cleanup/persistence controls, and requires a
+real Paseo checkpoint result. The roadmap outcome, later-item dependencies,
+private runtime boundary, full-Governance safety and HA1–HA3 are unchanged.
+
+Archive applicability was rechecked with OpenSpec 1.8.0. `openspec show
+confirm-governed-frame --json --deltas-only` still reports 44 operations. The
+changed ER-09 block is an `ADDED` requirement in the new
+`agent-action-runtime` capability, so it has no accepted-spec counterpart to
+lose through a partial `MODIFIED` operation. Its original link-refusal scenario
+is preserved and the supported collaborative-permission scenario is added.
+The earlier direct comparison for the unchanged `governed-work` modification
+and `governance-action-qualification` removal remains applicable. Strict
+validation must pass again before the plan checkpoint and Plan Review repeats
+this comparison independently.
+
+The implementation at `9b99ed2c` is now intentionally out of date only at the
+project permission admission branch and its directly affected tests/guidance.
+Tasks 14.1–14.4 describe the bounded correction and proof. No implementation
+authority is exercised by this Update.
+
+The root snapshot remains inherited because the very project-permission rule
+being corrected rejects this checkout and the owner excluded snapshot mutation
+from Stage 2 and Update. Under `full-governance`, this evidence record and the
+linked Git successor preserve the Update's authority and attribution. Plan
+Review must retain this limitation until bounded Execute proves the genuine
+snapshot path and commits its exact blob.
+
+## TERM-01 corrected Plan Review evidence
+
+Preflight verified the bound branch, clean Update checkpoint `3c1e4fab`, linked
+review source `33606a54`, published delivery `9b99ed2c`, complete schema-reported
+artifacts, and four open TERM-01 tasks. Coverage is bounded: one requirement,
+its design/proposal explanation, direct tasks and evidence changed. Rigor is
+Focused because the permission and supported-environment boundary is
+consequential, while the affected behavior and alternatives are directly
+provable. Automatic bounded Plan Review remained context-integrated.
+
+Independent archive-applicability recheck used OpenSpec 1.8.0 and reported 44
+operations. ER-09 remains a complete `ADDED` requirement with both the retained
+link-refusal scenario and the new collaborative-permission scenario; it has no
+accepted counterpart. The unchanged prior comparisons remain applicable.
+`openspec validate confirm-governed-frame --strict` passed. The plan retains no
+`skip_specs` marker and correctly carries a behavior-changing delta.
+
+The accepted proof is limited to the actual decision: a genuine supported
+Paseo checkpoint write and committed blob, retained project link/type/temp
+refusals, unchanged private runtime controls, and truthful persistence. It adds
+no matrix, harness or production threat model. Plan-to-roadmap alignment is
+preserved because Item 1 already requires the checkpoint path and later items
+remain unchanged. Result: stable plan, with bounded Execute preauthorized by
+the owner's approval and required to return to independent whole-target Change
+Review before HA.

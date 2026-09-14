@@ -1582,3 +1582,27 @@ technically stable. If the simplified contract still cannot support the real
 Paseo path, stop or defer Item 1; do not begin another hardening loop. The
 approval grants no current implementation, acceptance, restoration, roadmap,
 archive or publication authority.
+
+### TERM-01 corrected Plan Review
+
+Automatic entry from Change Update `3c1e4fab`; bounded, context-integrated
+Focused review. The corrected plan is stable and Apply-ready. It makes the
+smallest protected change needed to restore the supported checkpoint path:
+only project snapshot admission stops treating group write alone as unsafe.
+Private transient storage and the demonstrated link, type, containment,
+exclusive-create, cleanup-ownership, atomicity and persistence controls remain.
+
+The credible smaller alternative—changing the current checkout permissions—
+would leave the unsupported requirement in place and shift recurring repair to
+the owner. Broader removal of filesystem controls would weaken demonstrated
+failure handling. The selected boundary therefore preserves the complete Item
+1 outcome with less implementation and proof burden.
+
+No roadmap change applies. The proof plan is proportional: focused retained
+safety cases plus one genuine Paseo checkpoint and exact committed-blob check.
+The existing external whole-target packet remains unavailable in this context;
+the owner-supplied TERM-01 observation and local reproduction are sufficient
+for this bounded plan decision but do not preserve unprovided packet content.
+HA1–HA3 remain closed. The owner's approval already authorizes one bounded
+Execute after stable Plan Review, followed by independent whole-target Review;
+failure of the simplified real path stops or defers Item 1.

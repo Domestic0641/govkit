@@ -167,3 +167,14 @@ further repair cycle.
 - [x] 13.1 Correct the five admitted ER-09 gaps as one batch: final snapshot-target qualification, read-only packet verification, private and snapshot temporary-entry ownership, and non-sticky group-write ancestor refusal.
 - [x] 13.2 Reconcile every applicable frozen proof claim across shared helpers, session locks, packets, audit and snapshots, preserving the recorded race, crash, privileged-ownership, Windows and transactional-append limitations.
 - [x] 13.3 Run focused and repository-wide validation, reconcile the affected findings and AE/task evidence, freeze one linked immutable successor under `full-governance`, keep HA1–HA3 closed, and hand the whole target to one independent Change Review.
+
+## 14. Narrow TERM-01 to the supported storage boundaries
+
+These tasks supersede only the project-permission portion of the frozen ER-09
+proof account. Sections 9, 12 and 13 remain historical delivery records. The
+private runtime boundary and useful terminal fixes remain required.
+
+- [ ] 14.1 Preserve private session, packet and audit ownership, modes, containment, type/link checks, atomic writes where applicable, read-only absence, and operation-owned cleanup.
+- [ ] 14.2 Narrow project snapshot admission to the qualified canonical project, real contained `.osgk`, absent or ordinary non-link final target, legitimate project-write access, exclusive temporary creation, atomic replacement, preservation before replacement, and truthful persistence; do not reject normal collaborative project modes solely for group write.
+- [ ] 14.3 Replace the broad permission matrix with focused retained safety checks and one genuine Codex-through-Paseo checkpoint write whose exact snapshot blob is verified from the resulting commit.
+- [ ] 14.4 Reconcile TERM-01 and affected ER-09/AE3 evidence, keep unaffected WCR/FRESH results, full-Governance safety and HA1–HA3 unchanged, and return the bounded delivery to independent whole-target Change Review.

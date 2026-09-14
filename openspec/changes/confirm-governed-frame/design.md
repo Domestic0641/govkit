@@ -88,7 +88,17 @@ Interpret current input once in context and record consequential effects on auth
 
 ### ER-09: Enforce all filesystem boundaries
 
-Share safe ownership, ancestor, symlink and resolved-path checks across session, packet, audit and snapshot reads/writes. Validate before chmod or writing; use atomic replacement and preserve prior state on failure.
+Separate private runtime storage from tracked project storage. Session, packet
+and audit state keeps its current-user ownership, private-mode, ancestor,
+symlink, type, cleanup-ownership and atomic-write protections. The governed
+frame snapshot instead relies on the qualified canonical project boundary: its
+`.osgk` entry must be a real contained directory, its final target must be
+absent or an ordinary non-link file, temporary creation must be exclusive and
+replacement atomic, and failures before replacement must preserve foreign and
+prior state. Do not reject an authorized project solely because its ordinary
+collaborative directory or file modes include group write. A hostile same-host
+project writer remains outside this Codex-through-Paseo experiment and may be
+reconsidered during separately planned Pi production qualification.
 
 ### ER-10: Make audit configuration and outcomes reliable
 
@@ -478,6 +488,13 @@ checkpoint, validates its current action, authority-owned sequence, scope and
 relevant bindings, writes the root snapshot, and includes that exact file in the
 scoped commit. After commit, it verifies the expected snapshot blob from the
 commit tree. The snapshot does not contain its own commit SHA.
+
+Project snapshot admission uses the already-qualified canonical repository as
+its trust boundary. It rejects a linked or escaping `.osgk`, a linked or
+wrong-type final target, and a foreign temporary collision. It accepts the
+normal collaborative permissions supplied by the supported Paseo worktree when
+the process has legitimate project-write access. These project rules do not
+weaken the separate private runtime store or add permission repair.
 
 The snapshot describes the current checkpoint and references the existing
 proposal, review, evidence, or other governed records that attribute earlier

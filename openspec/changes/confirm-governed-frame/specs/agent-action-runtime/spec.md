@@ -57,11 +57,30 @@ Interpret current input once in context and record consequential effects on auth
 ### Requirement: Enforce all filesystem boundaries
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-09):
-Share safe ownership, ancestor, symlink and resolved-path checks across session, packet, audit and snapshot reads/writes. Validate before chmod or writing; use atomic replacement and preserve prior state on failure.
+Apply storage-appropriate filesystem boundaries before effects. Private session,
+packet and audit state SHALL use a qualified current-user runtime boundary,
+private permissions, expected object types, link and resolved-path checks, and
+atomic replacement where applicable. Read-only verification SHALL create no
+state, and an operation SHALL clean only temporary or lock entries it created.
+
+The tracked project snapshot SHALL remain inside the qualified canonical
+project. `.osgk` SHALL be an actual contained directory, and an existing final
+snapshot target SHALL be an ordinary non-link file. Snapshot writing SHALL use
+exclusive temporary creation and atomic replacement, preserve foreign temporary
+entries and prior target state before replacement, and report persistence
+truthfully. Normal collaborative project permissions such as `0775`
+directories or `0664` files SHALL NOT be rejected solely because Unix group
+write bits are present. The snapshot contract assumes the already-authorized
+project workspace and does not claim protection from a hostile actor who can
+otherwise modify that project.
 
 #### Scenario: ER-09 correction is verified
 - **WHEN** an existing packet, audit or snapshot path contains a symlink escaping its allowed boundary
 - **THEN** the operation refuses before writing or changing permissions
+
+#### Scenario: The supported project snapshot uses collaborative permissions
+- **WHEN** the qualified Paseo project contains a real `.osgk` directory and ordinary snapshot file with its normal collaborative permissions
+- **THEN** snapshot writing succeeds without weakening the private runtime-storage policy
 
 ### Requirement: Make audit configuration and outcomes reliable
 
