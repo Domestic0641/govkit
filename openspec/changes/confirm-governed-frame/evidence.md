@@ -1983,3 +1983,21 @@ were not repeated because record-only changes invalidate no implementation or
 packaging basis; the five targeted controls and production counterexample above
 answer the current local decision. Expected successor tree: 38b5b4f2 plus only
 these two append-only review records, verified through the staged diff.
+
+### Option-A approval and outbound boundary
+
+The owner replied `Approve A` after Stage 2 presented the three recorded options
+and recommended A conditionally. The decision binds to review checkpoint
+`750ce16d17dff88e76bc793451fadaa74be4a87f`, where those exact terms are
+preserved. It authorizes the terminal exception and its retained sequence; it
+does not silently turn the local proof-reset assessment into independent proof.
+
+The next gate is an owner-operated external, read-only advisory assignment under
+Change Review. Its target is the ER-09 proof specification needed before the
+terminal correction, not another implementation or whole-delivery verdict. The
+external agent must inspect the exact published successor carrying this owner
+decision, challenge the existing assessment against the accepted delta and
+actual consumers, resolve the named proof-policy questions without changing
+protected meaning, and return an External Governed Work Packet. Local Stage 2
+retains applicability, disposition and correction routing. One ordinary
+same-named non-force publication is authorized solely to expose that checkpoint.

@@ -1448,3 +1448,35 @@ B's narrower plan, or choose C's deferral/stop. No option has been approved. The
 recommendation depends on independent proof specification remaining bounded and
 faithful to the existing contract; failure to establish that basis is a reason
 to choose B or C, not to begin implementation anyway.
+
+### Owner decision — approve A
+
+The owner replied **“Approve A”** to the exact options above. This explicitly
+authorizes the terminal exception to the consumed correction allowance, with
+the retained gates and stop conditions recorded for A. It does not approve B or
+C, waive ER-09, open Human Acceptance, restore confirmed-frame reliance, or
+authorize completion, archive, roadmap advancement, integration or release.
+
+The authorized sequence is:
+
+1. publish this exact review successor once for external reliance and obtain an
+   independent, read-only specification and challenge of the complete ER-09
+   proof account before implementation;
+2. return that packet to local Change Review Stage 2, which must verify the
+   source, checkpoint, completeness, protected meaning and executable scope;
+3. if the independent result is complete, bounded and requires no protected-
+   meaning change, route one coherent terminal correction through Change
+   Execute under the approved option-A area and evidence boundaries;
+4. freeze a linked immutable correction successor and obtain one independent
+   whole-target Change Review; and
+5. if that review finds another material deterministic defect, stop/defer Item
+   1 without another repair loop. A stable review may present HA1–HA3, but may
+   neither infer acceptance nor restore the mechanism automatically.
+
+The independent specification must settle the permission-repair, temporary and
+lock-entry ownership, cleanup and partial-persistence expectations identified in
+the existing proof-reset assessment. If it proposes a protected requirement,
+architecture or roadmap change, the preauthorized Execute route does not apply;
+Stage 2 returns the result through Change Update and Plan Review, or Roadmap
+Develop as applicable. If the specification is incomplete or cannot remain
+bounded, implementation stays stopped and the owner chooses B or C.
