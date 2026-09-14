@@ -1541,3 +1541,44 @@ boundary. It is not independent review evidence. HA1–HA3 remain closed,
 `full-governance` remains controlling and Item 1 remains Active until the
 required independent whole-target review reaches a stable result. Another
 material deterministic defect at that review triggers the recorded hard stop.
+
+## TERM-01 — Minimum-sufficiency requalification
+
+Source: owner Direction after reviewing the latest external whole-target Stage
+1 result. The complete returned external packet is not present in this context,
+so this Stage 2 decision preserves the owner-supplied observation and does not
+claim full packet incorporation.
+
+**Disposition: accept as a blocking plan/specification overconstraint; plan
+correction.** At `9b99ed2c`, the snapshot writer correctly implements the
+frozen rule that rejects group-writable project directories and files. The
+supported Paseo checkout supplies `.osgk` as `0775` and its tracked snapshot as
+`0664`, both current-user-owned beneath a private `.paseo` directory. The
+operation therefore rejects the ordinary supported checkpoint path. A group
+write bit alone does not establish an untrusted actor in this environment.
+
+The minimum contract separates storage classes. Private session, packet and
+audit state retains current-user ownership, private modes, containment,
+expected types, link refusal, appropriate atomic replacement, and cleanup only
+of operation-owned entries. The tracked project snapshot instead requires a
+qualified canonical project, a contained real `.osgk` directory, an absent or
+ordinary non-link final file, legitimate project-write access, exclusive
+temporary creation, atomic replacement, foreign-entry preservation, no escape
+through project links, and truthful persistence reporting. Blanket rejection
+of group-writable project entries is removed; a generalized hostile-local-user
+policy is deferred unless Pi/production evidence later requires it.
+
+Preserve the useful terminal correction: final-target qualification,
+non-creating packet verification, foreign temporary and lock preservation,
+private-runtime protections, project anchoring, and truthful persistence.
+Change only the project-specific permission rule, its tests, guidance and
+direct evidence. No roadmap change applies: this restores the Item 1 checkpoint
+path rather than changing its outcome, dependencies or later-item boundary.
+
+The owner approved this exact protected-plan correction after receiving the
+plain-language recommendation. Authorized sequence: Change Update → Plan Review
+→ one bounded Execute → independent whole-target Change Review → HA1–HA3 if
+technically stable. If the simplified contract still cannot support the real
+Paseo path, stop or defer Item 1; do not begin another hardening loop. The
+approval grants no current implementation, acceptance, restoration, roadmap,
+archive or publication authority.

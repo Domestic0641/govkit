@@ -2236,3 +2236,36 @@ does not assert this terminal execution. The scoped commit and this owning
 evidence record preserve its exact authority, base, contribution and retained
 review gate. The independent reviewer must treat the snapshot limitation as a
 declared checkpoint fallback, not as proof supplied by the corrected runtime.
+
+## TERM-01 Stage 2 minimum-sufficiency evidence
+
+Checkpoint `9b99ed2cf84b917169a504ce75198f6d3fe90e6e` is clean and remains the
+published terminal delivery. Local inspection confirms `.osgk` is `0775` and
+`governed-frame.yaml` is `0664`; both are owned by uid/gid 1001. Their Paseo
+ancestor is `0700`. The current source rejects group-write through
+`projectDirectory()` and `projectFile()`, so the recorded
+`unsafe-snapshot-path` result follows the frozen plan faithfully.
+
+The accepted ER-09 delta requires shared ownership, ancestor, link and
+resolved-path checks but does not state that a group-write bit alone makes a
+tracked project entry unsafe. That stricter meaning entered through the later
+frozen proof specification. Removing it from the project-snapshot policy is
+therefore a protected-plan correction, not an implementation-only disposition.
+The private-runtime policy is unaffected.
+
+The owner supplied the TERM-01 observation and requested local Stage 2
+requalification after reviewing the latest external whole-target result. The
+complete external packet was not supplied in this context; no external source
+copy or broader packet conclusions are claimed. Direct local source, mode,
+ownership, containment, roadmap and accepted-delta inspection supports the
+bounded disposition.
+
+The corrected proof strategy is limited to: one genuine Paseo-compatible
+snapshot write and exact committed-blob association; retained link-escape,
+wrong-type/final-link and foreign-temporary refusals; unchanged private-runtime
+protection; and truthful partial-persistence reporting. Synthetic mode fixtures
+may support individual branches but cannot replace the genuine checkpoint
+path. HA1–HA3 remain closed until the corrected deterministic contract passes
+independent review. The owner then explicitly replied `Approve`, authorizing
+the recorded Change Update → Plan Review sequence and its conditional bounded
+delivery return.
