@@ -174,7 +174,7 @@ These tasks supersede only the project-permission portion of the frozen ER-09
 proof account. Sections 9, 12 and 13 remain historical delivery records. The
 private runtime boundary and useful terminal fixes remain required.
 
-- [ ] 14.1 Preserve private session, packet and audit ownership, modes, containment, type/link checks, atomic writes where applicable, read-only absence, and operation-owned cleanup.
-- [ ] 14.2 Narrow project snapshot admission to the qualified canonical project, real contained `.osgk`, absent or ordinary non-link final target, legitimate project-write access, exclusive temporary creation, atomic replacement, preservation before replacement, and truthful persistence; do not reject normal collaborative project modes solely for group write.
-- [ ] 14.3 Replace the broad permission matrix with focused retained safety checks and one genuine Codex-through-Paseo checkpoint write whose exact snapshot blob is verified from the resulting commit.
-- [ ] 14.4 Reconcile TERM-01 and affected ER-09/AE3 evidence, keep unaffected WCR/FRESH results, full-Governance safety and HA1–HA3 unchanged, and return the bounded delivery to independent whole-target Change Review.
+- [x] 14.1 Preserve private session, packet and audit ownership, modes, containment, type/link checks, atomic writes where applicable, read-only absence, and operation-owned cleanup.
+- [x] 14.2 Narrow project snapshot admission to the qualified canonical project, real contained `.osgk`, absent or ordinary non-link final target, legitimate project-write access, exclusive temporary creation, atomic replacement, preservation before replacement, and truthful persistence; do not reject normal collaborative project modes solely for group write.
+- [x] 14.3 Replace the broad permission matrix with focused retained safety checks and one genuine Codex-through-Paseo checkpoint write whose exact snapshot blob is verified from the resulting commit.
+- [x] 14.4 Reconcile TERM-01 and affected ER-09/AE3 evidence, keep unaffected WCR/FRESH results, full-Governance safety and HA1–HA3 unchanged, and return the bounded delivery to independent whole-target Change Review.

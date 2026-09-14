@@ -2332,3 +2332,35 @@ preserved because Item 1 already requires the checkpoint path and later items
 remain unchanged. Result: stable plan, with bounded Execute preauthorized by
 the owner's approval and required to return to independent whole-target Change
 Review before HA.
+
+## TERM-01 bounded delivery evidence
+
+The implementation keeps the existing strict private-runtime path unchanged.
+Project snapshot qualification now starts at the canonical repository anchor,
+requires the controlled `.osgk` entry and final target to have the expected
+non-link types, and checks write access at the directory that owns atomic
+replacement. It no longer treats project group-write bits or a differing file
+owner as standalone rejection evidence. Existing exclusive temporary creation,
+foreign-entry preservation and atomic rename remain intact.
+
+The focused snapshot test now uses a `0775` project and `.osgk` directory with
+an existing `0664` snapshot, and retains final-link, dangling-link, wrong-type
+and foreign temporary controls. Private ancestor, mode, packet verification,
+audit and lock tests are unchanged. `node --test
+tests/agent-action-runtime.test.mjs` passed 42/42; the repository suite passed
+145/145; strict OpenSpec validation passed.
+
+The genuine production `write-snapshot` operation then succeeded in this
+actual Paseo checkout, where pre-operation evidence recorded `.osgk` as `0775`
+and its existing snapshot as `0664`. It used the corrected runtime and updated
+`.osgk/governed-frame.yaml` without permission repair. The resulting snapshot
+is a regular contained project file. Exact committed-blob association is
+completed and recorded after the working commit is created.
+
+The initial Execute working commit contained that snapshot. Its worktree file
+and `git show HEAD:.osgk/governed-frame.yaml` both produced SHA-256
+`edcc4b7c0add8f95ef9d4a5b1a0942d767c12357c5f9015b3ad9feac056ab93c`.
+The same blob is rechecked after the final amendment. TERM-01 and AE3 are
+supported for delivery within the tested Codex-through-Paseo conditions;
+independent review and all Human Acceptance remain pending. Unaffected
+WCR/FRESH conclusions retain their recorded limits.

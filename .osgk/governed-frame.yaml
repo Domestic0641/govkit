@@ -23,6 +23,14 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/specs/agent-action-runtime/spec.md"
   - action: "change-execute"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-review"
+    path: "openspec/changes/confirm-governed-frame/findings.md"
+  - action: "change-update"
+    path: "openspec/changes/confirm-governed-frame/design.md"
+  - action: "plan-review"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
 frame:
   authority:
     permission: "bounded-mutation"
@@ -39,8 +47,10 @@ frame:
       - "owner direction: approve correction but stop at review"
       - "owner-supplied FRESH-01-FRESH-03 external whole-target review of c46c9f129c1c4fb8e208c695bd1a71cdd924e7e7"
       - "owner direction: approve correction"
+      - "owner direction: requalify ER-09 for minimum sufficiency"
+      - "owner decision: Approve"
     scope:
-      - "FRESH-01-FRESH-03 schema semantics, unresolved rendering, filesystem containment, affected tests, guidance, tasks, findings, evidence, and checkpoint snapshot"
+      - "TERM-01 project snapshot permission admission, affected tests, guidance, tasks, findings, evidence, and checkpoint snapshot"
     sequence:
       - action: "change-review"
         retainedGate: true
@@ -48,9 +58,9 @@ frame:
     id: "change-execute"
     status: "complete"
   relationships:
-    - kind: "roadmap"
+    - identity: "roadmaps/cli-agent-actions#item-1"
+      kind: "roadmap"
       status: "qualified"
-      identity: "roadmaps/cli-agent-actions#item-1"
   schema: "osgk-governed-frame/v1"
   target: "confirm-governed-frame"
   validity:
@@ -81,4 +91,8 @@ frame:
         value: "@fission-ai/openspec@1.8.0"
       - kind: "governance-safety"
         value: "full-governance"
+      - kind: "source-review"
+        value: "33606a54e1b4c538aeab6b753f4ddc7123da288f"
+      - kind: "reviewed-plan"
+        value: "a7e4178bef9cabb086bb9ed07a2acbccde36cd31"
 schema: "osgk-governed-frame-snapshot/v1"

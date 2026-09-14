@@ -412,15 +412,14 @@ test('packet and audit consumers preserve final-target safety contracts', async 
   await rm(auditPath); await writeFile(auditPath, 'exposed', { mode: 0o640 }); await assert.rejects(auditEvent(binding, { event: 'retrieval', correlation: 'mode' }, env), /unsafe-file/); assert.equal(await readFile(auditPath, 'utf8'), 'exposed'); assert.equal((await stat(auditPath)).mode & 0o777, 0o640);
 });
 
-test('snapshot replacement qualifies final targets and preserves foreign temporaries', async () => {
-  const root = await temporary('osgk-snapshot-boundary-'); const project = join(root, 'project'); const directory = join(project, '.osgk'); await mkdir(project, { mode: 0o775 }); await mkdir(directory, { mode: 0o755 });
+test('snapshot replacement accepts collaborative project modes and preserves boundary controls', async () => {
+  const root = await temporary('osgk-snapshot-boundary-'); const project = join(root, 'project'); const directory = join(project, '.osgk'); await mkdir(project, { mode: 0o775 }); await mkdir(directory, { mode: 0o775 });
   const target = join(directory, 'governed-frame.yaml'); const tempPath = `${target}.${process.pid}.tmp`; const snapshot = { schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [] };
   const outside = join(root, 'outside'); await writeFile(outside, 'outside', { mode: 0o600 }); await symlink(outside, target);
   await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); assert.equal(await readlink(target), outside); assert.equal(await readFile(outside, 'utf8'), 'outside'); await assert.rejects(stat(tempPath), /ENOENT/);
   await rm(target); await symlink(join(root, 'missing'), target); await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); assert.equal(await readlink(target), join(root, 'missing'));
   await rm(target); await mkdir(target); await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); await rm(target, { recursive: true });
-  await writeFile(target, 'unsafe', { mode: 0o664 }); await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); assert.equal(await readFile(target, 'utf8'), 'unsafe'); assert.equal((await stat(target)).mode & 0o777, 0o664);
-  await rm(target); await writeFile(target, 'prior', { mode: 0o644 }); await writeSnapshot(project, snapshot); assert.match(await readFile(target, 'utf8'), /osgk-governed-frame-snapshot\/v1/); await assert.rejects(stat(tempPath), /ENOENT/);
+  await writeFile(target, 'prior', { mode: 0o664 }); await writeSnapshot(project, snapshot); assert.match(await readFile(target, 'utf8'), /osgk-governed-frame-snapshot\/v1/); await assert.rejects(stat(tempPath), /ENOENT/);
   await rm(target); await writeFile(tempPath, 'foreign', { mode: 0o600 }); const before = await lstat(tempPath); await assert.rejects(writeSnapshot(project, snapshot), /EEXIST/); assert.equal(await readFile(tempPath, 'utf8'), 'foreign'); assert.equal((await lstat(tempPath)).ino, before.ino);
   await rm(tempPath); await symlink(outside, tempPath); await assert.rejects(writeSnapshot(project, snapshot), /EEXIST/); assert.equal(await readlink(tempPath), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
 });

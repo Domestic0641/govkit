@@ -162,7 +162,11 @@ or replacement, the shared filesystem boundary checks every existing ancestor
 for directory type, symlinks, resolved-path agreement, unsafe writable access,
 and required ownership at the controlled boundary. Unsafe paths are rejected
 before changing their target. Repository snapshots use the same ancestor check
-with their public-file permission policy.
+from the qualified canonical project boundary, require a real `.osgk`
+directory and ordinary non-link final file, and use authorized project-write
+access. Normal collaborative project modes are accepted; this does not weaken
+private runtime storage or claim protection from an actor who can otherwise
+modify the authorized project.
 
 A private per-session exclusive claim serializes updates. An exact replay
 returns the accepted record. A competing writer, wrong session, changed

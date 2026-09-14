@@ -1,4 +1,5 @@
-import { chmod, lstat, mkdir, realpath, rename, unlink, writeFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { access, chmod, lstat, mkdir, realpath, rename, unlink, writeFile } from 'node:fs/promises';
 import { dirname, parse, relative, resolve, sep } from 'node:path';
 import process from 'node:process';
 
@@ -16,21 +17,21 @@ async function inspectDirectory(path, code, permissions = null) {
   if (permissions?.forbidden !== undefined && (info.mode & permissions.forbidden) !== 0) throw coded(code);
   return info;
 }
-async function qualifyDirectory(path, code, boundary = null) {
+async function qualifyDirectory(path, code, boundary = null, rejectWritable = true) {
   const { absolute, paths } = components(path, boundary);
   for (const candidate of paths) {
     const info = await inspectDirectory(candidate, code);
-    if ((info.mode & 0o022) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
+    if (rejectWritable && (info.mode & 0o022) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
   }
   return absolute;
 }
-async function ensureDirectory(path, { code, createMode, finalPermissions, boundary = null }) {
+async function ensureDirectory(path, { code, createMode, finalPermissions, boundary = null, rejectWritable = true }) {
   const { absolute, paths } = components(path, boundary); let missing = false;
   for (const candidate of paths) {
     if (!missing) {
       try {
         const info = await inspectDirectory(candidate, code);
-        if ((info.mode & 0o022) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
+        if (rejectWritable && (info.mode & 0o022) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
         continue;
       } catch (error) {
         if (error.code !== 'ENOENT') throw error;
@@ -62,7 +63,9 @@ export async function privateDirectory(path, code = 'unsafe-directory-path') {
 }
 
 export async function projectDirectory(root, path) {
-  return (await ensureDirectory(path, { code: 'unsafe-snapshot-path', createMode: 0o755, finalPermissions: { owned: true, forbidden: 0o022 }, boundary: root })).absolute;
+  const absolute = (await ensureDirectory(path, { code: 'unsafe-snapshot-path', createMode: 0o755, finalPermissions: null, boundary: root, rejectWritable: false })).absolute;
+  try { await access(absolute, constants.W_OK); } catch { throw coded('unsafe-snapshot-path'); }
+  return absolute;
 }
 
 async function qualifyContainedPath(root, path, create) {
@@ -83,8 +86,8 @@ export async function containedPrivatePath(root, path) { return qualifyContained
 export async function existingContainedPrivatePath(root, path) { return qualifyContainedPath(root, path, false); }
 
 export async function projectFile(root, path) {
-  const absolute = resolve(path); await qualifyDirectory(dirname(absolute), 'unsafe-snapshot-path', root); const info = await lstat(absolute);
-  if (!info.isFile() || info.isSymbolicLink() || (info.mode & 0o022) !== 0 || (process.getuid && info.uid !== process.getuid())) throw coded('unsafe-snapshot-path');
+  const absolute = resolve(path); await qualifyDirectory(dirname(absolute), 'unsafe-snapshot-path', root, false); const info = await lstat(absolute);
+  if (!info.isFile() || info.isSymbolicLink()) throw coded('unsafe-snapshot-path');
   return absolute;
 }
 
