@@ -27,6 +27,22 @@ const openspecChange = ({ change }) => Boolean(change);
 const applicabilityHandlers = { always, 'openspec-target': openspecTarget, 'openspec-change': openspecChange };
 const freshnessHandlers = { 'session-binding': ({ bindingChanged }) => !bindingChanged, 'every-confirmation': () => false, 'head-bound': ({ headChanged }) => !headChanged, invocation: () => false };
 const failureHandlers = Object.fromEntries(['unknown','blocker','unsupported','qualified-absence','conflict'].map((id) => [id, (diagnostic = null) => ({ kind: id, diagnostic })]));
+const provenanceContracts = {
+  'repository.identity': ['git rev-parse --show-toplevel', 'Identifies a repository; it does not establish authority or readiness.'],
+  'worktree.identity': ['realpath(repository root)', 'Identifies the canonical worktree only.'],
+  'git.branch': ['git branch --show-current', 'Branch identity does not activate a phase.'],
+  'git.head': ['git rev-parse HEAD', 'Observed HEAD is distinct from the trusted checkpoint.'],
+  'git.changes': ['git status --porcelain=v1 --untracked-files=all', 'Dirt requires semantic attribution; presence alone proves no authority.'],
+  'runtime.codex-paseo': ['CODEX_THREAD_ID and PASEO_AGENT_ID', 'Environment bindings identify only the supported development adapter.'],
+  'session.binding': ['current user, repository, worktree, Codex thread, Paseo agent', 'A matching binding permits lookup, not inheritance or authority.'],
+  'checkpoint.frame': ['git show observed HEAD root governed-frame snapshot', 'File presence associates committed content only; it authenticates no governed event.'],
+  'openspec.runtime': ['OpenSpec compatibility preflight', 'Runtime identity does not establish plan quality.'],
+  'openspec.health': ['OpenSpec Doctor', 'Health does not establish readiness.'],
+  'openspec.schema': ['OpenSpec schema diagnostics', 'Schema identity does not establish plan quality.'],
+  'change.identity': ['Status and Apply Instructions', 'Identity agreement grants no authority.'],
+  'plan.artifacts': ['Status artifact inventory', 'Artifact presence is structural only.'],
+  'plan.progress': ['Apply task progress', 'Task state is not proof review or acceptance.'],
+};
 
 function baseProject(id) { return (context) => context[id][0]; }
 function targetProject(id) { return ({ observed, change }) => ({
@@ -37,17 +53,33 @@ function targetProject(id) { return ({ observed, change }) => ({
   'plan.artifacts': observed.status.value?.artifacts ?? null,
   'plan.progress': observed.apply.value?.progress ?? null,
 }[id]); }
-function entry(id, supplier, applicability, projection) {
-  return { id, supplier, collector: projection === 'base' ? '.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts' : '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction', selector: applicabilityHandlers[applicability], projector: projection === 'base' ? baseProject(id) : targetProject(id), validator: validators[id], provenance: ({ definition }) => ({ supplier: definition.supplier, source: definition.source, limitation: definition.limitation }), failure: failureHandlers, freshness: freshnessHandlers, applicability: applicabilityHandlers };
+function entry(id, supplier, valueContract, freshness, failure, applicability, projection) {
+  const collector = projection === 'base' ? '.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts' : '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction';
+  const [source, limitation] = provenanceContracts[id];
+  return { id, supplier, source, limitation, valueContract, freshnessClass: freshness, failureClass: failure, applicabilityClass: applicability, collector, selector: applicabilityHandlers[applicability], projector: projection === 'base' ? baseProject(id) : targetProject(id), validator: validators[id], provenance: () => ({ supplier, source, limitation }), failureHandler: failureHandlers[failure], freshnessHandler: freshnessHandlers[freshness] };
 }
 export const factRegistry = new Map([
-  entry('repository.identity','git','always','base'), entry('worktree.identity','git','always','base'), entry('git.branch','git','always','base'), entry('git.head','git','always','base'), entry('git.changes','git','always','base'), entry('runtime.codex-paseo','environment','always','base'), entry('session.binding','caller','always','base'), entry('checkpoint.frame','git','always','base'),
-  entry('openspec.runtime','osgk-preflight','openspec-target','target'), entry('openspec.health','osgk-preflight','openspec-target','target'), entry('openspec.schema','osgk-preflight','openspec-target','target'), entry('change.identity','openspec','openspec-change','target'), entry('plan.artifacts','openspec-status','openspec-change','target'), entry('plan.progress','openspec-apply','openspec-change','target'),
+  entry('repository.identity','git','absolute repository-root path string','session-binding','unknown','always','base'),
+  entry('worktree.identity','git','canonical absolute worktree path string','session-binding','blocker','always','base'),
+  entry('git.branch','git','branch-name string or null for detached HEAD','every-confirmation','unknown','always','base'),
+  entry('git.head','git','40-character lowercase hexadecimal commit ID','every-confirmation','blocker','always','base'),
+  entry('git.changes','git','array of Git porcelain-v1 status lines','every-confirmation','blocker','always','base'),
+  entry('runtime.codex-paseo','environment','status plus nullable Codex-thread and Paseo-agent identifiers','every-confirmation','unsupported','always','base'),
+  entry('session.binding','caller','repository/worktree and nullable Codex-thread/Paseo-agent object','every-confirmation','blocker','always','base'),
+  entry('checkpoint.frame','git','qualified absent status or committed UTF-8 snapshot content','head-bound','qualified-absence','always','base'),
+  entry('openspec.runtime','osgk-preflight','structured OpenSpec version and compatibility status','invocation','unknown','openspec-target','target'),
+  entry('openspec.health','osgk-preflight','structured Doctor health status','invocation','blocker','openspec-target','target'),
+  entry('openspec.schema','osgk-preflight','selected schema identity and source','invocation','conflict','openspec-target','target'),
+  entry('change.identity','openspec','matching selected change identity and root','invocation','conflict','openspec-change','target'),
+  entry('plan.artifacts','openspec-status','ordered structured artifact inventory','invocation','unknown','openspec-change','target'),
+  entry('plan.progress','openspec-apply','structured total complete remaining tasks and state','invocation','unknown','openspec-change','target'),
 ].map((item) => [item.id, item]));
+
+export const supplierImplementations = Object.freeze(Object.fromEntries([...new Set([...factRegistry.values()].map(({ supplier }) => supplier))].map((supplier) => [supplier, [...factRegistry.values()].find((entry) => entry.supplier === supplier).collector])));
 
 export function validateFactDefinition(definition) {
   const registered = factRegistry.get(definition.id);
-  if (!registered || definition.implementation !== definition.id || registered.supplier !== definition.supplier || !registered.applicability[definition.applicability] || !registered.freshness[definition.freshness] || !registered.failure[definition.failure]) throw Object.assign(new Error(`fact-implementation-invalid:${definition.id}`), { code: 'fact-implementation-invalid', fact: definition.id });
+  if (!registered || definition.implementation !== definition.id || registered.supplier !== definition.supplier || registered.source !== definition.source || registered.limitation !== definition.limitation || registered.valueContract !== definition.valueContract || registered.applicabilityClass !== definition.applicability || registered.freshnessClass !== definition.freshness || registered.failureClass !== definition.failure) throw Object.assign(new Error(`fact-implementation-invalid:${definition.id}`), { code: 'fact-implementation-invalid', fact: definition.id });
   return registered;
 }
 export function validateFactValue(id, value) {
@@ -95,17 +127,22 @@ export async function observeFrameFacts(root = process.cwd(), env = process.env)
 
 export function observationValue(observations, id) { return observations.find(({ definition }) => definition === id)?.value; }
 
-export async function observeTargetFacts(root, change) {
+export async function observeTargetFacts(root, change, productionObserver = observeProduction) {
   if (!change) return [];
-  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8')); const observed = observeProduction(change, root); const observedAt = new Date().toISOString();
+  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8')); const observed = productionObserver(change, root); const observedAt = new Date().toISOString();
   return catalog.facts.filter((definition) => definition.applicability !== 'always' && validateFactDefinition(definition).selector({ change })).map((definition) => {
     const registered = validateFactDefinition(definition); const value = registered.projector({ observed, change });
-    validateFactValue(definition.id, value); return { schema: 'osgk-observation/v1', definition: definition.id, value, ...registered.provenance({ definition }), freshness: definition.freshness, failure: definition.failure, applicability: definition.applicability, observedAt, dependencies: { change }, limitation: definition.limitation };
+    const supplierResults = { 'osgk-preflight': [observed.preflight], openspec: [observed.status, observed.apply], 'openspec-status': [observed.status], 'openspec-apply': [observed.apply] };
+    const failed = (supplierResults[definition.supplier] ?? []).filter((result) => result && result.status !== 0);
+    const failureResult = failed.length ? registered.failureHandler(failed.map(({ supplier, status, raw }) => ({ supplier, status, diagnostic: raw })).slice(0, 3)) : null;
+    if (!failureResult) validateFactValue(definition.id, value);
+    registered.freshnessHandler({ invocation: true });
+    return { schema: 'osgk-observation/v1', definition: definition.id, value: failureResult ? null : value, ...registered.provenance({ definition }), freshness: definition.freshness, failure: definition.failure, applicability: definition.applicability, observedAt, dependencies: { change }, limitation: definition.limitation, ...(failureResult ? { failureResult } : {}) };
   });
 }
 
 export function factExecutionTrace(definition) {
   const registered = validateFactDefinition(definition);
   const registry = '.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry';
-  return { implementation: definition.implementation, collector: registered.collector, selector: `${registry}.${definition.id}.selector:${definition.applicability}`, projector: `${registry}.${definition.id}.projector`, validator: `${registry}.${definition.id}.validator`, provenance: `${registry}.${definition.id}.provenance`, failure: `${registry}.${definition.id}.failure:${definition.failure}`, freshness: `${registry}.${definition.id}.freshness:${definition.freshness}`, applicability: `${registry}.${definition.id}.applicability:${definition.applicability}` };
+  return { implementation: definition.implementation, collector: registered.collector, selector: `${registry}.${definition.id}.selector:${registered.applicabilityClass}`, projector: `${registry}.${definition.id}.projector`, validator: `${registry}.${definition.id}.validator`, provenance: `${registry}.${definition.id}.provenance`, failure: `${registry}.${definition.id}.failureHandler:${registered.failureClass}`, freshness: `${registry}.${definition.id}.freshnessHandler:${registered.freshnessClass}`, applicability: `${registry}.${definition.id}.selector:${registered.applicabilityClass}` };
 }

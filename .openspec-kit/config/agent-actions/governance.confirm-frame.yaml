@@ -16,6 +16,8 @@ facts:
 rules:
   - governance.frame-definition
   - governance.frame-and-route
+  - governance.owner-overrides
+  - governance.clear-communication
 contextOrder:
   - action
   - prior-record

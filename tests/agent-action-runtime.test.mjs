@@ -5,11 +5,11 @@ import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import test, { after } from 'node:test';
 import { loadAction, parseActionYaml, assembleContext } from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
-import { validateFrame, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
+import { validateFrame, validateJudgment, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import { compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
-import { factExecutionTrace, observeFrameFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
+import { factExecutionTrace, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { recordAcceptedAudit, run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
 import { auditEvent } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
@@ -80,24 +80,54 @@ test('every fact declaration binds to its executable registry contract', async (
     const trace = factExecutionTrace(definition);
     assert.match(trace.collector, /^\.openspec-kit\/lib\/.*#/);
     for (const key of ['implementation','selector','projector','validator','provenance','failure','freshness','applicability']) assert.ok(trace[key]);
-    for (const field of ['implementation','supplier','freshness','failure','applicability']) {
+    for (const field of ['implementation','supplier','source','limitation','valueContract','freshness','failure','applicability']) {
       const changed = { ...definition, [field]: `invalid-${field}` };
       assert.throws(() => validateFactDefinition(changed), /fact-implementation-invalid/);
     }
+    for (const [field, values] of Object.entries({ valueContract: catalog.facts.map(({ valueContract }) => valueContract), freshness: catalog.facts.map(({ freshness }) => freshness), failure: catalog.facts.map(({ failure }) => failure), applicability: catalog.facts.map(({ applicability }) => applicability) })) {
+      const supportedWrong = values.find((value) => value !== definition[field]);
+      if (supportedWrong) assert.throws(() => validateFactDefinition({ ...definition, [field]: supportedWrong }), /fact-implementation-invalid/);
+    }
   }
+  const root = await temporary('osgk-supplier-binding-'); await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
+  const catalogPath = join(root, '.openspec-kit/config/agent-actions/facts.yaml');
+  await writeFile(catalogPath, (await readFile(catalogPath, 'utf8')).replace('.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts', '.openspec-kit/lib/agent-action-runtime/facts.mjs#wrongCollector'));
+  await assert.rejects(loadAction(root), /unknown-fact-supplier/);
+});
+
+test('unsuccessful OpenSpec suppliers produce each fact declared typed failure', async () => {
+  const failed = (supplier) => ({ supplier, status: 1, value: null, raw: `${supplier} unavailable` });
+  const observations = await observeTargetFacts(resolve('.'), 'confirm-governed-frame', () => ({ preflight: failed('osgk-preflight'), status: failed('openspec-status'), apply: failed('openspec-apply-instructions') }));
+  assert.equal(observations.length, 6);
+  for (const observation of observations) { assert.equal(observation.value, null); assert.equal(observation.failureResult.kind, observation.failure); assert.ok(observation.failureResult.diagnostic.length); }
 });
 
 test('owner-readable action resolves exact full Governance context and explicit consumer facts', async () => {
   const loaded = await loadAction(resolve('.'));
   assert.equal(loaded.action.id, 'governance.confirm-frame');
   assert.deepEqual(loaded.catalog.baseSelection, loaded.action.facts);
-  assert.deepEqual(loaded.canonicalRules.map(({ id }) => id), ['governance.frame-definition','governance.frame-and-route']);
+  assert.deepEqual(loaded.canonicalRules.map(({ id }) => id), ['governance.frame-definition','governance.frame-and-route','governance.owner-overrides','governance.clear-communication']);
   assert.match(loaded.canonicalRules[0].text, /Understand the governed frame/);
   assert.match(loaded.canonicalRules[1].text, /### 6\. Determine what authority permits/);
   assert.match(loaded.canonicalRules[1].text, /### 9\. Continue or stop/);
+  const requiredCoreUnits = Array.from({ length: 10 }, (_, index) => `### ${index + 1}.`);
+  for (const unit of requiredCoreUnits) assert.equal(loaded.canonicalRules[1].text.split(unit).length - 1, 1);
+  assert.match(loaded.canonicalRules[2].text, /Apply exact owner overrides/);
+  assert.match(loaded.canonicalRules[3].text, /Clear communication/);
   const context = await assembleContext({ root: resolve('.'), observations: await observeFrameFacts(resolve('.')), priorRecord: null });
   assert.equal(context.complete, true); assert.deepEqual(context.sections.find(({ id }) => id === 'canonical-rules').value, loaded.canonicalRules);
   assert.equal((await import('node:crypto')).createHash('sha256').update(loaded.canonicalRules[0].text).digest('hex'), loaded.canonicalRules[0].sha256);
+});
+
+test('canonical instruction inventory refuses missing and duplicate units', async () => {
+  const missingRoot = await temporary('osgk-rule-missing-'); await cp('.openspec-kit', join(missingRoot, '.openspec-kit'), { recursive: true });
+  const governancePath = join(missingRoot, '.openspec-kit/GOVERNANCE.md');
+  await writeFile(governancePath, (await readFile(governancePath, 'utf8')).replace('### 6. Determine what authority permits', '### Six. Determine what authority permits'));
+  await assert.rejects(loadAction(missingRoot), /canonical-rule-inventory-invalid/);
+  const duplicateRoot = await temporary('osgk-rule-duplicate-'); await cp('.openspec-kit', join(duplicateRoot, '.openspec-kit'), { recursive: true });
+  const actionPath = join(duplicateRoot, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml');
+  await writeFile(actionPath, (await readFile(actionPath, 'utf8')).replace('  - governance.owner-overrides', '  - governance.frame-and-route\n  - governance.owner-overrides'));
+  await assert.rejects(loadAction(duplicateRoot), /canonical-rule-inventory-invalid/);
 });
 
 test('context identity changes when procedure or schema semantics change', async () => {
@@ -114,6 +144,18 @@ test('context identity changes when procedure or schema semantics change', async
   const schema = JSON.parse(await readFile(schemaPath, 'utf8')); schema.description = 'semantic revision'; await writeFile(schemaPath, JSON.stringify(schema));
   const changedSchema = await assembleContext({ root, observations: completeObservations, priorRecord: null });
   assert.notEqual(changedSchema.contextDigest, baseline.contextDigest);
+  await writeFile(schemaPath, await readFile('.openspec-kit/config/agent-actions/schemas/judgment.schema.json'));
+  const referencedPath = join(root, '.openspec-kit/config/agent-actions/schemas/authority.schema.json');
+  const referenced = JSON.parse(await readFile(referencedPath, 'utf8')); referenced.description = 'referenced semantic revision'; await writeFile(referencedPath, JSON.stringify(referenced));
+  assert.notEqual((await assembleContext({ root, observations: completeObservations, priorRecord: null })).contextDigest, baseline.contextDigest);
+});
+
+test('public judgment schema rejects forbidden fields and incorrect types', () => {
+  const valid = { classification: 'build-change', packet: { packet: 'p', path: '/p', bytes: 1, sha256: 'a', manifest: [], expectedMarker: 'm' }, sections: sectionDecisions(frame()), outcome: 'requalified', sourceRevision: 0, contextDigest: 'a'.repeat(64), rationale: 'complete judgment', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
+  assert.equal(validateJudgment(valid), valid);
+  const extra = structuredClone(valid); extra.sections[0].schemaForbiddenExtra = true; assert.throws(() => validateJudgment(extra), /judgment-schema-invalid/);
+  const typed = structuredClone(valid); typed.sections[0].rationale = 42; assert.throws(() => validateJudgment(typed), /judgment-schema-invalid/);
+  assert.throws(() => validateJudgment({ ...valid, rootExtra: true }), /judgment-schema-invalid/);
 });
 
 test('accepted-state audit failure is reported without retracting acceptance', async () => {
@@ -222,7 +264,9 @@ test('public submit binds context and preserves exact retry', async () => {
     const semantic = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(retrieval), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'No prior frame exists; reconstruct the complete frame.', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
     const resultPath = join(base, 'judgment.json'); await writeFile(resultPath, JSON.stringify(semantic));
     const args = ['submit','--expected-revision','0','--judgment',resultPath];
-    assert.equal((await runConfirmFrame(args, resolve('.'))).update.status, 'updated');
+    const accepted = await runConfirmFrame(args, resolve('.')); assert.equal(accepted.update.status, 'updated');
+    assert.equal(accepted.record.compatibility.trustedCheckpoint, 'a'.repeat(40));
+    assert.notEqual(accepted.record.compatibility.trustedCheckpoint, accepted.record.observations.find(({ definition }) => definition === 'git.head').value);
     assert.equal((await runConfirmFrame(args, resolve('.'))).update.status, 'exact-retry');
     semantic.sourceRevision = 1; semantic.contextDigest = context.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
     await assert.rejects(runConfirmFrame(['submit', ...args.slice(1).map((item) => item === '0' ? '1' : item)], resolve('.')), /confirmation-context-changed/);
@@ -242,18 +286,19 @@ test('packet delivery is always an exact private file and audit is persistent', 
     const context = await deliveredContext(direct); const common = { packet: packetDescriptor(direct), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'Current classification and sections were considered.', sessionStatus: status };
     const judgmentPath = join(base, 'journey.json');
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'operate' }));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /unsupported-submission-classification/);
+    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
     const unresolvedSections = sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved' } : item);
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'unresolved', sections: unresolvedSections, compatibility: compatibility() }));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /section-decisions-incomplete/);
+    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'unresolved', sections: sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved', rationale: 'Owner permission is unclear.', ownerDecision: 'Confirm whether execution is authorized.' } : item), compatibility: compatibility() }));
     const unresolved = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'));
     assert.equal(unresolved.status, 'unresolved'); assert.equal(unresolved.admitted, false); assert.equal(unresolved.acceptedRevision, 0); assert.equal(unresolved.unresolved[0].section, 'authority');
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()) }));
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /compatibility-reconsideration-required/);
-    const bad = { ...common, packet: { ...packetDescriptor(direct), bytes: direct.delivery.bytes + 1 }, classification: 'build-change' }; await writeFile(judgmentPath, JSON.stringify(bad));
+    const complete = { ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()), compatibility: compatibility(), contradictions: [] };
+    const bad = { ...complete, packet: { ...packetDescriptor(direct), bytes: direct.delivery.bytes + 1 } }; await writeFile(judgmentPath, JSON.stringify(bad));
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /packet-integrity-mismatch/);
-    const foreign = { ...common, packet: { ...packetDescriptor(direct), path: join(base, `${direct.delivery.packet}.packet`) }, classification: 'build-change' }; await writeFile(judgmentPath, JSON.stringify(foreign));
+    const foreign = { ...complete, packet: { ...packetDescriptor(direct), path: join(base, `${direct.delivery.packet}.packet`) } }; await writeFile(judgmentPath, JSON.stringify(foreign));
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /foreign-or-unissued-packet/);
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',join(base, 'missing.json')], resolve('.')), /ENOENT/);
     const auditRoot = join(base, `osgk-${process.getuid()}`, 'sessions', 'audit'); const files = await import('node:fs/promises').then(({ readdir }) => readdir(auditRoot)); assert.equal(files.length, 1); assert.doesNotMatch(await readFile(join(auditRoot, files[0]), 'utf8'), /rawPrompt|transcript/);

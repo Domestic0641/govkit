@@ -28,10 +28,42 @@ export function validateSessionStatus(value) {
   return value;
 }
 export function validateObservation(value) {
-  keys(value, ['schema','definition','value','supplier','source','freshness','failure','applicability','observedAt','dependencies','limitation'], 'observation-invalid');
+  keys(value, ['schema','definition','value','supplier','source','freshness','failure','applicability','observedAt','dependencies','limitation'], 'observation-invalid', ['failureResult']);
   if (value.schema !== 'osgk-observation/v1') fail('observation-invalid');
   for (const key of ['definition','supplier','source','freshness','failure','applicability','observedAt','limitation']) text(value[key], 'observation-invalid');
   object(value.dependencies, 'observation-invalid');
+  if ('failureResult' in value) {
+    keys(value.failureResult, ['kind','diagnostic'], 'observation-invalid');
+    if (!['unknown','blocker','unsupported','qualified-absence','conflict'].includes(value.failureResult.kind) || value.failureResult.kind !== value.failure || value.value !== null) fail('observation-invalid');
+  }
+  return value;
+}
+
+export function validateJudgment(value) {
+  keys(value, ['classification','packet','sections','outcome','sourceRevision','contextDigest','rationale','sessionStatus'], 'judgment-schema-invalid', ['frame','compatibility','contradictions']);
+  if (value.classification !== 'build-change' || !['inherited','requalified','unresolved'].includes(value.outcome) || !Number.isInteger(value.sourceRevision) || value.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(value.contextDigest)) fail('judgment-schema-invalid');
+  text(value.rationale, 'judgment-schema-invalid');
+  keys(value.packet, ['packet','path','bytes','sha256','manifest','expectedMarker'], 'judgment-schema-invalid', Object.keys(value.packet).filter((key) => !['packet','path','bytes','sha256','manifest','expectedMarker'].includes(key)));
+  if (!Array.isArray(value.sections) || value.sections.length !== 5) fail('judgment-schema-invalid');
+  const names = ['target','currentAction','authority','relationships','validity'];
+  if (new Set(value.sections.map(({ section }) => section)).size !== names.length) fail('judgment-schema-invalid');
+  for (const decision of value.sections) {
+    keys(decision, ['section','decision'], 'judgment-schema-invalid', ['rationale','ownerDecision','value']);
+    if (!names.includes(decision.section) || !['retain','replace','unresolved'].includes(decision.decision)) fail('judgment-schema-invalid');
+    if ('rationale' in decision) text(decision.rationale, 'judgment-schema-invalid');
+    if ('ownerDecision' in decision) text(decision.ownerDecision, 'judgment-schema-invalid');
+    if (decision.decision === 'retain' && !('rationale' in decision)) fail('judgment-schema-invalid');
+    if (decision.decision === 'replace' && !('value' in decision)) fail('judgment-schema-invalid');
+    if (decision.decision === 'unresolved' && (!('rationale' in decision) || !('ownerDecision' in decision))) fail('judgment-schema-invalid');
+  }
+  if ('frame' in value) validateFrame(value.frame);
+  if ('compatibility' in value) {
+    keys(value.compatibility, ['lifecycleGate','phase','mode','approvedScope','trustedCheckpoint','authorizedSequence'], 'judgment-schema-invalid');
+    for (const key of ['lifecycleGate','phase','approvedScope','trustedCheckpoint']) text(value.compatibility[key], 'judgment-schema-invalid');
+    if (!['prompt-driven','change-driven','roadmap-driven'].includes(value.compatibility.mode) || !Array.isArray(value.compatibility.authorizedSequence)) fail('judgment-schema-invalid');
+  }
+  validateSessionStatus(value.sessionStatus);
+  if ('contradictions' in value) strings(value.contradictions, 'judgment-schema-invalid');
   return value;
 }
 

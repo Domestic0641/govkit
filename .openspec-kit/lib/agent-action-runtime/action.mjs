@@ -1,8 +1,8 @@
 import { readFile, realpath } from 'node:fs/promises';
-import { resolve, relative, isAbsolute } from 'node:path';
+import { dirname, resolve, relative, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
-import { validateFactDefinition, validateFactValue } from './facts.mjs';
+import { validateFactDefinition, validateFactValue, supplierImplementations } from './facts.mjs';
 
 const ACTION_KEYS = new Set(['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes']);
 const LIST_KEYS = new Set(['facts','rules','contextOrder','permittedEffects','procedure','frameSections','decisionModes']);
@@ -12,6 +12,24 @@ const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonic
 const FRESHNESS = new Set(['session-binding','every-confirmation','head-bound','invocation']);
 const FAILURES = new Set(['unknown','blocker','unsupported','qualified-absence','conflict']);
 const APPLICABILITY = new Set(['always','openspec-target','openspec-change']);
+const REQUIRED_RULES = ['governance.frame-definition','governance.frame-and-route','governance.owner-overrides','governance.clear-communication'];
+const REQUIRED_CORE_UNITS = Array.from({ length: 10 }, (_, index) => `### ${index + 1}.`);
+
+async function localSchemaClosure(root, entryPaths) {
+  const pending = [...entryPaths]; const result = {};
+  while (pending.length) {
+    const schemaPath = pending.shift();
+    if (result[schemaPath]) continue;
+    const bytes = await readFile(await containedFile(root, schemaPath), 'utf8');
+    const schema = JSON.parse(bytes); result[schemaPath] = { path: schemaPath, sha256: createHash('sha256').update(bytes).digest('hex') };
+    const refs = JSON.stringify(schema).match(/[^"\\]+\.schema\.json/g) ?? [];
+    for (const ref of refs) {
+      if (ref.includes('/') || ref.includes('\\')) throw new Error('unsupported-schema-reference');
+      pending.push(`${dirname(schemaPath)}/${ref}`.replaceAll('\\', '/'));
+    }
+  }
+  return Object.fromEntries(Object.entries(result).sort(([left], [right]) => left.localeCompare(right)));
+}
 
 function parseScalar(value) { return value.trim(); }
 export function parseActionYaml(text) {
@@ -54,7 +72,7 @@ export async function loadAction(root, id = 'governance.confirm-frame') {
   if (factIds.size !== catalog.facts.length) throw new Error('duplicate-fact-identity');
   for (const definition of catalog.facts) {
     for (const key of ['id','implementation','valueContract','supplier','source','freshness','failure','applicability','limitation']) if (typeof definition[key] !== 'string' || !definition[key]) throw new Error(`fact-definition-incomplete:${definition.id ?? 'unknown'}:${key}`);
-    if (!SUPPLIERS.has(definition.supplier) || typeof catalog.supplierImplementations?.[definition.supplier] !== 'string') throw new Error(`unknown-fact-supplier:${definition.id}:${definition.supplier}`);
+    if (!SUPPLIERS.has(definition.supplier) || catalog.supplierImplementations?.[definition.supplier] !== supplierImplementations[definition.supplier]) throw new Error(`unknown-fact-supplier:${definition.id}:${definition.supplier}`);
     if (!VALUE_CONTRACTS.has(definition.valueContract)) throw new Error(`unsupported-fact-value-contract:${definition.id}`);
     if (!FRESHNESS.has(definition.freshness)) throw new Error(`unsupported-fact-freshness:${definition.id}`);
     if (!FAILURES.has(definition.failure)) throw new Error(`unsupported-fact-failure:${definition.id}`);
@@ -63,14 +81,16 @@ export async function loadAction(root, id = 'governance.confirm-frame') {
   }
   if (catalog.schema !== 'osgk-fact-catalog/v1' || !Array.isArray(catalog.baseSelection) || action.facts.some((fact) => !factIds.has(fact) || !catalog.baseSelection.includes(fact))) throw new Error('unknown-or-inapplicable-fact');
   const ruleMap = new Map(rules.rules.map((rule) => [rule.id, rule]));
+  if (ruleMap.size !== rules.rules.length || new Set(action.rules).size !== action.rules.length || JSON.stringify(action.rules) !== JSON.stringify(REQUIRED_RULES)) throw new Error('canonical-rule-inventory-invalid');
   const canonicalRules = [];
   for (const id2 of action.rules) {
     const rule = ruleMap.get(id2); if (!rule) throw new Error('unknown-canonical-rule');
     const sourcePath = await containedFile(root, rule.path); const content = await readFile(sourcePath, 'utf8');
-    if (!rule.applicability || !rule.endAnchor || !content.includes(rule.anchor) || !content.includes(rule.endAnchor)) throw new Error('canonical-rule-anchor-missing');
-    const start = content.indexOf(rule.anchor); const end = content.indexOf(rule.endAnchor, start + rule.anchor.length);
+    if (!rule.applicability || !rule.endAnchor || !content.includes(rule.anchor) || (rule.endAnchor !== 'EOF' && !content.includes(rule.endAnchor))) throw new Error('canonical-rule-anchor-missing');
+    const start = content.indexOf(rule.anchor); const end = rule.endAnchor === 'EOF' ? content.length : content.indexOf(rule.endAnchor, start + rule.anchor.length);
     if (end <= start) throw new Error('canonical-rule-boundary-invalid');
     const text = content.slice(start, end).trim();
+    if (id2 === 'governance.frame-and-route' && REQUIRED_CORE_UNITS.some((unit) => text.split(unit).length !== 2)) throw new Error('canonical-rule-inventory-invalid');
     canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, endAnchor: rule.endAnchor, sha256: createHash('sha256').update(text).digest('hex'), text });
   }
   return { action, catalog, canonicalRules, source: await realpath(path) };
@@ -84,11 +104,13 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   for (const observation of observations) {
     const definition = definitions.get(observation.definition);
     if (!definition || observation.supplier !== definition.supplier || observation.source !== definition.source || observation.freshness !== definition.freshness || observation.failure !== definition.failure || observation.applicability !== definition.applicability || observation.limitation !== definition.limitation) throw new Error('observation-provenance-mismatch');
-    validateFactValue(observation.definition, observation.value);
+    if (observation.failureResult) {
+      if (observation.value !== null || observation.failureResult.kind !== definition.failure) throw new Error('observation-failure-mismatch');
+    } else validateFactValue(observation.definition, observation.value);
   }
   const submission = { interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: loaded.action.frameSections, decisions: loaded.action.decisionModes };
-  const schemaPaths = { input: '.openspec-kit/config/agent-actions/schemas/record.schema.json', result: '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json', judgment: '.openspec-kit/config/agent-actions/schemas/judgment.schema.json' };
-  const contractSchemas = Object.fromEntries(await Promise.all(Object.entries(schemaPaths).map(async ([name, schemaPath]) => { const bytes = await readFile(await containedFile(root, schemaPath), 'utf8'); return [name, { path: schemaPath, sha256: createHash('sha256').update(bytes).digest('hex') }]; })));
+  const schemaPaths = ['.openspec-kit/config/agent-actions/schemas/record.schema.json', '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json', '.openspec-kit/config/agent-actions/schemas/judgment.schema.json'];
+  const contractSchemas = await localSchemaClosure(root, schemaPaths);
   const boundSubmission = { ...submission, schemas: contractSchemas };
   const values = { procedure: loaded.action.procedure, action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules, submission: boundSubmission };
   const order = ['procedure', ...loaded.action.contextOrder, 'submission'];

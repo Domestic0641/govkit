@@ -26,7 +26,7 @@ frame:
       - action: "change-review"
         retainedGate: true
   currentAction:
-    id: "change-review"
+    id: "change-execute"
     status: "complete"
   relationships:
     - kind: "roadmap"
@@ -46,6 +46,8 @@ frame:
         value: "7f6828208f27171176fbdcd96a8fc70a2572a512"
       - kind: "externally-reviewed-delivery"
         value: "54718001c6ff74600b9ccad0e900d5b5dc55667a"
+      - kind: "correction-source-review"
+        value: "8b2b65d3c0af47afdc86086404039ac12d47c775"
       - kind: "source-review"
         value: "6725ca91711a32ae964d7bff92c4c5b789dda5da"
       - kind: "branch"

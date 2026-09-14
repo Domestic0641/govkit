@@ -10,3 +10,13 @@ rules:
     anchor: "## Establish the frame once and process later messages within it"
     endAnchor: "## Apply exact owner overrides"
     applicability: always
+  - id: governance.owner-overrides
+    path: .openspec-kit/GOVERNANCE.md
+    anchor: "## Apply exact owner overrides"
+    endAnchor: "## Use shared standards"
+    applicability: owner-override-triggered
+  - id: governance.clear-communication
+    path: .openspec-kit/GOVERNANCE.md
+    anchor: "## Clear communication"
+    endAnchor: EOF
+    applicability: substantial-communication-triggered

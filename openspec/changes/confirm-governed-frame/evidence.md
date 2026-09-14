@@ -1155,3 +1155,56 @@ tasks and dependent proof, implement the admitted corrections, and return to
 the originating Change Review. This approval creates no Human Acceptance,
 completion, archive, publication, roadmap advancement, or restoration of the
 ordinary confirmed-frame path.
+
+## ECR-01–ECR-06 correction execution
+
+The approved correction is implemented as a successor to review checkpoint
+`8b2b65d3c0af47afdc86086404039ac12d47c775`. It preserves the stable reviewed
+plan and Item 1 architecture.
+
+- **ECR-01:** Each of the 14 registry entries now binds its exact supplier,
+  implementation path, value contract, source, limitation, freshness, failure,
+  applicability, collector, selector, projector, validator, and provenance
+  behavior. Catalog supplier paths must equal the registered collector.
+  Target-fact selection comes from the returned registry observations rather
+  than a second CLI list. Failed OpenSpec commands invoke the selected fact's
+  failure handler and return its typed failure. Focused checks replace every
+  declaration field with invalid values and supported-but-wrong alternatives,
+  change a supplier path to another nonempty path, and exercise all six target
+  facts under failed supplier results.
+- **ECR-02:** One public-boundary validator now checks exact root and section
+  fields, types, required values, conditional retain/replace/unresolved fields,
+  compatibility shape, session status, and contradictions before packet or
+  semantic processing. Focused negative cases cover numeric rationale and
+  unknown root/section properties. Existing invalid and unresolved journey
+  cases now fail at this public schema boundary before session mutation.
+- **ECR-03:** Accepted compatibility preserves the judgment's explicitly
+  qualified `trustedCheckpoint`; only approved scope and authority sequence are
+  mechanically projected. Fresh `git.head` remains an observation used for
+  drift detection. The public journey test proves a prior trusted checkpoint
+  remains distinct when observed HEAD differs, and the guide now asks for the
+  qualified checkpoint rather than observed HEAD.
+- **ECR-04:** Context identity now contains a deterministic, path-sorted digest
+  closure of the three admitted public schemas and every finite local schema
+  reached through their `$ref` dependencies. Unsafe or missing references fail
+  assembly. A referenced-only `authority.schema.json` change alters context
+  identity while observations remain equivalent.
+- **ECR-05:** The action selects four bounded canonical units: frame definition,
+  the complete numbered route, conditional owner overrides, and conditional
+  clear communication. Runtime validation requires that exact unique inventory
+  and exactly one occurrence of each numbered core unit. Focused checks reject
+  a missing numbered unit and a duplicated rule identity.
+
+The materially revised runtime guide received a same-context rewrite: its fact
+paragraph now states exact per-fact binding and typed failure behavior; its
+context paragraph names bounded conditional rules and schema closure; and its
+compatibility passage separates trusted checkpoint from observed HEAD. The
+rewrite preserves command shapes, authority, fallback, privacy, recovery, and
+Human Acceptance boundaries.
+
+Focused runtime/catalog checks pass 31/31. The structural suite passes 19/19.
+The complete integration inventory passes 112/112. Strict OpenSpec validation,
+generated-catalog stability, and whitespace checks pass. These results support
+the corrected AE1, AE2, and AE4 contracts within their named conditions; AE3
+and AE5 retain their earlier scoped evidence. HA1–HA3 remain pending and no
+ordinary confirmed-frame restoration is inferred.

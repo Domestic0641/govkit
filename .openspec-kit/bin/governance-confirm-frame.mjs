@@ -8,7 +8,7 @@ import { assembleContext } from '../lib/agent-action-runtime/action.mjs';
 import { observeFrameFacts, observeTargetFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
 import { compareAndSwapSession, retrieveSession } from '../lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter } from '../lib/agent-action-runtime/render.mjs';
-import { validateResult } from '../lib/agent-action-runtime/contracts.mjs';
+import { validateJudgment, validateResult } from '../lib/agent-action-runtime/contracts.mjs';
 import { writeSnapshot } from '../lib/agent-action-runtime/snapshot.mjs';
 import { auditEvent, deliverPacket, preservePacket, verifyPacket } from '../lib/agent-action-runtime/packet.mjs';
 
@@ -37,7 +37,7 @@ export async function recordAcceptedAudit({ response, currentBinding, correlatio
 }
 
 async function runCore(args = process.argv.slice(2), root = process.cwd(), correlation = randomUUID()) {
-  const operation = args[0]; const baseObservations = await observeFrameFacts(root); const currentBinding = binding(baseObservations); const change = args.includes('--change') ? value(args, '--change') : null; const targetFacts = change ? ['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress'] : []; const observations = [...baseObservations, ...await observeTargetFacts(root, change)];
+  const operation = args[0]; const baseObservations = await observeFrameFacts(root); const currentBinding = binding(baseObservations); const change = args.includes('--change') ? value(args, '--change') : null; const observedTargetFacts = await observeTargetFacts(root, change); const targetFacts = observedTargetFacts.map(({ definition }) => definition); const observations = [...baseObservations, ...observedTargetFacts];
   if (operation === 'retrieve') {
     const session = await retrieveSession(currentBinding); const context = await assembleContext({ root, priorRecord: session.record, observations, targetFacts }); const packet = await preservePacket(currentBinding, context); const delivery = deliverPacket(packet, context);
     const previousHead = session.record?.observations?.find(({ definition }) => definition === 'git.head')?.value;
@@ -51,25 +51,25 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
   if (operation === 'submit') {
     const judgment = await inputDocument(args, '--judgment'); const expectedRevision = Number(value(args, '--expected-revision'));
     await auditEvent(currentBinding, { event: 'judgment-attempt', correlation, projectRoot: root, packet: judgment.packet?.packet ?? null, sourceRevision: judgment.sourceRevision ?? null, classification: judgment.classification ?? null, rationale: judgment.rationale ?? null });
-    if (judgment.classification !== 'build-change') throw Object.assign(new Error('unsupported-submission-classification'), { code: 'unsupported-submission-classification' });
-    const judgmentKeys = new Set(['classification','packet','sections','outcome','sourceRevision','contextDigest','rationale','frame','compatibility','sessionStatus','contradictions']);
-    if (!Object.keys(judgment).every((key) => judgmentKeys.has(key))) throw Object.assign(new Error('judgment-unknown-field'), { code: 'judgment-unknown-field' });
+    validateJudgment(judgment);
     const issuedPacket = await verifyPacket(judgment.packet, currentBinding); await auditEvent(currentBinding, { event: 'packet-verified', correlation, projectRoot: root, packet: judgment.packet.packet });
     const prior = await retrieveSession(currentBinding);
     const sectionNames = ['target','currentAction','authority','relationships','validity']; const decisions = judgment.sections ?? [];
     if (decisions.length !== sectionNames.length || new Set(decisions.map(({ section }) => section)).size !== sectionNames.length || decisions.some(({ section, decision, rationale, ownerDecision, value: replacement }) => !sectionNames.includes(section) || !['retain','replace','unresolved'].includes(decision) || (decision === 'retain' && (!rationale || !prior.record?.frame?.[section])) || (decision === 'replace' && replacement === undefined) || (decision === 'unresolved' && (!rationale || !ownerDecision)))) throw Object.assign(new Error('section-decisions-incomplete'), { code: 'section-decisions-incomplete' });
     if (decisions.some(({ decision }) => decision === 'unresolved')) {
+      if (judgment.outcome !== 'unresolved') throw Object.assign(new Error('unresolved-outcome-required'), { code: 'unresolved-outcome-required' });
       const unresolved = decisions.filter(({ decision }) => decision === 'unresolved').map(({ section, rationale, ownerDecision }) => ({ section, reason: rationale, ownerDecision }));
       const response = { schema: 'osgk-frame-confirmation-submission/v1', status: 'unresolved', admitted: false, acceptedRevision: prior.record?.revision ?? 0, unresolved, permittedContinuation: 'Read-only work that does not rely on the unresolved meaning.' };
       await auditEvent(currentBinding, { event: 'unresolved-result', correlation, projectRoot: root, acceptedRevision: response.acceptedRevision, unresolved });
       await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'unresolved' }); return response;
     }
+    if (judgment.outcome === 'unresolved') throw Object.assign(new Error('unresolved-sections-required'), { code: 'unresolved-sections-required' });
     const resultingFrame = { schema: 'osgk-governed-frame/v1', ...Object.fromEntries(decisions.map(({ section, decision, value: replacement }) => [section, decision === 'retain' ? prior.record.frame[section] : replacement])) };
     if (!judgment.rationale || !resultingFrame) throw Object.assign(new Error('judgment-incomplete'), { code: 'judgment-incomplete' });
     const result = validateResult({ schema: 'osgk-frame-confirmation-result/v1', outcome: judgment.outcome, source: 'agent-judgment', sourceRevision: judgment.sourceRevision, contextDigest: judgment.contextDigest, resultingFrame, contradictions: judgment.contradictions ?? [] });
     if (result.sourceRevision !== expectedRevision) throw Object.assign(new Error('confirmation-source-revision-mismatch'), { code: 'confirmation-source-revision-mismatch' });
     if (!judgment.compatibility) throw Object.assign(new Error('compatibility-reconsideration-required'), { code: 'compatibility-reconsideration-required' });
-    const compatibility = { ...judgment.compatibility, approvedScope: resultingFrame.authority.scope.join('; '), trustedCheckpoint: observationValue(observations, 'git.head'), authorizedSequence: resultingFrame.authority.sequence }; const sessionStatus = judgment.sessionStatus;
+    const compatibility = { ...judgment.compatibility, approvedScope: resultingFrame.authority.scope.join('; '), authorizedSequence: resultingFrame.authority.sequence }; const sessionStatus = judgment.sessionStatus;
     const replay = prior.record?.revision === expectedRevision + 1 && JSON.stringify(prior.record.semanticResult) === JSON.stringify(result) && JSON.stringify(prior.record.compatibility) === JSON.stringify(compatibility) && JSON.stringify(prior.record.sessionStatus) === JSON.stringify(sessionStatus);
     if (replay) {
       const renderedHistorical = renderConfirmationHeader({ result: prior.record.semanticResult, observations: prior.record.observations });

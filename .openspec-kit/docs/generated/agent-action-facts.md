@@ -27,9 +27,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.provenance`
 - Source: git rev-parse --show-toplevel
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.freshness:session-binding`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.failure:unknown`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.freshnessHandler:session-binding`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.failureHandler:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.selector:always`
 - Limitation: Identifies a repository; it does not establish authority or readiness.
 
 ### `worktree.identity`
@@ -43,9 +43,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.provenance`
 - Source: realpath(repository root)
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.freshness:session-binding`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.failure:blocker`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.freshnessHandler:session-binding`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.failureHandler:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.selector:always`
 - Limitation: Identifies the canonical worktree only.
 
 ### `git.branch`
@@ -59,9 +59,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.provenance`
 - Source: git branch --show-current
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.freshness:every-confirmation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.failure:unknown`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.freshnessHandler:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.failureHandler:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.selector:always`
 - Limitation: Branch identity does not activate a phase.
 
 ### `git.head`
@@ -75,9 +75,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.provenance`
 - Source: git rev-parse HEAD
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.freshness:every-confirmation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.failure:blocker`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.freshnessHandler:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.failureHandler:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.selector:always`
 - Limitation: Observed HEAD is distinct from the trusted checkpoint.
 
 ### `git.changes`
@@ -91,9 +91,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.provenance`
 - Source: git status --porcelain=v1 --untracked-files=all
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.freshness:every-confirmation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.failure:blocker`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.freshnessHandler:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.failureHandler:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.selector:always`
 - Limitation: Dirt requires semantic attribution; presence alone proves no authority.
 
 ### `runtime.codex-paseo`
@@ -107,9 +107,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.provenance`
 - Source: CODEX_THREAD_ID and PASEO_AGENT_ID
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.freshness:every-confirmation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.failure:unsupported`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.freshnessHandler:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.failureHandler:unsupported`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.selector:always`
 - Limitation: Environment bindings identify only the supported development adapter.
 
 ### `session.binding`
@@ -123,9 +123,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.provenance`
 - Source: current user, repository, worktree, Codex thread, Paseo agent
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.freshness:every-confirmation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.failure:blocker`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.freshnessHandler:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.failureHandler:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.selector:always`
 - Limitation: A matching binding permits lookup, not inheritance or authority.
 
 ### `checkpoint.frame`
@@ -139,9 +139,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.provenance`
 - Source: git show observed HEAD root governed-frame snapshot
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.freshness:head-bound`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.failure:qualified-absence`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.applicability:always`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.freshnessHandler:head-bound`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.failureHandler:qualified-absence`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.selector:always`
 - Limitation: File presence associates committed content only; it authenticates no governed event.
 
 ### `openspec.runtime`
@@ -155,9 +155,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.provenance`
 - Source: OpenSpec compatibility preflight
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.freshness:invocation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.failure:unknown`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.applicability:openspec-target`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.freshnessHandler:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.failureHandler:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.selector:openspec-target`
 - Limitation: Runtime identity does not establish plan quality.
 
 ### `openspec.health`
@@ -171,9 +171,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.provenance`
 - Source: OpenSpec Doctor
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.freshness:invocation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.failure:blocker`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.applicability:openspec-target`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.freshnessHandler:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.failureHandler:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.selector:openspec-target`
 - Limitation: Health does not establish readiness.
 
 ### `openspec.schema`
@@ -187,9 +187,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.provenance`
 - Source: OpenSpec schema diagnostics
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.freshness:invocation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.failure:conflict`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.applicability:openspec-target`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.freshnessHandler:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.failureHandler:conflict`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.selector:openspec-target`
 - Limitation: Schema identity does not establish plan quality.
 
 ### `change.identity`
@@ -203,9 +203,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.provenance`
 - Source: Status and Apply Instructions
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.freshness:invocation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.failure:conflict`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.applicability:openspec-change`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.freshnessHandler:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.failureHandler:conflict`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.selector:openspec-change`
 - Limitation: Identity agreement grants no authority.
 
 ### `plan.artifacts`
@@ -219,9 +219,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.provenance`
 - Source: Status artifact inventory
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.freshness:invocation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.failure:unknown`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.applicability:openspec-change`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.freshnessHandler:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.failureHandler:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.selector:openspec-change`
 - Limitation: Artifact presence is structural only.
 
 ### `plan.progress`
@@ -235,7 +235,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.provenance`
 - Source: Apply task progress
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.freshness:invocation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.failure:unknown`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.applicability:openspec-change`
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.freshnessHandler:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.failureHandler:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.selector:openspec-change`
 - Limitation: Task state is not proof review or acceptance.

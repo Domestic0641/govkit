@@ -49,11 +49,13 @@ validation rejection, accepted or unresolved result, command exit, recovery,
 retry, and rendering events; it is evidence for inspection, never authority.
 
 The fact catalog and generated reference trace every fact name through its
-registered collector, selector, projector, validator, provenance, failure,
-freshness, and applicability handlers. Startup rejects a fact whose declaration
-does not match that finite executable registry. `applicability` selects base facts and additional
-OpenSpec-target facts; unavailable selected values remain unknown under their
-declared failure contract.
+exact registered collector, selector, projector, validator, provenance,
+failure, freshness, and applicability contract. Startup rejects even another
+supported value when it is not the value registered for that fact, and rejects
+a supplier implementation path that differs from the collector. Applicability
+selects base facts and additional OpenSpec-target facts from the registry;
+unsuccessful selected suppliers produce the fact's declared typed failure
+instead of inferred semantic state.
 
 For an OpenSpec change, add `--change <name>` so the base repository/session
 observations are extended only with applicable change facts from their existing
@@ -63,8 +65,12 @@ The command starts with a short procedure: interpret the newest owner message
 already present in the conversation, inspect every declared packet section,
 make an explicit frame judgment, and ask the owner when uncertainty changes
 permission. The packet then supplies the prior frame, current facts, canonical
-rule identities, and one submission contract. Structural facts never decide
-authority, readiness, or inheritance.
+rule identities, and one submission contract. Its bounded Governance units
+include the complete numbered frame procedure plus conditional owner-override
+and clear-communication rules. The submission identity binds the deterministic
+closure of every local schema referenced by its public record, result, and
+judgment schemas. Structural facts never decide authority, readiness, or
+inheritance.
 
 Every exact packet is written atomically inside the private session boundary.
 The response returns only its bound file descriptor, ordered manifest,
@@ -74,10 +80,10 @@ file before judgment. Direct packet output and size thresholds are retired.
 Submit one JSON judgment through standard input or `--judgment <path>`.
 Inheritance requires a whole-frame applicability rationale; requalification
 supplies a complete affected frame, never a permissive patch. The response
-requires an explicit compatibility projection on every submission, then
-derives approved scope, trusted HEAD, and authorized sequence from the accepted
-frame and fresh observations so predecessor projections cannot survive a
-semantic change silently. The response
+requires an explicit compatibility projection on every submission. It derives
+approved scope and authorized sequence from the accepted frame, but preserves
+the explicitly qualified trusted checkpoint. Fresh observed HEAD detects
+agreement or drift; it never establishes checkpoint trust. The response
 starts with the accepted revision and a recovery instruction. `recover
 --revision <n>` returns that historical result and deterministic historical
 rendering without applying the judgment again. It also reports fresh
@@ -104,7 +110,7 @@ and replace the illustrative frame identities with current qualified values:
   "sourceRevision": 0,
   "contextDigest": "<retrieved context digest>",
   "rationale": "Why this whole judgment is current",
-  "compatibility": { "lifecycleGate": "<gate>", "phase": "<phase>", "mode": "change-driven", "approvedScope": "<reconsidered scope>", "trustedCheckpoint": "<observed HEAD>", "authorizedSequence": [] },
+  "compatibility": { "lifecycleGate": "<gate>", "phase": "<phase>", "mode": "change-driven", "approvedScope": "<reconsidered scope>", "trustedCheckpoint": "<qualified trusted checkpoint>", "authorizedSequence": [] },
   "sessionStatus": { "outstandingDecisions": [], "blockers": [], "recommendedNextAction": "<next action>", "controlReturnReason": "<reason>" },
   "contradictions": []
 }

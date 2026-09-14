@@ -116,3 +116,17 @@ it actually satisfies.
 - [x] 9.14 ER-14 — Prepare one reconciled delivery evidence account covering the whole Item 1 contract and cumulative owner feedback. Identify invalidated assumptions and preserved proof for subsequent independent Change Review. This task does not perform that review or add a workflow engine, host integration, permanent store or Pi implementation.
 - [x] 9.15 Implement and document the reusable full-Governance fallback in its canonical owner and thin consumers. Record affected scope, reliable sources, activation reason and restoration condition across turns and handoffs. Verify activation without the affected mechanism, including fallback changes, safe defaults, owner precedence, malformed configuration, checkpoint fallback and explicit restoration.
 - [x] 9.16 Recheck affected packaging and schema/runtime interactions, integrate focused counterexamples, and prepare the complete public journey evidence under AE1–AE5. Keep independent review and owner acceptance with their lifecycle owners; preserve the execution pause until the owner resumes it.
+
+## 10. Correct ECR-01–ECR-06 after external Stage 1
+
+The completed markers above preserve the narrower work and historical results
+delivered at `54718001`. The tasks below reopen the contradicted portions of
+those composite obligations and supersede their blanket completion only for
+the named ECR findings.
+
+- [x] 10.1 ECR-01 — Bind each fact to its exact supplier implementation, value contract, freshness, failure, applicability, collector, selector, projector, validator, and provenance behavior; derive target selection from that registry and prove unsuccessful suppliers plus invalid and supported-but-wrong declarations.
+- [x] 10.2 ECR-02 — Validate complete submitted judgments against the public schema contract before semantic processing, including types, conditional requirements, unknown root/section fields, and unchanged state on rejection.
+- [x] 10.3 ECR-03 — Preserve the explicitly qualified trusted checkpoint separately from observed HEAD, use HEAD only for drift/agreement, align guidance, and prove retained and newly qualified checkpoint cases.
+- [x] 10.4 ECR-04 — Bind the deterministic local schema-reference closure into packet identity and prove that a referenced-only schema change invalidates an issued packet.
+- [x] 10.5 ECR-05 — Include bounded conditional owner-override and clear-communication units, independently inventory all ten core procedure units and triggered identities, and prove missing or duplicate units fail.
+- [x] 10.6 ECR-06 — Reconcile AE1–AE5 and affected composite task claims, preserve unaffected evidence, run only invalidated focused/shared checks, and keep HA1–HA3 closed pending stable independent review.
