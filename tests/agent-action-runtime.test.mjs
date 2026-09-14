@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, mkdir, readFile, readdir, rm, stat, symlink, writeFile } from 'node:fs/promises';
+import { chmod, cp, lstat, mkdtemp, mkdir, readFile, readlink, readdir, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -7,12 +7,12 @@ import { createRequire } from 'node:module';
 import test, { after } from 'node:test';
 import { loadAction, parseActionYaml, assembleContext } from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import { validateFrame, validateJudgment, validatePublicSchemaValue, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
-import { compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
+import { bindingKey, compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot, sessionPath } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
 import { factExecutionTrace, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { recordAcceptedAudit, recordSnapshotAudit, run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
-import { auditEvent } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
+import { auditEvent, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { atomicPrivateWrite, privateDirectory, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
@@ -333,6 +333,96 @@ test('filesystem containment rejects symlink ancestors before creation or chmod'
   const snapshot = { schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [] };
   await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/);
   assert.deepEqual(await readdir(snapshotOutside), []);
+});
+
+test('filesystem boundaries reject writable ancestors and normalize only safe private modes', async () => {
+  const root = await temporary('osgk-boundary-policy-');
+  const groupWritable = join(root, 'group-writable'); await mkdir(groupWritable); await chmod(groupWritable, 0o720);
+  await assert.rejects(privateDirectory(join(groupWritable, 'child')), /unsafe-directory-path/);
+  await assert.rejects(stat(join(groupWritable, 'child')), /ENOENT/);
+  const otherWritable = join(root, 'other-writable'); await mkdir(otherWritable); await chmod(otherWritable, 0o702);
+  await assert.rejects(privateDirectory(join(otherWritable, 'child')), /unsafe-directory-path/);
+  const shared = join(root, 'shared'); await mkdir(shared); await chmod(shared, 0o1777);
+  assert.equal((await privateDirectory(join(shared, 'private'))), join(shared, 'private'));
+  const narrowDirectory = join(root, 'narrow-directory'); await mkdir(narrowDirectory, { mode: 0o500 });
+  await privateDirectory(narrowDirectory); assert.equal((await stat(narrowDirectory)).mode & 0o777, 0o700);
+  const narrowFile = join(narrowDirectory, 'narrow-file'); await writeFile(narrowFile, 'safe', { mode: 0o400 });
+  await privateFile(narrowFile); assert.equal((await stat(narrowFile)).mode & 0o777, 0o600);
+  const exposedFile = join(narrowDirectory, 'exposed-file'); await writeFile(exposedFile, 'unchanged', { mode: 0o640 });
+  await assert.rejects(privateFile(exposedFile), /unsafe-file/);
+  assert.equal((await stat(exposedFile)).mode & 0o777, 0o640); assert.equal(await readFile(exposedFile, 'utf8'), 'unchanged');
+  const wrongType = join(narrowDirectory, 'wrong-type'); await mkdir(wrongType, { mode: 0o700 });
+  await assert.rejects(privateFile(wrongType), /unsafe-file/);
+});
+
+test('private atomic replacement preserves foreign temporary entries', async () => {
+  const root = await temporary('osgk-private-temporary-'); await privateDirectory(root);
+  const target = join(root, 'record'); const originalNow = Date.now; const stamp = 1700000000000; Date.now = () => stamp;
+  const tempPath = `${target}.${process.pid}.${stamp}.tmp`;
+  try {
+    await writeFile(tempPath, 'foreign', { mode: 0o600 }); const before = await lstat(tempPath);
+    await assert.rejects(atomicPrivateWrite(root, target, 'new'), /EEXIST/);
+    assert.equal(await readFile(tempPath, 'utf8'), 'foreign'); assert.equal((await lstat(tempPath)).ino, before.ino);
+    await rm(tempPath); const outside = join(root, 'outside'); await writeFile(outside, 'outside', { mode: 0o600 }); await symlink(outside, tempPath);
+    await assert.rejects(atomicPrivateWrite(root, target, 'new'), /EEXIST/);
+    assert.equal(await readlink(tempPath), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
+    await rm(tempPath); await atomicPrivateWrite(root, target, 'new');
+    assert.equal(await readFile(target, 'utf8'), 'new'); await assert.rejects(stat(tempPath), /ENOENT/);
+  } finally { Date.now = originalNow; }
+});
+
+test('packet verification is read-only for missing storage and rejects unsafe final targets', async () => {
+  const base = await temporary('osgk-packet-boundary-'); const env = { XDG_RUNTIME_DIR: base };
+  const binding = { user: '1', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread', paseoAgent: 'agent' };
+  const identity = 'a'.repeat(64); const packetRoot = join(runtimeRoot(env), 'packets', bindingKey(binding)); const path = join(packetRoot, `${identity}.packet`);
+  const descriptor = { packet: identity, path, bytes: 1, sha256: identity, manifest: [], expectedMarker: 'END' };
+  await assert.rejects(verifyPacket(descriptor, binding, env), /ENOENT/);
+  await assert.rejects(stat(runtimeRoot(env)), /ENOENT/);
+  await privateDirectory(packetRoot); const outside = join(base, 'outside'); await writeFile(outside, 'outside', { mode: 0o600 }); await symlink(outside, path);
+  await assert.rejects(verifyPacket(descriptor, binding, env), /unsafe-file/);
+  assert.equal(await readlink(path), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
+  await rm(path); await mkdir(path, { mode: 0o700 }); await assert.rejects(verifyPacket(descriptor, binding, env), /unsafe-file/);
+});
+
+test('session lock ownership preserves foreign entries and cleans acquired locks', async () => {
+  const base = await temporary('osgk-lock-boundary-'); const env = { XDG_RUNTIME_DIR: base };
+  const binding = { user: '1', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread', paseoAgent: 'agent' };
+  const record = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: compatibility(), observations, semanticResult: result(), sessionStatus: status };
+  const path = sessionPath(binding, env); await privateDirectory(resolve(path, '..')); const lock = `${path}.lock`;
+  await writeFile(lock, 'foreign', { mode: 0o600 }); await assert.rejects(compareAndSwapSession({ binding, expectedRevision: 0, record, env }), /session-update-in-progress/); assert.equal(await readFile(lock, 'utf8'), 'foreign');
+  await rm(lock); const outside = join(base, 'outside'); await writeFile(outside, 'outside', { mode: 0o600 }); await symlink(outside, lock);
+  await assert.rejects(compareAndSwapSession({ binding, expectedRevision: 0, record, env }), /session-update-in-progress/); assert.equal(await readlink(lock), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
+  await rm(lock); await compareAndSwapSession({ binding, expectedRevision: 0, record, env }); await assert.rejects(stat(lock), /ENOENT/);
+  const next = structuredClone(record); next.revision = 2; next.semanticResult.sourceRevision = 1; await assert.rejects(compareAndSwapSession({ binding, expectedRevision: 0, record: next, env }), /stale-session-revision/);
+  await assert.rejects(stat(lock), /ENOENT/); assert.equal((await retrieveSession(binding, env)).record.revision, 1);
+});
+
+test('packet and audit consumers preserve final-target safety contracts', async () => {
+  const base = await temporary('osgk-consumer-boundary-'); const env = { XDG_RUNTIME_DIR: base, OSGK_CONFIRM_FRAME_AUDIT: '1' };
+  const binding = { user: '1', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread', paseoAgent: 'agent' };
+  const context = { schema: 'osgk-agent-context/v1', action: 'governance.confirm-frame', order: [], completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' };
+  const created = await preservePacket(binding, context, env); assert.equal((await stat(created.path)).mode & 0o777, 0o600);
+  assert.equal((await preservePacket(binding, context, env)).path, created.path);
+  await writeFile(created.path, 'conflict', { mode: 0o600 }); await assert.rejects(preservePacket(binding, context, env), /packet-content-conflict/); assert.equal(await readFile(created.path, 'utf8'), 'conflict');
+  await chmod(created.path, 0o640); await assert.rejects(preservePacket(binding, context, env), /unsafe-file/); assert.equal(await readFile(created.path, 'utf8'), 'conflict'); assert.equal((await stat(created.path)).mode & 0o777, 0o640);
+  const auditPath = await auditEvent(binding, { event: 'retrieval', correlation: 'first' }, env); const prefix = await readFile(auditPath, 'utf8');
+  await auditEvent(binding, { event: 'retrieval', correlation: 'second' }, env); assert.ok((await readFile(auditPath, 'utf8')).startsWith(prefix));
+  await rm(auditPath); const outside = join(base, 'audit-outside'); await writeFile(outside, 'outside', { mode: 0o600 }); await symlink(outside, auditPath);
+  await assert.rejects(auditEvent(binding, { event: 'retrieval', correlation: 'link' }, env), /unsafe-file/); assert.equal(await readlink(auditPath), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
+  await rm(auditPath); await writeFile(auditPath, 'exposed', { mode: 0o640 }); await assert.rejects(auditEvent(binding, { event: 'retrieval', correlation: 'mode' }, env), /unsafe-file/); assert.equal(await readFile(auditPath, 'utf8'), 'exposed'); assert.equal((await stat(auditPath)).mode & 0o777, 0o640);
+});
+
+test('snapshot replacement qualifies final targets and preserves foreign temporaries', async () => {
+  const root = await temporary('osgk-snapshot-boundary-'); const project = join(root, 'project'); const directory = join(project, '.osgk'); await mkdir(project, { mode: 0o775 }); await mkdir(directory, { mode: 0o755 });
+  const target = join(directory, 'governed-frame.yaml'); const tempPath = `${target}.${process.pid}.tmp`; const snapshot = { schema: 'osgk-governed-frame-snapshot/v1', frame: frame(), contributionRecords: [] };
+  const outside = join(root, 'outside'); await writeFile(outside, 'outside', { mode: 0o600 }); await symlink(outside, target);
+  await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); assert.equal(await readlink(target), outside); assert.equal(await readFile(outside, 'utf8'), 'outside'); await assert.rejects(stat(tempPath), /ENOENT/);
+  await rm(target); await symlink(join(root, 'missing'), target); await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); assert.equal(await readlink(target), join(root, 'missing'));
+  await rm(target); await mkdir(target); await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); await rm(target, { recursive: true });
+  await writeFile(target, 'unsafe', { mode: 0o664 }); await assert.rejects(writeSnapshot(project, snapshot), /unsafe-snapshot-path/); assert.equal(await readFile(target, 'utf8'), 'unsafe'); assert.equal((await stat(target)).mode & 0o777, 0o664);
+  await rm(target); await writeFile(target, 'prior', { mode: 0o644 }); await writeSnapshot(project, snapshot); assert.match(await readFile(target, 'utf8'), /osgk-governed-frame-snapshot\/v1/); await assert.rejects(stat(tempPath), /ENOENT/);
+  await rm(target); await writeFile(tempPath, 'foreign', { mode: 0o600 }); const before = await lstat(tempPath); await assert.rejects(writeSnapshot(project, snapshot), /EEXIST/); assert.equal(await readFile(tempPath, 'utf8'), 'foreign'); assert.equal((await lstat(tempPath)).ino, before.ino);
+  await rm(tempPath); await symlink(outside, tempPath); await assert.rejects(writeSnapshot(project, snapshot), /EEXIST/); assert.equal(await readlink(tempPath), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
 });
 
 test('canonical Governance describes one authority sequence owner and a separate session status', async () => {

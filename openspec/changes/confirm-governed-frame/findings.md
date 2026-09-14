@@ -1516,3 +1516,28 @@ automatic route into Execute above is now paused. No implementation has begun.
 Retain option A, the frozen proof obligations and terminal-review hard stop;
 wait for explicit owner resumption before entering Execute. HA1–HA3 remain
 closed, full-Governance remains controlling and Item 1 remains Active.
+
+## Option-A terminal ER-09 correction delivery
+
+The owner resumed the paused route with **“Execute”**. One coherent correction
+now addresses all five gaps admitted by the frozen independent specification.
+Shared ancestor qualification rejects non-sticky group or other write access;
+packet verification qualifies existing storage without creating missing
+directories; private and snapshot atomic writers clean a temporary entry only
+after their own exclusive creation succeeds; and snapshot replacement qualifies
+an existing final target as an owned, regular, non-symlink project file without
+group/other write access before creating its temporary file.
+
+The proof account also covers the already-correct session lock ownership branch
+and the distinct packet reuse, audit append and project-file permission rules.
+Focused tests establish the frozen claims through direct consumer cases and
+shared-helper controls. Ownership mismatch remains a directly inspected branch
+because a nonprivileged fixture cannot create foreign ownership safely. No
+hostile-race, crash-recovery, Windows-equivalence or transactional-append claim
+is added.
+
+This delivery supports closing CR-FRESH-04 and FRESH-03/ER-09 at the Execute
+boundary. It is not independent review evidence. HA1–HA3 remain closed,
+`full-governance` remains controlling and Item 1 remains Active until the
+required independent whole-target review reaches a stable result. Another
+material deterministic defect at that review triggers the recorded hard stop.

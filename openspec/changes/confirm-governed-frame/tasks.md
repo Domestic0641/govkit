@@ -155,3 +155,15 @@ not treat passing supplied examples as whole-change review or Human Acceptance.
 - [x] 12.2 FRESH-02 — Preserve the accepted unresolved-rendering requirement by displaying current action, applicable authority, and authorized sequence as explicitly not currently qualified, while retaining non-admission, exact owner decisions, permitted continuation, fresh observations, and historical/current separation.
 - [x] 12.3 FRESH-03 — Apply one shared ancestor, symlink, resolved-path, ownership, and permission boundary before directory creation, file verification, chmod, temporary writes, append, or replacement across session, packet, audit, and snapshot operations; prove unsafe paths leave external entries, bytes, and modes unchanged.
 - [x] 12.4 Reconcile WCR-01/AE1, WCR-04/AE4, ER-09/task 9.9, affected composite evidence, and preserved claims. Freeze one real immutable correction checkpoint under `full-governance`, keep HA1–HA3 pending, and return the whole target to exactly one fresh-context comprehensive Change Review.
+
+## 13. Deliver the owner-authorized terminal ER-09 correction
+
+These tasks implement option A against the frozen independent proof
+specification. They reopen only ER-09/FRESH-03/CR-FRESH-04 and their direct
+evidence dependencies. The next independent whole-target review is the terminal
+technical gate: another material deterministic defect stops Item 1 without a
+further repair cycle.
+
+- [x] 13.1 Correct the five admitted ER-09 gaps as one batch: final snapshot-target qualification, read-only packet verification, private and snapshot temporary-entry ownership, and non-sticky group-write ancestor refusal.
+- [x] 13.2 Reconcile every applicable frozen proof claim across shared helpers, session locks, packets, audit and snapshots, preserving the recorded race, crash, privileged-ownership, Windows and transactional-append limitations.
+- [x] 13.3 Run focused and repository-wide validation, reconcile the affected findings and AE/task evidence, freeze one linked immutable successor under `full-governance`, keep HA1–HA3 closed, and hand the whole target to one independent Change Review.

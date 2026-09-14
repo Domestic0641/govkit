@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { appendFile, lstat, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { runtimeRoot, bindingKey } from './session.mjs';
-import { atomicPrivateWrite, containedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
+import { atomicPrivateWrite, containedPrivatePath, existingContainedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
 import { parseReadableYaml } from './yaml.mjs';
 const AUDIT_EVENTS = new Set(['packet-created','retrieval','judgment-attempt','packet-verified','validation-rejected','unresolved-result','accepted-result','snapshot-written','retry','recovery','render-header','render-footer','command-exit']);
 
@@ -22,7 +22,7 @@ export async function verifyPacket(descriptor, binding, env = process.env) {
   if (!descriptor || typeof descriptor !== 'object' || !/^[a-f0-9]{64}$/u.test(descriptor.packet ?? '') || descriptor.sha256 !== descriptor.packet) throw Object.assign(new Error('packet-descriptor-invalid'), { code: 'packet-descriptor-invalid' });
   const expectedRoot = join(runtimeRoot(env), 'packets', bindingKey(binding)); const expected = resolve(expectedRoot, `${descriptor.packet}.packet`);
   if (resolve(descriptor.path) !== expected) throw Object.assign(new Error('foreign-or-unissued-packet'), { code: 'foreign-or-unissued-packet' });
-  await containedPrivatePath(expectedRoot, descriptor.path); await privateFile(descriptor.path);
+  await existingContainedPrivatePath(expectedRoot, descriptor.path); await privateFile(descriptor.path);
   const text = await readFile(descriptor.path, 'utf8'); const sha256 = createHash('sha256').update(text).digest('hex');
   if (Buffer.byteLength(text) !== descriptor.bytes || sha256 !== descriptor.sha256 || sha256 !== descriptor.packet || !text.endsWith(`${descriptor.expectedMarker}\n`)) throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' });
   let packet; try { packet = JSON.parse(text.slice(0, text.lastIndexOf(`\n${descriptor.expectedMarker}`))); } catch { throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' }); }

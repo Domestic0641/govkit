@@ -2160,3 +2160,79 @@ the earlier conditional sequence. Explanations were simplified; proof numbers,
 permission policies, source checkpoint, limitations and stops were retained.
 This editorial operation supplies no independent delivery evidence. The pause
 record uses a linked local review successor, preserving the frozen oracle.
+
+## Option-A terminal ER-09 correction evidence
+
+Authority: the owner's recorded **Approve A** decision, the frozen independent
+proof specification, and the later explicit **Execute** direction. Base:
+`3e0272bc4286ca68ce4aa8ac473bf9b946d5a721`. Scope is limited to the five
+admitted ER-09 gaps, their focused tests and direct lifecycle evidence.
+
+### Implementation disposition
+
+- `safe-files.mjs` now rejects non-sticky group-write as well as other-write
+  access at existing ancestors. Its non-creating containment path inspects the
+  existing private root and intermediate directories without calling a creator.
+- Existing project snapshot targets now pass a project-file check before any
+  temporary entry is created: regular file, no symlink, current-user ownership,
+  qualified descendants below the canonical repository anchor and no
+  group/other write access. The trusted anchor itself is not reclassified as an
+  untrusted ancestor; the controlled `.osgk` subtree still receives the project
+  ownership and write-permission checks.
+- Private and snapshot atomic writers set temporary ownership only after `wx`
+  creation succeeds. Their failure cleanup cannot unlink a pre-existing file,
+  directory or symlink that the invocation did not create.
+- `verifyPacket()` uses the non-creating containment path, so an absent expected
+  packet root remains absent. Packet creation retains the creating path.
+- Session lock acquisition was already correctly bounded: cleanup begins only
+  after exclusive open succeeds. Regression controls now establish foreign
+  file/link preservation and owned-lock cleanup on success and stale revision.
+
+### Frozen proof reconciliation
+
+The focused runtime suite supplies all 23 minimum claims, with common branches
+reused only where direct call-site inspection shows the effect passes through
+the same helper. Ancestor controls cover non-sticky group/other write refusal,
+the sticky temporary-root exception, symlink ancestors and preservation.
+Private controls cover safe mode normalization, unsafe-mode refusal,
+wrong-type/final-link rejection and foreign temporary ownership. Consumer
+controls cover session lock ownership; packet missing-root read-only behavior,
+creation, reuse, conflict, unsafe mode and final link/type; audit creation,
+append-prefix preservation, final link and unsafe mode; and snapshot target
+link, dangling link, wrong type, unsafe mode, safe replacement, foreign
+temporary collision and successful cleanup. Existing accepted-state and
+snapshot-plus-audit-failure tests preserve the ER-10 partial-persistence result.
+
+The source check covers current-user ownership rejection for private and
+snapshot entries; no privileged ownership fixture was introduced. A controlled
+post-acquisition rename failure would require fault injection or an excluded
+path race, so the proof relies on the ownership flag's source branch and normal
+no-residue controls. The frozen exclusions for hostile races, process-crash
+stale locks, arbitrary fault injection, Windows permission equivalence and
+transactional append remain unchanged.
+
+### Validation
+
+- `node --test --test-reporter=dot tests/agent-action-runtime.test.mjs`:
+  42/42 passed after the terminal cases were added.
+- `node --test tests/*.test.mjs`: 145/145 passed, including distribution,
+  installer/updater, documentation, structural, governance and roadmap checks.
+
+Passing tests are correction evidence rather than independent certification.
+The next gate is the owner-required independent whole-target Change Review.
+That review must inspect the immutable terminal successor, preserve unaffected
+WCR/FRESH conclusions only where still supported, and apply the hard stop if it
+finds another material deterministic defect. HA1–HA3 remain closed meanwhile.
+
+### Checkpoint fallback
+
+The production snapshot command was exercised before staging. It refused with
+`unsafe-snapshot-path` and left the target unchanged because this Paseo checkout
+materializes its controlled `.osgk` directory and existing snapshot with group
+write access (`0775` and `0664`). This is the required refusal for unsafe
+project state; the correction does not chmod that state into apparent safety.
+Under the active `full-governance` fallback, the inherited snapshot therefore
+does not assert this terminal execution. The scoped commit and this owning
+evidence record preserve its exact authority, base, contribution and retained
+review gate. The independent reviewer must treat the snapshot limitation as a
+declared checkpoint fallback, not as proof supplied by the corrected runtime.

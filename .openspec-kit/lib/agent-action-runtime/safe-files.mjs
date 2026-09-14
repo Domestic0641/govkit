@@ -3,10 +3,11 @@ import { dirname, parse, relative, resolve, sep } from 'node:path';
 import process from 'node:process';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
-function components(path) {
-  const absolute = resolve(path); const root = parse(absolute).root; const rel = relative(root, absolute);
+function components(path, boundary = null) {
+  const absolute = resolve(path); const root = boundary ? resolve(boundary) : parse(absolute).root; const rel = relative(root, absolute);
+  if (rel === '..' || rel.startsWith(`..${sep}`)) throw coded('unsafe-contained-path');
   const parts = rel ? rel.split(sep) : [];
-  return { absolute, paths: parts.reduce((items, part) => [...items, resolve(items.at(-1) ?? root, part)], [root]) };
+  return { absolute, paths: parts.reduce((items, part) => [...items, resolve(items.at(-1) ?? root, part)], boundary ? [] : [root]) };
 }
 async function inspectDirectory(path, code, permissions = null) {
   const info = await lstat(path);
@@ -15,21 +16,21 @@ async function inspectDirectory(path, code, permissions = null) {
   if (permissions?.forbidden !== undefined && (info.mode & permissions.forbidden) !== 0) throw coded(code);
   return info;
 }
-async function qualifyDirectory(path, code) {
-  const { absolute, paths } = components(path);
+async function qualifyDirectory(path, code, boundary = null) {
+  const { absolute, paths } = components(path, boundary);
   for (const candidate of paths) {
     const info = await inspectDirectory(candidate, code);
-    if ((info.mode & 0o002) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
+    if ((info.mode & 0o022) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
   }
   return absolute;
 }
-async function ensureDirectory(path, { code, createMode, finalPermissions }) {
-  const { absolute, paths } = components(path); let missing = false;
+async function ensureDirectory(path, { code, createMode, finalPermissions, boundary = null }) {
+  const { absolute, paths } = components(path, boundary); let missing = false;
   for (const candidate of paths) {
     if (!missing) {
       try {
         const info = await inspectDirectory(candidate, code);
-        if ((info.mode & 0o002) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
+        if ((info.mode & 0o022) !== 0 && (info.mode & 0o1000) === 0) throw coded(code);
         continue;
       } catch (error) {
         if (error.code !== 'ENOENT') throw error;
@@ -60,27 +61,41 @@ export async function privateDirectory(path, code = 'unsafe-directory-path') {
   return absolute;
 }
 
-export async function projectDirectory(path) {
-  return (await ensureDirectory(path, { code: 'unsafe-snapshot-path', createMode: 0o755, finalPermissions: { owned: true, forbidden: 0o022 } })).absolute;
+export async function projectDirectory(root, path) {
+  return (await ensureDirectory(path, { code: 'unsafe-snapshot-path', createMode: 0o755, finalPermissions: { owned: true, forbidden: 0o022 }, boundary: root })).absolute;
 }
 
-export async function containedPrivatePath(root, path) {
-  const actualRoot = await privateDirectory(root); const absolute = resolve(path); const rel = relative(actualRoot, absolute);
+async function qualifyContainedPath(root, path, create) {
+  const actualRoot = create ? await privateDirectory(root) : await inspectOwned(root, 'directory', 0o700, false); const absolute = resolve(path); const rel = relative(actualRoot, absolute);
   if (!rel || rel === '..' || rel.startsWith(`..${sep}`) || rel.includes('\0')) throw coded('unsafe-contained-path');
   const parent = dirname(absolute);
-  if (parent !== actualRoot) await privateDirectory(parent);
+  if (parent !== actualRoot) {
+    if (create) await privateDirectory(parent);
+    else {
+      let candidate = actualRoot;
+      for (const part of relative(actualRoot, parent).split(sep)) { candidate = resolve(candidate, part); await inspectOwned(candidate, 'directory', 0o700, false); }
+    }
+  }
   if (await realpath(parent) !== parent) throw coded('unsafe-contained-path');
+  return absolute;
+}
+export async function containedPrivatePath(root, path) { return qualifyContainedPath(root, path, true); }
+export async function existingContainedPrivatePath(root, path) { return qualifyContainedPath(root, path, false); }
+
+export async function projectFile(root, path) {
+  const absolute = resolve(path); await qualifyDirectory(dirname(absolute), 'unsafe-snapshot-path', root); const info = await lstat(absolute);
+  if (!info.isFile() || info.isSymbolicLink() || (info.mode & 0o022) !== 0 || (process.getuid && info.uid !== process.getuid())) throw coded('unsafe-snapshot-path');
   return absolute;
 }
 
 export async function atomicPrivateWrite(root, path, content) {
-  const target = await containedPrivatePath(root, path); const temporary = `${target}.${process.pid}.${Date.now()}.tmp`;
+  const target = await containedPrivatePath(root, path); const temporary = `${target}.${process.pid}.${Date.now()}.tmp`; let ownsTemporary = false;
   try {
     try { await inspectOwned(target, 'file', 0o600, false); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-    await writeFile(temporary, content, { mode: 0o600, flag: 'wx' });
+    await writeFile(temporary, content, { mode: 0o600, flag: 'wx' }); ownsTemporary = true;
     await inspectOwned(temporary, 'file', 0o600); await rename(temporary, target); await inspectOwned(target, 'file', 0o600, false);
   } catch (error) {
-    await unlink(temporary).catch(() => {}); throw error;
+    if (ownsTemporary) await unlink(temporary).catch(() => {}); throw error;
   }
   return target;
 }
