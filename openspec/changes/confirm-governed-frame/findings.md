@@ -916,3 +916,64 @@ limitations. A separate packet copy is unnecessary. The owner approved record
 incorporation and the consolidated correction batch after Stage 2 presented
 this disposition. Preserve `54718001` unchanged and correct only through a
 successor. Keep `governanceSafety: full-governance`; HA1–HA3 remain closed.
+
+## External Stage 1 return at 693f71f8
+
+The owner returned an External Governed Work Packet for fresh-context Change
+Review Stage 1 at exact delivery checkpoint
+`693f71f87b443f81922cd3ffe203696769f640c1`, against reviewed plan
+`d1cf21f2febac96f81b9a2e5f7d642cddec341e9`. The reviewer inspected the ECR
+correction and dependent whole-contract claims read-only. It did not run the
+reported focused, structural, integration, OpenSpec, or real
+Codex-through-Paseo checks; those remain supplied delivery evidence.
+
+Stage 2 accepts the returned findings as one blocking correction batch:
+
+- **F1 — fact execution semantics (`accept`, high, local correction):** exact
+  registry/declaration binding is present, but successful contradictory
+  OpenSpec identities remain ordinary values, several validators accept values
+  weaker than their declared contracts, base supplier errors bypass registered
+  failure behavior, and freshness handlers do not govern behavior. Complete
+  the existing registry and add focused conflict, malformed-success,
+  base-failure, and freshness cases.
+- **F2 — judgment contract equivalence (`accept`, high, local correction):**
+  the public boundary rejects the original malformed cases, but runtime
+  admissibility and the schema closure still define different accepted sets.
+  Use one authoritative structural contract for complete judgments and section
+  replacement values, retain semantic authority and staleness checks outside
+  that structural validation, and prove rejection before state mutation. The
+  empty action-ID example demonstrates missing replacement validation against
+  the governed-frame contract; the non-object compatibility sequence item is
+  a direct schema/runtime mismatch.
+- **F3 — canonical-rule applicability (`accept`, medium-high, plan correction):**
+  the complete bounded text is present, but rule applicability is omitted from
+  the emitted rule identity and context digest. The owner selected **always
+  transport, conditionally apply**: transport the two bounded rule units on
+  every packet, carry and validate their applicability conditions, and bind
+  those conditions into packet identity. This clarification avoids a semantic
+  pre-confirmation router while preserving the conditions under which the
+  instructions apply. Route it through Change Update and Plan Review before
+  implementation.
+- **F4 — task and evidence closure (`accept`, high, local correction):** ECR-01,
+  ECR-02, and ECR-05 remain partial, so ECR-06 and their dependent complete AE
+  claims are contradicted. Reopen only tasks 10.1, 10.2, 10.5, and 10.6 plus
+  directly dependent composite claims; preserve ECR-03 and ECR-04 as resolved
+  and retain unaffected AE3–AE5 evidence within its recorded conditions.
+
+The batch changes no roadmap outcome, sequence, dependency, or boundary. It
+keeps one action, private session store, finite fact registry, bounded rule
+composition, deterministic packet identity, full-Governance safety, and the
+existing Human Acceptance boundary. HA1–HA3 remain closed until deterministic
+delivery review is stable.
+
+Normal `findings.md` and `evidence.md` records preserve the packet's material
+conclusions, source checkpoints, remedies, counterexamples, limitations,
+resolved portions, and route. A separate copy of the external packet is not
+needed. Preserve `693f71f8` unchanged and use successors for the plan and
+delivery corrections.
+
+The owner approved these dispositions and the recommended F3 interpretation
+with “Please proceed.” The authorized sequence is Change Update -> Plan Review
+-> Change Execute -> originating Change Review. It grants no Human Acceptance,
+completion, archive, publication, roadmap advancement, or restoration of the
+ordinary confirmed-frame path.

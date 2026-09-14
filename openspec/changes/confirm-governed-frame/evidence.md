@@ -1208,3 +1208,62 @@ generated-catalog stability, and whitespace checks pass. These results support
 the corrected AE1, AE2, and AE4 contracts within their named conditions; AE3
 and AE5 retain their earlier scoped evidence. HA1–HA3 remain pending and no
 ordinary confirmed-frame restoration is inferred.
+
+## Stage 2 evidence after external review of 693f71f8
+
+### Source and applicability
+
+- External packet workflow: Change Review Stage 1, read-only advisory.
+- Inspected delivery: `693f71f87b443f81922cd3ffe203696769f640c1`.
+- Reviewed plan: `d1cf21f2febac96f81b9a2e5f7d642cddec341e9`.
+- Prior external review: `54718001c6ff74600b9ccad0e900d5b5dc55667a`.
+- Prior Stage 2 incorporation: `8b2b65d3c0af47afdc86086404039ac12d47c775`.
+- Coverage: ECR-01–ECR-06 correction and dependent whole-contract claims.
+- Limitation: the external reviewer did not rerun the reported 31/31 focused,
+  19/19 structural, 112/112 integration, OpenSpec, or real client checks.
+
+The matching `change/confirm-governed-frame` worktree was clean at the exact
+inspected commit. OpenSpec 1.8.0 Status and Apply instructions selected the
+same repository-local `confirm-governed-frame` change, `spec-driven` schema,
+complete four-artifact plan, and 62/62 checked tasks. Project configuration
+still selects `governanceSafety: full-governance`.
+
+### Local counterexample reproduction
+
+Direct module calls against `693f71f8` reproduced the material source claims:
+
+- successful Status/Apply change identities `A` and `B` yielded an ordinary
+  `change.identity` observation with no typed conflict;
+- successful preflight/Status/Apply schema identities `one`, `two`, and
+  `three` yielded an ordinary `openspec.schema` observation with no typed
+  conflict;
+- empty objects passed the `change.identity`, `openspec.schema`, and
+  `plan.progress` value validators;
+- `validateFrame()` accepted `currentAction.id: ""`; and
+- `validateJudgment()` accepted `authorizedSequence: [1]` in compatibility.
+
+These focused source-level calls confirm the admission gaps but do not replace
+a complete submission/CAS test, supplier-failure test, suite rerun, or real
+client journey. The reported delivery suites remain useful evidence for their
+unchanged assertions; they are contradicted only where they support blanket
+ECR-01, ECR-02, ECR-05, ECR-06, AE1, or AE2 closure.
+
+### Plan interpretation and retained evidence
+
+The design requires each canonical rule to retain source identity and
+applicability, and requires the assembler to include each applicable source
+once. The current runtime emits rule ID, path, anchors, digest, and text but
+omits applicability from both the packet rule object and context digest.
+
+The owner selected always transporting the two bounded owner-override and
+clear-communication units while applying each only under its recorded
+condition. Change Update must state that meaning directly and require the
+applicability value to be validated and context-bound. No general rule router,
+expression language, new supplier architecture, roadmap change, or Human
+Acceptance substitution follows.
+
+ECR-03 and ECR-04 remain supported within inspected source. AE3 and AE4 retain
+their prior scoped support; AE5 remains supported as supplied evidence within
+the reported structural and integration conditions. Normal owning records
+preserve the external packet's useful reasoning, so no separate source packet
+is retained.
