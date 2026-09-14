@@ -1,5 +1,29 @@
 # Plan Review
 
+## Current handoff: accepted ER-01–ER-14 and transitional safety
+
+This supersedes earlier stability and execution-return statements for the current
+correction. The owner authorized the accepted external-review corrections plus
+full-Governance safety mode, and explicitly requires a pause before execution.
+The Update base is fc82e9226b77ab42ad789bb0a252b5f162fe8d28. Changed planning
+surfaces are proposal, design, tasks, all three existing delta specs and lifecycle
+records, with the complete external report retained under evidence/.
+
+Plan Review must assess the combined contract with whole-target coverage because
+serialization, packet identity, schema validation, fact supply, file effects,
+audit and currentness share invalidated assumptions. The external delivery review
+is evidence for this plan assessment, not independent approval of the newly
+written plan. Strict OpenSpec validation does not establish plan stability.
+
+The detailed finding-to-task mapping and external qualifications are preserved
+in design.md and findings.md. skip_specs remains false: behavior changes remain
+represented by the three deltas. The safety rule is active by owner instruction
+now; the project setting is future implementation. No current CLI result or
+invalid inherited snapshot is used to establish this run's authority.
+
+Ultimate route: Plan Review -> owner-requested pause -> execution only after
+owner resumes -> whole-target Change Review -> explicit Human Acceptance.
+
 ## Pending review of owner-directed correction
 
 Change Update has applied the owner’s accepted correction to the proposal,

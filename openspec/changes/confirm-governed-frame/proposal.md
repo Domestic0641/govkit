@@ -22,6 +22,16 @@ implementation or later-item authority.
 
 ## What Changes
 
+The accepted external review ER-01–ER-14 requires one coherent correction of
+snapshot validity, YAML fidelity, authoritative packet binding, canonical
+instruction coverage, executable facts and diagnostics, classification and
+unresolved results, safe file effects, audit outcomes, recovery/currentness,
+documentation and evidence. The detailed accepted contract is in design.md.
+The transitional safety switch requires full Governance and applicable skills
+and standards to be consulted directly; the new CLI cannot substitute for them.
+The owner authorized this plan update and explicitly paused before execution.
+Earlier completed-task claims are reopened where contradicted by the review.
+
 The owner’s post-delivery inspection requires a further correction before
 acceptance. The packet will always travel by private file reference, audit
 recording will be a persistent project or launch setting rather than a flag the

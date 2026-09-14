@@ -1,4 +1,110 @@
 ## Context
+## Accepted external-review correction contract
+
+The owner accepted ER-01–ER-14 and directed Change Update followed by a pause
+before execution. These requirements control any conflicting older description.
+The outcome remains roadmap Item 1; no roadmap change or production claim is
+introduced. All corrections below are planned work, not completed repairs.
+
+### Transitional safety switch
+
+The switch is ON for this session immediately by owner direction. Consult full
+`.openspec-kit/GOVERNANCE.md`, the selected lifecycle skill, and every triggered
+shared standard directly before relying on a governed action. CLI packets,
+accepted records, snapshots and rendered output are diagnostic candidates only;
+they cannot replace qualification, declaration, authority, stops or handoffs.
+The invalid snapshot at fc82e922 is evidence of failure, not current authority.
+CLI invocation/rendering is not a prerequisite for this plan update. Record the
+plan checkpoint and actual authority in ordinary lifecycle records; preserve the
+invalid snapshot unchanged for later authorized repair.
+
+Future implementation must expose `confirmFrameSafety: full-governance` in the
+project-owned `.osgk/config.yaml`, defaulting to that safe mode when absent.
+An explicit current owner safety instruction takes precedence over configuration.
+Malformed configuration fails closed to full Governance. No CLI success, test
+result or review automatically disables this switch. Any later removal requires
+an explicit owner decision after corrected delivery review and applicable Human
+Acceptance. The present run changes planning and records only; it does not
+implement the setting, repair runtime files, or resume execution.
+
+### ER-01: Validate the exact checkpoint frame
+
+Reconstruct authority from the owner direction and canonical records; reject invalid snapshots before commit and verify the exact committed blob. Never repair a permission string by guessing authority.
+
+### ER-02: Preserve YAML meaning
+
+Round-trip empty arrays, empty objects, null, quoted colons, escapes, Unicode and nested values without changing types or meaning. Reject unsupported syntax and validate serialized-and-reparsed snapshots.
+
+### ER-03: Bind judgments to issued packets
+
+Resolve packet identity inside the current private session binding. Verify issued digest, schema, action/version, source revision, exact section identities and complete decision-bearing context, including procedure and schemas. Reject self-consistent but unissued or foreign packets.
+
+### ER-04: Supply complete applicable instructions
+
+Select the complete canonical confirmation/routing procedure. Account for every original and new instruction unit. Retrieve the selected lifecycle skill and triggered shared standards before use; do not import every downstream document on every turn.
+
+### ER-05: Make fact declarations enforceable
+
+Use one finite per-fact registry binding collector, selector, projection, validator, provenance, failure and freshness/applicability handlers. Validate declarations against actual implementations and reject unknown or duplicate identities. Generate readable execution traces.
+
+### ER-06: Preserve applicable facts and diagnostics
+
+Disposition all 17 former fields individually against the 14 current facts. Preserve useful collected structure, source failures and typed conflicts; identify exact workflow invocation for retained facts. Preserve Git porcelain leading spaces and distinguish absent snapshot blobs from read failures.
+
+### ER-07: Return useful unresolved results
+
+Return a typed non-admitted result with section, reason, exact owner decision, permitted read-only continuation and unchanged accepted revision. Reject admitted or active actions with none or unresolved permission; validate typed reasons and prevent unresolved inheritance.
+
+### ER-08: Align classification branches
+
+Use one canonical Question/Feedback/Direction rule and explicit no-proposed-action, OPERATE and BUILD/CHANGE branches. Validate each minimal branch against its schema, context and revision. Reject unknown classifications; OPERATE grants no permission and creates no development frame.
+
+### ER-09: Enforce all filesystem boundaries
+
+Share safe ownership, ancestor, symlink and resolved-path checks across session, packet, audit and snapshot reads/writes. Validate before chmod or writing; use atomic replacement and preserve prior state on failure.
+
+### ER-10: Make audit configuration and outcomes reliable
+
+Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, OPERATE, recovery and rendered inputs/outputs. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
+
+### ER-11: Separate historical recovery from current qualification
+
+Label exact retry/recovery as historical. Require fresh qualification for present reliance and fresh observations for current footer, including dirt. Derive safe projection fields and explicitly reconsider affected semantic projections. Validate action/permission consistency from the record.
+
+### ER-12: Deliver one followable journey
+
+Replace contradictory operational guidance with one current guide and executable complete input examples. Reference facts by stable IDs and show canonical consumers. Preserve exact before/after passages and observe all public inputs/outputs, steering, failures, recovery and header/footer placement.
+
+### ER-13: Correct completion evidence
+
+Reconcile every task and AE1–AE5 with current scoped evidence; reopen unfinished or contradicted obligations and explicitly supersede older transport/inheritance claims. Preserve unaffected evidence and keep HA1–HA3 pending.
+
+### ER-14: Review interacting contracts together
+
+Reconcile the whole Item 1 operating contract and cumulative owner feedback. Use effectively-new whole-target review when shared assumptions were invalidated; preserve unrelated evidence. Add no workflow engine, host integration, permanent store or Pi implementation.
+
+### Minimum sufficient design and proof
+
+Retain one action, one private session store, a finite static fact registry and
+canonical rule ownership. Repair the shared codec and filesystem boundary once;
+per-call workarounds would leave interacting callers inconsistent. Use exact
+canonical instruction selection with conditional skill/standard retrieval rather
+than repeated universal document imports. Integrate the external counterexamples
+P01–P09 and positive control C01 into existing focused tests, after inspecting and
+verifying their sources. The external probes are diagnostic evidence, not a new
+maintained test framework. Capture one bounded supported-client journey with all
+visible inputs, outputs and declared rationales; never collect private reasoning.
+A scripted fixture supports deterministic checks but cannot impersonate the
+real agent/owner interaction or prove actual client placement.
+
+Review must account for all 40 prior tasks, 17 former facts, 14 current facts,
+23 owner requirements, K1–K24 and ER-01–ER-14. The retained external report supplies
+the individual inventories; implementation evidence must resolve each material
+item. AE1–AE4 are invalidated where the report supplies counterexamples; AE5
+retains only its stated source/test scope until affected packaging checks run.
+HA1–HA3 remain pending. Preserve separate Pi production qualification.
+
+## Earlier design context
 
 See `proposal.md` for the outcome and evidence basis. The current CLI has a
 read-only Plan Review qualification report backed by a manifest and structured

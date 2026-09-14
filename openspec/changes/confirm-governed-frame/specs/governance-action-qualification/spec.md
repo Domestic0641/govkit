@@ -1,5 +1,21 @@
 ## ADDED Requirements
 
+### Requirement: Make fact declarations enforceable
+
+The fact runtime SHALL implement this contract (ER-05): Use one finite per-fact registry binding collector, selector, projection, validator, provenance, failure and freshness/applicability handlers. Validate declarations against actual implementations and reject unknown or duplicate identities. Generate readable execution traces.
+
+#### Scenario: Declared fact contract disagrees with execution
+- **WHEN** a selected declaration has an unknown implementation, invalid value or conflicting source identity
+- **THEN** the runtime refuses or returns the declared typed diagnostic without inventing semantic authority
+
+### Requirement: Preserve applicable facts and diagnostics
+
+The fact runtime SHALL implement this contract (ER-06): Disposition all 17 former fields individually against the 14 current facts. Preserve useful collected structure, source failures and typed conflicts; identify exact workflow invocation for retained facts. Preserve Git porcelain leading spaces and distinguish absent snapshot blobs from read failures.
+
+#### Scenario: Declared fact contract disagrees with execution
+- **WHEN** a selected declaration has an unknown implementation, invalid value or conflicting source identity
+- **THEN** the runtime refuses or returns the declared typed diagnostic without inventing semantic authority
+
 ### Requirement: Catalog facts resolve through a validated supplier registry
 
 Every fact definition SHALL name a registered supplier key and declared

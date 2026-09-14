@@ -4,6 +4,96 @@ Provide one bounded, owner-readable runtime contract for assembling semantic age
 
 ## ADDED Requirements
 
+### Requirement: Validate the exact checkpoint frame
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-01):
+Reconstruct authority from the owner direction and canonical records; reject invalid snapshots before commit and verify the exact committed blob. Never repair a permission string by guessing authority.
+
+#### Scenario: ER-01 correction is verified
+- **WHEN** a supplied snapshot contains an unsupported permission
+- **THEN** checkpoint validation refuses it before commit and reports the invalid field
+
+### Requirement: Preserve YAML meaning
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-02):
+Round-trip empty arrays, empty objects, null, quoted colons, escapes, Unicode and nested values without changing types or meaning. Reject unsupported syntax and validate serialized-and-reparsed snapshots.
+
+#### Scenario: ER-02 correction is verified
+- **WHEN** a valid snapshot contains empty arrays and a quoted colon-bearing provenance string
+- **THEN** serialization and parsing preserve the exact types and values
+
+### Requirement: Bind judgments to issued packets
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-03):
+Resolve packet identity inside the current private session binding. Verify issued digest, schema, action/version, source revision, exact section identities and complete decision-bearing context, including procedure and schemas. Reject self-consistent but unissued or foreign packets.
+
+#### Scenario: ER-03 correction is verified
+- **WHEN** a caller submits a self-consistent descriptor for a file not issued to this session
+- **THEN** submission rejects it without changing the accepted revision
+
+### Requirement: Return useful unresolved results
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-07):
+Return a typed non-admitted result with section, reason, exact owner decision, permitted read-only continuation and unchanged accepted revision. Reject admitted or active actions with none or unresolved permission; validate typed reasons and prevent unresolved inheritance.
+
+#### Scenario: ER-07 correction is verified
+- **WHEN** authority is unresolved or an admitted action declares unresolved permission
+- **THEN** the result is non-admitted and identifies the missing decision while preserving the prior revision
+
+### Requirement: Align classification branches
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-08):
+Use one canonical Question/Feedback/Direction rule and explicit no-proposed-action, OPERATE and BUILD/CHANGE branches. Validate each minimal branch against its schema, context and revision. Reject unknown classifications; OPERATE grants no permission and creates no development frame.
+
+#### Scenario: ER-08 correction is verified
+- **WHEN** the request is OPERATE or contains no proposed action
+- **THEN** the matching minimal schema is validated and no development frame is created
+
+### Requirement: Enforce all filesystem boundaries
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-09):
+Share safe ownership, ancestor, symlink and resolved-path checks across session, packet, audit and snapshot reads/writes. Validate before chmod or writing; use atomic replacement and preserve prior state on failure.
+
+#### Scenario: ER-09 correction is verified
+- **WHEN** an existing packet, audit or snapshot path contains a symlink escaping its allowed boundary
+- **THEN** the operation refuses before writing or changing permissions
+
+### Requirement: Make audit configuration and outcomes reliable
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-10):
+Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, OPERATE, recovery and rendered inputs/outputs. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
+
+#### Scenario: ER-10 correction is verified
+- **WHEN** state persistence succeeds but recording its audit event fails
+- **THEN** the response identifies the accepted revision and audit failure without claiming that no state changed
+
+### Requirement: Separate historical recovery from current qualification
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-11):
+Label exact retry/recovery as historical. Require fresh qualification for present reliance and fresh observations for current footer, including dirt. Derive safe projection fields and explicitly reconsider affected semantic projections. Validate action/permission consistency from the record.
+
+#### Scenario: ER-11 correction is verified
+- **WHEN** the agent recovers an accepted result after HEAD or worktree dirt changes
+- **THEN** recovery labels the original result historical and current control return uses fresh observations
+
+### Requirement: Deliver one followable journey
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-12):
+Replace contradictory operational guidance with one current guide and executable complete input examples. Reference facts by stable IDs and show canonical consumers. Preserve exact before/after passages and observe all public inputs/outputs, steering, failures, recovery and header/footer placement.
+
+#### Scenario: ER-12 correction is verified
+- **WHEN** an agent follows the current guide from retrieval through control return
+- **THEN** the documented example is valid and every required visible input, output and conditional source retrieval is accounted for
+
+### Requirement: Correct completion evidence
+
+The runtime and its delivery workflow SHALL satisfy the following contract (ER-13):
+Reconcile every task and AE1–AE5 with current scoped evidence; reopen unfinished or contradicted obligations and explicitly supersede older transport/inheritance claims. Preserve unaffected evidence and keep HA1–HA3 pending.
+
+#### Scenario: ER-13 correction is verified
+- **WHEN** a counterexample contradicts a previously checked task
+- **THEN** the completion claim is reopened and affected proof is marked contradicted or superseded rather than reused as a pass
+
 ### Requirement: Packet transport is file-only and mechanically verified
 
 The runtime SHALL atomically store every complete instruction packet in the

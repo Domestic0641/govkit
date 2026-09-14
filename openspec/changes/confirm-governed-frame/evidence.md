@@ -1,5 +1,28 @@
 # Delivery evidence
 
+## Current evidence status after accepted external review
+
+The full [external review](evidence/external-review-fc82e922.md) controls the
+interpretation of older completion claims. Its Audits A–I preserve all 12
+comparisons, original/new instruction units and consumers, 17 former fields,
+14 current facts, 40 prior tasks, 23 owner requirements and K1–K24. ER-01 was
+locally reproduced against the exact reviewed tree; other probes are external
+results, not local passes. ZIP manifest SHA-256 checks passed for every member.
+
+AE1 contracts/storage, AE2 assembly, AE3 snapshot validity and AE4 rendering are
+contradicted or incomplete to the scope of the findings. Earlier passing tests
+remain historical assertions only. AE5 packaging retains its bounded evidence;
+changed shared surfaces require applicable rechecks. HA1–HA3 remain pending.
+The current update runs planning validation only and creates no implementation
+or supported-client success claim. The invalid snapshot is deliberately retained
+as historical failure evidence under the owner's full-Governance safety mode.
+
+Rewrite coverage: the proposal correction, design correction contract, delta
+requirements, task-status explanation and review handoff were rewritten for the
+owner and next implementing agent. Each now states concrete required behavior,
+observable proof and the execution pause. Stable ER/AE/HA labels, source hashes
+and precise contract identifiers are retained for traceability.
+
 ## Final owner-journey correction verification
 
 The final bounded review reran the 19 focused runtime/catalog tests, the 19-test

@@ -1,5 +1,31 @@
 # Delivery findings
 
+## Accepted external review and owner-directed plan correction
+
+The owner accepted ER-01–ER-14 and authorized Change Update with a transitional
+full-Governance safety switch and an explicit pause before execution. Local HEAD
+matched fc82e9226b77ab42ad789bb0a252b5f162fe8d28 with a clean worktree. ER-01 was
+locally reproduced as authority-invalid; the remaining external reproductions
+remain attributed external evidence until rerun. All 14 findings are accepted
+for correction with the qualifications in the source report, including bounded
+conditional standard loading, finite registry dispatch, fact-specific migration,
+and historical recovery. No blanket unauthorized-architecture or passed-HA claim
+is adopted.
+
+Source preservation: retain the complete attributed, noncanonical
+[evidence packet](evidence/external-review-fc82e922.md). Its complete inventories,
+counterexamples, alternatives, narrow positive observations and limitations would
+be expensive to reconstruct from a short disposition. The uploaded ZIP manifest
+was verified for all entries before copying its report. Probes remain diagnostic
+source evidence; no external script was executed in this update.
+
+The canonical corrected requirements live in design.md, proposal.md and the
+three existing delta specs. Every ER label maps to task 9.1–9.14; task 9.15 owns
+the safety switch and cross-contract proof. Prior readiness conclusions are
+withdrawn. This is one Item 1 correction with no roadmap effect. Scope excludes
+runtime repairs during Update, publication, acceptance and Pi implementation.
+The return route is Plan Review, then the owner-requested execution pause.
+
 ## Final bounded Change Review result
 
 Context-integrated Stage 1 compared `20716f875b65e5f6c1012946d86052aace21cc82`

@@ -1,5 +1,29 @@
 ## ADDED Requirements
 
+### Requirement: Transitional full Governance safety mode
+
+While `confirmFrameSafety: full-governance` applies, the agent SHALL consult full
+Governance, the selected skill and all triggered shared standards directly.
+The mode SHALL default to full-governance when unset; malformed configuration
+SHALL NOT enable reliance on the CLI. An explicit owner safety instruction SHALL
+take precedence. CLI output SHALL NOT replace governing qualification, authority,
+declarations, stops or handoffs. Only an explicit later owner decision after
+corrected delivery review and applicable Human Acceptance may remove the switch.
+
+#### Scenario: Current session proceeds while the CLI is defective
+- **WHEN** the owner enables the transitional safety switch and authorizes a plan update
+- **THEN** the agent follows the complete canonical governance surface directly and stops before execution when the owner so directs
+
+### Requirement: Complete canonical procedure and conditional consumers
+
+Select the complete canonical confirmation/routing procedure. Account for every original and new instruction unit. Retrieve the selected lifecycle skill and triggered shared standards before use; do not import every downstream document on every turn.
+The action SHALL supply these instructions and SHALL require the identified
+consumer to retrieve applicable sources before relying on them.
+
+#### Scenario: A lifecycle skill becomes applicable
+- **WHEN** canonical classification and route qualification select a candidate skill
+- **THEN** the agent retrieves that skill and its triggered shared standards before admission, without loading unrelated standards
+
 ### Requirement: Action classification precedes development-frame qualification
 
 The agent SHALL decide from current intent and Governance whether the requested
