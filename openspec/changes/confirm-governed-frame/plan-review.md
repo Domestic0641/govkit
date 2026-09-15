@@ -1000,3 +1000,45 @@ verbatim beside the already-planned new scenarios; it changed no requirement
 meaning, task, architecture, roadmap relationship, evidence obligation, or
 delivery scope. The corrected plan returns once more to Plan Review for the
 final bounded archive comparison.
+
+## Final minimum-sufficiency corrected Plan Review — 2026-09-15
+
+Automatic return from correction successor `46e78d3e`; bounded,
+context-integrated Focused review. Preflight verified the clean dedicated
+worktree and lineage from published `cc91d32f` through review `941393f3`, plan
+correction `84c64abe`, and accepted-scenario correction `46e78d3e`. OpenSpec
+1.8.0 reports a healthy `spec-driven` change, every schema-reported artifact,
+`isPlanningComplete: true`, and 98/106 tasks complete with Tasks 18.1–18.8 open.
+
+The final frame, snapshot, safety, observability, source-selection,
+documentation, and acceptance architecture is now stated once and coherently in
+the active plan. The delta no longer leaves persistent safety or supplemental
+audit requirements beside their removal, and no active requirement assigns
+independent relationship, validity, history, or contribution content to the
+live frame. Safety cannot fall through to the candidate action and has a bounded
+unavailable result. The canonical Documentation Plan and Evidence and Acceptance
+Plan match those requirements while preserving stable AE1–AE5 and HA1–HA3 and
+the unaffected proof boundary.
+
+Direct archive applicability passes. The complete modified Phase-first routing
+requirement preserves all 22 accepted scenarios and adds three reviewed
+scenarios. The modified owner-input requirement preserves all 11 accepted
+scenarios and adds its Feedback/BUILD distinction. The accepted-operation
+continuity requirement preserves all four accepted operation scenarios and adds
+the two development-frame continuity cases. The remaining changed requirements
+are coherent new capability requirements or explicit removals; the selective
+source requirement remains unchanged. `skip_specs` remains correctly absent.
+
+The corrected result remains the smallest complete Item 1 plan: one
+session-local qualified frame, one transitional snapshot, invocation-scoped
+safety, ordinary harness/file observability, finite selective source collection,
+and one HA journey. No receipt implementation, persistent controller, audit
+replacement, relationship/validity framework, supplier framework, roadmap
+change, or Item 2 work is introduced. Roadmap Item 1 and Items 2–4 retain their
+existing identities, order, dependencies, and boundaries.
+
+Strict OpenSpec validation and `git diff --check` pass. The plan is stable and
+Apply-ready for Tasks 18.1–18.8. This result grants no execution, Human
+Acceptance, confirmed-frame restoration, completion, archive, publication,
+release, deployment, receipt implementation, Item 2 work, or roadmap
+advancement. Change Execute requires separately applicable authority.

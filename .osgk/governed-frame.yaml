@@ -39,10 +39,9 @@ frame:
       - "bounded Plan Review restored omitted accepted scenarios after 84c64abe"
     scope:
       - "existing confirm-governed-frame planning artifacts and lifecycle records"
-    sequence:
-      - action: "plan-review"
+    sequence: []
   currentAction:
-    id: "change-update"
+    id: "plan-review"
     status: "complete"
   relationships:
     - identity: "roadmaps/cli-agent-actions#item-1"
