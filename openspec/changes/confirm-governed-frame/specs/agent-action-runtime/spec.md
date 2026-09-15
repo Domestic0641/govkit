@@ -162,18 +162,25 @@ route, safety, or consequential work SHALL prevent admission.
 - **WHEN** a required section has no decision or its unresolved meaning can affect consequential work
 - **THEN** the runtime refuses admission and preserves the unresolved owner decision
 
-### Requirement: Audit activation is persistent and covers the complete journey
+### Requirement: Supplemental audit activation is persistent and gap-limited
 
-The runtime SHALL support a documented project setting that enables private
-temporary audit recording for subsequent commands without requiring a flag on
-each invocation, with a documented launch-environment override. When enabled it
-SHALL correlate retrieval, packet creation and verification, judgment attempts,
-validation errors, accepted results, recovery, retries, and rendering, including
-the submitted applicability rationale. Audit data SHALL grant no authority.
+The runtime SHALL support a documented project setting that enables permitted
+private temporary supplemental audit data for subsequent commands without a
+flag on each invocation, with a documented launch-environment override.
+Persisted Codex-through-Paseo invocation records and exact exchanged packet or
+judgment files SHALL remain the primary diagnostic trace. OSGK SHALL record only
+a demonstrated missing value needed to reconstruct the command, consumed input,
+returned output or error, and exit outcome. Supplemental data SHALL identify
+its correlation and limitation and SHALL NOT duplicate reconstructable journey
+events, grant authority, or retain a raw prompt or transcript.
 
-#### Scenario: Audit is enabled once
-- **WHEN** the project setting enables audit and later commands omit an audit flag
-- **THEN** all required events are recorded for those commands in the private correlated trace
+#### Scenario: Supplemental audit is enabled once
+- **WHEN** the project setting enables audit and an invocation consumes structured input from a referenced file whose exact bytes are absent from harness records
+- **THEN** the runtime records the exact consumed input bytes in the private supplemental trace without duplicating packet, result, recovery, rendering, or command-exit events already reconstructable from harness items and exchanged files
+
+#### Scenario: Harness evidence already covers an event
+- **WHEN** persisted session items and exchanged files reconstruct an invocation event
+- **THEN** enabling supplemental audit adds no duplicate OSGK event for it
 
 ### Requirement: Owner-readable YAML definitions drive context assembly
 

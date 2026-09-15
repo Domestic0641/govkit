@@ -2694,3 +2694,52 @@ concrete missing behavior, proposed repairs and retained gates. Exact source
 identities, command results and evidence limitations were substantially
 retained for precision. No unresolved wording changes the proposed scope or
 supplies missing correction authority.
+
+### EGR correction planning update
+
+The owner replied “Approve” to the Stage 2 request for the consolidated Change
+Update → Plan Review → Change Execute → Change Review sequence. Change Update
+replaced the stale full-private-audit requirement and its design consumers with
+one harness-first contract, added ER-18 for authoritative registered dispatch
+and obligatory action-owned record validation, and reopened five tasks covering
+implementation and proof. Proposal, delta, design, tasks, findings and evidence
+were reconciled; roadmap meaning and accepted specifications were unchanged.
+
+Prior classification: behavior-changing delta with 47 ADDED operations. Current
+classification: behavior-changing delta with the same capability and explicit
+replacement of one still-new requirement; `skip_specs` remains inapplicable.
+Archive comparison must confirm that the corrected requirement is the sole
+current supplemental-audit contract and retains every still-valid privacy,
+configuration, diagnostic and non-authority scenario.
+
+Plan Review's first bounded pass found stale full-event wording in proposal
+AE2 and historical tasks 7.7/9.10. The authorized EGR-03 reconciliation was
+returned to Change Update: AE2 now assigns journey coverage to harness items
+and exchanged files first, and section 16 explicitly marks the earlier custom
+event lists superseded while retaining their historical completion truth.
+
+### EGR corrected Plan Review evidence
+
+Preflight bound automatic review to the clean
+`change/confirm-governed-frame` worktree and Update commit `ac0e916d`, whose
+parent is source-review commit `602a89c7`. OpenSpec 1.8.0 reported all
+planning artifacts complete and 85/90 tasks complete, with only section 16
+open. Strict validation passed; 44/44 focused runtime tests, 19/19 structural
+checks and `git diff --check` passed at the unchanged implementation tree.
+
+Direct comparison of the 47 delta operations confirms that the corrected
+supplemental-audit requirement fully replaces the stale full-journey private
+audit promise. The harness-first ER-10 and governed-record/session-observability
+requirements now agree with it. Proposal, design and tasks state the same
+ownership and supersession. The disposable-action and governed-record tasks
+name the negative cases needed to falsify the two remaining implementation
+claims without adding general infrastructure.
+
+Coverage was bounded and material; rigor was Focused because all changed
+planning surfaces and consequences were known. The first pass exposed one
+in-scope wording defect, returned it through the authorized Change Update
+route, and the amended plan resolved it. No further finding or owner decision
+remains. The plan-to-roadmap relationship is unchanged and no roadmap effect
+applies. The same-context rewrite simplified the stable assessment while
+retaining identifiers, boundaries, validation, evidence limits and lifecycle
+stops.

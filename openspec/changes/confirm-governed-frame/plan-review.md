@@ -669,3 +669,42 @@ implementation, real transport recovery, owner review of all outputs, Human
 Acceptance, Pi production qualification, completion, publication, release, and
 roadmap advancement remain unestablished. Execution requires separate exact
 owner authority for the stable checkpoint.
+
+## EGR corrected Plan Review — 2026-09-15
+
+Automatic entry from Change Update commit `ac0e916d`; bounded,
+context-integrated Focused review. The corrected plan is stable and Apply-ready.
+It preserves the Item 1 architecture while making the finite action registry
+authoritative, requiring action-owned governed-record validation before
+persistence, and establishing one harness-first observability contract with
+only the demonstrated exact-input supplement.
+
+The first review pass found stale full-event wording in proposal AE2 and
+historical tasks 7.7/9.10. The approved EGR-03 correction returned once to
+Change Update. The amended plan now assigns journey reconstruction to persisted
+harness items and exact exchanged files first and explicitly marks the earlier
+custom-event lists superseded. No competing current audit requirement remains.
+
+The plan requires a materially distinct disposable action and actual new-fact
+collection, so it tests the shared boundary without shipping Item 2 or a plugin
+system. Record validation stays at the shared writer boundary while the action
+owns semantic meaning; canonical lifecycle records and exact Git-blob checks
+remain unchanged. These are the smallest complete corrections for EGR-01 and
+EGR-02. Documentation and validation tasks cover only affected consumers and
+proof.
+
+Archive applicability passes for the corrected plan. The delta still has 47
+operations; the replaced supplemental-audit requirement is a complete ADDED
+requirement in the new capability, and the other new requirements remain
+complete. `skip_specs` remains inapplicable because accepted behavior will
+change when this capability is archived.
+
+No roadmap change applies. Item 1 stays Active and Items 2–4 stay Proposed.
+AE1–AE5 are planned for affected revalidation; unchanged evidence remains
+reusable only within its existing basis. HA1–HA3 remain pending until delivery
+returns to Change Review. Full-governance remains controlling.
+
+The owner’s “Approve” authorized Change Update → Plan Review → Change Execute
+→ originating Change Review for this exact correction. Plan stability therefore
+returns directly to Change Execute. It grants no acceptance, restoration,
+completion, archive, publication or roadmap-transition authority.

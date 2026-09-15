@@ -1815,3 +1815,14 @@ reset the correction limit across this change's extensive review history.
 HA1–HA3 remain closed pending stable technical review. Full-governance remains
 controlling; acceptance, restoration, completion, archive and roadmap effects
 remain separate.
+
+### EGR correction authorization
+
+The owner replied “Approve” to the exact consolidated correction request.
+EGR-01–EGR-03 remain accepted and open. Authorized sequence: Change Update →
+Plan Review → Change Execute → originating Change Review. The approved result
+is the bounded correction described above, including harness-first
+observability and its directly affected planning, implementation,
+documentation, test and evidence surfaces. No roadmap change applies.
+HA1–HA3, restoration, completion, archive, publication and Items 2–4 remain
+outside this authority.

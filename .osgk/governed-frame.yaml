@@ -5,6 +5,12 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/plan-review.md"
   - action: "change-execute"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-review"
+    path: "openspec/changes/confirm-governed-frame/findings.md"
+  - action: "change-update"
+    path: "openspec/changes/confirm-governed-frame/design.md"
+  - action: "plan-review"
+    path: "openspec/changes/confirm-governed-frame/plan-review.md"
   - action: "change-update"
     path: "openspec/changes/confirm-governed-frame/design.md"
   - action: "plan-review"
@@ -57,13 +63,17 @@ frame:
       - "owner decision: Approve"
       - "owner direction: approve mutation"
       - "owner direction: Execute"
+      - "owner-supplied EGR external review of ceff857ff3dc67d1eb6ec442f1fb2237c5105c07"
+      - "owner direction: Approve"
     scope:
-      - "reusable rules, facts, actions, CLI input/output and governed-record mechanics; harness-first observability; minimum private storage; affected tests, guidance, tasks, evidence, and checkpoint snapshot"
+      - "EGR-01 through EGR-03 plan correction for registered action dispatch, governed-record validation, harness-first observability, affected tasks, evidence, and checkpoint snapshot"
     sequence:
+      - action: "change-execute"
+        retainedGate: true
       - action: "change-review"
         retainedGate: true
   currentAction:
-    id: "change-execute"
+    id: "plan-review"
     status: "complete"
   relationships:
     - identity: "roadmaps/cli-agent-actions#item-1"
@@ -105,4 +115,6 @@ frame:
         value: "a7e4178bef9cabb086bb9ed07a2acbccde36cd31"
       - kind: "reviewed-plan"
         value: "d2e9b2d5a2491c112a77bf372eb84e8f750b660a"
+      - kind: "source-review"
+        value: "602a89c7dad3028a250a6dc39a3ed811bcc6d375"
 schema: "osgk-governed-frame-snapshot/v1"

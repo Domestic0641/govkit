@@ -303,11 +303,13 @@ registered supplier keys and applicability selectors. Startup validation proves
 that every selected fact maps to a supplier and that the supplier output matches
 the declared value, provenance, freshness, failure, and limitation contract.
 
-Audit mode is enabled once through a documented project setting, with a launch
-environment variable retained as an override. Every retrieval, packet write and
-verification, judgment attempt, validation error, accepted revision, recovery,
-retry, and render operation records a correlated event. The audit remains
-private temporary evidence and never becomes authority. The agent interprets
+Supplemental audit mode is enabled once through a documented project setting,
+with a launch environment variable retained as an override. Persisted
+Codex-through-Paseo invocation records and exact exchanged action files remain
+the primary trace. OSGK records only the demonstrated exact-consumed-file-byte
+gap and does not duplicate retrieval, packet, judgment, result, recovery,
+retry, rendering, or command-exit events already reconstructable there. The
+supplement remains private temporary evidence and never becomes authority. The agent interprets
 current input once, including its effects on authority and routing. Ordinary
 questions and accepted operations require no classification submission or new
 development frame. Work that changes a capability contract follows Governance.
@@ -545,16 +547,17 @@ output or TUI status line is not the assistant response. Human Acceptance
 observes both surfaces in the actual Paseo client. Repeated omission is evidence
 that the design fails its burden objective.
 
-### 7. Add persistently enabled temporary audit output
+### 7. Add persistently enabled gap-limited audit output
 
 When enabled once in project configuration or by a launch-environment override,
-the debug mode appends sanitized JSONL events beside the private session record.
-It records the complete correlated journey described above. The exact assembled packet
-is preserved once and referenced by later events when owner prompt evaluation
-requires it. The trace has the same temporary lifetime and permission boundary
+the debug mode appends only demonstrated missing reconstruction data beside the
+private session record. For the supported path, that is the exact structured
+input bytes consumed through file indirection before parsing. Persisted harness
+items and exact exchanged action files own the rest of the reconstructable
+journey. The supplement has the same temporary lifetime and permission boundary
 as session state, stores no raw prompt or transcript, is never loaded into
 ordinary confirmation context, and is not an authority source, service,
-database, or permanent archive.
+database, permanent archive, or second command/result transcript.
 
 ### 8. Preserve installed-project ownership
 
@@ -702,3 +705,25 @@ needed, read-only non-creation, and cleanup only after exclusive creation by the
 invocation. Do not repeatedly impose policy on unrelated ancestors above the
 qualified boundary. Do not chmod safe existing entries merely to normalize
 exact owner bits. Preserve the separate project snapshot policy.
+
+### ER-18: Close the finite reuse and record-validation boundary
+
+Make the registered action contract authoritative for shared dispatch and
+validation. The shared loader accepts action-neutral declaration structure;
+each action contract owns its required fields, submission/context assembly,
+schema closure, rule invariants, effects, failure route, semantic validator and
+renderer. Keep the public action set unchanged.
+
+Strengthen the disposable proof with a non-frame action that owns a different
+schema, rule, effect and failure shape and collects a newly registered fact
+through the normal supplier path. It must traverse the same loader, structured
+input/output and dispatcher without copying frame-only fields or modifying
+frame-confirmation internals.
+
+Require every governed-record declaration to provide an action-owned validator
+that validates bytes or a parsed value before the shared writer creates or
+replaces the target. Reject missing validators and invalid records without
+changing prior bytes. Preserve path qualification, atomic replacement,
+canonical lifecycle ownership and exact Git-tree byte verification. The frame
+snapshot retains its existing semantic and YAML round-trip validation through
+this obligatory boundary.

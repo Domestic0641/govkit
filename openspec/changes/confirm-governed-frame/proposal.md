@@ -219,9 +219,11 @@ mutate supplier/implementation identity, value contract, freshness, failure and
 applicability declarations; require startup refusal or the declared typed
 result. Check that generated execution traces identify actual functions and
 that schema/change facts preserve their promised identities and sources.
-The finite audit event contract must account for every actually invoked path,
+The diagnostic evidence account must cover every actually invoked path,
 including attempted judgment, unresolved result, rejection and command exit,
-with packet/revision correlation and rendered input/output references.
+using persisted harness items and exact exchanged files first. Any retained
+OSGK event is limited to a demonstrated missing reconstruction value, with
+packet/revision correlation and gaps or truncation stated explicitly.
 
 ### Automated Evidence 3: Governed commits contain their confirmed frame
 
@@ -346,3 +348,28 @@ Proof uses one disposable second action and fact, one real Paseo
 harness-versus-action-files comparison, focused storage checks, and one
 action-declared canonical record verified from a resulting Git tree. The
 correction delivers no later roadmap action and makes no Pi production claim.
+
+## EGR correction: finish the finite contracts
+
+The owner accepted EGR-01–EGR-03 and authorized Change Update → Plan Review →
+Change Execute → Change Review. The correction keeps the reviewed Item 1
+architecture and closes three contract gaps:
+
+- the finite action registry becomes authoritative for shared dispatch and
+  validation, while frame-only submission and canonical-rule checks remain
+  owned by `governance.confirm-frame`;
+- every action-declared governed record must supply an action-owned validator
+  that succeeds before persistence, followed by the existing scoped checkpoint
+  and exact Git-blob verification; and
+- harness history and exact exchanged files remain the primary diagnostic
+  trace. OSGK retains only the demonstrated exact-consumed-input supplement
+  when configured, with gaps and truncation reported truthfully.
+
+Proof must use a materially different disposable action with its own schema,
+rule, effect and failure shape, collect its newly registered fact through the
+shared collector path, and reject unregistered dispatch. Governed-record proof
+must reject a missing validator and invalid content before persistence, preserve
+prior bytes, and retain committed-byte verification. Current frame behavior,
+private storage, distribution and documentation receive focused regression
+checks. HA1–HA3 remain pending until the corrected whole target passes Change
+Review. Full-governance remains controlling.
