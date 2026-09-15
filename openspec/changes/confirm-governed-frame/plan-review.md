@@ -987,3 +987,16 @@ requirements now form one coherent final archive result. Strict validation and
 restoration, completion, archive, publication, release, deployment, receipt, or
 Item 2 effect is included. The corrected plan returns automatically to Plan
 Review.
+
+### Newly exposed archive-applicability correction
+
+The first bounded return found one additional defect in the same changed
+`governed-work` delta: the MODIFIED owner-input and accepted-operation
+requirements retained their new scenarios but omitted 11 and four still-valid
+accepted scenarios respectively. Strict validation did not expose that archive
+loss. Stage 2 accepted one exact follow-up correction under the workflow's
+newly-exposed-defect allowance. Change Update restored every accepted scenario
+verbatim beside the already-planned new scenarios; it changed no requirement
+meaning, task, architecture, roadmap relationship, evidence obligation, or
+delivery scope. The corrected plan returns once more to Plan Review for the
+final bounded archive comparison.

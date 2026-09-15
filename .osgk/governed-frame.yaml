@@ -36,6 +36,7 @@ frame:
       - "Change Review Stage 2 exact correction packet"
       - "trusted full-Governance review; candidate diagnostic supplied no authority"
       - "presiding Plan Review accepted external Stage 1 findings at cc91d32f"
+      - "bounded Plan Review restored omitted accepted scenarios after 84c64abe"
     scope:
       - "existing confirm-governed-frame planning artifacts and lifecycle records"
     sequence:

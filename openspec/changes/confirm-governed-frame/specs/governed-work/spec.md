@@ -308,6 +308,50 @@ only after qualification.
 - **WHEN** owner Feedback proposes a BUILD/CHANGE correction without authorizing implementation
 - **THEN** the review owner assesses and routes it without treating Feedback as an alternative action type or mutation authority
 
+#### Scenario: Related question is read-only
+- **WHEN** an owner asks for status or explanation about the current planning frame without directing a change
+- **THEN** the agent answers read-only, preserves the frame, and performs no mutation
+
+#### Scenario: Feedback requests assessment
+- **WHEN** an owner suggests an alternative package or identifies a possible defect without directing its adoption
+- **THEN** the agent assesses the input and recommends no change or one exact route without treating the Feedback as mutation authority
+
+#### Scenario: Related feedback stays in the active frame
+- **WHEN** an owner supplies a comment, Feedback, or proposed Direction about the active workflow and the complete visible frame remains reliable
+- **THEN** the current workflow assesses it without rereading full Governance and loads Governance only if assessment exposes a requalification trigger
+
+#### Scenario: Direction names a clear correction
+- **WHEN** an owner directs a correction whose result and consequences are clear
+- **THEN** the agent applies the ordinary materiality, scope, authority, and safety checks before choosing the smallest permitted route
+
+#### Scenario: Recorded owner decision resumes qualified work
+- **WHEN** an owner selects one exact previously qualified option whose consequences and return route are recorded in the reliable frame
+- **THEN** the active workflow applies the recorded authority and resumes without rereading full Governance unless the current skill finds a conflict
+
+#### Scenario: Approval follows a stopped proposal
+- **WHEN** an owner approves one exact previously proposed action after a stop
+- **THEN** Governance rechecks its target, scope, lifecycle position, consequences, and current checkpoint before the applicable wrapper mutates
+
+#### Scenario: Frame is requalified before phase prequalification
+- **WHEN** an owner requests a lifecycle wrapper and the visible frame is stale, unreliable, or insufficient
+- **THEN** Governance requalifies the frame before performing coarse prequalification and does not use missing frame facts as an eligibility result
+
+#### Scenario: Phase request is clearly incompatible
+- **WHEN** an owner requests review and the reliable visible frame clearly establishes an incompatible target or lifecycle position
+- **THEN** Governance rejects or redirects the request before invoking the review wrapper and does not create review state
+
+#### Scenario: Confirmed frame permits wrapper candidacy
+- **WHEN** an owner requests a phase that is not clearly incompatible with the confirmed target, lifecycle position or gate, current phase, mode, apparent authority, and trusted checkpoint
+- **THEN** Governance invokes the wrapper for exact artifact, checkpoint, prerequisite, path, evidence-dependency, overlap, safety, and approval checks without treating candidacy as exact eligibility, phase entry, or mutation authority
+
+#### Scenario: Current phase alone does not decide prequalification
+- **WHEN** the current phase label appears compatible or incompatible but the target and lifecycle position or gate do not establish the same result
+- **THEN** Governance uses the whole confirmed frame and does not accept or reject the requested wrapper from the phase label alone
+
+#### Scenario: Sequence preserves named gates
+- **WHEN** Direction authorizes an exact ordered set of governed actions while retaining review, acceptance, or completion gates
+- **THEN** the sequence continues only through qualified steps and stops at each retained gate that still requires its named decision or evidence
+
 ### Requirement: Development-frame continuity survives accepted operations
 
 An accepted OPERATE request during an active governed development conversation
@@ -325,3 +369,19 @@ meaning; otherwise the candidate MAY remain reusable.
 #### Scenario: Operation changes relevant evidence
 - **WHEN** accepted operational work changes HEAD or another frame-relevant input
 - **THEN** later BUILD/CHANGE retrieves the candidate but requalifies affected semantic meaning before consequential reliance
+
+#### Scenario: Accepted capability performs its ordinary effect
+- **WHEN** an owner asks to use an accepted project capability within its project-owned operational contract
+- **THEN** the Governance Kit does not require a development lifecycle solely because the operation changes data, calls an API, sends an intended notification, or produces output
+
+#### Scenario: Operation exits before governed mode selection
+- **WHEN** the requested work is classified as OPERATE under an accepted project-owned contract
+- **THEN** the Governance Kit creates no phase or development-mode frame and applies no later BUILD/CHANGE lifecycle routing
+
+#### Scenario: Operation requires contract change
+- **WHEN** the requested result cannot be completed without changing source, architecture, governed behavior, defining configuration, specification, workflow, governing policy, or deployment contract
+- **THEN** the work is BUILD/CHANGE and must qualify through its owning governed route before mutation
+
+#### Scenario: Operation lacks authority
+- **WHEN** a request is operational but the required project-owned permission or safety condition is absent
+- **THEN** the OPERATE classification grants nothing and the action stops under the applicable operational boundary
