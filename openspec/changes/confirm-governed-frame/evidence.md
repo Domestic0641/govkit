@@ -2364,3 +2364,76 @@ The same blob is rechecked after the final amendment. TERM-01 and AE3 are
 supported for delivery within the tested Codex-through-Paseo conditions;
 independent review and all Human Acceptance remain pending. Unaffected
 WCR/FRESH conclusions retain their recorded limits.
+
+## Terminal whole-target Change Review Stage 2 evidence — 2026-09-15
+
+### External source and preservation
+
+The owner supplied the complete external Change Review Stage 1 packet for
+`Domestic0641/openspec-governance-kit`, branch
+`change/confirm-governed-frame`, exact checkpoint
+`3a0c230bb5b9039646bd4cc7f561f01ebd4dd629`, delivery base `9b99ed2c`,
+corrected-plan checkpoint `a7e4178b`, and historical boundary `ae5673a`.
+The external result is PASS with no material finding, no roadmap effect, no
+archive blocker and technical readiness for HA1–HA3. It did not independently
+rerun the 42/42 focused or 145/145 repository suites, OpenSpec, or the owner
+journey; it inspected exact remote source, tests, records and the committed
+snapshot. Those limitations are retained.
+
+Source-preservation result: the packet's complete useful meaning is retained
+across this section and the corresponding Stage 2 finding. This includes its
+identity and lineage, review basis, TERM-01 result, private/project boundary,
+real Paseo evidence, nonblocking ownership qualification, WCR/FRESH and AE
+dispositions, roadmap/archive conclusions, HA readiness, convergence result,
+limitations and explicit stops. The owner supplied the full packet directly in
+the presiding conversation, so no additional support-material copy is needed.
+
+### Local applicability and scoped verification
+
+- `git rev-parse HEAD` and `git ls-remote origin
+  refs/heads/change/confirm-governed-frame` both returned
+  `3a0c230bb5b9039646bd4cc7f561f01ebd4dd629`; `HEAD^` returned reviewed-plan
+  checkpoint `a7e4178bef9cabb086bb9ed07a2acbccde36cd31`. The worktree was clean.
+- `openspec status --change confirm-governed-frame --json` reported complete
+  planning artifacts. `openspec instructions apply --change
+  confirm-governed-frame --json` reported 79/79 tasks complete.
+- `node --test tests/agent-action-runtime.test.mjs` passed 42/42 locally,
+  including collaborative snapshot modes and retained private, link, type,
+  containment, temporary, lock, packet, audit and checkpoint controls.
+- `./osgk-test` passed 19/19 structural, distribution, documentation-link and
+  roadmap checks.
+- `openspec validate confirm-governed-frame --strict` passed.
+- The worktree snapshot and `git show HEAD:.osgk/governed-frame.yaml` both
+  produced SHA-256
+  `edcc4b7c0add8f95ef9d4a5b1a0942d767c12357c5f9015b3ad9feac056ab93c`.
+- `git diff --check` passed. The external packet's 145/145 repository result
+  remains execution evidence at the unchanged exact delivery checkpoint; the
+  focused local rerun addresses the only recently changed runtime surface.
+
+Archive applicability remains supported. ER-09 is an ADDED requirement in the
+new `agent-action-runtime` capability; its retained link-refusal scenario and
+collaborative-permission scenario remain present. The unchanged prior direct
+comparisons for `governed-work` and `governance-action-qualification` retain
+their recorded basis.
+
+### Stage 2 result and acceptance boundary
+
+The external conclusions are supported within their stated conditions. No
+local contradiction requires disposition. TERM-01 and affected ER-09/AE3 are
+resolved for the supported Codex-through-Paseo path; unaffected conclusions
+remain supported within their earlier limits. The full repository suite was
+not repeated because the delivery tree and its reported 145/145 basis are
+unchanged and no additional shared risk was identified.
+
+The owner-facing HA request was rewritten in the presiding context for a
+single practical decision per label. The rewrite preserves each HA identifier,
+its evidence, requested observation, expected result, safe alternative and the
+stops on acceptance, restoration, completion and roadmap effects. Technical
+review stability does not establish any HA result.
+
+The review checkpoint uses a linked `review:` successor because the delivery
+checkpoint was published and substantively relied upon by the external review.
+The root snapshot remains the exact reviewed delivery snapshot: under active
+`full-governance`, Review does not invoke the affected confirmed-frame mechanism
+or mutate snapshot state. The findings/evidence successor records Stage 2
+without implying restoration or a new governed-frame association.

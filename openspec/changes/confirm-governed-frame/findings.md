@@ -1606,3 +1606,40 @@ for this bounded plan decision but do not preserve unprovided packet content.
 HA1–HA3 remain closed. The owner's approval already authorizes one bounded
 Execute after stable Plan Review, followed by independent whole-target Review;
 failure of the simplified real path stops or defers Item 1.
+
+## Terminal whole-target Change Review Stage 2 — 2026-09-15
+
+The owner returned a complete external Stage 1 packet inspected at exact
+delivery checkpoint `3a0c230bb5b9039646bd4cc7f561f01ebd4dd629`. Local
+Preflight confirms that the clean bound branch, local HEAD and published remote
+all resolve to that checkpoint, whose direct parent is reviewed corrected-plan
+checkpoint `a7e4178bef9cabb086bb9ed07a2acbccde36cd31`. The packet is
+therefore applicable without drift or overlap.
+
+Stage 2 accepts the external result: the whole delivery is technically stable
+enough to present HA1–HA3. No material deterministic defect, plan defect,
+roadmap defect or archive-applicability blocker remains. TERM-01 is resolved by
+the narrow project-snapshot policy correction: collaborative project modes are
+admitted while link, type, containment, exclusive-create, atomic replacement,
+foreign-entry preservation and persistence-truth controls remain. Private
+session, packet and audit protections remain strict.
+
+The external packet's current-user ownership qualification for `.osgk` is
+nonblocking in the supported owner-operated Paseo environment. A different Pi
+production ownership model may requalify that assumption later; it does not
+justify broadening Item 1 now. Preserve the supported WCR-01–WCR-06,
+FRESH-01–FRESH-03 and AE1–AE5 conclusions within their recorded limitations.
+No roadmap change applies, and the prior terminal hard stop is not triggered.
+
+The packet's complete useful meaning is preserved proportionately in this
+finding and the accompanying evidence: provenance, checkpoint binding, result,
+TERM-01 disposition, retained controls, limitations, archive and roadmap
+conclusions, acceptance readiness and lifecycle stops. No separate source copy
+is needed because the full source was supplied by the owner in this presiding
+conversation and these owning records retain every conclusion used locally.
+
+Technical review is stable. HA1–HA3 are ready to present but remain pending;
+this review does not infer Human Acceptance. `full-governance` remains
+controlling, and Item 1 remains Active. Restoration of confirmed-frame use,
+Change Complete, archive and roadmap advancement each remain separate owner or
+lifecycle decisions.
