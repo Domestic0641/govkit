@@ -32,12 +32,23 @@ an internal isolated subagent or an owner-operated external reviewer handoff.
 - Automatic lifecycle entry supplies authority to begin review, but the
   current rules do not distinguish that authority from approval of the
   fresh-context routing mechanism.
-- The observed result was an internal reviewer dispatch without the owner's
+- One observed result was an internal reviewer dispatch without the owner's
   approval of that route.
+- A later Change Review reproduced the defect after the owner had consistently
+  used owner-operated external Stage 1 review for the same change. The
+  presiding agent described the next step as routing to the external reviewer,
+  then dispatched an internal subagent instead. The owner stopped the dispatch
+  and clarified that the external reviewer was not a subagent.
+- The later incident shows that prior external-review practice and an agent's
+  own stated routing intent do not reliably prevent internal dispatch. The
+  route must be an explicit, checked owner decision immediately before any
+  fresh-context handoff.
 
-The evidence establishes a routing-control defect in the current instructions.
-It does not establish that internal review is unsuitable or that every review
-requires fresh context.
+The evidence establishes a recurring routing-control defect in the current
+instructions. It does not establish that internal review is unsuitable or that
+every review requires fresh context. The later incident is preserved as
+sanitized workflow evidence; it does not include private transcript content,
+session identifiers, or filesystem locations.
 
 ## Exploration, ideas, and options
 
