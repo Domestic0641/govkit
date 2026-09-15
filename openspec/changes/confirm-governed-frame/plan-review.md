@@ -854,3 +854,98 @@ or complexity defect remains in the corrected plan. The plan is stable and
 Apply-ready. The authorized sequence stops here before Change Execute. The next
 governed action is an exact owner direction to execute this final checkpoint;
 without it, implementation remains unauthorized.
+
+## Final minimum-sufficiency Plan Review — 2026-09-15
+
+Human entry from the owner-operated external Stage 1 packet for exact published
+checkpoint `cc91d32f26648b1ed26b4445ff2bcfa4bb4964b7`. Preflight verified the
+dedicated `review/confirm-governed-frame-f01-f50-closeout` worktree, clean tree,
+matching local and remote ref, OpenSpec 1.8.0, healthy Doctor output, the
+`spec-driven` schema, all schema-reported artifacts, `isPlanningComplete: true`,
+and 98 of 106 tasks complete with Tasks 18.1–18.8 open. Strict validation and
+`git diff --check` pass. Human entry remains context-integrated. Coverage is
+**effectively new** and rigor is **Deep** because the correction changes the
+semantic frame shape, authority vocabulary, snapshot meaning, safety mechanism,
+observability boundary, documentation responsibilities, and interacting
+normative contracts. The supplied external Stage 1 performed the substantive
+deep challenge; the presiding review independently performed current Preflight,
+complete-plan readiness, direct archive applicability, and Stage 2.
+
+### Stage 2 disposition
+
+**Feedback Item 1 — contradictory delta archive result.** Accept; blocking now;
+plan correction; no roadmap change. Direct inspection confirms that the
+`agent-action-runtime` delta still adds persistent supplemental audit,
+relationship/validity frame content, and retained audit state before later
+ADDED requirements prohibit those same contracts. The `governed-work` delta
+still adds persistent `governanceSafety: full-governance` and retains
+relationship/validity language in reusable-frame and complete MODIFIED routing
+requirements while the final contract removes them. A later requirement saying
+that it supersedes earlier change-local operations does not produce one coherent
+archive result. Strict syntax validity does not cure that semantic conflict.
+Change Update must rewrite or remove the superseded ADDED operations and rewrite
+the complete affected MODIFIED requirement with every still-valid accepted
+scenario preserved. The selective-source addition remains in scope and needs no
+architectural expansion.
+
+**Feedback Item 2 — canonical planning sections retain superseded architecture.**
+Accept; blocking now; plan correction; no roadmap change. The one canonical
+`## Documentation Plan` still assigns persistent fallback, audit settings and
+implementation-trace responsibilities, while a later subordinate section gives
+the intended owner/agent/maintainer/fact/HA model. The canonical Evidence and
+Acceptance Plan still requires relationship/validity, old permission,
+persistent-audit, and old snapshot proof. These contradictions make execution
+owner-unreadable and fail complete-plan readiness even though the schema reports
+the artifacts complete. Change Update must rewrite those canonical sections in
+place, retain stable AE1–AE5 and HA1–HA3 labels, preserve unaffected packet,
+CAS/recovery, filesystem, rendering, packaging and checkpoint proof explicitly,
+and reconcile active Migration Plan wording that still directs removed behavior.
+
+**Feedback Item 3 — safety fallback is not explicitly fail-closed.** Accept;
+blocking within the same correction batch; plan correction; no roadmap change.
+The final safety requirement does not say what happens when an action declares no
+fallback, the file is missing or mechanically unsafe, or the candidate-declared
+path conflicts with Governance's last reliable source. Add one rule and scenario:
+`--safety` never falls through to the normal candidate action; without a
+qualified usable fallback it returns a bounded safety-fallback-unavailable
+result and requires direct consultation of the root or last-reliable source, or
+stops. Add the same obligation to Task 18.3. No registry, persistent mode,
+restoration record, or secondary controller is warranted.
+
+The three accepted items preserve the owner-confirmed outcome. The baseline is
+one session-local qualified frame, a transitional checkpoint projection,
+invocation-scoped safety, no supplemental audit, selective source collection,
+and one HA journey. The correction changes only the normative and canonical
+planning statements so they consistently describe that already-approved result.
+It removes superseded obligations and closes one failure case; it adds no receipt
+implementation, roadmap item, persistent controller, audit replacement,
+relationship/validity framework, supplier framework, or broader proof system.
+The retained packet/session/recovery/filesystem/rendering/package/checkpoint
+contracts remain necessary and reusable where their assumptions are unchanged.
+
+Roadmap Item 1 remains accurate: objective, item identity, sequence,
+dependencies, lifecycle status, inter-item boundaries, and Items 2–4 do not
+change. `skip_specs` remains absent correctly because accepted behavior changes
+and schema-reported deltas exist. The current direct archive comparison fails for
+the two conflicting deltas and must be repeated for all changed deltas after
+correction. HA1–HA3, confirmed-frame restoration, Execute, acceptance,
+completion, archive, publication, release, deployment, receipts, and Item 2
+remain closed.
+
+### Source preservation and route
+
+The material external conclusions, reasons, limitations, smallest remedies,
+positive minimum-sufficiency assessment, rejected larger mechanisms, proof
+reuse boundary, and no-roadmap-change result are preserved in this canonical
+review record. That is sufficient for the correction and foreseeable re-review;
+retaining a second complete packet copy would duplicate the governing record and
+is not required. The source remains attributed to the owner-operated external
+Plan Review Stage 1 packet inspected against exact checkpoint `cc91d32f`.
+
+The plan is **not Apply-ready**. Route one exact Change Update batch covering the
+three accepted items above, then return automatically to Plan Review. Update
+must repeat exact-version Preflight, complete-plan readiness, direct archive
+applicability, strict validation, and only planning checks invalidated by its
+edits. This review grants no planning mutation itself, execution, Human
+Acceptance, restoration, completion, archive, publication, release, deployment,
+receipt implementation, Item 2 work, or roadmap advancement.
