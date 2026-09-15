@@ -12,10 +12,10 @@ uses reliable governing sources and existing workflow records directly.
 ### Requirement: Validate the exact checkpoint frame
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-01):
-Reconstruct authority from the owner direction and canonical records; reject invalid snapshots before commit and verify the exact committed blob. Never repair a permission string by guessing authority.
+Reconstruct authority from the owner direction and canonical records; reject invalid snapshots before commit and verify the exact committed blob. Never repair an `authorizedEffect` value by guessing authority.
 
 #### Scenario: ER-01 correction is verified
-- **WHEN** a supplied snapshot contains an unsupported permission
+- **WHEN** a supplied snapshot contains an unsupported `authorizedEffect`
 - **THEN** checkpoint validation refuses it before commit and reports the invalid field
 
 ### Requirement: Preserve YAML meaning
@@ -39,10 +39,10 @@ Resolve packet identity inside the current private session binding. Verify issue
 ### Requirement: Return useful unresolved results
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-07):
-Return a typed non-admitted result with section, reason, exact owner decision, permitted read-only continuation and unchanged accepted revision. Reject admitted or active actions with none or unresolved permission; validate typed reasons and prevent unresolved inheritance.
+Return a typed non-admitted result with section, reason, exact owner decision, permitted read-only continuation and unchanged accepted revision. Reject admitted or active actions with an absent or unresolved `authorizedEffect`; validate typed reasons and prevent unresolved inheritance.
 
 #### Scenario: ER-07 correction is verified
-- **WHEN** authority is unresolved or an admitted action declares unresolved permission
+- **WHEN** authority is unresolved or an admitted action declares an unresolved `authorizedEffect`
 - **THEN** the result is non-admitted and identifies the missing decision while preserving the prior revision
 
 ### Requirement: Interpret intent once
@@ -57,8 +57,8 @@ Interpret current input once in context and record consequential effects on auth
 ### Requirement: Enforce all filesystem boundaries
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-09):
-Apply storage-appropriate filesystem boundaries before effects. Private session,
-packet and audit state SHALL use a qualified current-user runtime boundary,
+Apply storage-appropriate filesystem boundaries before effects. Private session
+and packet state SHALL use a qualified current-user runtime boundary,
 private permissions, expected object types, link and resolved-path checks, and
 atomic replacement where applicable. Read-only verification SHALL create no
 state, and an operation SHALL clean only temporary or lock entries it created.
@@ -75,34 +75,17 @@ project workspace and does not claim protection from a hostile actor who can
 otherwise modify that project.
 
 #### Scenario: ER-09 correction is verified
-- **WHEN** an existing packet, audit or snapshot path contains a symlink escaping its allowed boundary
+- **WHEN** an existing packet or snapshot path contains a symlink escaping its allowed boundary
 - **THEN** the operation refuses before writing or changing permissions
 
 #### Scenario: The supported project snapshot uses collaborative permissions
 - **WHEN** the qualified Paseo project contains a real `.osgk` directory and ordinary snapshot file with its normal collaborative permissions
 - **THEN** snapshot writing succeeds without weakening the private runtime-storage policy
 
-### Requirement: Make audit configuration and outcomes reliable
-
-The runtime and its delivery workflow SHALL satisfy the following contract (ER-10):
-Use persisted Codex-through-Paseo session items and exact exchanged action files
-as the primary diagnostic trace. Verify their coverage of attempts, packets,
-revisions, rejection, actual command exits, recovery, and rendered inputs and
-outputs before retaining custom JSONL fields. Parse any retained project
-configuration with LF, CRLF, and comments; define environment 1/0 as explicit
-enable/disable overrides and unset as project default. Ordinary operations
-handled without this CLI require no synthetic submission or audit event.
-Distinguish accepted-state-plus-audit-failure and document any remaining
-redaction, retention, and cleanup without raw chat or hidden reasoning.
-
-#### Scenario: ER-10 correction is verified
-- **WHEN** state persistence succeeds but recording its audit event fails
-- **THEN** the response identifies the accepted revision and audit failure without claiming that no state changed
-
 ### Requirement: Separate historical recovery from current qualification
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-11):
-Label exact retry/recovery as historical. Require fresh qualification for present reliance and fresh observations for current footer, including dirt. Derive safe projection fields and explicitly reconsider affected semantic projections. Validate action/permission consistency from the record.
+Label exact retry/recovery as historical. Require fresh qualification for present reliance and fresh observations for current footer, including dirt. Derive safe projection fields and explicitly reconsider affected semantic projections. Validate action/authorization consistency from the record.
 
 #### Scenario: ER-11 correction is verified
 - **WHEN** the agent recovers an accepted result after HEAD or worktree dirt changes
@@ -162,26 +145,6 @@ route, safety, or consequential work SHALL prevent admission.
 - **WHEN** a required section has no decision or its unresolved meaning can affect consequential work
 - **THEN** the runtime refuses admission and preserves the unresolved owner decision
 
-### Requirement: Supplemental audit activation is persistent and gap-limited
-
-The runtime SHALL support a documented project setting that enables permitted
-private temporary supplemental audit data for subsequent commands without a
-flag on each invocation, with a documented launch-environment override.
-Persisted Codex-through-Paseo invocation records and exact exchanged packet or
-judgment files SHALL remain the primary diagnostic trace. OSGK SHALL record only
-a demonstrated missing value needed to reconstruct the command, consumed input,
-returned output or error, and exit outcome. Supplemental data SHALL identify
-its correlation and limitation and SHALL NOT duplicate reconstructable journey
-events, grant authority, or retain a raw prompt or transcript.
-
-#### Scenario: Supplemental audit is enabled once
-- **WHEN** the project setting enables audit and an invocation consumes structured input from a referenced file whose exact bytes are absent from harness records
-- **THEN** the runtime records the exact consumed input bytes in the private supplemental trace without duplicating packet, result, recovery, rendering, or command-exit events already reconstructable from harness items and exchanged files
-
-#### Scenario: Harness evidence already covers an event
-- **WHEN** persisted session items and exchanged files reconstruct an invocation event
-- **THEN** enabling supplemental audit adds no duplicate OSGK event for it
-
 ### Requirement: Owner-readable YAML definitions drive context assembly
 
 The kit SHALL define the supported frame-confirmation action, canonical-rule
@@ -207,11 +170,12 @@ YAML as executable shell or a general expression language.
 ### Requirement: Live continuity preserves frame, result, and session-status boundaries
 
 The supported adapter SHALL retain a versioned session record containing or
-referencing the current governed frame, qualification provenance, observation
-bindings, a compatibility projection, and session status. The frame SHALL keep
-target, current action, authority, qualified relationships, and validity
-dependencies distinct from observations and provenance. Authority SHALL be the
-sole owner of current permission and prospective or preauthorized sequences,
+referencing the current governed frame, observation bindings, a compatibility
+projection, and session status. The frame SHALL keep its target, current action,
+and authority distinct from observations and session status. The target SHALL
+own its optional qualified roadmap relationship. Authority SHALL use
+`authorizedEffect` for the current action and SHALL be the sole owner of
+prospective `authorizedSequence` entries,
 including inherited conditions, required returns, stops, exclusions, pauses,
 revocations, and provenance. A compatibility projection MAY transport these
 qualified values but SHALL NOT become another semantic owner. Outstanding
@@ -243,9 +207,9 @@ normative effect is also represented in authority or its canonical owner.
 - **WHEN** the agent determines that current owner input pauses, narrows, redirects, or revokes prior authority
 - **THEN** the next accepted revision preserves that effect in frame authority and does not represent it only as session status
 
-#### Scenario: Relationship is unresolved
-- **WHEN** the agent has not qualified whether a roadmap or change relationship exists
-- **THEN** the result records that relationship as unknown rather than using the representation reserved for qualified absence
+#### Scenario: Target relationship requires requalification
+- **WHEN** the target changes or its roadmap relationship becomes uncertain
+- **THEN** the agent requalifies the target as a whole rather than writing an independent relationship section
 
 ### Requirement: Session state is isolated and conflict-safe
 
@@ -343,11 +307,9 @@ semantic pre-confirmation rule router.
 
 The supported path SHALL use persisted Codex-through-Paseo session items and
 the exact assembled packet and judgment files to cover the reconstructable
-invocation journey. When direct evidence identifies a required field those
-sources do not preserve, the runtime MAY store only that missing field in a
-private temporary trace. Diagnostic data SHALL contain no raw prompt or
-transcript, SHALL NOT enter ordinary confirmation context or Git, and SHALL NOT
-establish authority or model receipt.
+invocation journey. Evidence SHALL state gaps and truncation explicitly and
+SHALL NOT add an OSGK event trace, raw prompt, transcript, authority store, or
+model-receipt claim.
 
 #### Scenario: Owner inspects one supported session
 - **WHEN** the owner inspects stored harness items and the exact exchanged action files
@@ -368,9 +330,9 @@ recovery, and owner acceptance using the same shared contracts.
 ### Requirement: Governed commits retain truthful frame association
 
 Every governed checkpoint SHALL take the confirmed frame as required input,
-write one project-root governed-frame snapshot describing the current
-checkpoint and referencing existing governed records that attribute earlier
-material contributions, include that exact file in the scoped
+write one project-root governed-frame snapshot containing the transitional
+snapshot schema and exact session-local frame used for the checkpoint, include
+that exact file in the scoped
 commit, and verify its blob from the resulting commit tree. The snapshot SHALL
 NOT embed the unknown SHA of its containing commit. The process SHALL preserve
 the difference among an unverified inherited file, a verified governed
@@ -379,10 +341,6 @@ checkpoint, independent review, and owner acceptance.
 #### Scenario: Governed checkpoint succeeds
 - **WHEN** an authorized workflow supplies its confirmed frame, creates its scoped commit, and verifies the resulting frame blob
 - **THEN** later inspection can reconstruct the frame associated with those committed effects without relabeling it as the next action's frame
-
-#### Scenario: Checkpoint includes contributions from different actions
-- **WHEN** a checkpoint accumulates planning, review, or correction contributions governed by materially different actions
-- **THEN** its current frame references existing records that attribute those contributions and does not claim the final action authorized all predecessor effects
 
 #### Scenario: Ordinary commit inherits a frame file
 - **WHEN** an ordinary commit contains an inherited snapshot outside the governed checkpoint procedure
@@ -444,13 +402,12 @@ For session observability, the supported path SHALL first use persisted
 Codex-through-Paseo invocation records and exact packet or judgment files
 already exchanged. Evidence SHALL identify whether each invocation's command,
 consumed input, returned output or error, and exit outcome can be reconstructed.
-OSGK SHALL retain additional private temporary audit data only for a
-demonstrated missing value needed for that reconstruction.
+OSGK SHALL NOT add a supplemental event or audit store for missing values.
 
 #### Scenario: Harness records satisfy an invocation
 
 - **WHEN** stored session items and retained action files preserve a CLI invocation's command, consumed input, returned output or error, and exit outcome
-- **THEN** OSGK adds no duplicate audit event for that information
+- **THEN** the evidence uses those records directly and states any gap without creating a duplicate event
 
 #### Scenario: A governed action result belongs to a checkpoint
 
@@ -459,7 +416,7 @@ demonstrated missing value needed for that reconstruction.
 
 ### Requirement: Use a minimum private runtime boundary
 
-Private session, packet, and retained audit state SHALL reside below one
+Private session and packet state SHALL reside below one
 qualified current-user OSGK runtime boundary. Within it the runtime SHALL
 preserve containment, private access, expected non-link object types, session
 separation, revision and lock behavior, atomic replacement where applicable,
@@ -474,9 +431,7 @@ change safe existing permissions solely to normalize exact owner bits.
 
 ### Requirement: Final frame contract is session-local action context
 
-The final Item 1 contract SHALL supersede earlier change-local frame-shape,
-relationship, validity, attribution, persistent-safety, and supplemental-audit
-requirements. A governed frame SHALL contain only a schema identity, a target
+The Item 1 contract SHALL define a governed frame containing only a schema identity, a target
 with its optional qualified roadmap relationship, the current action, and
 authority. Authority SHALL use `authorizedEffect` for the current action,
 `scope` for its bounded effects, `authorizedSequence` only for prospectively
@@ -515,11 +470,20 @@ Markdown type, ordinary non-link file status, and readability, but SHALL NOT
 certify authority. Persistent project safety modes and restoration
 configuration SHALL NOT be required. When the dispatcher or resolver is under
 development, the agent SHALL bypass it and read the known reliable source
-directly.
+directly. A safety invocation SHALL never fall through to the normal candidate
+action. When the action declares no fallback, the declared fallback is missing
+or mechanically invalid, or Governance has not qualified it as the applicable
+last reliable source, the dispatcher SHALL return a bounded
+`safety-fallback-unavailable` result and require direct consultation of the root
+or last-reliable source, or stop.
 
 #### Scenario: Safety bypass supplies no authority
 - **WHEN** safety is requested for an action under development
 - **THEN** the candidate governance result is bypassed, the fallback instruction is returned, and success grants no authority
+
+#### Scenario: No qualified usable fallback exists
+- **WHEN** safety is requested and no declared readable fallback is both mechanically usable and qualified by Governance
+- **THEN** the dispatcher returns `safety-fallback-unavailable`, never invokes the normal candidate action, and directs consultation of the root or last-reliable source or stops
 
 ### Requirement: Supplemental OSGK audit is absent
 

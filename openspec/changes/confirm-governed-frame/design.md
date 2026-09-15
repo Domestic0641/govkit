@@ -4,7 +4,8 @@ Current planning authority is the owner's XCR plan-update direction recorded in
 `findings.md`. Execute is paused until the corrected plan is reviewed and the
 owner grants execution authority. All invocation duties below describe the
 normal trusted path only: ordinary no-action/accepted-operation handling needs
-no submission, and the full-Governance fallback takes precedence everywhere.
+no submission, and dispatcher or safety-resolver development consults the root
+or last-reliable source directly.
 
 ## Accepted external-review correction contract
 
@@ -13,50 +14,27 @@ before execution. The requirements below and Decisions form the current plan; Ea
 The outcome remains roadmap Item 1; no roadmap change or production claim is
 introduced. All corrections below are planned work, not completed repairs.
 
-### Reusable fallback for changes to governed tasks and transitions
+### Invocation-scoped safety for untrusted action paths
 
-This is a shared, repeatable control for modifying or migrating any governed
-task, transition or CLI capability. Record the affected mechanism, last reliable
-governing sources, activation reason and restoration condition in the existing
-workflow record. Preserve that scope across turns and handoffs. Activation and
-direct consultation must work without the mechanism being changed, including
-when the safety mechanism itself is being modified. No new controller or registry
-is required. The project setting is named `governanceSafety: full-governance`.
-Governance owns activation, scope, precedence and restoration; Operations owns
-checkpoint and handoff mechanics. When either source is changing, consult its
-last reliable checkpoint plus current owner direction and record that reference.
-The edited mechanism cannot approve its own use. The fallback overrides normal
-CLI invocation, rendering and no-reread shortcuts for affected work. If snapshot
-or CLI handling is untrusted, ordinary declarations and existing workflow
-records preserve checkpoint attribution and its explicit limitation.
+The common dispatcher accepts `--safety`, bypasses candidate frame, result, and
+renderer reliance, and points only to an action-declared qualified readable
+Markdown fallback. The resolver checks containment, ordinary non-link file type,
+and readability; Governance and root instructions—not the candidate—determine
+whether the source is reliable and what authority applies. Dispatcher or
+resolver development bypasses that code and reads the known root or
+last-reliable source directly.
 
-The switch is ON for this session immediately by owner direction. Consult full
-`.openspec-kit/GOVERNANCE.md`, the selected lifecycle skill, and every triggered
-shared standard directly before relying on a governed action. CLI packets,
-accepted records, snapshots and rendered output are diagnostic candidates only;
-they cannot replace qualification, declaration, authority, stops or handoffs.
-The invalid snapshot at fc82e922 remains historical failure evidence, not current
-authority. Its permission defect was subsequently repaired at `7f682820`; that
-does not repair XCR-09's lineage defect or XCR-10's production reparse omission.
-CLI invocation/rendering is not a prerequisite for this plan update. Record the
-current plan checkpoint and actual authority directly in ordinary lifecycle
-records and the checkpoint snapshot, preserving predecessor bytes in Git.
-
-The required project setting is `governanceSafety: full-governance` in
-`.osgk/config.yaml`, defaulting to that safe mode when absent.
-An explicit current owner safety instruction takes precedence over configuration.
-Malformed configuration fails closed to full Governance. No CLI success, test
-result or review automatically disables this switch. Any later removal requires
-an explicit owner decision after corrected delivery review and applicable Human
-Acceptance. A scoped owner restoration decision is recorded in the existing workflow
-record and takes precedence over the safe default. A later migration activates
-the fallback again. This plan-only run changes no runtime files or setting and
-resumes no execution. The delivered project setting already selects full
-Governance; missing consumer precedence remains planned correction under XCR-08.
+Safety never falls through to the normal candidate action. A missing,
+unreadable, unsafe, or unqualified fallback returns
+`safety-fallback-unavailable` and requires direct source consultation or a stop.
+No project mode, default switch, registry, restoration configuration, validity
+field, or secondary controller remains. CLI packets, snapshots, and rendered
+output remain non-authoritative regardless of which invocation path produced
+them.
 
 ### ER-01: Validate the exact checkpoint frame
 
-Reconstruct authority from the owner direction and canonical records; reject invalid snapshots before commit and verify the exact committed blob. Never repair a permission string by guessing authority.
+Reconstruct authority from the owner direction and canonical records; reject invalid snapshots before commit and verify the exact committed blob. Never repair an `authorizedEffect` value by guessing authority.
 
 ### ER-02: Preserve YAML meaning
 
@@ -591,9 +569,10 @@ The project-root snapshot is created only by an authorized governed checkpoint.
 - **Field reuse may become unexamined inheritance** → Require an explicit
   decision for every section and a current rationale for each retained value;
   stop on consequential unresolved meaning.
-- **Temporary audit data may be mistaken for authority or a transcript** → Keep
-  audit mode explicitly configured, sanitized, private, temporary, excluded from ordinary
-  context and Git, and clearly non-authoritative.
+- **Diagnostic records may be mistaken for authority or a transcript** → Use
+  ordinary harness records and exact exchanged files, state gaps explicitly,
+  retain no supplemental OSGK event store, and treat all diagnostics as
+  non-authoritative.
 - **Qualification tests could become a second conformance suite** → Add focused
   cases to the existing governance-qualification and project test inventory,
   reuse established temporary-Git setup, and keep genuine semantic behavior in
@@ -601,62 +580,57 @@ The project-root snapshot is created only by an authorized governed checkpoint.
 
 ## Migration Plan
 
-1. Add the contracts, action definition, neutral facts, storage adapter,
-   checkpoint input, renderer, CLI dispatch, and focused tests behind the
-   single explicit action; existing workflows retain direct entry.
-2. Update canonical Governance and thin consumers only where needed to describe
-   result reuse and the supported invocation duty.
-3. Update distribution, installation, and owner documentation without enabling
-   hooks or creating session state during installation.
-4. Qualify the selected temporary runtime location and ordinary access without
-   changing sandbox policy, then exercise one genuine governed source-repository
-   sequence through the current Codex/Paseo client. Record supported,
-   contradicted, and inconclusive observations separately.
-5. Roll back by removing the new explicit action and adapter files before any
-   later roadmap item depends on them. Existing direct workflows remain the
-   safe fallback throughout.
+1. Replace the live frame, judgment, session record, renderer, and transitional
+   snapshot with the final target/current-action/authority contract; migrate
+   current permission to `authorizedEffect` and keep only prospective
+   `authorizedSequence` entries.
+2. Replace persistent safety configuration with dispatcher `--safety`, its
+   optional qualified Markdown fallback, and fail-closed
+   `safety-fallback-unavailable`; development of that path reads the known
+   reliable source directly.
+3. Remove supplemental OSGK audit configuration and storage. Use ordinary
+   Codex/Paseo records, exact exchanged files, and the single HA journey.
+4. Update canonical Governance and thin consumers, owner and maintainer
+   guidance, generated fact documentation, distribution, and affected tests.
+5. Exercise the final bounded journey, verify the exact transitional snapshot
+   blob, and preserve unsupported or inconclusive observations without adding
+   receipts, hooks, another logger, or later-roadmap behavior.
 
 ## Documentation Plan
 
-Governance owns the reusable fallback and contextual authority/routing rules;
-Operations owns checkpoint and handoff details. Update canonical sources first.
-The managed kernel/template and affected osgk skills retain local triggers,
-pre-action safety and return conditions, with links to those owners. Preserve
-direct entry and replace obsolete pilot-report references. Tasks 4.4, 8.5, 8.7
-and 9.15 deliver this; source/consumer comparison and the real journey verify it.
+The runtime guide at `.openspec-kit/docs/agent-action-runtime.md` is the
+canonical owner/agent path. It explains Prepare context → Confirm meaning →
+Governed action → Checkpoint → OPERATE continuity, including recovery,
+invocation-scoped safety, and the boundary between the session-local frame and
+mechanical observations. An owner must be able to follow the journey without
+reading implementation code. Task 18.6 updates it and affected navigation;
+Task 18.7 proves the path with one chronological HA artifact.
 
-The runtime guide at `.openspec-kit/docs/agent-action-runtime.md` serves agents
-following the command path and owners inspecting it. It owns complete examples,
-file reading, unresolved results, recovery, audit settings and cleanup, while
-linking canonical policy. Generated `docs/generated/agent-action-facts.md`
-serves owners and maintainers tracing facts to collectors, selectors and
-validators; the catalog and generator own that projection. Tasks 5.2, 7.2, 7.9,
-8.7 and 9.12 cover executable examples, generation, instruction/fact migration
-comparisons and exact before/after evidence. Audit inventories stay in lifecycle
-records with maintained explanations linked from the guide.
+The same guide owns maintainer mechanics for frame-field classification,
+selected-source collection, safety fallback resolution, serialization, and
+removal of persistent safety, contribution, validity, relationship, and audit
+machinery. Schemas and focused tests prove agreement. Governance, the managed
+kernel/template, Operations, and affected `osgk-*` skills retain only their
+invocation duty, local consequence, stop, and link to the canonical owner.
+Source comparison proves obsolete vocabulary is absent without duplicating the
+shared procedure in every consumer.
 
-Kit README, installation/integration guidance and documentation maps provide
-audience-specific entry points, setup/upgrade consequences and links. Tasks 5.2,
-8.7 and 9.16 cover navigation and affected distribution proof; historical task
-5.3 does not certify new updates. Testing guidance and executable inventory keep
-their existing roles under the proposal Proof Method Gate. The destination list
-below supplies further implementation scope:
+The single authored `.openspec-kit/actions/facts.yaml` remains the fact source.
+Its existing generator owns the owner-readable
+`docs/generated/agent-action-facts.md` view; maintainers use implementation
+traces only where needed to diagnose a supplier or projection. No second
+authored catalog or owner-facing implementation trace is introduced.
 
-- Update `.openspec-kit/README.md` and the project documentation map with the
-  supported action, everyday entry, lifetime, recovery, and limitations.
-- Add one focused runtime/action reference under `.openspec-kit/docs/`; keep
-  canonical authority and routing meaning linked to Governance.
-- Update generated fact documentation only through its existing generator and
-  record new stable IDs and freshness limits there.
-- Update installation and upgrade guidance only if owners must understand new
-  distributed files or local runtime cleanup; do not document unimplemented
-  hooks or multi-harness behavior.
-- Update `docs/testing.md` and the executable test inventory only if the existing
-  governance-qualification group's purpose, apparatus, or trigger materially
-  changes.
-- Keep feasibility results and execution observations in this change's normal
-  proposal, design, and later `evidence.md`; create no separate research product
-  or transcript archive.
+`openspec/changes/confirm-governed-frame/evidence/ha-agent-journey.md` is the
+canonical acceptance surface. It contains the actual owner input, action-type
+conclusion, commands, descriptor, complete packet, governing reads, annotations,
+judgment, result, rendered header and client placement, transitional snapshot
+and blob verification, footer, retry/recovery, and stale/mismatch cases. It
+labels Generated, Diagnostic, Client-observed, and Owner acceptance: pending;
+`evidence.md` only summarizes and links. Kit README, documentation maps, and
+installation/testing guidance change only where this delivered path or an
+existing group's purpose and trigger change. Add no transcript archive,
+supplemental logger, receipt store, hook, or multi-harness claim.
 
 ## Post-review correction design
 
@@ -687,14 +661,12 @@ canonical path in the scoped commit, and verify the resulting blob. They do not
 create approval, choose a record owner, or create a parallel ledger.
 
 Session observability answers what CLI command ran, what exact input it
-consumed, and what output or error and exit outcome it returned. First use the
-persisted harness thread items plus exact packet and judgment files already
-crossing the interface. Test truncation, file indirection, malformed input,
-early setup failure, and success. Keep custom OSGK audit fields only where this
-comparison demonstrates that the harness and referenced files cannot
-reconstruct a required value. Snapshot writing is an ordinary invocation and
-needs no special receipt. State harness-history limitations and capture no raw
-transcript or hidden reasoning.
+consumed, and what output or error and exit outcome it returned. Use persisted
+harness thread items plus exact packet and judgment files already crossing the
+interface. Test truncation, file indirection, malformed input, early setup
+failure, and success. State reconstruction gaps explicitly and add no custom
+OSGK audit fields or event store. Snapshot writing is an ordinary invocation
+and needs no special receipt. Capture no raw transcript or hidden reasoning.
 
 ### ER-17: Use one minimum private runtime boundary
 
@@ -751,11 +723,10 @@ submission, rendering and recovery duty. The packet explains that retrieval
 has already occurred so embedded normal-path Governance does not create a
 second bootstrap invocation.
 
-Supplemental audit capture applies only to referenced-file bytes whose exact
-content is absent from the harness record. Standard-input content is already
-part of the harness exchange and is not copied into OSGK audit data. Remove
-superseded no-op event machinery when touching the path if it has no remaining
-consumer; retain no new audit system.
+Remove supplemental audit configuration, referenced-file capture, and no-op
+event machinery. Standard-input and referenced-file observations use the
+ordinary harness exchange and exact retained action files. State any remaining
+gap explicitly; retain no audit system.
 
 The complete journey is one current chronological evidence surface paired with
 plain-language explanation: ordinary owner input and classification, retrieve
@@ -785,9 +756,9 @@ assumptions remain unchanged.
 
 ## Final simplification design before Human Acceptance
 
-This section supersedes earlier design choices about persistent safety modes,
-supplemental audit, independent relationship and validity sections, contribution
-attribution, and a permanent governed-frame snapshot architecture.
+The final Item 1 design removes persistent safety modes, supplemental audit,
+independent relationship and validity sections, contribution attribution, and a
+permanent governed-frame snapshot architecture.
 
 ### Session-local semantic frame
 

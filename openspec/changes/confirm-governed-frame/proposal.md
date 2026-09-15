@@ -32,27 +32,22 @@ unsupported completion claims in findings/evidence. It does not implement fixes
 or open Human Acceptance. Published and substantively reviewed checkpoints
 remain immutable; future authorized repairs use linked successor commits.
 
-The accepted external review ER-01–ER-14 requires one coherent correction of
-snapshot validity, YAML fidelity, authoritative packet binding, canonical
-instruction coverage, executable facts and diagnostics, classification and
-unresolved results, safe file effects, audit outcomes, recovery/currentness,
-documentation and evidence. The detailed accepted contract is in design.md.
-The reusable safety fallback applies when modifying or migrating any governed
-task, transition or CLI. Full Governance and applicable skills and standards
-must be consulted directly; the mechanism under development cannot substitute
-for them. Its scope and restoration condition survive turns and handoffs.
-The owner authorized this plan update and explicitly paused before execution.
-Earlier completed-task claims are reopened where contradicted by the review.
+The final correction before Human Acceptance keeps one session-local frame with
+only target, current action, and authority. The target owns its optional roadmap
+relationship; authority uses `authorizedEffect`, bounded scope, prospective
+`authorizedSequence`, and concise provenance. Mechanical observations,
+compatibility projections, session status, history, contribution attribution,
+and generic validity are outside the frame. The tracked snapshot is a
+transitional checkpoint projection, not a permanent action history or receipt.
 
-The owner’s post-delivery inspection requires a further correction before
-acceptance. The packet will always travel by private file reference, audit
-recording will be a persistent project or launch setting rather than a flag the
-agent must remember on each call, and confirmation will use two explicit
-stages. Stage 1 mechanically assembles the current evidence and applicable
-instructions. Stage 2 requires one decision for every frame section: retain the
-previous value with a current applicability reason, replace it completely, or
-mark it unresolved. An unresolved permission-bearing section prevents admission
-and consequential work.
+The packet remains file-backed and confirmation keeps explicit section
+decisions. Persistent project safety and supplemental OSGK audit are removed.
+Dispatcher `--safety` bypasses candidate state and rendering, returns only a
+qualified Markdown fallback, and fails closed without candidate fallthrough
+when no usable qualified fallback exists. Ordinary harness records, exact
+exchanged files, and one curated HA journey provide observability. Earlier
+completed-task claims remain historical and Tasks 18.1–18.8 reopen only the
+affected delivery and proof.
 
 The YAML definitions, rather than JavaScript literals, will own the complete
 packet procedure and section order. Each selected fact will name a registered
@@ -70,9 +65,8 @@ effects. Existing permission and safety safeguards remain intact.
   mechanically supplies every applicable determinable fact, and includes the
   applicable canonical Governance and shared-rule text with source identities.
 - Add a versioned frame, qualification-result, observation, and session-status
-  contract. Authority, including later preauthorization and its conditions,
-  remains distinct from outstanding decisions, blockers, recommended action, and
-  control-return reason.
+  contract. The frame contains only target, current action, and authority;
+  mechanical context and session status remain separate.
 - Add a session-scoped runtime-file adapter for the supported Codex-through-Paseo
   path. The agent invokes frame confirmation at the start of every governed
   response and again before affected consequential work when intervening input
@@ -86,10 +80,10 @@ effects. Existing permission and safety safeguards remain intact.
   byte count, SHA-256 digest, manifest, and completion marker. Retrieval verifies
   those values mechanically before submission; there is no direct-output size
   threshold and no model judgment about whether output was truncated.
-- Use the persisted Codex-through-Paseo session history and exact exchanged
-  files to inspect the packet, operation, submitted judgment, result or error,
-  and rendering. Retain private temporary JSONL fields only for demonstrated
-  reconstruction gaps. This is not an authority database or transcript archive.
+- Use persisted Codex-through-Paseo session history and exact exchanged files
+  to inspect the packet, operation, submitted judgment, result or error, and
+  rendering. State reconstruction gaps explicitly and add no supplemental OSGK
+  JSONL facility, authority database, or transcript archive.
 - Require every governed checkpoint to consume the confirmed frame and include
   its root-owned snapshot in the resulting commit. Git binds the commit to that
   file; the first slice adds no sidecar, trailer, note, or extra ref.
@@ -104,8 +98,8 @@ effects. Existing permission and safety safeguards remain intact.
 - Preserve current Question/Feedback/Direction behavior, operating modes,
   action-specific admission, independent review, installer/updater behavior, and
   non-pilot workflow entry points.
-- Record the selected fallback, limits, recovery behavior, evidence basis, and
-  reconsideration trigger in the change design and user documentation.
+- Record invocation-scoped safety, fail-closed unavailable behavior, recovery,
+  evidence limits, and reconsideration triggers in design and user guidance.
 - Complete the finite action boundary before Human Acceptance: packet validation
   follows each registered action's context contract, and existing plus newly
   registered facts use the same executable collection boundary. Keep the action
@@ -114,9 +108,8 @@ effects. Existing permission and safety safeguards remain intact.
   post-retrieval instructions. Reconstruct the complete current journey from
   actual commands, exchanged files, results, visible responses, checkpointing,
   and recovery; explain every required field and state boundary for the owner.
-- Limit supplemental audit data to a demonstrated gap in exact referenced-file
-  input. Use harness items and exchanged files for the rest; do not restore the
-  superseded private full-event transcript.
+- Remove supplemental audit configuration and data. Use harness items, exact
+  exchanged files, and the curated journey; do not add a replacement logger.
 - Finish the already-selected reviewed-checkpoint correction in its accepted
   specification: meaningful reliance preserves each checkpoint, and separately
   qualified later work uses a linked coherent successor without resetting review
@@ -187,19 +180,18 @@ apparatus work when it ceases to approach those claims. ER counterexamples
 invalidate affected AE1–AE4 assumptions; AE5 is reused only where its basis holds.
 
 At the first runnable corrected slice, observe the real owner request through
-packet retrieval, reading, judgment, result and visible response under the full
-Governance fallback as a diagnostic exercise, not as authority for the governing
-workflow. Qualify that workflow directly from reliable sources. Normal reliance
-and its invocation/rendering duties resume only after reviewed delivery,
-applicable Human Acceptance and explicit scoped owner restoration. Repeat the
-diagnostic observation at final delivery only where later changes invalidate
-the observation. Cover retention, steering, unresolved input, no-action/accepted
-operation, checkpoint, retry/recovery and control return as applicable. Account
-for every public input/output and declared rationale; owner-input evidence may
-remain in the authorized conversation. Capture no hidden reasoning or raw chat
-in audit storage. Missing receipt, placement, ordinary access or burden evidence
-leaves the outcome unfinished. Formal HA1–HA3 follows independent Change Review;
-no quantitative saving or causal effect is promised.
+packet retrieval, reading, judgment, result and visible response. When the
+dispatcher or safety resolver is itself under development, consult the root or
+last-reliable source directly; otherwise exercise `--safety`, including its
+fail-closed unavailable result, without treating it as authority. Cover
+retention, steering, unresolved input, no-action/accepted operation, checkpoint,
+retry/recovery and control return as applicable. Account for every public
+input/output and declared rationale through ordinary harness records, exact
+exchanged files, and the curated journey; capture no hidden reasoning or raw
+chat and add no supplemental OSGK event store. Missing packet, placement,
+ordinary access or burden evidence leaves the outcome unfinished. Formal
+HA1–HA3 follows independent Change Review; no quantitative saving or causal
+effect is promised.
 
 The final correction uses expectations independent of the implementation path
 under test. Packet expectations come from each registered action contract;
@@ -212,22 +204,20 @@ Passing the existing suite or patching only those two examples is insufficient.
 ### Automated Evidence 1: Structured contracts reject unsafe or stale input
 
 Focused deterministic checks will cover schema identity, malformed data,
-unknown references, qualified absence versus unknown relationships, stale
-record revisions, wrong repository/worktree/session bindings, exact repeat
+unknown references, target-owned roadmap context, stale record revisions,
+wrong repository/worktree/session bindings, exact repeat
 behavior from both zero and nonzero predecessor revisions, accepted-result
 recovery from the canonical session record without another state change, and
 safe recovery diagnostics. Passing establishes only the mechanical contract
 and failure behavior; the agent owns current-input notice.
 
 XCR-03–XCR-07 require counterexamples for contract-only packet staleness with
-equivalent observations; every admitted/active and none/unresolved permission
-combination; unresolved decisions missing a reason or exact requested decision;
-stale compatibility after target/action/scope/HEAD changes; historical
-retry/recovery; unknown submitted classifications; and audit failure after
-state acceptance. A refusal must leave prior state unchanged; partial success
-must name the accepted revision. Exercise persistent project audit configuration
-with comments and explicit 1/0/unset overrides, not only an environment-enabled
-error case. Ordinary operations and no-action input require no submission.
+equivalent observations; admitted and unresolved `authorizedEffect` cases;
+unresolved decisions missing a reason or exact requested decision; stale
+compatibility after target/action/scope/HEAD changes; and historical
+retry/recovery. A refusal must leave prior state unchanged; a successful
+submission must make the accepted revision recoverable. Ordinary operations and
+no-action input require no submission.
 
 ### Automated Evidence 2: YAML drives bounded canonical context assembly
 
@@ -247,14 +237,13 @@ result. Check that generated execution traces identify actual functions and
 that schema/change facts preserve their promised identities and sources.
 The diagnostic evidence account must cover every actually invoked path,
 including attempted judgment, unresolved result, rejection and command exit,
-using persisted harness items and exact exchanged files first. Any retained
-OSGK event is limited to a demonstrated missing reconstruction value, with
-packet/revision correlation and gaps or truncation stated explicitly.
+using persisted harness items and exact exchanged files. State gaps or
+truncation explicitly; add no supplemental OSGK event.
 
 ### Automated Evidence 3: Governed commits contain their confirmed frame
 
 A bounded temporary Git repository will prove that the checkpoint procedure
-requires the confirmed frame, commits its exact root snapshot, preserves
+requires the session-local frame, commits its exact transitional root snapshot, preserves
 failed-commit truth, and handles exact repeat verification. It will also show
 that an inherited frame file identifies content but cannot authenticate that an
 ordinary commit followed Governance, received review, or was accepted.
@@ -274,18 +263,20 @@ Do not replace this real-path result with an exhaustive permission matrix.
 
 ### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
 
-Focused renderer checks will combine authority, its projected sequence, fresh
+Focused renderer checks will combine `authorizedEffect`, the projected
+`authorizedSequence`, fresh
 workspace observations, the explicit confirmation result, and session status;
 preserve required field order and exact machine-consumed
 tokens; distinguish recommended, preauthorized, eligible, and active actions;
 and reject contradictory or incomplete inputs. The renderer does not select a
 route or prove display.
 
-For XCR-04–XCR-05, reject contradictory action/permission and stale semantic
+For XCR-04–XCR-05, reject contradictory action/authorization and stale semantic
 projections; label historical recovery rather than displaying it as current
-qualification. For XCR-08, inspect every affected thin entry under full
-Governance without invoking the affected mechanism. Keep fallback qualification
-and diagnostic rendering observations separate from normal restored reliance.
+qualification. For XCR-08, inspect affected thin entries directly while their
+dispatcher or safety resolver changes. Prove `--safety` bypasses candidate state
+and rendering, grants no authority, never falls through, and returns
+`safety-fallback-unavailable` when no qualified usable fallback exists.
 
 ### Automated Evidence 5: Packaging and existing workflows remain compatible
 

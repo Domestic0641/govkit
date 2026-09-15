@@ -949,3 +949,41 @@ applicability, strict validation, and only planning checks invalidated by its
 edits. This review grants no planning mutation itself, execution, Human
 Acceptance, restoration, completion, archive, publication, release, deployment,
 receipt implementation, Item 2 work, or roadmap advancement.
+
+## Final minimum-sufficiency Change Update — 2026-09-15
+
+Change Update applied Feedback Items 1–3 from the presiding Stage 2 result at
+`941393f3` without changing the owner-confirmed architecture or roadmap trace.
+The `agent-action-runtime` delta no longer adds persistent audit configuration
+or supplemental audit activation, and its continuity, snapshot, observability,
+private-storage, frame, and safety requirements now express the final
+session-local contract directly. The safety contract and Task 18.3 fail closed
+with `safety-fallback-unavailable` and prohibit candidate fallthrough.
+
+The `governed-work` delta no longer adds persistent full-Governance safety state.
+Its reusable-frame and applicability requirements use target-owned roadmap
+context and action-relevant observations, while its complete modified
+Phase-first routing contract retains all 22 accepted scenarios and the three
+already-planned additional scenarios under the final frame and authority model.
+The selective-source delta remains unchanged.
+
+The single canonical Documentation Plan now assigns the owner/agent journey,
+maintainer mechanics, thin Governance consumers, generated fact view, and HA
+artifact to their final owners. The Migration Plan removes persistent safety and
+audit. The canonical Evidence and Acceptance Plan retains AE1–AE5 and HA1–HA3,
+replaces obsolete relationship/validity/permission/audit assertions with
+target-owned roadmap context, `authorizedEffect`, invocation-scoped safety,
+transitional snapshot, selective sources, and the HA journey, and preserves
+unaffected packet, session, recovery, filesystem, rendering, packaging, and
+checkpoint proof within their existing limits.
+
+`skip_specs` remains absent: accepted behavior changes and schema-reported delta
+artifacts remain. OpenSpec 1.8.0 reports all planning artifacts complete and
+98/106 tasks complete, with Tasks 18.1–18.8 open. Direct archive comparison
+preserves every accepted Phase-first routing scenario; removed change-local
+requirements have no accepted-spec counterpart; and the remaining new
+requirements now form one coherent final archive result. Strict validation and
+`git diff --check` pass. No implementation, roadmap, Human Acceptance,
+restoration, completion, archive, publication, release, deployment, receipt, or
+Item 2 effect is included. The corrected plan returns automatically to Plan
+Review.

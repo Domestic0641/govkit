@@ -1,35 +1,5 @@
 ## ADDED Requirements
 
-### Requirement: Transitional full Governance safety mode
-
-The fallback SHALL apply to modifications or migrations of governed tasks,
-transitions and CLI capabilities, including future changes. Existing workflow
-records SHALL identify the affected scope and last reliable governing sources,
-and preserve them across turns and handoffs. Activation SHALL work without the
-affected mechanism. While `governanceSafety: full-governance` applies, the agent SHALL consult full
-Governance, the selected skill and all triggered shared standards directly.
-The mode SHALL default to full-governance when unset; malformed configuration
-SHALL NOT enable reliance on the CLI. An explicit owner safety instruction SHALL
-take precedence. CLI output SHALL NOT replace governing qualification, authority,
-declarations, stops or handoffs. Only an explicit later owner decision after
-corrected delivery review and applicable Human Acceptance may remove the switch.
-Governance SHALL own the fallback; Operations SHALL own checkpoint/handoff
-mechanics. It SHALL override normal CLI invocation, rendering and no-reread
-shortcuts for affected work. When governing sources themselves change, consult
-their recorded last reliable checkpoint plus current owner direction. Untrusted
-snapshot/CLI handling SHALL use ordinary declarations and existing workflow
-records for checkpoint attribution, with the limitation explicit. A scoped,
-recorded owner restoration decision may override the safe default; a later
-migration SHALL activate the fallback anew.
-
-#### Scenario: The governing mechanism itself changes
-- **WHEN** a task, transition, CLI or fallback modification makes its governing mechanism untrusted
-- **THEN** activation works without that mechanism, the agent uses the recorded reliable sources, preserves fallback through handoff, and restores use only after the required owner decision
-
-#### Scenario: Current session proceeds while the CLI is defective
-- **WHEN** the owner enables the transitional safety switch and authorizes a plan update
-- **THEN** the agent follows the complete canonical governance surface directly and stops before execution when the owner so directs
-
 ### Requirement: Complete canonical procedure and conditional consumers
 
 Select the complete canonical confirmation/routing procedure. Account for every original and new instruction unit. Retrieve the selected lifecycle skill and triggered shared standards before use; do not import every downstream document on every turn.
@@ -74,11 +44,11 @@ After canonical Governance establishes or requalifies a reliable frame, the
 kit SHALL allow the exact certified result to become governance input to the
 selected action. The receiving action SHALL retain its genuinely distinct
 admission and protected-meaning predicates while reusing certified target,
-relationship, routing, and authority determinations. A persisted frame SHALL
+target-owned roadmap context, routing, and authority determinations. A persisted frame SHALL
 remain an inheritance candidate rather than perpetual permission.
 
 #### Scenario: Related unchanged work continues
-- **WHEN** current input is related, authority and validity remain applicable, and no requalification trigger affects the frame
+- **WHEN** current input is related, authority remains applicable, and no requalification trigger affects the frame
 - **THEN** the agent may inherit certified determinations without reconstructing the complete frame while the selected action still applies its distinct admission gate
 
 #### Scenario: Current input materially changes authority
@@ -93,12 +63,12 @@ remain an inheritance candidate rather than perpetual permission.
 
 Frame confirmation SHALL consider the newest owner input and consequential
 tool or reviewer evidence before affected work. It SHALL refresh only volatile
-facts and validity dependencies whose changes can affect the current action,
+facts whose changes can affect the current action,
 and SHALL reconcile session adoption, changed branch or HEAD, missing state,
 and dirty work before relying on prior context.
 
 #### Scenario: Unchanged ordinary turn
-- **WHEN** the agent invokes confirmation at the beginning of a governed response and the current input is related with no relevant binding or validity dependency changed
+- **WHEN** the agent invokes confirmation at the beginning of a governed response and the current input is related with no relevant binding or action-relevant observation changed
 - **THEN** confirmation reuses the applicable frame and refreshes only facts required by the selected action
 
 #### Scenario: Steering changes an active response
@@ -145,10 +115,11 @@ replace them.
 Every governed response and development action SHALL be attributable to one
 visible governed frame. Ordinary accepted operations use their capability
 contract without requiring a development frame.
-The frame SHALL contain the exact target, current action, authority, approved
-scope and evidence dependencies, qualified relationships, validity dependencies,
-and trusted checkpoint. Authority SHALL be the sole owner of current permission
-and any prospective or preauthorized sequence, including retained gates,
+The frame SHALL contain only its schema identity, the exact target with any
+qualified roadmap relationship owned by that target, the current action, and
+authority. Authority SHALL use `authorizedEffect` for the current action,
+bounded scope, concise provenance, and `authorizedSequence` only for prospective
+or preauthorized later actions, including retained gates,
 conditions, required returns, stops, exclusions, pauses, revocations, and
 provenance. An `Authorized sequence` shown in a declaration, header, footer, or
 compatibility view SHALL be a projection from authority rather than a second
@@ -162,14 +133,15 @@ database or internal reasoning transcript. When unresolved ambiguity could
 change permission, scope, sequence, conditions, exclusions, or required return,
 the agent SHALL ask the owner directly before consequential work.
 
-The live session record SHALL contain or reference that frame and SHALL
+The live session record SHALL contain or reference that session-local frame and SHALL
 separately hold outstanding owner decisions, current blockers, recommended next
 action, and control-return reason. When one of those status values restricts
 permission, its normative effect SHALL also appear in authority or its canonical
-durable owner. Lifecycle position or gate, current phase, and mode SHALL be
-agent-qualified compatibility projections used by current Governance consumers;
-they SHALL NOT become independent semantic owners. The trusted checkpoint
-reference SHALL remain distinct from a fresh observed HEAD.
+durable owner. Mechanical observations, packet and binding identity, lifecycle
+position or gate, current phase, and mode SHALL be agent-qualified compatibility
+context used by current Governance consumers; they SHALL NOT become independent
+semantic owners. The trusted checkpoint and fresh observed HEAD SHALL remain
+mechanical or compatibility context rather than semantic frame fields.
 
 The kit SHALL define prompt-driven, change-driven, and roadmap-driven operating
 modes. It SHALL establish or fully requalify the frame when a new governed
@@ -178,12 +150,13 @@ lifecycle route changes unexpectedly, protected plan meaning may change,
 authority, scope, risk, or consequences expand materially, or repository drift
 invalidates the trusted checkpoint. For a related turn, it SHALL preserve the
 frame when the target, protected plan meaning, authority, scope, risk,
-consequences, evidence dependencies, and checkpoint remain reliable.
+consequences, action-relevant observations, and checkpoint remain reliable.
 
 When the visible frame names one exact next lifecycle action through authority
 or its projected sequence and the owner supplies any required invocation or
 approval, the next skill SHALL inherit the reliable frame without rereading full
-Governance unless the full-Governance safety fallback applies. The receiving action SHALL preserve applicable predecessor-supplied
+Governance unless an invocation-scoped `--safety` bypass directs the agent to a
+qualified reliable source. The receiving action SHALL preserve applicable predecessor-supplied
 gates, conditions, return routes, stops, exclusions, and provenance while adding
 only its genuinely distinct admission checks. It SHALL update current action,
 lifecycle position, phase, authority evidence, scope, and checkpoint only after
