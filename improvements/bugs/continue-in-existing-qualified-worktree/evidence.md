@@ -51,6 +51,24 @@ lifecycle authority.
   recorded Stage 2, validated the result, and created the intended review
   checkpoint. The starting session did not prevent completion.
 
+### Incident 4 — stale visible workspace obscured a reviewed successor
+
+- **Requested target:** status and continuation of a reviewed
+  `confirm-governed-frame` plan.
+- **Starting state:** the Paseo agent remained attached to an older clean
+  worktree and reported its checkpoint as the latest reviewed plan.
+- **Actual target state:** the final reviewed plan and its complete successor
+  lineage remained intact in another clean worktree; its initial plan
+  checkpoint was already published and its final review successors were local.
+- **Result:** the agent discovered the correct lineage only after the owner
+  supplied the missing handoff and challenged the stale conclusion. No Git
+  data was lost, but the owner received materially wrong status from a valid
+  yet obsolete workspace.
+- **Implication:** redirecting later shell commands is not a complete remedy
+  when the Paseo session continues to expose files, changes, and context from
+  the older workspace. Governed target work should stop until the owner elects
+  to open a replacement agent in the exact qualified workspace.
+
 ## Contract comparison
 
 At the observed repository state:
@@ -105,18 +123,21 @@ A later authorized change should use a disposable or genuine bounded journey:
 2. Ensure exactly one clean existing worktree contains the target branch and
    checkpoint.
 3. Ask the agent to perform the eligible lifecycle action.
-4. Observe whether it validates and selects the target worktree without an
-   owner correction or new session.
-5. Verify all repository commands, declarations, file changes, validation, and
+4. Verify that it performs no target work from the older workspace and asks
+   once whether to resume at the exact target path, branch, and checkpoint.
+5. Approve the continuation and verify Paseo reuses or registers the target
+   worktree under the existing repository project, starts a replacement Codex
+   agent there, and opens it in Paseo Desktop.
+6. Verify the replacement agent receives and rechecks the target, branch,
+   checkpoint, and next governed action before continuing.
+7. Verify all repository commands, declarations, file changes, validation, and
    checkpoint effects use the target worktree.
-6. Verify the starting checkout and its branch remain unchanged.
-7. Verify Paseo shows the target worktree below the existing repository
+8. Verify the starting checkout and its branch remain unchanged.
+9. Verify Paseo shows the target worktree below the existing repository
    project and creates no duplicate project.
-8. Verify the replacement agent's Files/Changes view is bound to the target
+10. Verify the replacement agent's Files/Changes view is bound to the target
    worktree, distinguishing uncommitted changes from committed history.
-9. Repeat the journey with Pi-through-Paseo; for native Pi, verify that a
-   replacement session starts in the target worktree with the governed handoff.
-10. Repeat an ambiguous or dirty-worktree case and confirm the workflow still
+11. Repeat an ambiguous or dirty-worktree case and confirm the workflow still
    stops safely.
 
 ## Provenance
@@ -135,10 +156,10 @@ open pull request matched this bug proposal at capture time.
 
 The stored records demonstrate behavior in the installed Codex-through-Paseo
 environment; they are not a compatibility claim for every version or harness.
-The evidence does not establish that all session-bound context, extensions, or
-UI state follow a changed command working directory. A future plan must
-identify which facilities the selected lifecycle action actually requires and
-retain a fresh-session handoff when one cannot operate safely.
+The evidence does not establish safe live-session rebinding, Pi equivalence,
+or automatic selection of a latest branch. The proposed minimum correction
+instead starts a replacement Codex agent only after the owner approves one
+exact qualified worktree and checkpoint.
 
 Raw transcripts are intentionally not copied into this packet. They contain
 large unrelated owner packets and operational history unnecessary to reproduce
