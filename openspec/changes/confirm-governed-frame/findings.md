@@ -1698,3 +1698,120 @@ Execution remains paused by owner direction. Plan stability grants no Execute,
 acceptance, restoration, publication, completion, archive, or roadmap authority.
 The next owner decision is whether to authorize the bounded implementation and
 return it to independent Change Review. HA1–HA3 remain pending.
+
+## External reusable-foundation review: local Stage 2 — 2026-09-15
+
+Delivery `ceff857ff3dc67d1eb6ec442f1fb2237c5105c07` is not technically
+stable. Stage 2 accepts EGR-01–EGR-03 as blocking findings. The owner supplied
+the external Stage 1 packet and directed continuation in the matching checkout.
+This authorizes this review and its records, not a new correction sequence.
+Local applicability, validation and source preservation are in
+[the accompanying evidence](evidence.md#external-reusable-foundation-review-local-evidence--2026-09-15).
+
+### EGR-01 — Action reuse still depends on frame internals
+
+**High; accept; local correction; open.** The approved finite-interface
+requirement and task 15.1 require action-owned policy and reuse without changing
+frame internals. In `interfaces.mjs`, `dispatchAction()` consults an independent
+handler map; `bin/osgk.mjs` uses that map for admission. Neither requires a
+registered action contract. In `action.mjs`, shared parsing requires
+`frameSections` and `decisionModes`, context assembly describes a BUILD/CHANGE
+judgment, and rule loading hard-codes the ten-unit frame-and-route inventory.
+The disposable test copies the frame definition/contract and branch fact and
+supplies an observation directly, so it does not prove a distinct action or
+collection of a newly registered fact.
+
+Correct the existing finite boundary: make the registered contract govern
+dispatch and validation; put frame-specific submission and rule checks behind
+the frame action; exercise a genuinely different disposable schema, rule,
+effect and failure contract, including actual collection of its new fact.
+Update the runtime guide and affected evidence to describe only demonstrated
+reuse. Preserve the current frame checks, packet action binding, finite schema
+vocabulary, canonical rule slices and explicit fact selection. A documentation
+disclaimer alone would leave the required Item 1 foundation incomplete.
+
+Affected delivery: `interfaces.mjs`, `action.mjs`, fact integration,
+`bin/osgk.mjs`, directly dependent frame/packet callers,
+`tests/agent-action-runtime.test.mjs`, and the runtime guide. AE2 and task
+15.1/15.2/15.6 completion claims are not sufficient proof of reuse. This is an
+implementation defect within the approved architecture, not authorization for
+a plugin framework or another shipped lifecycle action.
+
+### EGR-02 — Declared governed-record validation is not enforced
+
+**High; accept; local correction; open.** The governed-record requirement and
+task 15.4 require validation before persistence and Git verification.
+`frameActionContract.governedRecord` declares a schema, but
+`writeGovernedRecord()` uses only path/error metadata and writes arbitrary
+bytes. Its disposable test omits a schema. Atomic replacement and exact Git
+byte comparison prove persistence and association, not record validity.
+
+Make an action-owned schema/validator obligatory at the shared writer boundary
+before effects. Prove valid persistence, missing-validator and invalid-record
+refusal, preservation of prior bytes, and committed-byte verification. Keep
+canonical lifecycle ownership, path protection and the existing Git mechanism.
+`snapshot.mjs` already validates the real frame and its YAML round trip; that
+protection must survive reuse. No receipt ledger, schema service or new store
+is needed. A lower-level unvalidated writer alone cannot satisfy the approved
+shared contract.
+
+Affected delivery: `records.mjs`, its action declaration and snapshot caller,
+the disposable record test, runtime guide and related evidence. The generic
+portion of AE3 and task 15.4/15.6 remains open; the actual frame snapshot is
+supported within its previous limits.
+
+### EGR-03 — Current planning still requires two conflicting audit models
+
+**High; accept; plan correction; open, correction authority pending.** The
+delta's “Audit activation is persistent and covers the complete journey”
+requires a private correlated event for the whole journey. Its newer ER-10,
+diagnostic-trace and governed-record/session-observability requirements instead
+make harness history and exchanged files primary and permit extra OSGK data
+only for demonstrated gaps. `packet.mjs` follows the latter design:
+`input-consumed` is retained while the former journey events are no-ops.
+
+Local assessment also found the same stale full-event promise in the design's
+confirmation/audit sections and the proposal's AE2 proof language. These are
+directly affected planning consumers of EGR-03, not a separate finding.
+
+Recommended correction: retain the reviewed harness-first design and the
+demonstrated exact-input supplement; replace the stale full-private-audit
+requirement/scenario and reconcile all directly related current proposal,
+design, task and proof wording. Preserve persistent optional configuration,
+privacy, honest truncation/gap reporting and truthful partial persistence.
+Historical evidence remains historical, with supersession stated explicitly.
+Do not restore duplicate events merely to satisfy stale text. That would
+reintroduce the burden the reviewed correction removed without evidence of
+another missing value.
+
+### Correction boundary and return
+
+All three findings block the promised Item 1 foundation now. None changes the
+roadmap objective, dependency order or later-item allocation: **no roadmap
+change**. Item 1 stays Active; Items 2–4 stay Proposed and unauthorized.
+The smallest sufficient architecture remains one frame action, static finite
+interfaces, selected facts and bounded rules, private session state, file
+packets, one canonical snapshot and direct Git association. No daemon,
+service, plugin platform, transcript archive, receipt ledger, second store or
+broader ancestor-permission policy is justified.
+
+Proposed consolidated route: Change Update reconciles EGR-03 and the affected
+task/proof obligations for EGR-01/02 → Plan Review → authorized Change Execute
+for the bounded corrections → originating Change Review. Planning paths are
+this change's proposal, design, agent-action-runtime delta and tasks, plus
+owning review/evidence records. Implementation paths are the bounded surfaces
+above; no canonical accepted-spec, roadmap or global-tool mutation is proposed.
+Validation must cover distinct-action reuse, actual new-fact collection,
+record rejection before persistence, current frame behavior, coherent audit
+requirements, strict delta validation and affected documentation/distribution.
+Failures preserve predecessor checkpoints; no history rewrite or deployment
+is part of this route.
+
+The current direction resolves workspace placement and resumes Stage 2. It
+does not explicitly approve this newly specified correction sequence.
+Earlier execution approval ended at the retained Change Review gate. Request
+one exact owner decision before another mutation/review cycle; do not silently
+reset the correction limit across this change's extensive review history.
+HA1–HA3 remain closed pending stable technical review. Full-governance remains
+controlling; acceptance, restoration, completion, archive and roadmap effects
+remain separate.

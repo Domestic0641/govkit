@@ -2567,3 +2567,130 @@ proof; AE4 retains deterministic rendering through shared CLI output; and AE5
 includes the complete distribution and repository suite. HA1–HA3 remain
 pending. `full-governance` remains controlling, and this execution supplies no
 restoration, completion, archive or roadmap-transition authority.
+
+## External reusable-foundation review: local evidence — 2026-09-15
+
+### Source, identity and scope
+
+The owner supplied an External Governed Work Packet from Change Review Stage 1
+for Domestic0641/openspec-governance-kit, branch
+`change/confirm-governed-frame`, inspected delivery
+`ceff857ff3dc67d1eb6ec442f1fb2237c5105c07`, reviewed plan
+`d2e9b2d5a2491c112a77bf372eb84e8f750b660a`, and prior reviewed delivery
+`0ed15c20b1fab4f0c5f9de0603d64a32fed6c590`. Its result was FAIL with
+EGR-01–03 blocking. It performed read-only remote inspection, not local
+execution, Stage 2, acceptance or mutation. The supplied architecture source
+was noncanonical context; canonical roadmap and plan contracts govern.
+
+The initial session directory was a different branch. The owner explicitly
+directed “Just continue in the correct checkout”. All subsequent review work
+used the existing clean
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame` worktree.
+Git confirms the exact branch and delivery tip; the delivery's direct parent
+is the reviewed plan, whose direct parent is the prior reviewed delivery.
+`git ls-remote origin refs/heads/change/confirm-governed-frame` independently
+returned the exact delivery hash. No checkout, ref movement or new workspace
+was needed.
+
+Preflight provenance is human, context-integrated, with the supplied external
+Stage 1 reused rather than redispatched. Coverage is bounded and material:
+the delivery changes 16 known files over the reviewed plan, covering finite
+interfaces, action-bound packet input, facts, records, storage, snapshot reuse,
+guide, tests, tasks and evidence. Whole-target readiness remains the decision;
+unchanged proof is preserved only where its basis holds. The public dispatcher
+still ships only `governance.confirm-frame`. Full-governance is controlling;
+this review used canonical sources directly and did not invoke the affected
+mechanism to qualify or render its own governance.
+
+### Local evidence and limitations
+
+- Exact OpenSpec admission passed at version 1.8.0 with healthy Doctor and the
+  matching repo-local root; it was repeated immediately before record writes.
+- Status reports complete planning artifacts. Apply Instructions reports
+  85/85 tasks complete, zero remaining. This mechanical result does not close
+  the demonstrated task 15 contract gaps.
+- Direct inspection of `interfaces.mjs`, `action.mjs`, `records.mjs`,
+  `snapshot.mjs`, `packet.mjs`, CLI dispatch, disposable fixtures and the
+  runtime guide supports EGR-01/02 and the implementation side of EGR-03.
+  The two reuse tests pass while leaving the reported boundaries untested.
+- `node --test tests/agent-action-runtime.test.mjs`: 44/44 passed locally.
+  This corroborates current-path regression evidence, not generic reuse.
+- `./osgk-test`: 19/19 passed locally for structure, distribution and links.
+- `openspec validate confirm-governed-frame --strict --no-interactive`:
+  passed. `git diff --check`: passed before record mutation.
+- The recorded 147/147 full repository run remains execution evidence. It was
+  not rerun: no delivery code changed during this review, and the focused
+  source comparisons already determine the blockers.
+
+The external reviewer did not rerun the suites or inspect the live persisted
+Codex/Paseo history and reported no GitHub check runs for the delivery.
+This local review did not inspect that private history either. The preserved
+26 input/output pairs are producer evidence within the earlier recorded
+conditions, not newly corroborated harness completeness. Exact file bytes and
+possible output truncation remain the documented gaps. No raw conversation or
+private session data was copied into these records.
+
+### Archive, documentation and evidence disposition
+
+`openspec show confirm-governed-frame --json --deltas-only` reports 47
+operations. The three newest requirements are ADDED in the new
+`agent-action-runtime` capability. Direct comparison finds both conflicting
+audit requirements still current; strict validation does not detect that
+semantic conflict. Archive applicability is blocked by EGR-03, and EGR-01/02
+also prevent delivery conformance. The unchanged governed-work and
+governance-action-qualification deltas retain their previous comparison basis.
+This review neither synchronized specs nor attempted archive.
+
+Documentation review supports the guide's current frame path, file transport,
+recovery and minimum private-storage explanation, but rejects its stronger
+future-action/fact and validated-record claims under EGR-01/02. Local
+inspection extends EGR-03's affected planning set to the design's full-journey
+audit promises and proposal AE2 wording. Repair must reconcile these consumers
+with one observability contract, rather than append another competing promise.
+The whole `.openspec-kit/` payload boundary already ships the new modules;
+no packaging mechanism is missing.
+
+Preserve WCR-01–04, WCR-06, FRESH-01/02 and existing frame-fact correctness,
+currentness and rendering within their unchanged basis. WCR-05's old custom
+audit conclusion is superseded; its replacement remains blocked by EGR-03.
+FRESH-03 retains the current minimum-private-boundary invariant and passing
+focused cases, not the obsolete ancestor-policy rationale. The reviewed
+project snapshot still validates frame meaning and YAML round trip; Git binds
+its bytes without a new write receipt. No new current-frame snapshot defect
+or justification for restoring ancestor policing was found.
+
+AE1 remains supported for current frame contracts, including action-bound
+packets; it does not prove EGR-01 reuse. AE2's current frame context remains
+supported, but generic action/fact reuse is contradicted. AE3's actual snapshot
+remains supported, but shared declared-record validation is contradicted.
+AE4's deterministic rendering basis is unchanged. AE5's distribution basis and
+local 19/19 checks remain supported, but cannot establish missing contracts.
+HA1–HA3 are not technically ready: burden reduction, recovery acceptance and
+ownership/migration acceptance require the whole target to be stable.
+
+### Source preservation and checkpoint
+
+Source-preservation result: normal owning records are sufficient. This entry
+and the EGR dispositions retain the packet's material provenance, three
+findings, code reasons, ten requested-surface conclusions, positive storage,
+snapshot and distribution results, alternatives, minimum-sufficiency limits,
+WCR/FRESH and AE effects, HA/roadmap/archive conclusions, lack of new external
+owner decisions, local responsibilities and evidence limitations. The local
+extension of EGR-03 to stale proposal/design consumers is explicit. A separate
+copy would duplicate this decision-relevant account. Revisit affected
+conclusions after approved correction or concrete contrary local evidence;
+preserve unaffected reasoning.
+
+Review result: FAIL / bounded correction required. The source workflow writes
+only findings/evidence and makes one linked `review:` successor to the
+published, substantively reviewed delivery. The inherited root snapshot stays
+unchanged under full-governance; it is delivery content, not a newly confirmed
+review frame. No push, restoration, acceptance, completion or roadmap
+transition is authorized or performed.
+
+Same-context rewrite covered the new findings, evidence explanation and
+owner-facing correction request. Findings and the request were simplified to
+concrete missing behavior, proposed repairs and retained gates. Exact source
+identities, command results and evidence limitations were substantially
+retained for precision. No unresolved wording changes the proposed scope or
+supplies missing correction authority.
