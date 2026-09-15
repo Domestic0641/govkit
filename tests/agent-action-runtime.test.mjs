@@ -10,7 +10,7 @@ import { validateFrame, validateJudgment, validatePublicSchemaValue, validateRec
 import { bindingKey, compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot, sessionPath } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
-import { collectRegisteredFacts, factExecutionTrace, factRegistry, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
+import { collectRegisteredFacts, collectSelectedFacts, factExecutionTrace, factRegistry, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
 import { auditEvent, deliverPacket, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
@@ -266,6 +266,7 @@ inputSchema: demo-inspection-input/v1
 resultSchema: demo-inspection-result/v1
 consumer: disposable-test
 facts:
+  - git.branch
   - demo.branch
 rules:
   - governance.clear-communication
@@ -294,7 +295,11 @@ procedure:
   const demoActions = finiteRegistry([...actionRegistry, ['demo.inspect', demoContract]], 'action');
   const loaded = await loadAction(root, 'demo.inspect', { actionRegistry: demoActions, factRegistry: demoFactRegistry });
   const definitions = new Map(loaded.catalog.facts.map((definition) => [definition.id, definition]));
-  const observations = await collectRegisteredFacts({ definitions, ids: ['demo.branch'], context: { dependencies: { branch: 'change/demo' } }, registry: demoFactRegistry });
+  const sourceRoot = resolve('.');
+  const expectedGitBranch = execFileSync('git', ['-C', sourceRoot, 'branch', '--show-current'], { encoding: 'utf8' }).trim() || null;
+  const observations = await collectSelectedFacts({ root: sourceRoot, definitions, ids: ['git.branch','demo.branch'], context: { dependencies: { branch: 'change/demo' } }, registry: demoFactRegistry });
+  assert.equal(observations.find(({ definition }) => definition === 'git.branch').value, expectedGitBranch);
+  assert.equal(observations.find(({ definition }) => definition === 'demo.branch').value, 'change/demo');
   const context = await assembleContext({ root, actionId: 'demo.inspect', actionRegistry: demoActions, factRegistry: demoFactRegistry, observations });
   assert.equal(context.action, 'demo.inspect'); assert.equal(context.schema, 'demo-action-context/v1'); assert.equal(context.completionMarker, 'DEMO_INSPECTION_COMPLETE');
   const binding = { user: '1', repository: root, worktree: root, codexThread: 'demo-thread', paseoAgent: 'demo-agent' }; const env = { XDG_RUNTIME_DIR: await temporary('osgk-demo-runtime-') };

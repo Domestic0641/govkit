@@ -59,7 +59,7 @@ function targetProject(id) { return ({ observed, change }) => ({
   'plan.progress': observed.apply.value?.progress ? { ...observed.apply.value.progress, state: observed.apply.value.state } : null,
 }[id]); }
 function entry(id, supplier, valueContract, freshness, failure, applicability, projection) {
-  const collector = '.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts';
+  const collector = '.openspec-kit/lib/agent-action-runtime/facts.mjs#collectSelectedFacts';
   const [source, limitation] = provenanceContracts[id];
   const projector = projection === 'base' ? baseProject(id) : targetProject(id);
   return { id, supplier, source, limitation, valueContract, freshnessClass: freshness, failureClass: failure, applicabilityClass: applicability, collector, selector: applicabilityHandlers[applicability], projector, collect: async (context) => projector(context), validator: validators[id], provenance: () => ({ supplier, source, limitation }), failureHandler: failureHandlers[failure], freshnessHandler: freshnessHandlers[freshness] };
@@ -130,9 +130,10 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
     };
   }));
 }
-export async function observeFrameFacts(root = process.cwd(), env = process.env, collectors = {}) {
-  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
-  const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
+const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.codex-paseo','session.binding','checkpoint.frame']);
+const targetFactIds = new Set(['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress']);
+
+async function collectBaseSources(root, env, collectors, ids) {
   const collect = async (id, fallback) => {
     try { return await (collectors[id] ?? fallback)(); }
     catch (cause) {
@@ -141,40 +142,56 @@ export async function observeFrameFacts(root = process.cwd(), env = process.env,
       throw error;
     }
   };
-  const repository = await collect('repository.identity', () => git(root, ['rev-parse','--show-toplevel']));
-  const worktree = await collect('worktree.identity', () => realpath(repository));
-  const head = await collect('git.head', () => git(root, ['rev-parse','HEAD']));
-  const branch = await collect('git.branch', () => git(root, ['branch','--show-current']));
-  const changes = await collect('git.changes', () => gitLines(root, ['status','--porcelain=v1','--untracked-files=all']));
-  let checkpoint = { status: 'absent', value: null };
-  const snapshotRead = spawnSync('git', ['-C', root, 'show', `${head}:.osgk/governed-frame.yaml`], { encoding: 'utf8' });
-  if (snapshotRead.status === 0) checkpoint = { status: 'fact', value: snapshotRead.stdout };
-  else if (/does not exist|exists on disk, but not in|path .* not in/u.test(snapshotRead.stderr)) checkpoint = { status: 'absent', value: null };
-  else checkpoint = { status: 'error', value: null, diagnostic: snapshotRead.stderr.trim() || `git show exited ${snapshotRead.status}` };
+  let repositoryPromise; let worktreePromise; let headPromise;
+  const repository = () => repositoryPromise ??= collect('repository.identity', () => git(root, ['rev-parse','--show-toplevel']));
+  const worktree = () => worktreePromise ??= collect('worktree.identity', async () => realpath(await repository()));
+  const head = () => headPromise ??= collect('git.head', () => git(root, ['rev-parse','HEAD']));
   const codexThread = env.CODEX_THREAD_ID ?? env.CODEX_THREAD ?? null;
   const paseoAgent = env.PASEO_AGENT_ID ?? env.PASEO_AGENT ?? null;
   const runtime = codexThread && paseoAgent ? { status: 'supported', codexThread, paseoAgent } : { status: 'unsupported', codexThread, paseoAgent };
-  const supplied = {
-    'repository.identity': [repository, { repository }],
-    'worktree.identity': [worktree, { repository, worktree }],
-    'git.branch': [branch || null, { worktree }],
-    'git.head': [head, { worktree }],
-    'git.changes': [changes, { worktree, head }],
-    'runtime.codex-paseo': [runtime, { worktree }],
-    'session.binding': [{ repository, worktree, codexThread, paseoAgent }, { repository, worktree }],
-    'checkpoint.frame': [checkpoint, { repository, head }],
-  };
-  return collectRegisteredFacts({ definitions, ids: catalog.baseSelection, context: { ...supplied, dependenciesById: Object.fromEntries(Object.entries(supplied).map(([id, pair]) => [id, pair[1]])), captureFailures: true } });
+  const supplied = {};
+  for (const id of ids.filter((item) => baseFactIds.has(item))) {
+    if (id === 'repository.identity') { const value = await repository(); supplied[id] = [value, { repository: value }]; }
+    if (id === 'worktree.identity') { const repositoryValue = await repository(); const value = await worktree(); supplied[id] = [value, { repository: repositoryValue, worktree: value }]; }
+    if (id === 'git.branch') supplied[id] = [(await collect(id, () => git(root, ['branch','--show-current']))) || null, { worktree: root }];
+    if (id === 'git.head') supplied[id] = [await head(), { worktree: root }];
+    if (id === 'git.changes') { const headValue = await head(); supplied[id] = [await collect(id, () => gitLines(root, ['status','--porcelain=v1','--untracked-files=all'])), { worktree: root, head: headValue }]; }
+    if (id === 'runtime.codex-paseo') supplied[id] = [runtime, { worktree: root }];
+    if (id === 'session.binding') { const repositoryValue = await repository(); const worktreeValue = await worktree(); supplied[id] = [{ repository: repositoryValue, worktree: worktreeValue, codexThread, paseoAgent }, { repository: repositoryValue, worktree: worktreeValue }]; }
+    if (id === 'checkpoint.frame') {
+      const headValue = await head(); const snapshotRead = spawnSync('git', ['-C', root, 'show', `${headValue}:.osgk/governed-frame.yaml`], { encoding: 'utf8' });
+      const checkpoint = snapshotRead.status === 0 ? { status: 'fact', value: snapshotRead.stdout } : /does not exist|exists on disk, but not in|path .* not in/u.test(snapshotRead.stderr) ? { status: 'absent', value: null } : { status: 'error', value: null, diagnostic: snapshotRead.stderr.trim() || `git show exited ${snapshotRead.status}` };
+      supplied[id] = [checkpoint, { repository: await repository(), head: headValue }];
+    }
+  }
+  return supplied;
+}
+
+export async function collectSelectedFacts({ root = process.cwd(), ids, env = process.env, collectors = {}, productionObserver = observeProduction, change = null, definitions, registry = factRegistry, context = {} }) {
+  if (!definitions) {
+    const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
+    definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
+  }
+  const supplied = ids.some((id) => baseFactIds.has(id)) ? await collectBaseSources(root, env, collectors, ids) : {};
+  const observed = ids.some((id) => targetFactIds.has(id)) ? await productionObserver(change, root) : context.observed;
+  const dependenciesById = Object.fromEntries(Object.entries(supplied).map(([id, pair]) => [id, pair[1]]));
+  return collectRegisteredFacts({ definitions, ids, registry, context: { ...context, ...supplied, observed, change, dependenciesById: { ...dependenciesById, ...context.dependenciesById }, dependencies: context.dependencies ?? (change ? { change } : {}), captureFailures: context.captureFailures ?? true } });
+}
+
+export async function observeFrameFacts(root = process.cwd(), env = process.env, collectors = {}) {
+  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
+  const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
+  return collectSelectedFacts({ root, ids: catalog.baseSelection, env, collectors, definitions });
 }
 
 export function observationValue(observations, id) { return observations.find(({ definition }) => definition === id)?.value; }
 
 export async function observeTargetFacts(root, change, productionObserver = observeProduction) {
   if (!change) return [];
-  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8')); const observed = productionObserver(change, root);
+  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
   const ids = catalog.facts.filter((definition) => definition.applicability !== 'always' && validateFactDefinition(definition).selector({ change })).map(({ id }) => id);
-  return collectRegisteredFacts({ definitions, ids, context: { observed, change, dependencies: { change }, captureFailures: true } });
+  return collectSelectedFacts({ root, ids, change, productionObserver, definitions });
 }
 
 export function factExecutionTrace(definition) {

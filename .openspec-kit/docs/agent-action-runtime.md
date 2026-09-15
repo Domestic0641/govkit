@@ -66,11 +66,15 @@ input file: it records the exact structured input bytes consumed by this
 action. It is inspection evidence, never authority.
 
 The fact catalog and generated reference trace every fact name through its
-exact registered collector, selector, projector, validator, provenance,
-failure, freshness, and applicability contract. Startup rejects even another
-supported value when it is not the value registered for that fact, and rejects
-a supplier implementation path that differs from the collector. Applicability
-selects base facts and additional OpenSpec-target facts from the registry.
+selected-fact collector, supplier, selector, projector, validator, provenance,
+failure, freshness, and applicability contract. `collectSelectedFacts()` is
+the supported collection entry: it obtains shared Git/base or OpenSpec source
+material once for the selected IDs, then `collectRegisteredFacts()` invokes
+each registered projector and validator. The catalog's supplier implementation
+names the source owner; it is intentionally distinct from the selected-fact
+collector and per-fact projector. Startup rejects even another supported value
+when it is not the value registered for that fact. Applicability selects base
+facts and additional OpenSpec-target facts from the registry.
 Supplier errors, malformed successful results, and conflicting source
 identities produce the affected fact's declared failure result instead of
 invented semantic state. The registered freshness policy decides
@@ -110,6 +114,19 @@ Draft 2020-12 vocabulary preserves JSON structural equality, including
 property-order-independent objects, and counts string length by Unicode code
 point. Unsupported keywords and malformed or unsupported schema forms fail
 before instance validation.
+
+Keep the same OpenSpec target on retrieval and submission. For example:
+
+```sh
+node .openspec-kit/bin/osgk.mjs governance.confirm-frame submit \
+  --change confirm-governed-frame \
+  --expected-revision 0 \
+  --judgment /absolute/private/path/judgment.json
+```
+
+Omitting `--change` changes the selected fact set and correctly returns
+`confirmation-context-changed`; retrieve again or repeat the submission with
+the original target rather than weakening the packet check.
 Inheritance requires a whole-frame applicability rationale; requalification
 supplies a complete affected frame, never a permissive patch. The response
 requires an explicit compatibility projection on every submission. It derives
@@ -181,8 +198,10 @@ marker, executable semantic validators and rendering hooks. Frame sections, BUIL
 instructions and the ten-unit Governance check belong only to
 `governance.confirm-frame`.
 
-A future fact adds one catalog declaration and one registry implementation
-with a collector.
+A future fact adds one catalog declaration and one registry implementation.
+Its selected ID enters `collectSelectedFacts()` alongside existing IDs; its
+registered `collect` hook projects or directly obtains its value before the
+shared validation and observation-envelope boundary.
 The declaration states its value type, supplier, provenance, freshness,
 failure behavior, applicability, and limitation. Startup rejects a declaration
 that has no matching implementation. Actions select only the facts they need,
@@ -231,6 +250,12 @@ present permission. Authority's sequence names prospective authorized actions;
 `currentAction` names the one active or candidate action; `controlReturnReason`
 explains why the current response ends. Keeping those meanings separate prevents
 a branch, task count, prior record, or rendered footer from activating work.
+
+The current observed diagnostic journey, including exact packet and schema
+identities, submission, refusal, retry, recovery, visible header placement,
+and checkpoint evidence, is recorded in the change's `evidence.md` under
+“EXT-01/EXT-02 correction delivery.” It is diagnostic evidence collected
+under full Governance, not authority or Human Acceptance.
 
 Governed records are the reusable commit-bound record mechanism. An action
 declares a repository-relative path, schema and validator. The shared writer

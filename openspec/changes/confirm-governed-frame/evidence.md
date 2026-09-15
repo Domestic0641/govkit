@@ -3260,3 +3260,128 @@ AE and documentation claims require one bounded correction; all unrelated
 evidence is preserved within its stated basis. No Human Acceptance,
 confirmed-frame restoration, completion, archive, publication, roadmap
 advance, release, or deployment is inferred.
+
+## EXT-01/EXT-02 correction delivery — 2026-09-15
+
+### Existing-plus-new selected-fact proof
+
+The pre-correction implementation required raw `context['git.branch'][0]`
+input and the disposable test selected only `demo.branch`. The correction adds
+`collectSelectedFacts()` and routes both production observation helpers through
+it. One disposable action now requests `git.branch` and `demo.branch` in the
+same invocation. The expected branch comes independently from
+`git -C <repository> branch --show-current`; the new fact returns its own
+registered value. `node --test tests/agent-action-runtime.test.mjs` initially
+failed because the disposable catalog root was not a Git repository, then
+passed 42/42 after the fixture used the actual repository solely as its fact
+source.
+
+### Complete current diagnostic journey
+
+Trusted full Governance classified and authorized the owner's `execute`
+direction before this diagnostic. Candidate results below were never used as
+authority or lifecycle qualification.
+
+1. `node .openspec-kit/bin/osgk.mjs governance.confirm-frame retrieve --change
+   confirm-governed-frame` returned revision 0/missing and descriptor packet
+   `7dc76611acd00b2e6cd26e8a4ca17d018c8f49fe022582921f429371c5d0fcf3`,
+   private path
+   `/run/user/1001/osgk-1001/sessions/packets/1da9ab6dc105fa550271f8bdcc4d4db4f19074beba590fa4f4828a8a5521dd9d/7dc76611acd00b2e6cd26e8a4ca17d018c8f49fe022582921f429371c5d0fcf3.packet`,
+   54,490 bytes, the same SHA-256, the six-section manifest, and marker
+   `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`.
+2. `wc -c`, `sha256sum`, and complete section reads verified those bytes. The
+   packet had schema `osgk-agent-context/v1`, context digest
+   `53d20ccad8495a5faa5cb1bb94f915f462f6dc2236af04f1c4727291971ff08a`,
+   no prior record, 14 current observations, four canonical Governance units,
+   the complete submission contract, and the terminal marker.
+3. The ten declared schemas were read directly. Their SHA-256 values were:
+   authority `4e63323c…e26`; compatibility `58eb0c36…b45e`;
+   confirmation-result `37e0922c…6a9a`; governed-frame `b02182d5…b1f8`;
+   judgment `f33b3a52…d46d8`; observation `4a25b354…a37`; record
+   `d9a39bf3…e6961`; relationship `23eb9072…a174`; session-status
+   `10ec191a…57fd`; validity `4f008c37…11ee`. They matched the packet.
+4. The exact judgment at `/tmp/osgk-diagnostic-judgment.json` had SHA-256
+   `ddb79d88f0b39a06b2565e418d7a08e9bdba17ba8e7d2ee20cd3a0ffb36642c0`.
+   It replaced all five frame sections, named the owner instruction and review
+   checkpoint, preserved full-governance as a validity dependency, selected
+   exact-correction authority and the retained Change Review gate, used source
+   revision 0 and the retrieved context digest, and stated that the diagnostic
+   candidate granted no authority.
+5. Submission without `--change confirm-governed-frame`, first through
+   standard input and then `--judgment`, returned
+   `confirmation-context-changed` and left accepted revision 0 unchanged. A
+   fresh retrieve returned packet `56b2b252…a074`, the same 54,490-byte size
+   and semantic context digest. Omitting the target changed the selected
+   OpenSpec fact set; the guide now makes target preservation explicit.
+6. `node .openspec-kit/bin/osgk.mjs governance.confirm-frame submit --change
+   confirm-governed-frame --expected-revision 0 --judgment
+   /tmp/osgk-diagnostic-judgment.json` accepted revision 1 at private session
+   path
+   `/run/user/1001/osgk-1001/sessions/1da9ab6dc105fa550271f8bdcc4d4db4f19074beba590fa4f4828a8a5521dd9d.json`.
+   Its rendered result reported requalification, `change-execute (active)`,
+   exact-correction authority, the retained review sequence, observed HEAD
+   `ed20e728`, and five dirty paths.
+7. The supported client visibly placed that rendered header in an assistant
+   commentary response labeled “diagnostic candidate output; not authority.”
+   This is client-observed placement, not owner acceptance.
+8. Repeating the identical submission returned `exact-retry`, revision 1,
+   `historical: true`, and `Fresh qualification required.` `recover --change
+   confirm-governed-frame --revision 1` returned the same historical rendering
+   plus fresh observations. No judgment was applied twice.
+9. The execution checkpoint associates the correction with the root
+   governed-frame snapshot. Its exact committed snapshot blob is verified
+   after commit. The candidate footer is rendered from fresh facts after that
+   checkpoint; the actual owner-facing footer remains governed directly.
+
+Generated means the descriptor, packet, schemas, result, and renderer output.
+Diagnostic means candidate exercise without authority. Client-observed means
+the labeled header appeared in the supported response. Owner-accepted remains
+pending with HA1–HA3.
+
+### Documentation rewrite reconciliation
+
+The runtime guide was simplified around three actual owners: supplier source
+work, the selected-fact entry, and the per-fact projector/validator. The
+submission example now preserves `--change`, explains the refusal consequence,
+and points to this observed journey. Exact command names, schema identities,
+safety boundaries, and recovery terms were retained because they are machine
+interfaces or protected governance meaning. No ambiguity required a plan
+change.
+
+### Affected verification and checkpoint input
+
+The combined focused command covering runtime, fact catalog, documentation,
+and checkpoint/publication contracts passed 58/58. Generated-catalog check
+mode was stable, strict OpenSpec validation passed, Apply reported 98/98 tasks,
+and `git diff --check` reported no whitespace error. The root snapshot written
+through the candidate CLI has Git blob identity
+`0e6bc051c00a1fa298ffcfbe584f793cde1ee21c`; post-commit verification checks
+that exact blob from the delivery tree. Unaffected packet, storage, audit,
+filesystem, YAML-order, and packaging evidence remains reused within its
+recorded basis. Pi production qualification and HA1–HA3 remain outside this
+automated/diagnostic proof.
+
+The complete deterministic repository suite subsequently passed 147/147. A
+separate pre-existing test process remained visible in the checkout but had no
+write overlap with these paths; this run's independently completed result is
+the recorded repository-wide check.
+
+### Automatic bounded Change Review
+
+Preflight verified the clean `35bcdff7` execution successor, OpenSpec 1.8.0,
+healthy Doctor output, four complete artifacts, 98/98 tasks, and unchanged
+reviewed-plan checkpoint `9d862225`. The exact committed snapshot blob was
+`0e6bc051c00a1fa298ffcfbe584f793cde1ee21c`, matching the pre-commit input.
+
+Context-integrated Stage 1 inspected every changed runtime, test,
+documentation, generated-reference, snapshot, finding, and evidence surface.
+The focused suite passed 58/58; the complete deterministic suite passed
+147/147; generated-catalog check mode, strict OpenSpec validation, Apply
+progress, and whitespace validation passed. The changed delta specifications
+and their archive applicability were unchanged, so the prior complete
+archive-applicability result remains valid.
+
+Stage 2 supports EXT-01 and EXT-02 as corrected within tested and observed
+conditions. Unaffected proof remains reusable within its prior limits.
+Full-governance, Pi production qualification, and explicit HA1–HA3 remain
+pending; technical review does not infer acceptance or restoration.

@@ -2395,3 +2395,62 @@ eligible action is an owner-invoked `osgk-change-execute` correction covering
 the two accepted findings, followed by bounded Change Review. Human
 Acceptance, confirmed-frame restoration, completion/archive, publication,
 roadmap advancement, release, and deployment remain closed.
+
+## EXT-01/EXT-02 correction delivery — 2026-09-15
+
+Change Execute accepted the review dispositions without changing protected
+meaning or roadmap scope.
+
+EXT-01 is corrected by `collectSelectedFacts()`, the supported selected-fact
+entry that obtains shared base or OpenSpec source material and then invokes the
+registered per-fact projection, validation, provenance, freshness,
+applicability, and failure contracts. `observeFrameFacts()` and
+`observeTargetFacts()` are thin consumers of that boundary. The disposable
+action now selects real `git.branch` and new `demo.branch` together; its Git
+expectation comes directly from Git rather than the collection implementation.
+
+EXT-02 is corrected by the actual candidate-CLI diagnostic recorded in
+`evidence.md`. The first submissions without the retrieval target produced the
+real `confirmation-context-changed` refusal; submission with the same
+`--change confirm-governed-frame` target admitted revision 1. Exact retry and
+recovery returned historical results and required fresh qualification for
+present reliance. The candidate-rendered header was visibly placed in the
+supported client with an explicit diagnostic label. None of those candidate
+outputs qualified or authorized this execution.
+
+The runtime guide now distinguishes source supplier, selected-fact collector,
+and per-fact projector, gives the exact target-preserving submission command,
+and links the current observed journey. No second action, plugin system,
+dynamic supplier loader, dependency language, executable YAML, audit stream,
+state service, or roadmap change was added. HA1–HA3, restoration, completion,
+archive, publication, release, deployment, and Item 2 remain pending.
+
+## EXT-01/EXT-02 bounded correction review — 2026-09-15
+
+Automatic entry from Change Execute at provisional checkpoint `35bcdff7`.
+Preflight classified the return as bounded and context-integrated: seven known
+paths changed, protected meaning and roadmap alignment remain unchanged, and
+only the two accepted findings plus dependent proof required reassessment.
+
+EXT-01 passes. `collectSelectedFacts()` is the single supported selected-fact
+entry, collects only required base supplier work, memoizes shared dependencies,
+collects the OpenSpec observation once when selected, and then applies each
+registered collector/projector and validator. The disposable action proves
+real `git.branch` plus new `demo.branch` in the same invocation against an
+independent Git expectation.
+
+EXT-02 passes within the planned diagnostic boundary. The actual candidate CLI
+produced and verified a private packet and schema closure, rejected two
+target-mismatched submissions without changing revision, accepted the
+target-preserving submission, visibly rendered the diagnostic header, returned
+exact retry and historical recovery, wrote the governed snapshot, and supplied
+fresh footer inputs. Evidence distinguishes generated, diagnostic,
+client-observed, and owner-accepted states. The candidate never qualified or
+authorized its own review.
+
+Stage 2 is technically stable. No implementation, plan, roadmap,
+documentation, archive-applicability, governance-integrity, or
+minimum-sufficiency finding remains in the bounded return. HA1–HA3 are ready
+to present but remain pending explicit owner decisions. Full-governance stays
+controlling; confirmed-frame restoration, completion/archive, publication,
+release, deployment, and Item 2 remain separate later actions.
