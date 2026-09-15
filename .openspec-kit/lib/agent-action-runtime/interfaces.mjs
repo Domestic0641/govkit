@@ -1,5 +1,6 @@
-import { validateFrame } from './contracts.mjs';
+import { validateFrame, validateJudgment, validateResult } from './contracts.mjs';
 import { parseReadableYaml } from './yaml.mjs';
+import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from './render.mjs';
 
 export function finiteRegistry(entries, label) {
   const values = [...entries];
@@ -30,7 +31,13 @@ export const frameActionContract = Object.freeze({
   },
   contextSchema: 'osgk-agent-context/v1',
   completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE',
-  renderer: 'governance-frame',
+  validateInput: validateJudgment,
+  validateResult,
+  render: Object.freeze({
+    confirmation: renderConfirmationHeader,
+    controlReturn: renderControlReturnFooter,
+    unresolved: renderUnresolvedHeader,
+  }),
   governedRecord: {
     schema: 'osgk-governed-frame-snapshot/v1',
     path: '.osgk/governed-frame.yaml',

@@ -61,6 +61,7 @@ async function containedFile(root, path) {
 export async function loadAction(root, id = 'governance.confirm-frame', options = {}) {
   const actions = options.actionRegistry ?? defaultActionRegistry; const contract = actions.get(id);
   if (!contract) throw new Error('unknown-action');
+  if (typeof contract.buildSubmission !== 'function' || typeof contract.validateInput !== 'function' || typeof contract.validateResult !== 'function' || !contract.render || Object.values(contract.render).some((renderer) => typeof renderer !== 'function')) throw new Error('action-runtime-contract-incomplete');
   const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
   const action = parseActionYaml(await readFile(path, 'utf8'), contract);
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute) throw new Error('unsupported-action-contract');

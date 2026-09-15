@@ -286,7 +286,8 @@ procedure:
     definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure'],
     listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','procedure'],
     buildSubmission: (_action, schemas) => ({ interface: 'one demo inspection input', schemas }),
-    contextSchema: 'demo-action-context/v1', completionMarker: 'DEMO_INSPECTION_COMPLETE', renderer: 'demo-inspection',
+    contextSchema: 'demo-action-context/v1', completionMarker: 'DEMO_INSPECTION_COMPLETE',
+    validateInput: (value) => value, validateResult: (value) => value, render: { result: (value) => JSON.stringify(value) },
   };
   const demoActions = finiteRegistry([...actionRegistry, ['demo.inspect', demoContract]], 'action');
   const loaded = await loadAction(root, 'demo.inspect', { actionRegistry: demoActions, factRegistry: demoFactRegistry });
@@ -299,6 +300,8 @@ procedure:
   await assert.rejects(dispatchAction(['demo.inspect'], demoActions, new Map()), /agent-action-handler-missing/);
   const invalidActions = finiteRegistry([...actionRegistry, ['demo.inspect', { ...demoContract, permittedEffects: [] }]], 'action');
   await assert.rejects(loadAction(root, 'demo.inspect', { actionRegistry: invalidActions, factRegistry: demoFactRegistry }), /unsupported-action-effect/);
+  const incompleteActions = finiteRegistry([...actionRegistry, ['demo.inspect', { ...demoContract, validateInput: undefined }]], 'action');
+  await assert.rejects(loadAction(root, 'demo.inspect', { actionRegistry: incompleteActions, factRegistry: demoFactRegistry }), /action-runtime-contract-incomplete/);
   let captured; await assert.rejects(readStructuredInput({ args: ['--input','x'], name: '--input', readFile: async () => '{bad', onConsumed: async (input) => { captured = input.raw; } }), /JSON/); assert.equal(captured, '{bad');
 });
 

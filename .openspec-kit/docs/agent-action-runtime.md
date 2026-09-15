@@ -161,7 +161,7 @@ The registry is authoritative: an unregistered identity cannot dispatch even
 when a handler exists, and a registered identity without a handler fails
 closed. The contract owns its YAML keys, schemas, permitted effects, failure
 route, submission builder, rule validation, context identity, completion
-marker, semantic validator and renderer. Frame sections, BUILD/CHANGE judgment
+marker, executable semantic validators and rendering hooks. Frame sections, BUILD/CHANGE judgment
 instructions and the ten-unit Governance check belong only to
 `governance.confirm-frame`.
 

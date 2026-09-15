@@ -2795,3 +2795,13 @@ claims pending independent Change Review. Harness-history completeness was not
 retested because EGR-03 changed planning coherence and documentation, not the
 already delivered input-consumed implementation. Its 26 paired calls and
 stated file-byte/truncation limits retain their earlier evidence status.
+
+Change Review's first bounded inspection exposed one EGR-01 delivery gap:
+the contract named a renderer but the frame handler still imported executable
+semantic validators and renderers directly. The already-authorized correction
+adds `validateInput`, `validateResult` and finite rendering hooks to the
+action contract, makes the loader reject missing hooks, and routes the frame
+handler through them. The disposable action supplies distinct validators and
+rendering and proves an incomplete runtime contract fails closed. The focused
+44/44 suite passed again. Delivery `d7fb9687` is preserved as the substantive
+review source; this correction uses one linked successor.

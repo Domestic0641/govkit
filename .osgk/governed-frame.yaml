@@ -7,6 +7,8 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/evidence.md"
   - action: "change-execute"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
   - action: "change-review"
     path: "openspec/changes/confirm-governed-frame/findings.md"
   - action: "change-update"
