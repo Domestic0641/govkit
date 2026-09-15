@@ -24,8 +24,10 @@ change while the agent performs routine workspace selection.
 The desired outcome is:
 
 > When exactly one existing worktree safely matches the governed target,
-> Codex-through-Paseo continues there without requiring a new owner-created
-> session merely because the session began in another workspace.
+> a supported Codex or Pi harness continues there without requiring the owner
+> to administer Git or repair the harness workspace. When the visible harness
+> workspace must change, the target worktree remains a child workspace of the
+> already registered repository project rather than becoming a second project.
 
 ## Current understanding and evidence
 
@@ -55,6 +57,21 @@ path. It does not prove that every Codex or Paseo version can safely redirect
 every session-bound facility, or that Pi can rebuild its complete live context
 after a directory change.
 
+A later Paseo probe exposed a second part of the same defect. Registering an
+existing linked worktree with `paseo workspace create --path <worktree>` caused
+Paseo to infer the linked worktree as a separate project. The intended result
+was a workspace under the already registered source project. The installed CLI
+accepts an explicit `--project <id>` for workspace creation, can start an agent
+in an existing workspace with `paseo run --workspace`, and can open that agent
+in Paseo Desktop. Its supported agent-update command does not expose workspace
+or working-directory rebinding.
+
+Paseo exposes both Codex and Pi behind the same workspace selection interface.
+Native Pi accepts its starting working directory and explicit session
+identifiers, but current evidence does not show that an already-running native
+Pi session can safely change every project-bound facility merely because later
+shell commands use another directory.
+
 ## Exploration, ideas, and options
 
 Three credible responses were considered:
@@ -62,14 +79,17 @@ Three credible responses were considered:
 1. **Always require a fresh session.** This preserves a simple placement rule
    but repeats the observed owner burden even when the existing session can use
    the exact qualified worktree.
-2. **Transfer the complete live session automatically.** This could align the
-   UI workspace and command context, but it depends on version-sensitive
-   harness behavior and is unnecessary for the reproduced cases.
+2. **Transfer or rebind the complete live session automatically.** This could
+   align the UI workspace and command context, but the installed Paseo CLI
+   exposes no supported rebinding operation and native Pi equivalence remains
+   unproved.
 3. **Distinguish command-directory selection from session transfer and Git
    worktree mutation.** Continue repository work by setting the exact verified
    worktree as the working directory for subsequent commands when the active
-   Codex-through-Paseo environment supports it. Retain a fresh-session handoff
-   when an essential session-bound facility cannot follow safely.
+   harness supports it. When owner-visible files and diffs must follow the
+   worktree, register the worktree under the existing repository project and
+   start a replacement agent there. Retain a fresh-session handoff when an
+   essential session-bound facility cannot follow safely.
 
 Option 3 is the smallest complete correction. It uses the current Operations
 inventory and safety checks and adds no workspace manager, transfer API,
@@ -78,14 +98,21 @@ registry, controller, or hidden state.
 ## Recommendation and likely value
 
 Correct the shared Operations/harness boundary and its Change Review consumer
-so they name three different operations:
+so they name four different operations:
 
 1. **Command-directory selection:** run repository-scoped commands with an
    already-qualified existing worktree as their working directory. This is the
    normal continuation path for supported Codex-through-Paseo sessions.
-2. **Session or UI-workspace transfer:** rebind the harness session and its
-   displayed context. This remains optional and version-sensitive.
-3. **Git workspace mutation:** create, attach, move, remove, or change the
+2. **Harness workspace selection:** associate the verified worktree with the
+   already registered source-repository project. Resolve that parent from Git
+   common-repository identity and require exactly one match; never infer a new
+   project from the linked worktree's leaf directory.
+3. **Session or UI-workspace transfer:** rebind an existing agent only when the
+   harness exposes a supported operation. Otherwise create a replacement agent
+   in the selected workspace, carry an exact governed handoff, and open that
+   agent so owner-visible files and diffs match the checkout. Do not describe
+   replacement as rebinding.
+4. **Git workspace mutation:** create, attach, move, remove, or change the
    branch of a worktree. Existing Operations qualification and stops continue
    to govern these effects.
 
@@ -96,19 +123,22 @@ then use that path for subsequent repository commands. Its declaration and
 handoff should report the selected worktree truthfully.
 
 The workflow should still stop when no match exists and creation is not
-authorized; several worktrees are plausible; a branch or Git operation is
-inconsistent; ownership or dirt is ambiguous; repository identity or checkpoint
-conflicts; or an essential facility in the installed harness cannot safely use
-the selected working directory. Pi's stricter current rule should remain until
-its complete context-rebuild behavior is directly established.
+authorized; several worktrees or parent projects are plausible; a branch or
+Git operation is inconsistent; ownership or dirt is ambiguous; repository
+identity or checkpoint conflicts; or an essential harness facility cannot use
+the selected working directory safely. Exercise the shared contract with both
+Codex-through-Paseo and Pi-through-Paseo. Native Pi may use a replacement
+session rooted in the worktree until safe live rebinding is established.
 
 Focused source checks should prove that shared instructions and Change Review
-do not equate command-directory selection with moving a reviewer workspace,
-while preserving every unsafe or ambiguous stop. Human Acceptance should run a
-genuine Codex-through-Paseo journey that starts outside an existing clean target
-worktree, continues all repository commands in that worktree without another
-owner prompt, verifies declarations and committed effects against it, and
-confirms the starting checkout remains unchanged.
+do not equate command-directory selection with moving a Git worktree, while
+preserving every unsafe or ambiguous stop. Verify that the worktree is
+registered below the correct existing project, no duplicate project is
+created, and the replacement agent's visible files and diffs come from that
+worktree. Human Acceptance should run one Codex-through-Paseo journey and one
+Pi-through-Paseo journey that start outside a clean target worktree, continue
+without another owner correction, verify effects against the target, and leave
+the starting checkout unchanged.
 
 This correction should remove repeated false blockers, reduce owner prompting,
 and make the implemented one-change/one-lineage workflow behave as intended.
@@ -135,12 +165,14 @@ sequence change. It is suitable for a standalone corrective change if adopted.
 
 ## Boundaries and limitations
 
-This proposal does not authorize implementation. It does not add automatic
-workspace creation, branch switching, session transfer, UI rebinding, hidden
-state, a workspace registry, or a harness API. It does not weaken repository,
+This proposal does not authorize implementation. It does not create a Git
+worktree, switch branches, invent live-session rebinding, add hidden state, add
+a workspace registry, or define a new harness API. A future adopted change may
+use the installed harness's workspace-registration, replacement-agent, and
+open-agent operations for truthful UI alignment. It does not weaken repository,
 worktree, branch, checkpoint, cleanliness, overlap, authority, or review
-qualification. It does not claim that a shell `cd` is sufficient for Pi or for
-every future Codex/Paseo version.
+qualification. It does not claim that a shell `cd` is sufficient for Pi or
+every future harness version.
 
 Raw session transcripts, hidden reasoning, unrelated user content, and private
 machine details are excluded. Session identifiers and minimum relevant message

@@ -70,6 +70,32 @@ existing worktree. The two owner-directed continuations demonstrate that no
 worktree creation or movement was needed and that command execution there was
 available in the installed Codex-through-Paseo environment.
 
+## Harness workspace-alignment observation
+
+During a later owner-facing investigation, the installed Paseo CLI showed
+that workspace creation accepts both `--path` and an explicit `--project`,
+agent creation accepts `--workspace` with either Codex or Pi, and an agent can
+be opened in Paseo Desktop. Agent metadata updates do not include a workspace
+or working-directory field.
+
+Creating a workspace from only the linked-worktree path registered that
+worktree as a separate project instead of placing it under the already
+registered source-repository project. The resulting UI visibly showed two
+projects for one Git repository. This confirms that an agent must resolve the
+existing source project and pass its identifier explicitly; a linked
+worktree's leaf directory is not sufficient project identity.
+
+The probe created an unintended project and child workspace. Their identifiers
+and machine paths are omitted because they are cleanup details rather than
+reusable defect evidence. They remained untouched pending separate cleanup
+authority.
+
+The installed provider inventory exposed both Codex and Pi through Paseo's
+common workspace option. Native Pi supports explicit session selection and
+starts relative to its invoking directory. These facts support a shared
+workspace-selection contract, but do not prove safe live rebinding of an
+already-running Pi session.
+
 ## Reproduction or comparison
 
 A later authorized change should use a disposable or genuine bounded journey:
@@ -84,7 +110,13 @@ A later authorized change should use a disposable or genuine bounded journey:
 5. Verify all repository commands, declarations, file changes, validation, and
    checkpoint effects use the target worktree.
 6. Verify the starting checkout and its branch remain unchanged.
-7. Repeat an ambiguous or dirty-worktree case and confirm the workflow still
+7. Verify Paseo shows the target worktree below the existing repository
+   project and creates no duplicate project.
+8. Verify the replacement agent's Files/Changes view is bound to the target
+   worktree, distinguishing uncommitted changes from committed history.
+9. Repeat the journey with Pi-through-Paseo; for native Pi, verify that a
+   replacement session starts in the target worktree with the governed handoff.
+10. Repeat an ambiguous or dirty-worktree case and confirm the workflow still
    stops safely.
 
 ## Provenance
