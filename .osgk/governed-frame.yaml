@@ -5,6 +5,8 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/plan-review.md"
   - action: "change-execute"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
   - action: "change-review"
     path: "openspec/changes/confirm-governed-frame/findings.md"
   - action: "change-update"
@@ -68,12 +70,10 @@ frame:
     scope:
       - "EGR-01 through EGR-03 plan correction for registered action dispatch, governed-record validation, harness-first observability, affected tasks, evidence, and checkpoint snapshot"
     sequence:
-      - action: "change-execute"
-        retainedGate: true
       - action: "change-review"
         retainedGate: true
   currentAction:
-    id: "plan-review"
+    id: "change-execute"
     status: "complete"
   relationships:
     - identity: "roadmaps/cli-agent-actions#item-1"

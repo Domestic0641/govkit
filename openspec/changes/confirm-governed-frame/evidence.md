@@ -2743,3 +2743,55 @@ remains. The plan-to-roadmap relationship is unchanged and no roadmap effect
 applies. The same-context rewrite simplified the stable assessment while
 retaining identifiers, boundaries, validation, evidence limits and lifecycle
 stops.
+
+### EGR correction execution evidence
+
+Execution changed the finite action interfaces, loader/context assembly,
+registered fact collection, dispatcher, governed-record writer, disposable
+fixtures and runtime guide. The frame action contract now owns its complete
+definition/list keys, BUILD/CHANGE submission shape, schema closure, ten-unit
+Governance rule check, context schema, completion marker and renderer identity.
+Shared dispatch refuses both an unregistered identity with a handler and a
+registered identity without a handler.
+
+The disposable `demo.inspect` definition has no frame sections or decision
+modes. It declares a distinct schema pair, one canonical rule, `inspect`
+effect, `demo-stop` failure route, context schema and completion marker. Its
+`demo.branch` fact is collected by `collectRegisteredFacts()` from the
+registered collector and then traverses the normal loader and context
+validation. A contract that excludes the declared effect fails closed.
+
+The shared record writer now rejects a missing declared schema or validator
+and calls the action-owned validator before resolving or changing the target.
+The disposable record proof shows invalid content and a missing validator
+leave the prior file unchanged, then retains exact committed Git-blob
+verification for valid bytes. The frame declaration supplies its validator;
+`writeSnapshot()` continues to perform its existing object and YAML
+round-trip checks before the writer enforces the declared record contract.
+
+The runtime guide was rewritten for maintainers and action authors. It now
+states the authoritative registry/handler relationship, contract-owned
+action-specific fields, collector requirement, and pre-effect record
+validation. Precise interface names and failure boundaries were retained
+because they are required to implement an extension correctly. The audit
+guidance already matched the corrected harness-first plan and needed no
+additional implementation change.
+
+Validation at the execution tree:
+
+- `node --test tests/agent-action-runtime.test.mjs`: 44/44 passed.
+- `./osgk-test`: 19/19 passed.
+- `node --test tests/*.test.mjs`: 147/147 passed.
+- `openspec validate confirm-governed-frame --strict --no-interactive`:
+  passed.
+- `git diff --check`: passed.
+
+AE1 remains supported for current frame input and now includes registered
+dispatch refusal. AE2 gains a distinct action and actual registered-fact
+collection proof. AE3 gains obligatory pre-effect record validation while
+retaining the snapshot and Git-tree proof. AE4 is unchanged. AE5 is supported
+by the distribution and complete repository suites. These are execution
+claims pending independent Change Review. Harness-history completeness was not
+retested because EGR-03 changed planning coherence and documentation, not the
+already delivered input-consumed implementation. Its 26 paired calls and
+stated file-byte/truncation limits retain their earlier evidence status.

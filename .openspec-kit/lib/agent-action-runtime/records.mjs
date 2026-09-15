@@ -12,6 +12,8 @@ function recordPath(root, declaration) {
 }
 
 export async function writeGovernedRecord(root, declaration, content) {
+  if (typeof declaration?.schema !== 'string' || !declaration.schema || typeof declaration.validate !== 'function') throw new Error('governed-record-validator-required');
+  declaration.validate(content);
   const unsafe = declaration.errorCode ?? 'unsafe-governed-record-path';
   const actualRoot = await realpath(root); const path = recordPath(actualRoot, declaration); const directory = dirname(path);
   await projectDirectory(actualRoot, directory, unsafe); const info = await lstat(directory);

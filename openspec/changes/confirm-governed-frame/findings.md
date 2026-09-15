@@ -1826,3 +1826,22 @@ observability and its directly affected planning, implementation,
 documentation, test and evidence surfaces. No roadmap change applies.
 HA1–HA3, restoration, completion, archive, publication and Items 2–4 remain
 outside this authority.
+
+### EGR correction delivery
+
+Change Execute implemented EGR-01–EGR-03 within the stable plan. The action
+registry now gates dispatch, and each action contract owns its definition
+shape, submission builder, schema closure, rule validation, context identity,
+completion marker and renderer identity. The disposable action no longer copies
+frame-only fields and collects its own registered fact through the shared
+collector helper.
+
+Governed-record declarations now require a schema and validator. Validation
+runs before path qualification or filesystem effects; invalid content and a
+missing validator preserve prior bytes. The frame snapshot retains its semantic
+and YAML round-trip checks through the same writer boundary.
+
+Current implementation status: EGR-01–EGR-03 are implemented and pending
+independent Change Review disposition. No new action, service, plugin system,
+audit transcript, record store or roadmap effect was added. HA1–HA3 remain
+closed until Review establishes technical stability.

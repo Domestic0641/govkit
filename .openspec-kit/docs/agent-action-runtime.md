@@ -157,10 +157,16 @@ response. Command output alone does not prove visible placement.
 The runtime has five finite extension points. A future action registers an
 action contract, declares its YAML definition, selects registered facts and
 canonical rules, and supplies a handler through the shared CLI dispatcher.
-Action-specific policy remains in that handler. The shared dispatcher and JSON
-input/output helpers do not decide governance meaning.
+The registry is authoritative: an unregistered identity cannot dispatch even
+when a handler exists, and a registered identity without a handler fails
+closed. The contract owns its YAML keys, schemas, permitted effects, failure
+route, submission builder, rule validation, context identity, completion
+marker, semantic validator and renderer. Frame sections, BUILD/CHANGE judgment
+instructions and the ten-unit Governance check belong only to
+`governance.confirm-frame`.
 
-A future fact adds one catalog declaration and one registry implementation.
+A future fact adds one catalog declaration and one registry implementation
+with a collector.
 The declaration states its value type, supplier, provenance, freshness,
 failure behavior, applicability, and limitation. Startup rejects a declaration
 that has no matching implementation. Actions select only the facts they need,
@@ -177,9 +183,10 @@ enabled, and then parsed. Every packet descriptor names its action so a result
 cannot be submitted to a different action accidentally.
 
 Governed records are the reusable commit-bound record mechanism. An action
-declares a repository-relative path and schema, writes through exclusive
-temporary creation and atomic replacement, then verifies the exact bytes from
-the Git tree after commit. The governed-frame snapshot is the first such
+declares a repository-relative path, schema and validator. The shared writer
+requires that validator to accept the content before any filesystem effect,
+then uses exclusive temporary creation and atomic replacement. Checkpointing
+verifies the exact bytes from the Git tree after commit. The governed-frame snapshot is the first such
 record: it preserves the frame that authorized the checkpoint. Future plan,
 execution, or completion actions may declare their own canonical lifecycle
 record when their accepted contract requires one. The shared writer does not

@@ -100,6 +100,21 @@ export function factValueIsFresh(id, previousDependencies, currentDependencies, 
     headChanged: previousDependencies?.head !== currentDependencies?.head,
   });
 }
+
+export async function collectRegisteredFacts({ definitions, ids, context = {}, registry = factRegistry }) {
+  return Promise.all(ids.map(async (id) => {
+    const definition = definitions.get(id); const registered = validateFactDefinition(definition, registry);
+    if (!registered.selector(context) || typeof registered.collect !== 'function') throw new Error(`fact-collector-missing:${id}`);
+    const value = await registered.collect(context); validateFactValue(id, value, registry);
+    return {
+      schema: 'osgk-observation/v1', definition: id, value,
+      ...registered.provenance({ definition }),
+      freshness: definition.freshness, failure: definition.failure,
+      applicability: definition.applicability, observedAt: new Date().toISOString(),
+      dependencies: context.dependencies ?? {},
+    };
+  }));
+}
 export async function observeFrameFacts(root = process.cwd(), env = process.env, collectors = {}) {
   const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));

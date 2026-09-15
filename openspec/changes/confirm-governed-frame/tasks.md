@@ -198,8 +198,8 @@ For current observability scope, tasks 15.3 and 16.4 supersede the full custom
 event lists in historical tasks 7.7 and 9.10. Their completed markers preserve
 the delivery history and do not require those superseded events to return.
 
-- [ ] 16.1 EGR-01 — Make the finite action registry authoritative for dispatch and validation; move frame-only declaration, context, rule, schema, effect, failure, semantic-validation and rendering assumptions behind the frame contract.
-- [ ] 16.2 EGR-01 — Replace the frame-derived disposable fixture with a materially distinct action and collect its newly registered fact through the shared supplier path; prove unregistered dispatch and invalid action-owned contracts fail closed.
-- [ ] 16.3 EGR-02 — Require an action-owned governed-record validator before persistence; prove missing-validator and invalid-record refusal preserve prior bytes and retain exact committed Git-blob verification.
-- [ ] 16.4 EGR-03 — Reconcile runtime guidance and evidence with harness-first observability plus only the exact-consumed-input supplement; retain persistent configuration, privacy and truthful gap/truncation reporting without duplicate journey events.
-- [ ] 16.5 Run affected runtime, documentation, distribution and repository validation; reconcile EGR-01–EGR-03, AE1–AE5, archive applicability and HA readiness, keep full-Governance controlling, and return the whole target to Change Review.
+- [x] 16.1 EGR-01 — Make the finite action registry authoritative for dispatch and validation; move frame-only declaration, context, rule, schema, effect, failure, semantic-validation and rendering assumptions behind the frame contract.
+- [x] 16.2 EGR-01 — Replace the frame-derived disposable fixture with a materially distinct action and collect its newly registered fact through the shared supplier path; prove unregistered dispatch and invalid action-owned contracts fail closed.
+- [x] 16.3 EGR-02 — Require an action-owned governed-record validator before persistence; prove missing-validator and invalid-record refusal preserve prior bytes and retain exact committed Git-blob verification.
+- [x] 16.4 EGR-03 — Reconcile runtime guidance and evidence with harness-first observability plus only the exact-consumed-input supplement; retain persistent configuration, privacy and truthful gap/truncation reporting without duplicate journey events.
+- [x] 16.5 Run affected runtime, documentation, distribution and repository validation; reconcile EGR-01–EGR-03, AE1–AE5, archive applicability and HA readiness, keep full-Governance controlling, and return the whole target to Change Review.

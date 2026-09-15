@@ -10,7 +10,7 @@ import { validateFrame, validateJudgment, validatePublicSchemaValue, validateRec
 import { bindingKey, compareAndSwapSession, inspectSessionRecord, retrieveSession, runtimeRoot, sessionPath } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
-import { factExecutionTrace, factRegistry, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
+import { collectRegisteredFacts, factExecutionTrace, factRegistry, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { recordAcceptedAudit, recordSnapshotAudit, run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
 import { auditEvent, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
@@ -257,26 +257,59 @@ test('action definition rejects executable configuration, unknown fields, refere
 
 test('a disposable action and fact use the shared finite extension interfaces', async () => {
   const root = await temporary('osgk-extension-'); await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
-  const source = await readFile(join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'), 'utf8');
-  await writeFile(join(root, '.openspec-kit/config/agent-actions/demo.inspect.yaml'), source.replace('governance.confirm-frame', 'demo.inspect').replace(/facts:\n(?:  - .*\n)+rules:/u, 'facts:\n  - demo.branch\nrules:'));
+  await writeFile(join(root, '.openspec-kit/config/agent-actions/demo.inspect.yaml'), `schema: osgk-agent-action/v1
+id: demo.inspect
+purpose: Inspect one branch without frame qualification
+inputSchema: demo-inspection-input/v1
+resultSchema: demo-inspection-result/v1
+consumer: disposable-test
+facts:
+  - demo.branch
+rules:
+  - governance.clear-communication
+contextOrder:
+  - action
+  - observations
+  - canonical-rules
+permittedEffects:
+  - inspect
+failureRoute: demo-stop
+procedure:
+  - Inspect the collected branch and return a result
+`);
   const catalogPath = join(root, '.openspec-kit/config/agent-actions/facts.yaml'); const catalog = parseReadableYaml(await readFile(catalogPath, 'utf8')); const branch = catalog.facts.find(({ id }) => id === 'git.branch');
   catalog.facts.push({ ...branch, id: 'demo.branch', implementation: 'demo.branch' }); await writeFile(catalogPath, renderReadableYaml(catalog));
-  const demoFactRegistry = finiteRegistry([...factRegistry, ['demo.branch', { ...factRegistry.get('git.branch'), id: 'demo.branch' }]], 'fact');
-  const demoContract = { ...frameActionContract, id: 'demo.inspect', requireBaseSelection: false };
+  const demoFactRegistry = finiteRegistry([...factRegistry, ['demo.branch', { ...factRegistry.get('git.branch'), id: 'demo.branch', collect: async () => 'change/demo' }]], 'fact');
+  const demoContract = {
+    id: 'demo.inspect', inputSchema: 'demo-inspection-input/v1', resultSchema: 'demo-inspection-result/v1', failureRoute: 'demo-stop',
+    permittedEffects: ['inspect'], requiredRules: ['governance.clear-communication'], requireBaseSelection: false, schemaPaths: [],
+    definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure'],
+    listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','procedure'],
+    buildSubmission: (_action, schemas) => ({ interface: 'one demo inspection input', schemas }),
+    contextSchema: 'demo-action-context/v1', completionMarker: 'DEMO_INSPECTION_COMPLETE', renderer: 'demo-inspection',
+  };
   const demoActions = finiteRegistry([...actionRegistry, ['demo.inspect', demoContract]], 'action');
   const loaded = await loadAction(root, 'demo.inspect', { actionRegistry: demoActions, factRegistry: demoFactRegistry });
-  const definition = loaded.catalog.facts.find(({ id }) => id === 'demo.branch'); const observations = [observation('demo.branch', 'change/demo')];
-  const demo = observations[0]; Object.assign(demo, { supplier: definition.supplier, source: definition.source, freshness: definition.freshness, failure: definition.failure, applicability: definition.applicability, limitation: definition.limitation, dependencies: { branch: 'change/demo' } });
-  assert.equal((await assembleContext({ root, actionId: 'demo.inspect', actionRegistry: demoActions, factRegistry: demoFactRegistry, observations })).action, 'demo.inspect');
-  assert.equal(await dispatchAction(['demo.inspect'], new Map([['demo.inspect', async () => 'handled']])), 'handled');
+  const definitions = new Map(loaded.catalog.facts.map((definition) => [definition.id, definition]));
+  const observations = await collectRegisteredFacts({ definitions, ids: ['demo.branch'], context: { dependencies: { branch: 'change/demo' } }, registry: demoFactRegistry });
+  const context = await assembleContext({ root, actionId: 'demo.inspect', actionRegistry: demoActions, factRegistry: demoFactRegistry, observations });
+  assert.equal(context.action, 'demo.inspect'); assert.equal(context.schema, 'demo-action-context/v1'); assert.equal(context.completionMarker, 'DEMO_INSPECTION_COMPLETE');
+  assert.equal(await dispatchAction(['demo.inspect'], demoActions, new Map([['demo.inspect', async () => 'handled']])), 'handled');
+  await assert.rejects(dispatchAction(['missing'], demoActions, new Map([['missing', async () => 'handled']])), /unknown-agent-action/);
+  await assert.rejects(dispatchAction(['demo.inspect'], demoActions, new Map()), /agent-action-handler-missing/);
+  const invalidActions = finiteRegistry([...actionRegistry, ['demo.inspect', { ...demoContract, permittedEffects: [] }]], 'action');
+  await assert.rejects(loadAction(root, 'demo.inspect', { actionRegistry: invalidActions, factRegistry: demoFactRegistry }), /unsupported-action-effect/);
   let captured; await assert.rejects(readStructuredInput({ args: ['--input','x'], name: '--input', readFile: async () => '{bad', onConsumed: async (input) => { captured = input.raw; } }), /JSON/); assert.equal(captured, '{bad');
 });
 
 test('governed record writer is reusable and verifies the committed blob', async () => {
   const root = await temporary('osgk-record-'); execFileSync('git', ['init','-b','main'], { cwd: root }); execFileSync('git', ['config','user.name','Test'], { cwd: root }); execFileSync('git', ['config','user.email','test@example.com'], { cwd: root });
-  const declaration = { path: '.osgk/demo-receipt.json', errorCode: 'unsafe-demo-record' }; const content = '{"schema":"demo-receipt/v1"}\n';
+  const declaration = { schema: 'demo-receipt/v1', path: '.osgk/demo-receipt.json', errorCode: 'unsafe-demo-record', validate: (bytes) => { if (JSON.parse(String(bytes)).schema !== 'demo-receipt/v1') throw new Error('demo-record-invalid'); } }; const content = '{"schema":"demo-receipt/v1"}\n';
   await writeGovernedRecord(root, declaration, content); execFileSync('git', ['add','.osgk/demo-receipt.json'], { cwd: root }); execFileSync('git', ['commit','-m','test: governed record'], { cwd: root });
   assert.deepEqual(verifyCommittedGovernedRecord(root, declaration, content), { path: '.osgk/demo-receipt.json', bytes: Buffer.byteLength(content) });
+  await assert.rejects(writeGovernedRecord(root, { ...declaration, validate: undefined }, content), /governed-record-validator-required/);
+  await assert.rejects(writeGovernedRecord(root, declaration, '{"schema":"wrong"}\n'), /demo-record-invalid/);
+  assert.equal(await readFile(join(root, '.osgk/demo-receipt.json'), 'utf8'), content);
 });
 
 test('judgment validation fails closed when an admitted schema uses an unsupported keyword', () => {

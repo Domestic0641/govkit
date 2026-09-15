@@ -1,3 +1,6 @@
+import { validateFrame } from './contracts.mjs';
+import { parseReadableYaml } from './yaml.mjs';
+
 export function finiteRegistry(entries, label) {
   const values = [...entries];
   const registry = entries instanceof Map || values.every((entry) => Array.isArray(entry)) ? new Map(values) : new Map(values.map((entry) => [entry.id, entry]));
@@ -18,15 +21,38 @@ export const frameActionContract = Object.freeze({
     '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json',
     '.openspec-kit/config/agent-actions/schemas/judgment.schema.json',
   ],
-  governedRecord: { schema: 'osgk-governed-frame-snapshot/v1', path: '.osgk/governed-frame.yaml', errorCode: 'unsafe-snapshot-path' },
+  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes'],
+  listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','procedure','frameSections','decisionModes'],
+  buildSubmission: (action, schemas) => ({ interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: action.frameSections, decisions: action.decisionModes, schemas }),
+  validateRules: (rules) => {
+    const route = rules.find(({ id }) => id === 'governance.frame-and-route');
+    if (!route || Array.from({ length: 10 }, (_, index) => `### ${index + 1}.`).some((unit) => route.text.split(unit).length !== 2)) throw new Error('canonical-rule-inventory-invalid');
+  },
+  contextSchema: 'osgk-agent-context/v1',
+  completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE',
+  renderer: 'governance-frame',
+  governedRecord: {
+    schema: 'osgk-governed-frame-snapshot/v1',
+    path: '.osgk/governed-frame.yaml',
+    errorCode: 'unsafe-snapshot-path',
+    validate(content) {
+      const snapshot = parseReadableYaml(Buffer.isBuffer(content) ? content.toString('utf8') : content);
+      if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v1') throw new Error('snapshot-invalid');
+      validateFrame(snapshot.frame);
+      if (!Array.isArray(snapshot.contributionRecords) || snapshot.contributionRecords.some((item) => !item.path || !item.action || item.path.startsWith('/') || item.path.includes('\\') || item.path.split('/').includes('..'))) throw new Error('checkpoint-attribution-required');
+      if ('sessionStatus' in snapshot || 'containingCommit' in snapshot) throw new Error('transient-or-unknown-snapshot-field');
+      return snapshot;
+    },
+  },
 });
 
 export const actionRegistry = finiteRegistry([frameActionContract], 'action');
 
-export async function dispatchAction(argv, handlers) {
+export async function dispatchAction(argv, registry, handlers) {
   const [id, ...args] = argv;
+  if (!registry.get(id)) throw Object.assign(new Error('unknown-agent-action'), { code: 'unknown-agent-action' });
   const handler = handlers.get(id);
-  if (!handler) throw Object.assign(new Error('unknown-agent-action'), { code: 'unknown-agent-action' });
+  if (!handler) throw Object.assign(new Error('agent-action-handler-missing'), { code: 'agent-action-handler-missing' });
   return handler(args);
 }
 

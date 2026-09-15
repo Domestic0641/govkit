@@ -5,15 +5,12 @@ import { parseReadableYaml } from './yaml.mjs';
 import { factValueIsFresh, validateFactDefinition, validateFactValue, supplierImplementations } from './facts.mjs';
 import { actionRegistry as defaultActionRegistry } from './interfaces.mjs';
 
-const ACTION_KEYS = new Set(['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes']);
-const LIST_KEYS = new Set(['facts','rules','contextOrder','permittedEffects','procedure','frameSections','decisionModes']);
 const SUPPLIERS = new Set(['git','environment','caller','osgk-preflight','openspec','openspec-status','openspec-apply']);
 const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonical absolute worktree path string','branch-name string or null for detached HEAD','40-character lowercase hexadecimal commit ID','array of Git porcelain-v1 status lines','status plus nullable Codex-thread and Paseo-agent identifiers','repository/worktree and nullable Codex-thread/Paseo-agent object','qualified absent status or committed UTF-8 snapshot content','structured OpenSpec version and compatibility status','structured Doctor health status','selected schema identity and source','matching selected change identity and root','ordered structured artifact inventory','structured total complete remaining tasks and state']);
 const FRESHNESS = new Set(['session-binding','every-confirmation','head-bound','invocation']);
 const FAILURES = new Set(['unknown','blocker','unsupported','qualified-absence','conflict']);
 const APPLICABILITY = new Set(['always','openspec-target','openspec-change']);
 const RULE_APPLICABILITY = new Set(['always','owner-override-triggered','substantial-communication-triggered']);
-const REQUIRED_CORE_UNITS = Array.from({ length: 10 }, (_, index) => `### ${index + 1}.`);
 
 async function localSchemaClosure(root, entryPaths) {
   const pending = [...entryPaths]; const result = {};
@@ -32,19 +29,20 @@ async function localSchemaClosure(root, entryPaths) {
 }
 
 function parseScalar(value) { return value.trim(); }
-export function parseActionYaml(text) {
+export function parseActionYaml(text, contract = defaultActionRegistry.get('governance.confirm-frame')) {
+  const actionKeys = new Set(contract.definitionKeys); const listKeys = new Set(contract.listDefinitionKeys);
   const result = {}; let list = null;
   for (const [index, raw] of text.split(/\r?\n/u).entries()) {
     if (!raw.trim() || raw.trimStart().startsWith('#')) continue;
     const item = /^  - ([^#]+)$/u.exec(raw);
     if (item && list) { result[list].push(parseScalar(item[1])); continue; }
     const pair = /^([A-Za-z][A-Za-z0-9]*):(?: (.*))?$/u.exec(raw);
-    if (!pair || !ACTION_KEYS.has(pair[1])) throw Object.assign(new Error(`unsafe-action-yaml:${index + 1}`), { code: 'unsafe-action-yaml' });
+    if (!pair || !actionKeys.has(pair[1])) throw Object.assign(new Error(`unsafe-action-yaml:${index + 1}`), { code: 'unsafe-action-yaml' });
     if (pair[1] in result) throw Object.assign(new Error('duplicate-action-key'), { code: 'duplicate-action-key' });
-    if (LIST_KEYS.has(pair[1])) { if (pair[2]) throw new Error('action-list-must-be-block'); result[pair[1]] = []; list = pair[1]; }
+    if (listKeys.has(pair[1])) { if (pair[2]) throw new Error('action-list-must-be-block'); result[pair[1]] = []; list = pair[1]; }
     else { if (!pair[2]) throw new Error('action-scalar-required'); result[pair[1]] = parseScalar(pair[2]); list = null; }
   }
-  if ([...ACTION_KEYS].some((key) => !(key in result))) throw new Error('action-definition-incomplete');
+  if ([...actionKeys].some((key) => !(key in result))) throw new Error('action-definition-incomplete');
   return result;
 }
 
@@ -64,7 +62,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   const actions = options.actionRegistry ?? defaultActionRegistry; const contract = actions.get(id);
   if (!contract) throw new Error('unknown-action');
   const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
-  const action = parseActionYaml(await readFile(path, 'utf8'));
+  const action = parseActionYaml(await readFile(path, 'utf8'), contract);
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute) throw new Error('unsupported-action-contract');
   if (action.permittedEffects.some((effect) => !contract.permittedEffects.includes(effect))) throw new Error('unsupported-action-effect');
   const catalog = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
@@ -92,9 +90,9 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
     const start = content.indexOf(rule.anchor); const end = rule.endAnchor === 'EOF' ? content.length : content.indexOf(rule.endAnchor, start + rule.anchor.length);
     if (end <= start) throw new Error('canonical-rule-boundary-invalid');
     const text = content.slice(start, end).trim();
-    if (id2 === 'governance.frame-and-route' && REQUIRED_CORE_UNITS.some((unit) => text.split(unit).length !== 2)) throw new Error('canonical-rule-inventory-invalid');
     canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, endAnchor: rule.endAnchor, applicability: rule.applicability, sha256: createHash('sha256').update(text).digest('hex'), text });
   }
+  contract.validateRules?.(canonicalRules);
   return { action, catalog, canonicalRules, source: await realpath(path) };
 }
 
@@ -112,13 +110,13 @@ export async function assembleContext({ root, priorRecord = null, observations, 
     const previous = priorRecord?.observations?.find(({ definition: id }) => id === observation.definition);
     if (previous && previous.observedAt === observation.observedAt && !factValueIsFresh(observation.definition, previous.dependencies, observation.dependencies, factRegistry)) throw new Error(`stale-fact-observation:${observation.definition}`);
   }
-  const submission = { interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: loaded.action.frameSections, decisions: loaded.action.decisionModes };
   const contract = (actionRegistry ?? defaultActionRegistry).get(actionId);
+  if (!contract) throw new Error('unknown-action');
   const contractSchemas = await localSchemaClosure(root, contract.schemaPaths);
-  const boundSubmission = { ...submission, schemas: contractSchemas };
+  const boundSubmission = contract.buildSubmission(loaded.action, contractSchemas);
   const values = { procedure: loaded.action.procedure, action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules, submission: boundSubmission };
   const order = ['procedure', ...loaded.action.contextOrder, 'submission'];
   const sections = order.map((id) => ({ id, value: values[id] }));
   const digestInput = { action: loaded.action, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
-  return { schema: 'osgk-agent-context/v1', action: loaded.action.id, order, sections, contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' };
+  return { schema: contract.contextSchema, action: loaded.action.id, order, sections, contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
 }
