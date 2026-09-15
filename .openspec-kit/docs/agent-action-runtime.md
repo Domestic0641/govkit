@@ -29,8 +29,8 @@ stops admission and consequential work.
 
 Project configuration is readable YAML. The governed-action safety fallback
 defaults to full Governance when configuration is absent or malformed. A
-current owner safety direction takes precedence. Configure the explicit safe
-mode and, when needed, enable the private temporary audit trace:
+current owner safety direction takes precedence. Configure the safety mode and
+enable exact-input inspection only when the harness record is insufficient:
 
 ```yaml
 governanceSafety: full-governance
@@ -43,10 +43,11 @@ and triggered standards directly. Normal CLI use resumes only after the
 recorded restoration conditions and an explicit scoped owner decision.
 
 `OSGK_CONFIRM_FRAME_AUDIT=1` and `=0` are explicit launch-wide enable and
-disable overrides; any other value fails closed. The trace records
-correlated packet creation, retrieval, verification, judgment attempt,
-validation rejection, accepted or unresolved result, command exit, recovery,
-retry, and rendering events; it is evidence for inspection, never authority.
+disable overrides; any other value fails closed. Codex/Paseo session records
+already retain tool invocations and their returned output. The optional OSGK
+trace fills the narrower gap those records can leave when a command names an
+input file: it records the exact structured input bytes consumed by this
+action. It is inspection evidence, never authority.
 
 The fact catalog and generated reference trace every fact name through its
 exact registered collector, selector, projector, validator, provenance,
@@ -124,7 +125,7 @@ and replace the illustrative frame identities with current qualified values:
 ```json
 {
   "classification": "build-change",
-  "packet": { "packet": "<sha256>", "path": "<private path>", "bytes": 0, "sha256": "<sha256>", "manifest": ["procedure", "action", "prior-record", "observations", "canonical-rules", "submission"], "expectedMarker": "OSGK_CONFIRM_FRAME_PACKET_COMPLETE" },
+  "packet": { "action": "governance.confirm-frame", "packet": "<sha256>", "path": "<private path>", "bytes": 0, "sha256": "<sha256>", "manifest": ["procedure", "action", "prior-record", "observations", "canonical-rules", "submission"], "expectedMarker": "OSGK_CONFIRM_FRAME_PACKET_COMPLETE" },
   "sections": [
     { "section": "target", "decision": "replace", "value": "example-change" },
     { "section": "currentAction", "decision": "replace", "value": { "status": "active", "id": "change-execute" } },
@@ -151,18 +152,51 @@ assistant response. At control return, supply the latest frame and disposition,
 refresh workspace observations, and put the rendered canonical footer in the
 response. Command output alone does not prove visible placement.
 
+## Reusing the runtime for future actions
+
+The runtime has five finite extension points. A future action registers an
+action contract, declares its YAML definition, selects registered facts and
+canonical rules, and supplies a handler through the shared CLI dispatcher.
+Action-specific policy remains in that handler. The shared dispatcher and JSON
+input/output helpers do not decide governance meaning.
+
+A future fact adds one catalog declaration and one registry implementation.
+The declaration states its value type, supplier, provenance, freshness,
+failure behavior, applicability, and limitation. Startup rejects a declaration
+that has no matching implementation. Actions select only the facts they need,
+so extending the catalog does not silently change existing actions.
+
+Rules remain canonical document slices selected by action definitions. Each
+rule has an identity, source boundary, applicability, and content digest.
+Adding an action can reuse existing rules or register a reviewed finite rule
+set; YAML cannot introduce executable code.
+
+All actions use the same structured input and result channel. File or standard
+input bytes are read once, optionally recorded when the narrow audit gap is
+enabled, and then parsed. Every packet descriptor names its action so a result
+cannot be submitted to a different action accidentally.
+
+Governed records are the reusable commit-bound record mechanism. An action
+declares a repository-relative path and schema, writes through exclusive
+temporary creation and atomic replacement, then verifies the exact bytes from
+the Git tree after commit. The governed-frame snapshot is the first such
+record: it preserves the frame that authorized the checkpoint. Future plan,
+execution, or completion actions may declare their own canonical lifecycle
+record when their accepted contract requires one. The shared writer does not
+invent a generic receipt ledger or decide which lifecycle events deserve a
+committed record.
+
 ## State, privacy, and concurrency
 
-Session records live below the current user's permission-restricted temporary
-runtime directory. Their key isolates user, repository, canonical worktree,
+Session records live in one current-user OSGK directory below the temporary
+runtime location. Their key isolates user, repository, canonical worktree,
 Codex thread, and Paseo agent. They contain structured frame, observation,
-result, and session-status data only—never the raw prompt or transcript.
-Before directory creation, permission repair, temporary-file writing, append,
-or replacement, the shared filesystem boundary checks every existing ancestor
-for directory type, symlinks, resolved-path agreement, unsafe writable access,
-and required ownership at the controlled boundary. Unsafe paths are rejected
-before changing their target. Repository snapshots use the same ancestor check
-from the qualified canonical project boundary, require a real `.osgk`
+result, and session-status data only—never the raw prompt or transcript. The
+runtime keeps this OSGK directory private, rejects links and wrong object
+types, writes replacements atomically, and removes only temporary or lock
+entries created by the current invocation. It does not police unrelated
+ancestor permission bits or rewrite existing modes as a side effect.
+Repository snapshots use the qualified canonical project boundary, require a real `.osgk`
 directory and ordinary non-link final file, and use authorized project-write
 access. Normal collaborative project modes are accepted; this does not weaken
 private runtime storage or claim protection from an actor who can otherwise
@@ -177,27 +211,23 @@ dirt, unsafe permissions, or incomplete bindings cannot silently inherit
 authority. Never weaken sandbox or filesystem permissions to make the adapter
 work.
 
-Set `OSGK_CONFIRM_FRAME_AUDIT=1` only for temporary owner inspection. It writes
-private correlated JSONL journey events, including packet identity, attempts,
-results or rejection, accepted revision, actual exits, recovery/retry, and
-rendered input/output references. A successful public snapshot write records
-the written path and its command exit. If state or a snapshot is persisted but
-the following audit append fails, the response preserves the accepted revision
-or written path and separately reports the audit failure. The trace
-contains no raw prompt or transcript, is not loaded into ordinary context, and
-proves neither authority, model receipt, nor visible response placement.
-The owner who enables inspection also owns retention and cleanup of the private
-temporary trace; disable it after inspection and remove it under the same
-session boundary when it is no longer needed.
+Set `OSGK_CONFIRM_FRAME_AUDIT=1` only when the owner needs the exact structured
+input bytes that are not visible in the harness record. The private JSONL entry
+links those bytes to the action invocation. Command output, exit status, and
+the surrounding turn remain in Codex/Paseo observability. This avoids a second
+OSGK transcript. The trace is not loaded into ordinary context and proves
+neither authority nor visible response placement. Disable it after inspection
+and remove it when it is no longer needed.
 
 ## Checkpoint meaning and fallback
 
-Every governed checkpoint receives the confirmed frame, writes the root
-`.osgk/governed-frame.yaml` snapshot as readable YAML, commits it with scoped
-effects, and verifies its exact blob from the resulting tree. Git associates
-content with a commit; the file does not authenticate governance, review, or
-acceptance. Existing governed records continue to attribute materially
-different earlier contributions.
+Every governed checkpoint writes the confirmed frame to
+`.osgk/governed-frame.yaml`, commits it with the scoped work, and verifies its
+exact blob from the resulting Git tree. This snapshot answers which governed
+frame authorized that checkpoint. Git already binds the file to the commit, so
+the snapshot does not need a second receipt about its own write. It also does
+not authenticate review or acceptance. Other actions may write their own
+governed records when that action's contract needs durable commit-bound proof.
 
 Existing lifecycle actions retain direct entry when this temporary integration
 is unavailable. Repeatedly missed invocation or visible placement, inadequate

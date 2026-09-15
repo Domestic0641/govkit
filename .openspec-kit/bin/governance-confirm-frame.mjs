@@ -11,16 +11,9 @@ import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHe
 import { validateJudgment, validateResult } from '../lib/agent-action-runtime/contracts.mjs';
 import { writeSnapshot } from '../lib/agent-action-runtime/snapshot.mjs';
 import { auditEvent, deliverPacket, preservePacket, verifyPacket } from '../lib/agent-action-runtime/packet.mjs';
+import { readStructuredInput, writeCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
 
 function value(args, name) { const index = args.indexOf(name); if (index < 0 || !args[index + 1]) throw Object.assign(new Error(`missing-${name.slice(2)}`), { code: `missing-${name.slice(2)}` }); return args[index + 1]; }
-async function jsonFile(args, name) { return JSON.parse(await readFile(value(args, name), 'utf8')); }
-async function inputDocument(args, name) {
-  const index = args.indexOf(name);
-  if (index >= 0 && args[index + 1]) return JSON.parse(await readFile(args[index + 1], 'utf8'));
-  let text = ''; for await (const chunk of process.stdin) text += chunk;
-  if (!text.trim()) throw Object.assign(new Error(`missing-${name.slice(2)}`), { code: `missing-${name.slice(2)}` });
-  return JSON.parse(text);
-}
 function binding(observations) {
   const current = observationValue(observations, 'session.binding');
   return { user: process.getuid ? String(process.getuid()) : process.env.USER, repository: current.repository, worktree: current.worktree, codexThread: current.codexThread, paseoAgent: current.paseoAgent };
@@ -48,6 +41,10 @@ export async function recordSnapshotAudit({ response, currentBinding, correlatio
 
 async function runCore(args = process.argv.slice(2), root = process.cwd(), correlation = randomUUID()) {
   const operation = args[0]; const baseObservations = await observeFrameFacts(root); const currentBinding = binding(baseObservations); const change = args.includes('--change') ? value(args, '--change') : null; const observedTargetFacts = await observeTargetFacts(root, change); const targetFacts = observedTargetFacts.map(({ definition }) => definition); const observations = [...baseObservations, ...observedTargetFacts];
+  const structuredInput = async (name) => {
+    const input = await readStructuredInput({ args, name, readFile, onConsumed: ({ source, raw }) => auditEvent(currentBinding, { event: 'input-consumed', correlation, projectRoot: root, operation, name, source, raw }) });
+    return input.value;
+  };
   if (operation === 'retrieve') {
     const session = await retrieveSession(currentBinding); const context = await assembleContext({ root, priorRecord: session.record, observations, targetFacts }); const packet = await preservePacket(currentBinding, context); const delivery = deliverPacket(packet, context);
     const previousHead = session.record?.observations?.find(({ definition }) => definition === 'git.head')?.value;
@@ -59,7 +56,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
     await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'retrieved' }); return response;
   }
   if (operation === 'submit') {
-    const judgment = await inputDocument(args, '--judgment'); const expectedRevision = Number(value(args, '--expected-revision'));
+    const judgment = await structuredInput('--judgment'); const expectedRevision = Number(value(args, '--expected-revision'));
     await auditEvent(currentBinding, { event: 'judgment-attempt', correlation, projectRoot: root, packet: judgment.packet?.packet ?? null, sourceRevision: judgment.sourceRevision ?? null, classification: judgment.classification ?? null, rationale: judgment.rationale ?? null });
     validateJudgment(judgment);
     const issuedPacket = await verifyPacket(judgment.packet, currentBinding); await auditEvent(currentBinding, { event: 'packet-verified', correlation, projectRoot: root, packet: judgment.packet.packet });
@@ -100,10 +97,10 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
     return recordAcceptedAudit({ response, currentBinding, correlation, root, judgment, update, rendered });
   }
   if (operation === 'recover') { const requested = Number(value(args, '--revision')); const session = await retrieveSession(currentBinding); if (session.record?.revision !== requested) throw Object.assign(new Error('accepted-revision-unavailable'), { code: 'accepted-revision-unavailable' }); const response = { acceptedRevision: requested, historical: true, presentReliance: 'Fresh qualification required.', record: session.record, renderedHistorical: renderConfirmationHeader({ result: session.record.semanticResult, observations: session.record.observations }), currentObservations: observations }; await auditEvent(currentBinding, { event: 'recovery', correlation, projectRoot: root, acceptedRevision: requested, historical: true }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'historical-recovery' }); return response; }
-  if (operation === 'render-header') { const source = await jsonFile(args, '--result'); const response = { rendered: renderConfirmationHeader({ result: source, observations }) }; await auditEvent(currentBinding, { event: 'render-header', correlation, projectRoot: root, input: { resultSource: source.source, sourceRevision: source.sourceRevision }, output: response.rendered }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'rendered' }); return response; }
-  if (operation === 'render-footer') { const frame = await jsonFile(args, '--frame'); const disposition = await jsonFile(args, '--disposition'); const response = { rendered: renderControlReturnFooter({ frame, observations, disposition }) }; await auditEvent(currentBinding, { event: 'render-footer', correlation, projectRoot: root, input: { target: frame.target, disposition }, output: response.rendered }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'rendered' }); return response; }
+  if (operation === 'render-header') { const source = await structuredInput('--result'); const response = { rendered: renderConfirmationHeader({ result: source, observations }) }; await auditEvent(currentBinding, { event: 'render-header', correlation, projectRoot: root, input: { resultSource: source.source, sourceRevision: source.sourceRevision }, output: response.rendered }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'rendered' }); return response; }
+  if (operation === 'render-footer') { const frame = await structuredInput('--frame'); const disposition = await structuredInput('--disposition'); const response = { rendered: renderControlReturnFooter({ frame, observations, disposition }) }; await auditEvent(currentBinding, { event: 'render-footer', correlation, projectRoot: root, input: { target: frame.target, disposition }, output: response.rendered }); await auditEvent(currentBinding, { event: 'command-exit', correlation, projectRoot: root, operation, status: 'rendered' }); return response; }
   if (operation === 'write-snapshot') {
-    const response = { path: await writeSnapshot(root, await jsonFile(args, '--snapshot')) };
+    const response = { path: await writeSnapshot(root, await structuredInput('--snapshot')) };
     return recordSnapshotAudit({ response, currentBinding, correlation, root });
   }
   throw Object.assign(new Error('unsupported-confirm-frame-operation'), { code: 'unsupported-confirm-frame-operation' });
@@ -118,4 +115,4 @@ export async function run(args = process.argv.slice(2), root = process.cwd()) {
   }
 }
 
-if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((result) => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)).catch((error) => { process.stderr.write(`${JSON.stringify({ status: 'failed', code: error.code ?? error.message })}\n`); process.exitCode = 1; });
+if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((result) => writeCliSuccess(result)).catch((error) => { writeCliFailure(error); process.exitCode = 1; });

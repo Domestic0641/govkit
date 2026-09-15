@@ -5,6 +5,12 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/plan-review.md"
   - action: "change-execute"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-update"
+    path: "openspec/changes/confirm-governed-frame/design.md"
+  - action: "plan-review"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
   - action: "change-review"
     path: "openspec/changes/confirm-governed-frame/findings.md"
   - action: "change-execute"
@@ -49,8 +55,10 @@ frame:
       - "owner direction: approve correction"
       - "owner direction: requalify ER-09 for minimum sufficiency"
       - "owner decision: Approve"
+      - "owner direction: approve mutation"
+      - "owner direction: Execute"
     scope:
-      - "TERM-01 project snapshot permission admission, affected tests, guidance, tasks, findings, evidence, and checkpoint snapshot"
+      - "reusable rules, facts, actions, CLI input/output and governed-record mechanics; harness-first observability; minimum private storage; affected tests, guidance, tasks, evidence, and checkpoint snapshot"
     sequence:
       - action: "change-review"
         retainedGate: true
@@ -95,4 +103,6 @@ frame:
         value: "33606a54e1b4c538aeab6b753f4ddc7123da288f"
       - kind: "reviewed-plan"
         value: "a7e4178bef9cabb086bb9ed07a2acbccde36cd31"
+      - kind: "reviewed-plan"
+        value: "d2e9b2d5a2491c112a77bf372eb84e8f750b660a"
 schema: "osgk-governed-frame-snapshot/v1"

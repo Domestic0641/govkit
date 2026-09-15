@@ -82,18 +82,18 @@ export const factRegistry = new Map([
 
 export const supplierImplementations = Object.freeze(Object.fromEntries([...new Set([...factRegistry.values()].map(({ supplier }) => supplier))].map((supplier) => [supplier, [...factRegistry.values()].find((entry) => entry.supplier === supplier).collector])));
 
-export function validateFactDefinition(definition) {
-  const registered = factRegistry.get(definition.id);
+export function validateFactDefinition(definition, registry = factRegistry) {
+  const registered = registry.get(definition.id);
   if (!registered || definition.implementation !== definition.id || registered.supplier !== definition.supplier || registered.source !== definition.source || registered.limitation !== definition.limitation || registered.valueContract !== definition.valueContract || registered.applicabilityClass !== definition.applicability || registered.freshnessClass !== definition.freshness || registered.failureClass !== definition.failure) throw Object.assign(new Error(`fact-implementation-invalid:${definition.id}`), { code: 'fact-implementation-invalid', fact: definition.id });
   return registered;
 }
-export function validateFactValue(id, value) {
-  const valid = factRegistry.get(id)?.validator;
+export function validateFactValue(id, value, registry = factRegistry) {
+  const valid = registry.get(id)?.validator;
   if (!valid || !valid(value)) throw Object.assign(new Error(`fact-value-invalid:${id}`), { code: 'fact-value-invalid', fact: id });
   return value;
 }
-export function factValueIsFresh(id, previousDependencies, currentDependencies) {
-  const registered = factRegistry.get(id);
+export function factValueIsFresh(id, previousDependencies, currentDependencies, registry = factRegistry) {
+  const registered = registry.get(id);
   if (!registered) throw Object.assign(new Error(`fact-value-invalid:${id}`), { code: 'fact-value-invalid', fact: id });
   return registered.freshnessHandler({
     bindingChanged: JSON.stringify(previousDependencies) !== JSON.stringify(currentDependencies),

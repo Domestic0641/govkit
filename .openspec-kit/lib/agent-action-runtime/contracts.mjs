@@ -132,7 +132,8 @@ export function validateJudgment(value) {
   keys(value, ['classification','packet','sections','outcome','sourceRevision','contextDigest','rationale','sessionStatus'], 'judgment-schema-invalid', ['frame','compatibility','contradictions']);
   if (value.classification !== 'build-change' || !['inherited','requalified','unresolved'].includes(value.outcome) || !Number.isInteger(value.sourceRevision) || value.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(value.contextDigest)) fail('judgment-schema-invalid');
   text(value.rationale, 'judgment-schema-invalid');
-  keys(value.packet, ['packet','path','bytes','sha256','manifest','expectedMarker'], 'judgment-schema-invalid');
+  keys(value.packet, ['action','packet','path','bytes','sha256','manifest','expectedMarker'], 'judgment-schema-invalid');
+  text(value.packet.action, 'judgment-schema-invalid');
   if (!Array.isArray(value.sections) || value.sections.length !== 5) fail('judgment-schema-invalid');
   const names = ['target','currentAction','authority','relationships','validity'];
   if (new Set(value.sections.map(({ section }) => section)).size !== names.length) fail('judgment-schema-invalid');

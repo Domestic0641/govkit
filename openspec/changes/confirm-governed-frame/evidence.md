@@ -2514,3 +2514,56 @@ this corrected plan is delivered and independently reviewed.
 The substantial Plan Review handoff was rewritten for the owner to lead with
 the practical result and preserve the exact implementation boundary, evidence,
 limitations, separate improvement route, execution pause, and lifecycle stops.
+
+### Reusable-foundation execution evidence
+
+Execution introduced finite action and fact registries, one shared CLI
+dispatcher and structured JSON input/output boundary, and an action-declared
+governed-record writer/verifier. Frame-only schemas, permitted effects, rule
+selection and snapshot declaration now live behind the frame action contract.
+A disposable `demo.inspect` action and `demo.branch` fact passed through the
+same loader, context assembly and dispatcher without shipping a second public
+action. A disposable governed record was written atomically, committed, and
+verified byte-for-byte from its Git tree.
+
+Packet descriptors now carry their action identity, preventing a packet issued
+for one action from being submitted to another. The public judgment schema and
+manual validator both enforce that field. The runtime guide documents the
+extension hooks and the division between shared mechanics and action-owned
+governance meaning.
+
+The current real Codex session record contained 26 `custom_tool_call` items and
+26 matching `custom_tool_call_output` items; all 26 call identifiers were
+paired and none was unmatched. This confirms that the harness already records
+the invocation and returned result for the actual working session. File-based
+commands still expose the file path rather than guaranteeing preservation of
+the exact bytes consumed, and harness output may report truncation. The custom
+audit was therefore reduced to one optional `input-consumed` event containing
+the exact structured input bytes before parsing. Success, rejection, malformed
+input, recovery, snapshot invocation and output remain observable through the
+ordinary harness calls and focused journey tests. OSGK no longer duplicates a
+second command/result transcript.
+
+Private storage still requires current-user-owned, group/other-inaccessible
+OSGK directories and files, rejects symlinks and wrong types, preserves session
+binding and CAS locks, creates replacements atomically, creates no state during
+read-only packet verification, and cleans only operation-owned entries. It no
+longer rejects a safe OSGK directory because an unrelated ancestor is writable
+and no longer broadens narrower existing owner permissions with `chmod`.
+Project snapshot policy is unchanged.
+
+Validation results at the execution tree:
+
+- `node --test tests/agent-action-runtime.test.mjs`: 44/44 passed.
+- `./osgk-test`: 19/19 passed.
+- `node --test tests/*.test.mjs`: 147/147 passed.
+- `openspec validate confirm-governed-frame --strict --no-interactive`: passed.
+- `git diff --check`: passed.
+
+AE1–AE5 remain supported within their earlier limits with these additions:
+AE1 now includes action-bound packet input; AE2 includes a disposable
+action/fact extension proof; AE3 includes the reusable governed-record Git-tree
+proof; AE4 retains deterministic rendering through shared CLI output; and AE5
+includes the complete distribution and repository suite. HA1–HA3 remain
+pending. `full-governance` remains controlling, and this execution supplies no
+restoration, completion, archive or roadmap-transition authority.
