@@ -1877,3 +1877,417 @@ still-new agent-action-runtime delta. HA1–HA3 are technically ready to present
 but remain pending explicit owner acceptance. Full-governance stays controlling;
 restoration, completion, archive, publication and roadmap advancement remain
 separate.
+
+## F01–F50 closeout decision — 2026-09-15
+
+**Decision: the current change is not ready for Human Acceptance.** Finish the
+already-promised finite foundation and owner/agent journey here. Preserve the
+working frame behavior and reviewed checkpoints. Do not start a replacement
+change, a general runtime refactor, or a new trial project to carry unfinished
+Item 1 obligations.
+
+This is human-entry Change Review Stage 2, authorized by the owner's request
+for assessment and ordinary local review records. The original F01–F50 handoff
+and strategic assessment are prior external advisory work, not lifecycle or
+implementation authority. Both concern `28e0683135b57bc0a9e4ed148a8d4fef1c44892c`.
+The local review branch has exactly that tree and checkpoint. The supplied
+strategy remains useful; its conditional concerns are resolved below against
+local evidence. See [the closeout evidence](evidence.md#f01f50-closeout-evidence--2026-09-15)
+for provenance, probes, scope, inventory, and limitations.
+
+The prior EGR result remains historical. Reopen EGR-01's **complete reuse**
+claim, EGR-03's **complete planning coherence** claim, and the broad statement
+that no documentation/evidence defect remains. Preserve the delivered dispatch
+and validator hooks, EGR-02's pre-effect record validation, frame-specific
+mechanical results, and unchanged storage/packaging evidence within their
+actual limits. Checked tasks and 44 passing runtime tests do not close these
+reopened claims.
+
+### Required-before-acceptance scope
+
+#### Closeout 1 — Complete the promised finite reuse boundary
+
+**Accept; blocking now; local correction within ER-05, ER-15, ER-18 and the
+finite-interface delta.** Sources: Feedback Items F09, F16–F20 and the strategic
+failed-assumption recommendation. This is unfinished promised behavior, not a
+request for arbitrary extensibility.
+
+`assembleContext()` uses the action contract's context schema, but
+`verifyPacket()` accepts only `osgk-agent-context/v1`. The local probe rejected
+a correctly preserved `demo-action-context/v1` packet and accepted the same
+action using the frame schema. The disposable action test stops before packet
+verification, declares no actual schema files, uses identity validators, and
+stubs dispatch with a constant result. It proves less than an independently
+validated non-frame exchange.
+
+The production fact path separately hard-codes collection in
+`observeFrameFacts()` and `observeTargetFacts()`. All 14 production registry
+entries lack the `collect` function required by `collectRegisteredFacts()`;
+asking that helper for existing `git.branch` fails with
+`fact-collector-missing:git.branch`. The disposable fixture collects only its
+new fact, so it does not show the required combination of existing facts and a
+new fact through the same executable boundary. Metadata trace strings and
+fixed supported-value tables must not substitute for actual collection.
+
+Correct only these shared boundaries and their callers: let the registered
+action contract govern packet schema/identity validation; give existing and
+new selected facts a real common registered collection path, retaining shared
+OpenSpec command collection where useful; keep action/fact policy out of
+frame-specific admission assumptions. Preserve typed supplier failures,
+projection validation, applicability, provenance, freshness, binding, packet
+integrity, and fail-closed behavior. No dynamic imports, shell strings,
+expression engine, second shipped action, or generic session adapter is needed.
+
+Also finish the existing YAML instruction promise: `action.mjs` currently
+prepends `procedure` and appends `submission` outside the YAML `contextOrder`;
+the six YAML procedure lines do not identify all required fact uses and
+post-retrieval submission/render/recovery duties. Make the complete fixed
+sequence and usable instruction content declared and checked. This does not
+require arbitrary configurable permutations. Explain that the included
+Governance describes the normal path and that retrieval has already occurred;
+do not turn textual bootstrap self-reference into a repeated retrieval loop.
+
+Affected surfaces: `action.mjs`, `facts.mjs`, `packet.mjs`, `interfaces.mjs`,
+the frame handler, the retained OpenSpec supplier when its shared boundary
+requires it, action/fact declarations, generator/reference, and the two
+existing runtime/fact test modules. Move files only if required to deliver this
+bounded ownership correction. Complete schema-library relocation is excluded.
+
+#### Closeout 2 — Keep observability limited to a demonstrated gap
+
+**Accept; blocking now; local correction plus the plan reconciliation below.**
+Source: Feedback Item F42; EGR-03; ER-16; the current supplemental-audit delta.
+
+Keep harness items and exact exchanged files primary. Current input handling
+records every consumed input, including standard input, when audit is enabled;
+the reviewed design identifies the exact consumed **file** bytes as the gap.
+Restrict supplemental capture to that demonstrated need. Do not retain stdin
+capture solely because it might help. If the corrected journey demonstrates
+no remaining necessary gap, remove the supplement; if it demonstrates a new
+material gap, stop for its owning scope decision rather than silently extending
+capture. Preserve privacy, persistent enable/disable semantics, malformed-input
+evidence where needed, and truthful partial-persistence reporting.
+
+Suppressed historical event calls are not evidence that those events are
+logged. Remove misleading no-op machinery when touching this path where it
+has no current consumer; no repository-wide audit cleanup is required. A full
+private event transcript must not return to satisfy stale plan text.
+
+#### Closeout 3 — Deliver the complete understandable journey already owed
+
+**Accept; blocking now; local documentation and delivery-evidence correction.**
+Sources: Feedback Items F04–F10, F21–F25, F29, F31–F35, F39–F42, F45–F49;
+ER-12, Documentation Plan, proposal Proof Method Gate and HA1–HA3.
+
+The current guide has an illustrative judgment with placeholder values and
+mixes operation with extension internals. Historical observations show parts
+of real invocation and display, but no current, complete chronological owner
+review surface establishes the full promised journey. The 26 paired tool
+calls establish pairing, not full instruction receipt, correct semantic use,
+or burden reduction. Complete the existing delivery obligation before asking
+for acceptance; retain the prior genuine observations as partial evidence.
+
+Produce one faithful current journey from ordinary owner input through
+classification, exact retrieve command and descriptor, **every** necessary file
+read (including schema/skill/triggered-standard reads), complete packet in its
+actual order, complete judgment, submission, result, visible header and
+substantive response, any separately authorized work, snapshot/committed blob,
+footer, and relevant retry/recovery. Preserve exact machine material and pair
+it with concise explanations. No abbreviated rule bodies, invented hashes,
+or scripted actor presented as a real agent. Distinguish generated projection,
+real-agent diagnostic, actual client placement, and owner acceptance.
+
+Explain required fields by meaning, producer, actual consumer, derivation,
+lifetime and omission consequence. Explain all ten current schema roles,
+mechanical currentness versus semantic reconsideration, historical prior
+record versus permission, observed HEAD versus trusted checkpoint, and
+sequence versus active action versus return reason. Keep one authored policy
+owner and useful reader navigation. Use the existing runtime guide with clear
+owner/action and maintainer sections plus minimal definition-area navigation;
+a full documentation-tree migration is not required. Regenerate fact references
+through their existing generator only where still useful. Preserve exact
+before/after passages and the former 17-fact migration account for HA3.
+
+OPERATE stays outside the development frame; identify it visibly in the trial
+where applicable, as the owner requested. No-action questions remain distinct;
+mixed input that pauses/revokes authority must not escape requalification.
+Do not introduce an OPERATE development mode, automatic message classifier, or
+new universal response-label requirement through this correction.
+
+Full-governance remains controlling. Pin the reliable sources and diagnostic
+scope before the trial. The candidate may be invoked only as the separately
+authorized diagnostic subject, never to qualify, render authority for, or
+approve its own correction. Distribution exclusion and activation isolation
+are separate questions. Verify the shipped default/fallback instructions for
+a clean consumer in existing bounded packaging checks; no consumer production
+activation, installed reliance, or rollout is authorized here.
+
+#### Closeout 4 — Finish checkpoint-contract reconciliation without duplicating the repair
+
+**Accept; blocking now; plan correction and narrowly dependent proof.**
+Sources: Feedback Items F43–F45; `reconcile-checkpoint-amendment-rules`;
+accepted `governed-review` requirement “One governed workflow run finalizes one
+durable commit”; current task 4.2.
+
+The Operations table already excludes substantive reliance from amendment,
+preserves relied-upon successors, and permits separately qualified later
+batches. Execute/Review consumers reference safe unrelied-upon commits. Preserve
+this delivered repair. The historical `61b96068` → `6ebe7245` incident was an
+identity-preservation failure, not loss of implementation or proven private
+reasoning. Do not repeat its implementation or ask whether reviewed identities
+should be immutable.
+
+A residual accepted-spec sentence still says that if a successor becomes
+unsafe before convergence, the workflow must stop “rather than create another
+correction commit.” The active change has no `governed-review` delta, although
+its task 4.2 promises complete amendment/successor reconciliation. The correct
+answer preserves the stopped run and allows a **separately qualified** coherent
+successor; it does not grant an unlimited correction loop. Reconcile that
+accepted owner through the smallest delta below. Check the directly related
+Plan Review wording against Operations; change only an actual contradiction,
+not every consumer containing the word “amend.”
+
+Prove the five proposal cases: safe pre-reliance amendment; unpublished but
+substantively reviewed checkpoint preservation; provisional narration alone;
+relied-upon successor followed by newly qualified work; coherent batch rather
+than one commit per finding. Direct scenario assessment and actual lineage
+are distinct from a text test or temporary Git example. Repeated action/path
+snapshot references need precise existing-record sections and checkpoint
+context, not new contribution IDs or a receipt ledger. The current review uses
+ordinary records under the fallback; the inherited snapshot is historical.
+
+### Smallest Change Update preview — pending owner approval
+
+**Proposed result:** make the complete plan agree with its already-selected
+checkpoint and harness-first contracts, reopen the precise unfinished work,
+and return it to Plan Review. This is not implementation authority.
+
+1. **Checkpoint specification:** add
+   `specs/governed-review/spec.md` under this change with one complete `MODIFIED`
+   operation for “One governed workflow run finalizes one durable commit.”
+   Preserve all 16 existing scenarios and all other safeguards. Replace only
+   the blanket successor prohibition with:
+
+   > If a successor becomes relied upon or otherwise unsafe to amend, preserve
+   > it and stop that run. Separately qualified remaining work may create the
+   > next explicitly linked consolidated successor. This grants no correction
+   > authority, does not reset the review convergence limit, and never requires
+   > one commit per finding. Missing or conflicting scope or attribution stops
+   > checkpointing.
+
+   Add one scenario, “A relied-upon successor has separately qualified work”:
+   WHEN substantive review or another reliance boundary makes the current
+   successor immutable and exact remaining work is separately authorized;
+   THEN preserve that successor and place the coherent qualified batch in the
+   next linked successor, retaining all review/convergence gates. This changes
+   no accepted specification until the normal later synchronization route.
+
+2. **Audit coherence:** in `design.md` replace the still-current XCR-07
+   full-event-list paragraph with the current ER-16/EGR-03 harness-first rule:
+   reconstruct invocation, consumed input, result/error, revision, exit and
+   rendering from harness items and exact exchanged files; retain only a
+   demonstrated missing value in optional private temporary capture. Preserve
+   configuration parsing, privacy, correlation and truthful persistence limits.
+   Explicitly supersede that old event list just as tasks 7.7/9.10 already are
+   superseded. Do not weaken a failure-truth invariant merely because a
+   particular historical event is no longer emitted.
+
+3. **Precise delivery ledger and proof:** reconcile `proposal.md`, `design.md`
+   and `tasks.md` with Closeout 1–4 and the evidence obligations below. Reopen
+   affected portions of 2.3, 4.2, 5.2, 6.2/6.5, 7.3/7.9, 9.12/9.15,
+   15.1–15.3/15.6 and 16.1/16.2/16.4/16.5 rather than creating duplicate
+   implementations. Retain historical delivered subclaims. Existing runtime,
+   fact and governed-work deltas retain their outcomes; align only wording
+   directly required by these corrections. No schema redesign or new public
+   action is proposed. Record independently grounded expectations before the
+   correction tests and the early complete diagnostic before further polishing.
+
+Planning paths are only this change's proposal, design, tasks, new
+`specs/governed-review/spec.md`, and any directly inconsistent wording in its
+three existing deltas, plus normal review/evidence/checkpoint records.
+Operations' implemented amendment table is preserved. No roadmap change:
+Item 1 remains Active; Items 2–4 and Pi production qualification keep their
+existing boundaries and dependencies.
+
+The smaller alternative is to keep only a prose precedence note and do
+within-plan execution. It would leave a contradictory accepted owner absent
+from the delta set and a stale current audit promise, so it is insufficient.
+The broader alternative is a new frame/schema/folder design before trial; it
+invalidates much more evidence without answering an established need.
+
+The only current owner decision is whether to approve this exact **Change
+Update → Plan Review → stop before Execute** packet. If approved, the Update
+owner must qualify OpenSpec 1.8's completed-glob handling before adding the new
+delta child. The known tooling proposal is conditional evidence, not a waiver:
+if supported mutation is refused, return the exact obstacle; do not upgrade
+OpenSpec, bypass its workflow, or create another change to hide the omission.
+No implementation, Human Acceptance, restoration, completion, archive,
+publication, adoption or roadmap effect is authorized by this preview.
+
+### F01–F50 reconciliation
+
+The IDs below preserve the original human Feedback Items. “Satisfied” means
+only the named requirement is supported; it never means HA passed. Grouped
+remedies above apply without creating one correction per item.
+
+| Feedback Item | Disposition and current-plan result |
+| --- | --- |
+| F01 | Accept, no new mechanism. Full-governance is configured and precedes affected integration; protection is procedural, not handler enforcement. Closeout 3 must demonstrate the bounded diagnostic and preserve explicit restoration. |
+| F02 | Accept, no change. Retain Node/ES modules; no language migration is justified by ownership/usability defects. |
+| F03 | Defer separate outcome. Dispatcher plus action handler is justified. Direct executable entry is used by tests; retiring its public status or relocating it needs a consumer decision, not a trial prerequisite. |
+| F04 | Accept local explanation in Closeout 3. All ten schemas have current consumers; generic reuse, minimal field count and preferred physical placement are not established. Defer schema consolidation/relocation. |
+| F05 | Accept local explanation: roadmap Item 1 is a concrete relationship. Empty/unknown/qualified semantics already exist. Defer taxonomy removal; no meaningless placeholder relation is required. |
+| F06 | Accept local terminology: session state stores the agent's account; permission still comes from the owner and governing records. Do not change authority semantics by replacing “owns” mechanically. |
+| F07 | Accept local explanation: revision/binding/context checks are mechanical; generic validity entries are semantic evidence dependencies, not an invalidation engine. Defer model deletion. |
+| F08 | Satisfied separation of confirmation and snapshot operations; Closeout 3 demonstrates selected revision/committed bytes. Defer a new public two-command contract or copy-only redesign. |
+| F09 | Accept local correction, Closeouts 1/3. Separate executable selections/functions from exact-compared provenance/shape prose; correct trace claims against production collection. |
+| F10 | Accept local documentation: origin and use are different dimensions; preserve human-authored executable configuration, observed facts, agent judgments and derived display distinctions. |
+| F11 | Defer separate outcome. `id`/`implementation` redundancy is real but does not block the bounded trial; no replacement shape is approved. Remove only if required by the selected collection fix. |
+| F12 | Satisfied bounded policies/fresh collection, with Closeout 1 preserving failure behavior. Explain in-code registries; defer caching or a policy subsystem. |
+| F13 | Preserve preference; defer separate primitive observation IDs. Current combined runtime fact exposes both Codex and Paseo values, so no information loss prevents this trial. A new independently selectable split changes the fact contract. |
+| F14 | Satisfied concrete derivation; explain binding inputs. Defer a general dependency/expression engine. |
+| F15 | Accept corrected understanding: `source` is provenance, not shell execution. No shell evaluation; retain uncertainty about the original spoken transcription. |
+| F16 | Accept blocker, Closeout 1. Shared helper is test-only for the new fact and cannot collect any existing registry entry. Complete the promised production reuse rather than certify the proxy. |
+| F17 | Accept bounded ownership/traceability correction, Closeouts 1/3. Preserve static suppliers and direct navigation. Defer wholesale co-location. |
+| F18 | Accept clarification: retained `suppliers.mjs` collects OpenSpec preflight/Status/Apply, not retired pilot qualification. Shared command collection is useful; legacy-directory relocation alone is deferred. |
+| F19 | Accept truthful ownership documentation and necessary extraction in Closeout 1. Frame/session/render/snapshot policy is not generic by directory placement. Defer full runtime reorganization. |
+| F20 | Accept blocker, Closeout 1. Action-owned context schema fails shared packet verification. Prove finite exchange and existing-plus-new fact reuse; no arbitrary plugin or all-session claim. |
+| F21 | Accept bounded local correction. Keep sensible fixed order, make declared section ownership and complete procedure truthful, then inspect actual packet usability. No arbitrary order engine. |
+| F22 | Accept explanation: previous accepted session record is observed history; committed snapshot is a different observation. Neither grants current permission. Repackaging prior state is deferred. |
+| F23 | Accept ownership principle; defer physical three-area migration. Supplied Dagster example is an analogy, not an independently inspected dependency or required layout. |
+| F24 | Accept minimal navigation within Closeout 3. Explain definitions, execution, generated reference and evidence locations; no empty README forest. |
+| F25 | Satisfied selection boundary; explain semantic applicability. Selected rule text is transported; agent applies its conditions. No new rule selector or blanket label removal. |
+| F26 | Defer separate outcome: canonical rule library and derived graph after real multi-action need. Preserve current standards during this experiment. |
+| F27 | Defer undecided alternative: all procedures in rule library versus action-local procedures. No current contract change. |
+| F28 | Accept existing canonical ownership and local deletion challenge. Attributed packet projections are not duplicate authored owners; no repository-wide rewrite. |
+| F29 | Accept local instruction repair in Closeouts 1/3. Copying Governance is not recursive execution, but the packet must not instruct an unnecessary repeated bootstrap. Preserve safety precedence. |
+| F30 | Satisfied. `rules.generated.json`, old catalog/generator/command and pilot guide are deleted. Preserve historical evidence and useful OpenSpec suppliers. |
+| F31 | Accept reader-value repair in Closeout 3. Generated facts guide is a human trace, not execution. Preserve equivalent navigation if presentation is replaced; do not hand-edit generated output. |
+| F32 | Accept unfinished mechanics explanation in Closeout 3: dispatch through collection/assembly/validation/persistence/recovery with actual examples. |
+| F33 | Accept unfinished owner/action guidance in Closeout 3. Separate reader tasks within existing guide; a whole new documentation architecture is unnecessary. |
+| F34 | Accept blocker. Full chronological exact journey remains this change's obligation, including every additional read and actual response. |
+| F35 | Accept evidence distinction. Previous outlines and scripted tests are not live use. Retain genuine historical observations only within their scope; require current affected journey proof. |
+| F36 | Defer separate outcome: maintenance-only development skill after one useful run; exclusion from distribution must be proved if later built. |
+| F37 | Defer unapproved alternative: full-frame replacement/comparison versus current five decisions. Keep the current contract until observed burden warrants Update. Optional top-level frame redundancy does not itself justify redesign. |
+| F38 | Defer optional assurance. If judgment choice remains consequential, compare three scenarios × two documented styles; execute only the selected design. No benchmark system or mandatory six trials. |
+| F39 | Accept current classification journey and ambiguity handling, Closeout 3. Show OPERATE outside development, preserve no-action questions and mixed authority effects. A permanent universal label/mode migration is excluded. |
+| F40 | Defer protected model change. Compatibility is not wholly derived; explain actual consumers now and keep necessary gate/phase/mode/trusted-checkpoint information. |
+| F41 | Satisfied semantic distinctions; verify through Closeout 3 examples. HEAD, baseline, sequence, active step, gate and return reason are not synonyms. |
+| F42 | Accept blocker, Closeout 2. Preserve harness-first evidence and only the demonstrated consumed-file gap; remove unsupported capture and reconcile stale current planning. |
+| F43 | Satisfied settled policy; apply without reapproval. Reviewed/reliant identities are immutable and batches need not be per finding. |
+| F44 | Accept partial-delivery reconciliation, Closeout 4. Proposal is available in the cited main object; active Operations repair exists, accepted-spec residual and proof remain. No duplicate implementation or proposal disposition now. |
+| F45 | Accept provenance explanation/check in Closeouts 3/4. Existing section/checkpoint references can distinguish repeated contributions. Snapshot presence does not authorize predecessors or certify the present review. No ledger. |
+| F46 | Satisfied storage separation; explain config/snapshot, private session/packets, and shipped kit separately. |
+| F47 | Preserve manifest evidence with limits; Closeout 3 requires affected package/default isolation proof. Manifest exclusion is not an end-to-end installation or activation pass. No production rollout. |
+| F48 | Accept local vocabulary/diagram clarification. Separate domain objects, mechanics and evidence/state forms; storage does not decide authority. |
+| F49 | Accept bounded necessity account in evidence. Retain files with actual consumers/protection/history; do not equate file count with minimum sufficiency or require full physical cleanup. |
+| F50 | Accept sequencing. Make this candidate safe and understandable, observe the real path, then decide later architecture. Failed usefulness returns to Review/Update or explicit discontinuation; no false closeout. |
+
+### Relevant proposal dispositions for this decision
+
+These are **evidence dispositions**, not packet adoption, archive, roadmap
+activation, PR closure or implementation. Portfolio status is checkpoint-relative:
+10 active packet texts are in this branch, 16 in cited main `a6290443`, and two
+additional packets are tied to `82ce2e7b`/`ac23dcab`. Do not import another branch.
+
+| Proposal | Effect on this closeout and later ownership |
+| --- | --- |
+| `prevent-repeated-contract-closure-false-passes` | Changes current proof scope: independently grounded expectations and adjacent-boundary proof below. General reusable Review/Testing correction remains later; applying it here is not delivery of the proposal. |
+| `reconcile-checkpoint-amendment-rules` | Already materially delivered in Operations; current accepted-spec residual and five-case proof enter Closeout 4. Later exact-source disposition must preserve residuals and identify the adopting work; no duplicate repair. |
+| `prevent-thin-consumer-false-passes` | Changes current documentation proof: inspect actual owner/consumer content and deletion consequences. General producer/reviewer safeguard belongs later. |
+| `prevent-first-plan-delta-reconciliation-false-passes` | Changes current plan reconciliation: the accepted checkpoint owner cannot be omitted just because the existing 47 deltas validate. General first-plan/Preflight correction remains later. |
+| `require-owner-approval-for-fresh-context-review` | Current human route stays in this context. No dispatch is authorized. Preserve exact route/profile choice for any later fresh-context request; reusable route-policy fix remains later. |
+| `allow-new-files-in-completed-glob-artifacts` | Conditional Update dependency because the smallest preview adds a delta child. Qualify support after approval; no speculative tooling upgrade or waiver now. |
+| `force-compatible-openspec-workflow-generation` | Defer source-unrelated repair. Carry into actual installed-consumer/Pi qualification; activate earlier only on a concrete affected packaging blocker. |
+| `complete-capture-with-draft-pr-approval` | Already-addressed candidate: this branch has an archived adopting change and desired accepted guidance. Later reconcile still-active packet with exact adoption evidence; no frame prerequisite. |
+| `enforce-change-origins-and-preserve-workspaces-on-cleanup` | Carry residual host/origin/cleanup outcome later. Current location is qualified read-only; no worktree move, conversation transfer, cleanup or all-harness implementation here. |
+| `make-pi-paseo-resumption-bind-established-change-worktrees` | Carry into separately planned Pi path. A command cwd is not session/context rebinding. |
+| `make-release-preparation-self-contained` | Defer release architecture; exact-source verification applies when release is actually authorized. No release prerequisite for the diagnostic. |
+| `restore-composed-roadmap-transition-guards` | Carry separate protected pointer/transition decision before affected later transition work. Do not delete current pointer duties or frame fields incidentally. |
+| `durable-agent-session-provenance` | Defer. Revisit only a concrete commit-to-session evidence gap with supported identity/privacy; no archive as an audit fix. |
+| `evaluate-luna-change-execution` | Defer separate model experiment. Keep executor reasonably stable; descriptive total burden is useful, no ranking or pricing inference. |
+| `governed-change-git-lineage` | Later disposition reconciliation, not new implementation. `82ce2e7b` already contains an owner-authorized intact archive/supersession to the narrow continuation bug, while cited main/current branch retain the packet. Preserve broader residual host concerns; never archive twice. |
+| `variant-upgrades` | Defer. Recognized clean consumer only; unsupported/damaged targets and migration are separate. |
+| `continue-in-existing-qualified-worktree` | Use current local qualification lesson; preserve separate bug/Pi/UI limits. This review remains in its provided worktree without moving or rebinding the session. |
+| `make-completion-recovery-decisions-owner-actionable` | Use clear practical explanation now; later reusable presentation/regression work is not delivered by this report. No completion/cleanup effect. |
+
+### Explicit exclusions and later decisions
+
+No full folder reorganization, ten-schema redesign, compatibility/phase
+removal, whole-frame submission replacement, broad rule-library migration,
+graph, expression/caching policy system, permanent audit subsystem, session
+archive, benchmark framework, maintenance skill, extra shipped action,
+multi-harness generalization, release redesign or production adoption is a
+current prerequisite. Later roadmap work should use the first real Item 2
+consumer to expose necessary simplification, then separately qualify Pi and
+consumer activation. These recommendations create no downstream scope.
+
+No quantitative savings claim, automatic invocation guarantee, or arbitrary
+extensibility claim is proposed. If the bounded real journey demonstrates
+unacceptable burden or unsafe authority handling, preserve that result and
+return to its owning decision; do not accept it to close the ticket or start
+another hardening loop without requalification.
+
+### Evidence and acceptance obligations after correction
+
+1. **Independent expectations before closure:** derive packet expectations from
+   the registered action contract and delta, not `verifyPacket()`; derive fact
+   values/failures from actual Git/OpenSpec supplier contracts, not the same
+   registry validator; derive instruction coverage from canonical procedure
+   units, not the slice algorithm. Freeze expected success, refusal, unchanged
+   state and scope before correction results. Test existing plus new facts,
+   genuinely distinct schemas/semantic validators and actual structured I/O,
+   declared/wrong action and schema, integrity/currentness, supported-but-wrong
+   metadata and malformed successful supplier output. The old implementation
+   must fail the targeted expectations. A new green suite count is insufficient.
+2. **Retained mechanical safeguards:** rerun changed/dependent runtime, fact,
+   schema-closure, packet, refusal/retry/recovery and storage protections.
+   Preserve EGR-02 valid/invalid/missing-validator and exact Git-byte evidence
+   unless its boundary changes. Do not reopen unrelated filesystem hardening.
+3. **Documentation and migration:** directly compare canonical owners and
+   changed consumers, justify retained local duties, verify navigation,
+   complete examples and all required field meanings. Retain the 17-former/
+   14-current fact and instruction audit, updating only affected mappings.
+   Supply exact before/after owner-facing passages, not matching phrase tests.
+4. **Checkpoint proof:** compare all preserved accepted scenarios and the new
+   successor scenario; exercise the five amendment cases above; preserve
+   `a0222aaa`, `d7fb9687`, `72a132f3`, `28e06831` and later relied-upon
+   successors. One batch may resolve many findings. Explain real attribution
+   with existing records and verify exact snapshot bytes for an authorized
+   trial checkpoint; Git association alone proves no governed event.
+5. **Complete real diagnostic:** at the first runnable corrected slice, qualify
+   ordinary supported-client access and execute the chronological journey
+   under direct full-Governance supervision. Account for initial/reconstructed,
+   unchanged, materially steered, unresolved, invalid and stale cases; no-action
+   and accepted-operation handling; large packet reads, retry and truncated
+   accepted-response recovery; checkpoint and real response placement. Record
+   corrections/prompts/repeated reads as descriptive burden. No scored platform.
+6. **Affected integration:** generated-reference consistency, shipped paths,
+   clean-target preservation/no source project state, and default safety
+   precedence where affected; strict OpenSpec validation, complete direct
+   archive applicability and `git diff --check`. Reuse broader suite evidence
+   only while its code and assumptions remain unchanged. No real installation
+   or activation may be inferred from manifest inspection.
+7. **Return to Change Review:** assess all changed surfaces and affected shared
+   assumptions; retain independent review and convergence gates. This request
+   authorizes no future reviewer dispatch or execution. Technical readiness
+   requires the complete result, not only repaired probes.
+8. **HA1:** after stable Review, the owner observes the genuine ordinary-entry
+   sequence, inheritance, targeted steering, feedback without incidental
+   tracked writes, truthful checkpoint and visible header/footer; inspects
+   complete actual outputs for all planned success/refusal/recovery/large-file
+   cases; explicitly decides clarity, ordering, usability and reduced burden.
+9. **HA2:** the owner inspects/exercises absent state, changed HEAD, available
+   resume/compaction and unsupported adoption; decides whether reconstruction,
+   stops, lifetime and recovery are understandable with no revived authority.
+   Unavailable host behavior stays a stated limitation, never simulated proof.
+10. **HA3:** the owner reviews the Governance instruction audit, every
+    owner-maintained action/rule/fact definition, every former pilot-fact
+    disposition and exact documentation changes; decides complete mechanical
+    supply, explicit semantic uncertainty, canonical ownership and a coherent
+    usable journey. All three decisions remain pending. Acceptance, restoration,
+    completion and production are separate decisions.
+
+**Return:** approve or revise the exact Change Update preview. The assessment
+is complete; the change is not acceptance-ready. No correction workflow has
+started and no implementation or protected plan text has been changed.

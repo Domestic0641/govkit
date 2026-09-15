@@ -2851,3 +2851,174 @@ documentation, evidence or minimum-sufficiency defect remains.
 The owner-facing result was rewritten to lead with the practical acceptance
 state while preserving HA identifiers, evidence limits and lifecycle stops.
 HA1–HA3 are technically ready but no Human Acceptance is inferred.
+
+## F01–F50 closeout evidence — 2026-09-15
+
+### Entry, state, and external-source preservation
+
+The owner supplied two prior external advisory materials and requested one
+finite Change Review closeout decision. Content inspection identifies
+`Pasted markdown_7_.md` as the original comprehensive F01–F50 handoff
+(SHA-256 `6284b2a2592bea850210c07fad9ca332d45716f582774bc1be84cf6ad59291df`)
+and `governance-codex-handoff-sequence _2_.md` as the strategic assessment
+(SHA-256 `5a143473f92a2e90409bc26dd6b4e13a7113f9b011e2124259e9ffcffb725a55`).
+Both bind their current-change advice to
+`28e0683135b57bc0a9e4ed148a8d4fef1c44892c`.
+
+Local HEAD and the supplied checkpoint are identical. The clean local branch
+is `review/confirm-governed-frame-f01-f50-closeout`; the original
+`change/confirm-governed-frame` worktree is separately present at the same
+commit. There is therefore no content drift, only a review-worktree branch
+identity difference. The reviewed delivery remains `72a132f3`, its preserved
+substantive-review predecessor is `d7fb9687`, and the stable reviewed plan is
+`a0222aaa`. OpenSpec preflight resolved
+`@fission-ai/openspec@1.8.0`, healthy Doctor, the expected repo-local
+`spec-driven` change, and supported Status/Apply/Archive contracts. Status
+reports the four planning artifacts complete; Apply reports 90/90 tasks done.
+These are structural and lifecycle facts, not proof of correctness or
+acceptance.
+
+The review used direct full Governance, Change Review, Operations, Review,
+Testing/Evidence, Research/Decisions, Change Boundaries, Documentation, and
+Planning sources. `.osgk/config.yaml` remains `governanceSafety:
+full-governance`. The experimental confirmation CLI, its record, snapshot, and
+renderer were not used for qualification, authority, declaration, review
+decision, or presentation. No Human Acceptance, restoration, production use,
+or implementation was performed.
+
+The external materials' material conclusions, alternatives, limitations,
+proposal dispositions, exact journey specification, and F01–F50 accounting are
+preserved proportionately in the accompanying finding. This is sufficient for
+the current decision; importing either complete attachment would duplicate a
+large noncanonical assignment and strategy. Their hashes and original upload
+locations remain available in this authorized conversation. The finding makes
+visible where local evidence changes or narrows the advisory conclusion.
+
+### Current implementation and discriminating probes
+
+Direct inspection found two open finite-reuse failures after the EGR review:
+
+- `verifyPacket()` accepts an expected action identity but still requires the
+  packet body schema `osgk-agent-context/v1`. A temporary diagnostic preserved
+  and delivered a `demo.inspect` packet with the disposable action's declared
+  `demo-action-context/v1`; verification returned
+  `packet-integrity-mismatch`. Holding every other value fixed and substituting
+  the frame context schema was accepted. This expectation comes from the
+  action-owned context requirement and ER-15/ER-18, not the verifier under
+  test, and distinguishes the current implementation from the claimed result.
+- The production `factRegistry` contains 14 entries and none has the `collect`
+  function required by `collectRegisteredFacts()`. Supplying the real
+  `git.branch` definition to that helper returned
+  `fact-collector-missing:git.branch`. `observeFrameFacts()` and
+  `observeTargetFacts()` instead use their own hard-coded collection paths.
+  The existing disposable test adds a collector only to its new fact, so it
+  cannot prove existing-plus-new fact collection through the shared boundary.
+  The expected behavior comes independently from the finite-reuse delta and
+  real Git/OpenSpec supplier contracts, not from the registry validator.
+
+The current focused runtime suite still passes 44/44. That confirms the probes
+expose a coverage/claim mismatch rather than a pre-existing red suite. EGR-02's
+writer checks remain visible in source: every governed-record declaration must
+name a schema and validator, validation runs before path/filesystem effects,
+and exact Git bytes are checked separately. No evidence reopens that result.
+
+Direct context-assembly inspection also shows that the runtime fixes
+`procedure` before the YAML `contextOrder` and appends `submission` after it.
+The action definition declares only the middle order and six short procedure
+lines. That implementation can remain fixed-order, but the current statement
+that YAML owns the complete ordered instruction is broader than the observable
+definition. The runtime guide contains useful commands and an illustrative
+judgment, while the evidence history contains real partial observations. No
+single current source supplies the complete chronological machine material and
+reader explanation required by ER-12 and HA1–HA3.
+
+The audit implementation retains only `input-consumed`; historical event calls
+return `null`. Input capture currently covers both referenced files and
+standard input when enabled, although the corrected design and evidence name
+the exact consumed file bytes as the demonstrated harness gap. The plan still
+contains XCR-07's obsolete full-event promise even though later design, tasks,
+delta, implementation and guidance select harness-first observability. This is
+a protected-plan contradiction, not a reason to restore duplicate events.
+
+### Checkpoint amendment and accepted-spec evidence
+
+Current Operations makes substantive reliance an amendment disqualifier,
+preserves reviewed or relied-upon checkpoints, and allows later separately
+qualified coherent successor batches. Change Execute and Change Review use
+thin references to that decision. This materially implements the amendment
+proposal's central correction and must not be repeated.
+
+The accepted `governed-review` requirement retains the same immutability rule
+and all 16 current scenarios. Its paragraph for a successor that becomes
+unsafe, however, says to stop rather than create another correction commit.
+That conflicts with the active Operations rule allowing separately qualified
+later work after the stopped run. The active change has no `governed-review`
+delta despite task 4.2's promise to reconcile amendment and successor
+instructions. The proposed complete `MODIFIED` operation preserves every
+accepted scenario and adds the one missing qualified-later-successor case. It
+is the smallest truthful correction and satisfies the bidirectional
+affected-owner check from the active first-plan false-pass proposal.
+
+`openspec show confirm-governed-frame --json --deltas-only` reports 47 current
+operations: 25 agent-action-runtime additions, seven governed-work changes
+(six additions and one modification), and 15 governance-action-qualification
+changes (seven additions and eight removals). Direct comparison confirms the
+sole existing modified requirement, `Phase-first operating-mode routing`,
+preserves all 22 accepted scenarios and adds three. Strict validation passes.
+Those results preserve the current deltas; they do not cure the omitted
+accepted checkpoint owner identified above.
+
+The current root snapshot has repeated action/path contribution references.
+The referenced findings, evidence, plan-review sections and immutable Git
+checkpoints can distinguish the material episodes, but the snapshot alone
+cannot authorize or authenticate them. This review therefore requires precise
+existing-record references and preserves the no-ledger/no-per-finding-commit
+decision. The inherited snapshot is not edited and does not attest to this
+manual review.
+
+### Documentation, distribution, and minimum sufficiency
+
+The ten schema files each have current references through the frame schema,
+record schema, judgment/result closure, or runtime validation. Their current
+existence does not establish optimal factoring, naming, documentation, or
+future reuse. Removing, merging, or relocating them before the journey would
+change more than the demonstrated blockers require. The same judgment applies
+to the 12 runtime modules: shared file/record/YAML mechanics have concrete
+roles; several files contain frame-specific policy that must be described
+honestly and moved only where Closeout 1 makes it necessary. Historical review
+bundles retain source/reproduction value and are not product-runtime bloat.
+
+`.openspec-kit/distribution.txt` ships `.openspec-kit/`, `osgk-*` skills and
+launchers; it does not select source `.osgk/` project state. The supplied
+manifest inspection remains valid within that claim. It is not a clean-target
+installation or activation observation, because the managed kernel and kit
+instructions do ship. The closeout therefore rechecks affected packaging and
+safe-default behavior without making a production rollout a prerequisite.
+
+The minimum complete current result is the corrected finite action/fact packet
+boundary, demonstrated gap-limited observability, coherent checkpoint
+contract, complete real journey, understandable guidance, independent review,
+and HA1–HA3. A folder migration, schema redesign, rule corpus, graph, audit
+system, archive, benchmark or multi-harness layer supplies no currently missing
+safety or acceptance fact. Pi compatibility remains a later production
+dependency already owned by the roadmap. No roadmap correction follows from
+this result.
+
+### Validation and current status
+
+Read-only/temporary checks performed for this review:
+
+- exact branch, HEAD, tree, worktree and clean-state inspection;
+- OpenSpec 1.8.0 preflight, Status and Apply instructions;
+- direct delta/accepted-spec comparison and strict validation;
+- direct code, tests, guide, plan, findings/evidence, roadmap, applicable
+  active proposal, branch-specific proposal/disposition, and external-packet
+  inspection;
+- the two temporary discriminating probes above; and
+- `node --test tests/agent-action-runtime.test.mjs`: 44/44 passed.
+
+The closeout finding reopens acceptance readiness and presents the smallest
+exact Change Update preview. It changes review records only. HA1–HA3 remain
+pending, full-governance remains controlling, and the only owner decision is
+approval or revision of the proposed Change Update -> Plan Review -> stop
+before Execute sequence.
