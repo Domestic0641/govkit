@@ -46,8 +46,44 @@ The accepted `governed-work` specification already states that meaningful
 reliance makes a checkpoint immutable. The intended behavior is settled; the
 operational instructions need to be brought into agreement with it.
 
-No observed repository corruption or history rewrite is claimed. The evidence
-shows a rule conflict that can direct future agents differently.
+### Observed `confirm-governed-frame` incident
+
+A preserved local agent-session trace and Git reflog show the conflict affecting
+an actual governed review:
+
+1. Change Execute created `61b96068c4ff8702ebfc833412f7b8609098e228`.
+2. The presiding agent called it the “final delivery checkpoint,” used it as the
+   baseline for substantive Change Review, and declared the deterministic review
+   stable.
+3. The review then added `findings.md` and `evidence.md` records and updated the
+   governed-frame snapshot.
+4. Immediately before checkpointing those review contributions, the agent
+   fetched the topic branch and checked that `61b96068` was unpublished `HEAD`
+   with no remote containment or dependent commit.
+5. It then ran `git commit --amend --no-edit`, replacing `61b96068` with
+   `6ebe7245fa225dc75e2d57bfc0295b54651732a7`.
+
+The implementation, schemas, and tests in the original delivery were retained;
+the amendment changed the snapshot and review records. The failure was therefore
+checkpoint identity preservation, not loss of the delivered code.
+
+The most likely cause is straightforward: the agent applied the rule allowing
+an unpublished, dependency-free commit to be amended, but did not first apply
+the higher-priority rule that substantive review had already made the commit
+immutable. Its recorded checks established publication and dependency safety;
+they did not preserve the identity already used by review.
+
+This is strong behavioral evidence, but not a record of private model reasoning.
+The retained reasoning items contain no inspectable explanation of intent, so
+the evidence supports “most likely cause,” not certainty about why the agent
+selected that rule. Later commit-then-amend sequences show that amendment
+decisions recur, but each still requires its own reliance assessment; they are
+not treated here as additional confirmed violations.
+
+No repository corruption or object loss is claimed. Both commits remain locally
+inspectable, and later work restored a linked, externally inspectable successor
+chain. The incident shows that the conflict can replace an identity already
+used by review even when ordinary publication and dependency checks pass.
 
 ## Exploration, ideas, and options
 
