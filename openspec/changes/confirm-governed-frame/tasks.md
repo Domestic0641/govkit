@@ -178,3 +178,16 @@ private runtime boundary and useful terminal fixes remain required.
 - [x] 14.2 Narrow project snapshot admission to the qualified canonical project, real contained `.osgk`, absent or ordinary non-link final target, legitimate project-write access, exclusive temporary creation, atomic replacement, preservation before replacement, and truthful persistence; do not reject normal collaborative project modes solely for group write.
 - [x] 14.3 Replace the broad permission matrix with focused retained safety checks and one genuine Codex-through-Paseo checkpoint write whose exact snapshot blob is verified from the resulting commit.
 - [x] 14.4 Reconcile TERM-01 and affected ER-09/AE3 evidence, keep unaffected WCR/FRESH results, full-Governance safety and HA1–HA3 unchanged, and return the bounded delivery to independent whole-target Change Review.
+
+## 15. Generalize the reusable foundation and simplify observability/storage
+
+Earlier completed markers remain historical delivery truth. These tasks reopen
+only the shared extension, observability, private-storage, documentation, and
+dependent acceptance evidence described here.
+
+- [ ] 15.1 Define finite registries/interfaces for rules, facts, actions, structured CLI input/output, and action-declared governed records. Move frame-specific requirements behind the frame action and prove reuse with one disposable action/fact fixture; ship no additional lifecycle action.
+- [ ] 15.2 Document each extension contract, its implementation hook, validation/failure behavior, shared versus action-owned meaning, and one small example. State finite schema/effect limits without claiming arbitrary plugin support.
+- [ ] 15.3 Reconstruct representative real Paseo CLI invocations from persisted harness items and exact packet/judgment files, covering success, rejection, malformed input, recovery, file indirection, and truncation. Retain custom private audit fields only for demonstrated gaps; treat snapshot writing as an ordinary invocation.
+- [ ] 15.4 Add shared support for an action-declared canonical governed record to be validated, included in a scoped checkpoint, and verified from the resulting Git tree. Reuse lifecycle-owned records and add no generic receipt ledger or authority source.
+- [ ] 15.5 Simplify private storage to one qualified current-user OSGK boundary while retaining private access, containment, non-link/type checks, session separation, CAS/lock behavior, atomic replacement, read-only non-creation, and operation-owned cleanup. Remove unrelated ancestor policy and exact-mode normalization; preserve project snapshot policy.
+- [ ] 15.6 Run focused extension, observability, storage, distribution, and documentation checks plus the genuine Paseo journey. Reconcile AE1–AE5 and HA preparation, keep full-Governance controlling, and return the delivery to independent Change Review before HA.

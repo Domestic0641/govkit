@@ -2437,3 +2437,80 @@ The root snapshot remains the exact reviewed delivery snapshot: under active
 `full-governance`, Review does not invoke the affected confirmed-frame mechanism
 or mutate snapshot state. The findings/evidence successor records Stage 2
 without implying restoration or a new governed-frame association.
+
+## Reusable-interface, observability and storage Stage 2 evidence
+
+The owner distinguished canonical governed records committed with Git
+checkpoints from session observability, questioned duplication of harness logs,
+required reusable rules/facts/actions/CLI input-output/record writing, and then
+approved the planning mutation. The owner separately directed that checkpoint-
+amendment improvement work remain outside this correction.
+
+Direct source inspection at `0ed15c20` found `loadAction()` accepts only
+`governance.confirm-frame`; it requires frame-specific schemas, effects, and the
+exact four-rule inventory. Packet verification and top-level CLI dispatch also
+name that action. Facts use a reusable registry pattern but admission relies on
+finite hard-coded supplier, value-contract, freshness, failure, and
+applicability sets. These are useful bounded mechanisms, not yet a truthful
+general extension contract.
+
+The custom audit emits selected JSONL events rather than every complete supplied
+document and returned response. Read-only inspection of the current Codex
+session log found paired tool-call inputs and outputs linked by call identifiers,
+turn records, compaction events, and truncation notices. Official Codex App
+Server documentation describes persisted thread/turn/item reading and command
+items containing command, working directory, status, aggregate output, and exit
+code. This supports a harness-first comparison but does not yet prove Paseo
+exposes every consumed file byte or untruncated output. The plan makes that real
+comparison the evidence gate before retaining custom audit data.
+
+The private helper walks ancestors toward the filesystem root, rejects writable
+non-sticky ancestors, normalizes safe narrower owner modes, and repeats
+qualification from multiple file operations. The plan retains one private
+current-user OSGK boundary and operation safety beneath it while removing
+unrelated ancestor policy and normalization without a demonstrated need.
+
+Protected meaning remains one reusable Item 1 foundation, private session state,
+explicit semantic judgment, truthful persistence, canonical lifecycle ownership,
+finite contracts, no service or transcript archive, and later Pi qualification.
+Evidence invalidated: HA readiness, audit completeness, generic reuse, and the
+broader private-path policy. Unaffected WCR/FRESH schema, fact correctness,
+currentness, rendering, snapshot, and current-lineage results retain their
+recorded limits.
+
+### Reusable-foundation corrected Plan Review evidence
+
+Preflight bound the automatic review to branch
+`change/confirm-governed-frame`, correction base `0ed15c20`, and clean Update
+working commit `6c117df2`. OpenSpec reported complete planning artifacts and a
+ready task ledger with 79 completed historical tasks and six open correction
+tasks. `openspec validate confirm-governed-frame --strict` passed;
+`./osgk-test` passed 19/19; and `git diff --check` passed.
+
+Direct delta inventory increased from 44 to 47 operations. The three new
+requirements—finite reusable interfaces, separate governed records/session
+observability, and one minimum private runtime boundary—are complete ADDED
+requirements in the new agent-action-runtime capability. They have no accepted
+counterpart to truncate. The unchanged governed-work modification and
+governance-action-qualification retirement retain their prior direct-comparison
+basis.
+
+Stage 1 was context-integrated and Focused because the automatic return is a
+bounded plan correction with known affected surfaces. Source inspection
+challenged action/packet/CLI hard-coding, finite fact registration, selected
+audit events, stored Codex call/input-output pairs and truncation notices, and
+private path qualification. The owner-supplied distinction between committed
+records and session observability is fully preserved; no external reviewer was
+used for this Plan Review.
+
+AE1–AE5 remain planned rather than passed for the correction. The minimum proof
+is one disposable action/fact, one action-declared canonical record verified
+from Git, one real Paseo observability comparison, focused retained private
+storage controls, distribution/documentation checks, and the genuine owner
+journey. Unaffected evidence remains reusable only within its unchanged basis.
+HA1–HA3 remain pending and cannot reuse the earlier readiness conclusion until
+this corrected plan is delivered and independently reviewed.
+
+The substantial Plan Review handoff was rewritten for the owner to lead with
+the practical result and preserve the exact implementation boundary, evidence,
+limitations, separate improvement route, execution pause, and lifecycle stops.

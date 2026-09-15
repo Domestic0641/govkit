@@ -86,10 +86,10 @@ effects. Existing permission and safety safeguards remain intact.
   byte count, SHA-256 digest, manifest, and completion marker. Retrieval verifies
   those values mechanically before submission; there is no direct-output size
   threshold and no model judgment about whether output was truncated.
-- Add a temporary JSONL audit mode enabled once through documented project or
-  launch configuration for owner inspection of the packet,
-  operation, submitted judgment, accepted result or error, and rendering. It is
-  not an authority database or transcript archive.
+- Use the persisted Codex-through-Paseo session history and exact exchanged
+  files to inspect the packet, operation, submitted judgment, result or error,
+  and rendering. Retain private temporary JSONL fields only for demonstrated
+  reconstruction gaps. This is not an authority database or transcript archive.
 - Require every governed checkpoint to consume the confirmed frame and include
   its root-owned snapshot in the resulting commit. Git binds the commit to that
   file; the first slice adds no sidecar, trailer, note, or extra ref.
@@ -315,3 +315,34 @@ If the agent repeatedly omits retrieval or header/footer rendering, native host 
 becomes available at materially lower cost, or the runtime file cannot isolate
 ordinary presiding sessions, the selected path must be reconsidered through the
 plan-change route rather than silently adding a hook, adapter, or second harness.
+
+## Post-review correction: reusable interfaces and proportionate records
+
+The owner’s Stage 2 inspection requires the Item 1 foundation to be truthfully
+reusable by later CLI actions. Shared rule resolution, fact registration,
+action registration, structured CLI input/output, and record writing must expose
+bounded extension contracts rather than hard-code `governance.confirm-frame`.
+Frame confirmation keeps its exact schemas, rules, facts, effects, and admission
+checks as action-owned policy.
+
+Two record classes remain separate. Governed decisions or results that belong
+with a Git checkpoint use their existing durable owner—such as the governed
+frame snapshot, plan-review record, findings, or completion record—and shared
+mechanics may validate and associate an action-declared record with the commit.
+Session observability is diagnostic: first reuse Codex-through-Paseo session
+history and the exact packet/judgment files already exchanged. Retain custom
+audit data only for a demonstrated gap that prevents reconstruction of a CLI
+invocation, consumed input, returned output or error, and exit outcome. Add no
+second authority store, transcript, generic receipt ledger, or tracing service.
+
+Private runtime storage uses one qualified current-user OSGK boundary. Within
+it, preserve private access, containment, expected non-link object types,
+session separation, revision/lock safety, atomic replacement, read-only
+non-creation, and cleanup only of operation-owned entries. Remove repeated
+whole-filesystem ancestor policy and permission normalization without a
+demonstrated supported-path need. The project snapshot policy stays unchanged.
+
+Proof uses one disposable second action and fact, one real Paseo
+harness-versus-action-files comparison, focused storage checks, and one
+action-declared canonical record verified from a resulting Git tree. The
+correction delivers no later roadmap action and makes no Pi production claim.

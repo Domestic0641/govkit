@@ -85,7 +85,15 @@ otherwise modify that project.
 ### Requirement: Make audit configuration and outcomes reliable
 
 The runtime and its delivery workflow SHALL satisfy the following contract (ER-10):
-Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, actual command exits, recovery and rendered inputs/outputs. Ordinary operations handled without this CLI require no synthetic submission or audit event. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
+Use persisted Codex-through-Paseo session items and exact exchanged action files
+as the primary diagnostic trace. Verify their coverage of attempts, packets,
+revisions, rejection, actual command exits, recovery, and rendered inputs and
+outputs before retaining custom JSONL fields. Parse any retained project
+configuration with LF, CRLF, and comments; define environment 1/0 as explicit
+enable/disable overrides and unset as project default. Ordinary operations
+handled without this CLI require no synthetic submission or audit event.
+Distinguish accepted-state-plus-audit-failure and document any remaining
+redaction, retention, and cleanup without raw chat or hidden reasoning.
 
 #### Scenario: ER-10 correction is verified
 - **WHEN** state persistence succeeds but recording its audit event fails
@@ -324,18 +332,19 @@ semantic pre-confirmation rule router.
 - **WHEN** a selected rule's applicability condition changes without changing its text, path, or anchors
 - **THEN** the packet identity changes and submission under the earlier identity is refused as stale
 
-### Requirement: Configured audit mode preserves a temporary inspectable trace
+### Requirement: The supported session preserves an inspectable diagnostic trace
 
-The runtime SHALL use the persistent project setting and launch override
-defined above to store sanitized JSONL events and one referenced copy of the
-exact assembled packet inside the same private temporary boundary as session
-state. Events SHALL cover the complete correlated journey. Audit data SHALL contain
-no raw prompt or transcript, SHALL NOT enter ordinary confirmation context or
-Git, and SHALL NOT establish authority or model receipt.
+The supported path SHALL use persisted Codex-through-Paseo session items and
+the exact assembled packet and judgment files to cover the reconstructable
+invocation journey. When direct evidence identifies a required field those
+sources do not preserve, the runtime MAY store only that missing field in a
+private temporary trace. Diagnostic data SHALL contain no raw prompt or
+transcript, SHALL NOT enter ordinary confirmation context or Git, and SHALL NOT
+establish authority or model receipt.
 
-#### Scenario: Owner enables audit mode once
-- **WHEN** project configuration enables temporary audit and later commands omit an audit flag
-- **THEN** the owner can inspect the exact packet and ordered operation results needed to evaluate the agent journey without creating a service or permanent archive
+#### Scenario: Owner inspects one supported session
+- **WHEN** the owner inspects stored harness items and the exact exchanged action files
+- **THEN** the owner can reconstruct each available CLI invocation, consumed input, returned output or error, and exit outcome, with gaps and truncation stated explicitly and no duplicate trace created
 
 ### Requirement: Production readiness depends on Pi-through-Paseo compatibility
 
@@ -402,3 +411,56 @@ preauthorized subject to retained gates, eligible, and active actions.
 #### Scenario: Authority and status contradict
 - **WHEN** session status calls an action active or authorized while frame authority does not support that representation
 - **THEN** rendering fails closed and identifies the contradiction for semantic correction
+
+### Requirement: Expose finite reusable action interfaces
+
+The runtime SHALL provide documented finite registration and validation
+interfaces for action definitions, canonical rules, facts, structured CLI
+inputs and outputs, and action-declared governed records. Shared code SHALL
+dispatch by registered action identity rather than require
+`governance.confirm-frame`; each action SHALL own its schemas, selected facts
+and rules, permitted effects, semantic validation, and rendering.
+
+#### Scenario: A later action reuses the foundation
+
+- **WHEN** a disposable registered action selects existing rules and facts and adds one registered fact
+- **THEN** the shared loader, input/output boundary, and validation execute it without modifying frame-confirmation internals or shipping another lifecycle action
+
+### Requirement: Keep governed records distinct from session observability
+
+An action result that belongs with a Git checkpoint SHALL use its canonical
+governed record owner. Shared record mechanics SHALL validate the declared
+record, include its path in the scoped checkpoint, and verify its resulting Git
+blob without granting authority or creating a parallel receipt ledger.
+
+For session observability, the supported path SHALL first use persisted
+Codex-through-Paseo invocation records and exact packet or judgment files
+already exchanged. Evidence SHALL identify whether each invocation's command,
+consumed input, returned output or error, and exit outcome can be reconstructed.
+OSGK SHALL retain additional private temporary audit data only for a
+demonstrated missing value needed for that reconstruction.
+
+#### Scenario: Harness records satisfy an invocation
+
+- **WHEN** stored session items and retained action files preserve a CLI invocation's command, consumed input, returned output or error, and exit outcome
+- **THEN** OSGK adds no duplicate audit event for that information
+
+#### Scenario: A governed action result belongs to a checkpoint
+
+- **WHEN** an action declares a canonical governed record for its checkpoint-producing result
+- **THEN** checkpointing validates and verifies that record in the resulting commit without treating it as authority by itself
+
+### Requirement: Use a minimum private runtime boundary
+
+Private session, packet, and retained audit state SHALL reside below one
+qualified current-user OSGK runtime boundary. Within it the runtime SHALL
+preserve containment, private access, expected non-link object types, session
+separation, revision and lock behavior, atomic replacement where applicable,
+read-only non-creation, and operation-owned cleanup. It SHALL NOT require
+repeated policy checks on unrelated ancestors above the qualified boundary or
+change safe existing permissions solely to normalize exact owner bits.
+
+#### Scenario: Safe private storage uses the qualified boundary
+
+- **WHEN** the supported runtime location contains a current-user private OSGK subtree with usable owner-only state
+- **THEN** session and packet operations succeed without chmod normalization or repeated policy enforcement above that boundary

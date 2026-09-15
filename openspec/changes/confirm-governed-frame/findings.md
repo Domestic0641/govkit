@@ -1643,3 +1643,58 @@ this review does not infer Human Acceptance. `full-governance` remains
 controlling, and Item 1 remains Active. Restoration of confirmed-frame use,
 Change Complete, archive and roadmap advancement each remain separate owner or
 lifecycle decisions.
+
+## Reusable-interface, observability and storage Stage 2 correction
+
+The owner approved a plan correction after inspecting the technically stable
+delivery. Current source confirms that the action loader, packet verifier, CLI
+dispatcher, and finite registries still embed frame-confirmation identities;
+the current JSONL audit records selected fields rather than every consumed input
+and returned output; and private storage repeatedly applies ancestor and
+exact-mode policy beyond one private OSGK boundary.
+
+Disposition: accept as a blocking plan correction before HA. Item 1 is the
+foundation for later roadmap actions, so undocumented and materially hard-coded
+extension points contradict its reuse purpose. Audit is narrowed: first use
+Codex-through-Paseo session observability and exchanged files, adding OSGK data
+only for demonstrated gaps. Governed records associated with Git checkpoints
+remain a separate reusable mechanism using canonical lifecycle owners. The
+private runtime boundary retains privacy and ordinary correctness while
+removing unsupported whole-filesystem policy and chmod normalization.
+
+No roadmap change applies. This implements Item 1's existing foundation role
+without delivering Items 2–4. The checkpoint-amendment bug proposal remains
+separate. Authorized sequence: Change Update → Plan Review → stop before
+Execute. HA1–HA3 return to pending technical readiness until the corrected plan
+is reviewed and later delivered; `full-governance` remains controlling.
+
+### Reusable-foundation corrected Plan Review
+
+Automatic entry from Change Update working commit `6c117df2`. Coverage is
+bounded but material: the review challenged the new extension contracts, the
+separation of committed governed records from session observability, and the
+narrowed private runtime policy against Item 1 and later roadmap dependencies.
+
+Result: stable and Apply-ready. The plan makes frame-specific policy remain
+action-owned while exposing finite shared registries and CLI mechanics. It does
+not claim arbitrary plugin support or deliver another action. Canonical
+lifecycle records remain the owners of committed decisions; shared mechanics
+only validate and verify an action-declared record in the resulting Git tree.
+Session diagnostics start with harness history and exact exchanged files, and
+custom audit data survives only for a demonstrated missing reconstruction
+field. The private storage correction retains concrete privacy, concurrency,
+containment, type/link, atomicity, read-only, and cleanup protections while
+removing unrelated ancestor policy and exact-mode normalization.
+
+The simpler incomplete alternatives were documentation without decoupling,
+which would overclaim reuse, and immediate deletion of custom audit, which
+would assume harness completeness before the real comparison. The selected
+plan keeps only the implementation and evidence needed to decide those claims.
+No roadmap change applies; Items 2–4 remain separate consumers of this
+foundation. Archive applicability passes because the three added requirements
+are complete ADDED operations in the still-new agent-action-runtime capability.
+
+Execution remains paused by owner direction. Plan stability grants no Execute,
+acceptance, restoration, publication, completion, archive, or roadmap authority.
+The next owner decision is whether to authorize the bounded implementation and
+return it to independent Change Review. HA1–HA3 remain pending.

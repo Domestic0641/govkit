@@ -102,7 +102,15 @@ reconsidered during separately planned Pi production qualification.
 
 ### ER-10: Make audit configuration and outcomes reliable
 
-Parse validated project configuration with LF, CRLF and comments. Define environment 1/0 as explicit enable/disable overrides and unset as project default. Correlate attempts, packets, revisions, rejection, actual command exits, recovery and rendered inputs/outputs. Ordinary operations handled without this CLI require no synthetic submission or audit event. Distinguish accepted-state-plus-audit-failure; document redaction, retention and cleanup without raw chat or hidden reasoning.
+Treat persisted Codex-through-Paseo session items and exact exchanged action
+files as the primary diagnostic trace. Verify their coverage of attempts,
+packets, revisions, rejection, command exits, recovery, and rendered
+inputs/outputs before retaining custom JSONL fields. Parse any retained project
+configuration with LF, CRLF, and comments; define environment 1/0 as explicit
+enable/disable overrides and unset as project default. Ordinary operations
+handled without this CLI require no synthetic submission or audit event.
+Distinguish accepted-state-plus-audit-failure and document any remaining
+redaction, retention, and cleanup without raw chat or hidden reasoning.
 
 ### ER-11: Separate historical recovery from current qualification
 
@@ -646,3 +654,51 @@ below supplies further implementation scope:
 - Keep feasibility results and execution observations in this change's normal
   proposal, design, and later `evidence.md`; create no separate research product
   or transcript archive.
+
+## Post-review correction design
+
+### ER-15: Expose the Item 1 mechanics as extension contracts
+
+The action YAML is owner-readable, but the loader, packet verifier, CLI
+dispatcher, and finite registries still embed frame-confirmation identities.
+Move shared validation and dispatch behind finite registries for actions, rules,
+facts, structured inputs/outputs, and action-declared durable records. Keep the
+frame schema closure, required Governance rules, section decisions, permitted
+effects, and renderer with the frame action. A later action may reuse shared
+facts and rules and register its own additions without editing frame internals.
+Prove this with one disposable test action rather than shipping another action
+or building a plugin framework.
+
+Document each interface beside the runtime guide: its identity, declaration
+shape, implementation hook, validation, failure behavior, shared meaning, and
+action-owned meaning. Include one small action/fact example and state the finite
+schema and effect vocabularies.
+
+### ER-16: Separate committed governed records from session observability
+
+A committed governed record preserves a decision or result whose canonical
+owner belongs with a Git checkpoint. The frame snapshot is one example; plan
+approval, execution approval, and completion already have lifecycle-owned
+records. Shared mechanics may validate an action-declared record, include its
+canonical path in the scoped commit, and verify the resulting blob. They do not
+create approval, choose a record owner, or create a parallel ledger.
+
+Session observability answers what CLI command ran, what exact input it
+consumed, and what output or error and exit outcome it returned. First use the
+persisted harness thread items plus exact packet and judgment files already
+crossing the interface. Test truncation, file indirection, malformed input,
+early setup failure, and success. Keep custom OSGK audit fields only where this
+comparison demonstrates that the harness and referenced files cannot
+reconstruct a required value. Snapshot writing is an ordinary invocation and
+needs no special receipt. State harness-history limitations and capture no raw
+transcript or hidden reasoning.
+
+### ER-17: Use one minimum private runtime boundary
+
+Qualify the selected runtime location and create one current-user private OSGK
+subtree. Below it require containment, expected non-link object types, private
+access, session identity, revision/lock correctness, atomic replacement where
+needed, read-only non-creation, and cleanup only after exclusive creation by the
+invocation. Do not repeatedly impose policy on unrelated ancestors above the
+qualified boundary. Do not chmod safe existing entries merely to normalize
+exact owner bits. Preserve the separate project snapshot policy.
