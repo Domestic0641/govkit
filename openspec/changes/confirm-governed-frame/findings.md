@@ -1845,3 +1845,35 @@ Current implementation status: EGR-01–EGR-03 are implemented and pending
 independent Change Review disposition. No new action, service, plugin system,
 audit transcript, record store or roadmap effect was added. HA1–HA3 remain
 closed until Review establishes technical stability.
+
+## EGR corrected delivery Stage 2 — 2026-09-15
+
+The bounded correction delivery is technically stable. EGR-01, EGR-02 and
+EGR-03 are **resolved** at corrected delivery `72a132f3`, with predecessor
+`d7fb9687` preserved as the first substantive review source and reviewed-plan
+checkpoint `a0222aaa`.
+
+EGR-01 is resolved: registration is authoritative for dispatch; missing
+handlers fail distinctly; action contracts own declaration shape, schemas,
+effects, failure route, submission/context assembly, rule validation, semantic
+validators and renderers. The disposable action has no frame-only fields,
+collects its own registered fact, and proves negative contract and dispatch
+cases.
+
+EGR-02 is resolved: every governed-record write requires a declared schema and
+action-owned validator before any path or filesystem effect. Missing validation
+and invalid content preserve prior bytes. Snapshot semantic/YAML validation,
+atomic replacement and exact committed Git bytes remain.
+
+EGR-03 is resolved: the delta, proposal, design, tasks, implementation and
+runtime guide now agree on harness-first observability plus only the
+demonstrated exact-consumed-input supplement. Persistent configuration,
+privacy, gap/truncation reporting and non-authority boundaries remain; duplicate
+journey events do not return.
+
+No roadmap change applies. Item 1 remains Active pending acceptance and
+completion; Items 2–4 remain Proposed. Archive applicability passes for the
+still-new agent-action-runtime delta. HA1–HA3 are technically ready to present
+but remain pending explicit owner acceptance. Full-governance stays controlling;
+restoration, completion, archive, publication and roadmap advancement remain
+separate.

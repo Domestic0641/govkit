@@ -2805,3 +2805,49 @@ handler through them. The disposable action supplies distinct validators and
 rendering and proves an incomplete runtime contract fails closed. The focused
 44/44 suite passed again. Delivery `d7fb9687` is preserved as the substantive
 review source; this correction uses one linked successor.
+
+### EGR corrected delivery bounded review
+
+Preflight verified the clean bound branch and corrected delivery
+`72a132f3dc2e466d97977e12b01d49780e467d5e`, directly above preserved
+first-delivery checkpoint `d7fb9687`; both descend from stable reviewed plan
+`a0222aaa`. Apply reports 90/90 tasks complete. Coverage was bounded to
+EGR-01–EGR-03 surfaces and dependent proof; Stage 1 and Stage 2 remained
+context-integrated.
+
+Direct source inspection confirms that the registry gates dispatch, the loader
+rejects incomplete runtime contracts, the frame handler invokes its contract's
+validators/renderers, the disposable action uses a distinct shape and collected
+fact, and record validation precedes filesystem effects. Direct planning and
+documentation comparison finds one current harness-first audit contract and no
+remaining full-private-journey promise.
+
+Validation disposition:
+
+- 44/44 focused runtime tests passed after the final validator/renderer
+  correction.
+- 19/19 structural, distribution and documentation-link checks passed after
+  the correction.
+- 147/147 repository tests passed at `d7fb9687`; the successor changes only
+  action-owned validator/renderer routing and its focused proof, so the complete
+  result is reused with the fresh focused and structural checks.
+- Strict OpenSpec validation and `git diff --check` passed.
+- The corrected delivery snapshot is present in the commit tree and its
+  SHA-256 is `c1aabd4205158dcf7f9d15e62f56329c4fa2f4663eabaf4478a5dcb093dc20d1`.
+
+AE1–AE3 now support the corrected finite dispatch, distinct-action/fact and
+validated-record claims within tested conditions. AE4 and AE5 retain their
+unchanged bases. WCR/FRESH conclusions remain preserved as dispositioned in
+the source review. The 26 paired harness calls remain prior execution evidence
+with exact-file-byte and output-truncation limitations; the correction makes no
+broader observability claim.
+
+Archive applicability passes: the 47 delta operations remain complete, the
+supplemental-audit requirement has one coherent scenario set, and the
+governed-work/governance-action-qualification comparisons are unchanged.
+No accepted spec was mutated. No material implementation, plan, roadmap,
+documentation, evidence or minimum-sufficiency defect remains.
+
+The owner-facing result was rewritten to lead with the practical acceptance
+state while preserving HA identifiers, evidence limits and lifecycle stops.
+HA1–HA3 are technically ready but no Human Acceptance is inferred.
