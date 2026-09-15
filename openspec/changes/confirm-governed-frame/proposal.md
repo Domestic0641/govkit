@@ -106,6 +106,21 @@ effects. Existing permission and safety safeguards remain intact.
   non-pilot workflow entry points.
 - Record the selected fallback, limits, recovery behavior, evidence basis, and
   reconsideration trigger in the change design and user documentation.
+- Complete the finite action boundary before Human Acceptance: packet validation
+  follows each registered action's context contract, and existing plus newly
+  registered facts use the same executable collection boundary. Keep the action
+  set finite and ship no second lifecycle action.
+- Make the YAML definition own the complete fixed packet sequence and usable
+  post-retrieval instructions. Reconstruct the complete current journey from
+  actual commands, exchanged files, results, visible responses, checkpointing,
+  and recovery; explain every required field and state boundary for the owner.
+- Limit supplemental audit data to a demonstrated gap in exact referenced-file
+  input. Use harness items and exchanged files for the rest; do not restore the
+  superseded private full-event transcript.
+- Finish the already-selected reviewed-checkpoint correction in its accepted
+  specification: meaningful reliance preserves each checkpoint, and separately
+  qualified later work uses a linked coherent successor without resetting review
+  convergence or creating one commit per finding.
 
 ## Capabilities
 
@@ -124,6 +139,9 @@ effects. Existing permission and safety safeguards remain intact.
   action, defines current-input requalification and session-status separation,
   and connects the canonical declaration/footer semantics to the supported
   rendered path without weakening lifecycle gates.
+- `governed-review`: Reconciles the accepted checkpoint requirement with the
+  existing Operations rule for separately qualified work after a relied-upon
+  successor, while preserving immutability and convergence limits.
 
 ## Impact
 
@@ -182,6 +200,14 @@ remain in the authorized conversation. Capture no hidden reasoning or raw chat
 in audit storage. Missing receipt, placement, ordinary access or burden evidence
 leaves the outcome unfinished. Formal HA1–HA3 follows independent Change Review;
 no quantitative saving or causal effect is promised.
+
+The final correction uses expectations independent of the implementation path
+under test. Packet expectations come from each registered action contract;
+fact expectations come from the actual Git/OpenSpec supplier contracts; and
+instruction coverage comes from the canonical procedure inventory. The prior
+implementation must fail the targeted context-schema and existing-fact
+collection checks before corrected results can restore the finite-reuse claim.
+Passing the existing suite or patching only those two examples is insufficient.
 
 ### Automated Evidence 1: Structured contracts reject unsafe or stale input
 

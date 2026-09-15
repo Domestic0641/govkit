@@ -708,3 +708,121 @@ The owner’s “Approve” authorized Change Update → Plan Review → Change 
 → originating Change Review for this exact correction. Plan stability therefore
 returns directly to Change Execute. It grants no acceptance, restoration,
 completion, archive, publication or roadmap-transition authority.
+
+## F01–F50 closeout Change Update — 2026-09-15
+
+The owner approved the exact closeout preview preserved at review checkpoint
+`81fc23fcf71905ce3e163323ebfabccd2bd72b45`. This Change Update changes the
+complete plan only; it performs no implementation, Human Acceptance,
+restoration, completion, archive, release, or proposal adoption.
+
+The proposal and design now state the four finite correction outcomes: an
+action-owned packet context contract, one executable registered-fact collection
+boundary, a complete YAML-owned packet sequence with usable post-retrieval
+instructions, and harness-first observability supplemented only for exact
+referenced-file bytes. They also retain the already-promised complete current
+journey, field guidance, checkpoint behavior, and HA1–HA3.
+
+Tasks 17.1–17.8 reopen only the portions of previously completed tasks that the
+closeout evidence disproved or left unobserved. Existing checkmarks remain
+historical evidence for unaffected claims. The proof method freezes independent
+expectations from registered action contracts, Git/OpenSpec supplier contracts,
+and canonical Governance procedure units; it requires the prior implementation
+to fail the packet-schema and existing-fact probes and does not restore a broad
+claim from patched counterexamples.
+
+The new complete `MODIFIED` operation for `governed-review` retains all 16
+accepted scenarios and adds one scenario for separately qualified work after a
+relied-upon successor. It preserves immutable checkpoint identities, stops the
+current run at reliance, keeps later work in a coherent linked batch, and adds
+no commit-per-finding rule. This finishes the correction already promised by
+task 4.2 and does not implement it twice.
+
+OpenSpec 1.8.0 reports four complete planning artifacts, 90 of 98 tasks
+complete, 48 delta operations, and strict validity. `skip_specs` is inapplicable
+because the accepted `governed-review` behavior changes on archive. Roadmap Item
+1 and archive applicability remain unchanged. The complete corrected plan now
+returns automatically to bounded, context-integrated Focused Plan Review.
+
+## F01–F50 closeout corrected Plan Review — 2026-09-15
+
+Automatic entry from the owner-approved Change Update; bounded,
+context-integrated Focused review. Preflight fixes the complete plan at the
+provisional Update checkpoint `2e01a307`, with the trailing-line correction
+remaining inside the same safe unpublished run. This review is read-only for
+delivery and grants no Execute, acceptance, restoration, completion, archive,
+publication, release, or roadmap-transition authority.
+
+### Stage 1 challenge and Stage 2 disposition
+
+The corrected plan preserves the confirmed Item 1 outcome and adds only work
+needed to make its already-promised finite mechanism and owner/agent journey
+true before Human Acceptance. It does not absorb roadmap Items 2–4 or require a
+folder migration, rule library, schema redesign, audit subsystem, session
+archive, benchmark framework, multi-harness generalization, or proposal
+adoption.
+
+The action-contract, fact-collection, YAML instruction, and audit corrections
+are implementation defects within accepted current requirements. The complete
+journey, field guidance, and HA1–HA3 are unfinished current-plan obligations.
+The checkpoint delta is the one protected plan correction: it completes task
+4.2 by reconciling accepted `governed-review` behavior with current Operations.
+All other F01–F50 dispositions and active-proposal classifications remain as
+recorded in the closeout review; they create no additional change scope.
+
+Minimum sufficiency passes. The shared runtime boundaries retained by the plan
+are necessary because the existing implementation claims finite reuse across
+registered actions and facts. The new proof does not infer those contracts from
+the code under test: action registrations define packet expectations,
+Git/OpenSpec suppliers define fact values and failures, and canonical Governance
+units define instruction coverage. The prior implementation must fail the two
+discriminating probes, and adjacent substitutions must be tested before the
+broad reuse claim can return. No new general-purpose apparatus is required.
+
+Documentation planning passes for both audiences. Task 17.6 owns the existing
+guide and navigation, field meaning, producers, consumers, derivation,
+lifetime, and omission consequences. Task 17.7 owns a single chronological
+current journey and distinguishes generated projection, real-agent diagnostic,
+client placement, and owner acceptance. This is sufficient for HA3 without a
+physical documentation or schema reorganization.
+
+The complete `governed-review` modification passes archive applicability. It
+retains every accepted requirement scenario and adds only the qualified-later-
+successor case. The changed sentence preserves relied-upon checkpoint identity,
+ends the current run at reliance, and permits a separately qualified coherent
+successor without resetting convergence. `skip_specs` remains false because
+accepted behavior changes when the delta is archived.
+
+### Evidence and acceptance preview
+
+OpenSpec 1.8.0 Preflight passes with a healthy project and the expected
+spec-driven schema. Status reports all four planning artifacts complete. Apply
+reports 98 tasks, with 90 historical completions and tasks 17.1–17.8 pending.
+Strict validation and whitespace validation pass. Delta inspection reports 48
+operations: 25 `agent-action-runtime` additions, 15
+`governance-action-qualification` operations, seven `governed-work` operations,
+and the one complete `governed-review` modification.
+
+After correction, Change Review must receive independently grounded proof for
+the action packet, registered fact collection, complete YAML instruction,
+gap-limited referenced-file audit, and all five checkpoint cases. It must also
+receive affected runtime, documentation, generated-reference,
+packaging/default-safety, strict OpenSpec, and exact committed-blob results;
+one complete current journey; exact relevant before/after documentation
+passages; and explicit reuse limits for unchanged evidence.
+
+HA1 remains the owner's trial of ordinary governed use and recovery. HA2
+remains the owner's inspection of every material private and visible artifact,
+including placement and session/worktree boundaries. HA3 remains the owner's
+assessment of the revised explanation and exact before/after passages. None is
+inferred by this review. Full-governance continues until reviewed delivery,
+applicable Human Acceptance, and an explicit scoped restoration decision.
+
+### Stable return
+
+No material objective, requirement, design, task, evidence-method,
+documentation, roadmap, overlap, archive-applicability, governance-integrity,
+or complexity defect remains in the corrected plan. The plan is stable and
+Apply-ready. The authorized sequence stops here before Change Execute. The next
+governed action is an exact owner direction to execute this final checkpoint;
+without it, implementation remains unauthorized.

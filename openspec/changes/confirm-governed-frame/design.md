@@ -175,16 +175,16 @@ proposal owns expected proof; findings/evidence preserve source and disposition.
   schema, action definition and runtime must agree on accepted inputs and reject
   unknown classifications instead of implicitly entering BUILD/CHANGE. No new
   no-action message taxonomy or second router is needed.
-- **Audit contract (XCR-07):** one finite event definition covers each actually
-  invoked operation: retrieval, packet creation/check, judgment attempt,
-  validation/rejection, accepted or unresolved result, retry/recovery, rendering
-  and actual exit. Correlation identifies the session operation, packet and
-  relevant accepted revision; rendered inputs and outputs remain reconstructable
-  by safe references. Attempt precedes validation. After state persistence,
-  audit failure must still report the accepted revision and recovery route;
-  never falsely report an unchanged state. Parse inline/full-line comments and
-  LF/CRLF without changing values, preserving quoted comment characters. Keep
-  private temporary storage and existing redaction/cleanup boundaries.
+- **Audit contract (XCR-07, superseded by ER-16/EGR-03):** reconstruct the
+  invocation, consumed input, result or error, revision, command exit, recovery,
+  and rendering from persisted harness items and exact exchanged files. Retain
+  optional private temporary capture only for a demonstrated value those sources
+  omit; the current justified case is exact bytes consumed from a referenced
+  input file. Do not duplicate stdin, packet, result, rendering, recovery, or
+  exit data already available. Preserve configuration parsing, privacy,
+  correlation, cleanup, and truthful reporting when persistence succeeds before
+  a later diagnostic failure. Tasks 7.7 and 9.10 remain historical delivery
+  records and do not require their superseded event list to return.
 - **Fallback consumers (XCR-08):** place the full-Governance exception before
   normal invocation in the managed root kernel, synchronized template and each
   supported affected lifecycle skill. Explicitly suppress qualification and
@@ -727,3 +727,58 @@ changing prior bytes. Preserve path qualification, atomic replacement,
 canonical lifecycle ownership and exact Git-tree byte verification. The frame
 snapshot retains its existing semantic and YAML round-trip validation through
 this obligatory boundary.
+
+### ER-19: Finish the finite closeout before Human Acceptance
+
+The registered action contract governs the complete packet identity, including
+its context schema and completion marker. Packet verification accepts the
+declared finite action contract rather than a frame-specific schema constant.
+A disposable non-frame action must traverse preservation, descriptor delivery,
+verification, structured input/result validation and rendering with its own
+real schemas and semantics. It remains test-only and ships no lifecycle action.
+
+Existing and newly registered facts traverse one executable collection
+boundary. Related OpenSpec facts may share one collected command result and
+projectors; each selected fact still owns its declared validator, provenance,
+freshness, applicability and failure result. The correction does not add
+dynamic imports, executable YAML, a dependency language, caching policy, or a
+generic plugin system.
+
+The action YAML owns the complete fixed packet sequence. Shared assembly may
+enforce required outer sections, but the declaration must expose their order
+and supply usable instructions for every observation, prior-state, rule,
+submission, rendering and recovery duty. The packet explains that retrieval
+has already occurred so embedded normal-path Governance does not create a
+second bootstrap invocation.
+
+Supplemental audit capture applies only to referenced-file bytes whose exact
+content is absent from the harness record. Standard-input content is already
+part of the harness exchange and is not copied into OSGK audit data. Remove
+superseded no-op event machinery when touching the path if it has no remaining
+consumer; retain no new audit system.
+
+The complete journey is one current chronological evidence surface paired with
+plain-language explanation: ordinary owner input and classification, retrieve
+descriptor, every required file read, complete packet and schemas, judgment,
+submission and result, visible response, separately authorized action,
+snapshot and exact Git blob, footer, retry and recovery. Generated projection,
+real-agent diagnostic, client placement and Human Acceptance remain distinct.
+The guide separates owner/action use from maintainer extension mechanics and
+explains each required field's meaning, producer, consumer, derivation,
+lifetime and omission consequence. Physical schema or folder reorganization is
+not required.
+
+Checkpoint behavior follows one rule: meaningful reliance makes the current
+checkpoint immutable and ends that run. Exact later work may start a separately
+qualified linked successor, preserving every earlier identity and the review
+convergence gate. This correction changes the accepted `governed-review`
+requirement and adds no checkpoint service, receipt ledger or commit-per-finding
+rule.
+
+Correction proof freezes three independent bases before results: registered
+action contracts for packet expectations, Git/OpenSpec supplier contracts for
+fact values and typed failures, and canonical Governance units for instruction
+coverage. It tests supported-but-wrong substitutions and adjacent obligations,
+so the old implementation fails for the disproved assumption rather than only
+for a named example. Existing broad evidence is reused only where its code and
+assumptions remain unchanged.

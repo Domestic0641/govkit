@@ -3022,3 +3022,25 @@ exact Change Update preview. It changes review records only. HA1–HA3 remain
 pending, full-governance remains controlling, and the only owner decision is
 approval or revision of the proposed Change Update -> Plan Review -> stop
 before Execute sequence.
+
+## F01–F50 closeout planning correction evidence — 2026-09-15
+
+Owner input `approve.` authorized the exact Change Update preview at review
+checkpoint `81fc23fcf71905ce3e163323ebfabccd2bd72b45`, followed by automatic Plan
+Review and a stop before Execute. The authorized mutation is limited to the
+proposal, design, tasks, the complete `governed-review` delta, and ordinary
+lifecycle records.
+
+After the planning edits, OpenSpec 1.8.0 strict validation passes and Status
+reports all four artifacts complete. Apply reports 98 tasks: 90 historical
+completions and eight explicit closeout tasks remaining. Delta inspection
+reports 48 operations. Direct comparison of the complete modified checkpoint
+requirement with the accepted specification finds all 16 accepted scenarios,
+one added `A relied-upon successor has separately qualified work` scenario,
+and no missing or duplicate scenario names. `git diff --check` passes.
+
+The planning correction preserves full-governance and the immutable review
+checkpoint. The inherited governed-frame snapshot is not used to qualify or
+approve this work and is not changed. No runtime, test, distribution, accepted
+specification, roadmap, improvement proposal, or product documentation file is
+mutated by this Change Update.
