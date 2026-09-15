@@ -471,3 +471,78 @@ change safe existing permissions solely to normalize exact owner bits.
 
 - **WHEN** the supported runtime location contains a current-user private OSGK subtree with usable owner-only state
 - **THEN** session and packet operations succeed without chmod normalization or repeated policy enforcement above that boundary
+
+### Requirement: Final frame contract is session-local action context
+
+The final Item 1 contract SHALL supersede earlier change-local frame-shape,
+relationship, validity, attribution, persistent-safety, and supplemental-audit
+requirements. A governed frame SHALL contain only a schema identity, a target
+with its optional qualified roadmap relationship, the current action, and
+authority. Authority SHALL use `authorizedEffect` for the current action,
+`scope` for its bounded effects, `authorizedSequence` only for prospectively
+authorized later actions, and concise authority provenance. Completed actions,
+changed-file attribution, historical milestones, generic validity dependencies,
+and receipt-like provenance SHALL NOT appear in the live frame.
+
+#### Scenario: Minimal qualified frame is accepted
+- **WHEN** the agent submits a target-owned roadmap relationship, current action, `authorizedEffect`, scope, prospective `authorizedSequence`, and authority provenance
+- **THEN** the runtime validates the frame without requiring independent relationships, validity dependencies, historical actions, or contribution records
+
+#### Scenario: Historical content is rejected
+- **WHEN** a frame or snapshot supplies contribution records, completed actions, a generic validity bag, or an independently mutable roadmap relationship
+- **THEN** the runtime rejects that content rather than preserving it as compatibility or receipt data
+
+### Requirement: Project snapshot is a transitional checkpoint projection
+
+For Item 1, `.osgk/governed-frame.yaml` SHALL be documented and validated as a
+transitional projection containing its snapshot schema and the exact
+session-local frame used for the governed checkpoint experiment. It SHALL be
+included in the scoped commit and verified byte-for-byte from the resulting Git
+tree. It SHALL NOT claim to record the complete governed-action history of the
+commit or define a permanent receipt architecture.
+
+#### Scenario: Transitional association succeeds
+- **WHEN** a governed checkpoint writes the exact qualified frame, commits the scoped snapshot, and verifies its committed blob
+- **THEN** later inspection can associate that frame with the checkpoint without inferring action history, review, acceptance, or receipt provenance
+
+### Requirement: Safety is invocation-scoped and cannot self-approve
+
+The common dispatcher SHALL accept an explicit `--safety` invocation that
+bypasses candidate stored-frame, result, and renderer reliance and returns a
+minimal instruction naming the qualified Markdown fallback. An action MAY
+declare one optional fallback. The resolver SHALL validate containment,
+Markdown type, ordinary non-link file status, and readability, but SHALL NOT
+certify authority. Persistent project safety modes and restoration
+configuration SHALL NOT be required. When the dispatcher or resolver is under
+development, the agent SHALL bypass it and read the known reliable source
+directly.
+
+#### Scenario: Safety bypass supplies no authority
+- **WHEN** safety is requested for an action under development
+- **THEN** the candidate governance result is bypassed, the fallback instruction is returned, and success grants no authority
+
+### Requirement: Supplemental OSGK audit is absent
+
+The runtime SHALL NOT provide `confirmFrameAudit`,
+`OSGK_CONFIRM_FRAME_AUDIT`, or a private supplemental JSONL event facility.
+Human Acceptance evidence SHALL instead use ordinary Codex/Paseo invocation
+records, exact exchanged packet and judgment files, and the curated journey
+artifact without adding another logger, transcript store, ledger, or service.
+
+#### Scenario: Journey evidence is collected
+- **WHEN** the owner inspects retrieval, submission, rendering, checkpoint, retry, and recovery behavior
+- **THEN** evidence identifies Generated, Diagnostic, Client-observed, and Owner acceptance: pending material without an OSGK audit configuration or event file
+
+### Requirement: One canonical Human Acceptance journey is complete
+
+The change SHALL provide one chronological Markdown journey containing actual
+owner input, action-type conclusion, retrieve command and descriptor, complete
+packet, governing reads, annotations, judgment and submit command, complete
+result, rendered header and client placement, checkpoint and snapshot,
+committed-blob verification, footer, retry, recovery, and relevant stale and
+target-mismatch behavior. It SHALL contain no hidden reasoning. `evidence.md`
+SHALL summarize and link rather than duplicate it.
+
+#### Scenario: Owner accepts without reading implementation code
+- **WHEN** the owner opens the canonical journey artifact
+- **THEN** the complete supported journey and evidence classifications are inspectable without reading implementation code

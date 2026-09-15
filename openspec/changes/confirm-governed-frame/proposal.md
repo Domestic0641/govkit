@@ -399,3 +399,57 @@ prior bytes, and retain committed-byte verification. Current frame behavior,
 private storage, distribution and documentation receive focused regression
 checks. HA1–HA3 remain pending until the corrected whole target passes Change
 Review. Full-governance remains controlling.
+
+## Final minimum-sufficiency correction before Human Acceptance
+
+Owner Feedback at delivery checkpoint `757d58f4` narrows Item 1 to one
+comprehensible experiment. A governed frame is the **session-local qualified
+context relied upon by a governed action**. It contains the qualified target,
+current action, current authorization, scope, prospective authorized sequence,
+and only the authority provenance needed for that interpretation. Historical
+actions, changed-file attribution, causal lineage, milestone history, and
+receipt-like provenance do not belong in the live frame.
+
+The tracked `.osgk/governed-frame.yaml` becomes transitional Item 1 machinery:
+it proves that the session-local frame used by the experiment can be associated
+truthfully with a real Git checkpoint. It is not the permanent governance
+record or an account of every action that produced the commit. A future
+governed-action receipt may durably combine action identity, the frame relied
+upon, result, checkpoint, and required prior-result relationships; this change
+does not implement receipts, receipt chaining, or a historical ledger.
+
+This correction removes `contributionRecords`, independent frame
+`relationships`, and semantic `validity.dependencies`. The target owns its
+qualified roadmap relationship. Authority uses `authorizedEffect` for what the
+current action may do and `authorizedSequence` only for prospectively
+authorized later actions. Mechanical observations, compatibility projections,
+and session status remain outside the semantic frame.
+
+Persistent `governanceSafety` modes and the supplemental OSGK JSONL audit are
+removed. The common dispatcher instead provides an invocation-scoped
+`--safety` escape hatch with an optional action-declared Markdown fallback.
+The dispatcher validates the file mechanically but never certifies its
+authority; root Governance decides when the escape hatch applies and which
+last-reliable source controls. Harness records, exact exchanged files, and one
+curated Human Acceptance journey provide observability.
+
+Selected OpenSpec facts continue through `collectSelectedFacts()`, but chosen
+facts invoke only their required raw source operations. Each required source
+runs at most once and may feed several per-fact projections. BUILD/CHANGE frame
+continuity remains dormant across accepted OPERATE work: the operation does not
+consume the development frame as authority or delete it, and later development
+requalifies any meaning affected by changed observations or owner input.
+
+The checkpoint amendment policy is unchanged. A safe unpublished,
+dependency-free working commit may be amended before substantive reliance;
+reviewed, published, handed-off, accepted, or otherwise relied-upon identities
+remain immutable and later qualified work uses a linked consolidated successor.
+No commit-per-action or commit-per-finding behavior is introduced.
+
+Human Acceptance uses one chronological Markdown journey with complete public
+inputs and outputs, separately labeled Generated, Diagnostic, Client-observed,
+and Owner acceptance: pending. Owner guidance explains Prepare context,
+Confirm meaning, Governed action, Checkpoint, and OPERATE continuity. The
+single authored `facts.yaml` remains canonical and generates an owner-readable
+fact table. HA1–HA3, normal confirmed-frame restoration, Item 2, completion,
+archive, release, installation, and deployment remain outside this correction.

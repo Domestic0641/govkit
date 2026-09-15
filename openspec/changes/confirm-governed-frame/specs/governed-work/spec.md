@@ -321,3 +321,34 @@ wrapper, or authorize mutation.
 #### Scenario: Durable direction needs a roadmap
 - **WHEN** requested work defines or changes a multi-change objective, sequence, or strategy
 - **THEN** the agent encourages `roadmap-develop` and does not perform the work prompt-driven unless the owner records the explicit bypass
+
+### Requirement: Owner-input meaning and requested action type remain independent
+
+Governed handling SHALL interpret Question, Feedback, and Direction for their
+authority implications separately from classifying requested action as
+BUILD/CHANGE or OPERATE. The frame CLI SHALL NOT require a second
+Question/Feedback/Direction field or classifier. Questions and Feedback SHALL
+grant no mutation authority by themselves; Direction SHALL affect authority
+only after qualification.
+
+#### Scenario: Feedback concerns a development contract
+- **WHEN** owner Feedback proposes a BUILD/CHANGE correction without authorizing implementation
+- **THEN** the review owner assesses and routes it without treating Feedback as an alternative action type or mutation authority
+
+### Requirement: Development-frame continuity survives accepted operations
+
+An accepted OPERATE request during an active governed development conversation
+SHALL execute under the capability's operational contract and SHALL NOT consume
+the development frame as authority. The stored frame SHALL remain only an
+inheritance candidate. If the operation changes HEAD, worktree state,
+target-relevant evidence, authority conditions, scope, risk, consequences, or
+another currentness input, later BUILD/CHANGE work SHALL requalify affected
+meaning; otherwise the candidate MAY remain reusable.
+
+#### Scenario: Operation leaves development evidence unchanged
+- **WHEN** accepted operational work changes no frame-relevant input and BUILD/CHANGE later resumes
+- **THEN** the prior frame remains a candidate and is reused only after fresh observations and current applicability judgment
+
+#### Scenario: Operation changes relevant evidence
+- **WHEN** accepted operational work changes HEAD or another frame-relevant input
+- **THEN** later BUILD/CHANGE retrieves the candidate but requalifies affected semantic meaning before consequential reliance

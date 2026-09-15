@@ -218,3 +218,17 @@ checkmarks remain historical delivery evidence for unaffected subclaims.
 - [x] 17.6 Rewrite the existing runtime guide and minimum navigation for owner/action and maintainer readers; explain all required fields, schema roles, origins/uses, state boundaries and consumers, and preserve exact affected before/after passages for HA3 without a folder or schema migration.
 - [x] 17.7 Produce one complete chronological current journey under direct full-Governance supervision, including every command, file read, exact packet/schema input, judgment/result, visible response, checkpoint/blob, footer and relevant retry/recovery; label generated, diagnostic, client-observed and owner-accepted evidence distinctly.
 - [x] 17.8 Run only affected runtime, fact, documentation, generated-reference, packaging/default-safety, strict OpenSpec and checkpoint checks; record independent expectations that the prior implementation fails, preserved evidence and limitations, then return the whole target to Change Review with HA1–HA3 pending.
+
+## 18. Apply the final minimum-sufficiency simplification
+
+Earlier checkmarks remain historical evidence. These tasks reopen only claims
+whose basis changes; HA1–HA3 remain pending.
+
+- [ ] 18.1 Replace the frame contract with target, current action, and authority; make roadmap relationship target-owned; rename current `permission` to `authorizedEffect`; keep `authorizedSequence` prospective; remove independent relationships, semantic validity, historical actions, and contribution attribution from frame, judgment, record, renderer, and tests.
+- [ ] 18.2 Reclassify `.osgk/governed-frame.yaml` as a transitional Item 1 checkpoint projection containing only its schema and relied-upon frame; preserve exact blob verification and the existing amendment/successor policy without receipts or commit-per-action behavior.
+- [ ] 18.3 Replace persistent `governanceSafety` modes with dispatcher `--safety` and an optional action-declared contained readable Markdown fallback; remove mode/restoration state and prove candidate bypass, no-authority output, and direct-source bypass while the dispatcher is developed.
+- [ ] 18.4 Remove `confirmFrameAudit`, `OSGK_CONFIRM_FRAME_AUDIT`, supplemental JSONL storage, configuration, guidance, and audit-only tests; use harness records and exact exchanged files without adding another logger or receipt mechanism.
+- [ ] 18.5 Make selected target facts invoke only required raw Preflight, Status, or Apply operations, at most once each with shared results and unchanged per-fact contracts; add an unneeded-source test and no supplier framework.
+- [ ] 18.6 Update owner guidance, maintainer guidance, Governance consumers, and the generated owner-readable fact table from the single `facts.yaml` source.
+- [ ] 18.7 Create `evidence/ha-agent-journey.md` as the complete chronological HA surface with required evidence labels and make `evidence.md` summarize and link.
+- [ ] 18.8 Run strict OpenSpec, focused schema/runtime/fact/safety/documentation/journey/checkpoint checks, only shared checks whose basis changed, and `git diff --check`; reconcile invalidated and preserved evidence, keep direct full Governance and HA1–HA3 closed, and return delivery to the originating Change Review.

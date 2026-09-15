@@ -1,5 +1,29 @@
 # Delivery evidence
 
+## Final simplification evidence scope at `757d58f4`
+
+The owner handoff and accompanying external Stage 1 result are preserved by
+source, target, branch, and checkpoint in `findings.md`. Current local
+verification established a clean remote-matching `757d58f4`, ancestry from
+reviewed delivery `3930244d` and reviewed plan `9d862225`, healthy exact
+OpenSpec `1.8.0`, complete schema-reported artifacts, and the prior 98/98 task
+state. These facts support Change Update admission only; they do not prove the
+corrected plan, implementation, or Human Acceptance.
+
+Affected proof is limited to frame schema, authority terminology,
+target/roadmap ownership, removed validity and contribution attribution,
+transitional snapshot meaning, invocation-scoped safety, audit removal,
+target-source selectivity, documentation, and the HA journey. Packet integrity,
+action-owned packet contracts, schema-validation machinery, session isolation,
+CAS, exact retry, historical recovery, filesystem protection, base facts,
+deterministic rendering mechanics, checkpoint immutability/successors, and
+unaffected distribution/install evidence remain reusable unless a changed
+shared surface later invalidates their basis.
+
+The canonical HA artifact remains planned at
+`evidence/ha-agent-journey.md`; it is not created during plan correction.
+HA1–HA3 remain pending.
+
 ## Completed Plan Review evidence and acceptance preview — 2026-09-14
 
 Reviewed planning checkpoint: 681ef5d390f568c53afc5733f905071e537555e6.

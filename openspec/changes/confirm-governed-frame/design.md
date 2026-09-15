@@ -782,3 +782,127 @@ coverage. It tests supported-but-wrong substitutions and adjacent obligations,
 so the old implementation fails for the disproved assumption rather than only
 for a named example. Existing broad evidence is reused only where its code and
 assumptions remain unchanged.
+
+## Final simplification design before Human Acceptance
+
+This section supersedes earlier design choices about persistent safety modes,
+supplemental audit, independent relationship and validity sections, contribution
+attribution, and a permanent governed-frame snapshot architecture.
+
+### Session-local semantic frame
+
+```yaml
+schema: osgk-governed-frame/v2
+target:
+  identity: confirm-governed-frame
+  roadmap: roadmaps/cli-agent-actions#item-1
+currentAction:
+  id: change-review
+  status: active
+authority:
+  authorizedEffect: read-only
+  scope: []
+  authorizedSequence: []
+  provenance:
+    - exact owner or review authority
+```
+
+`schema` is a mechanical contract selector. `target`, including its optional
+qualified roadmap relationship, and `currentAction` are agent-semantic.
+`authority` is prospective authority: `authorizedEffect` governs the current
+action, while `authorizedSequence` contains only later actions already
+authorized subject to retained gates, conditions, exclusions, stops, and
+returns. Completed actions appear in neither field.
+
+Repository, worktree and session bindings, observed HEAD and dirt, packet
+identity, and collected facts are observations or mechanical record data.
+Compatibility fields remain derived projections only where an existing
+consumer needs them. Outstanding decisions, blockers, recommended action, and
+control-return reason remain session status. Changing the target requalifies
+its roadmap relationship; an unchanged target does not require a separate
+relationship judgment. No independently authored `validity` section remains:
+applicability is decided from current semantic meaning, fresh observations,
+binding and packet identity, owner input, and stale-context comparison.
+
+### Transitional snapshot and future receipt boundary
+
+The tracked snapshot contains its schema and the exact frame used for the
+current Item 1 checkpoint experiment. It contains no contribution records,
+history list, action/file map, validity bag, receipt placeholder, or containing
+commit SHA. The checkpoint procedure writes it, includes it in the scoped
+commit, and verifies its exact blob. File presence proves only commit-to-blob
+association, not governance, review, or acceptance.
+
+A future governed-action receipt may become the durable historical unit and
+contain action identity, the frame relied upon, result, checkpoint or governed
+output, and required links to earlier receipts or results. That direction lets
+the live frame and transitional snapshot stop carrying history; it adds no
+receipt implementation to Item 1.
+
+### Invocation-scoped safety and observability
+
+The common dispatcher accepts `--safety`. It bypasses candidate frame, result,
+and renderer reliance and returns a minimal instruction pointing to a qualified
+Markdown fallback. An action may optionally declare one `safetyFallback`.
+The resolver validates repository containment, Markdown type, ordinary
+non-link file status, and readability. Governance and root instructions—not
+the candidate action—decide when safety is required and which reliable source
+controls. Development of the dispatcher or resolver bypasses that code and
+reads the known source directly. Success grants no authority. There is no
+persistent mode, fallback registry, restoration configuration, or safety
+validity field.
+
+Remove `confirmFrameAudit`, `OSGK_CONFIRM_FRAME_AUDIT`, supplemental JSONL
+events, and their configuration, documentation, and exclusive tests. Use
+ordinary Codex/Paseo invocation records, exact packet and judgment files, and
+the curated HA journey. Do not replace the removed facility with another
+logger, transcript store, event ledger, or service.
+
+### Selective source collection
+
+Selected target facts map to the finite raw operations they require. The
+collector invokes only required operations, invokes each at most once, shares
+one result among facts that need it, and preserves per-fact projection,
+validation, provenance, freshness, applicability, and typed failure:
+
+```text
+source operation
+→ selected-fact collection
+→ projection
+→ validation
+→ observation
+```
+
+No dependency DSL, executable YAML, dynamic import, generic cache, or dataflow
+engine is added.
+
+### Documentation Plan and proof
+
+- **Owner/agent:** the runtime guide owns Prepare context, Confirm meaning,
+  Governed action, Checkpoint, and OPERATE continuity; prove followability from
+  owner input without implementation-code reading.
+- **Maintainer:** the runtime guide owns field classification, source
+  selection, safety resolution, serialization, and removal/migration details;
+  prove agreement with schemas and tests.
+- **Governance consumers:** Governance, the managed kernel/template,
+  Operations, and affected `osgk-*` skills retain only invocation duty, local
+  consequence, stop, and canonical link; prove old persistent-mode and frame
+  vocabulary is absent.
+- **Fact readers:** generate the owner-readable fact table from the single
+  `facts.yaml` source and prove no second authored catalog exists.
+- **Evidence owner:** create
+  `openspec/changes/confirm-governed-frame/evidence/ha-agent-journey.md` with
+  actual owner input, action type, commands, descriptor, complete packet,
+  governing reads, annotations, judgment, results, header/client placement,
+  snapshot/blob verification, footer, retry/recovery, and stale/mismatch cases.
+  Label each item Generated, Diagnostic, Client-observed, or Owner acceptance:
+  pending; include no hidden reasoning. Make `evidence.md` summarize and link.
+
+Focused proof reopens only frame shape, authority naming, target/roadmap
+ownership, removed validity and contribution attribution, transitional
+snapshot meaning, safety, audit removal, target-source selectivity, and the
+owner journey. Packet integrity, action-owned packet contracts, JSON Schema
+machinery, session isolation, CAS, exact retry, historical recovery,
+filesystem protection, base facts, deterministic rendering mechanics,
+checkpoint immutability, and unaffected distribution/install proof remain
+reusable unless a shared changed surface invalidates them.

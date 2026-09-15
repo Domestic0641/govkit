@@ -1,5 +1,33 @@
 # Plan Review
 
+## Final minimum-sufficiency Change Update return — 2026-09-15
+
+Entry provenance: automatic return from owner-authorized Change Update after
+Change Review Stage 2 accepted the final simplification handoff at delivery
+checkpoint `757d58f4e2616245985932f8e408e4ebf1006e03`. The owner approved the
+exact architectural direction and then instructed the governed route to
+proceed. The update is plan-only and preserves Item 1, the roadmap trace,
+checkpoint immutability, unaffected evidence, HA1–HA3, and the originating
+Change Review return.
+
+The corrected plan defines the frame as session-local qualified context relied
+upon by a governed action. It removes frame history, contribution records,
+independent relationships and semantic validity; makes roadmap relationship
+target-owned; replaces `permission` with `authorizedEffect`; keeps
+`authorizedSequence` prospective; narrows the snapshot to a transitional Item
+1 checkpoint projection; removes persistent safety and supplemental audit; and
+adds only invocation-scoped safety, finite target-source selection, simpler
+documentation, and one canonical HA journey. Future governed-action receipts
+are an architectural boundary and explicit non-goal, not implementation scope.
+
+Update scope is limited to the existing proposal, design, delta specs, tasks,
+and lifecycle records. Changed behavior keeps delta specs applicable, so
+`skip_specs` remains absent/inapplicable. The delta archive-applicability check
+and strict validation are required before stability. Plan Review must classify
+coverage and rigor from this exact successor, challenge plan coherence and
+minimum sufficiency, preview AE/HA obligations, and stop before execution
+unless separately qualified authority exists.
+
 ## Final planning handoff — 2026-09-14
 
 The owner directed finalization and a pause before execution. This successor to

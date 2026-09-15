@@ -1,5 +1,29 @@
 # Delivery findings
 
+## Final simplification owner Feedback at `757d58f4` — Stage 2 disposition
+
+Source preservation: the owner supplied the external Stage 1 result together
+with the governed handoff in the current conversation, bound to repository
+`Domestic0641/openspec-governance-kit`, branch
+`review/confirm-governed-frame-f01-f50-closeout`, and checkpoint
+`757d58f4e2616245985932f8e408e4ebf1006e03`. The preserved material is
+noncanonical review input; this record preserves its decision-relevant meaning,
+scope, checkpoint, limitations, and exact local disposition rather than
+claiming that chat is a durable authority source.
+
+Disposition: accept as one blocking plan correction within Item 1. The frame
+becomes session-local governed-action context; the snapshot becomes a
+transitional checkpoint projection; future receipts, not the frame, own durable
+action history. Remove contribution attribution, independent relationships,
+semantic validity, persistent safety modes, and supplemental audit. Rename
+current permission to `authorizedEffect`, preserve prospective-only
+`authorizedSequence`, make roadmap relationship target-owned, correct only the
+remaining target-source selectivity defect, and produce one canonical HA
+journey. Preserve the existing checkpoint amendment/immutability rule and all
+unaffected proof. Classification: plan correction; roadmap impact: no roadmap
+change. Route: Change Update → Plan Review → Change Execute → originating
+Change Review. Implementation and HA remain unauthorized at this point.
+
 ## Current Plan Review result — stable, execution paused
 
 Plan Review completed in the presiding context on 2026-09-14 against corrected

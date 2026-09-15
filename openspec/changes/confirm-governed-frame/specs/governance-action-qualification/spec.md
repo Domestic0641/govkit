@@ -145,3 +145,23 @@ contract remains applicable.
 ### Requirement: Later shadow qualification has a bounded evidence contract
 **Reason**: Shadow evaluation of the advisory Plan Review pilot is outside the confirmed-frame outcome and the pilot is being retired.
 **Migration**: Remove pilot shadow-evaluation commitments; use the real governed sequence and focused consumer checks defined by this change.
+
+## ADDED Requirements
+
+### Requirement: Selected target facts invoke only required source operations
+
+The fact runtime SHALL map selected target fact identities to their required
+finite raw source operations, invoke only those operations, invoke each
+required operation at most once, and share one raw result among selected facts
+that require it. Each fact SHALL retain its own projection, validation,
+provenance, freshness, applicability, and typed failure contract. The mapping
+SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
+generic cache, or a dataflow engine.
+
+#### Scenario: Unneeded target source is not invoked
+- **WHEN** selected facts require OpenSpec Status but require neither Preflight nor Apply
+- **THEN** Status runs at most once and Preflight and Apply are not invoked
+
+#### Scenario: Several facts share one source
+- **WHEN** several selected facts require the same raw source operation
+- **THEN** that operation runs once and each fact independently projects and validates its observation
