@@ -201,7 +201,7 @@ record.
 ## Related proposals and roadmap fit
 
 The active
-[`governed-change-git-lineage`](../governed-change-git-lineage/improvement.md)
+[`governed-change-git-lineage`](../../archive/2026-09-15-governed-change-git-lineage/improvement.md)
 packet and Item 7 of the
 [`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
 roadmap are complementary. They address durable Git lineage, reviewed

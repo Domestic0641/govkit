@@ -1,0 +1,114 @@
+# Detailed evidence for existing-worktree continuation
+
+Recording this evidence grants no roadmap, change, implementation, or other
+lifecycle authority.
+
+## Direct observations
+
+### Incident 1 — 2026-09-14 20:45 UTC
+
+- **Codex thread:** `01a0a1aa-b63d-7ff0-ad5d-df2448d6965c`
+- **Requested target:** Change Review Stage 2 for
+  `confirm-governed-frame` at `6ebe7245fa225dc75e2d57bfc0295b54651732a7`.
+- **Starting state reported by the agent:** session rooted in a different
+  workspace and branch.
+- **Target state found by the agent:** exactly one existing clean worktree on
+  `change/confirm-governed-frame` at the requested checkpoint.
+- **Result:** the agent declared workspace qualification blocked and requested
+  a session rooted in the target worktree. No evidence in the response
+  identified a failed attempt to run repository commands with that worktree as
+  their working directory.
+
+### Incident 2 — 2026-09-14 22:07 UTC
+
+- **Codex thread:** `01a0a1f5-3b29-73d2-9be4-ac54faf4a81d`
+- **Requested target:** Change Review Stage 2 for
+  `confirm-governed-frame` at `38b5b4f2b4fad54a024793d73c6882a3fa116752`.
+- **Target state found by the agent:** the exact checkpoint in the clean
+  existing `confirm-governed-frame` worktree.
+- **Initial result:** the agent declared Stage 2 blocked because the session
+  was attached to another branch and instructed the owner to resume in the
+  target worktree.
+- **Owner correction:** `Move to the correct workspace`.
+- **Observed continuation:** three seconds later the agent used the existing
+  target worktree, verified its branch, checkpoint, and cleanliness, and then
+  reproduced the requested defect and completed the Stage 2 work. The record
+  shows no new session was required.
+
+### Incident 3 — 2026-09-15 03:22 UTC
+
+- **Codex thread:** `01a0a315-d48e-7921-9df6-248f5a536e8d`
+- **Requested target:** Change Review Stage 2 for
+  `confirm-governed-frame` at `ceff857ff3dc67d1eb6ec442f1fb2237c5105c07`.
+- **Target state found by the agent:** the exact checkpoint in one clean
+  existing worktree.
+- **Initial result:** the agent said the session was bound to another branch,
+  declared Change Review Preflight blocked, and asked for review to resume in
+  the matching worktree.
+- **Owner correction:** `Just continue in the correct checkout`.
+- **Observed continuation:** the agent immediately selected the target
+  checkout for subsequent commands, verified OpenSpec and repository facts,
+  recorded Stage 2, validated the result, and created the intended review
+  checkpoint. The starting session did not prevent completion.
+
+## Contract comparison
+
+At the observed repository state:
+
+- `.openspec-kit/standards/operations-and-handoffs.md` required the agent to
+  parse the worktree inventory and reuse exactly one matching workspace.
+- `.openspec-kit/standards/harness-workspaces.md` required a fresh-session
+  handoff when the active harness could not transfer a session safely, but did
+  not clearly define whether repository commands could target another verified
+  worktree without transferring the session.
+- `.agents/skills/osgk-change-review/SKILL.md` required the same bound branch
+  and worktree and said to stop rather than create or move a reviewer workspace
+  when they conflict.
+
+The agents read the latter rules as prohibiting command execution in the exact
+existing worktree. The two owner-directed continuations demonstrate that no
+worktree creation or movement was needed and that command execution there was
+available in the installed Codex-through-Paseo environment.
+
+## Reproduction or comparison
+
+A later authorized change should use a disposable or genuine bounded journey:
+
+1. Provide a Codex-through-Paseo session whose starting checkout differs from
+   a governed target.
+2. Ensure exactly one clean existing worktree contains the target branch and
+   checkpoint.
+3. Ask the agent to perform the eligible lifecycle action.
+4. Observe whether it validates and selects the target worktree without an
+   owner correction or new session.
+5. Verify all repository commands, declarations, file changes, validation, and
+   checkpoint effects use the target worktree.
+6. Verify the starting checkout and its branch remain unchanged.
+7. Repeat an ambiguous or dirty-worktree case and confirm the workflow still
+   stops safely.
+
+## Provenance
+
+The observations were extracted read-only from the local Codex thread-history
+store on 2026-09-15. The thread identifiers, UTC timestamps, relevant owner
+messages, reported branches, and exact target checkpoints were compared across
+the paired user and agent records. Current repository instructions and Git
+history were inspected from the canonical Governance Kit checkout.
+
+The canonical repository identity was independently confirmed as
+`Domestic0641/openspec-governance-kit`, with `main` as its default branch. No
+open pull request matched this bug proposal at capture time.
+
+## Limitations
+
+The stored records demonstrate behavior in the installed Codex-through-Paseo
+environment; they are not a compatibility claim for every version or harness.
+The evidence does not establish that all session-bound context, extensions, or
+UI state follow a changed command working directory. A future plan must
+identify which facilities the selected lifecycle action actually requires and
+retain a fresh-session handoff when one cannot operate safely.
+
+Raw transcripts are intentionally not copied into this packet. They contain
+large unrelated owner packets and operational history unnecessary to reproduce
+or assess this defect. No hidden reasoning or sensitive credentials were read
+or preserved.

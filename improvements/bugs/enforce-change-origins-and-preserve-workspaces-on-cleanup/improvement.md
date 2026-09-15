@@ -168,7 +168,7 @@ manual Git repair.
 ## Related proposals and roadmap fit
 
 This proposal consolidates the residual scope of
-[`governed-change-git-lineage`](../../features/governed-change-git-lineage/improvement.md).
+[`governed-change-git-lineage`](../../archive/2026-09-15-governed-change-git-lineage/improvement.md).
 That packet supplied advisory evidence for the completed
 `preserve-reviewed-checkpoints-and-trial-isolated-change-work`,
 `repair-governed-git-continuation-and-recovery`, and
