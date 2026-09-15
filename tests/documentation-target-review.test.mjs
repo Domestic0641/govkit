@@ -36,3 +36,10 @@ test('Documentation links and generated locators resolve to the canonical owner'
   assert.match(actionText, /governance\.frame-and-route/);
   assert.match(catalog, /# Agent-action fact catalog/);
 });
+
+test('agent-action guide explains the complete packet, schema, and state boundaries', async () => {
+  const guide = await read('.openspec-kit/docs/agent-action-runtime.md');
+  for (const section of ['procedure', 'action', 'prior-record', 'observations', 'canonical-rules', 'submission']) assert.match(guide, new RegExp('`' + section + '`', 'u'));
+  for (const schema of ['authority', 'compatibility', 'confirmation-result', 'governed-frame', 'judgment', 'observation', 'record', 'relationship', 'session-status', 'validity']) assert.match(guide, new RegExp('`' + schema + '`', 'u'));
+  for (const distinction of ['Observed HEAD', 'trustedCheckpoint', 'prior record', 'currentAction', 'controlReturnReason']) assert.match(guide, new RegExp(distinction, 'u'));
+});

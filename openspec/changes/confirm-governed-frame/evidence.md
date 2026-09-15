@@ -3044,3 +3044,158 @@ checkpoint. The inherited governed-frame snapshot is not used to qualify or
 approve this work and is not changed. No runtime, test, distribution, accepted
 specification, roadmap, improvement proposal, or product documentation file is
 mutated by this Change Update.
+
+## F01–F50 closeout execution evidence — 2026-09-15
+
+### Independent expectations and corrected behavior
+
+Before editing, the closeout review fixed three expectations independently of
+the implementation under test: registered action contracts own packet schema
+and marker identity; registered Git/OpenSpec facts own collection, projection,
+validation and typed failure; and the YAML action definition owns the six
+packet sections plus the post-retrieval duties. The recorded prior probes failed
+for `demo-action-context/v1` packet verification and the real `git.branch`
+collector. The pre-correction focused suite still passed 44/44, establishing a
+coverage mismatch rather than a pre-existing red suite.
+
+The correction makes `verifyPacket()` consume the selected registered action
+contract instead of frame constants. The disposable `demo.inspect` action now
+preserves, delivers and verifies its own context schema and marker, and the same
+descriptor is rejected by the frame contract. All catalogued facts now expose
+one executable registered collector. Base Git/runtime/session values and the
+single shared OpenSpec observation are collected once, then every selected fact
+passes through the same selector, projector, validator, provenance, freshness,
+applicability and typed-failure boundary used by a newly registered fact.
+
+The YAML `contextOrder` is exactly `procedure`, `action`, `prior-record`,
+`observations`, `canonical-rules`, `submission`. An independent expected list in
+the runtime test checks both the declaration and assembled packet. The procedure
+now says retrieval has already occurred, requires complete packet/schema and
+triggered-instruction reads, explains observation and prior-record limits,
+requires complete section decisions, and names submission, recovery, header and
+footer duties. This removes the bootstrap loop ambiguity without changing the
+normal Governance entry rule.
+
+Supplemental audit now accepts only `input-consumed` for a named file. Standard
+input returns without an audit write, and the old suppressed event list and its
+call sites are removed. Persistent project configuration, environment override,
+private storage, correlation, exact referenced-file bytes, malformed-file
+capture before JSON parsing, and filesystem failure behavior remain covered.
+
+### Current chronological journey under full Governance
+
+This execution used the controlling `governanceSafety: full-governance` path.
+The label on each step prevents diagnostic or generated material from being
+mistaken for owner acceptance.
+
+1. **Owner input:** The owner directed `execute confirm-governed-frame`.
+2. **Generated/structural observation:** `openspec status --change
+   confirm-governed-frame --json` reported complete planning artifacts;
+   `openspec instructions apply --change confirm-governed-frame --json`
+   reported 90/98 tasks complete and tasks 17.1–17.8 pending.
+3. **Direct safety read:** `.osgk/config.yaml` reported
+   `governanceSafety: full-governance`. Therefore the normal command `osgk
+   governance.confirm-frame retrieve` was deliberately not invoked and no
+   descriptor or current packet was generated. The experimental mechanism was
+   not used to qualify, authorize or render this response.
+4. **Direct instruction reads:** The agent read root `AGENTS.md`, complete
+   `.openspec-kit/GOVERNANCE.md`, the complete `osgk-change-execute` and
+   `openspec-apply-change` skills, and the triggered Operations,
+   Testing/Evidence, Documentation, Review, Change Boundaries, Planning, and
+   same-context rewrite instructions. These direct sources supplied the frame,
+   authority gate, declaration, mutation limits, proof duties and handoff.
+5. **Diagnostic projection of the disabled normal path:** After restoration,
+   retrieval returns a descriptor containing `action`, `packet`, `path`,
+   `bytes`, `sha256`, the six-entry `manifest`, and `expectedMarker`. The exact
+   packet file contains those six sections and the complete transitive schemas
+   rooted at `record.schema.json`, `confirmation-result.schema.json`, and
+   `judgment.schema.json`. The registered frame contract requires
+   `osgk-agent-context/v1` and `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`. No invented
+   current descriptor, digest, judgment or result is recorded here.
+6. **Authorized action:** The agent implemented only tasks 17.1–17.8 and ran
+   focused runtime, fact, documentation, generated-reference, packaging,
+   default-safety, OpenSpec and checkpoint checks. The execution snapshot and
+   exact committed Git blob are recorded with the final checkpoint below.
+7. **Visible response and footer:** Commentary displayed the canonical
+   full-Governance execution declaration before mutation. The final response is
+   client-visible communication authored directly under Governance; it is not
+   a renderer-placement observation. Its footer reports the actual review
+   return. Client placement and HA1–HA3 remain owner-observed acceptance items.
+
+The normal confirmed-frame submission journey remains exactly documented in
+the runtime guide: read the descriptor-named packet and schemas; submit the
+complete judgment by file or standard input; receive accepted revision,
+recovery instruction, record, semantic result and rendered header; write and
+verify the checkpoint snapshot; render the footer from fresh observations and
+the actual disposition; recover or replay the identical judgment after an
+uncertain response. This execution does not claim that disabled-path narration
+is a live mechanism trial.
+
+### Documentation rewrite reconciliation
+
+The former owner-facing opening began with mechanism background and introduced
+packet ordering only indirectly. The revised opening leads with the practical
+operation/no-action boundary, the one-packet journey, the fact that retrieval
+has already occurred, and the exact six-section order. The former extension
+section said standard-input bytes could be optionally recorded; the revised
+text states that only named-file bytes fill the demonstrated supplement gap.
+The new maintainer map explains all ten schema roles and separates observed HEAD
+from trusted checkpoint, historical record from permission, authority sequence
+from current action, and both from control-return reason.
+
+The rewrite materially simplified the owner/action route and reorganized the
+maintainer explanation. Machine identifiers, commands, schema names, safety
+fallback, permission limits, recovery rules, privacy boundaries and unresolved
+stops were substantially retained because they are exact interface or
+governance terms. No target remained unresolved and no protected plan meaning
+changed.
+
+### Preserved evidence and limitations
+
+EGR-02 record validation, private storage, CAS/retry, snapshot path protection,
+renderer semantics, and unaffected packaging evidence remain reusable because
+their implementation basis did not change. The packet verifier, fact
+collection, YAML procedure, supplemental audit, runtime guide, generated fact
+reference and checkpoint documentation tests were revalidated. The retained
+limitations remain: full Governance is controlling; the current execution is
+not a live restored-path trial; Pi-through-Paseo is not production-qualified;
+harness/client placement and burden reduction require owner observation; and
+HA1–HA3, restoration, acceptance, completion, archive, publication and later
+roadmap items are not inferred.
+
+The affected verification completed successfully: the focused runtime test has
+42 passing subtests; the generated fact catalog check is stable; documentation
+and checkpoint contract tests pass; the repository fast deterministic suite
+passes; `openspec validate confirm-governed-frame --strict` reports the change
+valid; and `git diff --check` reports no whitespace error. Apply reports 98/98
+tasks complete. Integration-tier execution was not selected because this
+correction changes deterministic runtime contracts and documentation without
+changing process suppliers, platform behavior, installer execution, release
+behavior, or the test-tier inventory.
+
+### Automatic Change Review evidence
+
+Change Review Preflight re-ran the OpenSpec 1.8.0 compatibility check at the
+provisional delivery checkpoint. Doctor was healthy, the repository and
+spec-driven relationship matched, Status reported all four artifacts complete,
+and Apply reported 98/98 tasks complete. The review compared the complete
+delivery against the final plan, roadmap Item 1, F01–F50 findings, changed delta
+inventory, accepted checkpoint scenarios, documentation plan, proof method and
+full-governance fallback.
+
+Context-integrated Stage 1 inspected all 13 delivered paths. The focused runtime
+test passed 42/42; the generated catalog check, documentation checks,
+checkpoint/publication contract tests, full fast deterministic suite, strict
+OpenSpec validation, snapshot blob comparison and whitespace checks passed.
+The complete governed-review `MODIFIED` operation retains the 16 accepted
+scenarios and adds only `A relied-upon successor has separately qualified work`;
+archive applicability remains supported.
+
+Stage 2 found no material implementation, planning, roadmap, documentation,
+evidence, archive-applicability, governance-integrity or minimum-sufficiency
+defect. EGR-02 and other unchanged evidence were reused only within their prior
+basis. The corrected packet, fact, YAML, audit, documentation and checkpoint
+claims are supported within tested conditions. Live restored-path usefulness,
+client placement, burden reduction, owner inspection and Pi production support
+remain outside automated proof. HA1–HA3 therefore remain pending explicit owner
+observation and acceptance.

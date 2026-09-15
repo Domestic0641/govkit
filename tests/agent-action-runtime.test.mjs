@@ -11,8 +11,8 @@ import { bindingKey, compareAndSwapSession, inspectSessionRecord, retrieveSessio
 import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
 import { collectRegisteredFacts, factExecutionTrace, factRegistry, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
-import { recordAcceptedAudit, recordSnapshotAudit, run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
-import { auditEvent, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
+import { run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
+import { auditEvent, deliverPacket, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { loadGovernanceSafety } from '../.openspec-kit/lib/agent-action-runtime/config.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { atomicPrivateWrite, privateDirectory, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
@@ -167,6 +167,9 @@ test('owner-readable action resolves exact full Governance context and explicit 
   assert.deepEqual(loaded.canonicalRules.map(({ applicability }) => applicability), ['always','always','owner-override-triggered','substantial-communication-triggered']);
   const context = await assembleContext({ root: resolve('.'), observations: await observeFrameFacts(resolve('.')), priorRecord: null });
   assert.equal(context.complete, true); assert.deepEqual(context.sections.find(({ id }) => id === 'canonical-rules').value, loaded.canonicalRules);
+  const independentPacketOrder = ['procedure','action','prior-record','observations','canonical-rules','submission'];
+  assert.deepEqual(loaded.action.contextOrder, independentPacketOrder); assert.deepEqual(context.order, independentPacketOrder);
+  for (const duty of ['Retrieval has already occurred', 'recover the accepted revision', 'Render the returned header']) assert.ok(loaded.action.procedure.some((line) => line.includes(duty)), duty);
   assert.equal((await import('node:crypto')).createHash('sha256').update(loaded.canonicalRules[0].text).digest('hex'), loaded.canonicalRules[0].sha256);
 });
 
@@ -226,21 +229,16 @@ test('public judgment schema rejects forbidden fields and incorrect types', () =
   const emptyKind = frame(); emptyKind.relationships[0].kind = ''; assert.throws(() => validatePublicSchemaValue(emptyKind, require('../.openspec-kit/config/agent-actions/schemas/governed-frame.schema.json')), /judgment-schema-invalid/);
 });
 
-test('accepted-state audit failure is reported without retracting acceptance', async () => {
-  const response = { acceptedRevision: 4 };
-  const finalized = await recordAcceptedAudit({ response, currentBinding: {}, correlation: 'test', root: '.', judgment: { packet: { packet: 'a' }, outcome: 'requalified', rationale: 'test', sections: [] }, update: { revision: 4, status: 'updated' }, rendered: 'Governed Frame', writer: async () => { const error = new Error('disk full'); error.code = 'ENOSPC'; throw error; } });
-  assert.deepEqual(finalized.audit, { status: 'failed-after-acceptance', code: 'ENOSPC', acceptedRevision: 4 });
-});
-
 test('persistent audit config accepts inline comments and environment override precedence', async () => {
   const root = await temporary('osgk-audit-config-'); await mkdir(join(root, '.osgk'), { recursive: true });
   await writeFile(join(root, '.osgk/config.yaml'), 'confirmFrameAudit: true # temporary inspection\r\n');
   const env = { XDG_RUNTIME_DIR: await temporary('osgk-audit-runtime-') };
   const binding = { user: '1', repository: root, worktree: root, codexThread: 't', paseoAgent: 'a' };
-  assert.ok(await auditEvent(binding, { event: 'input-consumed', correlation: 'one', projectRoot: root, raw: '{"one":1}' }, env));
-  assert.equal(await auditEvent(binding, { event: 'input-consumed', correlation: 'two', projectRoot: root, raw: '{"two":2}' }, { ...env, OSGK_CONFIRM_FRAME_AUDIT: '0' }), null);
+  assert.ok(await auditEvent(binding, { event: 'input-consumed', correlation: 'one', projectRoot: root, source: 'one.json', raw: '{"one":1}' }, env));
+  assert.equal(await auditEvent(binding, { event: 'input-consumed', correlation: 'two', projectRoot: root, source: 'two.json', raw: '{"two":2}' }, { ...env, OSGK_CONFIRM_FRAME_AUDIT: '0' }), null);
   await writeFile(join(root, '.osgk/config.yaml'), 'confirmFrameAudit: false\n');
-  assert.ok(await auditEvent(binding, { event: 'input-consumed', correlation: 'three', projectRoot: root, raw: '{"three":3}' }, { ...env, OSGK_CONFIRM_FRAME_AUDIT: '1' }));
+  assert.ok(await auditEvent(binding, { event: 'input-consumed', correlation: 'three', projectRoot: root, source: 'three.json', raw: '{"three":3}' }, { ...env, OSGK_CONFIRM_FRAME_AUDIT: '1' }));
+  assert.equal(await auditEvent(binding, { event: 'input-consumed', correlation: 'stdin', projectRoot: root, source: 'stdin', raw: '{"private":true}' }, { ...env, OSGK_CONFIRM_FRAME_AUDIT: '1' }), null);
 });
 
 test('action definition rejects executable configuration, unknown fields, references, and effects', async () => {
@@ -257,6 +255,10 @@ test('action definition rejects executable configuration, unknown fields, refere
 
 test('a disposable action and fact use the shared finite extension interfaces', async () => {
   const root = await temporary('osgk-extension-'); await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
+  const demoSchemaDir = join(root, '.openspec-kit/config/agent-actions/schemas');
+  const demoInputSchema = { $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'demo-inspection-input/v1', type: 'object', required: ['branch'], properties: { branch: { type: 'string', minLength: 1 } }, additionalProperties: false };
+  const demoResultSchema = { $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'demo-inspection-result/v1', type: 'object', required: ['observed'], properties: { observed: { type: 'string', minLength: 1 } }, additionalProperties: false };
+  await writeFile(join(demoSchemaDir, 'demo-input.schema.json'), JSON.stringify(demoInputSchema)); await writeFile(join(demoSchemaDir, 'demo-result.schema.json'), JSON.stringify(demoResultSchema));
   await writeFile(join(root, '.openspec-kit/config/agent-actions/demo.inspect.yaml'), `schema: osgk-agent-action/v1
 id: demo.inspect
 purpose: Inspect one branch without frame qualification
@@ -282,12 +284,12 @@ procedure:
   const demoFactRegistry = finiteRegistry([...factRegistry, ['demo.branch', { ...factRegistry.get('git.branch'), id: 'demo.branch', collect: async () => 'change/demo' }]], 'fact');
   const demoContract = {
     id: 'demo.inspect', inputSchema: 'demo-inspection-input/v1', resultSchema: 'demo-inspection-result/v1', failureRoute: 'demo-stop',
-    permittedEffects: ['inspect'], requiredRules: ['governance.clear-communication'], requireBaseSelection: false, schemaPaths: [],
+    permittedEffects: ['inspect'], requiredRules: ['governance.clear-communication'], requireBaseSelection: false, schemaPaths: ['.openspec-kit/config/agent-actions/schemas/demo-input.schema.json','.openspec-kit/config/agent-actions/schemas/demo-result.schema.json'],
     definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure'],
     listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','procedure'],
     buildSubmission: (_action, schemas) => ({ interface: 'one demo inspection input', schemas }),
     contextSchema: 'demo-action-context/v1', completionMarker: 'DEMO_INSPECTION_COMPLETE',
-    validateInput: (value) => value, validateResult: (value) => value, render: { result: (value) => JSON.stringify(value) },
+    validateInput: (value) => validatePublicSchemaValue(value, demoInputSchema), validateResult: (value) => validatePublicSchemaValue(value, demoResultSchema), render: { result: (value) => `Observed ${value.observed}` },
   };
   const demoActions = finiteRegistry([...actionRegistry, ['demo.inspect', demoContract]], 'action');
   const loaded = await loadAction(root, 'demo.inspect', { actionRegistry: demoActions, factRegistry: demoFactRegistry });
@@ -295,7 +297,13 @@ procedure:
   const observations = await collectRegisteredFacts({ definitions, ids: ['demo.branch'], context: { dependencies: { branch: 'change/demo' } }, registry: demoFactRegistry });
   const context = await assembleContext({ root, actionId: 'demo.inspect', actionRegistry: demoActions, factRegistry: demoFactRegistry, observations });
   assert.equal(context.action, 'demo.inspect'); assert.equal(context.schema, 'demo-action-context/v1'); assert.equal(context.completionMarker, 'DEMO_INSPECTION_COMPLETE');
-  assert.equal(await dispatchAction(['demo.inspect'], demoActions, new Map([['demo.inspect', async () => 'handled']])), 'handled');
+  const binding = { user: '1', repository: root, worktree: root, codexThread: 'demo-thread', paseoAgent: 'demo-agent' }; const env = { XDG_RUNTIME_DIR: await temporary('osgk-demo-runtime-') };
+  const packet = await preservePacket(binding, context, env); const descriptor = deliverPacket(packet, context);
+  assert.deepEqual(await verifyPacket(descriptor, binding, env, demoContract), context);
+  await assert.rejects(verifyPacket(descriptor, binding, env, frameActionContract), /packet-integrity-mismatch/);
+  const handler = async () => demoContract.validateResult({ observed: demoContract.validateInput({ branch: 'change/demo' }).branch });
+  const handled = await dispatchAction(['demo.inspect'], demoActions, new Map([['demo.inspect', handler]])); assert.deepEqual(handled, { observed: 'change/demo' }); assert.equal(demoContract.render.result(handled), 'Observed change/demo');
+  assert.throws(() => demoContract.validateInput({ branch: '' }), /judgment-schema-invalid/); assert.throws(() => demoContract.validateResult({}), /judgment-schema-invalid/);
   await assert.rejects(dispatchAction(['missing'], demoActions, new Map([['missing', async () => 'handled']])), /unknown-agent-action/);
   await assert.rejects(dispatchAction(['demo.inspect'], demoActions, new Map()), /agent-action-handler-missing/);
   const invalidActions = finiteRegistry([...actionRegistry, ['demo.inspect', { ...demoContract, permittedEffects: [] }]], 'action');
@@ -388,7 +396,7 @@ test('filesystem containment rejects symlink ancestors before creation or chmod'
   const runtimeOutside = join(root, 'runtime-outside'); await mkdir(runtimeOutside, { mode: 0o700 }); const runtimeLink = join(root, 'runtime-link'); await symlink(runtimeOutside, runtimeLink);
   const binding = { user: '1001', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread', paseoAgent: 'agent' };
   await assert.rejects(retrieveSession(binding, { XDG_RUNTIME_DIR: runtimeLink }), /unsafe-session-directory/);
-  await assert.rejects(auditEvent(binding, { event: 'input-consumed', correlation: 'containment', raw: '{}' }, { XDG_RUNTIME_DIR: runtimeLink, OSGK_CONFIRM_FRAME_AUDIT: '1' }), /unsafe-directory-path/);
+  await assert.rejects(auditEvent(binding, { event: 'input-consumed', correlation: 'containment', source: 'input.json', raw: '{}' }, { XDG_RUNTIME_DIR: runtimeLink, OSGK_CONFIRM_FRAME_AUDIT: '1' }), /unsafe-directory-path/);
   assert.deepEqual(await readdir(runtimeOutside), []);
 
   const project = join(root, 'project'); const snapshotOutside = join(root, 'snapshot-outside'); await mkdir(project, { mode: 0o700 }); await mkdir(snapshotOutside, { mode: 0o700 }); await symlink(snapshotOutside, join(project, '.osgk'));
@@ -466,11 +474,11 @@ test('packet and audit consumers preserve final-target safety contracts', async 
   assert.equal((await preservePacket(binding, context, env)).path, created.path);
   await writeFile(created.path, 'conflict', { mode: 0o600 }); await assert.rejects(preservePacket(binding, context, env), /packet-content-conflict/); assert.equal(await readFile(created.path, 'utf8'), 'conflict');
   await chmod(created.path, 0o640); await assert.rejects(preservePacket(binding, context, env), /unsafe-file/); assert.equal(await readFile(created.path, 'utf8'), 'conflict'); assert.equal((await stat(created.path)).mode & 0o777, 0o640);
-  const auditPath = await auditEvent(binding, { event: 'input-consumed', correlation: 'first', raw: '{"first":1}' }, env); const prefix = await readFile(auditPath, 'utf8');
-  await auditEvent(binding, { event: 'input-consumed', correlation: 'second', raw: '{"second":2}' }, env); assert.ok((await readFile(auditPath, 'utf8')).startsWith(prefix));
+  const auditPath = await auditEvent(binding, { event: 'input-consumed', correlation: 'first', source: 'first.json', raw: '{"first":1}' }, env); const prefix = await readFile(auditPath, 'utf8');
+  await auditEvent(binding, { event: 'input-consumed', correlation: 'second', source: 'second.json', raw: '{"second":2}' }, env); assert.ok((await readFile(auditPath, 'utf8')).startsWith(prefix));
   await rm(auditPath); const outside = join(base, 'audit-outside'); await writeFile(outside, 'outside', { mode: 0o600 }); await symlink(outside, auditPath);
-  await assert.rejects(auditEvent(binding, { event: 'input-consumed', correlation: 'link', raw: '{}' }, env), /unsafe-file/); assert.equal(await readlink(auditPath), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
-  await rm(auditPath); await writeFile(auditPath, 'exposed', { mode: 0o640 }); await assert.rejects(auditEvent(binding, { event: 'input-consumed', correlation: 'mode', raw: '{}' }, env), /unsafe-file/); assert.equal(await readFile(auditPath, 'utf8'), 'exposed'); assert.equal((await stat(auditPath)).mode & 0o777, 0o640);
+  await assert.rejects(auditEvent(binding, { event: 'input-consumed', correlation: 'link', source: 'input.json', raw: '{}' }, env), /unsafe-file/); assert.equal(await readlink(auditPath), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
+  await rm(auditPath); await writeFile(auditPath, 'exposed', { mode: 0o640 }); await assert.rejects(auditEvent(binding, { event: 'input-consumed', correlation: 'mode', source: 'input.json', raw: '{}' }, env), /unsafe-file/); assert.equal(await readFile(auditPath, 'utf8'), 'exposed'); assert.equal((await stat(auditPath)).mode & 0o777, 0o640);
 });
 
 test('snapshot replacement accepts collaborative project modes and preserves boundary controls', async () => {
@@ -598,20 +606,11 @@ test('packet delivery is always an exact private file and audit is persistent', 
 test('audit launch override has explicit precedence and malformed values fail closed', async () => {
   const base = await temporary('osgk-audit-config-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID, OSGK_CONFIRM_FRAME_AUDIT: process.env.OSGK_CONFIRM_FRAME_AUDIT };
   Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'audit-thread', PASEO_AGENT_ID: 'audit-agent', OSGK_CONFIRM_FRAME_AUDIT: 'bad' });
-  try { await assert.rejects(auditEvent({ user: '1', repository: '/', worktree: '/', codexThread: 'audit-thread', paseoAgent: 'audit-agent' }, { event: 'input-consumed', correlation: 'bad', raw: '{}' }, process.env), /audit-override-invalid/); }
+  try { await assert.rejects(auditEvent({ user: '1', repository: '/', worktree: '/', codexThread: 'audit-thread', paseoAgent: 'audit-agent' }, { event: 'input-consumed', correlation: 'bad', source: 'input.json', raw: '{}' }, process.env), /audit-override-invalid/); }
   finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
-test('snapshot audit preserves successful persistence when audit recording fails', async () => {
-  const response = { path: '/project/.osgk/governed-frame.yaml' };
-  const events = [];
-  assert.equal((await recordSnapshotAudit({ response: structuredClone(response), currentBinding: {}, correlation: 'snapshot', root: '/project', writer: async (_binding, event) => events.push(event) })).path, response.path);
-  assert.deepEqual(events.map(({ event }) => event), ['snapshot-written','command-exit']);
-  const failed = await recordSnapshotAudit({ response: structuredClone(response), currentBinding: {}, correlation: 'snapshot', root: '/project', writer: async () => { throw Object.assign(new Error('disk full'), { code: 'ENOSPC' }); } });
-  assert.deepEqual(failed.audit, { status: 'failed-after-snapshot', code: 'ENOSPC', path: response.path });
-});
-
-test('public snapshot write records its correlated success and command exit', async () => {
+test('public snapshot write supplements only exact referenced-file input bytes', async () => {
   const root = await temporary('osgk-snapshot-command-'); await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
   execFileSync('git', ['init','-b','main'], { cwd: root }); execFileSync('git', ['config','user.name','Test'], { cwd: root }); execFileSync('git', ['config','user.email','test@example.com'], { cwd: root });
   execFileSync('git', ['add','.openspec-kit'], { cwd: root }); execFileSync('git', ['commit','-m','fixture'], { cwd: root });

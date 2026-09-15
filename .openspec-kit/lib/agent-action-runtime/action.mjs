@@ -116,7 +116,7 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const contractSchemas = await localSchemaClosure(root, contract.schemaPaths);
   const boundSubmission = contract.buildSubmission(loaded.action, contractSchemas);
   const values = { procedure: loaded.action.procedure, action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules, submission: boundSubmission };
-  const order = ['procedure', ...loaded.action.contextOrder, 'submission'];
+  const order = loaded.action.contextOrder;
   const sections = order.map((id) => ({ id, value: values[id] }));
   const digestInput = { action: loaded.action, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
   return { schema: contract.contextSchema, action: loaded.action.id, order, sections, contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };

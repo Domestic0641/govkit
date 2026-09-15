@@ -59,9 +59,10 @@ function targetProject(id) { return ({ observed, change }) => ({
   'plan.progress': observed.apply.value?.progress ? { ...observed.apply.value.progress, state: observed.apply.value.state } : null,
 }[id]); }
 function entry(id, supplier, valueContract, freshness, failure, applicability, projection) {
-  const collector = projection === 'base' ? '.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts' : '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction';
+  const collector = '.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts';
   const [source, limitation] = provenanceContracts[id];
-  return { id, supplier, source, limitation, valueContract, freshnessClass: freshness, failureClass: failure, applicabilityClass: applicability, collector, selector: applicabilityHandlers[applicability], projector: projection === 'base' ? baseProject(id) : targetProject(id), validator: validators[id], provenance: () => ({ supplier, source, limitation }), failureHandler: failureHandlers[failure], freshnessHandler: freshnessHandlers[freshness] };
+  const projector = projection === 'base' ? baseProject(id) : targetProject(id);
+  return { id, supplier, source, limitation, valueContract, freshnessClass: freshness, failureClass: failure, applicabilityClass: applicability, collector, selector: applicabilityHandlers[applicability], projector, collect: async (context) => projector(context), validator: validators[id], provenance: () => ({ supplier, source, limitation }), failureHandler: failureHandlers[failure], freshnessHandler: freshnessHandlers[freshness] };
 }
 export const factRegistry = new Map([
   entry('repository.identity','git','absolute repository-root path string','session-binding','unknown','always','base'),
@@ -80,7 +81,15 @@ export const factRegistry = new Map([
   entry('plan.progress','openspec-apply','structured total complete remaining tasks and state','invocation','unknown','openspec-change','target'),
 ].map((item) => [item.id, item]));
 
-export const supplierImplementations = Object.freeze(Object.fromEntries([...new Set([...factRegistry.values()].map(({ supplier }) => supplier))].map((supplier) => [supplier, [...factRegistry.values()].find((entry) => entry.supplier === supplier).collector])));
+export const supplierImplementations = Object.freeze({
+  git: '.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts',
+  environment: '.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts',
+  caller: '.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts',
+  'osgk-preflight': '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction',
+  openspec: '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction',
+  'openspec-status': '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction',
+  'openspec-apply': '.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction',
+});
 
 export function validateFactDefinition(definition, registry = factRegistry) {
   const registered = registry.get(definition.id);
@@ -105,13 +114,19 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
   return Promise.all(ids.map(async (id) => {
     const definition = definitions.get(id); const registered = validateFactDefinition(definition, registry);
     if (!registered.selector(context) || typeof registered.collect !== 'function') throw new Error(`fact-collector-missing:${id}`);
-    const value = await registered.collect(context); validateFactValue(id, value, registry);
+    let value; let failureResult = null;
+    try { value = await registered.collect(context); validateFactValue(id, value, registry); }
+    catch (error) {
+      if (!context.captureFailures) throw error;
+      value = null; failureResult = registered.failureHandler([{ supplier: registered.supplier, diagnostic: error.code ?? error.message }]);
+    }
     return {
       schema: 'osgk-observation/v1', definition: id, value,
       ...registered.provenance({ definition }),
       freshness: definition.freshness, failure: definition.failure,
       applicability: definition.applicability, observedAt: new Date().toISOString(),
-      dependencies: context.dependencies ?? {},
+      dependencies: context.dependenciesById?.[id] ?? context.dependencies ?? {},
+      ...(failureResult ? { failureResult } : {}),
     };
   }));
 }
@@ -139,11 +154,6 @@ export async function observeFrameFacts(root = process.cwd(), env = process.env,
   const codexThread = env.CODEX_THREAD_ID ?? env.CODEX_THREAD ?? null;
   const paseoAgent = env.PASEO_AGENT_ID ?? env.PASEO_AGENT ?? null;
   const runtime = codexThread && paseoAgent ? { status: 'supported', codexThread, paseoAgent } : { status: 'unsupported', codexThread, paseoAgent };
-  const observedAt = new Date().toISOString();
-  const make = (definition, value, dependencies) => {
-    const contract = definitions.get(definition); if (!contract) throw new Error('unknown-fact-definition');
-    const registered = validateFactDefinition(contract); validateFactValue(definition, value); const provenance = registered.provenance({ definition: contract }); return { schema: 'osgk-observation/v1', definition, value, ...provenance, freshness: contract.freshness, failure: contract.failure, applicability: contract.applicability, observedAt, dependencies };
-  };
   const supplied = {
     'repository.identity': [repository, { repository }],
     'worktree.identity': [worktree, { repository, worktree }],
@@ -154,29 +164,17 @@ export async function observeFrameFacts(root = process.cwd(), env = process.env,
     'session.binding': [{ repository, worktree, codexThread, paseoAgent }, { repository, worktree }],
     'checkpoint.frame': [checkpoint, { repository, head }],
   };
-  return catalog.baseSelection.map((id) => {
-    const definition = definitions.get(id); const registered = validateFactDefinition(definition);
-    if (!registered.selector({ change: null }) || !supplied[id]) throw new Error(`base-fact-supplier-missing:${id}`);
-    return make(id, registered.projector(supplied), supplied[id][1]);
-  });
+  return collectRegisteredFacts({ definitions, ids: catalog.baseSelection, context: { ...supplied, dependenciesById: Object.fromEntries(Object.entries(supplied).map(([id, pair]) => [id, pair[1]])), captureFailures: true } });
 }
 
 export function observationValue(observations, id) { return observations.find(({ definition }) => definition === id)?.value; }
 
 export async function observeTargetFacts(root, change, productionObserver = observeProduction) {
   if (!change) return [];
-  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8')); const observed = productionObserver(change, root); const observedAt = new Date().toISOString();
-  return catalog.facts.filter((definition) => definition.applicability !== 'always' && validateFactDefinition(definition).selector({ change })).map((definition) => {
-    const registered = validateFactDefinition(definition); const value = registered.projector({ observed, change });
-    const supplierResults = { 'osgk-preflight': [observed.preflight], openspec: [observed.status, observed.apply], 'openspec-status': [observed.status], 'openspec-apply': [observed.apply] };
-    const failed = (supplierResults[definition.supplier] ?? []).filter((result) => result && result.status !== 0);
-    let failureResult = failed.length ? registered.failureHandler(failed.map(({ supplier, status, raw }) => ({ supplier, status, diagnostic: raw })).slice(0, 3)) : null;
-    if (!failureResult) {
-      try { validateFactValue(definition.id, value); }
-      catch (error) { failureResult = registered.failureHandler([{ supplier: definition.supplier, status: 0, diagnostic: error.code ?? error.message }]); }
-    }
-    return { schema: 'osgk-observation/v1', definition: definition.id, value: failureResult ? null : value, ...registered.provenance({ definition }), freshness: definition.freshness, failure: definition.failure, applicability: definition.applicability, observedAt, dependencies: { change }, limitation: definition.limitation, ...(failureResult ? { failureResult } : {}) };
-  });
+  const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8')); const observed = productionObserver(change, root);
+  const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
+  const ids = catalog.facts.filter((definition) => definition.applicability !== 'always' && validateFactDefinition(definition).selector({ change })).map(({ id }) => id);
+  return collectRegisteredFacts({ definitions, ids, context: { observed, change, dependencies: { change }, captureFailures: true } });
 }
 
 export function factExecutionTrace(definition) {

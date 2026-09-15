@@ -21,7 +21,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: absolute repository-root path string
 - Supplier: `git`
 - Implementation: `repository.identity`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.validator`
@@ -37,7 +37,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: canonical absolute worktree path string
 - Supplier: `git`
 - Implementation: `worktree.identity`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.worktree.identity.validator`
@@ -53,7 +53,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: branch-name string or null for detached HEAD
 - Supplier: `git`
 - Implementation: `git.branch`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.validator`
@@ -69,7 +69,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: 40-character lowercase hexadecimal commit ID
 - Supplier: `git`
 - Implementation: `git.head`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.head.validator`
@@ -85,7 +85,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: array of Git porcelain-v1 status lines
 - Supplier: `git`
 - Implementation: `git.changes`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.validator`
@@ -101,7 +101,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: status plus nullable Codex-thread and Paseo-agent identifiers
 - Supplier: `environment`
 - Implementation: `runtime.codex-paseo`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.validator`
@@ -117,7 +117,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: repository/worktree and nullable Codex-thread/Paseo-agent object
 - Supplier: `caller`
 - Implementation: `session.binding`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.validator`
@@ -133,7 +133,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: qualified absent status or committed UTF-8 snapshot content
 - Supplier: `git`
 - Implementation: `checkpoint.frame`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.selector:always`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.validator`
@@ -149,7 +149,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: structured OpenSpec version and compatibility status
 - Supplier: `osgk-preflight`
 - Implementation: `openspec.runtime`
-- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.selector:openspec-target`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.runtime.validator`
@@ -165,7 +165,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: structured Doctor health status
 - Supplier: `osgk-preflight`
 - Implementation: `openspec.health`
-- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.selector:openspec-target`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.health.validator`
@@ -181,7 +181,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: selected schema identity and source
 - Supplier: `osgk-preflight`
 - Implementation: `openspec.schema`
-- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.selector:openspec-target`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.openspec.schema.validator`
@@ -197,7 +197,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: matching selected change identity and root
 - Supplier: `openspec`
 - Implementation: `change.identity`
-- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.selector:openspec-change`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.change.identity.validator`
@@ -213,7 +213,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: ordered structured artifact inventory
 - Supplier: `openspec-status`
 - Implementation: `plan.artifacts`
-- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.selector:openspec-change`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.artifacts.validator`
@@ -229,7 +229,7 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - Value contract: structured total complete remaining tasks and state
 - Supplier: `openspec-apply`
 - Implementation: `plan.progress`
-- Collector: `.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectRegisteredFacts`
 - Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.selector:openspec-change`
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.plan.progress.validator`

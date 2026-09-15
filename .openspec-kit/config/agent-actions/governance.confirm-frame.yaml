@@ -19,10 +19,12 @@ rules:
   - governance.owner-overrides
   - governance.clear-communication
 contextOrder:
+  - procedure
   - action
   - prior-record
   - observations
   - canonical-rules
+  - submission
 permittedEffects:
   - session-read
   - session-compare-and-swap
@@ -30,10 +32,15 @@ failureRoute: governance-requalification
 procedure:
   - Interpret the newest owner message already present in the conversation.
   - Before development-frame retrieval, handle an ordinary accepted operation under its own contract and handle no-action input read-only; neither uses this submission.
-  - For BUILD/CHANGE, read the complete bounded Governance procedure supplied here and retrieve the selected skill and only its triggered standards before use.
-  - Read and consider every packet section.
-  - For every frame section submit exactly one retain, replace, or unresolved decision.
+  - Retrieval has already occurred; do not invoke retrieval again because the included Governance text describes the normal entry path.
+  - Read this complete packet, its declared schemas, the selected skill, and only the triggered standards before judgment.
+  - Use observations as current mechanical evidence only; compare the prior record historically and do not treat either as permission.
+  - Apply every canonical rule to the newest owner message and the current target.
+  - Submit one complete judgment through standard input or one named file using the submission schemas and exactly one retain, replace, or unresolved decision for every frame section.
+  - Retain only with a current applicability reason; replace with the complete section; use unresolved when necessary meaning cannot be qualified.
   - Stop consequential work when unresolved meaning can affect permission, scope, route, or safety.
+  - On an uncertain response recover the accepted revision or replay the identical judgment; do not apply an accepted judgment twice.
+  - Render the returned header before substantive content and render control return from the resulting frame plus fresh observations and the actual disposition.
 frameSections:
   - target
   - currentAction

@@ -158,6 +158,14 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
   }
 });
 
+test('checkpoint guidance preserves reliance and permits only qualified coherent successors', async () => {
+  const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  assert.match(operations, /Narrating a provisional hash before substantive review is[\s\S]{0,20}not reliance/u);
+  assert.match(operations, /Substantive review using it as a baseline or result/u); assert.match(operations, /identity immutable/u);
+  assert.match(operations, /separately qualified remaining correction batch in the next explicitly linked successor/u);
+  assert.match(operations, /Do not create a commit per\s+finding/u);
+});
+
 test('a disposable remote proves integrated-base publication and eligible topic cleanup', async () => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-publication-'));
   const remote = join(root, 'remote.git');

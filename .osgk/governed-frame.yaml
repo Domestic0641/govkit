@@ -5,6 +5,14 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/plan-review.md"
   - action: "change-execute"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
+  - action: "change-review"
+    path: "openspec/changes/confirm-governed-frame/findings.md"
+  - action: "change-update"
+    path: "openspec/changes/confirm-governed-frame/specs/governed-review/spec.md"
+  - action: "plan-review"
+    path: "openspec/changes/confirm-governed-frame/plan-review.md"
+  - action: "change-execute"
+    path: "openspec/changes/confirm-governed-frame/evidence.md"
   - action: "change-execute"
     path: "openspec/changes/confirm-governed-frame/evidence.md"
   - action: "change-execute"
@@ -49,7 +57,7 @@ contributionRecords:
     path: "openspec/changes/confirm-governed-frame/evidence.md"
 frame:
   authority:
-    permission: "bounded-mutation"
+    permission: "none"
     provenance:
       - "owner-supplied XCR external review of 7f6828208f27171176fbdcd96a8fc70a2572a512"
       - "owner direction: authorize plan update. then pause for execution authorityy."
@@ -69,13 +77,13 @@ frame:
       - "owner direction: Execute"
       - "owner-supplied EGR external review of ceff857ff3dc67d1eb6ec442f1fb2237c5105c07"
       - "owner direction: Approve"
+      - "owner direction: execute confirm-governed-frame"
+      - "automatic handoff from Change Execute to Change Review"
     scope:
-      - "EGR-01 through EGR-03 plan correction for registered action dispatch, governed-record validation, harness-first observability, affected tasks, evidence, and checkpoint snapshot"
-    sequence:
-      - action: "change-review"
-        retainedGate: true
+      - "review records and checkpoint snapshot only; Human Acceptance requires explicit owner decision"
+    sequence: []
   currentAction:
-    id: "change-execute"
+    id: "change-review"
     status: "complete"
   relationships:
     - identity: "roadmaps/cli-agent-actions#item-1"
@@ -106,7 +114,7 @@ frame:
       - kind: "source-review"
         value: "6725ca91711a32ae964d7bff92c4c5b789dda5da"
       - kind: "branch"
-        value: "change/confirm-governed-frame"
+        value: "review/confirm-governed-frame-f01-f50-closeout"
       - kind: "openspec-runtime"
         value: "@fission-ai/openspec@1.8.0"
       - kind: "governance-safety"
@@ -119,4 +127,6 @@ frame:
         value: "d2e9b2d5a2491c112a77bf372eb84e8f750b660a"
       - kind: "source-review"
         value: "602a89c7dad3028a250a6dc39a3ed811bcc6d375"
+      - kind: "reviewed-plan"
+        value: "9d8622257d3d9cca22cfad4109faf29bdffe2cd4"
 schema: "osgk-governed-frame-snapshot/v1"

@@ -4,6 +4,22 @@ The first supported agent action carries a qualified governed frame between
 ordinary responses without parsing prior footers. It is agent-invoked: it does
 not install a hook, watch host messages, or make stored state authoritative.
 
+## Owner and agent journey
+
+The practical boundary is simple: ordinary operations and no-action questions
+stay outside this development-frame mechanism. For BUILD/CHANGE, the agent
+retrieves one private packet, reads every byte and declared schema, makes one
+semantic judgment, submits it once, and places the returned `Governed Frame`
+display before substantive content. At control return it renders the footer
+from the resulting frame, fresh observations, and the actual disposition.
+
+Retrieval has already happened when the agent reads the packet. The Governance
+text inside the packet explains the normal entry rule; it is not an instruction
+to retrieve a second packet. The YAML action definition owns the complete fixed
+section order: `procedure`, `action`, `prior-record`, `observations`,
+`canonical-rules`, and `submission`. Omitting, duplicating, or reordering a
+section changes packet identity and prevents submission.
+
 First classify the newest input. Questions, feedback, and accepted operations
 that propose no development action exit through their existing contract; they
 do not retrieve or submit a development frame. For BUILD/CHANGE, when the
@@ -178,9 +194,43 @@ Adding an action can reuse existing rules or register a reviewed finite rule
 set; YAML cannot introduce executable code.
 
 All actions use the same structured input and result channel. File or standard
-input bytes are read once, optionally recorded when the narrow audit gap is
-enabled, and then parsed. Every packet descriptor names its action so a result
+input bytes are read once and then parsed. When the narrow audit gap is enabled,
+only bytes read from a named input file are copied to the private supplement;
+standard-input bytes remain in the harness exchange and are not duplicated.
+Every packet descriptor names its action so a result
 cannot be submitted to a different action accidentally.
+
+## Maintainer field and schema map
+
+Packet fields have one owner and one job. `action` comes from the readable YAML
+definition and selects the finite contract. `prior-record` is historical session
+state; it can support a retain decision but never grants permission.
+`observations` are freshly collected mechanical facts with provenance,
+freshness, applicability, and typed failure behavior. `canonical-rules` are
+verified slices of Governance. `submission` is built by the registered action
+contract and identifies the input/result schema closure. The agent produces the
+judgment; the runtime validates it, performs compare-and-swap persistence, and
+derives the result display. Missing fields fail closed before state changes.
+
+The ten public schemas divide responsibility as follows:
+
+- `authority` owns permission, scope, the prospective sequence, and provenance.
+- `compatibility` projects lifecycle gate, phase, mode, trusted checkpoint, and the sequence copied from authority for current consumers.
+- `confirmation-result` records the agent-determined outcome and resulting frame bound to one packet digest and source revision.
+- `governed-frame` groups target, current action, authority, relationships, and validity.
+- `judgment` validates the agent's complete retain/replace/unresolved decision and session disposition.
+- `observation` records one mechanical fact, source, limitation, dependencies, and typed failure.
+- `record` is the private revisioned session envelope tying binding, frame, observations, result, compatibility, and status together.
+- `relationship` distinguishes qualified, absent, and unknown links.
+- `session-status` owns outstanding decisions, blockers, recommended next action, and control-return reason; these are not another authority source.
+- `validity` names dependencies whose change requires reconsideration.
+
+Observed HEAD answers what Git shows now; `trustedCheckpoint` records the
+checkpoint the agent qualified. A prior record is historical evidence, not
+present permission. Authority's sequence names prospective authorized actions;
+`currentAction` names the one active or candidate action; `controlReturnReason`
+explains why the current response ends. Keeping those meanings separate prevents
+a branch, task count, prior record, or rendered footer from activating work.
 
 Governed records are the reusable commit-bound record mechanism. An action
 declares a repository-relative path, schema and validator. The shared writer
