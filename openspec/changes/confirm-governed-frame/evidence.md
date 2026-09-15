@@ -3199,3 +3199,64 @@ claims are supported within tested conditions. Live restored-path usefulness,
 client placement, burden reduction, owner inspection and Pi production support
 remain outside automated proof. HA1–HA3 therefore remain pending explicit owner
 observation and acceptance.
+
+## External F01–F50 closeout review evidence — 2026-09-15
+
+### Provenance, applicability, and limitations
+
+The owner supplied an External Governed Work Packet produced as owner-operated
+external Stage 1 for `osgk-change-review`. It identifies repository
+`Domestic0641/openspec-governance-kit`, remote ref
+`review/confirm-governed-frame-f01-f50-closeout`, inspected checkpoint
+`3930244db2ad5b069bdf6bbca2bb6daa68fb3d3f`, and reviewed-plan comparison
+checkpoint `9d8622257d3d9cca22cfad4109faf29bdffe2cd4`.
+
+Local Preflight found the current worktree clean on the named branch at the
+exact inspected checkpoint, with the same plan comparison checkpoint. OpenSpec
+1.8.0 compatibility and Doctor health passed; Status reported all four
+artifacts complete and Apply reported 98/98 tasks. The packet's stated limits
+remain: the external reviewer did not run local suites, inspect private session
+history, independently corroborate recorded CI, perform Human Acceptance, or
+review Pi-through-Paseo production support.
+
+### Local checks and observations
+
+The presiding review inspected `facts.mjs`, the disposable action test, the
+generated fact reference, the runtime guide, tasks 17.2 and 17.7, ER-12, and
+the current journey evidence. `factRegistry` gives production facts a
+`collect` function that projects caller-supplied context, while
+`observeFrameFacts()` performs the actual base source operations and supplies
+the private pair shape. The disposable proof calls
+`collectRegisteredFacts()` only for `demo.branch`. This supports EXT-01.
+
+The current journey evidence states that retrieve was not invoked, no current
+descriptor or packet was generated, and the remaining path is a diagnostic
+projection. The guide's illustrative submission does not replace an observed
+candidate journey. This supports EXT-02.
+
+No contradictory local drift or evidence was found. The review therefore
+accepts both findings as implementation/evidence defects under unchanged
+protected meaning. No broad test rerun was needed to establish the two
+counterexamples; the prior passing results remain useful only within their
+actual coverage.
+
+### Source-preservation result
+
+The normal owning records preserve the external packet's two findings,
+mechanisms, consequences, minimum corrections, rejected overbuild,
+limitations, unchanged roadmap assessment, and local Stage 2 dispositions.
+That material is sufficient for the bounded correction and foreseeable review
+reuse, so no separate packet copy or transcript archive is required. The
+source remains the owner-supplied External Governed Work Packet bound to
+checkpoint `3930244db2ad5b069bdf6bbca2bb6daa68fb3d3f` in this review
+conversation.
+
+### Review result
+
+External Stage 1 result `FAIL` is accepted. The earlier assertion that no
+material delivery finding remains and that HA1–HA3 are technically ready is
+superseded for the current checkpoint. Tasks 17.2 and 17.6–17.8 plus dependent
+AE and documentation claims require one bounded correction; all unrelated
+evidence is preserved within its stated basis. No Human Acceptance,
+confirmed-frame restoration, completion, archive, publication, roadmap
+advance, release, or deployment is inferred.

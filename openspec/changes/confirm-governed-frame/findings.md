@@ -2324,3 +2324,74 @@ Stage 2 result: technically stable and ready to present HA1–HA3. This review
 does not infer owner acceptance, restored confirmed-frame use, production
 readiness, completion, archive, publication or later roadmap authorization.
 Full-governance remains controlling.
+
+## External F01–F50 closeout review disposition — 2026-09-15
+
+Human review entry supplied an owner-operated external Stage 1 packet for the
+published delivery checkpoint `3930244d`, compared with reviewed-plan
+checkpoint `9d862225`. Local Preflight verified the same repository, clean
+branch, checkpoint, complete OpenSpec artifacts, 98/98 reported tasks, and the
+packet's two material counterexamples. The packet is external advisory work,
+not an internally isolated reviewer run or correction authority.
+
+### EXT-01 — finite reusable fact collection remains incomplete
+
+**Disposition:** accept; blocking now; local correction; no roadmap change.
+
+The implementation still obtains existing Git, environment, caller, and
+checkpoint values in `observeFrameFacts()` before
+`collectRegisteredFacts()` projects and validates them. A caller using the
+nominal shared collector for `git.branch` must supply the internal
+`context['git.branch'][0]` shape. The disposable action selects only
+`demo.branch`, so its passing proof does not combine a real existing fact and a
+newly registered fact through one supported selected-fact route. This
+contradicts the stronger existing task 17.2 and ER-19 collection contract and
+invalidates the corresponding completion and documentation claims.
+
+The minimum correction is one self-contained selected-fact collection API that
+can obtain an existing fact and a newly registered fact together. Shared and
+memoized Git/OpenSpec source work remains permitted. Add the discriminating
+existing-plus-new fixture with independently derived Git expectation, and
+align the generated fact trace and runtime guide's supplier, collector, and
+projector terminology. No plugin engine, executable YAML, dependency language,
+or additional shipped action is indicated.
+
+### EXT-02 — the complete current journey is not observed
+
+**Disposition:** accept; blocking now; local correction; no roadmap change.
+
+The evidence explicitly says the candidate retrieve command was not invoked,
+no current descriptor or packet was generated, and the normal path is a
+diagnostic projection with placeholder guidance. That is truthful safety
+fallback evidence, but it does not satisfy task 17.7 or ER-12's required
+actual chronological candidate journey. Exact-text documentation checks cannot
+establish command execution, packet and schema receipt, submitted judgment,
+result, rendering, recovery, checkpoint/blob association, or client placement.
+
+The minimum correction is one bounded diagnostic use of the actual supported
+Codex-through-Paseo candidate under direct trusted full-Governance supervision,
+with candidate output treated only as diagnostic. Preserve the actual
+descriptor, packet, required reads, judgment, submission/result, diagnostic
+header, separately authorized checkpoint/blob evidence, fresh footer,
+retry/recovery case, and safely observable client placement. Label generated,
+diagnostic, client-observed, and owner-accepted evidence separately. If the
+real journey exposes a deterministic implementation defect, correct it within
+the same Execute return; if the supported client cannot provide a required
+observation, record that blocker rather than a projected pass.
+
+### Stage 2 route
+
+Both findings preserve the approved objective, architecture, requirements,
+roadmap sequence, full-governance safety, immutable reviewed checkpoints, and
+Human Acceptance boundary. They reopen only the directly affected task 17.2
+and 17.6–17.8 completion claims and dependent AE/documentation evidence;
+unaffected packet-contract, CAS/session, audit, filesystem, YAML ordering,
+checkpoint, packaging, and prior test evidence remains reusable within its
+recorded limits.
+
+The delivery is not technically ready for HA1–HA3. This human review entry
+authorizes review records and checkpointing only, not implementation. The next
+eligible action is an owner-invoked `osgk-change-execute` correction covering
+the two accepted findings, followed by bounded Change Review. Human
+Acceptance, confirmed-frame restoration, completion/archive, publication,
+roadmap advancement, release, and deployment remain closed.
