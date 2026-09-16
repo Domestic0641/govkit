@@ -1,11 +1,23 @@
 import { createHash } from 'node:crypto';
 import { factValueIsFresh } from './facts.mjs';
-import { fenced, mappedObservations, resolveInstructionTemplate } from './template.mjs';
+import { fenced, resolveInstructionTemplate } from './template.mjs';
 
 function digest(value) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 function stableObservation({ observedAt, ...observation }) { return observation; }
 function same(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
 function failureKind(observation) { return observation?.failureResult?.kind ?? null; }
+function compactFact(observation) { return observation?.failureResult ? { failure: observation.failureResult } : { value: observation?.value ?? null }; }
+function factPairs(priorRecord, observations, selected = []) {
+  return selected.map((definition) => {
+    const previous = priorRecord?.observations?.find((item) => item.definition === definition);
+    const current = observations.find((item) => item.definition === definition);
+    return { definition, previous: compactFact(previous), current: compactFact(current), limitation: current?.limitation ?? previous?.limitation ?? 'No declared limitation available.' };
+  });
+}
+function renderFactPairs(pairs, mappings, anchor) {
+  const selected = mappings.filter((mapping) => mapping.anchor === anchor).map((mapping) => pairs.find((pair) => pair.definition === mapping.id)).filter(Boolean);
+  return selected.length ? selected.map((pair) => `### \`${pair.definition}\`\n\n${fenced({ previous: pair.previous, current: pair.current })}\n\nUse: ${pair.limitation}`).join('\n\n') : '_No applicable selected facts._';
+}
 
 export function observationSetDigest(observations) {
   return digest([...observations].map(stableObservation).sort((left, right) => left.definition.localeCompare(right.definition)));
@@ -63,7 +75,7 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
     bindingDigest: bindingDigest(binding), bindingStatus: blockers.includes('session-binding-mismatch') ? 'mismatch' : 'matched',
     qualificationDigest, observationSetDigest: observationSetDigest(observations),
     previousFrame: priorRecord?.frame ?? null,
-    keyFacts: observations.filter(({ definition }) => instructionContract?.stage1Facts.includes(definition)).map(stableObservation),
+    keyFacts: factPairs(priorRecord, observations, instructionContract?.stage1Facts),
     ...comparison,
     inheritanceAvailable: blockers.length === 0,
     blockers,
@@ -79,7 +91,7 @@ export function renderInheritanceCheck(check, instructionContract) {
     const deltas = check.deltas.length ? check.deltas.map((delta) => `### \`${delta.definition}\` — ${delta.kind}\n\n${fenced(Object.fromEntries(Object.entries(delta).filter(([key]) => !['definition','kind'].includes(key))))}`).join('\n\n') : '_No mechanical observation deltas._';
     return resolveInstructionTemplate(instructionContract.templates.stage1, {
       'previous-frame': `## Complete previous frame\n\n${fenced(check.previousFrame)}`,
-      'inheritance-evidence': `## Compact factual basis\n\n${mappedObservations(check.keyFacts, instructionContract.factMappings, 'target-evidence')}\n\n${mappedObservations(check.keyFacts, instructionContract.factMappings, 'action-evidence')}\n\n${mappedObservations(check.keyFacts, instructionContract.factMappings, 'authority-context')}`,
+      'inheritance-evidence': `## Compact prior/current factual basis\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'target-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'action-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'authority-context')}`,
       deltas: `## Deltas\n\n${deltas}`,
       'inheritance-guidance': '## Fact-use guidance\n\nEach fact states its limitation. Facts may support applicability, identity, freshness, or contradiction checks; no fact grants permission or decides semantic inheritance.',
       'output-contract': `## Exact output\n\nReturn a structured decision containing \`decision\`, \`sourceRevision\`, \`compactDigest\`, \`observationSetDigest\`, \`bindingDigest\`, and a nonempty \`rationale\`.\n\nNext command: \`${check.decision.command}\``,

@@ -2783,3 +2783,37 @@ archive, publication, release, deployment or Item 2.
 CR20-01 protected plan correction and `Change Update -> Plan Review` sequence.
 The approval authorizes planning and its review only; all later effects listed
 above remain unauthorized.
+
+## Review Finding CR20-02 — Stage 1 omits the prior selected fact basis
+
+**Source and checkpoint:** automatic bounded Change Review Stage 1 of delivery
+checkpoint `91933bcca4f11b1ae5beb7efb7b59ac17bfaf6ce`, against stable reviewed
+plan checkpoint `d054db5b37098a201e8218daff28fc241d5cc40e`.
+
+**Evidence:** `buildInheritanceCheck()` selects current observations into
+`keyFacts`, and `renderInheritanceCheck()` renders those current values. It
+does not select or render the matching observations from the accepted record.
+The complete prior semantic frame is present, but that is not the reviewed
+compact prior/current factual basis.
+
+**Assessment and disposition:** blocking implementation omission. The accepted
+Task 20.2 and reviewed design require key prior and current facts so the agent
+can assess continuity without reconstructing the earlier evidence. Pairing the
+five YAML-selected current facts with their accepted predecessors is the
+smallest faithful correction. It changes no protected plan, roadmap, authority,
+supplier, state, packet, safety, or acceptance meaning.
+
+**Route and proof:** the original Execute direction covers this exact within-
+plan correction. Return only the Stage 1 fact projection, renderer, public
+schema and focused tests to Change Execute, then automatically return to this
+originating bounded review. Repeat focused runtime, representation, size,
+strict OpenSpec and whitespace checks. Preserve the 153/153 shared-runtime run
+because the correction does not change the loader or packet runtime. HA1–HA3
+remain pending.
+
+**Resolution:** the bounded Execute correction now projects each selected fact
+as one compact `{ previous, current }` pair with its declared limitation. A new
+focused check changes the accepted branch value independently of the current
+value, verifies both appear in the structured and Markdown forms, and preserves
+the 5,390-byte Stage 1 ceiling. Focused runtime verification passes 49/49;
+strict OpenSpec and whitespace checks pass. CR20-02 returns to bounded review.

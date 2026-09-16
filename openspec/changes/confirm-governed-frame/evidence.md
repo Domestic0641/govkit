@@ -3783,3 +3783,28 @@ checks were rerun. HA1–HA3 remain pending and are not inferred. The rewritten
 runtime guide and HA journey preserve the required identifiers, commands,
 safeguards, recovery limits, evidence classes, and owner decisions; no protected
 meaning was changed or left unresolved.
+
+### Automatic bounded review return CR20-02
+
+Preflight fixed delivery checkpoint `91933bcc` against reviewed-plan checkpoint
+`d054db5b`. The worktree was clean, OpenSpec 1.8.0 and Doctor were healthy,
+all planning artifacts and 122/122 tasks were complete, and the 16-path scope
+was reconstructable. Coverage was bounded and context-integrated because the
+change affected only the reviewed instruction correction and its dependent
+proof.
+
+Stage 1 confirmed the Stage 2 ordering, finite anchors and mappings, categorical
+entry, packet identity, recovery boundaries, documentation, and tests. It found
+CR20-02: Stage 1 rendered current selected facts but not their accepted prior
+counterparts, contrary to the reviewed compact prior/current factual-basis
+contract. Stage 2 accepts this as an implementation-only omission within the
+existing Execute authority. The focused Stage 1 projection, schema, renderer,
+and tests return to Execute; protected plan and roadmap meaning stay unchanged.
+
+The bounded correction pairs all five YAML-selected facts with their accepted
+prior and current value or typed failure, without carrying full observation
+metadata into Stage 1. Focused runtime verification passes 49/49, including an
+independent prior/current divergence and the 5,390-byte ceiling. Strict
+OpenSpec validation and `git diff --check` pass. The correction does not touch
+the loader or Stage 2 packet runtime, so the earlier 153/153 full deterministic
+result remains applicable within its recorded conditions.

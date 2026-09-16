@@ -811,6 +811,22 @@ test('compact structured and Markdown views carry the same decision values', asy
   assert.doesNotMatch(markdown, /"procedure"|"canonicalRules"/);
 });
 
+test('Stage 1 pairs the accepted and current selected fact basis', async () => {
+  const current = await observeFrameFacts(resolve('.'), { ...process.env, CODEX_THREAD_ID: 'pair-thread', PASEO_AGENT_ID: 'pair-agent' });
+  const binding = { user: process.getuid ? String(process.getuid()) : process.env.USER, ...current.find(({ definition }) => definition === 'session.binding').value };
+  const context = await assembleContext({ root: resolve('.'), observations: current });
+  const priorObservations = current.map((observation) => observation.definition === 'git.branch' ? { ...observation, value: 'change/previous' } : observation);
+  const prior = { revision: 1, binding, frame: frame(), observations: priorObservations, qualificationDigest: context.qualificationDigest };
+  const check = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'candidate', qualificationDigest: context.qualificationDigest, instructionContract: context.instructionContract });
+  const branch = check.keyFacts.find(({ definition }) => definition === 'git.branch');
+  assert.deepEqual(branch.previous, { value: 'change/previous' });
+  assert.deepEqual(branch.current, { value: 'change/confirm-governed-frame' });
+  const markdown = renderInheritanceCheck(check, context.instructionContract);
+  assert.match(markdown, /Compact prior\/current factual basis/u);
+  assert.match(markdown, /"previous"[\s\S]*change\/previous[\s\S]*"current"[\s\S]*change\/confirm-governed-frame/u);
+  assert.ok(Buffer.byteLength(markdown) <= 5390);
+});
+
 test('reasoning-shaped templates keep semantic owner judgment and finite anchors', async () => {
   const loaded = await loadAction(resolve('.'));
   assert.match(loaded.templates.stage1.text, /newest owner message/u);

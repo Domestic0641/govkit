@@ -6,7 +6,7 @@ frame:
         retainedGate: true
     provenance:
       - "automatic Change Execute handoff"
-      - "Tasks 20.1-20.8 delivery from reviewed-plan checkpoint d054db5b37098a201e8218daff28fc241d5cc40e"
+      - "Tasks 20.1-20.8 delivery and CR20-02 correction from reviewed-plan checkpoint d054db5b37098a201e8218daff28fc241d5cc40e"
     scope:
       - "Change Review findings and evidence for Tasks 20.1-20.8"
   currentAction:
