@@ -66,3 +66,20 @@ strict validation passed after the evidence stop. Apply reported 1 of 29 tasks
 complete. Review established no stable-plan return because the complete Paseo
 identity remains unavailable and the overlapping lineage remains active and
 dirty.
+
+## Runtime repair and client identity
+
+After explicit owner authorization, the supported Paseo restart replaced the
+running daemon without changing repository state. Fresh status reported CLI
+`0.8.0`, daemon `0.8.0`, a reachable relay, and the existing workspaces
+preserved. The owner supplied iOS app version `0.8.0` and directed that the
+first compatibility test use iOS. No stateful smoke interaction has yet run;
+these facts qualify only the corrected observation's requested tuple.
+
+## iOS-first correction validation
+
+The corrected plan retains eight delta operations and every previously
+accepted scenario in its four modified requirements. Strict validation passes.
+The first requested compatibility tuple is now CLI `0.8.0`, daemon `0.8.0`,
+and iOS `0.8.0`; the record makes no Desktop compatibility claim. This is plan
+validation only, not evidence that the stateful iOS observation passed.

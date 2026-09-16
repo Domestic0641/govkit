@@ -61,3 +61,37 @@
   overlapping change has one stable checkpoint and either a complete managed
   Desktop identity is available for the reviewed observation or the owner
   chooses the exact compatibility outcome that Change Update should plan.
+
+## Owner direction: test first on iOS
+
+- **Source:** The owner reported use of both Desktop and iOS, supplied iOS
+  version `0.8.0`, and directed, “Let’s test first on iOS.”
+- **Disposition:** `accept`; protected-plan correction within this change.
+  The first no-retry observation uses the exact CLI `0.8.0`, daemon `0.8.0`,
+  and iOS `0.8.0` tuple. Desktop remains a separate later compatibility
+  surface and receives no support claim from the iOS result.
+- **Preserved meaning:** Compatibility remains evidence-backed and
+  fail-closed per active client; all required owner interaction, provider,
+  workspace, archive, and history capabilities still require real-use proof.
+- **Route:** Change Update, then bounded Plan Review before the iOS smoke
+  observation resumes.
+
+## Bounded Plan Review return: iOS-first compatibility
+
+- **Preflight:** Automatic return from correction checkpoint
+  `c9c7e382c3851debf744851d459149f6b970213a`; `bounded` coverage and
+  context-integrated Verification.
+- **Result:** The correction is stable. It changes only the first client and
+  observation order: iOS `0.8.0` is tested first with CLI and daemon `0.8.0`.
+  Desktop remains a separately qualified client and receives no inferred
+  support from an iOS result.
+- **Safeguards:** Exact identity, no retry, real owner interaction, canonical
+  workspace verification, old-process stop, archive, retained history, and
+  fail-closed unsupported-client behavior remain required. No implementation
+  or smoke interaction occurred during Update or Review.
+- **Validation:** OpenSpec 1.8.0 compatibility preflight, Status, Apply,
+  eight-operation delta inventory, direct scenario preservation, strict
+  validation, and `git diff --check` pass. `skip_specs` remains absent because
+  accepted behavior changes.
+- **Route:** Resume Change Execute at task 2.1 under the existing execution
+  authority and run the one no-retry iOS observation.
