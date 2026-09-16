@@ -88,9 +88,9 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, the presiding reviewer passes canonical
-Paseo workspace admission. Internal isolated Stage 1 remains checkout-free; only a
-true external route uses separately authorized remote publication.
+When Paseo is the active outer harness, the presiding reviewer applies canonical
+[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission).
+Internal isolated Stage 1 remains checkout-free.
 
 Before deciding stability, challenge material evidence against that shared
 standard: actual source inspection and claim fit, provenance and

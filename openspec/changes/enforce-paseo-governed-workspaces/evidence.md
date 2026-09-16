@@ -675,3 +675,26 @@ as `unverified` because Paseo does not expose a reliable effective comparison
 base. Workspace admission nevertheless returned `admitted-here` for
 `wks_972868e2da6029f9`. This is the intended separation between authoritative
 Git evidence and nonblocking presentation evidence.
+
+## Automated Evidence 9: compatibility warnings and shared writing
+
+Status: `supported within tested conditions`.
+
+The existing `governed-publication-policy` family passes 27/27. It proves that
+newer, older, different-client, and missing version identities warn without
+blocking when required capabilities pass, while concrete incompatible evidence
+still blocks. It also verifies that each lifecycle skill links to the shared
+admission owner, retains its unique phase trigger, and does not repeat the
+comparison-base, panel, or version-baseline algorithm.
+
+The full repository suite passes 134/134. Strict OpenSpec validation, Node
+syntax checks, and `git diff --check` pass. The attempted standalone
+`scripts/check-doc-links.mjs` and `scripts/check-distribution.mjs` commands were
+not applicable because those files do not exist; their repository coverage is
+included in the passing test inventory.
+
+The documentation rewrite covers the exact reader surfaces requested by the
+owner: one README orientation sentence, one canonical shared admission rule,
+thin lifecycle consumers, and an owner-facing lineage guide organized under
+short headings and lists. No comparison-base, workspace safety, provider,
+archive, or presentation-evidence safeguard was removed.

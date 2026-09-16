@@ -57,3 +57,10 @@
 - [x] 9.2 Preserve existing workspaces, reconstruct missing workspaces only through supported `checkout-branch`, and independently verify branch, required checkpoint, qualified comparison ref, and the Git relationship without mutating Paseo metadata or making its panel an admission gate.
 - [x] 9.3 Derive the cumulative file diff and complete cumulative commit list from one computed merge-base SHA, and record an unverifiable or misleading Paseo Changes/Commits panel only as unverified presentation evidence.
 - [x] 9.4 Extend the existing `governed-publication-policy` family for independent and dependency bases, existing and reconstructed workspaces, an older same-named remote topic branch, shared merge-base derivation, panel-evidence limits, and prohibited branch/history/Paseo/state mutations; rerun only invalidated evidence plus required broader validation.
+
+## 10. Simplify compatibility and reader guidance
+
+- [x] 10.1 Treat Paseo version and client differences from the tested `0.8.0` iOS baseline as warnings, assume compatibility when required capabilities pass, and block only on concrete incompatible evidence.
+- [x] 10.2 Keep the complete admission algorithm in the shared harness rule and reduce lifecycle consumers to their phase-specific trigger or consequence.
+- [x] 10.3 Reduce the general README to one Paseo orientation sentence and reorganize the governed-lineage guide into plain owner-facing sections and lists.
+- [x] 10.4 Extend the existing test family for upgraded, older, different-client, missing-version, and known-incompatible cases; rerun focused and full validation.

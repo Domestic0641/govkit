@@ -12,7 +12,7 @@ When Paseo is the active outer harness, governed changes can still begin or resu
 - Carry one separately qualified comparison base, using the published default ref for an independent change or the qualified prerequisite ref for a dependent change. Verify cumulative files and commits from one Git merge base even when Paseo cannot expose or preserve the same comparison base.
 - Keep internal isolated Stage 1 checkout-free through the existing sanctioned frozen-packet harness mechanism. Use exact verified remote publication only for genuinely cross-machine or owner-operated external review.
 - Archive the Paseo workspace after verified integration and existing cleanup guards pass, while retaining unsafe or recovery-bearing state with an exact reason.
-- Add provider-neutral installed-version checks, evidence-derived client-specific Paseo compatibility tuples beginning with CLI/daemon/iOS, an observed owner-facing replacement-tab feasibility gate, later Desktop qualification, and real Codex-through-Paseo and Pi-through-Paseo acceptance journeys in a bounded disposable project.
+- Add provider-neutral compatibility observations, a tested CLI/daemon/iOS baseline that warns rather than blocks on version differences, an observed owner-facing replacement-tab feasibility gate, and real Codex-through-Paseo and Pi-through-Paseo acceptance journeys in a bounded disposable project.
 - Adopt and disposition the archived [continue-in-existing-qualified-worktree](../../../improvements/archive/2026-09-16-continue-in-existing-qualified-worktree/improvement.md) and [make-pi-paseo-resumption-bind-established-change-worktrees](../../../improvements/archive/2026-09-16-make-pi-paseo-resumption-bind-established-change-worktrees/improvement.md) packets. Use [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md) as supporting evidence while leaving it active for native-harness, cross-platform, and broader restoration scope this change does not deliver.
 
 ## Capabilities
@@ -57,7 +57,7 @@ Tests prove Update, Execute, presiding reviews, and Complete reuse the single qu
 
 ### Automated Evidence 4: Provider placement
 
-Supported installed-version tests prove admission accepts only an evidence-backed tuple for the active client with all required capabilities, beginning with CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`; both Codex and Pi start with the canonical workspace as their actual process directory; and command-only rebinding, missing capabilities, untested clients, and incompatible component combinations are rejected. An iOS pass does not certify Desktop compatibility.
+Installed-version tests prove version or client differences produce warnings while observed required capabilities permit admission; concrete incompatible evidence and missing capabilities still block. They also prove Codex and Pi start with the canonical workspace as their actual process directory and command-only rebinding is rejected. CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0` remain the tested baseline rather than a version gate.
 
 ### Automated Evidence 5: Review isolation
 
@@ -93,7 +93,7 @@ In the same bounded disposable project, resume an established change from the wr
 
 Complete the disposable journey, confirm Paseo archives the eligible workspace and releases its owned worktree while retaining supported session/history access, and confirm reopening history grants no governance authority.
 
-The implementation records exact commands, the requested and observed CLI/daemon/client tuple, capability results, checkpoints, workspace identifiers, observed results, and cleanup outcomes for each applicable label. The first observation uses the iOS `0.8.0` client with CLI and daemon `0.8.0`. Each supported client tuple is exact; a minimum or range may be declared only from evidence for the oldest passing compatible tuple and every required cross-component interaction. Desktop remains unsupported until its own identity and equivalent required interactions pass. A failed or unavailable real-provider journey blocks acceptance unless the plan is explicitly updated and re-reviewed; a mocked journey is not a substitute.
+The implementation records exact commands, observed CLI/daemon/client identities, capability results, checkpoints, workspace identifiers, observed results, and cleanup outcomes for each applicable label. The first observation uses the iOS `0.8.0` client with CLI and daemon `0.8.0`; those values remain the tested baseline. Other versions or clients warn but do not block when required capabilities pass and no concrete incompatibility is known. A failed or unavailable real-provider journey blocks acceptance unless the plan is explicitly updated and re-reviewed; a mocked journey is not a substitute.
 
 ## Confirmed Outcome and Authority
 

@@ -73,16 +73,9 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, pass canonical workspace admission and
-reuse the exact established workspace. Reconstruct a missing workspace only
-with `checkout-branch`; never create an update-specific lineage.
-Supply the already-qualified default or prerequisite ref as
-`--comparison-base` and independently verify its Git relationship after
-reconstruction. An unverifiable Paseo comparison panel does not fail an
-otherwise correct admission.
-When admission selects reconstruction or replacement, invoke its `--apply`
-boundary and require verified workspace, provider, branch, and checkpoint
-postconditions. Pass explicit `openai-codex/gpt-5.6-sol` for Pi.
+When Paseo is the active outer harness, apply canonical
+[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
+and reuse or reconstruct the established change workspace.
 
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected existing

@@ -179,10 +179,25 @@ test('Paseo admission preserves native routes and selects deterministic workspac
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ readOnlyRemote: true })).outcome, 'read-only-remote');
 });
 
-test('Paseo admission rejects unsupported identity, missing capability, dirt, and ambiguity', () => {
+test('Paseo version differences warn while observed compatibility remains usable', () => {
+  for (const compatibility of [
+    { cli: '0.9.0', daemon: '0.9.1', client: 'ios', clientVersion: '0.9.0' },
+    { cli: '0.7.0', daemon: '0.7.0', client: 'desktop', clientVersion: '1.0.0' },
+    {},
+  ]) {
+    const result = decidePaseoWorkspaceAdmission(paseoInput({ compatibility }));
+    assert.equal(result.outcome, 'admitted-here');
+    assert.ok(result.warnings.length > 0);
+    assert.ok(result.warnings.every(item => item.code.startsWith('unverified-compatibility:')));
+  }
+
+  const incompatible = decidePaseoWorkspaceAdmission(paseoInput({ compatibilityEvidence: { compatible: false, reason: 'observed API break' } }));
+  assert.equal(incompatible.outcome, 'blocked');
+  assert.ok(incompatible.issues.some(item => item.code === 'known-incompatible-paseo-contract'));
+});
+
+test('Paseo admission rejects missing capability, dirt, and ambiguity', () => {
   const cases = [
-    paseoInput({ compatibility: { cli: '0.8.0', daemon: '0.7.0', client: 'ios', clientVersion: '0.8.0' } }),
-    paseoInput({ compatibility: { cli: '0.8.0', daemon: '0.8.0', client: 'desktop', clientVersion: '0.8.0' } }),
     paseoInput({ capabilities: { workspaceCreate: false } }),
     paseoInput({ repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: true } }),
     paseoInput({ workspace: { ambiguous: true, matchCount: 2 } }),
@@ -386,11 +401,16 @@ test('Paseo lifecycle consumers reference one admission owner without phase work
   const harness = await readFile('.openspec-kit/standards/harness-workspaces.md', 'utf8');
   const skills = await Promise.all(['change-initiate', 'change-update', 'change-execute', 'plan-review', 'change-review', 'change-complete'].map(name => readFile(`.agents/skills/osgk-${name}/SKILL.md`, 'utf8')));
   assert.match(harness, /#### Paseo workspace admission/u);
-  for (const skill of skills) assert.match(skill, /canonical\s+(?:Paseo\s+)?workspace admission/u);
-  assert.match(skills[0], /`branch-off`/u);
-  assert.match(skills[1], /`checkout-branch`/u);
+  for (const skill of skills) {
+    assert.match(skill, /\[workspace admission\]\(\.\.\/\.\.\/\.\.\/\.openspec-kit\/standards\/harness-workspaces\.md#paseo-workspace-admission\)/u);
+    assert.doesNotMatch(skill, /--comparison-base|Changes\/Commits|CLI `0\.8\.0`/u);
+  }
+  assert.match(skills[0], /before scaffold creation/u);
+  assert.match(skills[1], /reuse or reconstruct/u);
+  assert.match(skills[2], /before setup/u);
   assert.match(skills[3], /checkout-free/u);
-  assert.match(skills[5], /Paseo archive/u);
+  assert.match(skills[4], /delivered checkpoint/u);
+  assert.match(skills[5], /archive boundary/u);
   assert.match(harness, /shell `cd`, `git -C`, or process-directory rebinding is insufficient/u);
 });
 

@@ -617,3 +617,24 @@
   decision. Change Execute is authorized by the owner's exact sequence to
   implement only tasks 9.1-9.4, then must return to the originating Change
   Review. Human Acceptance remains closed until that review completes.
+
+## Compatibility and writing bounded Plan Review
+
+- **Entry:** Direct owner correction after the delivered-change walkthrough.
+  The correction stays inside this change because it narrows the existing
+  Paseo compatibility rule and reorganizes documentation already owned here.
+- **Minimum sufficiency:** Keep one tested `0.8.0` iOS baseline as diagnostic
+  context, warn on other or missing version identities, and block only on a
+  failed required capability or concrete incompatible evidence. This permits
+  routine Paseo upgrades without a version registry or release-by-release OSGK
+  update.
+- **Ownership:** The shared harness rule owns the complete admission behavior.
+  Lifecycle skills keep only their phase-specific trigger or consequence and a
+  link to that rule. The general README keeps one orientation sentence; the
+  lineage guide owns the owner-facing explanation.
+- **Proof proportionality:** Extend the existing policy family with warning,
+  continuation, and concrete-incompatibility cases. No new test family,
+  compatibility service, state store, or Paseo integration is justified.
+- **Stage 2:** `stable`. The corrected plan is complete, preserves the original
+  workspace and comparison-base safeguards, has no roadmap effect, and is
+  authorized for bounded execution followed by the originating Change Review.

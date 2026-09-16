@@ -97,15 +97,9 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, the presiding reviewer passes canonical
-workspace admission for the delivered checkpoint. Internal isolated Stage 1
-creates no Paseo workspace.
-Supply the qualified default or prerequisite ref as `--comparison-base`.
-Compute one merge-base SHA from that ref and the governed tip, and use it for
-both the cumulative file diff and complete cumulative commit list. Treat a
-Paseo Changes/Commits panel as evidence only when its effective base agrees;
-otherwise record it as unverified presentation evidence without failing a
-correct workspace admission.
+When Paseo is the active outer harness, the presiding reviewer applies canonical
+[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
+for the delivered checkpoint. Internal isolated Stage 1 creates no Paseo workspace.
 
 Pass only for one complete delivered result with trustworthy target, scope
 packet, evidence dependencies, records, overlap, and checkpoint. Review has no

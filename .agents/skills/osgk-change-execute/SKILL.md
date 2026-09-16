@@ -73,12 +73,9 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, pass canonical workspace admission
-before setup, implementation, generated effects, or validation. The provider's
-actual startup directory must be the canonical worktree.
-When admission selects reconstruction or replacement, invoke its `--apply`
-boundary and require verified workspace, provider, branch, and checkpoint
-postconditions. Pass explicit `openai-codex/gpt-5.6-sol` for Pi.
+When Paseo is the active outer harness, apply canonical
+[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
+before setup, implementation, generated effects, or validation.
 
 Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths

@@ -457,3 +457,18 @@ records retain the owner decision and prior waiver.
 - **Stage 2:** CR-4 is resolved with no new finding, plan defect, roadmap
   effect, or acceptance invalidation beyond the already withdrawn readiness.
   The correction is stable. Human Acceptance 1-3 may reopen; none is inferred.
+
+## Change Execute correction return: compatibility and writing
+
+- **Compatibility:** Paseo version and client differences now produce
+  structured warnings. Admission continues when required capabilities pass and
+  no concrete incompatibility is known; failed capabilities and explicit
+  incompatible evidence still block.
+- **Shared ownership:** The harness standard retains the admission algorithm.
+  The six lifecycle skills now contain only a link and the phase-specific
+  trigger or archive consequence.
+- **Owner documentation:** The README now uses one Paseo orientation sentence.
+  The lineage guide uses short sections and lists for checks, placement,
+  machine-readable admission, comparison evidence, and recovery meaning.
+- **Return route:** Tasks 10.1-10.4 are complete and return automatically to
+  the originating Change Review. No acceptance is inferred.

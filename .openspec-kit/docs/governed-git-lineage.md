@@ -52,29 +52,47 @@ come from their own fields.
 | Paseo | Use the exact established branch for resumption and pass the separately qualified comparison ref | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
 | OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
 
-When Paseo is the outer harness, its canonical
-[workspace admission rule](../standards/harness-workspaces.md#paseo-workspace-admission)
-keeps Local on the default branch, creates one workspace for a new change,
-reuses or reconstructs the exact established workspace, and places Codex or Pi
-there before mutation. It fails closed on unsupported client/daemon/CLI
-combinations, unsafe Git or workspace state, and command-only directory
-workarounds. Exact agent identity remains available for provider handoff,
-postcondition verification, and completion cleanup. Native Codex and Pi use
-remains supported without Paseo.
+### When Paseo manages the workspace
 
-The supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
-qualified by the Codex, Pi, archive, and retained-history journeys. Desktop
-remains unsupported until its own version or build
-identity and the same evidence are recorded. Required capabilities are
-workspace creation and reuse, provider placement and opening, normal owner
-interaction, identity reporting, archive, and retained history. No independent
-minimum version or one client's evidence qualifies another combination.
-The command receives client kind and version as caller-supplied qualification
-inputs; it does not independently discover the active client.
-Codex uses its qualified default model. Pi requires the explicitly qualified
-`openai-codex/gpt-5.6-sol`; its installed default is not supported.
+OSGK keeps Paseo's Local workspace on the default branch and gives each change
+one managed workspace. Native Codex and Pi workflows are unchanged when Paseo
+is not in use.
 
-For a machine-readable inventory, run from the intended workspace:
+#### What OSGK checks
+
+Before an agent changes a governed change, OSGK checks:
+
+- the repository, branch, checkpoint, and qualified comparison base;
+- workspace creation or reuse, provider placement, agent opening, normal owner
+  interaction, identity reporting, archive, and retained history;
+- the selected provider; Pi must use `openai-codex/gpt-5.6-sol`; and
+- unsafe states such as dirt, divergence, duplicate workspaces, nested
+  workspaces, or an active Git operation.
+
+CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0` are the tested baseline, not a
+version ceiling or gate. A different version or client produces a warning.
+OSGK continues when the required capabilities pass and there is no concrete
+evidence of incompatibility.
+
+The client name and version are supplied by the caller because Paseo does not
+report the active client itself.
+
+#### How OSGK places the agent
+
+- For a new change, OSGK creates a workspace from the qualified base.
+- For an existing change, it reuses the established workspace or reconstructs
+  it from the exact branch and checkpoint.
+- It starts Codex or Pi in that workspace. Changing directories in an existing
+  process does not count as placement.
+- After integration and cleanup checks, it asks Paseo to archive the workspace
+  and verifies that the worktree is released while history remains available.
+
+The owner chooses outcomes and lifecycle decisions. The agent handles these
+workspace steps and reports a specific recovery action if one fails.
+
+#### Machine-readable admission
+
+The agent can collect the admission facts with:
 
 ```sh
 node .openspec-kit/bin/paseo-workspace-admission.mjs \
@@ -83,28 +101,24 @@ node .openspec-kit/bin/paseo-workspace-admission.mjs \
   --intent change-mutation
 ```
 
-The command reports the observed Git, OpenSpec, Paseo, provider, publication,
-compatibility, and capability facts and one deterministic outcome. A blocked
-result is a stop with exact recovery diagnostics, not permission to approximate
-placement with `cd` or `git -C`.
-The comparison result names the qualified ref, its resolved checkpoint, the
-computed merge-base SHA, cumulative file totals, and the complete cumulative
-commit list. Use a qualified prerequisite ref instead of `origin/main` for a
-dependent change. Do not substitute the same-named remote topic branch,
-tracking configuration, or `pushRemote`.
-After the lifecycle consumer qualifies authority and the returned operation,
-`--apply` invokes the supported workspace/provider operation and verifies the
-destination workspace, agent, branch, checkpoint, and cleanliness. Pi callers
-also pass `--provider-model openai-codex/gpt-5.6-sol`. Completion supplies an
-exact `--archive-workspace` only after all completion guards pass; the command
-also requires `--archive-guards-passed`, then verifies inactive state, worktree
-release, and retained history.
+The result includes one outcome and the facts behind it. A blocked result is a
+stop with a recovery action. Version differences appear as warnings.
 
-OSGK's Git comparison is authoritative. Paseo's Changes/Commits panel may be
-used as evidence only when its effective comparison base can be shown to agree
-with the qualified ref. An opaque or misleading panel is unverified
-presentation evidence; it does not invalidate a correctly placed workspace or
-block ordinary governed execution unless a lifecycle decision relies on it.
+#### How OSGK defines the change
+
+OSGK compares the governed tip with one qualified base:
+
+- an independent change normally uses `origin/main`; and
+- a dependent change uses its qualified prerequisite.
+
+From that base, OSGK computes one merge-base commit and uses it for both the
+file diff and the complete commit list. A remote topic branch, tracking setting,
+or `pushRemote` is a publication destination, not a comparison base.
+
+OSGK's Git result is authoritative. Paseo's Changes/Commits panel counts only
+when its effective base is known to match. Otherwise the panel is unverified
+presentation information; it does not block a correctly admitted workspace or
+ordinary execution unless a decision relies on that panel.
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.

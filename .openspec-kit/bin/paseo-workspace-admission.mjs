@@ -70,7 +70,7 @@ function liveInput() {
   const published = git(caller.repositoryRoot, ['for-each-ref', '--format=%(refname)', '--contains', checkpoint, 'refs/remotes'], { allowFailure: true }).length > 0;
   const openspec = change && value('--phase') !== 'initiation' ? json('openspec', ['status', '--change', change, '--json']) : null;
   return {
-    paseoActive: true, compatibility, capabilities: qualification.capabilities, provider, providerModel,
+    paseoActive: true, compatibility, compatibilityWarnings: qualification.warnings, capabilities: qualification.capabilities, provider, providerModel,
     providerQualification: qualification.provider, changeMutation: value('--intent') !== 'read-only', initiation: value('--phase') === 'initiation',
     repository: {
       root: caller.repositoryRoot, commonDir: caller.commonDir, branch: expectedBranch, checkpoint,

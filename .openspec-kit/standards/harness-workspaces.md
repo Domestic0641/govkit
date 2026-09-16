@@ -72,15 +72,17 @@ publication destination, not a comparison-base selector.
 
 The machine-readable result is exactly `admitted-here`,
 `replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`.
-Consumers must not reinterpret `blocked`. Admission requires an exact
-evidence-backed CLI/daemon/active-client tuple and all required capabilities;
-the client kind and version are caller-supplied qualification inputs rather
+Consumers must not reinterpret `blocked`. Admission requires all required
+capabilities; the observed CLI, daemon, and active-client versions provide
+diagnostic context rather than a version gate. The client kind and version are
+caller-supplied qualification inputs rather
 than independently observed active-client facts.
-Another client's result, independent minimum versions, command availability,
+Command availability,
 shell `cd`, `git -C`, or process-directory rebinding is insufficient. The
-supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
-qualified by the Codex, Pi, archive, and retained-history journeys. Desktop is
-unsupported until separately identified and tested.
+tested baseline is CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`. A different
+version or client produces a warning, not a stop. OSGK assumes compatibility
+when the required capabilities pass and no concrete incompatible behavior is
+known; concrete incompatibility still blocks admission.
 Codex uses its qualified default. Pi is supported only with explicit model
 `openai-codex/gpt-5.6-sol`; admission blocks another or absent Pi model because
 the installed default failed the conformance journey.
@@ -91,7 +93,7 @@ for an established change; when it is absent, use `checkout-branch` for the
 qualified existing branch and checkpoint. Never recreate an established
 change from the default branch. Start or resume the selected provider with the
 canonical worktree as its actual startup directory. Preserve exact structured
-recovery diagnostics for missing identity or lineage, version skew, missing
+recovery diagnostics for missing lineage, compatibility warnings, missing
 capabilities, duplicate, dirty, divergent, nested, or active-Git state.
 
 Internal isolated review consumes its frozen packet without a durable Paseo
