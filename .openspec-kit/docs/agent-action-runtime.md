@@ -11,14 +11,13 @@ claim.
 Questions, feedback, and accepted operations that request no development action
 stay outside this mechanism. For BUILD/CHANGE, the agent:
 
-1. retrieves one private packet;
-2. reads the complete packet, its schemas, the selected skill, and triggered
-   standards;
-3. interprets the newest owner message once;
-4. submits one `retain`, `replace`, or `unresolved` decision for each of
-   `target`, `currentAction`, and `authority`;
-5. places the returned `Governed Frame` text before substantive content; and
-6. renders control return from the accepted frame, fresh observations, and the
+1. retrieves a compact Stage 1 inheritance check;
+2. reviews only changed observations and returns `inherit` or `requalify`;
+3. when requalification is selected or mechanically required, reads the
+   complete private Stage 2 Markdown packet and returns one `retain`, `replace`,
+   or `unresolved` decision for each frame section;
+4. places the returned `Governed Frame` text before substantive content; and
+5. renders control return from the accepted frame, fresh observations, and the
    actual disposition.
 
 Retrieve with the applicable target so target-dependent facts are selected:
@@ -27,11 +26,45 @@ Retrieve with the applicable target so target-dependent facts are selected:
 osgk governance.confirm-frame retrieve --change <change-name>
 ```
 
-Retrieval returns only a descriptor: private path, byte count, SHA-256 digest,
-ordered section manifest, and completion marker. Read that file completely.
-Submission verifies the same bytes and descriptor again. The packet's fixed
-order is `procedure`, `action`, `prior-record`, `observations`,
-`canonical-rules`, and `submission`.
+With an accepted baseline, retrieval returns native Markdown containing the
+accepted revision and frame digest, binding result, qualification-identity
+digest for the action, rules, and schema closure, changed observations,
+unchanged count/digest, complete observation-set digest, compact-packet digest,
+and the two choices. It omits unchanged observation values, the accepted frame,
+full Governance, schemas, and Stage 2 instructions. Use `--json` only for the
+equivalent compact structured representation. A legacy record without the
+qualification identity enters Stage 2 once to establish the new baseline.
+
+Submit the Stage 1 decision through standard input or one file:
+
+```sh
+osgk governance.confirm-frame decide \
+  --change <change-name> \
+  --decision /absolute/private/path/inheritance-decision.json
+```
+
+```json
+{
+  "decision": "inherit",
+  "sourceRevision": 4,
+  "compactDigest": "<Stage 1 digest>",
+  "observationSetDigest": "<Stage 1 observation digest>",
+  "bindingDigest": "<Stage 1 binding digest>",
+  "rationale": "Why the complete accepted frame remains applicable"
+}
+```
+
+`inherit` carries the complete accepted frame forward without producing Stage
+2. `requalify` changes no accepted state and returns the Stage 2 descriptor. A
+missing, unusable, wrong-session, or pre-delta baseline enters Stage 2 directly
+or stops with its bounded diagnostic.
+
+Stage 2 returns a private path, byte count, SHA-256 digest, ordered section
+manifest, and completion marker. Read that Markdown file completely. It renders
+instructions and governing text as native Markdown and uses fenced JSON only
+for exact structured values. Submission verifies the same bytes and descriptor
+again. Its semantic order remains `procedure`, `action`, `prior-record`,
+`observations`, `canonical-rules`, and `submission`.
 
 The CLI supplies mechanical facts and canonical instruction text. The agent
 alone judges semantic meaning. `retain` requires a current applicability
@@ -39,7 +72,7 @@ reason; `replace` supplies the complete section; `unresolved` supplies the
 reason and exact owner decision. Consequential unresolved meaning prevents
 admission.
 
-Keep the same target on submission:
+Keep the same target on Stage 2 submission:
 
 ```sh
 osgk governance.confirm-frame submit \
@@ -48,11 +81,11 @@ osgk governance.confirm-frame submit \
   --judgment /absolute/private/path/judgment.json
 ```
 
-An accepted response gives the revision and recovery instruction first. Exact
-retry returns the same revision. `recover --revision <n>` returns a historical
-result and requires fresh qualification before present reliance. Changed
-observations, packet identity, schema closure, rule applicability, or target
-fail closed as stale context.
+An accepted Stage 1 or Stage 2 response gives the revision and recovery
+instruction first. Exact retry returns the same revision. `recover --revision
+<n>` returns a historical result and requires fresh qualification before
+present reliance. Changed observations, packet identity, schema closure, rule
+applicability, binding, or target fail closed as stale context.
 
 ## Invocation-scoped safety
 
@@ -78,7 +111,7 @@ and read the known reliable source directly.
 There is no persistent safety mode, restoration configuration, environment
 override, or secondary controller.
 
-## Judgment example
+## Stage 2 judgment example
 
 Copy the packet descriptor and context digest from retrieval and replace every
 illustrative value with current qualified meaning:

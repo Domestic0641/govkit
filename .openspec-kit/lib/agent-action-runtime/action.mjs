@@ -119,5 +119,6 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const order = loaded.action.contextOrder;
   const sections = order.map((id) => ({ id, value: values[id] }));
   const digestInput = { action: loaded.action, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
-  return { schema: contract.contextSchema, action: loaded.action.id, order, sections, contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
+  const qualificationInput = { action: loaded.action, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
+  return { schema: contract.contextSchema, action: loaded.action.id, order, sections, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
 }

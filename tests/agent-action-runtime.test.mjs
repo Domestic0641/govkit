@@ -17,6 +17,7 @@ import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agen
 import { atomicPrivateWrite, privateDirectory, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
 import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, readStructuredInput } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
 import { verifyCommittedGovernedRecord, writeGovernedRecord } from '../.openspec-kit/lib/agent-action-runtime/records.mjs';
+import { buildInheritanceCheck, compareObservationBaseline, renderInheritanceCheck, validateInheritanceDecision } from '../.openspec-kit/lib/agent-action-runtime/inheritance.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -30,16 +31,22 @@ const frame = (target = 'confirm-governed-frame') => ({
   authority: { authorizedEffect: 'bounded-mutation', scope: ['.openspec-kit/'], authorizedSequence: [{ action: 'change-review', retainedGate: true }], provenance: ['owner prompt'] },
 });
 const result = (outcome = 'requalified') => ({ schema: 'osgk-frame-confirmation-result/v1', outcome, source: 'agent', sourceRevision: 0, contextDigest: 'b'.repeat(64), resultingFrame: frame(), contradictions: [] });
-const observation = (definition, value) => ({ schema: 'osgk-observation/v1', definition, value, supplier: 'test', source: 'fixture', freshness: 'invocation', failure: 'unknown', applicability: 'always', observedAt: '2026-09-13T00:00:00.000Z', dependencies: {}, limitation: 'fixture only' });
+const observation = (definition, value) => ({ schema: 'osgk-observation/v1', definition, definitionDigest: 'd'.repeat(64), value, supplier: 'test', source: 'fixture', freshness: 'invocation', failure: 'unknown', applicability: 'always', observedAt: '2026-09-13T00:00:00.000Z', dependencies: {}, limitation: 'fixture only' });
 const observations = [observation('git.branch', 'change/example'), observation('git.head', 'a'.repeat(40)), observation('git.changes', [])];
-async function deliveredContext(retrieval) { const text = await readFile(retrieval.delivery.path, 'utf8'); return JSON.parse(text.slice(0, text.lastIndexOf('\nOSGK_CONFIRM_FRAME_PACKET_COMPLETE'))); }
+async function deliveredContext(retrieval) { const text = await readFile(retrieval.delivery.path, 'utf8'); const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text); return match ? JSON.parse(match[1]) : JSON.parse(text.slice(0, text.lastIndexOf('\nOSGK_CONFIRM_FRAME_PACKET_COMPLETE'))); }
 function sectionDecisions(next, prior = false) { return ['target','currentAction','authority'].map((section) => prior ? { section, decision: 'retain', rationale: `${section} remains applicable to the current input.` } : { section, decision: 'replace', value: next[section] }); }
 function packetDescriptor(retrieval) { const { action, packet, path, bytes, sha256, manifest, expectedMarker } = retrieval.delivery; return { action, packet, path, bytes, sha256, manifest, expectedMarker }; }
+async function requestStage2(retrieval, root = resolve('.')) {
+  if (retrieval.stage === 2) return retrieval;
+  const directory = await temporary('osgk-requalify-decision-'); const path = join(directory, 'decision.json');
+  await writeFile(path, JSON.stringify({ decision: 'requalify', sourceRevision: retrieval.acceptedRevision, compactDigest: retrieval.compactDigest, observationSetDigest: retrieval.observationSetDigest, bindingDigest: retrieval.bindingDigest, rationale: 'Exercise full requalification.' }));
+  return runConfirmFrame(['decide','--decision',path], root);
+}
 const status = { outstandingDecisions: [], blockers: [], recommendedNextAction: 'change-review', controlReturnReason: 'delivery complete' };
 const compatibility = () => ({ lifecycleGate: 'active execution', phase: 'execution', mode: 'roadmap-driven', approvedScope: '.openspec-kit/', trustedCheckpoint: 'a'.repeat(40), authorizedSequence: frame().authority.authorizedSequence });
 
 test('all versioned public schemas are valid JSON with distinct identities', async () => {
-  const names = ['authority','compatibility','observation','session-status','governed-frame','confirmation-result','judgment','record'];
+  const names = ['authority','compatibility','observation','session-status','governed-frame','confirmation-result','judgment','record','inheritance-check','inheritance-decision'];
   const ids = [];
   for (const name of names) ids.push(JSON.parse(await readFile(`.openspec-kit/config/agent-actions/schemas/${name}.schema.json`, 'utf8')).$id);
   assert.equal(new Set(ids).size, names.length);
@@ -156,7 +163,7 @@ test('owner-readable action resolves exact full Governance context and explicit 
   assert.equal(context.complete, true); assert.deepEqual(context.sections.find(({ id }) => id === 'canonical-rules').value, loaded.canonicalRules);
   const independentPacketOrder = ['procedure','action','prior-record','observations','canonical-rules','submission'];
   assert.deepEqual(loaded.action.contextOrder, independentPacketOrder); assert.deepEqual(context.order, independentPacketOrder);
-  for (const duty of ['Retrieval has already occurred', 'recover the accepted revision', 'Render the returned header']) assert.ok(loaded.action.procedure.some((line) => line.includes(duty)), duty);
+  for (const duty of ['Stage 2 retrieval has already occurred', 'recover the accepted revision', 'Render the returned header']) assert.ok(loaded.action.procedure.some((line) => line.includes(duty)), duty);
   assert.equal((await import('node:crypto')).createHash('sha256').update(loaded.canonicalRules[0].text).digest('hex'), loaded.canonicalRules[0].sha256);
 });
 
@@ -633,7 +640,7 @@ test('packet delivery is always an exact private file', async () => {
     const rulesPath = join(root, '.openspec-kit/config/agent-actions/rules.yaml'); const rules = await readFile(rulesPath, 'utf8'); await writeFile(rulesPath, rules.replace('applicability: owner-override-triggered', 'applicability: always'));
     await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root), /confirmation-context-changed/); await writeFile(rulesPath, rules);
     const accepted = { ...unresolved, sections: sectionDecisions(frame()), outcome: 'requalified', rationale: 'Accept current synthetic frame.' }; await writeFile(input, JSON.stringify(accepted)); await runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root);
-    const nextRetrieval = await runConfirmFrame(['retrieve'], root); const nextContext = await deliveredContext(nextRetrieval); const nextAccepted = { ...accepted, packet: packetDescriptor(nextRetrieval), sourceRevision: 1, contextDigest: nextContext.contextDigest, rationale: 'Advance the synthetic frame.' };
+    const nextRetrieval = await requestStage2(await runConfirmFrame(['retrieve'], root), root); const nextContext = await deliveredContext(nextRetrieval); const nextAccepted = { ...accepted, packet: packetDescriptor(nextRetrieval), sourceRevision: 1, contextDigest: nextContext.contextDigest, rationale: 'Advance the synthetic frame.' };
     const staleUnresolved = { ...unresolved, packet: packetDescriptor(nextRetrieval), sourceRevision: 1, contextDigest: nextContext.contextDigest }; await writeFile(input, JSON.stringify(nextAccepted)); await runConfirmFrame(['submit','--expected-revision','1','--judgment',input], root);
     await writeFile(input, JSON.stringify(staleUnresolved)); await assert.rejects(runConfirmFrame(['submit','--expected-revision','1','--judgment',input], root), /confirmation-source-revision-mismatch/);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
@@ -646,7 +653,7 @@ test('public exact replay preserves an accepted nonzero predecessor revision', a
     const firstRetrieval = await runConfirmFrame(['retrieve'], resolve('.')); const firstContext = await deliveredContext(firstRetrieval);
     const first = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(firstRetrieval), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: firstContext.contextDigest, rationale: 'Establish the complete frame.', compatibility: compatibility(), sessionStatus: status };
     const path = join(base, 'judgment.json'); await writeFile(path, JSON.stringify(first)); await runConfirmFrame(['submit','--expected-revision','0','--judgment',path], resolve('.'));
-    const secondRetrieval = await runConfirmFrame(['retrieve'], resolve('.')); const secondContext = await deliveredContext(secondRetrieval);
+    const secondRetrieval = await requestStage2(await runConfirmFrame(['retrieve'], resolve('.'))); const secondContext = await deliveredContext(secondRetrieval);
     const second = { outcome: 'inherited', classification: 'build-change', packet: packetDescriptor(secondRetrieval), sections: sectionDecisions(frame(), true), sourceRevision: 1, contextDigest: secondContext.contextDigest, rationale: 'Every section remains applicable.', compatibility: compatibility(), sessionStatus: status };
     await writeFile(path, JSON.stringify(second)); const accepted = await runConfirmFrame(['submit','--expected-revision','1','--judgment',path], resolve('.')); assert.equal(accepted.acceptedRevision, 2);
     const replay = await runConfirmFrame(['submit','--expected-revision','1','--judgment',path], resolve('.')); assert.equal(replay.update.status, 'exact-retry'); assert.equal(replay.acceptedRevision, 2);
@@ -674,7 +681,7 @@ test('public submit atomically reconstructs an unusable legacy session record', 
     semantic.contextDigest = recoveryContext.contextDigest; semantic.packet = packetDescriptor(recovery); await writeFile(resultPath, JSON.stringify(semantic));
     const reconstructed = await runConfirmFrame(args, resolve('.'));
     assert.equal(reconstructed.update.status, 'updated'); assert.equal(reconstructed.update.revision, 1);
-    assert.equal((await runConfirmFrame(['retrieve'], resolve('.'))).session.status, 'candidate');
+    assert.equal((await runConfirmFrame(['retrieve'], resolve('.'))).stage, 1);
   } finally {
     for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value;
   }
@@ -710,4 +717,94 @@ test('post-commit session bookkeeping failure preserves both commit and prior se
   await compareAndSwapSession({ binding, expectedRevision: 0, record, env }); const changed = structuredClone(record); changed.revision = 2; changed.semanticResult.sourceRevision = 1; changed.frame.target.identity = 'wrong'; changed.semanticResult.resultingFrame.target.identity = 'wrong';
   await assert.rejects(compareAndSwapSession({ binding, expectedRevision: 0, record: changed, env }), /stale-session-revision/);
   assert.equal(execFileSync('git', ['rev-parse','HEAD'], { cwd: root, encoding: 'utf8' }).trim(), committed); assert.equal((await retrieveSession(binding, env)).record.frame.target.identity, frame().target.identity);
+});
+
+test('observation comparison reports only complete typed deltas', () => {
+  const item = (definition, value, extra = {}) => ({ ...observation(definition, value), ...extra });
+  const before = [
+    item('git.branch', 'main'), item('git.head', 'a'.repeat(40)), item('git.changes', []),
+    item('runtime.codex-paseo', null, { failureResult: { kind: 'unsupported', diagnostic: 'missing' }, value: null, failure: 'unsupported' }),
+    item('session.binding', { repository: '/r', worktree: '/w', codexThread: 't', paseoAgent: 'a' }),
+    item('checkpoint.frame', { status: 'absent', value: null }),
+  ];
+  const after = [
+    item('git.branch', 'change/example'),
+    item('git.head', 'a'.repeat(40), { definitionDigest: 'e'.repeat(64) }),
+    item('runtime.codex-paseo', { status: 'supported', codexThread: 't', paseoAgent: 'a' }, { failure: 'unsupported' }),
+    item('session.binding', null, { failureResult: { kind: 'blocker', diagnostic: 'lost' }, value: null, failure: 'blocker' }),
+    item('checkpoint.frame', { status: 'absent', value: null }),
+    item('repository.identity', '/r'),
+  ];
+  const compared = compareObservationBaseline(before, after);
+  assert.deepEqual(compared.deltas.map(({ definition, kind }) => [definition, kind]), [
+    ['git.branch','changed'], ['git.changes','removed'], ['git.head','definition-changed'], ['repository.identity','added'], ['runtime.codex-paseo','newly-available'], ['session.binding','newly-unavailable'],
+  ]);
+  assert.equal(compared.unchangedCount, 1);
+  assert.equal(compared.deltas.some(({ definition }) => definition === 'checkpoint.frame'), false);
+  const stale = compareObservationBaseline(
+    [item('checkpoint.frame', { status: 'absent', value: null }, { dependencies: { head: 'a' } })],
+    [item('checkpoint.frame', { status: 'absent', value: null }, { dependencies: { head: 'b' } })],
+  );
+  assert.deepEqual(stale.deltas.map(({ definition, kind }) => [definition, kind]), [['checkpoint.frame','stale']]);
+});
+
+test('binding mismatch makes compact inheritance mechanically unavailable', async () => {
+  const current = await observeFrameFacts(resolve('.'), { ...process.env, CODEX_THREAD_ID: 'binding-thread', PASEO_AGENT_ID: 'binding-agent' });
+  const binding = { user: process.getuid ? String(process.getuid()) : process.env.USER, ...current.find(({ definition }) => definition === 'session.binding').value };
+  const qualificationDigest = 'q'.repeat(64).replaceAll('q', 'a');
+  const prior = { revision: 1, binding: { ...binding, codexThread: 'other-thread' }, frame: frame(), observations: current, qualificationDigest };
+  const check = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'wrong-session', qualificationDigest });
+  assert.equal(check.inheritanceAvailable, false); assert.deepEqual(check.blockers, ['session-binding-mismatch']);
+});
+
+test('qualification identity drift and unusable state prohibit compact inheritance', async () => {
+  const current = await observeFrameFacts(resolve('.'), { ...process.env, CODEX_THREAD_ID: 'identity-thread', PASEO_AGENT_ID: 'identity-agent' });
+  const binding = { user: process.getuid ? String(process.getuid()) : process.env.USER, ...current.find(({ definition }) => definition === 'session.binding').value };
+  const prior = { revision: 1, binding, frame: frame(), observations: current, qualificationDigest: 'a'.repeat(64) };
+  const changed = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'candidate', qualificationDigest: 'b'.repeat(64) });
+  assert.equal(changed.inheritanceAvailable, false); assert.deepEqual(changed.blockers, ['qualification-identity-mismatch']);
+  const unusable = buildInheritanceCheck({ priorRecord: { ...prior, qualificationDigest: 'b'.repeat(64) }, observations: current, binding, sessionStatus: 'unusable', qualificationDigest: 'b'.repeat(64) });
+  assert.equal(unusable.inheritanceAvailable, false); assert.deepEqual(unusable.blockers, ['accepted-record-unusable']);
+});
+
+test('compact Stage 1 inherits without loading Stage 2 and stale decisions preserve state', async () => {
+  const base = await temporary('osgk-stage-one-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'stage-one-thread', PASEO_AGENT_ID: 'stage-one-agent' });
+  try {
+    const initial = await runConfirmFrame(['retrieve'], resolve('.')); assert.equal(initial.stage, 2);
+    const context = await deliveredContext(initial); const judgmentPath = join(base, 'judgment.json');
+    await writeFile(judgmentPath, JSON.stringify({ outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(initial), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'Establish the complete frame.', compatibility: compatibility(), sessionStatus: status, contradictions: [] }));
+    const established = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')); assert.equal(established.acceptedRevision, 1);
+    const compact = await runConfirmFrame(['retrieve'], resolve('.')); assert.equal(compact.stage, 1); assert.equal(compact.inheritanceAvailable, true); assert.equal(compact.deltas.length, 0);
+    assert.equal('delivery' in compact, false); assert.equal('observations' in compact, false); assert.equal('record' in compact, false);
+    assert.doesNotMatch(compact.renderedAgent, /## Understand the governed frame|canonical-rules|governed-frame\.schema/);
+    assert.ok(Buffer.byteLength(compact.renderedAgent) <= 5390); assert.ok(Buffer.byteLength(compact.renderedAgent) < 51852);
+    assert.match(compact.renderedAgent, /Return exactly one decision: `inherit` or `requalify`/);
+    const decision = { decision: 'inherit', sourceRevision: compact.acceptedRevision, compactDigest: compact.compactDigest, observationSetDigest: compact.observationSetDigest, bindingDigest: compact.bindingDigest, rationale: 'The accepted frame remains applicable.' };
+    assert.equal(validateInheritanceDecision(decision), decision);
+    const decisionPath = join(base, 'inherit.json'); await writeFile(decisionPath, JSON.stringify(decision));
+    const inherited = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.')); assert.equal(inherited.acceptedRevision, 2); assert.equal(inherited.decision, 'inherit');
+    const retry = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.'));
+    assert.equal(retry.update.status, 'exact-retry'); assert.equal(retry.historical, true); assert.match(retry.presentReliance, /Fresh Stage 1 retrieval/);
+    const next = await runConfirmFrame(['retrieve'], resolve('.')); const stale = { ...decision, sourceRevision: 2, compactDigest: next.compactDigest, observationSetDigest: next.observationSetDigest, bindingDigest: next.bindingDigest };
+    await writeFile(decisionPath, JSON.stringify(stale));
+    await writeFile(join(resolve('.'), '.stage-one-stale-probe'), 'changed');
+    try { await assert.rejects(runConfirmFrame(['decide','--decision',decisionPath], resolve('.')), /stale-inheritance-decision/); }
+    finally { await rm(join(resolve('.'), '.stage-one-stale-probe')); }
+    assert.equal((await retrieveSession(established.record.binding, process.env)).record.revision, 2);
+    const recheck = await runConfirmFrame(['retrieve'], resolve('.')); const requalify = { decision: 'requalify', sourceRevision: recheck.acceptedRevision, compactDigest: recheck.compactDigest, observationSetDigest: recheck.observationSetDigest, bindingDigest: recheck.bindingDigest, rationale: 'Inspect full qualification instructions.' };
+    await writeFile(decisionPath, JSON.stringify(requalify)); const stage2 = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.')); assert.equal(stage2.stage, 2); assert.equal(stage2.reason, 'agent-requested-requalification');
+    const markdown = await readFile(stage2.delivery.path, 'utf8'); assert.match(markdown, /^# Governed-frame Stage 2 requalification/); assert.match(markdown, /## Applicable governing instructions/); assert.doesNotMatch(markdown, /\\n## Understand the governed frame/);
+    assert.equal((await retrieveSession(established.record.binding, process.env)).record.revision, 2);
+  } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
+});
+
+test('compact structured and Markdown views carry the same decision values', async () => {
+  const current = await observeFrameFacts(resolve('.'), { ...process.env, CODEX_THREAD_ID: 'view-thread', PASEO_AGENT_ID: 'view-agent' });
+  const binding = { user: process.getuid ? String(process.getuid()) : process.env.USER, ...current.find(({ definition }) => definition === 'session.binding').value };
+  const qualificationDigest = 'a'.repeat(64);
+  const prior = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: compatibility(), observations: current, qualificationDigest, semanticResult: result(), sessionStatus: status };
+  const check = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'candidate', qualificationDigest }); const markdown = renderInheritanceCheck(check);
+  for (const value of [check.acceptedRevision, check.compactDigest, check.observationSetDigest, check.bindingDigest, check.qualificationDigest, check.unchangedCount]) assert.match(markdown, new RegExp(String(value)));
+  assert.doesNotMatch(markdown, /"procedure"|"canonicalRules"/);
 });

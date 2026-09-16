@@ -2615,3 +2615,24 @@ The exact owner instruction `Approve the two-stage delta-observation plan
 correction` authorizes Change Update followed by Plan Review. Implementation,
 HA1–HA3, restoration, completion/archive, publication, release, deployment,
 and Item 2 remain unauthorized.
+
+## CR19-01 — Stage 1 omitted action/rule/schema qualification identity
+
+**Disposition:** accept; blocking now; exact local correction; no roadmap
+change.
+
+Automatic bounded review of execution checkpoint `11c458cc` found that Stage 1
+bound observation definitions but did not compare the accepted action,
+governing-rule, and schema-closure identity. A changed rule or judgment schema
+could therefore still present `inherit`, contradicting the reviewed requirement
+that rule, schema, or packet identity make inheritance unavailable. The same
+eligibility function appended synthetic unusable status after calculating its
+boolean result.
+
+The smallest correction adds one qualification digest to accepted records and
+the compact check, derives it from the existing action, canonical-rule
+identities, and submission schema closure, and requires Stage 2 when it is
+missing or changed. It computes unusable status before eligibility. Legacy
+records remain recoverable and requalify once. Focused tests now cover identity
+drift and unusable status. No new state family, plan change, roadmap effect, or
+acceptance claim is introduced.

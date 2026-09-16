@@ -4,9 +4,10 @@ import process from 'node:process';
 import { assembleContext } from '../lib/agent-action-runtime/action.mjs';
 import { observeFrameFacts, observeTargetFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
 import { compareAndSwapSession, retrieveSession } from '../lib/agent-action-runtime/session.mjs';
-import { frameActionContract, readStructuredInput, writeCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
+import { frameActionContract, readStructuredInput, writeAgentCliSuccess, writeCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
 import { writeSnapshot } from '../lib/agent-action-runtime/snapshot.mjs';
 import { deliverPacket, preservePacket, verifyPacket } from '../lib/agent-action-runtime/packet.mjs';
+import { buildInheritanceCheck, renderInheritanceCheck, validateInheritanceDecision } from '../lib/agent-action-runtime/inheritance.mjs';
 
 function value(args, name) { const index = args.indexOf(name); if (index < 0 || !args[index + 1]) throw Object.assign(new Error(`missing-${name.slice(2)}`), { code: `missing-${name.slice(2)}` }); return args[index + 1]; }
 function binding(observations) {
@@ -20,13 +21,32 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     const input = await readStructuredInput({ args, name, readFile });
     return input.value;
   };
+  const stage2 = async (session, reason) => {
+    const context = await assembleContext({ root, priorRecord: session.record, observations, targetFacts });
+    const packet = await preservePacket(currentBinding, context); const delivery = deliverPacket(packet, context);
+    return { schema: 'osgk-frame-confirmation-retrieval/v1', stage: 2, reason, session: { status: session.status, diagnostic: session.diagnostic, revision: session.record?.revision ?? 0 }, delivery };
+  };
   if (operation === 'retrieve') {
-    const session = await retrieveSession(currentBinding); const context = await assembleContext({ root, priorRecord: session.record, observations, targetFacts }); const packet = await preservePacket(currentBinding, context); const delivery = deliverPacket(packet, context);
-    const previousHead = session.record?.observations?.find(({ definition }) => definition === 'git.head')?.value;
-    const currentHead = observationValue(observations, 'git.head');
-    const changed = session.record && previousHead !== currentHead;
-    const response = { schema: 'osgk-frame-confirmation-retrieval/v1', session: { status: changed ? 'changed-git-binding' : session.status, diagnostic: changed ? 'observed HEAD changed; semantic requalification or reconstruction required' : session.diagnostic, revision: session.record?.revision ?? 0 }, delivery };
-    return response;
+    const session = await retrieveSession(currentBinding);
+    if (!session.record) return stage2(session, session.status === 'unusable' ? 'accepted-record-unusable' : 'accepted-observation-baseline-unavailable');
+    const currentContext = await assembleContext({ root, priorRecord: session.record, observations, targetFacts });
+    const check = buildInheritanceCheck({ priorRecord: session.record, observations, binding: currentBinding, sessionStatus: session.status, qualificationDigest: currentContext.qualificationDigest });
+    return { ...check, renderedAgent: renderInheritanceCheck(check) };
+  }
+  if (operation === 'decide') {
+    const decision = validateInheritanceDecision(await structuredInput('--decision')); const prior = await retrieveSession(currentBinding);
+    if (prior.record?.revision === decision.sourceRevision + 1 && prior.record.semanticResult.source === 'stage-1-inheritance' && prior.record.semanticResult.contextDigest === decision.compactDigest) {
+      return { schema: 'osgk-frame-inheritance-result/v1', stage: 1, decision: 'inherit', acceptedRevision: prior.record.revision, historical: true, presentReliance: 'Fresh Stage 1 retrieval required for current reliance.', update: { status: 'exact-retry', revision: prior.record.revision, path: prior.path }, recordDigest: decision.compactDigest, rendered: frameActionContract.render.confirmation({ result: prior.record.semanticResult, observations: prior.record.observations }) };
+    }
+    if (!prior.record || prior.record.revision !== decision.sourceRevision) throw Object.assign(new Error('stale-inheritance-decision'), { code: 'stale-inheritance-decision' });
+    const currentContext = await assembleContext({ root, priorRecord: prior.record, observations, targetFacts });
+    const check = buildInheritanceCheck({ priorRecord: prior.record, observations, binding: currentBinding, sessionStatus: prior.status, qualificationDigest: currentContext.qualificationDigest });
+    if (check.compactDigest !== decision.compactDigest || check.observationSetDigest !== decision.observationSetDigest || check.bindingDigest !== decision.bindingDigest) throw Object.assign(new Error('stale-inheritance-decision'), { code: 'stale-inheritance-decision' });
+    if (decision.decision === 'requalify' || !check.inheritanceAvailable) return stage2(prior, decision.decision === 'requalify' ? 'agent-requested-requalification' : check.blockers.join(','));
+    const semanticResult = frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v1', outcome: 'inherited', source: 'stage-1-inheritance', sourceRevision: prior.record.revision, contextDigest: check.compactDigest, resultingFrame: prior.record.frame, contradictions: [] });
+    const record = { ...prior.record, revision: prior.record.revision + 1, observations, semanticResult, qualificationDigest: currentContext.qualificationDigest };
+    const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision: prior.record.revision, record });
+    return { schema: 'osgk-frame-inheritance-result/v1', stage: 1, decision: 'inherit', acceptedRevision: update.revision, recovery: `Recover accepted revision ${update.revision}; do not repeat the decision.`, update: { status: update.status, revision: update.revision, path: update.path }, recordDigest: check.compactDigest, rendered: frameActionContract.render.confirmation({ result: update.record.semanticResult, observations: update.record.observations }) };
   }
   if (operation === 'submit') {
     const judgment = await structuredInput('--judgment'); const expectedRevision = Number(value(args, '--expected-revision'));
@@ -60,7 +80,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     }
     const context = await assembleContext({ root, priorRecord: (prior.record?.revision ?? 0) === expectedRevision ? prior.record : null, observations, targetFacts });
     if (issuedPacket.contextDigest !== result.contextDigest || result.contextDigest !== context.contextDigest || issuedPacket.sections?.find(({ id }) => id === 'prior-record')?.value?.revision !== (expectedRevision || undefined)) throw Object.assign(new Error('confirmation-context-changed'), { code: 'confirmation-context-changed' });
-    const record = { schema: 'osgk-governed-frame-record/v1', revision: expectedRevision + 1, binding: currentBinding, frame: result.resultingFrame, compatibility, observations, semanticResult: result, sessionStatus };
+    const record = { schema: 'osgk-governed-frame-record/v1', revision: expectedRevision + 1, binding: currentBinding, frame: result.resultingFrame, compatibility, observations, qualificationDigest: context.qualificationDigest, semanticResult: result, sessionStatus };
     const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision, record });
     const rendered = frameActionContract.render.confirmation({ result: update.record.semanticResult, observations: update.record.observations });
     const response = { acceptedRevision: update.revision, recovery: `Retrieve accepted revision ${update.revision} from ${update.path}; do not apply the judgment again.`, schema: 'osgk-frame-confirmation-submission/v1', update: { status: update.status, revision: update.revision, path: update.path }, record: update.record, rendered };
@@ -82,4 +102,4 @@ export async function run(args = process.argv.slice(2), root = process.cwd()) {
   }
 }
 
-if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((result) => writeCliSuccess(result)).catch((error) => { writeCliFailure(error); process.exitCode = 1; });
+if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((result) => process.argv.includes('--json') ? writeCliSuccess(result) : writeAgentCliSuccess(result)).catch((error) => { writeCliFailure(error); process.exitCode = 1; });

@@ -5,7 +5,18 @@ import { runtimeRoot, bindingKey } from './session.mjs';
 import { atomicPrivateWrite, existingContainedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
 const FRAME_PACKET_CONTRACT = Object.freeze({ id: 'governance.confirm-frame', contextSchema: 'osgk-agent-context/v1', completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' });
 
-export function packetText(context) { return `${JSON.stringify(context, null, 2)}\n${context.completionMarker}\n`; }
+function fenced(value) { return `\`\`\`json\n${JSON.stringify(value, null, 2)}\n\`\`\``; }
+export function packetText(context) {
+  if (context.action !== 'governance.confirm-frame' || !Array.isArray(context.sections)) return `${JSON.stringify(context, null, 2)}\n${context.completionMarker}\n`;
+  const byId = new Map(context.sections.map((section) => [section.id, section.value]));
+  const metadata = { schema: context.schema, action: context.action, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision: byId.get('prior-record')?.revision ?? null };
+  const procedure = byId.get('procedure') ?? [];
+  const rules = byId.get('canonical-rules') ?? [];
+  const lines = ['# Governed-frame Stage 2 requalification', '', 'Read this complete file, then submit one section decision for target, current action, and authority.', '', '<!-- OSGK_PACKET_METADATA_BEGIN -->', fenced(metadata), '<!-- OSGK_PACKET_METADATA_END -->', '', '## Procedure', '', ...procedure.map((item) => `- ${item}`), '', '## Action contract', '', fenced(byId.get('action')), '', '## Prior accepted record', '', fenced(byId.get('prior-record')), '', '## Current observations', '', fenced(byId.get('observations')), '', '## Applicable governing instructions', ''];
+  for (const rule of rules) lines.push(`### ${rule.id}`, '', `Source: \`${rule.path}\` · applicability: \`${rule.applicability}\` · SHA-256: \`${rule.sha256}\``, '', rule.text, '');
+  lines.push('## Submission contract', '', fenced(byId.get('submission')), '', context.completionMarker, '');
+  return lines.join('\n');
+}
 export async function preservePacket(binding, context, env = process.env) {
   const text = packetText(context); const identity = createHash('sha256').update(text).digest('hex');
   const directory = join(runtimeRoot(env), 'packets', bindingKey(binding)); await privateDirectory(directory);
@@ -24,7 +35,14 @@ export async function verifyPacket(descriptor, binding, env = process.env, contr
   await existingContainedPrivatePath(expectedRoot, descriptor.path); await privateFile(descriptor.path);
   const text = await readFile(descriptor.path, 'utf8'); const sha256 = createHash('sha256').update(text).digest('hex');
   if (Buffer.byteLength(text) !== descriptor.bytes || sha256 !== descriptor.sha256 || sha256 !== descriptor.packet || !text.endsWith(`${descriptor.expectedMarker}\n`)) throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' });
-  let packet; try { packet = JSON.parse(text.slice(0, text.lastIndexOf(`\n${descriptor.expectedMarker}`))); } catch { throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' }); }
+  let packet;
+  try {
+    const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text);
+    if (match) {
+      const metadata = JSON.parse(match[1]);
+      packet = { ...metadata, sections: [{ id: 'prior-record', value: metadata.priorRevision === null ? null : { revision: metadata.priorRevision } }] };
+    } else packet = JSON.parse(text.slice(0, text.lastIndexOf(`\n${descriptor.expectedMarker}`)));
+  } catch { throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' }); }
   if (!contract || descriptor.action !== contract.id || packet.schema !== contract.contextSchema || packet.action !== contract.id || descriptor.expectedMarker !== contract.completionMarker || JSON.stringify(packet.order) !== JSON.stringify(descriptor.manifest) || packet.completionMarker !== descriptor.expectedMarker) throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' });
   return packet;
 }

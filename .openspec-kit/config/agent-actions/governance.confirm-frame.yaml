@@ -31,9 +31,10 @@ permittedEffects:
   - session-compare-and-swap
 failureRoute: governance-requalification
 procedure:
+  - Stage 1 has already selected requalification or found inheritance mechanically unavailable.
   - Interpret the newest owner message already present in the conversation.
   - Before development-frame retrieval, handle an ordinary accepted operation under its own contract and handle no-action input read-only; neither uses this submission.
-  - Retrieval has already occurred; do not invoke retrieval again because the included Governance text describes the normal entry path.
+  - Stage 2 retrieval has already occurred; do not invoke retrieval again because the included Governance text describes the normal entry path.
   - Read this complete packet, its declared schemas, the selected skill, and only the triggered standards before judgment.
   - Use observations as current mechanical evidence only; compare the prior record historically and do not treat either as permission.
   - Apply every canonical rule to the newest owner message and the current target.

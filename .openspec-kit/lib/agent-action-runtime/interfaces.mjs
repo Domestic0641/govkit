@@ -91,3 +91,10 @@ export async function readStructuredInput({ args, name, stdin = process.stdin, r
 
 export function writeCliSuccess(value, stream = process.stdout) { stream.write(`${JSON.stringify(value, null, 2)}\n`); }
 export function writeCliFailure(error, stream = process.stderr) { stream.write(`${JSON.stringify({ status: 'failed', code: error.code ?? error.message })}\n`); }
+export function renderAgentCliResult(value) {
+  if (value.renderedAgent) return value.renderedAgent;
+  if (value.stage === 2 && value.delivery) return `# Governed-frame Stage 2 required\n\nReason: ${value.reason}\n\nRead the complete Markdown instructions at:\n\n\`${value.delivery.path}\`\n\n- Bytes: ${value.delivery.bytes}\n- SHA-256: \`${value.delivery.sha256}\`\n- Accepted revision: ${value.session.revision}\n\nAfter reading the file, submit the section judgment with \`osgk governance.confirm-frame submit\`.\n`;
+  if (value.schema === 'osgk-frame-inheritance-result/v1') return `${value.rendered}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? 'Exact retry returned the existing accepted revision.'}\n`;
+  return `${JSON.stringify(value, null, 2)}\n`;
+}
+export function writeAgentCliSuccess(value, stream = process.stdout) { stream.write(renderAgentCliResult(value)); }

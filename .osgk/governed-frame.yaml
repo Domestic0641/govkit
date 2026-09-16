@@ -1,13 +1,16 @@
 frame:
   authority:
     authorizedEffect: "read-only"
-    authorizedSequence: []
+    authorizedSequence:
+      - action: "human-acceptance"
+        retainedGate: true
     provenance:
-      - "owner direction: Approve the two-stage delta-observation plan correction"
-      - "trusted delivery checkpoint 9bf88004192a05129fcf8ac6700e8b30871e24a3"
-    scope: []
+      - "automatic Change Execute handoff"
+      - "delivery checkpoint 11c458ccc0f9928e7e6449a5de96a016b17079b2"
+    scope:
+      - "Change Review findings and evidence for Tasks 19.1-19.8"
   currentAction:
-    id: "plan-review"
+    id: "change-review"
     status: "active"
   schema: "osgk-governed-frame/v2"
   target:

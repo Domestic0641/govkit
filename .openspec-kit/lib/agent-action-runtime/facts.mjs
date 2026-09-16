@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFile, realpath } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
+import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
 import { observeProduction } from '../governance-qualification/suppliers.mjs';
 
@@ -131,6 +132,7 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
     }
     return {
       schema: 'osgk-observation/v1', definition: id, value,
+      definitionDigest: createHash('sha256').update(JSON.stringify({ implementation: definition.implementation, valueContract: definition.valueContract, supplier: definition.supplier, source: definition.source, freshness: definition.freshness, failure: definition.failure, applicability: definition.applicability, limitation: definition.limitation })).digest('hex'),
       ...registered.provenance({ definition }),
       freshness: definition.freshness, failure: definition.failure,
       applicability: definition.applicability, observedAt: new Date().toISOString(),

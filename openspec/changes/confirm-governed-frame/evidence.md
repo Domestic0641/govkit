@@ -3568,3 +3568,99 @@ Stage 2 supports EXT-01 and EXT-02 as corrected within tested and observed
 conditions. Unaffected proof remains reusable within its prior limits.
 Full-governance, Pi production qualification, and explicit HA1–HA3 remain
 pending; technical review does not infer acceptance or restoration.
+
+## Tasks 19.1–19.8 two-stage delivery — 2026-09-16
+
+Owner direction `Execute` authorized delivery from stable reviewed-plan
+checkpoint `ee65b8468a256b23738821539611b4503e7d4c7a`. The global `osgk`
+launcher was unavailable, so development used the documented invocation-safety
+route and reliable sources directly; the candidate mechanism supplied no
+authority.
+
+The runtime now stores a definition digest with each accepted observation and
+builds a compact Stage 1 comparison over the accepted baseline. The comparison
+reports only changed, added, removed, newly unavailable, newly available,
+failure-changed, stale, and definition-changed observations plus unchanged
+count/digest. Its `inherit` or `requalify` decision is bound to the accepted
+revision, compact digest, complete observation-set digest, and session binding.
+`inherit` performs one compare-and-swap update without assembling Stage 2;
+`requalify` changes no accepted state and issues the existing verified private
+packet. Missing, unusable, pre-definition-digest, or mismatched baselines do not
+silently inherit.
+
+Default CLI output is native Markdown; `--json` returns the compact structured
+form from the same typed result. The Stage 2 file is now readable Markdown with
+raw governing instruction sections and fenced JSON only for exact structured
+values. Hash, byte, path, manifest, marker, action, revision, and current-context
+verification remain mechanical.
+
+### Size and evidence results
+
+- frozen managed-kernel comparison: 5,390 bytes;
+- frozen delivered full-packet comparison: 51,852 bytes;
+- no-change Stage 1 after bounded review correction: 718 bytes and 54
+  whitespace-delimited words;
+- reduction: 86.7% versus the kernel and 98.6% versus the former packet;
+- current conditional Stage 2 diagnostic: 46,277 bytes, SHA-256
+  `b7fb5f95b5103da45931b47467f3988a191063c5cd143f7a5a873f379fff9b34`.
+
+No supported model tokenizer is installed in this repository. Exact bytes and
+words are recorded; no estimate is mislabeled as a model-token count. The
+complete agent-visible text is preserved in the HA journey for direct owner
+inspection.
+
+Focused runtime, schema, fact, documentation, distribution, and updater checks
+passed 66/66. After the final freshness and binding-mismatch assertions were
+added, the complete deterministic suite passed 150/150. Generated-catalog
+check mode, strict OpenSpec validation, Apply status at 114/114, and whitespace
+validation pass. HA1–HA3 remain pending.
+
+### Evidence reuse and writing reconciliation
+
+AE1 and AE2 are re-established for the two-stage binding, comparison, packet,
+and representation contracts. AE3 checkpoint association, AE4 header/footer and
+safety behavior, and AE5 finite packaging architecture remain reusable except
+for the directly rerun shared surfaces. Session containment, CAS, Stage 2 packet
+integrity, unresolved stops, retry/recovery, selective source invocation,
+snapshot meaning, and roadmap boundaries are preserved.
+
+The runtime guide was rewritten around the two owner-visible stages and their
+exact decisions. The HA journey was replaced with one chronological surface
+that presents the compact output first and the complete Stage 2 Markdown once,
+then references byte-identical material by revision and digest. Required
+commands, identifiers, safeguards, failure routes, evidence classifications,
+and pending owner decisions were retained. No unresolved meaning or plan change
+was introduced.
+
+## Tasks 19 bounded Change Review — 2026-09-16
+
+Automatic Preflight fixed delivery checkpoint `11c458ccc0f9928e7e6449a5de96a016b17079b2`
+against reviewed-plan checkpoint `ee65b8468a256b23738821539611b4503e7d4c7a`.
+The return was bounded and context-integrated: all changed runtime, schema,
+documentation, evidence, snapshot, and test surfaces were known; protected
+plan and roadmap meaning stayed stable; and the prior delta/archive assessment
+remained applicable.
+
+Stage 1 found one blocking implementation omission: observation definition
+digests did not also bind the accepted action, governing-rule, and schema
+closure identity. A changed rule or judgment schema could therefore still
+offer `inherit`, contrary to the reviewed Stage 1 contract. The same pass found
+that a synthetic `unusable` status was appended as a blocker after
+`inheritanceAvailable` had already been calculated.
+
+The exact local correction stores one qualification digest in newly accepted
+records, recomputes it without delivering Stage 2 content, and makes missing or
+changed qualification identity mechanically require Stage 2. It also includes
+unusable status before eligibility is calculated. Legacy records remain valid
+for recovery but take Stage 2 once to establish the new baseline. This changes
+no frame, authority, packet, roadmap, safety, or acceptance meaning.
+
+The corrected no-change Markdown is 718 bytes and 54 whitespace-delimited
+words—86.7% smaller than the managed kernel and 98.6% smaller than the frozen
+former packet. Focused runtime verification passes 46/46 and the complete
+repository suite passes 151/151. Generated-catalog check mode, strict OpenSpec
+validation, and whitespace validation pass. The HA journey preserves the
+complete execution diagnostic packet as captured at the reviewed-plan
+checkpoint; the correction changes its mechanical qualification metadata and
+record-schema digest, not its human instructional body. HA1–HA3 remain pending
+and are not inferred.

@@ -116,9 +116,10 @@ export function validateSessionStatus(value) {
   return value;
 }
 export function validateObservation(value) {
-  keys(value, ['schema','definition','value','supplier','source','freshness','failure','applicability','observedAt','dependencies','limitation'], 'observation-invalid', ['failureResult']);
+  keys(value, ['schema','definition','definitionDigest','value','supplier','source','freshness','failure','applicability','observedAt','dependencies','limitation'], 'observation-invalid', ['failureResult']);
   if (value.schema !== 'osgk-observation/v1') fail('observation-invalid');
   for (const key of ['definition','supplier','source','freshness','failure','applicability','observedAt','limitation']) text(value[key], 'observation-invalid');
+  if (!/^[a-f0-9]{64}$/u.test(value.definitionDigest)) fail('observation-invalid');
   object(value.dependencies, 'observation-invalid');
   if ('failureResult' in value) {
     keys(value.failureResult, ['kind','diagnostic'], 'observation-invalid');
@@ -189,7 +190,7 @@ export function validateResult(result) {
 
 export function validateRecord(record) {
   object(record, 'record-invalid');
-  keys(record, ['schema','revision','binding','frame','compatibility','observations','semanticResult','sessionStatus'], 'record-invalid');
+  keys(record, ['schema','revision','binding','frame','compatibility','observations','semanticResult','sessionStatus'], 'record-invalid', ['qualificationDigest']);
   if (record.schema !== RECORD || !Number.isInteger(record.revision) || record.revision < 1) fail('record-invalid');
   validateFrame(record.frame); validateResult(record.semanticResult);
   if (record.semanticResult.sourceRevision !== record.revision - 1) fail('record-source-revision-contradiction');
@@ -197,6 +198,7 @@ export function validateRecord(record) {
   validateBinding(record.binding); validateCompatibility(record.compatibility, record.frame); validateSessionStatus(record.sessionStatus);
   if (!Array.isArray(record.observations)) fail('observations-invalid');
   record.observations.forEach(validateObservation);
+  if ('qualificationDigest' in record && !/^[a-f0-9]{64}$/u.test(record.qualificationDigest)) fail('record-invalid');
   return record;
 }
 
