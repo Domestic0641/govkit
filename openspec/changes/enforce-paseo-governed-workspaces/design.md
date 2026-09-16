@@ -17,6 +17,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 - Make routine creation, reuse, provider launch, and retirement automatic under existing governed-action authority.
 - Preserve the supported native Codex and Pi routes when Paseo is not the outer harness.
 - Preserve exact recovery evidence and ask the owner only when a consequential ambiguity cannot be resolved safely.
+- Preserve one qualified comparison base independently of branch tracking or Paseo presentation, and use it for authoritative cumulative review evidence.
 
 **Non-Goals:**
 
@@ -26,6 +27,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 - Making Paseo a universal prerequisite for governed change mutation.
 - Closing the broader native-harness, arbitrary-origin, or general restoration scope in [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md).
 - Moving independent read-only reviewers into local workspaces.
+- Forking or privately modifying Paseo, editing undocumented Paseo metadata, renaming or rewriting the governed branch, or adding a persistent comparison-base registry or controller.
 
 ## Decisions
 
@@ -99,6 +101,38 @@ Alternative: direct `git worktree remove`. Rejected for Paseo-owned paths becaus
 
 The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026-09-16-continue-in-existing-qualified-worktree/improvement.md) and [make-pi-paseo-resumption-bind-established-change-worktrees](../../../improvements/archive/2026-09-16-make-pi-paseo-resumption-bind-established-change-worktrees/improvement.md) packets moved intact to dated archive paths with dispositions linking this canonical plan. Their routine manual-move recommendation is superseded by automatic exact placement. The active [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md) packet remains active and is cited only as supporting evidence because native harnesses, cross-platform behavior, and broader restoration remain outside this design.
 
+### 10. OSGK owns the qualified comparison independently of Paseo presentation
+
+The existing admission helper gains one explicit input,
+`--comparison-base <ref>`. For an independent new change, Change Initiate uses
+the already-qualified published default ref, such as `origin/main`, both as
+the `branch-off --base` source and the recorded comparison base. For a
+dependency-bearing change, it uses the already-qualified prerequisite ref
+instead. The governed local branch and same-named remote publication branch
+remain lineage and destination identities; tracking configuration,
+`pushRemote`, or an older remote topic tip never selects the comparison base.
+
+An existing correct workspace is not recreated or modified for presentation.
+If it is missing, admission continues to use Paseo 0.8.0's supported
+`checkout-branch` operation, then independently verifies the governed branch,
+required checkpoint, qualified comparison ref, and Git relationship. At a
+review or acceptance boundary, OSGK computes one merge-base SHA from the
+qualified comparison ref and governed tip, then derives both the cumulative
+file diff and complete commit list from that SHA.
+
+Paseo's Changes/Commits panel may support a decision only when its effective
+comparison base is shown to agree with OSGK's qualified base. Otherwise it is
+unverified presentation evidence and does not fail admission or ordinary
+execution. Paseo's acknowledged existing-branch comparison defect and proposed
+upstream correction are external evidence, not a dependency or implementation
+surface for this change.
+
+Alternative: repair the panel by forking Paseo or mutating its private
+metadata. Rejected because OSGK can establish the governed comparison from Git
+without assuming ownership of Paseo internals. Alternative: persist comparison
+bases in a new registry. Rejected because the qualified lifecycle input and
+live Git refs already supply the required facts.
+
 ## Risks / Trade-offs
 
 - **[Paseo components and clients change independently]** → Record and check the complete CLI/daemon/active-client tuple plus required capabilities, begin with one exact iOS tuple, qualify Desktop separately, widen only from equivalent conformance evidence, and fail before mutation on unsupported skew or an untested client.
@@ -108,6 +142,7 @@ The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026
 - **[Installed Paseo cannot provide an interactable destination tab]** → Run one bounded smoke observation before finalizing the transition contract, allow no retry or workaround, and return a failure through Plan Review and Change Update before selecting the smallest supported unambiguous alternative.
 - **[Active changes modify the same governance surfaces]** → Re-inventory `confirm-governed-frame` immediately before implementation and route semantic overlap through reviewed correction.
 - **[Mobile UI still permits an invalid choice]** → Treat the UI as an entry point, not authority; admission automatically transfers exact cases and blocks unsafe ones.
+- **[Paseo presents a different or opaque comparison base]** → Keep the workspace usable, label the panel unverified, and derive cumulative files and commits from one OSGK-computed merge base.
 
 ## Migration Plan
 
@@ -117,6 +152,7 @@ The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026
 4. Update managed kernel, Operations, harness standard, installed-user guide, distribution payload, and generated/source consistency checks.
 5. Run focused and full automated suites, then perform the installed-version replacement-tab feasibility observation and the Codex and Pi Paseo journeys in a bounded disposable project with explicit setup and supported-owner cleanup.
 6. Adopt and archive the two fully satisfied improvement packets only after the complete plan links their destinations.
+7. Extend the existing admission helper and focused test family with the qualified comparison-base input and authoritative cumulative Git proof; do not add a Paseo fork or durable state owner.
 
 Rollback reverts the consumer and helper changes together and restores the prior documented manual behavior. It does not delete any workspace created during evaluation; those remain subject to inspected cleanup. Improvement packets remain archived with a superseding disposition if implementation is abandoned after adoption.
 
@@ -130,4 +166,5 @@ Rollback reverts the consumer and helper changes together and restores the prior
 - Update `.openspec-kit/GOVERNANCE.md`, the managed root `AGENTS.md` block, lifecycle skill instructions, and delta specs with references and phase-specific consequences rather than duplicated algorithms. Reserve accepted-spec synchronization for Change Complete.
 - Update `.openspec-kit/README.md` and any command reference needed to expose the supported helper surface.
 - Document the supported Paseo compatibility tuple, how its evidence was obtained, required capabilities, fail-closed diagnostics, and the rule for widening exact versions into tested minimums or ranges.
+- Document the qualified comparison-base input, authoritative merge-base proof, distinct remote-topic role, and limitation of an unverifiable Paseo Changes/Commits panel.
 - Preserve `.openspec-kit/distribution.txt` coverage and verify installed copies receive identical managed text and executable assets.

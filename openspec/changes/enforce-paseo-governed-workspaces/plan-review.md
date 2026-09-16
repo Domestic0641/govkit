@@ -537,3 +537,83 @@
 - **Route:** Resume Change Execute for the bounded documentation and lifecycle
   wording cleanup, then return to the originating Change Review. Human
   Acceptance 1-3 remain undecided.
+## Change Update return: qualified comparison base
+
+- **Source correction:** Change Review accepted CR-4 at
+  `234aa47efa2e9a0f9bc843ef99ddc4cd40de4143`. The owner confirmed the exact
+  comparison-base behavior, prohibited approaches, focused evidence, and route
+  back through Plan Review, Execute, and the originating Review.
+- **Protected meaning:** The plan now distinguishes the qualified comparison
+  ref from the governed local branch and remote publication destination. An
+  independent change uses its fetched published default ref; a dependent
+  change uses its qualified prerequisite ref. OSGK computes one merge-base SHA
+  and uses it for both cumulative files and the complete cumulative commit
+  list. Existing workspaces remain usable, and missing workspaces still use
+  Paseo's supported `checkout-branch` operation.
+- **Preserved boundaries:** No Paseo fork, private build, installation,
+  undocumented metadata edit, branch rename, remote deletion, force update,
+  history rewrite, persistent registry, controller, or future-release
+  prerequisite is planned. An opaque or misleading Paseo Changes/Commits panel
+  is unverified presentation evidence, not an admission failure, unless a
+  lifecycle decision relies on that panel.
+- **Changed planning paths:** `proposal.md`, `design.md`, `tasks.md`, and the
+  existing `governed-work`, `change-initiation`, `change-update`, and
+  `change-review` delta specifications. Findings and evidence retain the
+  source review and authoritative 22-commit comparison.
+- **Proof effects:** Automated Evidence 8 and tasks 9.1-9.4 add focused
+  coverage in the existing helper and `governed-publication-policy` family.
+  Prior compatibility, provider-placement, isolated-review, completion,
+  archive, and Human Acceptance evidence remains unchanged; acceptance
+  readiness stays withdrawn until corrected delivery returns to Change Review.
+- **Archive applicability:** OpenSpec `1.8.0` reports eight delta operations.
+  Direct comparison with the accepted specs preserves every existing
+  applicable scenario; the correction expands only the already-modified
+  initiation and review requirements and the already-added shared and update
+  requirements. `skip_specs` remains absent.
+- **Rewrite reconciliation:** Owner-facing proposal text was simplified by
+  combining duplicate `governed-work` capability statements. Exact CLI flags,
+  Git ref roles, merge-base requirements, prohibitions, scenarios, and
+  lifecycle gates were substantially retained because they are normative.
+  No ambiguity remains for Plan Review.
+- **Return packet:** Immutable run base
+  `234aa47efa2e9a0f9bc843ef99ddc4cd40de4143`; current tree changes only the
+  listed existing planning and record paths. Plan Review must apply a
+  minimum-sufficiency challenge before any implementation authority is used.
+
+## Qualified comparison-base bounded Plan Review
+
+- **Preflight:** Automatic bounded return from Change Update checkpoint
+  `e67b913019b0da0f77f15e58e390483a561158b5`. The clean governed branch,
+  canonical Paseo workspace, OpenSpec root, schema-reported artifacts, and
+  action context matched. Live admission returned `admitted-here`.
+- **Minimum-sufficiency challenge:** The objective is authoritative bounded
+  change evidence even when Paseo presents an opaque or incorrect base. The
+  smallest complete baseline is one explicit comparison-ref input to the
+  existing stateless helper, one Git merge-base calculation shared by files
+  and commits, shared normative guidance, and focused extensions to the
+  existing test family. Documentation alone would leave the proof
+  non-executable. A Paseo fork, private metadata mutation, persistent registry,
+  controller, branch rewrite, or new test architecture would add ownership and
+  maintenance without improving OSGK's authoritative Git result; all remain
+  excluded.
+- **Completeness and coherence:** Proposal, design, four affected delta
+  surfaces, and tasks 9.1-9.4 consistently separate comparison base, local
+  governed lineage, and remote publication destination. Independent changes
+  use the published default ref; dependency-bearing changes use the qualified
+  prerequisite ref. Existing workspaces remain untouched, missing workspaces
+  retain supported `checkout-branch`, and the Paseo panel is evidence only
+  when its effective base agrees.
+- **Proof proportionality:** Automated Evidence 8 extends the existing
+  `governed-publication-policy` family for the eight named behaviors. It adds
+  no new apparatus or broad default rerun. Compatibility, provider placement,
+  isolation, archive, completion, and Human Acceptance evidence remain
+  reusable because the correction does not change their basis.
+- **Archive applicability and validation:** OpenSpec `1.8.0` reports eight
+  delta operations and a complete 33-task ledger with four pending delivery
+  tasks. Direct accepted-spec comparison preserves every applicable scenario;
+  `skip_specs` remains absent. Strict validation and `git diff --check` pass.
+- **Stage 2:** `stable`. CR-4 is fully and minimally represented in the plan,
+  with no new finding, roadmap effect, permission, external effect, or owner
+  decision. Change Execute is authorized by the owner's exact sequence to
+  implement only tasks 9.1-9.4, then must return to the originating Change
+  Review. Human Acceptance remains closed until that review completes.
