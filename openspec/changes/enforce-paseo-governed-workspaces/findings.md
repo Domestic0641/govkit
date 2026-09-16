@@ -226,3 +226,64 @@ its own update and review route.
   and bounded secret scan pass. Archive applicability remains valid.
 - **Stage 2:** Stable and acceptance-ready. Human Acceptance 1-3 remain the
   only retained gate; no acceptance is inferred from conformance interaction.
+
+## External Change Review Stage 1 return: admission corrections required
+
+- **Source and baseline:** Owner-supplied external Stage 1 packet for
+  `enforce-paseo-governed-workspaces`, repository
+  `Domestic0641/openspec-governance-kit`, checkpoint
+  `07720a45822562fc78301cf3694d2e6431d5903c`, remote branch
+  `change/enforce-paseo-governed-workspaces`, and comparison base
+  `cd25161674b7541bf38c50a7c3c952388273947f`. Local Preflight verified the
+  same clean branch and checkpoint in the canonical Paseo workspace. The
+  packet performed eligible read-only Change Review Stage 1 work and granted
+  no mutation, acceptance, or lifecycle authority.
+- **CR-1 — `accept`; blocking local correction:** Live inventory sets
+  `checkpointAvailable` when the established branch merely resolves, while
+  `checkout-branch` is allowed from that fact. It does not first prove that
+  the established branch resolves to the required checkpoint. A wrong branch
+  tip can therefore cause Paseo effects before the destination postcondition
+  reports the mismatch. Require the exact reviewed checkpoint relationship
+  before selecting `checkout-branch`, and prove correct tip, wrong tip,
+  unavailable checkpoint, and zero effects for both blocked cases.
+- **CR-2 — `accept`; blocking local correction:** The pure decision rejects
+  every `localCheckout && changeMutation` input, including the required Local
+  entry that performs read-only qualification and automatically places the
+  work in the canonical Paseo workspace. Preserve the prohibition on target
+  artifact writes in Local, but allow the authorized branch-off or
+  replacement/resume transition. Prove Local initiation, Local entry with an
+  existing canonical workspace, and no protected Local artifact write.
+- **CR-3 — `accept`; bounded blocking local correction:** The effect verifier
+  finds any recent agent matching the destination workspace and provider
+  instead of binding verification to the selected or newly returned agent.
+  Bind the postcondition to that exact identity, verify its destination Git
+  identity, preserve the current/old agent identity needed to establish no
+  old-process target delivery, and repeat one real wrong-place
+  replacement/resume journey through the delivered helper. Owner-visible
+  transition remains Human Acceptance evidence; no UI attestation, session
+  router, registry, or generalized controller is added.
+- **N-1 — `accept`; nonblocking local clarification:** Caller-supplied client
+  kind and version remain invocation preconditions, not independently
+  observed active-client facts. Narrow any contrary documentation or evidence
+  language while editing the affected surfaces.
+- **N-2 — `defer`; no change:** Duplicate matching project registration is a
+  hypothetical assurance opportunity without current evidence. It creates no
+  scope or acceptance gate.
+- **N-3 — `reject`; no change:** The explicit tested Pi model and ordinary
+  startup failure/recovery behavior are sufficient. Do not add a provider
+  model-catalogue query before every placement.
+- **Plan and roadmap effect:** None. CR-1 through CR-3 correct implementation
+  and proof against the existing design, tasks, and delta specifications.
+  They add no protected-plan meaning and no roadmap-layer effect.
+- **Acceptance status and route:** Acceptance readiness is withdrawn. Human
+  Acceptance 1-3 remain undecided and must not be requested until the bounded
+  correction returns through Change Execute and this originating Change
+  Review. Reuse unaffected evidence; repeat focused admission/effect tests,
+  Local-to-workspace behavior, established-branch mismatch behavior, one real
+  wrong-place replacement/resume journey, and only broader checks whose basis
+  the correction invalidates.
+- **Source preservation:** The canonical findings and evidence records retain
+  the packet's material conclusions, reasons, rejected expansions,
+  limitations, checkpoint provenance, and recheck boundary. A separate copy
+  of the full packet would add no useful reconstructability and is not
+  retained.

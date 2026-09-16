@@ -414,3 +414,41 @@ workspace reported `dirty: false`, `occupiedByOtherChange: false`, and
 
 Automated Evidence 1-7 are supported within their recorded tested conditions.
 Human Acceptance 1-3 remain undecided.
+
+## External Stage 1 admission-defect evidence
+
+The owner supplied a read-only external Change Review Stage 1 packet inspected
+at published checkpoint `07720a45822562fc78301cf3694d2e6431d5903c`. Local
+Preflight confirmed that exact clean `HEAD`, its immediate parent
+`80657305b607cf66e2c9ed194f1ea59462cb3768`, branch
+`change/enforce-paseo-governed-workspaces`, and the canonical Paseo workspace.
+Live admission at the same checkpoint reported `admitted-here`, one matching
+workspace, the expected branch and checkpoint, no dirt, and no conflicting
+occupant. The iOS identity remains caller-supplied qualification input.
+
+Direct source inspection confirmed the three accepted claims:
+
+- live inventory defines `checkpointAvailable` from successful resolution of
+  the established branch, without comparing that resolved tip with the
+  required checkpoint, and the decision permits `checkout-branch` from that
+  fact;
+- the decision unconditionally records `local-change-mutation-refused` for
+  `localCheckout && changeMutation`, and the focused suite asserts that result;
+  and
+- the post-effect lookup selects an agent by destination cwd and provider,
+  rather than the exact identity selected or returned by the operation.
+
+These observations contradict acceptance readiness for the Local automatic
+placement, exact established-checkpoint qualification, and wrong-place
+replacement/resume claims. They do not invalidate the prior 126/126 full-suite
+result, 19/19 focused result, strict validation, archive journey, explicit Pi
+model qualification, or Codex/Pi interaction observations outside the affected
+compositions. Those results remain supported within their recorded tested
+conditions. The affected live-path claims are superseded pending correction.
+
+The correction evidence boundary is: focused admission/effect tests; the live
+Local-to-workspace transition; established-branch correct, wrong, and missing
+checkpoint behavior with zero blocked-case Paseo effects; and one real
+wrong-place replacement/resume journey through the helper. Broader validation
+is repeated only where the correction changes a shared assumption. Human
+Acceptance 1-3 remain undecided and closed pending the correction return.

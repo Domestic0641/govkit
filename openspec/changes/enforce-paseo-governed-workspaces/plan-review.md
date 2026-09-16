@@ -368,3 +368,121 @@
   `git diff --check` passes. Feedback Item 1 is resolved and the plan is stable
   and Apply-ready. Plan Review grants no implementation or later lifecycle
   authority.
+
+## Agent occupancy policy correction
+
+### Feedback Item 2: trust the owner instead of enforcing agent-count occupancy
+
+- **Source and authority:** During Change Execute entry, live admission blocked
+  because two idle Paseo agents shared the canonical workspace. The owner
+  clarified that idle agents are acceptable, then directed that Governance
+  should trust the user not to run two agents in one workspace and should not
+  enforce that condition for now. The owner explicitly waived the existing
+  occupancy prerequisite and directed the workflow to continue.
+- **Assessment:** `accept`; blocking plan correction. The current adapter
+  treats every state except `closed`, `archived`, and `error` as active, so two
+  idle historical sessions become conflicting occupants. More importantly,
+  any agent-count admission rule now contradicts the owner's selected policy.
+- **Before and after:** Before, admission inventories agents in the canonical
+  workspace, selects at most one reusable provider, and blocks ambiguous or
+  additional occupancy. After, admission does not admit, block, or claim
+  workspace safety from agent counts or statuses. It may still observe an
+  exact agent identity for provider handoff, postcondition verification, or
+  completion cleanup, but admission trusts the owner to avoid concurrent
+  target work.
+- **Preserved meaning:** Keep one canonical Paseo workspace and governed Git
+  lineage per change; exact repository, branch, checkpoint, cleanliness,
+  divergence, Git-operation, compatibility, capability, provider, placement,
+  publication, and recovery checks; old-process handoff obligations; and
+  completion-time guards that prevent archiving a workspace still needed by
+  an agent, terminal, service, shared reference, lock, or recovery state.
+- **Removed work and risk:** Remove admission-time occupancy inventory,
+  `workspace-occupied` blocking, occupied-state tests and diagnostics, and
+  documentation that promises enforcement. No replacement coordination or
+  session registry is added. The accepted risk is that concurrent agents may
+  operate in one workspace if the owner starts them; this run records the
+  prerequisite as `waived`, not passed.
+- **Affected planning surfaces:** `proposal.md`, `design.md`, `tasks.md`, the
+  `governed-work` delta, and this review record. Other lifecycle deltas remain
+  unchanged because their shared-admission references inherit the corrected
+  canonical contract; completion retains its separate destructive-cleanup
+  occupancy safeguards.
+- **Evidence and acceptance consequences:** Automated Evidence 1, 3, 4, 6,
+  and 7 require bounded reassessment where they relied on agent-count
+  admission. Existing Git-lineage, compatibility, provider, archive, and
+  owner-visible transition evidence remains reusable unless the implementation
+  correction changes one of its assumptions. Human Acceptance 1-3 remain
+  undecided.
+- **Disposition and route:** Plan correction through Change Update, bounded
+  Plan Review, Change Execute, and the originating Change Review. The owner's
+  prior execution direction covers the corrected implementation sequence once
+  the plan is stable; it grants no acceptance, completion, publication, or
+  deployment authority.
+
+## Agent occupancy Change Update return
+
+- **Correction scope:** Change Update revised `proposal.md`, `design.md`,
+  `tasks.md`, the `governed-work` delta, and this record. No implementation,
+  accepted specification, roadmap, publication, acceptance, or external Paseo
+  state changed.
+- **Changed protected meaning:** Shared workspace admission no longer admits,
+  blocks, or claims workspace safety from agent counts or statuses. It trusts
+  the owner to avoid concurrent target work while preserving exact agent
+  identity where provider handoff, postcondition verification, or completion
+  cleanup requires it. The implementation and documentation work needed to
+  remove that enforcement is reopened in tasks 2.2-2.4, 4.3-4.4, 7.1-7.3,
+  and 8.2.
+- **Preserved protected meaning:** One canonical Paseo workspace and Git
+  lineage per change, all non-occupancy admission checks, exact provider
+  placement and handoff, native harness behavior, internal/external review
+  boundaries, and completion-time checks that prevent destructive archive
+  while resources still need the workspace remain unchanged.
+- **Archive applicability:** OpenSpec 1.8.0 still reports eight delta
+  operations. `governed-work` remains an `ADDED` requirement, so it has no
+  accepted counterpart to merge. The corrected full requirement retains every
+  prior scenario and adds the owner-operated agent-count scenario. The
+  separate `change-completion` delta retains active-resource and occupancy
+  cleanup guards unchanged.
+- **Evidence effects:** Automated Evidence 1, 3, 4, and 7 require bounded
+  requalification. Automated Evidence 2 and 5 are unaffected. Automated
+  Evidence 6 remains applicable to completion cleanup, but task 8.2 must
+  confirm that the implementation correction did not weaken its assumptions.
+  Human Acceptance 1-3 remain undecided.
+- **Waiver and limitation:** Live admission continued to report the two idle
+  agents as `workspace-occupied`. The owner waived that exact repository
+  prerequisite for this target and result. It is recorded as `waived`, not
+  passed; concurrent target work remains an owner-operated risk.
+- **Return route:** Automatic bounded Plan Review, then Change Execute under
+  the owner's existing execution direction if the corrected plan is stable.
+
+## Agent occupancy bounded Plan Review
+
+- **Preflight and scope:** Automatic bounded return from correction checkpoint
+  `b3b81ee1a43e6745b054cbddc516f2a12a4fe710`. Review covered the proposal,
+  design, nine reopened task units, `governed-work` delta, archive
+  applicability, evidence effects, and this record. No roadmap relationship or
+  strategic effect exists.
+- **Review result:** The owner-selected policy is complete and internally
+  coherent after one precision correction. Admission may observe an exact
+  agent identity for provider handoff, postcondition verification, or
+  completion cleanup, but it may not admit, block, or claim workspace safety
+  from agent counts or statuses. This is the smallest complete correction and
+  adds no registry, coordinator, lock, or session router.
+- **Preserved safety boundary:** Exact repository, branch, checkpoint,
+  cleanliness, divergence, Git-operation, compatibility, capability,
+  provider, placement, publication, and recovery checks remain required.
+  Change Complete still blocks destructive archive while any active resource
+  needs the workspace.
+- **Validation and proof plan:** OpenSpec 1.8.0 preflight is healthy, Status
+  reports complete planning, strict validation passes, the task ledger reports
+  20 complete and nine remaining units, and `git diff --check` passes. The
+  existing test family is sufficient; focused non-enforcement and placement
+  cases plus broader risk-justified validation are required before delivery.
+- **Waiver:** The live adapter still reports the two idle agents as
+  `workspace-occupied`. The owner waived only that prerequisite for this
+  correction and execution sequence. The result is `waived`, not passed, and
+  does not establish absence of concurrent target work.
+- **Stability and route:** The corrected plan is stable and Apply-ready. The
+  owner's original execution request plus explicit waiver authorizes immediate
+  Change Execute for the nine remaining units. Completed delivery returns to
+  the originating Change Review; Human Acceptance 1-3 remain undecided.
