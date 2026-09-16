@@ -18,9 +18,9 @@ const response = (status, body = null) => ({ status, body });
 const paseoInput = overrides => ({
   paseoActive: true,
   compatibility: { cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' },
-  capabilities: { workspaceCreate: true, providerPlacement: true, ownerInteraction: true, archive: true, history: true },
-  repository: { branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, dirty: false, gitOperation: false },
-  workspace: { matches: true, current: true },
+  capabilities: { workspaceCreate: true, workspaceReuse: true, providerPlacement: true, ownerInteraction: true, archive: true, history: true },
+  repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: false, gitOperation: false },
+  workspace: { matches: true, matchCount: 1, current: true },
   ...overrides,
 });
 const githubFixture = ({ metadata = {}, rules = [], branch = {}, protection = response(200, {}) } = {}) => {
@@ -170,8 +170,8 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
 test('Paseo admission preserves native routes and selects deterministic workspace outcomes', () => {
   assert.equal(decidePaseoWorkspaceAdmission({ paseoActive: false }).route, 'native');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({})).outcome, 'admitted-here');
-  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, current: false } })).outcome, 'replacement-started');
-  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false }, repository: { branch: 'change/example', checkpoint: 'abc123', establishedBranch: true } })).outcome, 'workspace-created');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false } })).outcome, 'replacement-started');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false, matchCount: 0 } })).outcome, 'workspace-created');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ readOnlyRemote: true })).outcome, 'read-only-remote');
 });
 
@@ -180,10 +180,33 @@ test('Paseo admission rejects unsupported identity, missing capability, dirt, an
     paseoInput({ compatibility: { cli: '0.8.0', daemon: '0.7.0', client: 'ios', clientVersion: '0.8.0' } }),
     paseoInput({ compatibility: { cli: '0.8.0', daemon: '0.8.0', client: 'desktop', clientVersion: '0.8.0' } }),
     paseoInput({ capabilities: { workspaceCreate: false } }),
-    paseoInput({ repository: { branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, dirty: true } }),
-    paseoInput({ workspace: { ambiguous: true } }),
+    paseoInput({ repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: true } }),
+    paseoInput({ workspace: { ambiguous: true, matchCount: 2 } }),
+    paseoInput({ workspace: { divergent: true } }),
+    paseoInput({ workspace: { occupiedByOtherChange: true, occupants: ['agent-2'] } }),
+    paseoInput({ repository: {} }),
+    paseoInput({ commandOnlyRebinding: true }),
+    paseoInput({ changeMutation: true, repository: { root: '/repo', commonDir: '/repo/.git', branch: 'main', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, localCheckout: true } }),
   ];
-  for (const input of cases) assert.equal(decidePaseoWorkspaceAdmission(input).outcome, 'blocked');
+  for (const input of cases) {
+    const result = decidePaseoWorkspaceAdmission(input);
+    assert.equal(result.outcome, 'blocked');
+    assert.ok(result.issues.every(item => item.code && item.recovery));
+  }
+});
+
+test('Paseo admission command preserves structured recovery diagnostics', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-paseo-admission-'));
+  const input = join(root, 'input.json');
+  try {
+    await writeFile(input, JSON.stringify(paseoInput({ commandOnlyRebinding: true })));
+    const output = JSON.parse(execFileSync(process.execPath, ['.openspec-kit/bin/paseo-workspace-admission.mjs', '--input', input], { encoding: 'utf8' }));
+    assert.equal(output.contract, 'osgk-paseo-workspace-admission/v1');
+    assert.equal(output.decision.outcome, 'blocked');
+    assert.match(output.decision.issues.find(item => item.code === 'command-only-rebinding-refused').recovery, /startup directory/u);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
 
 test('a disposable remote proves integrated-base publication and eligible topic cleanup', async () => {

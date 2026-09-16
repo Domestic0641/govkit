@@ -121,3 +121,24 @@ iOS `0.8.0` candidate under the tested Codex, relay, repository, and owner
 interaction conditions. It does not certify Desktop, Pi, general version
 ranges, implementation correctness, or final support; the remaining planned
 journeys must pass before the tuple becomes supported.
+
+## Automated Evidence 1: admission inventory
+
+Status: `passed`.
+
+`node --test tests/governed-publication-policy.test.mjs` passes the existing
+family with added admission cases for native bypass, exact reuse, replacement,
+existing-branch creation, read-only remote use, Local mutation refusal,
+missing lineage, duplicate, dirty, divergent, occupied, unsupported tuple,
+missing capability, and command-only rebinding states. Each blocked result
+contains a stable reason code, observed value, and exact recovery action. The
+command-runner fixture verifies the machine-readable
+`osgk-paseo-workspace-admission/v1` boundary.
+
+A live invocation against this change reported OpenSpec change identity,
+exact Git branch and checkpoint, shared repository identity, one matching
+Paseo project and workspace, both available providers, CLI and daemon `0.8.0`,
+iOS `0.8.0`, publication state, and current occupancy. It returned `blocked`
+only for the expected development-tree dirt. No registry or persistent
+admission state was created. `docs/testing.md` remains accurate because the
+existing family's purpose and trigger do not change.
