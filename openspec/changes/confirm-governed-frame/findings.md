@@ -2636,3 +2636,145 @@ missing or changed. It computes unusable status before eligibility. Legacy
 records remain recoverable and requalify once. Focused tests now cover identity
 drift and unusable status. No new state family, plan change, roadmap effect, or
 acceptance claim is introduced.
+
+## CR20-01 — the model-facing confirmation is packet-shaped rather than reasoning-shaped
+
+**Source and checkpoint:** owner Feedback entering Change Review Stage 2 on
+2026-09-16, informed by owner Human Acceptance inspection and fresh external
+inspection of the delivered Stage 1 and Stage 2 outputs at
+`0fb228a6fa05f6dfe236981b9bfebe407281e049`. The owner message is the
+authoritative Feedback source; its external inspection is incorporated by its
+material claims and constraints here, so no separate advisory packet is needed.
+
+**Disposition:** accept; blocking now; combined implementation/instruction and
+protected-plan correction; no roadmap change.
+
+The delivered two-stage architecture is mechanically sound, but its ordinary
+agent experience does not yet satisfy the Item 1 outcome or HA1. Stage 1 shows
+revision, binding, qualification and observation digests plus deltas, but not
+the complete semantic frame being inherited, the small set of prior/current
+facts that materially supported it, or action-specific guidance for using
+those facts. When inheritance is mechanically unavailable, it still asks the
+agent to return `requalify` instead of proceeding directly to Stage 2. Stage 2
+is arranged as runtime sections—procedure, action contract, prior record,
+observations, governing instructions and submission—rather than as the
+target/current-action/authority reasoning job. Its procedure also repeats the
+kernel-owned OPERATE/no-action classification, and its facts and rules are not
+placed at the semantic step that consumes them.
+
+This is an implementation and durable instructional-design defect because the
+rendered experience is incomplete and unnecessarily reconstruction-heavy. It
+also exposes a reviewed-plan defect: the plan requires decision-oriented
+Markdown and clear fact references, but it does not define the complete prior
+frame and factual basis in Stage 1, finite action-owned automatic Stage 2
+triggers, or step-bound evidence/rule placement in Stage 2. Those additions
+change protected interaction, configuration ownership, validation, evidence
+and acceptance meaning. They therefore require Change Update and Plan Review,
+not an implementation-only correction. No evidence requires reopening the v2
+frame, session model, two-stage protocol, safety model, fact collection,
+checkpoint model, or roadmap architecture.
+
+### Recommended corrected contract
+
+Stage 1 remains a compact inheritance micro-skill. It begins with the exact
+task and two choices, then displays the complete previous `target`,
+`currentAction` and `authority`; the key accepted-versus-current facts used by
+this action; only material deltas; concise fact-use guidance; an ordered
+semantic comparison of the newest owner message, frame and evidence; and the
+exact structured decision/command. The ordinary surface should include only
+decision-bearing values such as repository/worktree agreement, branch,
+accepted and current HEAD, selected change identity, trusted-checkpoint
+context, session binding and critical OpenSpec lifecycle observations. Raw
+observation envelopes, suppliers, timestamps, definition hashes, freshness
+metadata and dependencies stay in structured or diagnostic material.
+
+The runtime bypasses Stage 1 judgment and issues Stage 2 directly for one
+finite action-owned set of mechanically decisive conditions: missing or
+unusable accepted record/baseline, repository/worktree/session binding
+mismatch, qualification/action/rule/schema identity mismatch, mechanical
+target-identity conflict, and any other individually reviewed condition that
+categorically defeats inheritance. Ordinary fact equality never implies
+inheritance: absent such a trigger, the agent still compares the newest owner
+message with the complete previous frame. This remains a small code/YAML-owned
+list, not a critical-fact taxonomy, dependency graph, DSL or invalidation
+engine.
+
+Stage 2 becomes a full requalification skill-shaped instruction. It leads with
+the task and authority boundary, then orders the work as: interpret the newest
+owner message inside the already-established BUILD/CHANGE boundary; determine
+target; determine current action; determine authority; reconcile the whole
+frame; and submit. Each decision step names and immediately presents the prior
+state, selected evidence and exact canonical rule material it consumes, plus
+retain/replace/unresolved guidance and stops. Canonical text is inserted once
+at its first applicable step and referenced later rather than duplicated.
+Machine metadata, raw observations, schema closure and integrity material form
+an explicit technical appendix or `--json` view and do not interrupt the
+ordinary reasoning path. The output remains one schema-validated judgment
+with a decision for all three frame sections.
+
+### Smallest complete implementation shape
+
+A finite Markdown-template skeleton with runtime-owned named anchors is the
+simplest complete solution because the action's instructional order is now a
+reviewed contract and must remain inspectable independently of renderer code.
+Use two action-owned templates, one per stage, with a closed vocabulary such
+as `PREVIOUS_FRAME`, `INHERITANCE_EVIDENCE`, `OBSERVATION_DELTAS`,
+`INHERITANCE_GUIDANCE`, `TARGET_EVIDENCE`, `ACTION_EVIDENCE`,
+`AUTHORITY_CONTEXT`, `TARGET_ACTION_RULES`, `AUTHORITY_RULES`,
+`OUTPUT_CONTRACT` and `TECHNICAL_APPENDIX`. The exact final names belong to
+the corrected plan. The action YAML selects the templates, facts, rules,
+schemas, finite automatic-requalification conditions and fact/rule-to-anchor
+mapping. The template owns task wording, order, action-specific interpretation,
+stops and response instructions. `facts.yaml` remains neutral; `rules.yaml`
+continues to identify exact canonical sources and applicability; the runtime
+loads, resolves and verifies anchors, rejects missing, duplicate, unknown or
+unfilled anchors and binds the resolved content into existing packet identity.
+
+Continuing to concatenate Markdown procedurally in code is credible and uses
+fewer files, but it is not preferred here. It would keep the reviewed
+instructional contract interleaved with serialization and make owner/HA review,
+fact/rule placement validation and future bounded wording changes harder. The
+finite template adds only two inert Markdown files and closed validation; it
+must not become general-purpose templating, expressions, loops, conditionals,
+executable Markdown, a plugin system or another lifecycle skill.
+
+Action-specific explanations of what each selected fact can and cannot support
+belong in the two action templates or their finite action mapping, not in the
+neutral fact catalog. In the current Stage 1 surface, accepted frame digest,
+unchanged digest, observation-set digest and compact-packet digest have
+integrity/recovery value but no ordinary semantic decision role; keep them in
+structured/technical verification unless the procedure names their use. In
+the current Stage 2 surface, complete action YAML, full raw observation objects,
+complete schema material and packet metadata are technical verification inputs,
+not ordinary target/action/authority reasoning inputs. Preserve them by stable
+identity or appendix rather than deleting their runtime role.
+
+### Scope, proof and route
+
+The minimum correction is limited to the two instruction templates; the
+`governance.confirm-frame` action definition and finite mappings/triggers; the
+Stage 1 and Stage 2 renderer/packet assembly and validation needed to resolve
+those anchors; directly affected schemas only if the action contract must
+represent the new finite fields; focused runtime tests; the runtime guide;
+generated references only where their source changes; the HA journey; and the
+proposal/design/tasks/spec/evidence passages needed to make this protected
+contract exact. Retain existing fact suppliers, canonical rule sources,
+structured I/O, private session and packet storage, CAS, recovery, integrity,
+rendering, snapshot, safety, selective source invocation and v2 frame schemas.
+
+The least elaborate faithful proof covers: Stage 1 no-change; one noncritical
+delta; one mechanically decisive delta that directly yields Stage 2;
+owner-message-driven requalification with unchanged facts; separate Stage 2
+target, current-action and authority decisions; unresolved authority; exact
+fact/rule anchor selection and single insertion; Markdown/structured semantic
+equivalence where required; retry/recovery; packet integrity; and one
+regenerated chronological HA journey. Reuse unaffected proof and do not rerun
+broad suites without a named invalidated shared risk.
+
+The canonical roadmap remains accurate: Item 1 still delivers governed-frame
+confirmation, its sequence and dependencies do not change, and Item 2 remains
+outside scope. The exact next decision is whether the owner approves this
+protected plan correction and the sequence `Change Update -> Plan Review`.
+That decision would authorize planning only. It would not authorize Execute,
+Human Acceptance, normal confirmed-frame restoration, Change Complete,
+archive, publication, release, deployment or Item 2.

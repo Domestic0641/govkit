@@ -3664,3 +3664,57 @@ complete execution diagnostic packet as captured at the reviewed-plan
 checkpoint; the correction changes its mechanical qualification metadata and
 record-schema digest, not its human instructional body. HA1–HA3 remain pending
 and are not inferred.
+
+## CR20-01 instructional-design assessment — 2026-09-16
+
+Change Review Stage 2 inspected the clean local
+`change/confirm-governed-frame` worktree at exact owner-supplied checkpoint
+`0fb228a6fa05f6dfe236981b9bfebe407281e049`. Fresh exact-version admission
+resolved `@fission-ai/openspec@1.8.0`, healthy Doctor output, the repository
+planning root, four complete planning artifacts and 114/114 completed tasks.
+`openspec status --change confirm-governed-frame --json` and `openspec
+instructions apply --change confirm-governed-frame --json` agreed on the
+target and complete delivery state. The governed-frame candidate was bypassed
+under invocation-scoped safety because that mechanism is the review target.
+
+Direct source inspection established the observable mismatch recorded as
+CR20-01:
+
+- `.openspec-kit/lib/agent-action-runtime/inheritance.mjs` renders revision,
+  binding/qualification/observation digests, blockers and deltas, but not the
+  previous semantic frame, its key factual basis or fact-use guidance. An
+  unavailable inheritance check still instructs the model to return
+  `requalify`.
+- `.openspec-kit/config/agent-actions/governance.confirm-frame.yaml` tells
+  Stage 2 to reconsider ordinary accepted operations and no-action input even
+  though the managed kernel owns that pre-invocation classification. Its
+  remaining procedure does not separate target, current-action and authority
+  reasoning or point each step to its inputs.
+- `.openspec-kit/lib/agent-action-runtime/packet.mjs` renders metadata,
+  procedure, the complete action object, prior record, current observations,
+  one undifferentiated governing-instructions section and submission contract.
+  This preserves the inputs but organizes them according to packet internals,
+  not the semantic decisions.
+- The accepted two-stage design requires decision-oriented native Markdown
+  and clear fact references, yet its Stage 1 contract expressly omits the
+  complete accepted record and does not specify prior-frame/factual-basis
+  presentation, step-bound fact/rule placement or finite categorical
+  requalification triggers. The delivered implementation therefore cannot be
+  corrected truthfully without updating protected plan meaning.
+
+The owner Feedback is material source evidence and is durably incorporated in
+`findings.md` with its checkpoint, claims, constraints, accepted architecture,
+smallest remedy, proof boundary, roadmap disposition, authority stop and
+route. No separate external packet is required because the owner supplied the
+complete assessment directly and the owning records preserve its useful
+reasoning. This assessment did not modify source, plan, roadmap, tasks,
+specifications, acceptance state or runtime data, and ran no broad test suite:
+the defect is directly observable in the rendered-source path and no shared
+implementation risk has yet been changed.
+
+HA1–HA3 remain pending. In particular, HA must inspect regenerated actual
+Stage 1 and Stage 2 instructions and decide whether the task, inherited frame,
+key facts, fact meaning, automatic Stage 2 cases, procedural linkage,
+progressive disclosure, exact output and reconstruction burden are acceptable.
+The review grants no Change Update, Execute, acceptance, restoration,
+completion, archive, publication, release, deployment or Item 2 authority.
