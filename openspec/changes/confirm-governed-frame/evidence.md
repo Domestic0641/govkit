@@ -3516,6 +3516,39 @@ observed conditions. Unaffected evidence remains reusable within its recorded
 limits. The review opens HA1–HA3 for explicit owner decisions but establishes
 none of them and does not restore ordinary confirmed-frame reliance.
 
+## Two-stage delta-observation planning correction — 2026-09-16
+
+Human Acceptance inspection exposed a plan-level mismatch. The owner intended
+a kernel/full-Governance pattern: a compact inheritance check on ordinary turns
+and full requalification instructions only after `requalify` or an unsafe
+baseline. The delivered design instead required the full packet and all
+section decisions on every confirmation.
+
+Read-only measurements used for the correction were:
+
+- managed root Governance kernel: 5,390 bytes and 640 whitespace-delimited
+  words;
+- complete `.openspec-kit/GOVERNANCE.md`: 27,348 bytes and 3,659 words;
+- delivered diagnostic packet: 51,852 bytes and 4,856 words;
+- packet canonical rules: 27,862 serialized bytes;
+- packet observations: 11,740 serialized bytes.
+
+The external tool-design comparison was advisory rather than plan authority.
+Current Model Context Protocol tool results support separate model-readable
+content and schema-valid structured content; OpenAI structured outputs support
+strict machine schemas. The owner decision applies that separation locally:
+native Markdown for long agent instructions, compact structured forms for
+automation and judgment input, both derived from one typed result.
+
+The corrected plan changes the proposal, agent-action-runtime delta, design,
+and task ledger. It preserves the v2 frame, authority semantics, session and
+packet integrity, full Stage 2 judgment, invocation-scoped safety, transitional
+snapshot, selective suppliers, roadmap relationship, and HA1–HA3 identities.
+It invalidates the ordinary always-full packet, all-sections-on-every-turn,
+repeated unchanged observations, JSON-escaped instruction presentation, and
+dependent burden/HA-readiness evidence. No implementation observation is
+claimed by this planning correction.
+
 ### Automatic bounded Change Review
 
 Preflight verified the clean `35bcdff7` execution successor, OpenSpec 1.8.0,

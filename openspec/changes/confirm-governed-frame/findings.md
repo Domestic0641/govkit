@@ -2586,3 +2586,32 @@ HA1–HA3. No implementation, plan, roadmap, documentation, governance-integrity
 or minimum-sufficiency correction remains. Human Acceptance, normal confirmed-
 frame restoration, completion/archive, publication, release, deployment, and
 Item 2 remain pending and are not inferred by this review.
+
+## HA two-stage inheritance feedback — 2026-09-16
+
+The owner did not accept the delivered confirmation burden. The intended
+contract is a compact first command that supplies only the accepted frame and
+observation changes needed for one `inherit` or `requalify` decision. Full
+Governance, schemas, prior state, facts, and section-level requalification
+instructions belong only to the second stage.
+
+Direct measurement found the managed root kernel at 5,390 UTF-8 bytes, full
+Governance at 27,348 bytes, and the delivered ordinary packet at 51,852 bytes.
+The packet's canonical-rule section alone was 27,862 bytes and observations
+were 11,740 bytes. The delivered plan explicitly said no compact inheritance
+packet existed, so the concern is a protected-plan defect rather than an HA
+formatting preference.
+
+The owner further decided that the accepted record owns the observation
+baseline and that Stage 1 should show only changed observations. The CLI still
+checks the complete set mechanically and reports additions, removals, typed
+availability/failure changes, staleness, and definition/contract changes;
+unchanged values remain omitted with count/digest evidence. The owner also
+selected native Markdown for agent-facing instructions, with compact
+schema-validated structured input/output retained where machines need it.
+
+**Disposition:** accept; blocking now; plan correction; no roadmap change.
+The exact owner instruction `Approve the two-stage delta-observation plan
+correction` authorizes Change Update followed by Plan Review. Implementation,
+HA1–HA3, restoration, completion/archive, publication, release, deployment,
+and Item 2 remain unauthorized.

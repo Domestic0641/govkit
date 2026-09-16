@@ -250,28 +250,28 @@ remain semantic or delivery obligations to prove during execution.
 
 ### Correction: make confirmation mechanical at its transport boundaries
 
-The CLI always writes the exact packet to the private session directory and
-returns a small descriptor containing the path, byte count, SHA-256 digest,
-section manifest, and completion marker. The agent reads that file; submission
-names the packet digest and source revision. The CLI verifies the descriptor,
-file bytes, digest, manifest, and marker before accepting a judgment. Direct
-packet output and a size threshold are removed. This makes completeness a
-machine check and avoids asking the model to estimate truncation. It cannot
-prove that a host displayed later rendered text, which remains an observed
-delivery limitation.
+For Stage 2, the CLI writes the exact full packet to the private session
+directory and returns a small descriptor containing the path, byte count,
+SHA-256 digest, section manifest, and completion marker. The agent reads that
+file; submission names the packet digest and source revision. The CLI verifies
+the descriptor, file bytes, digest, manifest, and marker before accepting a
+judgment. This makes completeness a machine check and avoids asking the model
+to estimate truncation. It cannot prove that a host displayed later rendered
+text, which remains an observed delivery limitation.
 
-Confirmation has two stages. Stage 1 is mechanical discovery: load the YAML
-action, select applicable catalog entries, invoke their registered suppliers,
-copy the bounded applicable Governance/shared-rule sections, and write the
-packet. Stage 2 is semantic confirmation: for every frame section the judgment
-must choose `retain`, `replace`, or `unresolved`. `retain` carries the old value
-forward mechanically but requires a fresh applicability reason. `replace`
-supplies that section’s complete value. `unresolved` records the exact missing
-decision and prevents admission whenever the section can affect permission,
-scope, route, safety, or consequential work. Omission is invalid. The runtime
-assembles a complete resulting frame from these per-section decisions, so the
-agent reconsiders everything without retyping unchanged data or using a patch
-language.
+Confirmation has two stages. Stage 1 mechanically collects the applicable
+observations, compares them with the accepted observation baseline, and asks
+for one `inherit` or `requalify` decision using only the resulting deltas and
+binding evidence. Stage 2 occurs only when selected or mechanically required.
+It loads the YAML action, applicable canonical rules, schemas, facts, and prior
+state into the complete packet, then requires every frame section to choose
+`retain`, `replace`, or `unresolved`. `retain` carries the old value forward
+mechanically but requires a fresh applicability reason. `replace` supplies that
+section's complete value. `unresolved` records the exact missing decision and
+prevents admission whenever the section can affect permission, scope, route,
+safety, or consequential work. Omission is invalid. The runtime assembles a
+complete resulting frame from these per-section decisions without requiring
+unchanged data to be retyped or introducing a patch language.
 
 The action YAML owns the complete procedure, section definitions, order,
 required decision modes, failure route, and canonical rule selections. Rule
@@ -423,18 +423,22 @@ binds them into packet identity, so changing only a condition makes an issued
 packet stale. It does not recursively import irrelevant linked documents or
 introduce a semantic pre-confirmation router.
 
-Confirmation uses the two stages defined above: mechanical discovery always
-produces the complete file-backed packet, and semantic confirmation always
-accounts for every frame section. There is no compact inheritance packet or
-second retrieval. The per-section `retain` choice reduces retyping while its
-required current rationale prevents silent carry-forward.
+Confirmation first uses a compact inheritance packet containing the accepted
+frame identity, binding agreement, and observation deltas. The agent returns
+one `inherit` or `requalify` decision. Only `requalify` or a mechanically
+ineligible baseline produces the complete file-backed packet and requires a
+decision for every frame section. The Stage 1 rationale prevents silent
+carry-forward; Stage 2 retains the per-section judgment when full qualification
+is actually needed.
 
-The producer removes duplication and atomically preserves the packet inside the
-private temporary session boundary. Command output contains only the descriptor
-needed to locate and verify it. The agent reads the file, while the CLI verifies
-its bytes, digest, manifest, and marker again at submission. A descriptor alone
-does not prove model-context delivery, but completeness is no longer left to a
-model decision or downstream output-size assumption.
+The producer removes duplication and atomically preserves each issued packet
+inside the private temporary session boundary. Stage 1 renders its small
+decision-bearing content directly as Markdown with an optional structured
+view. Stage 2 command output contains only the descriptor needed to locate and
+verify its complete private packet. The agent reads that file, while the CLI
+verifies its bytes, digest, manifest, and marker again at submission. A
+descriptor alone does not prove model-context delivery, but Stage 2
+completeness is not left to a model decision or output-size assumption.
 
 Alternatives: relying only on larger model context or a configurable tool-output
 limit is rejected because another transport layer may truncate; general cursor
@@ -599,12 +603,13 @@ The project-root snapshot is created only by an authorized governed checkpoint.
 ## Documentation Plan
 
 The runtime guide at `.openspec-kit/docs/agent-action-runtime.md` is the
-canonical owner/agent path. It explains Prepare context → Confirm meaning →
-Governed action → Checkpoint → OPERATE continuity, including recovery,
+canonical owner/agent path. It explains Prepare context → compact inheritance
+check → conditional full requalification → Governed action → Checkpoint →
+OPERATE continuity, including delta-only observation display, recovery,
 invocation-scoped safety, and the boundary between the session-local frame and
 mechanical observations. An owner must be able to follow the journey without
-reading implementation code. Task 18.6 updates it and affected navigation;
-Task 18.7 proves the path with one chronological HA artifact.
+reading implementation code. Tasks 19.4 and 19.6 update it and affected
+navigation; the revised chronological HA artifact proves both stages.
 
 The same guide owns maintainer mechanics for frame-field classification,
 selected-source collection, safety fallback resolution, serialization, and
@@ -623,14 +628,18 @@ authored catalog or owner-facing implementation trace is introduced.
 
 `openspec/changes/confirm-governed-frame/evidence/ha-agent-journey.md` is the
 canonical acceptance surface. It contains the actual owner input, action-type
-conclusion, commands, descriptor, complete packet, governing reads, annotations,
-judgment, result, rendered header and client placement, transitional snapshot
-and blob verification, footer, retry/recovery, and stale/mismatch cases. It
-labels Generated, Diagnostic, Client-observed, and Owner acceptance: pending;
-`evidence.md` only summarizes and links. Kit README, documentation maps, and
-installation/testing guidance change only where this delivered path or an
-existing group's purpose and trigger change. Add no transcript archive,
-supplemental logger, receipt store, hook, or multi-harness claim.
+conclusion, compact Stage 1 command and complete readable Markdown output,
+`inherit` and `requalify` decisions, changed-observation examples, conditional
+Stage 2 descriptor and complete readable instructions, governing reads,
+section judgment, result, rendered header and client placement, transitional
+snapshot and blob verification, footer, retry/recovery references, and
+stale/mismatch cases. Byte-identical material appears once and later cases
+refer to its revision and digest. It labels Generated, Diagnostic,
+Client-observed, and Owner acceptance: pending; `evidence.md` only summarizes
+and links. Kit README, documentation maps, and installation/testing guidance
+change only where this delivered path or an existing group's purpose and
+trigger change. Add no transcript archive, supplemental logger, receipt store,
+hook, or multi-harness claim.
 
 ## Post-review correction design
 
@@ -877,3 +886,95 @@ machinery, session isolation, CAS, exact retry, historical recovery,
 filesystem protection, base facts, deterministic rendering mechanics,
 checkpoint immutability, and unaffected distribution/install proof remain
 reusable unless a shared changed surface invalidates them.
+
+## Two-stage inheritance design after Human Acceptance feedback
+
+This section supersedes the earlier decision that every confirmation carries
+one complete packet and that no compact inheritance packet exists. The frame,
+session, snapshot, safety, selective-source, and authority models remain
+unchanged.
+
+### Stage 1: compact inheritance check
+
+The first command collects every applicable observation and compares it with
+the observation set stored in the accepted session record. Comparison is keyed
+by stable fact ID and includes value, presence, typed failure state, freshness
+eligibility, and the definition/contract identity that determines how the value
+was produced and interpreted. The CLI performs this comparison; the agent does
+not reconstruct it from two complete lists.
+
+Stage 1 exposes only:
+
+- action identity and accepted revision/frame digest;
+- target, repository, worktree, thread, and agent binding agreement or the
+  exact mismatch that prevents inheritance;
+- each changed, added, removed, newly unavailable, newly available, stale, or
+  definition-changed observation, with its recorded and current meaning;
+- counts/digests establishing that the remaining observations were checked and
+  unchanged;
+- any mechanical reason inheritance is unavailable; and
+- one required decision, `inherit` or `requalify`, plus the exact next command.
+
+The ordinary no-change output contains neither full Governance text nor full
+schemas, unchanged observation values, the complete accepted record, or the
+Stage 2 section-judgment instructions. A changed observation is evidence for
+the agent's decision, not an automatic semantic invalidation rule. Mechanical
+binding, packet, schema, rule, or baseline-integrity failures may make
+inheritance unavailable and require Stage 2 or a bounded stop.
+
+The decision is bound to the accepted revision, compact-packet digest, current
+observation-set digest, and session binding. `inherit` carries the complete
+prior frame forward only after those bindings still match and the agent gives a
+current applicability reason. `requalify` changes no accepted state and asks
+the CLI to issue Stage 2 material.
+
+### Stage 2: full requalification only when needed
+
+Stage 2 retains the existing complete semantic judgment: the agent receives
+the applicable Governance and triggered instructions, relevant schemas,
+current facts and prior state, then returns one `retain`, `replace`, or
+`unresolved` decision for every frame section. Full packet integrity, private
+file transport, revision binding, schema validation, recovery, and
+non-admission on consequential unresolved meaning remain required.
+
+A missing record, unverifiable observation baseline, incompatible schema or
+rule identity, binding mismatch that cannot safely continue, explicit
+`requalify`, or Stage 1 contradiction enters Stage 2 or its existing safe stop.
+The CLI never silently treats an unavailable compact check as inheritance.
+
+### Agent and machine representations
+
+One typed internal result owns semantics. The default CLI renderer produces
+native Markdown organized around the decision the agent must make. An explicit
+`--json` view supplies the small structured equivalent for automation and
+validation. Decision input remains a compact schema-validated object or exact
+flag. Stage 2 instructions are native Markdown with fenced structured fragments
+only where exact machine syntax matters; long Markdown is not embedded as an
+escaped JSON string for the agent to read.
+
+The Markdown and structured views must be proven semantically equivalent. A
+renderer may omit machine-only metadata from the agent view only when it cannot
+change the decision and remains available by stable identity. Retry and
+recovery show changed wrapper state and reference byte-identical accepted
+content by revision and digest rather than serializing it repeatedly.
+
+### Size and proportionality proof
+
+The current comparison baselines are the managed kernel at 5,390 UTF-8 bytes
+and the delivered full packet at 51,852 bytes. Implementation records both byte
+and selected supported-tokenizer measurements. The no-change Stage 1 output
+must not exceed the managed kernel and should remain materially smaller; a
+bounded delta grows only with changed observations. Tests prove that unchanged
+observations, full Governance, complete schemas, and repeated records do not
+enter Stage 1. Token or byte measurements are evidence and regression limits,
+not authority or semantic validity.
+
+### Documentation and evidence changes
+
+The runtime guide and HA journey lead with the two stages. The journey renders
+long instructional output as readable Markdown, preserves each unique semantic
+value once, and uses anchors plus revision/digest identity for byte-identical
+retry/recovery content. A raw structured appendix remains only where exact
+machine syntax is necessary. Evidence compares no-change, one-delta,
+multi-delta, forced-requalification, missing-baseline, and definition-change
+paths and keeps HA1–HA3 pending until corrected delivery passes Change Review.

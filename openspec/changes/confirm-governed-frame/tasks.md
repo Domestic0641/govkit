@@ -232,3 +232,19 @@ whose basis changes; HA1–HA3 remain pending.
 - [x] 18.6 Update owner guidance, maintainer guidance, Governance consumers, and the generated owner-readable fact table from the single `facts.yaml` source.
 - [x] 18.7 Create `evidence/ha-agent-journey.md` as the complete chronological HA surface with required evidence labels and make `evidence.md` summarize and link.
 - [x] 18.8 Run strict OpenSpec, focused schema/runtime/fact/safety/documentation/journey/checkpoint checks, only shared checks whose basis changed, and `git diff --check`; reconcile invalidated and preserved evidence, keep direct full Governance and HA1–HA3 closed, and return delivery to the originating Change Review.
+
+## 19. Deliver compact inheritance and delta-only Stage 1 observations
+
+These tasks implement the owner-approved Human Acceptance correction. They
+replace the always-full ordinary confirmation packet while preserving the v2
+frame, conditional full requalification, private session integrity,
+invocation-scoped safety, Item 1 scope, and explicit HA1–HA3 decisions.
+
+- [ ] 19.1 Split confirmation into a compact Stage 1 inheritance check and conditional Stage 2 requalification. Bind the Stage 1 `inherit` or `requalify` decision to the accepted revision, compact-packet digest, current observation-set digest, and exact session binding; preserve prior state on `requalify` and every refusal.
+- [ ] 19.2 Store the observation baseline with the accepted record and compare every current observation mechanically by stable ID, value, presence, typed failure, freshness eligibility, and definition/contract identity. Report only changed, added, removed, newly unavailable/available, stale, and definition-changed observations plus unchanged counts/digests.
+- [ ] 19.3 Make missing, unverifiable, incompatible, or mechanically ineligible baselines enter Stage 2 or the existing bounded safe stop. Prove unchanged observations and values cannot disappear from comparison merely because they are omitted from Stage 1 output.
+- [ ] 19.4 Render default agent output as concise native Markdown and provide a schema-validated compact structured representation from the same typed result. Keep judgment input compact and stop JSON-escaping long instructional prose into agent-facing output.
+- [ ] 19.5 Retain the full private file-backed packet, applicable Governance text, schemas, facts, and section-level `retain`/`replace`/`unresolved` judgment only for Stage 2. Preserve packet integrity, revision binding, unresolved stops, retry/recovery, and invocation-scoped safety.
+- [ ] 19.6 Update the runtime guide and HA journey to lead with both stages, render complete instructional output as readable Markdown, preserve each unique semantic value once, and reference byte-identical retry/recovery material by revision and digest. Keep exact raw structured syntax only where machine review requires it.
+- [ ] 19.7 Add independent no-change, one-delta, multi-delta, added/removed, availability/failure, freshness, definition-change, binding-mismatch, missing-baseline, forced-requalification, retry/recovery, Markdown/structured-equivalence, and stale-decision checks. Freeze the managed-kernel and delivered-full-packet comparison before results.
+- [ ] 19.8 Run affected runtime, schema, fact, documentation, journey, packaging, strict OpenSpec, full deterministic, size/token, snapshot, and whitespace checks. Reconcile invalidated versus preserved AE1–AE5 evidence, keep HA1–HA3 pending, and return delivery to the originating Change Review.

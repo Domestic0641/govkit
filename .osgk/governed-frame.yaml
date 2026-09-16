@@ -3,10 +3,11 @@ frame:
     authorizedEffect: "read-only"
     authorizedSequence: []
     provenance:
-      - "automatic delivery-to-review handoff from owner-approved CR18-01 through CR18-03 correction"
+      - "owner direction: Approve the two-stage delta-observation plan correction"
+      - "trusted delivery checkpoint 9bf88004192a05129fcf8ac6700e8b30871e24a3"
     scope: []
   currentAction:
-    id: "change-review"
+    id: "plan-review"
     status: "active"
   schema: "osgk-governed-frame/v2"
   target:

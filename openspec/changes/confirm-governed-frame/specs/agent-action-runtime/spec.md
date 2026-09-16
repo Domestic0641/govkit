@@ -111,39 +111,93 @@ Reconcile every task and AE1–AE5 with current scoped evidence; reopen unfinish
 
 ### Requirement: Packet transport is file-only and mechanically verified
 
-The runtime SHALL atomically store every complete instruction packet in the
-private bound session directory and SHALL return only a descriptor containing
+The runtime SHALL atomically store every complete Stage 2 instruction packet in
+the private bound session directory and SHALL return only a descriptor containing
 its safe path, encoded byte count, SHA-256 digest, ordered section manifest, and
 unique completion marker. Before accepting a judgment, it SHALL verify those
 properties against the stored file and bind the judgment to that packet digest
 and source revision. It SHALL NOT require the agent to decide whether command
 output was complete and SHALL NOT use a direct-output size threshold.
 
-#### Scenario: Packet is read intact
-- **WHEN** retrieval creates a packet and the agent submits a judgment naming its descriptor
+#### Scenario: Stage 2 packet is read intact
+- **WHEN** requalification creates a complete packet and the agent submits a judgment naming its descriptor
 - **THEN** the runtime verifies path, bytes, digest, manifest, marker, binding, and revision before semantic validation
 
-#### Scenario: Packet file or descriptor differs
+#### Scenario: Stage 2 packet file or descriptor differs
 - **WHEN** any descriptor property or packet byte differs from the preserved copy
 - **THEN** the runtime refuses submission without changing the accepted record and returns the exact recovery action
 
-### Requirement: Confirmation uses mechanical discovery and explicit section decisions
+### Requirement: Confirmation uses compact inheritance then conditional full requalification
 
-The runtime SHALL first assemble current facts and applicable instructions, then
-require exactly one `retain`, `replace`, or `unresolved` decision for every
-declared frame section. It SHALL copy a retained value only with a fresh
-applicability rationale, accept a replacement only when the complete section is
-valid, reject omitted or duplicate decisions, and assemble the resulting whole
-frame mechanically. An unresolved decision that can affect permission, scope,
-route, safety, or consequential work SHALL prevent admission.
+The runtime SHALL first compare current observations with the observations
+stored in the accepted record and issue a compact Stage 1 inheritance check.
+The CLI SHALL verify the complete observation baseline mechanically but expose
+only changed, added, removed, newly unavailable, newly available, stale, or
+definition-changed observations, binding agreement, accepted revision/frame
+identity, unchanged counts/digests, and any mechanical inheritance blocker.
+The agent SHALL return exactly one decision: `inherit` or `requalify`.
 
-#### Scenario: Unchanged section is intentionally retained
-- **WHEN** the judgment selects `retain` for a section and supplies a current applicability rationale
-- **THEN** the runtime copies the prior section value into the complete resulting frame
+An `inherit` decision SHALL be bound to the accepted revision, compact-packet
+digest, current observation-set digest, and session binding, and SHALL require
+a current applicability rationale. The runtime SHALL carry the complete prior
+frame forward only when those bindings remain valid. A `requalify` decision or
+an unavailable, missing, unverifiable, stale, contradictory, or ineligible
+baseline SHALL issue the full Stage 2 packet or the existing bounded safe stop.
 
-#### Scenario: Any section is omitted or consequentially unresolved
-- **WHEN** a required section has no decision or its unresolved meaning can affect consequential work
+Stage 2 SHALL require exactly one `retain`, `replace`, or `unresolved` decision
+for every declared frame section. It SHALL copy a retained value only with a
+fresh applicability rationale, accept a replacement only when the complete
+section is valid, reject omitted or duplicate decisions, and assemble the
+resulting whole frame mechanically. Consequential unresolved meaning SHALL
+prevent admission.
+
+#### Scenario: Unchanged observations permit compact inheritance
+- **WHEN** the CLI verifies the accepted observation baseline and no observation or binding relevant to inheritance changed
+- **THEN** Stage 1 omits unchanged values and full requalification instructions and asks only for `inherit` or `requalify`
+
+#### Scenario: Changed observations are reported as deltas
+- **WHEN** one or more observations change value, presence, failure state, freshness eligibility, or definition identity
+- **THEN** Stage 1 shows only those deltas plus unchanged counts/digests and leaves their semantic consequence to the agent judgment
+
+#### Scenario: Agent inherits the complete frame
+- **WHEN** the agent selects `inherit` with a current rationale against the exact revision, compact packet, observation digest, and binding
+- **THEN** the runtime carries the prior frame forward without loading or requiring the full Stage 2 packet
+
+#### Scenario: Requalification is selected or mechanically required
+- **WHEN** the agent selects `requalify` or the baseline, binding, rule, schema, or packet identity makes inheritance unavailable
+- **THEN** the runtime changes no accepted state and returns the complete Stage 2 requalification material or its existing safe stop
+
+#### Scenario: Any Stage 2 section is omitted or consequentially unresolved
+- **WHEN** a required Stage 2 section has no decision or its unresolved meaning can affect consequential work
 - **THEN** the runtime refuses admission and preserves the unresolved owner decision
+
+### Requirement: Agent output separates readable content from structured interchange
+
+The CLI SHALL generate model-facing Markdown and schema-validated structured
+output from one typed semantic result. Default agent output SHALL lead with the
+decision, use native Markdown for instructions, and SHALL NOT encode long
+instructional prose as JSON string values. An explicit `--json` representation
+MAY expose the compact structured equivalent for automation. Judgment input
+MAY remain compact JSON or exact flags where strict validation is useful.
+
+The no-change Stage 1 representation SHALL omit full Governance, complete
+schemas, unchanged observation values, and repeated accepted records and SHALL
+not exceed the measured current managed-kernel size. Retry and recovery SHALL
+identify byte-identical accepted material by revision and digest rather than
+repeat it in the agent-readable view. Structured and Markdown views SHALL agree
+on every value that can change the decision.
+
+#### Scenario: Default output is readable and compact
+- **WHEN** the agent requests an ordinary Stage 1 inheritance check
+- **THEN** it receives native Markdown containing the complete decision-relevant result without JSON-escaped instructional prose
+
+#### Scenario: Automation requests structured output
+- **WHEN** the caller selects the supported structured-output option
+- **THEN** the CLI returns a schema-valid compact representation with the same decision-bearing values as the Markdown view
+
+#### Scenario: Retry reuses an unchanged accepted record
+- **WHEN** retry or recovery refers to a byte-identical accepted record
+- **THEN** agent-readable output names its revision and digest once instead of serializing the record again
 
 ### Requirement: Owner-readable YAML definitions drive context assembly
 
@@ -156,7 +210,11 @@ definition, SHALL reject unknown or unsafe references, and SHALL NOT treat the
 YAML as executable shell or a general expression language.
 
 #### Scenario: Supported action is assembled
-- **WHEN** the agent requests the admitted frame-confirmation action
+- **WHEN** the agent requests Stage 1 of the admitted frame-confirmation action
+- **THEN** the runtime resolves the compact contract and selected observation comparison without including full canonical rule text
+
+#### Scenario: Full action context is assembled conditionally
+- **WHEN** the agent or runtime requires Stage 2 requalification
 - **THEN** the runtime resolves every named supplier and applicable canonical rule source and returns the complete ordered context with source identities and limitations
 
 #### Scenario: Owner inspects definitions
@@ -193,7 +251,7 @@ normative effect is also represented in authority or its canonical owner.
 
 #### Scenario: Existing frame is inherited
 - **WHEN** the agent judges the complete prior frame applicable to the current owner input and current evidence
-- **THEN** it selects `retain` with a current applicability rationale for every unchanged section and the runtime carries those values forward
+- **THEN** it selects Stage 1 `inherit` with a current applicability rationale and the runtime carries the complete prior frame forward without loading Stage 2
 
 #### Scenario: A semantic section changes
 - **WHEN** requalification changes authority or another semantic frame section

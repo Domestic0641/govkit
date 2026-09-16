@@ -76,7 +76,7 @@ effects. Existing permission and safety safeguards remain intact.
   JSON files. The runtime reuses unchanged frame content only after an explicit
   applicability judgment, derives storage and presentation fields mechanically
   where possible, and returns the complete accepted frame.
-- Preserve every complete packet as a private file and return only its path,
+- Preserve every complete Stage 2 packet as a private file and return only its path,
   byte count, SHA-256 digest, manifest, and completion marker. Retrieval verifies
   those values mechanically before submission; there is no direct-output size
   threshold and no model judgment about whether output was truncated.
@@ -180,7 +180,9 @@ apparatus work when it ceases to approach those claims. ER counterexamples
 invalidate affected AE1–AE4 assumptions; AE5 is reused only where its basis holds.
 
 At the first runnable corrected slice, observe the real owner request through
-packet retrieval, reading, judgment, result and visible response. When the
+compact Stage 1 retrieval, delta reading, `inherit` or `requalify` judgment,
+conditional full Stage 2 retrieval and section judgment, result, and visible
+response. When the
 dispatcher or safety resolver is itself under development, consult the root or
 last-reliable source directly; otherwise exercise `--safety`, including its
 fail-closed unavailable result, without treating it as authority. Cover
@@ -208,8 +210,13 @@ unknown references, target-owned roadmap context, stale record revisions,
 wrong repository/worktree/session bindings, exact repeat
 behavior from both zero and nonzero predecessor revisions, accepted-result
 recovery from the canonical session record without another state change, and
-safe recovery diagnostics. Passing establishes only the mechanical contract
-and failure behavior; the agent owns current-input notice.
+safe recovery diagnostics. They will also cover accepted observation-baseline
+identity; value, presence, failure, freshness, and definition changes; complete
+comparison despite delta-only display; decision binding to the accepted
+revision, compact-packet digest, observation-set digest, and session; and stale
+Stage 1 refusal without state change. Passing establishes only the mechanical
+contract and failure behavior; the agent owns current-input notice and the
+semantic inheritance decision.
 
 XCR-03–XCR-07 require counterexamples for contract-only packet staleness with
 equivalent observations; admitted and unresolved `authorizedEffect` cases;
@@ -223,10 +230,16 @@ no-action input require no submission.
 
 Focused checks will load the actual YAML action, invoke the admitted suppliers,
 resolve the canonical Governance source by stable identity, preserve source and
-freshness limitations, reject unsafe configuration, and verify issued packet bytes and section coverage against independently
-specified canonical sources. Actual complete receipt in model context and
-response placement require the supported-client observation below; byte
-integrity proves neither. No exact-prose test will stand in for semantic use.
+freshness limitations, reject unsafe configuration, and verify issued Stage 2
+packet bytes and section coverage against independently specified canonical
+sources. Independent checks will prove that no-change Stage 1 omits full
+Governance, schemas, unchanged observation values, and repeated records; that
+one- and multi-delta views contain every changed observation; that Markdown and
+structured views carry the same decision-bearing values; and that measured
+bytes and supported-tokenizer counts remain within the frozen proportionality
+limits. Actual complete receipt in model context and response placement require
+the supported-client observation below; byte integrity proves neither. No
+exact-prose test will stand in for semantic use.
 
 For XCR-01–XCR-02, use an expected canonical-unit inventory independent of the
 loader: missing or duplicated units fail coverage. Separately inspect authority,
@@ -290,21 +303,26 @@ for the shared surfaces actually changed.
 
 After independent Change Review, the owner will use one genuine governed
 Codex-through-Paseo sequence starting from the ordinary user entry point. It
-must show unchanged-frame inheritance, a material owner input that causes
-targeted requalification, non-authorizing feedback without an incidental tracked
-write, a truthful governed checkpoint, and the expected confirmation header and footer in the real
-client. The owner will decide whether the interaction requires less repeated
-context reconstruction and fewer corrective prompts without weakening authority
-handling.
+must show a compact no-change Stage 1 and `inherit` decision, a changed-
+observation Stage 1 that displays only the relevant deltas, and a
+`requalify` decision that opens the complete Stage 2 instructions and
+section-level judgment. It must also show non-authorizing feedback without an
+incidental tracked write, a truthful governed checkpoint, and the expected
+confirmation header and footer in the real client. The owner will decide
+whether the interaction requires less repeated context reconstruction and
+fewer corrective prompts without weakening authority handling.
 
 The owner will also inspect and explicitly approve the complete agent-visible
-CLI output for initial reconstruction, unchanged inheritance, material
-requalification, successful submission, validation failure, stale-state
-refusal, retrieval recovery, recovery after an accepted submission response is
-truncated, large file-backed packets, and rendering. Each captured
-output must be clear, accurate, complete, correctly ordered, and usable as an
-agent instruction; automated tests or producer-side assembly do not substitute
-for this review.
+Markdown output for no-change Stage 1, each material delta category, forced or
+chosen Stage 2 requalification, successful submission, validation failure,
+stale-decision refusal, retrieval recovery, recovery after an accepted
+submission response is truncated, the conditional large file-backed packet,
+and rendering. The HA surface will show structured syntax only where exact
+machine review requires it and will reference byte-identical retry material by
+revision and digest instead of repeating it. Each captured output must be
+clear, accurate, complete, correctly ordered, and usable as an agent
+instruction; automated tests or producer-side assembly do not substitute for
+this review.
 
 ### Human Acceptance 2: Recovery and limits are understandable
 
@@ -444,3 +462,41 @@ Confirm meaning, Governed action, Checkpoint, and OPERATE continuity. The
 single authored `facts.yaml` remains canonical and generates an owner-readable
 fact table. HA1–HA3, normal confirmed-frame restoration, Item 2, completion,
 archive, release, installation, and deployment remain outside this correction.
+
+## Two-stage inheritance and delta-observation correction
+
+Owner Human Acceptance feedback rejected the delivered always-full confirmation
+packet. Ordinary confirmation must follow the same proportional pattern as the
+managed Governance kernel and full-Governance fallback: use the minimum context
+needed to decide whether the accepted frame still applies, and load full
+requalification instructions only when inheritance is declined or unsafe.
+
+Stage 1 compares freshly collected observations with the observations stored in
+the accepted record. The CLI verifies the complete baseline mechanically but
+shows the agent only observations that changed, appeared, disappeared, changed
+failure state, or changed definition/contract identity, plus the accepted frame
+revision/digest, binding agreement, and an unchanged-count summary. The agent
+returns one decision: `inherit` or `requalify`. An unchanged observation is not
+repeated merely to prove that the CLI checked it.
+
+An `inherit` decision is accepted only when the target/session binding,
+baseline, rule/schema identities, and delta set permit inheritance. A
+`requalify` decision—or a missing, unverifiable, contradictory, or mechanically
+ineligible baseline—opens Stage 2. Only Stage 2 supplies the complete applicable
+Governance instructions, schemas, facts, prior state, and section-level
+`retain`/`replace`/`unresolved` judgment contract.
+
+Agent-facing output is concise native Markdown. Small schema-validated JSON is
+retained for command input, automation, stable identifiers, revisions, digests,
+and an explicit `--json` representation; long prose is not JSON-escaped into the
+model-facing view. Both representations are generated from one typed result and
+must agree. Retry and recovery identify unchanged accepted material by revision
+and digest instead of repeating complete records.
+
+The correction records and tests the Stage 1 size against the current managed
+Governance kernel and the delivered 51,852-byte full packet. The no-change path
+must be no larger than the kernel and must omit full Governance text, complete
+schemas, unchanged observation values, and repeated accepted records. Size is a
+proportional design constraint and evidence obligation, not another authority
+or routing source. This correction remains inside Item 1 and adds no cache,
+generic diff engine, transcript store, or roadmap effect.

@@ -1042,3 +1042,71 @@ Apply-ready for Tasks 18.1–18.8. This result grants no execution, Human
 Acceptance, confirmed-frame restoration, completion, archive, publication,
 release, deployment, receipt implementation, Item 2 work, or roadmap
 advancement. Change Execute requires separately applicable authority.
+
+## Two-stage delta-observation Plan Review — 2026-09-16
+
+Automatic return from owner-approved correction checkpoint `eecb6f5a89928d577a09cd91bf257433209180a6`.
+Preflight verified the dedicated `change/confirm-governed-frame` worktree,
+clean tree, unpublished successor lineage from trusted delivery checkpoint
+`9bf88004192a05129fcf8ac6700e8b30871e24a3`, OpenSpec 1.8.0, the complete
+schema-reported artifact set, `isPlanningComplete: true`, 106/114 tasks
+complete with Tasks 19.1–19.8 open, strict validation, and correct absence of
+`skip_specs`. Entry is automatic; coverage is bounded and rigor is Focused
+because the approved correction changes the confirmation interaction and its
+proof while retaining the frame, authority, session, snapshot, safety, and
+roadmap architecture.
+
+### PR19-01 — Canonical plans retain the old always-full journey
+
+**Disposition:** accept; blocking now; plan correction; no roadmap change.
+
+The new `agent-action-runtime` requirements and Tasks 19.1–19.8 correctly
+specify compact Stage 1 inheritance, delta-only observations, conditional full
+Stage 2 requalification, and readable Markdown output. The canonical Evidence
+and Acceptance Plan still describes ordinary retrieval as a full packet flow,
+however, and Automated Evidence 1–2 and Human Acceptance 1 do not require the
+new baseline/delta bindings, representation equivalence, size proof, or the
+two distinct owner-visible stages. The canonical Documentation Plan likewise
+still says the HA journey contains one complete packet without distinguishing
+compact Stage 1 from conditional Stage 2.
+
+The smallest complete correction is to reconcile those existing canonical
+sections with the already-approved behavior and Tasks 19. It introduces no
+new requirement, task group, proof apparatus, acceptance label, architecture,
+or roadmap effect. Earlier packet-integrity, session, snapshot, safety,
+renderer, packaging, and unaffected evidence remain reusable within their
+existing limits. Route this exact correction through Change Update and return
+automatically to bounded Plan Review.
+
+### Corrected return and stable result
+
+Automatic bounded return at corrected checkpoint `7ec2c27b9448c47ac37320ff1a236037600b3039`.
+The canonical Evidence and Acceptance Plan now requires compact Stage 1,
+complete mechanical baseline comparison, delta-only display, decision/revision/
+digest/session binding, conditional full Stage 2, Markdown/structured semantic
+equivalence, frozen byte/token comparisons, and direct owner inspection of both
+stages. The canonical Documentation Plan assigns the runtime guide and HA
+journey the same two-stage path and requires byte-identical repeated material
+to be referenced rather than reproduced. PR19-01 is corrected without changing
+the approved requirements or adding tasks.
+
+Direct archive applicability passes. The two newly changed requirements,
+`Confirmation uses compact inheritance then conditional full requalification`
+and `Agent output separates readable content from structured interchange`, are
+coherent ADDED operations with no accepted requirement or scenario to replace.
+All previously reviewed MODIFIED operations and their accepted scenarios are
+unchanged by this correction. `skip_specs` remains correctly absent.
+
+The plan remains the smallest complete Item 1 result: the existing observation
+collection performs one comparison and stores one accepted baseline; Stage 1
+shows only decision-relevant deltas; Stage 2 reuses the existing full packet
+and section judgment when needed. The plan adds no generic diff engine, cache,
+audit service, transcript store, receipt, host integration, roadmap effect, or
+Item 2 work. Tasks 19.1–19.8 form one coherent delivery and proof batch.
+
+OpenSpec reports every planning artifact complete and 106/114 tasks complete.
+Strict validation and whitespace validation pass. AE1–AE5 remain stable labels
+with only their affected two-stage claims reopened; HA1–HA3 remain pending and
+are not inferred. The plan is stable and Apply-ready for Tasks 19.1–19.8. This
+review grants no execution, Human Acceptance, confirmed-frame restoration,
+completion, archive, publication, release, deployment, or roadmap advancement.
