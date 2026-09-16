@@ -248,3 +248,18 @@ invocation-scoped safety, Item 1 scope, and explicit HA1–HA3 decisions.
 - [x] 19.6 Update the runtime guide and HA journey to lead with both stages, render complete instructional output as readable Markdown, preserve each unique semantic value once, and reference byte-identical retry/recovery material by revision and digest. Keep exact raw structured syntax only where machine review requires it.
 - [x] 19.7 Add independent no-change, one-delta, multi-delta, added/removed, availability/failure, freshness, definition-change, binding-mismatch, missing-baseline, forced-requalification, retry/recovery, Markdown/structured-equivalence, and stale-decision checks. Freeze the managed-kernel and delivered-full-packet comparison before results.
 - [x] 19.8 Run affected runtime, schema, fact, documentation, journey, packaging, strict OpenSpec, full deterministic, size/token, snapshot, and whitespace checks. Reconcile invalidated versus preserved AE1–AE5 evidence, keep HA1–HA3 pending, and return delivery to the originating Change Review.
+
+## 20. Make confirmation instructions reasoning-shaped
+
+These tasks implement CR20-01 without changing the v2 frame, two-stage session
+model, safety architecture, fact suppliers, checkpoint model or Item 1 boundary.
+HA1–HA3 remain pending.
+
+- [ ] 20.1 Add two inert Markdown instruction templates and a finite validated anchor contract; update the action definition to select templates and map facts, rules, output material and technical verification material without adding a general template engine.
+- [ ] 20.2 Render Stage 1 with the complete previous frame, compact key prior/current factual basis, deltas, fact-use guidance, semantic inheritance procedure and exact output; keep raw/integrity material progressively disclosed.
+- [ ] 20.3 Add the finite action-owned categorical direct-to-Stage-2 conditions and preserve semantic owner-message judgment for every otherwise eligible inheritance check, including unchanged observations.
+- [ ] 20.4 Render Stage 2 as task, authority boundary, owner-message interpretation, target, current action, authority, reconciliation and submission; remove redundant OPERATE/no-action classification and place each selected fact and canonical rule at its consuming step.
+- [ ] 20.5 Validate missing, duplicate, unknown and unresolved anchors, fact/rule mappings, single canonical-rule insertion, action-owned conditions and resolved-template packet identity while preserving existing private transport, schemas, CAS, retry/recovery and integrity contracts.
+- [ ] 20.6 Update the runtime guide, generated references only where their YAML source changes, and the chronological HA journey with the actual corrected Stage 1 and Stage 2 experience and its pending owner decisions.
+- [ ] 20.7 Add focused checks for no-change, noncritical delta, categorical direct transition, owner-input requalification with unchanged facts, target/action/authority reasoning, unresolved authority, anchor correctness, Markdown/structured equivalence, retry/recovery and packet integrity.
+- [ ] 20.8 Run only affected runtime, schema, documentation, journey, generated-reference, packaging, strict OpenSpec and whitespace checks; broaden only for a named changed shared risk, reconcile AE1–AE5, keep HA1–HA3 pending, and return delivery to the originating Change Review.

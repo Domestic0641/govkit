@@ -496,7 +496,38 @@ and digest instead of repeating complete records.
 The correction records and tests the Stage 1 size against the current managed
 Governance kernel and the delivered 51,852-byte full packet. The no-change path
 must be no larger than the kernel and must omit full Governance text, complete
-schemas, unchanged observation values, and repeated accepted records. Size is a
+schemas, raw complete observation envelopes, and repeated accepted records. Size is a
 proportional design constraint and evidence obligation, not another authority
 or routing source. This correction remains inside Item 1 and adds no cache,
 generic diff engine, transcript store, or roadmap effect.
+
+## Skill-shaped confirmation instructions
+
+Owner Human Acceptance inspection found that complete context alone does not
+make an effective agent instruction. Preserve the compact Stage 1 and
+conditional Stage 2 runtime, but organize each model-facing surface around the
+reasoning job it asks the agent to perform.
+
+Stage 1 must show the complete previous governed frame, the small factual basis
+that materially supported it, current deltas, action-specific guidance for
+interpreting those facts, an ordered inheritance procedure, and one exact
+`inherit` or `requalify` output. A finite action-owned set of categorical
+mechanical failures must bypass Stage 1 judgment and issue Stage 2 directly.
+Otherwise the newest owner message remains part of the semantic inheritance
+decision even when all observations are unchanged.
+
+Stage 2 must lead with the task and authority boundary, then guide the agent
+through owner-message interpretation, target, current action, authority,
+whole-frame reconciliation, and submission. Selected facts and canonical
+rules must appear at the step that uses them; detailed machine verification
+material remains progressively disclosed. Kernel-owned BUILD/CHANGE
+classification is an entry condition and must not be repeated inside the
+action.
+
+Use two inert Markdown templates with a finite runtime-validated anchor
+vocabulary. The action definition owns template selection, fact/rule placement,
+schemas, effects and automatic-requalification conditions; neutral fact and
+canonical rule catalogs keep their current ownership. This adds no prompt DSL,
+generic skill engine, semantic fact engine, lifecycle action, state store,
+receipt, audit mechanism, frame field or Item 2 behavior. HA1–HA3 remain
+pending until the owner inspects the corrected rendered experience.

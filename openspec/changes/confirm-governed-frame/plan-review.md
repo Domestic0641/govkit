@@ -1110,3 +1110,61 @@ with only their affected two-stage claims reopened; HA1–HA3 remain pending and
 are not inferred. The plan is stable and Apply-ready for Tasks 19.1–19.8. This
 review grants no execution, Human Acceptance, confirmed-frame restoration,
 completion, archive, publication, release, deployment, or roadmap advancement.
+
+## CR20-01 skill-shaped instruction plan review — 2026-09-16
+
+Automatic Preflight received Change Update checkpoint `97147159` from the
+owner-approved CR20-01 correction at review predecessor `d907f348`. The bound
+`change/confirm-governed-frame` worktree was clean, OpenSpec 1.8.0 and Doctor
+were healthy, all four schema-reported planning artifacts were complete, strict
+validation passed, and Apply reported Tasks 20.1–20.8 as the only pending work.
+Coverage was bounded and context-integrated with Focused rigor: six known
+planning/record paths changed, no implementation or roadmap path changed, and
+the review question was limited to the corrected instruction contract and its
+dependent proof.
+
+Stage 1 found the corrected plan complete and coherent. The proposal preserves
+the compact two-stage outcome while stating the agent-facing result. The
+`agent-action-runtime` delta now requires the complete prior frame and compact
+factual basis in Stage 1, semantic judgment of unchanged observations against
+new owner input, categorical direct transition to Stage 2, step-bound Stage 2
+facts and rules, kernel ownership of BUILD/CHANGE classification, finite inert
+templates, closed anchors and fail-closed validation. The design assigns
+template, action YAML, fact catalog, rule catalog and runtime ownership without
+creating a prompt DSL, generic invalidation engine or second rule corpus. The
+eight tasks cover delivery, documentation and the least elaborate faithful
+proof.
+
+The documentation plan remains sufficient: the runtime guide is the canonical
+owner/agent and maintainer explanation; generated references change only from
+their YAML source; the chronological HA journey is the acceptance surface; and
+the tasks require actual corrected outputs rather than prose-presence checks.
+Focused deterministic checks plus direct HA inspection are cheaper and more
+faithful than a scored experiment or broad new harness. Existing runtime and
+repository-wide evidence remains reusable unless implementation identifies a
+named changed shared risk.
+
+Archive applicability passes. OpenSpec reports the changed
+`agent-action-runtime` requirements as `ADDED`, so no accepted scenario can be
+lost through partial `MODIFIED` replacement; existing `governed-work`
+modifications are unchanged. The plan correctly retains delta specifications
+and no `skip_specs` marker. Roadmap Item 1 remains aligned: the correction
+improves the supported everyday frame-confirmation path without changing the
+item outcome, identity, sequence, dependencies, boundary or relationship to
+Items 2–4.
+
+Stage 2 records no new finding or correction. The result is the smallest
+complete response to CR20-01: two inert templates and finite action-owned
+placement/transition contracts are retained because they make the reviewed
+instruction visible and verifiable; the simpler code-concatenation alternative
+was considered but would keep the instruction contract coupled to
+serialization. Generic templating, another lifecycle skill, semantic fact/rule
+engines, new state, receipts, audit, frame fields and Item 2 remain excluded.
+
+**Plan Review result:** stable and Apply-ready for Tasks 20.1–20.8. AE1–AE5
+must be reconciled only where delivery changes their basis. HA1–HA3 remain
+pending and must inspect the regenerated Stage 1 and Stage 2 experience. This
+review grants no Change Execute, Human Acceptance, normal confirmed-frame
+restoration, completion, archive, release, deployment, publication or Item 2
+authority. The ultimate delivery route remains Change Execute -> originating
+Change Review -> explicit Human Acceptance.

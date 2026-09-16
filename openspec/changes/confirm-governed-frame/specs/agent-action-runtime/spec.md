@@ -132,40 +132,60 @@ output was complete and SHALL NOT use a direct-output size threshold.
 The runtime SHALL first compare current observations with the observations
 stored in the accepted record and issue a compact Stage 1 inheritance check.
 The CLI SHALL verify the complete observation baseline mechanically but expose
-only changed, added, removed, newly unavailable, newly available, stale, or
-definition-changed observations, binding agreement, accepted revision/frame
-identity, unchanged counts/digests, and any mechanical inheritance blocker.
-The agent SHALL return exactly one decision: `inherit` or `requalify`.
+the complete previous governed frame, a compact semantic view of the key prior
+and current facts that materially support inheritance, changed observations,
+binding agreement, and action-specific guidance describing which frame
+decision each displayed fact can and cannot support. Raw suppliers, timestamps,
+definition hashes, freshness metadata, dependencies, complete observation
+objects and integrity-only digests SHALL remain available through structured or
+technical verification material without interrupting the ordinary reasoning
+path. The agent SHALL compare the newest owner message, previous frame and
+displayed evidence and return exactly one decision: `inherit` or `requalify`.
 
 An `inherit` decision SHALL be bound to the accepted revision, compact-packet
 digest, current observation-set digest, and session binding, and SHALL require
 a current applicability rationale. The runtime SHALL carry the complete prior
-frame forward only when those bindings remain valid. A `requalify` decision or
-an unavailable, missing, unverifiable, stale, contradictory, or ineligible
-baseline SHALL issue the full Stage 2 packet or the existing bounded safe stop.
+frame forward only when those bindings remain valid. A finite action-owned set
+of categorical mechanical conditions—including a missing or unusable accepted
+record or baseline, repository/worktree/session binding mismatch,
+qualification/action/rule/schema identity mismatch, or mechanical target
+identity conflict—SHALL issue the full Stage 2 packet or existing bounded safe
+stop without asking the agent for an inheritance decision. No unchanged fact
+set SHALL imply inheritance; absent such a categorical condition, the agent
+still judges the newest owner message semantically.
 
-Stage 2 SHALL require exactly one `retain`, `replace`, or `unresolved` decision
-for every declared frame section. It SHALL copy a retained value only with a
-fresh applicability rationale, accept a replacement only when the complete
-section is valid, reject omitted or duplicate decisions, and assemble the
-resulting whole frame mechanically. Consequential unresolved meaning SHALL
-prevent admission.
+Stage 2 SHALL state the task and authority boundary first, then order semantic
+work as newest-owner-message interpretation inside the already-established
+BUILD/CHANGE boundary, target determination, current-action determination,
+authority determination, whole-frame reconciliation, and submission. Each step
+SHALL identify and place the prior state, selected facts and exact canonical
+rule material it consumes. The action SHALL NOT reconsider ordinary OPERATE or
+no-action classification. Stage 2 SHALL require exactly one `retain`, `replace`,
+or `unresolved` decision for every declared frame section. It SHALL copy a
+retained value only with a fresh applicability rationale, accept a replacement
+only when the complete section is valid, reject omitted or duplicate decisions,
+and assemble the resulting whole frame mechanically. Consequential unresolved
+meaning SHALL prevent admission.
 
 #### Scenario: Unchanged observations permit compact inheritance
 - **WHEN** the CLI verifies the accepted observation baseline and no observation or binding relevant to inheritance changed
-- **THEN** Stage 1 omits unchanged values and full requalification instructions and asks only for `inherit` or `requalify`
+- **THEN** Stage 1 shows the complete previous frame and compact key factual basis, omits raw unchanged observation envelopes and full requalification instructions, and asks only for `inherit` or `requalify`
 
 #### Scenario: Changed observations are reported as deltas
 - **WHEN** one or more observations change value, presence, failure state, freshness eligibility, or definition identity
-- **THEN** Stage 1 shows only those deltas plus unchanged counts/digests and leaves their semantic consequence to the agent judgment
+- **THEN** Stage 1 shows those deltas with the complete previous frame and compact key factual basis, omits unrelated raw observation envelopes, and leaves semantic consequence to the agent judgment
 
 #### Scenario: Agent inherits the complete frame
 - **WHEN** the agent selects `inherit` with a current rationale against the exact revision, compact packet, observation digest, and binding
 - **THEN** the runtime carries the prior frame forward without loading or requiring the full Stage 2 packet
 
 #### Scenario: Requalification is selected or mechanically required
-- **WHEN** the agent selects `requalify` or the baseline, binding, rule, schema, or packet identity makes inheritance unavailable
-- **THEN** the runtime changes no accepted state and returns the complete Stage 2 requalification material or its existing safe stop
+- **WHEN** the agent selects `requalify` or a declared categorical mechanical condition makes inheritance impossible
+- **THEN** the runtime changes no accepted state and returns the complete Stage 2 requalification material or its existing safe stop without requiring a redundant inheritance judgment for the categorical condition
+
+#### Scenario: Owner input changes meaning while facts remain unchanged
+- **WHEN** current observations match the accepted baseline but the newest owner message may change target, current action, or authority
+- **THEN** Stage 1 still requires the agent to compare that message with the complete previous frame and choose `inherit` or `requalify`
 
 #### Scenario: Any Stage 2 section is omitted or consequentially unresolved
 - **WHEN** a required Stage 2 section has no decision or its unresolved meaning can affect consequential work
@@ -181,7 +201,7 @@ MAY expose the compact structured equivalent for automation. Judgment input
 MAY remain compact JSON or exact flags where strict validation is useful.
 
 The no-change Stage 1 representation SHALL omit full Governance, complete
-schemas, unchanged observation values, and repeated accepted records and SHALL
+schemas, raw complete observation envelopes, and repeated accepted records and SHALL
 not exceed the measured current managed-kernel size. Retry and recovery SHALL
 identify byte-identical accepted material by revision and digest rather than
 repeat it in the agent-readable view. Structured and Markdown views SHALL agree
@@ -329,29 +349,41 @@ result store.
 - **WHEN** a valid submission is stored but the agent cannot observe the complete success response
 - **THEN** the agent uses the early accepted-revision recovery instruction to obtain and verify the same canonical record and deterministic rendering without applying the judgment again
 
-### Requirement: Complete packet content is YAML-owned and file-backed
+### Requirement: Complete packet content is action-owned, template-shaped, and file-backed
 
-The YAML action definition SHALL own the complete ordered instruction that
-identifies the agent's task and how to use the included rules, facts, prior
-frame, the newest owner message already present in the conversation, result
-contract, and failure route. It SHALL include
-applicable canonical Governance and shared-rule text directly, identify each
-source, refer to mechanical facts by stable identity, list every expected packet
-section, and end with a unique completion marker.
+Two inert Markdown templates, one for Stage 1 and one for Stage 2, SHALL own the
+agent-facing task, objective, authority boundary, ordered procedure,
+action-specific fact guidance, stop conditions, supporting-material placement,
+and exact response instruction. They SHALL use only a finite runtime-known set
+of named insertion anchors and SHALL NOT support expressions, loops, arbitrary
+conditionals, executable Markdown or general-purpose templating.
 
-The YAML SHALL also own the section order, required decision modes, failure
-route, fact selections, and bounded canonical rule selections. The runtime SHALL
-always include the bounded owner-override and clear-communication rules once,
-carry and validate each rule's declared applicability condition, use that
-condition to govern application, and bind it into packet identity. A change to
-the applicability condition SHALL invalidate an issued packet even when its
-text, path, and anchors are unchanged. The runtime SHALL write the complete
-packet only to the private file transport defined above and SHALL NOT add a
-semantic pre-confirmation rule router.
+The YAML action definition SHALL own template selection, finite anchor
+declarations, selected facts and fact-to-anchor mappings, selected canonical
+rules and rule-to-anchor mappings, schemas, decision modes, permitted effects,
+failure route and categorical automatic-requalification conditions. Neutral
+fact definitions SHALL remain reusable and SHALL NOT acquire action-specific
+target/action/authority meaning. Canonical rule text SHALL remain owned by its
+existing source, be inserted once at the first procedural step that uses it,
+and be referenced rather than duplicated when later steps also apply it.
+
+The runtime SHALL reject unknown, duplicate, missing or unresolved anchors,
+unsupported mappings and undeclared automatic conditions. It SHALL preserve
+source identity, applicability and digest, bind the fully resolved template and
+technical material into existing packet identity, and write complete Stage 2
+content only through the existing private file transport. Detailed packet
+metadata, raw observations, supplier material and schema closure SHALL remain
+available as an explicit technical appendix or structured view. The runtime
+SHALL NOT add a semantic pre-confirmation router, generic invalidation engine,
+dependency graph, rule DSL or second rule corpus.
 
 #### Scenario: YAML packet definition is assembled
 - **WHEN** retrieval loads a valid action definition
-- **THEN** the file contains every declared section in order, the selected verified rule text, and the completion marker
+- **THEN** the selected template resolves every declared anchor exactly once, places selected facts and verified rule text at their declared reasoning steps, and ends with the completion marker
+
+#### Scenario: Template contract is incomplete or unsafe
+- **WHEN** a selected template or action mapping contains an unknown, duplicate, missing, unresolved or unsupported anchor or condition
+- **THEN** assembly fails closed before issuing a decision packet or changing accepted state
 
 #### Scenario: Bounded conditional rule is transported
 - **WHEN** retrieval assembles a packet and neither conditional rule is currently triggered

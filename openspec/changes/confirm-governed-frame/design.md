@@ -978,3 +978,66 @@ retry/recovery content. A raw structured appendix remains only where exact
 machine syntax is necessary. Evidence compares no-change, one-delta,
 multi-delta, forced-requalification, missing-baseline, and definition-change
 paths and keeps HA1–HA3 pending until corrected delivery passes Change Review.
+
+## Skill-shaped instruction design after CR20-01
+
+This correction changes instructional architecture, not the v2 frame or the
+two-stage runtime. The kernel remains the sole BUILD/CHANGE versus OPERATE
+classifier. Once `governance.confirm-frame` runs, both stages assume governed
+BUILD/CHANGE and never repeat that classifier.
+
+Stage 1 uses an inert Markdown template ordered as: task and choices; complete
+previous frame; compact key factual basis; deltas; fact-use guidance; semantic
+procedure; exact output. The action maps only facts that can inform inheritance
+into that path. Each explanation states which step uses the fact, what it can
+support, and what it cannot decide. Integrity-only values remain in the
+structured result or technical appendix.
+
+Before rendering Stage 1, the action checks a closed set of categorical
+conditions: accepted record/baseline missing or unusable;
+repository/worktree/session binding mismatch; qualification, action, rule or
+schema identity mismatch; and mechanical target-identity conflict. A matching
+condition produces the Stage 2 descriptor and specific reason directly. Other
+deltas remain evidence for agent judgment, and unchanged observations never
+override semantic changes in the newest owner message. This is a finite action
+contract, not a generic criticality taxonomy or inference mechanism.
+
+Stage 2 uses an inert Markdown template ordered as task, authority boundary,
+owner-message interpretation, target, current action, authority, reconciliation,
+submission, and technical appendix. Target evidence and shared target/routing
+rules appear at the target step; lifecycle evidence and the already-inserted
+routing rule support current action; owner Direction, qualified durable
+decisions and authority rules appear at the authority step. Exact canonical
+text is inserted once and referenced later. Observations are always evidence,
+never authority.
+
+The action owns two Markdown templates and a closed anchor vocabulary for the
+previous frame, inheritance evidence, deltas, inheritance guidance, target
+evidence, action evidence, authority context, shared rules, output contract and
+technical appendix. Exact names remain implementation detail, but the action
+schema enumerates them and validation rejects missing, duplicate, unknown or
+unfilled anchors.
+
+`governance.confirm-frame.yaml` selects templates, facts, rules, mappings,
+schemas, effects, failure route and automatic conditions. `facts.yaml` keeps
+neutral collection contracts; `rules.yaml` keeps canonical source ranges and
+applicability. The runtime safely resolves anchors, verifies single insertion,
+preserves source identities and digests, and binds resolved content into the
+existing packet identity.
+
+Procedural Markdown construction in code was considered because it adds fewer
+files. It is rejected for this action because it interleaves the reviewed
+instructional contract with serialization and makes owner inspection and
+fact/rule placement harder to validate. Two inert templates are the smallest
+complete separation; no general templating language or prompt platform is
+introduced.
+
+The runtime guide explains both reasoning paths, fact limitations, automatic
+Stage 2 transition, output and recovery. The chronological HA journey shows
+the actual corrected instructions. Focused proof covers no-change Stage 1, one
+noncritical delta, one categorical direct transition, owner-input
+requalification with unchanged facts, target/action/authority reasoning,
+unresolved authority, anchor mapping and single rule insertion,
+Markdown/structured equivalence where applicable, retry/recovery, packet
+integrity and the regenerated journey. Broader proof is reused unless delivery
+identifies a changed shared-risk basis.

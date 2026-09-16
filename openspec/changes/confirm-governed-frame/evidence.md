@@ -3718,3 +3718,23 @@ key facts, fact meaning, automatic Stage 2 cases, procedural linkage,
 progressive disclosure, exact output and reconstruction burden are acceptable.
 The review grants no Change Update, Execute, acceptance, restoration,
 completion, archive, publication, release, deployment or Item 2 authority.
+
+### CR20-01 owner approval and Change Update
+
+The owner answered `Approve` to the recorded CR20-01 correction and exact
+`Change Update -> Plan Review` sequence. Change Update therefore reopened only
+the instruction-architecture requirement, proposal, design, tasks and their
+owning records. It preserved the roadmap, v2 semantic frame, session model,
+two-stage protocol, safety architecture, fact suppliers, structured I/O,
+private storage, CAS, recovery, packet integrity, checkpoint model and pending
+HA1–HA3 decisions. No implementation, acceptance or later lifecycle effect was
+authorized.
+
+OpenSpec 1.8.0 reported 53 delta requirements. The changed
+`agent-action-runtime` requirements remain `ADDED`, so they have no accepted
+requirement whose scenarios could be lost by partial `MODIFIED` replacement.
+The existing `governed-work` modifications were not changed. Strict validation
+passes, and archive applicability remains complete for this planning update.
+Apply instructions now report 122 tasks with Tasks 20.1–20.8 pending; earlier
+completed markers remain historical delivery evidence rather than claims that
+CR20-01 has been implemented.

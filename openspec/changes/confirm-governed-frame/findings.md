@@ -2778,3 +2778,8 @@ protected plan correction and the sequence `Change Update -> Plan Review`.
 That decision would authorize planning only. It would not authorize Execute,
 Human Acceptance, normal confirmed-frame restoration, Change Complete,
 archive, publication, release, deployment or Item 2.
+
+**Owner decision:** on 2026-09-16 the owner answered `Approve`, confirming the
+CR20-01 protected plan correction and `Change Update -> Plan Review` sequence.
+The approval authorizes planning and its review only; all later effects listed
+above remain unauthorized.
