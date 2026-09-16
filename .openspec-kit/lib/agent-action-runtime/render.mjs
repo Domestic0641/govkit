@@ -2,9 +2,9 @@ import { validateCompatibility, validateFrame, validateObservation, validateResu
 
 function line(label, value) { return `- **${label}:** ${value}`; }
 function action(frame) { return `${frame.currentAction.id} (${frame.currentAction.status})`; }
-function authority(frame) { return `${frame.authority.permission}; scope entries: ${frame.authority.scope.length}`; }
+function authority(frame) { return `${frame.authority.authorizedEffect}; scope entries: ${frame.authority.scope.length}`; }
 function sequence(frame) {
-  return frame.authority.sequence.length ? frame.authority.sequence.map((item) => {
+  return frame.authority.authorizedSequence.length ? frame.authority.authorizedSequence.map((item) => {
     const details = Object.entries(item).filter(([key]) => key !== 'action').map(([key, value]) => `${key}=${typeof value === 'string' ? value : JSON.stringify(value)}`);
     return details.length ? `${item.action} [${details.join('; ')}]` : item.action;
   }).join(' -> ') : 'None';
@@ -24,7 +24,7 @@ export function renderConfirmationHeader({ result, observations }) {
   return [
     'Governed Frame',
     line('Confirmation result', `${result.outcome}; ${result.source} revision ${result.sourceRevision}`),
-    line('Target', frame.target),
+    line('Target', frame.target.roadmap ? `${frame.target.identity} (${frame.target.roadmap})` : frame.target.identity),
     line('Current action', action(frame)),
     line('Authority', authority(frame)),
     line('Authorized sequence', sequence(frame)),
@@ -53,7 +53,7 @@ export function renderControlReturnFooter({ frame, observations, disposition }) 
   validateFrame(frame);
   if (!disposition || !['Complete','Approval required','Blocked'].includes(disposition.kind)) throw new Error('control-return-disposition-invalid');
   validateWorkspaceObservations(observations);
-  if (disposition.activeAction && frame.authority.permission === 'none') throw new Error('session-authority-contradiction');
+  if (disposition.activeAction && frame.authority.authorizedEffect === 'none') throw new Error('session-authority-contradiction');
   const compatibility = validateCompatibility(disposition.compatibility, frame);
   for (const key of ['approvalEvidence','changeRoadmap','recommendedNextAction','reason']) if (typeof disposition[key] !== 'string' || !disposition[key]) throw new Error('control-return-disposition-incomplete');
   return [

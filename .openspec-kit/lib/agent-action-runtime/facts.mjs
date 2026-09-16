@@ -50,14 +50,23 @@ const provenanceContracts = {
 };
 
 function baseProject(id) { return (context) => context[id][0]; }
-function targetProject(id) { return ({ observed, change }) => ({
-  'openspec.runtime': observed.preflight.value ? { executable: observed.preflight.value.executable, version: observed.preflight.value.version, requiredVersion: observed.preflight.value.requiredVersion, status: observed.preflight.value.status, compatible: observed.preflight.value.ok === true } : null,
-  'openspec.health': observed.preflight.value?.doctor ?? null,
-  'openspec.schema': { identity: observed.status.value?.schemaName ?? observed.preflight.value?.schema?.name ?? null, source: observed.preflight.value?.schema?.source ?? null, preflight: observed.preflight.value?.schema?.name ?? null, status: observed.status.value?.schemaName ?? null, apply: observed.apply.value?.schemaName ?? null },
-  'change.identity': { requested: change, identity: observed.status.value?.changeName ?? null, root: observed.status.value?.changeRoot ?? null, status: observed.status.value?.changeName ?? null, apply: observed.apply.value?.changeName ?? null },
-  'plan.artifacts': observed.status.value?.artifacts ?? null,
-  'plan.progress': observed.apply.value?.progress ? { ...observed.apply.value.progress, state: observed.apply.value.state } : null,
-}[id]); }
+function targetProject(id) { return ({ observed, change }) => {
+  if (id === 'openspec.runtime') return observed.preflight?.value ? { executable: observed.preflight.value.executable, version: observed.preflight.value.version, requiredVersion: observed.preflight.value.requiredVersion, status: observed.preflight.value.status, compatible: observed.preflight.value.ok === true } : null;
+  if (id === 'openspec.health') return observed.preflight?.value?.doctor ?? null;
+  if (id === 'openspec.schema') return { identity: observed.status?.value?.schemaName ?? observed.preflight?.value?.schema?.name ?? null, source: observed.preflight?.value?.schema?.source ?? null, preflight: observed.preflight?.value?.schema?.name ?? null, status: observed.status?.value?.schemaName ?? null, apply: observed.apply?.value?.schemaName ?? null };
+  if (id === 'change.identity') return { requested: change, identity: observed.status?.value?.changeName ?? null, root: observed.status?.value?.changeRoot ?? null, status: observed.status?.value?.changeName ?? null, apply: observed.apply?.value?.changeName ?? null };
+  if (id === 'plan.artifacts') return observed.status?.value?.artifacts ?? null;
+  if (id === 'plan.progress') return observed.apply?.value?.progress ? { ...observed.apply.value.progress, state: observed.apply.value.state } : null;
+  return null;
+}; }
+const targetOperations = Object.freeze({
+  'openspec.runtime': ['preflight'],
+  'openspec.health': ['preflight'],
+  'openspec.schema': ['preflight','status','apply'],
+  'change.identity': ['status','apply'],
+  'plan.artifacts': ['status'],
+  'plan.progress': ['apply'],
+});
 function entry(id, supplier, valueContract, freshness, failure, applicability, projection) {
   const collector = '.openspec-kit/lib/agent-action-runtime/facts.mjs#collectSelectedFacts';
   const [source, limitation] = provenanceContracts[id];
@@ -173,7 +182,8 @@ export async function collectSelectedFacts({ root = process.cwd(), ids, env = pr
     definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
   }
   const supplied = ids.some((id) => baseFactIds.has(id)) ? await collectBaseSources(root, env, collectors, ids) : {};
-  const observed = ids.some((id) => targetFactIds.has(id)) ? await productionObserver(change, root) : context.observed;
+  const operations = [...new Set(ids.filter((id) => targetFactIds.has(id)).flatMap((id) => targetOperations[id] ?? []))];
+  const observed = operations.length ? await productionObserver(change, root, operations) : context.observed;
   const dependenciesById = Object.fromEntries(Object.entries(supplied).map(([id, pair]) => [id, pair[1]]));
   return collectRegisteredFacts({ definitions, ids, registry, context: { ...context, ...supplied, observed, change, dependenciesById: { ...dependenciesById, ...context.dependenciesById }, dependencies: context.dependencies ?? (change ? { change } : {}), captureFailures: context.captureFailures ?? true } });
 }

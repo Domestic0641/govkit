@@ -1,9 +1,9 @@
-const FRAME = 'osgk-governed-frame/v1';
+const FRAME = 'osgk-governed-frame/v2';
 const RESULT = 'osgk-frame-confirmation-result/v1';
 const RECORD = 'osgk-governed-frame-record/v1';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const schemaMap = Object.fromEntries(['judgment','governed-frame','authority','relationship','validity','compatibility','session-status'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
+const schemaMap = Object.fromEntries(['judgment','governed-frame','authority','compatibility','session-status'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
 const SCHEMA_KEYS = new Set(['$schema','$id','$ref','title','type','const','enum','minimum','minLength','pattern','required','properties','additionalProperties','items','minItems','maxItems','contains','minContains','maxContains','allOf','oneOf','if','then']);
 
 function fail(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); throw error; }
@@ -107,7 +107,7 @@ export function validateCompatibility(value, frame) {
   keys(value, ['lifecycleGate','phase','mode','approvedScope','trustedCheckpoint','authorizedSequence'], 'compatibility-invalid');
   for (const key of ['lifecycleGate','phase','approvedScope','trustedCheckpoint']) text(value[key], 'compatibility-invalid');
   if (!['prompt-driven','change-driven','roadmap-driven'].includes(value.mode)) fail('compatibility-invalid');
-  if (JSON.stringify(value.authorizedSequence) !== JSON.stringify(frame.authority.sequence)) fail('sequence-projection-contradiction');
+  if (JSON.stringify(value.authorizedSequence) !== JSON.stringify(frame.authority.authorizedSequence)) fail('sequence-projection-contradiction');
   return value;
 }
 export function validateSessionStatus(value) {
@@ -134,8 +134,8 @@ export function validateJudgment(value) {
   text(value.rationale, 'judgment-schema-invalid');
   keys(value.packet, ['action','packet','path','bytes','sha256','manifest','expectedMarker'], 'judgment-schema-invalid');
   text(value.packet.action, 'judgment-schema-invalid');
-  if (!Array.isArray(value.sections) || value.sections.length !== 5) fail('judgment-schema-invalid');
-  const names = ['target','currentAction','authority','relationships','validity'];
+  if (!Array.isArray(value.sections) || value.sections.length !== 3) fail('judgment-schema-invalid');
+  const names = ['target','currentAction','authority'];
   if (new Set(value.sections.map(({ section }) => section)).size !== names.length) fail('judgment-schema-invalid');
   for (const decision of value.sections) {
     keys(decision, ['section','decision'], 'judgment-schema-invalid', ['rationale','ownerDecision','value']);
@@ -160,25 +160,16 @@ export function validateJudgment(value) {
 export function validateFrame(frame) {
   object(frame, 'frame-invalid');
   if ('authorizedSequence' in frame) fail('duplicate-authority-owner');
-  keys(frame, ['schema','target','currentAction','authority','relationships','validity'], 'frame-invalid');
+  keys(frame, ['schema','target','currentAction','authority'], 'frame-invalid');
   keys(frame.currentAction, ['id','status'], 'action-state-invalid');
-  if (frame.schema !== FRAME || typeof frame.target !== 'string' || !frame.target || !frame.currentAction) fail('frame-invalid');
+  if (frame.schema !== FRAME || !frame.currentAction) fail('frame-invalid');
+  keys(frame.target, ['identity'], 'target-invalid', ['roadmap']); text(frame.target.identity, 'target-invalid'); if ('roadmap' in frame.target) text(frame.target.roadmap, 'target-invalid');
   if (!['candidate','admitted','active','complete','unresolved'].includes(frame.currentAction.status) || typeof frame.currentAction.id !== 'string' || !frame.currentAction.id) fail('action-state-invalid');
-  keys(frame.authority, ['permission','scope','sequence','provenance'], 'authority-invalid'); strings(frame.authority.scope, 'authority-scope-invalid'); strings(frame.authority.provenance, 'authority-provenance-invalid');
-  if (!['read-only','bounded-mutation','exact-correction','none','unresolved'].includes(frame.authority.permission) || !Array.isArray(frame.authority.sequence)) fail('authority-invalid');
-  if (['admitted','active'].includes(frame.currentAction.status) && ['none','unresolved'].includes(frame.authority.permission)) fail('action-permission-contradiction');
-  for (const item of frame.authority.sequence) { object(item, 'authority-sequence-invalid'); text(item.action, 'authority-sequence-invalid'); }
+  keys(frame.authority, ['authorizedEffect','scope','authorizedSequence','provenance'], 'authority-invalid'); strings(frame.authority.scope, 'authority-scope-invalid'); strings(frame.authority.provenance, 'authority-provenance-invalid');
+  if (!['read-only','bounded-mutation','exact-correction','none','unresolved'].includes(frame.authority.authorizedEffect) || !Array.isArray(frame.authority.authorizedSequence)) fail('authority-invalid');
+  if (['admitted','active'].includes(frame.currentAction.status) && ['none','unresolved'].includes(frame.authority.authorizedEffect)) fail('action-permission-contradiction');
+  for (const item of frame.authority.authorizedSequence) { object(item, 'authority-sequence-invalid'); text(item.action, 'authority-sequence-invalid'); }
   if ('authorizedSequence' in frame) fail('duplicate-authority-owner');
-  if (!Array.isArray(frame.relationships)) fail('relationships-invalid');
-  for (const relationship of frame.relationships) {
-    keys(relationship, ['kind','status'], 'relationship-invalid', ['identity']); text(relationship.kind, 'relationship-invalid');
-    if (!relationship || !['unknown','absent','qualified'].includes(relationship.status)) fail('relationship-invalid');
-    if (relationship.status === 'qualified') text(relationship.identity, 'relationship-identity-required');
-    if (relationship.status !== 'qualified' && 'identity' in relationship) fail('relationship-identity-forbidden');
-  }
-  object(frame.validity, 'validity-invalid'); if (!Array.isArray(frame.validity.dependencies)) fail('validity-invalid');
-  keys(frame.validity, ['dependencies'], 'validity-invalid');
-  for (const dependency of frame.validity.dependencies) { object(dependency, 'validity-invalid'); if (!('kind' in dependency) || !('value' in dependency)) fail('validity-invalid'); }
   if (!schemaValid(frame, schemaMap['governed-frame'])) fail('frame-invalid');
   return frame;
 }

@@ -53,18 +53,18 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   phase, or development mode; project permission and
   safety apply. Reclassify an
   operation before changing its contract. Classification grants no permission.
-- Preserve the latest visible governed frame: target, current action, authority,
-  qualified relationships, and validity dependencies. Authority solely owns
-  permission and prospective sequences. Preserve lifecycle gate, phase, mode,
+- Preserve the latest visible governed frame: target (including its optional
+  qualified roadmap relationship), current action, and authority. Authority solely
+  owns permission and prospective sequences. Preserve lifecycle gate, phase, mode,
   approved scope, trusted checkpoint, and displayed sequence as compatibility
   projections; preserve decisions, blockers, recommendation, and return reason
   in session status.
   Repository state is evidence, not phase or authority.
-- Before normal invocation, inspect the recorded governance safety mode. When
-  `full-governance` applies to this mechanism, do not invoke or rely on it for
-  qualification or rendering. Consult the recorded reliable Governance,
-  selected skill, triggered standards, and workflow records directly. Resume
-  the normal path only after its explicit scoped restoration decision.
+- When invocation-scoped safety applies, bypass the affected mechanism and
+  consult the known root or last-reliable Governance, selected skill, standards,
+  and workflow records directly. An unaffected dispatcher may use `--safety`
+  only to point to a qualified Markdown fallback; it grants no authority and
+  fails closed without candidate fallthrough.
 - On the supported Codex-through-Paseo path, when the exception above does not
   apply, invoke `osgk
   governance.confirm-frame retrieve` at the beginning of each governed
@@ -75,11 +75,9 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   not automatic host message detection; stored state and rendered output grant
   no authority.
 - When changing or migrating a governed task, transition, CLI, or frame
-  confirmation, use the `full-governance` safety mode. Absent or malformed
-  configuration defaults to that mode; current owner safety direction takes
-  precedence. Preserve the affected scope, last reliable sources, activation
-  reason, and restoration condition across turns and handoffs. Consult those
-  sources directly and never let the affected mechanism approve itself.
+  confirmation, consult the known reliable sources directly and never let the
+  affected mechanism approve itself. Preserve the affected scope, last reliable
+  sources, activation reason, and restoration condition across turns and handoffs.
   Restore confirmed-frame use only after reviewed delivery, applicable Human
   Acceptance, and an explicit scoped owner decision.
 - With a reliable frame, handle related read-only input, resume authorized

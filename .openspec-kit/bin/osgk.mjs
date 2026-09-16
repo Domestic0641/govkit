@@ -7,7 +7,7 @@ import { actionRegistry, dispatchAction, writeCliFailure, writeCliSuccess } from
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const actionHandlers = new Map([['governance.confirm-frame', (args) => confirmFrame(args, root)]]);
 if (actionHandlers.has(process.argv[2])) {
-  dispatchAction(process.argv.slice(2), actionRegistry, actionHandlers).then(writeCliSuccess).catch((error) => { writeCliFailure(error); process.exitCode = 1; });
+  dispatchAction(process.argv.slice(2), actionRegistry, actionHandlers, root).then(writeCliSuccess).catch((error) => { writeCliFailure(error); process.exitCode = 1; });
 } else {
   if (!process.argv.includes('--target')) process.argv.push('--target', root);
   main().catch((error) => { process.stderr.write(`${error.code ?? error.message}\n`); process.exitCode = 1; });

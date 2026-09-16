@@ -3390,6 +3390,37 @@ separate pre-existing test process remained visible in the checkout but had no
 write overlap with these paths; this run's independently completed result is
 the recorded repository-wide check.
 
+## Final minimum-sufficiency execution evidence
+
+The complete chronological Human Acceptance surface is
+[the governed-frame journey](evidence/ha-agent-journey.md). It distinguishes
+generated output, diagnostic interpretation, client-observed placement, and
+owner decisions; HA1–HA3 remain pending. The candidate mechanism supplied no
+authority during its own correction.
+
+The material writing reconciliation covered three audiences: the runtime guide
+for owners and maintainers, Governance and its thin agent consumers, and the
+chronological owner journey. The runtime guide now follows the actual
+retrieve/read/decide/submit/recover sequence and separates frame state from
+external compatibility and history. Governance and the thin consumers retain
+their precise duties while removing persistent safety-mode vocabulary. The
+journey is chronological and labels the source of each observation. Protected
+command names, schema identities, refusal behavior, lifecycle gates, and Human
+Acceptance limits were retained. No unresolved writing ambiguity changes the
+reviewed plan.
+
+Final execution validation passed: the affected runtime, fact, documentation,
+distribution, updater, and release checks passed 71/71; the complete repository
+suite passed 145/145; generated-catalog check mode was stable; strict OpenSpec
+validation passed; and `git diff --check` reported no whitespace errors. The
+transitional snapshot input has Git blob identity
+`cdaeb974d4eae15fc0062dad2cc275cf5284f071`; the checkpoint procedure verifies
+the same blob from the committed tree. Earlier audit, five-section
+frame, contribution-record, and persistent-safety evidence is superseded only
+for those changed claims; packet integrity, session isolation, compare-and-swap,
+exact retry, historical recovery, filesystem protection, and checkpoint
+lineage evidence remains reusable within its unchanged basis.
+
 ### Automatic bounded Change Review
 
 Preflight verified the clean `35bcdff7` execution successor, OpenSpec 1.8.0,

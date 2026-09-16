@@ -1,6 +1,8 @@
 import { validateFrame, validateJudgment, validateResult } from './contracts.mjs';
 import { parseReadableYaml } from './yaml.mjs';
 import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from './render.mjs';
+import { lstat, readFile, realpath } from 'node:fs/promises';
+import { extname, relative, resolve } from 'node:path';
 
 export function finiteRegistry(entries, label) {
   const values = [...entries];
@@ -15,6 +17,7 @@ export const frameActionContract = Object.freeze({
   resultSchema: 'osgk-frame-confirmation-result/v1',
   failureRoute: 'governance-requalification',
   permittedEffects: ['session-read', 'session-compare-and-swap'],
+  safetyFallback: '.openspec-kit/GOVERNANCE.md',
   requiredRules: ['governance.frame-definition', 'governance.frame-and-route', 'governance.owner-overrides', 'governance.clear-communication'],
   requireBaseSelection: true,
   schemaPaths: [
@@ -22,7 +25,7 @@ export const frameActionContract = Object.freeze({
     '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json',
     '.openspec-kit/config/agent-actions/schemas/judgment.schema.json',
   ],
-  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes'],
+  definitionKeys: ['schema','id','purpose','safetyFallback','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes'],
   listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','procedure','frameSections','decisionModes'],
   buildSubmission: (action, schemas) => ({ interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: action.frameSections, decisions: action.decisionModes, schemas }),
   validateRules: (rules) => {
@@ -46,7 +49,6 @@ export const frameActionContract = Object.freeze({
       const snapshot = parseReadableYaml(Buffer.isBuffer(content) ? content.toString('utf8') : content);
       if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v1') throw new Error('snapshot-invalid');
       validateFrame(snapshot.frame);
-      if (!Array.isArray(snapshot.contributionRecords) || snapshot.contributionRecords.some((item) => !item.path || !item.action || item.path.startsWith('/') || item.path.includes('\\') || item.path.split('/').includes('..'))) throw new Error('checkpoint-attribution-required');
       if ('sessionStatus' in snapshot || 'containingCommit' in snapshot) throw new Error('transient-or-unknown-snapshot-field');
       return snapshot;
     },
@@ -55,9 +57,23 @@ export const frameActionContract = Object.freeze({
 
 export const actionRegistry = finiteRegistry([frameActionContract], 'action');
 
-export async function dispatchAction(argv, registry, handlers) {
+async function safetyResult(id, contract, root) {
+  const unavailable = (diagnostic) => ({ status: 'safety-fallback-unavailable', action: id, diagnostic, instruction: 'Consult the qualified root or last-reliable Markdown source directly, or stop.' });
+  if (!contract.safetyFallback || extname(contract.safetyFallback).toLowerCase() !== '.md') return unavailable('no-qualified-markdown-fallback-declared');
+  try {
+    const repository = await realpath(root); const candidate = resolve(repository, contract.safetyFallback); const actual = await realpath(candidate); const rel = relative(repository, actual);
+    if (rel === '..' || rel.startsWith('../')) return unavailable('fallback-outside-repository');
+    const info = await lstat(candidate); if (!info.isFile() || info.isSymbolicLink()) return unavailable('fallback-not-ordinary-file');
+    await readFile(candidate, 'utf8');
+    return { status: 'safety-fallback', action: id, fallback: contract.safetyFallback, instruction: `Read ${contract.safetyFallback} directly. This mechanical result grants no authority and uses no candidate frame, result, or renderer.` };
+  } catch (error) { return unavailable(error.code ?? error.message); }
+}
+
+export async function dispatchAction(argv, registry, handlers, root = process.cwd()) {
   const [id, ...args] = argv;
-  if (!registry.get(id)) throw Object.assign(new Error('unknown-agent-action'), { code: 'unknown-agent-action' });
+  const contract = registry.get(id);
+  if (!contract) throw Object.assign(new Error('unknown-agent-action'), { code: 'unknown-agent-action' });
+  if (args.includes('--safety')) return safetyResult(id, contract, root);
   const handler = handlers.get(id);
   if (!handler) throw Object.assign(new Error('agent-action-handler-missing'), { code: 'agent-action-handler-missing' });
   return handler(args);

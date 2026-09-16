@@ -1,6 +1,7 @@
 schema: osgk-agent-action/v1
 id: governance.confirm-frame
 purpose: Confirm the governed frame before a governed response.
+safetyFallback: .openspec-kit/GOVERNANCE.md
 inputSchema: osgk-governed-frame-record/v1
 resultSchema: osgk-frame-confirmation-result/v1
 consumer: frame-confirmation
@@ -45,8 +46,6 @@ frameSections:
   - target
   - currentAction
   - authority
-  - relationships
-  - validity
 decisionModes:
   - retain
   - replace

@@ -10,14 +10,14 @@
     "packet": { "type": "object", "required": ["action", "packet", "path", "bytes", "sha256", "manifest", "expectedMarker"], "properties": { "action": { "type": "string", "minLength": 1 }, "packet": { "type": "string", "minLength": 1 }, "path": { "type": "string", "minLength": 1 }, "bytes": { "type": "integer", "minimum": 0 }, "sha256": { "type": "string", "minLength": 1 }, "manifest": { "type": "array", "items": { "type": "string" } }, "expectedMarker": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
     "sections": {
       "type": "array",
-      "minItems": 5,
-      "maxItems": 5,
+      "minItems": 3,
+      "maxItems": 3,
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["section", "decision"],
         "properties": {
-          "section": { "enum": ["target", "currentAction", "authority", "relationships", "validity"] },
+          "section": { "enum": ["target", "currentAction", "authority"] },
           "decision": { "enum": ["retain", "replace", "unresolved"] },
           "rationale": { "type": "string", "minLength": 1 },
           "ownerDecision": { "type": "string", "minLength": 1 },
@@ -27,19 +27,15 @@
           { "if": { "properties": { "decision": { "const": "retain" } } }, "then": { "required": ["rationale"] } },
           { "if": { "properties": { "decision": { "const": "replace" } } }, "then": { "required": ["value"] } },
           { "if": { "properties": { "decision": { "const": "unresolved" } } }, "then": { "required": ["rationale", "ownerDecision"] } },
-          { "if": { "properties": { "section": { "const": "target" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "type": "string", "minLength": 1 } } } },
+          { "if": { "properties": { "section": { "const": "target" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "type": "object", "required": ["identity"], "properties": { "identity": { "type": "string", "minLength": 1 }, "roadmap": { "type": "string", "minLength": 1 } }, "additionalProperties": false } } } },
           { "if": { "properties": { "section": { "const": "currentAction" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "type": "object", "required": ["status", "id"], "properties": { "status": { "enum": ["candidate", "admitted", "active", "complete", "unresolved"] }, "id": { "type": "string", "minLength": 1 } }, "additionalProperties": false } } } },
-          { "if": { "properties": { "section": { "const": "authority" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "$ref": "authority.schema.json" } } } },
-          { "if": { "properties": { "section": { "const": "relationships" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "type": "array", "items": { "$ref": "relationship.schema.json" } } } } },
-          { "if": { "properties": { "section": { "const": "validity" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "$ref": "validity.schema.json" } } } }
+          { "if": { "properties": { "section": { "const": "authority" }, "decision": { "const": "replace" } }, "required": ["section", "decision"] }, "then": { "properties": { "value": { "$ref": "authority.schema.json" } } } }
         ]
       },
       "allOf": [
         { "contains": { "type": "object", "properties": { "section": { "const": "target" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
         { "contains": { "type": "object", "properties": { "section": { "const": "currentAction" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
-        { "contains": { "type": "object", "properties": { "section": { "const": "authority" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
-        { "contains": { "type": "object", "properties": { "section": { "const": "relationships" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 },
-        { "contains": { "type": "object", "properties": { "section": { "const": "validity" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 }
+        { "contains": { "type": "object", "properties": { "section": { "const": "authority" } }, "required": ["section"] }, "minContains": 1, "maxContains": 1 }
       ]
     },
     "outcome": { "enum": ["inherited", "requalified", "unresolved"] },

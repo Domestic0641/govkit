@@ -1,15 +1,12 @@
 #!/usr/bin/env node
 import { readFile } from 'node:fs/promises';
-import { realpath } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
 import process from 'node:process';
-import { randomUUID } from 'node:crypto';
 import { assembleContext } from '../lib/agent-action-runtime/action.mjs';
 import { observeFrameFacts, observeTargetFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
 import { compareAndSwapSession, retrieveSession } from '../lib/agent-action-runtime/session.mjs';
 import { frameActionContract, readStructuredInput, writeCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
 import { writeSnapshot } from '../lib/agent-action-runtime/snapshot.mjs';
-import { auditEvent, deliverPacket, preservePacket, verifyPacket } from '../lib/agent-action-runtime/packet.mjs';
+import { deliverPacket, preservePacket, verifyPacket } from '../lib/agent-action-runtime/packet.mjs';
 
 function value(args, name) { const index = args.indexOf(name); if (index < 0 || !args[index + 1]) throw Object.assign(new Error(`missing-${name.slice(2)}`), { code: `missing-${name.slice(2)}` }); return args[index + 1]; }
 function binding(observations) {
@@ -17,10 +14,10 @@ function binding(observations) {
   return { user: process.getuid ? String(process.getuid()) : process.env.USER, repository: current.repository, worktree: current.worktree, codexThread: current.codexThread, paseoAgent: current.paseoAgent };
 }
 
-async function runCore(args = process.argv.slice(2), root = process.cwd(), correlation = randomUUID()) {
+async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   const operation = args[0]; const baseObservations = await observeFrameFacts(root); const currentBinding = binding(baseObservations); const change = args.includes('--change') ? value(args, '--change') : null; const observedTargetFacts = await observeTargetFacts(root, change); const targetFacts = observedTargetFacts.map(({ definition }) => definition); const observations = [...baseObservations, ...observedTargetFacts];
   const structuredInput = async (name) => {
-    const input = await readStructuredInput({ args, name, readFile, onConsumed: ({ source, raw }) => auditEvent(currentBinding, { event: 'input-consumed', correlation, projectRoot: root, operation, name, source, raw }) });
+    const input = await readStructuredInput({ args, name, readFile });
     return input.value;
   };
   if (operation === 'retrieve') {
@@ -36,7 +33,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
     frameActionContract.validateInput(judgment);
     const issuedPacket = await verifyPacket(judgment.packet, currentBinding, process.env, frameActionContract);
     const prior = await retrieveSession(currentBinding);
-    const sectionNames = ['target','currentAction','authority','relationships','validity']; const decisions = judgment.sections ?? [];
+    const sectionNames = ['target','currentAction','authority']; const decisions = judgment.sections ?? [];
     if (decisions.length !== sectionNames.length || new Set(decisions.map(({ section }) => section)).size !== sectionNames.length || decisions.some(({ section, decision, rationale, ownerDecision, value: replacement }) => !sectionNames.includes(section) || !['retain','replace','unresolved'].includes(decision) || (decision === 'retain' && (!rationale || !prior.record?.frame?.[section])) || (decision === 'replace' && replacement === undefined) || (decision === 'unresolved' && (!rationale || !ownerDecision)))) throw Object.assign(new Error('section-decisions-incomplete'), { code: 'section-decisions-incomplete' });
     if (decisions.some(({ decision }) => decision === 'unresolved')) {
       if (judgment.outcome !== 'unresolved') throw Object.assign(new Error('unresolved-outcome-required'), { code: 'unresolved-outcome-required' });
@@ -49,12 +46,12 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
       return response;
     }
     if (judgment.outcome === 'unresolved') throw Object.assign(new Error('unresolved-sections-required'), { code: 'unresolved-sections-required' });
-    const resultingFrame = { schema: 'osgk-governed-frame/v1', ...Object.fromEntries(decisions.map(({ section, decision, value: replacement }) => [section, decision === 'retain' ? prior.record.frame[section] : replacement])) };
+    const resultingFrame = { schema: 'osgk-governed-frame/v2', ...Object.fromEntries(decisions.map(({ section, decision, value: replacement }) => [section, decision === 'retain' ? prior.record.frame[section] : replacement])) };
     if (!judgment.rationale || !resultingFrame) throw Object.assign(new Error('judgment-incomplete'), { code: 'judgment-incomplete' });
     const result = frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v1', outcome: judgment.outcome, source: 'agent-judgment', sourceRevision: judgment.sourceRevision, contextDigest: judgment.contextDigest, resultingFrame, contradictions: judgment.contradictions ?? [] });
     if (result.sourceRevision !== expectedRevision) throw Object.assign(new Error('confirmation-source-revision-mismatch'), { code: 'confirmation-source-revision-mismatch' });
     if (!judgment.compatibility) throw Object.assign(new Error('compatibility-reconsideration-required'), { code: 'compatibility-reconsideration-required' });
-    const compatibility = { ...judgment.compatibility, approvedScope: resultingFrame.authority.scope.join('; '), authorizedSequence: resultingFrame.authority.sequence }; const sessionStatus = judgment.sessionStatus;
+    const compatibility = { ...judgment.compatibility, approvedScope: resultingFrame.authority.scope.join('; '), authorizedSequence: resultingFrame.authority.authorizedSequence }; const sessionStatus = judgment.sessionStatus;
     const replay = prior.record?.revision === expectedRevision + 1 && JSON.stringify(prior.record.semanticResult) === JSON.stringify(result) && JSON.stringify(prior.record.compatibility) === JSON.stringify(compatibility) && JSON.stringify(prior.record.sessionStatus) === JSON.stringify(sessionStatus);
     if (replay) {
       const renderedHistorical = frameActionContract.render.confirmation({ result: prior.record.semanticResult, observations: prior.record.observations });
@@ -78,8 +75,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd(), corre
 }
 
 export async function run(args = process.argv.slice(2), root = process.cwd()) {
-  const correlation = randomUUID();
-  try { return await runCore(args, root, correlation); }
+  try { return await runCore(args, root); }
   catch (error) {
     throw error;
   }

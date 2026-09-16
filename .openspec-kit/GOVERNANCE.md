@@ -11,19 +11,20 @@ position, and the agent's authority. Keep it visible and reconstructable from
 durable records. Do not create hidden session state, a controller, or a
 lifecycle database.
 
-The governed frame contains these semantic fields:
+The governed frame contains only these semantic fields:
 
 - **Target:** Exact objective, OpenSpec change, documentation surface, or
-  prompt-driven subject. The owner message proposes it; the selected artifact
-  or action skill verifies it.
+  prompt-driven subject, plus its optional qualified roadmap relationship. The
+  owner message proposes it; the selected artifact or action skill verifies it.
 - **Authority:** Current permission: read-only assessment, bounded mutation,
   exact correction, or exact sequence. Authority is the sole owner of current
   permission and prospective or pre-authorized sequences, including retained
   gates, conditions, required returns, stops, exclusions, pauses, revocations,
   and provenance. Use current Direction and durable approval or decision records.
-- **Approved scope and evidence dependencies:** Permitted effects and paths,
-  plus the minimum state that could invalidate proof. Use the qualified
-  request, approved plan, selected skill, and applicable standards.
+Mechanical observations, compatibility projections, session status, history,
+and generic validity data stay outside the frame. Approved scope comes from
+authority. Current observations and packet identity support applicability but
+never become another semantic owner.
 
 The live session record separately owns outstanding owner decisions, current
 blockers, the recommended next action, and the control-return reason. If one of
@@ -66,18 +67,16 @@ missing approval, invokes a skill, enters a phase, or skips that skill's exact
 gate.
 
 When work modifies or migrates a governed task, transition, CLI, or this
-confirmation path, use `governanceSafety: full-governance`. Treat absent or
-malformed project configuration as that safe mode. A current owner safety
-direction takes precedence. Record the affected mechanism, the last reliable
-Governance, skill, standard, and workflow-record sources, the activation reason,
-and the condition for restoration in the existing workflow record; preserve
-that scope across turns and handoffs. Consult those reliable sources directly:
-the affected mechanism, its stored frame, and its output cannot approve their
-own use or replace qualification, authority, declaration, stops, and handoffs.
-Restore ordinary confirmed-frame use only after reviewed delivery, applicable
-Human Acceptance, and an explicit scoped owner decision recorded in the
-existing workflow record. A later migration activates the fallback again. This
-rule adds no controller, registry, lifecycle phase, or automatic restoration.
+confirmation path, bypass the affected mechanism and consult the known root or
+last-reliable Governance, skill, standard, and workflow records directly. For
+an unaffected installed dispatcher, `--safety` may point to an action-declared
+qualified Markdown fallback without using candidate frame, result, or renderer
+state. The dispatcher validates only containment, ordinary non-link file type,
+and readability; it grants no authority. An unavailable or unqualified
+fallback returns `safety-fallback-unavailable` and never falls through to the
+candidate action. Resume ordinary confirmation only after reviewed delivery,
+applicable Human Acceptance, and an explicit scoped owner decision. This rule
+adds no persistent mode, restoration configuration, controller, or registry.
 
 On the supported Codex-through-Paseo development path, first classify the
 newest input. An ordinary accepted operation or no-action Question/Feedback

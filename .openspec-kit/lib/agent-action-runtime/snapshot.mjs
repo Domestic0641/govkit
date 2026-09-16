@@ -7,7 +7,7 @@ function ordered(value) { if (Array.isArray(value)) return value.map(ordered); i
 export function validateSnapshot(snapshot) {
   if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v1') throw new Error('snapshot-invalid');
   validateFrame(snapshot.frame);
-  if (!Array.isArray(snapshot.contributionRecords) || snapshot.contributionRecords.some((item) => !item.path || !item.action || item.path.startsWith('/') || item.path.includes('\\') || item.path.split('/').includes('..'))) throw new Error('checkpoint-attribution-required');
+  if (Object.keys(snapshot).some((key) => !['schema','frame'].includes(key))) throw new Error('snapshot-history-forbidden');
   if ('sessionStatus' in snapshot || 'containingCommit' in snapshot) throw new Error('transient-or-unknown-snapshot-field');
   return snapshot;
 }
