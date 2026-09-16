@@ -49,7 +49,7 @@ come from their own fields.
 | GitHub | Read access to effective default-branch rules; explicit authority for pushes, pull requests, merges, settings, and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Require pull requests; automatically delete merged head branches |
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
-| Paseo | Use the exact established branch for resumption | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
+| Paseo | Use the exact established branch for resumption and pass the separately qualified comparison ref | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
 | OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
 
 When Paseo is the outer harness, its canonical
@@ -79,13 +79,19 @@ For a machine-readable inventory, run from the intended workspace:
 ```sh
 node .openspec-kit/bin/paseo-workspace-admission.mjs \
   --live --client ios --client-version 0.8.0 --provider codex \
-  --change CHANGE_NAME --intent change-mutation
+  --change CHANGE_NAME --comparison-base origin/main \
+  --intent change-mutation
 ```
 
 The command reports the observed Git, OpenSpec, Paseo, provider, publication,
 compatibility, and capability facts and one deterministic outcome. A blocked
 result is a stop with exact recovery diagnostics, not permission to approximate
 placement with `cd` or `git -C`.
+The comparison result names the qualified ref, its resolved checkpoint, the
+computed merge-base SHA, cumulative file totals, and the complete cumulative
+commit list. Use a qualified prerequisite ref instead of `origin/main` for a
+dependent change. Do not substitute the same-named remote topic branch,
+tracking configuration, or `pushRemote`.
 After the lifecycle consumer qualifies authority and the returned operation,
 `--apply` invokes the supported workspace/provider operation and verifies the
 destination workspace, agent, branch, checkpoint, and cleanliness. Pi callers
@@ -93,6 +99,12 @@ also pass `--provider-model openai-codex/gpt-5.6-sol`. Completion supplies an
 exact `--archive-workspace` only after all completion guards pass; the command
 also requires `--archive-guards-passed`, then verifies inactive state, worktree
 release, and retained history.
+
+OSGK's Git comparison is authoritative. Paseo's Changes/Commits panel may be
+used as evidence only when its effective comparison base can be shown to agree
+with the qualified ref. An opaque or misleading panel is unverified
+presentation evidence; it does not invalidate a correctly placed workspace or
+block ordinary governed execution unless a lifecycle decision relies on it.
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.

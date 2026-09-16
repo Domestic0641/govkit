@@ -591,3 +591,87 @@ The owner reports an acknowledged upstream Paseo `checkout-branch`
 comparison-base defect and a proposed upstream correction. That report is
 external product evidence only. No Paseo source mutation or future release is
 required by this change.
+
+## Automated Evidence 8: authoritative cumulative comparison
+
+Status: `supported within tested conditions`.
+
+The existing `governed-publication-policy` family now passes 26/26. Its
+bounded repository fixture proves that:
+
+- an independent change retains `origin/main` as its comparison ref;
+- a dependency-bearing change retains its qualified prerequisite ref;
+- existing and missing-workspace admission use the same verified comparison;
+- an older `origin/change/<name>` tip remains only a publication destination,
+  even when tracking and `pushRemote` name that remote;
+- cumulative file entries, additions/deletions, and the complete ordered
+  commit list share one merge-base SHA; and
+- an unverifiable Paseo panel does not fail otherwise correct admission.
+
+The fixture verified that the old remote topic ref and clean worktree were
+unchanged. The implementation adds no command for branch rename, remote
+deletion, force update, history rewrite, Paseo-private metadata, registry, or
+controller mutation.
+
+The broader repository suite passed 133/133. Focused documentation,
+distribution, and governance checks passed 19/19. Node syntax checks passed for
+the helper CLI and library. The execution-owned writing pass covered the
+harness standard, Operations, installed-user guide and README, three lifecycle
+skills, testing guide, and evidence records: direct wording was retained where
+the exact ref roles, CLI flag, proof derivation, and nonblocking limitation are
+normative; duplicated capability wording had already been consolidated during
+Change Update. No unresolved writing ambiguity remains.
+
+Limitations: Paseo 0.8.0 still does not accept an explicit comparison base for
+`checkout-branch` or reliably expose its panel's effective base. OSGK therefore
+verifies Git independently and labels that panel unverified unless agreement
+can be shown. This limitation does not block ordinary governed execution.
+
+## Originating review cumulative comparison
+
+Status: `supported within tested conditions`; CR-4 resolved.
+
+The delivered helper independently reported:
+
+- comparison ref: `origin/main`;
+- comparison checkpoint and merge base:
+  `cd25161674b7541bf38c50a7c3c952388273947f`;
+- governed tip: `584ae9895c3bba576fee1a150b46867f1e84c0b5`;
+- cumulative commits: 25;
+- cumulative changed files: 36; and
+- cumulative additions/deletions: `+3009 / -21`.
+
+The same merge-base SHA supplied the structured file array and this complete
+oldest-to-newest commit list:
+
+1. `ae1a23761990f1cd6dbbdf16b5eb745f36b0d1b3` — initiate: enforce Paseo governed workspaces
+2. `e9497b7465115f894371ceedec0359938f7d5f9c` — review: assess Paseo workspace plan
+3. `dac47da6c55b1df8ea8ecfbe47f21527964e171c` — update: correct Paseo workspace plan
+4. `b62fdd04bf1482c5311d91325b172c8613118c80` — update: qualify Paseo component compatibility
+5. `ebe9a035db4afecf5ee0bb6dcded7cfc46c587de` — execute: record Paseo admission blockers
+6. `626af68be170d0ab5b826d8788e098808f87d04c` — update: test Paseo compatibility on iOS first
+7. `fc0c24534d1be6dccb64da64fa7fda00b8e7110c` — execute: establish iOS Paseo candidate
+8. `ccbc07eed5d16e494e66f0bcdbda6084fa181495` — execute: add Paseo admission core
+9. `f457eb3c03f155b9758c3977f6aabd9d6d091700` — execute: complete Paseo admission inventory
+10. `0e5d7c37ef75cde7c18c6209fd48351b3d5388b3` — execute: integrate Paseo workspace lifecycle
+11. `6b21fa9ae5f89f96f91cbc7d3f2f514d09e8e467` — execute: qualify Paseo iOS conformance
+12. `cdc6ab390dfde362a50cc928ae3dc251d6faf215` — update: reserve accepted spec synchronization
+13. `34d9a7e384db8ebd021e9c3786027151712b12db` — update: validate accepted spec sequencing
+14. `798722cf093209345432b21eacb63496b6de22e1` — execute: complete Paseo delivery evidence
+15. `2a87e32153c590972dc666c355039699a07678ac` — execute: record Paseo enforcement review gaps
+16. `9a9388f256c31c17a375dc528fcad5fb5b6abe9f` — execute: enforce live Paseo workspace effects
+17. `80657305b607cf66e2c9ed194f1ea59462cb3768` — execute: resume exact Paseo providers
+18. `07720a45822562fc78301cf3694d2e6431d5903c` — execute: establish Paseo acceptance readiness
+19. `a3c7447abaafa26de9eb4ad24dcab9b4c6b088d0` — review: require Paseo admission corrections
+20. `ee5c71d64a6f052e4fe4b0f9be70758d16a362b5` — execute: correct Paseo workspace admission
+21. `a1b2abc594e4aecca0c1a10e658f1d929ea566c6` — update: simplify Paseo admission contract
+22. `1468d892debe24da30a2d57eec979d2d3efa6671` — execute: remove unnecessary Paseo gate wording
+23. `234aa47efa2e9a0f9bc843ef99ddc4cd40de4143` — review: require qualified comparison base
+24. `2392199e5ed1ea2d370367a14c7ac9c25eb7e3d5` — update: qualify governed comparison base
+25. `584ae9895c3bba576fee1a150b46867f1e84c0b5` — execute: verify governed comparison base
+
+The helper separately reported the current Paseo Changes/Commits presentation
+as `unverified` because Paseo does not expose a reliable effective comparison
+base. Workspace admission nevertheless returned `admitted-here` for
+`wks_972868e2da6029f9`. This is the intended separation between authoritative
+Git evidence and nonblocking presentation evidence.

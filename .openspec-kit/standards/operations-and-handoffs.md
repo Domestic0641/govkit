@@ -86,7 +86,7 @@ be nested or concurrent rather than mutually exclusive. Harness convenience
 never overrides the common checks.
 
 When Paseo is the active outer harness, supply this section's repository,
-branch, checkpoint, worktree, cleanliness, publication, and Git-operation
+branch, checkpoint, qualified comparison ref, worktree, cleanliness, publication, and Git-operation
 facts to the canonical
 [Paseo workspace admission](harness-workspaces.md#paseo-workspace-admission).
 Operations does not reinterpret its compatibility, placement, or archive
@@ -162,13 +162,17 @@ declaration follows the same choice; a declined persistent selection remains
 change-scoped. A selection never supplies credentials, permits a pull request,
 repository-setting change, force operation, or an unlisted remote effect.
 
-A remote-aware view or review relies on both the published topic tip and a
-published comparison base that contains the qualified local base. A verified
-sufficient base is current under every policy. Only an insufficient or unknown
-relationship that cannot safely be corrected makes the displayed diff unable to
-establish bounded change contents. `balanced` and `always` publish the exact
-authorized checkpoint needed for that reliance; `manual` needs separate exact
-authority.
+A remote-aware view or review keeps three roles separate: the qualified
+published default or prerequisite ref is the comparison base, the local change
+branch is the governed lineage, and the same-named remote topic branch is the
+publication destination. Tracking configuration, `pushRemote`, and an older
+topic checkpoint never change the first role. Compute one merge-base SHA from
+the qualified comparison ref and governed tip and use it for both cumulative
+files and the complete commit list. A Paseo Changes/Commits view is evidence
+only when its effective base agrees; otherwise it is unverified presentation
+evidence rather than a workspace-admission failure. `balanced` and `always`
+publish an exact authorized checkpoint only when the selected reliance route
+requires it; `manual` needs separate exact authority.
 
 ### Resolve one publishing destination
 

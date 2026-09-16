@@ -401,3 +401,59 @@ records retain the owner decision and prior waiver.
   material finding, exact evidence, exclusions, upstream limitation,
   correction boundary, regression obligations, and return route. A separate
   packet copy would add no useful reconstructability and is not retained.
+
+## Change Execute correction return: qualified comparison base
+
+- **CR-4 resolved:** Live admission now requires `--comparison-base <ref>`,
+  resolves that ref independently, computes one merge-base SHA with the
+  governed tip, and reports both cumulative file data and the complete commit
+  list from that SHA. The comparison is verified again after a supported
+  workspace operation.
+- **Role separation:** Independent changes use the qualified published default
+  ref; dependency-bearing changes use the qualified prerequisite ref. The
+  governed local branch and remote topic branch remain lineage and publication
+  identities. Tracking configuration, `pushRemote`, and an older topic tip do
+  not select the comparison base.
+- **Paseo boundary:** Existing workspaces are not recreated for presentation,
+  missing workspaces still use `checkout-branch`, and an unverifiable Paseo
+  Changes/Commits panel is nonblocking presentation evidence. No Paseo source,
+  private metadata, branch history, remote ref, registry, or controller was
+  mutated or introduced.
+- **Return route:** Completed tasks 9.1-9.4 return automatically to the
+  originating Change Review. Human Acceptance remains closed until that review
+  verifies the cumulative result.
+
+## Originating Change Review bounded return: qualified comparison verified
+
+- **Preflight:** Automatic bounded review of clean delivery checkpoint
+  `584ae9895c3bba576fee1a150b46867f1e84c0b5` against stable corrected plan
+  checkpoint `2392199e5ed1ea2d370367a14c7ac9c25eb7e3d5`. The governed branch,
+  canonical Paseo workspace, OpenSpec root, 33/33 task ledger, and action
+  context matched. Live admission with `--comparison-base origin/main`
+  returned `admitted-here`.
+- **Completeness:** CR-4 and tasks 9.1-9.4 are implemented. The helper,
+  standards, installed-user guidance, affected lifecycle skills, existing test
+  family, testing guide, and evidence records cover every corrected plan
+  surface. No required code, scenario, or documentation action is missing.
+- **Correctness:** The helper resolves `origin/main` to
+  `cd25161674b7541bf38c50a7c3c952388273947f`, computes that same SHA as the
+  merge base with the governed tip, and derives both 36 cumulative files
+  (`+3009 / -21`) and the complete ordered 25-commit list from it. The older
+  remote topic role remains distinct. Existing-workspace admission passes;
+  reconstructed-workspace behavior retains supported `checkout-branch` plus
+  independent comparison verification.
+- **Coherence and minimality:** Delivery follows the reviewed stateless design:
+  one added CLI input and one pure Git comparison reader inside the existing
+  helper. It introduces no Paseo fork, private metadata access, branch/history
+  rewrite, remote deletion, force update, registry, controller, or new test
+  family. The Paseo Changes/Commits panel remains explicitly unverified and
+  nonblocking unless relied upon.
+- **Validation and evidence reuse:** Focused policy tests pass 26/26 and the
+  full suite passes 133/133. Exact OpenSpec `1.8.0` preflight, strict
+  validation, Node syntax, distribution/documentation/governance checks,
+  bounded secret scan, and `git diff --check` pass. Prior unaffected
+  compatibility, provider, isolated-review, completion, archive, and Human
+  Acceptance evidence remains applicable.
+- **Stage 2:** CR-4 is resolved with no new finding, plan defect, roadmap
+  effect, or acceptance invalidation beyond the already withdrawn readiness.
+  The correction is stable. Human Acceptance 1-3 may reopen; none is inferred.

@@ -33,7 +33,10 @@ qualified. The supported tuple is CLI/daemon/iOS
 `0.8.0`/`0.8.0`/`0.8.0`; Desktop is separately qualified and remains unsupported without its own
 identity and equivalent evidence. See [governed branches and
 worktrees](docs/governed-git-lineage.md) for new-worktree, existing-branch,
-review-isolation, read-only, roadmap, recovery, and completion-archive behavior.
+qualified comparison-base evidence, review-isolation, read-only, roadmap,
+recovery, and completion-archive behavior. OSGK's Git comparison is
+authoritative; an unverifiable Paseo Changes/Commits panel is presentation
+evidence only and does not invalidate a correctly admitted workspace.
 Codex uses its qualified default model; Pi requires explicit
 `openai-codex/gpt-5.6-sol` because the installed Pi default did not pass.
 Completion retains the workspace while an active resource needs it.

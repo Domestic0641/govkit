@@ -192,6 +192,9 @@ When Paseo is the active outer harness, canonical workspace admission creates
 the deterministic change workspace with `branch-off` from the qualified base
 before scaffold creation. The replacement provider creates the scaffold there;
 native Codex and Pi initiation retains its existing route.
+Pass that same qualified published-default or prerequisite ref as
+`--comparison-base`; never infer it from the remote topic branch or tracking
+configuration.
 Use the fetched published default checkpoint for an independent change and the
 exact trusted prerequisite checkpoint for a dependent change. Persist the
 repository, base, deterministic branch, checkpoint, Paseo project/workspace,

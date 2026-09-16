@@ -61,6 +61,15 @@ facts. The lifecycle consumer supplies its intended effect and required
 checkpoint. Exact agent identity may be observed for provider handoff,
 postcondition verification, or completion cleanup.
 
+The lifecycle consumer also supplies `--comparison-base <ref>` separately from
+branch and checkpoint. An independent change uses its already-qualified
+published default ref; a dependency-bearing change uses its already-qualified
+prerequisite ref. Admission resolves that ref and computes one Git merge base
+with the governed tip, then reports cumulative files and the complete commit
+list from that same SHA. A same-named remote topic branch, tracking
+configuration, `pushRemote`, or prior published topic checkpoint is a
+publication destination, not a comparison-base selector.
+
 The machine-readable result is exactly `admitted-here`,
 `replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`.
 Consumers must not reinterpret `blocked`. Admission requires an exact
@@ -96,11 +105,13 @@ For initial creation, use `branch-off` from an explicitly fetched origin ref.
 For an established change, search existing workspaces first and use
 `checkout-branch` at the qualified published checkpoint. If an unpublished
 checkpoint is unavailable on this machine, stop rather than recreate it from
-the default branch. Before Paseo presents or reviews a branch as bounded, verify
-that its published comparison base contains the qualified local base. Report a
-verified sufficient base as current; when the relationship is insufficient or
-unknown and cannot safely be corrected, report that the view cannot establish a
-bounded diff. Operations owns the policy and Git mechanics for any correction.
+the default branch. Before Paseo presents or reviews a branch as bounded,
+verify the qualified comparison ref and its Git relationship independently.
+OSGK's Git result is authoritative. Use Paseo's Changes/Commits panel as
+evidence only when its effective comparison base is shown to agree. Otherwise
+record the panel as unverified presentation evidence without failing an
+otherwise correct workspace admission or ordinary execution. Operations owns
+the qualified ref, Git mechanics, and lifecycle consequence.
 A project may use `paseo.json` for non-secret setup,
 teardown, scripts, or services. Paseo archive or teardown runs only when OSGK's
 integration, cleanup, and recovery guards permit it.
