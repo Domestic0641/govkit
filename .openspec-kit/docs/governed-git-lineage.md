@@ -60,9 +60,9 @@ there before mutation. It fails closed on unsupported client/daemon/CLI
 combinations, unsafe Git or workspace state, and command-only directory
 workarounds. Native Codex and Pi use remains supported without Paseo.
 
-The first candidate is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`.
-It becomes supported only after the Codex, Pi, archive, and retained-history
-journeys pass. Desktop remains unsupported until its own version or build
+The supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
+qualified by the Codex, Pi, archive, and retained-history journeys. Desktop
+remains unsupported until its own version or build
 identity and the same evidence are recorded. Required capabilities are
 workspace creation and reuse, provider placement and opening, normal owner
 interaction, identity reporting, archive, and retained history. No independent

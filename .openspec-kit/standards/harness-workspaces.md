@@ -66,7 +66,8 @@ Consumers must not reinterpret `blocked`. Admission requires an exact
 evidence-backed CLI/daemon/active-client tuple and all required capabilities;
 another client's result, independent minimum versions, command availability,
 shell `cd`, `git -C`, or process-directory rebinding is insufficient. The
-initial candidate is CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`. Desktop is
+supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
+qualified by the Codex, Pi, archive, and retained-history journeys. Desktop is
 unsupported until separately identified and tested.
 
 Keep repository Local on the qualified default branch. Use `branch-off` from

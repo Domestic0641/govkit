@@ -204,3 +204,54 @@ original evidence and dispositions linking intact adoption to this change.
 bug packet; its predecessor-scope account continues to carry the residual
 cross-platform, linked-worktree, cleanup, and recovery concerns not absorbed by
 this change.
+
+## Installed Paseo conformance journeys
+
+Status: `passed for CLI 0.8.0 / daemon 0.8.0 / iOS 0.8.0`.
+
+The bounded repository `/tmp/osgk-paseo-conformance-0e5d7c37` was configured
+from checkpoint `0e5d7c37ef75cde7c18c6209fd48351b3d5388b3` using the exact
+distributable roots. Its clean `main` checkpoint was
+`a9478b925d8358ce975acf19182058519637f37f`, Paseo project was
+`prj_66a63e2d7fafa530`, and the source repository remained unchanged.
+
+For Codex, Paseo created workspace `wks_53bce799ca237968` and worktree
+`/home/ubuntu/.paseo/worktrees/3v9yg66y/codex-conformance` on
+`change/codex-conformance` at the fixture checkpoint. Agent
+`0c2c4d9c-943b-4291-bfc5-552287bee22f` reported the exact clean identity, was
+opened and used normally from iOS, and received `Confirm Codex iOS
+interaction`. The presiding process performed no delivery work in the
+destination. Paseo archive then removed the workspace from the active list,
+released its owned worktree, and retained the agent as closed history.
+
+For Pi, Paseo created workspace `wks_688ef40f83490ad9` and worktree
+`/home/ubuntu/.paseo/worktrees/3v9yg66y/pi-conformance` on
+`change/pi-conformance` at the same clean checkpoint. The first agent,
+`be42e6f2-8971-4b17-a39d-2341266dc64c`, preserved a provider-default failure:
+Paseo selected `openai-codex/gpt-5.3-codex-spark`, which the ChatGPT account
+did not support. `paseo provider models --json pi` advertised
+`openai-codex/gpt-5.6-sol`; the bounded corrected run used that exact model.
+Agent `1ca4bf7c-9a30-42eb-8b2b-54bc1a0cf847` then reported the exact clean
+identity and received `Confirm Pi iOS interaction` through the visible iOS
+destination. Archive removed the workspace from the active list, released its
+worktree, and retained both the failed and successful Pi agents as closed
+history. This finite correction qualifies provider placement with an explicit
+available model; it does not claim that Pi's installed default model works.
+
+The exact CLI/daemon/iOS `0.8.0`/`0.8.0`/`0.8.0` tuple is therefore supported
+for the tested Codex and explicit-model Pi paths, workspace creation and reuse,
+owner interaction, archive, worktree release, and retained history. Desktop,
+other clients, version ranges, and Pi default-model selection remain outside
+that claim.
+
+Prepared Human Acceptance prompts, not yet requested or accepted:
+
+- **Human Acceptance 1:** From iOS, does the Codex destination clearly show the
+  intended governed workspace, branch, checkpoint, and normal interaction,
+  without requiring you to reconstruct or manually redirect the session?
+- **Human Acceptance 2:** From iOS, does the explicit-model Pi destination
+  clearly show the intended governed workspace, branch, checkpoint, and normal
+  interaction, with the failed default-model attempt truthfully visible?
+- **Human Acceptance 3:** After archive, are both worktrees absent from active
+  resources while their closed agent histories remain understandable without
+  implying lifecycle authority?

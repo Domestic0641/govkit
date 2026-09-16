@@ -29,8 +29,8 @@ selected Codex or Pi provider in that workspace, while native Codex and Pi
 operation remains unchanged when Paseo is not the outer harness. Admission is
 fail-closed: the exact CLI, daemon, and active-client identity plus workspace,
 provider, owner-interaction, archive, and history capabilities must be
-qualified. The first candidate is CLI/daemon/iOS `0.8.0`/`0.8.0`/`0.8.0`;
-Desktop is separately qualified and remains unsupported without its own
+qualified. The supported tuple is CLI/daemon/iOS
+`0.8.0`/`0.8.0`/`0.8.0`; Desktop is separately qualified and remains unsupported without its own
 identity and equivalent evidence. See [governed branches and
 worktrees](docs/governed-git-lineage.md) for new-worktree, existing-branch,
 review-isolation, read-only, roadmap, recovery, and completion-archive behavior.
