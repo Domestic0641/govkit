@@ -251,9 +251,9 @@ with these exact values:
    Operations' governed-lineage procedure. Create `change/<change-name>` at the
    verified default-branch checkpoint or explicitly adopt the one eligible
    existing tool workspace; stop on ambiguity, Git branch or worktree
-   occupancy, dirt, or mismatched identity. Agent counts and statuses do not
-   gate Paseo admission. Carry the exact repository, worktree, branch, trusted base, and
-   tip into the first plan and Plan Review handoff. Inspect the project-owned
+   occupancy, dirt, or mismatched identity. Carry the exact repository,
+   worktree, branch, trusted base, and tip into the first plan and Plan Review
+   handoff. Inspect the project-owned
    portion of root `AGENTS.md` for `Repository publication policy` and its
    `Policy: <value>`. Treat `local-only`, `publish-on-reliance`, and
    `pull-request` as legacy values that require explicit migration. Otherwise,

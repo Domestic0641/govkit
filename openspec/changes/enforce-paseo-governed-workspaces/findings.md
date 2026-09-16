@@ -345,3 +345,18 @@ its own update and review route.
   correction are resolved. N-2 remains deferred with no change and N-3 remains
   rejected with no change. The delivery is stable and acceptance-ready.
   Human Acceptance 1-3 remain the only gate; no acceptance is inferred.
+
+## Agent occupancy wording cleanup review
+
+No finding. Public and normative surfaces no longer introduce a negative
+agent-count rule. Admission behavior, regression coverage, exact provider
+handoff checks, and completion archive safety remain intact; historical
+records retain the owner decision and prior waiver.
+
+- **Reviewed checkpoint:** `6ca32b79c7ba93beb7d35e914db379750d225e8a`.
+- **Validation:** Live admission returned `admitted-here`; focused admission
+  tests passed 23/23; affected documentation, distribution, and governance
+  tests passed 20/20; exact-version preflight, strict OpenSpec validation, and
+  `git diff --check` passed.
+- **Disposition:** The wording correction is stable and acceptance-ready.
+  Human Acceptance 1-3 remain undecided; no acceptance is inferred.

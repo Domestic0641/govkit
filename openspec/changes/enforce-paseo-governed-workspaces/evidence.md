@@ -524,3 +524,17 @@ separate completion cleanup meaning. Human Acceptance 1-3 remain undecided.
 
 The delivery is acceptance-ready. Human Acceptance 1-3 remain undecided and
 must be explicitly accepted, rejected, corrected, or deferred by the owner.
+
+## Agent occupancy wording cleanup
+
+The owner approved removing public explanations that agent counts and statuses
+are not admission gates because the contract never otherwise introduced those
+gates. The plan, delta, installed-user guidance, standards, and affected
+lifecycle skills now state only the positive admission contract. Historical
+review and evidence retain the decision and prior waiver. The implementation
+and its regression test are unchanged.
+
+Focused admission tests passed 23/23. Documentation, distribution, and
+governance-qualification tests passed 20/20. Exact OpenSpec 1.8.0 preflight,
+strict validation, archive-applicability inspection, and `git diff --check`
+passed.

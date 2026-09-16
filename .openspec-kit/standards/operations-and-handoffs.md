@@ -90,8 +90,7 @@ branch, checkpoint, worktree, cleanliness, publication, and Git-operation
 facts to the canonical
 [Paseo workspace admission](harness-workspaces.md#paseo-workspace-admission).
 Operations does not reinterpret its compatibility, placement, or archive
-result. Paseo admission does not use agent counts or statuses as an admission
-condition; references here to occupied branches, worktrees, and cleanup state
+result. References here to occupied branches, worktrees, and cleanup state
 retain their Git and resource-safety meanings.
 
 ## Preserve relied-upon checkpoints and correct with successors

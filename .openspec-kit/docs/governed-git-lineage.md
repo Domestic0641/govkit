@@ -58,11 +58,9 @@ keeps Local on the default branch, creates one workspace for a new change,
 reuses or reconstructs the exact established workspace, and places Codex or Pi
 there before mutation. It fails closed on unsupported client/daemon/CLI
 combinations, unsafe Git or workspace state, and command-only directory
-workarounds. Agent counts and statuses do not admit or block the workspace;
-the owner is responsible for avoiding concurrent target work. Exact agent
-identity remains available for provider handoff, postcondition verification,
-and completion cleanup. Native Codex and Pi use remains supported without
-Paseo.
+workarounds. Exact agent identity remains available for provider handoff,
+postcondition verification, and completion cleanup. Native Codex and Pi use
+remains supported without Paseo.
 
 The supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
 qualified by the Codex, Pi, archive, and retained-history journeys. Desktop

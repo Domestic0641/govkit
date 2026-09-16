@@ -102,9 +102,9 @@ with these exact values:
 1. Invoke Operations to detect and resume the exact bound branch and worktree,
    verify the trusted base and current tip, and stop on unavailable,
    conflicting, Git branch or worktree occupancy, dirty, or ambiguous state.
-   Agent counts and statuses do not gate Paseo admission. Do not create a
-   branch or workspace for the correction. Then verify the qualified correction packet and that no unresolved strategic
-   choice, independent outcome, path, effect, or risk remains. A review-origin
+   Do not create a branch or workspace for the correction. Then verify the
+   qualified correction packet and that no unresolved strategic choice,
+   independent outcome, path, effect, or risk remains. A review-origin
    packet must contain the complete confirmed changed and preserved protected
    meaning, affected paths and consequences, authority, validation and evidence
    dependencies, and Update-to-Plan-Review sequence. If any part is missing,

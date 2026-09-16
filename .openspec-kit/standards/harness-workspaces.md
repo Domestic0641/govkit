@@ -58,9 +58,7 @@ supplies Git identity, branch, checkpoint, worktree, dirt, publication, and
 active-operation facts. This adapter supplies Paseo project/workspace,
 provider, CLI/daemon/active-client compatibility, capabilities, and placement
 facts. The lifecycle consumer supplies its intended effect and required
-checkpoint. Admission does not admit, block, or claim workspace safety from
-agent counts or statuses; the owner is responsible for avoiding concurrent
-target work. Exact agent identity may still be observed for provider handoff,
+checkpoint. Exact agent identity may be observed for provider handoff,
 postcondition verification, or completion cleanup.
 
 The machine-readable result is exactly `admitted-here`,
@@ -85,8 +83,7 @@ qualified existing branch and checkpoint. Never recreate an established
 change from the default branch. Start or resume the selected provider with the
 canonical worktree as its actual startup directory. Preserve exact structured
 recovery diagnostics for missing identity or lineage, version skew, missing
-capabilities, duplicate, dirty, divergent, nested, or active-Git state. Other
-agent records in the workspace are not an admission blocker.
+capabilities, duplicate, dirty, divergent, nested, or active-Git state.
 
 Internal isolated review consumes its frozen packet without a durable Paseo
 workspace. True cross-machine or owner-operated external review uses a
