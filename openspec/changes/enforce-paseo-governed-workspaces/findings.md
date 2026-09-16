@@ -132,3 +132,23 @@ its own update and review route.
   absent because the change still modifies accepted behavior and retains seven
   schema-reported delta specifications.
 - **Return route:** Change Update -> bounded Plan Review -> Change Execute.
+
+## Bounded Plan Review return: accepted-spec sequencing
+
+- **Preflight:** Automatic return from correction checkpoint
+  `cdc6ab390dfde362a50cc928ae3dc251d6faf215`; `bounded` coverage and
+  context-integrated Verification.
+- **Result:** Stable. The correction removes one lifecycle contradiction by
+  keeping delivery against the seven delta specifications and reserving their
+  accepted-spec synchronization for Change Complete. It changes no requirement,
+  scenario, implementation, proof claim, Human Acceptance prompt, dependency,
+  external effect, or roadmap relationship.
+- **Readiness and archive applicability:** The schema-reported proposal, seven
+  delta-spec paths, design, and task ledger remain complete and coherent.
+  `skip_specs` remains absent. Every delta still modifies an existing accepted
+  capability and remains applicable to later archive synchronization.
+- **Validation:** OpenSpec `1.8.0` compatibility preflight, status, strict
+  validation, focused correction diff, and `git diff --check` pass.
+- **Route:** Resume Change Execute under the owner's existing execution
+  authority. Automated Evidence 7 and final delivery validation remain; Human
+  Acceptance 1-3 remain prepared and unrequested.
