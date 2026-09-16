@@ -83,3 +83,41 @@ accepted scenario in its four modified requirements. Strict validation passes.
 The first requested compatibility tuple is now CLI `0.8.0`, daemon `0.8.0`,
 and iOS `0.8.0`; the record makes no Desktop compatibility claim. This is plan
 validation only, not evidence that the stateful iOS observation passed.
+
+## iOS 0.8.0 compatibility smoke result
+
+Status: `supported within tested conditions; exact candidate tuple`.
+
+The one authorized no-retry observation used:
+
+- CLI `0.8.0`;
+- daemon `0.8.0`, server `srv_Qh7297QbTPy5`;
+- owner-reported iOS app `0.8.0`;
+- disposable project `prj_8fecaf2b0a7b52e7`;
+- workspace `wks_d77167598cb92634`;
+- agent `6182331c-cd25-4b27-bddc-845eccf00170`;
+- branch `change/ios-compat-smoke`; and
+- base and observed HEAD `3699098d27390aa1a2fde5b78b0fd5b50c7e4860`.
+
+Paseo created one managed worktree at
+`/home/ubuntu/.paseo/worktrees/0lqf13fk/ios-compat-smoke` and started Codex
+there. The owner-supplied iOS screenshot showed the named workspace and agent,
+the exact worktree, branch, full HEAD, and clean state. It also showed the
+owner message `Confirm iOS interaction` and the agent's acknowledgement that
+the message arrived through the Paseo client without changing files or Git
+state. A fresh daemon inspection independently reported the same agent working
+directory, idle state, and no pending permission; direct Git inspection
+reported the same branch, HEAD, and clean worktree.
+
+After the interaction, `paseo workspace archive --json
+wks_d77167598cb92634` returned `status: archived` at
+`2026-09-16T02:44:42.633Z`. The workspace disappeared from the active
+workspace list, its managed worktree path was released, and the agent remained
+listed by `paseo ls --all --global --json` as closed history. The disposable
+source repository remained on `main` at the original base.
+
+This observation establishes only the exact CLI `0.8.0` / daemon `0.8.0` /
+iOS `0.8.0` candidate under the tested Codex, relay, repository, and owner
+interaction conditions. It does not certify Desktop, Pi, general version
+ranges, implementation correctness, or final support; the remaining planned
+journeys must pass before the tuple becomes supported.

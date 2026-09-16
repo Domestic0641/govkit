@@ -95,3 +95,12 @@
   accepted behavior changes.
 - **Route:** Resume Change Execute at task 2.1 under the existing execution
   authority and run the one no-retry iOS observation.
+
+## Execution Finding 1 resolution: iOS candidate established
+
+The owner-authorized iOS-first correction and daemon repair resolved the
+identity prerequisite for the initial observation. The exact CLI `0.8.0`,
+daemon `0.8.0`, and iOS `0.8.0` smoke passed once without retry, including
+visible owner interaction, exact workspace identity, archive, worktree
+release, and retained closed history. Execution Finding 1 remains applicable
+to Desktop: Desktop is unsupported until separately identified and tested.
