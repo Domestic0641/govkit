@@ -104,3 +104,15 @@ daemon `0.8.0`, and iOS `0.8.0` smoke passed once without retry, including
 visible owner interaction, exact workspace identity, archive, worktree
 release, and retained closed history. Execution Finding 1 remains applicable
 to Desktop: Desktop is unsupported until separately identified and tested.
+
+## Owner decision: keep CLI and Paseo outcomes independent
+
+The owner accepted the recommendation to keep this Paseo change separate from
+the CLI-agent-actions work. A read-only `git merge-tree` composition of
+`fc0c24534d1be6dccb64da64fa7fda00b8e7110c` with
+`9bf88004192a05129fcf8ac6700e8b30871e24a3` found no conflict in the shared
+Governance, lifecycle-skill, harness, test, or distribution paths this change
+must edit. Conflicts were limited to unrelated historical roadmap and
+improvement records. Neither branch was moved. The change that completes
+second will reconcile only the first change's accepted shared effects through
+its own update and review route.

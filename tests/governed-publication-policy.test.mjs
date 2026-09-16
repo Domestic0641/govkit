@@ -10,10 +10,19 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
+import { decidePaseoWorkspaceAdmission } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
 const response = (status, body = null) => ({ status, body });
+const paseoInput = overrides => ({
+  paseoActive: true,
+  compatibility: { cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' },
+  capabilities: { workspaceCreate: true, providerPlacement: true, ownerInteraction: true, archive: true, history: true },
+  repository: { branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, dirty: false, gitOperation: false },
+  workspace: { matches: true, current: true },
+  ...overrides,
+});
 const githubFixture = ({ metadata = {}, rules = [], branch = {}, protection = response(200, {}) } = {}) => {
   const values = new Map([
     ['/repos/acme/project', response(200, { full_name: 'acme/project', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false, ...metadata })],
@@ -156,6 +165,25 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
     for (const policy of ['manual', 'balanced', 'always']) assert.match(text, new RegExp('`' + policy + '`', 'u'));
     assert.match(text, /`local-only`, `publish-on-reliance`, and `pull-request`/u);
   }
+});
+
+test('Paseo admission preserves native routes and selects deterministic workspace outcomes', () => {
+  assert.equal(decidePaseoWorkspaceAdmission({ paseoActive: false }).route, 'native');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({})).outcome, 'admitted-here');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, current: false } })).outcome, 'replacement-started');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false }, repository: { branch: 'change/example', checkpoint: 'abc123', establishedBranch: true } })).outcome, 'workspace-created');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ readOnlyRemote: true })).outcome, 'read-only-remote');
+});
+
+test('Paseo admission rejects unsupported identity, missing capability, dirt, and ambiguity', () => {
+  const cases = [
+    paseoInput({ compatibility: { cli: '0.8.0', daemon: '0.7.0', client: 'ios', clientVersion: '0.8.0' } }),
+    paseoInput({ compatibility: { cli: '0.8.0', daemon: '0.8.0', client: 'desktop', clientVersion: '0.8.0' } }),
+    paseoInput({ capabilities: { workspaceCreate: false } }),
+    paseoInput({ repository: { branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, dirty: true } }),
+    paseoInput({ workspace: { ambiguous: true } }),
+  ];
+  for (const input of cases) assert.equal(decidePaseoWorkspaceAdmission(input).outcome, 'blocked');
 });
 
 test('a disposable remote proves integrated-base publication and eligible topic cleanup', async () => {
