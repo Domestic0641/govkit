@@ -8,7 +8,7 @@ When Paseo is the active outer harness, governed changes can still begin or resu
 - Keep the repository's Local checkout on `main`; allow read-only qualification and roadmap work there, but never active-change mutation.
 - Move Paseo-hosted Change Initiate branch/workspace creation before the OpenSpec scaffold: branch an independent change from the fetched published default checkpoint, or use an exact qualified prerequisite checkpoint for a dependent change, create exactly one Paseo-owned workspace, and start the selected Codex or Pi provider there.
 - Reuse the same workspace throughout Update, Execute, presiding Plan Review and Change Review, and Complete. If the current agent is elsewhere, automatically start a replacement agent in the exact qualified workspace instead of asking the owner to move manually.
-- Recreate a missing workspace with `checkout-branch` only from the qualified established branch and checkpoint. Refuse ambiguous, dirty, divergent, unpublished-unavailable, or conflicting lineage and workspace state. Trust the owner to avoid concurrent agents in the canonical workspace; admission does not enforce agent counts or status-based occupancy.
+- Recreate a missing workspace with `checkout-branch` only from the qualified established branch and checkpoint. Refuse ambiguous, dirty, divergent, unpublished-unavailable, or conflicting lineage and workspace state.
 - Keep internal isolated Stage 1 checkout-free through the existing sanctioned frozen-packet harness mechanism. Use exact verified remote publication only for genuinely cross-machine or owner-operated external review.
 - Archive the Paseo workspace after verified integration and existing cleanup guards pass, while retaining unsafe or recovery-bearing state with an exact reason.
 - Add provider-neutral installed-version checks, evidence-derived client-specific Paseo compatibility tuples beginning with CLI/daemon/iOS, an observed owner-facing replacement-tab feasibility gate, later Desktop qualification, and real Codex-through-Paseo and Pi-through-Paseo acceptance journeys in a bounded disposable project.
@@ -43,7 +43,7 @@ None.
 
 ### Automated Evidence 1: Admission inventory
 
-Fixture tests prove deterministic repository, Local, branch, checkpoint, worktree, Paseo project/workspace, cleanliness, publication, and provider-support classification, including fail-closed ambiguity. They also prove that agent counts and statuses do not block workspace admission.
+Fixture tests prove deterministic repository, Local, branch, checkpoint, worktree, Paseo project/workspace, cleanliness, publication, and provider-support classification, including fail-closed ambiguity.
 
 ### Automated Evidence 2: New-change ordering
 

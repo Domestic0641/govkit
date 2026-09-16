@@ -31,7 +31,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 
 ### 1. One shared admission contract has separated owners
 
-The canonical conditional contract will live in the harness workspace standard and be referenced from Governance, Operations, the governed Git/workspace guide, and lifecycle consumers. It activates only when Paseo is the selected outer harness; otherwise the existing native Codex or Pi adapter remains authoritative. Operations supplies repository, ref, checkpoint, publication, cleanliness, and Git-operation facts. The Paseo adapter supplies project/workspace identity, supported creation mode, provider placement, archive, and restore facts. The consumer supplies its phase, intended effect, required checkpoint, and phase-specific consequence. Admission deliberately does not admit or block from agent counts or statuses; the owner is responsible for avoiding concurrent target work. Agent identity may still be observed for an exact provider handoff, postcondition, or completion cleanup check.
+The canonical conditional contract will live in the harness workspace standard and be referenced from Governance, Operations, the governed Git/workspace guide, and lifecycle consumers. It activates only when Paseo is the selected outer harness; otherwise the existing native Codex or Pi adapter remains authoritative. Operations supplies repository, ref, checkpoint, publication, cleanliness, and Git-operation facts. The Paseo adapter supplies project/workspace identity, supported creation mode, provider placement, archive, and restore facts. The consumer supplies its phase, intended effect, required checkpoint, and phase-specific consequence.
 
 The result is a typed outcome rather than a hidden registry: `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`, accompanied by exact observed identities and reasons. Consumers may not reinterpret a blocked outcome.
 
@@ -57,7 +57,7 @@ Alternative: scaffold in Local and move later. Rejected because the first protec
 
 For Update, Execute, presiding Plan Review, presiding Change Review, and Complete, admission first resolves the qualified established branch and required checkpoint. If exactly one matching Paseo workspace exists, it is reused. If the workspace is missing but the unambiguous branch exists and its required checkpoint is available, Paseo uses `checkout-branch`. It never branches again from `main` for an established change.
 
-Dirty, divergent, multiply registered, unexpectedly detached, or unpublished-unavailable state returns `blocked` with the exact evidence and recovery decision. Agent counts and statuses do not block admission. Missing lineage in a later phase does not authorize reconstruction from the default branch.
+Dirty, divergent, multiply registered, unexpectedly detached, or unpublished-unavailable state returns `blocked` with the exact evidence and recovery decision. Missing lineage in a later phase does not authorize reconstruction from the default branch.
 
 Alternative: always create a fresh worktree for a new session. Rejected because sessions belong inside a stable workspace and duplicate worktrees obscure authority and cleanup.
 
@@ -102,7 +102,6 @@ The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026
 ## Risks / Trade-offs
 
 - **[Paseo components and clients change independently]** → Record and check the complete CLI/daemon/active-client tuple plus required capabilities, begin with one exact iOS tuple, qualify Desktop separately, widen only from equivalent conformance evidence, and fail before mutation on unsupported skew or an untested client.
-- **[The owner starts concurrent agents in one workspace]** → Accept this as an owner-operated risk for now. Admission does not inspect or enforce agent counts; lifecycle handoffs still require the old process to stop target work.
 - **[Workspace archive destroys recovery state]** → Reuse existing publication, cleanliness, occupancy, and recovery guards and retain on any uncertainty.
 - **[External review cannot access an unpublished or private checkpoint]** → Verify publication and reviewer access before external dispatch; return a concrete blocker without local-checkout fallback. Internal isolated review keeps the sanctioned frozen-packet path.
 - **[Local prerequisite work diverges from the remote base]** → Distinguish an independent fetched-default base from an exact qualified prerequisite checkpoint and publish only under separate authority when required.

@@ -7,9 +7,9 @@
 ## 2. Build deterministic admission
 
 - [x] 2.1 In the bounded disposable project, first run one no-retry iOS compatibility smoke observation using CLI `0.8.0`, daemon/server `0.8.0`, and iOS `0.8.0`; record those identities; exercise workspace creation/reuse, provider placement, agent opening, visible iOS destination transition, owner interaction, identity reporting, archive, and retained history; and establish one exact iOS candidate tuple only if every required smoke interaction passes. Preserve any failure and return through Plan Review and Change Update without declaring a candidate, minimum, or range. Qualify Desktop separately later from its own version or build identity and equivalent evidence; missing Desktop identity does not block the iOS-first observation and an iOS pass does not certify Desktop.
-- [x] 2.2 Revise the distributable Node library and command so live Git, OpenSpec, Paseo project/workspace, cleanliness, publication, provider, full CLI/daemon/active-client compatibility identity, Desktop-management state when applicable, and required capability facts remain statelessly inventoried while agent counts and statuses are removed from admission.
-- [x] 2.3 Preserve deterministic `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, and `blocked` decisions, the supported compatibility tuple, capability checks, and exact recovery diagnostics while removing `workspace-occupied` and every agent-count or status-based admission decision.
-- [x] 2.4 Revise the existing `governed-publication-policy` family and its executable inventory coverage for agent-count non-enforcement while preserving Local, native-route, exact workspace reuse, missing workspace, duplicate/dirty/divergent state, missing lineage, compatibility, capability, and command-only rebinding coverage; update `docs/testing.md` only if family meaning materially changes; requalify Automated Evidence 1.
+- [x] 2.2 Revise the distributable Node library and command so live Git, OpenSpec, Paseo project/workspace, cleanliness, publication, provider, full CLI/daemon/active-client compatibility identity, Desktop-management state when applicable, and required capability facts remain statelessly inventoried.
+- [x] 2.3 Preserve deterministic `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, and `blocked` decisions, the supported compatibility tuple, capability checks, and exact recovery diagnostics while removing the obsolete `workspace-occupied` decision.
+- [x] 2.4 Revise the existing `governed-publication-policy` family and its executable inventory coverage while preserving Local, native-route, exact workspace reuse, missing workspace, duplicate/dirty/divergent state, missing lineage, compatibility, capability, and command-only rebinding coverage; update `docs/testing.md` only if family meaning materially changes; requalify Automated Evidence 1.
 
 ## 3. Correct Change Initiate ordering
 
@@ -22,8 +22,8 @@
 
 - [x] 4.1 Update Change Update and Change Execute to consume shared admission, reuse one existing workspace, and use Paseo `checkout-branch` only when the qualified established branch lacks a workspace.
 - [x] 4.2 Update presiding Plan Review, presiding Change Review, and Change Complete to consume the same workspace identity and reject phase-specific branches or workspaces.
-- [x] 4.3 Reconcile replacement and resume selection with owner-operated concurrency: do not block or infer safety from agent counts or statuses, preserve exact compatibility and destination identity, verify the visible destination-workspace tab and stopped target work in a selected old process when applicable, and add no session-routing infrastructure.
-- [x] 4.4 Revise focused reuse and placement tests for both providers, wrong-place entry, multiple idle records without an occupancy blocker, missing-workspace reconstruction, and no `cd`/`git -C` approximation; requalify Automated Evidence 3 and Automated Evidence 4.
+- [x] 4.3 Reconcile replacement and resume selection while preserving exact compatibility and destination identity, verify the visible destination-workspace tab and stopped target work in a selected old process when applicable, and add no session-routing infrastructure.
+- [x] 4.4 Revise focused reuse and placement tests for both providers, wrong-place entry, existing session records, missing-workspace reconstruction, and no `cd`/`git -C` approximation; requalify Automated Evidence 3 and Automated Evidence 4.
 
 ## 5. Keep independent review checkout-free
 
@@ -39,8 +39,8 @@
 
 ## 7. Distribute and document one workflow
 
-- [x] 7.1 Revise the installed-user Git/workspace guide and README to state that admission trusts the owner to avoid concurrent agents and does not enforce agent counts or statuses, while preserving all existing Local, workspace, compatibility, provider, review, and completion guidance.
-- [x] 7.2 Revise source and distributable governance, harness, operations, lifecycle, command, and managed-copy surfaces so every delivery consumer references the owner-operated concurrency rule without weakening completion-time archive safety; reserve accepted-spec synchronization for Change Complete after review and explicit acceptance.
+- [x] 7.1 Revise the installed-user Git/workspace guide and README while preserving all existing Local, workspace, compatibility, provider, review, and completion guidance.
+- [x] 7.2 Revise source and distributable governance, harness, operations, lifecycle, command, and managed-copy surfaces without weakening completion-time archive safety; reserve accepted-spec synchronization for Change Complete after review and explicit acceptance.
 - [x] 7.3 Run documentation link, protected-meaning, distribution-boundary, executable-mode, installed-copy, and exact-version checks; requalify Automated Evidence 7.
 
 ## 8. Resolve improvements and prove acceptance

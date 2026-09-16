@@ -486,3 +486,54 @@
   owner's original execution request plus explicit waiver authorizes immediate
   Change Execute for the nine remaining units. Completed delivery returns to
   the originating Change Review; Human Acceptance 1-3 remain undecided.
+
+## Agent occupancy wording correction
+
+- **Source and authority:** After reviewed delivery, the owner asked why the
+  durable contract needed to say agent counts were not a Paseo gate when the
+  prior public contract had never defined such a gate, then approved removing
+  that wording.
+- **Assessment:** `accept`; bounded plan and documentation correction. The
+  implementation must continue to omit `workspace-occupied` admission logic,
+  and the regression test must preserve that behavior. Public guidance and the
+  delta requirement should state only the admission checks that exist rather
+  than teaching a nonexistent negative rule.
+- **Changed surfaces:** Remove agent-count/status explanations from the
+  proposal, design, task descriptions, `governed-work` delta, README, governed
+  Git guide, harness and Operations standards, and affected lifecycle skills.
+- **Preserved meaning:** Exact Git/workspace, compatibility, capability,
+  provider, placement, and postcondition checks remain. Completion continues
+  to retain a workspace while active resources need it. The review, findings,
+  and evidence records preserve the removed behavior, owner decision, waiver,
+  implementation result, and proof limitations.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute -> this
+  originating Change Review. Human Acceptance 1-3 remain undecided.
+
+## Agent occupancy wording Change Update return
+
+- **Correction:** The proposal, design, tasks, and `governed-work` delta now
+  omit explanatory agent-count/status policy. The requirement still defines
+  every positive admission condition and scenario. No implementation, test,
+  accepted specification, roadmap, external state, or acceptance changed.
+- **Archive applicability:** `governed-work` remains one complete `ADDED`
+  requirement with every applicable positive scenario retained. Removing the
+  explanatory negative scenario does not omit or replace an accepted scenario
+  because this capability has no accepted counterpart yet.
+- **Return route:** Automatic bounded Plan Review of the wording-only plan
+  correction, followed by the already-authorized delivery cleanup if stable.
+
+## Agent occupancy wording bounded Plan Review
+
+- **Checkpoint and admission:** Reviewed clean correction checkpoint
+  `12ae9e742ed2e03b181b9bc834619e486390a670`; live Paseo admission returned
+  `admitted-here` for the exact branch, checkpoint, workspace, and provider.
+- **Result:** `pass`. The corrected plan is complete, internally coherent, and
+  Apply-ready. It defines the positive admission contract without adding a
+  negative rule for a condition the contract never otherwise introduced.
+- **Preserved behavior:** The implementation continues to omit the obsolete
+  occupancy decision, its regression test remains, exact provider handoff and
+  completion checks remain, and historical review and evidence retain the
+  owner decision and prior waiver.
+- **Route:** Resume Change Execute for the bounded documentation and lifecycle
+  wording cleanup, then return to the originating Change Review. Human
+  Acceptance 1-3 remain undecided.
