@@ -203,3 +203,26 @@ its own update and review route.
   alternatives. No acceptance is inferred.
 - **Return route:** Re-enter the originating Change Review at the remediation
   checkpoint after full validation.
+
+## Change Review bounded return: acceptance-ready
+
+- **Baseline:** Context-integrated bounded review of remediation checkpoints
+  `9a9388f256c31c17a375dc528fcad5fb5b6abe9f` and
+  `80657305b607cf66e2c9ed194f1ea59462cb3768` against the frozen first-delivery
+  findings.
+- **Result:** Findings 1-4 are resolved. Direct inspection confirms
+  target-relative inventory, observed compatibility/provider preconditions,
+  exact Pi model enforcement, supported creation/reconstruction/resume/archive
+  effects, postcondition verification, corrected proof scope, and complete
+  acceptance packets. An eligible existing provider is resumed rather than
+  duplicated.
+- **Live re-entry:** At the final clean checkpoint, the command identified the
+  current managed workspace, excluded the exact current agent, reported no
+  conflicting occupant, and returned `admitted-here` with no issue.
+- **Validation and evidence reuse:** The remediation full suite passed 126/126.
+  The later resume-only correction passed its affected focused family 19/19;
+  unaffected full-suite results remain applicable. Strict OpenSpec validation,
+  exact-version preflight, generated checks, inventory, executable mode, diff,
+  and bounded secret scan pass. Archive applicability remains valid.
+- **Stage 2:** Stable and acceptance-ready. Human Acceptance 1-3 remain the
+  only retained gate; no acceptance is inferred from conformance interaction.

@@ -400,3 +400,17 @@ No item below is accepted by preparation or earlier conformance interaction.
 - **Safe alternatives:** Reject with the retained or missing resource, request
   a bounded correction, or defer acceptance while retaining the governed
   change and its recovery records.
+
+## Final Change Review verification
+
+The remediation full suite passed 126 tests with zero failures. After the
+resume-path correction, the affected `governed-publication-policy` family
+passed 19 tests with zero failures; prior unrelated suite results remain
+applicable because that correction changed only provider reuse planning and its
+focused fixtures. At clean checkpoint
+`80657305b607cf66e2c9ed194f1ea59462cb3768`, live admission from the canonical
+workspace reported `dirty: false`, `occupiedByOtherChange: false`, and
+`admitted-here` with no issue. Strict OpenSpec validation remains valid.
+
+Automated Evidence 1-7 are supported within their recorded tested conditions.
+Human Acceptance 1-3 remain undecided.
