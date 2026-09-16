@@ -30,10 +30,60 @@ permittedEffects:
   - session-read
   - session-compare-and-swap
 failureRoute: governance-requalification
+stage1Template: .openspec-kit/config/agent-actions/templates/governance.confirm-frame.stage1.md
+stage2Template: .openspec-kit/config/agent-actions/templates/governance.confirm-frame.stage2.md
+anchors:
+  - previous-frame
+  - inheritance-evidence
+  - deltas
+  - inheritance-guidance
+  - owner-message-guidance
+  - target-evidence
+  - target-rules
+  - action-evidence
+  - action-rules
+  - authority-context
+  - authority-rules
+  - reconciliation-guidance
+  - output-contract
+  - technical-appendix
+  - completion-marker
+factMappings:
+  - repository.identity@target-evidence
+  - worktree.identity@target-evidence
+  - checkpoint.frame@target-evidence
+  - git.branch@action-evidence
+  - git.head@action-evidence
+  - git.changes@action-evidence
+  - runtime.codex-paseo@authority-context
+  - session.binding@authority-context
+  - openspec.runtime@action-evidence
+  - openspec.health@action-evidence
+  - openspec.schema@action-evidence
+  - change.identity@target-evidence
+  - plan.artifacts@action-evidence
+  - plan.progress@action-evidence
+ruleMappings:
+  - governance.frame-definition@target-rules
+  - governance.frame-and-route@action-rules
+  - governance.owner-overrides@authority-rules
+  - governance.clear-communication@authority-rules
+automaticConditions:
+  - accepted-observation-baseline-unavailable
+  - observation-definition-baseline-unverifiable
+  - accepted-record-unusable
+  - session-binding-mismatch
+  - qualification-identity-mismatch
+  - mechanical-target-identity-conflict
+stage1Facts:
+  - repository.identity
+  - worktree.identity
+  - git.branch
+  - git.head
+  - session.binding
 procedure:
-  - Stage 1 has already selected requalification or found inheritance mechanically unavailable.
+  - Stage 1 has selected requalification, or an action-owned categorical condition entered Stage 2 directly.
   - Interpret the newest owner message already present in the conversation.
-  - Before development-frame retrieval, handle an ordinary accepted operation under its own contract and handle no-action input read-only; neither uses this submission.
   - Stage 2 retrieval has already occurred; do not invoke retrieval again because the included Governance text describes the normal entry path.
   - Read this complete packet, its declared schemas, the selected skill, and only the triggered standards before judgment.
   - Use observations as current mechanical evidence only; compare the prior record historically and do not treat either as permission.

@@ -3,15 +3,33 @@ import { lstat, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { runtimeRoot, bindingKey } from './session.mjs';
 import { atomicPrivateWrite, existingContainedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
+import { fenced, mappedObservations, mappedRules, resolveInstructionTemplate } from './template.mjs';
 const FRAME_PACKET_CONTRACT = Object.freeze({ id: 'governance.confirm-frame', contextSchema: 'osgk-agent-context/v1', completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' });
 
-function fenced(value) { return `\`\`\`json\n${JSON.stringify(value, null, 2)}\n\`\`\``; }
 export function packetText(context) {
   if (context.action !== 'governance.confirm-frame' || !Array.isArray(context.sections)) return `${JSON.stringify(context, null, 2)}\n${context.completionMarker}\n`;
   const byId = new Map(context.sections.map((section) => [section.id, section.value]));
   const metadata = { schema: context.schema, action: context.action, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision: byId.get('prior-record')?.revision ?? null };
   const procedure = byId.get('procedure') ?? [];
   const rules = byId.get('canonical-rules') ?? [];
+  if (context.instructionContract?.templates?.stage2) {
+    const contract = context.instructionContract; const observations = byId.get('observations') ?? [];
+    const rendered = resolveInstructionTemplate(contract.templates.stage2, {
+      'owner-message-guidance': 'Interpret the newest owner message already present in the conversation. This action begins after the managed kernel has classified the input as governed BUILD/CHANGE; do not repeat OPERATE or no-action classification.',
+      'target-evidence': mappedObservations(observations, contract.factMappings, 'target-evidence'),
+      'target-rules': mappedRules(rules, contract.ruleMappings, 'target-rules'),
+      'action-evidence': mappedObservations(observations, contract.factMappings, 'action-evidence'),
+      'action-rules': mappedRules(rules, contract.ruleMappings, 'action-rules'),
+      'authority-context': mappedObservations(observations, contract.factMappings, 'authority-context'),
+      'authority-rules': mappedRules(rules, contract.ruleMappings, 'authority-rules'),
+      'reconciliation-guidance': `${procedure.map((item, index) => `${index + 1}. ${item}`).join('\n')}\n\nPrevious accepted record:\n\n${fenced(byId.get('prior-record'))}`,
+      'output-contract': fenced(byId.get('submission')),
+      'technical-appendix': `<!-- OSGK_PACKET_METADATA_BEGIN -->\n${fenced(metadata)}\n<!-- OSGK_PACKET_METADATA_END -->\n\nAction contract:\n\n${fenced(byId.get('action'))}\n\nRaw observations:\n\n${fenced(observations)}`,
+      'completion-marker': context.completionMarker,
+    });
+    for (const rule of rules) if (rendered.split(rule.text).length !== 2) throw new Error('canonical-rule-insertion-invalid');
+    return rendered;
+  }
   const lines = ['# Governed-frame Stage 2 requalification', '', 'Read this complete file, then submit one section decision for target, current action, and authority.', '', '<!-- OSGK_PACKET_METADATA_BEGIN -->', fenced(metadata), '<!-- OSGK_PACKET_METADATA_END -->', '', '## Procedure', '', ...procedure.map((item) => `- ${item}`), '', '## Action contract', '', fenced(byId.get('action')), '', '## Prior accepted record', '', fenced(byId.get('prior-record')), '', '## Current observations', '', fenced(byId.get('observations')), '', '## Applicable governing instructions', ''];
   for (const rule of rules) lines.push(`### ${rule.id}`, '', `Source: \`${rule.path}\` · applicability: \`${rule.applicability}\` · SHA-256: \`${rule.sha256}\``, '', rule.text, '');
   lines.push('## Submission contract', '', fenced(byId.get('submission')), '', context.completionMarker, '');

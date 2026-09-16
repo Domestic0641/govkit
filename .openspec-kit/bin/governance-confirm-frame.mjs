@@ -30,8 +30,9 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     const session = await retrieveSession(currentBinding);
     if (!session.record) return stage2(session, session.status === 'unusable' ? 'accepted-record-unusable' : 'accepted-observation-baseline-unavailable');
     const currentContext = await assembleContext({ root, priorRecord: session.record, observations, targetFacts });
-    const check = buildInheritanceCheck({ priorRecord: session.record, observations, binding: currentBinding, sessionStatus: session.status, qualificationDigest: currentContext.qualificationDigest });
-    return { ...check, renderedAgent: renderInheritanceCheck(check) };
+    const check = buildInheritanceCheck({ priorRecord: session.record, observations, binding: currentBinding, sessionStatus: session.status, qualificationDigest: currentContext.qualificationDigest, instructionContract: currentContext.instructionContract });
+    if (check.blockers.length) return stage2(session, check.blockers.join(','));
+    return { ...check, renderedAgent: renderInheritanceCheck(check, currentContext.instructionContract) };
   }
   if (operation === 'decide') {
     const decision = validateInheritanceDecision(await structuredInput('--decision')); const prior = await retrieveSession(currentBinding);
@@ -40,7 +41,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     }
     if (!prior.record || prior.record.revision !== decision.sourceRevision) throw Object.assign(new Error('stale-inheritance-decision'), { code: 'stale-inheritance-decision' });
     const currentContext = await assembleContext({ root, priorRecord: prior.record, observations, targetFacts });
-    const check = buildInheritanceCheck({ priorRecord: prior.record, observations, binding: currentBinding, sessionStatus: prior.status, qualificationDigest: currentContext.qualificationDigest });
+    const check = buildInheritanceCheck({ priorRecord: prior.record, observations, binding: currentBinding, sessionStatus: prior.status, qualificationDigest: currentContext.qualificationDigest, instructionContract: currentContext.instructionContract });
     if (check.compactDigest !== decision.compactDigest || check.observationSetDigest !== decision.observationSetDigest || check.bindingDigest !== decision.bindingDigest) throw Object.assign(new Error('stale-inheritance-decision'), { code: 'stale-inheritance-decision' });
     if (decision.decision === 'requalify' || !check.inheritanceAvailable) return stage2(prior, decision.decision === 'requalify' ? 'agent-requested-requalification' : check.blockers.join(','));
     const semanticResult = frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v1', outcome: 'inherited', source: 'stage-1-inheritance', sourceRevision: prior.record.revision, contextDigest: check.compactDigest, resultingFrame: prior.record.frame, contradictions: [] });

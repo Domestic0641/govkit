@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import test, { after } from 'node:test';
 import { loadAction, parseActionYaml, assembleContext } from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import { validateFrame, validateJudgment, validatePublicSchemaValue, validateRecord, validateResult } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
@@ -12,12 +13,13 @@ import { renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHe
 import { validateSnapshot, writeSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
 import { collectRegisteredFacts, collectSelectedFacts, factExecutionTrace, factRegistry, factValueIsFresh, observeFrameFacts, observeTargetFacts, validateFactDefinition, validateFactValue } from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import { run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-frame.mjs';
-import { deliverPacket, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
+import { deliverPacket, packetText, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { atomicPrivateWrite, privateDirectory, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
 import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, readStructuredInput } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
 import { verifyCommittedGovernedRecord, writeGovernedRecord } from '../.openspec-kit/lib/agent-action-runtime/records.mjs';
 import { buildInheritanceCheck, compareObservationBaseline, renderInheritanceCheck, validateInheritanceDecision } from '../.openspec-kit/lib/agent-action-runtime/inheritance.mjs';
+import { resolveInstructionTemplate } from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -807,4 +809,25 @@ test('compact structured and Markdown views carry the same decision values', asy
   const check = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'candidate', qualificationDigest }); const markdown = renderInheritanceCheck(check);
   for (const value of [check.acceptedRevision, check.compactDigest, check.observationSetDigest, check.bindingDigest, check.qualificationDigest, check.unchangedCount]) assert.match(markdown, new RegExp(String(value)));
   assert.doesNotMatch(markdown, /"procedure"|"canonicalRules"/);
+});
+
+test('reasoning-shaped templates keep semantic owner judgment and finite anchors', async () => {
+  const loaded = await loadAction(resolve('.'));
+  assert.match(loaded.templates.stage1.text, /newest owner message/u);
+  assert.match(loaded.templates.stage1.text, /\{\{previous-frame\}\}/u);
+  assert.match(loaded.templates.stage2.text, /## Target[\s\S]*## Current action[\s\S]*## Authority/u);
+  assert.doesNotMatch(loaded.templates.stage2.text, /classify.*OPERATE/iu);
+  assert.throws(() => resolveInstructionTemplate({ text: '{{known}} {{missing}}', anchors: ['known','missing'] }, { known: 'value' }), /missing-template-anchor/);
+  assert.throws(() => resolveInstructionTemplate({ text: '{{known}}', anchors: ['known'] }, { known: '{{unresolved}}' }), /unresolved-template-anchor/);
+});
+
+test('action mappings place every canonical rule once and bind resolved packet identity', async () => {
+  const observations = await observeFrameFacts(resolve('.'), { ...process.env, CODEX_THREAD_ID: 'template-thread', PASEO_AGENT_ID: 'template-agent' });
+  const context = await assembleContext({ root: resolve('.'), observations });
+  const text = packetText(context);
+  const rules = context.sections.find(({ id }) => id === 'canonical-rules').value;
+  for (const rule of rules) assert.equal(text.split(rule.text).length, 2);
+  assert.match(text, /## Target[\s\S]*## Current action[\s\S]*## Authority[\s\S]*## Reconcile the whole frame/u);
+  const changed = { ...context, instructionContract: { ...context.instructionContract, templates: { ...context.instructionContract.templates, stage2: { ...context.instructionContract.templates.stage2, text: context.instructionContract.templates.stage2.text.replace('## Task', '## Changed task') } } } };
+  assert.notEqual(createHash('sha256').update(packetText(context)).digest('hex'), createHash('sha256').update(packetText(changed)).digest('hex'));
 });

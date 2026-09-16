@@ -3738,3 +3738,48 @@ passes, and archive applicability remains complete for this planning update.
 Apply instructions now report 122 tasks with Tasks 20.1–20.8 pending; earlier
 completed markers remain historical delivery evidence rather than claims that
 CR20-01 has been implemented.
+
+## Tasks 20.1–20.8 reasoning-shaped instruction delivery — 2026-09-16
+
+Owner direction authorized execution from the stable CR20-01 Plan Review
+checkpoint `d054db5b37098a201e8218daff28fc241d5cc40e`. The global `osgk`
+launcher was unavailable, so execution used the documented invocation-safety
+route and reliable Governance, workflow, plan, and standards directly. The
+candidate mechanism supplied no authority.
+
+The action now owns two inert Markdown templates and a finite YAML-declared
+anchor, fact-placement, rule-placement, compact-fact, and automatic-condition
+contract. Stage 1 presents the complete prior frame, five compact identity and
+binding facts, typed deltas, fact limitations, semantic inheritance steps, the
+exact decision contract, and progressive integrity material. Missing or
+unusable baseline state, unverifiable definitions, binding or qualification
+identity mismatch, and mechanical target conflict enter Stage 2 directly.
+Other cases retain semantic judgment against the newest owner message even
+when observations are unchanged.
+
+Stage 2 is ordered by the agent's decision: task, authority boundary, owner
+message, target, current action, authority, whole-frame reconciliation,
+submission, and technical appendix. Facts and canonical rules occur at their
+first consuming step, each canonical rule body occurs once, and BUILD/CHANGE
+classification remains kernel-owned. Resolved template bytes participate in
+packet identity. Unknown, duplicate, missing or unresolved anchors; unsupported
+mappings; and undeclared automatic conditions fail closed. Private transport,
+session CAS, retry/recovery, stale-context refusal, schema closure, snapshot,
+header/footer, and safety contracts remain unchanged.
+
+Focused runtime and documentation verification passed 50/50. Distribution,
+updater, documentation, and packaging verification passed 16/16. Generated
+catalog check mode, strict OpenSpec validation, and `git diff --check` passed.
+Because the shared action loader and packet runtime changed, the named
+cross-action regression risk justified one full deterministic run; it passed
+153/153.
+
+AE1 and AE2 are re-established for finite template resolution, compact
+inheritance judgment, categorical Stage 2 entry, section-shaped requalification,
+representation equivalence, and packet identity. AE3 checkpoint association,
+AE4 rendering and invocation-scoped safety, and AE5 finite packaging remain
+reusable within their recorded limits; affected packaging and documentation
+checks were rerun. HA1–HA3 remain pending and are not inferred. The rewritten
+runtime guide and HA journey preserve the required identifiers, commands,
+safeguards, recovery limits, evidence classes, and owner decisions; no protected
+meaning was changed or left unresolved.

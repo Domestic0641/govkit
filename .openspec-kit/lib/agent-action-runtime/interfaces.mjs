@@ -20,13 +20,14 @@ export const frameActionContract = Object.freeze({
   safetyFallback: '.openspec-kit/GOVERNANCE.md',
   requiredRules: ['governance.frame-definition', 'governance.frame-and-route', 'governance.owner-overrides', 'governance.clear-communication'],
   requireBaseSelection: true,
+  automaticConditions: ['accepted-observation-baseline-unavailable','observation-definition-baseline-unverifiable','accepted-record-unusable','session-binding-mismatch','qualification-identity-mismatch','mechanical-target-identity-conflict'],
   schemaPaths: [
     '.openspec-kit/config/agent-actions/schemas/record.schema.json',
     '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json',
     '.openspec-kit/config/agent-actions/schemas/judgment.schema.json',
   ],
-  definitionKeys: ['schema','id','purpose','safetyFallback','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure','frameSections','decisionModes'],
-  listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','procedure','frameSections','decisionModes'],
+  definitionKeys: ['schema','id','purpose','safetyFallback','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','stage1Template','stage2Template','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
+  listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
   buildSubmission: (action, schemas) => ({ interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: action.frameSections, decisions: action.decisionModes, schemas }),
   validateRules: (rules) => {
     const route = rules.find(({ id }) => id === 'governance.frame-and-route');

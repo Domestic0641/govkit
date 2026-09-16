@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { factValueIsFresh } from './facts.mjs';
+import { fenced, mappedObservations, resolveInstructionTemplate } from './template.mjs';
 
 function digest(value) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 function stableObservation({ observedAt, ...observation }) { return observation; }
@@ -18,7 +19,7 @@ export function validateInheritanceDecision(value) {
   return value;
 }
 export function validateInheritanceCheck(value) {
-  if (value?.schema !== 'osgk-frame-inheritance-check/v1' || value.stage !== 1 || !Number.isInteger(value.acceptedRevision) || value.acceptedRevision < 1 || !sha(value.acceptedFrameDigest) || !sha(value.bindingDigest) || !sha(value.qualificationDigest) || !sha(value.observationSetDigest) || !sha(value.unchangedDigest) || !sha(value.compactDigest) || !Array.isArray(value.deltas) || !Array.isArray(value.blockers) || !Number.isInteger(value.unchangedCount) || typeof value.inheritanceAvailable !== 'boolean') throw Object.assign(new Error('inheritance-check-invalid'), { code: 'inheritance-check-invalid' });
+  if (value?.schema !== 'osgk-frame-inheritance-check/v1' || value.stage !== 1 || !Number.isInteger(value.acceptedRevision) || value.acceptedRevision < 1 || !sha(value.acceptedFrameDigest) || !sha(value.bindingDigest) || !sha(value.qualificationDigest) || !sha(value.observationSetDigest) || !sha(value.unchangedDigest) || !sha(value.compactDigest) || !value.previousFrame || !Array.isArray(value.keyFacts) || !Array.isArray(value.deltas) || !Array.isArray(value.blockers) || !Number.isInteger(value.unchangedCount) || typeof value.inheritanceAvailable !== 'boolean') throw Object.assign(new Error('inheritance-check-invalid'), { code: 'inheritance-check-invalid' });
   return value;
 }
 
@@ -44,13 +45,16 @@ export function compareObservationBaseline(previous, current) {
   return { deltas, unchangedCount: unchanged.length, unchangedDigest: digest(unchanged) };
 }
 
-export function buildInheritanceCheck({ priorRecord, observations, binding, sessionStatus, qualificationDigest, action = 'governance.confirm-frame' }) {
+export function buildInheritanceCheck({ priorRecord, observations, binding, sessionStatus, qualificationDigest, instructionContract, action = 'governance.confirm-frame' }) {
   const blockers = [];
   if (!priorRecord) blockers.push('accepted-observation-baseline-unavailable');
   if (priorRecord && JSON.stringify(priorRecord.binding) !== JSON.stringify(binding)) blockers.push('session-binding-mismatch');
   if (priorRecord?.observations?.some((item) => !item.definitionDigest)) blockers.push('observation-definition-baseline-unverifiable');
   if (priorRecord && (!priorRecord.qualificationDigest || priorRecord.qualificationDigest !== qualificationDigest)) blockers.push('qualification-identity-mismatch');
   if (sessionStatus === 'unusable') blockers.push('accepted-record-unusable');
+  const targetIdentity = observations.find(({ definition }) => definition === 'change.identity');
+  if (targetIdentity?.failureResult?.kind === 'conflict') blockers.push('mechanical-target-identity-conflict');
+  if (instructionContract && blockers.some((blocker) => !instructionContract.automaticConditions.includes(blocker))) throw new Error('undeclared-automatic-condition');
   const comparison = priorRecord && !blockers.length ? compareObservationBaseline(priorRecord.observations, observations) : { deltas: [], unchangedCount: 0, unchangedDigest: digest([]) };
   const check = {
     schema: 'osgk-frame-inheritance-check/v1', stage: 1, action,
@@ -58,6 +62,8 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
     acceptedFrameDigest: priorRecord ? digest(priorRecord.frame) : null,
     bindingDigest: bindingDigest(binding), bindingStatus: blockers.includes('session-binding-mismatch') ? 'mismatch' : 'matched',
     qualificationDigest, observationSetDigest: observationSetDigest(observations),
+    previousFrame: priorRecord?.frame ?? null,
+    keyFacts: observations.filter(({ definition }) => instructionContract?.stage1Facts.includes(definition)).map(stableObservation),
     ...comparison,
     inheritanceAvailable: blockers.length === 0,
     blockers,
@@ -68,7 +74,18 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
 }
 
 function display(value) { return typeof value === 'string' ? value : `\`${JSON.stringify(value)}\``; }
-export function renderInheritanceCheck(check) {
+export function renderInheritanceCheck(check, instructionContract) {
+  if (instructionContract?.templates?.stage1) {
+    const deltas = check.deltas.length ? check.deltas.map((delta) => `### \`${delta.definition}\` — ${delta.kind}\n\n${fenced(Object.fromEntries(Object.entries(delta).filter(([key]) => !['definition','kind'].includes(key))))}`).join('\n\n') : '_No mechanical observation deltas._';
+    return resolveInstructionTemplate(instructionContract.templates.stage1, {
+      'previous-frame': `## Complete previous frame\n\n${fenced(check.previousFrame)}`,
+      'inheritance-evidence': `## Compact factual basis\n\n${mappedObservations(check.keyFacts, instructionContract.factMappings, 'target-evidence')}\n\n${mappedObservations(check.keyFacts, instructionContract.factMappings, 'action-evidence')}\n\n${mappedObservations(check.keyFacts, instructionContract.factMappings, 'authority-context')}`,
+      deltas: `## Deltas\n\n${deltas}`,
+      'inheritance-guidance': '## Fact-use guidance\n\nEach fact states its limitation. Facts may support applicability, identity, freshness, or contradiction checks; no fact grants permission or decides semantic inheritance.',
+      'output-contract': `## Exact output\n\nReturn a structured decision containing \`decision\`, \`sourceRevision\`, \`compactDigest\`, \`observationSetDigest\`, \`bindingDigest\`, and a nonempty \`rationale\`.\n\nNext command: \`${check.decision.command}\``,
+      'technical-appendix': `## Technical verification\n\n- Accepted revision: \`${check.acceptedRevision}\`\n- Accepted frame: \`${check.acceptedFrameDigest}\`\n- Binding: ${check.bindingStatus} (\`${check.bindingDigest}\`)\n- Qualification: \`${check.qualificationDigest}\`\n- Observation set: \`${check.observationSetDigest}\`\n- Unchanged: ${check.unchangedCount} (\`${check.unchangedDigest}\`)\n- Compact packet: \`${check.compactDigest}\``,
+    });
+  }
   const lines = [
     '# Governed-frame inheritance check', '',
     `- Accepted revision: \`${check.acceptedRevision}\``,

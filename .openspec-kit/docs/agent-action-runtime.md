@@ -12,7 +12,9 @@ Questions, feedback, and accepted operations that request no development action
 stay outside this mechanism. For BUILD/CHANGE, the agent:
 
 1. retrieves a compact Stage 1 inheritance check;
-2. reviews only changed observations and returns `inherit` or `requalify`;
+2. compares the newest owner message with the complete previous frame, its
+   compact factual basis, and any changed observations, then returns `inherit`
+   or `requalify`;
 3. when requalification is selected or mechanically required, reads the
    complete private Stage 2 Markdown packet and returns one `retain`, `replace`,
    or `unresolved` decision for each frame section;
@@ -26,14 +28,22 @@ Retrieve with the applicable target so target-dependent facts are selected:
 osgk governance.confirm-frame retrieve --change <change-name>
 ```
 
-With an accepted baseline, retrieval returns native Markdown containing the
-accepted revision and frame digest, binding result, qualification-identity
-digest for the action, rules, and schema closure, changed observations,
-unchanged count/digest, complete observation-set digest, compact-packet digest,
-and the two choices. It omits unchanged observation values, the accepted frame,
-full Governance, schemas, and Stage 2 instructions. Use `--json` only for the
-equivalent compact structured representation. A legacy record without the
-qualification identity enters Stage 2 once to establish the new baseline.
+With an accepted baseline, retrieval returns native Markdown organized around
+the inheritance decision. It shows the complete previous frame; only the key
+prior/current facts mapped by the action; changed observations; each fact's
+limitation; the semantic comparison procedure; and the exact output contract.
+Integrity digests remain in a technical section. It omits full Governance,
+schemas, raw supplier material, the complete accepted record, and Stage 2
+instructions. Use `--json` for the equivalent typed result.
+
+Before Stage 1 is rendered, the action checks a closed list of categorical
+conditions: missing or unusable accepted state, an unverifiable observation
+baseline, repository/worktree/session binding mismatch, qualification/action/
+rule/schema identity mismatch, or mechanical target-identity conflict. Those
+conditions enter Stage 2 directly. Every other case remains a semantic agent
+decision, including unchanged facts paired with a materially changed owner
+message. A legacy record without current qualification identity enters Stage 2
+once to establish the new baseline.
 
 Submit the Stage 1 decision through standard input or one file:
 
@@ -60,11 +70,16 @@ missing, unusable, wrong-session, or pre-delta baseline enters Stage 2 directly
 or stops with its bounded diagnostic.
 
 Stage 2 returns a private path, byte count, SHA-256 digest, ordered section
-manifest, and completion marker. Read that Markdown file completely. It renders
-instructions and governing text as native Markdown and uses fenced JSON only
-for exact structured values. Submission verifies the same bytes and descriptor
-again. Its semantic order remains `procedure`, `action`, `prior-record`,
-`observations`, `canonical-rules`, and `submission`.
+manifest, and completion marker. Read that Markdown file completely. Its
+agent-facing order is task, authority boundary, owner-message interpretation,
+target, current action, authority, whole-frame reconciliation, submission, and
+technical appendix. Selected facts and canonical rules appear where they are
+first used; every canonical rule body appears exactly once. Fenced JSON is
+reserved for exact structured values and progressive technical verification.
+Submission verifies the same bytes and descriptor again.
+The machine manifest retains the stable `procedure`, `action`, `prior-record`,
+`observations`, `canonical-rules`, and `submission` section identities even
+though the Markdown presents them at their consuming reasoning steps.
 
 The CLI supplies mechanical facts and canonical instruction text. The agent
 alone judges semantic meaning. `retain` requires a current applicability
@@ -165,9 +180,14 @@ dependency language, executable YAML, dynamic loader, or generic cache.
 The runtime has finite registries for actions, rules, facts, structured input
 and output, and action-declared governed records. An action contract owns its
 schemas, effects, failure route, semantic validators, renderer, packet marker,
-and optional safety fallback. An unregistered action cannot dispatch. A fact
-declaration without a matching implementation fails startup. YAML supplies no
-shell, expressions, or dynamic imports.
+optional safety fallback, two inert Markdown templates, finite anchor set,
+fact/rule placement, and categorical Stage 2 conditions. Templates support no
+expressions, loops, executable Markdown, or arbitrary conditionals. Unknown,
+duplicate, missing, or unresolved anchors and unsupported mappings fail closed.
+The fully resolved template bytes participate in packet identity. An
+unregistered action cannot dispatch. A fact declaration without a matching
+implementation fails startup. YAML supplies no shell, expressions, or dynamic
+imports.
 
 ## State, privacy, and recovery
 
