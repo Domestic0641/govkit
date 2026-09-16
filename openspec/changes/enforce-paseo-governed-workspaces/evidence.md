@@ -255,3 +255,42 @@ Prepared Human Acceptance prompts, not yet requested or accepted:
 - **Human Acceptance 3:** After archive, are both worktrees absent from active
   resources while their closed agent histories remain understandable without
   implying lifecycle authority?
+
+## Automated Evidence 7: distribution integrity
+
+Status: `passed`.
+
+The documentation-link and distribution-boundary tests resolve the canonical
+harness admission owner, verify every distributable lifecycle skill is present
+once, and preserve the directory-based payload declaration. The managed-block
+and updater tests verify exact generated-copy replacement, installed-copy
+recognition, managed-byte hashes, and executable-mode preservation. Direct mode
+inspection reports `775` for both
+`.openspec-kit/bin/paseo-workspace-admission.mjs` and `osgk`.
+`generate-governance-qualification.mjs --check` reports no generated drift,
+and the OpenSpec preflight admits only exact `@fission-ai/openspec@1.8.0`.
+
+## Final automated validation
+
+Status: `passed` at plan-review checkpoint
+`34d9a7e384db8ebd021e9c3786027151712b12db`.
+
+- `node --test tests/documentation-target-review.test.mjs
+  tests/distribution-boundary.test.mjs
+  tests/governed-publication-policy.test.mjs`: 20 passed, 0 failed.
+- `node --test tests/*.test.mjs`: 124 passed, 0 failed.
+- `openspec validate enforce-paseo-governed-workspaces --strict --json`: one
+  valid change, zero issues.
+- `node .openspec-kit/bin/openspec-preflight.mjs --change
+  enforce-paseo-governed-workspaces`: ready with exact OpenSpec `1.8.0`, healthy
+  Doctor, matching repository identity, and all change-dependent checks passed.
+- `node .openspec-kit/bin/generate-governance-qualification.mjs --check`,
+  `node scripts/test-inventory.mjs`, `git diff --check origin/main...HEAD`, and
+  final worktree inspection pass.
+- A high-confidence added-line scan found no AWS access-key identifiers,
+  GitHub credential tokens, private-key headers, or assigned secret/password/
+  token values in the delivery diff. No dedicated secret scanner is installed;
+  the bounded pattern scan is the recorded limitation.
+
+Automated Evidence 1-7 are all satisfied. Human Acceptance 1-3 remain prepared
+and unrequested; automated and journey success does not infer acceptance.
