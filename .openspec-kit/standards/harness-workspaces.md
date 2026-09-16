@@ -69,6 +69,9 @@ shell `cd`, `git -C`, or process-directory rebinding is insufficient. The
 supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
 qualified by the Codex, Pi, archive, and retained-history journeys. Desktop is
 unsupported until separately identified and tested.
+Codex uses its qualified default. Pi is supported only with explicit model
+`openai-codex/gpt-5.6-sol`; admission blocks another or absent Pi model because
+the installed default failed the conformance journey.
 
 Keep repository Local on the qualified default branch. Use `branch-off` from
 the qualified base only for initial creation. Reuse the one exact workspace

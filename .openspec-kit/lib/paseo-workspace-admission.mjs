@@ -1,10 +1,24 @@
-export const SUPPORTED_PASEO_TUPLES = Object.freeze([
-  Object.freeze({ cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' }),
+export const SUPPORTED_PASEO_CONTRACTS = Object.freeze([
+  Object.freeze({
+    cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0',
+    capabilities: Object.freeze({ workspaceCreate: true, workspaceReuse: true, providerPlacement: true, agentOpening: true, ownerInteraction: true, identityReporting: true, archive: true, history: true }),
+    providers: Object.freeze({ codex: Object.freeze({}), pi: Object.freeze({ model: 'openai-codex/gpt-5.6-sol' }) }),
+  }),
 ]);
+export const SUPPORTED_PASEO_TUPLES = SUPPORTED_PASEO_CONTRACTS;
 
-const REQUIRED_CAPABILITIES = ['workspaceCreate', 'workspaceReuse', 'providerPlacement', 'ownerInteraction', 'archive', 'history'];
+export const REQUIRED_PASEO_CAPABILITIES = Object.freeze(['workspaceCreate', 'workspaceReuse', 'providerPlacement', 'agentOpening', 'ownerInteraction', 'identityReporting', 'archive', 'history']);
 const sameTuple = (actual, supported) => ['cli', 'daemon', 'client', 'clientVersion'].every(key => actual?.[key] === supported[key]);
 const issue = (code, observed, recovery) => ({ code, observed, recovery });
+
+export function observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders = [] } = {}) {
+  const contract = SUPPORTED_PASEO_CONTRACTS.find(candidate => sameTuple(compatibility, candidate));
+  const providerContract = contract?.providers?.[provider];
+  const available = availableProviders.some(candidate => (candidate.label ?? candidate.provider)?.toLowerCase() === provider?.toLowerCase() && candidate.status !== 'unavailable' && candidate.path !== 'unavailable');
+  const modelMatches = !providerContract?.model || providerModel === providerContract.model;
+  const capabilities = Object.fromEntries(REQUIRED_PASEO_CAPABILITIES.map(name => [name, Boolean(contract?.capabilities?.[name] && available && modelMatches)]));
+  return { contract: contract ?? null, provider: { name: provider ?? null, model: providerModel ?? null, requiredModel: providerContract?.model ?? null, available, supported: Boolean(providerContract && available && modelMatches) }, capabilities };
+}
 
 export function decidePaseoWorkspaceAdmission(input = {}) {
   if (!input.paseoActive) return { outcome: 'admitted-here', route: 'native', issues: [] };
@@ -12,8 +26,9 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   const issues = [];
   const compatibility = input.compatibility ?? {};
   for (const key of ['cli', 'daemon', 'client', 'clientVersion']) if (!compatibility[key]) issues.push(issue(`missing-identity:${key}`, null, `supply observed ${key} identity`));
-  if (!SUPPORTED_PASEO_TUPLES.some(tuple => sameTuple(compatibility, tuple))) issues.push(issue('unsupported-compatibility-tuple', compatibility, 'use an evidence-backed exact tuple or return through Plan Review and Change Update'));
-  for (const name of REQUIRED_CAPABILITIES) if (input.capabilities?.[name] !== true) issues.push(issue(`missing-capability:${name}`, input.capabilities?.[name] ?? null, `restore and re-observe ${name}`));
+  if (!SUPPORTED_PASEO_CONTRACTS.some(tuple => sameTuple(compatibility, tuple))) issues.push(issue('unsupported-compatibility-tuple', compatibility, 'use an evidence-backed exact tuple or return through Plan Review and Change Update'));
+  for (const name of REQUIRED_PASEO_CAPABILITIES) if (input.capabilities?.[name] !== true) issues.push(issue(`missing-capability:${name}`, input.capabilities?.[name] ?? null, `restore and re-observe ${name}`));
+  if (input.provider && input.providerQualification?.supported !== true) issues.push(issue('unsupported-provider-contract', input.providerQualification ?? input.provider, 'select an available provider and its evidence-backed model'));
   if (input.commandOnlyRebinding) issues.push(issue('command-only-rebinding-refused', true, 'start or resume the provider with the canonical workspace as its startup directory'));
   const repository = input.repository ?? {};
   if (!repository.root || !repository.commonDir || !repository.branch || !repository.checkpoint) issues.push(issue('missing-lineage', repository, 'restore the exact repository, branch, and checkpoint'));
@@ -29,6 +44,7 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   if (issues.length) return { outcome: 'blocked', route: 'paseo', issues };
   if (workspace.matches && workspace.current) return { outcome: 'admitted-here', route: 'paseo', issues: [] };
   if (workspace.matches) return { outcome: 'replacement-started', route: 'paseo', issues: [] };
+  if (input.initiation) return { outcome: 'workspace-created', route: 'paseo', operation: 'branch-off', issues: [] };
   if (repository.establishedBranch && (repository.published || repository.checkpointAvailable)) return { outcome: 'workspace-created', route: 'paseo', operation: 'checkout-branch', issues: [] };
   return { outcome: 'blocked', route: 'paseo', issues: [issue('missing-established-workspace-or-checkpoint', null, 'restore the qualified branch checkpoint; do not branch from the default branch')] };
 }
@@ -36,9 +52,9 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
 export function planPaseoWorkspaceOperation({ phase, admission, branch, base, provider, archiveEligible = false, internalStage1 = false }) {
   if (internalStage1) return { operation: 'none', reason: 'checkout-free-internal-review' };
   if (admission?.outcome === 'blocked') return { operation: 'stop', issues: admission.issues };
-  if (phase === 'initiation') return { operation: 'branch-off', base, branch, then: ['start-provider', 'create-scaffold', 'ordinary-preflight'], provider };
   if (phase === 'completion' && archiveEligible) return { operation: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
-  if (admission?.outcome === 'workspace-created') return { operation: 'checkout-branch', branch, then: ['start-provider', 'reverify-admission'], provider };
+  if (phase === 'initiation' && admission?.outcome === 'workspace-created') return { operation: admission.operation ?? 'branch-off', base, branch, then: ['start-provider', 'create-scaffold', 'ordinary-preflight'], provider };
+  if (admission?.outcome === 'workspace-created') return { operation: admission.operation ?? 'checkout-branch', branch, then: ['start-provider', 'reverify-admission'], provider };
   if (admission?.outcome === 'replacement-started') return { operation: 'start-provider', provider, verify: ['cwd', 'branch', 'checkpoint', 'old-process-stopped'] };
   return { operation: 'continue', verify: ['cwd', 'branch', 'checkpoint'] };
 }
@@ -49,4 +65,30 @@ export function assessPaseoArchive(facts = {}) {
   return failed.length
     ? { action: 'retain', failed, recovery: 'retain the exact workspace and report the failed guards and recovery owner' }
     : { action: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
+}
+
+export function paseoOperationCommands({ operation, projectId, workspaceId, branch, base, slug, title, provider, providerModel, prompt }) {
+  const commands = [];
+  if (operation === 'branch-off') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'branch-off', '--new-branch', branch, '--base', base, '--worktree-slug', slug, '--title', title]]);
+  if (operation === 'checkout-branch') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title]]);
+  if (operation === 'archive') commands.push(['paseo', ['workspace', 'archive', '--json', workspaceId]]);
+  if (['branch-off', 'checkout-branch', 'start-provider'].includes(operation)) {
+    const args = ['agent', 'run', '--json', '--background', '--provider', provider];
+    if (providerModel) args.push('--model', providerModel);
+    args.push('--workspace', workspaceId ?? '$createdWorkspaceId', '--title', title, prompt);
+    commands.push(['paseo', args]);
+  }
+  return commands;
+}
+
+export function executePaseoOperation(spec, run) {
+  const results = [];
+  let createdWorkspaceId;
+  for (const [command, originalArgs] of paseoOperationCommands(spec)) {
+    const args = originalArgs.map(value => value === '$createdWorkspaceId' ? createdWorkspaceId : value);
+    const result = run(command, args);
+    results.push(result);
+    if (args[0] === 'workspace' && args[1] === 'create') createdWorkspaceId = result.workspaceId;
+  }
+  return { operation: spec.operation, workspaceId: createdWorkspaceId ?? spec.workspaceId, results };
 }

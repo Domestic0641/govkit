@@ -67,12 +67,14 @@ identity and the same evidence are recorded. Required capabilities are
 workspace creation and reuse, provider placement and opening, normal owner
 interaction, identity reporting, archive, and retained history. No independent
 minimum version or one client's evidence qualifies another combination.
+Codex uses its qualified default model. Pi requires the explicitly qualified
+`openai-codex/gpt-5.6-sol`; its installed default is not supported.
 
 For a machine-readable inventory, run from the intended workspace:
 
 ```sh
 node .openspec-kit/bin/paseo-workspace-admission.mjs \
-  --live --client ios --client-version 0.8.0 \
+  --live --client ios --client-version 0.8.0 --provider codex \
   --change CHANGE_NAME --intent change-mutation
 ```
 
@@ -80,6 +82,13 @@ The command reports the observed Git, OpenSpec, Paseo, provider, publication,
 compatibility, and capability facts and one deterministic outcome. A blocked
 result is a stop with exact recovery diagnostics, not permission to approximate
 placement with `cd` or `git -C`.
+After the lifecycle consumer qualifies authority and the returned operation,
+`--apply` invokes the supported workspace/provider operation and verifies the
+destination workspace, agent, branch, checkpoint, and cleanliness. Pi callers
+also pass `--provider-model openai-codex/gpt-5.6-sol`. Completion supplies an
+exact `--archive-workspace` only after all completion guards pass; the command
+also requires `--archive-guards-passed`, then verifies inactive state, worktree
+release, and retained history.
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.

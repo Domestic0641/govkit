@@ -198,6 +198,10 @@ repository, base, deterministic branch, checkpoint, Paseo project/workspace,
 worktree, and provider in the proposal and handoff. On provider or ordinary
 preflight failure, retain and report the exactly owned state; never scaffold in
 Local or retry under another name.
+Invoke the live admission command with `--apply` only after authority and the
+qualified base are fixed. Pass explicit `openai-codex/gpt-5.6-sol` for Pi;
+Codex uses its qualified default. Require the command's verified destination
+identity before scaffold creation.
 
 When an Evidence and Acceptance Plan proposes or retains tests or supporting
 apparatus, apply the testing standard's proportional tests-and-verification

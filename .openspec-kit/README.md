@@ -34,6 +34,8 @@ qualified. The supported tuple is CLI/daemon/iOS
 identity and equivalent evidence. See [governed branches and
 worktrees](docs/governed-git-lineage.md) for new-worktree, existing-branch,
 review-isolation, read-only, roadmap, recovery, and completion-archive behavior.
+Codex uses its qualified default model; Pi requires explicit
+`openai-codex/gpt-5.6-sol` because the installed Pi default did not pass.
 
 ## How the agent activates the kit
 

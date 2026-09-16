@@ -316,3 +316,87 @@ cleanliness were unchanged, and no reviewer resource was created. The reviewer
 did not rerun the full suite or external journeys; that limitation does not
 alter their recorded results, but acceptance remains blocked by the directly
 observed implementation gap.
+
+## Change Review remediation evidence
+
+Status: `Automated Evidence 1-6 requalified within tested conditions`.
+
+The live command now inventories every active Paseo workspace relative to the
+repository and expected branch/checkpoint, inspects each checkout with Git,
+excludes only the exact current agent from occupancy, derives capability and
+provider qualification from the exact compatibility contract, and blocks Pi
+unless the available provider is started with
+`openai-codex/gpt-5.6-sol`. The contract now includes agent opening and identity
+reporting. Initiation, existing-branch reconstruction, provider startup, and
+archive use one supported effect runner; the command re-inventories and verifies
+the resulting workspace, agent, branch, checkpoint, cleanliness, inactive
+state, worktree release, and history as applicable.
+
+Focused fixtures verify exact branch-off and checkout-branch arguments,
+explicit-model Pi startup ordering, archive invocation, provider rejection,
+and the existing decision/guard matrix. Two real command-driven observations
+used project `prj_66a63e2d7fafa530` at fixture checkpoint
+`a9478b925d8358ce975acf19182058519637f37f`:
+
+- initiation created workspace `wks_6d62075b86fcbf1e`, branch
+  `change/command-conformance`, and Codex agent
+  `5da70d81-d59d-4148-9e2e-db6e0dfcfce5`; the command verified the exact clean
+  destination, and its archive path later verified inactive state, worktree
+  release, and retained history;
+- existing-branch reconstruction selected `checkout-branch`, created workspace
+  `wks_4a114dfd8f38243e`, started agent
+  `f6f5f8c3-50f7-4ebc-be71-0ce96ed291e8`, verified the same exact clean branch
+  and checkpoint, and then verified archive postconditions.
+
+Both temporary agents were closed through Paseo before workspace archive. The
+fixture source remained clean on `main`. These observations add direct evidence
+for the delivered command effects; the earlier iOS interactions remain the
+separate evidence for visible client transitions and normal owner use.
+
+## Human Acceptance packet
+
+No item below is accepted by preparation or earlier conformance interaction.
+
+### Human Acceptance 1: Codex through Paseo
+
+- **Evidence:** iOS displayed the Codex destination workspace, exact worktree,
+  `change/codex-conformance`, checkpoint
+  `a9478b925d8358ce975acf19182058519637f37f`, clean state, and a normal owner
+  message/response. The remediated command separately created and verified a
+  Codex branch-off destination and its archive postconditions.
+- **Decision requested:** Confirm whether this is an understandable automatic
+  transition to the intended governed Codex workspace without manual Git or
+  directory reconstruction.
+- **Expected result:** Accept only if the destination identity and interaction
+  were clear and the old process did no target delivery work.
+- **Safe alternatives:** Reject with the observed mismatch, request a bounded
+  correction, or defer acceptance while leaving the change uncompleted.
+
+### Human Acceptance 2: Pi through Paseo
+
+- **Evidence:** The failed installed default-model attempt remains visible. The
+  corrected iOS destination used explicit `openai-codex/gpt-5.6-sol`, displayed
+  the exact Pi worktree, `change/pi-conformance`, fixture checkpoint, and clean
+  state, and received a normal owner message. Admission now rejects absent or
+  different Pi models and passes the qualified model to startup.
+- **Decision requested:** Confirm whether the explicit-model Pi transition is
+  understandable and behaves as the intended governed workspace experience.
+- **Expected result:** Accept only if the successful destination is clear and
+  the preserved default-model failure does not misrepresent support.
+- **Safe alternatives:** Reject Pi support, request a bounded correction, or
+  defer acceptance while leaving the change uncompleted.
+
+### Human Acceptance 3: completion and history
+
+- **Evidence:** The Codex, Pi, initiation-command, and reconstruction-command
+  workspaces all left the active list after supported archive; their Paseo-owned
+  worktrees were absent, and their agents remained as closed history. The
+  remediated archive boundary additionally verifies all three postconditions.
+- **Decision requested:** Confirm whether cleanup and retained history are
+  understandable and whether history is clearly evidence rather than current
+  lifecycle authority.
+- **Expected result:** Accept only if active resources are gone, useful history
+  remains, and no archived record appears to authorize further work.
+- **Safe alternatives:** Reject with the retained or missing resource, request
+  a bounded correction, or defer acceptance while retaining the governed
+  change and its recovery records.

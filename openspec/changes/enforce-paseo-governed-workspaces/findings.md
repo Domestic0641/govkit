@@ -188,3 +188,18 @@ its own update and review route.
   supported effect-and-verification boundary, explicit qualified Pi model
   selection, live-effect fixtures, corrected evidence claims, and complete
   Human Acceptance packets.
+
+## Change Review finding remediation
+
+- **Findings 1 and 2:** Resolved by target-relative live inventory, the
+  supported effect runner and postcondition verifier, expanded focused tests,
+  and two real command-driven creation/reconstruction/archive observations.
+- **Finding 3:** Resolved by making explicit
+  `openai-codex/gpt-5.6-sol` part of the Pi provider contract, rejecting absent
+  or different Pi models, passing the model to startup, and documenting the
+  installed default as unsupported.
+- **Finding 4:** Resolved by a complete Human Acceptance 1-3 packet with
+  per-label evidence, requested decision, expected result, and safe
+  alternatives. No acceptance is inferred.
+- **Return route:** Re-enter the originating Change Review at the remediation
+  checkpoint after full validation.
