@@ -11,7 +11,7 @@ When Paseo is the active outer harness, governed changes can still begin or resu
 - Recreate a missing workspace with `checkout-branch` only from the qualified established branch and checkpoint. Refuse ambiguous, dirty, occupied, divergent, unpublished-unavailable, or conflicting state.
 - Keep internal isolated Stage 1 checkout-free through the existing sanctioned frozen-packet harness mechanism. Use exact verified remote publication only for genuinely cross-machine or owner-operated external review.
 - Archive the Paseo workspace after verified integration and existing cleanup guards pass, while retaining unsafe or recovery-bearing state with an exact reason.
-- Add provider-neutral installed-version checks, an observed owner-facing replacement-tab feasibility gate, and real Codex-through-Paseo and Pi-through-Paseo acceptance journeys in a bounded disposable project.
+- Add provider-neutral installed-version checks, an evidence-derived supported Paseo CLI/daemon/Desktop compatibility tuple, an observed owner-facing replacement-tab feasibility gate, and real Codex-through-Paseo and Pi-through-Paseo acceptance journeys in a bounded disposable project.
 - Adopt and disposition the archived [continue-in-existing-qualified-worktree](../../../improvements/archive/2026-09-16-continue-in-existing-qualified-worktree/improvement.md) and [make-pi-paseo-resumption-bind-established-change-worktrees](../../../improvements/archive/2026-09-16-make-pi-paseo-resumption-bind-established-change-worktrees/improvement.md) packets. Use [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md) as supporting evidence while leaving it active for native-harness, cross-platform, and broader restoration scope this change does not deliver.
 
 ## Capabilities
@@ -55,7 +55,7 @@ Tests prove Update, Execute, presiding reviews, and Complete reuse the single qu
 
 ### Automated Evidence 4: Provider placement
 
-Supported installed-version tests prove both Codex and Pi start with the canonical workspace as their actual process directory and reject command-only rebinding or unverifiable transfer.
+Supported installed-version tests prove admission accepts only an evidence-backed Paseo CLI/daemon/Desktop tuple with all required capabilities, both Codex and Pi start with the canonical workspace as their actual process directory, and command-only rebinding, missing capabilities, and untested or incompatible component combinations are rejected.
 
 ### Automated Evidence 5: Review isolation
 
@@ -81,7 +81,7 @@ In the same bounded disposable project, resume an established change from the wr
 
 Complete the disposable journey, confirm Paseo archives the eligible workspace and releases its owned worktree while retaining supported session/history access, and confirm reopening history grants no governance authority.
 
-The implementation records exact commands, installed versions, checkpoints, workspace identifiers, observed results, and cleanup outcomes for each applicable label. A failed or unavailable real-provider journey blocks acceptance unless the plan is explicitly updated and re-reviewed; a mocked journey is not a substitute.
+The implementation records exact commands, the requested and observed CLI/daemon/Desktop tuple, capability results, checkpoints, workspace identifiers, observed results, and cleanup outcomes for each applicable label. The first supported tuple is exact; a minimum or range may be declared only from evidence for the oldest passing compatible tuple and every required cross-component interaction. A failed or unavailable real-provider journey blocks acceptance unless the plan is explicitly updated and re-reviewed; a mocked journey is not a substitute.
 
 ## Confirmed Outcome and Authority
 
@@ -91,7 +91,7 @@ This planning authority includes the complete proposal, delta specifications, de
 
 ## Complete-plan Readiness Result
 
-**Result: ready for Plan Review.** OpenSpec 1.8.0 reports the spec-driven proposal, seven full-path delta-specification files, design, and 28-task ledger complete under the repository-local action context. The proposal contains one Evidence and Acceptance Plan with sequential Automated Evidence 1–7 and Human Acceptance 1–3 labels. The design contains one Documentation Plan.
+**Result: ready for Plan Review.** OpenSpec 1.8.0 reports the spec-driven proposal, seven full-path delta-specification files, design, and 29-task ledger complete under the repository-local action context. The proposal contains one Evidence and Acceptance Plan with sequential Automated Evidence 1–7 and Human Acceptance 1–3 labels. The design contains one Documentation Plan.
 
 OpenSpec reports eight delta operations. The corrected archive-applicability comparison covers four `ADDED` requirements and four `MODIFIED` requirements owned by `change-initiation`, `plan-review`, and `change-review`. Modified blocks retain applicable accepted scenarios, preserve the separate accepted local-isolated-review rule, and add only conditional Paseo placement, qualified prerequisite-base, or true external-review behavior. Strict validation must pass after correction. `skip_specs` remains absent because governed behavior changes.
 

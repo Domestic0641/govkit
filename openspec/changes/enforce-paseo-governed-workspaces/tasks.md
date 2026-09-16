@@ -6,9 +6,10 @@
 
 ## 2. Build deterministic admission
 
-- [ ] 2.1 Add a distributable Node library and command that inventories live Git, OpenSpec, Paseo project/workspace, occupancy, cleanliness, publication, provider, and installed-version facts without persistent state.
-- [ ] 2.2 Implement deterministic `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, and `blocked` decisions, including exact ambiguity and recovery diagnostics.
-- [ ] 2.3 Extend the existing `governed-publication-policy` family and its executable inventory coverage with isolated repository and command-runner fixtures for Local on the default branch, native-route bypass, exact workspace reuse, missing workspace, duplicate/dirty/divergent/occupied state, missing lineage, unsupported versions, and command-only rebinding refusal; update `docs/testing.md` only if family meaning materially changes; satisfy Automated Evidence 1.
+- [ ] 2.1 In the bounded disposable project, run one no-retry compatibility smoke observation that records the Paseo CLI, daemon/server, and relevant Desktop version or build identities plus Desktop-management state; exercises workspace creation/reuse, provider placement, agent opening, owner interaction, identity reporting, archive, and retained history; and establishes one exact candidate tuple only if every required smoke interaction passes. On failure or missing identity, preserve the observation and return through Plan Review and Change Update without declaring a candidate, minimum, or range.
+- [ ] 2.2 Add a distributable Node library and command that inventories live Git, OpenSpec, Paseo project/workspace, occupancy, cleanliness, publication, provider, full CLI/daemon/Desktop compatibility identity, and required capability facts without persistent state.
+- [ ] 2.3 Implement deterministic `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, and `blocked` decisions, requiring both a declared supported compatibility tuple and passing capability checks; reject absent identity, unsupported version skew, untested combinations, missing capabilities, and command-only rebinding with exact recovery diagnostics.
+- [ ] 2.4 Extend the existing `governed-publication-policy` family and its executable inventory coverage with isolated repository and command-runner fixtures for Local on the default branch, native-route bypass, exact workspace reuse, missing workspace, duplicate/dirty/divergent/occupied state, missing lineage, supported and unsupported compatibility tuples, missing capabilities, and command-only rebinding refusal; update `docs/testing.md` only if family meaning materially changes; satisfy Automated Evidence 1.
 
 ## 3. Correct Change Initiate ordering
 
@@ -21,7 +22,7 @@
 
 - [ ] 4.1 Update Change Update and Change Execute to consume shared admission, reuse one existing workspace, and use Paseo `checkout-branch` only when the qualified established branch lacks a workspace.
 - [ ] 4.2 Update presiding Plan Review, presiding Change Review, and Change Complete to consume the same workspace identity and reject phase-specific branches or workspaces.
-- [ ] 4.3 Before finalizing the replacement contract, run one bounded installed-Paseo smoke observation that creates a replacement Codex or Pi agent in another exact workspace, opens it as a visible destination-workspace tab, confirms normal owner interaction and actual repository/branch/checkpoint context, and stops target work in the old process. Permit no retry or workaround. On failure or installed CLI/daemon/Desktop incompatibility, preserve the exact observation, stop delivery, and route the smallest supported unambiguous alternative through Plan Review and Change Update; do not add session-routing infrastructure during execution.
+- [ ] 4.3 Implement the replacement transition only for the exact candidate compatibility tuple established by task 2.1, verify the visible destination-workspace tab, normal owner interaction, actual repository/branch/checkpoint context, and stopped target work in the old process, and keep any alternative transition behind a reviewed Plan Update rather than adding session-routing infrastructure during execution.
 - [ ] 4.4 Add focused reuse and placement tests covering both providers, wrong-place entry, missing-workspace reconstruction, and no `cd`/`git -C` approximation; satisfy Automated Evidence 3 and Automated Evidence 4.
 
 ## 5. Keep independent review checkout-free
@@ -38,7 +39,7 @@
 
 ## 7. Distribute and document one workflow
 
-- [ ] 7.1 Update the installed-user Git/workspace guide and README with the Local/new-worktree/existing-branch choices, conditional Paseo activation, native Codex/Pi preservation, automatic provider placement, roadmap and read-only exceptions, internal/external review distinction, and completion archive behavior.
+- [ ] 7.1 Update the installed-user Git/workspace guide and README with the Local/new-worktree/existing-branch choices, conditional Paseo activation, native Codex/Pi preservation, the supported CLI/daemon/Desktop tuple and required capabilities, fail-closed version-skew behavior, automatic provider placement, roadmap and read-only exceptions, internal/external review distinction, and completion archive behavior.
 - [ ] 7.2 Update source and distributable lifecycle skills, accepted specs, command reference, payload manifest, and managed-block/generated-copy checks so every consumer references the same rule.
 - [ ] 7.3 Run documentation link, protected-meaning, distribution-boundary, executable-mode, installed-copy, and exact-version checks; satisfy Automated Evidence 7.
 
@@ -48,4 +49,4 @@
 - [ ] 8.2 Run the focused suites, full repository suite, strict OpenSpec validation, exact-version preflight, and diff/secret checks; record commands, versions, checkpoints, and labeled Automated Evidence 1–7 results.
 - [ ] 8.3 In a bounded disposable repository/project configured with the delivered OSGK and installed Paseo versions, run the real Codex-through-Paseo journey, preserve its exact destination-tab and workspace observations, clean resources through supported owners, and prepare the Human Acceptance 1 prompt without requesting or recording acceptance.
 - [ ] 8.4 In that bounded disposable project, run the real Pi-through-Paseo journey, preserve its exact owner-transition observations, clean resources through supported owners, and prepare the Human Acceptance 2 prompt without requesting or recording acceptance.
-- [ ] 8.5 In that bounded disposable project, run the completion/history journey, preserve archive and worktree-release observations, clean resources through supported owners, and prepare the Human Acceptance 3 prompt without requesting or recording acceptance; leave a failed or unavailable real-provider journey blocking delivery. Use this source repository only after separately qualifying why it is materially necessary and every resulting lifecycle or external effect.
+- [ ] 8.5 In that bounded disposable project, run the completion/history journey, preserve archive and worktree-release observations, clean resources through supported owners, and prepare the Human Acceptance 3 prompt without requesting or recording acceptance. Mark the exact candidate tuple supported only after the Codex, Pi, completion, and history journeys all pass; leave any failed or unavailable journey blocking delivery. Use this source repository only after separately qualifying why it is materially necessary and every resulting lifecycle or external effect.

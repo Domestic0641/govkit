@@ -306,3 +306,65 @@
   Plan Review authorizes no implementation, provider launch, acceptance,
   completion, publication, or roadmap lifecycle effect. Change Execute still
   requires separately qualified owner authority.
+
+## Compatibility correction
+
+### Feedback Item 1: client and server minimum compatibility
+
+- **Source:** After the stable review, the owner asked whether the plan needs a
+  minimum Paseo client and server compatibility version, then directed, “Add
+  to the plan.”
+- **Assessment:** `accept`; blocking plan correction. The installed environment
+  demonstrates the risk: CLI 0.8.0 is connected to daemon 0.6.1, yet successful
+  status and command discovery do not prove workspace creation, provider
+  placement, agent opening, Desktop interaction, archive, or retained-history
+  semantics. Independent minimum versions and capability probes alone cannot
+  establish that a cross-component combination is compatible.
+- **Protected meaning:** Preserve conditional Paseo activation, native
+  Codex/Pi support, the thin stateless adapter, and installed-version evidence.
+  Add one evidence-backed CLI/daemon/Desktop compatibility tuple plus mandatory
+  capability checks. Begin with an exact candidate tuple; mark it supported
+  only after the Codex, Pi, archive, and history journeys pass. Widen to a
+  minimum or semver range only after the oldest claimed combination passes the
+  same cross-component conformance evidence.
+- **Failure behavior:** Missing identity, unsupported skew, an untested
+  combination, or a failed required capability blocks before governed
+  mutation with the observed identities, failed capability, supported
+  contract, and recovery route. Command availability and independent component
+  minimums are explicitly insufficient.
+- **Disposition and route:** Plan correction through Change Update and bounded
+  Plan Review. No implementation, provider launch, or compatibility claim is
+  authorized by this decision.
+
+## Compatibility Change Update return and bounded review
+
+- **Correction scope:** Change Update revised the proposal, design, tasks,
+  `governed-work` delta, `change-execution` delta, and this review record. The
+  task ledger now contains 29 delivery-only units. No implementation,
+  accepted specification, roadmap, publication, or runtime state changed.
+- **Evidence and minimum policy:** Task 2.1 records the complete installed
+  component identities and runs one no-retry bounded smoke observation in the
+  disposable project. A passing observation creates an exact candidate tuple,
+  not a general minimum. Tasks 8.3–8.5 must pass the real provider, archive,
+  and history journeys before that exact tuple becomes supported. Any later
+  lower bound or range requires equivalent evidence for the oldest claimed
+  combination.
+- **Architecture and burden:** The compatibility contract is a small declared
+  adapter table, not a daemon, registry, or runtime state owner. Existing
+  `governed-publication-policy` fixtures cover supported and unsupported tuples
+  and missing capabilities; no new test family or proof apparatus is needed.
+- **Coverage and rigor:** `bounded`, context-integrated Verification against
+  stable checkpoint `dac47da6c55b1df8ea8ecfbe47f21527964e171c`.
+  The correction changes only compatibility admission, its evidence order,
+  documentation obligation, and fail-closed diagnostics. All unrelated
+  Findings 1–7 and their proof remain reliable.
+- **Archive applicability:** The `governed-work` requirement remains `ADDED`.
+  The `change-execution` requirement remains `ADDED`. No accepted scenario is
+  removed or replaced, and the correction creates no new conflict with the
+  four `MODIFIED` requirement blocks.
+- **Validation and stability:** Exact-version preflight is healthy; Status
+  reports complete planning; Show reports the expected eight operations;
+  strict validation passes; task parsing reports 29 units; and
+  `git diff --check` passes. Feedback Item 1 is resolved and the plan is stable
+  and Apply-ready. Plan Review grants no implementation or later lifecycle
+  authority.

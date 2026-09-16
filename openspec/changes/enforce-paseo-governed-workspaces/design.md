@@ -69,11 +69,13 @@ Once an action is authorized and an exact destination is known, the Paseo adapte
 
 Alternative: ask the owner to open the workspace manually. Rejected for routine exact placement because it exposes harness administration as an owner decision. Alternative: change the old process directory. Rejected because provider context, tool roots, and session ownership may remain stale even if a shell command runs elsewhere.
 
-### 6. The runtime helper is thin, inspectable, and version-qualified
+### 6. The runtime helper is thin, inspectable, and compatibility-qualified
 
-Implementation will add a distributable Node command/library under `.openspec-kit/bin/` that reads live Git and Paseo state, normalizes supported CLI JSON, computes admission, and invokes only the selected supported Paseo operation. It stores no durable state. Command output is machine-readable and includes installed versions, intent, observations, result, created resource identifiers, and recovery information. Skills remain responsible for authority and phase routing.
+Implementation will add a distributable Node command/library under `.openspec-kit/bin/` that reads live Git and Paseo state, normalizes supported CLI JSON, computes admission, and invokes only the selected supported Paseo operation. It stores no durable state. Command output is machine-readable and includes the CLI, daemon/server, and relevant Desktop version or build identity; Desktop-management state; required capability observations; intent; result; created resource identifiers; and recovery information. Skills remain responsible for authority and phase routing.
 
-Paseo commands and response fields are capability-detected against the installed version before mutation. Unsupported or changed behavior blocks with a version diagnostic. Tests use injected command runners and isolated repositories; real-provider journeys validate the integration boundary.
+The adapter contains a small declared compatibility contract, not runtime state. The bounded smoke observation establishes one exact candidate CLI/daemon/Desktop tuple for implementation. That tuple becomes supported only after the real Codex, Pi, archive, and history journeys pass. The contract declares required capabilities for workspace creation and reuse, provider placement, agent opening, owner interaction, identity reporting, archive, and retained history. Admission requires both a supported tuple and successful capability checks; independent component minimums never imply pair compatibility. A lower bound or semver range may replace an exact component only after the oldest claimed combination passes the same cross-component conformance evidence. Untested mixtures, absent identity, version skew outside the declared tuple, and missing or changed capabilities block before mutation with exact diagnostics.
+
+Alternative: trust capability probes without a version contract. Rejected because a reachable command does not prove compatible cross-component semantics. Alternative: require only independent minimum CLI and daemon versions. Rejected because independently sufficient versions can still form an untested or incompatible pair.
 
 Alternative: prescribe commands only in prose. Rejected because safe identity matching and provider-neutral startup need deterministic parsing and tests. Alternative: automate through undocumented Paseo storage. Rejected because internal schemas are not a supported lifecycle API.
 
@@ -99,7 +101,7 @@ The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026
 
 ## Risks / Trade-offs
 
-- **[Paseo CLI changes across versions]** → Capability-detect the installed CLI and JSON contract, pin evidence to exact versions, and fail before mutation when unsupported.
+- **[Paseo components change independently]** → Record and check the complete CLI/daemon/Desktop tuple plus required capabilities, begin with one exact tested tuple, widen only from equivalent conformance evidence, and fail before mutation on unsupported skew.
 - **[Automatic replacement duplicates a live provider]** → Inspect occupancy first, resume when supported, start only one exact replacement, and make the old process stop target work after handoff.
 - **[Workspace archive destroys recovery state]** → Reuse existing publication, cleanliness, occupancy, and recovery guards and retain on any uncertainty.
 - **[External review cannot access an unpublished or private checkpoint]** → Verify publication and reviewer access before external dispatch; return a concrete blocker without local-checkout fallback. Internal isolated review keeps the sanctioned frozen-packet path.
@@ -128,4 +130,5 @@ Rollback reverts the consumer and helper changes together and restores the prior
 - Update `docs/testing.md` only if extending `governed-publication-policy` materially changes its recorded purpose, risk, apparatus, trigger, limitation, or reconsideration condition, and keep executable membership solely in `scripts/test-inventory.mjs`.
 - Update `.openspec-kit/GOVERNANCE.md`, the managed root `AGENTS.md` block, lifecycle skill instructions, and accepted specs with references and phase-specific consequences rather than duplicated algorithms.
 - Update `.openspec-kit/README.md` and any command reference needed to expose the supported helper surface.
+- Document the supported Paseo compatibility tuple, how its evidence was obtained, required capabilities, fail-closed diagnostics, and the rule for widening exact versions into tested minimums or ranges.
 - Preserve `.openspec-kit/distribution.txt` coverage and verify installed copies receive identical managed text and executable assets.
