@@ -287,3 +287,61 @@ its own update and review route.
   limitations, checkpoint provenance, and recheck boundary. A separate copy
   of the full packet would add no useful reconstructability and is not
   retained.
+
+## Change Execute correction return: admission and owner-operated concurrency
+
+- **CR-1 resolved:** Live inventory now marks an established checkpoint
+  available only when the established branch resolves to the exact required
+  checkpoint. `checkout-branch` requires that exact relationship even when a
+  remote contains the checkpoint. Focused tests cover correct, wrong, and
+  unavailable checkpoint inputs; blocked inputs select no operation and cause
+  no Paseo effect.
+- **CR-2 resolved:** The pure decision no longer blocks merely because entry
+  begins in Local. Local initiation may select `branch-off`, and Local entry
+  with an existing canonical workspace may select replacement or resume.
+  Target mutation remains confined to the destination workspace by the
+  lifecycle consumer and effect postcondition.
+- **CR-3 resolved:** The effect runner preserves the exact agent identity
+  returned by startup or supplied for resume. Post-effect verification binds
+  that exact identity to the destination workspace and provider instead of
+  selecting any recent matching agent, and records the old caller identity.
+- **Owner policy correction resolved:** Admission no longer admits, blocks, or
+  claims workspace safety from agent counts or statuses. Exact agent identity
+  remains available for handoff, postcondition verification, and completion
+  cleanup. Git/worktree occupancy and destructive archive safety remain
+  unchanged.
+- **N-1 resolved:** Canonical harness and installed-user guidance now states
+  that client kind and version are caller-supplied qualification inputs, not
+  independently observed active-client facts.
+- **N-2 and N-3 preserved:** No duplicate-project registry, provider catalogue,
+  session router, coordinator, lock, or generalized controller was added.
+- **Return route:** Completed delivery returns to the originating Change
+  Review. Human Acceptance 1-3 remain undecided and no acceptance is inferred.
+
+## Change Review bounded return: acceptance-ready after admission correction
+
+- **Preflight:** Automatic bounded review of clean delivery checkpoint
+  `823744100b1fd654e7901534e9711e14474c0a91` against stable-plan checkpoint
+  `a3c7447abaafa26de9eb4ad24dcab9b4c6b088d0` and external findings CR-1 through
+  CR-3 plus N-1. The canonical branch, Paseo workspace, checkpoint, OpenSpec
+  root, task ledger, and action context matched. Live admission returned
+  `admitted-here` with no issue.
+- **Stage 1:** Context-integrated Verification was proportionate for a bounded
+  correction. Direct inspection confirmed exact established-checkpoint
+  qualification, Local placement transitions, exact returned/resumed agent
+  binding, owner-operated concurrency, preserved archive safety, and the
+  caller-supplied client-identity clarification. No implementation overbuild,
+  plan defect, roadmap defect, or new material finding was found.
+- **Completeness and correctness:** OpenSpec reports 29/29 tasks complete and
+  eight applicable delta operations. The corrected implementation and focused
+  scenarios cover every invalidated claim. Prior unaffected provider,
+  compatibility, isolated-review, and completion evidence remains applicable.
+- **Coherence and minimality:** The result removes two decision blockers and
+  narrows one verifier to exact identity. It adds one small pure selector and
+  no persistent state, registry, coordinator, lock, session router, provider
+  catalogue, or roadmap effect. Documentation consistently separates
+  admission from Git/worktree occupancy and completion cleanup.
+- **Stage 2:** CR-1, CR-2, CR-3, N-1, and the owner-directed occupancy-policy
+  correction are resolved. N-2 remains deferred with no change and N-3 remains
+  rejected with no change. The delivery is stable and acceptance-ready.
+  Human Acceptance 1-3 remain the only gate; no acceptance is inferred.

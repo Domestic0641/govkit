@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, dirname, resolve } from 'node:path';
-import { decidePaseoWorkspaceAdmission, executePaseoOperation, observePaseoCompatibility, planPaseoWorkspaceOperation } from '../lib/paseo-workspace-admission.mjs';
+import { decidePaseoWorkspaceAdmission, executePaseoOperation, observePaseoCompatibility, planPaseoWorkspaceOperation, selectExactPaseoAgent } from '../lib/paseo-workspace-admission.mjs';
 
 const inputIndex = process.argv.indexOf('--input');
 const has = name => process.argv.includes(name);
@@ -57,11 +57,11 @@ function liveInput() {
   const destinationAgents = agents.filter(agent => destination && agent.cwd && resolve(expanded(agent.cwd)) === resolve(destination.cwd) && active(agent.status) && agent.id !== currentAgent);
   const reusableAgents = destinationAgents.filter(agent => (agent.provider ?? '').startsWith(provider) && (!providerModel || (agent.provider ?? '').includes(providerModel)));
   const reusableAgent = reusableAgents.length === 1 ? reusableAgents[0] : null;
-  const occupants = destinationAgents.filter(agent => agent.id !== reusableAgent?.id);
   const branchProbe = invoke('git', ['-C', caller.repositoryRoot, 'show-ref', '--verify', '--quiet', `refs/heads/${expectedBranch}`], { allowFailure: true });
   const establishedBranch = branchProbe.status === 0;
   const checkpointProbe = establishedBranch ? invoke('git', ['-C', caller.repositoryRoot, 'rev-parse', expectedBranch], { allowFailure: true }) : { status: 1, stdout: '' };
   const checkpoint = expectedCheckpoint ?? (checkpointProbe.status === 0 ? checkpointProbe.stdout.trim() : caller.checkpoint);
+  const checkpointAvailable = checkpointProbe.status === 0 && checkpointProbe.stdout.trim() === checkpoint;
   const compatibility = { cli: status.cliVersion, daemon: status.daemonVersion, client: value('--client'), clientVersion: value('--client-version') };
   const qualification = observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders: status.providers });
   const published = git(caller.repositoryRoot, ['for-each-ref', '--format=%(refname)', '--contains', checkpoint, 'refs/remotes'], { allowFailure: true }).length > 0;
@@ -71,7 +71,7 @@ function liveInput() {
     providerQualification: qualification.provider, changeMutation: value('--intent') !== 'read-only', initiation: value('--phase') === 'initiation',
     repository: {
       root: caller.repositoryRoot, commonDir: caller.commonDir, branch: expectedBranch, checkpoint,
-      establishedBranch, checkpointAvailable: checkpointProbe.status === 0 || checkpoint === caller.checkpoint,
+      establishedBranch, checkpointAvailable,
       published, localCheckout: inspected.some(workspace => resolve(workspace.cwd) === cwd && workspace.isolation === 'local'),
       dirty: destination?.git?.dirty ?? caller.dirty,
       divergent: Boolean(destination && expectedCheckpoint && destination.git.checkpoint !== expectedCheckpoint),
@@ -81,8 +81,7 @@ function liveInput() {
       matches: candidates.length === 1, matchCount: candidates.length, current: destination ? resolve(destination.cwd) === cwd : false,
       ambiguous: candidates.length > 1,
       divergent: inspected.some(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && expectedCheckpoint && workspace.git.checkpoint !== expectedCheckpoint),
-      occupiedByOtherChange: occupants.length > 0, occupants: occupants.map(agent => agent.id),
-      reusableAgentId: reusableAgent?.id, nested: destination ? resolve(destination.cwd).startsWith(`${cwd}/`) : false, id: destination?.workspaceId, cwd: destination?.cwd,
+      currentAgentId: currentAgent, reusableAgentId: reusableAgent?.id, nested: destination ? resolve(destination.cwd).startsWith(`${cwd}/`) : false, id: destination?.workspaceId, cwd: destination?.cwd,
     },
     inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, project: project ?? null, workspaces: inspected, agents, daemon: status, openspec, publication: { checkpoint, published }, providers: status.providers, capabilityObservation: qualification },
   };
@@ -115,11 +114,13 @@ function applyDecision(input, decision) {
   const afterWorkspaces = json('paseo', ['workspace', 'ls', '--json']);
   const afterAgents = json('paseo', ['ls', '--all', '--global', '--json']);
   const workspace = afterWorkspaces.find(candidate => candidate.workspaceId === effect.workspaceId);
-  const agent = [...afterAgents].reverse().find(candidate => workspace && candidate.cwd && resolve(expanded(candidate.cwd)) === resolve(workspace.cwd) && (candidate.provider ?? '').startsWith(input.provider));
+  const exactAgentId = effect.agentId ?? operationPlan.agentId;
+  const normalizedAgents = afterAgents.map(candidate => ({ ...candidate, cwd: candidate.cwd ? resolve(expanded(candidate.cwd)) : candidate.cwd }));
+  const agent = selectExactPaseoAgent({ agents: normalizedAgents, agentId: exactAgentId, workspaceCwd: workspace?.cwd ? resolve(workspace.cwd) : null, provider: input.provider });
   if (!workspace || !agent) throw new Error('Paseo operation postcondition failed: destination workspace or provider agent was not observed');
   const identity = inspectCheckout(workspace.cwd);
   if (identity.branch !== input.repository.branch || identity.checkpoint !== input.repository.checkpoint) throw new Error('Paseo operation postcondition failed: destination Git identity differs from the qualified target');
-  return { ...effect, verified: { workspaceId: workspace.workspaceId, agentId: agent.id, cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, clean: !identity.dirty } };
+  return { ...effect, verified: { workspaceId: workspace.workspaceId, agentId: agent.id, oldAgentId: input.workspace.currentAgentId ?? null, cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, clean: !identity.dirty } };
 }
 
 if (inputIndex < 0 && !has('--live')) {

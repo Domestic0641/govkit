@@ -56,15 +56,20 @@ implementation, presiding review or acceptance records, or completion
 mutation, run `.openspec-kit/bin/paseo-workspace-admission.mjs`. Operations
 supplies Git identity, branch, checkpoint, worktree, dirt, publication, and
 active-operation facts. This adapter supplies Paseo project/workspace,
-occupancy, provider, CLI/daemon/active-client compatibility, capabilities, and
-placement facts. The lifecycle consumer supplies its intended effect and
-required checkpoint.
+provider, CLI/daemon/active-client compatibility, capabilities, and placement
+facts. The lifecycle consumer supplies its intended effect and required
+checkpoint. Admission does not admit, block, or claim workspace safety from
+agent counts or statuses; the owner is responsible for avoiding concurrent
+target work. Exact agent identity may still be observed for provider handoff,
+postcondition verification, or completion cleanup.
 
 The machine-readable result is exactly `admitted-here`,
 `replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`.
 Consumers must not reinterpret `blocked`. Admission requires an exact
 evidence-backed CLI/daemon/active-client tuple and all required capabilities;
-another client's result, independent minimum versions, command availability,
+the client kind and version are caller-supplied qualification inputs rather
+than independently observed active-client facts.
+Another client's result, independent minimum versions, command availability,
 shell `cd`, `git -C`, or process-directory rebinding is insufficient. The
 supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
 qualified by the Codex, Pi, archive, and retained-history journeys. Desktop is
@@ -80,8 +85,8 @@ qualified existing branch and checkpoint. Never recreate an established
 change from the default branch. Start or resume the selected provider with the
 canonical worktree as its actual startup directory. Preserve exact structured
 recovery diagnostics for missing identity or lineage, version skew, missing
-capabilities, duplicate, dirty, divergent, occupied, nested, or active-Git
-state.
+capabilities, duplicate, dirty, divergent, nested, or active-Git state. Other
+agent records in the workspace are not an admission blocker.
 
 Internal isolated review consumes its frozen packet without a durable Paseo
 workspace. True cross-machine or owner-operated external review uses a

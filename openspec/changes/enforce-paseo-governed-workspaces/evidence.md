@@ -452,3 +452,75 @@ checkpoint behavior with zero blocked-case Paseo effects; and one real
 wrong-place replacement/resume journey through the helper. Broader validation
 is repeated only where the correction changes a shared assumption. Human
 Acceptance 1-3 remain undecided and closed pending the correction return.
+
+## Admission correction delivery evidence
+
+Status: `Automated Evidence 1-7 requalified within tested conditions`; the
+temporary occupancy prerequisite is `waived`, not passed.
+
+- The focused `governed-publication-policy` family passed 23/23. It covers
+  agent-count non-enforcement; Local initiation and existing-workspace
+  transition; exact established-checkpoint eligibility including published
+  wrong-tip rejection; exact returned/resumed agent selection; provider
+  effects; archive guards; and retained Git/worktree safeguards.
+- The complete executable inventory passed 130/130. Distribution-boundary,
+  managed-copy, documentation-link, release-bundle, updater, exact-version,
+  archive, Pi adapter, and all other inventoried groups passed with zero
+  failures.
+- Strict OpenSpec validation, exact-version OpenSpec 1.8.0 preflight,
+  `git diff --check`, executable inventory, and bounded source inspection
+  passed. The corrected task ledger reports all 29 units complete.
+- A real wrong-place observation used disposable Paseo project
+  `prj_b794ab62cd695c74`, workspace `wks_ccdff4ae455f4fc3`, branch
+  `change/admission-correction-journey`, and checkpoint
+  `a3c7447abaafa26de9eb4ad24dcab9b4c6b088d0`. The helper selected
+  `replacement-started` with `resume-provider`, resumed exact agent
+  `27393c23-2bb6-491c-ab6f-f6b2430830ad`, and verified that same agent,
+  workspace, branch, checkpoint, provider, and clean destination while
+  preserving old caller identity `wrong-place-caller`.
+- The disposable agent and workspace were archived through Paseo, the project
+  registration was deleted, both active inventories were empty for their exact
+  IDs, and the temporary clone was moved to trash. No fixture resource remains
+  active.
+- Live entry to this delivery initially reported two idle agents as
+  `workspace-occupied`. The owner explicitly waived that repository-required
+  prerequisite for this target and result. The delivered helper removes that
+  admission condition; the waiver is not evidence that concurrent target work
+  was absent.
+
+CR-1, CR-2, CR-3, N-1, and the owner-directed occupancy-policy correction are
+supported within these recorded conditions. Automated Evidence 2 and 5 remain
+supported by unaffected prior evidence; Automated Evidence 6 retains its
+separate completion cleanup meaning. Human Acceptance 1-3 remain undecided.
+
+## Final admission-correction Change Review verification
+
+- **Automated Evidence 1:** Supported within tested conditions. Live and pure
+  admission use exact branch/checkpoint identity and do not use agent counts or
+  statuses as an admission condition.
+- **Automated Evidence 2:** Preserved. The correction does not change
+  new-change scaffold ordering or its qualified base contract.
+- **Automated Evidence 3 and 4:** Supported within tested conditions. Focused
+  fixtures cover Local placement, exact replacement/resume identity, both
+  provider operation shapes, and command-only rebinding refusal; the disposable
+  real journey verified the exact resumed agent and destination.
+- **Automated Evidence 5:** Preserved. Internal isolated review remains
+  checkout-free and no review resource contract changed.
+- **Automated Evidence 6:** Preserved and rechecked. Completion still requires
+  active-resource, shared-reference, terminal, service, lock, cleanliness,
+  recovery, publication, and Git-operation guards before archive.
+- **Automated Evidence 7:** Supported within tested conditions. Documentation,
+  distribution, managed-copy, link, executable, exact-version, and release
+  boundaries passed their inventoried checks.
+- **Validation:** Focused policy tests passed 23/23; the complete executable
+  inventory passed 130/130; strict OpenSpec validation, exact-version
+  preflight, archive-applicability inspection, `git diff --check`, bounded
+  secret scan, and clean-worktree verification passed. Live admission at
+  `823744100b1fd654e7901534e9711e14474c0a91` returned `admitted-here`.
+- **Limitations:** Client kind and version remain caller-supplied
+  qualification inputs. The owner, not admission, prevents concurrent target
+  work. The earlier occupancy prerequisite is recorded as waived and is not a
+  pass or a proof of exclusive use.
+
+The delivery is acceptance-ready. Human Acceptance 1-3 remain undecided and
+must be explicitly accepted, rejected, corrected, or deferred by the owner.

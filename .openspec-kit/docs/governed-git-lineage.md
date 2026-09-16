@@ -58,7 +58,11 @@ keeps Local on the default branch, creates one workspace for a new change,
 reuses or reconstructs the exact established workspace, and places Codex or Pi
 there before mutation. It fails closed on unsupported client/daemon/CLI
 combinations, unsafe Git or workspace state, and command-only directory
-workarounds. Native Codex and Pi use remains supported without Paseo.
+workarounds. Agent counts and statuses do not admit or block the workspace;
+the owner is responsible for avoiding concurrent target work. Exact agent
+identity remains available for provider handoff, postcondition verification,
+and completion cleanup. Native Codex and Pi use remains supported without
+Paseo.
 
 The supported tuple is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`,
 qualified by the Codex, Pi, archive, and retained-history journeys. Desktop
@@ -67,6 +71,8 @@ identity and the same evidence are recorded. Required capabilities are
 workspace creation and reuse, provider placement and opening, normal owner
 interaction, identity reporting, archive, and retained history. No independent
 minimum version or one client's evidence qualifies another combination.
+The command receives client kind and version as caller-supplied qualification
+inputs; it does not independently discover the active client.
 Codex uses its qualified default model. Pi requires the explicitly qualified
 `openai-codex/gpt-5.6-sol`; its installed default is not supported.
 

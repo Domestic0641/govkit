@@ -11,6 +11,13 @@ export const REQUIRED_PASEO_CAPABILITIES = Object.freeze(['workspaceCreate', 'wo
 const sameTuple = (actual, supported) => ['cli', 'daemon', 'client', 'clientVersion'].every(key => actual?.[key] === supported[key]);
 const issue = (code, observed, recovery) => ({ code, observed, recovery });
 
+export function selectExactPaseoAgent({ agents = [], agentId, workspaceCwd, provider } = {}) {
+  if (!agentId || !workspaceCwd || !provider) return null;
+  return agents.find(candidate => candidate.id === agentId
+    && candidate.cwd === workspaceCwd
+    && (candidate.provider ?? '').startsWith(provider)) ?? null;
+}
+
 export function observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders = [] } = {}) {
   const contract = SUPPORTED_PASEO_CONTRACTS.find(candidate => sameTuple(compatibility, candidate));
   const providerContract = contract?.providers?.[provider];
@@ -35,17 +42,15 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   if (repository.gitOperation) issues.push(issue('git-operation-active', repository.gitOperation, 'finish or safely abort the named Git operation'));
   if (repository.dirty) issues.push(issue('repository-dirty', true, 'preserve and disposition the exact dirt before admission'));
   if (repository.divergent) issues.push(issue('repository-divergent', true, 'reconcile the expected checkpoint without moving refs implicitly'));
-  if (repository.localCheckout && input.changeMutation) issues.push(issue('local-change-mutation-refused', repository.branch, 'create or reuse the canonical Paseo change workspace'));
   const workspace = input.workspace ?? {};
   if ((workspace.matchCount ?? 0) > 1 || workspace.ambiguous) issues.push(issue('workspace-ambiguous', workspace.matchCount, 'retain all candidates and choose no workspace'));
   if (workspace.divergent) issues.push(issue('workspace-divergent', true, 'restore the workspace to the qualified checkpoint'));
-  if (workspace.occupiedByOtherChange) issues.push(issue('workspace-occupied', workspace.occupants, 'stop the unrelated occupant through its owning workflow'));
   if (workspace.nested) issues.push(issue('workspace-nested', true, 'use one non-nested Paseo-owned workspace'));
   if (issues.length) return { outcome: 'blocked', route: 'paseo', issues };
   if (workspace.matches && workspace.current) return { outcome: 'admitted-here', route: 'paseo', issues: [] };
   if (workspace.matches) return { outcome: 'replacement-started', route: 'paseo', operation: workspace.reusableAgentId ? 'resume-provider' : 'start-provider', agentId: workspace.reusableAgentId, issues: [] };
   if (input.initiation) return { outcome: 'workspace-created', route: 'paseo', operation: 'branch-off', issues: [] };
-  if (repository.establishedBranch && (repository.published || repository.checkpointAvailable)) return { outcome: 'workspace-created', route: 'paseo', operation: 'checkout-branch', issues: [] };
+  if (repository.establishedBranch && repository.checkpointAvailable) return { outcome: 'workspace-created', route: 'paseo', operation: 'checkout-branch', issues: [] };
   return { outcome: 'blocked', route: 'paseo', issues: [issue('missing-established-workspace-or-checkpoint', null, 'restore the qualified branch checkpoint; do not branch from the default branch')] };
 }
 
@@ -85,11 +90,13 @@ export function paseoOperationCommands({ operation, projectId, workspaceId, agen
 export function executePaseoOperation(spec, run) {
   const results = [];
   let createdWorkspaceId;
+  let createdAgentId;
   for (const [command, originalArgs] of paseoOperationCommands(spec)) {
     const args = originalArgs.map(value => value === '$createdWorkspaceId' ? createdWorkspaceId : value);
     const result = run(command, args);
     results.push(result);
     if (args[0] === 'workspace' && args[1] === 'create') createdWorkspaceId = result.workspaceId;
+    if (args[0] === 'agent' && args[1] === 'run') createdAgentId = result.agentId;
   }
-  return { operation: spec.operation, workspaceId: createdWorkspaceId ?? spec.workspaceId, results };
+  return { operation: spec.operation, workspaceId: createdWorkspaceId ?? spec.workspaceId, agentId: createdAgentId ?? spec.agentId, results };
 }

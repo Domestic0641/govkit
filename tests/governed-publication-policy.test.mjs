@@ -10,7 +10,7 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
-import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, observePaseoCompatibility, planPaseoWorkspaceOperation } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, observePaseoCompatibility, planPaseoWorkspaceOperation, selectExactPaseoAgent } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
@@ -186,15 +186,59 @@ test('Paseo admission rejects unsupported identity, missing capability, dirt, an
     paseoInput({ repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: true } }),
     paseoInput({ workspace: { ambiguous: true, matchCount: 2 } }),
     paseoInput({ workspace: { divergent: true } }),
-    paseoInput({ workspace: { occupiedByOtherChange: true, occupants: ['agent-2'] } }),
     paseoInput({ repository: {} }),
     paseoInput({ commandOnlyRebinding: true }),
-    paseoInput({ changeMutation: true, repository: { root: '/repo', commonDir: '/repo/.git', branch: 'main', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, localCheckout: true } }),
   ];
   for (const input of cases) {
     const result = decidePaseoWorkspaceAdmission(input);
     assert.equal(result.outcome, 'blocked');
     assert.ok(result.issues.every(item => item.code && item.recovery));
+  }
+});
+
+test('Paseo admission leaves concurrent-agent control to the owner', () => {
+  const result = decidePaseoWorkspaceAdmission(paseoInput({
+    workspace: {
+      matches: true,
+      matchCount: 1,
+      current: true,
+      occupiedByOtherChange: true,
+      occupants: ['idle-agent', 'running-agent'],
+    },
+  }));
+  assert.equal(result.outcome, 'admitted-here');
+  assert.equal(result.issues.length, 0);
+});
+
+test('Paseo admission permits Local placement transitions without permitting Local mutation', () => {
+  const existing = decidePaseoWorkspaceAdmission(paseoInput({
+    changeMutation: true,
+    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, localCheckout: true },
+    workspace: { matches: true, matchCount: 1, current: false },
+  }));
+  assert.equal(existing.outcome, 'replacement-started');
+
+  const initiation = decidePaseoWorkspaceAdmission(paseoInput({
+    initiation: true,
+    changeMutation: true,
+    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: false, localCheckout: true },
+    workspace: { matches: false, matchCount: 0 },
+  }));
+  assert.equal(initiation.outcome, 'workspace-created');
+  assert.equal(initiation.operation, 'branch-off');
+});
+
+test('Paseo admission requires the established branch to resolve to the exact checkpoint before checkout', () => {
+  const correct = decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false, matchCount: 0 } }));
+  assert.equal(correct.operation, 'checkout-branch');
+
+  for (const repository of [
+    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, published: true },
+    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, published: false },
+  ]) {
+    const blocked = decidePaseoWorkspaceAdmission(paseoInput({ repository, workspace: { matches: false, matchCount: 0 } }));
+    assert.equal(blocked.outcome, 'blocked');
+    assert.equal(blocked.issues[0].code, 'missing-established-workspace-or-checkpoint');
   }
 });
 
@@ -254,14 +298,27 @@ test('Paseo effect runner invokes branch creation and explicit-model provider st
     return args[0] === 'workspace' ? { workspaceId: 'wks_1' } : { agentId: 'agent_1' };
   });
   assert.equal(result.workspaceId, 'wks_1');
+  assert.equal(result.agentId, 'agent_1');
   assert.deepEqual(calls[0][1].slice(0, 6), ['workspace', 'create', '--json', '--project', 'prj_1', '--isolation']);
   assert.deepEqual(calls[1][1], ['agent', 'run', '--json', '--background', '--provider', 'pi', '--model', 'openai-codex/gpt-5.6-sol', '--workspace', 'wks_1', '--title', 'Example', 'Resume exact handoff']);
   const resumeCalls = [];
-  executePaseoOperation({ operation: 'resume-provider', workspaceId: 'wks_1', agentId: 'agent_1', prompt: 'Resume exact handoff' }, (command, args) => { resumeCalls.push([command, args]); return { status: 'running' }; });
+  const resumed = executePaseoOperation({ operation: 'resume-provider', workspaceId: 'wks_1', agentId: 'agent_1', prompt: 'Resume exact handoff' }, (command, args) => { resumeCalls.push([command, args]); return { status: 'running' }; });
   assert.deepEqual(resumeCalls, [['paseo', ['agent', 'send', '--json', 'agent_1', 'Resume exact handoff']]]);
+  assert.equal(resumed.agentId, 'agent_1');
   const archiveCalls = [];
   assert.equal(executePaseoOperation({ operation: 'archive', workspaceId: 'wks_1' }, (command, args) => { archiveCalls.push([command, args]); return { status: 'archived' }; }).workspaceId, 'wks_1');
   assert.deepEqual(archiveCalls, [['paseo', ['workspace', 'archive', '--json', 'wks_1']]]);
+});
+
+test('Paseo postcondition selection binds the exact returned agent identity', () => {
+  const agents = [
+    { id: 'old-agent', cwd: '/workspace', provider: 'codex/gpt-5.6-sol' },
+    { id: 'returned-agent', cwd: '/workspace', provider: 'codex/gpt-5.6-sol' },
+    { id: 'wrong-workspace', cwd: '/other', provider: 'codex/gpt-5.6-sol' },
+  ];
+  assert.equal(selectExactPaseoAgent({ agents, agentId: 'returned-agent', workspaceCwd: '/workspace', provider: 'codex' })?.id, 'returned-agent');
+  assert.equal(selectExactPaseoAgent({ agents, agentId: 'wrong-workspace', workspaceCwd: '/workspace', provider: 'codex' }), null);
+  assert.equal(selectExactPaseoAgent({ agents, agentId: 'missing', workspaceCwd: '/workspace', provider: 'codex' }), null);
 });
 
 test('Paseo lifecycle consumers reference one admission owner without phase workspaces', async () => {
