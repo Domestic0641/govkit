@@ -112,7 +112,7 @@ The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026
 
 ## Migration Plan
 
-1. Land the shared normative contract and accepted spec changes without changing existing lifecycle authority.
+1. Land the shared normative contract and delta-spec implementation without changing existing lifecycle authority; Change Complete synchronizes accepted specs only after review and explicit acceptance.
 2. Add the thin admission helper and extend the existing `governed-publication-policy` test family and executable inventory for inventory, decision, creation, placement, internal/external review, and retirement.
 3. Update Change Initiate first so new changes acquire correct topology before scaffolding; then update existing-change consumers to reference the shared result.
 4. Update managed kernel, Operations, harness standard, installed-user guide, distribution payload, and generated/source consistency checks.
@@ -128,7 +128,7 @@ Rollback reverts the consumer and helper changes together and restores the prior
 - Revise `.openspec-kit/docs/governed-git-lineage.md` with owner-facing Local/new-worktree/existing-branch guidance, conditional Paseo behavior, native-route preservation, internal versus external review, and guarded archive.
 - Replace the stale root repository declaration with `Policy: balanced` directly; add no compatibility or migration machinery for `publish-on-reliance`.
 - Update `docs/testing.md` only if extending `governed-publication-policy` materially changes its recorded purpose, risk, apparatus, trigger, limitation, or reconsideration condition, and keep executable membership solely in `scripts/test-inventory.mjs`.
-- Update `.openspec-kit/GOVERNANCE.md`, the managed root `AGENTS.md` block, lifecycle skill instructions, and accepted specs with references and phase-specific consequences rather than duplicated algorithms.
+- Update `.openspec-kit/GOVERNANCE.md`, the managed root `AGENTS.md` block, lifecycle skill instructions, and delta specs with references and phase-specific consequences rather than duplicated algorithms. Reserve accepted-spec synchronization for Change Complete.
 - Update `.openspec-kit/README.md` and any command reference needed to expose the supported helper surface.
 - Document the supported Paseo compatibility tuple, how its evidence was obtained, required capabilities, fail-closed diagnostics, and the rule for widening exact versions into tested minimums or ranges.
 - Preserve `.openspec-kit/distribution.txt` coverage and verify installed copies receive identical managed text and executable assets.

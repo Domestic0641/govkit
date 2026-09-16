@@ -40,7 +40,7 @@
 ## 7. Distribute and document one workflow
 
 - [x] 7.1 Update the installed-user Git/workspace guide and README with the Local/new-worktree/existing-branch choices, conditional Paseo activation, native Codex/Pi preservation, client-specific CLI/daemon/client tuples beginning with iOS plus separately qualified Desktop support, required capabilities, fail-closed version-skew and untested-client behavior, automatic provider placement, roadmap and read-only exceptions, internal/external review distinction, and completion archive behavior.
-- [ ] 7.2 Update source and distributable lifecycle skills, accepted specs, command reference, payload manifest, and managed-block/generated-copy checks so every consumer references the same rule.
+- [x] 7.2 Update source and distributable lifecycle skills, delta specs, command reference, payload manifest, and managed-block/generated-copy checks so every delivery consumer references the same rule; reserve accepted-spec synchronization for Change Complete after review and explicit acceptance.
 - [ ] 7.3 Run documentation link, protected-meaning, distribution-boundary, executable-mode, installed-copy, and exact-version checks; satisfy Automated Evidence 7.
 
 ## 8. Resolve improvements and prove acceptance

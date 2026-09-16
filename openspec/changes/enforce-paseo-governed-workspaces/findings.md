@@ -116,3 +116,19 @@ must edit. Conflicts were limited to unrelated historical roadmap and
 improvement records. Neither branch was moved. The change that completes
 second will reconcile only the first change's accepted shared effects through
 its own update and review route.
+
+## Plan correction: reserve accepted-spec synchronization for completion
+
+- **Observation:** Reviewed task 7.2 and the migration/documentation plan
+  scheduled accepted-spec edits during Change Execute, while the governing
+  Execute contract prohibits those edits and Change Complete owns delta-spec
+  synchronization after review and explicit acceptance.
+- **Stage 2 disposition:** `accept`; bounded protected-plan correction. The
+  owner approved removing accepted-spec edits from Execute, retaining the
+  delta specifications as the delivery contract, and deferring synchronization
+  to Change Complete. Implemented behavior, evidence, and acceptance meaning
+  remain unchanged.
+- **Affected planning paths:** `design.md` and `tasks.md`. `skip_specs` remains
+  absent because the change still modifies accepted behavior and retains seven
+  schema-reported delta specifications.
+- **Return route:** Change Update -> bounded Plan Review -> Change Execute.
