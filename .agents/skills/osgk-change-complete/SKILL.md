@@ -63,6 +63,11 @@ not load it merely because it is listed.
 
 ## Authority gate
 
+When Paseo is the active outer harness, pass canonical workspace admission for
+the accepted change. After integration and every cleanup guard pass, request
+Paseo archive and verify inactive state, owned-worktree release, and retained
+history; never delete the backing directory directly.
+
 - **Entry:** One active change is requested for completion.
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
   acceptance label has a valid terminal result; the applicable isolated or

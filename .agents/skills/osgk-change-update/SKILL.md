@@ -73,6 +73,10 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
+When Paseo is the active outer harness, pass canonical workspace admission and
+reuse the exact established workspace. Reconstruct a missing workspace only
+with `checkout-branch`; never create an update-specific lineage.
+
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected existing
 paths, validation, evidence dependencies, and return route. Return raw Question

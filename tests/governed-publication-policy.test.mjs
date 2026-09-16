@@ -10,7 +10,7 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
-import { decidePaseoWorkspaceAdmission } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, planPaseoWorkspaceOperation } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
@@ -141,6 +141,7 @@ test('GitHub automatic deletion is anticipated before merge and never duplicated
     assessPreMergeHeadCleanup({ deleteBranchOnMerge: true, recoveryNeeded: true }),
     { action: 'stop', reason: 'preserve required recovery state before merge' },
   );
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'initiation', admission: { outcome: 'workspace-created' }, base: 'trusted-prerequisite', branch: 'change/dependent', provider: 'pi' }).base, 'trusted-prerequisite');
   assert.equal(assessPreMergeHeadCleanup({ deleteBranchOnMerge: false, recoveryNeeded: true }).action, 'merge-eligible');
   assert.deepEqual(decidePostMergeHeadCleanup({ refState: 'absent', cleanupAuthorized: true, eligible: true }), { action: 'record-absent', issueDelete: false });
   assert.deepEqual(decidePostMergeHeadCleanup({ refState: 'present', cleanupAuthorized: true, eligible: true }), { action: 'delete', issueDelete: true });
@@ -206,6 +207,55 @@ test('Paseo admission command preserves structured recovery diagnostics', async 
     assert.match(output.decision.issues.find(item => item.code === 'command-only-rebinding-refused').recovery, /startup directory/u);
   } finally {
     await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('Paseo lifecycle operations preserve ordering, reuse, isolation, and host-owned archive', () => {
+  assert.deepEqual(
+    planPaseoWorkspaceOperation({ phase: 'initiation', admission: { outcome: 'workspace-created' }, base: 'origin/main', branch: 'change/example', provider: 'codex' }),
+    { operation: 'branch-off', base: 'origin/main', branch: 'change/example', then: ['start-provider', 'create-scaffold', 'ordinary-preflight'], provider: 'codex' },
+  );
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'workspace-created' }, branch: 'change/example', provider: 'pi' }).operation, 'checkout-branch');
+  for (const provider of ['codex', 'pi']) {
+    assert.deepEqual(
+      planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'replacement-started' }, branch: 'change/example', provider }),
+      { operation: 'start-provider', provider, verify: ['cwd', 'branch', 'checkpoint', 'old-process-stopped'] },
+    );
+  }
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'review', internalStage1: true }).operation, 'none');
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'completion', admission: { outcome: 'admitted-here' }, archiveEligible: true }).operation, 'archive');
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'blocked', issues: [{ code: 'dirty' }] } }).operation, 'stop');
+});
+
+test('Paseo lifecycle consumers reference one admission owner without phase workspaces', async () => {
+  const harness = await readFile('.openspec-kit/standards/harness-workspaces.md', 'utf8');
+  const skills = await Promise.all(['change-initiate', 'change-update', 'change-execute', 'plan-review', 'change-review', 'change-complete'].map(name => readFile(`.agents/skills/osgk-${name}/SKILL.md`, 'utf8')));
+  assert.match(harness, /#### Paseo workspace admission/u);
+  for (const skill of skills) assert.match(skill, /canonical\s+(?:Paseo\s+)?workspace admission/u);
+  assert.match(skills[0], /`branch-off`/u);
+  assert.match(skills[1], /`checkout-branch`/u);
+  assert.match(skills[3], /checkout-free/u);
+  assert.match(skills[5], /Paseo archive/u);
+  assert.match(harness, /shell `cd`, `git -C`, or process-directory rebinding is insufficient/u);
+});
+
+test('internal isolated review leaves workspace resources unchanged', () => {
+  const before = Object.freeze({ worktrees: Object.freeze(['/repo/change']), paseoWorkspaces: Object.freeze(['wks_change']), branches: Object.freeze(['change/example']) });
+  const snapshot = JSON.stringify(before);
+  assert.deepEqual(planPaseoWorkspaceOperation({ phase: 'review', internalStage1: true }), { operation: 'none', reason: 'checkout-free-internal-review' });
+  assert.equal(JSON.stringify(before), snapshot);
+});
+
+test('Paseo archive requires every cleanup guard and retains recoverable state', () => {
+  const eligible = Object.fromEntries(['integrated', 'published', 'clean', 'noRecovery', 'unoccupied', 'noSharedReference', 'noTerminal', 'noService', 'unlocked', 'noGitOperation'].map(name => [name, true]));
+  const archive = assessPaseoArchive(eligible);
+  assert.equal(archive.action, 'archive');
+  assert.deepEqual(archive.verify, ['inactive', 'worktree-released', 'history-retained']);
+  assert.equal(Object.hasOwn(archive, 'authority'), false);
+  for (const name of Object.keys(eligible)) {
+    const result = assessPaseoArchive({ ...eligible, [name]: false });
+    assert.equal(result.action, 'retain');
+    assert.ok(result.failed.includes(name));
   }
 });
 

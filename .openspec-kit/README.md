@@ -23,6 +23,18 @@ This copy is already installed in the current project.
 This README is an overview. The linked install-or-upgrade guide is the single
 canonical user procedure and owns its commands and recovery paths.
 
+When Paseo is the outer harness, OSGK keeps Local on the default branch and
+creates or reuses one managed workspace for each governed change. It starts the
+selected Codex or Pi provider in that workspace, while native Codex and Pi
+operation remains unchanged when Paseo is not the outer harness. Admission is
+fail-closed: the exact CLI, daemon, and active-client identity plus workspace,
+provider, owner-interaction, archive, and history capabilities must be
+qualified. The first candidate is CLI/daemon/iOS `0.8.0`/`0.8.0`/`0.8.0`;
+Desktop is separately qualified and remains unsupported without its own
+identity and equivalent evidence. See [governed branches and
+worktrees](docs/governed-git-lineage.md) for new-worktree, existing-branch,
+review-isolation, read-only, roadmap, recovery, and completion-archive behavior.
+
 ## How the agent activates the kit
 
 The agent—not the user—classifies each requested action before looking for a

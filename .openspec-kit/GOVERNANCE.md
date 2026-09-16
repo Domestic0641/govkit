@@ -264,6 +264,11 @@ choice, risk, effect, or scope appears and every retained gate passes.
 
 ### 7. Declare the complete state before mutation
 
+When Paseo is the active outer harness, first apply the canonical
+[Paseo workspace admission](standards/harness-workspaces.md#paseo-workspace-admission).
+A blocked result prevents change-relative mutation. Native Codex and Pi routes
+retain their existing adapters and do not require Paseo.
+
 After exact skill qualification and before state-changing work, emit this
 declaration. For a prompt-driven direct mutation, emit it after repository
 instructions and applicable standards establish scope, permission, overlap,

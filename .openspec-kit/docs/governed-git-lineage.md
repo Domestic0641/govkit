@@ -52,6 +52,35 @@ come from their own fields.
 | Paseo | Use the exact established branch for resumption | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
 | OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
 
+When Paseo is the outer harness, its canonical
+[workspace admission rule](../standards/harness-workspaces.md#paseo-workspace-admission)
+keeps Local on the default branch, creates one workspace for a new change,
+reuses or reconstructs the exact established workspace, and places Codex or Pi
+there before mutation. It fails closed on unsupported client/daemon/CLI
+combinations, unsafe Git or workspace state, and command-only directory
+workarounds. Native Codex and Pi use remains supported without Paseo.
+
+The first candidate is exactly CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`.
+It becomes supported only after the Codex, Pi, archive, and retained-history
+journeys pass. Desktop remains unsupported until its own version or build
+identity and the same evidence are recorded. Required capabilities are
+workspace creation and reuse, provider placement and opening, normal owner
+interaction, identity reporting, archive, and retained history. No independent
+minimum version or one client's evidence qualifies another combination.
+
+For a machine-readable inventory, run from the intended workspace:
+
+```sh
+node .openspec-kit/bin/paseo-workspace-admission.mjs \
+  --live --client ios --client-version 0.8.0 \
+  --change CHANGE_NAME --intent change-mutation
+```
+
+The command reports the observed Git, OpenSpec, Paseo, provider, publication,
+compatibility, and capability facts and one deterministic outcome. A blocked
+result is a stop with exact recovery diagnostics, not permission to approximate
+placement with `cd` or `git -C`.
+
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.
 Tool versions and behavior must be checked where the result depends on them.

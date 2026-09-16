@@ -142,3 +142,65 @@ iOS `0.8.0`, publication state, and current occupancy. It returned `blocked`
 only for the expected development-tree dirt. No registry or persistent
 admission state was created. `docs/testing.md` remains accurate because the
 existing family's purpose and trigger do not change.
+
+## Automated Evidence 2: new-change ordering
+
+Status: `passed`.
+
+The lifecycle planner fixture proves that Paseo initiation selects
+`branch-off` from the supplied published default or trusted prerequisite,
+retains the deterministic `change/<name>` branch, and orders provider startup,
+scaffold creation, and ordinary preflight after workspace creation. Native
+admission bypass remains unchanged, blocked admission stops, and the lifecycle
+skills prohibit creating the scaffold in Local or duplicating established
+lineage.
+
+## Automated Evidence 3: established-change reuse
+
+Status: `passed`.
+
+Focused admission cases distinguish exact current reuse, wrong-place
+replacement, and reconstruction of one absent workspace with
+`checkout-branch`. Dirty, divergent, occupied, ambiguous, or missing-lineage
+states stop with structured recovery instead of branching from the default
+branch.
+
+## Automated Evidence 4: provider placement
+
+Status: `passed`.
+
+The operation planner exercises both `codex` and `pi` replacement placement and
+requires verification of actual working directory, branch, checkpoint, and the
+old process stopping target work. The shared adapter explicitly rejects shell
+`cd`, `git -C`, and process-directory rebinding as proof of placement.
+
+## Automated Evidence 5: review isolation
+
+Status: `passed`.
+
+The internal Stage 1 fixture snapshots worktree, Paseo-workspace, and branch
+inventories, selects the checkout-free `none` operation, and verifies the
+resource snapshot remains byte-for-byte unchanged. Plan Review and Change
+Review retain external publication checks only for a genuinely remote route.
+
+## Automated Evidence 6: guarded retirement
+
+Status: `passed`.
+
+The archive fixture varies every integration, publication, cleanliness,
+recovery, occupancy, shared-reference, terminal, service, lock, and
+Git-operation guard. Any failed guard retains the exact workspace; a passing
+result requests host-owned archive and verifies inactive state, worktree
+release, and retained history without treating history as authority. Local
+mutation refusal is covered by admission. The earlier bounded iOS observation
+independently showed Paseo archive releasing its managed worktree while
+retaining closed agent history.
+
+## Improvement packet integrity
+
+Both adopted source packets remain at their dated archive paths with their
+original evidence and dispositions linking intact adoption to this change.
+`enforce-change-origins-and-preserve-workspaces-on-cleanup` remains an active
+bug packet; its predecessor-scope account continues to carry the residual
+cross-platform, linked-worktree, cleanup, and recovery concerns not absorbed by
+this change.

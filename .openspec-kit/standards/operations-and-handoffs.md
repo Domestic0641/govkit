@@ -85,6 +85,13 @@ through the [harness workspace adapters](harness-workspaces.md). These tools may
 be nested or concurrent rather than mutually exclusive. Harness convenience
 never overrides the common checks.
 
+When Paseo is the active outer harness, supply this section's repository,
+branch, checkpoint, worktree, cleanliness, publication, and Git-operation
+facts to the canonical
+[Paseo workspace admission](harness-workspaces.md#paseo-workspace-admission).
+Operations does not reinterpret its compatibility, placement, or archive
+result.
+
 ## Preserve relied-upon checkpoints and correct with successors
 
 One lifecycle workflow normally produces one working commit. Amendment remains

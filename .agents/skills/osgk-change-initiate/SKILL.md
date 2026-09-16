@@ -188,6 +188,17 @@ execution authority or decide roadmap strategy.
 
 ## Authority gate and declaration
 
+When Paseo is the active outer harness, canonical workspace admission creates
+the deterministic change workspace with `branch-off` from the qualified base
+before scaffold creation. The replacement provider creates the scaffold there;
+native Codex and Pi initiation retains its existing route.
+Use the fetched published default checkpoint for an independent change and the
+exact trusted prerequisite checkpoint for a dependent change. Persist the
+repository, base, deterministic branch, checkpoint, Paseo project/workspace,
+worktree, and provider in the proposal and handoff. On provider or ordinary
+preflight failure, retain and report the exactly owned state; never scaffold in
+Local or retry under another name.
+
 When an Evidence and Acceptance Plan proposes or retains tests or supporting
 apparatus, apply the testing standard's proportional tests-and-verification
 rule. Before the first plan is frozen, require the complete retention account

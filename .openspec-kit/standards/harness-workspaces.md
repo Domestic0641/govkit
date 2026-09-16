@@ -45,6 +45,47 @@ fresh-session handoff rather than implying transparent continuation.
 
 ### Paseo
 
+#### Paseo workspace admission
+
+Apply this rule only when Paseo is the active outer harness. Native Codex and
+Pi operation keeps its existing adapter and needs no Paseo installation,
+workspace, replacement session, or archive.
+
+Before change-relative scaffold creation, protected planning writes,
+implementation, presiding review or acceptance records, or completion
+mutation, run `.openspec-kit/bin/paseo-workspace-admission.mjs`. Operations
+supplies Git identity, branch, checkpoint, worktree, dirt, publication, and
+active-operation facts. This adapter supplies Paseo project/workspace,
+occupancy, provider, CLI/daemon/active-client compatibility, capabilities, and
+placement facts. The lifecycle consumer supplies its intended effect and
+required checkpoint.
+
+The machine-readable result is exactly `admitted-here`,
+`replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`.
+Consumers must not reinterpret `blocked`. Admission requires an exact
+evidence-backed CLI/daemon/active-client tuple and all required capabilities;
+another client's result, independent minimum versions, command availability,
+shell `cd`, `git -C`, or process-directory rebinding is insufficient. The
+initial candidate is CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`. Desktop is
+unsupported until separately identified and tested.
+
+Keep repository Local on the qualified default branch. Use `branch-off` from
+the qualified base only for initial creation. Reuse the one exact workspace
+for an established change; when it is absent, use `checkout-branch` for the
+qualified existing branch and checkpoint. Never recreate an established
+change from the default branch. Start or resume the selected provider with the
+canonical worktree as its actual startup directory. Preserve exact structured
+recovery diagnostics for missing identity or lineage, version skew, missing
+capabilities, duplicate, dirty, divergent, occupied, nested, or active-Git
+state.
+
+Internal isolated review consumes its frozen packet without a durable Paseo
+workspace. True cross-machine or owner-operated external review uses a
+separately authorized and verified remote checkpoint. After integration and
+all cleanup guards pass, ask Paseo to archive its workspace and verify inactive
+state, worktree release, and retained history; never delete its directory
+directly.
+
 For initial creation, use `branch-off` from an explicitly fetched origin ref.
 For an established change, search existing workspaces first and use
 `checkout-branch` at the qualified published checkpoint. If an unpublished

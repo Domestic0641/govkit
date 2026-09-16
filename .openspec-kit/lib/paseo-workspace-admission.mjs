@@ -32,3 +32,21 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   if (repository.establishedBranch && (repository.published || repository.checkpointAvailable)) return { outcome: 'workspace-created', route: 'paseo', operation: 'checkout-branch', issues: [] };
   return { outcome: 'blocked', route: 'paseo', issues: [issue('missing-established-workspace-or-checkpoint', null, 'restore the qualified branch checkpoint; do not branch from the default branch')] };
 }
+
+export function planPaseoWorkspaceOperation({ phase, admission, branch, base, provider, archiveEligible = false, internalStage1 = false }) {
+  if (internalStage1) return { operation: 'none', reason: 'checkout-free-internal-review' };
+  if (admission?.outcome === 'blocked') return { operation: 'stop', issues: admission.issues };
+  if (phase === 'initiation') return { operation: 'branch-off', base, branch, then: ['start-provider', 'create-scaffold', 'ordinary-preflight'], provider };
+  if (phase === 'completion' && archiveEligible) return { operation: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
+  if (admission?.outcome === 'workspace-created') return { operation: 'checkout-branch', branch, then: ['start-provider', 'reverify-admission'], provider };
+  if (admission?.outcome === 'replacement-started') return { operation: 'start-provider', provider, verify: ['cwd', 'branch', 'checkpoint', 'old-process-stopped'] };
+  return { operation: 'continue', verify: ['cwd', 'branch', 'checkpoint'] };
+}
+
+export function assessPaseoArchive(facts = {}) {
+  const guards = ['integrated', 'published', 'clean', 'noRecovery', 'unoccupied', 'noSharedReference', 'noTerminal', 'noService', 'unlocked', 'noGitOperation'];
+  const failed = guards.filter(name => facts[name] !== true);
+  return failed.length
+    ? { action: 'retain', failed, recovery: 'retain the exact workspace and report the failed guards and recovery owner' }
+    : { action: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
+}

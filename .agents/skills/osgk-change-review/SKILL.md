@@ -97,6 +97,10 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
+When Paseo is the active outer harness, the presiding reviewer passes canonical
+workspace admission for the delivered checkpoint. Internal isolated Stage 1
+creates no Paseo workspace.
+
 Pass only for one complete delivered result with trustworthy target, scope
 packet, evidence dependencies, records, overlap, and checkpoint. Review has no
 implementation, planning, roadmap, acceptance, completion, push, or publication
