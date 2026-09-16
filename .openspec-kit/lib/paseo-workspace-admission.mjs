@@ -43,7 +43,7 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   if (workspace.nested) issues.push(issue('workspace-nested', true, 'use one non-nested Paseo-owned workspace'));
   if (issues.length) return { outcome: 'blocked', route: 'paseo', issues };
   if (workspace.matches && workspace.current) return { outcome: 'admitted-here', route: 'paseo', issues: [] };
-  if (workspace.matches) return { outcome: 'replacement-started', route: 'paseo', issues: [] };
+  if (workspace.matches) return { outcome: 'replacement-started', route: 'paseo', operation: workspace.reusableAgentId ? 'resume-provider' : 'start-provider', agentId: workspace.reusableAgentId, issues: [] };
   if (input.initiation) return { outcome: 'workspace-created', route: 'paseo', operation: 'branch-off', issues: [] };
   if (repository.establishedBranch && (repository.published || repository.checkpointAvailable)) return { outcome: 'workspace-created', route: 'paseo', operation: 'checkout-branch', issues: [] };
   return { outcome: 'blocked', route: 'paseo', issues: [issue('missing-established-workspace-or-checkpoint', null, 'restore the qualified branch checkpoint; do not branch from the default branch')] };
@@ -55,7 +55,7 @@ export function planPaseoWorkspaceOperation({ phase, admission, branch, base, pr
   if (phase === 'completion' && archiveEligible) return { operation: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
   if (phase === 'initiation' && admission?.outcome === 'workspace-created') return { operation: admission.operation ?? 'branch-off', base, branch, then: ['start-provider', 'create-scaffold', 'ordinary-preflight'], provider };
   if (admission?.outcome === 'workspace-created') return { operation: admission.operation ?? 'checkout-branch', branch, then: ['start-provider', 'reverify-admission'], provider };
-  if (admission?.outcome === 'replacement-started') return { operation: 'start-provider', provider, verify: ['cwd', 'branch', 'checkpoint', 'old-process-stopped'] };
+  if (admission?.outcome === 'replacement-started') return { operation: admission.operation ?? 'start-provider', ...(admission.agentId ? { agentId: admission.agentId } : {}), provider, verify: ['cwd', 'branch', 'checkpoint', 'old-process-stopped'] };
   return { operation: 'continue', verify: ['cwd', 'branch', 'checkpoint'] };
 }
 
@@ -67,11 +67,12 @@ export function assessPaseoArchive(facts = {}) {
     : { action: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
 }
 
-export function paseoOperationCommands({ operation, projectId, workspaceId, branch, base, slug, title, provider, providerModel, prompt }) {
+export function paseoOperationCommands({ operation, projectId, workspaceId, agentId, branch, base, slug, title, provider, providerModel, prompt }) {
   const commands = [];
   if (operation === 'branch-off') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'branch-off', '--new-branch', branch, '--base', base, '--worktree-slug', slug, '--title', title]]);
   if (operation === 'checkout-branch') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title]]);
   if (operation === 'archive') commands.push(['paseo', ['workspace', 'archive', '--json', workspaceId]]);
+  if (operation === 'resume-provider') commands.push(['paseo', ['agent', 'send', '--json', agentId, prompt]]);
   if (['branch-off', 'checkout-branch', 'start-provider'].includes(operation)) {
     const args = ['agent', 'run', '--json', '--background', '--provider', provider];
     if (providerModel) args.push('--model', providerModel);

@@ -172,6 +172,7 @@ test('Paseo admission preserves native routes and selects deterministic workspac
   assert.equal(decidePaseoWorkspaceAdmission({ paseoActive: false }).route, 'native');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({})).outcome, 'admitted-here');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false } })).outcome, 'replacement-started');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false, reusableAgentId: 'agent_1' } })).operation, 'resume-provider');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false, matchCount: 0 } })).outcome, 'workspace-created');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ initiation: true, repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: true }, workspace: { matches: false, matchCount: 0 } })).operation, 'branch-off');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ readOnlyRemote: true })).outcome, 'read-only-remote');
@@ -255,6 +256,9 @@ test('Paseo effect runner invokes branch creation and explicit-model provider st
   assert.equal(result.workspaceId, 'wks_1');
   assert.deepEqual(calls[0][1].slice(0, 6), ['workspace', 'create', '--json', '--project', 'prj_1', '--isolation']);
   assert.deepEqual(calls[1][1], ['agent', 'run', '--json', '--background', '--provider', 'pi', '--model', 'openai-codex/gpt-5.6-sol', '--workspace', 'wks_1', '--title', 'Example', 'Resume exact handoff']);
+  const resumeCalls = [];
+  executePaseoOperation({ operation: 'resume-provider', workspaceId: 'wks_1', agentId: 'agent_1', prompt: 'Resume exact handoff' }, (command, args) => { resumeCalls.push([command, args]); return { status: 'running' }; });
+  assert.deepEqual(resumeCalls, [['paseo', ['agent', 'send', '--json', 'agent_1', 'Resume exact handoff']]]);
   const archiveCalls = [];
   assert.equal(executePaseoOperation({ operation: 'archive', workspaceId: 'wks_1' }, (command, args) => { archiveCalls.push([command, args]); return { status: 'archived' }; }).workspaceId, 'wks_1');
   assert.deepEqual(archiveCalls, [['paseo', ['workspace', 'archive', '--json', 'wks_1']]]);

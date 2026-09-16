@@ -51,15 +51,18 @@ function liveInput() {
   });
   const candidates = inspected.filter(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && (!expectedCheckpoint || workspace.git.checkpoint === expectedCheckpoint));
   const destination = candidates.length === 1 ? candidates[0] : null;
+  const provider = value('--provider');
+  const providerModel = value('--provider-model');
   const currentAgent = value('--current-agent-id') ?? process.env.PASEO_AGENT_ID;
-  const occupants = agents.filter(agent => destination && agent.cwd && resolve(expanded(agent.cwd)) === resolve(destination.cwd) && active(agent.status) && agent.id !== currentAgent);
+  const destinationAgents = agents.filter(agent => destination && agent.cwd && resolve(expanded(agent.cwd)) === resolve(destination.cwd) && active(agent.status) && agent.id !== currentAgent);
+  const reusableAgents = destinationAgents.filter(agent => (agent.provider ?? '').startsWith(provider) && (!providerModel || (agent.provider ?? '').includes(providerModel)));
+  const reusableAgent = reusableAgents.length === 1 ? reusableAgents[0] : null;
+  const occupants = destinationAgents.filter(agent => agent.id !== reusableAgent?.id);
   const branchProbe = invoke('git', ['-C', caller.repositoryRoot, 'show-ref', '--verify', '--quiet', `refs/heads/${expectedBranch}`], { allowFailure: true });
   const establishedBranch = branchProbe.status === 0;
   const checkpointProbe = establishedBranch ? invoke('git', ['-C', caller.repositoryRoot, 'rev-parse', expectedBranch], { allowFailure: true }) : { status: 1, stdout: '' };
   const checkpoint = expectedCheckpoint ?? (checkpointProbe.status === 0 ? checkpointProbe.stdout.trim() : caller.checkpoint);
   const compatibility = { cli: status.cliVersion, daemon: status.daemonVersion, client: value('--client'), clientVersion: value('--client-version') };
-  const provider = value('--provider');
-  const providerModel = value('--provider-model');
   const qualification = observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders: status.providers });
   const published = git(caller.repositoryRoot, ['for-each-ref', '--format=%(refname)', '--contains', checkpoint, 'refs/remotes'], { allowFailure: true }).length > 0;
   const openspec = change && value('--phase') !== 'initiation' ? json('openspec', ['status', '--change', change, '--json']) : null;
@@ -79,7 +82,7 @@ function liveInput() {
       ambiguous: candidates.length > 1,
       divergent: inspected.some(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && expectedCheckpoint && workspace.git.checkpoint !== expectedCheckpoint),
       occupiedByOtherChange: occupants.length > 0, occupants: occupants.map(agent => agent.id),
-      nested: destination ? resolve(destination.cwd).startsWith(`${cwd}/`) : false, id: destination?.workspaceId, cwd: destination?.cwd,
+      reusableAgentId: reusableAgent?.id, nested: destination ? resolve(destination.cwd).startsWith(`${cwd}/`) : false, id: destination?.workspaceId, cwd: destination?.cwd,
     },
     inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, project: project ?? null, workspaces: inspected, agents, daemon: status, openspec, publication: { checkpoint, published }, providers: status.providers, capabilityObservation: qualification },
   };
@@ -104,7 +107,7 @@ function applyDecision(input, decision) {
   const projectId = input.inventory.project?.projectId;
   if (!projectId) throw new Error('Paseo project identity is required before applying a workspace operation');
   const effect = executePaseoOperation({
-    operation: operationPlan.operation, projectId, workspaceId: input.workspace.id, branch: input.repository.branch,
+    operation: operationPlan.operation, projectId, workspaceId: input.workspace.id, agentId: operationPlan.agentId, branch: input.repository.branch,
     base: value('--base'), slug: value('--worktree-slug') ?? basename(input.repository.branch), title: value('--title') ?? input.repository.branch,
     provider: input.provider, providerModel: input.providerModel,
     prompt: value('--prompt') ?? `Resume governed work on ${input.repository.branch} at ${input.repository.checkpoint}. Re-run workspace admission before mutation.`,
