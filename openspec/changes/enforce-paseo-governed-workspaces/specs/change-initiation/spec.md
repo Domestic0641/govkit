@@ -4,7 +4,7 @@
 
 Change Initiate MUST run a bootstrap-safe exact-version preflight before creating a not-yet-existing change. That admission MUST validate the global OpenSpec executable, exact required version, repository health, required commands, selected schema contracts, and unused proposed name without calling change Status, artifact Instructions, or another operation that requires the change to exist.
 
-After bootstrap admission succeeds and before the scaffold is created, Change Initiate SHALL establish the one governed branch and Paseo workspace through the shared workspace-admission rule. It MUST then create the initial scaffold inside that workspace and run ordinary change-specific exact-version preflight immediately, before writing proposal, specs, design, tasks, or other planning artifacts. Bootstrap admission MUST NOT replace or weaken the normal preflight for an existing change.
+After bootstrap admission succeeds and before the scaffold is created, Paseo-hosted Change Initiate SHALL establish the one governed branch and Paseo workspace through the shared workspace-admission rule. Native Codex or Pi initiation SHALL retain its supported adapter when Paseo is not the active outer harness. The admitted process MUST then create the initial scaffold and run ordinary change-specific exact-version preflight immediately, before writing proposal, specs, design, tasks, or other planning artifacts. Bootstrap admission MUST NOT replace or weaken the normal preflight for an existing change.
 
 #### Scenario: New change does not exist yet
 - **WHEN** Change Initiate targets an unused valid change name
@@ -28,11 +28,15 @@ After bootstrap admission succeeds and before the scaffold is created, Change In
 
 ### Requirement: Change Initiate binds the governed branch
 
-After bootstrap admission and before scaffold creation or the first protected plan write, Change Initiate SHALL invoke Operations and the shared harness rule to create or explicitly adopt exactly one governed branch and Paseo-owned workspace from the fetched published default-branch checkpoint. It SHALL use the deterministic `change/<change-name>` branch name, preserve binding facts in the proposal and handoff, and keep the first plan and presiding Plan Review on that branch and workspace. It SHALL NOT create a nested worktree, adopt an unrelated tool branch implicitly, leave Local on the change branch, publish without applicable authority, or authorize implementation.
+After bootstrap admission and before scaffold creation or the first protected plan write, Change Initiate SHALL invoke Operations and the active harness rule to create or explicitly adopt exactly one governed branch. An independent change SHALL use the fetched published default-branch checkpoint. A change with a qualified predecessor or dependency SHALL use the exact trusted prerequisite checkpoint and SHALL publish it first only when publication is separately authorized and required. When Paseo is the active outer harness, Change Initiate SHALL create or adopt exactly one Paseo-owned workspace. It SHALL use the deterministic `change/<change-name>` branch name, preserve binding facts in the proposal and handoff, and keep the first plan and presiding Plan Review on that branch and, when applicable, workspace. It SHALL NOT create a nested worktree, adopt an unrelated tool branch implicitly, leave Local on the change branch during Paseo-hosted work, publish without applicable authority, or authorize implementation.
 
 #### Scenario: New initiation starts from verified default branch
-- **WHEN** a new eligible change has no governed branch or matching workspace and branch creation is within exact initiation authority
+- **WHEN** an independent new eligible change has no governed branch or matching workspace, Paseo is the outer harness, and branch creation is within exact initiation authority
 - **THEN** Change Initiate creates `change/<change-name>` through Paseo branch-off semantics from the fetched `origin/<default>` checkpoint, starts the selected Codex or Pi provider there, and creates no scaffold in Local
+
+#### Scenario: New initiation depends on trusted local predecessor state
+- **WHEN** an eligible change has a qualified dependency on an authorized trusted checkpoint not yet present at the published default tip
+- **THEN** Change Initiate branches from that exact prerequisite checkpoint and does not omit it or publish it without separate authority
 
 #### Scenario: Initiation begins in Local
 - **WHEN** the current Paseo workspace is the repository Local checkout on the qualified default branch

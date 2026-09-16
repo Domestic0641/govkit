@@ -12,9 +12,10 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 
 **Goals:**
 
-- Give every lifecycle consumer one normative admission result instead of duplicating Git and Paseo decisions.
+- When Paseo is the active outer harness, give every lifecycle consumer one normative Paseo admission result instead of duplicating Git and Paseo decisions.
 - Make process startup placement verifiable for Codex and Pi while keeping Git and Paseo ownership boundaries explicit.
 - Make routine creation, reuse, provider launch, and retirement automatic under existing governed-action authority.
+- Preserve the supported native Codex and Pi routes when Paseo is not the outer harness.
 - Preserve exact recovery evidence and ask the owner only when a consequential ambiguity cannot be resolved safely.
 
 **Non-Goals:**
@@ -22,6 +23,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 - Changing Paseo's mobile UI or hiding Local/new-worktree controls upstream.
 - Creating a persistent OSGK workspace registry, daemon, scheduler, or second source of truth.
 - Guaranteeing cross-platform Paseo behavior that the installed version cannot demonstrate.
+- Making Paseo a universal prerequisite for governed change mutation.
 - Closing the broader native-harness, arbitrary-origin, or general restoration scope in [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md).
 - Moving independent read-only reviewers into local workspaces.
 
@@ -29,7 +31,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 
 ### 1. One shared admission contract has separated owners
 
-The canonical contract will live in the harness workspace standard and be referenced from Governance, Operations, the governed Git/workspace guide, and lifecycle consumers. Operations supplies repository, ref, checkpoint, publication, cleanliness, and Git-operation facts. The harness adapter supplies Paseo project/workspace identity, supported creation mode, occupancy, provider placement, archive, and restore facts. The consumer supplies its phase, intended effect, required checkpoint, and phase-specific consequence.
+The canonical conditional contract will live in the harness workspace standard and be referenced from Governance, Operations, the governed Git/workspace guide, and lifecycle consumers. It activates only when Paseo is the selected outer harness; otherwise the existing native Codex or Pi adapter remains authoritative. Operations supplies repository, ref, checkpoint, publication, cleanliness, and Git-operation facts. The Paseo adapter supplies project/workspace identity, supported creation mode, occupancy, provider placement, archive, and restore facts. The consumer supplies its phase, intended effect, required checkpoint, and phase-specific consequence.
 
 The result is a typed outcome rather than a hidden registry: `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`, accompanied by exact observed identities and reasons. Consumers may not reinterpret a blocked outcome.
 
@@ -37,7 +39,7 @@ Alternative: embed complete logic in each skill. Rejected because it already pro
 
 ### 2. Local has a branch invariant, while synchronization is action-sensitive
 
-The repository Local checkout must be attached to the qualified default branch, currently `main`, at every governed-change mutation boundary. It may be ahead of `origin/main` during authorized roadmap work; therefore equality with the remote tip is not a global invariant. New change bases are resolved only after fetching and verifying the explicit published default branch.
+When Paseo is the outer harness, the repository Local checkout must be attached to the qualified default branch, currently `main`, at every governed-change mutation boundary. It may be ahead of `origin/main` during authorized roadmap or prerequisite work; therefore equality with the remote tip is not a global invariant. An independent new change uses the fetched published default checkpoint. A dependency-bearing change uses its exact qualified trusted prerequisite checkpoint; publishing that prerequisite first occurs only when separately authorized and required.
 
 Read-only questions, feedback assessment, qualification, and independent remote review do not force a placement change. Roadmap mutation may occur in Local under roadmap authority. Active-change mutation may not.
 
@@ -45,7 +47,7 @@ Alternative: require Local to equal `origin/main` continuously. Rejected because
 
 ### 3. Change Initiate performs creation before scaffolding
 
-After bootstrap preflight validates the unused name and exact OpenSpec contract, initiation fetches the qualified remote, asks Paseo to create exactly one workspace with `branch-off --base origin/<default>`, and starts the selected provider there. Only the replacement process creates the OpenSpec scaffold and runs ordinary preflight before proposal mutation.
+After bootstrap preflight validates the unused name and exact OpenSpec contract, Paseo-hosted initiation resolves either the fetched published default checkpoint for an independent change or the exact qualified trusted prerequisite checkpoint for a dependent change, asks Paseo to create exactly one workspace with `branch-off --base <qualified-checkpoint>`, and starts the selected provider there. Only the replacement process creates the OpenSpec scaffold and runs ordinary preflight before proposal mutation. Native Codex and Pi initiation continue through their existing adapters when Paseo is not the outer harness.
 
 The proposal and handoff record the repository, remote base checkpoint, deterministic branch, Paseo project/workspace ID, worktree path, provider, and current tip. If provider startup or ordinary preflight fails, the owned empty/scaffold-only state is retained and reported; it is not silently renamed or recreated.
 
@@ -61,7 +63,7 @@ Alternative: always create a fresh worktree for a new session. Rejected because 
 
 ### 5. Wrong-place sessions are replaced, not rebound
 
-Once an action is authorized and an exact destination is known, the adapter starts or resumes the selected Codex or Pi provider through Paseo with the canonical worktree as its startup directory. It sends a bounded handoff containing governed frame and admission facts. The replacement re-verifies them before effects; the old process performs no target work.
+Once an action is authorized and an exact destination is known, the Paseo adapter starts or resumes the selected Codex or Pi provider with the canonical worktree as its startup directory. Before implementation finalizes this transition, one bounded installed-version smoke observation must prove that the replacement can be created in the other workspace, opened as a visible destination-workspace tab, used normally by the owner, and kept in the verified repository, branch, and checkpoint while the old process performs no target work. The observation permits no retry or workaround. If it fails or the installed CLI, daemon, and Desktop contract is incompatible, delivery stops, preserves the exact observation, and returns through Plan Review and Change Update to select the smallest supported unambiguous transition; execution does not invent a session router or change the contract itself.
 
 `cd`, `git -C`, shell working-directory mutation, or claims based only on a prompt path cannot establish session ownership. These commands remain valid inside an already admitted process for ordinary subordinate operations.
 
@@ -75,11 +77,11 @@ Paseo commands and response fields are capability-detected against the installed
 
 Alternative: prescribe commands only in prose. Rejected because safe identity matching and provider-neutral startup need deterministic parsing and tests. Alternative: automate through undocumented Paseo storage. Rejected because internal schemas are not a supported lifecycle API.
 
-### 7. Independent Stage 1 review is a remote reader
+### 7. Independent Stage 1 review stays checkout-free without forcing remote publication
 
-When an isolated profile is selected, the presiding agent publishes and verifies the exact immutable checkpoint under publication policy, then sends the reviewer a bounded packet with repository identity, commit, comparison base, artifact paths, and review standard. The reviewer uses remote repository content and creates no branch, checkout, Git worktree, or Paseo workspace. All findings return to the presiding workspace; only the presiding workflow records decisions or routes corrections.
+When an internal isolated profile is selected, the presiding agent freezes the contained packet and dispatches it through the existing sanctioned harness mechanism. The reviewer creates no durable branch, Git worktree, or Paseo workspace. For genuinely cross-machine or owner-operated external review, the presiding workflow publishes and verifies the exact immutable checkpoint only under applicable authority and `balanced` policy, and the reviewer uses that remote source. All findings return to the presiding workflow; only it records decisions or routes corrections.
 
-If the exact checkpoint cannot be published or fetched by the reviewer, review stops. It does not fall back to local reviewer checkout.
+If a route genuinely requires remote publication and the exact checkpoint cannot be published or fetched, review stops. Internal review does not gain a remote dependency merely to avoid a durable reviewer checkout.
 
 Alternative: temporary reviewer worktrees. Rejected because read-only review does not need mutation isolation and would recreate the clutter this change removes.
 
@@ -100,18 +102,19 @@ The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026
 - **[Paseo CLI changes across versions]** → Capability-detect the installed CLI and JSON contract, pin evidence to exact versions, and fail before mutation when unsupported.
 - **[Automatic replacement duplicates a live provider]** → Inspect occupancy first, resume when supported, start only one exact replacement, and make the old process stop target work after handoff.
 - **[Workspace archive destroys recovery state]** → Reuse existing publication, cleanliness, occupancy, and recovery guards and retain on any uncertainty.
-- **[Remote review cannot access an unpublished or private checkpoint]** → Verify publication and reviewer access before dispatch; return a concrete blocker without local-checkout fallback.
-- **[Local roadmap work diverges from the remote base]** → Separate Local's branch invariant from initiation's explicit fetched remote-base selection.
+- **[External review cannot access an unpublished or private checkpoint]** → Verify publication and reviewer access before external dispatch; return a concrete blocker without local-checkout fallback. Internal isolated review keeps the sanctioned frozen-packet path.
+- **[Local prerequisite work diverges from the remote base]** → Distinguish an independent fetched-default base from an exact qualified prerequisite checkpoint and publish only under separate authority when required.
+- **[Installed Paseo cannot provide an interactable destination tab]** → Run one bounded smoke observation before finalizing the transition contract, allow no retry or workaround, and return a failure through Plan Review and Change Update before selecting the smallest supported unambiguous alternative.
 - **[Active changes modify the same governance surfaces]** → Re-inventory `confirm-governed-frame` immediately before implementation and route semantic overlap through reviewed correction.
 - **[Mobile UI still permits an invalid choice]** → Treat the UI as an entry point, not authority; admission automatically transfers exact cases and blocks unsafe ones.
 
 ## Migration Plan
 
 1. Land the shared normative contract and accepted spec changes without changing existing lifecycle authority.
-2. Add the thin admission helper and isolated fixtures for inventory, decision, creation, placement, remote review, and retirement.
+2. Add the thin admission helper and extend the existing `governed-publication-policy` test family and executable inventory for inventory, decision, creation, placement, internal/external review, and retirement.
 3. Update Change Initiate first so new changes acquire correct topology before scaffolding; then update existing-change consumers to reference the shared result.
 4. Update managed kernel, Operations, harness standard, installed-user guide, distribution payload, and generated/source consistency checks.
-5. Run focused and full automated suites, then perform the disposable Codex and Pi Paseo journeys and preserve labeled evidence.
+5. Run focused and full automated suites, then perform the installed-version replacement-tab feasibility observation and the Codex and Pi Paseo journeys in a bounded disposable project with explicit setup and supported-owner cleanup.
 6. Adopt and archive the two fully satisfied improvement packets only after the complete plan links their destinations.
 
 Rollback reverts the consumer and helper changes together and restores the prior documented manual behavior. It does not delete any workspace created during evaluation; those remain subject to inspected cleanup. Improvement packets remain archived with a superseding disposition if implementation is abandoned after adoption.
@@ -120,7 +123,9 @@ Rollback reverts the consumer and helper changes together and restores the prior
 
 - Revise `.openspec-kit/standards/harness-workspaces.md` as the canonical admission and provider-placement contract.
 - Revise `.openspec-kit/standards/operations-and-handoffs.md` for the Git fact boundary and admission handoff.
-- Revise `.openspec-kit/docs/governed-git-lineage.md` with owner-facing Local/new-worktree/existing-branch guidance, automatic replacement behavior, remote review, and guarded archive.
+- Revise `.openspec-kit/docs/governed-git-lineage.md` with owner-facing Local/new-worktree/existing-branch guidance, conditional Paseo behavior, native-route preservation, internal versus external review, and guarded archive.
+- Replace the stale root repository declaration with `Policy: balanced` directly; add no compatibility or migration machinery for `publish-on-reliance`.
+- Update `docs/testing.md` only if extending `governed-publication-policy` materially changes its recorded purpose, risk, apparatus, trigger, limitation, or reconsideration condition, and keep executable membership solely in `scripts/test-inventory.mjs`.
 - Update `.openspec-kit/GOVERNANCE.md`, the managed root `AGENTS.md` block, lifecycle skill instructions, and accepted specs with references and phase-specific consequences rather than duplicated algorithms.
 - Update `.openspec-kit/README.md` and any command reference needed to expose the supported helper surface.
 - Preserve `.openspec-kit/distribution.txt` coverage and verify installed copies receive identical managed text and executable assets.

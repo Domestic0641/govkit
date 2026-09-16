@@ -1,17 +1,17 @@
 ## Why
 
-Governed changes can still begin or resume in the wrong Paseo checkout, create duplicate branches and worktrees, or leave the owner to repair routine workspace placement. The project needs one shared admission rule that keeps Local on `main`, binds each active OpenSpec change to one Paseo-owned `change/<change-name>` workspace, and places both Codex and Pi there before change-relative work.
+When Paseo is the active outer harness, governed changes can still begin or resume in the wrong checkout, create duplicate branches and worktrees, or leave the owner to repair routine workspace placement. The project needs one shared Paseo admission rule that keeps Local on `main`, binds each active OpenSpec change to one Paseo-owned `change/<change-name>` workspace, and places both Codex and Pi there before change-relative work without removing the supported native Codex and Pi routes.
 
 ## What Changes
 
-- Make Governance require shared workspace admission before any change-relative scaffold, planning write, execution, presiding review record, acceptance record, or completion mutation.
+- Make Governance require shared Paseo workspace admission before any change-relative scaffold, planning write, execution, presiding review record, acceptance record, or completion mutation performed through Paseo; preserve native Codex and Pi admission through their existing adapters.
 - Keep the repository's Local checkout on `main`; allow read-only qualification and roadmap work there, but never active-change mutation.
-- Move Change Initiate's branch/workspace creation before the OpenSpec scaffold: branch off the fetched published default branch, create exactly one Paseo-owned workspace, and start the selected Codex or Pi provider there.
+- Move Paseo-hosted Change Initiate branch/workspace creation before the OpenSpec scaffold: branch an independent change from the fetched published default checkpoint, or use an exact qualified prerequisite checkpoint for a dependent change, create exactly one Paseo-owned workspace, and start the selected Codex or Pi provider there.
 - Reuse the same workspace throughout Update, Execute, presiding Plan Review and Change Review, and Complete. If the current agent is elsewhere, automatically start a replacement agent in the exact qualified workspace instead of asking the owner to move manually.
 - Recreate a missing workspace with `checkout-branch` only from the qualified established branch and checkpoint. Refuse ambiguous, dirty, occupied, divergent, unpublished-unavailable, or conflicting state.
-- Keep independent Stage 1 review checkout-free by consuming the exact published checkpoint remotely; do not create another durable branch, worktree, or Paseo workspace for review.
+- Keep internal isolated Stage 1 checkout-free through the existing sanctioned frozen-packet harness mechanism. Use exact verified remote publication only for genuinely cross-machine or owner-operated external review.
 - Archive the Paseo workspace after verified integration and existing cleanup guards pass, while retaining unsafe or recovery-bearing state with an exact reason.
-- Add provider-neutral installed-version checks and real Codex-through-Paseo and Pi-through-Paseo acceptance journeys.
+- Add provider-neutral installed-version checks, an observed owner-facing replacement-tab feasibility gate, and real Codex-through-Paseo and Pi-through-Paseo acceptance journeys in a bounded disposable project.
 - Adopt and disposition the archived [continue-in-existing-qualified-worktree](../../../improvements/archive/2026-09-16-continue-in-existing-qualified-worktree/improvement.md) and [make-pi-paseo-resumption-bind-established-change-worktrees](../../../improvements/archive/2026-09-16-make-pi-paseo-resumption-bind-established-change-worktrees/improvement.md) packets. Use [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md) as supporting evidence while leaving it active for native-harness, cross-platform, and broader restoration scope this change does not deliver.
 
 ## Capabilities
@@ -22,7 +22,7 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: Add the canonical workspace-admission and provider-placement contract shared by Governance, Operations, harness adapters, and lifecycle consumers.
+- `governed-work`: Add the canonical conditional Paseo workspace-admission and provider-placement contract shared by Governance, Operations, harness adapters, and lifecycle consumers while preserving native harness routes.
 - `change-initiation`: Establish the governed Paseo branch and workspace before scaffolding or first-plan mutation.
 - `change-update`: Resume or reconstruct the one qualified Paseo workspace without creating another lineage.
 - `change-execution`: Place Codex or Pi in the exact existing workspace before delivery and refuse command-directory workarounds.
@@ -35,7 +35,7 @@ None.
 - Shared behavior: root `AGENTS.md` managed kernel, `.openspec-kit/GOVERNANCE.md`, Operations, harness workspace adapters, and the installed-user governed Git/workspace guide.
 - Consumer behavior: Change Initiate, Update, Execute, Plan Review, Change Review, and Complete skills plus their accepted specifications.
 - Runtime surface: a thin OSGK/Paseo admission and placement command or library that composes Git, OpenSpec, and installed Paseo APIs without creating another registry or controller.
-- Verification: focused Git/Paseo fixtures, provider-neutral placement tests, one real Codex-through-Paseo journey, one real Pi-through-Paseo journey, and guarded cleanup/recovery checks.
+- Verification: extend the existing `governed-publication-policy` family and its executable inventory entry with focused Git/Paseo fixtures and provider-neutral placement tests; run one real Codex-through-Paseo journey, one real Pi-through-Paseo journey, and guarded cleanup/recovery checks in a bounded disposable project.
 - Improvement disposition: archive the two adopted bug packets intact with links to this change; leave the broader origin/cleanup packet active and explicitly partially satisfied.
 - Roadmap: no lifecycle effect. The active CLI-experiment roadmap excludes this broader workspace topology, so this is an owner-approved standalone correction.
 
@@ -47,7 +47,7 @@ Fixture tests prove deterministic repository, Local, branch, checkpoint, worktre
 
 ### Automated Evidence 2: New-change ordering
 
-Tests prove Change Initiate fetches the qualified published default branch, creates `change/<change-name>` and its Paseo workspace before the scaffold, runs the selected provider there, and leaves Local on the default branch.
+Tests prove an independent Change Initiate uses the qualified published default checkpoint, a dependency-bearing initiation uses its exact trusted prerequisite checkpoint, Paseo-hosted initiation creates `change/<change-name>` and its workspace before the scaffold, and native Codex/Pi initiation remains supported without Paseo.
 
 ### Automated Evidence 3: Existing-change reuse
 
@@ -59,7 +59,7 @@ Supported installed-version tests prove both Codex and Pi start with the canonic
 
 ### Automated Evidence 5: Review isolation
 
-Tests prove isolated Stage 1 consumes only the exact verified published checkpoint and frozen packet remotely, creates no local checkout, and blocks when the checkpoint is unavailable.
+Tests prove internal isolated Stage 1 consumes the exact frozen packet through the sanctioned harness mechanism without another durable checkout, while genuinely cross-machine or owner-operated external review uses exact verified remote publication and blocks when required access is unavailable.
 
 ### Automated Evidence 6: Guarded retirement
 
@@ -71,11 +71,11 @@ Managed-block, payload-boundary, documentation-link, exact-version, and installe
 
 ### Human Acceptance 1: Codex through Paseo
 
-From Local on `main`, initiate a disposable governed change, observe one new Paseo workspace on the deterministic change branch, and confirm the replacement Codex session reports that workspace, branch, and checkpoint before any artifact write.
+In a bounded disposable project, start from Local on `main`, initiate a disposable governed change, observe one new Paseo workspace on the deterministic change branch, and confirm the replacement Codex session opens as a visible, interactable destination-workspace tab that reports that workspace, branch, and checkpoint before any artifact write.
 
 ### Human Acceptance 2: Pi through Paseo
 
-Resume a disposable established change from the wrong visible workspace, observe automatic Pi placement in the one existing canonical workspace, and confirm no duplicate branch, worktree, or workspace appears.
+In the same bounded disposable project, resume an established change from the wrong visible workspace, observe automatic Pi placement in the one existing canonical workspace and an unambiguous owner-facing transition, and confirm no duplicate branch, worktree, or workspace appears.
 
 ### Human Acceptance 3: Completion and history
 
@@ -85,14 +85,14 @@ The implementation records exact commands, installed versions, checkpoints, work
 
 ## Confirmed Outcome and Authority
 
-The owner approved a standalone first plan that makes Local predictably remain on `main`, gives each active governed change one reusable Paseo workspace on its deterministic branch, automatically places Codex or Pi in that workspace, keeps independent review checkout-free, and retires the workspace safely after completion. Roadmap work may remain in Local. Routine exact placement is system work; the owner is asked only for a consequential ambiguity or recovery decision. The two named improvement packets are adopted as advisory evidence and the broader origin/cleanup packet remains active.
+The owner approved a standalone plan that, when Paseo is the active outer harness, keeps Local predictably on `main`, gives each active governed change one reusable Paseo workspace on its deterministic branch, automatically places Codex or Pi in that workspace, and retires the workspace safely after completion. Native Codex and Pi routes remain supported. Internal isolated review stays checkout-free through the sanctioned frozen-packet mechanism; external review uses verified remote publication when actually required. Roadmap work may remain in Local. Routine exact placement is system work; the owner is asked only for a consequential ambiguity or recovery decision. The two named improvement packets are adopted as advisory evidence and the broader origin/cleanup packet remains active.
 
-This planning authority includes the complete proposal, delta specifications, design, delivery task ledger, support records, improvement dispositions, one `initiate:` checkpoint, and automatic Plan Review handoff. It grants no implementation, acceptance, completion, roadmap lifecycle, merge, deletion, or unrelated publication authority. The repository's standing `balanced` publication policy governs only a checkpoint that a qualified remote review actually requires.
+This planning authority includes the complete proposal, delta specifications, design, delivery task ledger, support records, improvement dispositions, one `initiate:` checkpoint, and Plan Review correction sequence. It grants no implementation, acceptance, completion, roadmap lifecycle, merge, deletion, or unrelated publication authority. Delivery directly replaces the stale root declaration with `Policy: balanced`; it adds no legacy-policy compatibility. That policy governs only publication separately required and authorized by the applicable route.
 
 ## Complete-plan Readiness Result
 
 **Result: ready for Plan Review.** OpenSpec 1.8.0 reports the spec-driven proposal, seven full-path delta-specification files, design, and 28-task ledger complete under the repository-local action context. The proposal contains one Evidence and Acceptance Plan with sequential Automated Evidence 1–7 and Human Acceptance 1–3 labels. The design contains one Documentation Plan.
 
-OpenSpec reports eight delta operations. Direct archive-applicability comparison finds four `ADDED` requirements with no accepted owner replacement and four `MODIFIED` requirements owned by `change-initiation`, `plan-review`, and `change-review`. Each modified block retains every accepted scenario name and adds only the planned workspace-ordering or remote-review scenario; strict validation passes. `skip_specs` is absent because governed behavior changes.
+OpenSpec reports eight delta operations. The corrected archive-applicability comparison covers four `ADDED` requirements and four `MODIFIED` requirements owned by `change-initiation`, `plan-review`, and `change-review`. Modified blocks retain applicable accepted scenarios, preserve the separate accepted local-isolated-review rule, and add only conditional Paseo placement, qualified prerequisite-base, or true external-review behavior. Strict validation must pass after correction. `skip_specs` remains absent because governed behavior changes.
 
-The CLI-tracked ledger contains 28 delivery-only implementation, documentation, test, validation, evidence-preparation, and cleanup units. It prepares but does not request or record Human Acceptance, perform Plan Review, accept or complete the change, alter roadmap state, or treat improvement adoption as implementation authority. Task 1.1 makes reconciliation with the active `confirm-governed-frame` checkpoint a prerequisite before shared-surface edits.
+The CLI-tracked ledger remains delivery-only implementation, documentation, test, validation, evidence-preparation, and cleanup work. It prepares but does not request or record Human Acceptance, perform Plan Review, accept or complete the change, alter roadmap state, or treat improvement adoption as implementation authority. Task 1.1 makes reconciliation with the active `confirm-governed-frame` checkpoint a prerequisite before shared-surface edits.

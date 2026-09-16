@@ -2,7 +2,7 @@
 
 ### Requirement: Change Update uses shared workspace admission
 
-Before reading or mutating the complete plan as authoritative, Change Update SHALL pass the shared workspace-admission rule and operate through the one Paseo workspace bound to the existing governed branch and checkpoint. It SHALL automatically place a replacement Codex or Pi agent there when the current agent is elsewhere, reconstruct one missing workspace only from the qualified established branch, and SHALL NOT ask the owner to move manually or create a phase-specific branch or workspace.
+When Paseo is the active outer harness, before reading or mutating the complete plan as authoritative, Change Update SHALL pass the shared workspace-admission rule and operate through the one Paseo workspace bound to the existing governed branch and checkpoint. It SHALL automatically place a replacement Codex or Pi agent there through the installed-version-supported owner transition when the current agent is elsewhere, reconstruct one missing workspace only from the qualified established branch, and SHALL NOT ask the owner to move manually or create a phase-specific branch or workspace. When Paseo is not the active outer harness, Change Update SHALL retain the supported native Codex or Pi adapter and SHALL NOT require Paseo state.
 
 #### Scenario: Update starts in Local
 - **WHEN** an authorized Change Update begins from Local while one exact governed workspace exists

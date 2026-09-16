@@ -211,3 +211,98 @@
   Update, then returns automatically to Plan Review. No implementation,
   acceptance, completion, merge, publication, or other lifecycle authority is
   granted.
+
+## Owner decision and Change Update return
+
+- **Owner decision:** The owner confirmed, “Only when paseo is the outer
+  harness.” Paseo workspace admission is therefore conditional on Paseo being
+  the active outer harness. Supported native Codex and Pi routes remain
+  available and do not require Paseo installation, workspace state, provider
+  replacement, or archive behavior.
+- **Implemented findings:** Change Update applied Review Findings 1–7 as one
+  consolidated correction. Internal isolated review now uses the sanctioned
+  frozen-packet harness path; true external review retains verified remote
+  publication. Initiation distinguishes independent published-default bases
+  from exact qualified prerequisite checkpoints. The delivery plan directly
+  replaces the stale root policy with `balanced`, adds no legacy compatibility,
+  requires an installed-version owner-facing replacement-tab observation,
+  extends the existing `governed-publication-policy` family and executable
+  inventory rather than creating a helper-named family, and moves real-provider
+  journeys to a bounded disposable project.
+- **Changed paths:** `proposal.md`, `design.md`, `tasks.md`, all seven existing
+  delta specification files, and this review record. No new planning artifact,
+  roadmap, implementation, accepted specification, publication, or external
+  runtime state was created.
+- **Protected meaning preserved:** The thin stateless adapter, one shared Paseo
+  admission result, Git/OpenSpec/Paseo ownership boundaries, exact established-
+  branch reuse, host-owned retirement, fail-closed ambiguity, real Codex/Pi
+  journeys, and the broader native-harness/cross-platform improvement boundary
+  remain intact.
+- **Protected meaning changed:** Paseo is no longer a universal prerequisite;
+  remote publication is no longer required for internal isolated review; and
+  an independent published-default initiation is distinct from a change with
+  an exact qualified predecessor dependency.
+- **Evidence effects:** The original archive-applicability, new-change-base,
+  remote-review, provider-transition, test-ownership, and proof-venue claims are
+  invalidated and require bounded recheck. OpenSpec identity and schema,
+  improvement dispositions, roadmap non-applicability, stateless architecture,
+  and overlap requirement remain reliable.
+- **Known limitation:** Local inspection found Paseo CLI 0.8.0 with daemon
+  0.6.1 and unmanaged Desktop. Change Update did not perform the stateful
+  replacement-tab smoke observation; the corrected plan makes one no-retry
+  observation an explicit precondition to finalizing and delivering the
+  transition contract. Failure stops delivery and returns through Plan Review
+  and Change Update rather than allowing execution to change the design.
+- **Return route:** Automatic bounded Plan Review against predecessor
+  `e9497b7465115f894371ceedec0359938f7d5f9c`. Change Update does not declare
+  the plan stable and grants no implementation authority.
+
+## Bounded Plan Review return
+
+- **Preflight:** Automatic return from consolidated correction successor
+  `5c8d3663d57cf9d92156c77b8e7900976593bd00`. Coverage is `bounded` against
+  the initial plan and Review Findings 1–7. The changed surfaces are the
+  proposal, design, 28-unit task ledger, seven existing delta files, and this
+  record; no implementation or roadmap surface changed.
+- **Mode and rigor:** Context-integrated Verification is proportionate. The
+  correction implements one exact owner choice and the six accepted finding
+  remedies without introducing another architecture, dependency, permission,
+  or external effect.
+- **Resolved findings:** Findings 1–7 are resolved in the corrected plan.
+  Paseo is conditional on being the active outer harness; native Codex/Pi
+  routes remain supported. Internal isolated review uses the sanctioned frozen
+  packet, external review retains separately authorized remote publication,
+  dependent initiation preserves exact trusted prerequisites, delivery
+  directly sets `Policy: balanced`, tests stay in the existing
+  `governed-publication-policy` family, and provider journeys use a bounded
+  disposable project.
+- **Replacement-transition proof:** One bounded real-use smoke observation is
+  the least elaborate faithful method for the owner-visible tab transition.
+  It permits no retry or workaround. Failure, including incompatible installed
+  CLI, daemon, or Desktop behavior, stops delivery and returns through Plan
+  Review and Change Update before the contract can change. This is a finite
+  recovery boundary rather than an execution-owned design choice.
+- **Archive applicability:** OpenSpec 1.8.0 reports the expected eight delta
+  operations. Direct comparison confirms every accepted scenario in the four
+  modified requirement blocks remains present. The corrected Change Review
+  result also preserves the separate accepted scenario under which a local
+  isolated reviewer needs no publication, so the earlier cross-requirement
+  contradiction is removed.
+- **Test-family result:** `governed-publication-policy` already owns Paseo-base
+  topology and uses the required bounded bare-remote/repository apparatus.
+  Extending its existing test file and retained inventory membership is the
+  smallest faithful path. The group purpose and reconsideration boundary do
+  not materially change, so `docs/testing.md` needs no semantic revision.
+- **Validation:** Exact-version compatibility preflight is healthy; Status
+  reports all schema artifacts complete and `isPlanningComplete: true`; the
+  task ledger still contains 28 tracked delivery units; strict selected-change
+  validation and `git diff --check` pass.
+- **Evidence and acceptance preview:** Automated Evidence 1–7 have clear
+  corrected claims and feasible methods. Human Acceptance 1–3 now begin in a
+  bounded disposable project and cover the destination tab, actual workspace
+  context, duplicate-resource absence, archive, and retained history. No
+  acceptance is inferred.
+- **Stability and authority:** The corrected plan is stable and Apply-ready.
+  Plan Review authorizes no implementation, provider launch, acceptance,
+  completion, publication, or roadmap lifecycle effect. Change Execute still
+  requires separately qualified owner authority.

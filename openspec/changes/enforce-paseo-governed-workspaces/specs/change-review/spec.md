@@ -2,15 +2,19 @@
 
 ### Requirement: Change Review keeps review and acceptance on the governed branch
 
-Presiding Change Review SHALL pass shared workspace admission and verify the same bound branch, canonical Paseo workspace, trusted base, and delivered tip. Each reviewed delivery checkpoint and accepted result SHALL remain immutable. Remediation SHALL create one coherent successor on the same branch and repeat only invalidated checks or Human Acceptance observations. Review SHALL NOT create a reviewer branch or silently move the change to another workspace. An isolated Stage 1 reviewer SHALL inspect the exact verified published checkpoint and frozen packet remotely without creating a local checkout; the presiding agent SHALL retain Stage 2, records, acceptance, and routing in the canonical workspace.
+When Paseo is the active outer harness, presiding Change Review SHALL pass shared workspace admission and verify the same bound branch, canonical Paseo workspace, trusted base, and delivered tip. Otherwise it SHALL preserve the supported native harness adapter. Each reviewed delivery checkpoint and accepted result SHALL remain immutable. Remediation SHALL create one coherent successor on the same branch and repeat only invalidated checks or Human Acceptance observations. Review SHALL NOT create a reviewer branch or silently move the change to another workspace. An internal isolated Stage 1 reviewer SHALL consume the exact frozen contained packet through the sanctioned harness mechanism without creating a durable local checkout. A genuinely cross-machine or owner-operated external reviewer SHALL inspect the exact verified published checkpoint when that route requires remote access. The presiding agent SHALL retain Stage 2, records, acceptance, and routing in its admitted workspace.
 
 #### Scenario: Delivered tip enters review
 - **WHEN** Execute hands off completed delivery on the governed branch
 - **THEN** Change Review preserves that tip as its exact review baseline and records later successors without replacing it
 
 #### Scenario: Independent delivery review is isolated
-- **WHEN** Preflight selects isolated Stage 1 and the exact delivery checkpoint and packet are published and verified
-- **THEN** the reviewer reads remotely, writes nothing, and creates no local branch, worktree, or Paseo workspace
+- **WHEN** Preflight selects internal isolated Stage 1 and the sanctioned harness mechanism consumes the exact frozen contained packet
+- **THEN** the reviewer writes nothing and creates no durable local branch, worktree, or Paseo workspace
+
+#### Scenario: External delivery review requires remote access
+- **WHEN** genuinely cross-machine or owner-operated external review is selected and exact publication and access are separately authorized and verified
+- **THEN** the reviewer reads the exact remote delivery checkpoint and bounded packet without creating a repository resource controlled by the presiding workflow
 
 #### Scenario: Correction preserves unaffected acceptance
 - **WHEN** a successor remediation leaves one prior acceptance claim, behavior, risk, and evidence basis unchanged
