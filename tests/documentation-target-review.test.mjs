@@ -35,6 +35,9 @@ test('Documentation links and generated locators resolve to the canonical owner'
   for (const id of source.baseSelection) assert.ok(source.facts.some((fact) => fact.id === id), id);
   assert.match(actionText, /governance\.frame-and-route/);
   assert.match(catalog, /# Agent-action fact catalog/);
+  assert.match(catalog, /## Owner view/);
+  for (const heading of ['What it tells the agent', 'How obtained', 'When refreshed and included', 'If unavailable', 'What it cannot decide']) assert.match(catalog, new RegExp(heading));
+  assert.match(catalog, /## Maintainer details/);
 });
 
 test('agent-action guide explains the complete packet, schema, and state boundaries', async () => {

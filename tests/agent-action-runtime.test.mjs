@@ -553,6 +553,28 @@ test('public submit binds context and preserves exact retry', async () => {
   }
 });
 
+test('public submit persists a valid read-only frame with empty scope', async () => {
+  const base = await temporary('osgk-empty-scope-runtime-');
+  const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'empty-scope-thread', PASEO_AGENT_ID: 'empty-scope-agent' });
+  try {
+    const retrieval = await runConfirmFrame(['retrieve'], resolve('.'));
+    const context = await deliveredContext(retrieval);
+    const readOnlyFrame = frame();
+    readOnlyFrame.currentAction = { id: 'change-review', status: 'active' };
+    readOnlyFrame.authority = { authorizedEffect: 'read-only', scope: [], authorizedSequence: [], provenance: ['owner review request'] };
+    const semantic = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(retrieval), sections: sectionDecisions(readOnlyFrame), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'The delivery is complete and under read-only review.', compatibility: { ...compatibility(), lifecycleGate: 'completed delivery under review', phase: 'review', approvedScope: 'supplied value is replaced by the frame projection', authorizedSequence: [] }, sessionStatus: status, contradictions: [] };
+    const judgmentPath = join(base, 'empty-scope-judgment.json'); await writeFile(judgmentPath, JSON.stringify(semantic));
+    const accepted = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'));
+    assert.equal(accepted.update.status, 'updated');
+    assert.equal(accepted.record.compatibility.approvedScope, 'None');
+    assert.deepEqual(accepted.record.frame.authority.scope, []);
+    assert.equal((await retrieveSession(accepted.record.binding, process.env)).record.compatibility.approvedScope, 'None');
+  } finally {
+    for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value;
+  }
+});
+
 test('packet delivery is always an exact private file', async () => {
   const base = await temporary('osgk-packet-runtime-');
   const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };

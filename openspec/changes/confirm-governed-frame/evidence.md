@@ -3421,6 +3421,101 @@ for those changed claims; packet integrity, session isolation, compare-and-swap,
 exact retry, historical recovery, filesystem protection, and checkpoint
 lineage evidence remains reusable within its unchanged basis.
 
+## CR18-01–CR18-03 correction evidence — 2026-09-16
+
+The owner-operated external Stage 1 packet is preserved in `findings.md` by
+workflow, repository, exact delivery/predecessor checkpoints, finding IDs,
+material evidence, limitation, and Stage 2 disposition. Its producer-reported
+71/71 and 145/145 results remain attributed; GitHub exposed no independent
+commit-status checks for `44fc2c8`, and this review did not treat aggregate
+counts as closure evidence.
+
+### Empty-scope persistence
+
+Before correction, a direct local probe passed the reviewed v2
+`read-only + scope: []` frame through `validateFrame()`, then observed
+`approvedScope: ""`; `validateCompatibility()` and `validateRecord()` both
+returned `compatibility-invalid`. The correction projects an empty scope as
+the explicit compatibility text `None` without changing semantic frame data.
+
+`node --test tests/agent-action-runtime.test.mjs
+tests/governance-fact-catalog.test.mjs
+tests/documentation-target-review.test.mjs` passed 46/46. Its new public test
+performs retrieve and submit through `runConfirmFrame()`, verifies
+`update.status: updated`, confirms the persisted semantic scope remains `[]`,
+and reads back `approvedScope: None` from the session record.
+
+### Generated owner fact view
+
+The catalog generator now derives an owner table directly from each fact's
+`valueContract`, `source`, `freshness`, `applicability`, `failure`, and
+`limitation` fields in `.openspec-kit/config/agent-actions/facts.yaml`. The
+existing symbol-level trace remains under `Maintainer details`. The generated
+catalog check and focused documentation assertions verify both views and the
+five owner questions; no second authored source exists.
+
+### Complete HA journey
+
+The corrected [Human Acceptance journey](evidence/ha-agent-journey.md) embeds
+the complete 51,852-byte packet retained from the actual delivery diagnostic,
+its exact digest and descriptor, exact submitted judgment, complete accepted
+record/result, exact rendered header, privacy-safe session binding, exact
+snapshot and committed-tree blob output, complete retry and recovery objects,
+mismatch output, exact rendered footer, and client-placement limitation.
+Private runtime paths and session identifiers are consistently replaced with
+`<REDACTED_PRIVATE_VALUE>` and machine-local home paths with
+`<REDACTED_HOME>`; the redaction boundary and original-digest consequence are
+stated at the top.
+The packet's semantic content, manifest, schemas, canonical reads, observations,
+digests, frame, and decisions are intact.
+
+### Documentation rewrite reconciliation
+
+The owner fact view was rewritten from implementation-first detail into the
+five questions an owner needs to understand its meaning and limits; the exact
+maintainer trace remains because it is needed for diagnosis. The HA journey was
+rewritten from summaries into a chronological inspectable exchange while
+retaining machine identifiers, commands, digests, results, governance limits,
+and pending acceptance decisions. The simpler wording changes no protected
+meaning, and no ambiguity required Change Update.
+
+These corrections invalidate only the empty-scope compatibility case, the
+generated owner-view claim, and Task 18.7/ER-12 journey evidence. Unaffected
+frame shape, safety, source selection, packet integrity, session isolation,
+CAS, retry/recovery, filesystem protection, snapshot, packaging, and roadmap
+evidence remain reusable within their recorded conditions. HA1–HA3 remain
+pending and are not inferred by this execution.
+
+The complete deterministic repository command `node --test tests/*.test.mjs`
+passed 146/146. `node .openspec-kit/bin/generate-agent-action-catalog.mjs
+--check`, strict OpenSpec validation, and `git diff --check` also passed. These
+results establish deterministic correction behavior and document consistency;
+they do not establish owner comprehension or Human Acceptance.
+
+### Automatic bounded Change Review
+
+Preflight observed clean provisional execution successor `5c88ef09`, immutable
+baseline `44fc2c81`, exact nine-path correction scope, OpenSpec 1.8.0, healthy
+Doctor output, four complete planning artifacts, and 106/106 tasks. The return
+was bounded because every changed effect and evidence dependency was known and
+protected plan, specification, roadmap, safety, and acceptance meaning stayed
+unchanged.
+
+Review repeated the 46 focused runtime/catalog/documentation checks and
+inspected the complete committed correction delta. The earlier 146/146 full
+suite result remains on the same source tree. A read-only reconstruction check
+loaded the retained original packet, reapplied the documented session-ID and
+home-path redactions, and confirmed the exact resulting packet text occurs in
+the journey. It separately observed original size 51,852 and SHA-256
+`3b79ee2c229fc98f9a495c02c763ca4f2110bd58b22daca2e02e0abf068e3f15`.
+The journey contained no original private session ID, runtime path, or
+machine-local home path.
+
+Stage 2 supports CR18-01 through CR18-03 as corrected within their tested and
+observed conditions. Unaffected evidence remains reusable within its recorded
+limits. The review opens HA1–HA3 for explicit owner decisions but establishes
+none of them and does not restore ordinary confirmed-frame reliance.
+
 ### Automatic bounded Change Review
 
 Preflight verified the clean `35bcdff7` execution successor, OpenSpec 1.8.0,

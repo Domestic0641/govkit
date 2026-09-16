@@ -2478,3 +2478,111 @@ minimum-sufficiency finding remains in the bounded return. HA1–HA3 are ready
 to present but remain pending explicit owner decisions. Full-governance stays
 controlling; confirmed-frame restoration, completion/archive, publication,
 release, deployment, and Item 2 remain separate later actions.
+
+## CR18-01–CR18-03 external Stage 1 return — 2026-09-16
+
+An owner-operated external Change Review Stage 1 packet inspected exact
+delivery checkpoint `44fc2c819db8fef517b4a4f4925c198042450489` against
+reviewed-plan predecessor `0ed38de95a834bad121b5517ef9eed3e7ad3438e` with
+effectively-new coverage. The packet was supplied directly in the owner
+conversation and preserved here by provenance, exact checkpoint, finding IDs,
+material evidence, limitations, and disposition; no external repository or
+review mutation was attributed to the advisory agent.
+
+### CR18-01 — empty authority scope fails the persistence boundary
+
+**Disposition:** accept; blocking now; local correction; no roadmap change.
+
+Local reproduction confirmed that the reviewed `read-only` frame with
+`scope: []` passes frame validation. Submission projects that array through
+`join('; ')`, producing an empty `approvedScope`, while compatibility requires
+non-empty text. Compatibility and complete-record validation therefore return
+`compatibility-invalid`. This contradicts the reviewed v2 example and prevents
+a valid review frame from surviving session persistence.
+
+The smallest correction is an explicit `None` compatibility projection for an
+empty semantic scope and one public submission/record regression test. The
+semantic frame and compatibility schema remain unchanged.
+
+### CR18-02 — the canonical HA journey omits the complete exchange
+
+**Disposition:** accept; blocking now; local evidence/documentation correction;
+no roadmap change.
+
+The delivered journey records the packet size and digest but summarizes the
+packet, judgment, result, header, footer, placement, and recovery behavior.
+Task 18.7 and ER-12 require one owner-reviewable chronological surface with the
+actual exchange. Scattered evidence and aggregate passing tests do not satisfy
+that requirement.
+
+The smallest correction keeps the existing journey and replaces summaries
+with the complete privacy-safe descriptor and packet, exact judgment, complete
+result objects, exact header and footer, placement observation, snapshot/blob
+verification, retry, recovery, and mismatch output. It adds no transcript
+service, logger, receipt, or second evidence store.
+
+### CR18-03 — generated fact documentation is not owner-readable
+
+**Disposition:** accept; blocking now; local documentation correction; no
+roadmap change.
+
+The generated fact catalog has blob
+`6be69b461a2984c350c985f793afbb7b9ce8e8e8` at both the reviewed-plan
+predecessor and delivery checkpoint. It remains a maintainer execution trace,
+so Task 18.6 did not deliver the planned owner-facing projection.
+
+The smallest correction generates an owner table from the existing
+`facts.yaml` fields—what each fact tells the agent, how it is obtained, when it
+is refreshed and included, what happens when unavailable, and what it cannot
+decide—then retains the implementation trace as a maintainer section. No
+second authored catalog is created.
+
+### Stage 2 route and owner decision
+
+All three findings preserve the approved objective, v2 architecture, roadmap
+sequence, Human Acceptance boundary, and Item 1 scope. On 2026-09-16 the owner
+answered `Approve` to the exact three-finding correction batch and automatic
+return to Change Review. That direction authorizes one bounded Change Execute
+successor; it grants no Human Acceptance, restoration, archive, publication,
+roadmap advancement, release, deployment, or Item 2 work.
+
+## CR18-01–CR18-03 bounded correction review — 2026-09-16
+
+Automatic Preflight received linked execution successor `5c88ef09` from
+immutable delivery baseline `44fc2c81`. Coverage is bounded and
+context-integrated: nine exact paths changed, protected plan and roadmap
+meaning remain stable, no delta specification changed, and only the three
+accepted findings plus their dependent proof required reassessment.
+
+CR18-01 passes. A public retrieve/submit test admits the reviewed
+`read-only + scope: []` frame, persists the semantic empty array unchanged,
+projects `approvedScope: None`, and reads that record back successfully. The
+non-empty projection behavior and schema remain unchanged.
+
+CR18-02 passes within the approved evidence boundary. The journey contains the
+complete redacted display of the retained 51,852-byte packet; a separate check
+reapplied the declared redactions to the private source and found the resulting
+text embedded exactly. Its original SHA-256 is
+`3b79ee2c229fc98f9a495c02c763ca4f2110bd58b22daca2e02e0abf068e3f15`.
+The exact judgment, accepted record/result, header, retry, recovery, mismatch,
+snapshot/blob output, footer, placement limitation, and pending acceptance
+decisions are present. No private session ID, runtime path, or machine-local
+home path remains.
+
+CR18-03 passes. The generated owner table answers the five planned owner
+questions from fields already authored in `facts.yaml`, while the existing
+technical trace remains explicitly maintainer-facing. Generator check mode and
+documentation assertions protect both views without introducing another
+catalog.
+
+Focused verification passed 46/46 and the complete deterministic repository
+suite passed 146/146. OpenSpec 1.8.0 preflight and Doctor were healthy, all
+106 tasks remained complete, strict validation passed, generated-catalog check
+mode was stable, and whitespace validation passed. Changed delta specifications
+and archive applicability are unaffected.
+
+**Stage 2 result:** technically and evidentially stable for presentation of
+HA1–HA3. No implementation, plan, roadmap, documentation, governance-integrity,
+or minimum-sufficiency correction remains. Human Acceptance, normal confirmed-
+frame restoration, completion/archive, publication, release, deployment, and
+Item 2 remain pending and are not inferred by this review.

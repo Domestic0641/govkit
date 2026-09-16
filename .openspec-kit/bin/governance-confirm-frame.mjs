@@ -51,7 +51,8 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     const result = frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v1', outcome: judgment.outcome, source: 'agent-judgment', sourceRevision: judgment.sourceRevision, contextDigest: judgment.contextDigest, resultingFrame, contradictions: judgment.contradictions ?? [] });
     if (result.sourceRevision !== expectedRevision) throw Object.assign(new Error('confirmation-source-revision-mismatch'), { code: 'confirmation-source-revision-mismatch' });
     if (!judgment.compatibility) throw Object.assign(new Error('compatibility-reconsideration-required'), { code: 'compatibility-reconsideration-required' });
-    const compatibility = { ...judgment.compatibility, approvedScope: resultingFrame.authority.scope.join('; '), authorizedSequence: resultingFrame.authority.authorizedSequence }; const sessionStatus = judgment.sessionStatus;
+    const projectedScope = resultingFrame.authority.scope.length ? resultingFrame.authority.scope.join('; ') : 'None';
+    const compatibility = { ...judgment.compatibility, approvedScope: projectedScope, authorizedSequence: resultingFrame.authority.authorizedSequence }; const sessionStatus = judgment.sessionStatus;
     const replay = prior.record?.revision === expectedRevision + 1 && JSON.stringify(prior.record.semanticResult) === JSON.stringify(result) && JSON.stringify(prior.record.compatibility) === JSON.stringify(compatibility) && JSON.stringify(prior.record.sessionStatus) === JSON.stringify(sessionStatus);
     if (replay) {
       const renderedHistorical = frameActionContract.render.confirmation({ result: prior.record.semanticResult, observations: prior.record.observations });

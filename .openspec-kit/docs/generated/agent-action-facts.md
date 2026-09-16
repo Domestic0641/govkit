@@ -3,7 +3,30 @@
 
 This catalog supplies observations, not authority or readiness. The base selection is used for every frame confirmation; target-dependent facts are added only when their applicability matches.
 
+## Owner view
+
+Use this table to understand what the agent can observe. A fact can inform qualification, but its value cannot decide authority or readiness.
+
+| Fact | What it tells the agent | How obtained | When refreshed and included | If unavailable | What it cannot decide |
+| --- | --- | --- | --- | --- | --- |
+| `repository.identity` | absolute repository-root path string | git rev-parse --show-toplevel | session-binding; always | unknown | Identifies a repository; it does not establish authority or readiness. |
+| `worktree.identity` | canonical absolute worktree path string | realpath(repository root) | session-binding; always | blocker | Identifies the canonical worktree only. |
+| `git.branch` | branch-name string or null for detached HEAD | git branch --show-current | every-confirmation; always | unknown | Branch identity does not activate a phase. |
+| `git.head` | 40-character lowercase hexadecimal commit ID | git rev-parse HEAD | every-confirmation; always | blocker | Observed HEAD is distinct from the trusted checkpoint. |
+| `git.changes` | array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | every-confirmation; always | blocker | Dirt requires semantic attribution; presence alone proves no authority. |
+| `runtime.codex-paseo` | status plus nullable Codex-thread and Paseo-agent identifiers | CODEX_THREAD_ID and PASEO_AGENT_ID | every-confirmation; always | unsupported | Environment bindings identify only the supported development adapter. |
+| `session.binding` | repository/worktree and nullable Codex-thread/Paseo-agent object | current user, repository, worktree, Codex thread, Paseo agent | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
+| `checkpoint.frame` | qualified absent status or committed UTF-8 snapshot content | git show observed HEAD root governed-frame snapshot | head-bound; always | qualified-absence | File presence associates committed content only; it authenticates no governed event. |
+| `openspec.runtime` | structured OpenSpec version and compatibility status | OpenSpec compatibility preflight | invocation; openspec-target | unknown | Runtime identity does not establish plan quality. |
+| `openspec.health` | structured Doctor health status | OpenSpec Doctor | invocation; openspec-target | blocker | Health does not establish readiness. |
+| `openspec.schema` | selected schema identity and source | OpenSpec schema diagnostics | invocation; openspec-target | conflict | Schema identity does not establish plan quality. |
+| `change.identity` | matching selected change identity and root | Status and Apply Instructions | invocation; openspec-change | conflict | Identity agreement grants no authority. |
+| `plan.artifacts` | ordered structured artifact inventory | Status artifact inventory | invocation; openspec-change | unknown | Artifact presence is structural only. |
+| `plan.progress` | structured total complete remaining tasks and state | Apply task progress | invocation; openspec-change | unknown | Task state is not proof review or acceptance. |
+
 ## Base selection
+
+The agent includes these facts in every frame confirmation:
 
 - `repository.identity`
 - `worktree.identity`
@@ -14,7 +37,9 @@ This catalog supplies observations, not authority or readiness. The base selecti
 - `session.binding`
 - `checkpoint.frame`
 
-## Facts
+## Maintainer details
+
+The fields below connect each owner-visible fact to its implementation and validation contract.
 
 ### `repository.identity`
 
