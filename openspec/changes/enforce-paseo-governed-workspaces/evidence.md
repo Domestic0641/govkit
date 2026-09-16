@@ -294,3 +294,25 @@ Status: `passed` at plan-review checkpoint
 
 Automated Evidence 1-7 are all satisfied. Human Acceptance 1-3 remain prepared
 and unrequested; automated and journey success does not infer acceptance.
+
+## Change Review evidence disposition
+
+Status: `Automated Evidence 1-6 inconclusive for live enforcement; Automated
+Evidence 7 remains supported within tested conditions`.
+
+Isolated Stage 1 directly inspected checkpoint
+`798722cf093209345432b21eacb63496b6de22e1` and found that the live command
+asserts several safety facts and produces operation labels without executing
+or verifying Paseo effects. The existing synthetic fixtures remain valid for
+the pure decision boundary, and the iOS journeys remain valid observations of
+manually orchestrated installed behavior. Neither source proves that the
+delivered command enforces those effects. The earlier `passed` labels for
+Automated Evidence 1-6 are therefore superseded for acceptance readiness until
+remediation adds live-effect fixtures and postcondition checks.
+
+The isolated reviewer ran the focused test family (17 passed), strict OpenSpec
+validation, `git diff --check`, and test-inventory validation. HEAD and
+cleanliness were unchanged, and no reviewer resource was created. The reviewer
+did not rerun the full suite or external journeys; that limitation does not
+alter their recorded results, but acceptance remains blocked by the directly
+observed implementation gap.

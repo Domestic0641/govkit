@@ -152,3 +152,39 @@ its own update and review route.
 - **Route:** Resume Change Execute under the owner's existing execution
   authority. Automated Evidence 7 and final delivery validation remain; Human
   Acceptance 1-3 remain prepared and unrequested.
+
+## Change Review Stage 1: live enforcement is incomplete
+
+- **Baseline and isolation:** Automatic first-delivery review froze
+  `798722cf093209345432b21eacb63496b6de22e1` against `origin/main` at
+  `cd25161674b7541bf38c50a7c3c952388273947f`. Isolated Stage 1 verified the
+  same clean HEAD before and after inspection and created no branch, worktree,
+  Paseo workspace, commit, or other durable resource.
+- **Review Finding 1 — critical:** The live command hard-codes capability,
+  established-branch, and checkpoint facts; identifies only a workspace whose
+  cwd equals the caller's cwd; misses one conflicting occupant; and prints a
+  decision without executing or verifying `branch-off`, `checkout-branch`,
+  provider startup, or archive. The pure planner returns operation labels but
+  performs no effect. This does not satisfy the approved live-enforcement
+  design or governed-work requirements.
+- **Review Finding 2 — high:** Automated Evidence 1-6 overstates live coverage.
+  Existing fixtures primarily supply synthetic facts and assert returned
+  labels. They do not prove target-relative live inventory, resource-invariant
+  internal review, provider effects, archive effects, or postconditions.
+- **Review Finding 3 — high:** Pi's default model failed, while the successful
+  journey used explicit `openai-codex/gpt-5.6-sol`. The delivered adapter does
+  not accept, verify, or pass that model, so its general Pi provider-placement
+  claim can repeat the known failure.
+- **Review Finding 4 — medium:** Human Acceptance 1-3 lack per-label evidence,
+  expected results, and safe alternatives. Human Acceptance 2 also depends on
+  the missing explicit-model Pi contract.
+- **Stage 2 disposition:** `accept` all four findings. Findings 1-3 are
+  implementation and proof defects against already-approved design, not a new
+  outcome or roadmap effect. Finding 4 is an acceptance-packet record defect.
+  Archive applicability remains structurally valid, but acceptance readiness
+  is blocked.
+- **Route:** Change Execute remediation under existing authority, then return
+  to this Change Review. Implement observed target-relative inventory, a
+  supported effect-and-verification boundary, explicit qualified Pi model
+  selection, live-effect fixtures, corrected evidence claims, and complete
+  Human Acceptance packets.
