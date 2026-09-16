@@ -1,6 +1,6 @@
 ## 1. Reconcile the shared contract
 
-- [ ] 1.1 Re-inventory the current `confirm-governed-frame` checkpoint and every shared Governance, Operations, harness, documentation, skill, and accepted-spec path this change will touch; record any semantic overlap and route a required correction before editing.
+- [x] 1.1 Re-inventory the current `confirm-governed-frame` checkpoint and every shared Governance, Operations, harness, documentation, skill, and accepted-spec path this change will touch; record any semantic overlap and route a required correction before editing.
 - [ ] 1.2 Add the canonical conditional workspace-admission contract to the harness workspace standard, activating it only when Paseo is the outer harness, preserving native Codex/Pi adapters, and defining explicit Operations, harness, and lifecycle-consumer ownership plus machine-readable outcomes.
 - [ ] 1.3 Reference the shared contract from Governance, the managed root kernel, Operations, and the governed Git/workspace guide without duplicating the decision algorithm; replace the root repository declaration directly with `Policy: balanced` and add no legacy-policy compatibility.
 
