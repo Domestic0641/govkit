@@ -360,3 +360,44 @@ records retain the owner decision and prior waiver.
   `git diff --check` passed.
 - **Disposition:** The wording correction is stable and acceptance-ready.
   Human Acceptance 1-3 remain undecided; no acceptance is inferred.
+
+## External Change Review Stage 1 return: qualified comparison base required
+
+- **Source and baseline:** Owner-supplied external Stage 1 correction handoff
+  for checkpoint `1468d892debe24da30a2d57eec979d2d3efa6671` on
+  `change/enforce-paseo-governed-workspaces`, with qualified comparison ref
+  `origin/main` and original base checkpoint
+  `cd25161674b7541bf38c50a7c3c952388273947f`. Local Preflight verified the
+  same clean branch and checkpoint in the canonical Paseo workspace.
+- **CR-4 — `accept`; blocking protected-plan correction:** Branch and
+  checkpoint identity do not establish the comparison base used to present a
+  governed change. Paseo showed only the four-commit correction range from
+  `07720a45822562fc78301cf3694d2e6431d5903c` to the reviewed tip and reported
+  zero commits, while the authoritative Git comparison from `origin/main`
+  contains 22 commits, 35 changed files, and `+2552 / -7`. The approved plan
+  does not yet carry a distinct qualified comparison-base input through
+  initiation, reconstruction, admission, review, and cumulative evidence.
+- **Disposition and boundary:** This is a bounded correction within the same
+  outcome and has `no roadmap change`. Change Update must add the explicit
+  `--comparison-base <ref>` input to the existing thin helper and shared rule,
+  use the already-qualified independent or prerequisite base, and derive both
+  cumulative file and commit evidence from one computed merge-base SHA. A
+  same-named remote topic branch, tracking configuration, `pushRemote`, or
+  earlier topic checkpoint must not become the comparison base.
+- **Minimum-sufficiency constraints:** Do not fork, privately build, install,
+  or mutate Paseo; edit undocumented Paseo metadata; rename or rewrite the
+  governed branch; delete or force-update the remote topic branch; add a
+  registry, controller, or durable state store; or make a future Paseo release
+  a prerequisite. Existing correct workspaces remain usable. A misleading or
+  unverifiable Paseo Changes/Commits panel is unverified presentation evidence,
+  not failed Git/workspace admission, unless a lifecycle decision relies on it.
+- **Required route:** Acceptance readiness is withdrawn. Route Change Review
+  -> Change Update -> Plan Review -> Change Execute -> this originating Change
+  Review. Plan Review must challenge minimum sufficiency; execution must extend
+  the existing helper and `governed-publication-policy` family only as needed.
+  Human Acceptance remains closed until the originating review verifies the
+  corrected cumulative comparison.
+- **Source preservation:** These canonical records retain the handoff's
+  material finding, exact evidence, exclusions, upstream limitation,
+  correction boundary, regression obligations, and return route. A separate
+  packet copy would add no useful reconstructability and is not retained.
