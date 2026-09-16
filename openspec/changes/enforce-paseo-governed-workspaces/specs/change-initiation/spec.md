@@ -1,0 +1,47 @@
+## MODIFIED Requirements
+
+### Requirement: New-change initiation uses two-stage runtime admission
+
+Change Initiate MUST run a bootstrap-safe exact-version preflight before creating a not-yet-existing change. That admission MUST validate the global OpenSpec executable, exact required version, repository health, required commands, selected schema contracts, and unused proposed name without calling change Status, artifact Instructions, or another operation that requires the change to exist.
+
+After bootstrap admission succeeds and before the scaffold is created, Change Initiate SHALL establish the one governed branch and Paseo workspace through the shared workspace-admission rule. It MUST then create the initial scaffold inside that workspace and run ordinary change-specific exact-version preflight immediately, before writing proposal, specs, design, tasks, or other planning artifacts. Bootstrap admission MUST NOT replace or weaken the normal preflight for an existing change.
+
+#### Scenario: New change does not exist yet
+- **WHEN** Change Initiate targets an unused valid change name
+- **THEN** bootstrap admission checks the exact runtime and schema contract without calling Status for that name
+
+#### Scenario: Bootstrap admission succeeds
+- **WHEN** all bootstrap checks pass for a not-yet-created change
+- **THEN** Change Initiate may establish only the qualified governed branch and workspace, creates the initial scaffold there, and then runs ordinary change-specific preflight
+
+#### Scenario: Bootstrap admission fails
+- **WHEN** the runtime version, repository health, required commands, or schema contract fails bootstrap admission
+- **THEN** Change Initiate stops without creating a branch, workspace, or change scaffold
+
+#### Scenario: Ordinary preflight fails after scaffolding
+- **WHEN** the scaffold exists in the governed workspace but ordinary change-specific preflight fails
+- **THEN** Change Initiate stops before planning-artifact mutation and reports the exact retained branch, workspace, scaffold, and failure
+
+#### Scenario: Upstream scaffold rejects the proposed name
+- **WHEN** bootstrap admission and workspace creation pass but `openspec new change` rejects the proposed name
+- **THEN** Change Initiate reports the upstream diagnostic and retains or safely releases only its exactly owned empty workspace state without artifact mutation or an unauthorized renamed retry
+
+### Requirement: Change Initiate binds the governed branch
+
+After bootstrap admission and before scaffold creation or the first protected plan write, Change Initiate SHALL invoke Operations and the shared harness rule to create or explicitly adopt exactly one governed branch and Paseo-owned workspace from the fetched published default-branch checkpoint. It SHALL use the deterministic `change/<change-name>` branch name, preserve binding facts in the proposal and handoff, and keep the first plan and presiding Plan Review on that branch and workspace. It SHALL NOT create a nested worktree, adopt an unrelated tool branch implicitly, leave Local on the change branch, publish without applicable authority, or authorize implementation.
+
+#### Scenario: New initiation starts from verified default branch
+- **WHEN** a new eligible change has no governed branch or matching workspace and branch creation is within exact initiation authority
+- **THEN** Change Initiate creates `change/<change-name>` through Paseo branch-off semantics from the fetched `origin/<default>` checkpoint, starts the selected Codex or Pi provider there, and creates no scaffold in Local
+
+#### Scenario: Initiation begins in Local
+- **WHEN** the current Paseo workspace is the repository Local checkout on the qualified default branch
+- **THEN** Change Initiate performs only read-only qualification there and automatically continues planning in the newly created governed workspace
+
+#### Scenario: Initiation begins in a harness workspace
+- **WHEN** the harness has already placed the session in a worktree
+- **THEN** Change Initiate inspects and either explicitly adopts the one exact eligible workspace or starts a replacement agent in the established canonical workspace without creating a second lineage
+
+#### Scenario: First Plan Review begins
+- **WHEN** Initiate freezes and checkpoints the complete first plan
+- **THEN** the Plan Review handoff names the same governed branch, trusted base, current tip, Paseo workspace, and presiding agent placement without creating a review branch or reviewer checkout

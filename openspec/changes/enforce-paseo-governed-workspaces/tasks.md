@@ -1,0 +1,51 @@
+## 1. Reconcile the shared contract
+
+- [ ] 1.1 Re-inventory the current `confirm-governed-frame` checkpoint and every shared Governance, Operations, harness, documentation, skill, and accepted-spec path this change will touch; record any semantic overlap and route a required correction before editing.
+- [ ] 1.2 Add the canonical workspace-admission contract to the harness workspace standard, with explicit Operations, harness, and lifecycle-consumer ownership plus machine-readable admission outcomes.
+- [ ] 1.3 Reference the shared contract from Governance, the managed root kernel, Operations, and the governed Git/workspace guide without duplicating the decision algorithm.
+
+## 2. Build deterministic admission
+
+- [ ] 2.1 Add a distributable Node library and command that inventories live Git, OpenSpec, Paseo project/workspace, occupancy, cleanliness, publication, provider, and installed-version facts without persistent state.
+- [ ] 2.2 Implement deterministic `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, and `blocked` decisions, including exact ambiguity and recovery diagnostics.
+- [ ] 2.3 Add isolated repository and command-runner fixtures covering Local on the default branch, exact workspace reuse, missing workspace, duplicate/dirty/divergent/occupied state, missing lineage, unsupported versions, and command-only rebinding refusal; satisfy Automated Evidence 1.
+
+## 3. Correct Change Initiate ordering
+
+- [ ] 3.1 Update Change Initiate so bootstrap preflight is followed by fetched-base qualification and Paseo `branch-off` workspace creation before any OpenSpec scaffold or protected planning write.
+- [ ] 3.2 Start the selected Codex or Pi provider in the new workspace, create the scaffold there, run ordinary exact-version preflight, and retain/report exact owned state on failure.
+- [ ] 3.3 Persist repository, trusted base, branch, checkpoint, Paseo project/workspace, worktree, and provider binding facts in the proposal and handoff while keeping Local attached to the default branch.
+- [ ] 3.4 Add focused initiation tests proving ordering, deterministic naming, no Local scaffold, no duplicate lineage, and failure retention; satisfy Automated Evidence 2.
+
+## 4. Reuse workspaces across existing-change consumers
+
+- [ ] 4.1 Update Change Update and Change Execute to consume shared admission, reuse one existing workspace, and use Paseo `checkout-branch` only when the qualified established branch lacks a workspace.
+- [ ] 4.2 Update presiding Plan Review, presiding Change Review, and Change Complete to consume the same workspace identity and reject phase-specific branches or workspaces.
+- [ ] 4.3 Implement bounded replacement-agent handoffs for Codex and Pi, verify actual startup directory and governed frame in the replacement, and stop target work in the old process.
+- [ ] 4.4 Add focused reuse and placement tests covering both providers, wrong-place entry, missing-workspace reconstruction, and no `cd`/`git -C` approximation; satisfy Automated Evidence 3 and Automated Evidence 4.
+
+## 5. Keep independent review checkout-free
+
+- [ ] 5.1 Update Plan Review and Change Review isolation contracts and skills so Stage 1 receives an exact verified published checkpoint and frozen packet as a remote read-only source and creates no checkout, branch, worktree, or Paseo workspace.
+- [ ] 5.2 Add publication/access verification and a fail-closed blocker when the remote checkpoint is unavailable, while keeping all findings, decisions, corrections, and records with the presiding canonical workspace.
+- [ ] 5.3 Add tests that inspect reviewer dispatch and resource inventory before and after isolated review; satisfy Automated Evidence 5.
+
+## 6. Retire completed Paseo workspaces safely
+
+- [ ] 6.1 Extend Change Complete to verify integration, publication, cleanliness, recovery, occupancy, shared-reference, terminal, service, lock, and Git-operation guards before requesting Paseo archive.
+- [ ] 6.2 Verify inactive state and Paseo-owned worktree release after archive; otherwise retain the exact workspace with resource, retry predicate, and recovery owner, and never delete its directory directly.
+- [ ] 6.3 Add archive, active-resource, shared-reference, failure-retention, Local-branch, and history-without-authority tests; satisfy Automated Evidence 6.
+
+## 7. Distribute and document one workflow
+
+- [ ] 7.1 Update the installed-user Git/workspace guide and README with the Local/new-worktree/existing-branch choices, automatic provider placement, roadmap and read-only exceptions, remote independent review, and completion archive behavior.
+- [ ] 7.2 Update source and distributable lifecycle skills, accepted specs, command reference, payload manifest, and managed-block/generated-copy checks so every consumer references the same rule.
+- [ ] 7.3 Run documentation link, protected-meaning, distribution-boundary, executable-mode, installed-copy, and exact-version checks; satisfy Automated Evidence 7.
+
+## 8. Resolve improvements and prove acceptance
+
+- [ ] 8.1 Verify the two adopted improvement packets remain intact at their dated archive paths with dispositions linked to this change, and verify `enforce-change-origins-and-preserve-workspaces-on-cleanup` remains active with its remaining scope explicit.
+- [ ] 8.2 Run the focused suites, full repository suite, strict OpenSpec validation, exact-version preflight, and diff/secret checks; record commands, versions, checkpoints, and labeled Automated Evidence 1–7 results.
+- [ ] 8.3 Run the real disposable Codex-through-Paseo journey, preserve its exact observations, clean its disposable resources through supported owners, and prepare the Human Acceptance 1 prompt without requesting or recording acceptance.
+- [ ] 8.4 Run the real disposable Pi-through-Paseo journey, preserve its exact observations, clean its disposable resources through supported owners, and prepare the Human Acceptance 2 prompt without requesting or recording acceptance.
+- [ ] 8.5 Run the completion/history journey, preserve archive and worktree-release observations, clean disposable resources through supported owners, and prepare the Human Acceptance 3 prompt without requesting or recording acceptance; leave a failed or unavailable real-provider journey blocking delivery.
