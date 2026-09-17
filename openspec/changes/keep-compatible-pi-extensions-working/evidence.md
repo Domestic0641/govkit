@@ -181,14 +181,19 @@ conversation before it was treated as ready.
   created no roadmap mutation.
 - **Review baseline:** Stable Plan-Reviewed plan at
   `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197`.
-- **Delivery checkpoint:** `20b476d3a099d73ed54be65920618fe4183ae420`, tree
-  `820d97ec66a1419be78a342c9af699199a0e3017`, parent
-  `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197`.
+- **Delivery checkpoint:** `0fe6e92def761df671a4da9398a1e3b17fc53dec`, tree
+  `3a304565dc7eca88491bb5f8088d361ee68ba665`, parent
+  `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197`. The earlier
+  `20b476d3a099d73ed54be65920618fe4183ae420` (tree
+  `820d97ec66a1419be78a342c9af699199a0e3017`) was this run's pre-amend draft
+  and is superseded; its only difference from the tip is the added Change
+  Review Preflight section in this file.
 - **Bound branch and workspace:**
   `change/keep-compatible-pi-extensions-working` in
   `/home/ubuntu/Dev/openspec-governance-kit`, clean at Preflight. `origin`
-  currently resolves the branch to `31ccdbc2…`, so the delivery tip is
-  unpublished and amendment-safe.
+  resolves the branch to `0fe6e92…`, which is the delivery tip, so the delivery
+  commit is published and amendment-unsafe. Review records are checkpointed as
+  one explicitly linked successor instead of amending it.
 - **Changed paths:** `.openspec-kit/config/pi-isolated-review-protocol.json`;
   `.openspec-kit/pi/package/extensions/index.ts`;
   `.openspec-kit/bin/pi-compatibility-preflight.mjs`;
@@ -236,16 +241,108 @@ conversation before it was treated as ready.
   the closest safe real-use evidence. The Plan Review record's named successor
   hash differs from the actual reviewed-plan tip (findings.md,
   `EXEC-FINDING-001`). No acceptance is inferred.
-- **Stage 1:** Pending one owner decision—no isolated Stage 1 reviewer
-  model/reasoning pair is recorded in the controlling plan or owner direction.
-  Per the isolated-agent profile standard, dispatch is stopped before packet
-  freeze until the owner selects one supported pair (or chooses another
-  eligible Stage 1 route).
+- **Stage 1:** Owner-operated external advisory Stage 1 under Operations'
+  external-advisory procedure; no internally isolated OSGK reviewer was
+  dispatched. Preflight, coverage and rigor, Stage 2, records, corrections,
+  acceptance, and checkpointing remain with this governing review.
 
-## Pending review inputs
+## External Stage 1 source and result
 
-- Plan Review record names `ffec5f9961dc91c07472ae92d8ab9f6b7aa8d0d9` as the
-  consolidated successor while the actual reviewed-plan tip is
-  `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197`; both are children of the
-  externally reviewed `31ccdbc2…`, and the plan artifacts are identical apart
-  from the review record itself. See `findings.md`.
+- **Source:** Owner-operated external advisory agent under Operations'
+  external-advisory procedure. The returned packet names Change Review Stage
+  1, this repository, this change, and inspected checkpoint `0fe6e92…`. It
+  claims read-only advisory work only and records no repository or user-scoped
+  Pi mutation.
+- **Applicability check:** `git rev-parse HEAD` and `git ls-remote origin`
+  both resolve to `0fe6e92def761df671a4da9398a1e3b17fc53dec`, whose parent is
+  the reviewed plan base `1cbc3ccc…`. The packet's core findings were
+  independently reconfirmed against the delta, the accepted specification, the
+  runtime source, and Git object data.
+- **Source-preservation decision:** the owning records preserve each material
+  finding, its evidence basis, the bounded remedy, affected surfaces, the
+  minimum-sufficiency conclusion, and the limitation that Pi was not launched
+  externally. The packet remains advisory and grants no lifecycle, mutation,
+  stability, acceptance, or implementation authority.
+
+## Local diagnostics and validation
+
+- OpenSpec `1.8.0`; `status --change keep-compatible-pi-extensions-working
+  --json` reports `isPlanningComplete: true` and `isComplete: true`.
+- `instructions apply --change … --json` reports `25/25` complete, `0`
+  remaining.
+- `show --deltas-only` reports four delta operations across
+  `distribution-boundary`, `openspec-runtime-integration`, and
+  `release-readiness`.
+- `validate --strict` passes; `git diff --check` passes.
+
+## Change Review Stage 2 assessment
+
+### CR-S1-001 — distribution-boundary delta weakens the fail-closed scenario
+
+- **Disposition:** Accept — blocking now. **Response class:** plan correction.
+- **Reason:** the delta's `Pi plugin is absent or incompatible` scenario says
+  governed review "fails closed or recommends explicit installation", while
+  the accepted requirement and the delta's own "fail-closed interface" text
+  require that review fails closed. Archiving the delta as written would
+  replace the accepted consequence. The runtime is not defective.
+- **Route:** Change Update -> Plan Review -> Change Execute -> this Change
+  Review.
+
+### EXEC-FINDING-001 — plan-review record identity
+
+- **Disposition:** Accept — record correction; no delivery-behavior defect.
+  Confirmed: `plan-review.md` names `ffec5f99…` as the consolidated successor
+  while the reviewed plan base is `1cbc3ccc…`; both are children of `31ccdbc2…`
+  and their trees differ only in `plan-review.md`. `ffec5f99…` has no ref and
+  is not on `origin`.
+- **Route:** include the `plan-review.md` record correction in the Change
+  Update correction packet.
+
+### CR-RECORD-001 — Change Review Preflight recorded the superseded delivery draft
+
+- **Disposition:** Accept — local correction under Change Review's record
+  authority; corrected above.
+- Confirmed: the delivery tip is `0fe6e92…` (parent `1cbc3ccc…`), and `origin`
+  resolves the branch to `0fe6e92…`. `20b476d3…` was the pre-amend draft.
+
+### CR-S1-NB-001 — stale Stage 1 model list
+
+- **Disposition:** Defer — no change to this change. **Response class:** no
+  change (nonblocking).
+- `.openspec-kit/docs/openspec-integration.md` still says Pi Stage 1 accepts
+  only "Luna/Terra/Sol", while the canonical profile standard supports Luna,
+  Terra, Sol, and Astra (sixteen combinations). The text is pre-existing at the
+  reviewed plan base and is outside this change's Pi-compatibility guidance
+  scope; a one-line correction belongs to a separate documentation route and
+  must not expand this change.
+
+## Archive-applicability result
+
+- `openspec-runtime-integration`: applicable; retained scenarios are present
+  and the reviewed contradictions are corrected.
+- `release-readiness`: applicable; a stale recommendation or generation
+  disagreement fails without forbidding a compatible retained generation.
+- `distribution-boundary`: not archive-ready as delivered; the accepted
+  fail-closed consequence is weakened (`CR-S1-001`).
+- Strict validation passing does not substitute for this semantic comparison.
+
+## Owner decision required
+
+One exact decision remains: confirm this correction packet and authorize the
+sequence Change Update -> Plan Review -> Change Execute -> Change Review for:
+
+1. `specs/distribution-boundary/spec.md` — restore the fail-closed consequence
+   in scenario `Pi plugin is absent or incompatible` (CR-S1-001).
+2. `plan-review.md` — correct the named consolidated successor to `1cbc3ccc…`
+   (EXEC-FINDING-001).
+
+Preserved without change: the accepted three requirement owners; the
+compatibility-generation and `installSpec` model; the runtime fail-closed
+equality guard; every user-global non-mutation rule; the standalone roadmap
+relationship; all four Automated Evidence claims; and Human Acceptance 1.
+
+## Resolved review inputs
+
+- The plan-review successor identity discrepancy is confirmed and dispositioned
+  as `EXEC-FINDING-001`; its correction routes through the authorized Change
+  Update packet. See `findings.md`.
