@@ -28,7 +28,7 @@ After bootstrap admission succeeds and before the scaffold is created, Paseo-hos
 
 ### Requirement: Change Initiate binds the governed branch
 
-After bootstrap admission and before scaffold creation or the first protected plan write, Change Initiate SHALL invoke Operations and the active harness rule to create or explicitly adopt exactly one governed branch. It SHALL separately record the qualified comparison ref. An independent change SHALL use the fetched published default ref and checkpoint as both its branch creation base and comparison base. A change with a qualified predecessor or dependency SHALL use the exact trusted prerequisite ref and checkpoint for both roles and SHALL publish it first only when publication is separately authorized and required. When Paseo is the active outer harness, Change Initiate SHALL create or adopt exactly one Paseo-owned workspace. It SHALL use the deterministic `change/<change-name>` branch name, preserve comparison-base and binding facts in the proposal and handoff, and keep the first plan and presiding Plan Review on that branch and, when applicable, workspace. It SHALL NOT create a nested worktree, adopt an unrelated tool branch implicitly, leave Local on the change branch during Paseo-hosted work, infer the comparison base from a remote topic branch or tracking configuration, publish without applicable authority, or authorize implementation.
+After bootstrap admission and before scaffold creation or the first protected plan write, Change Initiate SHALL invoke Operations and the active harness rule to create or explicitly adopt exactly one governed branch. It SHALL separately record the qualified comparison ref. An independent change SHALL use the fetched published default ref and checkpoint as both its branch creation base and comparison base. A change with a qualified predecessor or dependency SHALL use the exact trusted prerequisite ref and checkpoint for both roles and SHALL publish it first only when publication is separately authorized and required. When Paseo is the active outer harness, Change Initiate SHALL create or adopt exactly one Paseo-owned workspace. When OSGK supplies the governed workspace and branch identity, Change Initiate SHALL separate Paseo workspace creation from provider launch: it SHALL create the workspace without first-agent naming context, verify the resulting exact branch, checkpoint, qualified-base relationship, cleanliness and workspace identity, and only then start the selected provider in that existing workspace and deliver the governed handoff. It SHALL NOT delegate the governed identity to Paseo metadata generation. It SHALL use the deterministic `change/<change-name>` branch name, preserve comparison-base and binding facts in the proposal and handoff, and keep the first plan and presiding Plan Review on that branch and, when applicable, workspace. It SHALL NOT create a nested worktree, adopt an unrelated tool branch implicitly, leave Local on the change branch during Paseo-hosted work, infer the comparison base from a remote topic branch or tracking configuration, publish without applicable authority, or authorize implementation.
 
 #### Scenario: New initiation starts from verified default branch
 - **WHEN** an independent new eligible change has no governed branch or matching workspace, Paseo is the outer harness, and branch creation is within exact initiation authority
@@ -49,3 +49,15 @@ After bootstrap admission and before scaffold creation or the first protected pl
 #### Scenario: First Plan Review begins
 - **WHEN** Initiate freezes and checkpoints the complete first plan
 - **THEN** the Plan Review handoff names the same governed branch, trusted base, current tip, Paseo workspace, and presiding agent placement without creating a review branch or reviewer checkout
+
+#### Scenario: OSGK-supplied identity is not auto-named
+- **WHEN** Change Initiate has qualified the deterministic governed branch, workspace identity and base and Paseo is the active outer harness
+- **THEN** it creates the Paseo workspace without first-agent naming context, verifies that the created workspace retains exactly those governed identities, and only then starts the selected provider in that existing workspace and supplies the governed handoff
+
+#### Scenario: Identity changes before provider launch
+- **WHEN** the created workspace does not retain the exact qualified branch, workspace, checkpoint or base identity
+- **THEN** initiation stops before scaffold or protected planning mutation and reports the observed identity without renaming, recreating or retrying implicitly
+
+#### Scenario: Unexpected metadata-generation side effect
+- **WHEN** the qualified OSGK creation sequence still causes Paseo to invoke automatic branch or workspace naming
+- **THEN** the workflow preserves that observation and stops the affected delivery or proof rather than changing user provider configuration or Paseo internals

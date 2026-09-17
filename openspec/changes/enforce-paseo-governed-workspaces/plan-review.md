@@ -638,3 +638,58 @@
 - **Stage 2:** `stable`. The corrected plan is complete, preserves the original
   workspace and comparison-base safeguards, has no roadmap effect, and is
   authorized for bounded execution followed by the originating Change Review.
+
+## Identity-protection bounded Plan Review
+
+- **Entry and preflight:** Automatic return from Change Update checkpoint
+  `6529b13cba3b99be918fa9a56270afec76f6e895`. The governed branch, canonical
+  Paseo workspace, OpenSpec root, schema-reported artifacts, task ledger, and
+  action context matched. Live admission returned `admitted-here` with no
+  warning and a clean worktree. OpenSpec `1.8.0` reports a complete plan,
+  `isPlanningComplete: true`, four completed artifacts, eight delta operations,
+  and 42 ledger units (37 complete, 5 pending). `skip_specs` remains absent
+  because accepted behavior changes.
+- **Coverage and rigor:** `bounded` and Verification. The correction adds one
+  narrow rule and its proof to an already reviewed outcome, so
+  context-integrated Stage 1 is proportionate and no isolated reviewer is
+  dispatched.
+- **Complete-plan readiness:** The proposal, seven delta-specification files,
+  design, and task ledger remain complete and coherent. The Evidence and
+  Acceptance Plan keeps sequential `Automated Evidence 1-8` and
+  `Human Acceptance 1-3` labels. Archive applicability preserves every
+  accepted scenario in the modified `change-initiation` requirement (three
+  accepted scenarios retained, five added) and adds behavior to the existing
+  `governed-work` requirement without replacing accepted meaning.
+- **Minimum sufficiency:** The plan adopts the smallest complete correction:
+  create the workspace with the OSGK-supplied identity and no first-agent
+  naming context, verify the exact identity and postconditions, then start the
+  provider and deliver the governed handoff. It keeps Paseo's workspace
+  lifecycle and OSGK's governance ownership. It adds no Paseo fork or custom
+  build, no global metadata manager, no provider or credential manipulation,
+  no OpenRouter-specific subsystem, no dummy agent, no architecture-wide
+  workspace-mode switch, no naming registry, and no generalized interception
+  of Paseo model calls.
+- **Plan writing:** `design.md` now states the explicit Step A-E sequence plus
+  the missing-workspace, existing-workspace, and failure behavior. `proposal.md`
+  states the outcome and the metadata boundary and extends Automated Evidence 2
+  and 4. `tasks.md` adds creation sequencing, postcondition, provider launch,
+  canonical documentation, and proof units. `change-initiation` adds the
+  identity/no-naming/verify-before-launch rule and three scenarios;
+  `governed-work` carries the shared behavior rule. Change Update rewrote the
+  revised decision text in-context, simplifying wording while retaining every
+  condition, exclusion, and stop.
+- **Documentation review:** The Documentation Plan names the canonical harness
+  statement and the owner-facing lineage explanation, and task 7.4 delivers
+  them. The plan does not require the owner to change Host or Metadata
+  settings, and it adds no configuration instruction.
+- **Evidence and acceptance preview:** Automated Evidence 1, 3, 5, 6, 7, and 8
+  remain planned against unchanged behavior. Automated Evidence 2 now also
+  proves create/verify/launch ordering, absent naming inputs, identity-mismatch
+  blocking, reconstruction ordering, and no global configuration or
+  architecture mutation. Automated Evidence 4 adds one bounded installed-Paseo
+  observation that must show no branch/workspace naming event and no identity
+  change. Human Acceptance 1-3 remain the same owner-facing journeys and are
+  not requested here.
+- **Stage 2:** `stable`; no new finding, plan defect, roadmap effect, or owner
+  decision. The corrected plan is complete and coherent. Change Execute still
+  requires separately qualified execution authority; this review grants none.

@@ -28,6 +28,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 - Closing the broader native-harness, arbitrary-origin, or general restoration scope in [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md).
 - Moving independent read-only reviewers into local workspaces.
 - Forking or privately modifying Paseo, editing undocumented Paseo metadata, renaming or rewriting the governed branch, or adding a persistent comparison-base registry or controller.
+- Disabling Paseo metadata generation globally, altering the owner's configured providers or credentials, or governing metadata generation outside OSGK-managed workspace creation.
 
 ## Decisions
 
@@ -47,17 +48,33 @@ Read-only questions, feedback assessment, qualification, and independent remote 
 
 Alternative: require Local to equal `origin/main` continuously. Rejected because legitimate roadmap commits can exist before publication. Alternative: permit Local to follow the latest active change. Rejected because it makes the UI's Local choice nondeterministic and occupies the change branch outside Paseo ownership.
 
-### 3. Change Initiate performs creation before scaffolding
+### 3. Change Initiate creates the OSGK-supplied workspace before provider launch and scaffolding
 
-After bootstrap preflight validates the unused name and exact OpenSpec contract, Paseo-hosted initiation resolves either the fetched published default checkpoint for an independent change or the exact qualified trusted prerequisite checkpoint for a dependent change, asks Paseo to create exactly one workspace with `branch-off --base <qualified-checkpoint>`, and starts the selected provider there. Only the replacement process creates the OpenSpec scaffold and runs ordinary preflight before proposal mutation. Native Codex and Pi initiation continue through their existing adapters when Paseo is not the outer harness.
+After bootstrap preflight validates the unused name and exact OpenSpec contract, Paseo-hosted initiation qualifies the governed identity and then follows one explicit sequence. Native Codex and Pi initiation continue through their existing adapters when Paseo is not the outer harness.
 
-The proposal and handoff record the repository, remote base checkpoint, deterministic branch, Paseo project/workspace ID, worktree path, provider, and current tip. If provider startup or ordinary preflight fails, the owned empty/scaffold-only state is retained and reported; it is not silently renamed or recreated.
+**Step A - qualify identity.** Resolve the repository, the qualified base (the fetched published default ref for an independent change or the exact trusted prerequisite ref for a dependent change), the deterministic branch `change/<change-name>`, the deterministic workspace slug and title, the provider, and the exact required Paseo compatibility contract.
 
-Alternative: scaffold in Local and move later. Rejected because the first protected write would occur in the wrong checkout. Alternative: create a Git worktree directly and register it afterward. Rejected because Paseo would not own the workspace lifecycle.
+**Step B - create the workspace only.** Ask Paseo to create exactly one workspace with `branch-off --base <qualified-checkpoint>`. The request must not carry the governed handoff as a first-agent context, a `nameContext`, prompt-derived branch-naming context, or any prompt or attachment whose only purpose is to let Paseo auto-name the workspace. Keep only the information Paseo needs for creation itself: the deterministic branch, slug/title, and qualified base.
+
+**Step C - verify creation postconditions.** Before starting the provider, confirm that the returned workspace is the newly selected exact workspace and that its worktree path is within the expected Paseo-owned location. Confirm that the branch is exactly `change/<change-name>` and has not been renamed, that the required checkpoint and qualified-base relationship match the qualified creation result, and that the worktree is clean except for explicitly planned bootstrap state. Confirm that no duplicate governed lineage or workspace exists. The already reviewed independent comparison-base verification supplies the base check rather than a second mechanism.
+
+**Step D - launch the provider separately.** Only after Step C passes, start or resume the selected provider against the existing verified workspace ID and supply the real OSGK continuation or handoff at that point. The launch must not request another new workspace, worktree, or branch.
+
+**Step E - reverify admission.** The new or replacement provider reverifies the canonical workspace, branch, and checkpoint before any scaffold or protected plan mutation. Only the provider process creates the OpenSpec scaffold and runs ordinary preflight before proposal mutation.
+
+The proposal and handoff record the repository, remote base checkpoint, deterministic branch, Paseo project/workspace ID, worktree path, provider, and current tip. If creation verification, provider startup, or ordinary preflight fails, the owned empty/scaffold-only state is retained and reported; it is not silently renamed or recreated.
+
+Missing-workspace reconstruction applies the same separation: when an existing governed branch lacks its Paseo workspace, create or reconstruct the workspace, verify its identity and required checkpoint/comparison relationship, and then start the provider in that existing workspace. Do not combine reconstruction with prompt-bearing provider creation in a way that reactivates auto-naming. `checkout-branch` semantics change only as the comparison-base correction already requires.
+
+When the canonical workspace already exists, create nothing merely to suppress naming. Start or resume the provider in that existing workspace under the existing exact-agent and postcondition rules.
+
+Failure behavior: if the installed supported Paseo version still invokes branch/workspace structured-generation naming or changes the OSGK-supplied identity after creation and provider launch are separated as specified, preserve the observation and return through Plan Review and Change Update. Do not silently disable providers, alter user credentials or configuration, modify Paseo internals, retry through another workspace mode, or invent a naming controller. Execution receives one bounded conformance observation; it does not receive authority to keep redesigning around Paseo.
+
+Alternative: scaffold in Local and move later. Rejected because the first protected write would occur in the wrong checkout. Alternative: create a Git worktree directly and register it afterward. Rejected because Paseo would not own the workspace lifecycle. Alternative: supply the governed handoff as first-agent context during workspace creation. Rejected because it delegates OSGK's deterministic identity to Paseo metadata generation and can spend owner-funded provider credits on a replacement name.
 
 ### 4. Existing changes use exact branch checkout, never branch-off
 
-For Update, Execute, presiding Plan Review, presiding Change Review, and Complete, admission first resolves the qualified established branch and required checkpoint. If exactly one matching Paseo workspace exists, it is reused. If the workspace is missing but the unambiguous branch exists and its required checkpoint is available, Paseo uses `checkout-branch`. It never branches again from `main` for an established change.
+For Update, Execute, presiding Plan Review, presiding Change Review, and Complete, admission first resolves the qualified established branch and required checkpoint. If exactly one matching Paseo workspace exists, it is reused. If the workspace is missing but the unambiguous branch exists and its required checkpoint is available, Paseo uses `checkout-branch`. It never branches again from `main` for an established change. Missing-workspace reconstruction follows decision 3's create -> verify -> launch separation: create the workspace with `checkout-branch`, verify its identity and required checkpoint/comparison relationship, and only then start the provider in that existing workspace.
 
 Dirty, divergent, multiply registered, unexpectedly detached, or unpublished-unavailable state returns `blocked` with the exact evidence and recovery decision. Missing lineage in a later phase does not authorize reconstruction from the default branch.
 
@@ -65,7 +82,7 @@ Alternative: always create a fresh worktree for a new session. Rejected because 
 
 ### 5. Wrong-place sessions are replaced, not rebound
 
-Once an action is authorized and an exact destination is known, the Paseo adapter starts or resumes the selected Codex or Pi provider with the canonical worktree as its startup directory. Before implementation finalizes this transition, one bounded installed-version smoke observation must prove that the replacement can be created in the other workspace, opened as a visible destination-workspace tab in the active client, used normally by the owner, and kept in the verified repository, branch, and checkpoint while the old process performs no target work. The first observation uses iOS `0.8.0` with CLI and daemon `0.8.0`; Desktop is qualified separately later. Each observation permits no retry or workaround. If one fails or its installed CLI, daemon, and client contract is incompatible, delivery stops, preserves the exact observation, and returns through Plan Review and Change Update to select the smallest supported unambiguous transition; execution does not invent a session router or change the contract itself.
+Once an action is authorized and an exact destination is known, the Paseo adapter starts or resumes the selected Codex or Pi provider with the canonical worktree as its startup directory. When the canonical workspace already exists, replacement creates no new workspace; it starts or resumes the provider in that existing workspace. Before implementation finalizes this transition, one bounded installed-version smoke observation must prove that the replacement can be created in the other workspace, opened as a visible destination-workspace tab in the active client, used normally by the owner, and kept in the verified repository, branch, and checkpoint while the old process performs no target work. The first observation uses iOS `0.8.0` with CLI and daemon `0.8.0`; Desktop is qualified separately later. Each observation permits no retry or workaround. If one fails or its installed CLI, daemon, and client contract is incompatible, delivery stops, preserves the exact observation, and returns through Plan Review and Change Update to select the smallest supported unambiguous transition; execution does not invent a session router or change the contract itself.
 
 `cd`, `git -C`, shell working-directory mutation, or claims based only on a prompt path cannot establish session ownership. These commands remain valid inside an already admitted process for ordinary subordinate operations.
 
@@ -158,9 +175,9 @@ Rollback reverts the consumer and helper changes together and restores the prior
 
 ## Documentation Plan
 
-- Revise `.openspec-kit/standards/harness-workspaces.md` as the canonical admission and provider-placement contract.
+- Revise `.openspec-kit/standards/harness-workspaces.md` as the canonical admission and provider-placement contract. State that when OSGK supplies the governed branch/workspace identity, the workspace is established without first-agent auto-naming context, the resulting identity is verified, and only then is the provider started in that existing workspace with the governed handoff; OSGK-owned identity is not delegated to harness metadata generation.
 - Revise `.openspec-kit/standards/operations-and-handoffs.md` for the Git fact boundary and admission handoff.
-- Revise `.openspec-kit/docs/governed-git-lineage.md` with owner-facing Local/new-worktree/existing-branch guidance, conditional Paseo behavior, native-route preservation, internal versus external review, and guarded archive.
+- Revise `.openspec-kit/docs/governed-git-lineage.md` with owner-facing Local/new-worktree/existing-branch guidance, conditional Paseo behavior, native-route preservation, internal versus external review, and guarded archive. Explain plainly that OSGK chooses the governed branch/workspace name, Paseo hosts it rather than choosing a replacement, and workspace placement completes before the governed agent prompt is delivered.
 - Replace the stale root repository declaration with `Policy: balanced` directly; add no compatibility or migration machinery for `publish-on-reliance`.
 - Update `docs/testing.md` only if extending `governed-publication-policy` materially changes its recorded purpose, risk, apparatus, trigger, limitation, or reconsideration condition, and keep executable membership solely in `scripts/test-inventory.mjs`.
 - Update `.openspec-kit/GOVERNANCE.md`, the managed root `AGENTS.md` block, lifecycle skill instructions, and delta specs with references and phase-specific consequences rather than duplicated algorithms. Reserve accepted-spec synchronization for Change Complete.
