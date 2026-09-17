@@ -4,8 +4,8 @@
   "kitVersion": "1.10.1",
   "plugin": {
     "source": "git:github.com/Domestic0641/openspec-governance-kit",
-    "tag": "v1.10.1",
-    "installSpec": "git:github.com/Domestic0641/openspec-governance-kit@v1.10.1"
+    "tag": "v1.12.0",
+    "installSpec": "git:github.com/Domestic0641/openspec-governance-kit@v1.12.0"
   },
   "piVersion": "0.84.4",
   "provider": "openai-codex",

@@ -29,8 +29,10 @@ node .openspec-kit/bin/pi-compatibility-preflight.mjs
 ```
 
 Run the exact `pi install` command only when the human-readable result
-recommends it. The compatibility protocol—not this README—owns the required
-immutable tag.
+recommends installation or upgrade. An extension that stays inside the
+project's compatibility generation keeps working; a newer extension is only
+recommended. The compatibility protocol—not this README—owns the compatibility
+generation and the recommended release.
 
 Pi extensions execute with user permissions. Review this package before
 installing it. Remove it with `pi remove git:github.com/Domestic0641/openspec-governance-kit`.

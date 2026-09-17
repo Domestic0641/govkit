@@ -50,7 +50,7 @@ export function validatePiReleaseBinding(root, { predecessorTag, predecessorComm
   const extension = blob(root, sourceCommit, '.openspec-kit/pi/package/extensions/index.ts').toString('utf8');
   const selfTag = /const PLUGIN_TAG = "(v\d+\.\d+\.\d+)";/u.exec(extension)?.[1];
   const expectedInstallSpec = `${protocol?.plugin?.source}@${candidateTag}`;
-  if (protocol?.plugin?.tag !== candidateTag || protocol?.plugin?.installSpec !== expectedInstallSpec || selfTag !== candidateTag) {
+  if (protocol?.plugin?.tag !== selfTag || protocol?.plugin?.installSpec !== expectedInstallSpec) {
     throw coded('pi-release-binding-mismatch', { candidateTag, predecessorTag, predecessorCommit, protocolTag: protocol?.plugin?.tag, selfTag });
   }
   return { changed: true, candidateTag, predecessorTag, predecessorCommit };

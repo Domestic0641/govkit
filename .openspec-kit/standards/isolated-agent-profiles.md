@@ -85,9 +85,9 @@ validates the owner-selected configuration.
 ### Qualified Pi choices
 
 Pi 0.84.4 is qualified only in a trusted repository with ready
-`openai-codex` OAuth and the exact user-installed canonical OSGK Git package
-required by the compatible project protocol. The compatibility preflight owns
-the current immutable installation instruction. `stage-1-reviewer` accepts the
+`openai-codex` OAuth and the user-installed canonical OSGK Git package in the
+project's compatibility generation. The compatibility preflight owns the
+current recommended installation instruction. `stage-1-reviewer` accepts the
 same sixteen combinations as Codex: `gpt-5.6-luna`, `gpt-5.6-terra`,
 `gpt-5.6-sol`, or `gpt-6-astra`, each with low, medium, high, or xhigh
 reasoning. Resolve the controlling plan first, a current exact
@@ -96,8 +96,9 @@ Never infer or substitute a pair.
 The registered tool fixes provider, cwd, read-only tools, one in-memory fresh
 session, timeout, cancellation, output validation, and cleanup; callers may
 provide only the frozen packet, profile, exact model, and exact reasoning.
-Another Pi version, provider, model, reasoning level, extension identity, trust
-state, or tool boundary is unsupported until requalified. Missing or
+Another Pi version, provider, model, reasoning level, extension outside the
+compatibility generation, trust state, or tool boundary is unsupported until
+requalified. Missing or
 mismatched configuration uses the frozen manual packet without substitution.
 
 ### Pi Stage 1 public research

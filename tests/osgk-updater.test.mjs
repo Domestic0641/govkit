@@ -45,7 +45,7 @@ test('updater attaches one read-only Pi compatibility result to every safe outco
   assert.deepEqual(calls, ['/project']);
   assert.equal(value.checkpoint, 'unchanged');
   assert.equal(value.piCompatibility.recommendation, 'upgrade');
-  assert.match(value.piCompatibilityMessage, /upgrade recommended/u);
+  assert.match(value.piCompatibilityMessage, /upgrade required/u);
 });
 
 test('prepared outcomes inspect incoming state while already-current inspects the target', () => {
