@@ -197,12 +197,33 @@ its own update and review route.
 - **Finding 3:** Resolved by making explicit
   `openai-codex/gpt-5.6-sol` part of the Pi provider contract, rejecting absent
   or different Pi models, passing the model to startup, and documenting the
-  installed default as unsupported.
+  installed default as unsupported. The owner's later model-identity
+  correction supersedes the universal model allowlist while preserving the
+  Spark failure and Sol fallback as bounded tested-journey evidence.
 - **Finding 4:** Resolved by a complete Human Acceptance 1-3 packet with
   per-label evidence, requested decision, expected result, and safe
   alternatives. No acceptance is inferred.
 - **Return route:** Re-enter the originating Change Review at the remediation
   checkpoint after full validation.
+
+## Model-identity correction return
+
+- **Source:** Owner Direction with an exact waiver of the qualified-Pi-model
+  admission prerequisite (target `enforce-paseo-governed-workspaces`; result
+  "apply the model-identity correction through Plan Review and Change Update";
+  prerequisite "qualified-Pi-model admission"). The admission helper stayed
+  `blocked` for this session's Pi model; the prerequisite is recorded
+  `waived`, not passed.
+- **Change:** Admission qualifies the selected provider/session and required
+  capabilities instead of maintaining a universal Pi model allowlist. A
+  differing model does not by itself block; a specific model is treated as
+  unsupported only with model-specific incompatible evidence.
+- **Preserved:** the Spark failure and Sol fallback as bounded tested-journey
+  evidence; provider availability; required capabilities; version and client
+  warnings; fail-closed ambiguity; and exact-agent selection.
+- **Superseded:** Review Finding 3's remediation claim that Pi requires
+  `openai-codex/gpt-5.6-sol` and that absent or different models are rejected.
+- **Return route:** originating Change Review at the execution checkpoint.
 
 ## Change Review bounded return: acceptance-ready
 

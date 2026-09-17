@@ -318,19 +318,22 @@ test('unverified Paseo comparison presentation is not a workspace admission fail
   assert.equal(input.comparisonPresentation.status, 'unverified');
 });
 
-test('Paseo provider qualification requires availability and the proven Pi model', () => {
+test('Paseo provider qualification uses availability and capabilities, not a universal model', () => {
   const compatibility = { cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' };
   const providers = [{ label: 'Codex', path: 'available' }, { label: 'pi', path: 'available' }];
   assert.equal(observePaseoCompatibility({ compatibility, provider: 'codex', availableProviders: providers }).provider.supported, true);
-  const pi = observePaseoCompatibility({ compatibility, provider: 'pi', providerModel: 'openai-codex/gpt-5.6-sol', availableProviders: providers });
+  const pi = observePaseoCompatibility({ compatibility, provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', availableProviders: providers });
   assert.equal(pi.provider.supported, true);
   assert.equal(pi.capabilities.providerPlacement, true);
-  const failed = observePaseoCompatibility({ compatibility, provider: 'pi', providerModel: 'openai-codex/gpt-5.3-codex-spark', availableProviders: providers });
-  assert.equal(failed.provider.supported, false);
-  assert.equal(failed.capabilities.providerPlacement, false);
-  const rejected = decidePaseoWorkspaceAdmission(paseoInput({ provider: 'pi', providerQualification: failed.provider, capabilities: failed.capabilities }));
+  const unavailable = observePaseoCompatibility({ compatibility, provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', availableProviders: [{ label: 'pi', path: 'unavailable' }] });
+  assert.equal(unavailable.provider.supported, false);
+  assert.equal(unavailable.capabilities.providerPlacement, false);
+  const rejected = decidePaseoWorkspaceAdmission(paseoInput({ provider: 'pi', providerQualification: unavailable.provider, capabilities: unavailable.capabilities }));
   assert.equal(rejected.outcome, 'blocked');
   assert.ok(rejected.issues.some(item => item.code === 'unsupported-provider-contract'));
+  const incompatible = decidePaseoWorkspaceAdmission(paseoInput({ provider: 'pi', providerQualification: pi.provider, capabilities: pi.capabilities, compatibilityEvidence: { compatible: false, model: 'openai-codex/gpt-5.3-codex-spark' } }));
+  assert.equal(incompatible.outcome, 'blocked');
+  assert.ok(incompatible.issues.some(item => item.code === 'known-incompatible-paseo-contract'));
 });
 
 test('Paseo admission command preserves structured recovery diagnostics', async () => {

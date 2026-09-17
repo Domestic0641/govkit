@@ -324,9 +324,10 @@ Status: `Automated Evidence 1-6 requalified within tested conditions`.
 The live command now inventories every active Paseo workspace relative to the
 repository and expected branch/checkpoint, inspects each checkout with Git,
 excludes only the exact current agent from occupancy, derives capability and
-provider qualification from the exact compatibility contract, and blocks Pi
-unless the available provider is started with
-`openai-codex/gpt-5.6-sol`. The contract now includes agent opening and identity
+provider/session qualification from the exact compatibility contract, and
+qualifies an available Pi provider without a universal model allowlist (the
+later model-identity correction below supersedes the model gate). The contract
+now includes agent opening and identity
 reporting. Initiation, existing-branch reconstruction, provider startup, and
 archive use one supported effect runner; the command re-inventories and verifies
 the resulting workspace, agent, branch, checkpoint, cleanliness, inactive
@@ -353,6 +354,35 @@ fixture source remained clean on `main`. These observations add direct evidence
 for the delivered command effects; the earlier iOS interactions remain the
 separate evidence for visible client transitions and normal owner use.
 
+## Model-identity correction evidence
+
+Status: `Automated Evidence 4 requalified within tested conditions; affected Pi
+claims corrected`.
+
+- The owner directed removing model identity from Paseo workspace admission.
+  Admission now qualifies the selected Codex or Pi provider/session and the
+  required capabilities; it keeps no universal model allowlist and blocks a
+  specific model only on model-specific incompatible evidence.
+- `.openspec-kit/lib/paseo-workspace-admission.mjs` drops `pi.model` from the
+  compatibility baseline and no longer folds model equality into capability
+  qualification; `--provider-model` remains an optional launch and
+  exact-agent-selection input. `.openspec-kit/standards/harness-workspaces.md`
+  and `.openspec-kit/docs/governed-git-lineage.md` state the provider/session
+  and model-specific-evidence rule.
+- The focused `governed-publication-policy` family passes 27/27 with replaced
+  fixtures: an available Pi provider whose model differs from the tested
+  journey qualifies and admits; an unavailable provider still blocks with
+  `unsupported-provider-contract`; recorded `compatibilityEvidence` still
+  blocks with `known-incompatible-paseo-contract`.
+- Preserved tested-journey evidence: the installed default
+  `openai-codex/gpt-5.3-codex-spark` failed on the ChatGPT account and the
+  explicit `openai-codex/gpt-5.6-sol` fallback worked for the bounded Pi
+  journey. These remain bounded journey facts, not a general claim about other
+  models.
+- Automated Evidence 1-3 and 5-7 are unaffected. Human Acceptance 2 keeps its
+  journey and drops only the "explicit model required" reading. No acceptance
+  is inferred.
+
 ## Human Acceptance packet
 
 No item below is accepted by preparation or earlier conformance interaction.
@@ -377,8 +407,10 @@ No item below is accepted by preparation or earlier conformance interaction.
 - **Evidence:** The failed installed default-model attempt remains visible. The
   corrected iOS destination used explicit `openai-codex/gpt-5.6-sol`, displayed
   the exact Pi worktree, `change/pi-conformance`, fixture checkpoint, and clean
-  state, and received a normal owner message. Admission now rejects absent or
-  different Pi models and passes the qualified model to startup.
+  state, and received a normal owner message. Admission qualifies the available
+  Pi provider/session and required capabilities without a model allowlist and
+  passes a supplied model to startup; it blocks a specific model only on
+  model-specific incompatible evidence.
 - **Decision requested:** Confirm whether the explicit-model Pi transition is
   understandable and behaves as the intended governed workspace experience.
 - **Expected result:** Accept only if the successful destination is clear and

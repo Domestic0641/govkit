@@ -2,7 +2,7 @@ export const PASEO_COMPATIBILITY_BASELINES = Object.freeze([
   Object.freeze({
     baseline: Object.freeze({ cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' }),
     capabilities: Object.freeze({ workspaceCreate: true, workspaceReuse: true, providerPlacement: true, agentOpening: true, ownerInteraction: true, identityReporting: true, archive: true, history: true }),
-    providers: Object.freeze({ codex: Object.freeze({}), pi: Object.freeze({ model: 'openai-codex/gpt-5.6-sol' }) }),
+    providers: Object.freeze({ codex: Object.freeze({}), pi: Object.freeze({}) }),
   }),
 ]);
 
@@ -53,9 +53,8 @@ export function observePaseoCompatibility({ compatibility, provider, providerMod
   const contract = PASEO_COMPATIBILITY_BASELINES[0];
   const providerContract = contract.providers?.[provider];
   const available = availableProviders.some(candidate => (candidate.label ?? candidate.provider)?.toLowerCase() === provider?.toLowerCase() && candidate.status !== 'unavailable' && candidate.path !== 'unavailable');
-  const modelMatches = !providerContract?.model || providerModel === providerContract.model;
-  const capabilities = Object.fromEntries(REQUIRED_PASEO_CAPABILITIES.map(name => [name, Boolean(contract.capabilities?.[name] && available && modelMatches)]));
-  return { contract, warnings: compatibilityWarnings(compatibility ?? {}, contract.baseline), provider: { name: provider ?? null, model: providerModel ?? null, requiredModel: providerContract?.model ?? null, available, supported: Boolean(providerContract && available && modelMatches) }, capabilities };
+  const capabilities = Object.fromEntries(REQUIRED_PASEO_CAPABILITIES.map(name => [name, Boolean(contract.capabilities?.[name] && available)]));
+  return { contract, warnings: compatibilityWarnings(compatibility ?? {}, contract.baseline), provider: { name: provider ?? null, model: providerModel ?? null, available, supported: Boolean(providerContract && available) }, capabilities };
 }
 
 export function decidePaseoWorkspaceAdmission(input = {}) {

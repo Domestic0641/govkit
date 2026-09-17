@@ -83,9 +83,13 @@ tested baseline is CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0`. A different
 version or client produces a warning, not a stop. OSGK assumes compatibility
 when the required capabilities pass and no concrete incompatible behavior is
 known; concrete incompatibility still blocks admission.
-Codex uses its qualified default. Pi is supported only with explicit model
-`openai-codex/gpt-5.6-sol`; admission blocks another or absent Pi model because
-the installed default failed the conformance journey.
+Codex and Pi are qualified by provider/session availability and the required
+capabilities, not by a universal model allowlist. A model whose identity
+differs from the tested journey does not by itself block admission; a specific
+model is treated as unsupported only when model-specific incompatible
+behavior is recorded. The tested Pi journey recorded that the installed
+default model failed and that an explicit fallback worked; those facts remain
+bounded evidence for that journey, not a general rule about other models.
 
 Keep repository Local on the qualified default branch. Use `branch-off` from
 the qualified base only for initial creation. Reuse the one exact workspace

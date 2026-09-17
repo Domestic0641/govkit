@@ -65,14 +65,17 @@ Before an agent changes a governed change, OSGK checks:
 - the repository, branch, checkpoint, and qualified comparison base;
 - workspace creation or reuse, provider placement, agent opening, normal owner
   interaction, identity reporting, archive, and retained history;
-- the selected provider; Pi must use `openai-codex/gpt-5.6-sol`; and
+- the selected provider/session and the required capabilities; and
 - unsafe states such as dirt, divergence, duplicate workspaces, nested
   workspaces, or an active Git operation.
 
 CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0` are the tested baseline, not a
 version ceiling or gate. A different version or client produces a warning.
 OSGK continues when the required capabilities pass and there is no concrete
-evidence of incompatibility.
+evidence of incompatibility. Provider model identity is not a gate either: the
+tested Pi journey recorded that the installed default model failed and an
+explicit fallback worked, and OSGK blocks a specific model only when
+model-specific incompatibility is recorded.
 
 The client name and version are supplied by the caller because Paseo does not
 report the active client itself.
