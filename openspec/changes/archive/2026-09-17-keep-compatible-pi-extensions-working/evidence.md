@@ -405,3 +405,34 @@ for Change Complete.
 - **Safety:** no Pi package, credential, trust, or user-global state changed;
   no release, tag, push, or publication occurred.
 - **Limitations:** Pi was not launched; Human Acceptance 1 remains pending.
+
+## Change Complete result
+
+- **Entry:** owner instruction "Update the policy to balanced. Complete." after
+  explicit Human Acceptance 1.
+- **Accepted checkpoint A:** `b2da11b5c13d8727c5f5dd9b5df074aec5ee76ee`.
+- **Target T:** `main` at `cd25161674b7541bf38c50a7c3c952388273947f`.
+- **Archive:** `openspec archive keep-compatible-pi-extensions-working --json
+  --yes` succeeded on OpenSpec `1.8.0`; archived as
+  `openspec/changes/archive/2026-09-17-keep-compatible-pi-extensions-working`
+  (`specsUpdated: true`; totals added 0, modified 3, removed 0, renamed 1). A
+  structured success with no warnings; the active change path no longer exists.
+- **Accepted-spec sync:** the three deltas merged into
+  `openspec/specs/distribution-boundary`,
+  `openspec/specs/openspec-runtime-integration`, and
+  `openspec/specs/release-readiness`; `openspec validate --all --strict` passes
+  21/21.
+- **Link inventory:** the archived `plan-review.md` relative link
+  `../../../../.openspec-kit/standards/operations-and-handoffs.md` resolves from
+  the archived location; the intra-change `design.md -> proposal.md` link moved
+  with the change. No incoming references or executable dependencies pointed at
+  the retired active-change path.
+- **Roadmap effect:** none — standalone change.
+- **Publication policy:** root `AGENTS.md` migrated from the legacy
+  `publish-on-reliance` to `Policy: balanced` under the owner's instruction.
+  The GitHub report returned `direct-eligible`, merge-commit compatible, no
+  pull request required, `deleteBranchOnMerge: false`.
+- **Completion checkpoint C:** this commit (child of A).
+- **Integration M:** planned as a no-fast-forward merge of C into T with parents
+  T then C; the verified result is reported in the governing handoff.
+- **Safety:** no Pi package, credential, trust, or user-global state changed.
