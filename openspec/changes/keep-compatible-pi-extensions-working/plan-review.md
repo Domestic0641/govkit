@@ -157,7 +157,7 @@ No acceptance is inferred here.
 
 - **Entry:** Automatic return from owner-authorized Change Update, verified in the presiding context.
 - **Externally reviewed predecessor:** `31ccdbc2ca3d8a0f2ca46d1250569b4fffadf795` (published; preserved unamended).
-- **Consolidated successor work commit:** `ffec5f9961dc91c07472ae92d8ab9f6b7aa8d0d9` (parent `31ccdbc2…`), tree `cbbdab8748faa7f1d589bf645ef780ba5da912e3`, before this record-only finalization. This is the single successor required because the predecessor is published and unsafe to amend.
+- **Consolidated successor work commit:** `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197` (parent `31ccdbc2…`), tree `c97ddfac953b614aad4f63cec8905a2bfefe010d`. This is the single successor required because the predecessor is published and unsafe to amend. Its unreferenced pre-finalization draft was `ffec5f9961dc91c07472ae92d8ab9f6b7aa8d0d9` (tree `cbbdab8748faa7f1d589bf645ef780ba5da912e3`), which differed only in this record and never carried a ref.
 - **Coverage:** Bounded. The corrections touched only two retained delta scenarios, the `proposal.md` evidence plan, `tasks.md` Section 6, and this record. No new surface, owner, dependency, or risk was introduced.
 - **Stage 1 mode:** Context-integrated verification in the presiding context; no isolated reviewer was dispatched. The human-entry rule and the bounded-correction rule both select context-integrated Stage 1.
 - **Implemented finding labels:** `PI-PLAN-S1-001`, `PI-PLAN-S1-002`, `PI-PLAN-S1-003`, `PI-REVIEW-LOCAL-001`.

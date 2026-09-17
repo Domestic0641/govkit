@@ -95,3 +95,45 @@ delivery, plan, roadmap, task, or acceptance meaning.
   pre-existing at the reviewed plan base and lies outside this change's
   Pi-compatibility guidance scope. A one-line correction belongs to a separate
   documentation route and must not expand this change.
+
+## Plan Review Stage 2 disposition (corrected plan)
+
+- **Entry:** Automatic return from owner-approved Change Update after Change
+  Review Stage 2 accepted `CR-S1-001` and `EXEC-FINDING-001`. The owner
+  confirmed the two-item correction packet before the mutation.
+- **Review baseline:** the stable complete plan at `1cbc3ccc…` and the
+  completed delivery at `0fe6e92…`.
+- **Working plan checkpoint:** `c805320e8727871e8d8a5ea5d3c3b60777089f6a`
+  (parent `a9b790ba…`), tree `db6fb53733b36b1faa685347cbefa580d0c3252a`.
+- **Coverage and rigor:** Bounded; Verification rigor.
+- **Stage 1 mode:** Context-integrated in the presiding context. The correction
+  is human-confirmed and bounded, and human entry stays context-integrated; no
+  isolated reviewer was dispatched.
+- **Implemented finding labels:** `CR-S1-001`, `EXEC-FINDING-001`.
+- **Changed surfaces:** the `distribution-boundary` scenario
+  `Pi plugin is absent or incompatible` now requires governed review to fail
+  closed and to provide the explicit user-run installation or update
+  instruction; `plan-review.md` now names `1cbc3ccc…` as the consolidated
+  successor.
+- **Invalidated and preserved claims:** no plan meaning changed. The accepted
+  requirement owners, the compatibility-generation/`installSpec` model, the
+  runtime fail-closed equality guard, every user-global non-mutation rule, the
+  standalone roadmap relationship, Automated Evidence 1–4, and Human
+  Acceptance 1 are preserved.
+- **Archive applicability (re-run):** `distribution-boundary` now preserves the
+  accepted fail-closed consequence; `openspec-runtime-integration` and
+  `release-readiness` remain applicable. Strict validation agrees.
+- **`skip_specs`:** unchanged — no marker, because behavior changes and
+  schema-reported deltas exist.
+- **Validation:** OpenSpec `1.8.0`; `status --change … --json` reports
+  `isPlanningComplete: true`; `instructions apply --json` reports `25/25`
+  complete; `show --deltas-only` reports four delta operations;
+  `validate --strict` and `git diff --check` pass.
+- **Stability decision:** the corrected plan is stable and Apply-ready.
+  `CR-S1-001` and `EXEC-FINDING-001` are resolved and no new defect was
+  introduced. Stability grants no execution authority; Change Execute
+  remediation proceeds only under the owner-approved sequence.
+- **Evidence and acceptance preview:** Automated Evidence 1–4 remain ready;
+  Human Acceptance 1 remains pending. No acceptance is inferred.
+- **Limitations:** Pi was not launched; runtime conclusions remain source- and
+  specification-based.

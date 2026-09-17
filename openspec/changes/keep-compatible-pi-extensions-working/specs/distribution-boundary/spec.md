@@ -34,4 +34,4 @@ tag-only release command as distribution machinery.
 
 #### Scenario: Pi plugin is absent or incompatible
 - **WHEN** the exact separately installed package cannot be established
-- **THEN** governed review fails closed or recommends explicit installation with the supported user-run instruction, and the updater performs no user-scoped package effect
+- **THEN** governed review fails closed and provides the supported explicit user-run installation or update instruction, and the updater performs no user-scoped package effect
