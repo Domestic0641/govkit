@@ -110,16 +110,26 @@ Automated Evidence 1, not a substitute for it.
 
 ## Human Acceptance 1: A newer Kit no longer blocks a compatible installed extension
 
-- **Status:** Pending. Requires independent review first.
+- **Status:** Accepted by the owner on 2026-09-17, after independent review.
 - **Required observation:** With a currently installed supported Pi extension
   and a newer Kit protocol in the same compatibility generation, one ordinary
   guarded Pi capability operates without failing merely because the Kit is
   newer; any upgrade advice is advisory.
-- **Limit preserved:** A live released-extension Pi capability run may be
-  unavailable. The pre-fix and corrected preflight observations above are the
-  closest safe real-use evidence collected here. If the released-extension
-  environment remains unavailable, record that limitation rather than building
-  an artificial apparatus.
+- **Observed result:** In `/home/ubuntu/Dev/openspec-governance-kit` on branch
+  `change/keep-compatible-pi-extensions-working` at `e75c0c78`, Pi `0.84.4`
+  started with the installed canonical extension `@v1.12.0` and the corrected
+  protocol compatibility generation `v1.12.0`. The extension's
+  `before_agent_start` guard passed; the agent ran an ordinary turn and replied
+  normally instead of raising `incompatible-osgk-protocol`, and reported the
+  expected branch and checkpoint. The pre-fix state on `main` pins `v1.10.1`
+  and would fail this same launch.
+- **Environment note:** one model call was rejected by an OpenRouter provider
+  guardrail (`404 … guardrail`); the session completed on another model. This
+  is a provider-policy condition, not the OSGK compatibility failure under
+  test.
+- **Limit preserved:** only Pi `0.84.4` and the `v1.12.0` extension were
+  observed; no Pi package was installed, updated, downgraded, or removed, and
+  no credential, trust, or global Pi configuration changed.
 
 ## Delivery safety and external effects
 
@@ -175,25 +185,31 @@ conversation before it was treated as ready.
 
 - **Entry provenance:** Automatic handoff from Change Execute after its one
   `execute:` working commit. No separate owner invocation.
-- **Target:** Completed first delivery for `keep-compatible-pi-extensions-working`.
+- **Target:** Corrected completed delivery for
+  `keep-compatible-pi-extensions-working` after the approved Change Review
+  correction cycle.
 - **Roadmap relationship:** Standalone, change-driven. The active
   `deterministic-governance-action-packets` roadmap is unrelated; delivery
   created no roadmap mutation.
 - **Review baseline:** Stable Plan-Reviewed plan at
-  `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197`.
-- **Delivery checkpoint:** `0fe6e92def761df671a4da9398a1e3b17fc53dec`, tree
-  `3a304565dc7eca88491bb5f8088d361ee68ba665`, parent
-  `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197`. The earlier
+  `0c458ffec1430ab4a158e9a396fae6d42e022755` (the corrected plan; its
+  predecessor is `1cbc3ccc3f8df11edb6c3c76f364e9058e7f3197`).
+- **Delivery checkpoint:** the reviewed content delivery is
+  `0fe6e92def761df671a4da9398a1e3b17fc53dec`; the corrected plan and review
+  records are `0c458ffec1430ab4a158e9a396fae6d42e022755`; the final `execute:`
+  working commit is that commit's child and its exact hash is reported in the
+  governing handoff. The runtime and documentation content is unchanged from
+  `0fe6e92…`; the correction changed only the delta scenario, Plan Review and
+  review records, and the remediation record. The earlier
   `20b476d3a099d73ed54be65920618fe4183ae420` (tree
-  `820d97ec66a1419be78a342c9af699199a0e3017`) was this run's pre-amend draft
-  and is superseded; its only difference from the tip is the added Change
-  Review Preflight section in this file.
+  `820d97ec66a1419be78a342c9af699199a0e3017`) was that run's pre-amend draft
+  and is superseded.
 - **Bound branch and workspace:**
   `change/keep-compatible-pi-extensions-working` in
   `/home/ubuntu/Dev/openspec-governance-kit`, clean at Preflight. `origin`
-  resolves the branch to `0fe6e92…`, which is the delivery tip, so the delivery
-  commit is published and amendment-unsafe. Review records are checkpointed as
-  one explicitly linked successor instead of amending it.
+  resolves the branch to the earlier published delivery `0fe6e92…`; the
+  corrected tip is the unpublished `execute:` HEAD child of `0c458ffe…`, so
+  review records are amended into that safe `execute:` working commit.
 - **Changed paths:** `.openspec-kit/config/pi-isolated-review-protocol.json`;
   `.openspec-kit/pi/package/extensions/index.ts`;
   `.openspec-kit/bin/pi-compatibility-preflight.mjs`;
@@ -322,27 +338,70 @@ conversation before it was treated as ready.
   and the reviewed contradictions are corrected.
 - `release-readiness`: applicable; a stale recommendation or generation
   disagreement fails without forbidding a compatible retained generation.
-- `distribution-boundary`: not archive-ready as delivered; the accepted
-  fail-closed consequence is weakened (`CR-S1-001`).
+- `distribution-boundary`: archive-ready after the correction; the accepted
+  fail-closed consequence is preserved alongside the explicit user-run
+  instruction (`CR-S1-001` resolved).
 - Strict validation passing does not substitute for this semantic comparison.
 
-## Owner decision required
+## Correction cycle result and acceptance readiness
 
-One exact decision remains: confirm this correction packet and authorize the
-sequence Change Update -> Plan Review -> Change Execute -> Change Review for:
+The owner approved the two-item correction packet, and the sequence completed:
 
-1. `specs/distribution-boundary/spec.md` — restore the fail-closed consequence
-   in scenario `Pi plugin is absent or incompatible` (CR-S1-001).
-2. `plan-review.md` — correct the named consolidated successor to `1cbc3ccc…`
-   (EXEC-FINDING-001).
+- **Change Update** — `0c458ffe…` restored the fail-closed consequence in the
+  `Pi plugin is absent or incompatible` scenario and corrected the
+  `plan-review.md` successor identity (resolving `CR-S1-001` and
+  `EXEC-FINDING-001`).
+- **Plan Review** — the corrected plan is stable and Apply-ready; the bounded
+  re-review is recorded in `findings.md`.
+- **Change Execute** — the `execute:` remediation commit (child of
+  `0c458ffe…`) confirms the delivered implementation already satisfies the
+  corrected scenario; the runtime source did not change and Automated Evidence
+  1–4 remain valid with fresh confirmation runs.
+- **Change Review (this entry)** — the corrected delivery is rechecked, and
+  `CR-RECORD-001` is corrected in this file.
 
-Preserved without change: the accepted three requirement owners; the
-compatibility-generation and `installSpec` model; the runtime fail-closed
-equality guard; every user-global non-mutation rule; the standalone roadmap
-relationship; all four Automated Evidence claims; and Human Acceptance 1.
+`CR-S1-001`, `EXEC-FINDING-001`, and `CR-RECORD-001` are resolved.
+`CR-S1-NB-001` remains a deferred, nonblocking documentation observation
+outside this change. No new defect was introduced, and no plan or delivery
+meaning changed beyond the approved correction.
+
+The delivery is **acceptance-ready and accepted**. The owner explicitly
+accepted Human Acceptance 1 on 2026-09-17 after the guarded Pi observation on
+the branch; acceptance is not inferred. `CR-S1-NB-001` remains a deferred,
+nonblocking documentation observation outside this change. The change is ready
+for Change Complete.
 
 ## Resolved review inputs
 
 - The plan-review successor identity discrepancy is confirmed and dispositioned
   as `EXEC-FINDING-001`; its correction routes through the authorized Change
   Update packet. See `findings.md`.
+
+## Plan-correction remediation
+
+- **Entry:** Owner-approved sequence from Change Review Stage 2
+  (`CR-S1-001`, `EXEC-FINDING-001`), after stable Plan Review of the corrected
+  plan at `0c458ffe…`. No implementation task changed.
+- **Corrected requirement:** the `distribution-boundary` scenario
+  `Pi plugin is absent or incompatible` again requires governed review to fail
+  closed and to provide the supported explicit user-run installation or update
+  instruction.
+- **Delivery check:** the delivered implementation already satisfies it.
+  `.openspec-kit/pi/package/extensions/index.ts` registers the governed Pi tool
+  only when the user-installed extension is present, and
+  `assertCompatibleProject` throws `compatible-osgk-protocol-unavailable` when
+  the protocol cannot be read and `incompatible-osgk-protocol` when the
+  compatibility generation disagrees.
+  `.openspec-kit/bin/pi-compatibility-preflight.mjs` reports the absent package
+  as action-required with the exact user-run command. No runtime or preflight
+  source changed for this correction.
+- **Reused evidence:** Automated Evidence 1–4 keep their code basis,
+  assumptions, and claims; the correction changed scenario wording only. Fresh
+  confirmation runs: `node --test tests/pi-isolated-review.test.mjs` (21 passed,
+  0 failed), `node --test tests/osgk-release-bundle.test.mjs` (11 passed, 0
+  failed), `node --test tests/osgk-updater.test.mjs` (14 passed, 0 failed).
+- **Validation:** `openspec validate keep-compatible-pi-extensions-working
+  --strict` passes; `git diff --check` passes.
+- **Safety:** no Pi package, credential, trust, or user-global state changed;
+  no release, tag, push, or publication occurred.
+- **Limitations:** Pi was not launched; Human Acceptance 1 remains pending.
