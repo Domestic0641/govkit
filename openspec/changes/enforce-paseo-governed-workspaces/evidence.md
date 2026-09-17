@@ -698,3 +698,150 @@ owner: one README orientation sentence, one canonical shared admission rule,
 thin lifecycle consumers, and an owner-facing lineage guide organized under
 short headings and lists. No comparison-base, workspace safety, provider,
 archive, or presentation-evidence safeguard was removed.
+
+## Change Review Stage 2: automatic naming and evidence freshness
+
+Status: `contradicted` for the creation, identity-protection, and
+metadata-side-effect claims; the recorded cumulative snapshot is `superseded`.
+Acceptance readiness is withdrawn only for those affected claims.
+
+### Preflight
+
+Human-entry Preflight at clean delivery tip
+`281b45310abf0697115b83cc9af341e1bdb6d8fc` verified:
+
+- governed branch `change/enforce-paseo-governed-workspaces` in the canonical
+  Paseo workspace `wks_972868e2da6029f9`, worktree clean;
+- trusted base `cd25161674b7541bf38c50a7c3c952388273947f`, equal to `main` and
+  `origin/main`;
+- published remote topic `1468d892debe24da30a2d57eec979d2d3efa6671`, an older
+  ancestor of the governed tip (
+  `git ls-remote` agrees);
+- live admission with `--comparison-base origin/main` returning
+  `admitted-here` with no issue and no warning;
+- OpenSpec `1.8.0`, complete plan, 37/37 tasks, eight delta operations,
+  `openspec validate --strict` passing, and `git diff --check` clean.
+
+Entry provenance is `human`; Stage 1 is context-integrated. Coverage is
+`bounded`.
+
+### Cumulative recomputation (evidence-freshness result)
+
+The helper independently reported at the reviewed tip:
+
+- comparison ref `origin/main`, comparison checkpoint and merge base
+  `cd25161674b7541bf38c50a7c3c952388273947f`;
+- governed tip `281b45310abf0697115b83cc9af341e1bdb6d8fc`;
+- cumulative commits 26;
+- cumulative changed files 36;
+- cumulative additions/deletions `+3152 / -21`.
+
+The same merge-base SHA supplied the structured file array and this complete
+oldest-to-newest commit list:
+
+1. `ae1a23761990f1cd6dbbdf16b5eb745f36b0d1b3` — initiate: enforce Paseo governed workspaces
+2. `e9497b7465115f894371ceedec0359938f7d5f9c` — review: assess Paseo workspace plan
+3. `dac47da6c55b1df8ea8ecfbe47f21527964e171c` — update: correct Paseo workspace plan
+4. `b62fdd04bf1482c5311d91325b172c8613118c80` — update: qualify Paseo component compatibility
+5. `ebe9a035db4afecf5ee0bb6dcded7cfc46c587de` — execute: record Paseo admission blockers
+6. `626af68be170d0ab5b826d8788e098808f87d04c` — update: test Paseo compatibility on iOS first
+7. `fc0c24534d1be6dccb64da64fa7fda00b8e7110c` — execute: establish iOS Paseo candidate
+8. `ccbc07eed5d16e494e66f0bcdbda6084fa181495` — execute: add Paseo admission core
+9. `f457eb3c03f155b9758c3977f6aabd9d6d091700` — execute: complete Paseo admission inventory
+10. `0e5d7c37ef75cde7c18c6209fd48351b3d5388b3` — execute: integrate Paseo workspace lifecycle
+11. `6b21fa9ae5f89f96f91cbc7d3f2f514d09e8e467` — execute: qualify Paseo iOS conformance
+12. `cdc6ab390dfde362a50cc928ae3dc251d6faf215` — update: reserve accepted spec synchronization
+13. `34d9a7e384db8ebd021e9c3786027151712b12db` — update: validate accepted spec sequencing
+14. `798722cf093209345432b21eacb63496b6de22e1` — execute: complete Paseo delivery evidence
+15. `2a87e32153c590972dc666c355039699a07678ac` — execute: record Paseo enforcement review gaps
+16. `9a9388f256c31c17a375dc528fcad5fb5b6abe9f` — execute: enforce live Paseo workspace effects
+17. `80657305b607cf66e2c9ed194f1ea59462cb3768` — execute: resume exact Paseo providers
+18. `07720a45822562fc78301cf3694d2e6431d5903c` — execute: establish Paseo acceptance readiness
+19. `a3c7447abaafa26de9eb4ad24dcab9b4c6b088d0` — review: require Paseo admission corrections
+20. `ee5c71d64a6f052e4fe4b0f9be70758d16a362b5` — execute: correct Paseo workspace admission
+21. `a1b2abc594e4aecca0c1a10e658f1d929ea566c6` — update: simplify Paseo admission contract
+22. `1468d892debe24da30a2d57eec979d2d3efa6671` — execute: remove unnecessary Paseo gate wording
+23. `234aa47efa2e9a0f9bc843ef99ddc4cd40de4143` — review: require qualified comparison base
+24. `2392199e5ed1ea2d370367a14c7ac9c25eb7e3d5` — update: qualify governed comparison base
+25. `e0567cb1e33182eb7b4f48129d8b5f1122c59777` — execute: verify governed comparison base
+26. `281b45310abf0697115b83cc9af341e1bdb6d8fc` — execute: simplify Paseo compatibility guidance
+
+The earlier `Originating review cumulative comparison` recorded `.25 commits /
+36 files / `+3009 / -21`` at governed tip
+`584ae9895c3bba576fee1a150b46867f1e84c0b5`. That checkpoint is not an ancestor
+of the governed branch: it was amended to `e0567cb1…` to carry its own review
+records, and the delivery then advanced to `281b4531…`. The recorded snapshot
+is therefore bound to a superseded tip and is `superseded` as a
+current-boundary comparison. Its code and documentation meaning is unchanged,
+so this is an evidence-record defect rather than a second architecture or plan
+defect. The authoritative result at the final correction tip must be
+recomputed before Human Acceptance reopens.
+
+### Stage 1 inspection: the OSGK creation path
+
+Direct inspection of `.openspec-kit/lib/paseo-workspace-admission.mjs` and
+`.openspec-kit/bin/paseo-workspace-admission.mjs` found:
+
+- `paseoOperationCommands` emits `paseo workspace create` and then
+  `paseo agent run --workspace <id>` as separate commands; the create request
+  contains no prompt, `firstAgentContext`, `nameContext`, or equivalent naming
+  payload, and the real prompt is supplied only to the later agent run. The
+  already-correct command separation should be retained rather than rewritten.
+- `applyDecision` runs the whole `executePaseoOperation` sequence (workspace
+  create and provider launch) and verifies the destination workspace, agent,
+  branch, checkpoint, cleanliness, and comparison only afterward. The required
+  create -> verify -> launch boundary does not exist today.
+- The focused family (`governed-publication-policy`, 27/27 passing at this
+tip) asserts that create precedes agent-run, but does not assert a verification
+  boundary between them or the absence of a naming payload on the create
+  request.
+- The proposal, design, and delta specifications contain no rule that OSGK
+  supplies the governed identity, that creation must omit first-agent naming
+  context, that identity is verified before provider launch, or that an
+  unexpected automatic naming event stops the delivery.
+
+Limit: static inspection cannot establish which installed Paseo `0.8.0` path
+emitted the owner-observed naming event, nor whether stock Paseo names a
+`branch-off` workspace when a provider later starts in it. That requires the
+bounded installed-version observation the correction must plan. This record
+does not treat the handoff's source inference as local runtime proof.
+
+### Disposition
+
+- `AN-1` and `AN-2` are accepted as one bounded protected-plan correction
+  inside `enforce-paseo-governed-workspaces`. The correction adds an explicit
+  creation rule, identity postconditions before provider launch, matching
+  scenarios, and proof, without disabling Paseo metadata generation globally,
+  changing the owner's providers or credentials, modifying Paseo, or adding
+  persistent OSGK state.
+- The evidence-freshness item is accepted as a blocking record defect. The
+  correct cumulative result is recomputed at the final correction tip before
+  Human Acceptance reopens.
+- Unaffected evidence remains supported within its recorded conditions:
+  compatibility warnings, provider qualification, internal isolated review,
+  guarded retirement, distribution integrity, and the qualified
+  comparison-base mechanics. Only the creation/identity/postcondition claims
+  in Automated Evidence 2 and the affected portions of Automated Evidence 3
+  and 4 are superseded pending the correction.
+- Human Acceptance 1-3 remain undecided and closed.
+- Source preservation: these canonical records retain the handoff's material
+  Direction, evidence, exclusions, limitations, and route; a separate packet
+  copy adds no useful reconstructability and is not retained.
+
+Route: Change Update -> Plan Review -> Change Execute -> this originating
+Change Review. No implementation authority is supplied yet, so Change Execute
+requires separately qualified execution authority after stable Plan Review.
+
+### Same-context rewrite reconciliation
+
+The Stage 2 owner-facing assessment was rewritten in the producing context
+before presentation. Targets and results: the Preflight and cumulative evidence
+were kept with their exact identifiers, hashes, and counts, which could not be
+simplified; the findings and dispositions were rewritten to lead with the
+practical effect while retaining every condition, exclusion, limitation, and
+stop; the route and authority boundary were retained exactly. No protected
+meaning, permission, condition, acceptance state, or stop changed. One
+ambiguity was resolved by the parent route rather than guessed: the handoff's
+ownership of the protected-planning confirmation was treated as owner
+Direction because it states the required outcome, the exact protected-plan
+revisions, the preserved meaning, and the named sequence.

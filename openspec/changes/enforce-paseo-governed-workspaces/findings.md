@@ -472,3 +472,142 @@ records retain the owner decision and prior waiver.
   machine-readable admission, comparison evidence, and recovery meaning.
 - **Return route:** Tasks 10.1-10.4 are complete and return automatically to
   the originating Change Review. No acceptance is inferred.
+
+## Change Review Stage 2: Paseo automatic naming and metadata spend
+
+- **Entry and source:** Human entry from the owner's handoff direction about
+  completed delivery, received at local tip
+  `281b45310abf0697115b83cc9af341e1bdb6d8fc`. The handoff states the owner's
+  required outcome, supplies supporting analysis, a recommended disposition,
+  explicit exclusions, and a required correction route. Its recommendations
+  are advisory and Stage 2 owns the disposition. The handoff grants no
+  acceptance, completion, merge, publication, branch, workspace,
+  provider-configuration, Paseo-configuration, or implementation authority.
+- **Preflight:** Local Preflight verified the clean governed branch
+  `change/enforce-paseo-governed-workspaces`, the canonical Paseo workspace
+  `wks_972868e2da6029f9`, the qualified base
+  `cd25161674b7541bf38c50a7c3c952388273947f` (equal to `main` and
+  `origin/main`), and the governed tip `281b4531…`. The published remote topic
+  `1468d892debe24da30a2d57eec979d2d3efa6671` is an older ancestor. Live
+  workspace admission with `--comparison-base origin/main` returned
+  `admitted-here`. Provenance is `human`; Stage 1 is context-integrated.
+  OpenSpec `1.8.0` reports a complete plan, 37/37 tasks complete, eight delta
+  operations, and a strict validation pass.
+- **Review baseline:** The last independently reviewed delivery checkpoint was
+  `584ae9895c3bba576fee1a150b46867f1e84c0b5`. It is no longer reachable from
+  the governed branch: it was amended to `e0567cb1…` to carry its own review
+  records, and `281b4531…` then added the compatibility-and-writing correction.
+  The reviewed code and documentation meaning is preserved, so the changed
+  surface is one bounded correction plus the record move.
+- **Coverage and rigor:** `bounded`. Every changed surface is known: the
+  compatibility-warning refactor, the owner-facing writing rewrite, the
+  previously reviewed comparison-base and admission behavior, and the new
+  owner direction. Context-integrated Stage 1 is required for human entry and
+  is proportionate to this scope.
+
+### Owner direction preserved
+
+The owner requires both of the following, and this review preserves them as the
+source Direction rather than as an isolated Stage 1 finding:
+
+1. OSGK owns governed branch and workspace identity. Paseo must not
+   automatically rename an OSGK-created governed branch or substitute another
+   generated identity for the deterministic `change/<change-name>` name.
+2. OSGK-triggered governed workspace creation must not spend the owner's
+   OpenRouter/API credits generating names OSGK has already supplied.
+
+The owner cannot and does not want to modify, fork, locally compile, or
+maintain Paseo. The handoff excludes satisfying the direction by modifying
+Paseo, requiring a custom build, editing undocumented metadata, disabling a
+provider globally, rewriting `~/.paseo/config.json`, relying on Manual
+metadata-model selection, adding an OSGK metadata-generation controller,
+switching all creation to `checkout-branch`, or adding a registry, daemon,
+lock, naming database, or other persistent OSGK state.
+
+### Stage 1 assessment (context-integrated)
+
+Direct inspection of the delivered helper and plan confirmed the material
+facts behind the owner's concern and one important limit:
+
+- The thin helper already emits `paseo workspace create` and
+  `paseo agent run --workspace` as separate commands, and the workspace-create
+  command carries no prompt, `firstAgentContext`, or `nameContext` payload.
+- The helper launches the provider inside one `executePaseoOperation` call and
+  verifies the destination identity only afterward. The required
+  create -> verify -> launch ordering does not exist today.
+- The focused family asserts that create precedes agent-run, but it does not
+  assert a verification boundary between them or the absence of a naming
+  payload on the create request.
+- The proposal, design, and delta specifications never state that OSGK's
+  workspace creation must not supply first-agent naming context, must not
+  delegate identity to Paseo metadata generation, or must verify identity
+  before provider launch.
+- Static inspection cannot prove which installed Paseo `0.8.0` call path
+  emitted the owner-observed naming event. That fact requires the bounded
+  live observation the correction must plan; this review does not upgrade the
+  handoff's source inference into local runtime proof.
+
+### Stage 2 dispositions
+
+- **AN-1 — OSGK does not protect its deterministic identity from Paseo
+  auto-naming — `accept`; blocking protected-plan correction.** The approved
+  Paseo workspace-placement outcome already requires one deterministic
+  governed branch/workspace, but the plan does not prohibit OSGK's creation
+  path from supplying the naming context that lets Paseo rename that identity.
+  This is a defect in the existing outcome, not a new outcome.
+- **AN-2 — OSGK creation can cause unnecessary owner-funded metadata
+  generation — `accept`; folded into the same bounded correction.** When OSGK
+  has already supplied the canonical identity, a separate AI naming call is
+  unnecessary spend. The requirement is scoped to the OSGK-managed workspace
+  creation/placement path; it does not govern Paseo metadata generation
+  generally.
+- **Evidence freshness — `accept`; blocking evidence-record defect.** The
+  recorded cumulative snapshot (25 commits / 36 files / `+3009 / -21` at
+  `584ae989…`) is bound to a checkpoint that is no longer an ancestor of the
+  governed branch. The authoritative recomputation at `281b4531…` is 26
+  commits / 36 files / `+3152 / -21`. This is a record defect, not another
+  architecture or plan requirement; `evidence.md` owns the corrected result.
+
+### Boundary, preserved meaning, and confirmation
+
+- Both findings stay inside `enforce-paseo-governed-workspaces`. They concern
+  the same outcome the change already owns: initial Paseo workspace
+  establishment, deterministic governed branch identity, provider placement,
+  one canonical workspace, owner burden, and the thin runtime helper. No new
+  roadmap outcome or separate OSGK outcome is required, so this carries
+  `no roadmap change`.
+- Unchanged protected meaning: Paseo still owns the Paseo workspace/worktree
+  lifecycle; OSGK still owns governance and deterministic branch identity;
+  conditional Paseo activation, native Codex/Pi preservation, the qualified
+  comparison base, fail-closed ambiguity, and guarded archive all remain.
+- The correction does not disable Paseo metadata generation globally, alter the
+  owner's providers or credentials, modify Paseo, or govern metadata generation
+  outside OSGK-managed workspace creation.
+- **Protected-planning confirmation:** The owner's handoff Direction states the
+  required outcome, the concrete before-and-after protected-plan revisions,
+  the preserved meaning and non-goals, the affected artifacts, and the named
+  sequence. Stage 2 records that Direction as the confirmation source for this
+  bounded protected-plan correction and routes without repeating the briefing.
+  A different intended protected meaning or minimum would return through the
+  normal Change Update and Plan Review route.
+
+### Route
+
+- Acceptance readiness is withdrawn only for the affected creation, identity,
+  and metadata-side-effect claims. Unaffected review and evidence are
+  preserved; Human Acceptance 1-3 remain undecided and stay closed.
+- Route: **Change Update -> Plan Review -> Change Execute -> this originating
+  Change Review.** The correction must make the creation/provider-transition
+  contract explicit (workspace create without first-agent naming context,
+  verify the exact identity, then start the provider and supply the governed
+  handoff), add the corresponding scenarios and proof, and repeat the bounded
+  installed-Paseo creation observation. No implementation authority is
+  supplied by the handoff, so Change Execute still requires separately
+  qualified execution authority after stable Plan Review.
+
+### Source preservation
+
+These canonical findings and evidence records retain the handoff's material
+Direction, requirements, evidence, exclusions, limitations, and route. A
+separate copy of the full handoff would add no useful reconstructability and is
+not retained.
