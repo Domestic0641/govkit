@@ -86,9 +86,10 @@ Pi compatibility is separate from OpenSpec source-tool selection. Keep
 `selectedTools: ["codex"]`; do not duplicate generated or Governance Kit
 skills into `.pi/skills`. Qualified automatic Pi Stage 1 needs Pi 0.84.4,
 explicit project trust, ready `openai-codex` OAuth, and the
-explicitly user-installed canonical OSGK Git package required by the compatible
-project protocol. The read-only Pi compatibility preflight prints the exact
-current install or upgrade instruction when action is required. Toolkit Sync
+explicitly user-installed canonical OSGK Git package in the project's
+compatibility generation. An extension in that generation keeps working while
+the Kit recommends a newer one. The read-only Pi compatibility preflight prints
+the exact install or upgrade instruction when it recommends one. Toolkit Sync
 installs the project protocol but never installs Pi packages, changes
 credentials, grants trust, or edits global Pi configuration. Pi Stage 1 accepts the canonical Luna/Terra/Sol ×
 low/medium/high/xhigh reviewer choices and uses the same authenticated Codex

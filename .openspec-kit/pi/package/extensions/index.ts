@@ -14,7 +14,7 @@ import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
 const PLUGIN_SOURCE = "git:github.com/Domestic0641/openspec-governance-kit";
-const PLUGIN_TAG = "v1.10.1";
+const PLUGIN_TAG = "v1.12.0";
 const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v2";
 const PROTOCOL_REVISION = "osgk-isolated-review-v2";
 const TIMEOUT_MS = 600_000;

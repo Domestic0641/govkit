@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { buildReleaseBundle, compatibilityManifest, currentReleaseManifest, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
 import { buildCandidate, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
@@ -130,6 +130,49 @@ test('release builder enforces Pi surface identity only when that surface change
   assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.1', predecessorCommit: v1101, candidateTag: 'v1.10.2', sourceCommit: v1101 }).changed, false);
   assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v1.10.1', sourceCommit: v1101 }).changed, true);
   assert.throws(() => validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v2.0.0', sourceCommit: v1101 }), /pi-release-binding-mismatch/u);
+});
+
+test('release builder separates the compatibility generation from the candidate release', () => {
+  const root = mkdtempSync(join(tmpdir(), 'osgk-pi-binding-'));
+  const source = 'git:github.com/Domestic0641/openspec-governance-kit';
+  const git = (args) => execFileSync('git', ['-C', root, ...args], {
+    encoding: 'utf8',
+    env: {
+      PATH: process.env.PATH,
+      GIT_CONFIG_NOSYSTEM: '1',
+      GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null',
+      GIT_AUTHOR_NAME: 'OSGK Test', GIT_AUTHOR_EMAIL: 'osgk@example.invalid',
+      GIT_COMMITTER_NAME: 'OSGK Test', GIT_COMMITTER_EMAIL: 'osgk@example.invalid',
+    },
+  }).trim();
+  const write = (path, content) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), content); };
+  const protocol = (tag, installSpec) => JSON.stringify({ schema: 'osgk-pi-isolated-review-protocol/v2', contractRevision: 'osgk-isolated-review-v2', plugin: { source, tag, installSpec } });
+  const extension = (tag, note = '') => `const PLUGIN_TAG = "${tag}";\n${note}`;
+  const commit = (message) => { git(['add', '.']); git(['commit', '-q', '-m', message]); return git(['rev-parse', 'HEAD']); };
+  try {
+    git(['init', '-q']);
+    write('package.json', '{}\n');
+    write('.openspec-kit/pi/package/extensions/index.ts', extension('v1.12.0'));
+    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.12.0`));
+    const predecessor = commit('predecessor');
+    git(['tag', 'v1.12.0']);
+
+    write('.openspec-kit/pi/package/extensions/index.ts', extension('v1.12.0', '// candidate change\n'));
+    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.13.0`));
+    const retainedGeneration = commit('candidate retains generation');
+    assert.equal(validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: retainedGeneration }).changed, true);
+
+    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.12.0`));
+    const staleRecommendation = commit('stale recommendation');
+    assert.throws(() => validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: staleRecommendation }), (error) => error.code === 'pi-release-binding-mismatch');
+
+    write('.openspec-kit/pi/package/extensions/index.ts', extension('v1.11.0'));
+    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.13.0`));
+    const generationDisagreement = commit('compatibility generation disagreement');
+    assert.throws(() => validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: generationDisagreement }), (error) => error.code === 'pi-release-binding-mismatch');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('release builder rejects invalid predecessor identities before writing a bundle', async () => {

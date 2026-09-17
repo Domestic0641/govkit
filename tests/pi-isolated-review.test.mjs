@@ -155,6 +155,20 @@ test('Pi fails closed for a mixed or stale isolated-review protocol', async () =
   assert.throws(() => harness().beforeStart('existing prompt', staleRoot), /incompatible-osgk-protocol/u);
 });
 
+test('Pi accepts a same-generation protocol that recommends a newer extension and fails closed on another generation', async () => {
+  const source = protocol.plugin.source;
+  const makeRoot = async (plugin) => {
+    const root = await mkdtemp(join(tmpdir(), 'osgk-pi-generation-'));
+    await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
+    await writeFile(join(root, '.openspec-kit', 'config', 'pi-isolated-review-protocol.json'), JSON.stringify({ ...protocol, plugin }));
+    return root;
+  };
+  const compatible = await makeRoot({ ...protocol.plugin, installSpec: `${source}@v1.13.0` });
+  assert.match(harness().beforeStart('existing prompt', compatible).systemPrompt, /existing prompt/u);
+  const incompatible = await makeRoot({ ...protocol.plugin, tag: 'v1.11.0' });
+  assert.throws(() => harness().beforeStart('existing prompt', incompatible), /incompatible-osgk-protocol/u);
+});
+
 test('Pi fails closed when a main web tool name conflicts', () => {
   assert.throws(() => createOsgkIsolatedReview()({
     on() {},
@@ -187,6 +201,8 @@ test('Pi package and project protocol expose one exact native boundary', () => {
   assert.equal(packageManifest.dependencies['pi-web-access'], '0.27.0');
   assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
   assert.match(source, new RegExp(`const PLUGIN_TAG = "${protocol.plugin.tag.replaceAll('.', '\\.')}";`, 'u'));
+  assert.match(protocol.plugin.tag, /^v\d+\.\d+\.\d+$/u);
+  assert.match(protocol.plugin.installSpec, new RegExp(`^${protocol.plugin.source.replaceAll('.', '\\.')}@v\\d+\\.\\d+\\.\\d+$`, 'u'));
   assert.equal(protocol.piVersion, '0.84.4');
   assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v2');
   assert.equal(protocol.contractRevision, 'osgk-isolated-review-v2');
@@ -295,7 +311,7 @@ test('Pi compatibility preflight reports one human-readable action without globa
   const source = 'git:github.com/Domestic0641/openspec-governance-kit';
   const cases = [
     { name: 'absent', list: 'No packages installed.\n', status: 'action-required', recommendation: 'install', text: /installation recommended/u },
-    { name: 'outdated', list: `${source}@v1.5.4\n`, status: 'action-required', recommendation: 'upgrade', text: /upgrade recommended/u },
+    { name: 'outdated', list: `${source}@v1.5.4\n`, status: 'action-required', recommendation: 'upgrade', text: /upgrade required/u },
     { name: 'current', list: `${source}@${protocol.plugin.tag}\n`, status: 'ready', recommendation: 'none', text: /No action required/u },
     { name: 'unavailable', versionError: Object.assign(new Error('spawn pi ENOENT'), { code: 'ENOENT' }), versionStatus: null, status: 'skipped', recommendation: null, text: /check skipped/u },
     { name: 'broken Pi', versionStatus: 2, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
@@ -319,5 +335,33 @@ test('Pi compatibility preflight reports one human-readable action without globa
     assert.deepEqual(calls.map((call) => call[0]), calls.map(() => 'pi'), item.name);
     assert.equal(formatPiCompatibility(value), renderPiCompatibility(value), item.name);
     assert.deepEqual(JSON.parse(formatPiCompatibility(value, { structured: true })), value, item.name);
+  }
+});
+
+test('Pi compatibility preflight separates readiness from recommendation across the compatibility range', async () => {
+  const { inspectPiCompatibility, renderPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+  const source = protocol.plugin.source;
+  const rangedRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-range-protocol-'));
+  await mkdir(join(rangedRoot, '.openspec-kit', 'config'), { recursive: true });
+  const ranged = { ...protocol, plugin: { ...protocol.plugin, tag: 'v1.12.0', installSpec: `${source}@v1.13.0` } };
+  await writeFile(join(rangedRoot, '.openspec-kit', 'config', 'pi-isolated-review-protocol.json'), JSON.stringify(ranged));
+  const cases = [
+    { name: 'below compatibility floor', installed: 'v1.11.0', status: 'action-required', recommendation: 'upgrade', text: /upgrade required/u, command: true },
+    { name: 'compatible older extension', installed: 'v1.12.0', status: 'ready', recommendation: 'upgrade', text: /compatible; a newer extension is available/u, absent: /required/u, command: true },
+    { name: 'exact recommended extension', installed: 'v1.13.0', status: 'ready', recommendation: 'none', text: /No action required/u, command: false },
+    { name: 'newer than known recommendation', installed: 'v1.14.0', status: 'indeterminate', recommendation: 'indeterminate', text: /indeterminate/u, absent: /pi install/u, command: false },
+  ];
+  for (const item of cases) {
+    const run = (_command, args) => args[0] === '--version'
+      ? { status: 0, stdout: '0.84.4\n' }
+      : { status: 0, stdout: `${source}@${item.installed}\n` };
+    const value = await inspectPiCompatibility({ cwd: rangedRoot, run });
+    assert.equal(value.status, item.status, item.name);
+    assert.equal(value.recommendation, item.recommendation, item.name);
+    const rendered = renderPiCompatibility(value);
+    assert.match(rendered, item.text, item.name);
+    if (item.absent) assert.doesNotMatch(rendered, item.absent, item.name);
+    assert.equal(value.instruction !== null, item.command, item.name);
+    if (item.command) assert.match(rendered, /pi install /u, item.name);
   }
 });

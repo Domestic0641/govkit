@@ -48,9 +48,16 @@ Never replace or move a published release; correct a failed or ambiguous
 publication with a separately governed superseding version.
 
 Candidate construction also compares the Pi-owned package/runtime surface with
-the canonical predecessor. If that surface changed, construction stops unless
-both the project compatibility protocol and the extension's self-identity name
-the candidate tag. A release with no Pi-owned change keeps the prior reviewed
-Pi package identity.
+the canonical predecessor. If that surface changed, construction stops unless:
+
+- the project compatibility protocol and the extension's self-identity name the
+  same compatibility generation; and
+- the recommended install specification names the candidate release.
+
+The compatibility generation does not have to equal the candidate release. It
+changes only when a Pi runtime contract change should stop extensions from the
+previous generation; an ordinary compatible extension release keeps the
+generation and advances only the recommendation. A release with no Pi-owned
+change keeps the prior reviewed Pi package identity.
 
 Change Execute does not publish a stable release or modify repository settings.

@@ -206,10 +206,21 @@ run this from the installed repository:
 node .openspec-kit/bin/pi-compatibility-preflight.mjs
 ```
 
-The project protocol owns the required Pi and extension versions. When the
-extension is absent or outdated, the check prints the exact version-pinned
-`pi install` command. Run that command explicitly. OSGK never changes
-user-level Pi packages, credentials, or project trust automatically.
+The project protocol owns the compatibility generation and the recommended
+extension release. The check separates them:
+
+- the extension is absent: install the recommended release;
+- the extension is below the compatibility generation: upgrade is required;
+- the extension is inside the generation but older than the recommendation: the
+  extension stays compatible, so the project is ready and the upgrade is only
+  recommended;
+- the extension is the recommended release: no action;
+- the extension is newer than the Kit knows about: the check reports
+  compatibility as indeterminate and recommends no package change.
+
+Run the printed `pi install` command only when the check recommends install or
+upgrade. OSGK never changes user-level Pi packages, credentials, or project
+trust automatically.
 
 Before using Pi review, trust the project in Pi and authenticate the
 `openai-codex` provider. To remove the extension later, run:
