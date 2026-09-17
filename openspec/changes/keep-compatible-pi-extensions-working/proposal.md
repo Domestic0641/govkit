@@ -95,7 +95,12 @@ installed at the floor but older than the recommendation (`ready` + `upgrade`
 with the exact user-run command), installed equal to the recommendation
 (`ready` + `none`), installed newer than the recommendation (`indeterminate`
 with no downgrade), and malformed, ambiguous, duplicated, or unreadable package
-state (`indeterminate`).
+state (`indeterminate`). The same cases prove the human-readable result
+distinguishes an advisory upgrade from a required one: a compatible older
+extension is reported as compatible/ready with an update available and is not
+described as required, an extension below the floor may state that upgrade is
+required, and an extension newer than the known recommendation prints no
+downgrade instruction.
 
 ### Automated Evidence 2: The existing runtime guard accepts the compatible floor and rejects another generation
 

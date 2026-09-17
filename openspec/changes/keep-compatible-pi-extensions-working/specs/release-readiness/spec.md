@@ -29,7 +29,7 @@ pinned Pi package tag.
 - **THEN** the Pi release-binding check passes without granting publication authority
 
 #### Scenario: Extension changes under a stale pin
-- **WHEN** a candidate changes the Pi extension but retains a predecessor compatibility tag or a stale recommended install specification
+- **WHEN** a candidate changes the Pi extension and either the protocol compatibility tag disagrees with the extension compatibility tag or the recommended install specification still names the predecessor extension
 - **THEN** release qualification fails before constructing or publishing a candidate bundle and names the inconsistent binding
 
 #### Scenario: Compatibility identities disagree

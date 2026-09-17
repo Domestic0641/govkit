@@ -39,3 +39,4 @@
 - [ ] 6.4 Prove a stale recommended release identity and a mismatched compatibility identity still fail.
 - [ ] 6.5 Run only broader existing test groups whose assumptions this correction actually changes, recording any evidence reuse or limitation.
 - [ ] 6.6 Record privacy-safe evidence and confirm no Pi package mutation or other external effect occurred.
+- [ ] 6.7 Prove the human-readable preflight result distinguishes an advisory upgrade from a required one: a compatible older extension is reported as compatible/ready with an update available and is not described as required, an extension below the floor may state that upgrade is required, and an extension newer than the known recommendation prints no downgrade instruction.

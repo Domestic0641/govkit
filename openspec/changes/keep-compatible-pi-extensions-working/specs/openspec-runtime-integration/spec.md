@@ -40,7 +40,7 @@ credential, authenticate, or trust a Pi package.
 
 #### Scenario: Another package tag is installed
 - **WHEN** Pi reports the canonical OSGK Pi package at a tag other than the recommended tag
-- **THEN** the preflight classifies the installed tag by compatibility generation, reporting ready with an upgrade recommendation when it is at or above the floor and action-required when it is below the floor, while printing the exact user-run command in either case
+- **THEN** the preflight classifies the installed tag by compatibility generation: below the floor it reports action required with an upgrade recommendation, at or above the floor but below the recommendation it reports ready with an upgrade recommendation, and above the recommendation it reports indeterminate without inferring compatibility or recommending a downgrade; it prints the exact user-run command only in the action-required and ready-with-upgrade cases
 
 #### Scenario: Exact package is installed
 - **WHEN** the installed canonical extension equals the recommended extension
