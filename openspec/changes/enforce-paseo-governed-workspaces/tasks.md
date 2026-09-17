@@ -56,13 +56,6 @@
 - [x] 8.5 In that bounded disposable project, run the completion/history journey, preserve archive and worktree-release observations, clean resources through supported owners, and prepare the Human Acceptance 3 prompt without requesting or recording acceptance. Mark the exact candidate tuple supported only after the Codex, Pi, completion, and history journeys all pass; leave any failed or unavailable journey blocking delivery. Use this source repository only after separately qualifying why it is materially necessary and every resulting lifecycle or external effect.
 - [ ] 8.6 Extend the existing `governed-publication-policy`/Paseo fixture family to prove creation/provider command ordering, absence of auto-naming inputs, verification before provider launch, identity-mismatch blocking before launch, missing-workspace reconstruction ordering, and no global configuration or architecture mutation. Perform one bounded installed-Paseo observation on a disposable project showing no branch/workspace naming structured-generation event and no identity change on the OSGK creation path.
 
-## 9. Correct authoritative comparison evidence
-
-- [x] 9.1 Extend the existing thin admission helper and shared harness/Operations guidance with required `--comparison-base <ref>` input, using the qualified published default ref for an independent change and the qualified prerequisite ref for a dependent change without adding durable state.
-- [x] 9.2 Preserve existing workspaces, reconstruct missing workspaces only through supported `checkout-branch`, and independently verify branch, required checkpoint, qualified comparison ref, and the Git relationship without mutating Paseo metadata or making its panel an admission gate.
-- [x] 9.3 Derive the cumulative file diff and complete cumulative commit list from one computed merge-base SHA, and record an unverifiable or misleading Paseo Changes/Commits panel only as unverified presentation evidence.
-- [x] 9.4 Extend the existing `governed-publication-policy` family for independent and dependency bases, existing and reconstructed workspaces, an older same-named remote topic branch, shared merge-base derivation, panel-evidence limits, and prohibited branch/history/Paseo/state mutations; rerun only invalidated evidence plus required broader validation.
-
 ## 10. Simplify compatibility and reader guidance
 
 - [x] 10.1 Treat Paseo version and client differences from the tested `0.8.0` iOS baseline as warnings, assume compatibility when required capabilities pass, and block only on concrete incompatible evidence.

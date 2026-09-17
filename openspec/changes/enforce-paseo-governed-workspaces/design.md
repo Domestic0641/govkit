@@ -17,7 +17,6 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 - Make routine creation, reuse, provider launch, and retirement automatic under existing governed-action authority.
 - Preserve the supported native Codex and Pi routes when Paseo is not the outer harness.
 - Preserve exact recovery evidence and ask the owner only when a consequential ambiguity cannot be resolved safely.
-- Preserve one qualified comparison base independently of branch tracking or Paseo presentation, and use it for authoritative cumulative review evidence.
 
 **Non-Goals:**
 
@@ -27,7 +26,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 - Making Paseo a universal prerequisite for governed change mutation.
 - Closing the broader native-harness, arbitrary-origin, or general restoration scope in [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md).
 - Moving independent read-only reviewers into local workspaces.
-- Forking or privately modifying Paseo, editing undocumented Paseo metadata, renaming or rewriting the governed branch, or adding a persistent comparison-base registry or controller.
+- Forking or privately modifying Paseo, editing undocumented Paseo metadata, or renaming or rewriting the governed branch.
 - Disabling Paseo metadata generation globally, altering the owner's configured providers or credentials, or governing metadata generation outside OSGK-managed workspace creation.
 
 ## Decisions
@@ -56,7 +55,7 @@ After bootstrap preflight validates the unused name and exact OpenSpec contract,
 
 **Step B - create the workspace only.** Ask Paseo to create exactly one workspace with `branch-off --base <qualified-checkpoint>`. The request must not carry the governed handoff as a first-agent context, a `nameContext`, prompt-derived branch-naming context, or any prompt or attachment whose only purpose is to let Paseo auto-name the workspace. Keep only the information Paseo needs for creation itself: the deterministic branch, slug/title, and qualified base.
 
-**Step C - verify creation postconditions.** Before starting the provider, confirm that the returned workspace is the newly selected exact workspace and that its worktree path is within the expected Paseo-owned location. Confirm that the branch is exactly `change/<change-name>` and has not been renamed, that the required checkpoint and qualified-base relationship match the qualified creation result, and that the worktree is clean except for explicitly planned bootstrap state. Confirm that no duplicate governed lineage or workspace exists. The already reviewed independent comparison-base verification supplies the base check rather than a second mechanism.
+**Step C - verify creation postconditions.** Before starting the provider, confirm that the returned workspace is the newly selected exact workspace and that its worktree path is within the expected Paseo-owned location. Confirm that the branch is exactly `change/<change-name>` and has not been renamed, that the required checkpoint matches the qualified creation result, and that the worktree is clean except for explicitly planned bootstrap state. Confirm that no duplicate governed lineage or workspace exists.
 
 **Step D - launch the provider separately.** Only after Step C passes, start or resume the selected provider against the existing verified workspace ID and supply the real OSGK continuation or handoff at that point. The launch must not request another new workspace, worktree, or branch.
 
@@ -64,7 +63,7 @@ After bootstrap preflight validates the unused name and exact OpenSpec contract,
 
 The proposal and handoff record the repository, remote base checkpoint, deterministic branch, Paseo project/workspace ID, worktree path, provider, and current tip. If creation verification, provider startup, or ordinary preflight fails, the owned empty/scaffold-only state is retained and reported; it is not silently renamed or recreated.
 
-Missing-workspace reconstruction applies the same separation: when an existing governed branch lacks its Paseo workspace, create or reconstruct the workspace, verify its identity and required checkpoint/comparison relationship, and then start the provider in that existing workspace. Do not combine reconstruction with prompt-bearing provider creation in a way that reactivates auto-naming. `checkout-branch` semantics change only as the comparison-base correction already requires.
+Missing-workspace reconstruction applies the same separation: when an existing governed branch lacks its Paseo workspace, create or reconstruct the workspace, verify its identity and required checkpoint, and then start the provider in that existing workspace. Do not combine reconstruction with prompt-bearing provider creation in a way that reactivates auto-naming.
 
 When the canonical workspace already exists, create nothing merely to suppress naming. Start or resume the provider in that existing workspace under the existing exact-agent and postcondition rules.
 
@@ -74,7 +73,7 @@ Alternative: scaffold in Local and move later. Rejected because the first protec
 
 ### 4. Existing changes use exact branch checkout, never branch-off
 
-For Update, Execute, presiding Plan Review, presiding Change Review, and Complete, admission first resolves the qualified established branch and required checkpoint. If exactly one matching Paseo workspace exists, it is reused. If the workspace is missing but the unambiguous branch exists and its required checkpoint is available, Paseo uses `checkout-branch`. It never branches again from `main` for an established change. Missing-workspace reconstruction follows decision 3's create -> verify -> launch separation: create the workspace with `checkout-branch`, verify its identity and required checkpoint/comparison relationship, and only then start the provider in that existing workspace.
+For Update, Execute, presiding Plan Review, presiding Change Review, and Complete, admission first resolves the qualified established branch and required checkpoint. If exactly one matching Paseo workspace exists, it is reused. If the workspace is missing but the unambiguous branch exists and its required checkpoint is available, Paseo uses `checkout-branch`. It never branches again from `main` for an established change. Missing-workspace reconstruction follows decision 3's create -> verify -> launch separation: create the workspace with `checkout-branch`, verify its identity and required checkpoint, and only then start the provider in that existing workspace. Paseo 0.8.0 has a known upstream display defect in `checkout-branch` workspaces that can cause its Files/Changes panel to use an incorrect comparison base; this does not alter OSGK's Git lineage or review evidence and does not change admission. Do not repair Paseo-private comparison metadata.
 
 Dirty, divergent, multiply registered, unexpectedly detached, or unpublished-unavailable state returns `blocked` with the exact evidence and recovery decision. Missing lineage in a later phase does not authorize reconstruction from the default branch.
 
@@ -118,38 +117,6 @@ Alternative: direct `git worktree remove`. Rejected for Paseo-owned paths becaus
 
 The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026-09-16-continue-in-existing-qualified-worktree/improvement.md) and [make-pi-paseo-resumption-bind-established-change-worktrees](../../../improvements/archive/2026-09-16-make-pi-paseo-resumption-bind-established-change-worktrees/improvement.md) packets moved intact to dated archive paths with dispositions linking this canonical plan. Their routine manual-move recommendation is superseded by automatic exact placement. The active [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md) packet remains active and is cited only as supporting evidence because native harnesses, cross-platform behavior, and broader restoration remain outside this design.
 
-### 10. OSGK owns the qualified comparison independently of Paseo presentation
-
-The existing admission helper gains one explicit input,
-`--comparison-base <ref>`. For an independent new change, Change Initiate uses
-the already-qualified published default ref, such as `origin/main`, both as
-the `branch-off --base` source and the recorded comparison base. For a
-dependency-bearing change, it uses the already-qualified prerequisite ref
-instead. The governed local branch and same-named remote publication branch
-remain lineage and destination identities; tracking configuration,
-`pushRemote`, or an older remote topic tip never selects the comparison base.
-
-An existing correct workspace is not recreated or modified for presentation.
-If it is missing, admission continues to use Paseo 0.8.0's supported
-`checkout-branch` operation, then independently verifies the governed branch,
-required checkpoint, qualified comparison ref, and Git relationship. At a
-review or acceptance boundary, OSGK computes one merge-base SHA from the
-qualified comparison ref and governed tip, then derives both the cumulative
-file diff and complete commit list from that SHA.
-
-Paseo's Changes/Commits panel may support a decision only when its effective
-comparison base is shown to agree with OSGK's qualified base. Otherwise it is
-unverified presentation evidence and does not fail admission or ordinary
-execution. Paseo's acknowledged existing-branch comparison defect and proposed
-upstream correction are external evidence, not a dependency or implementation
-surface for this change.
-
-Alternative: repair the panel by forking Paseo or mutating its private
-metadata. Rejected because OSGK can establish the governed comparison from Git
-without assuming ownership of Paseo internals. Alternative: persist comparison
-bases in a new registry. Rejected because the qualified lifecycle input and
-live Git refs already supply the required facts.
-
 ## Risks / Trade-offs
 
 - **[Paseo components and clients change independently]** → Record their identities, warn when they differ from the tested baseline, verify required capabilities, and fail only on a missing capability or concrete incompatible behavior.
@@ -159,7 +126,6 @@ live Git refs already supply the required facts.
 - **[Installed Paseo cannot provide an interactable destination tab]** → Run one bounded smoke observation before finalizing the transition contract, allow no retry or workaround, and return a failure through Plan Review and Change Update before selecting the smallest supported unambiguous alternative.
 - **[Active changes modify the same governance surfaces]** → Re-inventory `confirm-governed-frame` immediately before implementation and route semantic overlap through reviewed correction.
 - **[Mobile UI still permits an invalid choice]** → Treat the UI as an entry point, not authority; admission automatically transfers exact cases and blocks unsafe ones.
-- **[Paseo presents a different or opaque comparison base]** → Keep the workspace usable, label the panel unverified, and derive cumulative files and commits from one OSGK-computed merge base.
 
 ## Migration Plan
 
@@ -169,7 +135,6 @@ live Git refs already supply the required facts.
 4. Update managed kernel, Operations, harness standard, installed-user guide, distribution payload, and generated/source consistency checks.
 5. Run focused and full automated suites, then perform the installed-version replacement-tab feasibility observation and the Codex and Pi Paseo journeys in a bounded disposable project with explicit setup and supported-owner cleanup.
 6. Adopt and archive the two fully satisfied improvement packets only after the complete plan links their destinations.
-7. Extend the existing admission helper and focused test family with the qualified comparison-base input and authoritative cumulative Git proof; do not add a Paseo fork or durable state owner.
 
 Rollback reverts the consumer and helper changes together and restores the prior documented manual behavior. It does not delete any workspace created during evaluation; those remain subject to inspected cleanup. Improvement packets remain archived with a superseding disposition if implementation is abandoned after adoption.
 
@@ -177,11 +142,10 @@ Rollback reverts the consumer and helper changes together and restores the prior
 
 - Revise `.openspec-kit/standards/harness-workspaces.md` as the canonical admission and provider-placement contract. State that when OSGK supplies the governed branch/workspace identity, the workspace is established without first-agent auto-naming context, the resulting identity is verified, and only then is the provider started in that existing workspace with the governed handoff; OSGK-owned identity is not delegated to harness metadata generation.
 - Revise `.openspec-kit/standards/operations-and-handoffs.md` for the Git fact boundary and admission handoff.
-- Revise `.openspec-kit/docs/governed-git-lineage.md` with owner-facing Local/new-worktree/existing-branch guidance, conditional Paseo behavior, native-route preservation, internal versus external review, and guarded archive. Explain plainly that OSGK chooses the governed branch/workspace name, Paseo hosts it rather than choosing a replacement, and workspace placement completes before the governed agent prompt is delivered.
+- Revise `.openspec-kit/docs/governed-git-lineage.md` with owner-facing Local/new-worktree/existing-branch guidance, conditional Paseo behavior, native-route preservation, internal versus external review, and guarded archive. Explain plainly that OSGK chooses the governed branch/workspace name, Paseo hosts it rather than choosing a replacement, and workspace placement completes before the governed agent prompt is delivered. Record Paseo 0.8.0's reconstructed-`checkout-branch` Files-pane limitation as a short non-governing compatibility note.
 - Replace the stale root repository declaration with `Policy: balanced` directly; add no compatibility or migration machinery for `publish-on-reliance`.
 - Update `docs/testing.md` only if extending `governed-publication-policy` materially changes its recorded purpose, risk, apparatus, trigger, limitation, or reconsideration condition, and keep executable membership solely in `scripts/test-inventory.mjs`.
 - Update `.openspec-kit/GOVERNANCE.md`, the managed root `AGENTS.md` block, lifecycle skill instructions, and delta specs with references and phase-specific consequences rather than duplicated algorithms. Reserve accepted-spec synchronization for Change Complete.
 - Update `.openspec-kit/README.md` and any command reference needed to expose the supported helper surface.
 - Document the tested Paseo compatibility baseline, required capabilities, nonblocking version warnings, and blocking concrete incompatibility diagnostics.
-- Document the qualified comparison-base input, authoritative merge-base proof, distinct remote-topic role, and limitation of an unverifiable Paseo Changes/Commits panel.
 - Preserve `.openspec-kit/distribution.txt` coverage and verify installed copies receive identical managed text and executable assets.

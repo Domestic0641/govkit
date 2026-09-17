@@ -693,3 +693,64 @@
 - **Stage 2:** `stable`; no new finding, plan defect, roadmap effect, or owner
   decision. The corrected plan is complete and coherent. Change Execute still
   requires separately qualified execution authority; this review grants none.
+
+## Pane comparison rollback bounded Plan Review
+
+- **Entry and preflight:** Automatic bounded return from Change Update
+  checkpoint `0d012e503994220a5d5994a50002ad25bde6fda4`. The governed branch
+  `change/enforce-paseo-governed-workspaces`, canonical Paseo workspace
+  `wks_972868e2da6029f9`, OpenSpec root, schema-reported artifacts, and the
+  repository-local action context matched. Live admission with
+  `--comparison-base origin/main` returned `admitted-here` with no issue or
+  warning against a clean worktree. OpenSpec `1.8.0` reports a complete plan,
+  `isPlanningComplete: true`, eight delta operations, and 38 ledger units
+  (33 complete, 5 pending: the automatic-naming tasks 2.5, 2.6, 3.5, 7.4, 8.6).
+  Strict validation, `governed-publication-policy` (27/27), and
+  `git diff --check` pass.
+- **Coverage and rigor:** `bounded` and Verification. Every changed surface is
+  the CR-4 pane-driven comparison machinery in known paths, and the corrected
+  protected meaning is the owner-confirmed Stage 2 disposition recorded in
+  `findings.md` and `evidence.md`. Context-integrated Stage 1 is proportionate;
+  no isolated reviewer is dispatched.
+- **Minimum sufficiency:** The corrected plan restores the pre-CR-4 workspace
+  contract: qualified creation base, deterministic `change/<change-name>`
+  branch/workspace, `branch-off`/`checkout-branch` placement, and Git-native
+  review. It removes the admission-required `--comparison-base`,
+  `inspectGovernedComparison()`, `repository.comparison`, cumulative
+  files/commits, Automated Evidence 8, and tasks 9.1-9.4, and adds one
+  non-normative Paseo `0.8.0` `checkout-branch` display note. No new outcome,
+  registry, controller, Paseo fork, or metadata mutation is introduced. The
+  accepted remote-aware publication rule and the separate automatic-naming
+  correction remain.
+- **Completeness and coherence:** `proposal.md`, `design.md`, `tasks.md`, and
+  the `governed-work`, `change-initiation`, `change-update`, and `change-review`
+  delta specifications agree: the comparison subsystem is absent, the qualified
+  base and exact branch/checkpoint/workspace postconditions remain, and the
+  capability list, Impact list, readiness result (`Automated Evidence 1-7`),
+  design decisions, risks, migration, and Documentation Plan no longer carry
+  comparison meaning. The proposal still records the removed comparison
+  surface nowhere, and the one remaining "comparison" reference is the
+  archive-applicability comparison, which is a different concept.
+- **Archive applicability:** Direct comparison (OpenSpec `1.8.0`) of the four
+  `MODIFIED` requirements against their accepted counterparts preserves every
+  accepted scenario. `change-initiation` retains all five two-stage-admission
+  scenarios and all three governed-branch scenarios; `change-review` retains its
+  four accepted scenarios; `plan-review` is unchanged. The removed
+  `Cumulative evidence is reconstructed` scenario and the two `governed-work`
+  scenarios were delta-added by CR-4, not accepted behavior. `skip_specs`
+  remains absent because Paseo admission behavior still changes.
+- **Documentation review:** The Documentation Plan now records the
+  reconstructed-`checkout-branch` limitation as a short non-governing note in
+  the lineage guide and removes the comparison-base proof instruction. No
+  owner-facing workflow is directed to the helper for diff inspection.
+- **Evidence and acceptance preview:** Automated Evidence 1-7 and Human
+  Acceptance 1-3 remain planned against unchanged behavior. Automated
+  Evidence 8 and the CR-4 comparison evidence are superseded and must be
+  withdrawn or recomputed by Change Execute; no acceptance is inferred.
+- **Stage 2:** `stable`; no new finding, plan defect, roadmap effect, or owner
+  decision. Route: **Change Execute -> originating Change Review**. Change
+  Execute applies the implementation rollback (helper, shared standards,
+  owner guide, `docs/testing.md`, and the pane-specific tests) and supersedes
+  the obsolete evidence, then returns to the originating Change Review. Change
+  Execute still requires separately qualified execution authority; this review
+  grants none. Human Acceptance 1-3 remain closed.
