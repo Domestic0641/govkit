@@ -611,3 +611,214 @@ These canonical findings and evidence records retain the handoff's material
 Direction, requirements, evidence, exclusions, limitations, and route. A
 separate copy of the full handoff would add no useful reconstructability and is
 not retained.
+
+## Plan Review Stage 2: over-scoped Paseo Files-pane comparison remediation
+
+- **Entry and source:** Human entry from the owner-supplied Stage 2 handoff,
+  received while the governed branch sat at local tip
+  `0e315d85e13fe7a0d8eb6626e72711a4aa3512dd`. The handoff names owner-reported
+  tip `281b4531…`; local execution had already advanced by the separate
+  automatic-naming correction in `dd061fcf` and `0e315d85`. The handoff states
+  the owner's Direction, supplies supporting Git and Paseo analysis, a
+  recommended disposition, explicit exclusions, and a recommended correction
+  route. Its recommendations are advisory and Stage 2 owns the disposition. It
+  grants no implementation, acceptance, completion, publication, branch,
+  workspace, or Paseo-modification authority.
+- **Preflight:** Local Preflight verified the clean governed branch
+  `change/enforce-paseo-governed-workspaces` in the canonical Paseo workspace
+  `wks_972868e2da6029f9`, qualified base
+  `cd25161674b7541bf38c50a7c3c952388273947f` (equal to `main` and
+  `origin/main`), and local tip `0e315d85…`. The published remote topic
+  `1468d892debe24da30a2d57eec979d2d3efa6671` is an older ancestor, so the local
+  correction commit is unpublished. Live workspace admission returned
+  `admitted-here` with no issue or warning. OpenSpec `1.8.0` reports a complete
+  plan, `isPlanningComplete: true`, eight delta operations, and a strict
+  validation pass; `governed-publication-policy` passes 27/27 and
+  `git diff --check` is clean. Provenance is `human`; Stage 1 is
+  context-integrated.
+- **Review baseline:** The prior independently reviewed plan correction was the
+  qualified comparison-base correction accepted at `234aa47e…`, planned at
+  `2392199e…`, and delivered at `e0567cb1…`; the later compatibility-and-
+  writing correction is `281b4531…`. This review targets only the comparison
+  machinery introduced by that correction.
+- **Coverage and rigor:** `bounded` and Focused challenge. Every changed
+  surface is the comparison machinery and its proof; protected meaning
+  elsewhere is stable.
+
+### Stage 1 assessment (context-integrated)
+
+- **E1/E2 confirmed from local Git.** `git merge-base origin/main HEAD` is
+  `cd251616…`; `07720a45…` is 18 commits directly ahead of that base and 0
+  behind; `1468d892…` is 22 ahead; `07720a45… -> 1468d892…` is exactly 4 ahead.
+  The change is one branch of `main`, not a branch of a branch, and the
+  inaccurate pane showed a later correction subrange.
+- **E4 confirmed by inspection.** The admission helper's initiation path
+  already emits `paseo workspace create --mode branch-off --new-branch
+  change/<name> --base <qualified-base>`, the creation mode Paseo documents as
+  storing the real base.
+- **E3 external evidence.** The upstream `checkout-branch`/existing-branch
+  display defect is owner-supplied external evidence. It could not be
+  independently fetched in this context (the web reader was unavailable), so it
+  is recorded as external and unverified locally. Local behavior is consistent
+  with it: this change's workspace was attached through the established-branch
+  path and the pane's base became the then-current tip.
+- **E5 owner Direction.** The owner states that OSGK governance did not use the
+  Paseo Files/Changes pane as review evidence and does not want a parallel diff
+  subsystem built around a Paseo display defect.
+- **Independent-requirement check.** The accepted `governed-work` remote-aware
+  comparison rule (added by the earlier governed-publication correction, not by
+  this change) requires publication and verification for a remote consumer; it
+  does not require OSGK to compute a merge base or cumulative file/commit list.
+  Change Review's diff is otherwise Git-native and already covered by the
+  accepted branch/trusted-base/delivered-tip rule. No removed piece therefore
+  serves a requirement that existed without reference to the Paseo pane.
+
+### Stage 2 disposition
+
+- **PC-1 — the response to the Paseo display defect became disproportionate —
+  `accept`; blocking bounded protected-plan correction.** The correction
+  removes a real overreach: an admission-required `--comparison-base`, an
+  `inspectGovernedComparison()` merge-base calculator returning cumulative
+  files and commits, a `repository.comparison` admission block, panel-evidence
+  policy in four delta specifications, shared guidance, owner documentation,
+  and focused tests. None is needed for workspace admission or for OSGK's Git
+  review evidence.
+- **No other Stage 1 finding.** The separate automatic-naming correction
+  (AN-1/AN-2) and the evidence-freshness record are untouched and remain
+  required.
+- **Correction class:** `plan correction`. **Authority:** the owner's Direction
+  plus the handoff's concrete before/after, preserved meaning, affected
+  artifacts, and route, treated as the protected-planning confirmation source
+  for this bounded correction. **Route:** Change Update -> Plan Review ->
+  Change Execute -> originating Change Review. The handoff's recommended route
+  omitted Change Update; Stage 2 corrects it because only Change Update may
+  edit the completed plan.
+
+### Minimum-sufficiency reconciliation
+
+- **Baseline:** the pre-CR-4 plan - qualified creation base, deterministic
+  `change/<change-name>` branch and workspace, `branch-off`/`checkout-branch`
+  placement, and Git-native review evidence.
+- **Material difference:** remove the admission comparison subsystem and its
+  normative, documentation, and test surface; keep at most one non-normative
+  Paseo `0.8.0` `checkout-branch` display note.
+- **Work removed or routed:** the helper comparison input and calculator, the
+  admission comparison block, four delta-spec rules/scenarios, the harness and
+  Operations comparison paragraphs, the lineage-guide "How OSGK defines the
+  change" section and example flag, the testing-guide family clauses, the
+  pane-specific tests, Automated Evidence 8, and tasks 9.1-9.4.
+- **Retained complexity and why:** the qualified creation base and exact
+  branch/checkpoint/workspace verification remain because they are the
+  required workspace-creation and lineage facts; the accepted remote-aware
+  publication rule remains because it predates this incident and still governs
+  remote consumers. No retained runtime comparison feature has an independent
+  requirement.
+
+### Correction packet (Change Update)
+
+- **`proposal.md`:** remove the "Carry one separately qualified comparison
+  base…" bullet, the "Comparison surface" Impact bullet, Automated Evidence 8,
+  and the comparison sentence in "Confirmed Outcome and Authority"; revise the
+  `governed-work` capability clause and the "Complete-plan Readiness Result"
+  (`Automated Evidence 1-7`). Preserve deterministic branch identity,
+  qualified/trusted base, exact workspace placement, reconstruction, and Git
+  lineage safety; add no pane-fixing outcome.
+- **`design.md`:** remove Decision 10, the comparison goal, the
+  different/opaque-comparison-base risk, Migration Plan item 7, the
+  comparison Documentation Plan bullet, and the comparison-base non-goal;
+  revise Decision 3 Step C so normal Git identity/postcondition checks supply
+  the base check, and Decision 4's "checkpoint/comparison relationship" to
+  checkpoint/identity. Add one non-normative `checkout-branch` compatibility
+  note to the missing-workspace section.
+- **`tasks.md`:** remove section 9 (9.1-9.4). Keep sections 1-8 and 10 and the
+  pending automatic-naming tasks 2.5, 2.6, 3.5, 7.4, 8.6.
+- **`specs/governed-work/spec.md`:** remove the "Admission SHALL receive one
+  separately qualified comparison ref…" paragraph and the "Older remote topic
+  branch exists" and "Paseo comparison presentation is unverifiable"
+  scenarios. Keep repository, branch, checkpoint, dirt, divergence, workspace,
+  capability, provider, placement, and lifecycle meaning.
+- **`specs/change-initiation/spec.md`:** remove recording the comparison ref,
+  using the ref as "both its branch creation base and comparison base",
+  "preserve comparison-base and binding facts", and "infer the comparison base
+  from a remote topic branch or tracking configuration"; simplify the two base
+  scenarios to branch creation from the qualified published default or
+  qualified prerequisite. Keep `branch-off --base <qualified-base>` and the
+  identity/no-naming/verify-before-launch rule.
+- **`specs/change-update/spec.md`:** remove the separately verified comparison
+  ref and its Git-relationship clause, and the scenario's comparison-ref
+  mention. Keep exact-branch reuse and `checkout-branch` reconstruction.
+- **`specs/change-review/spec.md`:** remove the merge-base cumulative sentence
+  and the "Cumulative evidence is reconstructed" scenario. Restore the
+  pre-existing accepted branch/trusted-base/delivered-tip review rule; do not
+  add a replacement diff-panel scenario.
+
+### Downstream implementation surface (Change Execute after stable review)
+
+- **`.openspec-kit/lib/paseo-workspace-admission.mjs`:** remove
+  `inspectGovernedComparison` and the `unverified-comparison-base` admission
+  block; keep `branch-off`/`checkout-branch`, provider placement, archive, and
+  branch/checkpoint/cleanliness/workspace/agent postconditions.
+- **`.openspec-kit/bin/paseo-workspace-admission.mjs`:** remove
+  `--comparison-base` and its requirement, the comparison and
+  `comparisonPresentation` inventory fields, the comparison-ref base-equality
+  check, and the post-operation comparison re-verification; keep `--base` as
+  the `branch-off` input and verify the created checkpoint equals the required
+  qualified base checkpoint.
+- **`.openspec-kit/standards/harness-workspaces.md`:** remove the
+  `--comparison-base` paragraph; restore the accepted remote-aware sentence
+  that verifies the published comparison base contains the qualified local
+  base; keep the new handoff incident limited to one non-normative
+  `checkout-branch` note.
+- **`.openspec-kit/standards/operations-and-handoffs.md`:** remove "qualified
+  comparison ref" from the Git-fact list and restore the accepted remote-aware
+  paragraph without the merge-base and panel sentences.
+- **`.openspec-kit/docs/governed-git-lineage.md`:** remove the "How OSGK defines
+  the change" section, the `--comparison-base` flag in the example, the table
+  phrase "and pass the separately qualified comparison ref", and the
+  Paseo-pane comparison paragraph; add the concise `checkout-branch` note.
+- **`docs/testing.md`:** drop qualified comparison-base evidence, shared
+  merge-base derivation, and the Paseo comparison-base trigger from the
+  `governed-publication-policy` family entry.
+- **`tests/governed-publication-policy.test.mjs`:** remove the
+  `inspectGovernedComparison` import, the comparison fixture field, and the
+  three pane-specific tests; keep and still prove `branch-off --base` from the
+  qualified base, `checkout-branch` reconstruction, exact workspace reuse,
+  ambiguity/dirt/divergence blocks, compatibility, provider placement, and
+  archive.
+- **`evidence.md`:** mark Automated Evidence 8 and the CR-4 comparison records
+  superseded by this correction and withdraw their claims; Change Execute
+  recomputes only what is genuinely still required.
+
+### Preserved meaning
+
+- Deterministic `change/<change-name>` branch and Paseo workspace identity.
+- The qualified/trusted creation base - published default for an independent
+  change, qualified prerequisite for a dependent change - supplied to
+  `branch-off --base` and recorded for lineage.
+- `checkout-branch` reconstruction for an established change; never a new
+  branch from `main`.
+- Normal Git identity and placement postconditions, fail-closed ambiguity,
+  native Codex/Pi routes, isolated review, and guarded archive.
+- The pre-existing accepted remote-aware publication rule in `governed-work`.
+- The separate automatic-naming correction (AN-1/AN-2) and the
+  evidence-freshness record.
+
+### Source preservation
+
+These records retain the handoff's material Direction, evidence, exclusions,
+limitations, correction boundary, and route. A separate copy of the full
+handoff would add no useful reconstructability and is not retained.
+
+### Same-context rewrite reconciliation
+
+The Stage 2 owner-facing assessment was rewritten in the producing context
+before presentation. Targets and results: the Preflight, lineage, and
+comparison facts were kept with their exact hashes, refs, and counts, which
+must not be simplified; the finding, disposition, and minimum-sufficiency text
+were rewritten to lead with the practical effect while retaining every
+condition, exclusion, preserved meaning, and stop; the correction packet kept
+its exact file and rule names. One ambiguity was resolved by the parent route
+rather than guessed: the handoff's recommended route omitted Change Update, so
+Stage 2 records the governance-required Change Update -> Plan Review -> Change
+Execute -> originating Change Review sequence. No protected meaning,
+permission, condition, or stop changed.

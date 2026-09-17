@@ -845,3 +845,68 @@ ambiguity was resolved by the parent route rather than guessed: the handoff's
 ownership of the protected-planning confirmation was treated as owner
 Direction because it states the required outcome, the exact protected-plan
 revisions, the preserved meaning, and the named sequence.
+
+## Plan Review Stage 2: over-scoped Paseo Files-pane comparison remediation
+
+Status: `contradicted` for the pane-driven comparison machinery; its cumulative
+claims are `superseded` by the correction. Preflight and the Stage 1 evidence
+transcribed here support the Stage 2 record in `findings.md`.
+
+### Preflight
+
+Human-entry Preflight at clean local tip
+`0e315d85e13fe7a0d8eb6626e72711a4aa3512dd` verified:
+
+- governed branch `change/enforce-paseo-governed-workspaces` in the canonical
+  Paseo workspace `wks_972868e2da6029f9`, worktree clean;
+- qualified base `cd25161674b7541bf38c50a7c3c952388273947f`, equal to `main`
+  and `origin/main`;
+- published remote topic `1468d892debe24da30a2d57eec979d2d3efa6671`, an older
+  ancestor of the governed tip, so the local correction commit is unpublished;
+- live admission returning `admitted-here` with no warning;
+- OpenSpec `1.8.0`, complete plan, eight delta operations, strict validation
+  passing, `governed-publication-policy` passing 27/27, and `git diff --check`
+  clean.
+
+Entry provenance is `human`; Stage 1 is context-integrated. Coverage is
+`bounded`.
+
+### Git lineage verification
+
+- `git merge-base origin/main HEAD` = `cd251616…`.
+- `cd251616… -> 07720a45822562fc78301cf3694d2e6431d5903c` = 18 ahead, 0 behind.
+- `cd251616… -> 1468d892…` = 22 ahead, 0 behind.
+- `07720a45822562fc78301cf3694d2e6431d5903c -> 1468d892…` = 4 ahead, 0 behind.
+
+This confirms the change is one branch of `main` and that the inaccurate Paseo
+pane displayed a later correction subrange rather than the whole change.
+
+### Current cumulative recomputation
+
+The helper reported at the reviewed tip: comparison ref `origin/main`,
+comparison checkpoint and merge base
+`cd25161674b7541bf38c50a7c3c952388273947f`, governed tip
+`0e315d85e13fe7a0d8eb6626e72711a4aa3512dd`, cumulative commits 28, cumulative
+changed files 36, additions/deletions `+3528 / -21`. This value is recorded as
+an observed Git fact for Preflight only. It is not governance evidence for the
+correction and is superseded with the machinery that produced it.
+
+### Independent-requirement result
+
+The accepted `governed-work` remote-aware comparison rule was added by the
+earlier governed-publication correction, not by this change. It requires
+publication and verification for a remote consumer and does not require a
+merge-base calculator inside workspace admission. Change Review's diff is
+git-native and already covered by the accepted branch/trusted-base/delivered-
+tip rule. No removed comparison piece serves a requirement that predates the
+Paseo display incident.
+
+### Disposition and route
+
+PC-1 is accepted as one bounded protected-plan correction inside
+`enforce-paseo-governed-workspaces`. Automated Evidence 8 and the CR-4
+comparison evidence are superseded; Automation of Automated Evidence 1-7 and
+the automatic-naming correction remain required. Route: Change Update ->
+Plan Review -> Change Execute -> this originating Change Review. No
+implementation authority is supplied yet, so Change Execute requires
+separately qualified execution authority after stable Plan Review.
