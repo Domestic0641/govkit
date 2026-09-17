@@ -754,3 +754,186 @@
   the obsolete evidence, then returns to the originating Change Review. Change
   Execute still requires separately qualified execution authority; this review
   grants none. Human Acceptance 1-3 remain closed.
+
+## Model-identity bounded Plan Review
+
+- **Entry and source:** Owner Direction received at local tip `8de97e7a...`,
+  with an exact owner waiver of the qualified-Pi-model admission prerequisite
+  for this session (target `enforce-paseo-governed-workspaces`; result "apply
+  the model-identity correction through Plan Review and Change Update";
+  prerequisite "qualified-Pi-model admission"). The Direction requires
+  removing model identity from Paseo workspace admission; qualifying the Pi
+  provider/session and required Paseo capabilities rather than a universal Pi
+  model allowlist; preserving the installed-default Spark failure and the Sol
+  known-working fallback as tested-journey evidence; and not inferring that
+  other Pi models are unsupported without model-specific evidence.
+- **Preflight:** The clean governed branch
+  `change/enforce-paseo-governed-workspaces` in canonical Paseo workspace
+  `wks_972868e2da6029f9`, base `cd251616...` (equal to `main` and
+  `origin/main`), and tip `8de97e7a...`. Live admission returns `blocked` with
+  `unsupported-provider-contract` (observed `pi`/`deepseek/deepseek-v4.1-flash`,
+  required `openai-codex/gpt-5.6-sol`) plus the eight capability failures
+  derived from it. The owner exactly waived that prerequisite; it is recorded
+  `waived`, not passed, and this review proceeds under the waiver. OpenSpec
+  `1.8.0` reports a complete plan, `isPlanningComplete: true`, eight delta
+  operations, a strict validation pass, and the pending naming ledger units
+  2.5, 2.6, 3.5, 7.4, and 8.6. Provenance is `human`; Stage 1 is
+  context-integrated.
+- **Review baseline:** The model allowlist is not plan text. It was introduced
+  as Change Review Finding 3 remediation at `9a9388f2...` and appears only in
+  `.openspec-kit/lib/paseo-workspace-admission.mjs` (baseline `pi.model` and
+  `modelMatches` folded into every capability), `.openspec-kit/bin/...`
+  (`--provider-model`), `.openspec-kit/standards/harness-workspaces.md`,
+  `.openspec-kit/docs/governed-git-lineage.md`, and the focused tests.
+- **Coverage and rigor:** `bounded` and Verification. The affected protected
+  meaning is one provider-qualification rule inside the already reviewed
+  admission outcome.
+
+### Stage 1 assessment (context-integrated)
+
+- **The approved plan is already provider-neutral.** The `governed-work`
+  requirement requires only that admission verify every required capability,
+  "assume compatibility when required capabilities pass and no concrete
+  incompatible behavior is known," and block on a failed capability or
+  concrete incompatible evidence. Decision 6 in `design.md` repeats that
+  contract and names no model. The implementation added a universal Pi
+  allowlist the plan never required.
+- **The recorded journey evidence is narrower than the allowlist.**
+  `evidence.md` records that Paseo's installed default
+  `openai-codex/gpt-5.3-codex-spark` failed on the ChatGPT account and that the
+  explicit fallback `openai-codex/gpt-5.6-sol` worked for that bounded run. It
+  records no test of any other Pi model.
+- **The allowlist overreaches that evidence.** It converts one model-specific
+  failure into a general "only Sol works" rule and blocks an otherwise
+  available provider/session without model-specific evidence, contradicting
+  the plan's "no concrete incompatible behavior" standard.
+
+### Stage 2 disposition
+
+- **MI-1 - the universal Pi model allowlist overreaches the approved
+  provider-neutral capability contract - `accept`; blocking bounded
+  protected-plan correction.** Admission must qualify the selected
+  provider/session and the required Paseo capabilities. Model identity must
+  not be a universal gate. Concluding a specific model unsupported requires
+  model-specific incompatible evidence. The Spark failure and Sol fallback
+  remain recorded tested-journey evidence, not an allowlist.
+- **No other Stage 1 finding.** Provider availability, required capabilities,
+  version and client warnings, fail-closed ambiguity, and every other
+  admission rule are preserved.
+- **Correction class:** `plan correction`. **Authority:** the owner's Direction
+  and exact waiver. **Route:** Change Update -> Plan Review -> Change Execute
+  -> originating Change Review.
+
+### Minimum-sufficiency reconciliation
+
+- **Baseline:** provider/session availability plus the eight required
+  capabilities and the recorded compatibility warnings, with no model
+  allowlist.
+- **Material difference:** remove `pi.model` from the compatibility baseline
+  and stop folding model equality into capability qualification; state the
+  model-specific-evidence rule in the plan and the standard.
+- **Work removed or routed:** the model gate in `lib`/`bin`, the allowlist
+  sentence in the harness standard and lineage guide, the model-gate fixtures,
+  and the dependent evidence claims. No outcome, capability, safeguard, or
+  lifecycle rule is removed.
+- **Retained complexity and why:** the compatibility baseline and required
+  capabilities remain because they are the admission contract; exact agent
+  identity matching stays because it selects the right existing session, not
+  because it gates admission.
+
+### Correction packet (Change Update)
+
+- **`specs/governed-work/spec.md`:** add to the admission requirement that
+  provider qualification evaluates the selected provider/session and the
+  required capabilities; model identity is not a universal admission gate; an
+  unsupported-model conclusion requires model-specific incompatible evidence;
+  and the recorded default-model failure with an explicit known-working
+  fallback remains bounded tested-journey evidence rather than a general
+  allowlist.
+- **`design.md`:** extend Decision 6 with the provider/session and
+  model-specific-evidence rule and remove any implication that a model
+  allowlist is part of the contract.
+- **`proposal.md`:** align the provider-neutral compatibility bullet so the
+  delivered contract is unambiguous.
+- **`tasks.md`:** revise task 3.5 to keep exact agent identity, old-process
+  stop, and re-admission checks while removing the provider-model admission
+  gate; add one implementation/proof unit for removing the allowlist and
+  requalifying Automated Evidence 4.
+- Preserve the Spark-failure and Sol-fallback evidence and Human Acceptance 2's
+  owner-facing journey unchanged.
+
+### Downstream implementation surface (Change Execute after stable review)
+
+- **`.openspec-kit/lib/paseo-workspace-admission.mjs`:** remove `pi.model`
+  from `PASEO_COMPATIBILITY_BASELINES` and remove `modelMatches` from
+  `observePaseoCompatibility` capability qualification and
+  `providerQualification.supported`; keep `providerModel` as an optional launch
+  input and exact-agent-selection input.
+- **`.openspec-kit/bin/paseo-workspace-admission.mjs`:** keep
+  `--provider-model` optional for launch and agent matching; stop requiring or
+  gating on it.
+- **`.openspec-kit/standards/harness-workspaces.md`:** replace the "Pi is
+  supported only with explicit model ..." sentence with provider/session and
+  capability qualification plus the model-specific-evidence rule; keep the
+  Spark/Sol facts as tested-journey context.
+- **`.openspec-kit/docs/governed-git-lineage.md`:** remove the "Pi must use
+  `openai-codex/gpt-5.6-sol`" owner-facing rule.
+- **`tests/governed-publication-policy.test.mjs`:** replace the model-gate
+  fixtures with provider-availability and capability fixtures plus one
+  model-specific-incompatibility fixture.
+- **`evidence.md` / `findings.md`:** update the affected Pi provider-placement
+  claims; preserve the Spark failure and Sol fallback as bounded journey
+  evidence.
+
+### Evidence and acceptance preview
+
+- Automated Evidence 4 (provider placement) is requalified: it must prove that
+  capabilities and provider/session availability gate admission, that a
+  different or absent Pi model does not by itself block, and that concrete
+  model-specific incompatibility still blocks.
+- Automated Evidence 1-3 and 5-7 and Human Acceptance 1 and 3 are unaffected.
+  Human Acceptance 2 keeps its journey but drops the "explicit model required"
+  reading; the Spark/Sol record remains. No acceptance is inferred.
+
+### Stage 2
+
+- The plan is **not** stable yet. Route: **Change Update -> Plan Review**. A
+  bounded recheck must confirm the corrected plan is coherent and stable
+  before Change Execute.
+
+## Model-identity Change Update return and bounded Plan Review
+
+- **Correction scope:** Change Update edited `proposal.md`, `design.md`,
+  `tasks.md`, and the `governed-work` delta, and this record. No
+  implementation, accepted specification, roadmap, acceptance, or external
+  Paseo state changed.
+- **Applied packet:** The `governed-work` requirement now states that provider
+  qualification evaluates the selected provider/session and required
+  capabilities, that model identity is not a universal admission gate, that an
+  unsupported-model conclusion requires model-specific incompatible evidence,
+  and that the recorded default-model failure with an explicit known-working
+  fallback is bounded journey evidence. Two scenarios cover a differing Pi
+  model and a recorded model-specific incompatibility. Decision 6, the
+  proposal's provider-neutral bullet, and Automated Evidence 4 carry the same
+  rule. Task 3.5 drops the provider-model admission gate while keeping exact
+  agent identity, old-process stop, re-admission, and clean-destination
+  checks; task 10.5 tracks the implementation and proof.
+- **Archive applicability:** `governed-work` is an `ADDED` requirement with no
+  accepted counterpart. The correction adds two scenarios and changes no
+  accepted scenario. OpenSpec `1.8.0` still reports eight delta operations,
+  strict validation passes, and `git diff --check` is clean.
+- **Coherence:** The corrected plan removes a universal allowlist the plan
+  never required and returns provider qualification to the recorded capability
+  contract. It preserves the Spark-failure and Sol-fallback evidence, provider
+  availability, required capabilities, version and client warnings,
+  fail-closed ambiguity, and every other admission rule.
+- **Evidence preview:** Automated Evidence 4 is requalified for capability-
+  based provider qualification and model-specific incompatibility. Other
+  automated labels and Human Acceptance 1 and 3 are unaffected; Human
+  Acceptance 2 keeps its journey and drops only the "explicit model required"
+  reading. No acceptance is inferred.
+- **Stability and route:** The corrected plan is complete and stable. Route:
+  **Change Execute -> originating Change Review**. Under the owner's original
+  execution direction and exact waiver, Change Execute applies the
+  implementation surface above and completes the remaining ledger, then hands
+  off to Change Review.

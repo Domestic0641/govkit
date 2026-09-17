@@ -19,7 +19,7 @@
 - [x] 3.2 Start the selected Codex or Pi provider in the new workspace, create the scaffold there, run ordinary exact-version preflight, and retain/report exact owned state on failure.
 - [x] 3.3 Persist repository, trusted base, branch, checkpoint, Paseo project/workspace, worktree, and provider binding facts in the proposal and handoff while keeping Local attached to the default branch.
 - [x] 3.4 Add focused initiation tests proving ordering, deterministic naming, native-route preservation, independent published-default bases, qualified unpublished prerequisite bases, no Local scaffold, no duplicate lineage, and failure retention; satisfy Automated Evidence 2.
-- [ ] 3.5 Start or resume the selected provider only against the verified existing workspace and supply the governed handoff at that point. Preserve the existing exact agent identity, old-process stop, provider-model and re-admission checks, and create no second workspace, worktree, or branch.
+- [ ] 3.5 Start or resume the selected provider only against the verified existing workspace and supply the governed handoff at that point. Preserve the existing exact agent identity, old-process stop, re-admission, and clean-destination checks, qualify the selected provider/session and required capabilities without gating on model identity, and create no second workspace, worktree, or branch.
 
 ## 4. Reuse workspaces across existing-change consumers
 
@@ -62,3 +62,4 @@
 - [x] 10.2 Keep the complete admission algorithm in the shared harness rule and reduce lifecycle consumers to their phase-specific trigger or consequence.
 - [x] 10.3 Reduce the general README to one Paseo orientation sentence and reorganize the governed-lineage guide into plain owner-facing sections and lists.
 - [x] 10.4 Extend the existing test family for upgraded, older, different-client, missing-version, and known-incompatible cases; rerun focused and full validation.
+- [ ] 10.5 Remove the universal Pi model allowlist from admission: qualify the selected provider/session and the required capabilities, do not gate on model identity, block only on concrete model-specific incompatible evidence, and keep the installed default-model failure and the explicit known-working fallback as bounded tested-journey evidence. Requalify Automated Evidence 4 and the affected Pi provider-placement claims.
