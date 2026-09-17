@@ -86,7 +86,7 @@ be nested or concurrent rather than mutually exclusive. Harness convenience
 never overrides the common checks.
 
 When Paseo is the active outer harness, supply this section's repository,
-branch, checkpoint, qualified comparison ref, worktree, cleanliness, publication, and Git-operation
+branch, checkpoint, worktree, cleanliness, publication, and Git-operation
 facts to the canonical
 [Paseo workspace admission](harness-workspaces.md#paseo-workspace-admission).
 Operations does not reinterpret its compatibility, placement, or archive
@@ -166,13 +166,13 @@ A remote-aware view or review keeps three roles separate: the qualified
 published default or prerequisite ref is the comparison base, the local change
 branch is the governed lineage, and the same-named remote topic branch is the
 publication destination. Tracking configuration, `pushRemote`, and an older
-topic checkpoint never change the first role. Compute one merge-base SHA from
-the qualified comparison ref and governed tip and use it for both cumulative
-files and the complete commit list. A Paseo Changes/Commits view is evidence
-only when its effective base agrees; otherwise it is unverified presentation
-evidence rather than a workspace-admission failure. `balanced` and `always`
-publish an exact authorized checkpoint only when the selected reliance route
-requires it; `manual` needs separate exact authority.
+topic checkpoint never change the first role. Before representing a governed
+branch as bounded to its own change, verify that the consumer's comparison base
+contains the qualified local base. `balanced` and `always` publish the exact
+authorized checkpoint needed to make the view truthful; `manual` performs an
+exact publication only when separately authorized. A verified sufficient
+relationship is current; only an insufficient or unknown relationship that
+cannot be corrected safely is reported as unable to establish a bounded diff.
 
 ### Resolve one publishing destination
 

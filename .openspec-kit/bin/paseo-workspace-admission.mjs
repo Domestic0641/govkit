@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, dirname, resolve } from 'node:path';
-import { decidePaseoWorkspaceAdmission, executePaseoOperation, inspectGovernedComparison, observePaseoCompatibility, planPaseoWorkspaceOperation, selectExactPaseoAgent } from '../lib/paseo-workspace-admission.mjs';
+import { decidePaseoWorkspaceAdmission, executePaseoOperation, observePaseoCompatibility, planPaseoWorkspaceOperation, selectExactPaseoAgent } from '../lib/paseo-workspace-admission.mjs';
 
 const inputIndex = process.argv.indexOf('--input');
 const has = name => process.argv.includes(name);
@@ -45,8 +45,6 @@ function liveInput() {
   const change = value('--change');
   const expectedBranch = value('--branch') ?? (change ? `change/${change}` : caller.branch);
   const expectedCheckpoint = value('--checkpoint');
-  const comparisonRef = value('--comparison-base');
-  if (!comparisonRef) throw new Error('--comparison-base <ref> is required for live governed workspace admission');
   const inspected = workspaces.map(workspace => {
     try { return { ...workspace, git: inspectCheckout(workspace.cwd) }; }
     catch (error) { return { ...workspace, inspectionError: error.message }; }
@@ -64,7 +62,6 @@ function liveInput() {
   const checkpointProbe = establishedBranch ? invoke('git', ['-C', caller.repositoryRoot, 'rev-parse', expectedBranch], { allowFailure: true }) : { status: 1, stdout: '' };
   const checkpoint = expectedCheckpoint ?? (checkpointProbe.status === 0 ? checkpointProbe.stdout.trim() : caller.checkpoint);
   const checkpointAvailable = checkpointProbe.status === 0 && checkpointProbe.stdout.trim() === checkpoint;
-  const comparison = inspectGovernedComparison({ comparisonRef, governedTip: checkpoint, git: args => git(caller.repositoryRoot, args) });
   const compatibility = { cli: status.cliVersion, daemon: status.daemonVersion, client: value('--client'), clientVersion: value('--client-version') };
   const qualification = observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders: status.providers });
   const published = git(caller.repositoryRoot, ['for-each-ref', '--format=%(refname)', '--contains', checkpoint, 'refs/remotes'], { allowFailure: true }).length > 0;
@@ -74,7 +71,7 @@ function liveInput() {
     providerQualification: qualification.provider, changeMutation: value('--intent') !== 'read-only', initiation: value('--phase') === 'initiation',
     repository: {
       root: caller.repositoryRoot, commonDir: caller.commonDir, branch: expectedBranch, checkpoint,
-      establishedBranch, checkpointAvailable, comparison,
+      establishedBranch, checkpointAvailable,
       published, localCheckout: inspected.some(workspace => resolve(workspace.cwd) === cwd && workspace.isolation === 'local'),
       dirty: destination?.git?.dirty ?? caller.dirty,
       divergent: Boolean(destination && expectedCheckpoint && destination.git.checkpoint !== expectedCheckpoint),
@@ -86,7 +83,7 @@ function liveInput() {
       divergent: inspected.some(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && expectedCheckpoint && workspace.git.checkpoint !== expectedCheckpoint),
       currentAgentId: currentAgent, reusableAgentId: reusableAgent?.id, nested: destination ? resolve(destination.cwd).startsWith(`${cwd}/`) : false, id: destination?.workspaceId, cwd: destination?.cwd,
     },
-    inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, comparison, comparisonPresentation: { status: 'unverified', reason: 'Paseo does not expose a reliable effective comparison base' }, project: project ?? null, workspaces: inspected, agents, daemon: status, openspec, publication: { checkpoint, published }, providers: status.providers, capabilityObservation: qualification },
+    inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, project: project ?? null, workspaces: inspected, agents, daemon: status, openspec, publication: { checkpoint, published }, providers: status.providers, capabilityObservation: qualification },
   };
 }
 
@@ -106,32 +103,50 @@ function applyDecision(input, decision) {
   }
   if (decision.outcome === 'blocked' || decision.outcome === 'read-only-remote' || decision.outcome === 'admitted-here') return { operation: 'none', outcome: decision.outcome };
   const requestedBase = value('--base');
-  if (value('--phase') === 'initiation' && requestedBase && requestedBase !== input.repository.comparison.ref) throw new Error('Paseo branch-off base must equal the qualified comparison base');
-  const operationPlan = planPaseoWorkspaceOperation({ phase: value('--phase') ?? 'execution', admission: decision, branch: input.repository.branch, base: requestedBase ?? input.repository.comparison.ref, provider: input.provider });
+  const operationPlan = planPaseoWorkspaceOperation({ phase: value('--phase') ?? 'execution', admission: decision, branch: input.repository.branch, base: requestedBase, provider: input.provider });
   const projectId = input.inventory.project?.projectId;
   if (!projectId) throw new Error('Paseo project identity is required before applying a workspace operation');
-  const effect = executePaseoOperation({
-    operation: operationPlan.operation, projectId, workspaceId: input.workspace.id, agentId: operationPlan.agentId, branch: input.repository.branch,
-    base: requestedBase ?? input.repository.comparison.ref, slug: value('--worktree-slug') ?? basename(input.repository.branch), title: value('--title') ?? input.repository.branch,
-    provider: input.provider, providerModel: input.providerModel,
-    prompt: value('--prompt') ?? `Resume governed work on ${input.repository.branch} at ${input.repository.checkpoint}. Re-run workspace admission before mutation.`,
-  }, (command, args) => json(command, args));
+  const operation = operationPlan.operation;
+  const creates = operation === 'branch-off' || operation === 'checkout-branch';
+  if (creates && !requestedBase) throw new Error('Paseo workspace creation requires the qualified --base ref');
+  const resolvedBase = creates ? git(input.repository.root, ['rev-parse', '--verify', `${requestedBase}^{commit}`]) : null;
+  const requiredCheckpoint = operation === 'branch-off' ? resolvedBase : input.repository.checkpoint;
+  const slug = value('--worktree-slug') ?? basename(input.repository.branch);
+  const title = value('--title') ?? input.repository.branch;
+  const prompt = value('--prompt') ?? `Resume governed work on ${input.repository.branch} at ${input.repository.checkpoint}. Re-run workspace admission before mutation.`;
+  const shared = { projectId, branch: input.repository.branch, base: requestedBase, slug, title, provider: input.provider, providerModel: input.providerModel, prompt };
+  let workspaceId = input.workspace.id;
+  let agentId = operationPlan.agentId;
+  if (creates) {
+    const created = executePaseoOperation({ ...shared, operation, workspaceId, launch: false }, (command, args) => json(command, args));
+    workspaceId = created.workspaceId;
+    const createdWorkspace = json('paseo', ['workspace', 'ls', '--json']).find(candidate => candidate.workspaceId === workspaceId);
+    if (!createdWorkspace) throw new Error('Paseo create postcondition failed: the created workspace was not observed');
+    const createdIdentity = inspectCheckout(createdWorkspace.cwd);
+    if (createdIdentity.branch !== input.repository.branch) throw new Error('Paseo create postcondition failed: the created branch differs from the governed identity');
+    if (createdIdentity.checkpoint !== requiredCheckpoint) throw new Error('Paseo create postcondition failed: the created checkpoint differs from the required checkpoint');
+    if (createdIdentity.dirty) throw new Error('Paseo create postcondition failed: the created worktree is not clean');
+    const launched = executePaseoOperation({ ...shared, operation: 'start-provider', workspaceId }, (command, args) => json(command, args));
+    agentId = launched.agentId ?? agentId;
+  } else if (operation === 'start-provider' || operation === 'resume-provider') {
+    const launched = executePaseoOperation({ ...shared, operation, workspaceId, agentId }, (command, args) => json(command, args));
+    agentId = launched.agentId ?? agentId;
+  } else {
+    throw new Error(`Unsupported Paseo workspace operation: ${operation}`);
+  }
   const afterWorkspaces = json('paseo', ['workspace', 'ls', '--json']);
   const afterAgents = json('paseo', ['ls', '--all', '--global', '--json']);
-  const workspace = afterWorkspaces.find(candidate => candidate.workspaceId === effect.workspaceId);
-  const exactAgentId = effect.agentId ?? operationPlan.agentId;
+  const workspace = afterWorkspaces.find(candidate => candidate.workspaceId === workspaceId);
   const normalizedAgents = afterAgents.map(candidate => ({ ...candidate, cwd: candidate.cwd ? resolve(expanded(candidate.cwd)) : candidate.cwd }));
-  const agent = selectExactPaseoAgent({ agents: normalizedAgents, agentId: exactAgentId, workspaceCwd: workspace?.cwd ? resolve(workspace.cwd) : null, provider: input.provider });
+  const agent = selectExactPaseoAgent({ agents: normalizedAgents, agentId, workspaceCwd: workspace?.cwd ? resolve(workspace.cwd) : null, provider: input.provider });
   if (!workspace || !agent) throw new Error('Paseo operation postcondition failed: destination workspace or provider agent was not observed');
   const identity = inspectCheckout(workspace.cwd);
-  if (identity.branch !== input.repository.branch || identity.checkpoint !== input.repository.checkpoint) throw new Error('Paseo operation postcondition failed: destination Git identity differs from the qualified target');
-  const comparison = inspectGovernedComparison({ comparisonRef: input.repository.comparison.ref, governedTip: identity.checkpoint, git: args => git(workspace.cwd, args) });
-  if (comparison.mergeBase !== input.repository.comparison.mergeBase) throw new Error('Paseo operation postcondition failed: governed comparison differs from the qualified comparison');
-  return { ...effect, verified: { workspaceId: workspace.workspaceId, agentId: agent.id, oldAgentId: input.workspace.currentAgentId ?? null, cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, clean: !identity.dirty, comparison } };
+  if (identity.branch !== input.repository.branch || identity.checkpoint !== requiredCheckpoint) throw new Error('Paseo operation postcondition failed: destination Git identity differs from the qualified target');
+  return { operation, workspaceId, agentId: agent.id, verified: { workspaceId: workspace.workspaceId, agentId: agent.id, oldAgentId: input.workspace.currentAgentId ?? null, cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, clean: !identity.dirty } };
 }
 
 if (inputIndex < 0 && !has('--live')) {
-  process.stderr.write('Usage: paseo-workspace-admission.mjs --input <json-file> | --live --comparison-base <ref> --client <kind> --client-version <version> --provider <codex|pi> [--provider-model <id>] [--change <name>] [--branch <name>] [--checkpoint <sha>] [--intent read-only|change-mutation] [--apply --phase <phase> --base <ref> | --apply --archive-workspace <id>]\n');
+  process.stderr.write('Usage: paseo-workspace-admission.mjs --input <json-file> | --live --client <kind> --client-version <version> --provider <codex|pi> [--provider-model <id>] [--change <name>] [--branch <name>] [--checkpoint <sha>] [--intent read-only|change-mutation] [--apply --phase <phase> --base <ref> | --apply --archive-workspace <id>]\n');
   process.exitCode = 2;
 } else {
   try {

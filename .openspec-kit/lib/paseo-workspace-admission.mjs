@@ -12,36 +12,6 @@ const compatibilityWarnings = (actual, baseline) => ['cli', 'daemon', 'client', 
   .filter(key => actual?.[key] !== baseline[key])
   .map(key => issue(`unverified-compatibility:${key}`, actual?.[key] ?? null, `baseline ${key} is ${baseline[key]}; continue when required capabilities pass and no incompatible evidence is known`));
 
-export function inspectGovernedComparison({ comparisonRef, governedTip, git }) {
-  if (!comparisonRef || !governedTip || typeof git !== 'function') throw new Error('comparison ref, governed tip, and Git reader are required');
-  const comparisonCheckpoint = git(['rev-parse', '--verify', `${comparisonRef}^{commit}`]);
-  const resolvedTip = git(['rev-parse', '--verify', `${governedTip}^{commit}`]);
-  const mergeBase = git(['merge-base', comparisonCheckpoint, resolvedTip]);
-  const numstat = git(['diff', '--numstat', `${mergeBase}...${resolvedTip}`]);
-  const commitsRaw = git(['log', '--reverse', '--format=%H%x09%s', `${mergeBase}..${resolvedTip}`]);
-  const files = numstat ? numstat.split('\n').map(line => {
-    const [added, deleted, ...pathParts] = line.split('\t');
-    return { path: pathParts.join('\t'), additions: added === '-' ? null : Number(added), deletions: deleted === '-' ? null : Number(deleted) };
-  }) : [];
-  const commits = commitsRaw ? commitsRaw.split('\n').map(line => {
-    const separator = line.indexOf('\t');
-    return { sha: line.slice(0, separator), subject: line.slice(separator + 1) };
-  }) : [];
-  return {
-    ref: comparisonRef,
-    comparisonCheckpoint,
-    mergeBase,
-    governedTip: resolvedTip,
-    verified: true,
-    files,
-    changedFiles: files.length,
-    additions: files.reduce((sum, file) => sum + (file.additions ?? 0), 0),
-    deletions: files.reduce((sum, file) => sum + (file.deletions ?? 0), 0),
-    commits,
-    commitCount: commits.length,
-  };
-}
-
 export function selectExactPaseoAgent({ agents = [], agentId, workspaceCwd, provider } = {}) {
   if (!agentId || !workspaceCwd || !provider) return null;
   return agents.find(candidate => candidate.id === agentId
@@ -69,8 +39,6 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   if (input.commandOnlyRebinding) issues.push(issue('command-only-rebinding-refused', true, 'start or resume the provider with the canonical workspace as its startup directory'));
   const repository = input.repository ?? {};
   if (!repository.root || !repository.commonDir || !repository.branch || !repository.checkpoint) issues.push(issue('missing-lineage', repository, 'restore the exact repository, branch, and checkpoint'));
-  const comparison = repository.comparison ?? {};
-  if (!comparison.ref || !comparison.mergeBase || comparison.verified !== true || comparison.governedTip !== repository.checkpoint) issues.push(issue('unverified-comparison-base', comparison, 'supply the qualified comparison ref and independently reconstruct its Git relationship to the governed checkpoint'));
   if (repository.gitOperation) issues.push(issue('git-operation-active', repository.gitOperation, 'finish or safely abort the named Git operation'));
   if (repository.dirty) issues.push(issue('repository-dirty', true, 'preserve and disposition the exact dirt before admission'));
   if (repository.divergent) issues.push(issue('repository-divergent', true, 'reconcile the expected checkpoint without moving refs implicitly'));
@@ -104,13 +72,13 @@ export function assessPaseoArchive(facts = {}) {
     : { action: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
 }
 
-export function paseoOperationCommands({ operation, projectId, workspaceId, agentId, branch, base, slug, title, provider, providerModel, prompt }) {
+export function paseoOperationCommands({ operation, projectId, workspaceId, agentId, branch, base, slug, title, provider, providerModel, prompt, launch = true }) {
   const commands = [];
   if (operation === 'branch-off') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'branch-off', '--new-branch', branch, '--base', base, '--worktree-slug', slug, '--title', title]]);
   if (operation === 'checkout-branch') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title]]);
   if (operation === 'archive') commands.push(['paseo', ['workspace', 'archive', '--json', workspaceId]]);
   if (operation === 'resume-provider') commands.push(['paseo', ['agent', 'send', '--json', agentId, prompt]]);
-  if (['branch-off', 'checkout-branch', 'start-provider'].includes(operation)) {
+  if (launch && ['branch-off', 'checkout-branch', 'start-provider'].includes(operation)) {
     const args = ['agent', 'run', '--json', '--background', '--provider', provider];
     if (providerModel) args.push('--model', providerModel);
     args.push('--workspace', workspaceId ?? '$createdWorkspaceId', '--title', title, prompt);

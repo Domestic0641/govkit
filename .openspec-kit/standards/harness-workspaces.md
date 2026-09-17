@@ -61,15 +61,6 @@ facts. The lifecycle consumer supplies its intended effect and required
 checkpoint. Exact agent identity may be observed for provider handoff,
 postcondition verification, or completion cleanup.
 
-The lifecycle consumer also supplies `--comparison-base <ref>` separately from
-branch and checkpoint. An independent change uses its already-qualified
-published default ref; a dependency-bearing change uses its already-qualified
-prerequisite ref. Admission resolves that ref and computes one Git merge base
-with the governed tip, then reports cumulative files and the complete commit
-list from that same SHA. A same-named remote topic branch, tracking
-configuration, `pushRemote`, or prior published topic checkpoint is a
-publication destination, not a comparison-base selector.
-
 The machine-readable result is exactly `admitted-here`,
 `replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`.
 Consumers must not reinterpret `blocked`. Admission requires all required
@@ -100,6 +91,16 @@ canonical worktree as its actual startup directory. Preserve exact structured
 recovery diagnostics for missing lineage, compatibility warnings, missing
 capabilities, duplicate, dirty, divergent, nested, or active-Git state.
 
+When OSGK manages Paseo workspace creation, OSGK supplies the governed
+`change/<change-name>` branch and workspace identity. Creation omits
+first-agent naming context, the returned workspace's exact identity, branch,
+checkpoint, and cleanliness are verified, and only then is the provider
+started in that existing workspace with the governed handoff. Paseo hosts the
+workspace; it does not rename or replace the OSGK-managed identity. A
+missing-workspace reconstruction follows the same create -> verify -> launch
+order. Do not supply a prompt or naming payload whose only purpose is to let
+Paseo name the workspace.
+
 Internal isolated review consumes its frozen packet without a durable Paseo
 workspace. True cross-machine or owner-operated external review uses a
 separately authorized and verified remote checkpoint. After integration and
@@ -111,13 +112,17 @@ For initial creation, use `branch-off` from an explicitly fetched origin ref.
 For an established change, search existing workspaces first and use
 `checkout-branch` at the qualified published checkpoint. If an unpublished
 checkpoint is unavailable on this machine, stop rather than recreate it from
-the default branch. Before Paseo presents or reviews a branch as bounded,
-verify the qualified comparison ref and its Git relationship independently.
-OSGK's Git result is authoritative. Use Paseo's Changes/Commits panel as
-evidence only when its effective comparison base is shown to agree. Otherwise
-record the panel as unverified presentation evidence without failing an
-otherwise correct workspace admission or ordinary execution. Operations owns
-the qualified ref, Git mechanics, and lifecycle consequence.
+the default branch. A remote-aware comparison, view, or review that derives
+change identity from a published default branch is remote reliance: before its
+consumer treats the governed branch as bounded to its own change, verify that
+the published comparison base contains the qualified local base. A verified
+sufficient relationship is current; only an insufficient or unknown
+relationship that cannot be corrected safely means the view cannot establish a
+bounded diff. Paseo `0.8.0` has a known upstream display defect where a
+`checkout-branch` workspace can show an incorrect Files/Changes base; this does
+not alter OSGK's Git lineage, does not change admission, and must not be
+repaired by editing Paseo-private metadata. Operations owns the qualified ref,
+Git mechanics, and lifecycle consequence.
 A project may use `paseo.json` for non-secret setup,
 teardown, scripts, or services. Paseo archive or teardown runs only when OSGK's
 integration, cleanup, and recovery guards permit it.

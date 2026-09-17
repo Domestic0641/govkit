@@ -843,3 +843,56 @@ rather than guessed: the handoff's recommended route omitted Change Update, so
 Stage 2 records the governance-required Change Update -> Plan Review -> Change
 Execute -> originating Change Review sequence. No protected meaning,
 permission, condition, or stop changed.
+
+## Change Review after completed execution
+
+- **Entry and provenance:** Automatic handoff from the completed Change
+  Execute checkpoint `5907bb70...`; provenance `automatic`. Coverage `bounded`:
+  every changed surface is an already-reviewed correction - the model-identity
+  correction, the comparison-machinery rollback, and the naming/identity
+  protection. Rigor Verification; Stage 1 is context-integrated.
+- **Preflight:** Clean governed branch `change/enforce-paseo-governed-workspaces`
+  in canonical Paseo workspace `wks_972868e2da6029f9`; trusted base
+  `cd251616...`, equal to `main` and `origin/main`; delivered tip
+  `5907bb70...`. Live admission returns `admitted-here` with only the recorded
+  client-version warning. OpenSpec `1.8.0` reports a complete plan,
+  `isPlanningComplete: true`, `isComplete: true`, zero incomplete ledger
+  units, eight delta operations, and a strict validation pass. The full
+  repository suite passes 132/132 and `git diff --check` is clean.
+- **Stage 1 assessment (context-integrated):**
+  - **Model identity:** Provider qualification uses provider/session
+    availability and the required capabilities. No universal model allowlist
+    remains; a specific model blocks only on model-specific incompatible
+    evidence; the installed-default failure and explicit fallback stay bounded
+    journey evidence. The delta spec, design, proposal, standards, owner guide,
+    and fixtures agree, and Automated Evidence 4 is requalified.
+  - **Comparison rollback:** `inspectGovernedComparison`, the
+    `unverified-comparison-base` block, `--comparison-base`, the comparison
+    inventory, and the pane-specific fixtures are removed; the accepted
+    remote-aware publication rule is restored in the harness and Operations
+    standards. No runtime comparison feature remains, and no requirement
+    outside Paseo presentation depended on it.
+  - **Identity protection:** Creation and provider launch are separate commands.
+    The command verifies the created branch, checkpoint, and cleanliness before
+    launching the provider, and the create request carries no first-agent naming
+    context. The canonical identity rule is stated in the harness standard and
+    the owner lineage guide. The disposable installed-Paseo observation
+    (`prj_96e47721e4cf93e3`, workspace `wks_b5193161e962dceb`, agent
+    `559e8601-1a70-4016-9194-5a8e751880d3`) preserved the exact OSGK-supplied
+    name and showed no automatic naming event; all resources were removed
+    through Paseo.
+  - **Complexity:** The corrections restore the pre-correction baseline and add
+    no new architecture, registry, controller, or Paseo modification. The
+    retained admission baseline and capability contract remain required for the
+    approved outcome.
+- **Stage 2 disposition:** No new finding, plan defect, roadmap effect, or owner
+  decision. The delivery conforms to the stable reviewed plan and its
+  corrections; the disposition is `no roadmap change`.
+- **Evidence disposition:** Automated Evidence 1-7 remain supported within
+  their recorded conditions; Automated Evidence 8 and the CR-4 comparison
+  records are `superseded` and withdrawn; Automated Evidence 4 is requalified
+  for capability-based provider qualification; the task 8.6 observation is
+  recorded in `evidence.md`.
+- **Acceptance:** Acceptance readiness; Human Acceptance 1-3 remain the
+  owner's explicit decision and are presented in `evidence.md`. No acceptance
+  is inferred.

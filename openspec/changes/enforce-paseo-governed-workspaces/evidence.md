@@ -383,6 +383,66 @@ claims corrected`.
   journey and drops only the "explicit model required" reading. No acceptance
   is inferred.
 
+## Change Execute completion: comparison rollback and identity observation
+
+Status: `implemented and observed within tested conditions`.
+
+- **Comparison rollback:** `inspectGovernedComparison` and the
+  `unverified-comparison-base` admission block were removed from
+  `.openspec-kit/lib/paseo-workspace-admission.mjs`; `--comparison-base`, the
+  comparison inventory fields, and the post-operation comparison
+  re-verification were removed from
+  `.openspec-kit/bin/paseo-workspace-admission.mjs`. The harness and Operations
+  standards now carry the accepted remote-aware publication rule, the lineage
+  guide's "How OSGK defines the change" section and `--comparison-base` example
+  were removed, `docs/testing.md` dropped the comparison clauses, and the
+  three pane-specific fixtures were replaced. Automated Evidence 8 and the CR-4
+  comparison records above are superseded and their claims withdrawn.
+- **Creation/provider separation:** `executePaseoOperation` supports a
+  `launch: false` phase so creation runs alone. The command now creates the
+  workspace, verifies its branch, checkpoint, and cleanliness, and only then
+  starts the provider; missing-workspace reconstruction follows the same order.
+  The create request carries no first-agent naming context, prompt, or
+  `nameContext`.
+- **Canonical identity rule:** `.openspec-kit/standards/harness-workspaces.md`
+  and `.openspec-kit/docs/governed-git-lineage.md` now state that OSGK supplies
+  the governed branch/workspace identity, creation omits first-agent naming
+  context, identity is verified before provider launch, and Paseo hosts rather
+  than renames OSGK-managed work.
+- **Focused fixtures:** the `governed-publication-policy` family passes 25/25
+  and proves command ordering, absent naming input, provider/session capability
+  qualification, and the retained admission/archive matrix. The full
+  repository suite passes 132/132.
+- **Bounded installed-Paseo observation (task 8.6):** On disposable project
+  `prj_96e47721e4cf93e3` at base checkpoint
+  `a200fadace8d9cbfa233cb74542e6e6b5eb760bc`, the helper created workspace
+  `wks_b5193161e962dceb` with `branch-off`. The returned workspace kept the
+  exact OSGK-supplied name `change/paseo-naming-observation`, its worktree
+  branch and checkpoint matched the qualified base, and it was clean; the
+  provider then started there as agent
+  `559e8601-1a70-4016-9194-5a8e751880d3` (`codex/gpt-5.6-sol`). The daemon log
+  shows the normal `Creating agent ... (codex)` and `Starting Codex app-server
+  turn` events and no branch/workspace automatic naming or structured-generation
+  event for that identity. The agent, workspace, and project were removed
+  through Paseo, the worktree was released, and the temporary repository was
+  removed. Observed CLI and daemon `0.8.0` with a `cli` client identity, which
+  produces only the recorded client-compatibility warning.
+
+## Change Review verification
+
+Status: `stable; acceptance ready within tested conditions`.
+
+Automatic, context-integrated bounded review of delivered checkpoint
+`5907bb70...` against trusted base `cd251616...` confirmed OpenSpec `1.8.0`
+complete-plan and complete-ledger status with zero incomplete units, strict
+validation, 132/132 repository tests, a clean `git diff --check`, and live
+admission `admitted-here`. The model-identity correction, comparison-machinery
+rollback, and naming/identity protection conform to the stable reviewed plan.
+Automated Evidence 1-7 remain supported within their recorded conditions;
+Automated Evidence 8 and the CR-4 comparison records are `superseded` and
+withdrawn; Automated Evidence 4 is requalified for capability-based provider
+qualification. Human Acceptance 1-3 remain undecided and are requested below.
+
 ## Human Acceptance packet
 
 No item below is accepted by preparation or earlier conformance interaction.
@@ -573,8 +633,8 @@ passed.
 
 ## Comparison-base defect evidence
 
-Status: `contradicted`; acceptance readiness withdrawn pending bounded plan
-correction.
+Status: `superseded` by the comparison-machinery rollback; its remaining
+claims are withdrawn.
 
 At reviewed checkpoint `1468d892debe24da30a2d57eec979d2d3efa6671`,
 the authoritative comparison was reconstructed independently of Paseo:
@@ -626,7 +686,8 @@ required by this change.
 
 ## Automated Evidence 8: authoritative cumulative comparison
 
-Status: `supported within tested conditions`.
+Status: `superseded` by the comparison-machinery rollback; its claims are
+withdrawn.
 
 The existing `governed-publication-policy` family now passes 26/26. Its
 bounded repository fixture proves that:
@@ -661,7 +722,8 @@ can be shown. This limitation does not block ordinary governed execution.
 
 ## Originating review cumulative comparison
 
-Status: `supported within tested conditions`; CR-4 resolved.
+Status: `superseded` by the comparison-machinery rollback; CR-4 is withdrawn
+with the comparison surface.
 
 The delivered helper independently reported:
 

@@ -10,8 +10,8 @@
 - [x] 2.2 Revise the distributable Node library and command so live Git, OpenSpec, Paseo project/workspace, cleanliness, publication, provider, full CLI/daemon/active-client compatibility identity, Desktop-management state when applicable, and required capability facts remain statelessly inventoried.
 - [x] 2.3 Preserve deterministic `admitted-here`, `replacement-started`, `workspace-created`, `read-only-remote`, and `blocked` decisions, the supported compatibility tuple, capability checks, and exact recovery diagnostics while removing the obsolete `workspace-occupied` decision.
 - [x] 2.4 Revise the existing `governed-publication-policy` family and its executable inventory coverage while preserving Local, native-route, exact workspace reuse, missing workspace, duplicate/dirty/divergent state, missing lineage, compatibility, capability, and command-only rebinding coverage; update `docs/testing.md` only if family meaning materially changes; requalify Automated Evidence 1.
-- [ ] 2.5 Separate Paseo workspace creation from provider launch for OSGK-managed new-change creation and missing-workspace reconstruction. Ensure the workspace-create request carries no first-agent or name-generation context, and retain the exact deterministic `change/<change-name>` branch, slug/title and qualified base inputs.
-- [ ] 2.6 Verify the returned workspace's exact ID and path, deterministic branch, required checkpoint and qualified-base relationship, and cleanliness before provider launch. Stop before provider launch on any mismatch and create no additional workspace.
+- [x] 2.5 Separate Paseo workspace creation from provider launch for OSGK-managed new-change creation and missing-workspace reconstruction. Ensure the workspace-create request carries no first-agent or name-generation context, and retain the exact deterministic `change/<change-name>` branch, slug/title and qualified base inputs.
+- [x] 2.6 Verify the returned workspace's exact ID and path, deterministic branch, required checkpoint and qualified-base relationship, and cleanliness before provider launch. Stop before provider launch on any mismatch and create no additional workspace.
 
 ## 3. Correct Change Initiate ordering
 
@@ -19,7 +19,7 @@
 - [x] 3.2 Start the selected Codex or Pi provider in the new workspace, create the scaffold there, run ordinary exact-version preflight, and retain/report exact owned state on failure.
 - [x] 3.3 Persist repository, trusted base, branch, checkpoint, Paseo project/workspace, worktree, and provider binding facts in the proposal and handoff while keeping Local attached to the default branch.
 - [x] 3.4 Add focused initiation tests proving ordering, deterministic naming, native-route preservation, independent published-default bases, qualified unpublished prerequisite bases, no Local scaffold, no duplicate lineage, and failure retention; satisfy Automated Evidence 2.
-- [ ] 3.5 Start or resume the selected provider only against the verified existing workspace and supply the governed handoff at that point. Preserve the existing exact agent identity, old-process stop, re-admission, and clean-destination checks, qualify the selected provider/session and required capabilities without gating on model identity, and create no second workspace, worktree, or branch.
+- [x] 3.5 Start or resume the selected provider only against the verified existing workspace and supply the governed handoff at that point. Preserve the existing exact agent identity, old-process stop, re-admission, and clean-destination checks, qualify the selected provider/session and required capabilities without gating on model identity, and create no second workspace, worktree, or branch.
 
 ## 4. Reuse workspaces across existing-change consumers
 
@@ -45,7 +45,7 @@
 - [x] 7.1 Revise the installed-user Git/workspace guide and README while preserving all existing Local, workspace, compatibility, provider, review, and completion guidance.
 - [x] 7.2 Revise source and distributable governance, harness, operations, lifecycle, command, and managed-copy surfaces without weakening completion-time archive safety; reserve accepted-spec synchronization for Change Complete after review and explicit acceptance.
 - [x] 7.3 Run documentation link, protected-meaning, distribution-boundary, executable-mode, installed-copy, and exact-version checks; requalify Automated Evidence 7.
-- [ ] 7.4 State the OSGK-owned identity rule canonically in the harness workspace standard and explain it for owners in the governed-lineage guide: OSGK supplies the governed branch/workspace name, creation omits first-agent naming context, identity is verified before provider launch, and Paseo hosts rather than renames OSGK-managed work.
+- [x] 7.4 State the OSGK-owned identity rule canonically in the harness workspace standard and explain it for owners in the governed-lineage guide: OSGK supplies the governed branch/workspace name, creation omits first-agent naming context, identity is verified before provider launch, and Paseo hosts rather than renames OSGK-managed work.
 
 ## 8. Resolve improvements and prove acceptance
 
@@ -54,7 +54,7 @@
 - [x] 8.3 In a bounded disposable repository/project configured with the delivered OSGK and installed Paseo versions, run the real Codex-through-Paseo journey, preserve its exact destination-tab and workspace observations, clean resources through supported owners, and prepare the Human Acceptance 1 prompt without requesting or recording acceptance.
 - [x] 8.4 In that bounded disposable project, run the real Pi-through-Paseo journey, preserve its exact owner-transition observations, clean resources through supported owners, and prepare the Human Acceptance 2 prompt without requesting or recording acceptance.
 - [x] 8.5 In that bounded disposable project, run the completion/history journey, preserve archive and worktree-release observations, clean resources through supported owners, and prepare the Human Acceptance 3 prompt without requesting or recording acceptance. Mark the exact candidate tuple supported only after the Codex, Pi, completion, and history journeys all pass; leave any failed or unavailable journey blocking delivery. Use this source repository only after separately qualifying why it is materially necessary and every resulting lifecycle or external effect.
-- [ ] 8.6 Extend the existing `governed-publication-policy`/Paseo fixture family to prove creation/provider command ordering, absence of auto-naming inputs, verification before provider launch, identity-mismatch blocking before launch, missing-workspace reconstruction ordering, and no global configuration or architecture mutation. Perform one bounded installed-Paseo observation on a disposable project showing no branch/workspace naming structured-generation event and no identity change on the OSGK creation path.
+- [x] 8.6 Extend the existing `governed-publication-policy`/Paseo fixture family to prove creation/provider command ordering, absence of auto-naming inputs, verification before provider launch, identity-mismatch blocking before launch, missing-workspace reconstruction ordering, and no global configuration or architecture mutation. Perform one bounded installed-Paseo observation on a disposable project showing no branch/workspace naming structured-generation event and no identity change on the OSGK creation path.
 
 ## 10. Simplify compatibility and reader guidance
 

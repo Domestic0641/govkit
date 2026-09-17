@@ -10,17 +10,16 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
-import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, inspectGovernedComparison, observePaseoCompatibility, planPaseoWorkspaceOperation, selectExactPaseoAgent } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, observePaseoCompatibility, planPaseoWorkspaceOperation, selectExactPaseoAgent } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
-const comparison = (governedTip, ref = 'origin/main', mergeBase = 'base123') => ({ ref, mergeBase, governedTip, verified: true });
 
 const response = (status, body = null) => ({ status, body });
 const paseoInput = overrides => ({
   paseoActive: true,
   compatibility: { cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' },
   capabilities: { workspaceCreate: true, workspaceReuse: true, providerPlacement: true, agentOpening: true, ownerInteraction: true, identityReporting: true, archive: true, history: true },
-  repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, comparison: { ref: 'origin/main', mergeBase: 'base123', governedTip: 'abc123', verified: true }, dirty: false, gitOperation: false },
+  repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: false, gitOperation: false },
   workspace: { matches: true, matchCount: 1, current: true },
   ...overrides,
 });
@@ -175,7 +174,7 @@ test('Paseo admission preserves native routes and selects deterministic workspac
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false } })).outcome, 'replacement-started');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false, reusableAgentId: 'agent_1' } })).operation, 'resume-provider');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false, matchCount: 0 } })).outcome, 'workspace-created');
-  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ initiation: true, repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: true, comparison: comparison('base123') }, workspace: { matches: false, matchCount: 0 } })).operation, 'branch-off');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ initiation: true, repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: true }, workspace: { matches: false, matchCount: 0 } })).operation, 'branch-off');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ readOnlyRemote: true })).outcome, 'read-only-remote');
 });
 
@@ -229,7 +228,7 @@ test('Paseo admission leaves concurrent-agent control to the owner', () => {
 test('Paseo admission permits Local placement transitions without permitting Local mutation', () => {
   const existing = decidePaseoWorkspaceAdmission(paseoInput({
     changeMutation: true,
-    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, comparison: comparison('abc123'), localCheckout: true },
+    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, localCheckout: true },
     workspace: { matches: true, matchCount: 1, current: false },
   }));
   assert.equal(existing.outcome, 'replacement-started');
@@ -237,7 +236,7 @@ test('Paseo admission permits Local placement transitions without permitting Loc
   const initiation = decidePaseoWorkspaceAdmission(paseoInput({
     initiation: true,
     changeMutation: true,
-    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: false, comparison: comparison('base123'), localCheckout: true },
+    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: false, localCheckout: true },
     workspace: { matches: false, matchCount: 0 },
   }));
   assert.equal(initiation.outcome, 'workspace-created');
@@ -249,8 +248,8 @@ test('Paseo admission requires the established branch to resolve to the exact ch
   assert.equal(correct.operation, 'checkout-branch');
 
   for (const repository of [
-    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, comparison: comparison('required'), published: true },
-    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, comparison: comparison('required'), published: false },
+    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, published: true },
+    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, published: false },
   ]) {
     const blocked = decidePaseoWorkspaceAdmission(paseoInput({ repository, workspace: { matches: false, matchCount: 0 } }));
     assert.equal(blocked.outcome, 'blocked');
@@ -258,64 +257,25 @@ test('Paseo admission requires the established branch to resolve to the exact ch
   }
 });
 
-test('qualified comparison base owns cumulative files and commits despite an older remote topic ref', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-comparison-base-'));
-  try {
-    git(root, ['init']);
-    git(root, ['config', 'user.email', 'fixture@example.test']);
-    git(root, ['config', 'user.name', 'Fixture']);
-    await writeFile(join(root, 'base.txt'), 'base\n');
-    git(root, ['add', 'base.txt']);
-    git(root, ['commit', '-m', 'base']);
-    const base = git(root, ['rev-parse', 'HEAD']);
-    git(root, ['update-ref', 'refs/remotes/origin/main', base]);
-    git(root, ['checkout', '-b', 'change/example']);
-    await writeFile(join(root, 'first.txt'), 'first\n');
-    git(root, ['add', 'first.txt']);
-    git(root, ['commit', '-m', 'first']);
-    const oldTopic = git(root, ['rev-parse', 'HEAD']);
-    git(root, ['update-ref', 'refs/remotes/origin/change/example', oldTopic]);
-    await writeFile(join(root, 'second.txt'), 'second\n');
-    git(root, ['add', 'second.txt']);
-    git(root, ['commit', '-m', 'second']);
-    const tip = git(root, ['rev-parse', 'HEAD']);
-    git(root, ['config', 'branch.change/example.remote', 'origin']);
-    git(root, ['config', 'branch.change/example.pushRemote', 'origin']);
-
-    const result = inspectGovernedComparison({ comparisonRef: 'origin/main', governedTip: tip, git: args => git(root, args) });
-    assert.equal(result.mergeBase, base);
-    assert.equal(result.governedTip, tip);
-    assert.equal(result.changedFiles, 2);
-    assert.equal(result.additions, 2);
-    assert.equal(result.deletions, 0);
-    assert.deepEqual(result.commits.map(commit => commit.sha), [oldTopic, tip]);
-    assert.equal(result.commitCount, 2);
-    assert.equal(result.ref, 'origin/main');
-
-    const existing = decidePaseoWorkspaceAdmission(paseoInput({ repository: { ...paseoInput({}).repository, checkpoint: tip, comparison: result } }));
-    assert.equal(existing.outcome, 'admitted-here');
-    const reconstructed = decidePaseoWorkspaceAdmission(paseoInput({ repository: { ...paseoInput({}).repository, checkpoint: tip, comparison: result }, workspace: { matches: false, matchCount: 0 } }));
-    assert.equal(reconstructed.operation, 'checkout-branch');
-    assert.equal(git(root, ['rev-parse', 'refs/remotes/origin/change/example']), oldTopic);
-    assert.equal(git(root, ['status', '--porcelain']), '');
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
-});
-
-test('independent and dependency-bearing changes retain their separately qualified comparison refs', () => {
-  const independent = comparison('tip', 'origin/main');
-  const dependent = comparison('tip', 'refs/heads/change/prerequisite', 'prerequisite-tip');
-  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ repository: { ...paseoInput({}).repository, checkpoint: 'tip', comparison: independent } })).outcome, 'admitted-here');
-  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ repository: { ...paseoInput({}).repository, checkpoint: 'tip', comparison: dependent } })).outcome, 'admitted-here');
-  assert.equal(independent.ref, 'origin/main');
-  assert.equal(dependent.ref, 'refs/heads/change/prerequisite');
-});
-
-test('unverified Paseo comparison presentation is not a workspace admission failure', () => {
-  const input = paseoInput({ comparisonPresentation: { status: 'unverified', reportedCommits: 0 } });
-  assert.equal(decidePaseoWorkspaceAdmission(input).outcome, 'admitted-here');
-  assert.equal(input.comparisonPresentation.status, 'unverified');
+test('Paseo workspace creation carries no naming context and is verified before launch', () => {
+  const createCalls = [];
+  executePaseoOperation({ operation: 'branch-off', projectId: 'prj_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example', provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', prompt: 'GOVERNED HANDOFF', launch: false }, (command, args) => {
+    createCalls.push([command, args]);
+    return { workspaceId: 'wks_1' };
+  });
+  assert.equal(createCalls.length, 1);
+  assert.deepEqual(createCalls[0][1].slice(0, 8), ['workspace', 'create', '--json', '--project', 'prj_1', '--isolation', 'worktree', '--mode']);
+  assert.ok(!createCalls[0][1].includes('--name-context'));
+  assert.ok(!createCalls[0][1].includes('GOVERNED HANDOFF'));
+  const launchCalls = [];
+  const launched = executePaseoOperation({ operation: 'start-provider', projectId: 'prj_1', workspaceId: 'wks_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example', provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', prompt: 'GOVERNED HANDOFF' }, (command, args) => {
+    launchCalls.push([command, args]);
+    return { agentId: 'agent_1' };
+  });
+  assert.equal(launchCalls.length, 1);
+  assert.equal(launchCalls[0][1][0], 'agent');
+  assert.ok(launchCalls[0][1].includes('wks_1'));
+  assert.equal(launched.agentId, 'agent_1');
 });
 
 test('Paseo provider qualification uses availability and capabilities, not a universal model', () => {
