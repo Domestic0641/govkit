@@ -125,10 +125,11 @@ Acceptance remains pending Change Review and is not claimed here.
 - **Acceptance readiness:** Ready to present Human Acceptance 1. Delivery is
   stable; completion requires the owner's explicit acceptance decision.
 
-### Human Acceptance 1 request
+### Human Acceptance 1 request and result
 
 - **Evidence:** Automated Evidence 1–3 passed; the source delivery and its
-  focused tests are at `40f439ea`.
+  focused tests are at `40f439ea`, amended by the delivery review record to
+  `8a14fc6c`.
 - **Requested observation or decision:** In a trusted Pi session on a
   non-`openai-codex` model in this repository, with `openai-codex` OAuth
   available, the ordinary main agent uses `web_search` and `web_read` and
@@ -136,12 +137,37 @@ Acceptance remains pending Change Review and is not claimed here.
 - **Expected result:** `web_search` returns bounded provenance-bearing results;
   `web_read` admits only a URL returned by that run's search; the result
   records the resolved Codex model.
-- **Safe alternatives:**
-  - The owner may install the local checkout package for one session
-    (`pi install /home/ubuntu/Dev/openspec-governance-kit`), observe, then
-    restore `pi install git:github.com/Domestic0641/openspec-governance-kit@v1.12.0`.
-    OSGK performs no Pi package mutation itself.
-  - Record the limitation and defer the observation until a later release
-    installs the changed extension.
-  - Explicitly waive Human Acceptance 1 with the limitation recorded; a waiver
-    is not converted into a pass.
+- **Result: Accepted by the owner on 2026-09-18.** The owner installed the
+  local checkout package for one session and observed a live search and a
+  result-scoped read. Verified against the local session record
+  `2026-09-18T18-12-05-797Z_01a0b5b7…`: that session ran
+  `openrouter / deepseek-v4.1-flash` (a non-`openai-codex` model) with the
+  repaired extension installed at `8a14fc6c`, and its tool calls included
+  `web_search` followed by `web_read`. The reported outcome included
+  provenance-bearing public sources and a bounded read of one cited URL, with
+  its evidence limits stated.
+- **Limitation:** the observation covers one session and one search/read pair;
+  the result is supported within those tested conditions.
+
+## Change Complete
+
+- **Archive transaction:** `openspec archive decouple-pi-web-access-from-session-model --json --yes`
+  returned structured success with no warnings: `archivedAs:
+  2026-09-18-decouple-pi-web-access-from-session-model`, `specsUpdated: true`,
+  one modified requirement.
+- **Accepted specification:** `openspec/specs/governed-review/spec.md` now
+  carries the modified "Main Pi agent receives sanctioned web tools" scenario
+  binding each request to one resolved supported `openai-codex` model,
+  independent of the session's provider and model.
+- **Archive-link inventory:** the active change contained no supported Markdown
+  links or images, and no Markdown link outside the change referenced its
+  active path; no archive-link rewrites were required.
+- **Roadmap effect:** none. The change is standalone; no roadmap item, status,
+  or pointer changed.
+- **Validation:** `openspec validate --all --strict` reports 21 passed, 0
+  failed.
+- **Completion checkpoint:** the `complete:` commit on this branch is the
+  completion descendant of accepted delivery `8a14fc6c`.
+- **Integration and publication:** direct no-fast-forward integration into
+  `main` under the recorded `balanced` repository policy; the exact merge,
+  publication, and cleanup result is reported in the completion handoff.
