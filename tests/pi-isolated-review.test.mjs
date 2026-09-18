@@ -314,10 +314,11 @@ test('adapter disposes a session that resolves after setup timeout', async () =>
 test('Pi compatibility preflight reports one human-readable action without global mutation', async () => {
   const { formatPiCompatibility, inspectPiCompatibility, renderPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
   const source = 'git:github.com/Domestic0641/openspec-governance-kit';
+  const recommendedTag = protocol.plugin.installSpec.slice(protocol.plugin.source.length + 1);
   const cases = [
     { name: 'absent', list: 'No packages installed.\n', status: 'action-required', recommendation: 'install', text: /installation recommended/u },
     { name: 'outdated', list: `${source}@v1.5.4\n`, status: 'action-required', recommendation: 'upgrade', text: /upgrade required/u },
-    { name: 'current', list: `${source}@${protocol.plugin.tag}\n`, status: 'ready', recommendation: 'none', text: /No action required/u },
+    { name: 'current', list: `${source}@${recommendedTag}\n`, status: 'ready', recommendation: 'none', text: /No action required/u },
     { name: 'unavailable', versionError: Object.assign(new Error('spawn pi ENOENT'), { code: 'ENOENT' }), versionStatus: null, status: 'skipped', recommendation: null, text: /check skipped/u },
     { name: 'broken Pi', versionStatus: 2, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
     { name: 'unreadable', listStatus: 1, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },

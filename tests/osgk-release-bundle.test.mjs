@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { buildReleaseBundle, compatibilityManifest, currentReleaseManifest, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
+import { buildReleaseBundle, compatibilityManifest, currentReleaseManifest, preparePiReleaseRecommendation, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
 import { buildCandidate, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
@@ -129,7 +129,7 @@ test('release builder enforces Pi surface identity only when that surface change
   const v1100 = execFileSync('git', ['rev-parse', 'v1.10.0^{commit}'], { encoding: 'utf8' }).trim();
   assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.1', predecessorCommit: v1101, candidateTag: 'v1.10.2', sourceCommit: v1101 }).changed, false);
   assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v1.10.1', sourceCommit: v1101 }).changed, true);
-  assert.throws(() => validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v2.0.0', sourceCommit: v1101 }), /pi-release-binding-mismatch/u);
+  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v2.0.0', sourceCommit: v1101 }).recommendedInstallSpec, 'git:github.com/Domestic0641/openspec-governance-kit@v2.0.0');
 });
 
 test('release builder separates the compatibility generation from the candidate release', () => {
@@ -164,7 +164,9 @@ test('release builder separates the compatibility generation from the candidate 
 
     write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.12.0`));
     const staleRecommendation = commit('stale recommendation');
-    assert.throws(() => validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: staleRecommendation }), (error) => error.code === 'pi-release-binding-mismatch');
+    const prepared = validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: staleRecommendation });
+    assert.equal(prepared.changed, true);
+    assert.equal(prepared.recommendedInstallSpec, `${source}@v1.13.0`);
 
     write('.openspec-kit/pi/package/extensions/index.ts', extension('v1.11.0'));
     write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.13.0`));
@@ -172,6 +174,35 @@ test('release builder separates the compatibility generation from the candidate 
     assert.throws(() => validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: generationDisagreement }), (error) => error.code === 'pi-release-binding-mismatch');
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('release builder prepares the candidate recommendation in the staged bundle', async () => {
+  const source = 'git:github.com/Domestic0641/openspec-governance-kit';
+  const protocolPath = '.openspec-kit/config/pi-isolated-review-protocol.json';
+  const writeProtocol = (dir, installSpec) => {
+    mkdirSync(dirname(join(dir, protocolPath)), { recursive: true });
+    writeFileSync(join(dir, protocolPath), `${JSON.stringify({ schema: 'osgk-pi-isolated-review-protocol/v2', contractRevision: 'osgk-isolated-review-v2', plugin: { source, tag: 'v1.12.0', installSpec } }, null, 2)}\n`);
+  };
+  const changedStaging = mkdtempSync(join(tmpdir(), 'osgk-pi-prepare-'));
+  const unchangedStaging = mkdtempSync(join(tmpdir(), 'osgk-pi-prepare-'));
+  try {
+    writeProtocol(changedStaging, `${source}@v1.12.0`);
+    const changed = { managedFiles: [{ path: protocolPath, source: protocolPath, type: 'regular-file', sha256: 'stale', executable: false }] };
+    await preparePiReleaseRecommendation(changed, changedStaging, { changed: true, recommendedInstallSpec: `${source}@v1.13.0` });
+    const preparedBytes = readFileSync(join(changedStaging, protocolPath));
+    assert.equal(JSON.parse(preparedBytes.toString('utf8')).plugin.installSpec, `${source}@v1.13.0`);
+    assert.equal(changed.managedFiles[0].sha256, createHash('sha256').update(preparedBytes).digest('hex'));
+
+    writeProtocol(unchangedStaging, `${source}@v1.12.0`);
+    const unchanged = { managedFiles: [{ path: protocolPath, source: protocolPath, type: 'regular-file', sha256: createHash('sha256').update(readFileSync(join(unchangedStaging, protocolPath))).digest('hex'), executable: false }] };
+    const before = JSON.stringify(unchanged);
+    assert.equal(await preparePiReleaseRecommendation(unchanged, unchangedStaging, { changed: false }), unchanged);
+    assert.equal(JSON.stringify(unchanged), before);
+    assert.equal(JSON.parse(readFileSync(join(unchangedStaging, protocolPath), 'utf8')).plugin.installSpec, `${source}@v1.12.0`);
+  } finally {
+    rmSync(changedStaging, { recursive: true, force: true });
+    rmSync(unchangedStaging, { recursive: true, force: true });
   }
 });
 
