@@ -63,6 +63,10 @@ not load it merely because it is listed.
 
 ## Authority gate
 
+When Paseo is the active outer harness, apply canonical
+[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission).
+After integration and every cleanup guard passes, use its archive boundary.
+
 - **Entry:** One active change is requested for completion.
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
   acceptance label has a valid terminal result; the applicable isolated or

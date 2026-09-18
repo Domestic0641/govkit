@@ -73,6 +73,10 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
+When Paseo is the active outer harness, apply canonical
+[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
+before setup, implementation, generated effects, or validation.
+
 Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths
 and overlap are safe. Before mutation emit Governance's

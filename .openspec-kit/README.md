@@ -23,6 +23,10 @@ This copy is already installed in the current project.
 This README is an overview. The linked install-or-upgrade guide is the single
 canonical user procedure and owns its commands and recovery paths.
 
+When Paseo manages the workspace, OSGK handles placement and verification; see
+[governed branches and worktrees](docs/governed-git-lineage.md) for the
+owner-facing behavior and recovery rules.
+
 ## How the agent activates the kit
 
 The agent—not the user—classifies each requested action before looking for a

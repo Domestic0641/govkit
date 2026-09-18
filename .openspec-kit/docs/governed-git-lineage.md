@@ -49,8 +49,72 @@ come from their own fields.
 | GitHub | Read access to effective default-branch rules; explicit authority for pushes, pull requests, merges, settings, and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Require pull requests; automatically delete merged head branches |
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
-| Paseo | Use the exact established branch for resumption | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
+| Paseo | Use the exact established branch for resumption and let OSGK supply the governed branch and workspace identity | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
 | OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
+
+### When Paseo manages the workspace
+
+OSGK keeps Paseo's Local workspace on the default branch and gives each change
+one managed workspace. Native Codex and Pi workflows are unchanged when Paseo
+is not in use.
+
+#### What OSGK checks
+
+Before an agent changes a governed change, OSGK checks:
+
+- the repository, branch, checkpoint, and qualified base;
+- workspace creation or reuse, provider placement, agent opening, normal owner
+  interaction, identity reporting, archive, and retained history;
+- the selected provider/session and the required capabilities; and
+- unsafe states such as dirt, divergence, duplicate workspaces, nested
+  workspaces, or an active Git operation.
+
+CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0` are the tested baseline, not a
+version ceiling or gate. A different version or client produces a warning.
+OSGK continues when the required capabilities pass and there is no concrete
+evidence of incompatibility. Provider model identity is not a gate either: the
+tested Pi journey recorded that the installed default model failed and an
+explicit fallback worked, and OSGK blocks a specific model only when
+model-specific incompatibility is recorded.
+
+The client name and version are supplied by the caller because Paseo does not
+report the active client itself.
+
+#### How OSGK places the agent
+
+- For a new change, OSGK supplies the governed `change/<change-name>` branch
+  and workspace identity and creates the workspace from the qualified base.
+  Creation carries no first-agent naming context, so Paseo hosts the workspace
+  instead of generating a replacement name.
+- OSGK verifies the created workspace's exact branch, checkpoint, and
+  cleanliness before starting the provider in that existing workspace with the
+  governed handoff.
+- For an existing change, it reuses the established workspace or reconstructs
+  it from the exact branch and checkpoint in the same create-verify-start
+  order.
+- It starts Codex or Pi in that workspace. Changing directories in an existing
+  process does not count as placement.
+- After integration and cleanup checks, it asks Paseo to archive the workspace
+  and verifies that the worktree is released while history remains available.
+
+The owner chooses outcomes and lifecycle decisions. The agent handles these
+workspace steps and reports a specific recovery action if one fails. Paseo
+`0.8.0` has a known Files/Changes display limitation for reconstructed
+`checkout-branch` workspaces; it does not change OSGK's lineage or admission.
+
+#### Machine-readable admission
+
+The agent can collect the admission facts with:
+
+```sh
+node .openspec-kit/bin/paseo-workspace-admission.mjs \
+  --live --client ios --client-version 0.8.0 --provider codex \
+  --change CHANGE_NAME \
+  --intent change-mutation
+```
+
+The result includes one outcome and the facts behind it. A blocked result is a
+stop with a recovery action. Version differences appear as warnings.
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.

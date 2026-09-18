@@ -10,10 +10,19 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
 const response = (status, body = null) => ({ status, body });
+const paseoInput = overrides => ({
+  paseoActive: true,
+  compatibility: { cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' },
+  capabilities: { workspaceCreate: true, workspaceReuse: true, providerPlacement: true, agentOpening: true, ownerInteraction: true, identityReporting: true, archive: true, history: true },
+  repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: false, gitOperation: false },
+  workspace: { matches: true, matchCount: 1, current: true },
+  ...overrides,
+});
 const githubFixture = ({ metadata = {}, rules = [], branch = {}, protection = response(200, {}) } = {}) => {
   const values = new Map([
     ['/repos/acme/project', response(200, { full_name: 'acme/project', default_branch: 'main', allow_merge_commit: true, delete_branch_on_merge: false, ...metadata })],
@@ -132,6 +141,7 @@ test('GitHub automatic deletion is anticipated before merge and never duplicated
     assessPreMergeHeadCleanup({ deleteBranchOnMerge: true, recoveryNeeded: true }),
     { action: 'stop', reason: 'preserve required recovery state before merge' },
   );
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'initiation', admission: { outcome: 'workspace-created' }, base: 'trusted-prerequisite', branch: 'change/dependent', provider: 'pi' }).base, 'trusted-prerequisite');
   assert.equal(assessPreMergeHeadCleanup({ deleteBranchOnMerge: false, recoveryNeeded: true }).action, 'merge-eligible');
   assert.deepEqual(decidePostMergeHeadCleanup({ refState: 'absent', cleanupAuthorized: true, eligible: true }), { action: 'record-absent', issueDelete: false });
   assert.deepEqual(decidePostMergeHeadCleanup({ refState: 'present', cleanupAuthorized: true, eligible: true }), { action: 'delete', issueDelete: true });
@@ -155,6 +165,258 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
   for (const text of [operations, guide]) {
     for (const policy of ['manual', 'balanced', 'always']) assert.match(text, new RegExp('`' + policy + '`', 'u'));
     assert.match(text, /`local-only`, `publish-on-reliance`, and `pull-request`/u);
+  }
+});
+
+test('Paseo admission preserves native routes and selects deterministic workspace outcomes', () => {
+  assert.equal(decidePaseoWorkspaceAdmission({ paseoActive: false }).route, 'native');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({})).outcome, 'admitted-here');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false } })).outcome, 'replacement-started');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false, reusableAgentId: 'agent_1' } })).operation, 'resume-provider');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false, matchCount: 0 } })).outcome, 'workspace-created');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ initiation: true, repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: true }, workspace: { matches: false, matchCount: 0 } })).operation, 'branch-off');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ readOnlyRemote: true })).outcome, 'read-only-remote');
+});
+
+test('Paseo version differences warn while observed compatibility remains usable', () => {
+  for (const compatibility of [
+    { cli: '0.9.0', daemon: '0.9.1', client: 'ios', clientVersion: '0.9.0' },
+    { cli: '0.7.0', daemon: '0.7.0', client: 'desktop', clientVersion: '1.0.0' },
+    {},
+  ]) {
+    const result = decidePaseoWorkspaceAdmission(paseoInput({ compatibility }));
+    assert.equal(result.outcome, 'admitted-here');
+    assert.ok(result.warnings.length > 0);
+    assert.ok(result.warnings.every(item => item.code.startsWith('unverified-compatibility:')));
+  }
+
+  const incompatible = decidePaseoWorkspaceAdmission(paseoInput({ compatibilityEvidence: { compatible: false, reason: 'observed API break' } }));
+  assert.equal(incompatible.outcome, 'blocked');
+  assert.ok(incompatible.issues.some(item => item.code === 'known-incompatible-paseo-contract'));
+});
+
+test('Paseo admission rejects missing capability, dirt, and ambiguity', () => {
+  const cases = [
+    paseoInput({ capabilities: { workspaceCreate: false } }),
+    paseoInput({ repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: true } }),
+    paseoInput({ workspace: { ambiguous: true, matchCount: 2 } }),
+    paseoInput({ workspace: { divergent: true } }),
+    paseoInput({ repository: {} }),
+    paseoInput({ commandOnlyRebinding: true }),
+  ];
+  for (const input of cases) {
+    const result = decidePaseoWorkspaceAdmission(input);
+    assert.equal(result.outcome, 'blocked');
+    assert.ok(result.issues.every(item => item.code && item.recovery));
+  }
+});
+
+test('Paseo admission leaves concurrent-agent control to the owner', () => {
+  const result = decidePaseoWorkspaceAdmission(paseoInput({
+    workspace: {
+      matches: true,
+      matchCount: 1,
+      current: true,
+      occupiedByOtherChange: true,
+      occupants: ['idle-agent', 'running-agent'],
+    },
+  }));
+  assert.equal(result.outcome, 'admitted-here');
+  assert.equal(result.issues.length, 0);
+});
+
+test('Paseo admission permits Local placement transitions without permitting Local mutation', () => {
+  const existing = decidePaseoWorkspaceAdmission(paseoInput({
+    changeMutation: true,
+    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, localCheckout: true },
+    workspace: { matches: true, matchCount: 1, current: false },
+  }));
+  assert.equal(existing.outcome, 'replacement-started');
+
+  const initiation = decidePaseoWorkspaceAdmission(paseoInput({
+    initiation: true,
+    changeMutation: true,
+    repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: false, localCheckout: true },
+    workspace: { matches: false, matchCount: 0 },
+  }));
+  assert.equal(initiation.outcome, 'workspace-created');
+  assert.equal(initiation.operation, 'branch-off');
+});
+
+test('Paseo admission requires the established branch to resolve to the exact checkpoint before checkout', () => {
+  const correct = decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false, matchCount: 0 } }));
+  assert.equal(correct.operation, 'checkout-branch');
+
+  for (const repository of [
+    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, published: true },
+    { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'required', establishedBranch: true, checkpointAvailable: false, published: false },
+  ]) {
+    const blocked = decidePaseoWorkspaceAdmission(paseoInput({ repository, workspace: { matches: false, matchCount: 0 } }));
+    assert.equal(blocked.outcome, 'blocked');
+    assert.equal(blocked.issues[0].code, 'missing-established-workspace-or-checkpoint');
+  }
+});
+
+test('Paseo workspace creation carries no naming context and is verified before launch', () => {
+  const createCalls = [];
+  executePaseoOperation({ operation: 'branch-off', projectId: 'prj_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example', provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', prompt: 'GOVERNED HANDOFF' }, (command, args) => {
+    createCalls.push([command, args]);
+    return { workspaceId: 'wks_1' };
+  });
+  assert.equal(createCalls.length, 1);
+  assert.deepEqual(createCalls[0][1].slice(0, 8), ['workspace', 'create', '--json', '--project', 'prj_1', '--isolation', 'worktree', '--mode']);
+  assert.ok(!createCalls[0][1].includes('--name-context'));
+  assert.ok(!createCalls[0][1].includes('GOVERNED HANDOFF'));
+  const launchCalls = [];
+  const launched = executePaseoOperation({ operation: 'start-provider', projectId: 'prj_1', workspaceId: 'wks_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example', provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', prompt: 'GOVERNED HANDOFF' }, (command, args) => {
+    launchCalls.push([command, args]);
+    return { agentId: 'agent_1' };
+  });
+  assert.equal(launchCalls.length, 1);
+  assert.equal(launchCalls[0][1][0], 'agent');
+  assert.ok(launchCalls[0][1].includes('wks_1'));
+  assert.equal(launched.agentId, 'agent_1');
+});
+
+test('Paseo provider qualification uses availability and capabilities, not a universal model', () => {
+  const compatibility = { cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' };
+  const providers = [{ label: 'Codex', path: 'available' }, { label: 'pi', path: 'available' }];
+  assert.equal(observePaseoCompatibility({ compatibility, provider: 'codex', availableProviders: providers }).provider.supported, true);
+  const pi = observePaseoCompatibility({ compatibility, provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', availableProviders: providers });
+  assert.equal(pi.provider.supported, true);
+  assert.equal(pi.capabilities.providerPlacement, true);
+  const unavailable = observePaseoCompatibility({ compatibility, provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', availableProviders: [{ label: 'pi', path: 'unavailable' }] });
+  assert.equal(unavailable.provider.supported, false);
+  assert.equal(unavailable.capabilities.providerPlacement, false);
+  const rejected = decidePaseoWorkspaceAdmission(paseoInput({ provider: 'pi', providerQualification: unavailable.provider, capabilities: unavailable.capabilities }));
+  assert.equal(rejected.outcome, 'blocked');
+  assert.ok(rejected.issues.some(item => item.code === 'unsupported-provider-contract'));
+  const incompatible = decidePaseoWorkspaceAdmission(paseoInput({ provider: 'pi', providerQualification: pi.provider, capabilities: pi.capabilities, compatibilityEvidence: { compatible: false, model: 'openai-codex/gpt-5.3-codex-spark' } }));
+  assert.equal(incompatible.outcome, 'blocked');
+  assert.ok(incompatible.issues.some(item => item.code === 'known-incompatible-paseo-contract'));
+});
+
+test('Paseo admission command preserves structured recovery diagnostics', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-paseo-admission-'));
+  const input = join(root, 'input.json');
+  try {
+    await writeFile(input, JSON.stringify(paseoInput({ commandOnlyRebinding: true })));
+    const output = JSON.parse(execFileSync(process.execPath, ['.openspec-kit/bin/paseo-workspace-admission.mjs', '--input', input], { encoding: 'utf8' }));
+    assert.equal(output.contract, 'osgk-paseo-workspace-admission/v1');
+    assert.equal(output.decision.outcome, 'blocked');
+    assert.match(output.decision.issues.find(item => item.code === 'command-only-rebinding-refused').recovery, /startup directory/u);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('Paseo lifecycle operations preserve ordering, reuse, isolation, and host-owned archive', () => {
+  assert.deepEqual(
+    planPaseoWorkspaceOperation({ phase: 'initiation', admission: { outcome: 'workspace-created' }, base: 'origin/main', branch: 'change/example', provider: 'codex' }),
+    { operation: 'branch-off', base: 'origin/main', branch: 'change/example', then: ['start-provider', 'create-scaffold', 'ordinary-preflight'], provider: 'codex' },
+  );
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'workspace-created' }, branch: 'change/example', provider: 'pi' }).operation, 'checkout-branch');
+  for (const provider of ['codex', 'pi']) {
+    assert.deepEqual(
+      planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'replacement-started' }, branch: 'change/example', provider }),
+      { operation: 'start-provider', provider, verify: ['cwd', 'branch', 'checkpoint', 'old-process-stopped'] },
+    );
+  }
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'review', internalStage1: true }).operation, 'none');
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'completion', admission: { outcome: 'admitted-here' }, archiveEligible: true }).operation, 'archive');
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'blocked', issues: [{ code: 'dirty' }] } }).operation, 'stop');
+});
+
+test('Paseo effect runner never launches a provider from a create operation', () => {
+  const createCalls = [];
+  const created = executePaseoOperation({ operation: 'branch-off', projectId: 'prj_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example' }, (command, args) => {
+    createCalls.push([command, args]);
+    return { workspaceId: 'wks_1' };
+  });
+  assert.equal(createCalls.length, 1);
+  assert.equal(createCalls[0][1][0], 'workspace');
+  assert.equal(created.workspaceId, 'wks_1');
+  assert.equal(created.agentId, undefined);
+  const launchCalls = [];
+  const launched = executePaseoOperation({ operation: 'start-provider', workspaceId: 'wks_1', provider: 'pi', providerModel: 'openai-codex/gpt-5.6-sol', title: 'Example', prompt: 'Resume exact handoff' }, (command, args) => {
+    launchCalls.push([command, args]);
+    return { agentId: 'agent_1' };
+  });
+  assert.deepEqual(launchCalls, [['paseo', ['agent', 'run', '--json', '--background', '--provider', 'pi', '--model', 'openai-codex/gpt-5.6-sol', '--workspace', 'wks_1', '--title', 'Example', 'Resume exact handoff']]]);
+  assert.equal(launched.agentId, 'agent_1');
+  const resumeCalls = [];
+  const resumed = executePaseoOperation({ operation: 'resume-provider', workspaceId: 'wks_1', agentId: 'agent_1', prompt: 'Resume exact handoff' }, (command, args) => { resumeCalls.push([command, args]); return { status: 'running' }; });
+  assert.deepEqual(resumeCalls, [['paseo', ['agent', 'send', '--json', 'agent_1', 'Resume exact handoff']]]);
+  assert.equal(resumed.agentId, 'agent_1');
+  const archiveCalls = [];
+  assert.equal(executePaseoOperation({ operation: 'archive', workspaceId: 'wks_1' }, (command, args) => { archiveCalls.push([command, args]); return { status: 'archived' }; }).workspaceId, 'wks_1');
+  assert.deepEqual(archiveCalls, [['paseo', ['workspace', 'archive', '--json', 'wks_1']]]);
+});
+
+test('Paseo path helpers are platform-aware', () => {
+  assert.equal(resolveRepositoryRoot({ root: '/repo', commonDir: '/repo/.git' }, 'linux'), '/repo');
+  assert.equal(resolveRepositoryRoot({ root: 'C:\\repo', commonDir: 'C:\\repo\\.git' }, 'win32'), 'C:\\repo');
+  assert.equal(resolveRepositoryRoot({ root: '/repo/sub', commonDir: '/repo/sub' }, 'linux'), '/repo/sub');
+  assert.equal(isNestedPath('/repo', '/repo/sub'), true);
+  assert.equal(isNestedPath('C:\\repo', 'C:\\repo\\sub', 'win32'), true);
+  assert.equal(isNestedPath('/repo', '/repo-other'), false);
+  assert.equal(isNestedPath('C:\\repo', 'C:\\repo2', 'win32'), false);
+  assert.equal(isNestedPath('/repo', '/repo'), false);
+});
+
+test('Paseo create postcondition blocks a wrong branch or checkpoint before launch', () => {
+  const required = { branch: 'change/example', checkpoint: 'abc123' };
+  assert.equal(verifyCreatedWorkspace({ branch: 'change/example', checkpoint: 'abc123', dirty: false }, required), true);
+  assert.throws(() => verifyCreatedWorkspace({ branch: 'change/other', checkpoint: 'abc123', dirty: false }, required), /created branch differs/u);
+  assert.throws(() => verifyCreatedWorkspace({ branch: 'change/example', checkpoint: 'deadbeef', dirty: false }, required), /created checkpoint differs/u);
+  assert.throws(() => verifyCreatedWorkspace({ branch: 'change/example', checkpoint: 'abc123', dirty: true }, required), /not clean/u);
+});
+
+test('Paseo postcondition selection binds the exact returned agent identity', () => {
+  const agents = [
+    { id: 'old-agent', cwd: '/workspace', provider: 'codex/gpt-5.6-sol' },
+    { id: 'returned-agent', cwd: '/workspace', provider: 'codex/gpt-5.6-sol' },
+    { id: 'wrong-workspace', cwd: '/other', provider: 'codex/gpt-5.6-sol' },
+  ];
+  assert.equal(selectExactPaseoAgent({ agents, agentId: 'returned-agent', workspaceCwd: '/workspace', provider: 'codex' })?.id, 'returned-agent');
+  assert.equal(selectExactPaseoAgent({ agents, agentId: 'wrong-workspace', workspaceCwd: '/workspace', provider: 'codex' }), null);
+  assert.equal(selectExactPaseoAgent({ agents, agentId: 'missing', workspaceCwd: '/workspace', provider: 'codex' }), null);
+});
+
+test('Paseo lifecycle consumers reference one admission owner without phase workspaces', async () => {
+  const harness = await readFile('.openspec-kit/standards/harness-workspaces.md', 'utf8');
+  const skills = await Promise.all(['change-initiate', 'change-update', 'change-execute', 'plan-review', 'change-review', 'change-complete'].map(name => readFile(`.agents/skills/osgk-${name}/SKILL.md`, 'utf8')));
+  assert.match(harness, /#### Paseo workspace admission/u);
+  for (const skill of skills) {
+    assert.match(skill, /\[workspace admission\]\(\.\.\/\.\.\/\.\.\/\.openspec-kit\/standards\/harness-workspaces\.md#paseo-workspace-admission\)/u);
+    assert.doesNotMatch(skill, /--comparison-base|Changes\/Commits|CLI `0\.8\.0`/u);
+  }
+  assert.match(skills[0], /before scaffold creation/u);
+  assert.match(skills[1], /reuse or reconstruct/u);
+  assert.match(skills[2], /before setup/u);
+  assert.match(skills[3], /checkout-free/u);
+  assert.match(skills[4], /delivered checkpoint/u);
+  assert.match(skills[5], /archive boundary/u);
+  assert.match(harness, /shell `cd`, `git -C`, or process-directory rebinding is insufficient/u);
+});
+
+test('internal isolated review leaves workspace resources unchanged', () => {
+  const before = Object.freeze({ worktrees: Object.freeze(['/repo/change']), paseoWorkspaces: Object.freeze(['wks_change']), branches: Object.freeze(['change/example']) });
+  const snapshot = JSON.stringify(before);
+  assert.deepEqual(planPaseoWorkspaceOperation({ phase: 'review', internalStage1: true }), { operation: 'none', reason: 'checkout-free-internal-review' });
+  assert.equal(JSON.stringify(before), snapshot);
+});
+
+test('Paseo archive requires every cleanup guard and retains recoverable state', () => {
+  const eligible = Object.fromEntries(['integrated', 'published', 'clean', 'noRecovery', 'unoccupied', 'noSharedReference', 'noTerminal', 'noService', 'unlocked', 'noGitOperation'].map(name => [name, true]));
+  const archive = assessPaseoArchive(eligible);
+  assert.equal(archive.action, 'archive');
+  assert.deepEqual(archive.verify, ['inactive', 'worktree-released', 'history-retained']);
+  assert.equal(Object.hasOwn(archive, 'authority'), false);
+  for (const name of Object.keys(eligible)) {
+    const result = assessPaseoArchive({ ...eligible, [name]: false });
+    assert.equal(result.action, 'retain');
+    assert.ok(result.failed.includes(name));
   }
 });
 

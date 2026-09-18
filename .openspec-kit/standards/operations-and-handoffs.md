@@ -85,6 +85,14 @@ through the [harness workspace adapters](harness-workspaces.md). These tools may
 be nested or concurrent rather than mutually exclusive. Harness convenience
 never overrides the common checks.
 
+When Paseo is the active outer harness, supply this section's repository,
+branch, checkpoint, worktree, cleanliness, publication, and Git-operation
+facts to the canonical
+[Paseo workspace admission](harness-workspaces.md#paseo-workspace-admission).
+Operations does not reinterpret its compatibility, placement, or archive
+result. References here to occupied branches, worktrees, and cleanup state
+retain their Git and resource-safety meanings.
+
 ## Preserve relied-upon checkpoints and correct with successors
 
 One lifecycle workflow normally produces one working commit. Amendment remains
@@ -154,13 +162,17 @@ declaration follows the same choice; a declined persistent selection remains
 change-scoped. A selection never supplies credentials, permits a pull request,
 repository-setting change, force operation, or an unlisted remote effect.
 
-A remote-aware view or review relies on both the published topic tip and a
-published comparison base that contains the qualified local base. A verified
-sufficient base is current under every policy. Only an insufficient or unknown
-relationship that cannot safely be corrected makes the displayed diff unable to
-establish bounded change contents. `balanced` and `always` publish the exact
-authorized checkpoint needed for that reliance; `manual` needs separate exact
-authority.
+A remote-aware view or review keeps three roles separate: the qualified
+published default or prerequisite ref is the comparison base, the local change
+branch is the governed lineage, and the same-named remote topic branch is the
+publication destination. Tracking configuration, `pushRemote`, and an older
+topic checkpoint never change the first role. Before representing a governed
+branch as bounded to its own change, verify that the consumer's comparison base
+contains the qualified local base. `balanced` and `always` publish the exact
+authorized checkpoint needed to make the view truthful; `manual` performs an
+exact publication only when separately authorized. A verified sufficient
+relationship is current; only an insufficient or unknown relationship that
+cannot be corrected safely is reported as unable to establish a bounded diff.
 
 ### Resolve one publishing destination
 
