@@ -9,8 +9,9 @@
   packaging or release versioning; the owner declined the
   `make-release-preparation-self-contained` packet, which stays active.
 - **Immutable run base:** `55380a863b84deaf49575ead698fb85b9ace8a4c`.
-- **Working plan checkpoint:** `17686b50187177ad15a4091956bde99d613afdbd`
-  (parent `55380a86…`), clean.
+- **Working plan checkpoint (final):** `e5473e1e437956efb648bd5edb417ea3792f6c34`
+  (parent `55380a86…`), clean. The superseded pre-amendment draft `17686b50…`
+  is not a ref; Review Finding `CR-S1-004` corrected the earlier reference.
 - **Bound branch and workspace:** `change/automatic-pi-release-recommendation`
   in `/home/ubuntu/Dev/openspec-governance-kit`.
 - **Prior plan-review baseline:** None.
@@ -111,3 +112,30 @@ owner's instruction to execute supplies the Change Execute authority.
 - Publication authority is unchanged and separate.
 - Repository publication policy is `balanced`; this stage performed no remote
   action.
+
+## Bounded Re-Review After Change Update
+
+- **Source:** External Change Review Stage 1 findings `CR-S1-001` (acceptance
+  circularity) and `CR-S1-004` (stale provisional plan checkpoint),
+  dispositioned by Change Review Stage 2 and confirmed by the owner
+  ("Approve").
+- **Correction applied:** `proposal.md` Human Acceptance 1 now requests the
+  owner's acceptance decision over corrected bundle-level evidence and records
+  the real-release observation as deferred; `plan-review.md` names the final
+  plan checkpoint `e5473e1e…`; `findings.md` and `evidence.md` record the
+  review facts and repeated local verification.
+- **Coverage: Bounded.** Every changed surface is known; protected plan meaning
+  changed only in the owner-confirmed acceptance wording; the outcome, design,
+  delta, task ledger, and runtime behavior are unchanged.
+- **Rigor: Verification.** The correction is narrow, directly supported, and
+  already owner-confirmed.
+- **Stage 1 mode:** Context-integrated. Bounded coverage; no isolated reviewer
+  dispatched.
+- **Stage 1 result:** The corrected acceptance is performable before completion
+  and no longer depends on the integrated change. `CR-S1-004` is corrected. No
+  new defect and no overbuild identified.
+- **Stage 2:** Owner confirmation covers the corrected protected meaning; no
+  further disposition. Plan stable at successor `c67efd0c…`.
+- **Remaining work:** Change Execute completes task 2.1 with the bounded
+  success-path bundle test and updates the evidence record; the run then
+  returns to the originating Change Review.

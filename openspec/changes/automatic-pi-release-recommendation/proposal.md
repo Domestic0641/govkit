@@ -71,12 +71,18 @@ generations, candidate construction still fails with
 When no Pi-owned package surface changed from the predecessor, the bundled
 protocol keeps the existing recommended extension release.
 
-### Human Acceptance 1: A real release needs no manual binding edit
+### Human Acceptance 1: The automatic recommendation is accepted from bundle-level evidence
 
-The owner prepares the next release from `main` after a Pi extension change and
-receives a candidate tuple without editing the protocol. If the next release
-does not include a Pi extension change, the limitation is recorded instead of
-building artificial apparatus.
+**Decision requested:** The owner accepts the delivered behavior from the
+corrected bundle-level evidence: a release candidate built with a changed
+Pi-owned surface and a stale source recommendation produces a bundle whose
+protocol recommends the candidate and whose manifest hash matches the prepared
+protocol.
+
+**Deferred real-use observation:** A production release cannot exercise this
+before the change is integrated and a later release changes the Pi extension
+again. That observation is recorded as future evidence rather than a completion
+blocker. No artificial apparatus or publication is created.
 
 ## Confirmed Outcome and Authority
 

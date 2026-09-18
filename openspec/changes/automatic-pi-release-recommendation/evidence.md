@@ -15,10 +15,16 @@ remains pending Change Review and is not claimed here.
   `changed: true` with `recommendedInstallSpec` naming `v1.13.0`. The
   preparation test runs `preparePiReleaseRecommendation` against a staged
   protocol and manifest entry and asserts the staged `installSpec` becomes the
-  candidate and the manifest entry hash equals the prepared bytes.
+  candidate and the manifest entry hash equals the prepared bytes. The
+  success-path test builds a complete candidate bundle with predecessor
+  `v1.12.0` and candidate `v1.13.0`, then reads the produced archive and
+  asserts the bundled protocol recommends the candidate and the written
+  `release-manifest.json` entry hash equals the prepared protocol bytes. It
+  skips with an explicit environment reason when the host has no usable `tar`,
+  the undeclared prerequisite tracked by `make-windows-launcher-diagnostics-accurate`.
 - **Command:** `node --test tests/osgk-release-bundle.test.mjs`
-- **Result:** Pass (12 tests, 0 failures). The source checkout no longer needs
-  to pre-bind the release.
+- **Result:** Pass (13 tests, 0 failures). The source checkout no longer needs
+  to pre-bind the release, and the complete builder path is observed.
 
 ## Automated Evidence 2: Compatibility-generation disagreement still fails
 
@@ -40,16 +46,18 @@ remains pending Change Review and is not claimed here.
   unchanged without touching the staged protocol.
 - **Result:** Pass. The no-change path is preserved.
 
-## Human Acceptance 1: A real release needs no manual binding edit
+## Human Acceptance 1: The automatic recommendation is accepted from bundle-level evidence
 
-- **Status:** Pending. Not yet observed; Change Review owns the acceptance
-  request and the owner observation.
-- **Required observation:** The owner prepares the next release from `main`
-  after a Pi extension change and receives a candidate tuple without editing
-  the protocol's recommended install specification.
-- **Limitation:** If the next release does not include a Pi extension change,
-  the observation cannot be produced; the limitation is recorded instead of
-  building artificial apparatus.
+- **Status:** Pending. Presented for the owner decision after the corrected
+  bundle-level evidence is retained.
+- **Decision requested:** The owner accepts the delivered behavior from the
+  corrected bundle-level evidence: a release candidate built with a changed
+  Pi-owned surface and a stale source recommendation produces a bundle whose
+  protocol recommends the candidate and whose manifest hash matches the
+  prepared protocol.
+- **Deferred real-use observation:** A production release cannot exercise this
+  before the change is integrated and a later release changes the Pi extension
+  again; that observation is future evidence, not a completion blocker.
 
 ## Related correction during execution
 
@@ -60,6 +68,29 @@ remains pending Change Review and is not claimed here.
   compares against the recommended release, matching the accepted
   floor/recommendation separation. No product behavior changed; the focused
   Pi test family passes again.
+
+## Change Review local verification
+
+Commands were re-run against the exact reviewed checkpoint
+`290020aae5ac3909aff84679f0ba852730146689` during consumption of the external
+Stage 1 packet, resolving Review Finding `CR-S1-003`.
+
+- `openspec status --change automatic-pi-release-recommendation --json` →
+  `isPlanningComplete: true`, `isComplete: true`.
+- `openspec validate automatic-pi-release-recommendation --strict` → valid.
+- `openspec show automatic-pi-release-recommendation --json --deltas-only` →
+  `deltaCount: 1`, `release-readiness` MODIFIED.
+- `git diff --check` → clean.
+- `node --test tests/osgk-release-bundle.test.mjs tests/pi-isolated-review.test.mjs`
+  → 33 pass, 0 fail.
+- `./osgk-test` → 19 pass, 0 fail (includes `documentation-target-review`).
+- `./osgk-test --integration` → 102 pass, 0 fail.
+- Trial success build from this checkpoint with predecessor `v1.12.0` and
+  candidate `v1.13.0`: bundled protocol `installSpec` becomes
+  `git:github.com/Domestic0641/openspec-governance-kit@v1.13.0`, and the
+  manifest entry hash equals the prepared protocol bytes.
+- **Limitation:** the trial build was a local observation, not yet a retained
+  test; Review Finding `CR-S1-002` tracks adding it.
 
 ## Limitations
 

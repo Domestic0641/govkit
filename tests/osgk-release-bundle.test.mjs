@@ -206,6 +206,25 @@ test('release builder prepares the candidate recommendation in the staged bundle
   }
 });
 
+const tarUsable = (() => { try { execFileSync('tar', ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+
+test('release builder prepares the candidate recommendation in a built bundle', { skip: tarUsable ? false : 'no usable tar on this host; the undeclared prerequisite is tracked by make-windows-launcher-diagnostics-accurate' }, async () => {
+  const output = join(tmpdir(), `osgk-recommendation-build-${process.pid}.tar.gz`);
+  const protocolPath = '.openspec-kit/config/pi-isolated-review-protocol.json';
+  const predecessorCommit = execFileSync('git', ['rev-parse', 'v1.12.0^{commit}'], { encoding: 'utf8' }).trim();
+  try {
+    await buildReleaseBundle(process.cwd(), output, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
+    const protocolBytes = execFileSync('tar', ['-xzOf', output, protocolPath]);
+    const protocol = JSON.parse(protocolBytes.toString('utf8'));
+    assert.equal(protocol.plugin.installSpec, `${protocol.plugin.source}@v1.13.0`);
+    const written = JSON.parse(execFileSync('tar', ['-xzOf', output, 'release-manifest.json'], { encoding: 'utf8' }));
+    const entry = written.managedFiles.find(({ source }) => source === protocolPath);
+    assert.equal(entry.sha256, createHash('sha256').update(protocolBytes).digest('hex'));
+  } finally {
+    rmSync(output, { force: true });
+  }
+});
+
 test('release builder rejects invalid predecessor identities before writing a bundle', async () => {
   const v1100 = execFileSync('git', ['rev-parse', 'v1.10.0^{commit}'], { encoding: 'utf8' }).trim();
   const v1101 = execFileSync('git', ['rev-parse', 'v1.10.1^{commit}'], { encoding: 'utf8' }).trim();
