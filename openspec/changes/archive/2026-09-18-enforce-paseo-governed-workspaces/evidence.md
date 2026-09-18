@@ -581,6 +581,38 @@ No item below is accepted by preparation or earlier conformance interaction.
   a bounded correction, or defer acceptance while retaining the governed
   change and its recovery records.
 
+## Owner acceptance
+
+On 2026-09-18 the owner recorded explicit Human Acceptance for this change:
+"I approve ha for this current change." Human Acceptance 1 (Codex through
+Paseo), Human Acceptance 2 (Pi through Paseo), and Human Acceptance 3
+(completion and history) are therefore accepted. The owner directly observed
+the Codex destination workspace and running session in the live demonstration
+(workspace `wks_aba7a0add008e294`, session `3fcd69c1-4b3c-4aa1-92d7-210453b5fc46`);
+the Pi and completion/history labels are accepted on the recorded evidence the
+owner reviewed. This record supplies the completion input; it invents no
+result the owner did not give.
+
+## Completion
+
+- **Accepted checkpoint A:** `a695ea9f...` (the reviewed, accepted delivery).
+- **Target T:** `main` at `origin/main` = `55380a863b84deaf49575ead698fb85b9ace8a4c`,
+  which advanced 13 commits past the reviewed base `cd251616...` with two
+  completed, unrelated changes. A dry-run merge reported no conflicts.
+- **Archive transaction:** `openspec archive enforce-paseo-governed-workspaces
+  --json --yes` succeeded and archived the change as
+  `openspec/changes/archive/2026-09-18-enforce-paseo-governed-workspaces`, with
+  `specsUpdated: true` (4 added, 4 modified, 0 removed, 0 renamed). The active
+  change path no longer exists.
+- **Link rewrites:** the archived change's three `../../../improvements/...`
+  links were rewritten to `../../../../improvements/...`, and the two adopted
+  improvement dispositions now point at the archived `proposal.md`.
+  Documentation-target and distribution-boundary checks pass.
+- **Roadmap:** standalone change; no roadmap effect.
+- **Checkpoint C:** this `complete:` commit, the authorized descendant of A.
+- **Integration M and cleanup:** recorded in the delivery record after the
+  merge and remote reconciliation.
+
 ## Final Change Review verification
 
 The remediation full suite passed 126 tests with zero failures. After the

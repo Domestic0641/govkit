@@ -24,7 +24,7 @@ The current plan was necessarily bootstrapped under the old ordering: its scaffo
 - Creating a persistent OSGK workspace registry, daemon, scheduler, or second source of truth.
 - Guaranteeing cross-platform Paseo behavior that the installed version cannot demonstrate.
 - Making Paseo a universal prerequisite for governed change mutation.
-- Closing the broader native-harness, arbitrary-origin, or general restoration scope in [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md).
+- Closing the broader native-harness, arbitrary-origin, or general restoration scope in [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md).
 - Moving independent read-only reviewers into local workspaces.
 - Forking or privately modifying Paseo, editing undocumented Paseo metadata, or renaming or rewriting the governed branch.
 - Disabling Paseo metadata generation globally, altering the owner's configured providers or credentials, or governing metadata generation outside OSGK-managed workspace creation.
@@ -115,7 +115,7 @@ Alternative: direct `git worktree remove`. Rejected for Paseo-owned paths becaus
 
 ### 9. Improvement adoption is bounded to delivered behavior
 
-The [continue-in-existing-qualified-worktree](../../../improvements/archive/2026-09-16-continue-in-existing-qualified-worktree/improvement.md) and [make-pi-paseo-resumption-bind-established-change-worktrees](../../../improvements/archive/2026-09-16-make-pi-paseo-resumption-bind-established-change-worktrees/improvement.md) packets moved intact to dated archive paths with dispositions linking this canonical plan. Their routine manual-move recommendation is superseded by automatic exact placement. The active [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md) packet remains active and is cited only as supporting evidence because native harnesses, cross-platform behavior, and broader restoration remain outside this design.
+The [continue-in-existing-qualified-worktree](../../../../improvements/archive/2026-09-16-continue-in-existing-qualified-worktree/improvement.md) and [make-pi-paseo-resumption-bind-established-change-worktrees](../../../../improvements/archive/2026-09-16-make-pi-paseo-resumption-bind-established-change-worktrees/improvement.md) packets moved intact to dated archive paths with dispositions linking this canonical plan. Their routine manual-move recommendation is superseded by automatic exact placement. The active [enforce-change-origins-and-preserve-workspaces-on-cleanup](../../../../improvements/bugs/enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md) packet remains active and is cited only as supporting evidence because native harnesses, cross-platform behavior, and broader restoration remain outside this design.
 
 ## Risks / Trade-offs
 
