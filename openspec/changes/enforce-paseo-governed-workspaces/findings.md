@@ -896,3 +896,85 @@ permission, condition, or stop changed.
 - **Acceptance:** Acceptance readiness; Human Acceptance 1-3 remain the
   owner's explicit decision and are presented in `evidence.md`. No acceptance
   is inferred.
+
+## External Change Review Stage 1 return
+
+- **Entry and provenance:** Owner-returned External Governed Work Packet for
+  Change Review Stage 1, inspected at externally published checkpoint
+  `a19d42a10114fdfb0e3cb60116ed123ebd57c755`. Direction is inbound; no packet
+  or inbound work is published. Provenance is `human`; Stage 1 was external and
+  read-only; Stage 2 is context-integrated.
+- **Packet check:** The packet's repository, target, checkpoint, eligible
+  workflow, procedure basis, and read-only boundary are correct. It performed
+  no repository or lifecycle effect and claims no authority. Its stated
+  limitations - no live Paseo daemon, Windows/Linux host, or owner client - are
+  truthful, and its recorded test results are inspected evidence rather than
+  independently rerun.
+- **Local verification at `a19d42a1`:** Confirmed directly: ER-1 at
+  `.openspec-kit/bin/paseo-workspace-admission.mjs` line 110 classifies both
+  `branch-off` and `checkout-branch` as creation and line 111 requires `--base`
+  for both; ER-2 at `.openspec-kit/lib/paseo-workspace-admission.mjs` line 26
+  derives every capability from the declared baseline plus provider availability
+  only; ER-3 at bin line 29 (`endsWith('/.git')`), the POSIX nested-path
+  `startsWith`, and bin line 12 (`spawnSync(command, args)` with no Windows
+  command adapter), with POSIX-only fixtures; ER-5 at lib line 75
+  (`launch = true` default) with a retained combined create-and-launch fixture;
+  ER-4 in this record, which named `5907bb70...`, the pre-amend predecessor of
+  the published `a19d42a1`.
+
+### Stage 2 dispositions
+
+- **ER-1 - established-workspace reconstruction requires an unnecessary
+  `--base` - `accept`; implementation defect.** Require a base only for
+  `branch-off`; `checkout-branch` already relies on the exact established
+  branch/checkpoint qualified by admission. Route: Change Execute.
+- **ER-2 - the capability check is a declared baseline, not an observation -
+  `accept`; claim correction, not a new subsystem.** The smallest complete
+  correction narrows the shared standard, delta, design, and evidence wording
+  to "declared baseline qualified by provider availability and concrete
+  incompatible evidence; not independently probed," and records that
+  provenance in helper output. Building a capability-probing subsystem is
+  rejected as disproportionate. Because it changes shared standard text, route:
+  Change Update -> Plan Review -> Change Execute -> originating Change Review.
+- **ER-3 - POSIX-only assumptions - `accept` for the concrete path and command
+  defects; `decline as mandatory` the multi-host acceptance matrix.** The
+  helper should use platform-aware common-directory, nested-path, and
+  command-launch handling with deterministic Windows-path fixtures. The plan
+  explicitly lists cross-platform Paseo behavior as a non-goal and defers it to
+  the active `enforce-change-origins-and-preserve-workspaces-on-cleanup` packet,
+  so the Linux/Windows real journeys are recorded as that packet's work, not a
+  requirement of this change. Route: the bounded code fix travels with Change
+  Execute; the matrix is an improvement recommendation.
+- **ER-4 - final review evidence not bound to the published checkpoint -
+  `accept`; record correction.** This review rebinds the final evidence to
+  `a19d42a1` and preserves `5907bb70` as the pre-amend execution result it
+  replaced. No code defect is implied.
+- **ER-5 - create operations can still launch by default - `accept`; small
+  implementation correction.** Make a create operation never launch by
+  default, and keep the ordering fixture explicit about the separate calls.
+- **ER-6 - minimum testing matrix - `decline as mandatory`.** Keep the cheap
+  deterministic cases (Windows path normalization, `checkout-branch` without
+  `--base`, and a wrong returned branch or checkpoint that prevents launch)
+  inside the ER-1/ER-3/ER-5 corrections. The four-host real journeys are not
+  required by this plan.
+- **No other packet claim was reopened.** The architectural direction, the
+  comparison-subsystem rollback, and the create -> verify -> launch sequence
+  are confirmed.
+
+### Route and acceptance
+
+- Route: **Change Update (ER-2 wording) -> Plan Review -> Change Execute
+  (ER-1, ER-2 provenance, ER-3 bounded fix, ER-5, and the deterministic tests)
+  -> originating Change Review**, then Human Acceptance 1-3. ER-4 is corrected
+  in this record.
+- Acceptance readiness is **withdrawn** for the affected capability-claim,
+  reconstruction, and portability surfaces until the corrections are delivered
+  and re-reviewed. Unaffected evidence and Human Acceptance 1-3 remain pending.
+
+### Source preservation
+
+The owning records above carry the packet's material findings, reasons,
+recommended dispositions, minimum-testing proposal, limitations, and authority
+boundary under stable labels. A separate copy of the full packet would not add
+reconstructability and is not retained. This is the required source-preservation
+result.

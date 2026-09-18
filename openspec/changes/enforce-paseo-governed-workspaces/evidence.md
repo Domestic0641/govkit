@@ -430,18 +430,28 @@ Status: `implemented and observed within tested conditions`.
 
 ## Change Review verification
 
-Status: `stable; acceptance ready within tested conditions`.
+Status: `acceptance readiness withdrawn pending correction; external Stage 1
+findings accepted`.
 
-Automatic, context-integrated bounded review of delivered checkpoint
-`5907bb70...` against trusted base `cd251616...` confirmed OpenSpec `1.8.0`
-complete-plan and complete-ledger status with zero incomplete units, strict
-validation, 132/132 repository tests, a clean `git diff --check`, and live
-admission `admitted-here`. The model-identity correction, comparison-machinery
-rollback, and naming/identity protection conform to the stable reviewed plan.
-Automated Evidence 1-7 remain supported within their recorded conditions;
-Automated Evidence 8 and the CR-4 comparison records are `superseded` and
-withdrawn; Automated Evidence 4 is requalified for capability-based provider
-qualification. Human Acceptance 1-3 remain undecided and are requested below.
+Automatic, context-integrated bounded review of the execution result
+`5907bb70...`, now published as `a19d42a1...` (identical code; the successor
+carries these records), against trusted base `cd251616...` confirmed OpenSpec
+`1.8.0` complete-plan and complete-ledger status with zero incomplete units,
+strict validation, 132/132 repository tests, a clean `git diff --check`, and
+live admission `admitted-here`. The model-identity correction,
+comparison-machinery rollback, and naming/identity protection conform to the
+stable reviewed plan. Automated Evidence 1-7 remain supported within their
+recorded conditions; Automated Evidence 8 and the CR-4 comparison records are
+`superseded` and withdrawn; Automated Evidence 4 is requalified for
+capability-based provider qualification.
+
+An owner-returned External Governed Work Packet for Change Review Stage 1 was
+consumed at published checkpoint `a19d42a1`. Its ER-1 through ER-5 findings were
+accepted as bounded corrections (ER-6 declined as mandatory); the dispositions,
+route, and source-preservation result are in `findings.md`. Acceptance
+readiness is withdrawn for the affected reconstruction, capability-claim, and
+portability surfaces until they are corrected and re-reviewed. Human Acceptance
+1-3 remain undecided and are requested below.
 
 ## Human Acceptance packet
 
