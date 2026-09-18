@@ -50,7 +50,7 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, fetchImpl } = {}) {
+function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, fetchImpl, models } = {}) {
   const tools = new Map(); const handlers = new Map(); let aborts = 0; let disposals = 0; let sessionOptions; let resourceOptions; let selectedModel = 'gpt-5.6-sol';
   const session = {
     isStreaming: false,
@@ -61,10 +61,10 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
     dispose() { disposals += 1; },
   };
   const dependencies = {
-    ModelRuntime: { async create() { return { getModel(_provider, id) { return { id }; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
+    ModelRuntime: { async create() { return { getModel(provider, id) { if (provider !== 'openai-codex') return undefined; return (models ?? ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-astra']).includes(id) ? { id } : undefined; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
     ModelRegistry: class { async getApiKeyAndHeaders() { return { ok: true, apiKey: 'private-test-value', headers: {} }; } },
     searchWithCurrentModelOpenAI: async (query, _options, ctx) => {
-      assert.equal(ctx.model.id, selectedModel);
+      assert.ok(ctx.model?.id);
       if (!fetchImpl) return { answer: '', results: [{ title: 'Example', url: 'https://example.com/', snippet: query }] };
       const response = await fetchImpl();
       if (!response.ok) throw new Error(`hosted-search-failed:${response.status}`);
@@ -127,8 +127,13 @@ test('Pi registers bounded main-agent web tools and isolated review', async () =
   await runtime.main('web_read', { url: 'https://example.com/' });
   await assert.rejects(() => runtime.main('web_read', { url: 'https://invalid.example/' }), /uncited-source/u);
   runtime.resetMain();
+  const resolved = await runtime.main('web_search', { query: 'current evidence' }, { provider: 'anthropic', id: 'claude' });
+  assert.equal(resolved.details.model, 'gpt-5.6-luna');
+  assert.equal((await runtime.main('web_read', { url: 'https://example.com/' }, { provider: 'anthropic', id: 'claude' })).details.model, 'gpt-5.6-luna');
+  await assert.rejects(() => runtime.main('web_read', { url: 'https://invalid.example/' }, { provider: 'anthropic', id: 'claude' }), /uncited-source/u);
+  runtime.resetMain();
   await assert.rejects(() => runtime.main('web_read', { url: 'https://example.com/' }), /uncited-source/u);
-  await assert.rejects(() => runtime.main('web_search', { query: 'evidence' }, { provider: 'anthropic', id: 'claude' }), /main-web-model-unavailable/u);
+  await assert.rejects(() => harness({ models: [] }).main('web_search', { query: 'evidence' }), /main-web-model-unavailable/u);
   await assert.rejects(() => harness({ auth: null }).main('web_search', { query: 'evidence' }), /main-web-auth-unavailable/u);
 });
 
