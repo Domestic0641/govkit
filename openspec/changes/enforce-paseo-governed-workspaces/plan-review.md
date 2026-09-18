@@ -937,3 +937,29 @@
   execution direction and exact waiver, Change Execute applies the
   implementation surface above and completes the remaining ledger, then hands
   off to Change Review.
+
+## External-correction Change Update return and bounded Plan Review
+
+- **Entry and source:** Owner direction `Approve` of the correction batch routed
+  from the External Change Review Stage 1 return at published `a19d42a1`.
+  Working tip `e6b1a0ac`, the linked successor carrying that review record.
+- **Correction scope:** Change Update edited `specs/governed-work/spec.md`,
+  `design.md`, `proposal.md`, `tasks.md`, and this record. No implementation,
+  accepted specification, roadmap, or external state changed.
+- **Applied packet (ER-2):** The `governed-work` requirement now states that
+  admission qualifies the declared capability contract for the selected
+  provider/session against provider availability; those capabilities are a
+  declared baseline rather than an independent runtime probe; and a failed
+  declared capability or concrete incompatible evidence blocks. Decision 6,
+  the proposal's Automated Evidence 4 sentence, and task 10.6 agree. Building a
+  capability-probing subsystem remains rejected as disproportionate.
+- **Tracking:** Task 10.6 records the ER-1 (`--base` only for `branch-off`),
+  ER-2 provenance, ER-3 platform-aware path and command handling, ER-5
+  create-never-launches-by-default corrections, and the deterministic fixtures.
+- **Archive applicability:** `governed-work` is an `ADDED` requirement with no
+  accepted counterpart. OpenSpec `1.8.0` still reports eight delta operations,
+  strict validation passes, and `git diff --check` is clean.
+- **Bounded Plan Review:** The corrected plan is complete and internally
+  coherent; every other protected meaning, safeguard, and stop is unchanged.
+  No roadmap effect. Route: **Change Execute -> originating Change Review**,
+  then Human Acceptance 1-3.
