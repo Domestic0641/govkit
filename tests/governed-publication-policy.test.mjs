@@ -10,7 +10,7 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
-import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, observePaseoCompatibility, planPaseoWorkspaceOperation, selectExactPaseoAgent } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
@@ -259,7 +259,7 @@ test('Paseo admission requires the established branch to resolve to the exact ch
 
 test('Paseo workspace creation carries no naming context and is verified before launch', () => {
   const createCalls = [];
-  executePaseoOperation({ operation: 'branch-off', projectId: 'prj_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example', provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', prompt: 'GOVERNED HANDOFF', launch: false }, (command, args) => {
+  executePaseoOperation({ operation: 'branch-off', projectId: 'prj_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example', provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', prompt: 'GOVERNED HANDOFF' }, (command, args) => {
     createCalls.push([command, args]);
     return { workspaceId: 'wks_1' };
   });
@@ -327,19 +327,23 @@ test('Paseo lifecycle operations preserve ordering, reuse, isolation, and host-o
   assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'blocked', issues: [{ code: 'dirty' }] } }).operation, 'stop');
 });
 
-test('Paseo effect runner invokes branch creation and explicit-model provider startup in order', () => {
-  const calls = [];
-  const result = executePaseoOperation({
-    operation: 'branch-off', projectId: 'prj_1', branch: 'change/example', base: 'origin/main', slug: 'example',
-    title: 'Example', provider: 'pi', providerModel: 'openai-codex/gpt-5.6-sol', prompt: 'Resume exact handoff',
-  }, (command, args) => {
-    calls.push([command, args]);
-    return args[0] === 'workspace' ? { workspaceId: 'wks_1' } : { agentId: 'agent_1' };
+test('Paseo effect runner never launches a provider from a create operation', () => {
+  const createCalls = [];
+  const created = executePaseoOperation({ operation: 'branch-off', projectId: 'prj_1', branch: 'change/example', base: 'origin/main', slug: 'example', title: 'Example' }, (command, args) => {
+    createCalls.push([command, args]);
+    return { workspaceId: 'wks_1' };
   });
-  assert.equal(result.workspaceId, 'wks_1');
-  assert.equal(result.agentId, 'agent_1');
-  assert.deepEqual(calls[0][1].slice(0, 6), ['workspace', 'create', '--json', '--project', 'prj_1', '--isolation']);
-  assert.deepEqual(calls[1][1], ['agent', 'run', '--json', '--background', '--provider', 'pi', '--model', 'openai-codex/gpt-5.6-sol', '--workspace', 'wks_1', '--title', 'Example', 'Resume exact handoff']);
+  assert.equal(createCalls.length, 1);
+  assert.equal(createCalls[0][1][0], 'workspace');
+  assert.equal(created.workspaceId, 'wks_1');
+  assert.equal(created.agentId, undefined);
+  const launchCalls = [];
+  const launched = executePaseoOperation({ operation: 'start-provider', workspaceId: 'wks_1', provider: 'pi', providerModel: 'openai-codex/gpt-5.6-sol', title: 'Example', prompt: 'Resume exact handoff' }, (command, args) => {
+    launchCalls.push([command, args]);
+    return { agentId: 'agent_1' };
+  });
+  assert.deepEqual(launchCalls, [['paseo', ['agent', 'run', '--json', '--background', '--provider', 'pi', '--model', 'openai-codex/gpt-5.6-sol', '--workspace', 'wks_1', '--title', 'Example', 'Resume exact handoff']]]);
+  assert.equal(launched.agentId, 'agent_1');
   const resumeCalls = [];
   const resumed = executePaseoOperation({ operation: 'resume-provider', workspaceId: 'wks_1', agentId: 'agent_1', prompt: 'Resume exact handoff' }, (command, args) => { resumeCalls.push([command, args]); return { status: 'running' }; });
   assert.deepEqual(resumeCalls, [['paseo', ['agent', 'send', '--json', 'agent_1', 'Resume exact handoff']]]);
@@ -347,6 +351,25 @@ test('Paseo effect runner invokes branch creation and explicit-model provider st
   const archiveCalls = [];
   assert.equal(executePaseoOperation({ operation: 'archive', workspaceId: 'wks_1' }, (command, args) => { archiveCalls.push([command, args]); return { status: 'archived' }; }).workspaceId, 'wks_1');
   assert.deepEqual(archiveCalls, [['paseo', ['workspace', 'archive', '--json', 'wks_1']]]);
+});
+
+test('Paseo path helpers are platform-aware', () => {
+  assert.equal(resolveRepositoryRoot({ root: '/repo', commonDir: '/repo/.git' }, 'linux'), '/repo');
+  assert.equal(resolveRepositoryRoot({ root: 'C:\\repo', commonDir: 'C:\\repo\\.git' }, 'win32'), 'C:\\repo');
+  assert.equal(resolveRepositoryRoot({ root: '/repo/sub', commonDir: '/repo/sub' }, 'linux'), '/repo/sub');
+  assert.equal(isNestedPath('/repo', '/repo/sub'), true);
+  assert.equal(isNestedPath('C:\\repo', 'C:\\repo\\sub', 'win32'), true);
+  assert.equal(isNestedPath('/repo', '/repo-other'), false);
+  assert.equal(isNestedPath('C:\\repo', 'C:\\repo2', 'win32'), false);
+  assert.equal(isNestedPath('/repo', '/repo'), false);
+});
+
+test('Paseo create postcondition blocks a wrong branch or checkpoint before launch', () => {
+  const required = { branch: 'change/example', checkpoint: 'abc123' };
+  assert.equal(verifyCreatedWorkspace({ branch: 'change/example', checkpoint: 'abc123', dirty: false }, required), true);
+  assert.throws(() => verifyCreatedWorkspace({ branch: 'change/other', checkpoint: 'abc123', dirty: false }, required), /created branch differs/u);
+  assert.throws(() => verifyCreatedWorkspace({ branch: 'change/example', checkpoint: 'deadbeef', dirty: false }, required), /created checkpoint differs/u);
+  assert.throws(() => verifyCreatedWorkspace({ branch: 'change/example', checkpoint: 'abc123', dirty: true }, required), /not clean/u);
 });
 
 test('Paseo postcondition selection binds the exact returned agent identity', () => {

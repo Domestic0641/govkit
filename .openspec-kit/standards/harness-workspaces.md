@@ -63,9 +63,11 @@ postcondition verification, or completion cleanup.
 
 The machine-readable result is exactly `admitted-here`,
 `replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`.
-Consumers must not reinterpret `blocked`. Admission requires all required
-capabilities; the observed CLI, daemon, and active-client versions provide
-diagnostic context rather than a version gate. The client kind and version are
+Consumers must not reinterpret `blocked`. Admission requires the declared
+capability contract for the selected provider/session plus provider
+availability; those capabilities are a declared baseline rather than an
+independent runtime probe. The observed CLI, daemon, and active-client
+versions provide diagnostic context rather than a version gate. The client kind and version are
 caller-supplied qualification inputs rather
 than independently observed active-client facts.
 Command availability,

@@ -430,8 +430,8 @@ Status: `implemented and observed within tested conditions`.
 
 ## Change Review verification
 
-Status: `acceptance readiness withdrawn pending correction; external Stage 1
-findings accepted`.
+Status: `acceptance readiness restored after bounded re-review of the external
+Stage 1 corrections`.
 
 Automatic, context-integrated bounded review of the execution result
 `5907bb70...`, now published as `a19d42a1...` (identical code; the successor
@@ -453,6 +453,74 @@ readiness is withdrawn for the affected reconstruction, capability-claim, and
 portability surfaces until they are corrected and re-reviewed. Human Acceptance
 1-3 remain undecided and are requested below.
 
+## External Stage 1 correction delivery evidence
+
+Status: `ER-1, ER-2, ER-3, and ER-5 delivered; ER-6 deterministic subset
+delivered`.
+
+- `--base` is required only for `branch-off`; `checkout-branch` relies on the
+  exact established branch/checkpoint already qualified by admission (ER-1).
+- Capability qualification records `declared-baseline+provider-availability`,
+  and the harness standard states the declared-baseline basis rather than an
+  independent runtime probe (ER-2).
+- Repository-root detection uses a platform-aware basename check, nested-
+  workspace detection uses path-relative containment, and the command runner
+  uses shell launch on Windows for the `.cmd` shim; `resolveRepositoryRoot` and
+  `isNestedPath` carry POSIX and Windows fixtures (ER-3). The Linux/Windows
+  real journey matrix remains the active
+  `enforce-change-origins-and-preserve-workspaces-on-cleanup` packet's work.
+- A create operation never launches a provider: `paseoOperationCommands` emits
+  a provider command only for `start-provider`/`resume-provider`, and the
+  retained fixture proves a create emits exactly one command (ER-5).
+- `verifyCreatedWorkspace` blocks a wrong branch, wrong checkpoint, or dirty
+  worktree before provider launch, with a focused fixture (ER-6 deterministic
+  subset).
+- The focused `governed-publication-policy` family passes 27/27; the full
+  repository suite passes 134/134; strict validation and the exact-version
+- The focused `governed-publication-policy` family passes 27/27; the full
+  repository suite passes 134/134; strict validation and the exact-version
+  preflight pass.
+
+## External-correction live observation (current corrected code)
+
+Status: `observed; current corrected code`.
+
+On disposable project `prj_b7a6decf05132818` at base checkpoint
+`d6d1527651c5ccb7f13ee59b192035d86e56e96e`, the corrected
+`.openspec-kit/bin/paseo-workspace-admission.mjs` created workspace
+`wks_9c5fca3fc28ba034` with `branch-off`. It then verified creation before
+launch: the branch was exactly `change/paseo-er-observation`, the checkpoint
+equaled the qualified base, and the worktree was clean. Only then did it start
+the provider as agent `db72f79a-251b-40e3-b6d8-9e77d8f9afa2`
+(`codex/gpt-5.6-sol`) in that workspace. The workspace and agent kept the exact
+OSGK-supplied name, and the daemon log shows only the normal create/agent events
+and no `BranchName` or other automatic naming or structured-generation event.
+The agent was deleted, the workspace archived, the worktree released, the
+project deleted, and the temporary repository removed. Observed CLI and daemon
+`0.8.0` with a `cli` client identity, which produces only the recorded
+client-compatibility warning. This refreshes the task 8.6 observation on the
+corrected code.
+
+## Pi-through-Paseo live observation (current corrected code)
+
+Status: `observed; current corrected code`.
+
+On disposable project `prj_cc79ffadc86debb9`, the corrected helper was run for
+an established branch `change/paseo-pi-observation` at checkpoint
+`f2931e37d23396eba2187e2d9d1e009fb5e33dc5` with no `--base`. Admission returned
+`workspace-created` / `checkout-branch`, proving the ER-1 fix live, and provider
+qualification reported `pi` / `openrouter/deepseek/deepseek-v4.1-flash` as
+supported, proving the removed model allowlist live. The helper created
+workspace `wks_08471f73a117e29b` via `checkout-branch`, verified the branch was
+exactly `change/paseo-pi-observation`, the checkpoint equaled the established
+tip, and the worktree was clean, and only then started the provider as agent
+`35554cbd-e8a2-44bd-97ee-6d11a5413e3b`
+(`pi/openrouter/deepseek/deepseek-v4.1-flash`) in that workspace. The workspace
+and agent kept the exact OSGK-supplied name, and no automatic naming or
+structured-generation event was recorded. The agent was deleted, the workspace
+archived, the worktree released, the project deleted, and the temporary
+repository removed.
+
 ## Human Acceptance packet
 
 No item below is accepted by preparation or earlier conformance interaction.
@@ -464,6 +532,16 @@ No item below is accepted by preparation or earlier conformance interaction.
   `a9478b925d8358ce975acf19182058519637f37f`, clean state, and a normal owner
   message/response. The remediated command separately created and verified a
   Codex branch-off destination and its archive postconditions.
+- **Owner-observed on the corrected code (2026-09-18):** A live demonstration
+  created by the delivered helper - project
+  `osgk-governed-visible-demo-1789772842`, workspace
+  `wks_aba7a0add008e294` on `change/governed-visible-demo`, and session
+  `3fcd69c1-4b3c-4aa1-92d7-210453b5fc46` (`codex/gpt-5.6-sol`) - was confirmed
+  by the owner as a new workspace and running session in their Paseo client.
+  Earlier live runs used disposable projects and were removed within seconds,
+  so they proved only the daemon-side mechanism; this persistent run is the
+  owner-facing observation. The demonstration resources were then archived and
+  removed.
 - **Decision requested:** Confirm whether this is an understandable automatic
   transition to the intended governed Codex workspace without manual Git or
   directory reconstruction.

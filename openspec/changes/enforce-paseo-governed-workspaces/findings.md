@@ -978,3 +978,40 @@ recommended dispositions, minimum-testing proposal, limitations, and authority
 boundary under stable labels. A separate copy of the full packet would not add
 reconstructability and is not retained. This is the required source-preservation
 result.
+
+## Bounded Change Review after external corrections
+
+- **Entry and provenance:** Automatic return from Change Execute after the
+  owner-approved correction batch (`Approve`). Provenance `automatic`; coverage
+  `bounded` (the ER-1 through ER-5 corrected surfaces plus their proof); rigor
+  Verification; Stage 1 is context-integrated.
+- **Preflight:** Clean governed branch `change/enforce-paseo-governed-workspaces`
+  in canonical Paseo workspace `wks_972868e2da6029f9`; trusted base
+  `cd251616...`; live admission `admitted-here`. OpenSpec `1.8.0` reports a
+  complete plan with zero incomplete ledger units and eight delta operations;
+  strict validation, the exact-version preflight, the 134/134 repository
+  suite, and `git diff --check` pass.
+- **Result:** ER-1 (`--base` only for `branch-off`), ER-2 (declared-baseline
+  capability wording and `declared-baseline+provider-availability` provenance),
+  ER-3 (platform-aware repository-root, nested-path, and Windows command
+  launch, with POSIX/Windows fixtures), and ER-5 (a create operation never
+  launches) are delivered; ER-6's deterministic subset (a wrong branch,
+  checkpoint, or dirty worktree blocks launch) is covered. ER-3's Linux/Windows
+  real journey matrix remains the active
+  `enforce-change-origins-and-preserve-workspaces-on-cleanup` packet's work. The
+  comparison rollback, model-identity correction, and identity protection
+  remain intact.
+- **Stage 2 disposition:** No new finding, plan defect, roadmap effect, or owner
+  decision; `no roadmap change`. Acceptance readiness is restored for the
+  corrected surfaces.
+- **Acceptance:** Human Acceptance 1-3 remain the owner's explicit decision and
+  are presented in `evidence.md`. No acceptance is inferred.
+- **Current-code live observation:** After this review, two bounded
+  installed-Paseo journeys were re-run on the corrected code and recorded in
+  `evidence.md`: a Codex `branch-off` creation (project `prj_b7a6decf05132818`,
+  workspace `wks_9c5fca3fc28ba034`, agent `db72f79a-251b-40e3-b6d8-9e77d8f9afa2`)
+  and a Pi `checkout-branch` reconstruction with no `--base` (project
+  `prj_cc79ffadc86debb9`, workspace `wks_08471f73a117e29b`, agent
+  `35554cbd-e8a2-44bd-97ee-6d11a5413e3b`). Both confirm create -> verify ->
+  launch on the current implementation with the exact OSGK-supplied identity,
+  the removed model allowlist, and no auto-naming event.

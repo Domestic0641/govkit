@@ -1,3 +1,25 @@
+import { basename, dirname, isAbsolute, relative, resolve, win32, posix } from 'node:path';
+
+const pathApi = platform => platform === 'win32' ? win32 : posix;
+
+export function resolveRepositoryRoot({ root, commonDir }, platform = process.platform) {
+  const api = pathApi(platform);
+  return api.basename(commonDir) === '.git' ? api.dirname(commonDir) : api.resolve(root);
+}
+
+export function isNestedPath(parent, child, platform = process.platform) {
+  const api = pathApi(platform);
+  const rel = api.relative(api.resolve(parent), api.resolve(child));
+  return rel !== '' && !rel.startsWith('..') && !api.isAbsolute(rel);
+}
+
+export function verifyCreatedWorkspace(observed = {}, required = {}) {
+  if (observed.branch !== required.branch) throw new Error('Paseo create postcondition failed: the created branch differs from the governed identity');
+  if (observed.checkpoint !== required.checkpoint) throw new Error('Paseo create postcondition failed: the created checkpoint differs from the required checkpoint');
+  if (observed.dirty) throw new Error('Paseo create postcondition failed: the created worktree is not clean');
+  return true;
+}
+
 export const PASEO_COMPATIBILITY_BASELINES = Object.freeze([
   Object.freeze({
     baseline: Object.freeze({ cli: '0.8.0', daemon: '0.8.0', client: 'ios', clientVersion: '0.8.0' }),
@@ -24,7 +46,7 @@ export function observePaseoCompatibility({ compatibility, provider, providerMod
   const providerContract = contract.providers?.[provider];
   const available = availableProviders.some(candidate => (candidate.label ?? candidate.provider)?.toLowerCase() === provider?.toLowerCase() && candidate.status !== 'unavailable' && candidate.path !== 'unavailable');
   const capabilities = Object.fromEntries(REQUIRED_PASEO_CAPABILITIES.map(name => [name, Boolean(contract.capabilities?.[name] && available)]));
-  return { contract, warnings: compatibilityWarnings(compatibility ?? {}, contract.baseline), provider: { name: provider ?? null, model: providerModel ?? null, available, supported: Boolean(providerContract && available) }, capabilities };
+  return { contract, warnings: compatibilityWarnings(compatibility ?? {}, contract.baseline), capabilityBasis: 'declared-baseline+provider-availability', provider: { name: provider ?? null, model: providerModel ?? null, available, supported: Boolean(providerContract && available) }, capabilities };
 }
 
 export function decidePaseoWorkspaceAdmission(input = {}) {
@@ -72,13 +94,13 @@ export function assessPaseoArchive(facts = {}) {
     : { action: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
 }
 
-export function paseoOperationCommands({ operation, projectId, workspaceId, agentId, branch, base, slug, title, provider, providerModel, prompt, launch = true }) {
+export function paseoOperationCommands({ operation, projectId, workspaceId, agentId, branch, base, slug, title, provider, providerModel, prompt }) {
   const commands = [];
   if (operation === 'branch-off') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'branch-off', '--new-branch', branch, '--base', base, '--worktree-slug', slug, '--title', title]]);
   if (operation === 'checkout-branch') commands.push(['paseo', ['workspace', 'create', '--json', '--project', projectId, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title]]);
   if (operation === 'archive') commands.push(['paseo', ['workspace', 'archive', '--json', workspaceId]]);
   if (operation === 'resume-provider') commands.push(['paseo', ['agent', 'send', '--json', agentId, prompt]]);
-  if (launch && ['branch-off', 'checkout-branch', 'start-provider'].includes(operation)) {
+  if (operation === 'start-provider') {
     const args = ['agent', 'run', '--json', '--background', '--provider', provider];
     if (providerModel) args.push('--model', providerModel);
     args.push('--workspace', workspaceId ?? '$createdWorkspaceId', '--title', title, prompt);
