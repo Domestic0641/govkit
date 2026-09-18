@@ -557,7 +557,7 @@ dispatch contracts.
 #### Scenario: Main Pi agent receives sanctioned web tools
 
 - **WHEN** ordinary Pi loads the exact compatible OSGK plugin in a qualified repository
-- **THEN** the main agent observes bounded `web_search(query)` and result-scoped `web_read(url)`, each request binds to its current supported `openai-codex` model, and no input can select a provider, model, endpoint, credential, header, or direct URL fetch
+- **THEN** the main agent observes bounded `web_search(query)` and result-scoped `web_read(url)`, each request binds to one resolved supported `openai-codex` model and its qualified credential independent of the session's selected provider and model, and no input can select a provider, model, endpoint, credential, header, or direct URL fetch
 
 #### Scenario: Main and Stage 1 web state remain separate
 
