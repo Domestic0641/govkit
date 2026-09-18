@@ -30,6 +30,7 @@ function text(root, args) { return run(root, args).stdout.toString('utf8').trim(
 function blob(root, commit, path) { return run(root, ['show', `${commit}:${path}`]).stdout; }
 
 const PI_SURFACES = ['package.json', '.openspec-kit/pi/package/extensions'];
+const PROTOCOL_PATH = '.openspec-kit/config/pi-isolated-review-protocol.json';
 
 function validatePredecessorIdentity(root, predecessorTag, predecessorCommit) {
   if (predecessorTag === undefined || predecessorCommit === undefined) throw coded('pi-predecessor-required');
@@ -46,14 +47,25 @@ export function validatePiReleaseBinding(root, { predecessorTag, predecessorComm
   validatePredecessorIdentity(root, predecessorTag, predecessorCommit);
   const changed = text(root, ['diff', '--name-only', predecessorCommit, sourceCommit, '--', ...PI_SURFACES]).split(/\r?\n/u).filter(Boolean);
   if (!changed.length) return { changed: false, candidateTag, predecessorTag, predecessorCommit };
-  const protocol = JSON.parse(blob(root, sourceCommit, '.openspec-kit/config/pi-isolated-review-protocol.json').toString('utf8'));
+  const protocol = JSON.parse(blob(root, sourceCommit, PROTOCOL_PATH).toString('utf8'));
   const extension = blob(root, sourceCommit, '.openspec-kit/pi/package/extensions/index.ts').toString('utf8');
   const selfTag = /const PLUGIN_TAG = "(v\d+\.\d+\.\d+)";/u.exec(extension)?.[1];
-  const expectedInstallSpec = `${protocol?.plugin?.source}@${candidateTag}`;
-  if (protocol?.plugin?.tag !== selfTag || protocol?.plugin?.installSpec !== expectedInstallSpec) {
+  if (protocol?.plugin?.tag !== selfTag) {
     throw coded('pi-release-binding-mismatch', { candidateTag, predecessorTag, predecessorCommit, protocolTag: protocol?.plugin?.tag, selfTag });
   }
-  return { changed: true, candidateTag, predecessorTag, predecessorCommit };
+  return { changed: true, candidateTag, predecessorTag, predecessorCommit, recommendedInstallSpec: `${protocol?.plugin?.source}@${candidateTag}` };
+}
+
+export async function preparePiReleaseRecommendation(manifest, staging, binding) {
+  if (!binding?.changed) return manifest;
+  const entry = manifest.managedFiles.find(({ source }) => source === PROTOCOL_PATH);
+  if (!entry) throw coded('release-source-entry-invalid', { path: PROTOCOL_PATH });
+  const staged = JSON.parse(await readFile(resolve(staging, PROTOCOL_PATH), 'utf8'));
+  staged.plugin.installSpec = binding.recommendedInstallSpec;
+  const prepared = Buffer.from(`${JSON.stringify(staged, null, 2)}\n`, 'utf8');
+  await writeFile(resolve(staging, PROTOCOL_PATH), prepared);
+  entry.sha256 = sha256(prepared);
+  return manifest;
 }
 
 function listedAt(root, commit) {
@@ -170,13 +182,14 @@ async function archivePaths(root, directory = '') {
 export async function buildReleaseBundle(root, output, { tag, sourceCommit, predecessorTag, predecessorCommit } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(tag ?? '')) throw coded('release-tag-required');
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
-  validatePiReleaseBinding(root, { candidateTag: tag, sourceCommit: commit, predecessorTag, predecessorCommit });
+  const binding = validatePiReleaseBinding(root, { candidateTag: tag, sourceCommit: commit, predecessorTag, predecessorCommit });
   const dirty = run(root, ['status', '--porcelain=v1', '--', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).stdout.toString('utf8').trim();
   if (dirty) throw coded('release-source-dirty');
   const staging = await mkdtemp(join(tmpdir(), 'osgk-release-staging-'));
   try {
     const manifest = await currentReleaseManifest(root, { tag, sourceCommit: commit });
     for (const entry of manifest.managedFiles) await copyCommittedPath(root, commit, staging, entry.source);
+    await preparePiReleaseRecommendation(manifest, staging, binding);
     const catalog = supportedCompatibilityCatalog(root);
     for (const item of catalog.manifests) {
       const path = resolve(staging, `.openspec-kit/compatibility/${item.sourceCommit}.json`);
