@@ -48,9 +48,8 @@ remains pending Change Review and is not claimed here.
 
 ## Human Acceptance 1: The automatic recommendation is accepted from bundle-level evidence
 
-- **Status:** Pending. Presented for the owner decision after the corrected
-  bundle-level evidence is retained.
-- **Decision requested:** The owner accepts the delivered behavior from the
+- **Status:** Accepted by the owner on 2026-09-18.
+- **Accepted result:** The owner accepts the delivered behavior from the
   corrected bundle-level evidence: a release candidate built with a changed
   Pi-owned surface and a stale source recommendation produces a bundle whose
   protocol recommends the candidate and whose manifest hash matches the
@@ -98,3 +97,26 @@ Stage 1 packet, resolving Review Finding `CR-S1-003`.
   released value by design; the built bundle carries the candidate.
 - Publication authority and the release commit push approval are unchanged.
 - No release, publication, or remote effect was performed during execution.
+
+## Change Complete
+
+- **Archive transaction:** `openspec archive automatic-pi-release-recommendation
+  --json --yes` returned structured success with no warnings: `archivedAs:
+  2026-09-18-automatic-pi-release-recommendation`, `specsUpdated: true`, one
+  modified requirement.
+- **Accepted specification:** `openspec/specs/release-readiness/spec.md` now
+  prepares the candidate recommendation in the built bundle, keeps the
+  compatibility-generation agreement check, and no longer fails candidate
+  construction on a stale source recommendation.
+- **Archive-link inventory:** the change contained no supported Markdown links
+  or images, and no Markdown link outside it referenced its active path; no
+  rewrites were required.
+- **Roadmap effect:** none. The change is standalone; no roadmap item, status,
+  or pointer changed.
+- **Validation:** `openspec validate --all --strict` reports 21 passed, 0
+  failed.
+- **Completion checkpoint:** the `complete:` commit on this branch is the
+  completion descendant of accepted delivery `b4d0a5a3`.
+- **Integration and publication:** direct no-fast-forward integration into
+  `main` under the recorded `balanced` policy; the exact merge, publication,
+  and cleanup result is reported in the completion handoff.
