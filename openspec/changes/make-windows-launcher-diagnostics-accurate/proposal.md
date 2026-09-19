@@ -27,18 +27,22 @@ No active change or other active packet touches the affected files.
   that cannot start raises one dedicated result (`tool-unavailable`) carrying
   the underlying start error; a command that runs and exits non-zero keeps its
   current caller-specific code.
-- Make bundle extraction prefer the invocation used today, then retry with the
-  `tar` executable resolved through the kit's existing executable resolution,
-  then retry with GNU-tar-compatible arguments (`--force-local` and
-  forward-slash path operands). When no usable `tar` exists, extraction stops
-  with a message naming the missing capability. Archive path and entry-type
-  safety checks stay in force for every attempt, and genuine extraction
-  failures keep their existing result codes.
+- Make bundle extraction prefer the invocation used today, then retry with
+  GNU-tar-compatible arguments (`--force-local` and forward-slash path
+  operands) when the first invocation launched but rejects the Windows
+  operands. When no usable `tar` exists, extraction stops with a message naming
+  the missing capability. Archive path and entry-type safety checks stay in
+  force for every attempt, and genuine extraction failures keep their existing
+  result codes.
 - Make the documented Pi compatibility command run on Windows by replacing the
   broken entry check with the same file-path conversion the sibling scripts
   use. When a direct `pi` launch fails because the command is absent, fall back
-  to the kit's executable resolution for `pi`. Outcomes where `pi` already
-  resolves and spawns are unchanged.
+  to the kit's executable resolution for `pi` and invoke the resolved launcher
+  safely: a Windows command script goes through the same `ComSpec` boundary the
+  kit already uses for launcher probes, while native executables and POSIX
+  launchers are spawned directly. Outcomes where `pi` already resolves and
+  spawns are unchanged, and no installed launcher form is newly declared
+  unsupported.
 - State the bundle-extraction prerequisite and the GNU tar recovery case
   accurately in `.openspec-kit/docs/install-or-upgrade.md`, including the
   manual download-and-extract snippets.
@@ -78,7 +82,8 @@ Expected implementation surfaces:
 - `.openspec-kit/bin/osgk-updater.mjs` (launch-failure classification and the
   extraction fallback);
 - `.openspec-kit/bin/pi-compatibility-preflight.mjs` (entry guard and `pi`
-  launch fallback, importing the existing shared executable resolution);
+  launch fallback composing with the existing shared executable resolution and
+  the Windows command-script invocation boundary);
 - `.openspec-kit/docs/install-or-upgrade.md` (prerequisite and recovery
   accuracy);
 - the existing focused tests `tests/osgk-updater.test.mjs` and
@@ -133,27 +138,30 @@ acceptance, or completion authority.
 
 - **Check:** Focused cases in `tests/osgk-updater.test.mjs` drive the
   extraction helper with scripted attempt results (no host `tar`): a first
-  attempt that succeeds, a first attempt that fails while the resolved
-  executable or GNU-compatible invocation succeeds, and a case where no
+  attempt that succeeds, a first attempt that launched but rejects the Windows
+  operands while the GNU-compatible invocation succeeds, and a case where no
   attempt can launch.
 - **Expected result:** the first attempt is byte-identical to today's command
-  and arguments; the fallback order is resolution, then GNU-compatible
-  arguments with forward-slash paths; the archive path and entry-type checks
-  still run on the successful listing; genuine failures keep
+  and arguments; the fallback is the GNU-compatible invocation with
+  `--force-local` and forward-slash paths; the archive path and entry-type
+  checks still run on the successful listing; genuine failures keep
   `bundle-list-failed` / `bundle-extraction-failed`; a total launch failure
   names the missing tool.
 
-### Automated Evidence 4: The documented Pi command runs and its launch fallback is bounded
+### Automated Evidence 4: The documented Pi command runs and invokes a resolved launcher from the production path
 
 - **Check:** Run `node .openspec-kit/bin/pi-compatibility-preflight.mjs` as a
   real child process from the change commit, and use focused cases in
-  `tests/pi-isolated-review.test.mjs` that inject a direct-spawn `ENOENT` plus
-  a resolved `pi`, and a host where `pi` already resolves.
+  `tests/pi-isolated-review.test.mjs` that inject a direct-spawn `ENOENT` plus a
+  resolved launcher, exercising the real resolution-plus-launch decision: a
+  resolved native executable, a resolved Windows `.cmd` observed at the spawn
+  seam going through `ComSpec`, and a host where `pi` already resolves.
 - **Expected result:** the documented command produces structured or
   human-readable output and a meaningful exit code; the fallback applies only
-  after a direct-spawn `ENOENT`; where `pi` resolves today the command and
-  result are unchanged; an unresolvable `pi` still reports the skipped
-  `pi-unavailable` result.
+  after a direct-spawn `ENOENT`; a resolved Windows command script is invoked
+  through the kit's existing `ComSpec` boundary rather than spawned raw; where
+  `pi` resolves today the command and result are unchanged; an unresolvable
+  `pi` still reports the skipped `pi-unavailable` result.
 
 ### Automated Evidence 5: Existing behavior and documentation structure are preserved
 
@@ -169,18 +177,23 @@ acceptance, or completion authority.
 
 ### Human Acceptance 1: The fixed Windows result is correct for the operator
 
-- **Observation or decision:** After independent review, the owner repeats the
-  three frozen reproductions on the same native Windows host using the change
-  commit: release acquisition/extraction, a missing `gh`, and the documented Pi
-  command. If the environment allows it, one documented install or upgrade on a
-  disposable target is included.
+- **Observation or decision:** After independent review, the owner records the
+  host's known Pi and installed-package state, then repeats the three frozen
+  reproductions on the same native Windows host using the change commit: release
+  acquisition/extraction, a missing `gh`, and the documented Pi command. If the
+  environment allows it, one documented install or upgrade on a disposable
+  target is included.
 - **Expected result:** extraction succeeds through the fallback on the GNU tar
   host, or stops with a message that names the true missing capability; a
   missing `gh` is reported as an unavailable tool, not an unsupported version;
-  the Pi command prints a result. The owner confirms the operator-visible
-  outcome. If the Windows host is unavailable, the limitation is recorded
-  rather than claimed as passing, and the release-time Windows journey remains
-  required.
+  the Pi command reports the correct compatibility classification or
+  recommendation for the recorded Pi and package state — for example, an
+  installed extension at the recommended tag reports ready with no action — and
+  not merely any output. A false "Pi is not installed or unavailable" result on
+  a host where Pi is present fails this check. The owner confirms the
+  operator-visible outcome. If the Windows host is unavailable, the limitation
+  is recorded rather than claimed as passing, and the release-time Windows
+  journey remains required.
 - **Timing:** After independent review.
 
 ## Confirmed Outcome and Authority

@@ -10,15 +10,15 @@
 
 ## 3. Extraction fallback
 
-- [ ] 3.1 Add the ordered extraction attempts — today's invocation, the resolved `tar` executable, then GNU-compatible arguments with forward-slash paths — behind one helper with an injectable attempt runner.
+- [ ] 3.1 Add the ordered extraction attempts — today's invocation, then GNU-compatible arguments with forward-slash paths after the first invocation launched but rejects the Windows operands — behind one helper with an injectable attempt runner.
 - [ ] 3.2 Keep `validateArchiveListing` on the successful listing, keep existing failure codes and diagnostic facts for genuine failures, and report a total launch failure as the unavailable tool.
 - [ ] 3.3 Add focused cases in `tests/osgk-updater.test.mjs` for first-attempt success with unchanged arguments, fallback success, total launch failure, and retained archive-safety checks.
 
 ## 4. Pi compatibility preflight
 
 - [ ] 4.1 Replace the entry check in `.openspec-kit/bin/pi-compatibility-preflight.mjs` with `fileURLToPath(import.meta.url)`.
-- [ ] 4.2 Add the bounded `pi` launch fallback through the shared executable resolution after a direct-spawn `ENOENT`, preserving the existing unavailable result.
-- [ ] 4.3 Extend `tests/pi-isolated-review.test.mjs` for the entry command, the fallback boundaries, and unchanged outcomes where `pi` already resolves; run the documented command as a real child process and record its output and exit code.
+- [ ] 4.2 Add the bounded `pi` launch fallback after a direct-spawn `ENOENT`: resolve `pi` without emitting a preflight failure, invoke a resolved Windows command script through the kit's existing `ComSpec` boundary and a native executable or POSIX launcher directly, and preserve the existing unavailable result when nothing can launch.
+- [ ] 4.3 Extend `tests/pi-isolated-review.test.mjs` for the entry command, the fallback boundaries, the `ComSpec` invocation of a resolved command script at the spawn seam, and unchanged outcomes where `pi` already resolves; run the documented command as a real child process and record its output and exit code.
 
 ## 5. Documentation
 
