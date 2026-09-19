@@ -1,5 +1,57 @@
 # Delivery findings
 
+## HA-SIMPLIFY consolidated master handoff — Change Review Stage 2 disposition
+
+**Source and checkpoint:** owner Direction on 2026-09-19 supplied
+`confirm-governed-frame-detailed-codex-packet.zip` for the existing
+`confirm-governed-frame` change. The packet consolidates the earlier 53
+feedback items, 18 refinements, 16 retained architectural directions, and 12
+lifecycle-transition clarifications. Its published reference checkpoint is
+`0fb228a6fa05f6dfe236981b9bfebe407281e049`; the qualified clean local
+successor is `08ac8f1244a2fb1604abd4b32709789c453318ea` on
+`change/confirm-governed-frame`. The packet is owner-supplied source material;
+this disposition and the corrected plan remain the canonical project records.
+
+**Assessment and disposition:** accept as one blocking, within-Item-1 plan
+correction; response class `plan correction`; no roadmap change. The delivered
+two-stage runtime remains the implementation baseline, but the complete plan
+must replace its still-active assumptions about digest-led frame display,
+action-specific fact overlays, inline/duplicated procedures, retranscribed
+mechanical judgment metadata, confirm-frame-owned successor activation, and
+Stage-2-only OPERATE handling. The corrected protected meaning is: show the
+exact stored frame; extract bounded canonical frame and routing rules; use two
+separate Markdown procedures; make presentation fact-owned; accept semantic
+judgments through one issued request reference while retaining mechanical
+binding; permit a no-frame OPERATE result from either stage; and distinguish
+same-action inheritance, receiving-action-owned successor entry, and full
+requalification.
+
+Preserve the v2 three-section frame, observation baseline, selective facts,
+private transport, integrity, stale-request/CAS/retry behavior, invocation-
+scoped safety, transitional schema-plus-frame snapshot, review independence,
+checkpoint immutability, HA1–HA3, and the roadmap sequence. Do not add a second
+router, general workflow engine, hook, Pi production integration, receipt
+ledger, production Change Initiate-to-Plan Review transition, or broad rules
+migration.
+
+**Qualified correction packet:** Change Update may reconcile the existing
+`proposal.md`, `design.md`, `tasks.md`, all four existing delta specifications,
+and the lifecycle-appropriate `findings.md`, `evidence.md`, and
+`plan-review.md`. It must implement the master handoff's D01–D36 and complete
+F/R/H/T crosswalk in planning, preserve or invalidate proof claim-by-claim,
+run exact-version diagnostics, strict validation, delta archive applicability,
+and whitespace checks, and return automatically to Plan Review. Implementation,
+Human Acceptance, restoration, completion/archive, publication, release,
+deployment, roadmap mutation, and deferred production-transition work remain
+unauthorized. After stable Plan Review, execution still requires applicable
+qualified authority; completed remediation returns to this originating Change
+Review.
+
+**Authority:** the owner's current Direction expressly instructs the presiding
+Change Review owner to record this correction if absent and then follow the
+existing Change Update route. No repeated owner confirmation is required for
+`Change Update -> Plan Review`.
+
 ## Final simplification owner Feedback at `757d58f4` — Stage 2 disposition
 
 Source preservation: the owner supplied the external Stage 1 result together

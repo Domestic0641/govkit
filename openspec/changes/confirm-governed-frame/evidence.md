@@ -1,5 +1,30 @@
 # Delivery evidence
 
+## HA-SIMPLIFY disposition evidence — 2026-09-19
+
+The owner-supplied master handoff was read in full before editing. Local
+qualification found one clean governed worktree on
+`change/confirm-governed-frame` at
+`08ac8f1244a2fb1604abd4b32709789c453318ea`; the packet's published
+`0fb228a6fa05f6dfe236981b9bfebe407281e049` reference is an ancestor, not a
+reset target. Exact-version preflight resolved `@fission-ai/openspec@1.8.0`,
+healthy Doctor output, the local `spec-driven` change, all four complete
+planning artifacts, and the four current delta paths. The worktree was clean
+and no competing worktree held this branch.
+
+The latest durable disposition before this entry was CR20-01 plus its bounded
+delivery/review corrections. It did not cover the September 19 consolidated
+meaning: canonical rule extraction, fact-owned presentation, one-reference
+submission, both-stage OPERATE exits, complete-frame visibility, or receiving-
+owned successor entry. The new Stage 2 disposition therefore supersedes only
+the affected instruction, rendering, submission, continuation, proof, and HA-
+journey assumptions. Existing proof for private-file integrity, session
+isolation, CAS, exact retry, filesystem boundaries, snapshot blob association,
+invocation-scoped safety, and unaffected packaging remains reusable unless the
+corrected plan changes its assumption. CR20-01 presentation/packet evidence and
+the current journey are historical baselines, not proof of the corrected
+contract. HA1–HA3 remain pending.
+
 ## Final simplification evidence scope at `757d58f4`
 
 The owner handoff and accompanying external Stage 1 result are preserved by

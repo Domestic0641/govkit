@@ -1,17 +1,21 @@
 frame:
   authority:
-    authorizedEffect: "read-only"
+    authorizedEffect: "exact-correction"
     authorizedSequence:
-      - action: "human-acceptance"
+      - action: "change-update"
+        retainedGate: false
+      - action: "plan-review"
         retainedGate: true
     provenance:
-      - "owner-approved HA-JOURNEY-01 correction"
-      - "passing automatic bounded Change Review"
+      - "owner Direction and detailed master handoff dated 2026-09-19"
+      - "HA-SIMPLIFY Change Review Stage 2 disposition"
     scope:
-      - "explicit HA1-HA3 decisions after inspecting complete generated Stage 1 and Stage 2 examples"
+      - "record the HA-SIMPLIFY disposition and correct the existing confirm-governed-frame plan"
+      - "return the corrected plan automatically to Plan Review"
+      - "no implementation, Human Acceptance, roadmap mutation, publication, or deferred transition work"
   currentAction:
     id: "change-review"
-    status: "active"
+    status: "complete"
   schema: "osgk-governed-frame/v2"
   target:
     identity: "confirm-governed-frame"
