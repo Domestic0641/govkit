@@ -2817,3 +2817,33 @@ focused check changes the accepted branch value independently of the current
 value, verifies both appear in the structured and Markdown forms, and preserves
 the 5,390-byte Stage 1 ceiling. Focused runtime verification passes 49/49;
 strict OpenSpec and whitespace checks pass. CR20-02 returns to bounded review.
+
+## HA-JOURNEY-01 — Acceptance surface omitted concrete resolved instructions
+
+**Source:** owner Human Acceptance feedback after reviewed checkpoint `9fea015e`.
+The owner found the journey understandable but unable to support inspection
+because it showed schematic template excerpts rather than one actual Stage 1
+and Stage 2 instruction with resolved content.
+
+**Disposition:** accepted as a blocking implementation/documentation omission
+within the reviewed plan. Tasks 17.7, 19.6, and 20.6 already require the complete
+current journey and actual corrected outputs. The owner approved the bounded
+correction. It changes no runtime, plan, roadmap, authority, safety, storage, or
+acceptance meaning.
+
+**Resolution:** `evidence/ha-agent-journey.md` now embeds one complete generated
+4,137-byte Stage 1 instruction and one complete generated 65,718-byte Stage 2
+instruction. Machine-specific worktree and executable paths and temporary
+thread/agent IDs are replaced by four declared placeholders; no semantic
+instruction, rule, fact, schema, decision field, limitation, or procedure is
+omitted. HA1–HA3 remain pending for owner inspection.
+
+### Automatic bounded review result
+
+The correction is stable and restores the acceptance surface promised by the
+reviewed plan. An independent extraction comparison reproduced each embedded
+section exactly from its generated source after applying only the four declared
+redactions. The Stage 2 copy retains all six manifest sections and its final
+completion marker. No runtime or protected-plan behavior changed, and no new
+implementation, documentation, privacy, authority, or roadmap finding was
+identified. HA1–HA3 remain the next owner decisions.

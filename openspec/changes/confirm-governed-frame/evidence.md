@@ -3835,3 +3835,42 @@ covers recovery, privacy and limitation comprehension; HA3 covers approval of
 the Governance/fact/template migration and retained boundaries. Review grants
 no acceptance, normal confirmed-frame restoration, completion, archive,
 publication, release, deployment, roadmap advancement, or Item 2 authority.
+
+## Concrete Human Acceptance instruction examples — HA-JOURNEY-01
+
+Owner inspection found that the reviewed journey described the corrected
+instruction order but did not contain concrete resolved Stage 1 and Stage 2
+outputs. The owner approved a bounded correction before deciding HA1–HA3.
+
+A temporary private runtime generated the examples through the delivered action
+against `confirm-governed-frame` at reviewed checkpoint `9fea015e`. It first
+established a representative read-only review frame, retrieved the next compact
+Stage 1 instruction, and submitted a schema-valid `requalify` decision to obtain
+the complete Stage 2 packet. The resulting Stage 1 output was 4,137 bytes. The
+Stage 2 packet was 65,718 bytes, SHA-256
+`7291e0b372089f1c0a210167bee8f662a209fa518f88e5e411f2073cf0c3a6b0`, carried
+the six declared sections, and ended with the required completion marker.
+
+`evidence/ha-agent-journey.md` embeds both complete generated instructions.
+Presentation replaces the absolute worktree path, OpenSpec executable path, and
+temporary thread and agent IDs with four declared placeholders. The displayed
+digests continue to identify the original unredacted bytes and therefore are
+not recomputable from the redacted review copy. Direct inspection and searches
+confirmed that no original machine path or temporary ID remains and that no
+instruction, rule, fact, schema, decision field, limitation, or procedure was
+removed.
+
+Focused runtime and documentation checks pass 51/51. Strict OpenSpec validation
+and `git diff --check` pass. Runtime code and schemas are unchanged, so the prior
+153/153 deterministic result and AE1–AE5 remain applicable. This correction
+restores the promised acceptance surface; it does not decide HA1, HA2, or HA3.
+
+Automatic bounded Change Review used provisional delivery checkpoint `7b40dce2`
+and its four-path scope. Fresh OpenSpec 1.8.0 preflight, Status, and Apply
+reported the intended complete change and 122/122 tasks. A direct extraction
+comparison verified that each embedded instruction equals its generated source
+after exactly the four declared redactions; the Stage 2 copy retains the
+completion marker. The focused 51/51 run, strict validation, and whitespace
+checks passed again. Coverage was bounded and context-integrated because only
+the acceptance document and its owning records changed. No new finding was
+introduced, and the correction is stable for owner inspection of HA1–HA3.

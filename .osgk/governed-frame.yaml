@@ -5,10 +5,10 @@ frame:
       - action: "human-acceptance"
         retainedGate: true
     provenance:
-      - "passing bounded Change Review"
-      - "reviewed correction checkpoint 6df6caae"
+      - "owner-approved HA-JOURNEY-01 correction"
+      - "passing automatic bounded Change Review"
     scope:
-      - "explicit HA1-HA3 decisions for reviewed Tasks 20.1-20.8 delivery"
+      - "explicit HA1-HA3 decisions after inspecting complete generated Stage 1 and Stage 2 examples"
   currentAction:
     id: "change-review"
     status: "active"
