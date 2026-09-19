@@ -1,0 +1,210 @@
+# Change Review findings
+
+## Change Review Preflight
+
+- **Entry provenance:** Human. The owner supplied an External Governed Work
+  Packet containing owner-operated external Stage 1 work under Operations'
+  external-advisory procedure. Local Preflight, verification, and Stage 2
+  remain in this presiding context; no isolated reviewer was dispatched.
+- **Target:** Completed delivery of standalone change
+  `prevent-paseo-change-mutation-in-the-local-checkout` at checkpoint
+  `18c4601a77a65f468d628a80287fcfc172640b4e`.
+- **Review baseline:** None for the delivery; this is the first delivery
+  review. The prior independently reviewed checkpoint is the stable plan at
+  `cf3f7b581b94a25375be5faa3cf2aa86216494be`.
+- **Immutable run base / trusted base:**
+  `3931912765bce07a2e81e6aac1f61decaffd491f` (`origin/main`).
+- **Bound branch and workspace:**
+  `change/prevent-paseo-change-mutation-in-the-local-checkout` in the
+  Paseo-owned worktree
+  `/home/ubuntu/.paseo/worktrees/2zzjpg1o/prevent-paseo-change-mutation-in-the-local-1`;
+  clean at entry. The applicability probe reported `paseo-active`; live
+  admission with `--phase review --intent change-mutation` returned
+  `admitted-here`; the kit compatibility preflight reported `ready` with a
+  healthy Doctor.
+- **Delivered checkpoint and publication:** `18c4601a…` is local `HEAD` and
+  equals `origin/change/prevent-paseo-change-mutation-in-the-local-checkout`
+  verified with `git ls-remote`, so the delivered checkpoint is relied upon
+  and immutable.
+- **Changed paths:** `.openspec-kit/bin/openspec-preflight.mjs`,
+  `.openspec-kit/bin/paseo-workspace-admission.mjs`,
+  `.openspec-kit/lib/paseo-workspace-admission.mjs`,
+  `.openspec-kit/standards/harness-workspaces.md`,
+  `.openspec-kit/docs/governed-git-lineage.md`,
+  `.openspec-kit/docs/openspec-integration.md`,
+  `.openspec-kit/templates/agents-block.md`, `AGENTS.md`, `docs/testing.md`,
+  `tests/governed-publication-policy.test.mjs`,
+  `tests/openspec-preflight.test.mjs`, and the change's `tasks.md` and
+  `evidence.md`.
+- **Direct effects:** refuse Local change mutation in the admission decision;
+  add the fail-safe applicability probe; gate ordinary preflight and bootstrap
+  admission on the admitted placement; make the kernel admission step
+  unconditional; extend the existing test groups and guidance; record delivery
+  evidence.
+- **Preserved claims:** native Codex and Pi routes; tested Paseo baseline;
+  provider/session qualification; the accepted one-branch lifecycle; no
+  registry, marker file, or session store; no Paseo modification; fail-safe
+  `not-paseo` continuation.
+- **Evidence dependencies:** accepted requirements in
+  `openspec/specs/governed-work/spec.md` and
+  `openspec/specs/openspec-runtime-integration/spec.md`; the reviewed plan and
+  `plan-review.md`; the delivered runtime, tests, and guidance; the
+  owner-supplied external Stage 1 packet bound to `18c4601a…`.
+- **Overlap:** this is the only active change; no other active work modifies
+  these surfaces. The two earlier improvement packets named by the plan remain
+  untouched.
+- **Local verification performed:** OpenSpec `1.8.0` kit compatibility
+  preflight (`ready`, Doctor healthy); `status` (`all_done`, 14/14 tasks);
+  `show --deltas-only` (`ADDED governed-work` 5 scenarios, `MODIFIED
+  governed-work` 16, `ADDED openspec-runtime-integration` 9); direct
+  archive-applicability comparison (all 13 accepted `governed-work` scenarios
+  of the modified requirement present verbatim, 3 new, no removal); strict
+  validation pass; focused suites 30/30 and 34/34; combined focused 33/33;
+  fast tier 39/39; integration tier 111/111; managed `AGENTS.md` block
+  byte-identical to its canonical template; `git diff --check` clean.
+- **Coverage and Stage 1 mode:** `new`. The delivery has no prior review
+  baseline. The owner-operated external Stage 1 supplies the substantive
+  assessment; this context checked the material local gaps, reproduced the
+  delivered evidence, and did not repeat the external semantic review.
+- **Limitations:** producer evidence for the real Paseo-hosted journey is
+  absent (CR-1); the probe fields were observed on one host and session; the
+  delivery checkpoint is published and immutable; Human Acceptance 1 has not
+  been requested or performed.
+
+## Review findings and Stage 2 dispositions
+
+### CR-1 — Automated Evidence 5 does not perform the real lifecycle journey
+
+- **Source:** External Stage 1 Review Finding 1, verified locally against
+  `proposal.md` (Automated Evidence 5), `tasks.md` 6.1, and the delivered
+  `evidence.md`.
+- **Claim and verification:** the reviewed plan requires one real
+  Paseo-hosted Change Initiate from a clean start, which must show that Local
+  stays on its default branch, the change occupies one Paseo-owned workspace,
+  and an unplaced run is stopped before its first protected write, including
+  before the scaffold. The recorded observation instead creates the project
+  and workspace directly, sets `PASEO_AGENT_ID`/`PASEO_AGENT_CWD` by hand, and
+  invokes `openspec-preflight.mjs` directly from Local and from the workspace.
+  No provider agent runs inside the workspace and no Change Initiate workflow
+  executes, so the lifecycle path that reaches the tripwire is not
+  demonstrated. The record honestly discloses this limitation.
+- **Consequence:** the promised proof that a genuine initiation reaches the
+  new gate is not obtained. This does not show the implementation fails, but
+  acceptance readiness cannot open on an unsupported promised evidence item.
+- **Disposition:** `accept`; blocking now. Response class: local
+  implementation/evidence correction against the existing plan; no protected
+  meaning changes.
+- **Route:** the same Change Execute correction batch as CR-2 must perform the
+  bounded real journey on the corrected delivery and record exact commands,
+  observations, workspace identity, branch, checkpoint, and the Local result.
+  Change Review reopens bounded at the returned checkpoint.
+- **Boundary:** if the owner instead wants the future Human Acceptance journey
+  to replace Automated Evidence 5, that changes the reviewed evidence plan and
+  must route through Change Update -> Plan Review. Treating the recorded
+  component-level observation as equivalent is not permitted.
+- **Preserved meaning:** the confirmed outcome, the Local refusal, the
+  fail-safe probe, the admitted-placement gate, and Human Acceptance 1 are
+  unchanged.
+
+### CR-2 — Preflight reimplements placement discovery and drops shared admission semantics
+
+- **Source:** External Stage 1 Review Finding 2, reconfirmed locally against
+  the delivered source and tests.
+- **Claim and verification:** `design.md` D4 and its risk treatment require the
+  gate to reuse the shared admission module's placement comparison and add no
+  second implementation of workspace identity, branch, or checkpoint rules.
+  `.openspec-kit/bin/openspec-preflight.mjs` instead adds its own
+  `tryRun`/`workspaceCheckout`/`paseoAdmission` observation pipeline.
+  Reproduced consequences:
+  - `workspace.matches` is reduced to `candidates.length === 1`, so
+    `matchCount` and `ambiguous` never reach the comparison. Two qualifying
+    Paseo workspaces produce a `workspace-created`/`checkout-branch` correction
+    instead of the canonical `workspace-ambiguous` stop that retains
+    candidates and chooses none.
+  - A failed or malformed `paseo workspace ls --json` records
+    `workspaceFactsError` but continues with an empty workspace list, allowing
+    the same synthetic creation correction from unavailable facts.
+  - The checkpoint fallback hard-codes `refs/remotes/origin/<branch>` instead
+    of resolving the qualified publication destination and verifying the
+    published tip.
+  - No delivered preflight case covers two matching workspaces, unavailable or
+    malformed inventory, or a qualified published branch whose configured
+    remote is not `origin`.
+  The gate still stops mutation in these states; no path was found that turns
+  the defect into permission to mutate.
+- **Consequence:** placement recovery can be misreported as "create a
+  workspace" when the facts are ambiguous or unavailable, conflicting with the
+  accepted rule to preserve ambiguous state, and the second implementation
+  contradicts the accepted "established through the shared admission placement
+  comparison" requirement and the reviewed no-drift design.
+- **Disposition:** `accept`; blocking now. Response class: local
+  implementation correction; the reviewed design already requires the shared
+  rules, so no plan change is needed.
+- **Route:** the same Change Execute correction batch. Affected surfaces:
+  factor the smallest read-only placement observation and identity logic into
+  `.openspec-kit/lib/paseo-workspace-admission.mjs` and consume it from both
+  the admission entry point and `openspec-preflight.mjs`; preserve ambiguity
+  and unavailable or malformed inventory as facts that prevent a synthetic
+  placement correction; resolve the qualified published tip through the shared
+  publication-destination rule; add focused regression cases for the missing
+  states.
+- **Preserved meaning:** the gate still proves the recomputed admitted
+  placement rather than that admission ran; the Local refusal, probe contract,
+  fail-safe polarity, and all non-goals are unchanged. If execution finds the
+  correction requires changing planned design meaning, it must stop and route
+  through Change Update -> Plan Review.
+
+## Other assessments with no correction
+
+- **Automated Evidence 1-4 independently reproduced:** focused
+  `governed-publication-policy` 30/30; focused `openspec-preflight` 34/34;
+  `governed-publication-policy` + `distribution-boundary` +
+  `documentation-target-review` 33/33; fast tier 39/39; integration tier
+  111/111. The managed `AGENTS.md` block matches its canonical template
+  byte-for-byte.
+- **Archive applicability:** all 13 accepted scenarios of the modified
+  `governed-work` requirement remain present verbatim; the three added
+  scenarios are new; both `ADDED` requirements have no accepted counterpart.
+  Strict validation agrees.
+- **`skip_specs`:** absent and correct, because accepted governed behavior
+  changes and schema-reported deltas exist.
+- **Documentation:** the delivered guidance surfaces named by the
+  Documentation Plan are present and mutually coherent about the probe, Local
+  refusal, tripwire, no-persisted-record boundary, and native-route exemption.
+  No separate documentation defect was found.
+- **Task ledger:** the CLI reports 14/14 tasks complete; CR-1 shows that task
+  6.1's completion is unsupported by its recorded evidence until the real
+  journey is performed.
+- **Roadmap:** standalone change; `no roadmap change`. The standalone
+  disclosure and the untouched active roadmap item remain valid.
+
+## Minimum-sufficiency reconciliation
+
+- **Baseline:** one Local refusal decision, one fail-safe probe, one gate at
+  the existing preflight boundary, guidance updates, and proof through the
+  existing test groups plus one real journey.
+- **Material difference:** the delivered gate duplicated placement
+  observation (CR-2), and the real journey was replaced by direct component
+  invocation (CR-1). The correction removes the duplicate implementation and
+  restores the planned observation. No subsystem, registry, controller,
+  session store, or new persistent state is added.
+- **Authority:** this review found no already-qualified execution authority for
+  a post-review correction run, so the owner must invoke Change Execute.
+
+## Acceptance status
+
+Acceptance readiness is withheld. Human Acceptance 1 remains undecided and
+must not be requested until both corrections return through Change Execute and
+this originating Change Review. No acceptance is inferred.
+
+## External-advisory source preservation decision
+
+The normal owning records retain the packet's material conclusions, exact
+evidence, reproduced consequences, discovered boundaries, limitations, and
+recheck conditions. A separate copy of the full packet would add no useful
+reconstructability and is not retained. The packet locator is the
+owner-supplied inbound External Governed Work Packet bound to checkpoint
+`18c4601a77a65f468d628a80287fcfc172640b4e` for this change; it is not
+independently locatable outside this record. The owner-facing Stage 2
+assessment was rewritten through the same-context rewrite before presentation;
+reconciliation is not reproduced in the durable records.

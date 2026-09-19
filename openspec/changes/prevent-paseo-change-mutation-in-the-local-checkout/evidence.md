@@ -134,3 +134,41 @@ review and Human Acceptance are not recorded here; they remain future evidence.
 - The gate proves the admitted placement, not that the canonical admission
   command ran. No admission record is persisted, by the approved boundary.
 - Human Acceptance 1 is not performed here; it remains future evidence.
+
+## Change Review Stage 1 return: independent verification and two findings
+
+- **Entry:** Human entry from the owner-supplied External Governed Work
+  Packet containing owner-operated external Stage 1 work, bound to delivery
+  checkpoint `18c4601a…`. Local Preflight, verification, and Stage 2 remain
+  with the presiding review; no isolated reviewer was dispatched. Review
+  findings and dispositions are in `findings.md`.
+- **Preflight and placement:** the probe reported `paseo-active`; live
+  admission (`--phase review --intent change-mutation`) returned
+  `admitted-here`; the kit compatibility preflight returned `ready` with a
+  healthy Doctor; `status` reports `all_done`, 14/14 tasks; `show
+  --deltas-only` reports `ADDED governed-work` 5, `MODIFIED governed-work` 16,
+  `ADDED openspec-runtime-integration` 9; strict validation passed; `git diff
+  --check` is clean.
+- **Archive applicability:** all 13 accepted `governed-work` scenarios of the
+  modified requirement remain present verbatim; the 3 added scenarios are new;
+  both `ADDED` requirements have no accepted counterpart. No removal or rename
+  is needed.
+- **Reproduced evidence:** `node --test
+  tests/governed-publication-policy.test.mjs` 30/30; `node --test
+  tests/openspec-preflight.test.mjs` 34/34; combined `governed-publication-policy`
+  + `distribution-boundary` + `documentation-target-review` 33/33;
+  `./osgk-test` 39/39; `./osgk-test --integration` 111/111. The managed block
+  in `AGENTS.md` is byte-identical to
+  `.openspec-kit/templates/agents-block.md` between its markers.
+- **Automated Evidence 5:** inconclusive for the specified claim; the real
+  Paseo-hosted Change Initiate was not performed (`CR-1` in `findings.md`).
+  The recorded observation only invokes the preflight component directly with
+  manually supplied Paseo environment fields.
+- **CR-2 verification:** the preflight placement observation is a second
+  implementation that drops ambiguity and unavailable-inventory semantics and
+  assumes an `origin` remote; details and route are in `findings.md`.
+- **Acceptance:** withheld; Human Acceptance 1 remains undecided and is not
+  requested at this checkpoint.
+- **Limitations:** the probe fields remain a one-host observation; the
+  delivery checkpoint is published and immutable; the real journey remains to
+  be performed on the corrected delivery.
