@@ -1,0 +1,150 @@
+## Why
+
+Under a Paseo outer harness, the rule that requires workspace admission before change-relative mutation has no reliable trigger and no enforcement point anywhere on the path it governs, and the admission command itself admits the repository Local checkout for change mutation.
+
+On 2026-09-18 a governed Change Initiate under Paseo did its whole first plan in the repository Local checkout: it scaffolded the change with `openspec new change`, created the change branch, archived an improvement packet, and created the `initiate:` commit `2d5ce13d` from Local. Every gate on that path passed — bootstrap admission, scaffold, ordinary preflight, strict validation, and the focused suite — and none of them mentioned Paseo. The rule was already in the tree that run used and was read four times as prose; skipping it changed nothing.
+
+The accepted requirement “Governed change work passes one shared workspace admission” in `openspec/specs/governed-work/spec.md` already says the Local checkout must stay on its qualified default branch and that Paseo-hosted change mutation must use exactly one canonical Paseo-owned workspace. The command that should enforce that rule reports the opposite: it computes `localCheckout` at `.openspec-kit/bin/paseo-workspace-admission.mjs:76` and never reads it, so a Local workspace that matches the change branch and is current returns `{"outcome":"admitted-here"}`. The placement it admits is the Local checkout.
+
+## What Changes
+
+- **Refuse Local change mutation in the admission decision.** `decidePaseoWorkspaceAdmission` SHALL never return an admitting outcome when a change-relative mutation is requested from the current matching Local workspace. It SHALL return a placement correction onto the same branch and checkpoint instead: the exact existing Paseo-owned workspace when one exists, existing-branch creation when it does not, and a preserving stop when the required checkpoint is unavailable.
+- **Add a fail-safe applicability probe on the same command.** The probe SHALL need no Paseo executable on `PATH`, SHALL have no side effects, SHALL always exit `0`, and SHALL return `not-paseo`, `paseo-active`, or `paseo-present-unusable` with the evidence and reason for its outcome. Today the command cannot run outside Paseo at all: with `paseo` absent from `PATH`, `--live` exits `1` with a JavaScript `TypeError`, and it requires caller-supplied client and provider inputs, so it cannot serve as a cheap universal step.
+- **Gate ordinary preflight.** Ordinary existing-change preflight already runs before every governed OpenSpec mutation. It SHALL report the probe result and stop before the governed mutation when Paseo evidence is present and the run holds no admission for the exact change, branch, checkpoint, and workspace. The kernel sentence in the `AGENTS.md` managed block SHALL become an unconditional step so the rule stops depending on the agent deciding whether it is “under an outer harness”.
+- **Prove the three behaviors and the real journey.** The Local current-match decision case, the three probe outcomes, preflight stopping and continuing fixtures, and one real Paseo-hosted initiation in a bounded disposable project that ends with Local on the default branch and the change in a Paseo-owned worktree.
+- **Adopt the captured improvement packet intact** as advisory support.
+
+## Capabilities
+
+### New Capabilities
+
+None.
+
+### Modified Capabilities
+
+- `governed-work`: refuse Local change mutation in the shared Paseo admission decision and add the fail-safe applicability probe contract owned by the same adapter.
+- `openspec-runtime-integration`: ordinary existing-change preflight reports the Paseo applicability probe outcome and stops when Paseo evidence is present and the run holds no admission for the exact change, branch, checkpoint, and workspace.
+
+`toolkit-installation` is not modified. Its requirement “Runtime admission uses the accepted exact global prerequisite” governs how the installer invokes `openspec-preflight.mjs`, not what the utility itself does. `openspec-runtime-integration` owns the utility’s admission modes, structured result, and fail-closed behavior, so the gate lands there.
+
+## Impact
+
+- **Runtime surface:** `.openspec-kit/lib/paseo-workspace-admission.mjs` (decision and probe), `.openspec-kit/bin/paseo-workspace-admission.mjs` (probe invocation on the existing entry point), and `.openspec-kit/bin/openspec-preflight.mjs` (probe report and gate).
+- **Shared behavior:** the `AGENTS.md` managed kernel block and its canonical template `.openspec-kit/templates/agents-block.md`, plus `.openspec-kit/standards/harness-workspaces.md`, which owns the Paseo admission rule.
+- **Installed-user guidance:** `.openspec-kit/docs/governed-git-lineage.md` states the admission step for owners; `.openspec-kit/docs/openspec-integration.md` documents the preflight command and its result.
+- **Consumer behavior:** lifecycle skills invoke ordinary preflight as they already do. The gate adds no required command argument, so no skill’s invocation changes.
+- **No new persistent surface:** no registry, marker file, or session store is added, and the gate invokes no Paseo mutating operation.
+- **Compatibility:** native Codex and Pi routes, the tested Paseo CLI/daemon/iOS baseline, provider qualification, archive semantics, and the accepted one-branch lifecycle are unchanged.
+- **Verification:** the existing `governed-publication-policy` fast group gains the Local current-match and probe cases; the `openspec-preflight` integration group gains stopping and continuing cases; existing affected suites must pass unmodified.
+- **Improvement disposition:** the captured packet `prevent-paseo-change-mutation-in-the-local-checkout` is adopted intact as advisory support and linked below. The active packets `enforce-change-origins-and-preserve-workspaces-on-cleanup` and `make-windows-launcher-diagnostics-accurate` are untouched.
+- **Roadmap:** no lifecycle effect. See “Roadmap Relationship”.
+
+## Roadmap Relationship
+
+This is a **standalone change**, and the owner approved the disclosure below before planning.
+
+- **Candidate roadmaps compared:** `deterministic-governance-action-packets` (“Prepare OSGK for the CLI experiment”) is the only active roadmap.
+- **Relationship:** none. That roadmap is bound to the Plan Review CLI experiment. Its remaining item, Item 8, wraps the existing Plan Review workflow in a CLI experiment; this defect is trigger applicability and Local-mutation refusal in Paseo placement behavior delivered on 2026-09-18. The change that delivered that behavior recorded that this roadmap excludes broader workspace topology, and the roadmap’s own portfolio boundaries list Paseo placement topology as unadopted.
+- **Sequence and dependency:** none. No roadmap item waits on this change, and this change waits on no roadmap item. Item 8 remains `Ready` and is untouched.
+- **Overlap:** no active change touches the admission CLI, the kernel sentence, or preflight. `enforce-change-origins-and-preserve-workspaces-on-cleanup` stays active for native-harness and cross-platform scope, and `make-windows-launcher-diagnostics-accurate` is untouched.
+- **Risks this relationship carries:** the fix changes a rule agents follow. The probe is fail-safe — `not-paseo` never stops a run and the probe always exits `0` — and the gate stops only when Paseo evidence is actually present, so native work and non-Paseo repositories are unaffected.
+- **Roadmap effects:** none. This change transitions no roadmap item, changes no roadmap status, and selects no successor.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence 1: Local change mutation is refused
+
+- **Check:** `tests/governed-publication-policy.test.mjs` calls `decidePaseoWorkspaceAdmission` with Paseo active, a change-relative mutation, `localCheckout: true`, and a workspace whose `matches` and `current` are both true; separately with no qualified Paseo-owned workspace and no available checkpoint; and with exactly one qualified Paseo-owned workspace for the same branch and checkpoint.
+- **Expected result:** the current matching Local workspace never returns `admitted-here`; it returns the placement correction for the same branch and checkpoint, existing-branch creation when the Paseo-owned workspace is absent, and a blocking preserving result when the required checkpoint is unavailable.
+
+### Automated Evidence 2: the applicability probe is fail-safe
+
+- **Check:** focused cases over the probe with no Paseo evidence and no executable; with Paseo environment evidence consistent with a resolvable executable; with Paseo evidence present but unusable; and a side-effect check on repository, environment, and Paseo state.
+- **Expected result:** the three outcomes are returned exactly as specified, every invocation exits `0` without requiring the `paseo` executable or caller-supplied client/provider inputs, and no state changes.
+
+### Automated Evidence 3: ordinary preflight stops and continues correctly
+
+- **Check:** `tests/openspec-preflight.test.mjs` runs ordinary existing-change admission with Paseo evidence present and no admitted placement for the named change; with the admitted placement for the exact change, branch, checkpoint, and workspace; with a record for a different branch or checkpoint; and with a `not-paseo` probe result.
+- **Expected result:** preflight reports the probe outcome in its structured result, stops with the observed facts and the placement correction whenever Paseo evidence is present and no admission holds, and continues without requiring an admission when the probe reports `not-paseo`.
+
+### Automated Evidence 4: guidance and existing suites hold
+
+- **Check:** the managed block in root `AGENTS.md` matches its canonical template and states the admission step unconditionally; the harness standard states the probe contract and the preflight tripwire; the affected guidance links resolve; and the focused `governed-publication-policy`, `openspec-preflight`, `distribution-boundary`, and `documentation-target-review` groups pass with their existing cases unmodified.
+- **Expected result:** the guidance is present and reachable, and every existing case in the affected suites still passes without being edited.
+
+### Automated Evidence 5: one real Paseo-hosted initiation
+
+- **Check:** in a bounded disposable project whose Local checkout is on its default branch, run one Paseo-hosted Change Initiate from a clean start and record the exact probe outcome, admission result, workspace identity, branch, checkpoint, and whether the Local checkout moved.
+- **Expected result:** Local ends on its default branch, the change lives in exactly one Paseo-owned workspace on `change/<change-name>`, and any run that lacks an admission is stopped by ordinary preflight before its first protected planning write. A different Paseo version warns rather than blocks when the required capabilities pass.
+
+### Proof Method Gate
+
+- **Decision-bearing claim and selected method:** whether a Paseo-hosted run can mutate a change in Local. Selected methods: pure decision and probe fixtures (evidence-method levels 2), integration fixtures over the real preflight utility (level 4), and one bounded real-use observation in a disposable project (level 3).
+- **Cheaper faithful alternatives considered:** reading the code alone was rejected because the delivered change already proved the command’s effects and never proved that any run invokes it; a second live admission run inside this planning repository was rejected because the plan’s own uncommitted files make the workspace dirty and admission then blocks on `repository-dirty`, so it cannot observe placement.
+- **Proof-owned surfaces introduced:** three probe cases and one refusal case inside two existing test files, and one disposable project. No new fixture system, scorer, or validator, and no persistent proof surface is added.
+- **Prior evidence and assumptions actually invalidated:** the packet’s assumption that the delivering change’s `governed-publication-policy` coverage protects Local mutation is invalidated for the current-match case, because that case was never exercised.
+- **Condition to stop or reframe the method:** stop the real-use observation and reframe if the disposable project cannot be created without disturbing the source repository, or if the observed run’s probe outcome cannot be explained by the recorded state.
+
+### Human Acceptance 1: the stopped and corrected state is accurate
+
+- **Observation or decision:** in the bounded disposable project, the owner starts a Paseo-hosted governed initiation and observes (a) that Local stays on its default branch while the change lives in a Paseo-owned worktree, and (b) that a Paseo-hosted change mutation attempted without an admission is stopped before its first protected write with an accurate reported state and an actionable correction.
+- **Expected result:** the owner confirms both visible results and judges the reported state and correction accurate.
+- **Timing:** After independent review and any remediation.
+
+## Confirmed Outcome and Authority
+
+**Confirmed outcome.** A Paseo-hosted governed run cannot start or continue change mutation in the repository Local checkout, and it is stopped before its first protected write rather than after the work lands.
+
+**Confirmation source.** The owner’s governed replacement-session handoff for `change/prevent-paseo-change-mutation-in-the-local-checkout`, which approved the standalone route and its disclosure, the planning meaning recorded here, the `spec-driven` schema, the required specification deltas, and the intact packet adoption with publication withheld. The published `Policy: balanced` in root `AGENTS.md` is reused rather than re-decided.
+
+**Confirmed planning meaning.** Four parts, each with the reason it exists:
+
+1. `decidePaseoWorkspaceAdmission` refuses Local for change mutation — because `localCheckout` is computed and read by nothing, so a matching, current Local workspace is admitted contrary to the accepted requirement.
+2. A fail-safe applicability probe on the same command — because applicability cannot be left to an agent’s reading of “outer harness”, and the command cannot run without Paseo today.
+3. The gate lands at ordinary preflight, where mutation is already gated, and the kernel sentence becomes an unconditional step — because every mutating route already runs preflight and nothing was a tripwire.
+4. Proof over the four items above — because the delivering change proved the command’s effects but never that any lifecycle run invokes it.
+
+**Boundaries that do not change.** No registry, marker file, or session store; no Paseo modification; no change to the native Codex and Pi routes, the tested compatibility baseline, provider qualification, archive semantics, or the accepted one-branch lifecycle; no forced worktree removal; no `PATH` or environment rewriting; no Windows or cross-platform claim.
+
+**Minimum-sufficiency result.** The outcome baseline “refuse Local only” is incomplete: the observed failure is that no run ever invokes admission, so a correct decision alone leaves the rule inert. The plan baseline is probe plus gate plus decision plus proof. A host hook, removing Local isolation, a marker file, and “always run the full admission command” were routed or rejected in the adopted packet with reasons. Native-harness and cross-platform scope stays with the active packet `enforce-change-origins-and-preserve-workspaces-on-cleanup`.
+
+**Authorized sequence.** These planning artifacts, the packet archive and its disposition record, and one `initiate:` checkpoint, followed automatically by Plan Review and any bounded Change Update correction owned by this workflow.
+
+**Authority excluded.** This planning authority grants no implementation, execution, acceptance, completion, archive, roadmap transition, merge, deletion, or publication authority. The packet’s publication stays withheld: nothing is pushed, no draft pull request is opened, and the improvement branch, its worktree, and its agent stay untouched.
+
+## Workspace Admission Record
+
+This is the first live admission record for this change.
+
+- **Change:** `prevent-paseo-change-mutation-in-the-local-checkout`
+- **Branch:** `change/prevent-paseo-change-mutation-in-the-local-checkout`
+- **Trusted base:** `3931912765bce07a2e81e6aac1f61decaffd491f` (`origin/main`)
+- **Workspace:** `wks_c0592a213b5929f5` at `/home/ubuntu/.paseo/worktrees/2zzjpg1o/prevent-paseo-change-mutation-in-the-local-1` (`isolation: worktree`, non-nested)
+- **Provider:** `pi`, model `deepseek/deepseek-v4.1-flash`
+- **Creation admission, before scaffold:** `node .openspec-kit/bin/paseo-workspace-admission.mjs --live --client ios --client-version 0.8.0 --provider pi --provider-model deepseek/deepseek-v4.1-flash --change prevent-paseo-change-mutation-in-the-local-checkout --phase initiation --base origin/main --intent change-mutation` returned `{"outcome":"workspace-created","operation":"branch-off"}` with all required capabilities passing and no compatibility warnings. The workspace was then created, verified at the branch and trusted checkpoint, clean and non-nested, and the provider started in it.
+- **Planning-boundary observation:** immediately after the scaffold, the same command returned `{"outcome":"blocked"}` with `repository-dirty`. The dirt is the plan’s own untracked artifacts, so live admission cannot be re-run successfully during an active plan. This is recorded evidence for the gate’s design: the gate consumes the admitted placement rather than re-invoking live admission.
+
+## Adopted Improvement Packet
+
+The captured packet `improvements/bugs/prevent-paseo-change-mutation-in-the-local-checkout/` is adopted intact as advisory support for this change and archived at [improvements/archive/2026-09-19-prevent-paseo-change-mutation-in-the-local-checkout/improvement.md](../../../improvements/archive/2026-09-19-prevent-paseo-change-mutation-in-the-local-checkout/improvement.md), with its evidence at [evidence.md](../../../improvements/archive/2026-09-19-prevent-paseo-change-mutation-in-the-local-checkout/evidence.md) and its disposition record at [disposition.md](../../../improvements/archive/2026-09-19-prevent-paseo-change-mutation-in-the-local-checkout/disposition.md).
+
+The packet remains advisory. It grants no requirements, design, plan, or implementation authority, and this change’s artifacts are canonical for the detailed meaning. The packet’s direct observations were revalidated against the current tree: `localCheckout` is still computed at `.openspec-kit/bin/paseo-workspace-admission.mjs:76` and read by nothing; `decidePaseoWorkspaceAdmission` still never consults it; and the guarding test in `tests/governed-publication-policy.test.mjs` is still titled as claimed while covering only `current: false` and no-match states.
+
+## Corroborating Observation
+
+A second observed instance was verified from Git and from the recorded session transcript before being written here:
+
+- On 2026-09-19 between 00:02 and 00:15, the session recorded under the repository Local checkout ran 41 shell commands with zero `paseo` commands and zero admission invocations, then created commit `ce229156` (“update: fix the Windows pi launch path and drop the redundant tar retry”), which added `plan-review.md` and revised the plan for `make-windows-launcher-diagnostics-accurate`.
+- The repository Local checkout at `/home/ubuntu/Dev/openspec-governance-kit` is still checked out on `change/make-windows-launcher-diagnostics-accurate` at `ce229156`, and that change’s plan record names that Local path.
+- **Limitation:** this observation shows that a governed run performed change-relative work in Local with no admission step. It does not show why no probe happened, and one host and one session window cannot establish how often this occurs.
+
+## Complete-plan Readiness Result
+
+**Result: ready for Plan Review.**
+
+- **Artifacts and task ledger inspected:** the schema-reported artifacts at their `openspec status --change prevent-paseo-change-mutation-in-the-local-checkout --json` paths — `proposal.md`, `specs/governed-work/spec.md`, `specs/openspec-runtime-integration/spec.md`, `design.md`, and `tasks.md` — under the repo-local action context. Status reports all four artifacts `done` and `isPlanningComplete: true`.
+- **Canonical placement:** exactly one Evidence and Acceptance Plan in the proposal with sequential `Automated Evidence 1`–`Automated Evidence 5` and `Human Acceptance 1` labels; exactly one Documentation Plan in the design covering every affected scope element with owner, consumer treatment, action or reasoned `NONE`, and proof. No required governance section is missing, duplicated, or unreadable.
+- **Stable evidence labels:** the labels are full, sequential, and reused nowhere else in the plan.
+- **Delta-applicability result:** `openspec show prevent-paseo-change-mutation-in-the-local-checkout --json --deltas-only` with OpenSpec `1.8.0` reports three operations. `MODIFIED governed-work` "Governed change work passes one shared workspace admission" retains all 13 accepted scenarios verbatim and adds 3; the accepted body sentence is preserved and only the Local paragraph is extended. `ADDED governed-work` "Paseo applicability is self-detected by a fail-safe probe" has no accepted counterpart and adds 4 scenarios. `ADDED openspec-runtime-integration` "Ordinary preflight gates Paseo change mutation on an admitted placement" has no accepted counterpart and adds 7 scenarios; the accepted requirement "Exact global OpenSpec runtime prerequisite" and its 19 scenarios are untouched because no `MODIFIED` operation targets that capability. No `REMOVED` or `RENAMED` operation is needed and no duplicate scenario removal is planned.
+- **Delivery-task coherence result:** 7 groups and 14 CLI-tracked checkboxes, each one coherent delivery-only unit that can be finished and proved without leaving materially independent work open. The ledger contains no independent review, finding disposition, Human Acceptance, completion, archive, or roadmap transition.
+- **Specification marker:** `skip_specs` is absent because governed behavior changes. Strict validation passes.
