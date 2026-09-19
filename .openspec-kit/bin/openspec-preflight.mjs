@@ -122,7 +122,7 @@ function parseArgs(values) {
   return parsed;
 }
 
-export async function resolveExecutable(name, options = {}) {
+export async function findExecutable(name, options = {}) {
   const platform = options.platform ?? process.platform;
   const env = options.env ?? process.env;
   const accessFn = options.accessFn ?? access;
@@ -138,7 +138,7 @@ export async function resolveExecutable(name, options = {}) {
       try { await accessFn(candidate, windows ? constants.F_OK : constants.X_OK); return candidate; }
       catch {}
     }
-    fail('command_missing', { command: name, path: pathValue });
+    return null;
   }
   const pathDelimiter = windows ? ';' : delimiter;
   for (const directory of pathValue.split(pathDelimiter).filter(Boolean)) {
@@ -148,7 +148,14 @@ export async function resolveExecutable(name, options = {}) {
       catch {}
     }
   }
-  fail('command_missing', { command: name, path: pathValue });
+  return null;
+}
+
+export async function resolveExecutable(name, options = {}) {
+  const executable = await findExecutable(name, options);
+  if (executable) return executable;
+  const env = options.env ?? process.env;
+  fail('command_missing', { command: name, path: environmentValue(env, 'PATH') ?? '' });
 }
 
 function executableCandidates(name, windows, env) {
@@ -172,7 +179,7 @@ export function serializeWindowsCommand(command, commandArgs) {
   return `""${command}"${commandArgs.length ? ` ${commandArgs.join(' ')}` : ''}"`;
 }
 
-export function run(command, commandArgs, checked = true, options = {}) {
+export function spawnPortableCommand(command, commandArgs, options = {}) {
   const platform = options.platform ?? process.platform;
   const env = options.env ?? process.env;
   const spawn = options.spawnSyncFn ?? spawnSync;
@@ -183,7 +190,13 @@ export function run(command, commandArgs, checked = true, options = {}) {
     : commandArgs;
   const spawnOptions = { cwd: options.cwd ?? projectRoot, encoding: 'utf8', env };
   if (commandScript) spawnOptions.windowsVerbatimArguments = true;
-  const result = spawn(spawnedCommand, spawnedArgs, spawnOptions);
+  return spawn(spawnedCommand, spawnedArgs, spawnOptions);
+}
+
+export function run(command, commandArgs, checked = true, options = {}) {
+  const platform = options.platform ?? process.platform;
+  const result = spawnPortableCommand(command, commandArgs, options);
+  const commandScript = platform === 'win32' && win32.extname(command).toLowerCase() === '.cmd';
   if (result.error || (checked && result.status !== 0)) {
     const details = {
       failedContract: `command:${commandArgs.join(' ')}`,

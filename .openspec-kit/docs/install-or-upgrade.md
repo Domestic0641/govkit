@@ -13,7 +13,8 @@ configure:
 - Git;
 - Node.js 20 or newer;
 - GitHub CLI 2.99 or newer, authenticated with access to
-  `Domestic0641/openspec-governance-kit`; and
+  `Domestic0641/openspec-governance-kit`;
+- a `tar` command that can read and extract gzip-compressed tar archives; and
 - exact OpenSpec 1.8.0, available as the `openspec` command.
 
 Install the required OpenSpec version with npm:
@@ -80,10 +81,21 @@ New-Item -ItemType Directory -Path $tmp | Out-Null
 $tag = gh release view --repo Domestic0641/openspec-governance-kit --json tagName --jq .tagName
 gh release download $tag --repo Domestic0641/openspec-governance-kit --pattern osgk-release.tar.gz --dir $tmp
 gh release verify-asset $tag (Join-Path $tmp 'osgk-release.tar.gz') --repo Domestic0641/openspec-governance-kit
-tar -xzf (Join-Path $tmp 'osgk-release.tar.gz') -C $tmp
+$archive = (Join-Path $tmp 'osgk-release.tar.gz') -replace '\\', '/'
+$extractTo = $tmp -replace '\\', '/'
+tar --force-local -xzf $archive -C $extractTo
 ```
 
-Continue only after GitHub reports that asset verification succeeded.
+The PowerShell form uses GNU/MSYS-compatible operands and also works with the
+Windows `tar.exe`. If `tar` is unavailable, install an archive tool that
+provides the required `tar` command, reopen the shell if needed, and repeat the
+verified download and extraction. Do not set `TAR_OPTIONS` or rewrite `PATH` as
+a workaround. The updater itself keeps its existing extraction command first
+and retries with these GNU-compatible operands only when that command runs but
+rejects the Windows paths.
+
+Continue only after GitHub reports that asset verification succeeded and the
+archive is extracted successfully.
 
 ### Install OSGK
 
