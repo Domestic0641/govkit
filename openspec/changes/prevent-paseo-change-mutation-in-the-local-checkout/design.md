@@ -16,13 +16,13 @@ See `proposal.md` for the motivation and the confirmed outcome. The facts that s
 - Make the existing Local rule enforced by the decision that already claims to implement it.
 - Give applicability a self-detected, fail-safe answer that needs no Paseo installation and cannot break a native run.
 - Put the tripwire where mutation is already gated, including the pre-scaffold boundary, without adding a registry, marker, session store, or new required command argument.
-- Prove the refusal, the probe, the gate, and one real Paseo-hosted initiation.
+- Prove the refusal, the probe, and the gate with real Paseo-hosted initiations on the tested Linux host and a native Windows host before acceptance.
 
 **Non-Goals:**
 
 - No Paseo modification, no host hook, no `paseo.json` change.
 - No change to native Codex and Pi routes, the tested CLI/daemon/iOS baseline, provider qualification, archive semantics, or the accepted one-branch lifecycle.
-- No forced worktree removal, no `PATH` or environment rewriting, no Windows or cross-platform claim.
+- No forced worktree removal and no `PATH` or environment rewriting. Native Windows proof is limited to this exact Paseo-hosted initiation workflow and does not establish broader cross-platform support.
 - No new persistent state of any kind, and no repair of `--live`’s diagnostics for callers who keep using `--live` directly.
 
 ## Decisions
@@ -79,7 +79,8 @@ The `AGENTS.md` managed block currently says the admission rule applies “When 
 - **The gate proves the admitted placement, not that the admission command ran.** → The owner confirmed that evidence basis; the limitation is stated in the requirement and design, the repository Local checkout cannot satisfy the placement, and the kernel step still requires the admission procedure before mutation.
 - **The change alters a rule that agents follow, so a defect here affects every Paseo-hosted run.** → The probe never fails a run, the gate stops only on present evidence, and native routes and non-Paseo hosts keep their current behavior.
 - **Direct `--live` callers still get the `TypeError` when no Paseo binary exists.** → Out of the approved outcome; the probe is the supported cheap path and the limitation is preserved for review rather than repaired incidentally.
-- **The real-use observation depends on a disposable project and a live Paseo installation.** → It is bounded, it records exact commands and observations, and the plan states the stop condition for it in the Proof Method Gate.
+- **The real-use observations depend on disposable projects and live Paseo installations.** → Each is bounded, records exact commands and observations, and has the stop condition stated in the Proof Method Gate.
+- **A qualifying native Windows host may be unavailable or may expose platform-specific behavior.** → Windows evidence is a required pre-acceptance result, never a skipped check. Unavailable access blocks acceptance; an observed behavioral difference returns to Change Review for disposition and, when needed, a bounded plan or implementation correction.
 
 ## Migration Plan
 
@@ -98,6 +99,7 @@ Audience and need: agents that must follow the admission rule, and owners who ne
 | Kit README pointer | Installed users | `.openspec-kit/README.md` | — | `NONE`: its pointer sentence to the governed-lineage guide stays accurate and the guide owns the detail | Existing link check |
 | Source-repository documentation index | Kit maintainers | `docs/README.md` | — | `NONE`: no durable document is added, moved, renamed, or removed, so no index entry changes | Existing index and link checks |
 | Repository test-group guide | Maintainers adding tests; need the extended `openspec-preflight` group concern and its reconsideration condition | `docs/testing.md`, integration groups table | `scripts/test-inventory.mjs` remains the executable mapping | Record the new Paseo applicability concern in the `openspec-preflight` group entry | Guide entry present; `./osgk-test --integration` still runs the group |
+| Native Windows evidence | Owners and reviewers; need proof that the same protected boundary works through native Windows executable and path handling | Change-owned `evidence.md`; the runtime contract remains in `.openspec-kit/docs/openspec-integration.md` | No durable installed-user guidance changes unless the observation exposes a platform-specific requirement | Record one bounded native Windows journey with environment, commands, structured results, Local/workspace state, and cleanup; route any product behavior difference before acceptance | Automated Evidence 6 is complete and independently verified before Human Acceptance 1 |
 | Lifecycle skill invocations | Agents running `osgk-*` workflows | `.agents/skills/osgk-*/SKILL.md` | — | `NONE`: the gate adds no required preflight argument, so no invocation changes; the skills already reference the canonical admission rule | Focused review of the invocation list |
 | Accepted requirements | Reviewers | `openspec/specs/governed-work/spec.md` and `openspec/specs/openspec-runtime-integration/spec.md` | — | Not documentation: these are the accepted requirement owners, changed through this change’s delta specifications only | Strict OpenSpec validation and the archive-applicability comparison |
 

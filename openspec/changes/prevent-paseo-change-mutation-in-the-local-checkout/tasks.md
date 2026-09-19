@@ -23,11 +23,13 @@
 - [x] 5.1 Extend `tests/governed-publication-policy.test.mjs` with the Local current-match refusal, both correction states, and the three probe outcomes, including the no-side-effect and always-exit-`0` properties.
 - [x] 5.2 Extend `tests/openspec-preflight.test.mjs` with fixtures proving that preflight stops with Paseo evidence and no admitted placement, stops on a mismatched branch or checkpoint or an unavailable qualified checkpoint, reports the exact correction, continues on a matching placement, stops a Paseo-hosted bootstrap from the Local checkout before the scaffold, continues a bootstrap from the qualified Paseo workspace, and continues on `not-paseo`.
 - [x] 5.3 Run the focused `governed-publication-policy`, `distribution-boundary`, and `documentation-target-review` suites and the `openspec-preflight` integration suite, with their existing cases unmodified, and record the results.
+- [ ] 5.4 On a native Windows host, verify the corrected preflight through the standard npm `openspec.cmd` launcher and repeat the disposable Local-refusal and admitted-workspace continuation journey without substituting a Linux compatibility layer.
 
 ## 6. Prepare delivery evidence
 
-- [x] 6.1 In a bounded disposable project, run one Paseo-hosted initiation from a clean start and record the probe outcome, admitted placement, workspace identity, branch, checkpoint, whether the Local checkout moved, and the stopped-run result, including the pre-scaffold stop.
-- [x] 6.2 Record the exact commands, observations, results, relevant paths, and limitations for every automated evidence label in the change’s evidence record.
+- [x] 6.1 In a bounded disposable project on the tested Linux host, run one Paseo-hosted initiation from a clean start and record the probe outcome, admitted placement, workspace identity, branch, checkpoint, whether the Local checkout moved, and the stopped-run result, including the pre-scaffold stop.
+- [x] 6.2 Record the exact commands, observations, results, relevant paths, and limitations for Automated Evidence 1–5 in the change’s evidence record.
+- [ ] 6.3 Bind Automated Evidence 6 to the exact reviewed correction checkpoint by recording the qualified transfer method and verifying the source commit and relevant Kit payload hashes on Windows, then record the native Windows version, Paseo and provider context, resolved OpenSpec launcher, exact commands and structured results, Local/workspace Git state, scaffold location, cleanup, and limitations.
 
 ## 7. Validate the delivery
 
