@@ -74,7 +74,7 @@ While Paseo hosts governed change work, the repository Local checkout SHALL rema
 
 ### Requirement: Paseo applicability is self-detected by a fail-safe probe
 
-The Paseo admission command SHALL expose a fail-safe applicability probe that requires no Paseo executable on `PATH`, has no side effects on repository, workspace, environment, or Paseo state, always exits `0`, and returns exactly one of `not-paseo`, `paseo-active`, or `paseo-present-unusable`. The probe SHALL report the evidence it observed and the reason for its outcome. When no Paseo harness evidence is present, the probe SHALL return `not-paseo` as its fail-safe default. The probe SHALL NOT require caller-supplied client, client-version, provider, change, or checkpoint inputs, and SHALL NOT depend on OpenSpec state.
+The Paseo admission command SHALL expose a fail-safe applicability probe that requires no Paseo executable on `PATH`, has no side effects on repository, workspace, environment, or Paseo state, always exits `0`, and returns exactly one of `not-paseo`, `paseo-active`, or `paseo-present-unusable`. The probe SHALL derive its evidence from the Paseo harness environment the host exports and from executable resolution, SHALL report the fields it observed and the reason for its outcome, and SHALL treat absent, mismatched, inherited, or stale observations conservatively. When no Paseo harness evidence is present, the probe SHALL return `not-paseo` as its fail-safe default. The probe SHALL NOT require caller-supplied client, client-version, provider, change, or checkpoint inputs, SHALL NOT depend on OpenSpec state, and SHALL NOT require, invoke, or depend on a Paseo executable.
 
 #### Scenario: No Paseo evidence is fail-safe
 - **WHEN** the probe runs with no Paseo harness evidence and no Paseo executable available
@@ -87,6 +87,10 @@ The Paseo admission command SHALL expose a fail-safe applicability probe that re
 #### Scenario: Present but unusable Paseo state is reported
 - **WHEN** Paseo harness evidence is present but the observation cannot be used, such as when no Paseo executable resolves or the reported agent working directory differs from the actual one
 - **THEN** the probe returns `paseo-present-unusable`, exits `0`, and records the failed observation
+
+#### Scenario: Inherited or stale evidence stops rather than bypasses
+- **WHEN** Paseo harness evidence is present through inheritance or a stale value and the observation is inconsistent
+- **THEN** the probe reports the present evidence with the failed observation so the gate can stop, and the probe itself still exits `0` without changing state
 
 #### Scenario: The probe has no side effects
 - **WHEN** the probe runs in any of its outcome states

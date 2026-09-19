@@ -2,21 +2,21 @@
 
 ### Requirement: Ordinary preflight gates Paseo change mutation on an admitted placement
 
-Ordinary existing-change preflight SHALL evaluate the fail-safe Paseo applicability probe and report its outcome in its structured result. When the probe reports Paseo evidence present, preflight SHALL require an admission for the exact change, branch, checkpoint, and workspace: the run's current workspace is the one Paseo-owned workspace whose branch is `change/<change-name>` at the required checkpoint, established through the canonical shared admission decision. Preflight SHALL stop before the governed OpenSpec mutation when no such admission holds, including when the current workspace is the repository Local checkout holding the change branch, when the branch or checkpoint differs from the required identity, or when the required checkpoint is unavailable. When the probe reports `not-paseo`, preflight SHALL report that outcome and continue without requiring a Paseo admission, leaving native Codex and Pi operation unchanged. The gate SHALL introduce no registry, marker file, session store, or persisted admission record, SHALL add no required caller-supplied placement argument, and SHALL NOT invoke a Paseo mutating operation. Bootstrap admission, which runs before the change exists, SHALL report the probe outcome and require no change-bound admission.
+Ordinary existing-change preflight SHALL evaluate the fail-safe Paseo applicability probe and report its outcome in its structured result. When the probe reports Paseo evidence present, preflight SHALL require the admitted placement for the exact change, branch, checkpoint, and workspace: the run's current workspace is the one Paseo-owned workspace holding `change/<change-name>` at the qualified checkpoint, established through the shared admission placement comparison. The authoritative identity is the qualified change lineage rather than the state being validated: the change name comes from the preflight invocation, the branch is `change/<change-name>`, and the required checkpoint is that branch's qualified local or verified published tip. Preflight SHALL stop before the governed OpenSpec mutation when the admitted placement does not hold, including when the current workspace is the repository Local checkout holding the change branch, when the branch or checkpoint differs from the qualified identity, or when the qualified branch or checkpoint is unavailable. The gate proves the admitted placement; it does not prove that the canonical admission command executed, and no stored admission result is required. When the probe reports `not-paseo`, preflight SHALL report that outcome and continue without requiring a Paseo placement, leaving native Codex and Pi operation unchanged. To evaluate the placement and name an exact correction, the gate consumes read-only Paseo workspace facts; it SHALL introduce no registry, marker file, session store, or persisted admission record, SHALL add no required caller-supplied placement argument, and SHALL NOT invoke a Paseo mutating operation. Bootstrap admission, which runs before the OpenSpec change exists, SHALL report the probe outcome and, when Paseo evidence is present, SHALL apply the same admitted-placement requirement to the proposed `change/<change-name>` branch and its qualified checkpoint before any scaffold is created; the repository Local checkout never satisfies it. A `not-paseo` bootstrap result reports the probe outcome and continues unchanged.
 
-#### Scenario: Paseo evidence is present and the run holds the matching admission
+#### Scenario: Paseo evidence is present and the run holds the matching admitted placement
 
-- **WHEN** the probe reports Paseo evidence present and the current workspace is the one Paseo-owned workspace for the named change at the required branch and checkpoint
+- **WHEN** the probe reports Paseo evidence present and the current workspace is the one Paseo-owned workspace for the named change at the qualified branch and checkpoint
 - **THEN** preflight continues, reports the probe outcome, and reports the admitted placement it matched
 
 #### Scenario: Paseo-hosted change mutation in the Local checkout is stopped
 
 - **WHEN** the probe reports Paseo evidence present and the current workspace is the repository Local checkout holding the change branch
-- **THEN** preflight stops before the governed mutation and reports the Local placement, the probe evidence, and the missing admission
+- **THEN** preflight stops before the governed mutation and reports the Local placement, the probe evidence, and the missing admitted placement
 
-#### Scenario: An absent or mismatched admission is stopped
+#### Scenario: An absent or mismatched admitted placement is stopped
 
-- **WHEN** the probe reports Paseo evidence present and no admission matches the exact change, branch, checkpoint, and workspace, including a different branch, a different checkpoint, or an unavailable required checkpoint
+- **WHEN** the probe reports Paseo evidence present and no admitted placement matches the exact change, branch, checkpoint, and workspace, including a different branch, a different checkpoint, or an unavailable qualified branch or checkpoint
 - **THEN** preflight stops with the observed identity facts instead of admitting the mutation
 
 #### Scenario: The exact placement correction is reported
@@ -24,15 +24,25 @@ Ordinary existing-change preflight SHALL evaluate the fail-safe Paseo applicabil
 - **WHEN** the probe reports Paseo evidence present, the current run is not in the admitted workspace, and exactly one qualified Paseo-owned workspace exists for the same branch and checkpoint
 - **THEN** preflight stops and reports that exact workspace as the correction rather than asking the owner to reconstruct placement
 
+#### Scenario: The gate proves placement and requires no admission record
+
+- **WHEN** the probe reports Paseo evidence present and the run is in the admitted placement
+- **THEN** preflight continues without requiring or persisting a record that the canonical admission command executed
+
 #### Scenario: Native routes are unchanged
 
 - **WHEN** the probe returns `not-paseo`
-- **THEN** preflight reports that outcome and continues without requiring a Paseo admission or a Paseo placement
+- **THEN** preflight reports that outcome and continues without requiring a Paseo placement or a Paseo placement change
 
-#### Scenario: Bootstrap admission requires no change-bound admission
+#### Scenario: Paseo-hosted scaffold in the Local checkout is stopped
 
-- **WHEN** preflight runs in bootstrap mode before the proposed change exists
-- **THEN** it reports the probe outcome and requires no change-bound admission
+- **WHEN** bootstrap admission runs with Paseo evidence present and the current workspace is the repository Local checkout
+- **THEN** preflight stops before the scaffold and reports the missing admitted placement for the proposed change branch
+
+#### Scenario: Bootstrap continues from the qualified Paseo workspace
+
+- **WHEN** bootstrap admission runs with Paseo evidence present and the current workspace is the one qualified Paseo-owned workspace holding the proposed `change/<change-name>` branch at its qualified checkpoint
+- **THEN** preflight continues and permits the scaffold
 
 #### Scenario: The gate adds no persistent state
 

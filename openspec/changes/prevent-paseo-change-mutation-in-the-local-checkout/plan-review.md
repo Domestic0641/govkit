@@ -99,14 +99,31 @@ The external packet's three findings are preserved as `RF-1`–`RF-3`; its trace
 - **Retained complexity:** the Local refusal correction, the pure probe, the preflight tripwire, the unconditional kernel step, the existing test groups, and one bounded real Paseo-hosted journey each remain necessary for the confirmed outcome, the deliverable boundary, or truthful proof.
 - **Roadmap:** no correction and no lifecycle effect; the standalone relationship and disclosure are preserved.
 
+## Owner confirmation and Change Update admission
+
+- **Confirmation:** the owner replied `Approve A`, confirming Option A — the gate's required evidence is the recomputed admitted placement — and the presented correction batch and `Change Update -> Plan Review` sequence.
+- **Authority:** planning correction only, for the recorded changed and preserved meaning, affected planning surfaces, evidence dependencies, and return route. No implementation, acceptance, completion, archive, publication, or roadmap effect is authorized.
+- **Admission:** canonical Paseo admission returned `admitted-here` for the review worktree, and a fresh kit compatibility preflight passed (`@fission-ai/openspec@1.8.0`, Doctor healthy) immediately before the correction mutation.
+- **Disposition:** `RF-1` states the admitted-placement evidence basis and the authoritative identity source; `RF-2` extends the gate to the bootstrap boundary before the scaffold; `RF-3` grounds the probe contract in observed Paseo harness fields; `TR-1` schedules the promised `documentation-target-review` check.
+
+## Change Update correction report
+
+- **Changed paths:** `design.md` (D3 probe contract, D4 evidence basis and identity source, D5 bootstrap gate, Goals, Documentation Plan rows, Risks), `specs/openspec-runtime-integration/spec.md` (requirement body and scenario set), `specs/governed-work/spec.md` (probe requirement and one added scenario), `proposal.md` (What Changes, Impact, Evidence 2, 3, and 5, Human Acceptance 1, confirmed meaning, owner decision), `tasks.md` (2.1, 3.1, 5.2, 5.3, 6.1), and this record.
+- **Invalidated and preserved claims:** the earlier “established through the canonical shared admission decision” wording and the “bootstrap requires no change-bound admission” clause are invalidated and replaced; the confirmed outcome, the Local refusal, the fail-safe probe, the admitted-placement evidence basis, every non-goal, the native routes, the tested baseline, and the standalone roadmap relationship are preserved with their support.
+- **Same-context rewrite:** the materially revised planning passages were written through the same-context rewrite; the final text is presented in the artifacts and the reconciliation is not reproduced there.
+- **Validation:** strict validation passes; `isPlanningComplete: true`; `git diff --check` passes. Archive applicability re-checked: all 13 accepted `governed-work` scenarios remain present verbatim and the three added scenarios remain; the two `ADDED` requirements have no accepted counterpart.
+- **`skip_specs`:** unchanged — absent, because accepted behavior changes and schema-reported deltas exist (prior classification `absent`; new classification `absent`).
+- **Successor:** the correction is applied in one `update:` commit linked to record checkpoint `8f89ecde`, preserving the published predecessor `1d3235d9`.
+- **Limitations:** runtime behavior is still unexecuted; the probe fields were observed on one host and session only; Human Acceptance remains future evidence.
+
 ## Archive applicability and evidence preview
 
-- **Delta applicability:** as recorded under Complete-plan Readiness and Stage 1 Source; no accepted-scenario loss. The presiding process will repeat the comparison after any authorized correction.
-- **Automated Evidence 1:** Ready. Existing decision-level cases can prove the Local current-match refusal and both correction states.
-- **Automated Evidence 2:** Ready after RF-3. The probe cases must be defined from the corrected evidence contract, including absence, mismatch/unusable, and the no-side-effect and always-exit-`0` properties.
-- **Automated Evidence 3:** Ready after RF-1 and RF-2. It must cover the gate's evidence basis and the pre-scaffold boundary, not only the existing-change boundary.
-- **Automated Evidence 4:** Ready after TR-1. The task ledger will schedule the named check.
-- **Automated Evidence 5:** Ready after RF-2. The real Paseo-hosted initiation must show Local on its default branch and the change stopped before its first protected write, including the pre-scaffold boundary.
+- **Delta applicability:** all 13 accepted `governed-work` scenarios are preserved verbatim after the correction, the three added scenarios remain, and the two `ADDED` requirements still have no accepted counterpart. Strict validation agrees.
+- **Automated Evidence 1:** Ready. Existing decision-level cases can prove the Local current-match refusal and both correction states; unchanged by the correction.
+- **Automated Evidence 2:** Ready. The probe contract now names the observed Paseo harness fields and their absence, mismatch, inheritance, and staleness handling; the cases prove the three outcomes and the no-side-effect and always-exit-`0` properties.
+- **Automated Evidence 3:** Ready. It now covers the ordinary boundary, the mismatched or unavailable checkpoint, the exact correction, and both bootstrap outcomes before the scaffold.
+- **Automated Evidence 4:** Ready. Task 5.3 now schedules `documentation-target-review` with the other promised checks.
+- **Automated Evidence 5:** Ready. The real Paseo-hosted initiation must show Local on its default branch and an unplaced run stopped before its first protected change write, including before the scaffold.
 - **Human Acceptance 1:** Ready. No acceptance is inferred here; the owner-visible observation remains future evidence.
 - **Method:** existing pure-decision fixtures and the existing integration fixtures over the real preflight utility remain the cheapest faithful methods; one bounded real-use observation remains justified because the delivering change proved only the command's effects. No new apparatus is warranted.
 
@@ -114,6 +131,20 @@ The external packet's three findings are preserved as `RF-1`–`RF-3`; its trace
 
 The normal owning records preserve the packet's useful source reasoning, so no separate packet file is retained. This record keeps each material finding, its evidence basis and local verification, the affected surfaces, the correction direction, the owner decision, and the minimum-sufficiency, archive-applicability, evidence, and limitation conclusions, plus the identified transport and authority boundaries. The packet remains advisory and grants no lifecycle, mutation, stability, acceptance, or implementation authority. Its locator is the owner-supplied inbound packet bound to checkpoint `1d3235d9…`; it is not independently locatable outside this record. The owner-facing Stage 2 assessment was rewritten through the same-context rewrite before presentation; reconciliation is not reproduced in the plan artifacts.
 
-## Result
+## Bounded re-review after Change Update
 
-The plan at `1d3235d9…` is not stable. `RF-2`, `RF-3`, and `TR-1` are accepted as one blocking correction batch, and `RF-1` exposes one unresolved protected-meaning question. One exact owner decision and confirmation remains before Change Update. No implementation, acceptance, completion, archive, publication, or roadmap effect is authorized by this review.
+- **Entry:** automatic return from the owner-authorized correction batch, verified in the presiding context.
+- **Coverage:** `bounded`. Every changed surface and direct effect is known; protected meaning stayed stable under the owner-approved Option A; earlier proof is reused except where the correction changed a requirement or evidence assumption.
+- **Stage 1 mode:** context-integrated in the presiding context; no isolated reviewer was dispatched.
+- **Implemented finding labels:** `RF-1`, `RF-2`, `RF-3`, and `TR-1`; `SC-1` unchanged.
+- **Local verification of the corrected target:** strict validation passes; `status` reports `isPlanningComplete: true`; `show --deltas-only` reports `ADDED governed-work` (5 scenarios), `MODIFIED governed-work` (16 scenarios), and `ADDED openspec-runtime-integration` (9 scenarios); the direct archive-applicability comparison preserves all 13 accepted `governed-work` scenarios verbatim; `git diff --check` passes.
+- **Newly exposed defects:** none found in the corrected surfaces. The correction changes requirement wording, design decisions, task and evidence wording, and this record only; no implementation, architecture, dependency, risk, or apparatus change was introduced.
+- **Invalidated and preserved proof:** `Automated Evidence 2` and `Automated Evidence 3` wording is replaced with the grounded probe contract and the bootstrap boundary; `Automated Evidence 1` and `Automated Evidence 4` are preserved; `Automated Evidence 5` and `Human Acceptance 1` are reworded to include the pre-scaffold stop. No test group, fixture, or method was added or removed.
+- **`skip_specs`:** unchanged — absent, because accepted behavior changes and schema-reported delta artifacts exist (prior and new classification `absent`).
+- **Limitations:** runtime behavior remains unexecuted; the probe fields were observed on one host and session, and the bounded real-use observation must confirm the supported journey; Human Acceptance remains future evidence.
+
+## Stability decision
+
+The plan is stable and Apply-ready. `RF-1`, `RF-2`, `RF-3`, and `TR-1` are resolved; `SC-1` was recorded as no change under the owner-approved trigger. The confirmed outcome, the Local refusal, the fail-safe probe, the admitted-placement evidence basis confirmed by the owner, every non-goal, the standalone roadmap relationship, and the bounded proof shape are preserved. The published predecessor `1d3235d9…` remains unamended, and this review record finalizes into the linked `update:` successor named above.
+
+Plan stability grants no execution authority. A separate owner Direction is required to invoke `change-execute prevent-paseo-change-mutation-in-the-local-checkout`.
