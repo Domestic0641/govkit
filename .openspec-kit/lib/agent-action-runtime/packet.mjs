@@ -15,12 +15,12 @@ export function packetText(context) {
   if (context.instructionContract?.templates?.stage2) {
     const contract = context.instructionContract; const observations = byId.get('observations') ?? [];
     const rendered = resolveInstructionTemplate(contract.templates.stage2, {
-      'owner-message-guidance': 'Interpret the newest owner message already present in the conversation. This action begins after the managed kernel has classified the input as governed BUILD/CHANGE; do not repeat OPERATE or no-action classification.',
-      'target-evidence': mappedObservations(observations, contract.factMappings, 'target-evidence'),
+      'owner-message-guidance': contract.procedures?.stage2?.text ?? 'Interpret the newest owner message already present in the conversation.',
+      'target-evidence': mappedObservations(observations, contract.factMappings, 'target-evidence', contract.presentations),
       'target-rules': mappedRules(rules, contract.ruleMappings, 'target-rules'),
-      'action-evidence': mappedObservations(observations, contract.factMappings, 'action-evidence'),
+      'action-evidence': mappedObservations(observations, contract.factMappings, 'action-evidence', contract.presentations),
       'action-rules': mappedRules(rules, contract.ruleMappings, 'action-rules'),
-      'authority-context': mappedObservations(observations, contract.factMappings, 'authority-context'),
+      'authority-context': mappedObservations(observations, contract.factMappings, 'authority-context', contract.presentations),
       'authority-rules': mappedRules(rules, contract.ruleMappings, 'authority-rules'),
       'reconciliation-guidance': `${procedure.map((item, index) => `${index + 1}. ${item}`).join('\n')}\n\nPrevious accepted record:\n\n${fenced(byId.get('prior-record'))}`,
       'output-contract': fenced(byId.get('submission')),
@@ -44,7 +44,21 @@ export async function preservePacket(binding, context, env = process.env) {
   return { identity, path, bytes: Buffer.byteLength(text), text };
 }
 export function deliverPacket(packet, context) {
-  return { mode: 'file', action: context.action, packet: packet.identity, path: packet.path, bytes: packet.bytes, sha256: packet.identity, manifest: context.order, expectedMarker: context.completionMarker, instruction: 'Read this exact private packet file completely before judgment; submission verifies it mechanically.' };
+  if (context.action !== FRAME_PACKET_CONTRACT.id) return { mode: 'file', action: context.action, packet: packet.identity, path: packet.path, bytes: packet.bytes, sha256: packet.identity, manifest: context.order, expectedMarker: context.completionMarker, instruction: 'Read this exact private packet file completely before judgment; submission verifies it mechanically.' };
+  return { mode: 'file', action: context.action, request: packet.identity, path: packet.path, bytes: packet.bytes, sha256: packet.identity, instruction: 'Read this exact private packet file completely, then submit its opaque request reference with the semantic judgment.' };
+}
+export async function verifyRequest(request, binding, env = process.env, contract = FRAME_PACKET_CONTRACT) {
+  if (!/^[a-f0-9]{64}$/u.test(request ?? '')) throw Object.assign(new Error('request-reference-invalid'), { code: 'request-reference-invalid' });
+  const root = join(runtimeRoot(env), 'packets', bindingKey(binding)); const path = resolve(root, `${request}.packet`);
+  try { await existingContainedPrivatePath(root, path); await privateFile(path); }
+  catch (error) { if (error.code === 'ENOENT') throw Object.assign(new Error('request-unissued'), { code: 'request-unissued' }); throw error; }
+  const text = await readFile(path, 'utf8'); const sha256 = createHash('sha256').update(text).digest('hex');
+  if (sha256 !== request || !text.endsWith(`${contract.completionMarker}\n`)) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
+  const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text);
+  if (!match) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
+  const metadata = JSON.parse(match[1]);
+  if (metadata.action !== contract.id || metadata.completionMarker !== contract.completionMarker) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
+  return { ...metadata, sections: [{ id: 'prior-record', value: metadata.priorRevision === null ? null : { revision: metadata.priorRevision } }] };
 }
 export async function verifyPacket(descriptor, binding, env = process.env, contract = FRAME_PACKET_CONTRACT) {
   if (!descriptor || typeof descriptor !== 'object' || !/^[a-f0-9]{64}$/u.test(descriptor.packet ?? '') || descriptor.sha256 !== descriptor.packet) throw Object.assign(new Error('packet-descriptor-invalid'), { code: 'packet-descriptor-invalid' });

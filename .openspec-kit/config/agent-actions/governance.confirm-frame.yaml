@@ -32,6 +32,22 @@ permittedEffects:
 failureRoute: governance-requalification
 stage1Template: .openspec-kit/config/agent-actions/templates/governance.confirm-frame.stage1.md
 stage2Template: .openspec-kit/config/agent-actions/templates/governance.confirm-frame.stage2.md
+stage1Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md
+stage2Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md
+stage1Order:
+  - procedure
+  - frame
+  - selected-observations
+  - changes
+  - selected-rules
+  - submission
+stage2Order:
+  - procedure
+  - frame
+  - selected-observations
+  - selected-rules
+  - changes
+  - submission
 anchors:
   - previous-frame
   - inheritance-evidence

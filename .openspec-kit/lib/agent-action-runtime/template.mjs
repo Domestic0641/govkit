@@ -11,14 +11,15 @@ export function resolveInstructionTemplate(template, values) {
 
 export function fenced(value) { return `\`\`\`json\n${JSON.stringify(value, null, 2)}\n\`\`\``; }
 
-export function observationText(observation) {
+export function observationText(observation, presentation = {}) {
   const result = observation.failureResult ? { failure: observation.failureResult } : { value: observation.value };
-  return `### \`${observation.definition}\`\n\n${fenced(result)}\n\nUse: ${observation.limitation}`;
+  const label = presentation.label ?? observation.definition;
+  return `### ${label} (\`${observation.definition}\`)\n\n${fenced(result)}\n\nSource: ${observation.source} · freshness: \`${observation.freshness}\` · failure: \`${observation.failure}\`\n\nUse: ${presentation.limitation ?? observation.limitation}`;
 }
 
-export function mappedObservations(observations, mappings, anchor) {
+export function mappedObservations(observations, mappings, anchor, presentations = {}) {
   const selected = mappings.filter((mapping) => mapping.anchor === anchor).map((mapping) => observations.find((item) => item.definition === mapping.id)).filter(Boolean);
-  return selected.length ? selected.map(observationText).join('\n\n') : '_No applicable selected facts._';
+  return selected.length ? selected.map((observation) => observationText(observation, presentations[observation.definition])).join('\n\n') : '_No applicable selected facts._';
 }
 
 export function mappedRules(rules, mappings, anchor) {

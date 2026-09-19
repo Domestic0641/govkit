@@ -7,6 +7,10 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 ## Supported governed-frame integration
 
+Use the canonical [frame](../../../.openspec-kit/standards/governed-frame.md)
+and [routing](../../../.openspec-kit/standards/governed-routing.md) standards;
+this skill owns only completion admission, effects, stops, and handoff consequences.
+
 When invocation-scoped safety applies to this mechanism, bypass
 `governance.confirm-frame` and use the known root or last-reliable Governance,
 this skill, triggered standards, and workflow records directly. An unaffected

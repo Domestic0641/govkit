@@ -26,8 +26,8 @@ export function observationSetDigest(observations) {
 export function bindingDigest(binding) { return digest(binding); }
 function sha(value) { return typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value); }
 export function validateInheritanceDecision(value) {
-  const keys = Object.keys(value ?? {}).sort(); const expected = ['bindingDigest','compactDigest','decision','observationSetDigest','rationale','sourceRevision'].sort();
-  if (JSON.stringify(keys) !== JSON.stringify(expected) || !['inherit','requalify'].includes(value.decision) || !Number.isInteger(value.sourceRevision) || value.sourceRevision < 1 || !sha(value.compactDigest) || !sha(value.observationSetDigest) || !sha(value.bindingDigest) || typeof value.rationale !== 'string' || !value.rationale) throw Object.assign(new Error('inheritance-decision-invalid'), { code: 'inheritance-decision-invalid' });
+  const keys = Object.keys(value ?? {}).sort(); const expected = ['decision','rationale','request'].sort();
+  if (JSON.stringify(keys) !== JSON.stringify(expected) || !['inherit','requalify','operate'].includes(value.decision) || !sha(value.request) || typeof value.rationale !== 'string' || !value.rationale) throw Object.assign(new Error('inheritance-decision-invalid'), { code: 'inheritance-decision-invalid' });
   return value;
 }
 export function validateInheritanceCheck(value) {
@@ -79,9 +79,10 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
     ...comparison,
     inheritanceAvailable: blockers.length === 0,
     blockers,
-    decision: { choices: ['inherit','requalify'], command: 'osgk governance.confirm-frame decide --decision <file-or-stdin>' },
+    decision: { request: null, choices: ['inherit','requalify','operate'], command: 'osgk governance.confirm-frame decide --decision <file-or-stdin>' },
   };
   check.compactDigest = digest(check);
+  check.decision.request = check.compactDigest;
   return validateInheritanceCheck(check);
 }
 
@@ -90,12 +91,12 @@ export function renderInheritanceCheck(check, instructionContract) {
   if (instructionContract?.templates?.stage1) {
     const deltas = check.deltas.length ? check.deltas.map((delta) => `### \`${delta.definition}\` — ${delta.kind}\n\n${fenced(Object.fromEntries(Object.entries(delta).filter(([key]) => !['definition','kind'].includes(key))))}`).join('\n\n') : '_No mechanical observation deltas._';
     return resolveInstructionTemplate(instructionContract.templates.stage1, {
-      'previous-frame': `## Complete previous frame\n\n${fenced(check.previousFrame)}`,
-      'inheritance-evidence': `## Compact prior/current factual basis\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'target-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'action-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'authority-context')}`,
-      deltas: `## Deltas\n\n${deltas}`,
-      'inheritance-guidance': '## Fact-use guidance\n\nEach fact states its limitation. Facts may support applicability, identity, freshness, or contradiction checks; no fact grants permission or decides semantic inheritance.',
-      'output-contract': `## Exact output\n\nReturn a structured decision containing \`decision\`, \`sourceRevision\`, \`compactDigest\`, \`observationSetDigest\`, \`bindingDigest\`, and a nonempty \`rationale\`.\n\nNext command: \`${check.decision.command}\``,
-      'technical-appendix': `## Technical verification\n\n- Accepted revision: \`${check.acceptedRevision}\`\n- Accepted frame: \`${check.acceptedFrameDigest}\`\n- Binding: ${check.bindingStatus} (\`${check.bindingDigest}\`)\n- Qualification: \`${check.qualificationDigest}\`\n- Observation set: \`${check.observationSetDigest}\`\n- Unchanged: ${check.unchangedCount} (\`${check.unchangedDigest}\`)\n- Compact packet: \`${check.compactDigest}\``,
+      'previous-frame': fenced(check.previousFrame),
+      'inheritance-evidence': `${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'target-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'action-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'authority-context')}`,
+      deltas,
+      'inheritance-guidance': `${instructionContract.procedures?.stage1?.text ?? ''}\n\nEach fact below states its limitation. Facts support applicability, identity, freshness, and contradiction checks; they do not grant permission or decide semantic inheritance.`,
+      'output-contract': `## Exact output\n\nReturn only \`request\`, \`decision\`, and a nonempty \`rationale\`.\n\nRequest: \`${check.compactDigest}\`\n\nNext command: \`${check.decision.command}\``,
+      'technical-appendix': `- Accepted revision: \`${check.acceptedRevision}\`\n- Accepted frame: \`${check.acceptedFrameDigest}\`\n- Binding: ${check.bindingStatus} (\`${check.bindingDigest}\`)\n- Qualification: \`${check.qualificationDigest}\`\n- Observation set: \`${check.observationSetDigest}\`\n- Unchanged: ${check.unchangedCount} (\`${check.unchangedDigest}\`)\n- Request: \`${check.compactDigest}\``,
     });
   }
   const lines = [

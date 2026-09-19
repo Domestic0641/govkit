@@ -4,10 +4,10 @@
   "title": "Governed frame judgment",
   "type": "object",
   "additionalProperties": false,
-  "required": ["classification", "packet", "sections", "outcome", "sourceRevision", "contextDigest", "rationale", "sessionStatus"],
+  "required": ["classification", "request", "sections", "outcome", "rationale"],
   "properties": {
     "classification": { "const": "build-change" },
-    "packet": { "type": "object", "required": ["action", "packet", "path", "bytes", "sha256", "manifest", "expectedMarker"], "properties": { "action": { "type": "string", "minLength": 1 }, "packet": { "type": "string", "minLength": 1 }, "path": { "type": "string", "minLength": 1 }, "bytes": { "type": "integer", "minimum": 0 }, "sha256": { "type": "string", "minLength": 1 }, "manifest": { "type": "array", "items": { "type": "string" } }, "expectedMarker": { "type": "string", "minLength": 1 } }, "additionalProperties": false },
+    "request": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "sections": {
       "type": "array",
       "minItems": 3,
@@ -39,15 +39,10 @@
       ]
     },
     "outcome": { "enum": ["inherited", "requalified", "unresolved"] },
-    "sourceRevision": { "type": "integer", "minimum": 0 },
-    "contextDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "rationale": { "type": "string", "minLength": 1 },
     "frame": { "$ref": "governed-frame.schema.json" },
     "compatibility": { "$ref": "compatibility.schema.json" },
     "sessionStatus": { "$ref": "session-status.schema.json" },
     "contradictions": { "type": "array", "items": { "type": "string" } }
-  },
-  "allOf": [
-    { "if": { "properties": { "outcome": { "enum": ["inherited", "requalified"] } }, "required": ["outcome"] }, "then": { "required": ["compatibility"] } }
-  ]
+  }
 }

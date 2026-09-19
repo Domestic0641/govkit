@@ -36,6 +36,20 @@ async function loadTemplates(root, action) {
   return result;
 }
 
+async function loadProcedures(root, action) {
+  if (!action.stage1Procedure && !action.stage2Procedure && !action.stage1Order && !action.stage2Order) return null;
+  const allowed = new Set(['procedure','frame','selected-observations','selected-rules','changes','submission']);
+  const result = {};
+  for (const [stage, path, order] of [['stage1', action.stage1Procedure, action.stage1Order], ['stage2', action.stage2Procedure, action.stage2Order]]) {
+    if (!path || !Array.isArray(order) || new Set(order).size !== order.length || order.some((unit) => !allowed.has(unit))) throw new Error(`procedure-order-invalid:${stage}`);
+    for (const required of ['procedure','frame','selected-observations','selected-rules','changes','submission']) if (!order.includes(required)) throw new Error(`procedure-unit-missing:${stage}:${required}`);
+    const text = await readFile(await containedFile(root, path), 'utf8');
+    if (!text.trim()) throw new Error(`procedure-empty:${stage}`);
+    result[stage] = { path, text, order, sha256: createHash('sha256').update(text).digest('hex') };
+  }
+  return result;
+}
+
 async function localSchemaClosure(root, entryPaths) {
   const pending = [...entryPaths]; const result = {};
   while (pending.length) {
@@ -95,7 +109,8 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   const factIds = new Set(catalog.facts.map(({ id: fact }) => fact));
   if (factIds.size !== catalog.facts.length) throw new Error('duplicate-fact-identity');
   for (const definition of catalog.facts) {
-    for (const key of ['id','implementation','valueContract','supplier','source','freshness','failure','applicability','limitation']) if (typeof definition[key] !== 'string' || !definition[key]) throw new Error(`fact-definition-incomplete:${definition.id ?? 'unknown'}:${key}`);
+    const requiredFactKeys = id === 'governance.confirm-frame' ? ['id','label','presenter','implementation','valueContract','supplier','source','freshness','failure','applicability','limitation'] : ['id','implementation','valueContract','supplier','source','freshness','failure','applicability','limitation'];
+    for (const key of requiredFactKeys) if (typeof definition[key] !== 'string' || !definition[key]) throw new Error(`fact-definition-incomplete:${definition.id ?? 'unknown'}:${key}`);
     if (!SUPPLIERS.has(definition.supplier) || catalog.supplierImplementations?.[definition.supplier] !== supplierImplementations[definition.supplier]) throw new Error(`unknown-fact-supplier:${definition.id}:${definition.supplier}`);
     if (!VALUE_CONTRACTS.has(definition.valueContract)) throw new Error(`unsupported-fact-value-contract:${definition.id}`);
     if (!FRESHNESS.has(definition.freshness)) throw new Error(`unsupported-fact-freshness:${definition.id}`);
@@ -119,6 +134,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   }
   contract.validateRules?.(canonicalRules);
   const templates = await loadTemplates(root, action);
+  const procedures = await loadProcedures(root, action);
   const factMappings = (action.factMappings ?? []).map((value) => mapping(value, 'fact'));
   const ruleMappings = (action.ruleMappings ?? []).map((value) => mapping(value, 'rule'));
   if (!templates) return { action, catalog, canonicalRules, source: await realpath(path) };
@@ -126,7 +142,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   if (new Set(action.ruleMappings).size !== action.ruleMappings.length || ruleMappings.some(({ id, anchor }) => !action.rules.includes(id) || !action.anchors.includes(anchor))) throw new Error('rule-mapping-invalid');
   if (new Set(action.automaticConditions).size !== action.automaticConditions.length || action.automaticConditions.some((condition) => !contract.automaticConditions.includes(condition))) throw new Error('automatic-condition-invalid');
   if (new Set(action.stage1Facts).size !== action.stage1Facts.length || action.stage1Facts.some((id) => !factIds.has(id) || !factMappings.some((mapping2) => mapping2.id === id))) throw new Error('stage-one-fact-selection-invalid');
-  return { action, catalog, canonicalRules, templates, factMappings, ruleMappings, source: await realpath(path) };
+  return { action, catalog, canonicalRules, templates, procedures, factMappings, ruleMappings, source: await realpath(path) };
 }
 
 export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], actionId = 'governance.confirm-frame', actionRegistry, factRegistry }) {
@@ -151,8 +167,10 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const order = loaded.action.contextOrder;
   const sections = order.map((id) => ({ id, value: values[id] }));
   const templateIdentity = Object.fromEntries(Object.entries(loaded.templates ?? {}).map(([stage, value]) => [stage, { path: value.path, sha256: value.sha256 }]));
-  const instructionContract = loaded.templates ? { templates: loaded.templates, factMappings: loaded.factMappings, ruleMappings: loaded.ruleMappings, automaticConditions: loaded.action.automaticConditions, stage1Facts: loaded.action.stage1Facts } : null;
-  const digestInput = { action: loaded.action, templates: templateIdentity, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
-  const qualificationInput = { action: loaded.action, templates: templateIdentity, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
+  const procedureIdentity = Object.fromEntries(Object.entries(loaded.procedures ?? {}).map(([stage, value]) => [stage, { path: value.path, order: value.order, sha256: value.sha256 }]));
+  const presentations = Object.fromEntries(loaded.catalog.facts.map(({ id: fact, label, presenter, limitation }) => [fact, { label: label ?? fact, presenter: presenter ?? 'fields', limitation }]));
+  const instructionContract = loaded.templates ? { templates: loaded.templates, procedures: loaded.procedures, presentations, factMappings: loaded.factMappings, ruleMappings: loaded.ruleMappings, automaticConditions: loaded.action.automaticConditions, stage1Facts: loaded.action.stage1Facts } : null;
+  const digestInput = { action: loaded.action, templates: templateIdentity, procedures: procedureIdentity, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
+  const qualificationInput = { action: loaded.action, templates: templateIdentity, procedures: procedureIdentity, presentations, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
   return { schema: contract.contextSchema, action: loaded.action.id, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
 }

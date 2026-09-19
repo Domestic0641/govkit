@@ -13,8 +13,8 @@ stay outside this mechanism. For BUILD/CHANGE, the agent:
 
 1. retrieves a compact Stage 1 inheritance check;
 2. compares the newest owner message with the complete previous frame, its
-   compact factual basis, and any changed observations, then returns `inherit`
-   or `requalify`;
+   selected factual basis, and any changed observations, then returns one
+   opaque request reference with `inherit`, `requalify`, or `operate`;
 3. when requalification is selected or mechanically required, reads the
    complete private Stage 2 Markdown packet and returns one `retain`, `replace`,
    or `unresolved` decision for each frame section;
@@ -55,31 +55,29 @@ osgk governance.confirm-frame decide \
 
 ```json
 {
+  "request": "<opaque request reference>",
   "decision": "inherit",
-  "sourceRevision": 4,
-  "compactDigest": "<Stage 1 digest>",
-  "observationSetDigest": "<Stage 1 observation digest>",
-  "bindingDigest": "<Stage 1 binding digest>",
   "rationale": "Why the complete accepted frame remains applicable"
 }
 ```
 
 `inherit` carries the complete accepted frame forward without producing Stage
-2. `requalify` changes no accepted state and returns the Stage 2 descriptor. A
+2. `requalify` changes no accepted state and returns the Stage 2 request and
+   private Markdown path.
+`operate` leaves the development frame and snapshot unchanged. A
 missing, unusable, wrong-session, or pre-delta baseline enters Stage 2 directly
 or stops with its bounded diagnostic.
 
-Stage 2 returns a private path, byte count, SHA-256 digest, ordered section
-manifest, and completion marker. Read that Markdown file completely. Its
-agent-facing order is task, authority boundary, owner-message interpretation,
-target, current action, authority, whole-frame reconciliation, submission, and
-technical appendix. Selected facts and canonical rules appear where they are
+Stage 2 returns an opaque request reference and a private Markdown path. Read
+that file completely. The runtime binds the reference to the stage, action,
+source revision, session, observations, rules, procedures, presentation,
+schemas, and preserved body; the judgment does not retranscribe them. Its
+agent-facing order is procedure, current governed frame, workspace and
+checkpoint, changes since confirmation, reconciliation, submission, and
+diagnostic details. Selected facts and canonical rules appear where they are
 first used; every canonical rule body appears exactly once. Fenced JSON is
 reserved for exact structured values and progressive technical verification.
-Submission verifies the same bytes and descriptor again.
-The machine manifest retains the stable `procedure`, `action`, `prior-record`,
-`observations`, `canonical-rules`, and `submission` section identities even
-though the Markdown presents them at their consuming reasoning steps.
+Submission resolves and verifies the issued request again.
 
 The CLI supplies mechanical facts and canonical instruction text. The agent
 alone judges semantic meaning. `retain` requires a current applicability
@@ -92,7 +90,6 @@ Keep the same target on Stage 2 submission:
 ```sh
 osgk governance.confirm-frame submit \
   --change <change-name> \
-  --expected-revision <revision> \
   --judgment /absolute/private/path/judgment.json
 ```
 
@@ -128,21 +125,21 @@ override, or secondary controller.
 
 ## Stage 2 judgment example
 
-Copy the packet descriptor and context digest from retrieval and replace every
-illustrative value with current qualified meaning:
+Copy only the opaque request reference from retrieval and replace every
+illustrative semantic value with current qualified meaning. Include
+compatibility or session-status values only when establishing them or changing
+their non-derivable meaning:
 
 ```json
 {
   "classification": "build-change",
-  "packet": { "action": "governance.confirm-frame", "packet": "<sha256>", "path": "<private path>", "bytes": 0, "sha256": "<sha256>", "manifest": ["procedure", "action", "prior-record", "observations", "canonical-rules", "submission"], "expectedMarker": "OSGK_CONFIRM_FRAME_PACKET_COMPLETE" },
+  "request": "<opaque request reference>",
   "sections": [
     { "section": "target", "decision": "replace", "value": { "identity": "example-change", "roadmap": "roadmaps/example#item-1" } },
     { "section": "currentAction", "decision": "replace", "value": { "status": "active", "id": "change-execute" } },
     { "section": "authority", "decision": "replace", "value": { "authorizedEffect": "bounded-mutation", "scope": ["documented paths"], "authorizedSequence": [{ "action": "change-review", "retainedGate": true }], "provenance": ["exact owner direction"] } }
   ],
   "outcome": "requalified",
-  "sourceRevision": 0,
-  "contextDigest": "<retrieved context digest>",
   "rationale": "Why the complete judgment is current",
   "compatibility": { "lifecycleGate": "<gate>", "phase": "<phase>", "mode": "change-driven", "approvedScope": "<scope>", "trustedCheckpoint": "<qualified checkpoint>", "authorizedSequence": [] },
   "sessionStatus": { "outstandingDecisions": [], "blockers": [], "recommendedNextAction": "<next action>", "controlReturnReason": "<reason>" },
@@ -158,7 +155,7 @@ The frame contains only:
 - `authority`: `authorizedEffect`, bounded `scope`, prospective
   `authorizedSequence`, and concise provenance.
 
-Repository, worktree, session, observed HEAD, dirt, packet identity, and facts
+Repository, worktree, session, observed HEAD, dirt, request identity, and facts
 remain observations or mechanical record data. Lifecycle gate, phase, mode,
 approved scope, trusted checkpoint, and the projected sequence remain
 compatibility data. Outstanding decisions, blockers, next action, and return

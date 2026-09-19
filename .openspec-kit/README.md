@@ -109,6 +109,10 @@ setup or repair.
   lifecycle routing, declarations, stops, and handoffs.
 - [Review and response](standards/review-and-response.md) — Preflight, Stage 1,
   Stage 2, review scope, corrections, proof, acceptance, and convergence.
+- [Governed frame](standards/governed-frame.md) — exact semantic frame,
+  assignment, evidence, and projection boundaries.
+- [Governed routing](standards/governed-routing.md) — contextual input,
+  continuation, requalification, and receiving-action entry.
 - [Change boundaries](standards/change-boundaries.md) — minimum sufficient
   roadmap, outcome, plan, and implementation decisions.
 - [Roadmaps](standards/roadmaps.md) — roadmap items, canonical state, lifecycle

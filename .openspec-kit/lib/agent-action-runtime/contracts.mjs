@@ -129,12 +129,11 @@ export function validateObservation(value) {
 }
 
 export function validateJudgment(value) {
-  validatePublicSchemaValue(value, schemaMap.judgment);
-  keys(value, ['classification','packet','sections','outcome','sourceRevision','contextDigest','rationale','sessionStatus'], 'judgment-schema-invalid', ['frame','compatibility','contradictions']);
-  if (value.classification !== 'build-change' || !['inherited','requalified','unresolved'].includes(value.outcome) || !Number.isInteger(value.sourceRevision) || value.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(value.contextDigest)) fail('judgment-schema-invalid');
+  admitSchema(schemaMap.judgment);
+  keys(value, ['classification','request','sections','outcome','rationale'], 'judgment-schema-invalid', ['frame','compatibility','sessionStatus','contradictions']);
+  if (value.classification !== 'build-change' || !['inherited','requalified','unresolved'].includes(value.outcome)) fail('judgment-schema-invalid');
   text(value.rationale, 'judgment-schema-invalid');
-  keys(value.packet, ['action','packet','path','bytes','sha256','manifest','expectedMarker'], 'judgment-schema-invalid');
-  text(value.packet.action, 'judgment-schema-invalid');
+  if (!/^[a-f0-9]{64}$/u.test(value.request)) fail('judgment-schema-invalid');
   if (!Array.isArray(value.sections) || value.sections.length !== 3) fail('judgment-schema-invalid');
   const names = ['target','currentAction','authority'];
   if (new Set(value.sections.map(({ section }) => section)).size !== names.length) fail('judgment-schema-invalid');
@@ -146,12 +145,17 @@ export function validateJudgment(value) {
     if (decision.decision === 'retain' && !('rationale' in decision)) fail('judgment-schema-invalid');
     if (decision.decision === 'replace' && !('value' in decision)) fail('judgment-schema-invalid');
     if (decision.decision === 'unresolved' && (!('rationale' in decision) || !('ownerDecision' in decision))) fail('judgment-schema-invalid');
+    if (decision.decision === 'replace') {
+      if (decision.section === 'target' && (!decision.value || typeof decision.value.identity !== 'string' || !decision.value.identity || Object.keys(decision.value).some((key) => !['identity','roadmap'].includes(key)))) fail('judgment-schema-invalid');
+      if (decision.section === 'currentAction' && (!decision.value || typeof decision.value.id !== 'string' || !decision.value.id || !['candidate','admitted','active','complete','unresolved'].includes(decision.value.status))) fail('judgment-schema-invalid');
+      if (decision.section === 'authority') validatePublicSchemaValue(decision.value, schemaMap.authority);
+    }
   }
   if ('frame' in value) validateFrame(value.frame);
   if ('compatibility' in value) {
     keys(value.compatibility, ['lifecycleGate','phase','mode','approvedScope','trustedCheckpoint','authorizedSequence'], 'judgment-schema-invalid');
     for (const key of ['lifecycleGate','phase','approvedScope','trustedCheckpoint']) text(value.compatibility[key], 'judgment-schema-invalid');
-    if (!['prompt-driven','change-driven','roadmap-driven'].includes(value.compatibility.mode) || !Array.isArray(value.compatibility.authorizedSequence)) fail('judgment-schema-invalid');
+    if (!['prompt-driven','change-driven','roadmap-driven'].includes(value.compatibility.mode) || !Array.isArray(value.compatibility.authorizedSequence) || value.compatibility.authorizedSequence.some((item) => !item || typeof item !== 'object' || Array.isArray(item))) fail('judgment-schema-invalid');
   }
   validateSessionStatus(value.sessionStatus);
   if ('contradictions' in value) strings(value.contradictions, 'judgment-schema-invalid');

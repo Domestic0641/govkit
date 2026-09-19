@@ -10,6 +10,8 @@ supplierImplementations:
 baseSelection: ["repository.identity","worktree.identity","git.branch","git.head","git.changes","runtime.codex-paseo","session.binding","checkpoint.frame"]
 facts:
   - id: repository.identity
+    label: Repository root
+    presenter: path
     implementation: repository.identity
     valueContract: absolute repository-root path string
     supplier: git
@@ -19,6 +21,8 @@ facts:
     applicability: always
     limitation: Identifies a repository; it does not establish authority or readiness.
   - id: worktree.identity
+    label: Canonical worktree
+    presenter: path
     implementation: worktree.identity
     valueContract: canonical absolute worktree path string
     supplier: git
@@ -28,6 +32,8 @@ facts:
     applicability: always
     limitation: Identifies the canonical worktree only.
   - id: git.branch
+    label: Git branch
+    presenter: branch
     implementation: git.branch
     valueContract: branch-name string or null for detached HEAD
     supplier: git
@@ -37,6 +43,8 @@ facts:
     applicability: always
     limitation: Branch identity does not activate a phase.
   - id: git.head
+    label: Observed commit
+    presenter: scalar
     implementation: git.head
     valueContract: 40-character lowercase hexadecimal commit ID
     supplier: git
@@ -46,6 +54,8 @@ facts:
     applicability: always
     limitation: Observed HEAD is distinct from the trusted checkpoint.
   - id: git.changes
+    label: Worktree changes
+    presenter: git-porcelain
     implementation: git.changes
     valueContract: array of Git porcelain-v1 status lines
     supplier: git
@@ -55,6 +65,8 @@ facts:
     applicability: always
     limitation: Dirt requires semantic attribution; presence alone proves no authority.
   - id: runtime.codex-paseo
+    label: Codex through Paseo adapter
+    presenter: fields
     implementation: runtime.codex-paseo
     valueContract: status plus nullable Codex-thread and Paseo-agent identifiers
     supplier: environment
@@ -64,6 +76,8 @@ facts:
     applicability: always
     limitation: Environment bindings identify only the supported development adapter.
   - id: session.binding
+    label: Session binding
+    presenter: binding
     implementation: session.binding
     valueContract: repository/worktree and nullable Codex-thread/Paseo-agent object
     supplier: caller
@@ -73,6 +87,8 @@ facts:
     applicability: always
     limitation: A matching binding permits lookup, not inheritance or authority.
   - id: checkpoint.frame
+    label: Committed frame snapshot
+    presenter: multiline
     implementation: checkpoint.frame
     valueContract: qualified absent status or committed UTF-8 snapshot content
     supplier: git
@@ -82,6 +98,8 @@ facts:
     applicability: always
     limitation: File presence associates committed content only; it authenticates no governed event.
   - id: openspec.runtime
+    label: OpenSpec runtime
+    presenter: fields
     implementation: openspec.runtime
     valueContract: structured OpenSpec version and compatibility status
     supplier: osgk-preflight
@@ -91,6 +109,8 @@ facts:
     applicability: openspec-target
     limitation: Runtime identity does not establish plan quality.
   - id: openspec.health
+    label: OpenSpec health
+    presenter: fields
     implementation: openspec.health
     valueContract: structured Doctor health status
     supplier: osgk-preflight
@@ -100,6 +120,8 @@ facts:
     applicability: openspec-target
     limitation: Health does not establish readiness.
   - id: openspec.schema
+    label: OpenSpec schema agreement
+    presenter: fields
     implementation: openspec.schema
     valueContract: selected schema identity and source
     supplier: osgk-preflight
@@ -109,6 +131,8 @@ facts:
     applicability: openspec-target
     limitation: Schema identity does not establish plan quality.
   - id: change.identity
+    label: Change identity agreement
+    presenter: fields
     implementation: change.identity
     valueContract: matching selected change identity and root
     supplier: openspec
@@ -118,6 +142,8 @@ facts:
     applicability: openspec-change
     limitation: Identity agreement grants no authority.
   - id: plan.artifacts
+    label: Planning artifacts
+    presenter: table
     implementation: plan.artifacts
     valueContract: ordered structured artifact inventory
     supplier: openspec-status
@@ -127,6 +153,8 @@ facts:
     applicability: openspec-change
     limitation: Artifact presence is structural only.
   - id: plan.progress
+    label: Apply progress
+    presenter: fields
     implementation: plan.progress
     valueContract: structured total complete remaining tasks and state
     supplier: openspec-apply

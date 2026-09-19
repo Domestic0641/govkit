@@ -6,12 +6,13 @@ frame:
       - "owner Direction and detailed master handoff dated 2026-09-19"
       - "HA-SIMPLIFY Change Review Stage 2 disposition"
       - "automatic stable HA-SIMPLIFY Plan Review"
+      - "owner execution direction and continuation to governed boundary"
     scope:
-      - "report the stable reviewed confirm-governed-frame plan"
-      - "no implementation, Human Acceptance, roadmap mutation, publication, or deferred transition work"
+      - "review the completed Tasks 21.1-21.14 delivery"
+      - "no Human Acceptance, completion, archive, publication, restoration, hooks, Pi production, receipts, or production successor transition"
   currentAction:
-    id: "plan-review"
-    status: "complete"
+    id: "change-review"
+    status: "active"
   schema: "osgk-governed-frame/v2"
   target:
     identity: "confirm-governed-frame"

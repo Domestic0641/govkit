@@ -7,22 +7,22 @@ This catalog supplies observations, not authority or readiness. The base selecti
 
 Use this table to understand what the agent can observe. A fact can inform qualification, but its value cannot decide authority or readiness.
 
-| Fact | What it tells the agent | How obtained | When refreshed and included | If unavailable | What it cannot decide |
-| --- | --- | --- | --- | --- | --- |
-| `repository.identity` | absolute repository-root path string | git rev-parse --show-toplevel | session-binding; always | unknown | Identifies a repository; it does not establish authority or readiness. |
-| `worktree.identity` | canonical absolute worktree path string | realpath(repository root) | session-binding; always | blocker | Identifies the canonical worktree only. |
-| `git.branch` | branch-name string or null for detached HEAD | git branch --show-current | every-confirmation; always | unknown | Branch identity does not activate a phase. |
-| `git.head` | 40-character lowercase hexadecimal commit ID | git rev-parse HEAD | every-confirmation; always | blocker | Observed HEAD is distinct from the trusted checkpoint. |
-| `git.changes` | array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | every-confirmation; always | blocker | Dirt requires semantic attribution; presence alone proves no authority. |
-| `runtime.codex-paseo` | status plus nullable Codex-thread and Paseo-agent identifiers | CODEX_THREAD_ID and PASEO_AGENT_ID | every-confirmation; always | unsupported | Environment bindings identify only the supported development adapter. |
-| `session.binding` | repository/worktree and nullable Codex-thread/Paseo-agent object | current user, repository, worktree, Codex thread, Paseo agent | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
-| `checkpoint.frame` | qualified absent status or committed UTF-8 snapshot content | git show observed HEAD root governed-frame snapshot | head-bound; always | qualified-absence | File presence associates committed content only; it authenticates no governed event. |
-| `openspec.runtime` | structured OpenSpec version and compatibility status | OpenSpec compatibility preflight | invocation; openspec-target | unknown | Runtime identity does not establish plan quality. |
-| `openspec.health` | structured Doctor health status | OpenSpec Doctor | invocation; openspec-target | blocker | Health does not establish readiness. |
-| `openspec.schema` | selected schema identity and source | OpenSpec schema diagnostics | invocation; openspec-target | conflict | Schema identity does not establish plan quality. |
-| `change.identity` | matching selected change identity and root | Status and Apply Instructions | invocation; openspec-change | conflict | Identity agreement grants no authority. |
-| `plan.artifacts` | ordered structured artifact inventory | Status artifact inventory | invocation; openspec-change | unknown | Artifact presence is structural only. |
-| `plan.progress` | structured total complete remaining tasks and state | Apply task progress | invocation; openspec-change | unknown | Task state is not proof review or acceptance. |
+| Fact | Label | Presenter | What it tells the agent | How obtained | When refreshed and included | If unavailable | What it cannot decide |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `repository.identity` | Repository root | `path` | absolute repository-root path string | git rev-parse --show-toplevel | session-binding; always | unknown | Identifies a repository; it does not establish authority or readiness. |
+| `worktree.identity` | Canonical worktree | `path` | canonical absolute worktree path string | realpath(repository root) | session-binding; always | blocker | Identifies the canonical worktree only. |
+| `git.branch` | Git branch | `branch` | branch-name string or null for detached HEAD | git branch --show-current | every-confirmation; always | unknown | Branch identity does not activate a phase. |
+| `git.head` | Observed commit | `scalar` | 40-character lowercase hexadecimal commit ID | git rev-parse HEAD | every-confirmation; always | blocker | Observed HEAD is distinct from the trusted checkpoint. |
+| `git.changes` | Worktree changes | `git-porcelain` | array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | every-confirmation; always | blocker | Dirt requires semantic attribution; presence alone proves no authority. |
+| `runtime.codex-paseo` | Codex through Paseo adapter | `fields` | status plus nullable Codex-thread and Paseo-agent identifiers | CODEX_THREAD_ID and PASEO_AGENT_ID | every-confirmation; always | unsupported | Environment bindings identify only the supported development adapter. |
+| `session.binding` | Session binding | `binding` | repository/worktree and nullable Codex-thread/Paseo-agent object | current user, repository, worktree, Codex thread, Paseo agent | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
+| `checkpoint.frame` | Committed frame snapshot | `multiline` | qualified absent status or committed UTF-8 snapshot content | git show observed HEAD root governed-frame snapshot | head-bound; always | qualified-absence | File presence associates committed content only; it authenticates no governed event. |
+| `openspec.runtime` | OpenSpec runtime | `fields` | structured OpenSpec version and compatibility status | OpenSpec compatibility preflight | invocation; openspec-target | unknown | Runtime identity does not establish plan quality. |
+| `openspec.health` | OpenSpec health | `fields` | structured Doctor health status | OpenSpec Doctor | invocation; openspec-target | blocker | Health does not establish readiness. |
+| `openspec.schema` | OpenSpec schema agreement | `fields` | selected schema identity and source | OpenSpec schema diagnostics | invocation; openspec-target | conflict | Schema identity does not establish plan quality. |
+| `change.identity` | Change identity agreement | `fields` | matching selected change identity and root | Status and Apply Instructions | invocation; openspec-change | conflict | Identity agreement grants no authority. |
+| `plan.artifacts` | Planning artifacts | `table` | ordered structured artifact inventory | Status artifact inventory | invocation; openspec-change | unknown | Artifact presence is structural only. |
+| `plan.progress` | Apply progress | `fields` | structured total complete remaining tasks and state | Apply task progress | invocation; openspec-change | unknown | Task state is not proof review or acceptance. |
 
 ## Base selection
 
@@ -43,6 +43,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `repository.identity`
 
+- Label: Repository root
+- Presenter: `path`
 - Value contract: absolute repository-root path string
 - Supplier: `git`
 - Implementation: `repository.identity`
@@ -59,6 +61,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `worktree.identity`
 
+- Label: Canonical worktree
+- Presenter: `path`
 - Value contract: canonical absolute worktree path string
 - Supplier: `git`
 - Implementation: `worktree.identity`
@@ -75,6 +79,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `git.branch`
 
+- Label: Git branch
+- Presenter: `branch`
 - Value contract: branch-name string or null for detached HEAD
 - Supplier: `git`
 - Implementation: `git.branch`
@@ -91,6 +97,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `git.head`
 
+- Label: Observed commit
+- Presenter: `scalar`
 - Value contract: 40-character lowercase hexadecimal commit ID
 - Supplier: `git`
 - Implementation: `git.head`
@@ -107,6 +115,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `git.changes`
 
+- Label: Worktree changes
+- Presenter: `git-porcelain`
 - Value contract: array of Git porcelain-v1 status lines
 - Supplier: `git`
 - Implementation: `git.changes`
@@ -123,6 +133,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `runtime.codex-paseo`
 
+- Label: Codex through Paseo adapter
+- Presenter: `fields`
 - Value contract: status plus nullable Codex-thread and Paseo-agent identifiers
 - Supplier: `environment`
 - Implementation: `runtime.codex-paseo`
@@ -139,6 +151,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `session.binding`
 
+- Label: Session binding
+- Presenter: `binding`
 - Value contract: repository/worktree and nullable Codex-thread/Paseo-agent object
 - Supplier: `caller`
 - Implementation: `session.binding`
@@ -155,6 +169,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `checkpoint.frame`
 
+- Label: Committed frame snapshot
+- Presenter: `multiline`
 - Value contract: qualified absent status or committed UTF-8 snapshot content
 - Supplier: `git`
 - Implementation: `checkpoint.frame`
@@ -171,6 +187,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `openspec.runtime`
 
+- Label: OpenSpec runtime
+- Presenter: `fields`
 - Value contract: structured OpenSpec version and compatibility status
 - Supplier: `osgk-preflight`
 - Implementation: `openspec.runtime`
@@ -187,6 +205,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `openspec.health`
 
+- Label: OpenSpec health
+- Presenter: `fields`
 - Value contract: structured Doctor health status
 - Supplier: `osgk-preflight`
 - Implementation: `openspec.health`
@@ -203,6 +223,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `openspec.schema`
 
+- Label: OpenSpec schema agreement
+- Presenter: `fields`
 - Value contract: selected schema identity and source
 - Supplier: `osgk-preflight`
 - Implementation: `openspec.schema`
@@ -219,6 +241,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `change.identity`
 
+- Label: Change identity agreement
+- Presenter: `fields`
 - Value contract: matching selected change identity and root
 - Supplier: `openspec`
 - Implementation: `change.identity`
@@ -235,6 +259,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `plan.artifacts`
 
+- Label: Planning artifacts
+- Presenter: `table`
 - Value contract: ordered structured artifact inventory
 - Supplier: `openspec-status`
 - Implementation: `plan.artifacts`
@@ -251,6 +277,8 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `plan.progress`
 
+- Label: Apply progress
+- Presenter: `fields`
 - Value contract: structured total complete remaining tasks and state
 - Supplier: `openspec-apply`
 - Implementation: `plan.progress`

@@ -3953,3 +3953,43 @@ completion marker. The focused 51/51 run, strict validation, and whitespace
 checks passed again. Coverage was bounded and context-integrated because only
 the acceptance document and its owning records changed. No new finding was
 introduced, and the correction is stable for owner inspection of HA1–HA3.
+
+## Human-manageable confirmation delivery — Tasks 21.1–21.14
+
+The delivery implements the frozen D01–D36, F01–F53, R01–R18, H01–H16, and
+T01–T12 crosswalk in `findings.md` without expanding Item 1. Canonical semantic
+ownership now resides in `standards/governed-frame.md` and
+`standards/governed-routing.md`; two stage-specific Markdown procedure sources
+own agent steps; `facts.yaml` owns the fourteen reusable labels and presenters.
+The action catalog selects and orders those sources, while the runtime performs
+finite placement and exact validation.
+
+Stage 1 shows the complete accepted `record.frame`, selected prior/current fact
+pairs, typed deltas, and one opaque request with `inherit`, `requalify`, or
+`operate`. Stage 2 binds one opaque request to the complete private instruction
+body and derives revision/context mechanics internally. It accepts exactly one
+retain/replace/unresolved decision per frame section, reuses unchanged
+compatibility and session-status meaning when safe, and refuses stale,
+unissued, tampered, contradictory, incomplete, or concurrent input before an
+overwrite. Either stage may return OPERATE without development-state revision.
+
+The focused runtime suite passed 51/51. The fast repository suite passed 21/21
+and the integration suite passed 135/135, including generated-reference,
+distribution, installer/updater, packaging, snapshot, request integrity,
+historical retry, stale context, CAS, both OPERATE exits, and the test-only
+receiving-successor boundary. The generated-catalog drift check, strict
+OpenSpec validation, and `git diff --check` also passed.
+
+The same-context rewrite covered the two new standards, two procedures,
+runtime guide, Governance/kernel consumers, and regenerated HA journey.
+Commands and identifiers were retained where precision required them;
+duplicated bootstrap prose, mechanical retranscription, and stale headings were
+removed. No protected meaning remained unresolved.
+
+C01–C28 and C30–C32 are delivered or documentation/test supported within their
+declared evidence types. C29 remains unavailable because this execution did not
+run a separate supported-client observation. AE1–AE5 remain supported within
+the rerun runtime, checkpoint, rendering, safety, and packaging evidence.
+HA1–HA3 remain pending. No restoration, completion, archive, publication,
+hook, Pi production, receipt/history system, or production successor transition
+is claimed.

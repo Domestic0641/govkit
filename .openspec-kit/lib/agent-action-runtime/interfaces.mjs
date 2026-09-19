@@ -26,12 +26,20 @@ export const frameActionContract = Object.freeze({
     '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json',
     '.openspec-kit/config/agent-actions/schemas/judgment.schema.json',
   ],
-  definitionKeys: ['schema','id','purpose','safetyFallback','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','stage1Template','stage2Template','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
-  listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
+  definitionKeys: ['schema','id','purpose','safetyFallback','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','stage1Template','stage2Template','stage1Procedure','stage2Procedure','stage1Order','stage2Order','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
+  listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','stage1Order','stage2Order','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
   buildSubmission: (action, schemas) => ({ interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: action.frameSections, decisions: action.decisionModes, schemas }),
   validateRules: (rules) => {
-    const route = rules.find(({ id }) => id === 'governance.frame-and-route');
-    if (!route || Array.from({ length: 10 }, (_, index) => `### ${index + 1}.`).some((unit) => route.text.split(unit).length !== 2)) throw new Error('canonical-rule-inventory-invalid');
+    const required = new Map([
+      ['governance.frame-definition', ['# Governed frame','## Target','## Current action','## Authority','## Qualified absence, evidence, and projections','## Assignment and review']],
+      ['governance.frame-and-route', ['# Governed routing','## Five-step algorithm','## Examples and boundaries']],
+      ['governance.owner-overrides', ['## Apply exact owner overrides']],
+      ['governance.clear-communication', ['## Clear communication']],
+    ]);
+    for (const [id, units] of required) {
+      const rule = rules.find((candidate) => candidate.id === id);
+      if (!rule || units.some((unit) => rule.text.split(unit).length !== 2)) throw new Error(`canonical-rule-inventory-invalid:${id}`);
+    }
   },
   contextSchema: 'osgk-agent-context/v1',
   completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE',

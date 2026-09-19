@@ -1,14 +1,14 @@
 schema: osgk-canonical-rule-catalog/v1
 rules:
   - id: governance.frame-definition
-    path: .openspec-kit/GOVERNANCE.md
-    anchor: "## Understand the governed frame"
-    endAnchor: "## Establish the frame once and process later messages within it"
+    path: .openspec-kit/standards/governed-frame.md
+    anchor: "# Governed frame"
+    endAnchor: EOF
     applicability: always
   - id: governance.frame-and-route
-    path: .openspec-kit/GOVERNANCE.md
-    anchor: "## Establish the frame once and process later messages within it"
-    endAnchor: "## Apply exact owner overrides"
+    path: .openspec-kit/standards/governed-routing.md
+    anchor: "# Governed routing"
+    endAnchor: EOF
     applicability: always
   - id: governance.owner-overrides
     path: .openspec-kit/GOVERNANCE.md

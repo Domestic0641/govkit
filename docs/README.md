@@ -57,6 +57,8 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
 | Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Maintain Codex, Pi, and Paseo workspace/session adapters | [Harness workspace standard](../.openspec-kit/standards/harness-workspaces.md) |
+| Understand the governed-frame semantic contract | [Governed-frame standard](../.openspec-kit/standards/governed-frame.md) |
+| Apply contextual governed routing and successor entry | [Governed-routing standard](../.openspec-kit/standards/governed-routing.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Inspect frame-confirmation facts without granting authority | [Generated agent-action fact catalog](../.openspec-kit/docs/generated/agent-action-facts.md) |
 | Use or maintain the supported Codex-through-Paseo governed-frame action | [Agent-action runtime guide](../.openspec-kit/docs/agent-action-runtime.md) |

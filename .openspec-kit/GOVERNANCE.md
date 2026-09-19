@@ -6,6 +6,13 @@ workflows; linked standards own shared quality and operations.
 
 ## Understand the governed frame
 
+The [governed-frame standard](standards/governed-frame.md) owns the exact
+three-section semantic model, field assignment, evidence boundary, and
+compatibility projections. The [governed-routing standard](standards/governed-routing.md)
+owns contextual input classification, same-action continuation, successor
+entry, and full requalification. The rules below retain Governance entry,
+local consequences, stops, and handoffs.
+
 A **governed frame** is the verified snapshot of the work, its current
 position, and the agent's authority. Keep it visible and reconstructable from
 durable records. Do not create hidden session state, a controller, or a
@@ -84,12 +91,15 @@ continues read-only under its own contract without development-frame retrieval
 or submission. For BUILD/CHANGE, and only when the full-Governance exception
 above does not apply, the agent invokes `osgk governance.confirm-frame
 retrieve` at the beginning of the governed response.
-The command returns a private packet-file descriptor; the agent reads that file
-and submission verifies its bytes, digest, manifest, and completion marker
-mechanically. The packet includes each applicable bounded canonical rule with
-its source identity. The agent interprets the newest owner message already
-present in the conversation and submits one `retain`, `replace`, or `unresolved` decision for every frame
-section. Retention requires a current applicability reason; replacement supplies
+Stage 1 presents the exact accepted frame, selected prior/current facts, and
+changes, then accepts one opaque request reference with `inherit`, `requalify`,
+or `operate`. Stage 2 returns an opaque request reference and private Markdown
+path; the agent reads that file completely. Submission resolves the issued
+request and verifies its bound stage, action, revision, session, observations,
+rules, procedures, presentation, schemas, and body without asking the agent to
+retranscribe those mechanics. The agent interprets the newest owner message
+already present in the conversation and submits one `retain`, `replace`, or
+`unresolved` decision for every frame section. Retention requires a current applicability reason; replacement supplies
 the complete section; relevant unresolved meaning stops consequential work. The
 agent places the returned text beginning
 `Governed Frame` before substantive response content. If permission is
@@ -176,7 +186,8 @@ Fully reconstruct or requalify it when:
   qualified exact option and return route; or
 - repository drift makes the trusted checkpoint unreliable.
 
-Use the sources in [Understand the governed frame](#understand-the-governed-frame).
+Use the linked frame and routing standards plus the sources in
+[Understand the governed frame](#understand-the-governed-frame).
 Mark an unknown field as unknown; do not invent it. Read only enough to make
 the frame reliable. The action-specific skill performs later exact checks.
 

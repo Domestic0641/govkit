@@ -37,11 +37,15 @@ const observation = (definition, value) => ({ schema: 'osgk-observation/v1', def
 const observations = [observation('git.branch', 'change/example'), observation('git.head', 'a'.repeat(40)), observation('git.changes', [])];
 async function deliveredContext(retrieval) { const text = await readFile(retrieval.delivery.path, 'utf8'); const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text); return match ? JSON.parse(match[1]) : JSON.parse(text.slice(0, text.lastIndexOf('\nOSGK_CONFIRM_FRAME_PACKET_COMPLETE'))); }
 function sectionDecisions(next, prior = false) { return ['target','currentAction','authority'].map((section) => prior ? { section, decision: 'retain', rationale: `${section} remains applicable to the current input.` } : { section, decision: 'replace', value: next[section] }); }
-function packetDescriptor(retrieval) { const { action, packet, path, bytes, sha256, manifest, expectedMarker } = retrieval.delivery; return { action, packet, path, bytes, sha256, manifest, expectedMarker }; }
+function requestReference(retrieval) { return retrieval.delivery.request; }
+function receiveSuccessor({ predecessor, target, checkpoint, route, gate, effect, explicitReturn = false }) {
+  if (predecessor.target.identity !== target || predecessor.checkpoint !== checkpoint || route !== 'initiate-to-plan-review' || gate !== 'pass' || effect !== 'read-only' || explicitReturn) throw Object.assign(new Error('successor-entry-refused'), { code: 'successor-entry-refused' });
+  return { target: predecessor.target, constraints: predecessor.constraints, provenance: predecessor.provenance, currentAction: 'plan-review', authority: { authorizedEffect: effect } };
+}
 async function requestStage2(retrieval, root = resolve('.')) {
   if (retrieval.stage === 2) return retrieval;
   const directory = await temporary('osgk-requalify-decision-'); const path = join(directory, 'decision.json');
-  await writeFile(path, JSON.stringify({ decision: 'requalify', sourceRevision: retrieval.acceptedRevision, compactDigest: retrieval.compactDigest, observationSetDigest: retrieval.observationSetDigest, bindingDigest: retrieval.bindingDigest, rationale: 'Exercise full requalification.' }));
+  await writeFile(path, JSON.stringify({ decision: 'requalify', request: retrieval.compactDigest, rationale: 'Exercise full requalification.' }));
   return runConfirmFrame(['decide','--decision',path], root);
 }
 const status = { outstandingDecisions: [], blockers: [], recommendedNextAction: 'change-review', controlReturnReason: 'delivery complete' };
@@ -153,11 +157,9 @@ test('owner-readable action resolves exact full Governance context and explicit 
   assert.equal(loaded.action.id, 'governance.confirm-frame');
   assert.deepEqual(loaded.catalog.baseSelection, loaded.action.facts);
   assert.deepEqual(loaded.canonicalRules.map(({ id }) => id), ['governance.frame-definition','governance.frame-and-route','governance.owner-overrides','governance.clear-communication']);
-  assert.match(loaded.canonicalRules[0].text, /Understand the governed frame/);
-  assert.match(loaded.canonicalRules[1].text, /### 6\. Determine what authority permits/);
-  assert.match(loaded.canonicalRules[1].text, /### 9\. Continue or stop/);
-  const requiredCoreUnits = Array.from({ length: 10 }, (_, index) => `### ${index + 1}.`);
-  for (const unit of requiredCoreUnits) assert.equal(loaded.canonicalRules[1].text.split(unit).length - 1, 1);
+  assert.match(loaded.canonicalRules[0].text, /# Governed frame/);
+  assert.match(loaded.canonicalRules[1].text, /## Five-step algorithm/);
+  assert.match(loaded.canonicalRules[1].text, /## Examples and boundaries/);
   assert.match(loaded.canonicalRules[2].text, /Apply exact owner overrides/);
   assert.match(loaded.canonicalRules[3].text, /Clear communication/);
   assert.deepEqual(loaded.canonicalRules.map(({ applicability }) => applicability), ['always','always','owner-override-triggered','substantial-communication-triggered']);
@@ -171,8 +173,8 @@ test('owner-readable action resolves exact full Governance context and explicit 
 
 test('canonical instruction inventory refuses missing and duplicate units', async () => {
   const missingRoot = await temporary('osgk-rule-missing-'); await cp('.openspec-kit', join(missingRoot, '.openspec-kit'), { recursive: true });
-  const governancePath = join(missingRoot, '.openspec-kit/GOVERNANCE.md');
-  await writeFile(governancePath, (await readFile(governancePath, 'utf8')).replace('### 6. Determine what authority permits', '### Six. Determine what authority permits'));
+  const governancePath = join(missingRoot, '.openspec-kit/standards/governed-routing.md');
+  await writeFile(governancePath, (await readFile(governancePath, 'utf8')).replace('## Five-step algorithm', '## Routing algorithm'));
   await assert.rejects(loadAction(missingRoot), /canonical-rule-inventory-invalid/);
   const duplicateRoot = await temporary('osgk-rule-duplicate-'); await cp('.openspec-kit', join(duplicateRoot, '.openspec-kit'), { recursive: true });
   const actionPath = join(duplicateRoot, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml');
@@ -211,7 +213,7 @@ test('context identity changes when procedure or schema semantics change', async
 });
 
 test('public judgment schema rejects forbidden fields and incorrect types', () => {
-  const valid = { classification: 'build-change', packet: { action: 'governance.confirm-frame', packet: 'p', path: '/p', bytes: 1, sha256: 'a', manifest: [], expectedMarker: 'm' }, sections: sectionDecisions(frame()), outcome: 'requalified', sourceRevision: 0, contextDigest: 'a'.repeat(64), rationale: 'complete judgment', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
+  const valid = { classification: 'build-change', request: 'a'.repeat(64), sections: sectionDecisions(frame()), outcome: 'requalified', rationale: 'complete judgment', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
   assert.equal(validateJudgment(valid), valid);
   const extra = structuredClone(valid); extra.sections[0].schemaForbiddenExtra = true; assert.throws(() => validateJudgment(extra), /judgment-schema-invalid/);
   const typed = structuredClone(valid); typed.sections[0].rationale = 42; assert.throws(() => validateJudgment(typed), /judgment-schema-invalid/);
@@ -219,9 +221,9 @@ test('public judgment schema rejects forbidden fields and incorrect types', () =
   const emptyAction = structuredClone(valid); emptyAction.sections.find(({ section }) => section === 'currentAction').value.id = ''; assert.throws(() => validateJudgment(emptyAction), /judgment-schema-invalid/);
   const numericSequence = structuredClone(valid); numericSequence.compatibility.authorizedSequence = [1]; assert.throws(() => validateJudgment(numericSequence), /judgment-schema-invalid/);
   const duplicate = structuredClone(valid); duplicate.sections[2].section = 'target'; assert.throws(() => validateJudgment(duplicate), /judgment-schema-invalid/);
-  const noCompatibility = structuredClone(valid); delete noCompatibility.compatibility; assert.throws(() => validateJudgment(noCompatibility), /judgment-schema-invalid/);
-  const invalidPacket = structuredClone(valid); invalidPacket.packet.bytes = '1'; assert.throws(() => validateJudgment(invalidPacket), /judgment-schema-invalid/);
-  const inheritedName = structuredClone(valid); inheritedName.packet.toString = 'undeclared own field'; assert.throws(() => validateJudgment(inheritedName), /judgment-schema-invalid/);
+  const noCompatibility = structuredClone(valid); delete noCompatibility.compatibility; assert.equal(validateJudgment(noCompatibility), noCompatibility);
+  const invalidRequest = structuredClone(valid); invalidRequest.request = 'short'; assert.throws(() => validateJudgment(invalidRequest), /judgment-schema-invalid/);
+  const retranscribedMechanics = structuredClone(valid); retranscribedMechanics.packet = {}; assert.throws(() => validateJudgment(retranscribedMechanics), /judgment-schema-invalid/);
   const emptyTarget = frame(); emptyTarget.target.identity = ''; assert.throws(() => validatePublicSchemaValue(emptyTarget, require('../.openspec-kit/config/agent-actions/schemas/governed-frame.schema.json')), /judgment-schema-invalid/);
 });
 
@@ -548,15 +550,15 @@ test('public submit binds context and preserves exact retry', async () => {
   try {
     const retrieval = await runConfirmFrame(['retrieve'], resolve('.'));
     const context = await deliveredContext(retrieval);
-    const semantic = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(retrieval), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'No prior frame exists; reconstruct the complete frame.', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
+    const semantic = { outcome: 'requalified', classification: 'build-change', request: requestReference(retrieval), sections: sectionDecisions(frame()), rationale: 'No prior frame exists; reconstruct the complete frame.', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
     const resultPath = join(base, 'judgment.json'); await writeFile(resultPath, JSON.stringify(semantic));
-    const args = ['submit','--expected-revision','0','--judgment',resultPath];
+    const args = ['submit','--judgment',resultPath];
     const accepted = await runConfirmFrame(args, resolve('.')); assert.equal(accepted.update.status, 'updated');
     assert.equal(accepted.record.compatibility.trustedCheckpoint, 'a'.repeat(40));
     assert.notEqual(accepted.record.compatibility.trustedCheckpoint, accepted.record.observations.find(({ definition }) => definition === 'git.head').value);
     assert.equal((await runConfirmFrame(args, resolve('.'))).update.status, 'exact-retry');
-    semantic.sourceRevision = 1; semantic.contextDigest = context.contextDigest; await writeFile(resultPath, JSON.stringify(semantic));
-    await assert.rejects(runConfirmFrame(['submit', ...args.slice(1).map((item) => item === '0' ? '1' : item)], resolve('.')), /confirmation-context-changed/);
+    semantic.compatibility.phase = 'changed-after-issuance'; await writeFile(resultPath, JSON.stringify(semantic));
+    await assert.rejects(runConfirmFrame(args, resolve('.')), /confirmation-source-revision-mismatch/);
   } finally {
     for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value;
   }
@@ -572,9 +574,9 @@ test('public submit persists a valid read-only frame with empty scope', async ()
     const readOnlyFrame = frame();
     readOnlyFrame.currentAction = { id: 'change-review', status: 'active' };
     readOnlyFrame.authority = { authorizedEffect: 'read-only', scope: [], authorizedSequence: [], provenance: ['owner review request'] };
-    const semantic = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(retrieval), sections: sectionDecisions(readOnlyFrame), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'The delivery is complete and under read-only review.', compatibility: { ...compatibility(), lifecycleGate: 'completed delivery under review', phase: 'review', approvedScope: 'supplied value is replaced by the frame projection', authorizedSequence: [] }, sessionStatus: status, contradictions: [] };
+    const semantic = { outcome: 'requalified', classification: 'build-change', request: requestReference(retrieval), sections: sectionDecisions(readOnlyFrame), rationale: 'The delivery is complete and under read-only review.', compatibility: { ...compatibility(), lifecycleGate: 'completed delivery under review', phase: 'review', approvedScope: 'supplied value is replaced by the frame projection', authorizedSequence: [] }, sessionStatus: status, contradictions: [] };
     const judgmentPath = join(base, 'empty-scope-judgment.json'); await writeFile(judgmentPath, JSON.stringify(semantic));
-    const accepted = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'));
+    const accepted = await runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.'));
     assert.equal(accepted.update.status, 'updated');
     assert.equal(accepted.record.compatibility.approvedScope, 'None');
     assert.deepEqual(accepted.record.frame.authority.scope, []);
@@ -590,41 +592,58 @@ test('packet delivery is always an exact private file', async () => {
   Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'packet-thread', PASEO_AGENT_ID: 'packet-agent' });
   try {
     const direct = await runConfirmFrame(['retrieve'], resolve('.'));
-    assert.equal(direct.delivery.mode, 'file'); assert.equal('content' in direct.delivery, false); assert.match(await readFile(direct.delivery.path, 'utf8'), /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\n$/); assert.deepEqual(direct.delivery.manifest, ['procedure','action','prior-record','observations','canonical-rules','submission']);
+    assert.equal(direct.delivery.mode, 'file'); assert.equal('content' in direct.delivery, false); assert.match(direct.delivery.request, /^[a-f0-9]{64}$/); assert.match(await readFile(direct.delivery.path, 'utf8'), /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\n$/); assert.equal('manifest' in direct.delivery, false);
     assert.equal('observations' in direct, false); assert.equal('binding' in direct, false);
-    const context = await deliveredContext(direct); const common = { packet: packetDescriptor(direct), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'Current classification and sections were considered.', sessionStatus: status };
+    const context = await deliveredContext(direct); const common = { request: requestReference(direct), rationale: 'Current classification and sections were considered.', sessionStatus: status };
     const judgmentPath = join(base, 'journey.json');
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'operate' }));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
     const emptyAction = { ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()), compatibility: compatibility() };
     emptyAction.sections.find(({ section }) => section === 'currentAction').value.id = '';
     await writeFile(judgmentPath, JSON.stringify(emptyAction));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
     const numericSequence = { ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()), compatibility: { ...compatibility(), authorizedSequence: [1] } };
     await writeFile(judgmentPath, JSON.stringify(numericSequence));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
     const unresolvedSections = sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved' } : item);
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'unresolved', sections: unresolvedSections, compatibility: compatibility() }));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'unresolved', sections: sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved', rationale: 'Owner permission is unclear.', ownerDecision: 'Confirm whether execution is authorized.' } : item), compatibility: compatibility() }));
-    const unresolved = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.'));
+    const unresolved = await runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.'));
     assert.equal(unresolved.status, 'unresolved'); assert.equal(unresolved.admitted, false); assert.equal(unresolved.acceptedRevision, 0); assert.equal(unresolved.unresolved[0].section, 'authority');
     assert.match(unresolved.rendered, /^Governed Frame\n/); assert.match(unresolved.rendered, /unresolved; non-admitted/); assert.match(unresolved.rendered, /Historical accepted frame:\*\* None/);
     assert.match(unresolved.rendered, /Current action:\*\* Not currently qualified/); assert.match(unresolved.rendered, /Applicable authority:\*\* Not currently qualified/); assert.match(unresolved.rendered, /Authorized sequence:\*\* Not currently qualified/);
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','99','--judgment',judgmentPath], resolve('.')), /confirmation-source-revision-mismatch/);
+    assert.equal((await runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.'))).status, 'unresolved');
     await writeFile(join(resolve('.'), '.wcr-currentness-probe'), 'changed observation');
-    try { await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /confirmation-context-changed/); }
+    try { await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /confirmation-context-changed/); }
     finally { await rm(join(resolve('.'), '.wcr-currentness-probe')); }
     await writeFile(judgmentPath, JSON.stringify({ ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()) }));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /judgment-schema-invalid/);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /compatibility-reconsideration-required/);
     const complete = { ...common, classification: 'build-change', outcome: 'requalified', sections: sectionDecisions(frame()), compatibility: compatibility(), contradictions: [] };
-    const bad = { ...complete, packet: { ...packetDescriptor(direct), bytes: direct.delivery.bytes + 1 } }; await writeFile(judgmentPath, JSON.stringify(bad));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /packet-integrity-mismatch/);
-    const foreign = { ...complete, packet: { ...packetDescriptor(direct), path: join(base, `${direct.delivery.packet}.packet`) } }; await writeFile(judgmentPath, JSON.stringify(foreign));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')), /foreign-or-unissued-packet/);
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',join(base, 'missing.json')], resolve('.')), /ENOENT/);
+    const bad = { ...complete, request: 'f'.repeat(64) }; await writeFile(judgmentPath, JSON.stringify(bad));
+    await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /request-unissued/);
+    const foreign = { ...complete, request: 'e'.repeat(64) }; await writeFile(judgmentPath, JSON.stringify(foreign));
+    await assert.rejects(runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')), /request-unissued/);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',join(base, 'missing.json')], resolve('.')), /ENOENT/);
 
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
+});
+
+test('Stage 2 OPERATE uses only the issued request and never revises development state', async () => {
+  const base = await temporary('osgk-stage-two-operate-'); const previous = { XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR, CODEX_THREAD_ID: process.env.CODEX_THREAD_ID, PASEO_AGENT_ID: process.env.PASEO_AGENT_ID };
+  Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'operate-thread', PASEO_AGENT_ID: 'operate-agent' });
+  try {
+    const retrieval = await runConfirmFrame(['retrieve'], resolve('.')); const input = join(base, 'operate.json');
+    await writeFile(input, JSON.stringify({ request: requestReference(retrieval), outcome: 'operate', rationale: 'The newest request uses an accepted operation and changes no development contract.' }));
+    const before = await runConfirmFrame(['submit','--judgment',input], resolve('.')); assert.equal(before.developmentStateChanged, false); assert.equal(before.frameRevision, 0);
+    assert.equal((await runConfirmFrame(['submit','--judgment',input], resolve('.'))).frameRevision, 0);
+  } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
+});
+
+test('test-only successor entry is receiving-owned and preserves restrictions', () => {
+  const predecessor = { target: { identity: 'example' }, checkpoint: 'abc', constraints: ['no writes'], provenance: ['owner sequence'] };
+  assert.deepEqual(receiveSuccessor({ predecessor, target: 'example', checkpoint: 'abc', route: 'initiate-to-plan-review', gate: 'pass', effect: 'read-only' }), { target: predecessor.target, constraints: predecessor.constraints, provenance: predecessor.provenance, currentAction: 'plan-review', authority: { authorizedEffect: 'read-only' } });
+  for (const changed of [{ target: 'wrong' }, { checkpoint: 'wrong' }, { route: 'wrong' }, { gate: 'fail' }, { effect: 'bounded-mutation' }, { explicitReturn: true }]) assert.throws(() => receiveSuccessor({ predecessor, target: 'example', checkpoint: 'abc', route: 'initiate-to-plan-review', gate: 'pass', effect: 'read-only', ...changed }), /successor-entry-refused/);
 });
 
   test('unresolved submissions reject changed schema, applicability, and accepted revision', async () => {
@@ -635,16 +654,16 @@ test('packet delivery is always an exact private file', async () => {
   Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'unresolved-thread', PASEO_AGENT_ID: 'unresolved-agent' });
   try {
     const retrieval = await runConfirmFrame(['retrieve'], root); const context = await deliveredContext(retrieval);
-    const unresolved = { classification: 'build-change', packet: packetDescriptor(retrieval), sections: sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved', rationale: 'Permission needs confirmation.', ownerDecision: 'Confirm permission.' } : item), outcome: 'unresolved', sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'Current unresolved test.', compatibility: compatibility(), sessionStatus: status };
+    const unresolved = { classification: 'build-change', request: requestReference(retrieval), sections: sectionDecisions(frame()).map((item, index) => index === 2 ? { section: 'authority', decision: 'unresolved', rationale: 'Permission needs confirmation.', ownerDecision: 'Confirm permission.' } : item), outcome: 'unresolved', rationale: 'Current unresolved test.', compatibility: compatibility(), sessionStatus: status };
     const input = join(base, 'unresolved.json'); await writeFile(input, JSON.stringify(unresolved));
     const authorityPath = join(root, '.openspec-kit/config/agent-actions/schemas/authority.schema.json'); const authority = await readFile(authorityPath, 'utf8'); await writeFile(authorityPath, `${authority}\n`);
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root), /confirmation-context-changed/); await writeFile(authorityPath, authority);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',input], root), /confirmation-context-changed/); await writeFile(authorityPath, authority);
     const rulesPath = join(root, '.openspec-kit/config/agent-actions/rules.yaml'); const rules = await readFile(rulesPath, 'utf8'); await writeFile(rulesPath, rules.replace('applicability: owner-override-triggered', 'applicability: always'));
-    await assert.rejects(runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root), /confirmation-context-changed/); await writeFile(rulesPath, rules);
-    const accepted = { ...unresolved, sections: sectionDecisions(frame()), outcome: 'requalified', rationale: 'Accept current synthetic frame.' }; await writeFile(input, JSON.stringify(accepted)); await runConfirmFrame(['submit','--expected-revision','0','--judgment',input], root);
-    const nextRetrieval = await requestStage2(await runConfirmFrame(['retrieve'], root), root); const nextContext = await deliveredContext(nextRetrieval); const nextAccepted = { ...accepted, packet: packetDescriptor(nextRetrieval), sourceRevision: 1, contextDigest: nextContext.contextDigest, rationale: 'Advance the synthetic frame.' };
-    const staleUnresolved = { ...unresolved, packet: packetDescriptor(nextRetrieval), sourceRevision: 1, contextDigest: nextContext.contextDigest }; await writeFile(input, JSON.stringify(nextAccepted)); await runConfirmFrame(['submit','--expected-revision','1','--judgment',input], root);
-    await writeFile(input, JSON.stringify(staleUnresolved)); await assert.rejects(runConfirmFrame(['submit','--expected-revision','1','--judgment',input], root), /confirmation-source-revision-mismatch/);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',input], root), /confirmation-context-changed/); await writeFile(rulesPath, rules);
+    const accepted = { ...unresolved, sections: sectionDecisions(frame()), outcome: 'requalified', rationale: 'Accept current synthetic frame.' }; await writeFile(input, JSON.stringify(accepted)); await runConfirmFrame(['submit','--judgment',input], root);
+    const nextRetrieval = await requestStage2(await runConfirmFrame(['retrieve'], root), root); const nextContext = await deliveredContext(nextRetrieval); const nextAccepted = { ...accepted, request: requestReference(nextRetrieval), rationale: 'Advance the synthetic frame.' };
+    const staleUnresolved = { ...unresolved, request: requestReference(nextRetrieval)}; await writeFile(input, JSON.stringify(nextAccepted)); await runConfirmFrame(['submit','--judgment',input], root);
+    await writeFile(input, JSON.stringify(staleUnresolved)); await assert.rejects(runConfirmFrame(['submit','--judgment',input], root), /confirmation-source-revision-mismatch/);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
@@ -653,12 +672,12 @@ test('public exact replay preserves an accepted nonzero predecessor revision', a
   Object.assign(process.env, { XDG_RUNTIME_DIR: base, CODEX_THREAD_ID: 'retry-thread', PASEO_AGENT_ID: 'retry-agent' });
   try {
     const firstRetrieval = await runConfirmFrame(['retrieve'], resolve('.')); const firstContext = await deliveredContext(firstRetrieval);
-    const first = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(firstRetrieval), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: firstContext.contextDigest, rationale: 'Establish the complete frame.', compatibility: compatibility(), sessionStatus: status };
-    const path = join(base, 'judgment.json'); await writeFile(path, JSON.stringify(first)); await runConfirmFrame(['submit','--expected-revision','0','--judgment',path], resolve('.'));
+    const first = { outcome: 'requalified', classification: 'build-change', request: requestReference(firstRetrieval), sections: sectionDecisions(frame()), rationale: 'Establish the complete frame.', compatibility: compatibility(), sessionStatus: status };
+    const path = join(base, 'judgment.json'); await writeFile(path, JSON.stringify(first)); await runConfirmFrame(['submit','--judgment',path], resolve('.'));
     const secondRetrieval = await requestStage2(await runConfirmFrame(['retrieve'], resolve('.'))); const secondContext = await deliveredContext(secondRetrieval);
-    const second = { outcome: 'inherited', classification: 'build-change', packet: packetDescriptor(secondRetrieval), sections: sectionDecisions(frame(), true), sourceRevision: 1, contextDigest: secondContext.contextDigest, rationale: 'Every section remains applicable.', compatibility: compatibility(), sessionStatus: status };
-    await writeFile(path, JSON.stringify(second)); const accepted = await runConfirmFrame(['submit','--expected-revision','1','--judgment',path], resolve('.')); assert.equal(accepted.acceptedRevision, 2);
-    const replay = await runConfirmFrame(['submit','--expected-revision','1','--judgment',path], resolve('.')); assert.equal(replay.update.status, 'exact-retry'); assert.equal(replay.acceptedRevision, 2);
+    const second = { outcome: 'inherited', classification: 'build-change', request: requestReference(secondRetrieval), sections: sectionDecisions(frame(), true), rationale: 'Every section remains applicable.', compatibility: compatibility(), sessionStatus: status };
+    await writeFile(path, JSON.stringify(second)); const accepted = await runConfirmFrame(['submit','--judgment',path], resolve('.')); assert.equal(accepted.acceptedRevision, 2);
+    const replay = await runConfirmFrame(['submit','--judgment',path], resolve('.')); assert.equal(replay.update.status, 'exact-retry'); assert.equal(replay.acceptedRevision, 2);
     assert.equal((await runConfirmFrame(['recover','--revision','2'], resolve('.'))).acceptedRevision, 2);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
@@ -670,9 +689,9 @@ test('public submit atomically reconstructs an unusable legacy session record', 
   try {
     const initial = await runConfirmFrame(['retrieve'], resolve('.'));
     const initialContext = await deliveredContext(initial);
-    const semantic = { outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(initial), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: initialContext.contextDigest, rationale: 'Reconstruct complete state.', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
+    const semantic = { outcome: 'requalified', classification: 'build-change', request: requestReference(initial), sections: sectionDecisions(frame()), rationale: 'Reconstruct complete state.', compatibility: compatibility(), sessionStatus: status, contradictions: [] };
     const resultPath = join(base, 'judgment.json'); await writeFile(resultPath, JSON.stringify(semantic));
-    const args = ['submit','--expected-revision','0','--judgment',resultPath];
+    const args = ['submit','--judgment',resultPath];
     const first = await runConfirmFrame(args, resolve('.'));
     const legacy = structuredClone(first.record); delete legacy.semanticResult.contextDigest;
     await writeFile(first.update.path, `${JSON.stringify(legacy, null, 2)}\n`, { mode: 0o600 });
@@ -680,7 +699,7 @@ test('public submit atomically reconstructs an unusable legacy session record', 
     const recovery = await runConfirmFrame(['retrieve'], resolve('.'));
     assert.equal(recovery.session.status, 'unusable'); assert.equal(recovery.session.revision, 0);
     const recoveryContext = await deliveredContext(recovery);
-    semantic.contextDigest = recoveryContext.contextDigest; semantic.packet = packetDescriptor(recovery); await writeFile(resultPath, JSON.stringify(semantic));
+    semantic.request = requestReference(recovery); await writeFile(resultPath, JSON.stringify(semantic));
     const reconstructed = await runConfirmFrame(args, resolve('.'));
     assert.equal(reconstructed.update.status, 'updated'); assert.equal(reconstructed.update.revision, 1);
     assert.equal((await runConfirmFrame(['retrieve'], resolve('.'))).stage, 1);
@@ -775,28 +794,28 @@ test('compact Stage 1 inherits without loading Stage 2 and stale decisions prese
   try {
     const initial = await runConfirmFrame(['retrieve'], resolve('.')); assert.equal(initial.stage, 2);
     const context = await deliveredContext(initial); const judgmentPath = join(base, 'judgment.json');
-    await writeFile(judgmentPath, JSON.stringify({ outcome: 'requalified', classification: 'build-change', packet: packetDescriptor(initial), sections: sectionDecisions(frame()), sourceRevision: 0, contextDigest: context.contextDigest, rationale: 'Establish the complete frame.', compatibility: compatibility(), sessionStatus: status, contradictions: [] }));
-    const established = await runConfirmFrame(['submit','--expected-revision','0','--judgment',judgmentPath], resolve('.')); assert.equal(established.acceptedRevision, 1);
+    await writeFile(judgmentPath, JSON.stringify({ outcome: 'requalified', classification: 'build-change', request: requestReference(initial), sections: sectionDecisions(frame()), rationale: 'Establish the complete frame.', compatibility: compatibility(), sessionStatus: status, contradictions: [] }));
+    const established = await runConfirmFrame(['submit','--judgment',judgmentPath], resolve('.')); assert.equal(established.acceptedRevision, 1);
     const compact = await runConfirmFrame(['retrieve'], resolve('.')); assert.equal(compact.stage, 1); assert.equal(compact.inheritanceAvailable, true); assert.equal(compact.deltas.length, 0);
     assert.equal('delivery' in compact, false); assert.equal('observations' in compact, false); assert.equal('record' in compact, false);
     assert.doesNotMatch(compact.renderedAgent, /## Understand the governed frame|canonical-rules|governed-frame\.schema/);
     assert.ok(Buffer.byteLength(compact.renderedAgent) <= 5390); assert.ok(Buffer.byteLength(compact.renderedAgent) < 51852);
-    assert.match(compact.renderedAgent, /Return exactly one decision: `inherit` or `requalify`/);
-    const decision = { decision: 'inherit', sourceRevision: compact.acceptedRevision, compactDigest: compact.compactDigest, observationSetDigest: compact.observationSetDigest, bindingDigest: compact.bindingDigest, rationale: 'The accepted frame remains applicable.' };
+    assert.match(compact.renderedAgent, /Choose `inherit` only[\s\S]*Choose `requalify`/);
+    const decision = { decision: 'inherit', request: compact.compactDigest, rationale: 'The accepted frame remains applicable.' };
     assert.equal(validateInheritanceDecision(decision), decision);
     const decisionPath = join(base, 'inherit.json'); await writeFile(decisionPath, JSON.stringify(decision));
     const inherited = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.')); assert.equal(inherited.acceptedRevision, 2); assert.equal(inherited.decision, 'inherit');
     const retry = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.'));
     assert.equal(retry.update.status, 'exact-retry'); assert.equal(retry.historical, true); assert.match(retry.presentReliance, /Fresh Stage 1 retrieval/);
-    const next = await runConfirmFrame(['retrieve'], resolve('.')); const stale = { ...decision, sourceRevision: 2, compactDigest: next.compactDigest, observationSetDigest: next.observationSetDigest, bindingDigest: next.bindingDigest };
+    const next = await runConfirmFrame(['retrieve'], resolve('.')); const stale = { ...decision, request: 'f'.repeat(64) };
     await writeFile(decisionPath, JSON.stringify(stale));
     await writeFile(join(resolve('.'), '.stage-one-stale-probe'), 'changed');
     try { await assert.rejects(runConfirmFrame(['decide','--decision',decisionPath], resolve('.')), /stale-inheritance-decision/); }
     finally { await rm(join(resolve('.'), '.stage-one-stale-probe')); }
     assert.equal((await retrieveSession(established.record.binding, process.env)).record.revision, 2);
-    const recheck = await runConfirmFrame(['retrieve'], resolve('.')); const requalify = { decision: 'requalify', sourceRevision: recheck.acceptedRevision, compactDigest: recheck.compactDigest, observationSetDigest: recheck.observationSetDigest, bindingDigest: recheck.bindingDigest, rationale: 'Inspect full qualification instructions.' };
+    const recheck = await runConfirmFrame(['retrieve'], resolve('.')); const requalify = { decision: 'requalify', request: recheck.compactDigest, rationale: 'Inspect full qualification instructions.' };
     await writeFile(decisionPath, JSON.stringify(requalify)); const stage2 = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.')); assert.equal(stage2.stage, 2); assert.equal(stage2.reason, 'agent-requested-requalification');
-    const markdown = await readFile(stage2.delivery.path, 'utf8'); assert.match(markdown, /^# Governed-frame Stage 2 requalification/); assert.match(markdown, /## Applicable governing instructions/); assert.doesNotMatch(markdown, /\\n## Understand the governed frame/);
+    const markdown = await readFile(stage2.delivery.path, 'utf8'); assert.match(markdown, /^# Requalify the governed frame/); assert.match(markdown, /### Target rules/); assert.doesNotMatch(markdown, /\\n## Understand the governed frame/);
     assert.equal((await retrieveSession(established.record.binding, process.env)).record.revision, 2);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
@@ -822,16 +841,16 @@ test('Stage 1 pairs the accepted and current selected fact basis', async () => {
   assert.deepEqual(branch.previous, { value: 'change/previous' });
   assert.deepEqual(branch.current, { value: 'change/confirm-governed-frame' });
   const markdown = renderInheritanceCheck(check, context.instructionContract);
-  assert.match(markdown, /Compact prior\/current factual basis/u);
+  assert.match(markdown, /Workspace and checkpoint/u);
   assert.match(markdown, /"previous"[\s\S]*change\/previous[\s\S]*"current"[\s\S]*change\/confirm-governed-frame/u);
   assert.ok(Buffer.byteLength(markdown) <= 5390);
 });
 
 test('reasoning-shaped templates keep semantic owner judgment and finite anchors', async () => {
   const loaded = await loadAction(resolve('.'));
-  assert.match(loaded.templates.stage1.text, /newest owner message/u);
+  assert.match(loaded.procedures.stage1.text, /newest owner message/u);
   assert.match(loaded.templates.stage1.text, /\{\{previous-frame\}\}/u);
-  assert.match(loaded.templates.stage2.text, /## Target[\s\S]*## Current action[\s\S]*## Authority/u);
+  assert.match(loaded.templates.stage2.text, /## Current governed frame[\s\S]*## Workspace and checkpoint[\s\S]*## Changes since confirmation/u);
   assert.doesNotMatch(loaded.templates.stage2.text, /classify.*OPERATE/iu);
   assert.throws(() => resolveInstructionTemplate({ text: '{{known}} {{missing}}', anchors: ['known','missing'] }, { known: 'value' }), /missing-template-anchor/);
   assert.throws(() => resolveInstructionTemplate({ text: '{{known}}', anchors: ['known'] }, { known: '{{unresolved}}' }), /unresolved-template-anchor/);
@@ -843,7 +862,7 @@ test('action mappings place every canonical rule once and bind resolved packet i
   const text = packetText(context);
   const rules = context.sections.find(({ id }) => id === 'canonical-rules').value;
   for (const rule of rules) assert.equal(text.split(rule.text).length, 2);
-  assert.match(text, /## Target[\s\S]*## Current action[\s\S]*## Authority[\s\S]*## Reconcile the whole frame/u);
-  const changed = { ...context, instructionContract: { ...context.instructionContract, templates: { ...context.instructionContract.templates, stage2: { ...context.instructionContract.templates.stage2, text: context.instructionContract.templates.stage2.text.replace('## Task', '## Changed task') } } } };
+  assert.match(text, /## Current governed frame[\s\S]*## Workspace and checkpoint[\s\S]*## Changes since confirmation[\s\S]*## Reconcile target, action, and authority/u);
+  const changed = { ...context, instructionContract: { ...context.instructionContract, templates: { ...context.instructionContract.templates, stage2: { ...context.instructionContract.templates.stage2, text: context.instructionContract.templates.stage2.text.replace('# Requalify the governed frame', '# Requalify the changed governed frame') } } } };
   assert.notEqual(createHash('sha256').update(packetText(context)).digest('hex'), createHash('sha256').update(packetText(changed)).digest('hex'));
 });

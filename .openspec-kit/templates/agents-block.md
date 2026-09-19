@@ -3,6 +3,9 @@
 
 [Governance](.openspec-kit/GOVERNANCE.md) owns authority, scope, routing,
 declarations, stops, and handoffs. Continue only with a reliable governed frame.
+The [frame standard](.openspec-kit/standards/governed-frame.md) owns the exact
+three-section model; the [routing standard](.openspec-kit/standards/governed-routing.md)
+owns contextual continuation, requalification, and receiving-action entry.
 
 - Classify input as Question, Feedback, or Direction. Questions are read-only;
   Feedback requests assessment; Direction still requires qualified scope,

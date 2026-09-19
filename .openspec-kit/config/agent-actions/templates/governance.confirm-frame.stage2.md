@@ -1,44 +1,36 @@
-# Governed-frame Stage 2 requalification
-
-## Task
-
-Interpret the newest owner message and submit one complete judgment for the governed frame.
-
-## Authority boundary
-
-Observations and stored state are evidence only. They do not grant permission, activate a phase, or establish readiness.
+# Requalify the governed frame
 
 {{owner-message-guidance}}
 
-## Target
+## Current governed frame
 
 {{target-evidence}}
 
-### Applicable governing instructions
+### Target rules
 
 {{target-rules}}
 
-## Current action
+## Workspace and checkpoint
 
 {{action-evidence}}
 
 {{action-rules}}
 
-## Authority
+## Changes since confirmation
 
 {{authority-context}}
 
 {{authority-rules}}
 
-## Reconcile the whole frame
+## Reconcile target, action, and authority
 
 {{reconciliation-guidance}}
 
-## Submission
+## Submit the semantic judgment
 
 {{output-contract}}
 
-## Technical appendix
+## Diagnostic details
 
 {{technical-appendix}}
 
