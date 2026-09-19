@@ -263,3 +263,32 @@ HA1–HA3 remain pending.
 - [x] 20.6 Update the runtime guide, generated references only where their YAML source changes, and the chronological HA journey with the actual corrected Stage 1 and Stage 2 experience and its pending owner decisions.
 - [x] 20.7 Add focused checks for no-change, noncritical delta, categorical direct transition, owner-input requalification with unchanged facts, target/action/authority reasoning, unresolved authority, anchor correctness, Markdown/structured equivalence, retry/recovery and packet integrity.
 - [x] 20.8 Run only affected runtime, schema, documentation, journey, generated-reference, packaging, strict OpenSpec and whitespace checks; broaden only for a named changed shared risk, reconcile AE1–AE5, keep HA1–HA3 pending, and return delivery to the originating Change Review.
+
+## 21. Deliver the human-manageable confirmation correction
+
+These unchecked tasks supersede only the affected instruction, display,
+submission, routing, and proof assumptions in completed Tasks 19–20. Earlier
+proof remains historical where its assumptions are unchanged. HA1–HA3 remain
+pending. Implementation requires stable Plan Review and applicable execution
+authority.
+
+- [ ] 21.1 Freeze the F/R/H/T crosswalk, rule-ownership map, semantic-unit inventory, public input/result examples, and independent expected Stage 1, Stage 2, OPERATE, and successor outcomes; add focused failing counterexamples without a new harness.
+- [ ] 21.2 Author `governed-frame.md` and `governed-routing.md`, including every field, authority source, applicability criterion, three continuation paths, receiving-action transition, unresolved stops, overrides, QFD/modes, direct entry, and independent review; retarget the rule catalog and replace the ten-section assertion with independent bounded coverage checks.
+- [ ] 21.3 Author and wire the two procedure Markdown sources; update the finite action parser/contract and real stage ordering; remove duplicate inline procedure/bootstrap text and include each required canonical unit once with source identity.
+- [ ] 21.4 Add one reusable presentation contract for each of the fourteen current facts, preserve validators/provenance/freshness/failure distinctions/source coalescing/Git whitespace, generate the reference from the same source, and prove reuse across both stages and the disposable alternate consumer.
+- [ ] 21.5 Show the complete accepted `record.frame` in Stage 1 with selected prior/current evidence and old-to-new deltas; never paraphrase, truncate, reconstruct from a footer, or skip comparison of undisplayed facts.
+- [ ] 21.6 Issue and verify one opaque request reference bound to stage, action, source revision, binding, observations, rules, procedures, presentation, schemas, and preserved body; remove mechanical retranscription while preserving foreign/tampered/stale/concurrent refusal and exact-payload historical retry.
+- [ ] 21.7 Assemble Stage 2 from exactly one retain/replace/unresolved decision per frame section, derive only safe projections, request non-derivable compatibility/status meaning, and reject contradiction, omission, duplicate, or consequential unresolved input without overwriting accepted state.
+- [ ] 21.8 Support a brief no-frame OPERATE result from either stage without development record/snapshot revision or fake section decisions; preserve no-action, mixed-message, operational permission/safety, and contract-change reclassification boundaries.
+- [ ] 21.9 Prove receiving-owned successor entry with the existing test-only action/record boundary: no advancement before gate success, constrained successor after success, and no advancement for wrong target/checkpoint, unmet gate, explicit return, unexpected route, or missing effect authority; ship no production transition or receipt machinery.
+- [ ] 21.10 Retain schema-plus-frame snapshot round trip, safe write, exact blob, failure truthfulness, historical recovery labels, and current-evidence checks; demonstrate that inherited snapshot content does not prove a fresh event, authority, review, or acceptance.
+- [ ] 21.11 Reconcile Governance entry, managed kernel/template, affected skills and Operations links, runtime use/maintainer guides, examples, generated references, navigation, distribution, and installer/updater fixtures; preserve direct fallback without candidate code and remove active superseded instructions.
+- [ ] 21.12 Regenerate the actual chronological owner journey with complete unique decision-bearing content, both OPERATE exits, changed/unchanged meaning cases, one clearly test-only successor case, checkpoint/retry/recovery, and Generated/Diagnostic/Client-observed/Owner-accepted labels; do not self-award HA.
+- [ ] 21.13 Run focused runtime/fact/schema/packet checks plus affected documentation-target, generated-reference, distribution, installation/update, strict OpenSpec/archive-applicability, snapshot, and whitespace checks from the executable inventory; preserve unaffected proof with its basis and report unavailable client evidence.
+- [ ] 21.14 Reconcile the feedback-to-artifact-to-test map and AE1–AE5 as repaired/delivered/tested/unproved, return the integrated delivery to originating Change Review, and leave HA, roadmap completion, hooks, Pi production, receipts, and production successor transition pending.
+
+Dependencies: 21.1 precedes correction code; 21.2–21.4 establish canonical
+sources and composition; 21.5–21.8 realize the public interaction; 21.9–21.10
+protect continuation/history; 21.11 may progress alongside them; 21.12–21.14
+verify and return the integrated result. These are work units, not mandatory
+separate commits or sessions.

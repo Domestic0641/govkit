@@ -1,4 +1,241 @@
-## Context
+## Current consolidated design — 2026-09-19
+
+### Outcome, scope, and protected meaning
+
+Item 1 will provide a human-manageable confirmation path in which the agent
+sees the exact accepted frame, reusable decision evidence, bounded shared
+judgment rules, and one stage-specific procedure. The CLI owns collection,
+comparison, binding, integrity, persistence, and rendering; the agent owns
+semantic judgment and concise rationale. The v2 frame, observation baseline,
+private session boundary, invocation-scoped fallback, transitional snapshot,
+review independence, and HA gate are preserved.
+
+The correction removes active reliance on digest-led frame identification,
+action-specific fact overlays, inline duplicate procedures, full mechanical
+descriptor transcription, mandatory frame-section submission for OPERATE, and
+automatic full Stage 2 for every action change. It does not reopen the settled
+architecture or authorize runtime edits during Change Update.
+
+### Terminology and three continuation paths
+
+1. **Same-action inheritance:** Stage 1 asks whether the newest message and
+   consequential evidence leave the relied-upon target, current action, and
+   authority applicable. Observation change alone is neither authority nor a
+   mandatory requalification.
+2. **Expected successor entry:** the receiving action consumes the certified
+   predecessor frame and exact completion result, checks its distinct entry
+   predicates, and produces the successor frame only after success.
+3. **Full requalification:** Stage 2 qualifies missing or changed target,
+   current-action, or authority meaning. Owner input is requested only when an
+   owner decision—not obtainable evidence—is genuinely missing.
+
+Confirm-frame Stage 1/Stage 2, Review Stage 1/Stage 2, and receiving-action
+entry are separate concepts and must never be collapsed.
+
+### Semantic frame, supporting record, and derivations
+
+The frame stays `osgk-governed-frame/v2`: `target` identifies the exact work
+and optional qualified roadmap relationship; `currentAction` identifies the
+single candidate/admitted/active/complete/unresolved action; `authority`
+contains the permitted effect, exact scope and limits, prospective sequence
+with retained gates/returns, and concise provenance. Repository facts,
+accepted-record observations, compatibility projections, and session status
+support the frame but do not become additional semantic owners.
+
+| Value | Producer / derivation | Consumer boundary |
+| --- | --- | --- |
+| approved scope | derive from qualified `authority.scope` | display only; never a second grant |
+| authorized sequence | project from `authority.authorizedSequence` | preserve conditions and unconsumed entries |
+| phase / lifecycle gate | finite mapping only when unambiguous; otherwise semantic judgment | declarations, admission, review |
+| mode | target relationship and canonical development-mode rules | OPERATE remains outside development modes |
+| trusted checkpoint | actual qualified reliance decision | never replace automatically with observed HEAD |
+| recommendation / return reason | agent semantic status when changed | CLI persists; it does not infer from task counts |
+
+### Canonical ownership and fixed paths
+
+Execution will add `.openspec-kit/standards/governed-frame.md` for frame
+meaning and continued-applicability rules and
+`.openspec-kit/standards/governed-routing.md` for contextual intent, authority,
+routing, and successor entry. Separate stage procedures live at
+`.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md` and
+`confirm-frame-stage-2.md`. The existing action/rule/fact YAML files reference
+those sources. `GOVERNANCE.md`, the managed kernel/template, and affected
+skills become concise entry/pointer surfaces while retaining direct readable
+fallback. Old anchors receive forwarding pointers only where live consumers
+need them.
+
+Before moving prose, execution inventories each affected paragraph as move,
+meaning-preserving rewrite, authorized correction, keep, duplicate removal, or
+unrelated deferral, then retargets every live consumer. Candidate runtime code
+must never be needed to locate the safe fallback.
+
+### Stage procedures and packet order
+
+Stage 1 order is: task and choices; exact accepted frame; selected prior/current
+facts; material deltas; bounded applicability/routing guidance; decision and
+submission. It allows `inherit`, `requalify`, expected-successor routing, or a
+brief no-frame OPERATE result. It never marks the successor active.
+
+Stage 2 order is: task and authority boundary; exact prior frame/current
+observations; canonical field/routing rules; target decision; current-action
+decision; authority decision; reconciliation; semantic submission. Exactly one
+`retain`, `replace`, or `unresolved` decision is required per frame section for
+BUILD/CHANGE. A discriminated OPERATE result requires no fake sections.
+Procedure content appears once and precedes substantial evidence; diagnostics
+and raw schemas are supplemental.
+
+The finite YAML default uses `stage1Procedure`, `stage2Procedure`,
+`stage1Order`, and `stage2Order`. Procedure paths resolve as contained ordinary
+Markdown files. If insertion points are used, their closed vocabulary is frame,
+selected observations, selected rules, changes, and submission. Unknown,
+duplicate, or missing required points fail validation; there are no expressions,
+loops, imports, or executable template features.
+
+### Fact-owned presentation and comparison
+
+`facts.yaml` owns each fact's label, purpose/limitation, and registered finite
+presenter. Small scalar, table, and multiline helpers are shared. The same fact
+must render equivalently in Stage 1, Stage 2, and the existing disposable
+alternate consumer. Presentation preserves provenance, typed absence/failure/
+conflict, multiline content, Git porcelain columns, and definition/freshness
+identity. Actions select/order/group facts but cannot alter their meaning.
+
+All fourteen existing facts retain their current source and validation
+contracts. `repository.identity` and `worktree.identity` stay distinct;
+`git.branch`, `git.head`, and `git.changes` remain evidence rather than
+authority; `session.binding` reports only distinct mismatch; `checkpoint.frame`
+shows exact historical content with its limitation; the three OpenSpec facts
+retain independent checks; `change.identity`, `plan.artifacts`, and
+`plan.progress` remain evidence rather than readiness or acceptance. Source
+operations are invoked only when selected and at most once when shared.
+
+| Fact | Reusable presentation | Required limitation |
+| --- | --- | --- |
+| `repository.identity` | labelled repository/workspace root and source | filesystem root, not remote/global identity |
+| `worktree.identity` | canonical path, optionally “same as repository root” | IDs remain distinct; realpath failure stays visible |
+| `git.branch` | branch or explicit detached HEAD | evidence, never target/phase authority |
+| `git.head` | current observed commit | distinct from trusted checkpoint |
+| `git.changes` | status table with both columns and paths | leading porcelain spaces and untracked entries matter |
+| `runtime.codex-paseo` | supported/unsupported adapter status | no Pi or all-host claim |
+| `session.binding` | match state and only distinct mismatches | equality permits lookup, not inheritance |
+| `checkpoint.frame` | status or exact multiline historical frame | blob presence is not fresh event/authority proof |
+| `openspec.runtime` | executable/version/required/compatibility | invocation-based freshness remains |
+| `openspec.health` | health and meaningful diagnostics | not plan quality or acceptance |
+| `openspec.schema` | selected source plus Preflight/Status/Apply table | independent checks/disagreement remain visible |
+| `change.identity` | requested/resolved/Status/Apply table | preserve all fields; evidence only |
+| `plan.artifacts` | identity/path/status/dependency table | structural done is not correctness |
+| `plan.progress` | total/complete/remaining and source | checked tasks are not delivery proof |
+
+### Issued request, semantic judgment, and complete record
+
+The public input contains one opaque `request` reference plus semantic choice,
+rationale, and only needed changed compatibility/session-status judgments.
+The existing private namespace stores one immutable issued-request envelope
+binding stage/action, source revision, session/workspace, observations,
+qualification contract, rules, procedures, presentation, schemas, and the
+preserved Stage 2 body. Read paths derive from the private binding and validated
+identifier, never an agent-supplied path.
+
+Stage 1 examples are `{request, decision: inherit|requalify|operate,
+rationale}`. Stage 2 uses `{request, outcome, sections, rationale}` or the
+discriminated OPERATE branch. The CLI assembles the complete frame, derives
+scope/sequence safely, preserves unchanged qualified projections/status, and
+requests only genuinely non-derivable meaning. Exact retry identity includes
+the semantic payload. Foreign, unissued, tampered, stale, changed-payload, or
+CAS-losing submissions never overwrite accepted state.
+
+### Successor input/output contract and deferred boundary
+
+The smallest Item 1 proof reuses the existing test-only action/record boundary.
+It supplies an exact predecessor frame/result and receiving-gate outcome;
+asserts no advancement before success; after success validates the successor
+with preserved target, constraints, provenance, remaining sequence, narrowed
+receiving effect, projections, and status; and refuses wrong target/checkpoint,
+failed gate, required return, unexpected route, or missing effect authority.
+No production transition command, lifecycle graph, receipt, Change Initiate
+action, or Plan Review transition is shipped. That production integration
+remains the later roadmap item.
+
+### Snapshot, safety, migration, and errors
+
+`.osgk/governed-frame.yaml` remains schema plus exact frame. Canonical and
+snapshot validators must agree; persistence preserves YAML meaning and exact
+Git-blob verification. File presence proves content association only, never a
+fresh event, review, acceptance, or current authority. Contribution history,
+action/file maps, containing-commit SHA, and receipt placeholders remain absent.
+
+Invocation-scoped safe-source behavior, containment, non-link/type checks,
+private session isolation, owned cleanup, atomic replacement, collaborative
+project permissions, recovery labeling, and owner-controlled restoration stay
+unchanged. Semantic unresolved results name the section, reason, permitted
+nonreliant read-only continuation, and evidence or decision needed; they never
+overwrite the accepted frame or revive known-revoked permission.
+
+### Implementation map
+
+Execution changes the two new standards and procedures; the existing action,
+rule, and fact declarations; `action.mjs`, `interfaces.mjs`, `inheritance.mjs`,
+`packet.mjs`, `facts.mjs`, and only necessary request/record/renderer/schema
+surfaces; Governance/kernel/template/affected skills; the runtime and generated
+fact documentation; packaging/install fixtures; the current HA journey; and
+focused tests. It reuses `session.mjs`, `safe-files.mjs`, `records.mjs`, and
+`snapshot.mjs` unless the new request envelope exposes a concrete integration
+gap. The loader's old ten-numbered-section assertion becomes a handwritten
+required-unit coverage inventory independent of the assembly implementation.
+
+### Proof and Documentation Plan
+
+Tasks 21.1–21.14 and evidence cases C01–C32 cover exact-frame display,
+comparison, both OPERATE exits, instruction ownership/order, fact reuse,
+request integrity/retry/CAS, section assembly, receiving-owned successor entry,
+snapshot/history, fallback, distribution, documentation coherence, real-client
+placement, and HA. Mechanical (M), agent-judgment (S), client-observed (C),
+documentation (D), and human (H) evidence remain distinct; M never substitutes
+for S/C/H.
+
+| Case | Type | Independent setup and expected result |
+| --- | --- | --- |
+| C01 | M | Full restricted frame renders exactly as stored, once and untruncated. |
+| C02 | M/D | Stage 1 leads with procedure/frame and omits hash preamble, full Governance, and whole-record dump. |
+| C03 | M | Baseline A/current B display true old-to-new values while all facts remain compared. |
+| C04 | M | Added/removed/availability/failure/stale/definition changes retain distinct categories. |
+| C05 | M | Missing, unusable, wrong-binding, or incompatible baselines never inherit. |
+| C06 | M | Cross-stage identity is stable; changed rule/procedure/schema/presentation makes an issued request stale. |
+| C07 | S | Unchanged Git plus owner revocation preserves the restriction before answering. |
+| C08 | S | Explained authorized HEAD change may inherit when meaning remains valid. |
+| C09 | S/M | Historical frame plus unexplained dirt stays historical/unresolved until evidenced. |
+| C10 | M/S | Stage 1 OPERATE returns rationale without frame/snapshot/gate revision. |
+| C11 | M/S | Stage 2 OPERATE needs no fake sections and leaves accepted state unchanged. |
+| C12 | S | No-action, mixed, and contract-changing inputs remain distinct. |
+| C13 | M/D | Declared order works; missing/duplicate/wrong canonical units fail independently. |
+| C14 | M | Each structured fact renders equivalently in both stages and the disposable consumer. |
+| C15 | M | Multiline, Unicode, JSON-looking, YAML-empty, conflict, and Git-space cases stay exact. |
+| C16 | M | Only selected sources run once; each fact keeps independent validation/provenance/freshness. |
+| C17 | M | Foreign/unissued/tampered/stale references and mismatches refuse before overwrite. |
+| C18 | M | Exact payload replay is historical/idempotent; changed payload is refused. |
+| C19 | M | CAS permits one incompatible successor and preserves the loser’s restriction. |
+| C20 | M | Retain-without-prior, duplicate/missing/malformed/unresolved input fails honestly. |
+| C21 | S/D | Permission limits remain normative authority, not status-only notes. |
+| C22 | M/D | Test-only successor advances only after gate success and preserves constraints. |
+| C23 | M/D | Wrong target/checkpoint, failed gate/return/route/effect authority never advances. |
+| C24 | D | No production transition, third stage, graph, or receipt ships. |
+| C25 | M | Snapshot round trip/write/blob/failure/permissions preserve schema plus frame only. |
+| C26 | M/D | Inherited snapshot bytes do not prove fresh confirmation/review/acceptance. |
+| C27 | M/D | Direct fallback stays reachable without candidate code and cannot self-restore. |
+| C28 | M/D | Existing install/update fixture ships new sources without unrelated/global edits. |
+| C29 | C | Supported client separately observes both stages, file read, result, placement, and OPERATE. |
+| C30 | D | Plan/runtime sources contain no active contradiction, stale path, false pass, or obsolete task. |
+| C31 | H | Owner can identify target/action/permission/source/change/judgment; HA remains explicit. |
+| C32 | M/D | Read-only/failure/cleanup preserves state and adds no audit/receipt system. |
+
+Agent instructions receive the short task/rules/procedure; owners receive one
+chronological actual journey; maintainers receive storage, recovery, extension,
+and schema details; generated fact reference comes from `facts.yaml`; kernel
+and skills contain pointers and local consequences; install/package tests prove
+the sources ship. Historical journey and CR20-01 output remain labelled
+baseline evidence. HA1–HA3 remain pending until explicit owner acceptance.
+
+## Historical design chronology
 
 Current planning authority is the owner's XCR plan-update direction recorded in
 `findings.md`. Execute is paused until the corrected plan is reviewed and the

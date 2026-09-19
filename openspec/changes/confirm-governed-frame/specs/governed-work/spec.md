@@ -1,5 +1,59 @@
 ## ADDED Requirements
 
+### Requirement: Governed frame meaning has one canonical shared owner
+
+BUILD/CHANGE SHALL use one small semantic frame containing `schema`, `target`,
+`currentAction`, and `authority`. A canonical frame rule SHALL define every
+field, assignment criterion, evidence source, prohibition, uncertainty state,
+and continued-applicability condition. A canonical routing rule SHALL own
+contextual input/authority interpretation and permissible same-action,
+successor, requalification, or OPERATE routing. Kernel, Governance entry,
+skills, and procedures SHALL point to these owners and SHALL NOT independently
+reproduce their rule bodies. Repository observations, compatibility displays,
+session status, and stored bytes SHALL NOT create authority.
+
+#### Scenario: New owner input revokes permission without a Git delta
+- **WHEN** the newest authenticated owner message pauses or revokes an effect while repository observations remain unchanged
+- **THEN** the shared judgment applies the restriction before consequential reliance and does not inherit conflicting authority
+
+### Requirement: Continuation distinguishes inheritance, successor entry, and requalification
+
+The governed lifecycle SHALL distinguish related same-action inheritance,
+expected receiving-action successor entry, and full semantic requalification.
+A changed `currentAction` SHALL NOT by itself require Stage 2 when the exact
+successor is legitimate under the canonical route or qualified prospective
+authority. The receiving action SHALL consume the predecessor's certified
+frame and exact completion result, preserve applicable target, constraints,
+provenance, retained gates, returns, and remaining sequence, check only its
+distinct entry predicates, and produce the successor frame only after its gate
+passes. It SHALL determine its own permitted effect rather than copy the
+predecessor's broader write permission. Failure SHALL NOT advance the frame.
+
+#### Scenario: Change Initiate returns a complete plan to Plan Review
+- **WHEN** the predecessor completion result is exact, the target and protected meaning match, the canonical automatic route remains available, no retained stop applies, and Plan Review Preflight passes
+- **THEN** the receiving review produces its successor frame without manufacturing another owner approval while independent substantive review remains pending
+
+#### Scenario: Receiving gate fails or effect authority is missing
+- **WHEN** the exact checkpoint is stale, the target changed, a required owner return applies, the route is unexpected, the gate fails, or the receiving effect lacks authority
+- **THEN** no successor frame becomes active and the result identifies the exact missing evidence or decision
+
+#### Scenario: Item 1 proves only the bounded contract
+- **WHEN** this change tests successor behavior
+- **THEN** it uses the existing disposable test-only action/record boundary and ships no production transition command, workflow graph, third confirmation stage, or receipt system
+
+### Requirement: OPERATE remains a no-frame result at either stage
+
+Either confirmation stage MAY conclude that the request uses an accepted
+capability without changing its contract. That conclusion SHALL state a brief
+visible rationale, preserve the capability's permission and safety contract,
+and create no development frame. No-action input remains distinct, and an
+overall operational request SHALL NOT hide a simultaneous pause, revocation,
+or development-contract change.
+
+#### Scenario: Mixed operation and revocation
+- **WHEN** an accepted operation is requested together with withdrawal of a development permission
+- **THEN** the operation follows its contract and the authority restriction is preserved before later development reliance
+
 ### Requirement: Complete canonical procedure and conditional consumers
 
 Select the complete canonical confirmation/routing procedure. Account for every original and new instruction unit. Retrieve the selected lifecycle skill and triggered shared standards before use; do not import every downstream document on every turn.

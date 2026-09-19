@@ -4,6 +4,87 @@ Provide one bounded, owner-readable runtime contract for assembling semantic age
 
 ## ADDED Requirements
 
+### Requirement: Stage 1 shows the exact accepted frame
+
+The ordinary Stage 1 view SHALL include the complete accepted semantic frame
+used as its inheritance candidate. It SHALL preserve every semantic value,
+restriction, condition, return, empty value, and provenance entry and SHALL NOT
+substitute a digest, generated paraphrase, summary record, footer
+reconstruction, or truncated authority. Stored mechanical metadata and repeated
+observation envelopes need not be default reading solely because they exist.
+
+#### Scenario: Complete restricted frame is retrieved
+- **WHEN** the accepted frame contains target, current action, negative scope restrictions, prospective conditions and provenance
+- **THEN** Stage 1 presents the exact stored `record.frame` in canonical order without a second semantic summary source
+
+### Requirement: Canonical rules and separate Markdown procedures drive assembly
+
+The action SHALL reference separate contained Markdown procedure sources for
+Stage 1 and Stage 2 and bounded canonical shared frame/routing rule units. Its
+finite YAML declaration SHALL select those sources and define the actual stage
+order. Each required unit SHALL occur once with source identity; missing,
+duplicate, unknown, or supported-but-wrong substitutions SHALL fail validation.
+Procedure YAML SHALL remain declarative and SHALL NOT provide expressions,
+loops, imports, executable content, or a general template language.
+
+#### Scenario: Declared stage order changes
+- **WHEN** a maintainer changes a valid finite stage ordering in the action declaration
+- **THEN** rendered output follows that order rather than a hard-coded packet layout
+
+#### Scenario: Required semantic unit is substituted
+- **WHEN** a supported but incorrect rule unit replaces a required frame or routing unit
+- **THEN** independent coverage validation rejects the action before a request is issued
+
+### Requirement: One issued reference binds semantic judgment
+
+Normal judgment input SHALL identify one opaque CLI-issued request reference
+and the required semantic choice, rationale, and section values. The runtime
+SHALL resolve the request within the current private binding and verify its
+stage/action, source revision, workspace/session binding, observations,
+qualification contract, rules, procedures, presentation, schemas, and exact
+preserved body. It SHALL NOT require the agent to retranscribe the mechanical
+descriptor, revision, paths, manifests, or digests. Foreign, unissued,
+tampered, stale, incompatible, or compare-and-swap-losing requests SHALL NOT
+overwrite accepted state.
+
+#### Scenario: One-reference submission is valid
+- **WHEN** the agent submits the issued request reference and a schema-valid semantic judgment while all bound context remains current
+- **THEN** the runtime resolves and verifies the mechanical context internally and processes the judgment once
+
+#### Scenario: Same reference carries a different payload
+- **WHEN** an accepted request reference is replayed with changed decision, rationale, or section content
+- **THEN** the runtime refuses to treat it as the exact historical retry and does not advance state
+
+### Requirement: Stage 2 assembles sections without duplicated mechanics
+
+For BUILD/CHANGE, Stage 2 SHALL require exactly one `retain`, `replace`, or
+`unresolved` decision for `target`, `currentAction`, and `authority`. Retain
+requires current applicability; replace supplies the complete section;
+consequential unresolved meaning prevents reliance. The runtime SHALL assemble
+the complete frame from the verified predecessor and decisions, derive scope
+and sequence from authority, preserve unchanged qualified projections/status,
+and request only genuinely non-derivable semantic compatibility or status
+changes. Omission SHALL NOT silently clear or retain meaning.
+
+#### Scenario: Changed projection is omitted
+- **WHEN** a semantic lifecycle/checkpoint projection must change but the required non-derivable judgment is absent
+- **THEN** the runtime returns an unresolved result rather than defaulting the projection
+
+### Requirement: Either confirmation stage may return no-frame OPERATE
+
+Stage 1 or Stage 2 MAY conclude that the request is ordinary use of an accepted
+capability. The result SHALL include a brief visible rationale and SHALL NOT
+create or advance an accepted development frame, snapshot, fake lifecycle gate,
+or synthetic audit event. A Stage 2 OPERATE branch SHALL NOT require three fake
+section decisions. The runtime SHALL avoid unnecessary development-only
+collection before this optional result where its existing dispatch boundary
+can do so safely. Operational permission and safety remain external inputs;
+the result grants nothing.
+
+#### Scenario: Stage 2 discovers a pure operation
+- **WHEN** deeper inspection establishes that the request uses an accepted capability without changing its contract
+- **THEN** the runtime returns a discriminated no-frame OPERATE result with rationale and preserves the accepted development record and snapshot unchanged
+
 The governed-work full-Governance fallback takes precedence while the affected
 mechanism is being changed or remains untrusted. Required CLI invocation,
 rendering and snapshot use below describe the trusted normal path; the fallback
@@ -29,8 +110,10 @@ Round-trip empty arrays, empty objects, null, quoted colons, escapes, Unicode an
 
 ### Requirement: Bind judgments to issued packets
 
-The runtime and its delivery workflow SHALL satisfy the following contract (ER-03):
-Resolve packet identity inside the current private session binding. Verify issued digest, schema, action/version, source revision, exact section identities and complete decision-bearing context, including procedure and schemas. Reject self-consistent but unissued or foreign packets.
+The runtime and its delivery workflow SHALL satisfy the one-issued-reference
+contract above (ER-03), resolving and verifying all mechanical packet identity
+inside the current private session binding and rejecting self-consistent but
+unissued or foreign requests.
 
 #### Scenario: ER-03 correction is verified
 - **WHEN** a caller submits a self-consistent descriptor for a file not issued to this session
@@ -112,15 +195,16 @@ Reconcile every task and AE1–AE5 with current scoped evidence; reopen unfinish
 ### Requirement: Packet transport is file-only and mechanically verified
 
 The runtime SHALL atomically store every complete Stage 2 instruction packet in
-the private bound session directory and SHALL return only a descriptor containing
-its safe path, encoded byte count, SHA-256 digest, ordered section manifest, and
-unique completion marker. Before accepting a judgment, it SHALL verify those
-properties against the stored file and bind the judgment to that packet digest
-and source revision. It SHALL NOT require the agent to decide whether command
-output was complete and SHALL NOT use a direct-output size threshold.
+the private bound session directory and SHALL issue one opaque request reference
+only after binding its safe path, encoded byte count, SHA-256 digest, ordered
+section manifest, unique completion marker, and complete mechanical context.
+Before accepting a judgment, it SHALL resolve and verify those properties
+internally. It SHALL NOT require the agent to retranscribe the descriptor,
+decide whether command output was complete, or satisfy a direct-output size
+threshold.
 
 #### Scenario: Stage 2 packet is read intact
-- **WHEN** requalification creates a complete packet and the agent submits a judgment naming its descriptor
+- **WHEN** requalification creates a complete packet and the agent submits a judgment naming its issued request reference
 - **THEN** the runtime verifies path, bytes, digest, manifest, marker, binding, and revision before semantic validation
 
 #### Scenario: Stage 2 packet file or descriptor differs
@@ -140,7 +224,9 @@ definition hashes, freshness metadata, dependencies, complete observation
 objects and integrity-only digests SHALL remain available through structured or
 technical verification material without interrupting the ordinary reasoning
 path. The agent SHALL compare the newest owner message, previous frame and
-displayed evidence and return exactly one decision: `inherit` or `requalify`.
+displayed evidence and return `inherit` or `requalify`, route an already-
+legitimate successor to its receiving entry contract, or conclude no-frame
+OPERATE when that classification is established.
 
 An `inherit` decision SHALL be bound to the accepted revision, compact-packet
 digest, current observation-set digest, and session binding, and SHALL require
@@ -159,8 +245,9 @@ work as newest-owner-message interpretation inside the already-established
 BUILD/CHANGE boundary, target determination, current-action determination,
 authority determination, whole-frame reconciliation, and submission. Each step
 SHALL identify and place the prior state, selected facts and exact canonical
-rule material it consumes. The action SHALL NOT reconsider ordinary OPERATE or
-no-action classification. Stage 2 SHALL require exactly one `retain`, `replace`,
+rule material it consumes. Stage 2 MAY return the discriminated no-frame
+OPERATE result but SHALL keep no-action questions and mixed consequential
+messages distinct. For BUILD/CHANGE, Stage 2 SHALL require exactly one `retain`, `replace`,
 or `unresolved` decision for every declared frame section. It SHALL copy a
 retained value only with a fresh applicability rationale, accept a replacement
 only when the complete section is valid, reject omitted or duplicate decisions,
@@ -201,8 +288,9 @@ MAY expose the compact structured equivalent for automation. Judgment input
 MAY remain compact JSON or exact flags where strict validation is useful.
 
 The no-change Stage 1 representation SHALL omit full Governance, complete
-schemas, raw complete observation envelopes, and repeated accepted records and SHALL
-not exceed the measured current managed-kernel size. Retry and recovery SHALL
+schemas, raw complete observation envelopes, and repeated mechanical record
+envelopes while always showing the complete semantic `record.frame`. Measured
+size is evidence, not a truncation limit. Retry and recovery SHALL
 identify byte-identical accepted material by revision and digest rather than
 repeat it in the agent-readable view. Structured and Markdown views SHALL agree
 on every value that can change the decision.
@@ -351,9 +439,9 @@ result store.
 
 ### Requirement: Complete packet content is action-owned, template-shaped, and file-backed
 
-Two inert Markdown templates, one for Stage 1 and one for Stage 2, SHALL own the
+Two inert Markdown procedure sources, one for Stage 1 and one for Stage 2, SHALL own the
 agent-facing task, objective, authority boundary, ordered procedure,
-action-specific fact guidance, stop conditions, supporting-material placement,
+stop conditions, supporting-material placement,
 and exact response instruction. They SHALL use only a finite runtime-known set
 of named insertion anchors and SHALL NOT support expressions, loops, arbitrary
 conditionals, executable Markdown or general-purpose templating.
@@ -361,9 +449,10 @@ conditionals, executable Markdown or general-purpose templating.
 The YAML action definition SHALL own template selection, finite anchor
 declarations, selected facts and fact-to-anchor mappings, selected canonical
 rules and rule-to-anchor mappings, schemas, decision modes, permitted effects,
-failure route and categorical automatic-requalification conditions. Neutral
-fact definitions SHALL remain reusable and SHALL NOT acquire action-specific
-target/action/authority meaning. Canonical rule text SHALL remain owned by its
+failure route and categorical automatic-requalification conditions. Fact
+definitions SHALL own their reusable labels, purposes/limitations, and finite
+presentation identities and SHALL NOT acquire competing action-specific
+target/action/authority formatting. Canonical rule text SHALL remain owned by its
 existing source, be inserted once at the first procedural step that uses it,
 and be referenced rather than duplicated when later steps also apply it.
 

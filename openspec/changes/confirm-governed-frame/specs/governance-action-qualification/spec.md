@@ -1,5 +1,37 @@
 ## ADDED Requirements
 
+### Requirement: Each fact owns one reusable presentation
+
+Each selected fact SHALL declare one reusable presentation contract alongside
+its definition, including an owner-readable label, decision purpose or
+limitation, and a registered finite presenter. Actions MAY select, order, and
+group facts but SHALL NOT maintain an alternate action-specific rendering that
+changes, omits, or relabels their declared meaning. Presentation SHALL preserve
+meaningful values, provenance, absence/unavailable/conflict/failure
+distinctions, multiline content, definition/freshness identity, and Git
+porcelain columns. Small scalar, table, and multiline presenters MAY be shared.
+
+#### Scenario: One fact is used by several consumers
+- **WHEN** Stage 1, Stage 2, and the disposable alternate action select the same observation
+- **THEN** each receives equivalent fact-owned content and limitations while choosing its own placement and grouping
+
+#### Scenario: Successful fact has failure policy metadata
+- **WHEN** a fact succeeds but its definition also declares how failure would be handled
+- **THEN** the presentation reports the successful value and does not mislabel it as failed
+
+### Requirement: Presentation participates in request identity
+
+Decision-bearing presentation source content or its reproducible exact identity
+SHALL be bound into the issued request. Replacing a procedure, rule, schema, or
+fact presentation after issue SHALL make the request stale even when collected
+values are unchanged. The implementation SHALL reuse finite source identities
+and existing qualification/context digests rather than introduce a generic
+dependency graph.
+
+#### Scenario: Fact presentation changes after issue
+- **WHEN** a selected fact's decision-bearing presentation changes before submission
+- **THEN** the earlier request is refused without changing accepted state
+
 ### Requirement: Make fact declarations enforceable
 
 The fact runtime SHALL implement this contract (ER-05): Use one finite per-fact registry binding collector, selector, projection, validator, provenance, failure and freshness/applicability handlers. Validate declarations against actual implementations and reject unknown or duplicate identities. Generate readable execution traces.

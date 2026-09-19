@@ -52,6 +52,48 @@ Change Review owner to record this correction if absent and then follow the
 existing Change Update route. No repeated owner confirmation is required for
 `Change Update -> Plan Review`.
 
+### HA-SIMPLIFY feedback crosswalk
+
+Every source item is accepted into the single correction unless explicitly
+marked preserved or deferred. `P/D/S/T/C` below mean proposal, design, delta
+specification, Task 21, and acceptance case C01–C32 respectively.
+
+| Source items | Disposition and owning correction |
+| --- | --- |
+| F01–F04 | Accept: exact stored frame and old/new fact display; P/D, runtime S, T21.5, C01–C04. |
+| F05–F09 | Accept: bounded inheritance, newest-message judgment, selective evidence and targeted diffs; D, work/runtime S, T21.2/21.5, C05–C09. |
+| F10–F12 | Accept: both-stage OPERATE, visible rationale, and no-action/mixed boundaries; P/D, work/runtime S, T21.8, C10–C12. |
+| F13–F16 | Accept: one canonical rule owner, separate procedures, fact-owned reusable presentation, and selective/coalesced collection; D, runtime/qualification/work S, T21.2–21.4, C13–C16. |
+| F17–F20 | Accept: one issued request, exact-payload retry/CAS, and section-level semantic assembly without duplicated mechanics; D, runtime S, T21.6–21.7, C17–C20. |
+| F21–F23 | Accept: permission restrictions remain normative and receiving entry never manufactures authority or advances on failure; D, work/runtime S, T21.7/21.9, C21–C23. |
+| F24–F26 | Preserve boundary: no production transition/receipt machinery; retain schema-plus-frame snapshot and truthful historical limits; D, work/runtime S, T21.9–21.10, C24–C26. |
+| F27–F32 | Accept: keep storage mechanics out of ordinary reasoning, include improvement targets, define authority/frame/projections completely, and state that facts never grant permission; D, work S, T21.2/21.7/21.11, C27/C30–C31. |
+| F33–F36 | Accept: preserve OpenSpec freshness and independent schema checks, avoid default full diffs, and normalize headings through shared presentation; D, qualification/runtime S, T21.3–21.4, C13–C16. |
+| F37–F45 | Accept: remove repeated bootstrap/host/stage/reconciliation walkthroughs, keep bounded triggered rules, put the procedure first, and assign one owner per responsibility; D, all three changed S, T21.2–21.3/21.11, C13/C27/C30. |
+| F46–F51 | Accept: show the semantic frame and relevant fact-owned observations, accept semantic rather than mechanical input, keep diagnostics supplemental, and use Markdown procedures with explicit core/supplemental separation; P/D, runtime/qualification S, T21.3–21.7/21.12, C01–C02/C14–C20/C29–C31. |
+| F52–F53 | Accept: human understandability is the primary outcome and all changes ship as one coordinated correction; P/D, T21.1–21.14, C29–C32. |
+| R01–R05 | Accept: exact frame, truthful snapshot history, one complete definition, field-judgment guidance, and no storage burden in ordinary agent tasks; D/S, T21.2/21.5/21.10–21.11, C01/C25–C27/C30–C31. |
+| R06–R08 | Accept: both stages may return OPERATE with a brief rationale; work/runtime S, T21.8, C10–C12. |
+| R09–R12 | Accept: bounded canonical rule extraction, separate Markdown procedures, explicit routing/successor judgment, and only decision-serving instruction units; D/S, T21.2–21.3, C13/C30–C31. |
+| R13–R15 | Accept: fact-owned presentation may be selected/placed but not reauthored by actions; qualification/runtime S, T21.4, C14–C16. |
+| R16–R18 | Accept/preserve: simpler inheritance, no default full diff, and all unamended earlier direction; D/S, T21.1–21.5, C07–C09/C30. |
+| H01–H04 | Preserve: certified frame input, no second router, exact frame/results, and YAML-driven finite assembly; P/D/S, T21.2–21.5, C01/C13/C22. |
+| H05–H08 | Preserve: narrowing/revocation, prospective authority/status separation, commit provenance limits, newest-input/recovery/no-footer parsing; D/S, T21.2/21.5/21.7/21.10, C07/C09/C18/C21/C25–C26. |
+| H09–H12 | Preserve: real agent/client/owner evidence, understandable source homes, referenceable generated inclusion, and one section-decision protocol; D/S, T21.2–21.7/21.12, C13–C20/C29–C31. |
+| H13–H16 | Preserve/defer: host hooks, Pi/native state, production transition, and receipts/general history stay outside Item 1; retain roadmap sequence and separate owner/maintainer docs; P/D, T21.9–21.12, C24/C27–C31. |
+| T01–T04 | Accept: action change is not automatic Stage 2; canonical/preauthorized successor needs no repeated permission; exact predecessor result and receiving preflight own entry; work S, T21.9, C22–C23. |
+| T05–T08 | Accept: predecessor cannot self-activate; reference path is Initiate-to-Plan Review; preserve constraints/returns; never copy broad write permission; D/work S, T21.9, C22–C24. |
+| T09–T12 | Accept/preserve: failure does not advance, qualification is not always an owner question, Item 1 proves only the bounded contract, and independent review/HA/direct-entry remain; D/work S, T21.9/21.14, C22–C24/C31. |
+
+The detailed D01–D36 decision list is implemented by the same mapping: D01–D08
+own frame/authority meaning; D09–D14 source and fact ownership; D15–D20 stage
+judgment and OPERATE; D21–D25 request/snapshot mechanics; D26–D30 successor
+entry; D31–D32 selective evidence; D33–D35 proof/HA/integrated correction; and
+D36 the unchanged roadmap sequence. No item is rejected. Hooks, Pi production,
+receipts, general workflow machinery, and the production successor transition
+are deliberately deferred because the accepted Item 1 boundary assigns them to
+later work, not because they are missing from this correction.
+
 ## Final simplification owner Feedback at `757d58f4` — Stage 2 disposition
 
 Source preservation: the owner supplied the external Stage 1 result together

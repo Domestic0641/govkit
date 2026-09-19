@@ -49,6 +49,44 @@ The canonical HA artifact remains planned at
 `evidence/ha-agent-journey.md`; it is not created during plan correction.
 HA1–HA3 remain pending.
 
+## HA-SIMPLIFY Change Update evidence — 2026-09-19
+
+Change Update revised the current proposal and design, added Tasks 21.1–21.14,
+amended the `agent-action-runtime`, `governance-action-qualification`, and
+`governed-work` deltas, and reviewed `governed-review` without changing its
+checkpoint/convergence contract. `skip_specs` remains false because exact-frame
+display, request input, OPERATE results, fact presentation, and successor entry
+are observable behavior changes.
+
+The changed deltas add complete requirements rather than incomplete
+`MODIFIED` replacements. Direct archive-applicability inspection through
+`openspec show confirm-governed-frame --json --deltas-only` found that the
+existing `governed-work` modified requirements and the unchanged
+`governed-review` modified requirement retain their earlier complete scenario
+sets; this correction adds separate requirements and changes no accepted-spec
+counterpart by omission. The prior/current classification is behavior-changing
+both before and after this correction.
+
+Proof disposition:
+
+- Preserved: private packet/file integrity, session isolation, selective source
+  invocation, CAS, exact retry mechanism, stale/wrong-binding refusal,
+  filesystem boundaries, snapshot YAML/blob association, invocation-scoped
+  safety, checkpoint immutability, and unaffected packaging mechanics.
+- Invalidated until Tasks 21 complete: CR20-01/CR20-02 claims about the final
+  agent-visible frame/fact display, procedure ownership and ordering, judgment
+  input shape, OPERATE coverage, instruction coverage, size comparisons, the
+  current HA journey, and any AE claim that depends on those surfaces.
+- Still unproved: agent semantic judgment (S), actual supported-client
+  placement (C), the test-only successor contract, and all owner acceptance
+  (H). HA1–HA3 remain pending.
+
+Fresh exact-version preflight passed with OpenSpec 1.8.0 and healthy Doctor.
+Strict validation passed. Apply discovery reports 136 tasks: 122 historical
+tasks complete and Tasks 21.1–21.14 pending. `git diff --check` passed. No
+runtime, roadmap, accepted specification, installed consumer, or HA journey was
+changed during planning.
+
 ## Completed Plan Review evidence and acceptance preview — 2026-09-14
 
 Reviewed planning checkpoint: 681ef5d390f568c53afc5733f905071e537555e6.

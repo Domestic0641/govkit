@@ -1,5 +1,103 @@
 # Plan Review
 
+## HA-SIMPLIFY corrected Plan Review — 2026-09-19
+
+**Practical result:** the corrected `confirm-governed-frame` plan is complete,
+coherent, and Apply-ready for Tasks 21.1–21.14. It returns no implementation or
+Human Acceptance authority. Change Execute may begin only under a separately
+applicable qualified grant; completed remediation must return to the originating
+Change Review, and HA1–HA3 remain owner decisions.
+
+### Preflight
+
+Entry provenance is the automatic return from the owner-authorized
+HA-SIMPLIFY Change Update. The review target is roadmap Item 1 on
+`change/confirm-governed-frame`; predecessor Change Review checkpoint
+`079cb5e8` is immutable. The Update working tree is clean and OpenSpec 1.8.0
+reports `spec-driven`, all four planning artifacts complete, four delta paths,
+and 136 tasks with Tasks 21.1–21.14 pending.
+
+Coverage is **bounded**. The owner changed protected interaction meaning, but
+the master handoff identifies every affected surface, preserved boundary,
+proof dependency, and deferred outcome. The correction changes the proposal,
+design, tasks, three delta specs, and current review/evidence records; it
+reviews and preserves the `governed-review` delta. Earlier proof is invalidated
+only where it depends on display, procedure ownership/order, fact formatting,
+judgment input, OPERATE coverage, successor handling, or the HA journey.
+
+Rigor is **Focused challenge**, context-integrated. The changes interact across
+instructions, runtime contracts, specifications, proof, and owner workflow,
+but the architecture, alternatives, exclusions, and later-item boundary are
+settled and the plan creates no irreversible production effect. No isolated
+reviewer or OpenSpec Explore was required.
+
+### Stage 1 challenge
+
+The plan preserves the confirmed objective: an understandable actual frame,
+reusable evidence, bounded judgment rules, focused procedures, and correct
+same-action/next-action handling. It does not treat fewer bytes as the outcome
+or remove mechanical safeguards. The canonical ownership map gives frame,
+routing, stage procedures, fact presentation, runtime binding, receiving entry,
+maintainer documentation, and review/Operations one owner each. Concrete paths,
+public judgment shapes, derivations, all fourteen fact presentations, module
+effects, migration duties, and the 32-case proof matrix are fixed.
+
+The first Preflight pass found that the fact and proof matrices were referenced
+but not detailed enough for Apply. Before a substantive baseline was fixed,
+Change Update added the full per-fact display/limitation table and C01–C32
+expected-result matrix and amended its safe working commit. Repeated Preflight
+found no remaining completeness defect.
+
+Tasks 21.1–21.14 are one integrated delivery sequence, not one commit or agent
+per feedback item. They remove active superseded assumptions while preserving
+historical completed tasks as evidence only where their assumptions survive.
+The Documentation Plan covers agent, owner, maintainer, generated-reference,
+kernel/skill, navigation, distribution, and installation consumers. The proof
+plan distinguishes mechanical, semantic-agent, client-observed, documentation,
+and human evidence and does not promote a fixture, schema pass, renderer call,
+or byte count into a stronger claim.
+
+Roadmap alignment passes. Item 1 proves the common frame contract and a
+disposable receiving-action fixture. The production Change Initiate-to-Plan
+Review transition, hooks, Pi production adapter, native state, receipts, and
+general orchestration remain later work. No roadmap edit is needed.
+
+### Delta archive applicability and validation
+
+`skip_specs` remains false. Direct inspection of the OpenSpec deltas found the
+new behavior in `agent-action-runtime`, `governance-action-qualification`, and
+`governed-work`. The existing complete `MODIFIED` requirement bodies in
+`governed-work` and the reviewed, unchanged `governed-review` delta retain all
+accepted scenarios; the correction uses complete separate additions rather
+than omission inside partial replacements. `openspec show --deltas-only` and
+strict validation agree.
+
+Fresh exact-version preflight resolved `@fission-ai/openspec@1.8.0` and healthy
+Doctor output. Strict validation and `git diff --check` passed. Apply discovery
+reports 122 historical tasks complete and the fourteen new delivery tasks
+pending. No implementation test or client/HA claim is made by this planning
+review.
+
+### Stage 2 disposition and acceptance preview
+
+No new finding remains. The plan is stable and Apply-ready. AE1–AE5 must be
+reconciled during delivery: retain unaffected safety/storage/concurrency proof,
+replace the invalidated instruction/rendering/input/continuation/journey proof,
+and leave missing agent/client observations explicit. C01–C32 provide complete
+expected outcomes and proportional methods. HA1–HA3 remain pending against the
+regenerated real journey; Plan Review previews them but does not record owner
+acceptance.
+
+The same-context rewrite pass simplified the current proposal/design, this
+assessment, and the Plan Review handoff while retaining every scope boundary,
+permission limit, failure condition, evidence distinction, deferred outcome,
+and lifecycle return. No unresolved protected meaning remains.
+
+**Plan Review result:** stable and Apply-ready at the final amended Update/Plan
+Review checkpoint. Next eligible action is Change Execute only after applicable
+qualified implementation authority. Stable review itself supplies neither that
+authority nor Human Acceptance.
+
 ## Final minimum-sufficiency Change Update return — 2026-09-15
 
 Entry provenance: automatic return from owner-authorized Change Update after

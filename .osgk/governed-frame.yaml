@@ -1,20 +1,16 @@
 frame:
   authority:
-    authorizedEffect: "exact-correction"
-    authorizedSequence:
-      - action: "change-update"
-        retainedGate: false
-      - action: "plan-review"
-        retainedGate: true
+    authorizedEffect: "read-only"
+    authorizedSequence: []
     provenance:
       - "owner Direction and detailed master handoff dated 2026-09-19"
       - "HA-SIMPLIFY Change Review Stage 2 disposition"
+      - "automatic stable HA-SIMPLIFY Plan Review"
     scope:
-      - "record the HA-SIMPLIFY disposition and correct the existing confirm-governed-frame plan"
-      - "return the corrected plan automatically to Plan Review"
+      - "report the stable reviewed confirm-governed-frame plan"
       - "no implementation, Human Acceptance, roadmap mutation, publication, or deferred transition work"
   currentAction:
-    id: "change-review"
+    id: "plan-review"
     status: "complete"
   schema: "osgk-governed-frame/v2"
   target:

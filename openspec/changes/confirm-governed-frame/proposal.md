@@ -1,4 +1,59 @@
-## Why
+## Current consolidated correction — 2026-09-19
+
+### Why
+
+The delivered confirmation path is mechanically careful but still makes an
+agent and maintainer reconstruct meaning from duplicated qualification prose,
+packet-shaped output, action-specific fact formatting, and retranscribed
+mechanical metadata. The correction makes the actual accepted frame,
+decision-bearing evidence, and authority reasoning understandable without
+weakening binding, safety, review, or acceptance controls. Readability—not a
+smaller byte count by itself—is the owner-facing outcome.
+
+### What Changes
+
+- Keep the v2 semantic frame as `schema`, `target`, `currentAction`, and
+  `authority`, and show the complete stored `record.frame`; add no summary
+  object or digest-only substitute.
+- Extract bounded shared frame-definition/applicability and contextual-routing
+  rules into `.openspec-kit/standards/governed-frame.md` and
+  `.openspec-kit/standards/governed-routing.md`. Governance and the managed
+  kernel point to those owners and retain a direct safe-source route.
+- Replace the inline/duplicated confirmation procedure with separate
+  `.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md` and
+  `confirm-frame-stage-2.md` sources. The finite action YAML selects those
+  procedures, facts, rules, and actual stage order; it remains declarative.
+- Give each of the fourteen current facts one reusable, fact-owned presentation
+  contract. Actions may select, order, and group facts but may not maintain a
+  competing semantic overlay.
+- Replace normal descriptor/revision/digest retranscription with one opaque
+  CLI-issued request reference plus semantic rationale and section decisions.
+  The runtime continues to bind and verify revision, session/worktree,
+  observations, rules, procedures, schemas, presentation, integrity, stale
+  requests, exact retries, and compare-and-swap updates.
+- Permit either confirmation stage to conclude OPERATE with a brief rationale
+  and no development-frame or snapshot update. No-action questions and mixed
+  permission-changing messages remain distinct.
+- Distinguish same-action inheritance, expected receiving-action successor
+  entry, and full requalification. A receiving action consumes the predecessor
+  frame and exact completion result, applies its distinct gate, and only then
+  creates the successor frame; the predecessor never self-activates it.
+- Preserve the observation baseline, selective collection, invocation-scoped
+  safety, the transitional schema-plus-frame snapshot, historical-recovery
+  limits, independent review, HA1–HA3, and the four-item roadmap sequence.
+- Regenerate one chronological owner journey from delivered sources and real
+  commands. Keep Generated, Diagnostic, Client-observed, and Owner-accepted
+  evidence distinct.
+
+This remains roadmap Item 1 and changes behavior contracts, so `skip_specs`
+remains false. It does not deliver hooks, Pi production support, receipts, a
+workflow engine, a production Change Initiate-to-Plan Review transition, or
+accepted-spec synchronization. Tasks 21.1–21.14 supersede the affected claims
+in completed Tasks 19–20; those earlier checks remain historical evidence only
+where their assumptions are unchanged. Implementation starts only after stable
+Plan Review and applicable execution authority.
+
+## Historical plan rationale
 
 Governed agents repeatedly reconstruct the same target, authority, relationships,
 and next-action context from prose. The CLI agent-actions roadmap therefore starts
@@ -20,7 +75,7 @@ checkpoint, and hand the complete plan automatically to Plan Review by replying
 and lifecycle stop. That confirmation authorizes planning only and grants no
 implementation or later-item authority.
 
-## What Changes
+### Earlier delivery scope (historical; superseded where the current correction differs)
 
 The XCR-01–XCR-11 external return at delivery checkpoint `7f682820` shows that
 several already-required contracts remain unfinished. The owner authorizes this
