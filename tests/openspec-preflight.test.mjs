@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdtemp as makeTemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { delimiter, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test, { after } from 'node:test';
 
@@ -16,6 +16,11 @@ import { resolveExecutable, run, serializeWindowsCommand } from '../.openspec-ki
 
 const script = resolve('.openspec-kit/bin/openspec-preflight.mjs');
 const realConfig = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
+
+// Keep this suite hermetic: the Paseo placement gate must not depend on the host
+// that happens to run the tests. New Paseo cases supply their evidence explicitly.
+delete process.env.PASEO_AGENT_ID;
+delete process.env.PASEO_AGENT_CWD;
 
 test('Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launcher', async () => {
   const attempts = [];
@@ -325,6 +330,91 @@ test('executable identity drift during preflight fails with complete facts', asy
   assert.notEqual(failure.before, failure.after);
 });
 
+test('Paseo evidence with the admitted placement continues and reports the probe', async () => {
+  const fixture = await createPaseoFixture();
+  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
+  assert.equal(result.status, 0, result.stderr);
+  const admission = JSON.parse(result.stdout);
+  assert.equal(admission.paseo.probe.outcome, 'paseo-active');
+  assert.equal(admission.paseo.placement.outcome, 'admitted-here');
+  assert.equal(admission.paseo.observed.localCheckout, false);
+});
+
+test('Paseo-hosted change mutation in the Local checkout stops with the exact correction', async () => {
+  const fixture = await createPaseoFixture();
+  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.probe.outcome, 'paseo-active');
+  assert.equal(failure.observed.localCheckout, true);
+  assert.equal(failure.placement.outcome, 'replacement-started');
+  assert.equal(failure.placement.cwd, fixture.worktree);
+});
+
+test('an unavailable qualified checkpoint preserves state instead of admitting Local', async () => {
+  const fixture = await createPaseoFixture({ branch: false });
+  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.placement.outcome, 'blocked');
+  assert.equal(failure.placement.reason, 'local-checkout-mutation-refused');
+  assert.equal(failure.observed.checkpoint, null);
+});
+
+test('a mismatched checkpoint is stopped instead of admitted', async () => {
+  const fixture = await createPaseoFixture();
+  gitRun(fixture.worktree, ['checkout', '--detach']);
+  await writeFile(join(fixture.root, 'base.txt'), 'advanced\n');
+  gitRun(fixture.root, ['add', 'base.txt']);
+  gitRun(fixture.root, ['commit', '-m', 'advance']);
+  gitRun(fixture.root, ['update-ref', 'refs/heads/change/x', gitRun(fixture.root, ['rev-parse', 'HEAD'])]);
+  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.placement.outcome, 'workspace-created');
+  assert.equal(failure.placement.operation, 'checkout-branch');
+  assert.notEqual(failure.observed.head, failure.observed.checkpoint);
+});
+
+test('Paseo-hosted bootstrap stops from the Local checkout before the scaffold', async () => {
+  const fixture = await createPaseoFixture();
+  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x', bootstrap: true });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.observed.localCheckout, true);
+  await assert.rejects(readFile(join(fixture.root, 'scaffold-name')), { code: 'ENOENT' });
+});
+
+test('Paseo-hosted bootstrap continues from the qualified workspace', async () => {
+  const fixture = await createPaseoFixture();
+  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x', bootstrap: true });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).paseo.placement.outcome, 'admitted-here');
+});
+
+test('a not-paseo probe continues without requiring a Paseo placement', async () => {
+  const fixture = await createPaseoFixture();
+  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x', env: { PASEO_AGENT_ID: '', PASEO_AGENT_CWD: '' } });
+  assert.equal(result.status, 0, result.stderr);
+  const admission = JSON.parse(result.stdout);
+  assert.equal(admission.paseo.probe.outcome, 'not-paseo');
+  assert.equal('placement' in admission.paseo, false);
+});
+
+test('present but unusable Paseo evidence stops before mutation', async () => {
+  const fixture = await createPaseoFixture();
+  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x', env: { PASEO_AGENT_CWD: '/different-directory' } });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.probe.outcome, 'paseo-present-unusable');
+  assert.equal(failure.placement.outcome, 'blocked');
+});
+
 async function createFixture(version, options = {}) {
   const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
   await mkdir(join(root, 'bin'), { recursive: true });
@@ -334,21 +424,22 @@ async function createFixture(version, options = {}) {
   const program = `#!/usr/bin/env node
 const args = process.argv.slice(2); const command = args[0];
 const fs = require('node:fs');
+const fixtureRoot = process.env.OSGK_FIXTURE_ROOT || ${JSON.stringify(root)};
 ${options.callLog ? `if (args[1] !== '--help' && command !== '--version') fs.appendFileSync(${JSON.stringify(options.callLog)}, command + '\\n');` : ''}
 if (args[0] === '--version') { console.log(${JSON.stringify(version)}); process.exit(0); }
 const commands = ${JSON.stringify(realConfig.commands)};
 if (args[1] === '--help') { if (command === ${JSON.stringify(options.missingCommand ?? '')}) { console.log('Usage: openspec'); } else { console.log('Usage: openspec ' + command); } process.exit(0); }
 if (command === 'new' && args[1] === 'change') {
   if (!/^[a-z][a-z0-9-]*$/.test(args[2] ?? '')) { console.error('invalid change name'); process.exit(2); }
-  fs.writeFileSync(${JSON.stringify(join(root, 'scaffold-name'))}, args[2]); console.log('scaffolded'); process.exit(0);
+  fs.writeFileSync(require('node:path').join(fixtureRoot, 'scaffold-name'), args[2]); console.log('scaffolded'); process.exit(0);
 }
 if (command === ${JSON.stringify(options.failingCommand ?? '')}) { console.error('probe failed'); process.exit(2); }
 if (command === ${JSON.stringify(options.invalidJsonCommand ?? '')}) { console.log('{'); process.exit(0); }
 const values = {
- status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:${options.incompleteStatusRoot ? "{}" : `{path:${JSON.stringify(root)},source:'nearest'}`}},
+ status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:${options.incompleteStatusRoot ? "{}" : `{path:fixtureRoot,source:'nearest'}`}},
  instructions:{changeName:'x',schemaName:'spec-driven',contextFiles:{},progress:{},tasks:[],state:'ready',instruction:'x',root:{}},
- show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${JSON.stringify(options.doctorRoot ?? root)},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${options.wrongTypeContract === 'doctor' ? '{}' : JSON.stringify(options.doctorStatus ?? [])}}`},
- context:{root:{path:${JSON.stringify(options.contextRoot ?? root)},role:'openspec_root'},status:[]},
+ show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${options.doctorRoot ? JSON.stringify(options.doctorRoot) : 'fixtureRoot'},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${options.wrongTypeContract === 'doctor' ? '{}' : JSON.stringify(options.doctorStatus ?? [])}}`},
+ context:{root:{path:${options.contextRoot ? JSON.stringify(options.contextRoot) : 'fixtureRoot'},role:'openspec_root'},status:[]},
  list:${options.malformedContract === 'list' ? '{}' : options.wrongTypeContract === 'list' ? '{changes:{}}' : `{changes:${JSON.stringify((options.existingChange ? [{ name: options.existingChange }] : []))}}`},
  schemas:${options.wrongTypeContract === 'schemas' ? '{}' : `[{name:'spec-driven',artifacts:${options.wrongTypeContract === 'schema-artifacts' ? '{}' : "['proposal','specs','design','tasks']"},source:${JSON.stringify(options.schemaSource ?? 'package')}}]`},
  templates:{proposal:${options.wrongTypeContract === 'templates' ? '[]' : `{path:'proposal.md',source:${JSON.stringify(options.templateSource ?? 'package')}}`},specs:{path:'spec.md',source:${JSON.stringify(options.templateSource ?? 'package')}},design:{path:'design.md',source:${JSON.stringify(options.templateSource ?? 'package')}},tasks:{path:'tasks.md',source:${JSON.stringify(options.templateSource ?? 'package')}}}
@@ -394,6 +485,51 @@ function invokeBootstrap(root, options = {}) {
   const schema = options.schema === false ? [] : ['--schema', 'spec-driven'];
   const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
   return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', executable], { encoding: 'utf8' });
+}
+
+const gitRun = (cwd, args) => {
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.trim();
+};
+
+async function createPaseoFixture({ branch = true, change = 'x' } = {}) {
+  const root = await createFixture('1.8.0');
+  gitRun(root, ['config', 'user.email', 'fixture@example.test']);
+  gitRun(root, ['config', 'user.name', 'Fixture']);
+  await writeFile(join(root, 'base.txt'), 'base\n');
+  gitRun(root, ['add', '-A']);
+  gitRun(root, ['commit', '-m', 'base']);
+  gitRun(root, ['branch', '-M', 'main']);
+  let worktree = null;
+  const workspaces = [{ workspaceId: 'wks_local', project: 'fixture', name: 'Local', isolation: 'local', cwd: root }];
+  if (branch) {
+    worktree = `${root}-wt`;
+    tempRoots.add(worktree);
+    gitRun(root, ['worktree', 'add', '-b', `change/${change}`, worktree, 'main']);
+    workspaces.push({ workspaceId: 'wks_change', project: 'fixture', name: 'Change', isolation: 'worktree', cwd: worktree });
+  }
+  await writeFile(join(root, 'bin', 'paseo'), `#!/usr/bin/env node
+const args = process.argv.slice(2);
+if (args[0] === 'workspace' && args[1] === 'ls') { process.stdout.write(JSON.stringify(${JSON.stringify(workspaces)})); process.exit(0); }
+if (args[0] === '--version') { console.log('0.8.0'); process.exit(0); }
+console.log('{}'); process.exit(0);
+`, { mode: 0o755 });
+  return { root, worktree, workspaces, change };
+}
+
+function invokePaseo(fixture, { cwd = fixture.root, change = fixture.change ?? 'x', bootstrap = false, env: overrides = {} } = {}) {
+  const executable = process.platform === 'win32' ? join(fixture.root, 'bin', 'openspec', 'openspec.cmd') : join(fixture.root, 'bin', 'openspec');
+  const args = [script, '--root', cwd, '--change', change, ...(bootstrap ? ['--bootstrap', '--schema', 'spec-driven'] : []), '--executable', executable];
+  const env = {
+    ...process.env,
+    PATH: `${join(fixture.root, 'bin')}${delimiter}${process.env.PATH ?? ''}`,
+    OSGK_FIXTURE_ROOT: cwd,
+    PASEO_AGENT_ID: 'agent-fixture',
+    PASEO_AGENT_CWD: cwd,
+    ...overrides,
+  };
+  return spawnSync(process.execPath, args, { encoding: 'utf8', cwd, env });
 }
 
 function assertFailure(result, code, options = {}) {

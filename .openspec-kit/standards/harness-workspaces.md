@@ -47,7 +47,8 @@ fresh-session handoff rather than implying transparent continuation.
 
 #### Paseo workspace admission
 
-Apply this rule only when Paseo is the active outer harness. Native Codex and
+Apply this rule before change-relative mutation. First probe applicability;
+apply admission only when the probe reports Paseo evidence. Native Codex and
 Pi operation keeps its existing adapter and needs no Paseo installation,
 workspace, replacement session, or archive.
 
@@ -128,6 +129,63 @@ Git mechanics, and lifecycle consequence.
 A project may use `paseo.json` for non-secret setup,
 teardown, scripts, or services. Paseo archive or teardown runs only when OSGK's
 integration, cleanup, and recovery guards permit it.
+
+#### Refuse Local change mutation
+
+The admission decision never admits a change mutation requested from the
+current matching repository Local checkout. Instead it returns the placement
+correction onto the same branch and checkpoint:
+
+- the exact existing Paseo-owned workspace, when one exists;
+- workspace creation with existing-branch semantics, when that workspace is
+  absent and the established branch and required checkpoint are available; or
+- a blocking result that preserves state, when they are not.
+
+Admission does not admit the Local workspace and does not shift routine
+placement back to the owner.
+
+#### Detect applicability and stop unplaced mutation
+
+Run the admission command's fail-safe probe (`paseo-workspace-admission.mjs
+--probe`) before change-relative mutation. The probe reads the Paseo harness
+environment (`PASEO_AGENT_ID`, `PASEO_AGENT_CWD`) and resolves a `paseo`
+executable on `PATH`. It never invokes Paseo, needs no caller-supplied client,
+provider, change, or checkpoint input, changes no state, and always exits `0`.
+It returns exactly `not-paseo`, `paseo-active`, or `paseo-present-unusable`
+with the fields and reason behind the outcome.
+
+No Paseo evidence returns the fail-safe `not-paseo`, so a native run is never
+stopped. Present but inconsistent evidence, such as a `PASEO_AGENT_CWD` that
+disagrees with the working directory, returns `paseo-present-unusable`; the gate
+then stops rather than mutating. Inherited or stale evidence is handled
+conservatively for the same reason: present evidence makes the gate apply.
+
+The probe fields were observed on one Linux Paseo-hosted Pi session at CLI
+`0.8.0`. The bounded real-use observation must confirm them for the supported
+journey; treat that one-host observation as a limitation rather than a
+guarantee.
+
+#### Gate preflight on the admitted placement
+
+Ordinary existing-change preflight and bootstrap admission report the probe
+outcome. When the probe reports Paseo evidence, preflight requires the admitted
+placement for the exact change, branch, checkpoint, and workspace: the run's
+current workspace is the one Paseo-owned workspace holding
+`change/<change-name>` at the qualified checkpoint. Preflight stops before the
+governed OpenSpec mutation when the placement does not hold, including when:
+
+- the current workspace is the repository Local checkout holding the change
+  branch;
+- the branch or checkpoint differs from the qualified identity; or
+- the qualified branch or checkpoint is unavailable.
+
+When one qualified workspace exists, preflight reports it as the exact
+correction instead of asking the owner to reconstruct placement. Bootstrap
+applies the same requirement to the proposed `change/<change-name>` branch
+before the scaffold. The gate proves the admitted placement; it does not
+require or persist a record that the admission command ran, adds no required
+preflight argument, and invokes no Paseo mutating operation. A `not-paseo`
+result continues unchanged.
 
 ## Configure only what improves the project
 

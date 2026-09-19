@@ -55,8 +55,9 @@ come from their own fields.
 ### When Paseo manages the workspace
 
 OSGK keeps Paseo's Local workspace on the default branch and gives each change
-one managed workspace. Native Codex and Pi workflows are unchanged when Paseo
-is not in use.
+one managed workspace. Change mutation requested from the Local checkout is
+refused and corrected to that workspace. Native Codex and Pi workflows are
+unchanged when Paseo is not in use.
 
 #### What OSGK checks
 
@@ -104,7 +105,19 @@ workspace steps and reports a specific recovery action if one fails. Paseo
 
 #### Machine-readable admission
 
-The agent can collect the admission facts with:
+First detect whether Paseo is in use with the fail-safe probe:
+
+```sh
+node .openspec-kit/bin/paseo-workspace-admission.mjs --probe
+```
+
+The probe needs no Paseo executable, takes no client, provider, change, or
+checkpoint input, changes no state, and always exits `0`. It returns
+`not-paseo`, `paseo-active`, or `paseo-present-unusable` with the observed
+fields and reason behind the outcome. `not-paseo` means the native route
+applies and no Paseo placement is required.
+
+When Paseo is in use, collect the admission facts with:
 
 ```sh
 node .openspec-kit/bin/paseo-workspace-admission.mjs \
@@ -114,7 +127,15 @@ node .openspec-kit/bin/paseo-workspace-admission.mjs \
 ```
 
 The result includes one outcome and the facts behind it. A blocked result is a
-stop with a recovery action. Version differences appear as warnings.
+stop with a recovery action. Version differences appear as warnings. Change
+mutation requested from the Local checkout is never admitted; admission returns
+the placement correction for the same branch and checkpoint instead.
+
+Ordinary preflight reports the same probe outcome and stops Paseo-hosted
+change mutation that is not in the one admitted workspace on
+`change/<change-name>` at the qualified checkpoint. A stopped run reports the
+observed placement and, when one qualified Paseo-owned workspace exists, that
+exact workspace as the correction.
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.

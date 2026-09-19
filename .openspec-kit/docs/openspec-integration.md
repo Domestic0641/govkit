@@ -51,6 +51,14 @@ OpenSpec mutation, even in the same agent run. Because generated workflows
 intentionally retain the bare command, the check proves identity within
 preflight but does not bind one executable continuously between checks.
 
+Ordinary and bootstrap admission also report the fail-safe Paseo applicability
+probe. When the probe reports Paseo evidence, preflight stops change mutation
+that is not in the one admitted workspace for the change before the governed
+OpenSpec mutation, and reports the exact placement correction when one
+qualified Paseo-owned workspace exists. When the probe reports `not-paseo`,
+preflight continues unchanged. The canonical rule is in
+[Harness workspace adapters](../standards/harness-workspaces.md#paseo-workspace-admission).
+
 The global prerequisite is shared by every repository on the same `PATH`.
 This kit does not yet provide per-project OpenSpec runtimes. If repositories
 need incompatible versions, stop and resolve that machine-level constraint

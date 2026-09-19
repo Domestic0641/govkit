@@ -5,6 +5,7 @@ import { delimiter, dirname, join, resolve, win32 } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { evaluatePaseoPlacement, probePaseoApplicability, resolveRepositoryRoot } from '../lib/paseo-workspace-admission.mjs';
 
 let failureContext = {};
 let projectRoot;
@@ -82,6 +83,8 @@ async function main() {
     }
   }
 
+  const paseo = paseoAdmission({ change, bootstrap: Boolean(args.bootstrap) });
+
   const after = await realpath(await resolveExecutable(args.executable ?? 'openspec'));
   if (after !== before) fail('executable_changed', { failedContract: 'executable.identity', before, after });
   const identity = await packageIdentity(before);
@@ -97,7 +100,8 @@ async function main() {
     templates: Object.fromEntries(schema.artifacts.map(artifact => [artifact, templates[artifact]])),
     changeDependentChecks: args.bootstrap
       ? { status: 'skipped: target change does not yet exist', instructionsApply: 'skipped: target change does not yet exist', instructionsArchive: 'skipped: target change does not yet exist' }
-      : { status: 'passed', instructionsApply: 'passed', instructionsArchive: 'passed' }
+      : { status: 'passed', instructionsApply: 'passed', instructionsArchive: 'passed' },
+    paseo
   });
   } catch (error) {
     if (error?.osgkReported) process.exitCode = 1;
@@ -295,6 +299,91 @@ function requireType(value, path, expected, contract, reportedPath = path) {
 
 function assertSemver(value, label) {
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(value)) fail('invalid_version', { label, value });
+}
+
+function tryRun(command, commandArgs, cwd = projectRoot) {
+  const result = spawnSync(command, commandArgs, { cwd, encoding: 'utf8', env: process.env });
+  if (result.error || result.status !== 0 || typeof result.stdout !== 'string') return null;
+  return result.stdout;
+}
+
+function workspaceCheckout(cwd) {
+  if (!cwd) return null;
+  const root = tryRun('git', ['-C', cwd, 'rev-parse', '--show-toplevel']);
+  if (root === null) return null;
+  const trimmedRoot = root.trim();
+  const commonRaw = tryRun('git', ['-C', cwd, 'rev-parse', '--git-common-dir']);
+  if (commonRaw === null) return null;
+  const commonDir = resolve(trimmedRoot, commonRaw.trim());
+  const branchOutput = tryRun('git', ['-C', cwd, 'symbolic-ref', '--quiet', '--short', 'HEAD']);
+  const checkpointOutput = tryRun('git', ['-C', cwd, 'rev-parse', 'HEAD']);
+  return {
+    root: trimmedRoot,
+    commonDir,
+    repositoryRoot: resolveRepositoryRoot({ root: trimmedRoot, commonDir }),
+    branch: branchOutput === null ? null : branchOutput.trim(),
+    checkpoint: checkpointOutput === null ? null : checkpointOutput.trim(),
+  };
+}
+
+function paseoAdmission({ change, bootstrap }) {
+  const probe = probePaseoApplicability({ env: process.env, cwd: process.cwd() });
+  if (probe.outcome === 'not-paseo') return { probe };
+  if (probe.outcome === 'paseo-present-unusable') {
+    fail('paseo_placement_missing', { failedContract: 'paseo.placement', probe, placement: { outcome: 'blocked', reason: 'paseo-present-unusable' } });
+  }
+  const expectedBranch = `change/${change}`;
+  const localBranch = tryRun('git', ['rev-parse', '--verify', '--quiet', `refs/heads/${expectedBranch}`]);
+  const remoteBranch = localBranch === null ? tryRun('git', ['rev-parse', '--verify', '--quiet', `refs/remotes/origin/${expectedBranch}`]) : null;
+  const checkpoint = (localBranch ?? remoteBranch ?? '').trim() || null;
+  const root = (tryRun('git', ['rev-parse', '--show-toplevel']) ?? '').trim() || null;
+  const commonRaw = (tryRun('git', ['rev-parse', '--git-common-dir']) ?? '').trim() || null;
+  const commonDir = root && commonRaw ? resolve(root, commonRaw) : null;
+  const repositoryRoot = root && commonDir ? resolveRepositoryRoot({ root, commonDir }) : null;
+  const localCheckout = Boolean(root && repositoryRoot && resolve(root) === resolve(repositoryRoot));
+  const observed = {
+    expectedBranch,
+    checkpoint,
+    branch: ((tryRun('git', ['symbolic-ref', '--quiet', '--short', 'HEAD']) ?? '').trim()) || null,
+    head: ((tryRun('git', ['rev-parse', 'HEAD']) ?? '').trim()) || null,
+    root,
+    localCheckout,
+  };
+  let workspaces = [];
+  let workspaceFactsError = null;
+  const raw = tryRun('paseo', ['workspace', 'ls', '--json']);
+  if (raw === null) workspaceFactsError = 'paseo workspace facts were unavailable';
+  else { try { workspaces = JSON.parse(raw); } catch { workspaceFactsError = 'paseo workspace facts were malformed'; workspaces = []; } }
+  const currentWorkspace = workspaces.find(workspace => root && resolve(workspace.cwd ?? '') === resolve(root));
+  const currentOwned = Boolean(currentWorkspace && currentWorkspace.isolation !== 'local');
+  const candidates = workspaces.filter(workspace => {
+    if (workspace.isolation === 'local') return false;
+    const facts = workspaceCheckout(workspace.cwd);
+    return Boolean(facts && repositoryRoot && resolve(facts.repositoryRoot) === resolve(repositoryRoot)
+      && facts.branch === expectedBranch && (!checkpoint || facts.checkpoint === checkpoint));
+  });
+  const currentCandidate = candidates.find(workspace => root && resolve(workspace.cwd ?? '') === resolve(root));
+  const workspace = {
+    matches: candidates.length === 1,
+    matchCount: candidates.length,
+    current: Boolean(currentCandidate) && candidates.length === 1,
+    id: candidates.length === 1 ? candidates[0].workspaceId : undefined,
+    cwd: candidates.length === 1 ? candidates[0].cwd : undefined,
+    local: currentWorkspace ? currentWorkspace.isolation === 'local' : localCheckout,
+  };
+  const repository = {
+    root: repositoryRoot,
+    commonDir,
+    branch: expectedBranch,
+    checkpoint,
+    establishedBranch: checkpoint !== null,
+    checkpointAvailable: checkpoint !== null,
+    localCheckout: localCheckout || workspace.local,
+  };
+  const placement = evaluatePaseoPlacement({ changeMutation: true, initiation: bootstrap, repository, workspace });
+  const report = { probe, placement, observed, workspaceFactsError, currentOwned };
+  if (placement.outcome !== 'admitted-here') fail('paseo_placement_missing', { failedContract: 'paseo.placement', ...report });
+  return report;
 }
 
 async function packageIdentity(executable) {

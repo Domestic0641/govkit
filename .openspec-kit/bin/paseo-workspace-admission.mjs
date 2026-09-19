@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, resolve } from 'node:path';
-import { decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
+import { decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
 
 const inputIndex = process.argv.indexOf('--input');
 const has = name => process.argv.includes(name);
@@ -37,20 +37,25 @@ function inspectCheckout(cwd) {
 
 function liveInput() {
   const cwd = resolve(process.cwd());
+  const applicability = probePaseoApplicability({ env: process.env, cwd });
+  const change = value('--change');
+  const changeMutation = value('--intent') !== 'read-only';
+  if (applicability.outcome === 'not-paseo') {
+    return { applicability, paseoActive: false, changeMutation, repository: {}, workspace: {} };
+  }
   const caller = inspectCheckout(cwd);
   const status = json('paseo', ['status', '--json']);
   const projects = json('paseo', ['project', 'ls', '--json']);
   const workspaces = json('paseo', ['workspace', 'ls', '--json']);
   const agents = json('paseo', ['ls', '--all', '--global', '--json']);
   const project = projects.find(candidate => resolve(candidate.path) === resolve(caller.repositoryRoot));
-  const change = value('--change');
   const expectedBranch = value('--branch') ?? (change ? `change/${change}` : caller.branch);
   const expectedCheckpoint = value('--checkpoint');
   const inspected = workspaces.map(workspace => {
     try { return { ...workspace, git: inspectCheckout(workspace.cwd) }; }
     catch (error) { return { ...workspace, inspectionError: error.message }; }
   });
-  const candidates = inspected.filter(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && (!expectedCheckpoint || workspace.git.checkpoint === expectedCheckpoint));
+  const candidates = inspected.filter(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && (!expectedCheckpoint || workspace.git.checkpoint === expectedCheckpoint) && (!changeMutation || workspace.isolation !== 'local'));
   const destination = candidates.length === 1 ? candidates[0] : null;
   const provider = value('--provider');
   const providerModel = value('--provider-model');
@@ -68,12 +73,12 @@ function liveInput() {
   const published = git(caller.repositoryRoot, ['for-each-ref', '--format=%(refname)', '--contains', checkpoint, 'refs/remotes'], { allowFailure: true }).length > 0;
   const openspec = change && value('--phase') !== 'initiation' ? json('openspec', ['status', '--change', change, '--json']) : null;
   return {
-    paseoActive: true, compatibility, compatibilityWarnings: qualification.warnings, capabilities: qualification.capabilities, provider, providerModel,
-    providerQualification: qualification.provider, changeMutation: value('--intent') !== 'read-only', initiation: value('--phase') === 'initiation',
+    applicability, paseoActive: true, compatibility, compatibilityWarnings: qualification.warnings, capabilities: qualification.capabilities, provider, providerModel,
+    providerQualification: qualification.provider, changeMutation, initiation: value('--phase') === 'initiation',
     repository: {
       root: caller.repositoryRoot, commonDir: caller.commonDir, branch: expectedBranch, checkpoint,
       establishedBranch, checkpointAvailable,
-      published, localCheckout: inspected.some(workspace => resolve(workspace.cwd) === cwd && workspace.isolation === 'local'),
+      published, localCheckout: resolve(caller.root) === resolve(caller.repositoryRoot) || inspected.some(workspace => resolve(workspace.cwd) === cwd && workspace.isolation === 'local'),
       dirty: destination?.git?.dirty ?? caller.dirty,
       divergent: Boolean(destination && expectedCheckpoint && destination.git.checkpoint !== expectedCheckpoint),
       gitOperation: destination?.git?.gitOperation ?? caller.gitOperation,
@@ -144,7 +149,11 @@ function applyDecision(input, decision) {
   return { operation, workspaceId, agentId: agent.id, verified: { workspaceId: workspace.workspaceId, agentId: agent.id, oldAgentId: input.workspace.currentAgentId ?? null, cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, clean: !identity.dirty } };
 }
 
-if (inputIndex < 0 && !has('--live')) {
+if (has('--probe')) {
+  const probe = probePaseoApplicability({ env: process.env, cwd: process.cwd() });
+  process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-applicability-probe/v1', ...probe }, null, 2)}\n`);
+  process.exit(0);
+} else if (inputIndex < 0 && !has('--live')) {
   process.stderr.write('Usage: paseo-workspace-admission.mjs --input <json-file> | --live --client <kind> --client-version <version> --provider <codex|pi> [--provider-model <id>] [--change <name>] [--branch <name>] [--checkpoint <sha>] [--intent read-only|change-mutation] [--apply --phase <phase> --base <ref> | --apply --archive-workspace <id>]\n');
   process.exitCode = 2;
 } else {

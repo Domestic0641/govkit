@@ -1,6 +1,41 @@
+import { accessSync, constants } from 'node:fs';
 import { basename, dirname, isAbsolute, relative, resolve, win32, posix } from 'node:path';
 
 const pathApi = platform => platform === 'win32' ? win32 : posix;
+
+export function resolveExecutableOnPath(name, { env = process.env, platform = process.platform, accessFn } = {}) {
+  const api = pathApi(platform);
+  const windows = platform === 'win32';
+  const check = accessFn ?? (candidate => accessSync(candidate, windows ? constants.F_OK : constants.X_OK));
+  const pathKey = Object.keys(env).find(key => key.toUpperCase() === 'PATH');
+  const pathValue = pathKey ? env[pathKey] : '';
+  const extensions = windows && !api.extname(name) ? ['', '.cmd', '.exe', '.bat'] : [''];
+  for (const directory of String(pathValue).split(windows ? ';' : ':').filter(Boolean)) {
+    for (const extension of extensions) {
+      const candidate = api.join(directory, `${name}${extension}`);
+      try { check(candidate); return candidate; } catch {}
+    }
+  }
+  return null;
+}
+
+export function probePaseoApplicability({ env = process.env, cwd = process.cwd(), platform = process.platform, resolveExecutable = resolveExecutableOnPath } = {}) {
+  const read = name => { const key = Object.keys(env).find(candidate => candidate === name); return key === undefined ? null : env[key]; };
+  const agentId = read('PASEO_AGENT_ID');
+  const agentCwd = read('PASEO_AGENT_CWD');
+  const agentIdPresent = agentId !== null && agentId !== '';
+  const agentCwdPresent = agentCwd !== null && agentCwd !== '';
+  const observed = {
+    agentIdPresent, agentCwdPresent, agentId: agentIdPresent ? agentId : null, agentCwd: agentCwdPresent ? agentCwd : null,
+    processCwd: resolve(cwd), agentCwdMatchesProcessCwd: agentCwdPresent ? resolve(agentCwd) === resolve(cwd) : null,
+  };
+  if (!agentIdPresent && !agentCwdPresent) return { outcome: 'not-paseo', observed, executable: null, reason: 'no Paseo harness environment fields were present' };
+  let executable = null;
+  try { executable = resolveExecutable('paseo', { env, platform }); } catch { executable = null; }
+  if (!executable) return { outcome: 'paseo-present-unusable', observed, executable: null, reason: 'Paseo harness evidence is present but no paseo executable resolves on PATH' };
+  if (agentCwdPresent && !observed.agentCwdMatchesProcessCwd) return { outcome: 'paseo-present-unusable', observed, executable, reason: 'PASEO_AGENT_CWD differs from the process working directory' };
+  return { outcome: 'paseo-active', observed, executable, reason: 'Paseo harness evidence is present and consistent with the process working directory' };
+}
 
 export function resolveRepositoryRoot({ root, commonDir }, platform = process.platform) {
   const api = pathApi(platform);
@@ -49,6 +84,22 @@ export function observePaseoCompatibility({ compatibility, provider, providerMod
   return { contract, warnings: compatibilityWarnings(compatibility ?? {}, contract.baseline), capabilityBasis: 'declared-baseline+provider-availability', provider: { name: provider ?? null, model: providerModel ?? null, available, supported: Boolean(providerContract && available) }, capabilities };
 }
 
+export function evaluatePaseoPlacement({ changeMutation = false, initiation = false, repository = {}, workspace = {} } = {}) {
+  if (changeMutation && repository.localCheckout) {
+    if (workspace.matches && !workspace.current) {
+      return { outcome: 'replacement-started', operation: workspace.reusableAgentId ? 'resume-provider' : 'start-provider', agentId: workspace.reusableAgentId ?? null, workspaceId: workspace.id ?? null, cwd: workspace.cwd ?? null, reason: 'local-checkout-mutation-refused' };
+    }
+    if (initiation) return { outcome: 'workspace-created', operation: 'branch-off', reason: 'local-checkout-mutation-refused' };
+    if (repository.establishedBranch && repository.checkpointAvailable) return { outcome: 'workspace-created', operation: 'checkout-branch', reason: 'local-checkout-mutation-refused' };
+    return { outcome: 'blocked', reason: 'local-checkout-mutation-refused', issues: [issue('local-checkout-mutation-refused', repository.localCheckout, 'move the run to a Paseo-owned workspace on the qualified change branch and checkpoint')] };
+  }
+  if (workspace.matches && workspace.current) return { outcome: 'admitted-here' };
+  if (workspace.matches) return { outcome: 'replacement-started', operation: workspace.reusableAgentId ? 'resume-provider' : 'start-provider', agentId: workspace.reusableAgentId ?? null, workspaceId: workspace.id ?? null, cwd: workspace.cwd ?? null };
+  if (initiation) return { outcome: 'workspace-created', operation: 'branch-off' };
+  if (repository.establishedBranch && repository.checkpointAvailable) return { outcome: 'workspace-created', operation: 'checkout-branch' };
+  return { outcome: 'blocked', issues: [issue('missing-established-workspace-or-checkpoint', null, 'restore the qualified branch checkpoint; do not branch from the default branch')] };
+}
+
 export function decidePaseoWorkspaceAdmission(input = {}) {
   if (!input.paseoActive) return { outcome: 'admitted-here', route: 'native', issues: [] };
   if (input.readOnlyRemote) return { outcome: 'read-only-remote', route: 'paseo', issues: [] };
@@ -69,11 +120,8 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   if (workspace.divergent) issues.push(issue('workspace-divergent', true, 'restore the workspace to the qualified checkpoint'));
   if (workspace.nested) issues.push(issue('workspace-nested', true, 'use one non-nested Paseo-owned workspace'));
   if (issues.length) return { outcome: 'blocked', route: 'paseo', issues, warnings };
-  if (workspace.matches && workspace.current) return { outcome: 'admitted-here', route: 'paseo', issues: [], warnings };
-  if (workspace.matches) return { outcome: 'replacement-started', route: 'paseo', operation: workspace.reusableAgentId ? 'resume-provider' : 'start-provider', agentId: workspace.reusableAgentId, issues: [], warnings };
-  if (input.initiation) return { outcome: 'workspace-created', route: 'paseo', operation: 'branch-off', issues: [], warnings };
-  if (repository.establishedBranch && repository.checkpointAvailable) return { outcome: 'workspace-created', route: 'paseo', operation: 'checkout-branch', issues: [], warnings };
-  return { outcome: 'blocked', route: 'paseo', issues: [issue('missing-established-workspace-or-checkpoint', null, 'restore the qualified branch checkpoint; do not branch from the default branch')], warnings };
+  const placement = evaluatePaseoPlacement({ changeMutation: input.changeMutation === true, initiation: input.initiation === true, repository, workspace });
+  return { route: 'paseo', warnings, ...placement, issues: placement.issues ?? [] };
 }
 
 export function planPaseoWorkspaceOperation({ phase, admission, branch, base, provider, archiveEligible = false, internalStage1 = false }) {
