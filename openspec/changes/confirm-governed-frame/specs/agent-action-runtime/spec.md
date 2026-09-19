@@ -240,10 +240,15 @@ stop without asking the agent for an inheritance decision. No unchanged fact
 set SHALL imply inheritance; absent such a categorical condition, the agent
 still judges the newest owner message semantically.
 
-Stage 2 SHALL state the task and authority boundary first, then order semantic
-work as newest-owner-message interpretation inside the already-established
-BUILD/CHANGE boundary, target determination, current-action determination,
-authority determination, whole-frame reconciliation, and submission. Each step
+Entering Stage 2 means that Stage 1 could not safely retain the development
+frame or requested deeper qualification; it does not irrevocably establish
+BUILD/CHANGE. Stage 2 SHALL state the task and authority boundary first, then
+interpret the newest owner message under the shared routing rule. If that
+interpretation establishes ordinary use of an accepted capability without a
+contract change, Stage 2 SHALL return the no-frame OPERATE result. Otherwise it
+SHALL qualify BUILD/CHANGE in this order: target determination, current-action
+determination, authority determination, whole-frame reconciliation, and
+submission. Each step
 SHALL identify and place the prior state, selected facts and exact canonical
 rule material it consumes. Stage 2 MAY return the discriminated no-frame
 OPERATE result but SHALL keep no-action questions and mixed consequential

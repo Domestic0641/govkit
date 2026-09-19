@@ -1,5 +1,60 @@
 # Plan Review
 
+## PR-S1 correction return — 2026-09-19
+
+The previously stable result below is superseded for the current plan because
+external Stage 1 identified PR-S1-01–PR-S1-06 at exact checkpoint
+`aaf2ad4479caad28f47e4993fd8cb1c922d8d3b1`. Local Preflight reproduced that
+clean branch/tip, OpenSpec 1.8.0 and healthy Doctor, complete schema-reported
+artifacts, 136 tasks, strict validation, and the cited defects. Stage 2 accepted
+them as one blocking plan correction within roadmap Item 1, and the owner
+approved the exact Change Update → Plan Review sequence.
+
+Change Update repaired only existing planning and lifecycle-record surfaces. It
+preserved the September 19 architecture, Tasks 21.1–21.14, HA1–HA3 as pending,
+and exclusions for hooks, Pi production, receipts, generalized workflow
+machinery, and the production successor transition.
+
+### Preflight and bounded Stage 1
+
+The published and relied-upon predecessor remains immutable. Change Update
+created linked successor `354e82b3cf7d3df898b792ff2634802801dae8e7` and
+returned automatically. Fresh Preflight resolved exact OpenSpec 1.8.0, healthy
+Doctor, the expected repository/worktree, all four complete planning artifacts,
+four delta paths, 63 delta operations, and 136 tasks with Tasks 21.1–21.14
+pending. The worktree was clean.
+
+Coverage is **bounded** and rigor is **Focused challenge**, context-integrated.
+The six accepted findings enumerate every changed surface and consequence;
+architecture, roadmap, exclusions, and HA boundaries remain stable. Review
+confirmed that the two governed-work `MODIFIED` blocks now use their exact
+accepted requirement titles, preserve all 11 and 4 accepted scenarios, and add
+only the intended 1 and 2 scenarios. The proposal now owns one current AE1–AE5
+and HA1–HA3 contract mapped to C01–C32. The design owns one current
+Documentation Plan and explicit settled frame/routing/procedure semantics. The
+runtime delta permits Stage 2 OPERATE without first establishing BUILD/CHANGE.
+The canonical crosswalk contains exactly 135 individual D/F/R/H/T rows with
+disposition, owner, delta, task, proof, and limitation.
+
+Minimum sufficiency remains satisfied: these corrections remove policy choices
+from execution without adding a roadmap item, change, stage, routing engine,
+framework, harness, hook, Pi integration, receipt system, or production
+successor transition. Tasks 21.1–21.14 remain the smallest coherent delivery
+batch. No new finding was introduced or exposed.
+
+### Stage 2 result and acceptance preview
+
+Strict OpenSpec validation, direct delta inspection, accepted-scenario
+comparison, and `git diff --check` pass. `skip_specs` remains false because the
+change alters accepted behavior. AE1–AE5 have complete planned methods and
+expected results; C01–C32 refine them without creating another proof contract.
+HA1–HA3 remain pending and cannot be inferred from planning review.
+
+**Plan Review result:** stable and Apply-ready. This result supplies no
+implementation or Human Acceptance authority. The next eligible lifecycle
+action is Change Execute only under separately applicable authority, and
+completed delivery must return to the originating Change Review.
+
 ## HA-SIMPLIFY corrected Plan Review — 2026-09-19
 
 **Practical result:** the corrected `confirm-governed-frame` plan is complete,

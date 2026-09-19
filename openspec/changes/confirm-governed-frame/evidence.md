@@ -1,5 +1,21 @@
 # Delivery evidence
 
+## PR-S1 plan-correction evidence — 2026-09-19
+
+The owner-operated external Stage 1 packet is preserved in `findings.md` by
+workflow, repository, branch, checkpoint, authority boundary, six stable
+finding labels, and complete D/F/R/H/T disposition mapping. Local admission at
+`aaf2ad4479caad28f47e4993fd8cb1c922d8d3b1` confirmed a clean matching branch,
+exact OpenSpec 1.8.0, healthy Doctor, complete `spec-driven` artifacts, 136
+tasks, strict validation, and whitespace validity.
+
+The correction invalidates prior stable-plan claims about the two renamed
+`MODIFIED` requirements, AE1–AE5/HA1–HA3 coherence, the Documentation Plan,
+Stage 2 BUILD/CHANGE wording, canonical rule/procedure detail, and grouped
+traceability. It preserves the architecture, roadmap boundary, task
+decomposition, unaffected mechanical evidence, and explicit HA status. Fresh
+archive-applicability and Plan Review results follow the corrected checks.
+
 ## HA-SIMPLIFY disposition evidence — 2026-09-19
 
 The owner-supplied master handoff was read in full before editing. Local

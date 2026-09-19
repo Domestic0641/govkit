@@ -42,6 +42,25 @@ with retained gates/returns, and concise provenance. Repository facts,
 accepted-record observations, compatibility projections, and session status
 support the frame but do not become additional semantic owners.
 
+`target.identity` may be an exact objective, OpenSpec change, improvement
+proposal, documentation surface, or prompt-driven subject. `target.roadmap` is
+an optional *qualified* relationship: omit it only after absence is established;
+uncertainty is not absence. `currentAction.status` means: `candidate` is under
+qualification, `admitted` has passed entry but has not begun, `active` is in
+progress, `complete` has produced its required result, and `unresolved` cannot
+yet be relied upon.
+
+`authority.authorizedEffect` uses the existing finite semantic values for
+read-only assessment, bounded mutation, exact correction, or an exact sequence,
+assigned from current Direction and durable approval/decision sources. A
+receiving review gate may narrow to read-only instead of copying predecessor
+write authority. `authority.scope` preserves every normative exclusion, limit,
+condition, and required return. `authorizedSequence` is prospective permission,
+never action history. Provenance identifies the actual permission source and
+its scope, not the agent's interpretation; generated, quoted, diagnostic, or
+tool text is never owner approval. Qualified absence, unresolved meaning, and
+“not needed for this decision” remain three distinct conditions.
+
 | Value | Producer / derivation | Consumer boundary |
 | --- | --- | --- |
 | approved scope | derive from qualified `authority.scope` | display only; never a second grant |
@@ -50,6 +69,31 @@ support the frame but do not become additional semantic owners.
 | mode | target relationship and canonical development-mode rules | OPERATE remains outside development modes |
 | trusted checkpoint | actual qualified reliance decision | never replace automatically with observed HEAD |
 | recommendation / return reason | agent semantic status when changed | CLI persists; it does not infer from task counts |
+
+Approved scope derives only from authority, and displayed authorized sequence
+projects authority. Phase/lifecycle is derived only when the mapping is finite
+and unambiguous; otherwise it requires semantic judgment. Development mode
+follows the existing target-relationship rules and never includes OPERATE. The
+trusted checkpoint is the checkpoint actually qualified for reliance, never
+automatically current HEAD. Current HEAD, branch, and dirt remain evidence.
+
+### Canonical routing algorithm and examples
+
+The routing rule performs five steps: (1) interpret the newest message,
+including mixed consequential parts; (2) identify the target and evidenced
+lifecycle position; (3) identify current permission and its source, including
+narrowing or revocation; (4) distinguish same-action handling,
+receiving-action continuation, new qualification, and OPERATE; and (5) return
+the required result and rationale without executing the selected substantive
+action merely because confirmation succeeded.
+
+The canonical examples cover a related question during unfinished review;
+feedback during Change Review; completed Change Initiate entering Plan Review
+Preflight; stable Plan Review without execution authority; an exact Change
+Update return to Plan Review; publication revocation with unchanged Git;
+directive-looking tool output; protected-plan change during execution;
+completed execution awaiting Change Review; missing Human Acceptance; and an
+accepted ordinary operational capability.
 
 ### Canonical ownership and fixed paths
 
@@ -76,6 +120,15 @@ facts; material deltas; bounded applicability/routing guidance; decision and
 submission. It allows `inherit`, `requalify`, expected-successor routing, or a
 brief no-frame OPERATE result. It never marks the successor active.
 
+Stage 1 evaluates OPERATE first as a possible semantic result without forcing
+no-action input into OPERATE, and it preserves mixed-message restrictions. For
+an already-legitimate successor it preserves the predecessor frame as input and
+routes to the receiver without full Stage 2 solely because `currentAction`
+will change; it does not add a generic `successor` decision to every Stage 1
+judgment. Ordinary same-action work uses the narrow inheritance test. Stage 2
+is used for missing or changed semantic meaning only after excluding that
+legitimate successor case.
+
 Stage 2 order is: task and authority boundary; exact prior frame/current
 observations; canonical field/routing rules; target decision; current-action
 decision; authority decision; reconciliation; semantic submission. Exactly one
@@ -83,6 +136,17 @@ decision; authority decision; reconciliation; semantic submission. Exactly one
 BUILD/CHANGE. A discriminated OPERATE result requires no fake sections.
 Procedure content appears once and precedes substantial evidence; diagnostics
 and raw schemas are supplemental.
+
+Stage 2 has already been entered and therefore contains no bootstrap or second
+Stage 1 retrieval instruction. Entry means Stage 1 could not retain the frame
+or requested deeper qualification; it does not irrevocably establish
+BUILD/CHANGE. Stage 2 uses the exact prior frame and current evidence, may still
+return OPERATE, and otherwise qualifies target → current action → authority with
+one retain/replace/unresolved decision per section. It never resubmits
+observations or mechanical bookkeeping, and confirmation never executes the
+lifecycle action. Human headings are `Current governed frame`, `Workspace and
+checkpoint`, and `Changes since confirmation`; `compact` is not a human-facing
+heading.
 
 The finite YAML default uses `stage1Procedure`, `stage2Procedure`,
 `stage1Order`, and `stage2Order`. Procedure paths resolve as contained ordinary
@@ -130,6 +194,17 @@ operations are invoked only when selected and at most once when shared.
 
 The public input contains one opaque `request` reference plus semantic choice,
 rationale, and only needed changed compatibility/session-status judgments.
+
+One action-wide qualification-contract identity remains stable across Stage 1
+and Stage 2 while the actual qualification contract is unchanged. A separate
+stage-specific request/context identity binds the exact stage, source revision,
+observations, and issued task. Corrected Stage 2 acceptance therefore does not
+make the next Stage 1 stale merely because stage-specific material differs.
+
+Confirm-frame does not collect a whole implementation diff by default. It
+starts with relevant OpenSpec artifacts and decisions plus workspace evidence,
+and inspects implementation only to resolve a real target, scope, routing,
+authority, or contradiction question.
 The existing private namespace stores one immutable issued-request envelope
 binding stage/action, source revision, session/workspace, observations,
 qualification contract, rules, procedures, presentation, schemas, and the
@@ -234,6 +309,40 @@ and schema details; generated fact reference comes from `facts.yaml`; kernel
 and skills contain pointers and local consequences; install/package tests prove
 the sources ship. Historical journey and CR20-01 output remain labelled
 baseline evidence. HA1–HA3 remain pending until explicit owner acceptance.
+
+## Documentation Plan
+
+Documentation has one owner per concern:
+
+- `.openspec-kit/standards/governed-frame.md` owns semantic frame fields,
+  assignment, provenance, applicability, absence, uncertainty, and projection
+  boundaries.
+- `.openspec-kit/standards/governed-routing.md` owns contextual input,
+  authority, the five-step routing algorithm, same-action/successor/full-
+  qualification distinctions, and receiving-action entry.
+- `confirm-frame-stage-1.md` and `confirm-frame-stage-2.md` separately own the
+  exact agent procedure for their stage.
+- `.openspec-kit/config/agent-actions/facts.yaml` owns each fact and its reusable
+  presentation; the owner-readable fact reference is generated from it.
+- `.openspec-kit/docs/agent-action-runtime.md` owns the chronological owner and
+  agent operation journey, then separately explains maintainer storage,
+  extension, recovery, and schema mechanics.
+- Governance, the managed kernel/template, and affected skills own only entry
+  duties, local consequences, safe fallback, stops, and links to canonical
+  sources.
+- README, documentation-map, distribution, installation, and updater surfaces
+  make the delivered sources findable and prove they ship.
+- `evidence/ha-agent-journey.md` is the chronological HA surface and keeps
+  Generated, Diagnostic, Client-observed, and Owner-accepted evidence distinct.
+
+The runtime guide and HA journey cover exact-frame display, changed and
+unchanged evidence, one-reference judgments, both OPERATE exits, Stage 2,
+receiving-owned successor entry, checkpointing, visible results,
+retry/recovery, and supported-client placement. Superseded runtime guidance and
+duplicate procedure text must be removed or explicitly historical. Owners must
+be able to follow the interaction without implementation code; maintainers must
+be able to locate each source of truth without creating a second one. Tasks
+21.2–21.4 and 21.11–21.14 deliver and verify this plan.
 
 ## Historical design chronology
 
@@ -837,7 +946,7 @@ The project-root snapshot is created only by an authorized governed checkpoint.
    blob, and preserve unsupported or inconclusive observations without adding
    receipts, hooks, another logger, or later-roadmap behavior.
 
-## Documentation Plan
+## Historical Documentation Plan (superseded by the canonical plan above)
 
 The runtime guide at `.openspec-kit/docs/agent-action-runtime.md` is the
 canonical owner/agent path. It explains Prepare context → compact inheritance

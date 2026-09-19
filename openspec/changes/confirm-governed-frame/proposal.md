@@ -218,6 +218,96 @@ required before production readiness and must reuse the same semantic contract.
 
 ## Evidence and Acceptance Plan
 
+The proof contract below is canonical. Cases C01–C32 in `design.md` refine
+these stable obligations; they do not define a competing completion standard.
+Use existing focused tests, repository-shaped fixtures only for behavior that
+requires them, direct source comparison for instruction and migration claims,
+one supported-client observation, and explicit Human Acceptance. Reuse earlier
+evidence only while its assumptions remain valid. Do not add a harness, scorer,
+transcript service, receipt system, or permanent proof store.
+
+### Automated Evidence 1: Request, session, and semantic-contract integrity
+
+Prove that one opaque issued request reference resolves complete internally
+bound stage, action, source-revision, workspace/session, observation,
+qualification-contract, rule, procedure, presentation, schema, and preserved-
+body context. Foreign, unissued, tampered, stale, incompatible, and CAS-losing
+requests must refuse without overwriting accepted state. Exact-payload replay
+must remain idempotent; changed semantic payload is not an exact retry. Every
+fact is compared even when not displayed, and unresolved meaning remains
+truthful and non-advancing. C05–C06, C17–C21, and C32 provide the detailed
+mechanical and semantic cases.
+
+### Automated Evidence 2: Sources drive instructions and fact presentation
+
+Prove that Stage 1 shows the exact accepted frame; the two Markdown procedures
+and bounded canonical frame/routing units are selected once and their declared
+order controls presentation; each fact's reusable presentation comes from its
+definition and participates in request identity; and only selected sources run,
+at most once when coalesced. Missing, duplicate, unknown, or wrong canonical
+units must fail independently. C01–C04 and C13–C16 provide the detailed cases.
+
+### Automated Evidence 3: The transitional snapshot remains exact and limited
+
+Retain the existing bounded Git/filesystem proof for the exact schema-plus-frame
+snapshot, safe replacement, committed-blob association, retry and failure
+truthfulness, and historical recovery labels. Prove that inherited snapshot
+bytes do not establish a fresh confirmation, authority, review, or acceptance.
+C25–C26 provide the detailed cases.
+
+### Automated Evidence 4: Semantic projections and visible results are correct
+
+Prove exact frame display; unresolved results; inherited versus requalified
+meaning; Stage 1 and Stage 2 no-frame OPERATE; current-action and authority
+boundaries; the test-only receiving-action successor fixture; and fresh
+workspace observations distinct from the trusted checkpoint. Rendering must
+preserve restrictions and distinguish recommended, eligible, authorized, and
+active actions without becoming a semantic owner. C07–C12 and C21–C23 provide
+the detailed cases.
+
+### Automated Evidence 5: Integration and packaging remain compatible
+
+Prove that both standards and both procedure files are distributed and their
+rule, fact, procedure, navigation, installer, and updater references resolve;
+affected existing consumers remain usable; direct safe fallback stays
+independent of candidate code; and no hook, Pi production integration, receipt
+machinery, general workflow engine, or production successor transition ships.
+C24 and C27–C30 provide the detailed cases.
+
+### Human Acceptance 1: The supported owner interaction is understandable
+
+After independent Change Review, the owner must inspect one genuine supported
+Codex-through-Paseo journey from the ordinary entry point. It must show the
+exact stored frame, changed and unchanged evidence, one-reference judgments,
+Stage 1 OPERATE, Stage 2 OPERATE, the actual Stage 2 procedure, receiving-action
+successor semantics, the visible returned result, and real client placement.
+The owner decides whether target, action, permission, source, change, and needed
+judgment are clear without repeated reconstruction. C29 and C31 support but do
+not replace this decision.
+
+### Human Acceptance 2: Recovery and limits are understandable
+
+The owner must inspect or exercise absent state, changed HEAD, supported resume
+or compaction behavior, exact retry/recovery, stale or mismatched requests, and
+one unsupported adoption case. The result must reconstruct or stop clearly,
+never revive authority silently, and document the supported lifetime and
+recovery limits accurately.
+
+### Human Acceptance 3: Canonical ownership and migration are complete
+
+The owner must review the shared frame and routing standards, both procedures,
+fact-owned presentation, affected Governance/kernel/skill migration, generated
+fact reference, owner/agent and maintainer guidance, and proof that obsolete
+duplicate instruction owners are removed or clearly historical. The result must
+remain one coherent journey with explicit semantic judgment and uncertainty.
+
+HA1–HA3 remain pending until explicit owner acceptance. Production acceptance
+also remains dependent on the separately reviewed Pi-through-Paseo work. A
+repeated agent omission or materially cheaper native-host capability returns
+through plan correction; it does not silently add a hook or adapter.
+
+## Historical Evidence and Acceptance Plan (superseded by the canonical plan above)
+
 ### Proof Method Gate
 
 Use existing focused runtime and fact tests for deterministic defects. Direct

@@ -1,5 +1,27 @@
 # Delivery findings
 
+## PR-S1-01–PR-S1-06 external Stage 1 return — 2026-09-19
+
+Source preservation: the owner supplied an External Governed Work Packet from
+owner-operated `osgk-plan-review` Stage 1 for repository
+`Domestic0641/openspec-governance-kit`, branch
+`change/confirm-governed-frame`, exact checkpoint
+`aaf2ad4479caad28f47e4993fd8cb1c922d8d3b1`. The packet reports read-only
+inspection only and claims no lifecycle, mutation, acceptance, roadmap, or
+publication authority. Its D01–D36, F01–F53, R01–R18, H01–H16, and T01–T12
+audit is preserved by the canonical itemized crosswalk below; the conversation
+packet remains the noncanonical source.
+
+Plan Review Stage 2 accepted all six findings as one blocking plan correction:
+PR-S1-01 repairs two `MODIFIED` requirement identities; PR-S1-02 reconciles the
+canonical AE/HA contract; PR-S1-03 replaces the stale Documentation Plan;
+PR-S1-04 removes the Stage 2 BUILD/CHANGE-versus-OPERATE contradiction;
+PR-S1-05 canonicalizes settled frame/routing/procedure semantics; and PR-S1-06
+provides true item-by-item traceability. Classification is plan correction
+within existing Item 1, with no roadmap change. The owner then approved the
+exact consolidated correction and `Change Update → Plan Review` sequence.
+Implementation and HA remain unauthorized.
+
 ## HA-SIMPLIFY consolidated master handoff — Change Review Stage 2 disposition
 
 **Source and checkpoint:** owner Direction on 2026-09-19 supplied
@@ -52,7 +74,156 @@ Change Review owner to record this correction if absent and then follow the
 existing Change Update route. No repeated owner confirmation is required for
 `Change Update -> Plan Review`.
 
-### HA-SIMPLIFY feedback crosswalk
+### Canonical item-by-item owner-direction crosswalk
+
+Disposition codes are `P` (implemented in plan), `K` (preserved), and `D`
+(explicitly deferred). Owners are proposal (`P`), design (`D`), runtime delta
+(`AR`), qualification delta (`GQ`), governed-work delta (`GW`), task ledger
+(`T`), or lifecycle record (`R`). A dash means no behavior-changing delta.
+
+| ID | Source issue or decision | Disp. | Owner | Delta | Task | Proof | Limitation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D01 | Keep the three-section frame. | K | D | AR/GW | 21.2 | C01 | None. |
+| D02 | Show the exact stored frame. | P | P/D | AR | 21.5 | C01–C02/AE2/HA1 | Client placement remains HA. |
+| D03 | Keep observations beside, not inside, the frame. | K | D | AR | 21.5 | C03–C04 | None. |
+| D04 | Preserve Markdown/JSON/YAML roles. | P | D | AR | 21.3 | C02/C13 | No second semantic format. |
+| D05 | One shared field-assignment rule. | P | D | GW | 21.2 | C21/C30/HA3 | Finite extraction only. |
+| D06 | Keep input, routing, and authority evidence distinct. | K | D | GW | 21.2 | C07–C12 | None. |
+| D07 | Preserve narrowing, revocation, gates, conditions, returns, and mixed effects. | K | D | GW | 21.2/21.7 | C07/C12/C21 | None. |
+| D08 | Separate prospective sequence from status. | K | D | GW | 21.2 | C21 | No action history. |
+| D09 | Separate rule, procedure, kernel, and maintainer ownership. | P | D | AR/GW | 21.2/21.11 | C13/C30/HA3 | None. |
+| D10 | Extract only focused frame/routing rules. | P | D | GW | 21.2 | C13/C30 | No corpus-wide migration. |
+| D11 | Use two Markdown procedure sources. | P | D | AR | 21.3 | C13/AE2 | None. |
+| D12 | Declared order controls output. | P | D | AR | 21.3 | C13 | Finite order only. |
+| D13 | Presentation is fact-owned. | P | D | GQ | 21.4 | C14–C16 | Actions only place/group facts. |
+| D14 | Coalesce duplicate source values without collapsing facts. | P | D | GQ | 21.4 | C14–C16 | Independent identities remain. |
+| D15 | Inheritance is semantic and narrow. | K | D | AR/GW | 21.2/21.5 | C05–C09 | Fact change alone is not decisive. |
+| D16 | New human input matters independently of Git. | K | D | GW | 21.2 | C07–C09 | No host-detection claim. |
+| D17 | Either stage may return OPERATE. | P | P/D | AR | 21.8 | C10–C12/AE4/HA1 | OPERATE grants no permission. |
+| D18 | Keep no-action and mixed cases distinct. | K | D | AR/GW | 21.8 | C12 | None. |
+| D19 | Hide storage mechanics from ordinary judgment. | P | D | AR | 21.6–21.7 | C17–C20 | Maintainer mechanics remain documented. |
+| D20 | Keep Stage 2 focused. | P | D | AR | 21.3/21.7 | C11/C13/C20 | No bootstrap replay. |
+| D21 | Submit one request reference plus semantics. | P | P/D | AR | 21.6 | C17–C20/AE1 | Internal binding remains complete. |
+| D22 | Retain/replace/unresolved per section. | K | D | AR | 21.7 | C20 | BUILD/CHANGE only. |
+| D23 | Preserve freshness, CAS, retry, and safe-file protection. | K | D | AR | 21.6 | C17–C20/C32 | None. |
+| D24 | Keep transitional schema-plus-frame snapshot. | K | D | AR | 21.10 | C25–C26/AE3 | Not history or receipt. |
+| D25 | Add no contribution/history/receipt metadata. | D | P/D | — | 21.10 | C24/C26/C32 | Later work only. |
+| D26 | Separate inheritance, successor entry, and requalification. | P | D | GW | 21.2/21.9 | C22–C23 | None. |
+| D27 | Receiver owns successor activation. | P | D | GW | 21.9 | C22–C23 | None. |
+| D28 | Successor entry creates no new owner approval. | K | D | GW | 21.9 | C22 | Existing authority only. |
+| D29 | Material semantic/authority change returns to qualification. | K | D | GW | 21.2/21.9 | C07/C23 | Ask owner only when needed. |
+| D30 | Defer production successor transition. | D | P/D | — | 21.9 | C24 | Test-only fixture in Item 1. |
+| D31 | Do not default to a whole implementation diff. | P | D | GW | 21.2 | C16/C30 | Inspect code only for a real question. |
+| D32 | Keep source collection selective. | K | D | GQ | 21.4 | C16 | None. |
+| D33 | Distinguish journey and evidence types. | P | P/D | AR | 21.12 | C29–C31/HA1–HA3 | HA remains explicit. |
+| D34 | Preserve exact results, no-footer parsing, and independent review. | K | D | AR/GW | 21.11 | C27/C30 | None. |
+| D35 | Deliver one coordinated correction with proof reuse. | P | P/T | — | 21.1–21.14 | AE1–AE5 | Reuse only valid evidence. |
+| D36 | Preserve the four-item roadmap and exclusions. | K/D | P/D | — | 21.14 | C24 | Hooks/Pi/receipts/orchestration deferred. |
+
+| F01 | JSON/YAML/Markdown have distinct roles. | P | D | AR | 21.3 | C02/C13 | No competing frame format. |
+| F02 | Remove “compact” as a human factual-basis heading. | P | D | AR | 21.3 | C02/C30/HA1 | Internal compactness is not a heading. |
+| F03 | Preserve the observation baseline. | K | D | AR | 21.5 | C03–C04 | None. |
+| F04 | Keep observations outside the semantic frame. | K | D | AR | 21.5 | C01/C03 | None. |
+| F05 | Compare stored baseline with fresh observations. | K | D | AR | 21.5 | C03–C06 | None. |
+| F06 | Separate mechanical ineligibility, semantic judgment, and successor entry. | P | D | AR/GW | 21.2/21.9 | C05/C22–C23 | None. |
+| F07 | Use explicit proportional C-cases. | P | D | — | 21.13 | C01–C32 | Delivery evidence remains future. |
+| F08 | Prefer exact frame, useful context, and deltas over repeated bundles. | P | D | AR | 21.5 | C01–C04 | Full comparison still runs. |
+| F09 | Group workspace facts without collapsing identities. | P | D | GQ | 21.4 | C14–C16 | None. |
+| F10 | Facts own labels, purpose, and limitations. | P | D | GQ | 21.4 | C14–C16 | None. |
+| F11 | Binding integrity differs from ordinary HEAD progression. | K | D | AR | 21.6 | C06–C09/C17 | None. |
+| F12 | Do not repeatedly dump mechanically resolved facts. | P | D | AR/GQ | 21.4–21.5 | C02/C14 | Needed facts remain visible. |
+| F13 | Show meaningful differences without duplicate values. | P | D | AR/GQ | 21.4–21.5 | C03–C04/C14 | None. |
+| F14 | Preserve concepts without four repeated bundles. | P | D | AR | 21.3–21.5 | C02/C13 | None. |
+| F15 | Keep implementation finite; add no general presentation engine. | K | P/D | AR | 21.3–21.4 | C13/C24 | None. |
+| F16 | Stage 1 uses exact frame plus bounded rule. | P | D | AR | 21.3/21.5 | C01–C02 | None. |
+| F17 | Historical commit-associated frame remains inspectable. | K | D | AR | 21.10 | C25–C26 | Historical only. |
+| F18 | Keep the transitional snapshot. | K | D | AR | 21.10 | C25–C26 | None. |
+| F19 | Preserve future receipt compatibility without receipts now. | D | P/D | — | 21.10 | C24/C32 | Explicit non-goal. |
+| F20 | Either stage returns brief OPERATE rationale. | P | P/D | AR | 21.8 | C10–C12 | No permission grant. |
+| F21 | Every relevant human message matters. | K/D | D | GW | 21.2 | C07/C12 | Hooks deferred. |
+| F22 | Shared frame/routing rule is Stage 2 basis. | P | D | AR/GW | 21.2–21.3 | C13/C21 | None. |
+| F23 | `checkpoint.frame` is historical evidence only. | K | D | GQ | 21.4/21.10 | C25–C26 | Not fresh authority. |
+| F24 | Preserve readable multiline snapshot content. | P | D | GQ | 21.4 | C15/C25 | None. |
+| F25 | Give `change.identity` one multi-source presentation. | P | D | GQ | 21.4 | C14–C16 | Preserve disagreement. |
+| F26 | Development frames apply to BUILD/CHANGE only. | K | D | GW | 21.2/21.8 | C10–C12 | No-action remains separate. |
+| F27 | Remove session storage details from ordinary reasoning. | P | D | AR | 21.6–21.7 | C17–C20 | Maintainer-only detail retained. |
+| F28 | Improvement proposal is a legitimate target example. | P | D | GW | 21.2 | C30 | None. |
+| F29 | Define authority assignment and sources fully. | P | D | GW | 21.2 | C07/C21 | Generated text is not approval. |
+| F30 | Keep frame section order clear. | K | D | AR | 21.3 | C01/C13 | None. |
+| F31 | Make compatibility derivations explicit. | P | D | GW | 21.2/21.7 | C21/C30 | Judgment where not finite. |
+| F32 | Facts and repository state never grant permission. | K | D | GW | 21.2 | C21 | None. |
+| F33 | Separate collection, freshness, and presentation. | K | D | GQ | 21.4 | C14–C16 | None. |
+| F34 | Preserve independent schema-source agreement/disagreement. | K | D | GQ | 21.4 | C15–C16 | None. |
+| F35 | Do not default to implementation diffs. | P | D | GW | 21.2 | C16/C30 | Targeted inspection permitted. |
+| F36 | Normalize headings through shared presentation. | P | D | AR/GQ | 21.3–21.4 | C13–C15 | Delivery proof pending. |
+| F37 | Remove duplicate establish/process walkthroughs. | P | D | AR/GW | 21.3/21.11 | C13/C30 | Applicability rules remain. |
+| F38 | Keep host-entry material outside running Stage 2. | P | D | AR | 21.3 | C13/C30 | None. |
+| F39 | Stage 2 does not replay Stage 1 bootstrap. | P | D | AR | 21.3 | C11/C13 | None. |
+| F40 | Shared rules plus one procedure per stage replace overlaps. | P | D | AR/GW | 21.2–21.3 | C13/C30 | None. |
+| F41 | Select only bounded applicable rules. | K | D | AR | 21.3 | C13/C16 | None. |
+| F42 | Stage 2 confirmation does not execute lifecycle work. | K | D | AR/GW | 21.3 | C21/C30 | None. |
+| F43 | Preserve real consistency checks without duplication workarounds. | K | D | AR | 21.3/21.6 | C13/C17 | None. |
+| F44 | Put procedure before evidence detail. | P | D | AR | 21.3 | C02/C13 | Diagnostics supplemental. |
+| F45 | Assign one owner per responsibility. | P | D | AR/GQ/GW | 21.2–21.4 | C13–C16/C30 | None. |
+| F46 | Do not show the whole accepted storage record by default. | P | D | AR | 21.5 | C01–C02 | Exact frame still shown. |
+| F47 | Use selected fact-owned observations. | P | D | AR/GQ | 21.4–21.5 | C03–C04/C14 | None. |
+| F48 | Submit semantics plus one reference, not mechanics. | P | P/D | AR | 21.6–21.7 | C17–C20/AE1 | None. |
+| F49 | Keep diagnostics supplemental. | K | D | AR | 21.3 | C02/C13 | Technical appendix optional. |
+| F50 | Move procedures out of JSON into Markdown. | P | D | AR | 21.3 | C13/AE2 | None. |
+| F51 | Distinguish core from supplemental material. | P | D | AR | 21.3 | C02/C13 | None. |
+| F52 | Human manageability is the headline outcome. | K | P | — | 21.12 | C29/C31/HA1–HA3 | HA pending. |
+| F53 | Ship one coordinated correction. | P | P/T | — | 21.1–21.14 | AE1–AE5 | No architecture cycle. |
+
+| R01 | Show the actual frame, not a summary. | P | P/D | AR | 21.5 | C01 | None. |
+| R02 | Keep snapshot history truthful. | K | D | AR | 21.10 | C25–C26 | None. |
+| R03 | Create one complete frame definition. | P | D | GW | 21.2 | C21/C30 | Bounded extraction. |
+| R04 | Include field-judgment guidance. | P | D | GW | 21.2 | C07/C21 | None. |
+| R05 | Remove storage burden from agent tasks. | P | D | AR | 21.6–21.7 | C17–C20 | None. |
+| R06 | Stage 1 may return OPERATE. | P | P/D | AR | 21.8 | C10 | None. |
+| R07 | Stage 2 may return OPERATE. | P | P/D | AR | 21.8 | C11 | Entry does not establish BUILD/CHANGE. |
+| R08 | Show a brief visible OPERATE rationale. | P | P/D | AR | 21.8 | C10–C11 | None. |
+| R09 | Extract bounded canonical rules. | P | D | AR/GW | 21.2 | C13/C30 | No broad framework. |
+| R10 | Use separate stage procedures. | P | D | AR | 21.3 | C13 | None. |
+| R11 | Make routing and successor reasoning explicit. | P | D | GW | 21.2/21.9 | C22–C23 | None. |
+| R12 | Include only decision-serving instruction. | K | D | AR | 21.3 | C02/C13 | None. |
+| R13 | Give each fact one presentation. | P | D | GQ | 21.4 | C14–C16 | None. |
+| R14 | Reuse detail instead of overlays. | P | D | GQ | 21.4 | C14 | None. |
+| R15 | Actions place but do not reauthor facts. | P | D | GQ | 21.4 | C14–C16 | None. |
+| R16 | Keep inheritance narrow. | K | D | AR/GW | 21.2/21.5 | C05–C09 | None. |
+| R17 | Avoid default full diffs. | P | D | GW | 21.2 | C16/C30 | None. |
+| R18 | Preserve all unamended earlier direction. | K | P/D | — | 21.14 | C30 | None. |
+
+| H01 | Certified frame becomes action input. | K | D | GW | 21.2 | C22–C23 | Receiver has its own gate. |
+| H02 | Add no second semantic router. | K | P/D | — | 21.2 | C24/C30 | None. |
+| H03 | Keep exact frame and exact qualified results. | K | D | AR | 21.5/21.7 | C01/C20 | None. |
+| H04 | YAML genuinely drives finite assembly. | K | D | AR | 21.3 | C13 | No template language. |
+| H05 | Preserve narrowing, pause, and revocation. | K | D | GW | 21.2/21.7 | C07/C21 | None. |
+| H06 | Keep authority, status, and evidence dependency separate. | K | D | GW | 21.2 | C21 | No validity bags. |
+| H07 | Separate commit provenance from review/acceptance. | K | D | AR | 21.10 | C25–C26 | None. |
+| H08 | Use newest input and no footer parsing. | K | D | AR/GW | 21.2/21.6 | C07/C17/C27 | None. |
+| H09 | Require real agent/client/owner evidence. | P | P/D | — | 21.12–21.14 | C29–C31/HA1–HA3 | HA pending. |
+| H10 | Use understandable source homes. | P | D | AR/GQ/GW | 21.2–21.4 | C30/HA3 | None. |
+| H11 | Reference or generate canonical content instead of copying. | P | D | AR/GQ | 21.3–21.4 | C13–C16 | None. |
+| H12 | Keep one section-decision protocol. | K | D | AR | 21.7 | C20 | BUILD/CHANGE only. |
+| H13 | Defer native state, hooks, and extra harness integration. | D | P/D | — | 21.14 | C24 | Later items. |
+| H14 | Preserve four-outcome roadmap sequence. | K | P/D | — | 21.14 | C24/C30 | No roadmap edit. |
+| H15 | Separate owner and maintainer documentation. | P | D | — | 21.11–21.12 | C30/HA3 | None. |
+| H16 | Do not revive audit/history machinery. | D | P/D | — | 21.14 | C24/C32 | None. |
+
+| T01 | Action change alone does not require Stage 2. | P | D | GW | 21.2/21.9 | C22–C23 | None. |
+| T02 | Canonical preauthorized successor needs no repeated permission. | K | D | GW | 21.9 | C22 | Retained gates still apply. |
+| T03 | Receiver consumes predecessor result and frame. | P | D | GW | 21.9 | C22 | None. |
+| T04 | Receiving preflight owns entry qualification. | P | D | GW | 21.9 | C22–C23 | None. |
+| T05 | Predecessor cannot activate successor. | P | D | GW | 21.9 | C22–C23 | None. |
+| T06 | Reference case is Change Initiate → Plan Review. | P | D | GW | 21.9 | C22 | Test-only in Item 1. |
+| T07 | Preserve constraints, gates, returns, and provenance. | K | D | GW | 21.9 | C21–C23 | None. |
+| T08 | Do not copy broad predecessor write authority. | P | D | GW | 21.9 | C21–C23 | Receiver may narrow to read-only. |
+| T09 | Failed entry does not advance the frame. | P | D | GW | 21.9 | C23 | None. |
+| T10 | Qualification does not always require an owner question. | K | D | GW | 21.2/21.9 | C22–C23 | Ask only for a real decision. |
+| T11 | Prove only the bounded contract in Item 1. | D | P/D | GW | 21.9 | C22–C24 | Production integration deferred. |
+| T12 | Preserve independent review, HA, and direct entry. | K | D | GW | 21.9/21.14 | C27/C29–C31 | HA pending. |
+
+### Historical grouped HA-SIMPLIFY crosswalk (superseded)
 
 Every source item is accepted into the single correction unless explicitly
 marked preserved or deferred. `P/D/S/T/C` below mean proposal, design, delta

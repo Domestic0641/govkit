@@ -349,7 +349,7 @@ wrapper, or authorize mutation.
 - **WHEN** requested work defines or changes a multi-change objective, sequence, or strategy
 - **THEN** the agent encourages `roadmap-develop` and does not perform the work prompt-driven unless the owner records the explicit bypass
 
-### Requirement: Owner-input meaning and requested action type remain independent
+### Requirement: Owner input uses Question, Feedback, and Direction
 
 Governed handling SHALL interpret Question, Feedback, and Direction for their
 authority implications separately from classifying requested action as
@@ -406,7 +406,7 @@ only after qualification.
 - **WHEN** Direction authorizes an exact ordered set of governed actions while retaining review, acceptance, or completion gates
 - **THEN** the sequence continues only through qualified steps and stops at each retained gate that still requires its named decision or evidence
 
-### Requirement: Development-frame continuity survives accepted operations
+### Requirement: Accepted project operation is distinct from Governance Kit development
 
 An accepted OPERATE request during an active governed development conversation
 SHALL execute under the capability's operational contract and SHALL NOT consume
