@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, resolve } from 'node:path';
-import { decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
+import { decidePaseoWorkspaceAdmission, executePaseoOperation, inspectGitCheckout, isNestedPath, matchGovernedWorkspaces, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, selectExactPaseoAgent, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
 
 const inputIndex = process.argv.indexOf('--input');
 const has = name => process.argv.includes(name);
@@ -20,20 +20,11 @@ const git = (cwd, args, options) => run('git', ['-C', cwd, ...args], options);
 const expanded = path => path?.replace(/^~/u, process.env.HOME ?? '');
 const active = status => !['closed', 'archived', 'error'].includes(status);
 
-function inspectCheckout(cwd) {
-  const root = git(cwd, ['rev-parse', '--show-toplevel']);
-  const commonRaw = git(cwd, ['rev-parse', '--git-common-dir']);
-  const commonDir = resolve(root, commonRaw);
-  const branchResult = invoke('git', ['-C', cwd, 'symbolic-ref', '--quiet', '--short', 'HEAD'], { allowFailure: true });
-  return {
-    cwd: resolve(cwd), root: resolve(root), commonDir,
-    repositoryRoot: resolveRepositoryRoot({ root, commonDir }),
-    branch: branchResult.status === 0 ? branchResult.stdout.trim() : null,
-    checkpoint: git(cwd, ['rev-parse', 'HEAD']),
-    dirty: git(cwd, ['status', '--porcelain=v1', '--untracked-files=all']) !== '',
-    gitOperation: ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'BISECT_LOG', 'rebase-merge', 'rebase-apply'].find(name => existsSync(resolve(commonDir, name))) ?? false,
-  };
-}
+const inspectCheckout = cwd => {
+  const facts = inspectGitCheckout(cwd);
+  if (!facts) throw new Error(`Not a Git checkout: ${cwd}`);
+  return facts;
+};
 
 function liveInput() {
   const cwd = resolve(process.cwd());
@@ -52,11 +43,11 @@ function liveInput() {
   const expectedBranch = value('--branch') ?? (change ? `change/${change}` : caller.branch);
   const expectedCheckpoint = value('--checkpoint');
   const inspected = workspaces.map(workspace => {
-    try { return { ...workspace, git: inspectCheckout(workspace.cwd) }; }
-    catch (error) { return { ...workspace, inspectionError: error.message }; }
+    const facts = inspectGitCheckout(workspace.cwd);
+    return facts ? { ...workspace, git: facts } : { ...workspace, inspectionError: `Not a Git checkout: ${workspace.cwd}` };
   });
-  const candidates = inspected.filter(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && (!expectedCheckpoint || workspace.git.checkpoint === expectedCheckpoint) && (!changeMutation || workspace.isolation !== 'local'));
-  const destination = candidates.length === 1 ? candidates[0] : null;
+  const matched = matchGovernedWorkspaces({ workspaces: inspected, repositoryRoot: caller.repositoryRoot, expectedBranch, expectedCheckpoint, cwd, changeMutation });
+  const destination = matched.destination;
   const provider = value('--provider');
   const providerModel = value('--provider-model');
   const currentAgent = value('--current-agent-id') ?? process.env.PASEO_AGENT_ID;
@@ -84,10 +75,8 @@ function liveInput() {
       gitOperation: destination?.git?.gitOperation ?? caller.gitOperation,
     },
     workspace: {
-      matches: candidates.length === 1, matchCount: candidates.length, current: destination ? resolve(destination.cwd) === cwd : false,
-      ambiguous: candidates.length > 1,
-      divergent: inspected.some(workspace => workspace.git?.repositoryRoot === caller.repositoryRoot && workspace.git.branch === expectedBranch && expectedCheckpoint && workspace.git.checkpoint !== expectedCheckpoint),
-      currentAgentId: currentAgent, reusableAgentId: reusableAgent?.id, nested: destination ? isNestedPath(cwd, destination.cwd) : false, id: destination?.workspaceId, cwd: destination?.cwd,
+      ...matched.workspace,
+      currentAgentId: currentAgent, reusableAgentId: reusableAgent?.id, nested: destination ? isNestedPath(cwd, destination.cwd) : false,
     },
     inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, project: project ?? null, workspaces: inspected, agents, daemon: status, openspec, publication: { checkpoint, published }, providers: status.providers, capabilityObservation: qualification },
   };

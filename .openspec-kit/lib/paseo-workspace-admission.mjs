@@ -1,4 +1,5 @@
-import { accessSync, constants } from 'node:fs';
+import { accessSync, constants, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { basename, dirname, isAbsolute, relative, resolve, win32, posix } from 'node:path';
 
 const pathApi = platform => platform === 'win32' ? win32 : posix;
@@ -42,6 +43,97 @@ export function resolveRepositoryRoot({ root, commonDir }, platform = process.pl
   return api.basename(commonDir) === '.git' ? api.dirname(commonDir) : api.resolve(root);
 }
 
+function gitRead(cwd, args) {
+  const result = spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8' });
+  return result.status === 0 && typeof result.stdout === 'string' ? result.stdout.trim() : null;
+}
+
+// One read-only Git identity reader shared by the admission entry point and the
+// preflight gate, so workspace, branch, and checkpoint identity cannot drift.
+export function inspectGitCheckout(cwd) {
+  if (!cwd) return null;
+  const root = gitRead(cwd, ['rev-parse', '--show-toplevel']);
+  if (root === null) return null;
+  const commonRaw = gitRead(cwd, ['rev-parse', '--git-common-dir']);
+  if (commonRaw === null) return null;
+  const commonDir = resolve(root, commonRaw);
+  return {
+    cwd: resolve(cwd),
+    root: resolve(root),
+    commonDir,
+    repositoryRoot: resolveRepositoryRoot({ root, commonDir }),
+    branch: gitRead(cwd, ['symbolic-ref', '--quiet', '--short', 'HEAD']),
+    checkpoint: gitRead(cwd, ['rev-parse', 'HEAD']),
+    dirty: Boolean(gitRead(cwd, ['status', '--porcelain=v1', '--untracked-files=all'])),
+    gitOperation: ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'BISECT_LOG', 'rebase-merge', 'rebase-apply'].find(name => existsSync(resolve(commonDir, name))) ?? false,
+  };
+}
+
+// One candidate matcher shared by the admission entry point and the preflight
+// gate. It preserves ambiguity and divergence as facts rather than reducing
+// them to a single matches boolean.
+export function matchGovernedWorkspaces({ workspaces = [], repositoryRoot, expectedBranch, expectedCheckpoint, cwd, changeMutation = true } = {}) {
+  const sameRepository = workspace => Boolean(workspace.git && repositoryRoot && resolve(workspace.git.repositoryRoot) === resolve(repositoryRoot));
+  const candidates = workspaces.filter(workspace => {
+    if (changeMutation && workspace.isolation === 'local') return false;
+    return sameRepository(workspace)
+      && workspace.git.branch === expectedBranch
+      && (!expectedCheckpoint || workspace.git.checkpoint === expectedCheckpoint);
+  });
+  const destination = candidates.length === 1 ? candidates[0] : null;
+  const currentWorkspace = workspaces.find(workspace => workspace.cwd && cwd && resolve(workspace.cwd) === resolve(cwd));
+  const divergent = workspaces.some(workspace => sameRepository(workspace)
+    && workspace.git.branch === expectedBranch
+    && Boolean(expectedCheckpoint)
+    && workspace.git.checkpoint !== expectedCheckpoint);
+  return {
+    candidates,
+    destination,
+    currentWorkspace,
+    divergent,
+    workspace: {
+      matches: candidates.length === 1,
+      matchCount: candidates.length,
+      current: Boolean(destination && cwd && resolve(destination.cwd) === resolve(cwd)),
+      ambiguous: candidates.length > 1,
+      divergent,
+      id: destination?.workspaceId,
+      cwd: destination?.cwd,
+    },
+  };
+}
+
+// Resolve the qualified publishing destination for an OSGK branch using the
+// one shared precedence: branch pushRemote, remote.pushDefault, branch remote,
+// then the sole remote whose fetch and push endpoints match. Stop on ambiguity.
+export function resolvePublishingRemote({ repositoryRoot, branch } = {}) {
+  if (!repositoryRoot || !branch) return null;
+  const configured = gitRead(repositoryRoot, ['config', '--get', `branch.${branch}.pushRemote`])
+    ?? gitRead(repositoryRoot, ['config', '--get', 'remote.pushDefault'])
+    ?? gitRead(repositoryRoot, ['config', '--get', `branch.${branch}.remote`]);
+  const remotes = (gitRead(repositoryRoot, ['remote']) ?? '').split('\n').map(name => name.trim()).filter(Boolean);
+  const qualifies = name => {
+    const fetches = (gitRead(repositoryRoot, ['config', '--get-all', `remote.${name}.url`]) ?? '').split('\n').filter(Boolean);
+    const configuredPushes = (gitRead(repositoryRoot, ['config', '--get-all', `remote.${name}.pushurl`]) ?? '').split('\n').filter(Boolean);
+    const pushes = configuredPushes.length > 0 ? configuredPushes : fetches;
+    return fetches.length === 1 && pushes.length === 1 && fetches[0] === pushes[0];
+  };
+  if (configured && remotes.includes(configured) && qualifies(configured)) return configured;
+  const matching = remotes.filter(qualifies);
+  return matching.length === 1 ? matching[0] : null;
+}
+
+// The verified published change tip is the qualified publishing destination's
+// remote-tracking ref for the same-named branch.
+export function resolvePublishedChangeCheckpoint({ repositoryRoot, branch } = {}) {
+  if (!repositoryRoot || !branch) return null;
+  const remote = resolvePublishingRemote({ repositoryRoot, branch });
+  if (!remote) return null;
+  const ref = `refs/remotes/${remote}/${branch}`;
+  const checkpoint = gitRead(repositoryRoot, ['rev-parse', '--verify', '--quiet', ref]);
+  return checkpoint ? { remote, ref, checkpoint } : null;
+}
+
 export function isNestedPath(parent, child, platform = process.platform) {
   const api = pathApi(platform);
   const rel = api.relative(api.resolve(parent), api.resolve(child));
@@ -68,6 +160,16 @@ const issue = (code, observed, recovery) => ({ code, observed, recovery });
 const compatibilityWarnings = (actual, baseline) => ['cli', 'daemon', 'client', 'clientVersion']
   .filter(key => actual?.[key] !== baseline[key])
   .map(key => issue(`unverified-compatibility:${key}`, actual?.[key] ?? null, `baseline ${key} is ${baseline[key]}; continue when required capabilities pass and no incompatible evidence is known`));
+
+// One ambiguity/divergence/nesting classifier shared by the canonical decision
+// and the preflight gate.
+export function paseoWorkspaceIssues(workspace = {}) {
+  const issues = [];
+  if ((workspace.matchCount ?? 0) > 1 || workspace.ambiguous) issues.push(issue('workspace-ambiguous', workspace.matchCount, 'retain all candidates and choose no workspace'));
+  if (workspace.divergent) issues.push(issue('workspace-divergent', true, 'restore the workspace to the qualified checkpoint'));
+  if (workspace.nested) issues.push(issue('workspace-nested', true, 'use one non-nested Paseo-owned workspace'));
+  return issues;
+}
 
 export function selectExactPaseoAgent({ agents = [], agentId, workspaceCwd, provider } = {}) {
   if (!agentId || !workspaceCwd || !provider) return null;
@@ -116,9 +218,7 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   if (repository.dirty) issues.push(issue('repository-dirty', true, 'preserve and disposition the exact dirt before admission'));
   if (repository.divergent) issues.push(issue('repository-divergent', true, 'reconcile the expected checkpoint without moving refs implicitly'));
   const workspace = input.workspace ?? {};
-  if ((workspace.matchCount ?? 0) > 1 || workspace.ambiguous) issues.push(issue('workspace-ambiguous', workspace.matchCount, 'retain all candidates and choose no workspace'));
-  if (workspace.divergent) issues.push(issue('workspace-divergent', true, 'restore the workspace to the qualified checkpoint'));
-  if (workspace.nested) issues.push(issue('workspace-nested', true, 'use one non-nested Paseo-owned workspace'));
+  issues.push(...paseoWorkspaceIssues(workspace));
   if (issues.length) return { outcome: 'blocked', route: 'paseo', issues, warnings };
   const placement = evaluatePaseoPlacement({ changeMutation: input.changeMutation === true, initiation: input.initiation === true, repository, workspace });
   return { route: 'paseo', warnings, ...placement, issues: placement.issues ?? [] };

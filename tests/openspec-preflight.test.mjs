@@ -415,6 +415,53 @@ test('present but unusable Paseo evidence stops before mutation', async () => {
   assert.equal(failure.placement.outcome, 'blocked');
 });
 
+test('ambiguous Paseo-owned workspaces stop without a creation correction', async () => {
+  const fixture = await createPaseoFixture({ duplicateWorkspaces: true });
+  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.placement.outcome, 'blocked');
+  assert.equal(failure.placement.operation, undefined);
+  assert.ok(failure.placement.issues.some(entry => entry.code === 'workspace-ambiguous'), result.stderr);
+});
+
+test('unavailable Paseo workspace inventory stops instead of suggesting a new workspace', async () => {
+  const fixture = await createPaseoFixture({ listBehavior: 'fail' });
+  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.placement.outcome, 'blocked');
+  assert.match(failure.workspaceFactsError, /unavailable/);
+  assert.ok(failure.placement.issues.some(entry => entry.code === 'workspace-facts-unavailable'), result.stderr);
+  assert.equal(failure.placement.operation, undefined);
+});
+
+test('malformed Paseo workspace inventory stops instead of suggesting a new workspace', async () => {
+  const fixture = await createPaseoFixture({ listBehavior: 'malformed' });
+  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'paseo_placement_missing');
+  assert.equal(failure.placement.outcome, 'blocked');
+  assert.match(failure.workspaceFactsError, /malformed/);
+  assert.ok(failure.placement.issues.some(entry => entry.code === 'workspace-facts-unavailable'), result.stderr);
+  assert.equal(failure.placement.operation, undefined);
+});
+
+test('the published checkpoint uses the qualified publishing remote, not origin', async () => {
+  const fixture = await createPaseoFixture({ branch: false, publishedRemote: { name: 'upstream' } });
+  const head = gitRun(fixture.root, ['rev-parse', 'HEAD']);
+  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.observed.checkpointSource, 'published');
+  assert.equal(failure.observed.checkpoint, head);
+  assert.equal(failure.placement.outcome, 'workspace-created');
+  assert.equal(failure.placement.operation, 'checkout-branch');
+});
+
 async function createFixture(version, options = {}) {
   const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
   await mkdir(join(root, 'bin'), { recursive: true });
@@ -493,7 +540,7 @@ const gitRun = (cwd, args) => {
   return result.stdout.trim();
 };
 
-async function createPaseoFixture({ branch = true, change = 'x' } = {}) {
+async function createPaseoFixture({ branch = true, change = 'x', duplicateWorkspaces = false, listBehavior = 'ok', publishedRemote = null } = {}) {
   const root = await createFixture('1.8.0');
   gitRun(root, ['config', 'user.email', 'fixture@example.test']);
   gitRun(root, ['config', 'user.name', 'Fixture']);
@@ -509,9 +556,25 @@ async function createPaseoFixture({ branch = true, change = 'x' } = {}) {
     gitRun(root, ['worktree', 'add', '-b', `change/${change}`, worktree, 'main']);
     workspaces.push({ workspaceId: 'wks_change', project: 'fixture', name: 'Change', isolation: 'worktree', cwd: worktree });
   }
+  if (duplicateWorkspaces) {
+    const second = `${root}-wt2`;
+    tempRoots.add(second);
+    gitRun(root, ['worktree', 'add', '--force', second, `change/${change}`]);
+    workspaces.push({ workspaceId: 'wks_change_2', project: 'fixture', name: 'Change duplicate', isolation: 'worktree', cwd: second });
+  }
+  if (publishedRemote) {
+    const { name = 'upstream' } = publishedRemote;
+    gitRun(root, ['remote', 'add', name, `https://example.invalid/${name}.git`]);
+    gitRun(root, ['update-ref', `refs/remotes/${name}/change/${change}`, gitRun(root, ['rev-parse', 'HEAD'])]);
+  }
+  const listBody = listBehavior === 'fail'
+    ? `process.stderr.write('paseo workspace ls failed\\n'); process.exit(1);`
+    : listBehavior === 'malformed'
+      ? `process.stdout.write('not json'); process.exit(0);`
+      : `process.stdout.write(JSON.stringify(${JSON.stringify(workspaces)})); process.exit(0);`;
   await writeFile(join(root, 'bin', 'paseo'), `#!/usr/bin/env node
 const args = process.argv.slice(2);
-if (args[0] === 'workspace' && args[1] === 'ls') { process.stdout.write(JSON.stringify(${JSON.stringify(workspaces)})); process.exit(0); }
+if (args[0] === 'workspace' && args[1] === 'ls') { ${listBody} }
 if (args[0] === '--version') { console.log('0.8.0'); process.exit(0); }
 console.log('{}'); process.exit(0);
 `, { mode: 0o755 });

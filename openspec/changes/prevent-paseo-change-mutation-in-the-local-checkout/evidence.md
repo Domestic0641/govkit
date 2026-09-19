@@ -123,6 +123,10 @@ review and Human Acceptance are not recorded here; they remain future evidence.
 - **Cleanup:** `paseo workspace archive wks_5992989fbc474fc8 --json` returned
   `status: archived`; `paseo project delete prj_954e5e191f08fe3a --json`
   removed the project; the temporary directories were deleted.
+- **Correction:** the component-level observation above is retained as
+  integration evidence, but its Automated Evidence 5 claim is superseded by
+  the real Paseo-hosted initiation recorded under "Automated Evidence 5
+  (correction)" below.
 
 ## Limitations
 
@@ -172,3 +176,120 @@ review and Human Acceptance are not recorded here; they remain future evidence.
 - **Limitations:** the probe fields remain a one-host observation; the
   delivery checkpoint is published and immutable; the real journey remains to
   be performed on the corrected delivery.
+
+## Change Execute correction return: CR-1 and CR-2
+
+Both review findings were corrected in one batch against the reviewed plan.
+No protected meaning changed and no plan correction was required.
+
+- **CR-2 resolved — one shared placement observation.** The preflight gate no
+  longer keeps a parallel implementation. `.openspec-kit/lib/paseo-workspace-admission.mjs`
+  now exports `inspectGitCheckout`, `matchGovernedWorkspaces`,
+  `paseoWorkspaceIssues`, `resolvePublishingRemote`, and
+  `resolvePublishedChangeCheckpoint`; the admission entry point
+  (`.openspec-kit/bin/paseo-workspace-admission.mjs`) and the gate
+  (`.openspec-kit/bin/openspec-preflight.mjs`) both consume them.
+  `matchGovernedWorkspaces` preserves `matchCount`, `ambiguous`, and
+  divergence, and `paseoWorkspaceIssues` is the one
+  ambiguity/divergence/nesting classifier used by both the canonical decision
+  and the gate. The gate now:
+  - stops on more than one matching Paseo workspace with a
+    `workspace-ambiguous` preserving blocker instead of suggesting a new
+    workspace;
+  - stops when `paseo workspace ls` fails or returns malformed data with a
+    `workspace-facts-unavailable` blocker instead of treating it as zero
+    workspaces;
+  - resolves the qualified checkpoint from the local branch tip or the
+    configured publishing destination's remote-tracking ref instead of
+    assuming `origin`.
+- **CR-2 regression coverage.** `tests/openspec-preflight.test.mjs` gained four
+  cases: duplicate matching workspaces stop ambiguous with no operation;
+  unavailable inventory stops with `workspace-facts-unavailable`; malformed
+  inventory does the same; and a branch published only to a non-`origin`
+  remote (`upstream`) resolves the checkpoint with
+  `checkpointSource: published` and reports the `checkout-branch` correction.
+- **CR-1 resolved.** "Automated Evidence 5 (correction)" below records the
+  real Paseo-hosted journey.
+- **Validation:** focused `governed-publication-policy` 30/30; focused
+  `openspec-preflight` 38/38; combined focused 33/33; strict OpenSpec
+  validation passes; `git diff --check` clean. The integration tier passed
+  114/115 before the checkpoint, with the only failure the expected
+  `release-source-dirty` in `osgk-release-bundle`. After the clean `execute:`
+  correction checkpoint, the fast tier passed 39/39 and the integration tier
+  passed 115/115.
+- **Evidence reuse and invalidation.** The correction changes the gate's
+  placement observation and its tests. The prior preflight cases and the
+  canonical decision tests were re-run unchanged and pass; archive
+  applicability, documentation, and the accepted specifications are
+  unaffected.
+- **Placement during the correction run.** The probe reported `paseo-active`
+  and the kit preflight reported `ready` / `admitted-here`. The canonical live
+  admission returned `blocked` / `repository-dirty` from the run's own
+  uncommitted implementation, which is the approved evidence-basis boundary:
+  the gate consumes the recomputed placement rather than requiring a fresh
+  admission run.
+
+## Automated Evidence 5 (correction): one real Paseo-hosted initiation
+
+This ran against the corrected kit payload — the same payload the `execute:`
+correction checkpoint records. Two genuine Paseo-hosted Pi agents were
+launched with `paseo run` inside a bounded disposable project registered as
+Paseo project `prj_0e4f6b17a3f89f81`. Each agent's Paseo environment came from
+the host; no `PASEO_AGENT_ID` or `PASEO_AGENT_CWD` value was set for a
+subprocess.
+
+- **Disposable Local:** `/tmp/osgk-paseo-journey-1789790319` on `main` at
+  `8e38cf173061cc31675d10b06f2876305834e274`, with the kit payload copied in
+  and `openspec init` completed. Paseo Local workspace
+  `wks_0fa3915e7967331d`.
+- **Journey A — unplaced Local attempt** (agent
+  `85ec571d-8beb-460f-b18b-aab90c467855`): the Paseo-hosted agent ran the
+  Change Initiate bootstrap gate from the Local checkout:
+  `node .openspec-kit/bin/openspec-preflight.mjs --change journey-demo --bootstrap --schema spec-driven`.
+  It exited `1` with `code: paseo_placement_missing`, probe `paseo-active`
+  (`agentId` = the agent, `agentCwd` = process cwd), `observed.localCheckout:
+  true`, `currentOwned: false`, `checkpoint: null`, branch `main` at
+  `8e38cf17…`, and placement
+  `{"outcome":"workspace-created","operation":"branch-off","reason":"local-checkout-mutation-refused"}`.
+  The follow-up check reported `SCAFFOLD_ABSENT`; the tree stayed clean and
+  `openspec/changes/journey-demo` was never created.
+- **Journey B — admitted workspace continue** (agent
+  `49b4ff57-c056-45be-9166-25c87a2a2e9b`): Paseo workspace
+  `wks_d90fa4916c78605a` was created at
+  `/home/ubuntu/.paseo/worktrees/2ti21rjq/journey-demo` with
+  `--mode branch-off --new-branch change/journey-demo --base main`. The agent
+  ran the same bootstrap gate from that workspace and exited `0` with
+  `status: ready`, probe `paseo-active` (`agentId` = the agent, `agentCwd` =
+  process cwd at the workspace), `checkpoint:
+  8e38cf173061cc31675d10b06f2876305834e274`, `checkpointSource:
+  local-branch`, `observed.localCheckout: false`, `currentOwned: true`, and
+  placement `{"outcome":"admitted-here"}`. `openspec new change journey-demo
+  --schema spec-driven` then created the scaffold in that workspace.
+- **Git verification:** the disposable Local stayed on `main` at `8e38cf17…`,
+  clean, with no `openspec/changes/journey-demo`; the workspace held branch
+  `change/journey-demo` at `8e38cf17…` with the scaffold present;
+  `git worktree list` showed exactly the Local checkout and the one
+  `change/journey-demo` worktree.
+- **Cleanup:** both agents were deleted; both workspaces returned
+  `{"status":"archived"}`; `paseo project delete prj_0e4f6b17a3f89f81`
+  returned `{"removedWorkspaceIds":[]}`; the Paseo worktree directory and the
+  disposable Local directory were removed. `paseo project ls` and
+  `paseo workspace ls` no longer list the journey project.
+- **Limitations:** one host and one Paseo CLI/daemon `0.8.0`. The journey
+  exercises the pre-scaffold bootstrap boundary and the admitted continue, not
+  a full change plan. Human Acceptance 1 remains the owner-observed journey.
+
+## Change Review bounded return: independent verification
+
+- **Checkpoint:** `7aa8dfccb5ceb71683228c0d72201749829140cf`, bounded review
+  against the reviewed plan `cf3f7b58…` and the original delivery `18c4601a…`.
+  The probe reported `paseo-active`; live admission returned `admitted-here`;
+  the kit preflight returned `ready`; the tree is clean.
+- **Affected proof rerun:** focused `governed-publication-policy` 30/30;
+  focused `openspec-preflight` 38/38; combined focused 33/33; fast tier 39/39;
+  integration tier 115/115. Strict OpenSpec validation passes; `git diff
+  --check` clean; the managed `AGENTS.md` block matches its template.
+- **Findings:** CR-1 and CR-2 are resolved; no new defect was found. Archive
+  applicability and the accepted `governed-work` scenario set are unchanged.
+- **Acceptance:** open. Human Acceptance 1 remains undecided and is now
+  presented; no acceptance is inferred.

@@ -5,7 +5,7 @@ import { delimiter, dirname, join, resolve, win32 } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { evaluatePaseoPlacement, probePaseoApplicability, resolveRepositoryRoot } from '../lib/paseo-workspace-admission.mjs';
+import { evaluatePaseoPlacement, inspectGitCheckout, matchGovernedWorkspaces, paseoWorkspaceIssues, probePaseoApplicability, resolvePublishedChangeCheckpoint } from '../lib/paseo-workspace-admission.mjs';
 
 let failureContext = {};
 let projectRoot;
@@ -307,25 +307,6 @@ function tryRun(command, commandArgs, cwd = projectRoot) {
   return result.stdout;
 }
 
-function workspaceCheckout(cwd) {
-  if (!cwd) return null;
-  const root = tryRun('git', ['-C', cwd, 'rev-parse', '--show-toplevel']);
-  if (root === null) return null;
-  const trimmedRoot = root.trim();
-  const commonRaw = tryRun('git', ['-C', cwd, 'rev-parse', '--git-common-dir']);
-  if (commonRaw === null) return null;
-  const commonDir = resolve(trimmedRoot, commonRaw.trim());
-  const branchOutput = tryRun('git', ['-C', cwd, 'symbolic-ref', '--quiet', '--short', 'HEAD']);
-  const checkpointOutput = tryRun('git', ['-C', cwd, 'rev-parse', 'HEAD']);
-  return {
-    root: trimmedRoot,
-    commonDir,
-    repositoryRoot: resolveRepositoryRoot({ root: trimmedRoot, commonDir }),
-    branch: branchOutput === null ? null : branchOutput.trim(),
-    checkpoint: checkpointOutput === null ? null : checkpointOutput.trim(),
-  };
-}
-
 function paseoAdmission({ change, bootstrap }) {
   const probe = probePaseoApplicability({ env: process.env, cwd: process.cwd() });
   if (probe.outcome === 'not-paseo') return { probe };
@@ -333,19 +314,23 @@ function paseoAdmission({ change, bootstrap }) {
     fail('paseo_placement_missing', { failedContract: 'paseo.placement', probe, placement: { outcome: 'blocked', reason: 'paseo-present-unusable' } });
   }
   const expectedBranch = `change/${change}`;
+  const caller = inspectGitCheckout(process.cwd());
+  const root = caller?.root ?? null;
+  const commonDir = caller?.commonDir ?? null;
+  const repositoryRoot = caller?.repositoryRoot ?? null;
+  const localCheckout = Boolean(caller && resolve(caller.root) === resolve(caller.repositoryRoot));
   const localBranch = tryRun('git', ['rev-parse', '--verify', '--quiet', `refs/heads/${expectedBranch}`]);
-  const remoteBranch = localBranch === null ? tryRun('git', ['rev-parse', '--verify', '--quiet', `refs/remotes/origin/${expectedBranch}`]) : null;
-  const checkpoint = (localBranch ?? remoteBranch ?? '').trim() || null;
-  const root = (tryRun('git', ['rev-parse', '--show-toplevel']) ?? '').trim() || null;
-  const commonRaw = (tryRun('git', ['rev-parse', '--git-common-dir']) ?? '').trim() || null;
-  const commonDir = root && commonRaw ? resolve(root, commonRaw) : null;
-  const repositoryRoot = root && commonDir ? resolveRepositoryRoot({ root, commonDir }) : null;
-  const localCheckout = Boolean(root && repositoryRoot && resolve(root) === resolve(repositoryRoot));
+  const localCheckpoint = localBranch === null ? null : localBranch.trim();
+  // The qualified checkpoint is the local branch tip, or the verified published
+  // tip on the qualified publishing destination when no local ref exists.
+  const published = localCheckpoint === null ? resolvePublishedChangeCheckpoint({ repositoryRoot, branch: expectedBranch }) : null;
+  const checkpoint = localCheckpoint ?? published?.checkpoint ?? null;
   const observed = {
     expectedBranch,
     checkpoint,
-    branch: ((tryRun('git', ['symbolic-ref', '--quiet', '--short', 'HEAD']) ?? '').trim()) || null,
-    head: ((tryRun('git', ['rev-parse', 'HEAD']) ?? '').trim()) || null,
+    checkpointSource: localCheckpoint !== null ? 'local-branch' : published ? 'published' : null,
+    branch: caller?.branch ?? null,
+    head: caller?.checkpoint ?? null,
     root,
     localCheckout,
   };
@@ -353,23 +338,17 @@ function paseoAdmission({ change, bootstrap }) {
   let workspaceFactsError = null;
   const raw = tryRun('paseo', ['workspace', 'ls', '--json']);
   if (raw === null) workspaceFactsError = 'paseo workspace facts were unavailable';
-  else { try { workspaces = JSON.parse(raw); } catch { workspaceFactsError = 'paseo workspace facts were malformed'; workspaces = []; } }
-  const currentWorkspace = workspaces.find(workspace => root && resolve(workspace.cwd ?? '') === resolve(root));
-  const currentOwned = Boolean(currentWorkspace && currentWorkspace.isolation !== 'local');
-  const candidates = workspaces.filter(workspace => {
-    if (workspace.isolation === 'local') return false;
-    const facts = workspaceCheckout(workspace.cwd);
-    return Boolean(facts && repositoryRoot && resolve(facts.repositoryRoot) === resolve(repositoryRoot)
-      && facts.branch === expectedBranch && (!checkpoint || facts.checkpoint === checkpoint));
-  });
-  const currentCandidate = candidates.find(workspace => root && resolve(workspace.cwd ?? '') === resolve(root));
+  else {
+    try {
+      workspaces = JSON.parse(raw);
+      if (!Array.isArray(workspaces)) throw new Error('workspace inventory is not an array');
+    } catch { workspaceFactsError = 'paseo workspace facts were malformed'; workspaces = []; }
+  }
+  const inspected = workspaces.map(workspace => ({ ...workspace, git: inspectGitCheckout(workspace.cwd) }));
+  const matched = matchGovernedWorkspaces({ workspaces: inspected, repositoryRoot, expectedBranch, expectedCheckpoint: checkpoint, cwd: root, changeMutation: true });
   const workspace = {
-    matches: candidates.length === 1,
-    matchCount: candidates.length,
-    current: Boolean(currentCandidate) && candidates.length === 1,
-    id: candidates.length === 1 ? candidates[0].workspaceId : undefined,
-    cwd: candidates.length === 1 ? candidates[0].cwd : undefined,
-    local: currentWorkspace ? currentWorkspace.isolation === 'local' : localCheckout,
+    ...matched.workspace,
+    local: matched.currentWorkspace ? matched.currentWorkspace.isolation === 'local' : localCheckout,
   };
   const repository = {
     root: repositoryRoot,
@@ -380,10 +359,13 @@ function paseoAdmission({ change, bootstrap }) {
     checkpointAvailable: checkpoint !== null,
     localCheckout: localCheckout || workspace.local,
   };
+  const issues = paseoWorkspaceIssues(workspace);
+  if (workspaceFactsError) issues.push({ code: 'workspace-facts-unavailable', observed: workspaceFactsError, recovery: 'obtain a readable Paseo workspace inventory before deciding placement' });
+  const report = { probe, observed, workspaceFactsError, currentOwned: Boolean(matched.currentWorkspace && matched.currentWorkspace.isolation !== 'local') };
+  if (issues.length) fail('paseo_placement_missing', { failedContract: 'paseo.placement', ...report, placement: { outcome: 'blocked', issues } });
   const placement = evaluatePaseoPlacement({ changeMutation: true, initiation: bootstrap, repository, workspace });
-  const report = { probe, placement, observed, workspaceFactsError, currentOwned };
-  if (placement.outcome !== 'admitted-here') fail('paseo_placement_missing', { failedContract: 'paseo.placement', ...report });
-  return report;
+  if (placement.outcome !== 'admitted-here') fail('paseo_placement_missing', { failedContract: 'paseo.placement', ...report, placement });
+  return { ...report, placement };
 }
 
 async function packageIdentity(executable) {

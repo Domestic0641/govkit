@@ -208,3 +208,47 @@ owner-supplied inbound External Governed Work Packet bound to checkpoint
 independently locatable outside this record. The owner-facing Stage 2
 assessment was rewritten through the same-context rewrite before presentation;
 reconciliation is not reproduced in the durable records.
+
+## Change Review bounded return: CR-1 and CR-2 resolved
+
+- **Preflight:** automatic return from correction checkpoint
+  `7aa8dfccb5ceb71683228c0d72201749829140cf` (predecessor review record
+  `35732212`; original delivery `18c4601a`). The governed branch, Paseo
+  workspace, OpenSpec root, and clean tree matched. The probe reported
+  `paseo-active`, live admission returned `admitted-here`, and the kit
+  preflight returned `ready`. Coverage is `bounded`; Stage 1 is
+  context-integrated in the presiding context with no isolated reviewer.
+- **CR-1 resolved:** "Automated Evidence 5 (correction)" records a real
+  Paseo-hosted initiation. A host-supplied Paseo agent in the disposable Local
+  checkout was stopped by the bootstrap gate before the scaffold (`exit 1`,
+  `paseo_placement_missing`, placement `workspace-created`/`branch-off`, Local
+  on `main`, `SCAFFOLD_ABSENT`); a second host-supplied agent in the
+  Paseo-owned `change/journey-demo` workspace was admitted (`exit 0`,
+  `admitted-here`, `checkpointSource: local-branch`, `currentOwned: true`) and
+  created the scaffold there while Local stayed clean. Cleanup archived both
+  workspaces and deleted the disposable project. Supported within the tested
+  conditions: one host, Paseo CLI/daemon `0.8.0`, the pre-scaffold and admitted
+  boundaries.
+- **CR-2 resolved:** the gate and the canonical admission entry point now
+  consume one shared read-only observation and rule set (`inspectGitCheckout`,
+  `matchGovernedWorkspaces`, `paseoWorkspaceIssues`,
+  `resolvePublishedChangeCheckpoint`). Ambiguous matching workspaces stop with
+  `workspace-ambiguous`, unavailable or malformed inventory stops with
+  `workspace-facts-unavailable`, and the qualified published tip resolves from
+  the configured publishing remote rather than `origin`. Four focused
+  regression cases cover those states. No mutation-permission defect remains.
+- **Newly exposed defects:** none found in the corrected surfaces. The
+  correction changes one shared module, the two bin consumers, one test file,
+  and the evidence record; it adds no persistent state, registry, controller,
+  or roadmap effect.
+- **Validation and evidence reuse:** focused `governed-publication-policy`
+  30/30, focused `openspec-preflight` 38/38, combined focused 33/33, fast tier
+  39/39, integration tier 115/115. Strict OpenSpec validation passes; the
+  managed `AGENTS.md` block still matches its template; the three delta
+  operations still preserve all 13 accepted `governed-work` scenarios. Prior
+  unaffected documentation, distribution, and accepted-spec evidence remains
+  applicable.
+- **Stage 2:** CR-1 and CR-2 are resolved; the delivery is stable and
+  acceptance-ready. Human Acceptance 1 remains the only gate and is now
+  presented. No acceptance is inferred.
+- **Roadmap:** `no roadmap change`; the standalone relationship is unchanged.
