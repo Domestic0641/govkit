@@ -320,3 +320,12 @@ Response class: plan correction. Affected surfaces are the proposal, design, `go
 - **Disposition:** blocking test/evidence correction in the same Change Execute batch. Restore task 10.1 to incomplete until those cases pass and update evidence with case-level results.
 
 - **Acceptance:** not opened. Human Acceptance remains unperformed. The correction batch is implementation/test-only and stays within the reviewed plan; `no roadmap change`.
+
+## Bounded correction return `0aa3cd02`
+
+- **Preflight:** automatic, context-integrated bounded return; worktree clean at `0aa3cd0220e91172b57032e5b4c01b930ce6aa9c`. OpenSpec remains `all_done` (25/25), strict validation passes, and `git diff --check` is clean.
+- **CR-3:** resolved. `queryPaseoStatus` performs at most two attempts for nonzero, malformed, or incomplete-detail status and preserves status/stdout/stderr/detail in the structured blocker. Focused failed-then-recovered and persistently incomplete cases pass.
+- **CR-4:** resolved. The apply path verifies destination workspace and exact clean Git identity before invoking change-relative `openspec status` with `cwd` set to that workspace; the structured result accompanies the manual handoff.
+- **CR-5:** resolved. Focused admission coverage now passes 33/33 and directly checks retry diagnostics, inspection ordering/location, and absence of replacement-provider launch in the apply path. Existing published-branch and native Windows preflight coverage remains passing.
+- **Stage 2:** no further material finding. Delivery conforms to the reviewed correction plan. `no roadmap change`.
+- **Acceptance:** implementation is review-ready, but Human Acceptance remains a separate owner decision and was not inferred. Completion, archive, merge, and publication remain unauthorized.
