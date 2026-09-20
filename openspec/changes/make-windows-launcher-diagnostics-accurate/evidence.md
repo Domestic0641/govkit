@@ -118,3 +118,54 @@ condition and identifier: `tool-unavailable`, `ENOENT`, `--force-local`,
 `ComSpec`, the first-attempt no-op boundary, archive-safety checks, the native
 Windows host conditions, sanitized evidence limits, and pending Human
 Acceptance. No protected plan meaning changed.
+
+# Change Review evidence
+
+## External Stage 1 applicability
+
+The owner-supplied External Governed Work Packet names Change Review Stage 1,
+this repository, this standalone change, and delivery checkpoint
+`4e8ce4c3c0372eb1fc84a929c6cedfbad6bd77fd`. Local Git inspection confirmed a
+clean matching worktree on
+`change/make-windows-launcher-diagnostics-accurate`; the delivery checkpoint's
+direct parent is reviewed-plan base `ce2291566314e9861cb59deabd7b78070de5f3c4`,
+and the same-named remote ref resolves to the delivery checkpoint.
+
+OpenSpec compatibility preflight passed with exact version 1.8.0 and healthy
+Doctor output. Structured Status reported planning complete, `specs` skipped,
+and all artifacts present. Apply instructions reported 15 of 15 tasks complete.
+The external packet is therefore applicable; its limitations remain those
+stated in `findings.md`.
+
+## Paseo admission waiver
+
+Paseo 0.8.0 admission observed the matching current workspace and exact clean
+checkpoint but returned `blocked` because its provider inventory did not
+recognize the active Pi provider and therefore marked all declared capabilities
+unavailable. The owner instructed `WAIVE` because this change repairs the
+launcher-diagnostic area implicated by that failure. The admission prerequisite
+is recorded as **waived**, not passed, only for this Stage 2 record and its
+checkpoint. Risk retained: Paseo did not independently confirm provider
+capability or placement. The waiver does not cover implementation, correction
+proof, Human Acceptance, completion, archive, publication, or other safety
+checks.
+
+## Stage 2 verification and proof limits
+
+Local inspection confirmed that the updater's top-level failure JSON omits the
+existing `operation` and `errorCode` fields, the PowerShell guide presents
+`--force-local` as compatible with Windows `tar.exe`, and the updater test's
+archive fixture passes `--force-local` unconditionally. These observations
+support the three accepted dispositions in `findings.md`.
+
+Automated Evidence 1 remains supported within its recorded Windows Server
+2016/GNU tar 1.35 conditions, but its release-acquisition and missing-`gh`
+commands are not recorded as exact sanitized invocations. That command-record
+gap is unresolved. The implementation corrections invalidate operator-visible
+missing-tool proof, the manual PowerShell extraction guidance, and the affected
+archive-fixture portability claim. Other Pi fallback and unchanged-behavior
+evidence remains reusable because those code paths and assumptions are not part
+of the accepted correction.
+
+`Human Acceptance 1` remains pending and must not begin until the correction
+batch returns through bounded Change Review and Stage 2 is stable.
