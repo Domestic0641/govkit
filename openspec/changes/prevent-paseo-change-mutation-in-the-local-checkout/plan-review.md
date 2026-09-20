@@ -246,3 +246,11 @@ Plan stability grants no execution authority. A separate owner Direction is requ
 - **Stage 2:** no new finding. The correction is stable, minimum-sufficient, and has `no roadmap change`; `skip_specs` remains absent and correct.
 - **Result and stop:** the plan is stable and Apply-ready. Change Execute remains separately authorized and has not begun. Delivery returns to the originating Change Review; Human Acceptance and completion remain blocked.
 - **Stability decision:** stable and Apply-ready. `WIN-1` through `WIN-7` are fully represented in requirements, design, tasks, and proof. Stop before Change Execute as directed; execution requires separate authority.
+
+## Automatic bounded Plan Review of the CR-6 timing correction
+
+- **Preflight:** automatic return from Change Update at predecessor `46abade643281c3108c768704830a97bc975ca51`; the branch and worktree were clean before the one proposal edit. OpenSpec `1.8.0` reports planning complete and 31/31 delivery tasks. Paseo admission remains `waived`, never passed, under the existing repair-change waiver.
+- **Coverage and rigor:** `bounded`, context-integrated Verification. The correction changes only Human Acceptance 2's observation, expected-result tense, and timing. It preserves the accepted retention decision, archive consequences, Automated Evidence 7, implementation, specifications, tasks, documentation, and roadmap relationship.
+- **Assessment:** the corrected acceptance is now observable before Change Complete. It asks the owner to review the exact completion result and disclosure rather than claim a future integration effect as already observed. Post-completion retention remains verification evidence. No delivery, test, documentation, specification, or execution correction is required.
+- **Archive applicability and validation:** unchanged because no delta changed. Strict validation and `git diff --check` pass; `skip_specs` remains absent and correct.
+- **Stage 2:** CR-6 is resolved with `no roadmap change`. The corrected plan is stable. Change Execute is `not applicable` for this planning-only correction because no delivered surface or proof was invalidated. Return directly to the originating Change Review for acceptance disposition.

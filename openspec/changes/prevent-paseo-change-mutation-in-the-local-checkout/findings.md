@@ -397,3 +397,11 @@ The delivery is not acceptance-ready. Owner Feedback Item 1 requires a protected
 - **Route:** Change Update -> bounded Plan Review -> Change Execute only if the correction changes delivered guidance or tests -> this originating Change Review. If the planning-only correction leaves delivery and proof unchanged, Plan Review determines whether execution can be not applicable; Review does not decide that shortcut.
 
 - **Result:** delivery implementation is stable, but the change is not acceptance-ready because CR-6 makes Human Acceptance 2 impossible at its stated time. Human Acceptance 1 also remains undecided. Change Complete is blocked.
+
+## Bounded Change Review return after CR-6
+
+- **Plan-review return:** the planning-only correction moved Human Acceptance 2 to an observable pre-completion review of the exact retention result and archive-consequence disclosure. Bounded Plan Review found no changed delivery, specification, task, documentation, or proof dependency and marked execution not applicable.
+- **CR-6:** resolved. The plan no longer requires the owner to observe a completion effect before completion is authorized. Post-completion retention remains verification evidence.
+- **Delivery review:** prior independent findings remain resolved, and the live native-Windows result at `6d0517ae…` plus focused Automated Evidence 7 and 8 remain applicable because their code basis and claims did not change. No new implementation finding was introduced.
+- **Roadmap:** `no roadmap change`; the change remains standalone.
+- **Acceptance disposition:** under the owner's instruction to “waive the final HA” for this change and completion result, Human Acceptance 1 and Human Acceptance 2 are `waived`, not passed. Known limitation: the owner did not personally confirm the Local/worktree journey or judge the exact retention and archive-consequence presentation. Automated, live, and independent review evidence remains supporting evidence but does not replace that judgment.

@@ -112,9 +112,9 @@ This is a **standalone change**, and the owner approved the disclosure below bef
 
 ### Human Acceptance 2: completed workspace retention and archive consequences are clear
 
-- **Observation or decision:** after a successful integrated completion, the owner observes that the exact Paseo workspace remains visible and inspectable, and reviews the later archive choice before authorizing any cleanup effect.
-- **Expected result:** the owner confirms that ordinary completion retained the workspace, that no archive operation was selected merely because safety guards passed, and that the archive prompt clearly identifies the workspace and explains backing-worktree release and possible hosted-session termination.
-- **Timing:** After independent review of the corrected delivery and before any owner Direction to archive the retained workspace.
+- **Observation or decision:** before completion, the owner reviews the exact completion result and consequence disclosure showing that the named Paseo workspace will remain visible and inspectable by default, while any later archive choice remains separately authorized.
+- **Expected result:** the owner confirms that ordinary completion will retain the workspace, that passing safety guards alone will select no archive operation, and that any later archive prompt must identify the exact workspace and explain backing-worktree release and possible hosted-session termination.
+- **Timing:** After independent review of the corrected delivery and before Change Complete. Post-completion retention is verification evidence, not a prerequisite acceptance event.
 
 ## Confirmed Outcome and Authority
 
