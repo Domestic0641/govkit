@@ -84,6 +84,40 @@ A focused deterministic regression can avoid a real daemon:
 The actual governed session should not be replayed merely to prove this
 ordering defect.
 
+## Later installed-adapter observation
+
+A later Paseo-hosted Pi session ran the admission command from another project
+whose installed Governance Kit predated the canonical public-command admission
+implementation. The project worktree was clean, on the established governed
+change branch, and synchronized with its published checkpoint.
+
+A direct public Paseo status call reported CLI and daemon `0.8.0`, an available
+Pi provider, and the current Pi agent. During admission, the same installed
+adapter's aggregate status request degraded: its daemon-detail fallback could
+not launch a host inspection command, omitted Pi from the provider inventory,
+and consequently classified Pi and all declared capabilities as unavailable.
+Admission returned `blocked` even though its workspace inventory correctly
+identified the current clean Paseo worktree and exact governed branch.
+
+This reproduces the aggregate-status unreliability already fixed in canonical
+OSGK. It does not show a new defect in current canonical admission code. It
+shows that a stale installed adapter can misreport an available provider as
+unavailable unless the diagnostic identifies installed-kit drift and names the
+evidence source it used.
+
+Relevant sanitized result shape:
+
+```text
+provider: pi
+active agent provider: pi/...
+direct provider inventory: Pi available
+aggregate admission inventory: Pi omitted
+admission result: blocked, unsupported-provider-contract
+```
+
+No repository mutation, Paseo workspace creation, provider launch, or daemon
+change was performed while collecting this observation.
+
 ## Limitations
 
 - This is one Windows/Pi/Paseo 0.8.0 observation.
