@@ -52,3 +52,13 @@
 
 - [x] 10.1 Extend focused tests for valid, absent, and invalid `PASEO_CLI`; `PATH` fallback; Windows `.cmd` invocation; post-placement OpenSpec inspection; published-only branch reconstruction; degraded status; and manual handoff with no provider launch or monitoring.
 - [x] 10.2 Repeat the native Windows journey from task 5.4 at the final reviewed checkpoint and record all task 6.3 provenance plus the manual-handoff result, including that no replacement agent was created and Local remained clean.
+
+
+## 11. Retain completed Paseo workspaces by default
+
+- [ ] 11.1 Separate archive safety from archive authority in `assessPaseoArchive()`: retain on failed guards, retain and request an owner decision when guards pass without exact Direction, and permit archive only for the exact directed workspace after fresh qualification.
+- [ ] 11.2 Update Change Complete, the harness workspace standard, governed Git lineage guidance, Operations cleanup wording, and the affected `docs/testing.md` test-group entry so OpenSpec archival remains ordinary completion work while the Paseo workspace and backing worktree are retained by default.
+- [ ] 11.3 Add the later explicit archive route, including exact workspace identity, worktree/session consequence disclosure, fresh safety qualification, Paseo archive, inactive/worktree/history verification, and remaining eligible merged-branch cleanup.
+- [ ] 11.4 Add focused regression coverage for safe retention without Direction, exact directed archival, every existing failed-guard class, later retained-workspace cleanup, and OpenSpec archive independence; directly inspect owner-facing guidance rather than using prose-token assertions.
+- [ ] 11.5 Correct degraded-status handling so unavailable status cannot also establish provider absence or provider-derived capability failure, and add a full-path degraded-payload regression with Pi absent.
+- [ ] 11.6 Record focused evidence, rerun strict validation and archive applicability, and prepare Human Acceptance 2 for the owner-visible retention and archive-consequence experience.

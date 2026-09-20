@@ -21,7 +21,7 @@ See `proposal.md` for the motivation and the confirmed outcome. The facts that s
 **Non-Goals:**
 
 - No Paseo modification, no host hook, no `paseo.json` change.
-- No change to native Codex and Pi routes, the tested CLI/daemon/iOS baseline, provider qualification, archive semantics, or the accepted one-branch lifecycle.
+- No change to native Codex and Pi routes, the tested CLI/daemon/iOS baseline, provider qualification, OpenSpec archive semantics, existing Paseo archive-safety predicates, or the accepted one-branch lifecycle. Paseo workspace archive authority changes: completed workspaces are retained by default and exact later owner Direction is required.
 - No forced worktree removal and no `PATH` or environment rewriting. Reading and invoking a validated `PASEO_CLI` value is not environment rewriting. Native Windows proof is limited to this exact Paseo-hosted initiation workflow and does not establish broader cross-platform support.
 - No automatic replacement-agent launch, provider/model/reasoning selection, predecessor monitoring, or agent supervision. Codex and Pi use the same manual fresh-session handoff on every platform.
 - No new persistent state of any kind.
@@ -94,6 +94,14 @@ For both Codex and Pi on every platform, OSGK creates or recovers the exact work
 
 This is intentionally simpler than preserving provider/model/reasoning configuration. The invalid default-model launch is evidence that automatic launch is unsafe; removing automatic launch is the remedy. Any future automated transfer requires a separate reviewed change with complete replacement and predecessor-retirement postconditions.
 
+### D11. Archive safety and archive authority are separate
+
+Successful OpenSpec archival and Git integration do not authorize Paseo workspace archival. After integration, a clean workspace whose existing archive guards all pass enters a completed-and-retained state. `assessPaseoArchive()` distinguishes unsafe retention, safe retention awaiting an owner decision, and archive eligibility after exact Direction for the named workspace; passing guards alone never produces an archive operation.
+
+Before asking for archive Direction, OSGK identifies the exact retained workspace and states that Paseo archival releases/removes its backing worktree and may terminate the hosted agent session. A later archive route requalifies every existing safety predicate, archives only that workspace, verifies inactive state, worktree release, and retained history, then performs any remaining eligible merged local-branch cleanup. Ordinary Git cleanup must not remove a backing worktree intentionally retained by Paseo. OpenSpec change archival remains inside Change Complete and does not wait for or imply Paseo workspace archival.
+
+The simpler alternatives were rejected: automatic archive conflates safety with authority, while a new retention registry duplicates live Git and Paseo state. The retained workspace and existing lifecycle records already provide the required state. General historical cleanup remains a separately invoked operation.
+
 ## Risks / Trade-offs
 
 - **A Paseo-hosted run could hide its Paseo evidence, so the probe says `not-paseo` and the gate continues.** → The trigger becomes an observed fact with a recorded reason rather than an agent judgment; the unconditional kernel step still requires the admission step; and the limitation is recorded rather than presented as complete enforcement.
@@ -107,6 +115,8 @@ This is intentionally simpler than preserving provider/model/reasoning configura
 - **`PASEO_CLI` may be stale or maliciously malformed.** → Validate that the explicit path names a launchable file, report its source, and never interpolate it into an unquoted shell command.
 - **Manual handoff adds one owner action.** → The handoff is copyable and contains all routine workspace identity; this bounded burden is accepted to avoid wrong-model launches, ambiguous concurrent owners, and unsupported live rebinding.
 - **A degraded daemon status can delay placement.** → Fail closed with the preserved diagnostic and one bounded retry; never convert missing evidence into definitive provider absence or permission.
+- **Retaining a completed workspace also retains its backing worktree and may delay ordinary branch cleanup.** → Report the retained identity, protect it from generic worktree removal, and provide the later exact archive route; do not add a registry.
+- **Archiving may terminate the hosted session.** → Disclose that consequence before requesting exact owner Direction and return control before the effect.
 
 ## Migration Plan
 
@@ -126,7 +136,8 @@ Audience and need: agents that must follow the admission rule, and owners who ne
 | Source-repository documentation index | Kit maintainers | `docs/README.md` | — | `NONE`: no durable document is added, moved, renamed, or removed, so no index entry changes | Existing index and link checks |
 | Repository test-group guide | Maintainers adding tests; need the extended `openspec-preflight` group concern and its reconsideration condition | `docs/testing.md`, integration groups table | `scripts/test-inventory.mjs` remains the executable mapping | Record the new Paseo applicability concern in the `openspec-preflight` group entry | Guide entry present; `./osgk-test --integration` still runs the group |
 | Native Windows evidence | Owners and reviewers; need proof that the same protected boundary works through native Windows executable and path handling | Change-owned `evidence.md`; the runtime contract remains in `.openspec-kit/docs/openspec-integration.md` | No durable installed-user guidance changes unless the observation exposes a platform-specific requirement | Record one bounded native Windows journey with environment, commands, structured results, Local/workspace state, and cleanup; route any product behavior difference before acceptance | Automated Evidence 6 is complete and independently verified before Human Acceptance 1 |
-| Lifecycle skill invocations | Agents running `osgk-*` workflows | `.agents/skills/osgk-*/SKILL.md` | — | `NONE`: the gate adds no required preflight argument, so no invocation changes; the skills already reference the canonical admission rule | Focused review of the invocation list |
+| Lifecycle skill invocations | Agents running `osgk-*` workflows | `.agents/skills/osgk-change-complete/SKILL.md` | Other lifecycle skills continue to reference the canonical admission rule | Change Completion so OpenSpec archive remains ordinary completion work while Paseo workspace archive requires later exact owner Direction | Direct procedural review against the corrected requirement |
+| Completed workspace and Git cleanup | Owners and agents managing integrated work | `.openspec-kit/standards/harness-workspaces.md`, `.openspec-kit/docs/governed-git-lineage.md`, `.openspec-kit/standards/operations-and-handoffs.md`, and `docs/testing.md` | Completion, later historical cleanup, and the executable test inventory consume the canonical distinction | Describe completed-and-retained, safe but awaiting Direction, and explicitly archived states; prevent ordinary cleanup from removing a retained backing worktree; state later archive ordering; update the affected test-group purpose, trigger, and reconsideration condition | Direct documentation review plus focused archive-decision tests |
 | Accepted requirements | Reviewers | `openspec/specs/governed-work/spec.md` and `openspec/specs/openspec-runtime-integration/spec.md` | — | Not documentation: these are the accepted requirement owners, changed through this change’s delta specifications only | Strict OpenSpec validation and the archive-applicability comparison |
 
 Every non-`NONE` action above becomes delivery work in `tasks.md`.
