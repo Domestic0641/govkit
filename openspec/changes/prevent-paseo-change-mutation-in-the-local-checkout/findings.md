@@ -252,3 +252,46 @@ reconciliation is not reproduced in the durable records.
   acceptance-ready. Human Acceptance 1 remains the only gate and is now
   presented. No acceptance is inferred.
 - **Roadmap:** `no roadmap change`; the standalone relationship is unchanged.
+
+## Owner-directed Windows admission and handoff findings
+
+These items entered after execution through owner-supplied native-Windows observations. The owner directed that all accepted corrections remain in this change, selected manual handoff for Codex and Pi on every platform, authorized Change Update through Plan Review, and required a stop before execution.
+
+### WIN-1 — Host-supplied Paseo launcher is ignored
+
+- **Evidence:** the hosted session exported a valid host-specific `PASEO_CLI` pointing to the standard Paseo command shim, while the adapter searched only `PATH` and invoked literal `paseo`.
+- **Disposition:** `accept`; blocking plan correction. Prefer validated `PASEO_CLI`, fall back to `PATH` only when absent, and use the selected launcher consistently. Do not hard-code installation directories.
+
+### WIN-2 — Change inspection runs before workspace placement
+
+- **Evidence:** with `--change`, admission invoked `openspec status` from Local before creating the destination, where the change correctly did not exist.
+- **Disposition:** `accept`; blocking plan correction. Qualify and verify placement first; inspect change-relative OpenSpec state only in the destination.
+
+### WIN-3 — Published established branches require out-of-band local-ref setup
+
+- **Evidence:** the exact published checkpoint was available, but admission blocked until a same-named local branch ref was manually established.
+- **Disposition:** `accept`; blocking plan correction. Permit exact local-ref establishment from the qualified same-named published checkpoint as part of reconstruction, never from the default branch.
+
+### WIN-4 — Degraded daemon status is reported as provider absence
+
+- **Evidence:** `paseo status --json` intermittently reported a running daemon whose detail request failed and omitted Pi, even while a Paseo-hosted Pi agent was running.
+- **Disposition:** `accept`; blocking diagnostic correction. Preserve the degraded-status fact and fail closed as unavailable evidence, not definitive provider incompatibility. A single bounded retry is allowed.
+
+### WIN-5 — Automatic continuation is not a safe session transfer
+
+- **Evidence:** session `01a0bb31-de25-7942-9800-2c735e6cf60f` created and verified the worktree but could not rebind its live Pi context; automatic continuation began only after owner prompting.
+- **Disposition:** `accept`; replace automatic transfer with a verified manual fresh-session handoff for both Codex and Pi on every platform.
+
+### WIN-6 — Automatic launch selected an unsupported model
+
+- **Evidence:** replacement session `01a0bb92-c3ef-7705-ad7e-bad96597ff37` selected `openai-codex/gpt-5.3-codex-spark` and failed; session `01a0bb93-5960-728c-8a19-3859864b48eb` succeeded only after explicit `gpt-5.6-sol` selection.
+- **Disposition:** `accept` as evidence against automatic launch. The remedy is removal of OSGK-managed provider/model/reasoning selection, not new model-preservation machinery.
+
+### WIN-7 — The predecessor remained active to monitor its replacement
+
+- **Evidence:** after launching the successful replacement, the predecessor invoked `paseo wait` and remained open alongside it.
+- **Disposition:** `accept`; OSGK returns control after the manual handoff and performs no replacement monitoring or supervision. Ambiguous active agents block continuation.
+
+### Correction route
+
+Response class: plan correction. Affected surfaces are the proposal, design, `governed-work` and `openspec-runtime-integration` deltas, tasks, evidence plan, and this record. The correction preserves the Local-mutation refusal, accepted one-branch lineage, native provider mutation semantics, fail-safe gate, and standalone roadmap relationship. No implementation, execution, acceptance, completion, archive, merge, or publication is authorized.

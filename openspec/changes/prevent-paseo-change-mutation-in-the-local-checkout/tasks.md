@@ -34,3 +34,21 @@
 ## 7. Validate the delivery
 
 - [x] 7.1 Run `openspec validate prevent-paseo-change-mutation-in-the-local-checkout --strict`, focused link and structure checks, and `git diff --check`.
+
+## 8. Correct launcher discovery and reconstruction sequencing
+
+- [ ] 8.1 Resolve the Paseo launcher by validating and preferring `PASEO_CLI`, falling back to `paseo` on `PATH` only when the variable is absent, and use the resolved launcher for every Paseo invocation without hard-coded installation paths or environment rewriting.
+- [ ] 8.2 Move change-relative OpenSpec inspection after destination workspace creation and verification so a change absent from Local can still use the qualified existing branch.
+- [ ] 8.3 Support reconstruction from an exact qualified same-named published branch by establishing its local ref at the verified checkpoint when needed; preserve ambiguity, divergence, unavailable publication, and non-default publishing-remote semantics.
+- [ ] 8.4 Distinguish degraded or failed daemon status from definitive provider absence, preserve the original diagnostic, permit at most one bounded retry, and continue to fail closed when capability evidence remains unavailable.
+
+## 9. Replace automatic provider transfer with manual handoff
+
+- [ ] 9.1 Remove OSGK-managed replacement-agent start, resume, provider/model/reasoning selection, wait, and monitoring from workspace creation and reuse for both Codex and Pi on every platform.
+- [ ] 9.2 Return a copyable fresh-session handoff only after verifying workspace id and path, repository identity, branch, checkpoint, cleanliness, next lifecycle action, authority, remaining decisions, and continuation prompt.
+- [ ] 9.3 Require the manually opened continuation to rerun admission and applicable preflight, and block ambiguous multiple active agents instead of selecting or supervising one.
+
+## 10. Prove the corrected Windows and transfer behavior
+
+- [ ] 10.1 Extend focused tests for valid, absent, and invalid `PASEO_CLI`; `PATH` fallback; Windows `.cmd` invocation; post-placement OpenSpec inspection; published-only branch reconstruction; degraded status; and manual handoff with no provider launch or monitoring.
+- [ ] 10.2 Repeat the native Windows journey from task 5.4 at the final reviewed checkpoint and record all task 6.3 provenance plus the manual-handoff result, including that no replacement agent was created and Local remained clean.

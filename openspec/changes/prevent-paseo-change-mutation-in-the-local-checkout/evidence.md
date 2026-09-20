@@ -293,3 +293,15 @@ subprocess.
   applicability and the accepted `governed-work` scenario set are unchanged.
 - **Acceptance:** open. Human Acceptance 1 remains undecided and is now
   presented; no acceptance is inferred.
+
+## Native Windows plan-correction observations
+
+- **Host and session:** native Windows; current producer session remained rooted in repository Local. The owner explicitly waived canonical Paseo admission for this plan-update-and-review sequence only. Admission is recorded as `waived`, not passed; execution and acceptance are not covered.
+- **OpenSpec runtime:** `.openspec-kit/bin/openspec-preflight.mjs` resolved `C:\Users\pbimillard1\.local\node.js\openspec.cmd` at exact version `1.8.0`. Its combined result stopped only at the waived Paseo placement contract because `PASEO_AGENT_CWD` named Local while the correction worktree was different.
+- **Launcher observation:** the host exported `PASEO_CLI=C:\Users\pbimillard1\AppData\Local\Programs\Paseo\resources\bin\paseo.cmd`; direct invocation reported CLI and daemon `0.8.0`. Literal `paseo` was initially unresolvable on inherited `PATH`.
+- **Sequencing observation:** canonical admission with `--change` attempted `openspec status` from Local before workspace creation. Omitting `--change` reached placement assessment, demonstrating that the premature change-relative inspection was the blocking difference.
+- **Lineage observation:** the same-named remote branch resolved exactly to `0d8297b94219904d348cacbd52737cdaf90dcb0c`; admission reported the published checkpoint but blocked until the same-named local ref was established at that exact object.
+- **Daemon observation:** repeated `paseo status --json` calls alternated between complete provider inventory including Pi and degraded results stating that the daemon detail request to `127.0.0.1:6767` failed; degraded results omitted Pi despite active Paseo-hosted Pi sessions.
+- **Transfer observation:** session `01a0bb31-de25-7942-9800-2c735e6cf60f` created the destination worktree but did not and could not rebind itself. Automatic replacement `01a0bb92-c3ef-7705-ad7e-bad96597ff37` selected unsupported `gpt-5.3-codex-spark` and errored. Explicit retry `01a0bb93-5960-728c-8a19-3859864b48eb` used `gpt-5.6-sol` successfully, while the predecessor remained active and attempted to monitor it.
+- **Correction worktree:** `C:\Users\pbimillard1\Dev\openspec-governance-kit-worktrees\prevent-paseo-change-mutation-in-the-local-checkout`, branch `change/prevent-paseo-change-mutation-in-the-local-checkout`, starting checkpoint `0d8297b94219904d348cacbd52737cdaf90dcb0c`; repository Local remained clean on `main` at `3931912765bce07a2e81e6aac1f61decaffd491f`.
+- **Limitation:** these observations establish planning defects and correction requirements. They are not post-fix Automated Evidence 6 and do not complete tasks 5.4, 6.3, or 10.2.

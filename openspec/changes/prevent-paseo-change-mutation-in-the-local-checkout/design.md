@@ -16,14 +16,15 @@ See `proposal.md` for the motivation and the confirmed outcome. The facts that s
 - Make the existing Local rule enforced by the decision that already claims to implement it.
 - Give applicability a self-detected, fail-safe answer that needs no Paseo installation and cannot break a native run.
 - Put the tripwire where mutation is already gated, including the pre-scaffold boundary, without adding a registry, marker, session store, or new required command argument.
-- Prove the refusal, the probe, and the gate with real Paseo-hosted initiations on the tested Linux host and a native Windows host before acceptance.
+- Prove the refusal, the probe, portable launcher selection, placement-before-inspection sequencing, published-branch reconstruction, degraded-status diagnostics, and manual handoff with real Paseo-hosted initiations on the tested Linux host and a native Windows host before acceptance.
 
 **Non-Goals:**
 
 - No Paseo modification, no host hook, no `paseo.json` change.
 - No change to native Codex and Pi routes, the tested CLI/daemon/iOS baseline, provider qualification, archive semantics, or the accepted one-branch lifecycle.
-- No forced worktree removal and no `PATH` or environment rewriting. Native Windows proof is limited to this exact Paseo-hosted initiation workflow and does not establish broader cross-platform support.
-- No new persistent state of any kind, and no repair of `--live`’s diagnostics for callers who keep using `--live` directly.
+- No forced worktree removal and no `PATH` or environment rewriting. Reading and invoking a validated `PASEO_CLI` value is not environment rewriting. Native Windows proof is limited to this exact Paseo-hosted initiation workflow and does not establish broader cross-platform support.
+- No automatic replacement-agent launch, provider/model/reasoning selection, predecessor monitoring, or agent supervision. Codex and Pi use the same manual fresh-session handoff on every platform.
+- No new persistent state of any kind.
 
 ## Decisions
 
@@ -71,6 +72,28 @@ Bootstrap admission runs before the OpenSpec change exists, but the initiation f
 
 The `AGENTS.md` managed block currently says the admission rule applies “When Paseo is the active outer harness”, which leaves applicability to the agent’s reading. The sentence becomes an unconditional step: run the fail-safe probe, then apply admission only when the probe reports Paseo evidence. The canonical template `.openspec-kit/templates/agents-block.md` is the owner; root `AGENTS.md` and installed blocks are consumers.
 
+### D7. Launcher resolution uses the host contract, not a host layout
+
+The adapter first reads `PASEO_CLI`. A nonempty value must identify a launchable file and becomes the executable used for every Paseo command. Only when the variable is absent does resolution fall back to `paseo` on `PATH`. Invalid explicit paths and absent fallback resolution produce different diagnostics. The adapter never searches installation directories or rewrites `PATH`.
+
+This preserves portability: the environment-variable name is the contract and its value is host-specific. It also prevents a genuine Paseo-hosted Windows session from being rejected merely because the launcher directory is not inherited on `PATH`.
+
+### D8. Placement precedes change-relative OpenSpec inspection
+
+Workspace discovery and creation use qualified Git branch, checkpoint, publication, and Paseo workspace facts. The adapter does not call `openspec status --change` from Local before the destination exists. After creation and identity verification, the fresh session performs change-relative OpenSpec inspection from the destination workspace.
+
+For an established change available only as a qualified same-named published ref, reconstruction may establish the same-named local branch ref at that exact checkpoint before `checkout-branch`. It never branches from the default branch, and ambiguity, divergence, or unavailable publication still stops.
+
+### D9. Degraded daemon status is unavailable evidence
+
+A running daemon whose detail request fails or returns an incomplete provider list is not evidence that an omitted provider is unsupported. Admission preserves the original status diagnostic and blocks as `status unavailable/degraded`. It may make one bounded retry, but it does not infer provider availability from environment variables or a currently running agent.
+
+### D10. Workspace transfer ends in a manual handoff
+
+For both Codex and Pi on every platform, OSGK creates or recovers the exact workspace, verifies repository identity, path, branch, checkpoint, and cleanliness, and returns a copyable fresh-session handoff. It does not launch, resume, configure, wait for, or monitor another agent. The owner opens the continuation, and that session independently reruns admission and applicable preflight.
+
+This is intentionally simpler than preserving provider/model/reasoning configuration. The invalid default-model launch is evidence that automatic launch is unsafe; removing automatic launch is the remedy. Any future automated transfer requires a separate reviewed change with complete replacement and predecessor-retirement postconditions.
+
 ## Risks / Trade-offs
 
 - **A Paseo-hosted run could hide its Paseo evidence, so the probe says `not-paseo` and the gate continues.** → The trigger becomes an observed fact with a recorded reason rather than an agent judgment; the unconditional kernel step still requires the admission step; and the limitation is recorded rather than presented as complete enforcement.
@@ -81,6 +104,9 @@ The `AGENTS.md` managed block currently says the admission rule applies “When 
 - **Direct `--live` callers still get the `TypeError` when no Paseo binary exists.** → Out of the approved outcome; the probe is the supported cheap path and the limitation is preserved for review rather than repaired incidentally.
 - **The real-use observations depend on disposable projects and live Paseo installations.** → Each is bounded, records exact commands and observations, and has the stop condition stated in the Proof Method Gate.
 - **A qualifying native Windows host may be unavailable or may expose platform-specific behavior.** → Windows evidence is a required pre-acceptance result, never a skipped check. Unavailable access blocks acceptance; an observed behavioral difference returns to Change Review for disposition and, when needed, a bounded plan or implementation correction.
+- **`PASEO_CLI` may be stale or maliciously malformed.** → Validate that the explicit path names a launchable file, report its source, and never interpolate it into an unquoted shell command.
+- **Manual handoff adds one owner action.** → The handoff is copyable and contains all routine workspace identity; this bounded burden is accepted to avoid wrong-model launches, ambiguous concurrent owners, and unsupported live rebinding.
+- **A degraded daemon status can delay placement.** → Fail closed with the preserved diagnostic and one bounded retry; never convert missing evidence into definitive provider absence or permission.
 
 ## Migration Plan
 
