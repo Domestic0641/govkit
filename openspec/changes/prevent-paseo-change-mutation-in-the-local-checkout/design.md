@@ -84,13 +84,13 @@ Workspace discovery and creation use qualified Git branch, checkpoint, publicati
 
 For an established change available only as a qualified same-named published ref, reconstruction may establish the same-named local branch ref at that exact checkpoint before `checkout-branch`. It never branches from the default branch, and ambiguity, divergence, or unavailable publication still stops.
 
-### D9. Degraded daemon status uses a bounded public provider fallback
+### D9. Public commands separate daemon and provider evidence
 
-A running daemon whose detail request fails or returns an incomplete provider list is not evidence that an omitted provider is unsupported. Admission preserves the original diagnostic, makes at most one bounded status retry, and suppresses provider and provider-derived capability conclusions from that degraded payload.
+Admission does not invoke aggregate `paseo status --json`. Paseo `0.8.0` gives its internal detail RPC a fixed 1,500 ms deadline and then performs a slow local fallback that omits Pi, so neither its latency nor its provider list is reliable admission evidence on Windows.
 
-When the degraded result still establishes the intended daemon endpoint as reachable, OSGK may invoke the public `paseo provider ls --json` command through the same validated launcher and explicit daemon target. A successful structured response may replace only the missing provider-availability evidence. It does not replace daemon identity, reachability, version, workspace, or capability evidence. Admission continues only when every other required fact is available and the selected provider is explicitly enabled and available. A failed, malformed, endpoint-ambiguous, missing-provider, disabled, or non-available fallback remains `status unavailable/degraded` and blocks. Environment variables, an active agent, and Paseo's degraded local fallback list remain insufficient.
+OSGK invokes `paseo --host <qualified-target> ls --json` through the validated launcher to prove that the intended daemon endpoint accepts a structured RPC. It separately invokes `paseo --host <qualified-target> provider ls --json` to establish provider availability. Both commands must use the same explicit target. The selected provider must be present, enabled, and available. Neither result replaces workspace, declared-capability, Git, or placement evidence. CLI version is observed separately; absent daemon-version identity remains the existing compatibility warning rather than a blocker.
 
-Importing Paseo's private `app.asar` client was rejected even though a read-only 5-second RPC proved the Windows timeout: that path is version-sensitive. The public provider command is the smallest supported compatibility boundary.
+A failed or malformed command, implicit or conflicting target, inconsistent endpoint evidence, missing provider, or disabled/error/unavailable provider blocks with exact diagnostics. Environment variables and active-agent presence remain insufficient. Importing Paseo's private `app.asar` client was rejected as version-sensitive, and a status fallback was rejected because it retains the broken aggregate call and platform-dependent branching.
 
 ### D10. Workspace transfer ends in a manual handoff
 
