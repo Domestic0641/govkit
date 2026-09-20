@@ -3,7 +3,7 @@
 - **Date:** 2026-09-18
 - **Authority:** Owner `Approve both`, directing the standalone adoption of this packet and confirming the protected planning meaning.
 - **Disposition:** Adopted as advisory evidence and design support for one standalone bounded change; the packet's rejected and deferred alternatives remain advisory, and in-process archive extraction is deferred as a separate outcome.
-- **Destination:** [make-windows-launcher-diagnostics-accurate](../../../openspec/changes/make-windows-launcher-diagnostics-accurate/proposal.md)
+- **Destination:** [make-windows-launcher-diagnostics-accurate](../../../openspec/changes/archive/2026-09-19-make-windows-launcher-diagnostics-accurate/proposal.md)
 
 The adopted change is limited to launch-failure classification in the Kit
 updater, a non-regressive bundle-extraction fallback with accurate missing-tool

@@ -278,3 +278,36 @@ The bounded review reused the 66-of-66 affected integration result and the
 passing documentation check because the review-record write changed no code,
 guide, fixture, or covered assumption. Fresh OpenSpec preflight remained healthy
 before the review-record mutation. `Human Acceptance 1` remains pending.
+
+## Completion
+
+The owner invoked Change Complete after stable review and explicit Human
+Acceptance. Paseo workspace admission remained unable to recognize the active
+Pi provider; the owner explicitly waived that prerequisite for archive,
+integration, publication, and cleanup. The waiver is not a pass and does not
+change the independently verified Git, OpenSpec, or GitHub facts.
+
+Immediately before archive, OpenSpec 1.8.0 preflight was healthy, all 15 tasks
+were complete, strict validation passed, `skip_specs: true` remained coherent,
+and no delta specification existed. The single command
+
+```text
+openspec archive make-windows-launcher-diagnostics-accurate --json --yes
+```
+
+succeeded without warnings as
+`openspec/changes/archive/2026-09-19-make-windows-launcher-diagnostics-accurate`.
+It reported `specsUpdated: false`, as required by the reviewed feature policy.
+The active change path no longer exists. The improvement disposition link was
+updated to the archived proposal; other name-only historical references remain
+accurate and require no rewrite.
+
+Accepted checkpoint **A** is
+`8b0c23496a3eeb17fb83ad2d1b23b2d33a7890b6`. The qualified integration target
+**T** is local and remote `main` at
+`3931912765bce07a2e81e6aac1f61decaffd491f`. Repository policy is `balanced`,
+and the current GitHub policy report is `direct-eligible` with merge commits
+compatible. The completion checkpoint **C** and no-fast-forward merge **M** are
+verified and reported by the completion handoff after their identities exist;
+the merge/default ref and independently verified topic-ref result are the
+durable post-commit evidence, so no post-merge evidence successor is created.
