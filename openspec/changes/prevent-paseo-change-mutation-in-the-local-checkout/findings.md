@@ -329,3 +329,11 @@ Response class: plan correction. Affected surfaces are the proposal, design, `go
 - **CR-5:** resolved. Focused admission coverage now passes 33/33 and directly checks retry diagnostics, inspection ordering/location, and absence of replacement-provider launch in the apply path. Existing published-branch and native Windows preflight coverage remains passing.
 - **Stage 2:** no further material finding. Delivery conforms to the reviewed correction plan. `no roadmap change`.
 - **Acceptance:** implementation is review-ready, but Human Acceptance remains a separate owner decision and was not inferred. Completion, archive, merge, and publication remain unauthorized.
+
+## Owner challenge and external troubleshooting route
+
+- **Owner feedback:** the owner does not accept the prior characterization of the live Windows result as a Paseo Windows daemon bug and directed preservation of all evidence plus owner-operated external Change Review troubleshooting.
+- **Stage 2 correction:** accepted. The prior causal characterization exceeded the evidence. The cause is now `unresolved`; observations distinguish established facts from hypotheses.
+- **External assignment:** inspect reviewed delivery and the native-Windows evidence; challenge both OSGK and Paseo assumptions; develop competing hypotheses covering status parsing, timeout behavior, Desktop/daemon topology, process/environment differences, provider discovery, registered-workspace load, Git/GitHub polling, shell invocation, and Linux/Windows configuration; propose safe discriminating tests in priority order; identify which tests require local execution or owner authorization; and state whether any delivered OSGK behavior should change.
+- **Authority:** external work is read-only advice. The presiding Change Review retains local verification, Stage 2 disposition, acceptance, correction routing, and every mutation. Human Acceptance remains blocked.
+- **Publication waiver:** Paseo admission was waived only for these review records, their checkpoint, and one safe publication for the external handoff. Admission is not treated as passed.
