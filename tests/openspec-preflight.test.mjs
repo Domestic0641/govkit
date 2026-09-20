@@ -348,7 +348,7 @@ test('Paseo-hosted change mutation in the Local checkout stops with the exact co
   assert.equal(failure.code, 'paseo_placement_missing');
   assert.equal(failure.probe.outcome, 'paseo-active');
   assert.equal(failure.observed.localCheckout, true);
-  assert.equal(failure.placement.outcome, 'replacement-started');
+  assert.equal(failure.placement.outcome, 'manual-handoff');
   assert.equal(failure.placement.cwd, fixture.worktree);
 });
 
@@ -578,6 +578,7 @@ if (args[0] === 'workspace' && args[1] === 'ls') { ${listBody} }
 if (args[0] === '--version') { console.log('0.8.0'); process.exit(0); }
 console.log('{}'); process.exit(0);
 `, { mode: 0o755 });
+  if (process.platform === 'win32') await writeFile(join(root, 'bin', 'paseo.cmd'), `@echo off\r\n"${process.execPath}" "%~dp0paseo" %*\r\n`);
   return { root, worktree, workspaces, change };
 }
 
@@ -590,6 +591,7 @@ function invokePaseo(fixture, { cwd = fixture.root, change = fixture.change ?? '
     OSGK_FIXTURE_ROOT: cwd,
     PASEO_AGENT_ID: 'agent-fixture',
     PASEO_AGENT_CWD: cwd,
+    PASEO_CLI: process.platform === 'win32' ? join(fixture.root, 'bin', 'paseo.cmd') : '',
     ...overrides,
   };
   return spawnSync(process.execPath, args, { encoding: 'utf8', cwd, env });

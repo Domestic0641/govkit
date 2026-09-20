@@ -3,15 +3,17 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, resolve } from 'node:path';
-import { decidePaseoWorkspaceAdmission, executePaseoOperation, inspectGitCheckout, isNestedPath, matchGovernedWorkspaces, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, selectExactPaseoAgent, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
+import { decidePaseoWorkspaceAdmission, executePaseoOperation, inspectGitCheckout, isNestedPath, matchGovernedWorkspaces, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, resolvePublishedChangeCheckpoint, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
 
 const inputIndex = process.argv.indexOf('--input');
 const has = name => process.argv.includes(name);
 const value = name => { const index = process.argv.indexOf(name); return index < 0 ? undefined : process.argv[index + 1]; };
+let paseoExecutable = 'paseo';
 const invoke = (command, args, { allowFailure = false } = {}) => {
+  const executable = command === 'paseo' ? paseoExecutable : command;
   // On Windows an npm-installed CLI is a `.cmd` shim, which needs the shell to launch.
-  const result = spawnSync(command, args, { encoding: 'utf8', shell: process.platform === 'win32' });
-  if (!allowFailure && result.status !== 0) throw new Error(`${command} ${args.join(' ')} failed: ${result.stderr.trim()}`);
+  const result = spawnSync(executable, args, { encoding: 'utf8', shell: process.platform === 'win32' });
+  if (!allowFailure && result.status !== 0) throw new Error(`${command} ${args.join(' ')} failed: ${(result.stderr ?? result.error?.message ?? '').trim()}`);
   return result;
 };
 const run = (command, args, options) => invoke(command, args, options).stdout.trim();
@@ -34,8 +36,11 @@ function liveInput() {
   if (applicability.outcome === 'not-paseo') {
     return { applicability, paseoActive: false, changeMutation, repository: {}, workspace: {} };
   }
+  paseoExecutable = applicability.executable;
   const caller = inspectCheckout(cwd);
-  const status = json('paseo', ['status', '--json']);
+  let status = json('paseo', ['status', '--json']);
+  if (status.note && /detail request .* failed/iu.test(status.note)) status = json('paseo', ['status', '--json']);
+  const statusAvailable = !(status.note && /detail request .* failed/iu.test(status.note));
   const projects = json('paseo', ['project', 'ls', '--json']);
   const workspaces = json('paseo', ['workspace', 'ls', '--json']);
   const agents = json('paseo', ['ls', '--all', '--global', '--json']);
@@ -52,19 +57,18 @@ function liveInput() {
   const providerModel = value('--provider-model');
   const currentAgent = value('--current-agent-id') ?? process.env.PASEO_AGENT_ID;
   const destinationAgents = agents.filter(agent => destination && agent.cwd && resolve(expanded(agent.cwd)) === resolve(destination.cwd) && active(agent.status) && agent.id !== currentAgent);
-  const reusableAgents = destinationAgents.filter(agent => (agent.provider ?? '').startsWith(provider) && (!providerModel || (agent.provider ?? '').includes(providerModel)));
-  const reusableAgent = reusableAgents.length === 1 ? reusableAgents[0] : null;
   const branchProbe = invoke('git', ['-C', caller.repositoryRoot, 'show-ref', '--verify', '--quiet', `refs/heads/${expectedBranch}`], { allowFailure: true });
   const establishedBranch = branchProbe.status === 0;
   const checkpointProbe = establishedBranch ? invoke('git', ['-C', caller.repositoryRoot, 'rev-parse', expectedBranch], { allowFailure: true }) : { status: 1, stdout: '' };
-  const checkpoint = expectedCheckpoint ?? (checkpointProbe.status === 0 ? checkpointProbe.stdout.trim() : caller.checkpoint);
-  const checkpointAvailable = checkpointProbe.status === 0 && checkpointProbe.stdout.trim() === checkpoint;
+  const publishedIdentity = establishedBranch ? null : resolvePublishedChangeCheckpoint({ repositoryRoot: caller.repositoryRoot, branch: expectedBranch });
+  const checkpoint = expectedCheckpoint ?? (checkpointProbe.status === 0 ? checkpointProbe.stdout.trim() : publishedIdentity?.checkpoint ?? caller.checkpoint);
+  const checkpointAvailable = (checkpointProbe.status === 0 && checkpointProbe.stdout.trim() === checkpoint) || publishedIdentity?.checkpoint === checkpoint;
   const compatibility = { cli: status.cliVersion, daemon: status.daemonVersion, client: value('--client'), clientVersion: value('--client-version') };
   const qualification = observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders: status.providers });
   const published = git(caller.repositoryRoot, ['for-each-ref', '--format=%(refname)', '--contains', checkpoint, 'refs/remotes'], { allowFailure: true }).length > 0;
-  const openspec = change && value('--phase') !== 'initiation' ? json('openspec', ['status', '--change', change, '--json']) : null;
+  const openspec = null;
   return {
-    applicability, paseoActive: true, compatibility, compatibilityWarnings: qualification.warnings, capabilities: qualification.capabilities, provider, providerModel,
+    applicability, paseoActive: true, statusEvidence: { available: statusAvailable, note: status.note ?? null }, compatibility, compatibilityWarnings: qualification.warnings, capabilities: qualification.capabilities, provider, providerModel,
     providerQualification: qualification.provider, changeMutation, initiation: value('--phase') === 'initiation',
     repository: {
       root: caller.repositoryRoot, commonDir: caller.commonDir, branch: expectedBranch, checkpoint,
@@ -76,7 +80,7 @@ function liveInput() {
     },
     workspace: {
       ...matched.workspace,
-      currentAgentId: currentAgent, reusableAgentId: reusableAgent?.id, nested: destination ? isNestedPath(cwd, destination.cwd) : false,
+      currentAgentId: currentAgent, activeAgentCount: destinationAgents.length, nested: destination ? isNestedPath(cwd, destination.cwd) : false,
     },
     inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, project: project ?? null, workspaces: inspected, agents, daemon: status, openspec, publication: { checkpoint, published }, providers: status.providers, capabilityObservation: qualification },
   };
@@ -112,30 +116,24 @@ function applyDecision(input, decision) {
   const prompt = value('--prompt') ?? `Resume governed work on ${input.repository.branch} at ${input.repository.checkpoint}. Re-run workspace admission before mutation.`;
   const shared = { projectId, branch: input.repository.branch, base: requestedBase, slug, title, provider: input.provider, providerModel: input.providerModel, prompt };
   let workspaceId = input.workspace.id;
-  let agentId = operationPlan.agentId;
   if (creates) {
+    if (operation === 'checkout-branch' && !input.repository.establishedBranch) {
+      git(input.repository.root, ['update-ref', `refs/heads/${input.repository.branch}`, requiredCheckpoint, '']);
+    }
     const created = executePaseoOperation({ ...shared, operation, workspaceId }, (command, args) => json(command, args));
     workspaceId = created.workspaceId;
     const createdWorkspace = json('paseo', ['workspace', 'ls', '--json']).find(candidate => candidate.workspaceId === workspaceId);
     if (!createdWorkspace) throw new Error('Paseo create postcondition failed: the created workspace was not observed');
     verifyCreatedWorkspace(inspectCheckout(createdWorkspace.cwd), { branch: input.repository.branch, checkpoint: requiredCheckpoint });
-    const launched = executePaseoOperation({ ...shared, operation: 'start-provider', workspaceId }, (command, args) => json(command, args));
-    agentId = launched.agentId ?? agentId;
-  } else if (operation === 'start-provider' || operation === 'resume-provider') {
-    const launched = executePaseoOperation({ ...shared, operation, workspaceId, agentId }, (command, args) => json(command, args));
-    agentId = launched.agentId ?? agentId;
-  } else {
+  } else if (operation !== 'handoff') {
     throw new Error(`Unsupported Paseo workspace operation: ${operation}`);
   }
   const afterWorkspaces = json('paseo', ['workspace', 'ls', '--json']);
-  const afterAgents = json('paseo', ['ls', '--all', '--global', '--json']);
   const workspace = afterWorkspaces.find(candidate => candidate.workspaceId === workspaceId);
-  const normalizedAgents = afterAgents.map(candidate => ({ ...candidate, cwd: candidate.cwd ? resolve(expanded(candidate.cwd)) : candidate.cwd }));
-  const agent = selectExactPaseoAgent({ agents: normalizedAgents, agentId, workspaceCwd: workspace?.cwd ? resolve(workspace.cwd) : null, provider: input.provider });
-  if (!workspace || !agent) throw new Error('Paseo operation postcondition failed: destination workspace or provider agent was not observed');
+  if (!workspace) throw new Error('Paseo operation postcondition failed: destination workspace was not observed');
   const identity = inspectCheckout(workspace.cwd);
-  if (identity.branch !== input.repository.branch || identity.checkpoint !== requiredCheckpoint) throw new Error('Paseo operation postcondition failed: destination Git identity differs from the qualified target');
-  return { operation, workspaceId, agentId: agent.id, verified: { workspaceId: workspace.workspaceId, agentId: agent.id, oldAgentId: input.workspace.currentAgentId ?? null, cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, clean: !identity.dirty } };
+  if (identity.branch !== input.repository.branch || identity.checkpoint !== requiredCheckpoint || identity.dirty) throw new Error('Paseo operation postcondition failed: destination Git identity differs from the qualified target');
+  return { operation, workspaceId, handoff: { cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, nextAction: value('--phase') ?? 'execution', authority: value('--authority') ?? 'preserve the recorded governed authority', remainingDecisions: value('--remaining-decisions') ?? 'preserve all recorded unresolved owner decisions', prompt, command: `Start a fresh ${input.provider} session in ${workspace.cwd}`, continuationRequirements: ['rerun-paseo-admission', 'rerun-applicable-openspec-preflight'] }, verified: { workspaceId: workspace.workspaceId, cwd: workspace.cwd, branch: identity.branch, checkpoint: identity.checkpoint, clean: true, replacementAgentStarted: false } };
 }
 
 if (has('--probe')) {

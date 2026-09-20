@@ -63,8 +63,12 @@ checkpoint. Exact agent identity may be observed for provider handoff,
 postcondition verification, or completion cleanup.
 
 The machine-readable result is exactly `admitted-here`,
-`replacement-started`, `workspace-created`, `read-only-remote`, or `blocked`.
-Consumers must not reinterpret `blocked`. Admission requires the declared
+`manual-handoff`, `workspace-created`, `read-only-remote`, or `blocked`.
+Consumers must not reinterpret `blocked`. If `PASEO_CLI` is present, validate
+and use that exact launcher; only when it is absent may the adapter resolve
+`paseo` from `PATH`. Query daemon status at most twice when its detail response
+is incomplete, then block with structured degraded-status evidence rather than
+inferring provider support from omitted fields. Admission requires the declared
 capability contract for the selected provider/session plus provider
 availability; those capabilities are a declared baseline rather than an
 independent runtime probe. The observed CLI, daemon, and active-client
@@ -89,19 +93,23 @@ Keep repository Local on the qualified default branch. Use `branch-off` from
 the qualified base only for initial creation. Reuse the one exact workspace
 for an established change; when it is absent, use `checkout-branch` for the
 qualified existing branch and checkpoint. Never recreate an established
-change from the default branch. Start or resume the selected provider with the
-canonical worktree as its actual startup directory. Preserve exact structured
+change from the default branch. A same-named published branch may establish a
+missing local ref only at the exact verified checkpoint; never derive that ref
+from the default branch. Verify the canonical worktree, then return a copyable
+fresh-session handoff. Do not start, resume, configure, wait for, or monitor a
+replacement Codex or Pi agent. Preserve exact structured
 recovery diagnostics for missing lineage, compatibility warnings, missing
 capabilities, duplicate, dirty, divergent, nested, or active-Git state.
 
 When OSGK manages Paseo workspace creation, OSGK supplies the governed
 `change/<change-name>` branch and workspace identity. Creation omits
 first-agent naming context, the returned workspace's exact identity, branch,
-checkpoint, and cleanliness are verified, and only then is the provider
-started in that existing workspace with the governed handoff. Paseo hosts the
-workspace; it does not rename or replace the OSGK-managed identity. A
-missing-workspace reconstruction follows the same create -> verify -> launch
-order. Do not supply a prompt or naming payload whose only purpose is to let
+checkpoint, and cleanliness are verified, and only then is a manual
+fresh-session handoff returned. Paseo hosts the workspace; it does not rename
+or replace the OSGK-managed identity. A missing-workspace reconstruction
+follows the same create -> verify -> handoff order. Multiple active destination
+agents are an ambiguity stop resolved by the owner, not by automatic selection.
+Do not supply a prompt or naming payload whose only purpose is to let
 Paseo name the workspace.
 
 Internal isolated review consumes its frozen packet without a durable Paseo

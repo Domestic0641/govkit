@@ -302,7 +302,10 @@ function assertSemver(value, label) {
 }
 
 function tryRun(command, commandArgs, cwd = projectRoot) {
-  const result = spawnSync(command, commandArgs, { cwd, encoding: 'utf8', env: process.env });
+  const windowsShim = process.platform === 'win32' && /\.(?:cmd|bat)$/iu.test(command);
+  const executable = windowsShim ? (process.env.ComSpec ?? process.env.COMSPEC ?? 'cmd.exe') : command;
+  const args = windowsShim ? ['/d', '/s', '/v:off', '/c', `""${command}" ${commandArgs.join(' ')}"`] : commandArgs;
+  const result = spawnSync(executable, args, { cwd, encoding: 'utf8', env: process.env, windowsVerbatimArguments: windowsShim });
   if (result.error || result.status !== 0 || typeof result.stdout !== 'string') return null;
   return result.stdout;
 }
@@ -336,7 +339,7 @@ function paseoAdmission({ change, bootstrap }) {
   };
   let workspaces = [];
   let workspaceFactsError = null;
-  const raw = tryRun('paseo', ['workspace', 'ls', '--json']);
+  const raw = tryRun(probe.executable, ['workspace', 'ls', '--json']);
   if (raw === null) workspaceFactsError = 'paseo workspace facts were unavailable';
   else {
     try {
@@ -348,6 +351,7 @@ function paseoAdmission({ change, bootstrap }) {
   const matched = matchGovernedWorkspaces({ workspaces: inspected, repositoryRoot, expectedBranch, expectedCheckpoint: checkpoint, cwd: root, changeMutation: true });
   const workspace = {
     ...matched.workspace,
+    current: Boolean(matched.currentWorkspace && matched.currentWorkspace.isolation !== 'local'),
     local: matched.currentWorkspace ? matched.currentWorkspace.isolation === 'local' : localCheckout,
   };
   const repository = {

@@ -23,13 +23,13 @@
 - [x] 5.1 Extend `tests/governed-publication-policy.test.mjs` with the Local current-match refusal, both correction states, and the three probe outcomes, including the no-side-effect and always-exit-`0` properties.
 - [x] 5.2 Extend `tests/openspec-preflight.test.mjs` with fixtures proving that preflight stops with Paseo evidence and no admitted placement, stops on a mismatched branch or checkpoint or an unavailable qualified checkpoint, reports the exact correction, continues on a matching placement, stops a Paseo-hosted bootstrap from the Local checkout before the scaffold, continues a bootstrap from the qualified Paseo workspace, and continues on `not-paseo`.
 - [x] 5.3 Run the focused `governed-publication-policy`, `distribution-boundary`, and `documentation-target-review` suites and the `openspec-preflight` integration suite, with their existing cases unmodified, and record the results.
-- [ ] 5.4 On a native Windows host, verify the corrected preflight through the standard npm `openspec.cmd` launcher and repeat the disposable Local-refusal and admitted-workspace continuation journey without substituting a Linux compatibility layer.
+- [x] 5.4 On a native Windows host, verify the corrected preflight through the standard npm `openspec.cmd` launcher and repeat the disposable Local-refusal and admitted-workspace continuation journey without substituting a Linux compatibility layer.
 
 ## 6. Prepare delivery evidence
 
 - [x] 6.1 In a bounded disposable project on the tested Linux host, run one Paseo-hosted initiation from a clean start and record the probe outcome, admitted placement, workspace identity, branch, checkpoint, whether the Local checkout moved, and the stopped-run result, including the pre-scaffold stop.
 - [x] 6.2 Record the exact commands, observations, results, relevant paths, and limitations for Automated Evidence 1–5 in the change’s evidence record.
-- [ ] 6.3 Bind Automated Evidence 6 to the exact reviewed correction checkpoint by recording the qualified transfer method and verifying the source commit and relevant Kit payload hashes on Windows, then record the native Windows version, Paseo and provider context, resolved OpenSpec launcher, exact commands and structured results, Local/workspace Git state, scaffold location, cleanup, and limitations.
+- [x] 6.3 Bind Automated Evidence 6 to the exact reviewed correction checkpoint by recording the qualified transfer method and verifying the source commit and relevant Kit payload hashes on Windows, then record the native Windows version, Paseo and provider context, resolved OpenSpec launcher, exact commands and structured results, Local/workspace Git state, scaffold location, cleanup, and limitations.
 
 ## 7. Validate the delivery
 
@@ -37,18 +37,18 @@
 
 ## 8. Correct launcher discovery and reconstruction sequencing
 
-- [ ] 8.1 Resolve the Paseo launcher by validating and preferring `PASEO_CLI`, falling back to `paseo` on `PATH` only when the variable is absent, and use the resolved launcher for every Paseo invocation without hard-coded installation paths or environment rewriting.
-- [ ] 8.2 Move change-relative OpenSpec inspection after destination workspace creation and verification so a change absent from Local can still use the qualified existing branch.
-- [ ] 8.3 Support reconstruction from an exact qualified same-named published branch by establishing its local ref at the verified checkpoint when needed; preserve ambiguity, divergence, unavailable publication, and non-default publishing-remote semantics.
-- [ ] 8.4 Distinguish degraded or failed daemon status from definitive provider absence, preserve the original diagnostic, permit at most one bounded retry, and continue to fail closed when capability evidence remains unavailable.
+- [x] 8.1 Resolve the Paseo launcher by validating and preferring `PASEO_CLI`, falling back to `paseo` on `PATH` only when the variable is absent, and use the resolved launcher for every Paseo invocation without hard-coded installation paths or environment rewriting.
+- [x] 8.2 Move change-relative OpenSpec inspection after destination workspace creation and verification so a change absent from Local can still use the qualified existing branch.
+- [x] 8.3 Support reconstruction from an exact qualified same-named published branch by establishing its local ref at the verified checkpoint when needed; preserve ambiguity, divergence, unavailable publication, and non-default publishing-remote semantics.
+- [x] 8.4 Distinguish degraded or failed daemon status from definitive provider absence, preserve the original diagnostic, permit at most one bounded retry, and continue to fail closed when capability evidence remains unavailable.
 
 ## 9. Replace automatic provider transfer with manual handoff
 
-- [ ] 9.1 Remove OSGK-managed replacement-agent start, resume, provider/model/reasoning selection, wait, and monitoring from workspace creation and reuse for both Codex and Pi on every platform.
-- [ ] 9.2 Return a copyable fresh-session handoff only after verifying workspace id and path, repository identity, branch, checkpoint, cleanliness, next lifecycle action, authority, remaining decisions, and continuation prompt.
-- [ ] 9.3 Require the manually opened continuation to rerun admission and applicable preflight, and block ambiguous multiple active agents instead of selecting or supervising one.
+- [x] 9.1 Remove OSGK-managed replacement-agent start, resume, provider/model/reasoning selection, wait, and monitoring from workspace creation and reuse for both Codex and Pi on every platform.
+- [x] 9.2 Return a copyable fresh-session handoff only after verifying workspace id and path, repository identity, branch, checkpoint, cleanliness, next lifecycle action, authority, remaining decisions, and continuation prompt.
+- [x] 9.3 Require the manually opened continuation to rerun admission and applicable preflight, and block ambiguous multiple active agents instead of selecting or supervising one.
 
 ## 10. Prove the corrected Windows and transfer behavior
 
-- [ ] 10.1 Extend focused tests for valid, absent, and invalid `PASEO_CLI`; `PATH` fallback; Windows `.cmd` invocation; post-placement OpenSpec inspection; published-only branch reconstruction; degraded status; and manual handoff with no provider launch or monitoring.
-- [ ] 10.2 Repeat the native Windows journey from task 5.4 at the final reviewed checkpoint and record all task 6.3 provenance plus the manual-handoff result, including that no replacement agent was created and Local remained clean.
+- [x] 10.1 Extend focused tests for valid, absent, and invalid `PASEO_CLI`; `PATH` fallback; Windows `.cmd` invocation; post-placement OpenSpec inspection; published-only branch reconstruction; degraded status; and manual handoff with no provider launch or monitoring.
+- [x] 10.2 Repeat the native Windows journey from task 5.4 at the final reviewed checkpoint and record all task 6.3 provenance plus the manual-handoff result, including that no replacement agent was created and Local remained clean.
