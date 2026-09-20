@@ -295,3 +295,28 @@ These items entered after execution through owner-supplied native-Windows observ
 ### Correction route
 
 Response class: plan correction. Affected surfaces are the proposal, design, `governed-work` and `openspec-runtime-integration` deltas, tasks, evidence plan, and this record. The correction preserves the Local-mutation refusal, accepted one-branch lineage, native provider mutation semantics, fail-safe gate, and standalone roadmap relationship. No implementation, execution, acceptance, completion, archive, merge, or publication is authorized.
+
+## Automatic bounded review of Windows/manual-handoff correction `a4170418`
+
+- **Entry and baseline:** automatic Change Review return from Change Execute; bounded correction relative to reviewed checkpoint `71d362da556d70d35831555b414c3d4faf4e2163`. Delivery checkpoint `a4170418578b97b33467871c0bcd3ac37693fcc7` was clean and local. Paseo admission remained expressly waived for this run.
+- **Stage 1 mode:** context-integrated, because this is a bounded correction return. OpenSpec reports `all_done`, 25/25 tasks. Strict validation, `git diff --check`, focused admission tests (31/31), focused Windows preflight cases (11/11), and documentation/distribution checks (3/3) passed.
+
+### CR-3 — Failed status commands bypass the required bounded retry and structured diagnostic
+
+- **Verification:** `liveInput()` calls `json('paseo', ['status', '--json'])` without `allowFailure`. A nonzero daemon/status response throws immediately, so the second query and `statusEvidence` blocker only apply to an exit-zero response whose `note` matches one English regular expression.
+- **Consequence:** task 8.4 and the reviewed degraded-status requirement are not delivered for failed status commands; the original process diagnostic is not returned in the admission result.
+- **Disposition:** blocking implementation correction; no plan or roadmap change. Return to Change Execute under the already approved scope, add a bounded status-query helper that preserves exit status/stdout/stderr, retries once for failed or incomplete detail evidence, and add focused cases for both nonzero and incomplete responses.
+
+### CR-4 — Post-placement OpenSpec inspection was removed rather than sequenced after verification
+
+- **Verification:** `liveInput()` assigns `const openspec = null`, and `applyDecision()` verifies Git identity then returns the handoff without running change-relative OpenSpec inspection. The handoff requires the future session to rerun preflight, but task 8.2 and the reviewed requirement say destination creation/verification precedes the inspection, not that the admission operation omits it.
+- **Consequence:** the handoff can be produced without proving that the named change is inspectable from the verified destination, and task 8.2 is incorrectly marked complete.
+- **Disposition:** blocking implementation correction; no plan or roadmap change. Return to Change Execute, perform the inspection against the verified destination after workspace creation/recovery and Git verification, preserve its structured result in the handoff/effect, and add a regression proving no Local inspection occurs first.
+
+### CR-5 — Task 10.1 claims broader regression coverage than delivered
+
+- **Verification:** the correction adds direct launcher tests and adapts existing manual-handoff expectations, but no focused test exercises degraded-status retry, admission-command published-only local-ref establishment, post-placement OpenSpec inspection, or the apply-path assertion that no agent command is issued. The evidence record only reports aggregate passing counts.
+- **Consequence:** completion and evidence overstate the delivered proof for the most failure-prone new paths.
+- **Disposition:** blocking test/evidence correction in the same Change Execute batch. Restore task 10.1 to incomplete until those cases pass and update evidence with case-level results.
+
+- **Acceptance:** not opened. Human Acceptance remains unperformed. The correction batch is implementation/test-only and stays within the reviewed plan; `no roadmap change`.
