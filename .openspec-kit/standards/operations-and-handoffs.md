@@ -235,12 +235,18 @@ boundary. Do not change settings or bypass a rule.
 ### Clean integrated local state
 
 Local cleanup is eligible only when the actual local or remote integration
-identities above pass, the
-worktree is contained in the intended repository and clean including untracked
-files, no operation or ambiguity remains, and no active workspace needs the
-branch. Update the qualified local target to a verified remote merge when
-needed and safe, then use ordinary `git worktree remove <exact-path>` followed
-by ordinary merged local-branch deletion; never force cleanup.
+identities above pass, the worktree is contained in the intended repository
+and clean including untracked files, no operation or ambiguity remains, and no
+active workspace needs the branch. For a Paseo-owned worktree, eligibility
+does not authorize removal: Change Complete retains the workspace by default
+and OpenSpec archival proceeds independently. Only later exact owner Direction
+for the named workspace, after worktree/session/teardown consequence disclosure
+and fresh safety qualification, permits Paseo archival. Verify inactive state,
+worktree release, and retained history before any remaining eligible branch
+cleanup. For other eligible state, update the qualified local target to a
+verified remote merge when needed and safe, then use ordinary
+`git worktree remove <exact-path>` followed by ordinary merged local-branch
+deletion; never force cleanup.
 
 Before an authorized GitHub pull-request merge, inspect
 `delete_branch_on_merge`. If it is enabled and recovery still depends on the

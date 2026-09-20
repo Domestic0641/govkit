@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
 import test from 'node:test';
 import {
   assessPreMergeHeadCleanup,
@@ -10,7 +10,7 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
-import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, queryPaseoPublicEvidence, resolvePaseoLauncher, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
@@ -171,8 +171,8 @@ test('publication policy retains its bounded cadence and recovery safeguards', a
 test('Paseo admission preserves native routes and selects deterministic workspace outcomes', () => {
   assert.equal(decidePaseoWorkspaceAdmission({ paseoActive: false }).route, 'native');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({})).outcome, 'admitted-here');
-  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false } })).outcome, 'replacement-started');
-  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false, reusableAgentId: 'agent_1' } })).operation, 'resume-provider');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false } })).outcome, 'manual-handoff');
+  assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: true, matchCount: 1, current: false } })).operation, 'handoff');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ workspace: { matches: false, matchCount: 0 } })).outcome, 'workspace-created');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ initiation: true, repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/new', checkpoint: 'base123', establishedBranch: false, checkpointAvailable: true }, workspace: { matches: false, matchCount: 0 } })).operation, 'branch-off');
   assert.equal(decidePaseoWorkspaceAdmission(paseoInput({ readOnlyRemote: true })).outcome, 'read-only-remote');
@@ -225,13 +225,122 @@ test('Paseo admission leaves concurrent-agent control to the owner', () => {
   assert.equal(result.issues.length, 0);
 });
 
+test('Paseo admission refuses the current matching Local change mutation and corrects placement', () => {
+  const localRepository = extra => ({ root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, dirty: false, gitOperation: false, localCheckout: true, ...extra });
+  const refused = decidePaseoWorkspaceAdmission(paseoInput({
+    changeMutation: true,
+    repository: localRepository(),
+    workspace: { matches: true, matchCount: 1, current: true, local: true },
+  }));
+  assert.notEqual(refused.outcome, 'admitted-here');
+  assert.equal(refused.operation, 'checkout-branch');
+  assert.equal(refused.reason, 'local-checkout-mutation-refused');
+
+  const corrected = decidePaseoWorkspaceAdmission(paseoInput({
+    changeMutation: true,
+    repository: localRepository(),
+    workspace: { matches: true, matchCount: 1, current: false, id: 'wks_1', cwd: '/paseo/example', reusableAgentId: 'agent_1', local: true },
+  }));
+  assert.equal(corrected.outcome, 'manual-handoff');
+  assert.equal(corrected.operation, 'handoff');
+  assert.equal(corrected.workspaceId, 'wks_1');
+
+  const preserved = decidePaseoWorkspaceAdmission(paseoInput({
+    changeMutation: true,
+    repository: localRepository({ checkpointAvailable: false }),
+    workspace: { matches: false, matchCount: 0, current: false, local: true },
+  }));
+  assert.equal(preserved.outcome, 'blocked');
+  assert.ok(preserved.issues.some(item => item.code === 'local-checkout-mutation-refused'));
+});
+
+test('Paseo applicability probe is fail-safe across evidence states', () => {
+  const notPaseo = probePaseoApplicability({ env: {}, cwd: '/work', resolveExecutable: () => null });
+  assert.equal(notPaseo.outcome, 'not-paseo');
+  assert.equal(notPaseo.observed.agentIdPresent, false);
+
+  const missingExecutable = probePaseoApplicability({ env: { PASEO_AGENT_ID: 'agent_1' }, cwd: '/work', resolveExecutable: () => null });
+  assert.equal(missingExecutable.outcome, 'paseo-present-unusable');
+  assert.match(missingExecutable.reason, /no Paseo launcher/u);
+
+  const mismatched = probePaseoApplicability({ env: { PASEO_AGENT_ID: 'agent_1', PASEO_AGENT_CWD: '/elsewhere' }, cwd: '/work', resolveExecutable: () => '/usr/bin/paseo' });
+  assert.equal(mismatched.outcome, 'paseo-present-unusable');
+  assert.equal(mismatched.observed.agentCwdMatchesProcessCwd, false);
+
+  const active = probePaseoApplicability({ env: { PASEO_AGENT_ID: 'agent_1', PASEO_AGENT_CWD: '/work' }, cwd: '/work', resolveExecutable: () => '/usr/bin/paseo' });
+  assert.equal(active.outcome, 'paseo-active');
+  assert.equal(active.executable, '/usr/bin/paseo');
+
+  const inheritedStale = probePaseoApplicability({ env: { PASEO_AGENT_CWD: '/elsewhere' }, cwd: '/work', resolveExecutable: () => '/usr/bin/paseo' });
+  assert.equal(inheritedStale.outcome, 'paseo-present-unusable');
+  assert.equal(inheritedStale.observed.agentIdPresent, false);
+});
+
+test('Paseo launcher prefers a validated PASEO_CLI and does not fall back when it is invalid', () => {
+  assert.deepEqual(resolvePaseoLauncher({ env: { PASEO_CLI: 'C:\\Tools\\paseo.cmd' }, platform: 'win32', accessFn: () => {} }), { executable: 'C:\\Tools\\paseo.cmd', source: 'PASEO_CLI', error: null });
+  const invalid = resolvePaseoLauncher({ env: { PASEO_CLI: 'C:\\missing.cmd' }, platform: 'win32', accessFn: () => { throw new Error('missing'); }, resolveExecutable: () => 'fallback' });
+  assert.equal(invalid.error, 'invalid-explicit-launcher');
+  assert.equal(invalid.executable, null);
+  assert.equal(resolvePaseoLauncher({ env: {}, resolveExecutable: () => '/usr/bin/paseo' }).executable, '/usr/bin/paseo');
+});
+
+test('Paseo public evidence separates daemon RPC and provider availability', () => {
+  const calls = [];
+  const evidence = queryPaseoPublicEvidence(args => {
+    calls.push(args);
+    return args[0] === 'ls'
+      ? { status: 0, stdout: '[{"id":"agent_1"}]', stderr: '' }
+      : { status: 0, stdout: '[{"provider":"pi","enabled":"Enabled","status":"available"}]', stderr: '' };
+  }, { target: '127.0.0.1:6767' });
+  assert.equal(evidence.available, true);
+  assert.deepEqual(calls, [['ls', '--all', '--global', '--json'], ['provider', 'ls', '--json']]);
+  assert.equal(evidence.target, '127.0.0.1:6767');
+
+  for (const failure of [
+    { status: 1, stdout: '', stderr: 'unreachable' },
+    { status: 0, stdout: '{}', stderr: '' },
+    { status: 0, stdout: 'not-json', stderr: '' },
+  ]) {
+    const unavailable = queryPaseoPublicEvidence(() => failure, { target: '127.0.0.1:6767' });
+    assert.equal(unavailable.available, false);
+    assert.ok(unavailable.diagnostic);
+  }
+  const providerFailure = queryPaseoPublicEvidence(args => args[0] === 'ls'
+    ? { status: 0, stdout: '[]', stderr: '' }
+    : { status: 1, stdout: '', stderr: 'provider failure' }, { target: '127.0.0.1:6767' });
+  assert.equal(providerFailure.daemon.available, true);
+  assert.equal(providerFailure.providers.available, false);
+  assert.equal(providerFailure.diagnostic, 'paseo-provider-list-failed');
+  assert.equal(queryPaseoPublicEvidence(() => ({ status: 0, stdout: '[]' }), {}).diagnostic, 'paseo-target-missing');
+});
+
+test('Paseo applicability probe exits zero and changes no state', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-paseo-probe-'));
+  try {
+    const probeScript = resolve('.openspec-kit/bin/paseo-workspace-admission.mjs');
+    const withoutEvidence = spawnSync(process.execPath, [probeScript, '--probe'], { encoding: 'utf8', cwd: root, env: { ...process.env, PASEO_AGENT_ID: '', PASEO_AGENT_CWD: '' } });
+    assert.equal(withoutEvidence.status, 0, withoutEvidence.stderr);
+    const notPaseo = JSON.parse(withoutEvidence.stdout);
+    assert.equal(notPaseo.contract, 'osgk-paseo-applicability-probe/v1');
+    assert.equal(notPaseo.outcome, 'not-paseo');
+
+    const withoutExecutable = spawnSync(process.execPath, [probeScript, '--probe'], { encoding: 'utf8', cwd: root, env: { PATH: '', PASEO_AGENT_ID: 'agent_1', PASEO_AGENT_CWD: root } });
+    assert.equal(withoutExecutable.status, 0, withoutExecutable.stderr);
+    assert.equal(JSON.parse(withoutExecutable.stdout).outcome, 'paseo-present-unusable');
+
+    assert.deepEqual(await readdir(root), []);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test('Paseo admission permits Local placement transitions without permitting Local mutation', () => {
   const existing = decidePaseoWorkspaceAdmission(paseoInput({
     changeMutation: true,
     repository: { root: '/repo', commonDir: '/repo/.git', branch: 'change/example', checkpoint: 'abc123', establishedBranch: true, checkpointAvailable: true, localCheckout: true },
     workspace: { matches: true, matchCount: 1, current: false },
   }));
-  assert.equal(existing.outcome, 'replacement-started');
+  assert.equal(existing.outcome, 'manual-handoff');
 
   const initiation = decidePaseoWorkspaceAdmission(paseoInput({
     initiation: true,
@@ -288,6 +397,14 @@ test('Paseo provider qualification uses availability and capabilities, not a uni
   const unavailable = observePaseoCompatibility({ compatibility, provider: 'pi', providerModel: 'deepseek/deepseek-v4.1-flash', availableProviders: [{ label: 'pi', path: 'unavailable' }] });
   assert.equal(unavailable.provider.supported, false);
   assert.equal(unavailable.capabilities.providerPlacement, false);
+  for (const providerEvidence of [
+    [],
+    [{ provider: 'pi', enabled: 'Disabled', status: 'available' }],
+    [{ provider: 'pi', enabled: 'Enabled', status: 'error' }],
+    [{ provider: 'pi', enabled: 'Enabled', status: 'unavailable' }],
+  ]) {
+    assert.equal(observePaseoCompatibility({ compatibility, provider: 'pi', availableProviders: providerEvidence }).provider.supported, false);
+  }
   const rejected = decidePaseoWorkspaceAdmission(paseoInput({ provider: 'pi', providerQualification: unavailable.provider, capabilities: unavailable.capabilities }));
   assert.equal(rejected.outcome, 'blocked');
   assert.ok(rejected.issues.some(item => item.code === 'unsupported-provider-contract'));
@@ -313,18 +430,30 @@ test('Paseo admission command preserves structured recovery diagnostics', async 
 test('Paseo lifecycle operations preserve ordering, reuse, isolation, and host-owned archive', () => {
   assert.deepEqual(
     planPaseoWorkspaceOperation({ phase: 'initiation', admission: { outcome: 'workspace-created' }, base: 'origin/main', branch: 'change/example', provider: 'codex' }),
-    { operation: 'branch-off', base: 'origin/main', branch: 'change/example', then: ['start-provider', 'create-scaffold', 'ordinary-preflight'], provider: 'codex' },
+    { operation: 'branch-off', base: 'origin/main', branch: 'change/example', then: ['verify-workspace', 'manual-handoff'], provider: 'codex' },
   );
   assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'workspace-created' }, branch: 'change/example', provider: 'pi' }).operation, 'checkout-branch');
   for (const provider of ['codex', 'pi']) {
     assert.deepEqual(
-      planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'replacement-started' }, branch: 'change/example', provider }),
-      { operation: 'start-provider', provider, verify: ['cwd', 'branch', 'checkpoint', 'old-process-stopped'] },
+      planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'manual-handoff' }, branch: 'change/example', provider }),
+      { operation: 'handoff', provider, verify: ['cwd', 'branch', 'checkpoint', 'clean'] },
     );
   }
   assert.equal(planPaseoWorkspaceOperation({ phase: 'review', internalStage1: true }).operation, 'none');
-  assert.equal(planPaseoWorkspaceOperation({ phase: 'completion', admission: { outcome: 'admitted-here' }, archiveEligible: true }).operation, 'archive');
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'completion', admission: { outcome: 'admitted-here' }, archiveEligible: true }).operation, 'retain');
+  assert.equal(planPaseoWorkspaceOperation({ phase: 'completion', admission: { outcome: 'admitted-here' }, archiveEligible: true, archiveAuthorized: true }).operation, 'archive');
   assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'blocked', issues: [{ code: 'dirty' }] } }).operation, 'stop');
+});
+
+test('Paseo admission apply verifies placement, inspects OpenSpec there, and returns without provider launch', async () => {
+  const source = await readFile('.openspec-kit/bin/paseo-workspace-admission.mjs', 'utf8');
+  const apply = source.slice(source.indexOf('function applyDecision'), source.indexOf("if (has('--probe'))"));
+  assert.ok(apply.indexOf('const identity = inspectCheckout(workspace.cwd)') < apply.indexOf("json('openspec', ['status'"));
+  assert.match(apply, /cwd: workspace\.cwd/u);
+  assert.doesNotMatch(apply, /executePaseoOperation\(\{ \.\.\.shared, operation: '(?:start|resume)-provider'/u);
+  assert.match(apply, /replacementAgentStarted: false/u);
+  assert.doesNotMatch(source, /\['status', '--json'\]/u);
+  assert.doesNotMatch(source, /app\.asar/u);
 });
 
 test('Paseo effect runner never launches a provider from a create operation', () => {
@@ -407,14 +536,19 @@ test('internal isolated review leaves workspace resources unchanged', () => {
   assert.equal(JSON.stringify(before), snapshot);
 });
 
-test('Paseo archive requires every cleanup guard and retains recoverable state', () => {
+test('Paseo archive separates safety from exact owner Direction', () => {
   const eligible = Object.fromEntries(['integrated', 'published', 'clean', 'noRecovery', 'unoccupied', 'noSharedReference', 'noTerminal', 'noService', 'unlocked', 'noGitOperation'].map(name => [name, true]));
-  const archive = assessPaseoArchive(eligible);
+  const retained = assessPaseoArchive({ ...eligible, workspaceId: 'wks_1' });
+  assert.equal(retained.action, 'retain');
+  assert.equal(retained.decisionRequired, true);
+  const wrongTarget = assessPaseoArchive({ ...eligible, workspaceId: 'wks_1', archiveDirected: true, directedWorkspaceId: 'wks_2' });
+  assert.equal(wrongTarget.action, 'retain');
+  const archive = assessPaseoArchive({ ...eligible, workspaceId: 'wks_1', archiveDirected: true, directedWorkspaceId: 'wks_1' });
   assert.equal(archive.action, 'archive');
+  assert.equal(archive.workspaceId, 'wks_1');
   assert.deepEqual(archive.verify, ['inactive', 'worktree-released', 'history-retained']);
-  assert.equal(Object.hasOwn(archive, 'authority'), false);
   for (const name of Object.keys(eligible)) {
-    const result = assessPaseoArchive({ ...eligible, [name]: false });
+    const result = assessPaseoArchive({ ...eligible, [name]: false, workspaceId: 'wks_1', archiveDirected: true, directedWorkspaceId: 'wks_1' });
     assert.equal(result.action, 'retain');
     assert.ok(result.failed.includes(name));
   }
