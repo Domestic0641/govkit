@@ -84,9 +84,13 @@ Workspace discovery and creation use qualified Git branch, checkpoint, publicati
 
 For an established change available only as a qualified same-named published ref, reconstruction may establish the same-named local branch ref at that exact checkpoint before `checkout-branch`. It never branches from the default branch, and ambiguity, divergence, or unavailable publication still stops.
 
-### D9. Degraded daemon status is unavailable evidence
+### D9. Degraded daemon status uses a bounded public provider fallback
 
-A running daemon whose detail request fails or returns an incomplete provider list is not evidence that an omitted provider is unsupported. Admission preserves the original status diagnostic and blocks as `status unavailable/degraded`. It may make one bounded retry, but it does not infer provider availability from environment variables or a currently running agent.
+A running daemon whose detail request fails or returns an incomplete provider list is not evidence that an omitted provider is unsupported. Admission preserves the original diagnostic, makes at most one bounded status retry, and suppresses provider and provider-derived capability conclusions from that degraded payload.
+
+When the degraded result still establishes the intended daemon endpoint as reachable, OSGK may invoke the public `paseo provider ls --json` command through the same validated launcher and explicit daemon target. A successful structured response may replace only the missing provider-availability evidence. It does not replace daemon identity, reachability, version, workspace, or capability evidence. Admission continues only when every other required fact is available and the selected provider is explicitly enabled and available. A failed, malformed, endpoint-ambiguous, missing-provider, disabled, or non-available fallback remains `status unavailable/degraded` and blocks. Environment variables, an active agent, and Paseo's degraded local fallback list remain insufficient.
+
+Importing Paseo's private `app.asar` client was rejected even though a read-only 5-second RPC proved the Windows timeout: that path is version-sensitive. The public provider command is the smallest supported compatibility boundary.
 
 ### D10. Workspace transfer ends in a manual handoff
 
