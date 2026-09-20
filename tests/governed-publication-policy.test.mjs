@@ -10,7 +10,7 @@ import {
   decidePostMergeHeadCleanup,
   inspectGitHubRepositoryPolicy,
 } from '../.openspec-kit/lib/github-repository-policy.mjs';
-import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, resolvePaseoLauncher, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, isNestedPath, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, queryPaseoStatus, resolvePaseoLauncher, resolveRepositoryRoot, selectExactPaseoAgent, verifyCreatedWorkspace } from '../.openspec-kit/lib/paseo-workspace-admission.mjs';
 
 const git = (cwd, args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
@@ -284,6 +284,21 @@ test('Paseo launcher prefers a validated PASEO_CLI and does not fall back when i
   assert.equal(resolvePaseoLauncher({ env: {}, resolveExecutable: () => '/usr/bin/paseo' }).executable, '/usr/bin/paseo');
 });
 
+test('Paseo status retries once and preserves failed or incomplete diagnostics', () => {
+  let attempts = 0;
+  const recovered = queryPaseoStatus(() => (++attempts === 1
+    ? { status: 1, stdout: '', stderr: 'daemon unavailable' }
+    : { status: 0, stdout: '{"providers":[]}', stderr: '' }));
+  assert.equal(recovered.available, true);
+  assert.equal(recovered.attempts, 2);
+  attempts = 0;
+  const degraded = queryPaseoStatus(() => { attempts += 1; return { status: 0, stdout: '{"note":"detail request x failed"}', stderr: 'detail failure' }; });
+  assert.equal(attempts, 2);
+  assert.equal(degraded.available, false);
+  assert.equal(degraded.stderr, 'detail failure');
+  assert.match(degraded.detail.note, /failed/u);
+});
+
 test('Paseo applicability probe exits zero and changes no state', async () => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-paseo-probe-'));
   try {
@@ -404,6 +419,15 @@ test('Paseo lifecycle operations preserve ordering, reuse, isolation, and host-o
   assert.equal(planPaseoWorkspaceOperation({ phase: 'review', internalStage1: true }).operation, 'none');
   assert.equal(planPaseoWorkspaceOperation({ phase: 'completion', admission: { outcome: 'admitted-here' }, archiveEligible: true }).operation, 'archive');
   assert.equal(planPaseoWorkspaceOperation({ phase: 'execution', admission: { outcome: 'blocked', issues: [{ code: 'dirty' }] } }).operation, 'stop');
+});
+
+test('Paseo admission apply verifies placement, inspects OpenSpec there, and returns without provider launch', async () => {
+  const source = await readFile('.openspec-kit/bin/paseo-workspace-admission.mjs', 'utf8');
+  const apply = source.slice(source.indexOf('function applyDecision'), source.indexOf("if (has('--probe'))"));
+  assert.ok(apply.indexOf('const identity = inspectCheckout(workspace.cwd)') < apply.indexOf("json('openspec', ['status'"));
+  assert.match(apply, /cwd: workspace\.cwd/u);
+  assert.doesNotMatch(apply, /executePaseoOperation\(\{ \.\.\.shared, operation: '(?:start|resume)-provider'/u);
+  assert.match(apply, /replacementAgentStarted: false/u);
 });
 
 test('Paseo effect runner never launches a provider from a create operation', () => {

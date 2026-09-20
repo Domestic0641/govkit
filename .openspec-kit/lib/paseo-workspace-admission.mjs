@@ -36,6 +36,19 @@ export function resolvePaseoLauncher({ env = process.env, platform = process.pla
     : { executable: null, source: 'PATH', error: 'launcher-not-found' };
 }
 
+export function queryPaseoStatus(run) {
+  let last;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const result = run();
+    let detail = null;
+    try { detail = JSON.parse(result.stdout ?? ''); } catch {}
+    const incomplete = detail?.note && /detail request .* failed/iu.test(detail.note);
+    last = { available: result.status === 0 && detail !== null && !incomplete, attempts: attempt, status: result.status, stdout: result.stdout ?? '', stderr: result.stderr ?? result.error?.message ?? '', detail };
+    if (last.available) return last;
+  }
+  return last;
+}
+
 export function probePaseoApplicability({ env = process.env, cwd = process.cwd(), platform = process.platform, resolveExecutable = resolveExecutableOnPath, accessFn } = {}) {
   const read = name => { const key = Object.keys(env).find(candidate => candidate === name); return key === undefined ? null : env[key]; };
   const agentId = read('PASEO_AGENT_ID');

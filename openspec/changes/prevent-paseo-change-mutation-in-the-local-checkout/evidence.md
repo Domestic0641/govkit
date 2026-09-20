@@ -314,3 +314,9 @@ subprocess.
 - **Native Windows tests:** `node --test tests/governed-publication-policy.test.mjs` passed 31/31. The Paseo-focused OpenSpec preflight selection passed 11/11 through native Windows `.cmd` launchers. `distribution-boundary` plus `documentation-target-review` passed 3/3. Strict OpenSpec validation passed and `git diff --check` was clean.
 - **Manual-handoff observation:** fixture journeys verified workspace id/path, branch, checkpoint, and cleanliness before producing the handoff; the effect records `replacementAgentStarted: false` and continuation requirements to rerun admission and applicable preflight. No provider launch or monitoring command is issued.
 - **Limitations:** this correction did not claim canonical Paseo admission because it was expressly waived. The Windows journey is hermetic integration evidence around the real native launchers and Git worktrees; Human Acceptance remains unperformed.
+
+## Change Execute correction for CR-3 through CR-5
+
+- Nonzero and incomplete Paseo status responses now pass through one shared bounded two-attempt query. The result preserves attempt count, status, stdout, stderr, and parsed detail and blocks when still unavailable.
+- After workspace recovery/creation and exact clean Git verification, the admission command runs `openspec status --change <name> --json` with the verified workspace as `cwd` and includes that structured result in the effect before returning the manual handoff. No change-relative OpenSpec inspection runs from Local first.
+- Focused native-Windows admission tests passed 33/33, including new failed/incomplete-status retry and apply-order/no-provider-launch cases. Strict validation passed and `git diff --check` was clean.
