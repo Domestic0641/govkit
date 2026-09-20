@@ -2,7 +2,7 @@
 
 - **Date:** 2026-09-19
 - **Authority:** The owner’s governed replacement-session handoff for `change/prevent-paseo-change-mutation-in-the-local-checkout` approved intact adoption of this packet as advisory support for that standalone change, with its publication withheld.
-- **Result:** Adopted intact as advisory support for the standalone OpenSpec change [prevent-paseo-change-mutation-in-the-local-checkout](../../../openspec/changes/prevent-paseo-change-mutation-in-the-local-checkout/proposal.md). The change plan is canonical for requirements, design, tasks, evidence, and acceptance. The packet grants no requirements, design, plan, implementation, acceptance, completion, or publication authority.
+- **Result:** Adopted intact as advisory support for the standalone OpenSpec change [prevent-paseo-change-mutation-in-the-local-checkout](../../../openspec/changes/archive/2026-09-20-prevent-paseo-change-mutation-in-the-local-checkout/proposal.md). The change plan is canonical for requirements, design, tasks, evidence, and acceptance. The packet grants no requirements, design, plan, implementation, acceptance, completion, or publication authority.
 - **Destination:** `improvements/archive/2026-09-19-prevent-paseo-change-mutation-in-the-local-checkout/`
 
 ## Preserved limitations

@@ -1965,7 +1965,7 @@ Operations SHALL own one canonical publishing-destination rule used by outbound 
 
 Integration of a governed change branch SHALL preserve its relied-upon commit identities and create a verified no-fast-forward merge boundary when the qualified integration target permits merge commits. A permitted direct route SHALL create and verify that boundary locally before publication. A required-PR route SHALL require an allowed merge-commit method and SHALL verify the resulting remote merge identity, exact parents, and preserved checkpoints before cleanup. Squash, rebase, an incompatible linear-history rule, or a merge result whose parents cannot be verified SHALL NOT satisfy this checkpoint-preserving integration contract. The workflow SHALL scope the rule to governed change integration and SHALL NOT change repository settings, mandate a pull request, bypass a rule, or impose the method on unrelated branches.
 
-Local cleanup SHALL occur only after verifying the integrated completion tip **C** and preserved accepted checkpoint **A** are present in the actual local or remote integration result; the integration target and parents are exact; the worktree is clean; no untracked recovery artifacts exist; no other active workspace needs the branch; and no unresolved or ambiguous Git operation remains. It SHALL then update the qualified local target to the verified integration result when necessary and safe, and use ordinary Git worktree removal and merged local-branch deletion without force. Failure or uncertainty SHALL retain the branch and worktree and report exact branch, tip, cleanliness, publication state, failed operation, and recovery owner.
+Local cleanup SHALL occur only after verifying the integrated completion tip **C** and preserved accepted checkpoint **A** are present in the actual local or remote integration result; the integration target and parents are exact; the worktree is clean; no untracked recovery artifacts exist; no other active workspace needs the branch; and no unresolved or ambiguous Git operation remains. When the worktree is not an intentionally retained completed Paseo workspace, it SHALL then update the qualified local target to the verified integration result when necessary and safe, and use ordinary Git worktree removal and merged local-branch deletion without force. When the worktree belongs to a completed Paseo workspace retained by default, ordinary completion SHALL preserve that worktree and local branch until exact later owner archive Direction, successful Paseo archive, and verified worktree release make the remaining merged-branch cleanup eligible. Failure or uncertainty SHALL retain the branch and worktree and report exact branch, tip, cleanliness, publication state, failed operation, and recovery owner.
 
 Before integration, the completion tip SHALL contain or descend from every recovery checkpoint whose content remains necessary to the completed result. A recovery checkpoint left outside the proposed integration ancestry SHALL block cleanup until it is incorporated through an authorized descendant or retained through an explicitly qualified continuing branch.
 
@@ -1977,7 +1977,7 @@ The verified merge/default ref and independently verified topic-ref presence or 
 
 Git and OpenSpec SHALL remain the live operational and lifecycle sources. Operations SHALL durably record only the initial binding, relied-upon checkpoints, consequential publication, integration, and cleanup results, and exact facts required to recover from an abnormal stop. It SHALL NOT maintain a parallel disposition state machine in prose.
 
-Historical cleanup SHALL be an explicitly invoked Operations maintenance procedure and SHALL NOT be a prerequisite, stage, proof obligation, or acceptance condition of ordinary Change Complete. It SHALL begin with an exact read-only inventory and remove only a clean worktree contained in the intended repository and a local branch already merged into the selected local target, using ordinary worktree removal followed by merged branch deletion. Remote deletion SHALL additionally require exact or standing authority, current remote inspection, and proof that the remote branch tip is contained in the published default branch. Dirty, occupied, unmerged, divergent, missing, or ambiguous state SHALL be retained and reported. `git worktree prune` SHALL be limited to inspected administrative records for already-missing directories, use a dry-run before mutation, and SHALL NOT substitute for worktree removal or branch deletion.
+Historical cleanup SHALL be an explicitly invoked Operations maintenance procedure and SHALL NOT be a prerequisite, stage, proof obligation, or acceptance condition of ordinary Change Complete. It SHALL begin with an exact read-only inventory and remove only a clean worktree contained in the intended repository and a local branch already merged into the selected local target, using ordinary worktree removal followed by merged branch deletion. A worktree backing an intentionally retained completed Paseo workspace SHALL remain ineligible until exact owner Direction authorizes archive of that workspace and the Paseo archive route verifies worktree release. Remote deletion SHALL additionally require exact or standing authority, current remote inspection, and proof that the remote branch tip is contained in the published default branch. Dirty, occupied, unmerged, divergent, missing, or ambiguous state SHALL be retained and reported. `git worktree prune` SHALL be limited to inspected administrative records for already-missing directories, use a dry-run before mutation, and SHALL NOT substitute for worktree removal or branch deletion.
 
 #### Scenario: Recovery checkpoint is outside the integration tip
 - **WHEN** a recovery checkpoint contains necessary facts or changes but is not an ancestor of proposed completion tip **C**
@@ -1989,11 +1989,11 @@ Historical cleanup SHALL be an explicitly invoked Operations maintenance procedu
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
 
 #### Scenario: Pull-request integration preserves governed checkpoints
 - **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, and only then performs eligible local cleanup
+- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
 
 #### Scenario: Repository merge method is incompatible
 - **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
@@ -2130,3 +2130,59 @@ While Paseo hosts governed change work, the repository Local checkout SHALL rema
 #### Scenario: External reviewer requires remote access
 - **WHEN** genuinely cross-machine or owner-operated external review is selected and exact publication and access are separately authorized and verified
 - **THEN** the reviewer reads the exact remote checkpoint and bounded packet without creating a repository resource controlled by the presiding workflow
+
+### Requirement: Paseo applicability is self-detected by a fail-safe probe
+
+The Paseo admission command SHALL expose a fail-safe applicability probe that requires no Paseo executable on `PATH`, has no side effects on repository, workspace, environment, or Paseo state, always exits `0`, and returns exactly one of `not-paseo`, `paseo-active`, or `paseo-present-unusable`. Launcher resolution SHALL prefer a nonempty host-supplied `PASEO_CLI` after validating that it names a launchable file and SHALL otherwise fall back to resolving `paseo` on `PATH`; every later Paseo invocation SHALL use that resolved launcher. It SHALL hard-code no installation directory and SHALL report invalid explicit launchers separately from absent fallback resolution. The probe SHALL derive its evidence from the Paseo harness environment the host exports and from that launcher resolution, SHALL report the fields it observed and the reason for its outcome, and SHALL treat absent, mismatched, inherited, or stale observations conservatively. When no Paseo harness evidence is present, the probe SHALL return `not-paseo` as its fail-safe default. The probe SHALL NOT require caller-supplied client, client-version, provider, change, or checkpoint inputs, SHALL NOT depend on OpenSpec state, and SHALL NOT invoke Paseo or require the launcher to execute successfully.
+
+#### Scenario: No Paseo evidence is fail-safe
+- **WHEN** the probe runs with no Paseo harness evidence and no Paseo executable available
+- **THEN** it exits `0` with `not-paseo` and records the absent evidence instead of failing the run
+
+#### Scenario: An active Paseo harness is detected
+- **WHEN** Paseo harness evidence is present and consistent with a validated `PASEO_CLI` launcher or, when that variable is absent, a Paseo executable resolvable on `PATH`
+- **THEN** the probe returns `paseo-active`, records the selected launcher and its source, and later Paseo calls use that launcher
+
+#### Scenario: Present but unusable Paseo state is reported
+- **WHEN** Paseo harness evidence is present but the observation cannot be used, such as when no Paseo executable resolves or the reported agent working directory differs from the actual one
+- **THEN** the probe returns `paseo-present-unusable`, exits `0`, and records the failed observation
+
+#### Scenario: Inherited or stale evidence stops rather than bypasses
+- **WHEN** Paseo harness evidence is present through inheritance or a stale value and the observation is inconsistent
+- **THEN** the probe reports the present evidence with the failed observation so the gate can stop, and the probe itself still exits `0` without changing state
+
+#### Scenario: The probe has no side effects
+- **WHEN** the probe runs in any of its outcome states
+- **THEN** no repository, workspace, environment, Paseo, or OpenSpec state changes and no Paseo operation is invoked
+
+#### Scenario: Explicit launcher is invalid
+- **WHEN** `PASEO_CLI` is nonempty but does not name a launchable file
+- **THEN** the probe reports `paseo-present-unusable` with the invalid explicit launcher and does not silently substitute a hard-coded installation path
+
+#### Scenario: Manual handoff leaves one owner-selected continuation
+- **WHEN** OSGK creates or recovers the qualified workspace for Codex or Pi
+- **THEN** it returns the verified path, branch, checkpoint, next action, and continuation prompt, starts no replacement agent, and performs no predecessor monitoring
+
+### Requirement: Completed Paseo workspaces are retained until explicitly archived
+
+OpenSpec change archival SHALL remain an ordinary Change Complete responsibility and SHALL be independent of Paseo workspace archival. After successful integration, a Paseo workspace SHALL be retained by default even when every existing archive-safety predicate passes. Passing those predicates SHALL establish only that archival would be safe; it SHALL NOT authorize or select archival. Archival SHALL require later exact owner Direction for the named retained workspace after the owner is told that the operation releases/removes the backing worktree and may terminate the hosted agent session. The later route SHALL freshly requalify every existing archive guard, archive only that exact workspace, verify inactive state, worktree release, and retained history, and then perform any remaining eligible merged-branch cleanup. Ordinary Git cleanup SHALL NOT independently remove the backing worktree of an intentionally retained Paseo workspace.
+
+#### Scenario: Completed workspace is retained by default
+- **WHEN** integration succeeds and every workspace archive-safety predicate passes but no exact owner archive Direction exists
+- **THEN** Change Complete archives the OpenSpec change, retains the Paseo workspace and its backing worktree, and produces no Paseo archive operation
+
+#### Scenario: Archive eligibility does not grant authority
+- **WHEN** the retained workspace is safe to archive
+- **THEN** the workflow returns an owner decision for that exact workspace instead of treating passing guards as archive authority
+
+#### Scenario: Owner sees the archive consequence
+- **WHEN** archival of a retained workspace is proposed
+- **THEN** the owner is told that archival releases or removes the backing worktree and may terminate the hosted agent session before Direction is requested
+
+#### Scenario: Explicit archive direction still requires fresh safety qualification
+- **WHEN** the owner directs archival of the exact retained workspace
+- **THEN** every existing archive-safety predicate is freshly qualified and any failed predicate retains the workspace without archival
+
+#### Scenario: Retained workspace can be archived later
+- **WHEN** a completed retained workspace is later requalified and exact archive Direction is present
+- **THEN** only that workspace is archived, inactive state and worktree release are verified, history remains retained, and any remaining eligible merged-branch cleanup follows without reopening or changing OpenSpec archive state

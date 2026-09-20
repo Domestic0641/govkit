@@ -398,3 +398,12 @@ subprocess.
 - **Human Acceptance 1:** `waived`, not passed. Exact authority: the owner's instruction to “waive the final HA” while retesting and completing this change. Known limitation: the owner did not personally perform or confirm the planned Local-refusal and admitted-worktree observation; the real native-Windows Paseo-hosted Pi evidence above remains supporting evidence only.
 - **Human Acceptance 2:** `waived`, not passed, under the same exact instruction. Known limitation: the owner did not personally judge the exact completion retention output and archive-consequence disclosure; focused tests, direct guidance inspection, and independent review remain supporting evidence only.
 - **Paseo admission:** `waived`, never passed, under the existing change-wide repair waiver. The change repairs this admission boundary; inherited `PASEO_AGENT_CWD` still names repository Local while work occurs in the established change worktree.
+
+## Change Complete
+
+- **Accepted checkpoint A:** `8f1746de4b09cf7ec11bd7afc7fe312cb85106ac`.
+- **Target T before integration:** local and published `main` at `ef5c143778cd76fc37c9298b1d82facd9228375f`; GitHub policy reported `direct-eligible`, merge commits compatible, and automatic branch deletion disabled.
+- **OpenSpec archive:** `openspec archive prevent-paseo-change-mutation-in-the-local-checkout --json --yes` succeeded exactly once as `openspec/changes/archive/2026-09-20-prevent-paseo-change-mutation-in-the-local-checkout`; accepted specifications were updated with 3 added and 1 modified requirements, with no removals or renames.
+- **Links and roadmap:** the adopted improvement disposition link was rewritten to the archived proposal. The change is standalone, so no roadmap state changed.
+- **Paseo workspace:** retained by default. No Paseo archive operation is authorized or emitted. Later archival requires exact Direction for the named retained workspace after disclosure that it releases/removes the backing worktree and may terminate the hosted session, followed by fresh safety qualification.
+- **Acceptance:** Human Acceptance 1 and 2 remain `waived`, not passed, with the limitations recorded above.
