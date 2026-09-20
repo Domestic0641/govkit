@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -9,7 +9,8 @@ import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
   acquireCandidate, acquireRelease, applyInstallation, applyTransformation, attachPiCompatibility, canonicalize, normalizeRepoPath,
   piCompatibilityRoot, planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runTarAttempt,
-  runUpdaterCommand, runUpgradeCli, requireGitHubCliVersion, sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
+  runUpdaterCommand, runUpgradeCli, requireGitHubCliVersion, sha256, splitManagedBlock, updaterFailureResult,
+  validateArchiveListing, validateInstalledState, validateReleaseManifest,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 const digest = (value) => sha256(Buffer.from(value));
@@ -60,6 +61,9 @@ async function put(root, path, value, executable = false) {
 }
 
 function createArchive(archive, source) {
+  const primary = spawnSync('tar', ['-czf', archive, '-C', source, '.'], { encoding: 'utf8' });
+  if (primary.status === 0) return;
+  if (primary.error) throw primary.error;
   const portable = (value) => value.replaceAll('\\', '/');
   execFileSync('tar', ['--force-local', '-czf', portable(archive), '-C', portable(source), '.']);
 }
@@ -102,6 +106,21 @@ test('command launch failures are unavailable while exits and tolerant callers r
   assert.throws(() => runUpdaterCommand(process.execPath, ['-e', 'process.exit(7)'], { code: 'caller-specific' }), /caller-specific/u);
   const tolerated = runUpdaterCommand(missing, [], { code: 'caller-specific', allowFailure: true });
   assert.equal(tolerated.error?.code, 'ENOENT');
+});
+
+test('CLI failure payload identifies unavailable gh and tar without exposing the raw cause', () => {
+  for (const operation of ['gh', 'tar']) {
+    const cause = Object.assign(new Error('private launch detail'), { code: 'ENOENT' });
+    const payload = updaterFailureResult(Object.assign(new Error('tool-unavailable'), {
+      code: 'tool-unavailable', operation, errorCode: 'ENOENT', cause,
+    }));
+    assert.deepEqual(payload, {
+      status: 'failed', code: 'tool-unavailable', operation, errorCode: 'ENOENT',
+      paths: undefined, drift: undefined, branch: undefined, worktree: undefined,
+      remoteCommit: undefined, stderr: undefined,
+    });
+    assert.equal('cause' in payload, false);
+  }
 });
 
 test('tar attempts preserve the current invocation and use GNU-compatible operands only after failure', () => {

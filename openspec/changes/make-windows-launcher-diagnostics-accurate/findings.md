@@ -55,3 +55,31 @@ Normal owning records are sufficient; the complete packet is not retained separa
 The two implementation-level findings and the evidence-record limitation are accepted. They fit the stable reviewed plan, change no accepted requirement or scenario, require no roadmap or plan correction, and leave `skip_specs: true` unchanged.
 
 The delivery is **not acceptance-ready**. The eligible next route is one consolidated Change Execute correction covering the exact surfaces above, followed by bounded Change Review. Formal `Human Acceptance 1` remains pending until that review is stable. No implementation, Human Acceptance, completion, archive, push, or publication authority is granted by this record.
+
+## Consolidated Correction Return
+
+- **Authority:** Owner instructions `Execute` and `Waive Paseo workspace admission for this Change Execute correction and its bounded Change Review.`
+- **Paseo prerequisite:** Waived, not passed. Git and OpenSpec identity checks remained mandatory.
+- **Review Finding 1:** Implemented. The updater's top-level failure payload now includes the existing safe `operation` and `errorCode` fields and excludes the raw cause. Focused cases cover unavailable `gh` and `tar` payloads.
+- **Review Finding 2:** Implemented. The PowerShell guide presents built-in Windows tar syntax first and limits `--force-local` to GNU/MSYS recovery. The test archive fixture tries ordinary tar first and uses the GNU-compatible form only after a launched failure.
+- **Evidence Limitation 1:** Resolved from retained execution-session evidence. `evidence.md` now records the sanitized release-acquisition and missing-`gh` baseline invocations without repeating or reinterpreting the original observation.
+- **Changed paths:** `.openspec-kit/bin/osgk-updater.mjs`, `.openspec-kit/docs/install-or-upgrade.md`, `tests/osgk-updater.test.mjs`, `findings.md`, and `evidence.md`.
+- **Preserved behavior:** Production extraction order and archive validation; Pi launcher behavior; accepted specifications; `skip_specs: true`; standalone routing; pending Human Acceptance.
+- **Invalidated proof:** The earlier updater test count, operator-guide accuracy statement, and missing-tool CLI-output proof. They are replaced by the correction evidence in `evidence.md`.
+- **Return route:** Automatic bounded Change Review. No Human Acceptance is inferred.
+
+## Bounded Change Review
+
+- **Entry:** Automatic return from authorized Change Execute correction at working checkpoint `1d27ebab6877b228e7ff9d49879ede1f517f6900`.
+- **Coverage:** Bounded. The five changed paths exactly match the accepted correction surfaces; protected plan meaning, production extraction behavior, accepted specifications, and roadmap relationship are unchanged.
+- **Stage 1 mode:** Context-integrated. No reviewer was dispatched.
+- **Review Finding 1:** Resolved. Direct updater CLI observations with process-local `PATH` values produced `tool-unavailable`, `operation: gh`, `errorCode: ENOENT` and `tool-unavailable`, `operation: tar`, `errorCode: ENOENT`. The payload excludes the raw cause.
+- **Review Finding 2:** Resolved. The guide's normal path is valid for built-in Windows tar, GNU-only recovery is labeled and conditional, and the fixture passed on the observed GNU-tar host by following normal-first then fallback behavior.
+- **Evidence Limitation 1:** Resolved. The retained sanitized baseline commands are now recorded with their original result and conditions.
+- **Specification classification:** `skip_specs: true` remains coherent; no accepted requirement or scenario changed.
+- **Validation:** The three affected integration groups passed 66 of 66; the documentation link test passed; strict OpenSpec validation passed; syntax and diff checks passed.
+- **Limitations:** The correction review exercised missing-tool output on Windows and GNU-tar fallback in the test fixture. It did not establish manual extraction on built-in Windows bsdtar; that remains part of `Human Acceptance 1` where applicable.
+
+## Review Stability Result
+
+The correction is stable and the delivery is ready for `Human Acceptance 1`. Both Review Findings and the evidence limitation are resolved. Human Acceptance remains pending and is not inferred from automated or supporting observations.

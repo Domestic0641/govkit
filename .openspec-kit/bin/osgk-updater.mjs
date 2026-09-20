@@ -535,5 +535,13 @@ export async function main() {
   } finally { reader.close(); }
 }
 
+export function updaterFailureResult(error) {
+  return {
+    status: 'failed', code: error.code ?? 'unexpected-error', operation: error.operation, errorCode: error.errorCode,
+    paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree,
+    remoteCommit: error.remoteCommit, stderr: error.stderr,
+  };
+}
+
 const invoked = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
-if (invoked) main().catch((error) => { process.stderr.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'unexpected-error', paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree, remoteCommit: error.remoteCommit, stderr: error.stderr }, null, 2)}\n`); process.exitCode = 1; });
+if (invoked) main().catch((error) => { process.stderr.write(`${JSON.stringify(updaterFailureResult(error), null, 2)}\n`); process.exitCode = 1; });

@@ -9,13 +9,32 @@ v24.13.0, GitHub CLI 2.99.0, no `C:\Windows\System32\tar.exe`, and one resolved
 `tar`: Git for Windows GNU tar 1.35.
 
 - Release acquisition called the production `acquireRelease()` path with a new
-  disposable temporary destination. It stopped before target mutation with
-  `bundle-list-failed`, status 2, operation `tar`, and the predicted
-  `Cannot connect to C: resolve failed` diagnostic. The temporary download was
-  removed.
+  disposable temporary destination. The retained sanitized invocation was:
+
+  ```sh
+  node --input-type=module -e 'import { acquireRelease } from "./.openspec-kit/bin/osgk-updater.mjs"; try { await acquireRelease({destination: process.argv[1]}); console.log(JSON.stringify({status:"unexpected-success"})); } catch (error) { console.log(JSON.stringify({code:error.code,status:error.status,operation:error.operation,stderr:error.stderr})); process.exitCode=1; }' "<disposable-destination>"
+  ```
+
+  It stopped before target mutation with `bundle-list-failed`, status 2,
+  operation `tar`, and the predicted `Cannot connect to C: resolve failed`
+  diagnostic. The temporary download was removed.
 - The updater CLI ran against a disposable target with a process-local `PATH`
-  containing Node but not `gh`. It stopped before target mutation with
-  `github-cli-unsupported`.
+  containing Node but not `gh`. The retained sanitized PowerShell invocation
+  was:
+
+  ```powershell
+  $node = (Get-Command node).Source
+  $nodeDir = Split-Path $node
+  $old = $env:Path
+  $env:Path = $nodeDir
+  try {
+    & $node '.openspec-kit/bin/osgk-updater.mjs' upgrade --prepare --target (Join-Path $env:TEMP 'osgk-disposable-missing-gh')
+  } finally {
+    $env:Path = $old
+  }
+  ```
+
+  It stopped before target mutation with `github-cli-unsupported`.
 - `node .openspec-kit/bin/pi-compatibility-preflight.mjs` printed nothing and
   exited 0.
 
@@ -108,7 +127,33 @@ comparison above is preserved but is not formal Human Acceptance.
 
 ## Human Acceptance 1: The fixed Windows result is correct for the operator
 
-**Result: pending.** Formal owner acceptance follows independent Change Review.
+**Result: passed.** After stable bounded Change Review, the owner asked the
+presiding agent to perform the available terminal checks and then explicitly
+responded `Accept` to the reported results and limitation.
+
+The delegated observation ran on Microsoft Windows Server 2016 Datacenter
+10.0.14393 with Node v24.13.0, GitHub CLI 2.99.0, Pi 0.84.4, no
+`System32\\tar.exe`, and GNU tar 1.35. It established:
+
+- verified release asset `v1.12.2`;
+- the ordinary extraction form failed with GNU tar's drive-letter diagnostic;
+- the documented GNU/MSYS `--force-local` and forward-slash recovery succeeded
+  and produced `release-manifest.json`;
+- missing `gh` and missing `tar` each produced operator-visible
+  `tool-unavailable` with the correct operation and `ENOENT`; and
+- the Pi compatibility command reported a compatible installed extension and
+  the expected upgrade recommendation for the recorded package state.
+
+The disposable extraction and missing-tool targets were removed. This host has
+no built-in Windows libarchive bsdtar, so direct execution of the ordinary form
+on that implementation remains unobserved. The owner accepted the result with
+that limitation visible. Human Acceptance is recorded as passed within these
+tested conditions; it does not generalize the GNU observation to bsdtar.
+
+Paseo workspace admission for this acceptance-record mutation was **waived**,
+not passed, by the owner's exact instruction. Git and OpenSpec identity checks
+still passed. The waiver grants no completion, archive, integration, or
+publication authority.
 
 ## Same-context rewrite reconciliation
 
@@ -169,3 +214,67 @@ of the accepted correction.
 
 `Human Acceptance 1` remains pending and must not begin until the correction
 batch returns through bounded Change Review and Stage 2 is stable.
+
+## Consolidated correction evidence
+
+The correction preserves `operation` and `errorCode` in the updater's top-level
+failure payload while continuing to omit the raw error cause. Focused cases
+exercise both `gh` and `tar` payloads. The PowerShell guide now uses the ordinary
+Windows tar form first and labels `--force-local` with forward-slash operands as
+GNU/MSYS recovery only. The archive fixture follows the same order rather than
+requiring a GNU-specific option on every host.
+
+The retained execution-session record supplied the two previously omitted
+sanitized baseline invocations, now recorded under Automated Evidence 1. This
+resolves Evidence Limitation 1 without repeating or reinterpreting the original
+baseline observation.
+
+Affected integration checks passed 66 of 66 across:
+
+```text
+node --test tests/osgk-updater.test.mjs tests/pi-isolated-review.test.mjs tests/openspec-preflight.test.mjs
+```
+
+The corrected updater group contains 17 tests. The documentation link check
+also passed. Final strict validation and diff checks are recorded after the
+complete correction diff is frozen.
+
+The materially revised PowerShell procedure and correction-evidence passages
+were rewritten for directness. The rewrite retained the normal-first order,
+GNU/MSYS-only recovery condition, unavailable-tool fields, original baseline
+provenance, and pending Human Acceptance. No protected plan meaning changed.
+
+## Bounded Change Review evidence
+
+Two direct Windows updater CLI observations used disposable targets and
+process-local `PATH` values. With `gh` omitted, stderr contained:
+
+```json
+{
+  "status": "failed",
+  "code": "tool-unavailable",
+  "operation": "gh",
+  "errorCode": "ENOENT"
+}
+```
+
+With `gh` available and `tar` omitted, stderr contained:
+
+```json
+{
+  "status": "failed",
+  "code": "tool-unavailable",
+  "operation": "tar",
+  "errorCode": "ENOENT"
+}
+```
+
+Both commands exited non-zero before target mutation, and both disposable
+targets were removed. PowerShell also emitted a provider-initialization warning
+because each process-local `PATH` intentionally omitted ordinary system tools;
+the warning did not alter the updater JSON or its result.
+
+The bounded review reused the 66-of-66 affected integration result and the
+passing documentation check because the review-record write changed no code,
+guide, fixture, or covered assumption. Fresh OpenSpec preflight remained healthy
+before the review-record mutation. `Human Acceptance 1` remains pending.

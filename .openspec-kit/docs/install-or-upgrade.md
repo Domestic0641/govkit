@@ -81,18 +81,25 @@ New-Item -ItemType Directory -Path $tmp | Out-Null
 $tag = gh release view --repo Domestic0641/openspec-governance-kit --json tagName --jq .tagName
 gh release download $tag --repo Domestic0641/openspec-governance-kit --pattern osgk-release.tar.gz --dir $tmp
 gh release verify-asset $tag (Join-Path $tmp 'osgk-release.tar.gz') --repo Domestic0641/openspec-governance-kit
+$archive = Join-Path $tmp 'osgk-release.tar.gz'
+tar -xzf $archive -C $tmp
+```
+
+The ordinary form above works with the built-in Windows `tar.exe`. If a GNU/MSYS
+`tar` rejects drive-letter paths, retry with GNU's `--force-local` option and
+forward-slash operands:
+
+```powershell
 $archive = (Join-Path $tmp 'osgk-release.tar.gz') -replace '\\', '/'
 $extractTo = $tmp -replace '\\', '/'
 tar --force-local -xzf $archive -C $extractTo
 ```
 
-The PowerShell form uses GNU/MSYS-compatible operands and also works with the
-Windows `tar.exe`. If `tar` is unavailable, install an archive tool that
-provides the required `tar` command, reopen the shell if needed, and repeat the
-verified download and extraction. Do not set `TAR_OPTIONS` or rewrite `PATH` as
-a workaround. The updater itself keeps its existing extraction command first
-and retries with these GNU-compatible operands only when that command runs but
-rejects the Windows paths.
+If `tar` is unavailable, install an archive tool that provides the required
+`tar` command, reopen the shell if needed, and repeat the verified download and
+extraction. Do not set `TAR_OPTIONS` or rewrite `PATH` as a workaround. The
+updater follows the same order: the ordinary form first, then the GNU-compatible
+form only when the first command runs but rejects the Windows paths.
 
 Continue only after GitHub reports that asset verification succeeded and the
 archive is extracted successfully.
