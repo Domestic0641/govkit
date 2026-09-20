@@ -573,8 +573,12 @@ async function createPaseoFixture({ branch = true, change = 'x', duplicateWorksp
       ? `process.stdout.write('not json'); process.exit(0);`
       : `process.stdout.write(JSON.stringify(${JSON.stringify(workspaces)})); process.exit(0);`;
   await writeFile(join(root, 'bin', 'paseo'), `#!/usr/bin/env node
-const args = process.argv.slice(2);
+const rawArgs = process.argv.slice(2);
+const args = rawArgs[0] === '--host' ? rawArgs.slice(2) : rawArgs;
 if (args[0] === 'workspace' && args[1] === 'ls') { ${listBody} }
+if (args[0] === 'project' && args[1] === 'ls') { console.log('[]'); process.exit(0); }
+if (args[0] === 'provider' && args[1] === 'ls') { console.log('[{"provider":"pi","enabled":"Enabled","status":"available"},{"provider":"codex","enabled":"Enabled","status":"available"}]'); process.exit(0); }
+if (args[0] === 'ls') { console.log('[]'); process.exit(0); }
 if (args[0] === '--version') { console.log('0.8.0'); process.exit(0); }
 console.log('{}'); process.exit(0);
 `, { mode: 0o755 });

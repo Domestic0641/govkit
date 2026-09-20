@@ -381,3 +381,19 @@ The normal owning records preserve the packet's material conclusions, reasons, c
 ## Current review result
 
 The delivery is not acceptance-ready. Owner Feedback Item 1 requires a protected-plan correction, and W-1 requires later implementation/test correction. The Windows cause remains unresolved. The exact next lifecycle action is Change Update for the accepted retention meaning, followed automatically by bounded Plan Review; execution remains unauthorized.
+
+## Bounded Change Review at `f5953cb2`
+
+- **Preflight:** automatic return from Change Execute, bounded to tasks 11.1–11.6 and dependent proof. The branch and worktree are clean at exact delivery checkpoint `f5953cb2302091be8469f9675305bc99e3e2a615`. OpenSpec `1.8.0` reports complete planning and 31/31 tasks. Paseo placement is `waived`, not passed, under the existing change-wide repair waiver because inherited `PASEO_AGENT_CWD` still names repository Local.
+- **Stage 1:** context-integrated review independently compared the bounded diff with the reviewed plan, retention Direction, W-1, runtime delta, evidence obligations, and smallest complete implementation. The public-command split removes aggregate status rather than layering another fallback; archive authority remains separate from all safety guards. No private client, state registry, automatic provider launch, general historical cleanup, or upstream Paseo modification was introduced.
+- **Stage 2 dispositions:** Owner Feedback Item 1 is resolved by default retention, independent OpenSpec archival, and the separately directed exact-workspace route. W-1 is resolved by removing degraded status as a provider source entirely. The Windows cause remains deliberately unclaimed; delivery depends only on observed public-command behavior. No implementation defect or roadmap effect was identified.
+- **Documentation review:** direct inspection found Change Complete, the harness standard, Operations, governed Git lineage, and testing guidance coherent and actionable. Consequences, authority, fresh guards, postconditions, and cleanup order remain explicit. The corrected manual-handoff wording removes an obsolete contradiction without changing the reviewed result.
+
+### Review Finding CR-6 — Human Acceptance 2 is timed after the gate it must precede
+
+- **Claim:** Human Acceptance 2 says its observation occurs “after a successful integrated completion,” while Change Complete requires explicit Human Acceptance before it may archive, integrate, or complete the change. Its expected result also asks the owner to confirm an ordinary-completion retention effect that cannot yet have occurred.
+- **Consequence:** the owner cannot truthfully perform the acceptance at the current lifecycle gate, and Review cannot infer it from implementation or automated proof. Proceeding would either bypass acceptance or claim a future completion effect as observed.
+- **Disposition:** `accept`; blocking plan defect, `no roadmap change`. The smallest correction keeps the owner decision but moves its observable basis before completion: review the exact completion output/interaction and consequence disclosure that will retain the named workspace by default, while Automated Evidence 7 proves the completion decision. Post-completion retention remains verification evidence, not a prerequisite acceptance event.
+- **Route:** Change Update -> bounded Plan Review -> Change Execute only if the correction changes delivered guidance or tests -> this originating Change Review. If the planning-only correction leaves delivery and proof unchanged, Plan Review determines whether execution can be not applicable; Review does not decide that shortcut.
+
+- **Result:** delivery implementation is stable, but the change is not acceptance-ready because CR-6 makes Human Acceptance 2 impossible at its stated time. Human Acceptance 1 also remains undecided. Change Complete is blocked.

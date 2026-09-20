@@ -36,17 +36,31 @@ export function resolvePaseoLauncher({ env = process.env, platform = process.pla
     : { executable: null, source: 'PATH', error: 'launcher-not-found' };
 }
 
-export function queryPaseoStatus(run) {
-  let last;
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
-    const result = run();
-    let detail = null;
-    try { detail = JSON.parse(result.stdout ?? ''); } catch {}
-    const incomplete = detail?.note && /detail request .* failed/iu.test(detail.note);
-    last = { available: result.status === 0 && detail !== null && !incomplete, attempts: attempt, status: result.status, stdout: result.stdout ?? '', stderr: result.stderr ?? result.error?.message ?? '', detail };
-    if (last.available) return last;
-  }
-  return last;
+const parsePublicPaseoResult = (result, expected, label) => {
+  let detail = null;
+  try { detail = JSON.parse(result.stdout ?? ''); } catch {}
+  const valid = result.status === 0 && expected(detail);
+  return {
+    available: valid,
+    status: result.status,
+    stdout: result.stdout ?? '',
+    stderr: result.stderr ?? result.error?.message ?? '',
+    detail: valid ? detail : null,
+    diagnostic: valid ? null : `${label}-${result.status === 0 ? 'malformed' : 'failed'}`,
+  };
+};
+
+export function queryPaseoPublicEvidence(run, { target } = {}) {
+  if (typeof target !== 'string' || target.trim() === '') return { available: false, target: target ?? null, diagnostic: 'paseo-target-missing' };
+  const daemon = parsePublicPaseoResult(run(['ls', '--all', '--global', '--json']), Array.isArray, 'paseo-daemon-rpc');
+  const providers = parsePublicPaseoResult(run(['provider', 'ls', '--json']), Array.isArray, 'paseo-provider-list');
+  return {
+    available: daemon.available && providers.available,
+    target,
+    daemon,
+    providers,
+    diagnostic: daemon.diagnostic ?? providers.diagnostic ?? null,
+  };
 }
 
 export function probePaseoApplicability({ env = process.env, cwd = process.cwd(), platform = process.platform, resolveExecutable = resolveExecutableOnPath, accessFn } = {}) {
@@ -220,7 +234,12 @@ export function selectExactPaseoAgent({ agents = [], agentId, workspaceCwd, prov
 export function observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders = [] } = {}) {
   const contract = PASEO_COMPATIBILITY_BASELINES[0];
   const providerContract = contract.providers?.[provider];
-  const available = availableProviders.some(candidate => (candidate.label ?? candidate.provider)?.toLowerCase() === provider?.toLowerCase() && candidate.status !== 'unavailable' && candidate.path !== 'unavailable');
+  const available = availableProviders.some(candidate => {
+    const identity = (candidate.provider ?? candidate.label)?.toLowerCase();
+    const enabled = candidate.enabled === undefined || candidate.enabled === true || String(candidate.enabled).toLowerCase() === 'enabled';
+    const status = String(candidate.status ?? candidate.path ?? '').toLowerCase();
+    return identity === provider?.toLowerCase() && enabled && status === 'available';
+  });
   const capabilities = Object.fromEntries(REQUIRED_PASEO_CAPABILITIES.map(name => [name, Boolean(contract.capabilities?.[name] && available)]));
   return { contract, warnings: compatibilityWarnings(compatibility ?? {}, contract.baseline), capabilityBasis: 'declared-baseline+provider-availability', provider: { name: provider ?? null, model: providerModel ?? null, available, supported: Boolean(providerContract && available) }, capabilities };
 }
@@ -247,7 +266,8 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   const issues = [];
   const compatibility = input.compatibility ?? {};
   const warnings = input.compatibilityWarnings ?? compatibilityWarnings(compatibility, PASEO_COMPATIBILITY_BASELINES[0].baseline);
-  if (input.statusEvidence?.available === false) issues.push(issue('paseo-status-unavailable', input.statusEvidence, 'restore complete daemon status evidence and retry once'));
+  if (input.daemonEvidence?.available === false) issues.push(issue('paseo-daemon-evidence-unavailable', input.daemonEvidence, 'restore the explicit-target public daemon RPC evidence'));
+  if (input.providerEvidence?.available === false) issues.push(issue('paseo-provider-evidence-unavailable', input.providerEvidence, 'restore the explicit-target public provider inventory'));
   if (input.compatibilityEvidence?.compatible === false) issues.push(issue('known-incompatible-paseo-contract', input.compatibilityEvidence, 'use a compatible Paseo combination or return through Plan Review and Change Update'));
   for (const name of REQUIRED_PASEO_CAPABILITIES) if (input.capabilities?.[name] !== true) issues.push(issue(`missing-capability:${name}`, input.capabilities?.[name] ?? null, `restore and re-observe ${name}`));
   if (input.provider && input.providerQualification?.supported !== true) issues.push(issue('unsupported-provider-contract', input.providerQualification ?? input.provider, 'select an available provider and its evidence-backed model'));
@@ -264,10 +284,11 @@ export function decidePaseoWorkspaceAdmission(input = {}) {
   return { route: 'paseo', warnings, ...placement, issues: placement.issues ?? [] };
 }
 
-export function planPaseoWorkspaceOperation({ phase, admission, branch, base, provider, archiveEligible = false, internalStage1 = false }) {
+export function planPaseoWorkspaceOperation({ phase, admission, branch, base, provider, archiveEligible = false, archiveAuthorized = false, internalStage1 = false }) {
   if (internalStage1) return { operation: 'none', reason: 'checkout-free-internal-review' };
   if (admission?.outcome === 'blocked') return { operation: 'stop', issues: admission.issues };
-  if (phase === 'completion' && archiveEligible) return { operation: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
+  if (phase === 'completion' && archiveEligible && archiveAuthorized) return { operation: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
+  if (phase === 'completion' && archiveEligible) return { operation: 'retain', reason: 'workspace-archive-direction-required' };
   if (phase === 'initiation' && admission?.outcome === 'workspace-created') return { operation: admission.operation ?? 'branch-off', base, branch, then: ['verify-workspace', 'manual-handoff'], provider };
   if (admission?.outcome === 'workspace-created') return { operation: admission.operation ?? 'checkout-branch', branch, then: ['verify-workspace', 'manual-handoff'], provider };
   if (admission?.outcome === 'manual-handoff') return { operation: 'handoff', provider, verify: ['cwd', 'branch', 'checkpoint', 'clean'] };
@@ -277,9 +298,11 @@ export function planPaseoWorkspaceOperation({ phase, admission, branch, base, pr
 export function assessPaseoArchive(facts = {}) {
   const guards = ['integrated', 'published', 'clean', 'noRecovery', 'unoccupied', 'noSharedReference', 'noTerminal', 'noService', 'unlocked', 'noGitOperation'];
   const failed = guards.filter(name => facts[name] !== true);
-  return failed.length
-    ? { action: 'retain', failed, recovery: 'retain the exact workspace and report the failed guards and recovery owner' }
-    : { action: 'archive', verify: ['inactive', 'worktree-released', 'history-retained'] };
+  if (failed.length) return { action: 'retain', failed, recovery: 'retain the exact workspace and report the failed guards and recovery owner' };
+  const exactDirection = facts.archiveDirected === true && facts.workspaceId && facts.directedWorkspaceId === facts.workspaceId;
+  return exactDirection
+    ? { action: 'archive', workspaceId: facts.workspaceId, verify: ['inactive', 'worktree-released', 'history-retained'] }
+    : { action: 'retain', failed: [], decisionRequired: true, workspaceId: facts.workspaceId ?? null, recovery: 'retain the workspace until the owner directs archival of this exact workspace after consequence disclosure' };
 }
 
 export function paseoOperationCommands({ operation, projectId, workspaceId, agentId, branch, base, slug, title, provider, providerModel, prompt }) {

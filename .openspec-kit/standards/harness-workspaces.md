@@ -58,7 +58,11 @@ mutation, run `.openspec-kit/bin/paseo-workspace-admission.mjs`. Operations
 supplies Git identity, branch, checkpoint, worktree, dirt, publication, and
 active-operation facts. This adapter supplies Paseo project/workspace,
 provider, CLI/daemon/active-client compatibility, capabilities, and placement
-facts. The lifecycle consumer supplies its intended effect and required
+facts. It uses public `paseo --host <qualified-target> ls --json` for usable
+daemon RPC evidence and public `provider ls --json` through the same launcher
+and explicit target for provider availability. It does not invoke aggregate
+`status --json`; absent daemon-version identity remains a compatibility
+warning. The lifecycle consumer supplies its intended effect and required
 checkpoint. Exact agent identity may be observed for provider handoff,
 postcondition verification, or completion cleanup.
 
@@ -66,12 +70,14 @@ The machine-readable result is exactly `admitted-here`,
 `manual-handoff`, `workspace-created`, `read-only-remote`, or `blocked`.
 Consumers must not reinterpret `blocked`. If `PASEO_CLI` is present, validate
 and use that exact launcher; only when it is absent may the adapter resolve
-`paseo` from `PATH`. Query daemon status at most twice when its detail response
-is incomplete, then block with structured degraded-status evidence rather than
-inferring provider support from omitted fields. Admission requires the declared
-capability contract for the selected provider/session plus provider
-availability; those capabilities are a declared baseline rather than an
-independent runtime probe. The observed CLI, daemon, and active-client
+`paseo` from `PATH`. Both public evidence commands use the same explicit
+qualified daemon target. A failed or malformed command, implicit, conflicting,
+or inconsistent target, or missing, disabled, error, or unavailable provider
+blocks with exact diagnostics. Environment variables, active-agent presence,
+and aggregate status fallback providers do not substitute. Admission requires
+the declared capability contract for the selected provider/session plus
+provider availability; those capabilities are a declared baseline rather than
+an independent runtime probe. The observed CLI, daemon, and active-client
 versions provide diagnostic context rather than a version gate. The client kind and version are
 caller-supplied qualification inputs rather
 than independently observed active-client facts.
@@ -114,10 +120,21 @@ Paseo name the workspace.
 
 Internal isolated review consumes its frozen packet without a durable Paseo
 workspace. True cross-machine or owner-operated external review uses a
-separately authorized and verified remote checkpoint. After integration and
-all cleanup guards pass, ask Paseo to archive its workspace and verify inactive
-state, worktree release, and retained history; never delete its directory
-directly.
+separately authorized and verified remote checkpoint. OpenSpec archival remains
+ordinary Change Complete work. Completion retains the Paseo workspace and
+backing worktree by default, even after every archive-safety guard passes;
+safety is not archive authority. Report the exact retained workspace and
+request no decision unless the owner wants it removed.
+
+A later exact owner Direction may name that workspace for archival after
+disclosure that Paseo archive ends workspace activity, releases the backing
+worktree, and may run configured teardown while retaining agent history.
+Re-run admission and every integration, publication, cleanliness, recovery,
+occupancy, shared-reference, terminal, service, lock, and Git-operation guard
+immediately before `paseo workspace archive`. Verify the workspace is inactive,
+its worktree is released, and history remains; then apply ordinary merged-branch
+cleanup if still eligible. A failed or ambiguous guard retains the workspace.
+Never delete its directory directly.
 
 For initial creation, use `branch-off` from an explicitly fetched origin ref.
 For an established change, search existing workspaces first and use
@@ -134,9 +151,10 @@ bounded diff. Paseo `0.8.0` has a known upstream display defect where a
 not alter OSGK's Git lineage, does not change admission, and must not be
 repaired by editing Paseo-private metadata. Operations owns the qualified ref,
 Git mechanics, and lifecycle consequence.
-A project may use `paseo.json` for non-secret setup,
-teardown, scripts, or services. Paseo archive or teardown runs only when OSGK's
-integration, cleanup, and recovery guards permit it.
+A project may use `paseo.json` for non-secret setup, teardown, scripts, or
+services. Paseo archive or teardown runs only after exact owner Direction for
+the named workspace and fresh integration, cleanup, and recovery
+qualification. Passing guards alone retains the workspace.
 
 #### Refuse Local change mutation
 

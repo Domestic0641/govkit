@@ -3,22 +3,23 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { basename, resolve } from 'node:path';
-import { decidePaseoWorkspaceAdmission, executePaseoOperation, inspectGitCheckout, isNestedPath, matchGovernedWorkspaces, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, queryPaseoStatus, resolvePublishedChangeCheckpoint, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
+import { assessPaseoArchive, decidePaseoWorkspaceAdmission, executePaseoOperation, inspectGitCheckout, isNestedPath, matchGovernedWorkspaces, observePaseoCompatibility, planPaseoWorkspaceOperation, probePaseoApplicability, queryPaseoPublicEvidence, resolvePublishedChangeCheckpoint, verifyCreatedWorkspace } from '../lib/paseo-workspace-admission.mjs';
 
 const inputIndex = process.argv.indexOf('--input');
 const has = name => process.argv.includes(name);
 const value = name => { const index = process.argv.indexOf(name); return index < 0 ? undefined : process.argv[index + 1]; };
 let paseoExecutable = 'paseo';
+let paseoTarget = null;
 const invoke = (command, args, { allowFailure = false, cwd } = {}) => {
   const executable = command === 'paseo' ? paseoExecutable : command;
+  const effectiveArgs = command === 'paseo' && paseoTarget ? ['--host', paseoTarget, ...args] : args;
   // On Windows an npm-installed CLI is a `.cmd` shim, which needs the shell to launch.
-  const result = spawnSync(executable, args, { encoding: 'utf8', shell: process.platform === 'win32', cwd });
+  const result = spawnSync(executable, effectiveArgs, { encoding: 'utf8', shell: process.platform === 'win32', cwd });
   if (!allowFailure && result.status !== 0) throw new Error(`${command} ${args.join(' ')} failed: ${(result.stderr ?? result.error?.message ?? '').trim()}`);
   return result;
 };
 const run = (command, args, options) => invoke(command, args, options).stdout.trim();
 const json = (command, args, options) => JSON.parse(run(command, args, options));
-const paseoStatus = () => queryPaseoStatus(() => invoke('paseo', ['status', '--json'], { allowFailure: true }));
 const git = (cwd, args, options) => run('git', ['-C', cwd, ...args], options);
 const expanded = path => path?.replace(/^~/u, process.env.HOME ?? '');
 const active = status => !['closed', 'archived', 'error'].includes(status);
@@ -38,12 +39,12 @@ function liveInput() {
     return { applicability, paseoActive: false, changeMutation, repository: {}, workspace: {} };
   }
   paseoExecutable = applicability.executable;
+  paseoTarget = value('--host') ?? '127.0.0.1:6767';
   const caller = inspectCheckout(cwd);
-  const statusEvidence = paseoStatus();
-  const status = statusEvidence.detail ?? {};
+  const publicEvidence = queryPaseoPublicEvidence(args => invoke('paseo', args, { allowFailure: true }), { target: paseoTarget });
   const projects = json('paseo', ['project', 'ls', '--json']);
   const workspaces = json('paseo', ['workspace', 'ls', '--json']);
-  const agents = json('paseo', ['ls', '--all', '--global', '--json']);
+  const agents = publicEvidence.daemon?.detail ?? [];
   const project = projects.find(candidate => resolve(candidate.path) === resolve(caller.repositoryRoot));
   const expectedBranch = value('--branch') ?? (change ? `change/${change}` : caller.branch);
   const expectedCheckpoint = value('--checkpoint');
@@ -63,12 +64,13 @@ function liveInput() {
   const publishedIdentity = establishedBranch ? null : resolvePublishedChangeCheckpoint({ repositoryRoot: caller.repositoryRoot, branch: expectedBranch });
   const checkpoint = expectedCheckpoint ?? (checkpointProbe.status === 0 ? checkpointProbe.stdout.trim() : publishedIdentity?.checkpoint ?? caller.checkpoint);
   const checkpointAvailable = (checkpointProbe.status === 0 && checkpointProbe.stdout.trim() === checkpoint) || publishedIdentity?.checkpoint === checkpoint;
-  const compatibility = { cli: status.cliVersion, daemon: status.daemonVersion, client: value('--client'), clientVersion: value('--client-version') };
-  const qualification = observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders: status.providers });
+  const cliVersionResult = invoke('paseo', ['--version'], { allowFailure: true });
+  const compatibility = { cli: cliVersionResult.status === 0 ? cliVersionResult.stdout.trim() : undefined, daemon: undefined, client: value('--client'), clientVersion: value('--client-version') };
+  const qualification = observePaseoCompatibility({ compatibility, provider, providerModel, availableProviders: publicEvidence.providers?.detail ?? [] });
   const published = git(caller.repositoryRoot, ['for-each-ref', '--format=%(refname)', '--contains', checkpoint, 'refs/remotes'], { allowFailure: true }).length > 0;
   const openspec = null;
   return {
-    applicability, paseoActive: true, statusEvidence, compatibility, compatibilityWarnings: qualification.warnings, capabilities: qualification.capabilities, provider, providerModel,
+    applicability, paseoActive: true, daemonEvidence: publicEvidence.daemon, providerEvidence: publicEvidence.providers, compatibility, compatibilityWarnings: qualification.warnings, capabilities: qualification.capabilities, provider, providerModel,
     providerQualification: qualification.provider, changeMutation, initiation: value('--phase') === 'initiation',
     repository: {
       root: caller.repositoryRoot, commonDir: caller.commonDir, branch: expectedBranch, checkpoint,
@@ -82,7 +84,7 @@ function liveInput() {
       ...matched.workspace,
       currentAgentId: currentAgent, activeAgentCount: destinationAgents.length, nested: destination ? isNestedPath(cwd, destination.cwd) : false,
     },
-    inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, project: project ?? null, workspaces: inspected, agents, daemon: status, openspec, publication: { checkpoint, published }, providers: status.providers, capabilityObservation: qualification },
+    inventory: { cwd, expectedBranch, expectedCheckpoint: checkpoint, project: project ?? null, workspaces: inspected, agents, daemon: { target: paseoTarget, rpcAvailable: publicEvidence.daemon?.available === true }, openspec, publication: { checkpoint, published }, providers: publicEvidence.providers?.detail ?? [], capabilityObservation: qualification },
   };
 }
 
@@ -90,7 +92,10 @@ function applyDecision(input, decision) {
   if (!has('--apply')) return null;
   const archiveWorkspaceId = value('--archive-workspace');
   if (archiveWorkspaceId) {
-    if (decision.outcome === 'blocked' || !has('--archive-guards-passed')) throw new Error('Paseo archive requires admitted state and explicit completion-guard confirmation');
+    const directedWorkspaceId = value('--archive-directed-workspace');
+    const guardFacts = Object.fromEntries(['integrated', 'published', 'clean', 'noRecovery', 'unoccupied', 'noSharedReference', 'noTerminal', 'noService', 'unlocked', 'noGitOperation'].map(name => [name, has('--archive-guards-passed')]));
+    const archive = assessPaseoArchive({ ...guardFacts, workspaceId: archiveWorkspaceId, directedWorkspaceId, archiveDirected: Boolean(directedWorkspaceId) });
+    if (decision.outcome === 'blocked' || archive.action !== 'archive') throw new Error('Paseo archive requires admitted state, fresh completion guards, and exact owner Direction for the named workspace');
     const before = input.inventory.workspaces.find(candidate => candidate.workspaceId === archiveWorkspaceId);
     if (!before) throw new Error('Paseo archive target is not an active inventoried workspace');
     const effect = executePaseoOperation({ operation: 'archive', workspaceId: archiveWorkspaceId }, (command, args) => json(command, args));
@@ -142,7 +147,7 @@ if (has('--probe')) {
   process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-applicability-probe/v1', ...probe }, null, 2)}\n`);
   process.exit(0);
 } else if (inputIndex < 0 && !has('--live')) {
-  process.stderr.write('Usage: paseo-workspace-admission.mjs --input <json-file> | --live --client <kind> --client-version <version> --provider <codex|pi> [--provider-model <id>] [--change <name>] [--branch <name>] [--checkpoint <sha>] [--intent read-only|change-mutation] [--apply --phase <phase> --base <ref> | --apply --archive-workspace <id>]\n');
+  process.stderr.write('Usage: paseo-workspace-admission.mjs --input <json-file> | --live --host <host:port> --client <kind> --client-version <version> --provider <codex|pi> [--provider-model <id>] [--change <name>] [--branch <name>] [--checkpoint <sha>] [--intent read-only|change-mutation] [--apply --phase <phase> --base <ref> | --apply --archive-workspace <id> --archive-directed-workspace <id> --archive-guards-passed]\n');
   process.exitCode = 2;
 } else {
   try {
