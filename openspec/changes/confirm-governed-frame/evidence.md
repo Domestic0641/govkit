@@ -3993,3 +3993,29 @@ the rerun runtime, checkpoint, rendering, safety, and packaging evidence.
 HA1–HA3 remain pending. No restoration, completion, archive, publication,
 hook, Pi production, receipt/history system, or production successor transition
 is claimed.
+
+## Change Review evidence at `1f68c0bd` — CR21-01
+
+Fresh OpenSpec 1.8.0 preflight passed with healthy Doctor output, the
+`spec-driven` schema, all four planning artifacts complete, and 136/136 tasks
+complete. Strict validation and `git diff --check` passed. The fast suite passed
+21/21 and the integration suite passed 135/135. These results support the
+reported schema, packaging, documentation, runtime, and repository checks but
+do not cover changed-payload replay after an accepted Stage 1 inheritance.
+
+Direct source inspection found that the early retry branch in
+`.openspec-kit/bin/governance-confirm-frame.mjs` compares only the stored
+`stage-1-inheritance` source and request digest. It runs before the submitted
+`decision` is handled. Consequently, the same accepted request paired with a
+new `operate` or `requalify` decision is returned as historical `inherit`.
+The branch also reads `decision.compactDigest`, which is not present in the
+delivered `osgk-frame-inheritance-decision/v1` schema; the schema now exposes
+`request` instead. Existing focused coverage exercises identical inheritance
+replay and a later fresh requalification request, but not a changed decision or
+rationale against the already accepted request.
+
+This contradicts Automated Evidence 1 and the delta scenario requiring changed
+decision or rationale on an accepted opaque request to be refused as a
+non-exact retry. CR21-01 therefore blocks acceptance readiness. Earlier passing
+evidence remains reusable outside Stage 1 exact-replay identity and its direct
+result fields. C29 remains unavailable, and HA1–HA3 remain pending.

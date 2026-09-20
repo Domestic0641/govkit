@@ -3112,3 +3112,41 @@ redactions. The Stage 2 copy retains all six manifest sections and its final
 completion marker. No runtime or protected-plan behavior changed, and no new
 implementation, documentation, privacy, authority, or roadmap finding was
 identified. HA1–HA3 remain the next owner decisions.
+
+## Review Finding CR21-01 — changed Stage 1 replay is misclassified as exact retry
+
+**Source and checkpoint:** human-entry Change Review of delivery checkpoint
+`1f68c0bdbcd3cf9442ce4d9b12c1be59885ba9e5`, against stable reviewed plan
+checkpoint `9a94b3dc`. Coverage is effectively new and context-integrated: the
+delivery changes the public confirmation interaction, runtime validation,
+canonical frame and routing rules, generated guidance, and their combined
+proof across 38 paths.
+
+**Evidence:** the `decide` path in
+`.openspec-kit/bin/governance-confirm-frame.mjs` treats a request as an exact
+historical Stage 1 retry whenever the accepted record's semantic result has
+source `stage-1-inheritance` and the same request digest. It does not require
+the new decision to be `inherit`, and it does not compare the submitted
+decision or rationale with the accepted payload. After one accepted inheritance,
+replaying the same request with `decision: operate` or `decision: requalify`
+therefore returns the earlier historical `inherit` result instead of refusing
+the changed payload. The response also reports `recordDigest` from removed
+input field `compactDigest`, so that value is undefined on the accepted public
+schema.
+
+**Assessment and disposition:** blocking implementation defect; no plan or
+roadmap change. The approved opaque-request requirement says that replay with a
+changed decision, rationale, or section content is not an exact historical
+retry and must not advance state. The implementation violates that contract
+at the Stage 1 boundary even though the current suites pass.
+
+**Smallest correction and route:** Change Execute should bind accepted Stage 1
+retry identity to the complete accepted decision payload (including decision
+and rationale), or otherwise retain enough exact-payload identity to reject a
+changed payload. It must never return historical `inherit` for a submitted
+`operate` or `requalify` decision, and it must return the current request digest
+under the public result field. Add focused cases for identical replay and for
+changed decision and changed rationale on the same issued request. Preserve the
+session, packet, CAS, Stage 2, snapshot, safety, and roadmap contracts. Return
+the bounded correction automatically to this Change Review. HA1–HA3 remain
+closed pending the correction and re-review.
