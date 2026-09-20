@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { access, cp, mkdir, mkdtemp as makeTemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -25,7 +26,12 @@ await cp('.openspec-kit/pi/package/extensions/index.ts', join(adapterRoot, 'adap
 await mkdir(join(adapterRoot, 'node_modules', '@earendil-works'), { recursive: true });
 const directoryLinkType = process.platform === 'win32' ? 'junction' : 'dir';
 const commonGitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim();
-const dependencyRoots = [join(process.cwd(), 'node_modules'), join(dirname(commonGitDir), 'node_modules')];
+const dependencyRoots = [
+  join(process.cwd(), 'node_modules'),
+  join(dirname(commonGitDir), 'node_modules'),
+  join(dirname(process.execPath), 'node_modules'),
+  join(homedir(), '.pi', 'agent', 'git', 'github.com', 'Domestic0641', 'openspec-governance-kit', 'node_modules'),
+];
 let dependencyRoot;
 for (const candidate of dependencyRoots) {
   try {
@@ -36,9 +42,11 @@ for (const candidate of dependencyRoots) {
 }
 assert.ok(dependencyRoot, `Pi fixture dependencies are unavailable; checked: ${dependencyRoots.join(', ')}`);
 const localPi = join(dependencyRoot, '@earendil-works', 'pi-coding-agent');
+const piWebRoot = dependencyRoots.find((candidate) => existsSync(join(candidate, 'pi-web-access', 'openai-search.ts')));
+assert.ok(piWebRoot, `pi-web-access fixture dependency is unavailable; checked: ${dependencyRoots.join(', ')}`);
 await symlink(localPi, join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), directoryLinkType);
 await symlink(join(localPi, 'node_modules', 'typebox'), join(adapterRoot, 'node_modules', 'typebox'), directoryLinkType);
-await symlink(join(dependencyRoot, 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), directoryLinkType);
+await symlink(join(piWebRoot, 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), directoryLinkType);
 await symlink(join(localPi, 'node_modules', 'jiti'), join(adapterRoot, 'node_modules', 'jiti'), directoryLinkType);
 const { createJiti } = await import(pathToFileURL(join(adapterRoot, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
 const jiti = createJiti(import.meta.url);
@@ -333,7 +341,7 @@ test('Pi compatibility preflight reports one human-readable action without globa
       if (args[0] === '--version') return { status: item.versionStatus ?? 0, stdout: '0.84.4\n', error: item.versionError };
       return { status: item.listStatus ?? 0, stdout: item.list ?? '' };
     };
-    const value = await inspectPiCompatibility({ cwd: process.cwd(), run });
+    const value = await inspectPiCompatibility({ cwd: process.cwd(), run, resolvePi: async () => null });
     assert.equal(value.status, item.status, item.name);
     assert.equal(value.recommendation, item.recommendation, item.name);
     assert.match(renderPiCompatibility(value), item.text, item.name);
@@ -341,6 +349,55 @@ test('Pi compatibility preflight reports one human-readable action without globa
     assert.deepEqual(calls.map((call) => call[0]), calls.map(() => 'pi'), item.name);
     assert.equal(formatPiCompatibility(value), renderPiCompatibility(value), item.name);
     assert.deepEqual(JSON.parse(formatPiCompatibility(value, { structured: true })), value, item.name);
+  }
+});
+
+test('Pi compatibility preflight falls back through the shared resolved-launcher boundary', async () => {
+  const { inspectPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+  const { spawnPortableCommand } = await import('../.openspec-kit/bin/openspec-preflight.mjs');
+  const source = protocol.plugin.source;
+  const directCalls = [];
+  const resolvedCalls = [];
+  const value = await inspectPiCompatibility({
+    cwd: process.cwd(),
+    run(command, args) {
+      directCalls.push([command, args]);
+      return { status: null, error: Object.assign(new Error('missing'), { code: 'ENOENT' }) };
+    },
+    resolvePi: async () => 'C:\\npm\\pi.cmd',
+    runResolved(command, args, options) {
+      return spawnPortableCommand(command, args, {
+        ...options,
+        platform: 'win32',
+        env: { COMSPEC: 'C:\\Windows\\System32\\cmd.exe' },
+        spawnSyncFn(spawnedCommand, spawnedArgs, spawnOptions) {
+          resolvedCalls.push([command, args, options.cwd, spawnedCommand, spawnedArgs, spawnOptions.windowsVerbatimArguments]);
+          return args[0] === '--version'
+            ? { status: 0, stdout: `${protocol.piVersion}\n` }
+            : { status: 0, stdout: `${source}@${protocol.plugin.installSpec.slice(source.length + 1)}\n` };
+        },
+      });
+    },
+  });
+  assert.deepEqual(directCalls, [['pi', ['--version']]]);
+  assert.deepEqual(resolvedCalls.map(([command, args]) => [command, args]), [
+    ['C:\\npm\\pi.cmd', ['--version']],
+    ['C:\\npm\\pi.cmd', ['list', '--no-approve']],
+  ]);
+  assert.ok(resolvedCalls.every((call) => call[3] === 'C:\\Windows\\System32\\cmd.exe'));
+  assert.ok(resolvedCalls.every((call) => call[4].slice(0, 4).join(' ') === '/d /s /v:off /c'));
+  assert.ok(resolvedCalls.every((call) => call[5] === true));
+  assert.equal(value.status, 'ready');
+  assert.equal(value.recommendation, 'none');
+});
+
+test('documented Pi compatibility command executes as a real child process', () => {
+  try {
+    const output = execFileSync(process.execPath, ['.openspec-kit/bin/pi-compatibility-preflight.mjs'], { encoding: 'utf8' });
+    assert.match(output, /Pi extension/u);
+  } catch (error) {
+    assert.equal(error.status, 1);
+    assert.match(String(error.stdout), /Pi extension compatibility could not be determined/u);
   }
 });
 

@@ -3,8 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
+import { findExecutable, spawnPortableCommand } from './openspec-preflight.mjs';
 
-export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnSync } = {}) {
+export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnSync, resolvePi = findExecutable, runResolved = spawnPortableCommand } = {}) {
   let protocol;
   try {
     protocol = JSON.parse(await readFile(resolve(cwd, '.openspec-kit/config/pi-isolated-review-protocol.json'), 'utf8'));
@@ -14,12 +16,20 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), run = spawnS
   if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v2' || protocol?.contractRevision !== 'osgk-isolated-review-v2' || !protocol?.plugin?.installSpec || !protocol?.plugin?.source || !protocol?.plugin?.tag || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])) {
     return result('indeterminate', protocol, 'compatible-osgk-protocol-invalid');
   }
-  const versionRun = run('pi', ['--version'], { cwd, encoding: 'utf8' });
-  if (versionRun.error?.code === 'ENOENT') return result('skipped', protocol, 'pi-unavailable');
+  let command = 'pi';
+  let versionRun = run(command, ['--version'], { cwd, encoding: 'utf8' });
+  if (versionRun.error?.code === 'ENOENT') {
+    command = await resolvePi('pi');
+    if (!command) return result('skipped', protocol, 'pi-unavailable');
+    versionRun = runResolved(command, ['--version'], { cwd });
+    if (versionRun.error?.code === 'ENOENT') return result('skipped', protocol, 'pi-unavailable');
+  }
   if (versionRun.status !== 0) return result('indeterminate', protocol, 'pi-version-unavailable');
   const piVersion = String(versionRun.stdout ?? '').trim();
   if (piVersion !== protocol.piVersion) return result('indeterminate', protocol, 'pi-version-mismatch', piVersion);
-  const listRun = run('pi', ['list', '--no-approve'], { cwd, encoding: 'utf8' });
+  const listRun = command === 'pi'
+    ? run(command, ['list', '--no-approve'], { cwd, encoding: 'utf8' })
+    : runResolved(command, ['list', '--no-approve'], { cwd });
   if (listRun.status !== 0) return result('indeterminate', protocol, 'pi-package-list-unavailable', piVersion);
   const lines = String(listRun.stdout ?? '').split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
   const canonical = lines.filter((line) => line.includes(protocol.plugin.source));
@@ -78,7 +88,7 @@ export function formatPiCompatibility(value, { structured = false } = {}) {
   return structured ? JSON.stringify(value, null, 2) : renderPiCompatibility(value);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const value = await inspectPiCompatibility();
   if (process.argv.length > 3 || (process.argv[2] && process.argv[2] !== '--json')) throw new Error('usage: pi-compatibility-preflight.mjs [--json]');
   process.stdout.write(`${formatPiCompatibility(value, { structured: process.argv[2] === '--json' })}\n`);

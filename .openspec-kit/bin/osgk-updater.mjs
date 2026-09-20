@@ -264,11 +264,14 @@ export function containedGitEnv(extra = {}) {
   return env;
 }
 
-function run(command, args, { cwd, code = 'command-failed', env = {}, allowFailure = false } = {}) {
+export function runUpdaterCommand(command, args, { cwd, code = 'command-failed', env = {}, allowFailure = false } = {}) {
   const result = spawnSync(command, args, { cwd, encoding: 'utf8', env: containedGitEnv(env), windowsHide: true });
+  if (!allowFailure && result.error) throw coded('tool-unavailable', { operation: command, errorCode: result.error.code, cause: result.error });
   if (!allowFailure && result.status !== 0) throw coded(code, { operation: command, status: result.status, stderr: result.stderr?.trim() });
   return result;
 }
+
+const run = runUpdaterCommand;
 
 function git(root, args, options = {}) { return run('git', ['-C', root, ...args], { ...options, code: options.code ?? 'git-failed' }); }
 
@@ -408,13 +411,31 @@ export function requireGitHubCliVersion(output) {
   return version;
 }
 
-async function extractBundle(archive, root) {
+function forwardSlashPath(value) {
+  return value.replaceAll('\\', '/');
+}
+
+export function runTarAttempt(args, code, attempt = (commandArgs) => run('tar', commandArgs, { allowFailure: true })) {
+  const primary = attempt(args);
+  if (primary.status === 0) return primary;
+  if (primary.error) throw coded('tool-unavailable', { operation: 'tar', errorCode: primary.error.code, cause: primary.error });
+  const compatibleArgs = ['--force-local', ...args.map(forwardSlashPath)];
+  const fallback = attempt(compatibleArgs);
+  if (fallback.status === 0) return fallback;
+  if (fallback.error) throw coded('tool-unavailable', { operation: 'tar', errorCode: fallback.error.code, cause: fallback.error });
+  throw coded(code, {
+    operation: 'tar', status: fallback.status,
+    stderr: primary.stderr?.trim(), fallbackStderr: fallback.stderr?.trim(),
+  });
+}
+
+export async function extractBundle(archive, root, attempt) {
   const extracted = resolve(root, 'bundle');
   await mkdir(extracted);
-  const listing = run('tar', ['-tzf', archive], { code: 'bundle-list-failed' }).stdout.split(/\r?\n/u).filter(Boolean);
-  const verbose = run('tar', ['-tvzf', archive], { code: 'bundle-list-failed' }).stdout.split(/\r?\n/u).filter(Boolean);
+  const listing = runTarAttempt(['-tzf', archive], 'bundle-list-failed', attempt).stdout.split(/\r?\n/u).filter(Boolean);
+  const verbose = runTarAttempt(['-tvzf', archive], 'bundle-list-failed', attempt).stdout.split(/\r?\n/u).filter(Boolean);
   validateArchiveListing(listing, verbose);
-  run('tar', ['-xzf', archive, '-C', extracted], { code: 'bundle-extraction-failed' });
+  runTarAttempt(['-xzf', archive, '-C', extracted], 'bundle-extraction-failed', attempt);
   const manifestBytes = await readFile(resolve(extracted, 'release-manifest.json'));
   return { bundleRoot: extracted, manifestBytes, manifest: validateReleaseManifest(JSON.parse(manifestBytes)) };
 }
@@ -514,5 +535,13 @@ export async function main() {
   } finally { reader.close(); }
 }
 
+export function updaterFailureResult(error) {
+  return {
+    status: 'failed', code: error.code ?? 'unexpected-error', operation: error.operation, errorCode: error.errorCode,
+    paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree,
+    remoteCommit: error.remoteCommit, stderr: error.stderr,
+  };
+}
+
 const invoked = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
-if (invoked) main().catch((error) => { process.stderr.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'unexpected-error', paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree, remoteCommit: error.remoteCommit, stderr: error.stderr }, null, 2)}\n`); process.exitCode = 1; });
+if (invoked) main().catch((error) => { process.stderr.write(`${JSON.stringify(updaterFailureResult(error), null, 2)}\n`); process.exitCode = 1; });
