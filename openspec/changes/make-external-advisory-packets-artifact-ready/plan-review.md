@@ -120,3 +120,88 @@ canonical External Governed Advisory Handoff. The external agent returns one
 artifact-ready External Governed Work Packet and makes no repository change or
 unavailable local effect. Publication failure or ambiguous remote state stops
 before the handoff is returned and consumes the one authorized attempt.
+
+## External Stage 1 return and Stage 2 assessment
+
+- **Source:** Owner-supplied revision to the External Plan Review Stage 1
+  packet, bound to repository `Domestic0641/openspec-governance-kit`, target
+  `make-external-advisory-packets-artifact-ready`, and published checkpoint
+  `90d25baf45074261b982754ae045d7107d3d9144`.
+- **Applicability:** The revision addresses the frozen plan and preserves all
+  unaffected analysis. Current local branch, worktree, OpenSpec 1.8.0 status,
+  strict validation, and repository facts agree with its scope. The external
+  agent supplied advisory analysis only and claimed no lifecycle or mutation
+  authority.
+- **Source preservation:** This review record preserves the revision's full
+  useful reasoning: the withdrawn footer conflict, the distinction between
+  structural and human-judgment proof, the exact lighter proof set, the
+  consumer minimum-sufficiency challenge, limitations, and remedies. A second
+  copy of the concise revision would add no reusable source reasoning, so no
+  separate packet file is retained. This result does not affect the distinct
+  retained Change Initiate advisory at `external-advisory.md`.
+
+### PR-S1-001 — withdrawn
+
+**Disposition: no finding and no correction.** The external owner-operated
+agent does not inherit the presiding governed agent's ordinary Governance
+footer duty. Its return format is owned by the external assignment, Operations
+procedure, Plan Review role, and packet template. No change to
+`.openspec-kit/GOVERNANCE.md`, the canonical state-declaration requirement, or
+the proposed additive `governed-work` requirement is warranted.
+
+### PR-S1-002 — proof plan is disproportionate
+
+**Disposition: accept; protected-plan correction proposed.** A new dedicated
+test that searches ordinary prose would not prove procedural compliance,
+writing quality, or external-agent judgment. Requiring the full repository
+suite without a named invalidated shared assumption is also broader than the
+change's risk.
+
+The smallest faithful proof is strict OpenSpec validation, direct delta and
+archive-applicability comparison, `git diff --check`, and only existing
+documentation, distribution, or release checks whose established triggers are
+actually affected. Change Review directly inspects ownership, coherence,
+authority limits, and duplicated procedure. Human Acceptance remains the
+central owner-visible proof: save one actual external-agent final response
+verbatim as Markdown and confirm that it is a useful self-contained advisory
+packet.
+
+### PR-S1-003 — consumer edits exceed demonstrated need
+
+**Disposition: accept; protected-plan correction proposed.** Delivery should
+inspect all five eligible consumer skills for local gaps but edit only the
+consumers that need a local invocation or correction after the shared
+Operations/template rule changes. Distribution work should synchronize only
+actual distributable copies through existing repository mechanisms. The plan
+must not presume five mandatory skill edits or unspecified “payload mirrors.”
+
+### Qualified correction packet pending confirmation
+
+- **Changed protected meaning:** Evidence is narrowed from a new prose-contract
+  test and default full-suite run to existing triggered structural checks,
+  direct review, and one Human Acceptance journey. Consumer scope changes from
+  mandatory edits to all five skills to inspection of all five and edits only
+  where a demonstrated local need exists.
+- **Preserved protected meaning:** One directly preservable Markdown packet,
+  stable start/end boundary, descriptive result title, complete provenance and
+  limitations, shared canonical ownership, advisory/no-authority status,
+  proportional retention, standalone roadmap treatment, and the absence of a
+  packet registry, parser, importer, filename protocol, compatibility matrix,
+  or generalized test infrastructure.
+- **Minimum-sufficiency result:** The corrected plan removes proof machinery
+  that cannot prove the human-facing judgment and removes speculative consumer
+  edits. It retains structural validation because the delta and distributable
+  source relationships are machine-checkable, direct review because ownership
+  and authority are judgment-bearing, and Human Acceptance because only the
+  real save-verbatim journey proves the owner-visible outcome.
+- **Affected existing paths:** `proposal.md`, `design.md`, `tasks.md`, and this
+  `plan-review.md`. The delta spec, retained advisory, scaffold metadata, and
+  roadmap trace remain unchanged.
+- **Validation and evidence dependencies:** OpenSpec status and strict
+  validation, direct accepted-delta comparison, CLI task parsing,
+  `git diff --check`, current documentation/distribution/release triggers, and
+  the unchanged Human Acceptance outcome.
+- **Authority and route:** Owner confirmation authorizes Change Update to apply
+  only this correction, create one local `update:` successor because the
+  predecessor is published, and return automatically to Plan Review. It grants
+  no implementation, acceptance, push, or publication authority.
