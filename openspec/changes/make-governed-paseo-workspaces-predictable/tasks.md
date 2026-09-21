@@ -108,12 +108,13 @@
 
 ## 11. Run real supported host/provider journeys
 
-- [ ] 11.1 Windows + Codex.
+- [x] 11.1 Defer Windows + Codex outside this change while preserving the completed bounded Windows evidence.
 - [x] 11.2 Windows + Pi.
   - Installed Windows Pi 0.84.4 observed the exact governed workspace, branch, title, and pinned checkpoint; the corrected successor also passed harmless native CMD execution with Paseo CLI 0.8.0.
 - [x] 11.3 Linux + Codex.
 - [ ] 11.4 Linux + Pi.
 - [ ] 11.5 Verify mobile Paseo visibility/opening of `default` and `change/<name>`.
+  - The owner opened this exact Linux change workspace into Codex through the iOS Paseo app. Visibility/opening of `default` remains unobserved, so the combined task remains pending.
 - [x] 11.6 Record limitations precisely; do not promote one host observation into universal proof.
 - [x] 11.7 Exercise the manual fallback on at least one supported Windows journey and one supported Linux journey without provider orchestration or Git repair.
   - The Windows Pi half is complete through one separately authorized native Node-to-CMD create and corrected harmless command execution. The owner-authorized Linux command created `wks_0aa04567e96c07a3`; independent read-only reconciliation confirmed the exact unsuffixed canonical workspace, branch, clean checkpoint, and absence of duplicate creation, Git repair, or provider orchestration.

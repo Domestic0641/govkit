@@ -192,3 +192,56 @@ Plan Review has not declared the plan stable and grants no Change Execute author
 - **Minimum sufficiency:** One rendered command plus existing precheck and verification is the smallest complete fallback. Admission, provider orchestration, OSGK-owned normal worktrees, registries, watchers, persistent recovery state, and broader cleanup remain excluded.
 - **Limitations:** Exact quoting, `.cmd` invocation, installed CLI compatibility, daemon behavior, and recovery timing still require delivery-time Windows/Linux proof. A truly unavailable public interface has no fabricated fallback and remains an exact local provisioning limitation, not a global governance blocker.
 - **Stage 2 disposition:** `stable`. M01 is incorporated without disturbing P01–P05 or the protected architecture. The complete plan is Apply-ready at the amended successor checkpoint, subject to separate Change Execute qualification and authority.
+
+## Execution-time evidence-scope correction
+
+- **Source and authority:** During unfinished Execute, the owner directed that
+  all further non-Linux testing be deferred and identified the current session
+  as the Linux VPS opened through the iOS Paseo app.
+- **Stage 2 assessment:** `accept` as a bounded complete-plan correction. The
+  implementation remains cross-platform and the completed Windows Pi and
+  manual-fallback observations remain evidence. Only the still-missing Windows
+  Codex installed journey is removed from this change's completion obligations.
+  Linux Pi remains required. The iOS statement proves opening of the exact
+  change workspace into this Linux Codex session, but not visibility or
+  opening of `default`.
+- **Changed protected meaning:** Automated Evidence 6 now requires installed
+  Linux Codex and Pi journeys, preserves rather than expands the completed
+  bounded Windows observations, and defers additional non-Linux journeys.
+- **Preserved protected meaning:** Cross-platform behavior, Windows launcher
+  tests and implementation, completed Windows evidence, both-platform manual
+  fallback, generic placement, mobile `default` plus exact-change visibility,
+  picker assessment, limitations, and Human Acceptance remain unchanged.
+- **Authorized correction paths:** `proposal.md`, `design.md`, `tasks.md`, this
+  review record, and `evidence.md`. No specification or implementation change
+  is authorized or required.
+- **Validation and return:** Reconcile the five writing targets, run strict
+  OpenSpec validation and `git diff --check`, checkpoint one `update:` commit,
+  then return automatically to focused Plan Review before Execute resumes.
+
+### Bounded evidence-scope Plan Review result
+
+- **Entry and coverage:** Automatic return from Change Update at
+  `4f10e29d5ff4b567dae889bce2b3a2f03ed17958`; bounded,
+  context-integrated Verification of the changed evidence matrix, task ledger,
+  preserved evidence, limitations, and execution remainder.
+- **Result:** The correction removes only the unperformed Windows Codex
+  journey. It preserves cross-platform implementation and automated coverage,
+  the completed Windows Pi and manual-fallback observations, both-platform
+  manual-fallback proof, and the accepted behavior in every delta specification.
+  Linux Pi remains a required installed journey.
+- **Mobile evidence:** The owner's iOS statement and the independently verified
+  workspace facts prove opening of this exact change workspace into Linux
+  Codex. They do not prove `default` visibility or opening, so task 11.5 remains
+  pending rather than being broadened by inference.
+- **Minimum sufficiency and task coherence:** Additional non-Linux journeys are
+  routed out of this change under the owner's direction. The remaining three
+  tasks are exactly Linux Pi, completion of the mobile `default` observation,
+  and the owner-visible picker assessment; no implementation or specification
+  correction is needed.
+- **Validation:** Strict OpenSpec validation and `git diff --check` pass. The
+  schema-reported ledger is complete except for those three tasks.
+- **Stage 2 disposition:** `stable`. The corrected plan returns to Change
+  Execute at the amended `update:` checkpoint under the existing execution
+  authority. No acceptance, completion, publication, or remote effect is
+  granted.

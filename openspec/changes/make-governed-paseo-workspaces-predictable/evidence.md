@@ -164,6 +164,21 @@ on Linux. Strict OpenSpec validation, distribution-boundary verification, and
 still-unobserved Windows Codex, Linux Pi, mobile-opening, and owner-visible
 picker assessment; this Linux Codex reconciliation does not complete them.
 
+### iOS Paseo opening and deferred non-Linux proof
+
+The owner identified this session as Codex running on the Linux VPS through
+the iOS Paseo app. The already-verified Git and public Paseo facts bind that
+observation to the exact change workspace and checkpoint. This proves mobile
+opening of `change/make-governed-paseo-workspaces-predictable` into a Linux
+Codex session under these conditions. It does not prove that the `default`
+workspace was visible or openable in the app, so task 11.5 remains pending.
+
+The owner directed that all further non-Linux testing be deferred. The
+completed Windows Pi and Windows manual-fallback observations remain preserved
+with their existing limits; no Windows Codex result is inferred. The corrected
+execution obligation retains Linux Pi, completion of the mobile `default`
+observation, and the owner-visible picker assessment.
+
 ## Documentation target reconciliation
 
 The canonical harness guide was materially simplified from admission,

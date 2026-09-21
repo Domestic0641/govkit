@@ -79,7 +79,7 @@ Prove that improvement, upgrade, and installation residue can converge locally a
 
 ### Automated Evidence 6: supported host/provider matrix
 
-Use real installed paths for Windows + Codex, Windows + Pi, Linux + Codex, and Linux + Pi. For each, prove only the relevant seam: start from the primary/default checkout, create the canonical branch, invoke the same provisioning interface automatically or through its exact manual fallback, observe the workspace in Paseo, begin an owner-selected provider session in the exact worktree, pass generic Git placement, and involve no admission subsystem. Exercise the manual fallback on at least one Windows and one Linux journey. Do not repeat a complete artificial change lifecycle four times, and record host-specific limitations without universalizing them.
+Use real installed Linux paths for Codex and Pi. For each, prove only the relevant seam: start from the primary/default checkout, create the canonical branch, invoke the same provisioning interface automatically or through its exact manual fallback, observe the workspace in Paseo, begin an owner-selected provider session in the exact worktree, pass generic Git placement, and involve no admission subsystem. Preserve the completed Windows Pi and manual-fallback observations as bounded evidence, but defer any additional non-Linux journey, including Windows Codex, outside this change. Exercise the manual fallback on at least one Windows and one Linux journey. Do not repeat a complete artificial change lifecycle, and record host-specific limitations without universalizing them.
 
 ### Human Acceptance 1: normal owner provisioning journey
 

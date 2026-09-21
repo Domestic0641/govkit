@@ -121,7 +121,7 @@ Ordinary Change Complete performs its OpenSpec integration/archive contract with
 5. Implement exact workspace titles and bounded primary-workspace normalization.
 6. Implement shared conservative producer cleanup and the smallest clear entry point.
 7. Update canonical documentation, lifecycle consumers, distribution payloads, and projections.
-8. Run installed Windows/Linux and Codex/Pi proof at the integration seams.
+8. Run installed Linux Codex/Pi proof at the integration seams, preserve the completed bounded Windows Pi and manual-fallback observations, and defer further non-Linux journey proof.
 9. Only after the replacement behavior passes, inventory and reconcile historical OSGK residue, including duplicate primary workspace records, the predecessor branch, generated suffix change branches, stale merged improvement state, terminal `osgk/upgrade-*` and `osgk/install-*` state, and known obsolete temporary worktrees. Name or age never authorizes deletion.
 10. Prepare the two Human Acceptance journeys without claiming their result.
 
