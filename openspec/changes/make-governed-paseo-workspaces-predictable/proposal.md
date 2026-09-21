@@ -10,11 +10,11 @@ The smallest complete correction is to let generic Git facts govern mutation pla
 - Retain only minimal cross-platform launcher resolution: a validated explicit `PASEO_CLI`, then the normal platform `PATH`, including native Windows `.cmd` handling.
 - Create one canonical `change/<change-name>` ref at the exact governed base without switching the primary/default checkout, and never create a suffixed retry identity.
 - Provision one Paseo-owned worktree/workspace by asking the public Paseo interface to check out that exact existing branch; precheck current state, attempt creation once, and reconcile ambiguous results read-only for up to 120 seconds without blind retry.
-- Present the primary checkout workspace as `default` and each governed change workspace as its exact branch while keeping titles separate from Git identity and reporting duplicate primary records rather than renaming them all.
+- Present the primary checkout workspace as `default` and each governed change workspace as its exact branch while keeping titles separate from Git identity; late bounded migration preserves one safe canonical primary record and archives only redundant inactive records through Paseo's public lifecycle.
 - Stop provisioning before provider launch. Return the workspace, path, branch, checkpoint, owner action, and continuation prompt so the owner can open it and manually start Codex or Pi.
 - Gate governed mutation on generic repository, branch, registered-worktree, cwd, ambiguity, active-operation, checkpoint, and independently required cleanliness facts.
 - Retain completed Paseo workspaces until the owner archives them through Paseo; do not make ordinary Change Complete archive them.
-- Add bounded, producer-aware, rerunnable local reconciliation for terminal improvement, upgrade, and installation residue. Cleanup failure remains local and nonblocking; remote deletion remains separately governed.
+- Add bounded, producer-aware, rerunnable local reconciliation for terminal improvement, upgrade, and installation residue. Terminal proof accepts exact commit containment or an exact verified merged-PR record so supported merge modes can converge. Cleanup failure remains local and nonblocking; remote deletion remains separately governed.
 - Perform a one-time, late historical reconciliation only after the replacement behavior has passed, preserving every unique, dirty, divergent, occupied, ambiguous, dependency-bearing, or recovery-bearing object.
 
 ## Capabilities
@@ -43,6 +43,15 @@ Likely delivery surfaces are the old Paseo admission executable/library and call
 
 The predecessor `make-paseo-placement-advisory-and-manual` is planning/review evidence only and is superseded before implementation. This plan independently owns its outcome and does not adopt the predecessor's proposal, design, deltas, task ledger, or review result.
 
+Four active advisory packets are adopted intact as bounded support and archived without being marked implemented:
+
+- [`enforce-change-origins-and-preserve-workspaces-on-cleanup`](../../../improvements/archive/2026-09-21-enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md)
+- [`prevent-paseo-initiation-postcondition-false-failure`](../../../improvements/archive/2026-09-21-prevent-paseo-initiation-postcondition-false-failure/improvement.md)
+- [`prioritize-paseo-placement-before-openspec-context-diagnostics`](../../../improvements/archive/2026-09-21-prioritize-paseo-placement-before-openspec-context-diagnostics/improvement.md)
+- [`reconcile-terminal-osgk-upgrade-worktrees`](../../../improvements/archive/2026-09-21-reconcile-terminal-osgk-upgrade-worktrees/improvement.md)
+
+Only independently applicable evidence and outcomes enter this plan. Admission-specific, automatic-provider, OSGK-owned-normal-worktree, and automatic-completion-archive mechanisms are superseded. `target-upgrade-pull-requests-to-default-branch` remains an active, separate proposal.
+
 Planning is bound to repository `Domestic0641/openspec-governance-kit`, canonical branch `change/make-governed-paseo-workspaces-predictable`, trusted base `origin/main` at `69125e98083bbf19108766f8480d4534f1bb43bb`, and the unique registered worktree for that branch. The scaffold and first plan were created at that same initial tip. The owner-authorized transition waiver applies only to planning and Plan Review of this successor; implementation must qualify its own route.
 
 ## Evidence and Acceptance Plan
@@ -57,7 +66,7 @@ Prove exact reuse, pre-create refusal for an unexpectedly occupied branch, exact
 
 ### Automated Evidence 3: default and change workspace naming
 
-Prove that the primary Git branch stays unchanged; its unique canonical Paseo workspace becomes or remains `default`; one exact change workspace is titled `change/<name>`; title mutation does not alter branch identity; and duplicate primary records are reported rather than blindly renamed.
+Prove that the primary Git branch stays unchanged; its unique canonical Paseo workspace becomes or remains `default`; one exact change workspace is titled `change/<name>`; title mutation does not alter branch identity; duplicate primary records remain distinguishable until qualified; redundant inactive records archive through the public Paseo lifecycle without touching the primary checkout; and simultaneously useful ambiguous records remain for owner selection.
 
 ### Automated Evidence 4: generic placement without admission
 
@@ -65,7 +74,7 @@ Prove that correct branch/worktree placement proceeds; protected Local/default, 
 
 ### Automated Evidence 5: producer-owned cleanup
 
-Prove that exactly merged improvement, upgrade, and installation residue can converge locally; open, unique, dirty, divergent, occupied, ambiguous, dependency-bearing, and recovery-bearing state is retained; expected-tip changes cancel destructive cleanup; cleanup failure does not block unrelated work; and remote deletion remains separately qualified.
+Prove that improvement, upgrade, and installation residue can converge locally after either exact commit containment or exact verified merged-PR evidence, including one valid squash/rebase case; a closed-unmerged PR never qualifies; open, unique, dirty, divergent, occupied, ambiguous, dependency-bearing, and recovery-bearing state is retained; expected-tip changes cancel destructive cleanup; cleanup failure does not block unrelated work; and remote deletion remains separately qualified.
 
 ### Automated Evidence 6: supported host/provider matrix
 

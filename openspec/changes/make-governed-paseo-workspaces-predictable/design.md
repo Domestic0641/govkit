@@ -2,7 +2,9 @@
 
 Wrong-workspace mutation was a real problem, so OSGK introduced mandatory Paseo admission. Real Windows and Linux use then exposed separate launcher, daemon-status, provider, session-transfer, and timing weaknesses. Making admission advisory still retained a large decision system, while moving normal worktree ownership into OSGK conflicted with Paseo's workspace lifecycle. Review of Paseo 0.8 established the key distinction: mobile branch-picker rows use branch-off semantics, but the public CLI separately supports `checkout-branch` for an existing branch. That public operation is the smaller integration seam.
 
-The predecessor `make-paseo-placement-advisory-and-manual` never reached implementation. Its checkpoint `6f2af3bf98f119c9563b217a0a5bd6752c34d04b` and later review history are bounded planning evidence, not accepted behavior or delivery proof. This change supersedes that plan before implementation and is understandable without it. Useful historical observations are reused only where current source or planned real-host validation can establish applicability.
+The predecessor `make-paseo-placement-advisory-and-manual` never reached implementation. Its checkpoint `6f2af3bf98f119c9563b217a0a5bd6752c34d04b` and later review history are bounded planning evidence, not accepted behavior or delivery proof. This change supersedes that plan before implementation and is understandable without it.
+
+Four separately captured improvement packets are adopted intact and archived as advisory support: `enforce-change-origins-and-preserve-workspaces-on-cleanup`, `prevent-paseo-initiation-postcondition-false-failure`, `prioritize-paseo-placement-before-openspec-context-diagnostics`, and `reconcile-terminal-osgk-upgrade-worktrees`. Adoption grants no implementation result. Only independently applicable evidence and outcomes are carried; admission-specific, automatic-provider, OSGK-owned-normal-worktree, and automatic-completion-archive mechanisms are superseded. `target-upgrade-pull-requests-to-default-branch` remains active and separate.
 
 Current direct evidence establishes OpenSpec 1.8.0, Paseo CLI 0.8.0, public workspace create/list/rename commands, `checkout-branch`, `--branch`, title, worktree-slug, and JSON options on this Linux host. Current source establishes that upgrade and installation both create retained isolated branch/worktree preparations through the updater. Windows launcher behavior, delayed creation after timeout, provider failures, mobile behavior, and cross-host journeys remain bounded prior observations until delivery revalidates them.
 
@@ -57,7 +59,7 @@ After timeout, interruption, or another ambiguous create result, provisioning ma
 
 ### Decision: workspace display convention
 
-Workspace title is presentation metadata, not Git identity. The primary checkout's unique active local-checkout workspace is renamed to `default`; its configured default branch remains whatever Git reports. Zero matching records are nonblocking. Multiple records mapping to the primary checkout are reported as migration candidates and are not all renamed into indistinguishable `default` entries. A governed workspace is titled exactly `change/<name>`.
+Workspace title is presentation metadata, not Git identity. The primary checkout's unique active local-checkout workspace is renamed to `default`; its configured default branch remains whatever Git reports. Zero matching records are nonblocking. Multiple records mapping to the primary checkout remain distinguishable until late bounded migration. That migration preserves one uniquely canonical or uniquely active/useful record, normalizes it to `default`, and archives only redundant inactive safely releasable records through Paseo's public workspace lifecycle. It never deletes or modifies the primary Git checkout. If multiple candidates have simultaneously active/useful state and no deterministic safe choice exists, they remain retained pending one owner selection. A governed workspace is titled exactly `change/<name>`.
 
 New behavior first searches for the canonical primary record and never creates another primary-checkout workspace merely to normalize its title.
 
@@ -85,13 +87,13 @@ Leaving a dormant adapter is rejected because it preserves two competing mental 
 
 Cleanup derives current state each invocation and stores no inventory. Existing Operations/updater composition is preferred; only if no existing action gives an understandable owner entry will the root CLI add a narrow JSON-returning operation such as `osgk maintenance reconcile`.
 
-Shared conservative predicates require exact producer ownership, expected tip unchanged at mutation time, qualified integration containment for terminal merged state, clean and unoccupied local worktree, nondivergent branch, no ambiguity, and no unique, dependency, or recovery value. Remote deletion remains separate. Failure is nonblocking unless the exact residue conflicts with the current operation.
+Shared conservative predicates require exact producer ownership, expected tip unchanged at mutation time, clean and unoccupied local worktree, nondivergent branch, no ambiguity, and no unique, dependency, or recovery value. Terminal integration is proved either by exact commit containment or by an exact verified merged-PR record whose repository, head ref, recorded head SHA, qualified base, and merged state agree and whose integration result is present in qualified base history. A merely closed PR never qualifies, and every destructive predicate is rechecked immediately before mutation. Remote deletion remains separate. Failure is nonblocking unless the exact residue conflicts with the current operation.
 
 Producer rules are:
 
 - Governed change workspaces remain Paseo-owned and retained until owner archive; OSGK considers residual local branch cleanup only after Paseo releases the worktree.
-- Improvement intake retains open draft PRs and closed-unmerged unique work; an exact merged head contained in qualified integration becomes locally eligible under standing hygiene policy. This intentionally narrows the accepted rule that cleanup retains separate approval: only exact terminal local residue gains standing authority, while remote, misroute, active, unique, or otherwise nonterminal cleanup retains its existing approval boundary.
-- Upgrade and installation retain prepared/unpublished recovery state and open or unique work; an exact merged prepared commit contained in integration becomes locally eligible. Current source confirms installation uses the same isolated preparation/publication lifecycle, so this is definite.
+- Improvement intake retains open draft PRs and closed-unmerged unique work; exact containment or an exact verified merged-PR record may establish terminal local eligibility under standing hygiene policy. This intentionally narrows the accepted rule that cleanup retains separate approval: only exact terminal local residue gains standing authority, while remote, misroute, active, unique, or otherwise nonterminal cleanup retains its existing approval boundary.
+- Upgrade and installation retain prepared/unpublished recovery state and open or unique work; exact containment or the same exact verified merged-PR evidence may establish terminal eligibility. Current source confirms installation uses the same isolated preparation/publication lifecycle, so this is definite.
 - Dirty, divergent, occupied, ambiguous, dependency-bearing, recovery-bearing, or changed-tip state is always retained with a reason.
 
 Opportunistic invocation at natural producer entry points is allowed only under those same rules and cannot block unrelated work.
@@ -110,7 +112,7 @@ Ordinary Change Complete performs its OpenSpec integration/archive contract with
 6. Implement shared conservative producer cleanup and the smallest clear entry point.
 7. Update canonical documentation, lifecycle consumers, distribution payloads, and projections.
 8. Run installed Windows/Linux and Codex/Pi proof at the integration seams.
-9. Only after the replacement behavior passes, inventory and reconcile historical OSGK residue, including the predecessor branch, generated suffix change branches, stale merged improvement state, terminal `osgk/upgrade-*` and `osgk/install-*` state, and known obsolete temporary worktrees. Name or age never authorizes deletion.
+9. Only after the replacement behavior passes, inventory and reconcile historical OSGK residue, including duplicate primary workspace records, the predecessor branch, generated suffix change branches, stale merged improvement state, terminal `osgk/upgrade-*` and `osgk/install-*` state, and known obsolete temporary worktrees. Name or age never authorizes deletion.
 10. Prepare the two Human Acceptance journeys without claiming their result.
 
 The late historical step protects diagnostic and rollback evidence until the new path is proven.
@@ -126,11 +128,12 @@ Source rollback is ordinary Git rollback of the delivered change. Provisioning f
 - **Windows `.cmd` launch fails under direct executable semantics** → Use native Windows shim invocation and real-path verification.
 - **Daemon is unavailable** → Provisioning returns the exact failure; unrelated safe governance remains usable.
 - **Create times out after server-side success** → Attempt once and reconcile postconditions read-only for at most 120 seconds.
-- **Primary workspace records are duplicated** → Report bounded reconciliation candidates and avoid mass rename or duplicate creation.
+- **Primary workspace records are duplicated** → Keep them distinguishable, archive only inactive safely releasable duplicates through Paseo's public lifecycle, and request one owner selection if multiple records retain active/useful state.
 - **Title rename fails** → Preserve branch/worktree identity, report the presentation limitation, and do not block unrelated work.
 - **Predecessor or suffix branches are stale but still valuable** → Treat them only as late migration candidates and apply content, occupancy, and recovery checks.
 - **Remote cleanup lacks authority** → Keep it outside local reconciliation and require the existing separate policy/authority route.
 - **Cleanup facts race** → Recheck expected tip and destructive predicates immediately before mutation; cancel on change.
+- **Squash or rebase rewrites producer commits** → Accept only an exact merged-PR record whose repository, head ref, expected head SHA, qualified base, merged state, and integration result agree; never infer integration from closure.
 - **`default` is confused with branch identity** → Documentation and structured results state that it is only a workspace title.
 
 ## Documentation Plan

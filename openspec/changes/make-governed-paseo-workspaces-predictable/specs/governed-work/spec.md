@@ -43,15 +43,23 @@ OSGK SHALL expose one bounded Paseo provisioning operation that resolves a valid
 - **THEN** the exact provisioning request fails without becoming a global governance failure or blocking unrelated safe work
 
 ### Requirement: Paseo workspace titles are presentation metadata
-When exactly one active Paseo local-checkout workspace maps to the primary checkout, OSGK SHALL ensure its visible title is `default` without changing the configured Git default branch or creating another primary workspace. A governed change workspace SHALL use the exact canonical branch as its title. Zero matching primary records SHALL be nonblocking; multiple matching records SHALL be reported for bounded reconciliation and SHALL NOT all be renamed to `default`.
+When exactly one active Paseo local-checkout workspace maps to the primary checkout, OSGK SHALL ensure its visible title is `default` without changing the configured Git default branch or creating another primary workspace. A governed change workspace SHALL use the exact canonical branch as its title. Zero matching primary records SHALL be nonblocking. Multiple matching records SHALL remain distinguishable until late bounded reconciliation preserves one uniquely canonical or uniquely active/useful record, normalizes it to `default`, and archives only redundant inactive safely releasable records through Paseo's public workspace lifecycle. Reconciliation SHALL NOT delete or modify the primary Git checkout. If more than one record has simultaneously active or useful state and no safe deterministic canonical choice exists, OSGK SHALL retain them and request one owner selection. Naming or archival failure SHALL remain a presentation limitation rather than a global development blocker.
 
 #### Scenario: Unique primary workspace is normalized
 - **WHEN** exactly one active local-checkout workspace maps to the primary checkout
 - **THEN** its title becomes or remains `default` while its Git branch is unchanged
 
-#### Scenario: Duplicate primary records remain distinguishable
+#### Scenario: Duplicate primary records remain distinguishable until qualified
 - **WHEN** multiple active workspace records map to the primary checkout
-- **THEN** OSGK reports the duplicates and does not rename all of them to `default`
+- **THEN** OSGK reports the duplicates and does not rename or archive them until one canonical record and every redundant safely releasable record can be proved
+
+#### Scenario: Safe duplicate primary records converge
+- **WHEN** one primary-checkout record is uniquely canonical or uniquely active/useful and every other matching record is inactive and safely releasable
+- **THEN** OSGK preserves and normalizes that record to `default`, archives the redundant records through the public Paseo lifecycle, and leaves the primary Git checkout unchanged
+
+#### Scenario: Useful duplicate records require owner selection
+- **WHEN** more than one primary-checkout record has simultaneously active or useful state and no safe deterministic canonical choice exists
+- **THEN** OSGK retains every candidate and requests one owner selection without blocking unrelated development
 
 #### Scenario: Change title preserves branch identity
 - **WHEN** a governed workspace title is set to `change/<name>`

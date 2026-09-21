@@ -5,6 +5,7 @@
 - [ ] 1.3 Verify current Paseo public workspace create/list/rename and checkout-branch semantics against supported installed versions/source.
 - [ ] 1.4 Verify current updater/install and improvement-intake temporary Git lifecycles.
 - [ ] 1.5 Reconcile the predecessor evidence and record only still-applicable observations.
+- [ ] 1.6 Preserve the four adopted improvement packets as bounded evidence and honor each disposition's superseded mechanisms and limitations.
 
 ## 2. Build the minimal cross-platform Paseo provisioning boundary
 
@@ -32,6 +33,7 @@
 - [ ] 4.4 Keep actual default Git branch unchanged.
 - [ ] 4.5 Ensure governed worktree workspace title is exact `change/<name>`.
 - [ ] 4.6 Detect duplicate primary workspace records without blindly renaming them all.
+- [ ] 4.7 Classify a uniquely canonical or uniquely active/useful primary record and redundant inactive safely releasable records without touching the primary checkout.
 
 ## 5. Replace admission with generic Git placement
 
@@ -43,6 +45,7 @@
 - [ ] 5.6 Preserve lifecycle-specific cleanliness/checkpoint rules separately.
 - [ ] 5.7 Preserve root canonicalization and bootstrap/context ordering.
 - [ ] 5.8 Delete old admission executable/library once caller tracing proves them unnecessary.
+- [ ] 5.9 Replace the accepted Plan Review and Change Review admission-bearing lineage requirements while preserving every unrelated accepted scenario.
 
 ## 6. Compose provisioning into lifecycle entry
 
@@ -63,6 +66,7 @@
 - [ ] 7.6 Add one explicit bounded maintenance entry point if no existing operation is sufficient.
 - [ ] 7.7 Make cleanup failure nonblocking for unrelated work.
 - [ ] 7.8 Keep all remote deletion separately qualified.
+- [ ] 7.9 Accept exact commit containment or an exact verified merged-PR record for terminal integration, and never infer merge from a merely closed pull request.
 
 ## 8. Update completion and later workspace archive behavior
 
@@ -93,7 +97,8 @@
 - [ ] 10.6 Test generic placement negative/positive cases.
 - [ ] 10.7 Test root canonicalization and bootstrap ordering.
 - [ ] 10.8 Test improvement/updater/install cleanup and expected-tip races.
-- [ ] 10.9 Confirm no ordinary tests still depend on admission result types.
+- [ ] 10.9 Test one valid squash/rebase merged-PR cleanup case and closed-unmerged refusal for each shared proof path.
+- [ ] 10.10 Confirm no ordinary tests still depend on admission result types.
 
 ## 11. Run real supported host/provider journeys
 
@@ -108,10 +113,12 @@
 
 - [ ] 12.1 Inventory known OSGK-owned historical change/improvement/updater/install residue.
 - [ ] 12.2 Include predecessor `change/make-paseo-placement-advisory-and-manual` as a candidate after its needed evidence is durably preserved.
-- [ ] 12.3 Preserve unique/divergent/dirty/occupied/recovery state.
-- [ ] 12.4 Remove only exactly qualified local residue.
-- [ ] 12.5 Apply separate remote authority before any remote branch deletion.
-- [ ] 12.6 Verify the Paseo branch/workspace picker is materially cleaner after migration.
+- [ ] 12.3 Preserve one safe canonical primary workspace record, normalize it to `default`, and archive only redundant inactive safely releasable records through Paseo's public lifecycle.
+- [ ] 12.4 Retain simultaneously useful ambiguous primary records for one owner selection and treat rename/archive failure as nonblocking presentation debt.
+- [ ] 12.5 Preserve unique/divergent/dirty/occupied/recovery state.
+- [ ] 12.6 Remove only exactly qualified local residue.
+- [ ] 12.7 Apply separate remote authority before any remote branch deletion.
+- [ ] 12.8 Verify the Paseo branch/workspace picker is materially cleaner after migration.
 
 ## 13. Final coherence and proof
 
