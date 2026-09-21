@@ -46,10 +46,10 @@ The predecessor `make-paseo-placement-advisory-and-manual` is planning/review ev
 
 Four active advisory packets are adopted intact as bounded support and archived without being marked implemented:
 
-- [`enforce-change-origins-and-preserve-workspaces-on-cleanup`](../../../improvements/archive/2026-09-21-enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md)
-- [`prevent-paseo-initiation-postcondition-false-failure`](../../../improvements/archive/2026-09-21-prevent-paseo-initiation-postcondition-false-failure/improvement.md)
-- [`prioritize-paseo-placement-before-openspec-context-diagnostics`](../../../improvements/archive/2026-09-21-prioritize-paseo-placement-before-openspec-context-diagnostics/improvement.md)
-- [`reconcile-terminal-osgk-upgrade-worktrees`](../../../improvements/archive/2026-09-21-reconcile-terminal-osgk-upgrade-worktrees/improvement.md)
+- [`enforce-change-origins-and-preserve-workspaces-on-cleanup`](../../../../improvements/archive/2026-09-21-enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md)
+- [`prevent-paseo-initiation-postcondition-false-failure`](../../../../improvements/archive/2026-09-21-prevent-paseo-initiation-postcondition-false-failure/improvement.md)
+- [`prioritize-paseo-placement-before-openspec-context-diagnostics`](../../../../improvements/archive/2026-09-21-prioritize-paseo-placement-before-openspec-context-diagnostics/improvement.md)
+- [`reconcile-terminal-osgk-upgrade-worktrees`](../../../../improvements/archive/2026-09-21-reconcile-terminal-osgk-upgrade-worktrees/improvement.md)
 
 Only independently applicable evidence and outcomes enter this plan. Admission-specific, automatic-provider, OSGK-owned-normal-worktree, and automatic-completion-archive mechanisms are superseded. `target-upgrade-pull-requests-to-default-branch` remains an active, separate proposal.
 

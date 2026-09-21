@@ -440,3 +440,13 @@ recorded supported results. Automated Evidence 6 remains partially supported
 within tested conditions, with automatic-wrapper creation inconclusive.
 Post-completion Verification 1 and 2 are `deferred by explicit owner decision`,
 not passed, failed, or silently omitted.
+
+## Completion result
+
+OpenSpec 1.8.0 archived the change on 2026-09-21 as
+`2026-09-21-make-governed-paseo-workspaces-predictable` and synchronized its
+delta specifications: 11 added requirements, 3 modified requirements, 8
+removed requirements, and no renames. The four adopted-improvement destination
+records and the archived proposal links now point to durable archived paths.
+There is no roadmap effect. Ordinary completion retains the Paseo workspace;
+no workspace archive or destructive cleanup was performed.
