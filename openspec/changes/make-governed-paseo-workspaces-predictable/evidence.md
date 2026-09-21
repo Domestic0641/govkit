@@ -2,6 +2,9 @@
 
 ## Automated Evidence 1 — exact existing-branch provisioning
 
+**Terminal result: partially supported; contradicted for complete postcondition
+verification by CR03.**
+
 `tests/governed-workspace.test.mjs` exercises launcher selection, public
 workspace inventory parsing, exact `checkout-branch` argument construction,
 canonical title and slug binding, exact reuse, conflicting worktree refusal,
@@ -13,7 +16,16 @@ options for `checkout-branch`, `--branch`, `--worktree-slug`, `--title`, and
 JSON output. This establishes the Linux installation's command surface, not
 all supported hosts or later versions.
 
+The delivered reconciler verifies exact branch, checkpoint, cwd, and a unique
+inventory row, but it does not verify the requested title or worktree
+isolation before returning `ready`. Command-construction tests and the real
+public create observations therefore support the design only within those
+conditions; they do not establish every claimed helper postcondition.
+
 ## Automated Evidence 2 — manual fallback and ambiguity
+
+**Terminal result: supported within deterministic and recorded installed
+conditions.**
 
 The focused tests cover Linux and Windows command rendering, first-attempt
 eligibility only after an absence precheck, ineligibility after an unresolved
@@ -21,11 +33,16 @@ automatic attempt, and read-only delayed-success reconciliation. The helper
 returns the command, eligibility, and expected postconditions in one
 `osgk-paseo-workspace/v1` result.
 
-No installed Windows journey or real owner-run manual create was available in
-this execution. Those requirements remain pending rather than inferred from
-the deterministic command tests.
+The initial execution had no installed Windows journey or real owner-run
+manual create. Later governed continuations recorded Windows native CMD
+execution and a Linux owner-run public manual fallback. Those observations
+supersede the initial availability limitation while remaining bounded to the
+named installed versions and commands below.
 
 ## Automated Evidence 3 — workspace naming
+
+**Terminal result: supported within ordinary classification and recorded
+workspace conditions.**
 
 Focused classification tests preserve a uniquely active primary record,
 select inactive duplicates only as archive candidates, request an owner choice
@@ -37,14 +54,23 @@ record required mutation.
 
 ## Automated Evidence 4 — generic Git placement
 
+**Terminal result: contradicted in part by CR01 and CR04.**
+
 `tests/openspec-preflight.test.mjs` proves that ordinary preflight admits the
 one canonical non-primary worktree, refuses the primary checkout and moved
 checkpoint, remains neutral to ordinary dirt, and ignores stale or unusable
 Paseo environment and launcher state. OpenSpec version, Doctor, schema,
-template, Status, Instructions, Context, and bootstrap-order checks remain in
-the same suite.
+template, Status, Instructions, and Context checks remain in the same suite.
+The bootstrap fixture begins after the canonical change worktree already
+exists, so it does not prove the owner journey from the primary checkout.
+Generic inspection also omits relevant active Git operations. The ordinary
+positive and negative placement cases remain valid, but this evidence label is
+not terminally supported as a whole.
 
 ## Automated Evidence 5 — producer-aware local reconciliation
+
+**Terminal result: supported by deterministic tests; no destructive live
+cleanup was needed or performed.**
 
 `tests/local-residue.test.mjs` covers exact containment, an exact merged-PR
 record for squash/rebase integration, closed-unmerged refusal, dirty,
@@ -58,14 +84,29 @@ potential recovery value. No local or remote deletion was qualified.
 
 ## Automated Evidence 6 — installed journeys and limitations
 
+**Terminal result: partially supported within tested conditions; real
+automatic-wrapper creation remains inconclusive.**
+
 On Linux, the new helper resolved the installed Paseo executable from `PATH`
 and reconciled the current Codex-hosted change workspace to the exact canonical
 branch and checkpoint without a create call. `paseo workspace ls --json`
 showed the primary `default` workspace and exact governed change workspace.
 
-Windows Codex, Windows Pi, Linux Pi, mobile opening, and real manual-fallback
-journeys were not available in this environment. The implementation and unit
-tests do not replace those installed observations.
+The initial execution did not include Windows Codex, Windows Pi, Linux Pi,
+mobile opening, or real manual-fallback observations. Later governed
+continuations recorded all of those categories under the exact conditions
+below. Together they support the underlying public provisioning design and
+provider placement seams, but they do not reproduce the frozen complete
+primary-checkout-to-provisioned-workspace sequence for every host/provider
+cell.
+
+The real creation observations used the public Paseo command/manual fallback.
+Recorded OSGK-helper runs reconciled existing workspaces with no create call.
+No installed journey proves that
+`node .openspec-kit/bin/paseo-workspace.mjs ... --apply` itself performed the
+create mutation. That automatic-wrapper claim remains inconclusive until a
+harmless real Windows and Linux journey exercises it, or the owner explicitly
+carries the limitation into Human Acceptance 1.
 
 ### Windows Pi handoff preparation
 
@@ -257,6 +298,35 @@ distribution checks, strict OpenSpec validation, and `git diff --check`
 passed. No review finding requires correction. Delivery is acceptance-ready,
 but Human Acceptance 1 and Human Acceptance 2 remain explicit owner decisions
 and are not inferred from this review.
+
+### Presiding complete-delivery Change Review
+
+The owner supplied an external Stage 1 packet for exact published checkpoint
+`ba1a7f23b654d3702838a6e17d810661319013aa`. At the owner's direction, the
+canonical worktree fast-forwarded from `b61da0576fafa336ada402ef1db8c0449b0283cd`
+to that exact checkpoint. Presiding preflight then verified the clean canonical
+branch, unique non-primary worktree, OpenSpec 1.8.0 runtime, complete planning
+artifacts, and 101 of 101 completed tasks.
+
+Stage 2 independently confirmed external findings CR01–CR07 and preserved
+their source, evidence, disposition, limits, and correction route in
+`findings.md`. CR01–CR05 contradict the approved owner journey and require one
+bounded implementation/procedure correction. CR06 makes Automated Evidence 6
+only partially supported within tested conditions and leaves real automatic-
+wrapper creation inconclusive. CR07 is resolved by the terminal summaries at
+the start of this record. These conclusions supersede the earlier bounded
+Windows Codex review's whole-delivery acceptance-readiness statement without
+changing its supported installed-session observation.
+
+Presiding validation ran ordinary governed OpenSpec preflight; structured
+Status and Apply Instructions; `openspec show ... --json --deltas-only`;
+strict OpenSpec validation; the governed-workspace, OpenSpec-preflight, and
+local-residue test files; and `git diff --check`. Strict validation passed.
+The focused suite passed 44 tests with the Windows-native execution case
+skipped on Linux. Passing existing tests does not resolve the missing cases
+identified by CR01, CR03, and CR04. Direct delta inspection found no new plan
+or archive-applicability defect; the corrections remain within the accepted
+requirements. Human Acceptance is not ready to present.
 
 ## Documentation target reconciliation
 
