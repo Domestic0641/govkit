@@ -510,3 +510,55 @@ Plan Review, acceptance, publication, or roadmap mutation.
   evidence, or roadmap defect was introduced. Automated Evidence 1 and 2
   remain supported within their tested conditions. Human Acceptance 1 remains
   unresolved and is not inferred.
+
+## CR-OWNER-002 canonical-ownership correction
+
+- **Source:** Owner Feedback supplied directly to Change Review Stage 2 after
+  the bounded owner-facing correction. This extends the architectural concern
+  already represented by `CR-OWNER-002`; it does not create a duplicate
+  finding or replace `CR-OWNER-003` or `CR-OWNER-004`.
+- **Verified concern:** Operations currently combines external-advisory
+  purpose, routing, outbound transport, Git publication, advisory performance,
+  return transport, host validation, adoption, and source preservation in one
+  long section. The five eligible workflow skills still carry repeated
+  explanatory wrappers. That ownership is harder to follow than the existing
+  canonical-owner rule permits.
+- **Disposition:** `accept`; `blocking now`; response class `plan correction`.
+  Create one dedicated External Advisory standard for advisory semantics;
+  retain generic exact-state transfer, checkpoint publication, and recovery in
+  Operations; retain harness placement and supported transfer in Harness
+  Workspaces; and retain review-specific Stage 1 and Stage 2 composition in
+  Review & Response.
+- **Accepted-spec consequence:** Keep `governed-work` as the capability owner,
+  but change its semantic ownership from Operations owning the shared advisory
+  procedure to External Advisory owning that procedure while Operations owns
+  the generic transfer and publication mechanics it reuses. Preserve
+  review-specific behavior in `governed-review` and thin only directly affected
+  workflow-local deltas after direct accepted-spec comparison.
+- **Minimum-sufficiency result:** Consolidate existing meaning without a new
+  registry, route state, packet schema, database, controller, orchestration
+  system, lifecycle phase, session abstraction, model policy, or duplicate Git
+  algorithm. The new standard plus thinned consumers must be materially shorter
+  and easier to scan than the current Operations section plus wrappers; no
+  fixed line quota is required.
+- **Protected meaning preserved:** Eligible workflows, read-only advisory role,
+  Passio Mobile outbound envelope, ordinary single-packet return, explicit
+  multi-packet transport, host validation, owner and Stage 2 gates, faithful
+  adoption, source preservation, acceptance boundaries, standalone change
+  identity, and no-roadmap classification remain unchanged.
+- **Relationship to other findings:** The split supports the no-repeat rule in
+  `CR-OWNER-003` and the owner-facing Stage 2 rule in `CR-OWNER-004` without
+  replacing either finding or exposing their identifiers as owner decisions.
+- **Validation and evidence:** Refresh direct accepted-spec and
+  archive-applicability comparison for every changed delta; run strict OpenSpec
+  validation, link and distribution checks triggered by the changed surfaces,
+  `git diff --check`, and direct inspection of canonical ownership, lifecycle
+  flow, wrapper reduction, and absence of prohibited machinery. Human
+  Acceptance 1 remains pending for a genuine post-delivery advisory journey.
+- **Roadmap effect:** None. The correction preserves the standalone outcome and
+  remains inside this change.
+- **Confirmed route:** The owner approved the consolidated correction and
+  sequence with “appove.” The authorized sequence is Change Update -> bounded
+  Plan Review -> Change Execute remediation -> originating Change Review. This
+  approval grants no acceptance, completion, archive, integration,
+  publication, or roadmap authority.

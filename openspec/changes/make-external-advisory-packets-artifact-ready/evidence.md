@@ -489,6 +489,35 @@ substantial correction recommendation. Together these sources support treating
 CR-OWNER-004 as a local presentation defect without changing protected plan
 meaning.
 
+## External Advisory ownership correction evidence
+
+At local checkpoint `f5dce840b33c8d8860ae53bd4159e2966f9475e7`, the
+worktree was clean on
+`change/make-external-advisory-packets-artifact-ready`. The owner-supplied
+external checkpoint `219888fc1a597a8bc18e634691e950662d0ed2d3` was an
+ancestor two commits behind local `HEAD`. OpenSpec 1.8.0 reported a healthy
+`spec-driven` change with complete planning artifacts and 32/32 completed
+tasks. Its Paseo applicability probe admitted the current workspace.
+
+Direct inspection confirmed that Operations owns the current long
+external-advisory section and its six-step publication sequence, while the
+five eligible workflow skills repeat route, publication, role, and retained-
+duty explanation. Accepted `governed-work` explicitly says Operations owns the
+shared procedure, so moving semantic ownership is an accepted-contract change,
+not documentation-only reorganization. `governed-review` separately owns
+external Stage 1 and presiding Stage 2 behavior. Harness Workspaces separately
+owns Paseo, Codex, and Pi placement and transfer mechanics.
+
+The Stage 2 assessment compared the proposal with Documentation's canonical-
+owner rule, Change Boundaries' minimum-sufficient-result rule, accepted
+requirements, existing review findings, and the protected-planning extension.
+One semantic standard plus generic Operations mechanics and thin consumers is
+the smallest complete architecture. The owner confirmed that complete
+before-and-after meaning and the sequence Change Update -> bounded Plan Review
+-> Change Execute remediation -> originating Change Review with “appove.” No
+acceptance, completion, archive, integration, publication, or roadmap effect
+was authorized.
+
 The durable review record confirms that one exact `CR-OWNER-002` correction-
 and-execution route was pending when the owner directed `execute`, and that the
 workflow then asked for approval of `CR-OWNER-002` again. No recorded state
