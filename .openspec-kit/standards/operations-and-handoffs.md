@@ -336,6 +336,22 @@ The brief handoff content:
 - asks it to return the
   [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
 
+The external agent's complete final response is the packet itself: one
+self-contained, unfenced Markdown document beginning with
+`# External Governed Work Packet` and ending with
+`— End of External Governed Work Packet —`. A concise descriptive result title
+follows the stable packet heading. Do not add an introduction, trailing
+commentary, Governance footer, code fence, or instruction to extract only part
+of the response. Higher-priority runtime instructions may require transient
+progress updates before the final response; those updates are not part of the
+packet.
+
+This response boundary makes the packet directly preservable, but does not
+make it canonical or retained and grants no authority. It creates no filename
+convention, universal store, registry, automatic import, typed field model, or
+mandatory-retention rule. The presiding workflow still applies the observable
+admissibility, current-gap, source-preservation, and authority checks below.
+
 ### Classify direction and publish the outbound checkpoint
 
 Before preparing or consuming a packet, determine the direction from the
