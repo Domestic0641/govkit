@@ -407,3 +407,25 @@ Plan Review, acceptance, publication, or roadmap mutation.
 - **Authority boundary:** This feedback records the failed acceptance result
   and desired behavior. It does not authorize acceptance, publication, archive,
   or an unrelated expansion of implicit approval.
+
+## CR-OWNER-004 — External-review detail must not leak into the owner journey
+
+- **Source:** Owner feedback during failed Human Acceptance 1.
+- **Finding:** External reviewer provenance, packet mechanics, internal finding
+  identifiers, and review-record detail are inputs to the presiding governed
+  workflow. They must not become extra owner decisions or require the owner to
+  translate internal labels.
+- **Required owner journey:** Stage 2 presents its recommended disposition in
+  plain language, including the practical change, preserved boundaries,
+  consequences, and requested decision. When the owner approves that
+  disposition, the workflow records the decision and routes it to the next
+  governed phase without asking the owner to separately approve the external
+  finding, its identifier, or the same unchanged correction.
+- **Preserved boundaries:** Stage 2 still owns applicability, disposition,
+  authority, records, and routing. External review remains advisory. Ambiguous,
+  multiple, stale, materially changed, or unauthorized choices still stop for
+  clarification. Approval does not imply acceptance, publication, archive, or
+  authority outside the presented sequence.
+- **Assessment status:** Owner-supplied Change Review feedback, pending external
+  Stage 1 assessment and presiding Stage 2 disposition. No plan or delivery
+  mutation is authorized by this record.

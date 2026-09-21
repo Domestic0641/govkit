@@ -459,3 +459,14 @@ result that an unchanged valid owner decision is not requested again solely
 because of workflow translation. The owner also reported that the internal
 label did not explain what was being approved. Automated Evidence 1 and 2
 remain supported; they do not override these owner-visible failures.
+
+## CR-OWNER-004 evidence consequence
+
+The observed conversation shows the owner was exposed to internal finding
+identity and asked for a repeated approval after directing execution. External
+Stage 1 must assess whether the stable plan and delivery correctly separate
+review-record detail from the owner-facing Stage 2 disposition, whether the
+defect is in plan, implementation, or both, and the smallest correction that
+preserves explicit authority and ambiguity stops. Human Acceptance 1 remains
+failed; existing automated evidence remains supported but cannot prove this
+owner-facing behavior.
