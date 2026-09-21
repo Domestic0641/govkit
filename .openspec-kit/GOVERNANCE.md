@@ -381,8 +381,8 @@ Then add:
 `**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`
 
 The sole presentation exception is a qualified governed-agent-first final
-response used wholly as an owner-operated external-agent handoff under
-Operations' shared external-advisory procedure. After Operations successfully
+  response used wholly as an owner-operated external-agent handoff under the
+  External Advisory standard. After Operations successfully
 publishes and verifies the exact outbound checkpoint, that final response
 contains only the prescribed external-handoff heading, read-only authority
 statement, brief handoff, and end marker. Transient progress updates may
@@ -428,6 +428,7 @@ Read a standard when the action needs its rules:
 - [Review and response](standards/review-and-response.md)
 - [Isolated-agent profiles](standards/isolated-agent-profiles.md)
 - [Operations and handoffs](standards/operations-and-handoffs.md)
+- [External advisory work](standards/external-advisory.md)
 - [Planning and exploration](standards/planning-and-exploration.md)
 - [Research and decisions](standards/research-and-decisions.md)
 - [Roadmaps](standards/roadmaps.md)

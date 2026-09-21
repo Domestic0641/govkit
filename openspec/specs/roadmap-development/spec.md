@@ -662,8 +662,8 @@ premises from locally established project behavior or value.
 
 ### Requirement: Roadmap Develop can consume external strategic development and review
 
-When the owner selects the shared external-advisory route, Roadmap Develop
-SHALL permit the external agent to perform eligible read-only repository,
+When the owner selects the External Advisory route, Roadmap Develop
+SHALL permit the external advisory agent to perform eligible read-only repository,
 roadmap, improvement, and change investigation; warranted research; objective
 and outcome analysis; overlap, dependency, and sequencing analysis; comparison
 of credible roadmap structures; an explicit smallest-complete-solution
@@ -671,7 +671,7 @@ challenge; proposed roadmap structure or correction; item ordering,
 boundaries, dependencies, and next usable states; roadmap review findings and
 recommendations; interactive owner discussion of strategic choices; candidate
 protected roadmap meaning; and candidate roadmap or brief content. The skill
-SHALL link to the canonical shared handoff procedure rather than copy either
+SHALL link to the External Advisory standard rather than copy either
 that procedure or Roadmap Develop's substantive strategy and review rules into
 the packet template.
 
@@ -682,6 +682,8 @@ record writes; validation; Stage 2 disposition; checkpointing; lifecycle
 effects; and later governed routing. It SHALL treat applicable external
 strategy and review as completed prior work and SHALL reopen only the affected
 conclusion under the shared concrete-reason rule.
+
+Applicable external roadmap substance SHALL be completed prior work through the host-validation boundary. The external advisory agent MAY develop detailed objective meaning, item structure, sequence, dependencies, boundaries, next usable states, and correction language. Roadmap Develop SHALL adapt only qualified host mechanics, preserve unaffected substantive strategy, and reopen only material dependent on a contradictory current fact. This requirement SHALL NOT redesign roadmap governance or transfer protected-meaning, write, Stage 2, or lifecycle authority.
 
 #### Scenario: External agent develops roadmap strategy
 - **WHEN** an applicable packet contains repository-grounded objective, alternatives, dependencies, sequence, item boundaries, next usable states, candidate protected meaning, and proposed roadmap content
@@ -696,8 +698,16 @@ conclusion under the shared concrete-reason rule.
 - **THEN** the free-form workflow result includes only what the actual skill and assigned work require rather than populating a universal roadmap schema
 
 #### Scenario: External-first strategy begins before a roadmap exists
-- **WHEN** the owner starts directly with an external agent to develop a new strategic objective
+- **WHEN** the owner starts directly with an external advisory agent to develop a new strategic objective
 - **THEN** the agent records the project-context checkpoint and candidate objective, and Roadmap Develop later qualifies and materializes applicable work without requiring a pre-existing roadmap artifact
+
+#### Scenario: External roadmap realization remains applicable
+- **WHEN** an external packet supplies detailed roadmap substance and current host qualification finds no substantive contradiction
+- **THEN** Roadmap Develop faithfully materializes the applicable objective, structure, sequence, dependencies, boundaries, and next usable states without repeating or redesigning them
+
+#### Scenario: Current roadmap fact affects one conclusion
+- **WHEN** current roadmap or repository evidence contradicts one assumption in otherwise applicable external strategy or review
+- **THEN** Roadmap Develop reopens only the dependent roadmap material and preserves unaffected external substance
 
 ### Requirement: Roadmap authoring applies the canonical writing readiness check
 

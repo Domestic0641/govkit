@@ -11,20 +11,18 @@ owns rules used by Capture, Roadmap Develop, and Change Initiate. This skill
 owns Capture's investigation, same-context review, approval, local write,
 checkpoint, and optional Kit draft-PR route.
 
-The owner may use Operations'
-[external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
-Operations owns direction classification and any one-time safe publication of
-an outbound checkpoint; this skill does not create that authority or duplicate
-the publication procedure.
-The external agent may perform only Capture's read-only investigation,
-research, alternative comparison, recommendation, candidate-proposal
-development, smallest-complete challenge, and self-challenge, including work
-on a new opportunity with no existing artifact. The presiding governed agent
-retains repository qualification, privacy, fidelity, final same-context
-responsibility, approval, writes, validation, checkpointing, and remote-effect
-decisions.
+Apply the [External Advisory
+standard](../../../.openspec-kit/standards/external-advisory.md) when used.
+**External advisory output:** Develop the candidate proposal substance as
+completely as the evidence warrants: the problem or opportunity, evidence,
+credible alternatives, recommendation, likely value, boundaries, likely
+ownership, roadmap relationship, risks, and revisit conditions. Do not
+reproduce the complete final canonical improvement packet before capture
+approval.
+Capture retains privacy, capture approval, writes, validation, checkpointing,
+and external-effect authority.
 Before Capture reports durable incorporation of returned external work
-complete, it must record the source-preservation result required by Operations
+complete, it must record the source-preservation result required by External Advisory
 in its existing packet or support-material decision. Without that result,
 Capture remains incomplete.
 
@@ -162,7 +160,8 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 ## 8. Write and verify the approved packet
 
-- Author only the agreed packet from the settled conversation.
+- After capture approval, faithfully materialize applicable validated advisory
+  substance in the agreed packet.
 - Apply the shared
   [packet content rules](../../../.openspec-kit/standards/improvement-proposals.md#protect-sensitive-information-and-keep-packets-proportional).
 - Before representing the written packet as ready for checkpoint, invoke the

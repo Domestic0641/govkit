@@ -22,17 +22,15 @@ description: Research, author, maintain, and internally review one strategic roa
   for authority, lifecycle route, declaration, stops, and footer.
 - The objective's roadmap, linked support, project evidence, overlap, and
   history: exact target, dependencies, risks, and current truth.
-- The owner may use Operations'
-  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
-  Operations owns direction classification and any one-time safe publication
-  of an outbound checkpoint; this skill does not create that authority or
-  duplicate the publication procedure.
-  The external agent may perform only read-only strategy development or
-  roadmap review, including work on a new objective with no existing roadmap.
-  The presiding governed agent retains current local and Governance
-  qualification, protected-meaning and mutation admission, Authoring and
-  review-record writes, Stage 2, validation, checkpointing, lifecycle effects,
-  and later routing.
+- Apply the [External Advisory
+  standard](../../../.openspec-kit/standards/external-advisory.md) when used.
+  **External advisory output:** When developing roadmap strategy, provide the
+  applicable objective meaning, proposed item structure, sequence,
+  dependencies, boundaries, next usable states, and justified support or
+  correction content. For roadmap review, use Review & Response's external
+  Stage 1 rules rather than inventing a separate roadmap-review packet method.
+  Roadmap Develop retains protected meaning, writes, review, Stage 2,
+  validation, checkpointing, and lifecycle authority.
   Before Roadmap Develop reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing review or support-material decision. Without that
@@ -142,6 +140,8 @@ with exact values:
    Keep Explore read-only until exact paths and mutation authority are
    qualified.
 3. Propose the smallest write set inside the selected roadmap collection.
+   Materialize applicable validated advisory strategy from confirmed meaning,
+   host results, and recorded divergences.
    Keep `roadmap.md` as the sole canonical roadmap-layer state and `review.md`
    as its current review record. Create optional owned support only when
    important reasoning or orientation would otherwise be lost or overload the

@@ -213,6 +213,14 @@ acceptance approach. A review proposing a protected-meaning correction uses
 concrete before-and-after terms for every intended correction, affected
 surface and consequence, and protected meaning that remains stable.
 
+When detailed external advisory realization has passed applicability and host
+validation, follow External Advisory's [adoption
+rule](external-advisory.md#adopt-validated-advisory-substance). The owner-facing
+protected-meaning explanation may remain concise but does not replace detailed
+validated realization. After confirmation, the writing workflow uses confirmed
+meaning, applicable realization, host-validation results, and explicit
+divergences together.
+
 Stop for exact confirmation or revision. Only an earlier Direction that
 already confirms every field and the named sequence may satisfy the gate;
 general feedback such as “address these comments” does not. After confirmation,

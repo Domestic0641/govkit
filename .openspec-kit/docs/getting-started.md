@@ -36,33 +36,28 @@ or a concrete blocker prevents safe progress.
 
 ### Use an external advisory agent for the heavy reading
 
-You can start with the presiding governed agent: “Develop roadmap X using an
-external owner-operated advisory agent.” After any runtime-required progress
-updates, its final response is a short handoff that you send to the external
-agent. For a clear outbound request,
-Operations uses the owner's Direction to make one safe, non-force push of the
-exact committed checkpoint and verifies the remote ref before returning that
-handoff. A dedicated heading, read-only authority statement, and end marker
-show exactly what belongs to the assignment. The prompt remains transient: it
-is not written or published, and the ordinary Governance footer is omitted.
+You can start with the governed agent: “Develop roadmap X using an external
+advisory agent.” It returns a complete outbound assignment for you to send. If
+the external advisory agent needs repository state that is not already
+reachable, the governed agent uses Operations' separately authorized
+exact-state transfer and publication mechanics first.
 
-You can also start directly with the external agent. Ask it to inspect the
-repository at an exact checkpoint and follow the external-advisory route in
-root `AGENTS.md`. This inbound/external-first route does not require a prior
-governed-agent handoff or automatic push. If a request could mean either
-outbound assignment or inbound continuation, the owner is asked to choose
-before either packet operation begins.
+You can also start directly with the external advisory agent. Ask it to inspect
+the repository at an exact checkpoint and follow the External Advisory link in
+root `AGENTS.md`. This route does not require a prior governed-agent session or
+automatic publication.
 
-In either route, return the completed
-[External Governed Work Packet](templates/external-governed-work-packet.md).
-The external agent self-checks the packet first. The presiding governed agent
-then checks its observable procedure basis plus current and local gaps and
-continues the governed workflow without repeating reasoning that still applies.
-If the reviewed repository state itself cannot be made reachable through one
-unambiguous safe destination, or push or verification fails, no outbound
-handoff is returned. Other publication or snapshot routes still require their
-own authority. See the [shared procedure](../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-for the five supported workflows and the limits of the external role.
+For inbound continuation, give the governed agent the completed [External
+Governed Work Packet](templates/external-governed-work-packet.md) and ask it to
+continue. It validates current host facts and governing gates without repeating
+reasoning that still applies. It asks which route you intend only when your
+request and supplied material are genuinely ambiguous.
+
+See [External advisory work](../standards/external-advisory.md) for the five
+eligible workflows, outbound and return transports, host validation, adoption,
+and source preservation. See [Operations and
+handoffs](../standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments)
+only when an agent or environment needs exact state transferred or published.
 
 ## Know what you control
 

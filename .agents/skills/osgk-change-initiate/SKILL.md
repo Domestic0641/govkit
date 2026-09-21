@@ -23,19 +23,19 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
-- The owner may use Operations'
-  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
-  Operations owns direction classification and any one-time safe publication
-  of an outbound checkpoint; this skill does not create that authority or
-  duplicate the publication procedure.
-  The external agent may perform only read-only outcome and repository
-  analysis, architecture and alternative analysis, boundary and dependency
-  development, evidence and acceptance planning, owner-choice development,
-  and candidate protected meaning or artifact content, including work on a
-  new idea with no existing change artifact. The presiding governed agent
-  retains local OpenSpec admission, schema-path resolution, roadmap or
-  improvement effects, protected-meaning and mutation admission, writes,
-  validation, checkpointing, and the Plan Review handoff.
+- Apply the [External Advisory
+  standard](../../../.openspec-kit/standards/external-advisory.md) when used.
+  **External advisory output:** For a first-plan assignment, realize each
+  applicable native planning artifact rather than returning only a general
+  recommendation: the proposal, design when required, each affected
+  specification requirement and scenario, delivery tasks, Evidence and
+  Acceptance Plan, Documentation Plan, and justified support material. When
+  exact OpenSpec paths, operations, or mechanics depend on the current host,
+  provide the intended substance and required host validation rather than
+  inventing the local mechanic.
+  Change Initiate retains OpenSpec admission, accepted-spec applicability,
+  protected-meaning admission, writes, validation, checkpointing, and Plan
+  Review handoff.
   Before Change Initiate reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing plan or support-material decision. Without that
@@ -323,6 +323,10 @@ with these exact values:
    files. When behavior changes or remains uncertain, omit the marker and
    create the schema-reported delta artifacts. Supply the classification and
    evidence to Plan Review; metadata alone is not proof.
+   When applicable validated advisory realization exists, create the
+   schema-reported artifacts from confirmed meaning, validated realization,
+   host results, and recorded divergences. Do not reconstruct unaffected
+   advisory substance from the shorter confirmation summary.
    Immediately before the existing owner confirmation, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
    decision-bearing protected-meaning preview. After authoring substantial
