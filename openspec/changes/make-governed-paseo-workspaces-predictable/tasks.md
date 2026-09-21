@@ -115,8 +115,8 @@
 - [ ] 11.4 Linux + Pi.
 - [ ] 11.5 Verify mobile Paseo visibility/opening of `default` and `change/<name>`.
 - [x] 11.6 Record limitations precisely; do not promote one host observation into universal proof.
-- [ ] 11.7 Exercise the manual fallback on at least one supported Windows journey and one supported Linux journey without provider orchestration or Git repair.
-  - The Windows Pi half is complete through one separately authorized native Node-to-CMD create and corrected harmless command execution. The Linux half remains pending, so the combined task remains incomplete.
+- [x] 11.7 Exercise the manual fallback on at least one supported Windows journey and one supported Linux journey without provider orchestration or Git repair.
+  - The Windows Pi half is complete through one separately authorized native Node-to-CMD create and corrected harmless command execution. The owner-authorized Linux command created `wks_0aa04567e96c07a3`; independent read-only reconciliation confirmed the exact unsuffixed canonical workspace, branch, clean checkpoint, and absence of duplicate creation, Git repair, or provider orchestration.
 
 ## 12. Perform bounded historical migration only after the new behavior passes
 

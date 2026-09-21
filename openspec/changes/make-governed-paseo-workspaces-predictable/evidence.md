@@ -137,6 +137,33 @@ focused workspace, split preflight, distribution, strict OpenSpec validation,
 and diff checks support the correction within the stated Windows-host limits.
 Human Acceptance remains unclaimed.
 
+### Linux manual-fallback observation
+
+The owner authorized and ran one public Linux `checkout-branch` command from
+the eligible manual fallback. It created workspace `wks_0aa04567e96c07a3` at
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o/make-governed-paseo-workspaces-predictable`.
+On 2026-09-21, independent read-only reconciliation with Git, public Paseo
+inventory, and the provisioning helper found exactly one active workspace for
+that unsuffixed path and title, on the canonical
+`change/make-governed-paseo-workspaces-predictable` branch at checkpoint
+`c7c4bac83d0189f0d05b59e8bc69ffa86e61939a`. The worktree was clean, no Git
+operation was active, no duplicate workspace or same-branch worktree existed,
+and the helper returned `ready`, `reused: true`, and `createAttempts: 0`.
+
+This verification made no create or retry call, performed no Git repair, and
+did not orchestrate a provider. Together with the preserved Windows Pi
+observation above, it completes task 11.7 only for Paseo CLI 0.8.0 and the
+named Windows and Linux hosts, commands, workspaces, and checkpoints. It does
+not establish Windows Codex, Linux Pi, mobile opening, or cross-version
+behavior.
+
+After recording the observation, the focused workspace, local-residue, and
+OpenSpec preflight suites passed 44 tests with the Windows-native test skipped
+on Linux. Strict OpenSpec validation, distribution-boundary verification, and
+`git diff --check` also passed. The four remaining Execute tasks require the
+still-unobserved Windows Codex, Linux Pi, mobile-opening, and owner-visible
+picker assessment; this Linux Codex reconciliation does not complete them.
+
 ## Documentation target reconciliation
 
 The canonical harness guide was materially simplified from admission,
@@ -148,9 +175,10 @@ Governance, the managed agent block, lifecycle skills, Improvement Capture,
 and installation guidance retain only their local action and consequence.
 Commands, identifiers, safeguards, authority boundaries, and retained-history
 rules were substantially retained where precision was required. No unresolved
-meaning arose during the original delivery rewrite. The Windows Pi evidence
-and task-status additions were materially simplified to the operator action,
-required proof, and explicit exclusions.
+meaning arose during the original delivery rewrite. The Windows Pi and Linux
+manual-fallback evidence and task-status additions were materially simplified
+to the operator action, independently observed postconditions, required proof,
+and explicit exclusions.
 
 ## Human Acceptance
 
