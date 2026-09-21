@@ -485,3 +485,28 @@ Plan Review, acceptance, publication, or roadmap mutation.
   records only. Implementation requires owner-invoked Change Execute for the
   exact local correction, followed by bounded return to this originating Change
   Review. Acceptance and completion remain separately gated.
+
+### Bounded review of the owner-facing correction
+
+- **Preflight:** Automatic bounded return from clean Execute checkpoint
+  `68479bd002764a76e7ef154a5adea727c8b4f9ce`; context-integrated review in the
+  same admitted Paseo workspace. OpenSpec 1.8.0 is healthy and reports complete
+  planning artifacts and 32/32 completed tasks.
+- **Conformity:** Review & Response now asks the owner to decide the practical
+  recommendation rather than its internal record identity. It maps unambiguous
+  approval to the relevant findings and correction packet, and asks again only
+  for a new material choice, changed scope, stale state, ambiguity, or missing
+  authority. This implements the accepted Stage 2 disposition without changing
+  protected plan meaning.
+- **Minimum sufficiency:** The correction is confined to the canonical shared
+  owner. No Change Review skill pointer, packet template, plan artifact, delta,
+  identifier protocol, approval type, or external-advisory-specific route was
+  added.
+- **Preserved behavior:** Stage 2 authority, durable provenance, useful
+  traceability, exact approval scope, ambiguity stops, acceptance, completion,
+  archive, publication, and roadmap boundaries remain unchanged.
+- **Disposition:** The redundant-approval and internal-identifier defects are
+  resolved at the delivery level. No implementation, plan, complexity,
+  evidence, or roadmap defect was introduced. Automated Evidence 1 and 2
+  remain supported within their tested conditions. Human Acceptance 1 remains
+  unresolved and is not inferred.

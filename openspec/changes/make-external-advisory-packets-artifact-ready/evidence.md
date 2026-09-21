@@ -513,3 +513,61 @@ is understandable without internal identifiers and adds no external-source-
 specific approval. Human Acceptance 1 remains failed until a faithful renewed
 journey demonstrates the practical disposition, automatic internal mapping,
 non-redundant routing, and retained ambiguity stops; acceptance is not inferred.
+
+## CR-OWNER-003 and CR-OWNER-004 local correction delivery
+
+Change Execute updated the canonical Review & Response Stage 2 boundary. The
+shared procedure now keeps review provenance, packet transport details,
+finding labels, and record identifiers in the review record. It presents the
+owner with the practical recommendation, preserved behavior, consequences, and
+requested decision or sequence. It shows an identifier only when useful for
+traceability or disambiguation and never makes that identifier a separate
+approval object.
+
+The procedure also maps an unambiguous approval to the applicable findings and
+correction packet internally. It repeats the request only for a new material
+choice, changed scope, stale state, ambiguity, or missing authority. This
+preserves Stage 2 authority and fail-closed clarification while removing the
+observed redundant approval. No plan, delta specification, workflow-local
+skill, packet template, acceptance result, or roadmap meaning changed.
+
+Execution applied the same-context rewrite to the revised Stage 2 passage and
+preserved its decision, traceability exception, authority boundary, and stop
+conditions. The combined documentation-target, distribution-boundary, and
+release-bundle run passed 15 of 16 cases: the documentation and distribution
+cases passed, 12 of 13 release-bundle cases passed, and the built-bundle case
+stopped with the expected `release-source-dirty` guard. Rerun that one
+precondition-sensitive case from the clean execution checkpoint. Strict
+OpenSpec validation and `git diff --check` pass. Human Acceptance 1 remains
+failed pending a renewed faithful observation; delivery does not infer
+acceptance.
+
+From clean execution checkpoint `7eb06364`, the complete release-bundle group
+passed all 13 cases. The later evidence-only amendment does not change the
+distributable Review & Response source exercised by that run.
+
+## Bounded review of the owner-facing correction
+
+Change Review independently inspected the exact `68479bd0` delivery diff and
+the affected Stage 2 entry point. The shared rule can be followed without an
+internal identifier: it states what stays in the record, what the owner decides,
+how approval maps back to internal findings, and when another decision is
+required. It preserves provenance and traceability without turning either into
+an approval object. No workflow-local copy or external-source-specific ceremony
+appears.
+
+Fresh review preflight confirmed the admitted branch, clean worktree, delivery
+checkpoint, OpenSpec 1.8.0 runtime, healthy Doctor result, complete planning
+artifacts, and 32/32 completed tasks. Strict OpenSpec validation and `git diff
+--check` pass. Review reused the focused documentation, distribution, and
+release-bundle results because the inspected delivery is their exact source
+basis; the clean-checkpoint release group passed 13/13 cases. Existing delta
+archive-applicability evidence remains valid because no plan or delta changed.
+
+These results support implementation correctness and the existing automated
+claims within the recorded repository and runtime conditions. They do not
+establish the human outcome. Human Acceptance 1 remains unresolved until a
+faithful renewed journey shows that Stage 2 presents the practical disposition,
+records an unambiguous owner decision against the internal finding, proceeds
+without repeating that unchanged decision, and still stops for a genuinely
+distinct retained gate.

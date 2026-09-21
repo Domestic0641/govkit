@@ -420,6 +420,20 @@ or change work. Deferral alone creates neither a packet nor active scope.
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:
 
+Keep the source of the review, packet transport details, finding labels, and
+record identifiers in the review record. Present the owner with the practical
+recommendation: what would change, what would remain unchanged, the material
+consequences, and the decision or sequence being requested. Show an internal
+identifier only when it helps traceability or disambiguation; never require the
+owner to interpret or approve it separately.
+
+When the owner unambiguously approves the recommendation and sequence, map that
+decision to the applicable findings and correction packet internally. Do not
+request separate approval of the source finding, external-advisory packet,
+record identifier, or unchanged correction. Ask again only when a new material
+choice, changed scope, stale state, ambiguity, or missing authority requires
+another decision.
+
 Before admitting a finding to current plan scope, classify its parent-relative
 value and express that assessment through the existing disposition and
 response-class fields:
