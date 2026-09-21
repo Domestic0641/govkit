@@ -1,15 +1,9 @@
 # External Governed Work Packet
 
-## <Concise descriptive result title>
-
-Return this entire document as the complete final response for owner-operated
-external advisory work under the
-[shared procedure](../../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
-Replace the guidance and placeholders with the actual result. Keep the packet
-as unfenced Markdown with no introduction, trailing commentary, Governance
-footer, or extraction instruction. Keep the workflow result in its native
-form; do not turn this packet into a generic task, roadmap, plan, or finding
-schema.
+Use this Markdown packet to return owner-operated external advisory work under
+the [shared procedure](../../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+Keep the workflow result in its native form; do not turn this packet into a
+generic task, roadmap, plan, or finding schema.
 
 ## Provenance
 
@@ -42,9 +36,13 @@ schema.
 Provide the substantive result as free-form Markdown shaped by the named skill
 and the assigned work.
 
+When useful, include free-form receiving-agent realization: identify the native
+artifacts or correction surfaces and provide the settled substance needed to
+materialize them faithfully. Name any host-only checks and their dependent
+consequences proportionately. Do not populate irrelevant artifact categories
+or create a universal field inventory.
+
 Before returning, re-read the shared procedure and the named skill's applicable
 work. Correct omitted assigned work, excess role or authority claims, unclear
 completed-versus-local work, missing material evidence or limitations, and
 missing checkpoint or skill identity.
-
-— End of External Governed Work Packet —

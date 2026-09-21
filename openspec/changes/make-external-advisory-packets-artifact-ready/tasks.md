@@ -1,45 +1,45 @@
 ## 1. Remove the rejected presentation-only delivery
 
-- [ ] 1.1 Compare delivery `950bad9cd84f949e0904af6674623a726e491120` with the stable corrected plan and identify source changes in Operations, the packet template, and Getting Started that exist solely for the save-verbatim Markdown presentation outcome.
-- [ ] 1.2 Reverse rejected presentation-only behavior at the content level before layering corrected behavior; retain a piece only when a corrected requirement independently requires it, preserve historical records and evidence, and verify that no Git history rewrite or overbroad rollback occurred.
+- [x] 1.1 Compare delivery `950bad9cd84f949e0904af6674623a726e491120` with the stable corrected plan and identify source changes in Operations, the packet template, and Getting Started that exist solely for the save-verbatim Markdown presentation outcome.
+- [x] 1.2 Reverse rejected presentation-only behavior at the content level before layering corrected behavior; retain a piece only when a corrected requirement independently requires it, preserve historical records and evidence, and verify that no Git history rewrite or overbroad rollback occurred.
 
 ## 2. Establish shared host-validation and realization fidelity
 
-- [ ] 2.1 Update Operations with the host-validation boundary so externally supportable reasoning is completed externally and local work is limited to observable applicability and genuinely unavailable/current host facts.
-- [ ] 2.2 Extend completed-prior-work behavior to applicable artifact/correction realization, distinguish mechanical host adaptation from substantive redesign, and preserve existing authority, no-repeat, source-retention, and no-new-system boundaries.
-- [ ] 2.3 Add affected-only contradiction handling and proportionate dependency/consequence guidance for consequential host-only checks.
+- [x] 2.1 Update Operations with the host-validation boundary so externally supportable reasoning is completed externally and local work is limited to observable applicability and genuinely unavailable/current host facts.
+- [x] 2.2 Extend completed-prior-work behavior to applicable artifact/correction realization, distinguish mechanical host adaptation from substantive redesign, and preserve existing authority, no-repeat, source-retention, and no-new-system boundaries.
+- [x] 2.3 Add affected-only contradiction handling and proportionate dependency/consequence guidance for consequential host-only checks.
 
 ## 3. Make the packet realization-friendly without creating a schema
 
-- [ ] 3.1 Add a small free-form receiving-agent realization prompt to `.openspec-kit/docs/templates/external-governed-work-packet.md` while preserving provenance, responsibility, evidence, limitation, and workflow-result structure.
-- [ ] 3.2 Verify that the template and shared rules require no universal artifact fields, registry, parser, store, filename protocol, machine ingestion, completeness matrix, semantic diff, fidelity score, transcript, or model-specific policy.
+- [x] 3.1 Add a small free-form receiving-agent realization prompt to `.openspec-kit/docs/templates/external-governed-work-packet.md` while preserving provenance, responsibility, evidence, limitation, and workflow-result structure.
+- [x] 3.2 Verify that the template and shared rules require no universal artifact fields, registry, parser, store, filename protocol, machine ingestion, completeness matrix, semantic diff, fidelity score, transcript, or model-specific policy.
 
 ## 4. Make Change Initiate artifact-ready
 
-- [ ] 4.1 Update `.agents/skills/osgk-change-initiate/SKILL.md` with the thin local consequence for detailed external proposal, design, delta, task, evidence, documentation, and support realization while retaining local admission, comparison, writes, validation, checkpoint, and handoff duties.
-- [ ] 4.2 Implement the complete `change-initiation` delta and verify that current OpenSpec mechanics can be adapted locally without reopening unaffected advisory substance.
+- [x] 4.1 Update `.agents/skills/osgk-change-initiate/SKILL.md` with the thin local consequence for detailed external proposal, design, delta, task, evidence, documentation, and support realization while retaining local admission, comparison, writes, validation, checkpoint, and handoff duties.
+- [x] 4.2 Implement the complete `change-initiation` delta and verify that current OpenSpec mechanics can be adapted locally without reopening unaffected advisory substance.
 
 ## 5. Make external Stage 1 findings correction- and remediation-ready
 
-- [ ] 5.1 Update Review & Response with the common proportionate correction/remediation-realization rule, including affected and preserved surfaces, evidence consequences, and host-validation dependencies.
-- [ ] 5.2 Update Plan Review with its thin correction-ready consequence and Change Review with its thin remediation-ready consequence, without duplicating the common method or transferring Stage 2 authority.
-- [ ] 5.3 Implement the complete `governed-review`, `plan-review`, and `change-review` deltas and verify the implementation/plan/evidence/complexity/roadmap distinction remains advisory until Stage 2.
+- [x] 5.1 Update Review & Response with the common proportionate correction/remediation-realization rule, including affected and preserved surfaces, evidence consequences, and host-validation dependencies.
+- [x] 5.2 Update Plan Review with its thin correction-ready consequence and Change Review with its thin remediation-ready consequence, without duplicating the common method or transferring Stage 2 authority.
+- [x] 5.3 Implement the complete `governed-review`, `plan-review`, and `change-review` deltas and verify the implementation/plan/evidence/complexity/roadmap distinction remains advisory until Stage 2.
 
 ## 6. Strengthen Improvement Capture and Roadmap Develop coherently
 
-- [ ] 6.1 Update Improvement Capture for substantively complete external candidate proposal development while preserving approval before any complete final canonical improvement packet is reproduced or written.
-- [ ] 6.2 Update Roadmap Develop for faithful external strategy and review realization without redesigning roadmap governance.
-- [ ] 6.3 Implement the complete `improvement-reporting` and `roadmap-development` deltas.
+- [x] 6.1 Update Improvement Capture for substantively complete external candidate proposal development while preserving approval before any complete final canonical improvement packet is reproduced or written.
+- [x] 6.2 Update Roadmap Develop for faithful external strategy and review realization without redesigning roadmap governance.
+- [x] 6.3 Implement the complete `improvement-reporting` and `roadmap-development` deltas.
 
 ## 7. Documentation and distribution
 
-- [ ] 7.1 Update owner-facing guidance only if current instructions would otherwise fail to explain the external-advisor/receiving-agent division; preserve canonical ownership and add no documentation hierarchy.
-- [ ] 7.2 Use current distribution machinery for actually affected sources, manufacture no mirrors, and apply the same-context rewrite only to materially revised durable guidance.
+- [x] 7.1 Update owner-facing guidance only if current instructions would otherwise fail to explain the external-advisor/receiving-agent division; preserve canonical ownership and add no documentation hierarchy.
+- [x] 7.2 Use current distribution machinery for actually affected sources, manufacture no mirrors, and apply the same-context rewrite only to materially revised durable guidance.
 
 ## 8. Evidence and real-use proof
 
-- [ ] 8.1 Run structured OpenSpec diagnostics, direct accepted-spec and archive-applicability comparisons for all seven modified requirements, strict validation, and `git diff --check`.
-- [ ] 8.2 Run only existing repository checks whose documented triggers match actual changed surfaces; add no prose-presence test and require no full-suite run without a named invalidated shared assumption.
-- [ ] 8.3 Prepare delivery evidence for later Change Review inspection that maps the implemented common owners and workflow-local consumers, identifies the applicable external realization and preserved boundaries, and records the absence of schema, registry, orchestration, storage, or model-policy overbuild. Do not perform or record Change Review itself.
-- [ ] 8.4 Prepare Human Acceptance 1 using one real external Change Initiate journey: detailed native-artifact realization is consumed after bounded local checks, settled architecture and decomposition survive canonical materialization, mechanical differences are adapted without reinterpretation, and unchanged owner decisions are not requested again. Include an affected-only host difference if one arises naturally; do not build synthetic machinery to force one.
-- [ ] 8.5 Reconcile task status, evidence, historical proof limitations, the retained corrected advisory source, and the delivered files; preserve `950bad9c` and its records as rejected-outcome history and do not reuse its void Human Acceptance.
+- [x] 8.1 Run structured OpenSpec diagnostics, direct accepted-spec and archive-applicability comparisons for all seven modified requirements, strict validation, and `git diff --check`.
+- [x] 8.2 Run only existing repository checks whose documented triggers match actual changed surfaces; add no prose-presence test and require no full-suite run without a named invalidated shared assumption.
+- [x] 8.3 Prepare delivery evidence for later Change Review inspection that maps the implemented common owners and workflow-local consumers, identifies the applicable external realization and preserved boundaries, and records the absence of schema, registry, orchestration, storage, or model-policy overbuild. Do not perform or record Change Review itself.
+- [x] 8.4 Prepare Human Acceptance 1 using one real external Change Initiate journey: detailed native-artifact realization is consumed after bounded local checks, settled architecture and decomposition survive canonical materialization, mechanical differences are adapted without reinterpretation, and unchanged owner decisions are not requested again. Include an affected-only host difference if one arises naturally; do not build synthetic machinery to force one.
+- [x] 8.5 Reconcile task status, evidence, historical proof limitations, the retained corrected advisory source, and the delivered files; preserve `950bad9c` and its records as rejected-outcome history and do not reuse its void Human Acceptance.

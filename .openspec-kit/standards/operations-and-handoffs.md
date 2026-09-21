@@ -336,22 +336,6 @@ The brief handoff content:
 - asks it to return the
   [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
 
-The external agent's complete final response is the packet itself: one
-self-contained, unfenced Markdown document beginning with
-`# External Governed Work Packet` and ending with
-`— End of External Governed Work Packet —`. A concise descriptive result title
-follows the stable packet heading. Do not add an introduction, trailing
-commentary, Governance footer, code fence, or instruction to extract only part
-of the response. Higher-priority runtime instructions may require transient
-progress updates before the final response; those updates are not part of the
-packet.
-
-This response boundary makes the packet directly preservable, but does not
-make it canonical or retained and grants no authority. It creates no filename
-convention, universal store, registry, automatic import, typed field model, or
-mandatory-retention rule. The presiding workflow still applies the observable
-admissibility, current-gap, source-preservation, and authority checks below.
-
 ### Classify direction and publish the outbound checkpoint
 
 Before preparing or consuming a packet, determine the direction from the
@@ -453,6 +437,32 @@ generated artifacts, test capability, and project configuration. Do not expose
 private state to make the external view complete. If these checks agree, treat
 the applicable external reasoning as completed prior work. Do not repeat it
 merely because another agent performed it.
+
+An external agent completes each material conclusion that owner direction, the
+inspected checkpoint, accepted specifications, Governance Kit standards,
+repository-visible evidence, and proportionate available external evidence can
+support. It does not leave architecture, alternatives, scope, requirements,
+tasks, evidence, corrections, or other supportable reasoning for the receiving
+agent merely because that agent owns local writes. Local work is limited to
+observable applicability and facts that are genuinely unavailable externally
+or current only on the host.
+
+For a consequential host-only check, state proportionately the unknown fact,
+why it is unavailable, the conclusion that depends on it, the expected result
+when supportable, what remains settled if that result is confirmed, and exactly
+what dependent material reopens if it is contradicted. The local check is a gap
+check, not a second semantic review.
+
+After applicability and current/local gap checks succeed, treat applicable
+artifact or correction realization as completed prior substantive work. The
+receiving agent may adapt host-established mechanics such as current schema
+paths, supported syntax, direct accepted-spec operation classification, code
+locations, command names, test invocation, and required formatting. It may not
+use translation to simplify away, broaden, replace, re-decompose, or reinterpret
+settled design, requirement, task, evidence, correction, or rationale. A
+substantive contradiction reopens only dependent material; unaffected advisory
+work remains settled. A new consequential choice returns through the owning
+workflow.
 
 Reopen only the affected conclusion when there is a concrete mismatch: wrong
 workflow, target, repository, or checkpoint; relevant drift; unavailable

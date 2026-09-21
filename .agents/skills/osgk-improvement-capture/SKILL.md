@@ -23,6 +23,13 @@ on a new opportunity with no existing artifact. The presiding governed agent
 retains repository qualification, privacy, fidelity, final same-context
 responsibility, approval, writes, validation, checkpointing, and remote-effect
 decisions.
+External work may develop a substantively complete candidate proposal,
+including the problem, evidence, alternatives, recommendation, likely value,
+boundaries, ownership, roadmap relationship, risks, and revisit conditions.
+It must not reproduce or write the complete proposed final canonical packet
+before capture approval. After approval, the presiding agent faithfully
+materializes applicable substance subject to current privacy, fidelity, and
+host-gap checks.
 Before Capture reports durable incorporation of returned external work
 complete, it must record the source-preservation result required by Operations
 in its existing packet or support-material decision. Without that result,

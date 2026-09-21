@@ -173,3 +173,105 @@ OpenSpec change, followed by an effectively-new Plan Review. The correction
 must restore the original substantive external-advisory objective before
 replanning; this review checkpoint grants no planning or implementation
 authority.
+
+## Corrected Delivery Evidence
+
+This section records the replacement delivery. The earlier sections remain
+historical evidence for rejected checkpoint `950bad9c`; they do not prove this
+corrected outcome, and their save-verbatim Human Acceptance remains void.
+
+### Automated Evidence 1: Corrected deltas are structurally and archivally valid
+
+**Result: passed.** OpenSpec 1.8.0 reported seven `MODIFIED` requirements.
+Direct accepted-spec comparison matched each requirement to its current owner
+and preserved every accepted scenario while adding the planned scenarios:
+
+- `governed-work`: 16 accepted scenarios preserved; 5 added;
+- `change-initiation`: 3 preserved; 3 added;
+- `governed-review`: 4 preserved; 1 added;
+- `plan-review`: 2 preserved; 1 added;
+- `change-review`: 2 preserved; 2 added;
+- `improvement-reporting`: 3 preserved; 2 added; and
+- `roadmap-development`: 4 preserved; 2 added.
+
+`openspec show make-external-advisory-packets-artifact-ready --json
+--deltas-only`, strict validation, and `git diff --check` passed. `skip_specs`
+remains absent because accepted behavior changes.
+
+### Automated Evidence 2: Triggered repository checks
+
+**Result: passed.** Documentation ownership and link
+changes triggered `documentation-target-review`; distributable skill and Kit
+payload changes triggered `distribution-boundary` and `osgk-release-bundle`.
+All 16 checks passed from clean pre-amend execution working commit `cac96d2a`.
+The later amendment changes only this evidence record and task status, so it
+does not invalidate the tested documentation or distributable payload. The earlier
+pre-checkpoint run passed 15 checks and stopped only at
+`release-source-dirty`, the release builder's intended cleanliness guard. The
+clean-checkpoint rerun resolved that sequencing condition. No other documented
+trigger or named invalidated shared assumption requires the full suite, and no
+prose-presence test was added.
+
+### Direct delivery inspection
+
+Operations now owns the host-validation boundary, consequential host-check
+dependencies, faithful realization, mechanical adaptation, affected-only
+reopening, and the existing authority and source-retention limits. Review &
+Response owns the common correction/remediation-realization rule and preserves
+Stage 2 authority. Change Initiate, Plan Review, Change Review, Improvement
+Capture, and Roadmap Develop contain only their workflow-local consequence.
+
+The packet template remains free-form and adds a small optional receiving-agent
+realization prompt. Getting Started no longer promises a save-verbatim response
+artifact. The rejected descriptive-title, delimiter, wrapper, fencing, and
+verbatim-save behavior was removed from current source without reverting or
+rewriting Git history. Distribution requires no mirror: all changed Kit and
+custom-skill sources already fall within `.openspec-kit/distribution.txt`.
+
+No universal artifact fields, registry, parser, importer, store, filename
+protocol, machine-ingestion contract, completeness matrix, semantic-diff
+mechanism, fidelity score, transcript archive, orchestration layer, or
+model-specific policy was introduced.
+
+Same-context rewrite covered the materially revised Operations rule, Review &
+Response rule, packet prompt, five workflow consequences, and this corrected
+evidence. The text was simplified around each reader's action while preserving
+host-gap conditions, affected-only reopening, authority, source retention,
+approval, Stage 2, and lifecycle boundaries. Required identifiers and
+historical evidence were substantially retained for precision. No unresolved
+meaning required Change Update.
+
+### Human Acceptance 1: Detailed external reasoning survives realization
+
+**Prepared; pending Change Review prerequisite verification and owner
+judgment.** The real external Change Initiate journey for this change supplies
+the observation venue. The complete corrected external source remains at
+`external-advisory.md`, bound to project-context checkpoint `69125e98`. Its
+host-validation architecture, common-owner/thin-consumer decomposition,
+workflow-specific realization, non-goals, rationale, evidence intent, and
+source-retention boundary were materialized into the corrected proposal,
+design, seven deltas, and 22 delivery tasks, then independently stabilized by
+Plan Review.
+
+Local checks confirmed OpenSpec 1.8.0, schema-reported artifact paths, seven
+`MODIFIED` accepted-spec operations, current repository ownership, and the
+standalone roadmap relationship. Those checks required mechanical adaptation
+and validation, not reinterpretation of the settled architecture or
+decomposition. No natural host-only contradiction arose, so no synthetic
+difference or permanent fake change was created. Previously recorded owner
+decisions were preserved rather than requested again.
+
+Change Review must first verify the corrected automated evidence and delivery
+checkpoint. The owner can then judge whether this real journey preserved the
+external reasoning through canonical materialization. Acceptance is not
+inferred here.
+
+### Corrected delivery reconciliation
+
+Current source implements the corrected outcome across two shared owners, five
+thin workflow consumers, and the free-form packet template. Owner-facing
+Getting Started required only removal of the rejected presentation promise; no
+new guide or hierarchy was needed. `950bad9c`, its findings, and its evidence
+remain intact as rejected-outcome history. The retained corrected advisory
+source remains noncanonical support. The change is standalone and has no
+roadmap effect.

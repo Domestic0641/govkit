@@ -58,6 +58,17 @@ rigor, Stage 2, records, corrections, acceptance, checkpointing, and authority
 remain with the owning review. Reopen a packet conclusion only for a concrete
 reason named by the shared procedure and only to the affected extent.
 
+When inspectable evidence supports it, external Stage 1 findings may include
+proportionate correction or remediation realization. A material finding names
+the defect and affected surface. As applicable, it also identifies the intended
+correction or remediation, affected and preserved requirements, scenarios,
+tasks, implementation or documentation surfaces, evidence to repeat or
+preserve, host-validation dependencies, and a useful replacement shape. Do not
+manufacture irrelevant categories. This realization remains advisory: Stage 2
+alone dispositions the finding, determines authority and route, and decides
+whether the result affects implementation, the stable plan, evidence,
+complexity, or roadmap meaning.
+
 The common procedure is:
 
 1. **Preflight — scope the review:** verify the target-specific baseline,

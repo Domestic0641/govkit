@@ -33,6 +33,13 @@ description: Research, author, maintain, and internally review one strategic roa
   qualification, protected-meaning and mutation admission, Authoring and
   review-record writes, Stage 2, validation, checkpointing, lifecycle effects,
   and later routing.
+  External work may develop detailed objective meaning, item structure,
+  sequence, dependencies, boundaries, next usable states, and review-correction
+  language through the shared host-validation boundary. Materialize applicable
+  strategy faithfully, adapt only qualified host mechanics, and reopen only
+  material affected by a contradictory current fact. This does not redesign
+  roadmap governance or transfer protected-meaning, write, Stage 2, or
+  lifecycle authority.
   Before Roadmap Develop reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing review or support-material decision. Without that

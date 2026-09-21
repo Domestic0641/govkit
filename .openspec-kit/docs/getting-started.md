@@ -53,14 +53,11 @@ governed-agent handoff or automatic push. If a request could mean either
 outbound assignment or inbound continuation, the owner is asked to choose
 before either packet operation begins.
 
-In either route, the external agent's complete final response is the completed
-[External Governed Work Packet](templates/external-governed-work-packet.md),
-without wrapper prose or a code fence. You can save that response verbatim as
-a Markdown file. The external agent self-checks the packet first. Saving it
-does not make it canonical or require permanent retention: the presiding
-governed agent still checks its observable procedure basis, current and local
-gaps, authority, and proportional source-preservation result before continuing
-without repeating reasoning that still applies.
+In either route, return the completed
+[External Governed Work Packet](templates/external-governed-work-packet.md).
+The external agent self-checks the packet first. The presiding governed agent
+then checks its observable procedure basis plus current and local gaps and
+continues the governed workflow without repeating reasoning that still applies.
 If the reviewed repository state itself cannot be made reachable through one
 unambiguous safe destination, or push or verification fails, no outbound
 handoff is returned. Other publication or snapshot routes still require their
