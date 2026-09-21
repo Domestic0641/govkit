@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { execSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import {
   classifyPrimaryWorkspaces, evaluateGitPlacement, parseWorkspaceInventory, provisionWorkspace, reconcileProvisioning,
@@ -32,7 +36,22 @@ test('checkout-branch command binds repository, branch, slug and title', () => {
 test('manual commands are exact on Linux and Windows', () => {
   const args = workspaceCreateArgs({ projectId: 'p 1', repository: '/repo with space', branch: 'change/x', slug: 'x', title: 'change/x' });
   assert.match(renderManualCommand({ launcher: { executable: '/usr/bin/paseo', invocation: 'direct' }, args, platform: 'linux' }), /^'\/usr\/bin\/paseo' 'workspace'/u);
-  assert.match(renderManualCommand({ launcher: { executable: 'C:\\npm\\paseo.cmd', invocation: 'cmd' }, args, platform: 'win32' }), /cmd\.exe.*paseo\.cmd.*checkout-branch/iu);
+  assert.equal(
+    renderManualCommand({ launcher: { executable: 'C:\\npm\\paseo.cmd', invocation: 'cmd' }, args: ['--version'], platform: 'win32' }),
+    `"${process.env.ComSpec ?? 'cmd.exe'}" /d /s /v:off /c ""C:\\npm\\paseo.cmd" "--version""`,
+  );
+});
+
+test('rendered Windows cmd command executes a harmless version request natively', { skip: process.platform !== 'win32' }, () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk paseo command '));
+  const launcherPath = join(directory, 'paseo.cmd');
+  try {
+    writeFileSync(launcherPath, '@echo off\r\nif "%~1"=="--version" (echo 0.8.0& exit /b 0)\r\nexit /b 2\r\n');
+    const command = renderManualCommand({ launcher: { executable: launcherPath, invocation: 'cmd' }, args: ['--version'], platform: 'win32' });
+    assert.equal(execSync(command, { encoding: 'utf8' }).trim(), '0.8.0');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('generic placement refuses primary, wrong and ambiguous worktrees but ignores dirt', () => {

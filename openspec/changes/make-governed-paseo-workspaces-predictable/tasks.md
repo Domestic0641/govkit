@@ -109,14 +109,14 @@
 ## 11. Run real supported host/provider journeys
 
 - [ ] 11.1 Windows + Codex.
-- [ ] 11.2 Windows + Pi.
-  - Handoff prepared; task remains pending until the exact published checkpoint is exercised on an installed Windows Pi journey and its evidence is returned.
+- [x] 11.2 Windows + Pi.
+  - Installed Windows Pi 0.84.4 observed the exact governed workspace, branch, title, and pinned checkpoint; the corrected successor also passed harmless native CMD execution with Paseo CLI 0.8.0.
 - [x] 11.3 Linux + Codex.
 - [ ] 11.4 Linux + Pi.
 - [ ] 11.5 Verify mobile Paseo visibility/opening of `default` and `change/<name>`.
 - [x] 11.6 Record limitations precisely; do not promote one host observation into universal proof.
 - [ ] 11.7 Exercise the manual fallback on at least one supported Windows journey and one supported Linux journey without provider orchestration or Git repair.
-  - Windows Pi handoff includes the Windows half; neither platform result is claimed by prompt preparation.
+  - The Windows Pi half is complete through one separately authorized native Node-to-CMD create and corrected harmless command execution. The Linux half remains pending, so the combined task remains incomplete.
 
 ## 12. Perform bounded historical migration only after the new behavior passes
 

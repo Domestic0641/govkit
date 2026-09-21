@@ -80,6 +80,63 @@ cleanup, archive, retry after ambiguity, provider orchestration, or remote
 effect. The final prompt binds the published commit after push so the durable
 record does not guess a future checkpoint.
 
+### Windows Pi installed observation and command correction
+
+On the pinned published checkpoint
+`7c5f08c4cb4f9ff68a20d0c1ef11fcf7c0eff0b9`, a separately authorized
+native Node-to-CMD public `checkout-branch` create had already succeeded once.
+Independent Git and public Paseo inventory checks found workspace
+`wks_961a35d4a3df965f`, title
+`change/make-governed-paseo-workspaces-predictable`, at the exact canonical
+branch, worktree, and checkpoint. This continuation made no create call and did
+not treat shell `cd` as transfer into a new Pi session. Installed versions were
+Pi 0.84.4 and Paseo CLI 0.8.0.
+
+At the pinned checkpoint, the helper's rendered harmless `--version` command
+failed natively with `The filename, directory name, or volume label syntax is
+incorrect.` Direct Node-to-CMD invocation of the same `.cmd` launcher
+succeeded. The manual renderer had escaped the complete CMD `/c` command as if
+it were one argument, which produced invalid CMD syntax. A separate Git Bash
+attempt converted CMD switches; that result does not show a Paseo failure.
+
+The corrected renderer keeps each executable/argument token quoted but wraps
+the assembled `/c` command once, producing the sanitized shape:
+
+```text
+"C:\Windows\System32\cmd.exe" /d /s /v:off /c ""C:\…\paseo.cmd" "--version""
+```
+
+Native execution of the corrected command returned `0.8.0`, status 0, and no
+stderr. A Windows-only regression test creates a temporary `.cmd` launcher in
+a path containing spaces, renders the same harmless `--version` request, runs
+the rendered command through native CMD, and requires the expected version.
+At the corrected checkpoint, the workspace suite passed 10/10, including this
+native execution path, and distribution passed 2/2. A broad preflight run
+passed its first 26 cases before the runner was externally aborted; the four
+cases that had not run then passed 4/4 separately. The pinned checkpoint still
+has its earlier complete 30/30 result. Corrected-checkpoint evidence is the
+26-case partial run plus the separate 4/4 run, not a claimed single 30-test
+run.
+
+Task 11.2 is complete from this bounded installed Windows Pi observation. The
+Windows half of task 11.7 is also complete, but task 11.7 remains pending until
+a supported Linux manual-fallback journey is observed. No provider was
+orchestrated, no branch/worktree was created or repaired in this continuation,
+no workspace was archived, and no ref was deleted. The observation proves
+Windows Pi placement and corrected native manual-command execution only for
+this installed Windows host, Pi 0.84.4, Paseo CLI 0.8.0, and the named
+workspace/checkpoints; it does not prove mobile, Linux Pi, Windows Codex, or
+cross-version behavior.
+
+Automatic bounded Change Review inspected the renderer, the exact-output test,
+the native temporary-launcher test, and this evidence against the approved
+manual-fallback contract. It found no material defect or plan contradiction.
+The correction changes only CMD serialization, preserves one-shot provisioning
+and all authority boundaries, and directly covers the observed failure. The
+focused workspace, split preflight, distribution, strict OpenSpec validation,
+and diff checks support the correction within the stated Windows-host limits.
+Human Acceptance remains unclaimed.
+
 ## Documentation target reconciliation
 
 The canonical harness guide was materially simplified from admission,

@@ -99,7 +99,7 @@ export function renderManualCommand({ launcher, args, platform = process.platfor
   if (!launcher?.executable) throw new Error('A validated Paseo launcher is required');
   const quote = platform === 'win32' ? quoteWindows : quotePosix;
   const command = [launcher.executable, ...args].map(quote).join(' ');
-  return launcher.invocation === 'cmd' ? `${quote(process.env.ComSpec ?? 'cmd.exe')} /d /s /v:off /c ${quote(command)}` : command;
+  return launcher.invocation === 'cmd' ? `${quote(process.env.ComSpec ?? 'cmd.exe')} /d /s /v:off /c "${command}"` : command;
 }
 
 export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, branch, checkpoint, attempted = false } = {}) {
