@@ -30,15 +30,15 @@ The adopted improvement packet is archived intact with this plan. Its evidence, 
 
 ### Use the existing Paseo helper as the source transition
 
-For first-change preparation, extend `paseo-workspace.mjs` with an exact already-qualified base input (flag spelling may follow local conventions). The helper verifies repository and canonical branch identity, prepares the ref if needed, and then calls its existing provisioning behavior. It consumes authority and exact base selection from Change Initiate; it does not choose a roadmap, dependency, base, publication target, provider, model, or lifecycle action.
+For first-change preparation, use the helper's existing required `--checkpoint` as the expected pre-scaffold branch tip. The helper verifies repository and canonical branch identity, prepares the ref if needed only under `--apply`, and then calls its existing provisioning behavior. It consumes authority and exact checkpoint selection from Change Initiate; it does not choose a roadmap, dependency, base, publication target, provider, model, or lifecycle action. Do not add a second helper-level base identity unless implementation inspection proves it necessary; if one is retained, require it to equal `--checkpoint` in this source-preparation state and fail closed on disagreement.
 
 This is preferred over a new `change-initiate-transition` CLI because the current helper already owns the mutation/read-only seam and all difficult platform provisioning behavior. A second executable would duplicate orchestration and state naming without adding a necessary boundary.
 
 ### Prepare the branch atomically and without a worktree
 
-When `refs/heads/change/<name>` is absent, use an expected-absence atomic ref update equivalent to `git update-ref <ref> <base> <zero-old-value>`. Verify the supplied base and repository first. Do not switch the primary checkout, call `git worktree add`, create a suffix branch, or force-move an existing ref.
+When `refs/heads/change/<name>` is absent and the helper was invoked with `--apply`, use an expected-absence atomic ref update equivalent to `git update-ref <ref> <checkpoint> <zero-old-value>`. Verify the supplied checkpoint and repository first. Without `--apply`, the helper never creates or moves a ref. Do not switch the primary checkout, call `git worktree add`, create a suffix branch, or force-move an existing ref.
 
-An already-existing ref is eligible only for bounded recovery when it exactly matches the expected still-unscaffolded state. A different tip, unexpected occupancy, scaffold, or ambiguous workspace ownership stops. This preserves recoverability without turning the helper into a repair engine.
+An already-existing ref is eligible only when its tip equals `--checkpoint` and worktree/workspace occupancy reconciles to the exact expected state. A different tip, a competing worktree, or ambiguous workspace/worktree ownership stops. An exact ready Paseo workspace is reused. Bootstrap admission already proves the target identity was unused at the qualified base, so the helper does not become OpenSpec-aware or inspect scaffold state. This preserves bounded recovery without turning the helper into a repair engine.
 
 ### Treat every provisioning result as terminal in the source session
 
@@ -58,7 +58,7 @@ After both destination checks pass, invoke `openspec new change <name> --schema 
 
 ### Use the complete final response as the session-transfer mechanism
 
-The source final response is one `Governed Change Initiate Continuation` envelope containing exact workflow/repository/change/branch/base/checkpoint/workspace identity, lifecycle position, destination steps, and—when material—the full applicable External Governed Work Packet. It has no introduction, trailing commentary, Governance footer, or instruction to extract only part of the response. Runtime-required transient progress may precede it but is not part of the final transfer.
+The source final response is one `Governed Change Initiate Continuation` envelope containing exact workflow/repository/change/branch/base/checkpoint/workspace identity, lifecycle position, destination steps, and—when material—the full applicable External Governed Work Packet. A narrow canonical Governance presentation exception makes that envelope the whole final response: it has no introduction, trailing commentary, Governance footer, or instruction to extract only part of the response. The exception changes presentation only; it omits no qualification, transfers no authority, and does not authorize destination mutation before the destination's own checks. All nonqualifying Change Initiate responses retain the ordinary Governance footer, and the existing outbound External Advisory exception remains unchanged. Runtime-required transient progress may precede the final transfer.
 
 This directly matches the required iOS owner journey and avoids a file, registry, transport service, or pre-scaffold commit. If an unusually large packet cannot fit the receiving harness, the workflow stops and uses an already-approved, verified destination-accessible support locator rather than silently truncating it or inventing infrastructure.
 
@@ -76,24 +76,25 @@ An agent with shell authority can still ignore the supported lifecycle and run l
 
 ## Risks / Trade-offs
 
-- **[Atomic branch preparation expands the helper's mutation scope]** → Keep it limited to an exact canonical ref, caller-supplied qualified base, expected-absence update, and exact recovery checks; retain all authority decisions in Change Initiate.
+- **[Atomic branch preparation expands the helper's mutation scope]** → Keep it limited to an exact canonical ref, caller-supplied qualified checkpoint, `--apply` as the sole mutation gate, expected-absence update, and exact tip/occupancy recovery checks; retain all authority decisions in Change Initiate.
 - **[A whole response can be large]** → Preserve the complete packet by default because it is required planning input; if actual transport limits intervene, stop and use an existing verified support boundary rather than summarize silently.
 - **[Structured output can become a new state framework]** → Reuse current result fields and add only a genuinely missing machine-consumed fact required for the handoff.
-- **[Tests could overclaim universal compliance]** → Test the supported helper/workflow boundary and explicitly retain arbitrary direct-command bypass as a limitation.
-- **[Existing platform evidence could be duplicated expensively]** → Reuse accepted provisioning evidence from `make-governed-paseo-workspaces-predictable`; repeat platform/provider journeys only if new code is platform-specific or current behavior contradicts that evidence.
+- **[Tests could overclaim universal compliance]** → Automate deterministic helper/workflow seams, inspect canonical agent instructions in Change Review, and use bounded real-use observation for whole-response behavior; do not build a response-compliance harness or treat prose searches as behavioral proof.
+- **[Existing platform evidence could be duplicated expensively]** → Reuse accepted launcher, fallback, reconciliation, ambiguity, placement, platform/provider, and iOS evidence from `make-governed-paseo-workspaces-predictable`. Its real automatic `paseo-workspace.mjs --apply` creation result was explicitly inconclusive, so require one installed Linux automatic-helper source-transition smoke while repeating no unaffected matrix arm.
 - **[Documentation can duplicate canonical algorithms]** → Keep executable mechanics with the helper and workflow sequencing with Change Initiate; other standards receive narrow ownership clarifications and links.
 
 ## Documentation Plan
 
 | Audience / need | Canonical owner | Planned treatment | Verification |
 | --- | --- | --- | --- |
-| Change Initiate agents need the exact supported transition | `.agents/skills/osgk-change-initiate/SKILL.md` | Replace the Paseo command-by-command sequence with bootstrap → existing helper → whole-response stop → destination verification → scaffold; preserve the native route. | Structural and scenario integration tests |
+| Change Initiate agents need the exact supported transition | `.agents/skills/osgk-change-initiate/SKILL.md` | Replace the Paseo command-by-command sequence with bootstrap → existing helper → whole-response stop → destination verification → scaffold; preserve the native route. | Executable-boundary tests, independent instruction review, and bounded real-use observation |
+| All governed agents need one authoritative presentation rule | `.openspec-kit/GOVERNANCE.md` and the canonical managed `AGENTS.md` source/projection | Add the narrow terminal `Governed Change Initiate Continuation` exception alongside the existing External Advisory exception; keep ordinary footers unchanged. | Documentation relationship, link, and distribution verification plus independent consumer review |
 | Harness maintainers need the initiation-specific boundary | `.openspec-kit/standards/harness-workspaces.md` | Add a short Change Initiate-specific subsection linking to the existing helper while preserving general provisioning ownership. | Documentation/consumer check |
-| External advisory producers and consumers need pre-incorporation continuity | `.openspec-kit/standards/external-advisory.md` | Clarify narrowly that a session boundary before durable incorporation carries the complete applicable packet or one verified destination-accessible locator; source conversation context is never presumed to transfer. | Focused contract test |
-| Git-operation readers need the lifecycle narrowing | `.openspec-kit/standards/operations-and-handoffs.md` | Clarify that generic workspace mechanics do not authorize bypass of a lifecycle-selected harness transition. | Focused consumer test |
+| External advisory producers and consumers need pre-incorporation continuity | `.openspec-kit/standards/external-advisory.md` | Clarify narrowly that a session boundary before durable incorporation carries the complete applicable packet or one verified destination-accessible locator; source conversation context is never presumed to transfer. | Independent consumer review and bounded real-use observation |
+| Git-operation readers need the lifecycle narrowing and presentation precedence | `.openspec-kit/standards/operations-and-handoffs.md` | Clarify that generic workspace mechanics do not authorize bypass of a lifecycle-selected harness transition and make its generic footer instruction defer to Governance's qualified whole-response exceptions. | Focused documentation/consumer review |
 | Maintainers need the owner journey | `.openspec-kit/docs/governed-git-lineage.md` | Show `default → helper provision → whole-response handoff → open/paste → verify → scaffold`. | Documentation check |
 | OpenSpec preflight maintainers | `.openspec-kit/docs/openspec-integration.md` | Update only if needed to clarify source bootstrap and destination ordering; retain Paseo-independent generic preflight. | Diff review |
-| Root kernel and later lifecycle skills | Existing canonical owners | No change unless implementation inspection proves a direct contradiction. | Search/diff |
+| Later lifecycle skills | Existing canonical owners | No change; the new presentation exception is limited to the terminal Paseo-hosted Change Initiate continuation. | Search/diff and consumer review |
 
 ## Migration Plan
 

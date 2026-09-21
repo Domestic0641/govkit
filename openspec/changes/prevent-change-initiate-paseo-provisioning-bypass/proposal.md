@@ -9,7 +9,7 @@ This standalone change adopts the owner-confirmed improvement packet `prevent-ch
 ## What Changes
 
 - Make the existing `.openspec-kit/bin/paseo-workspace.mjs` operation the executable Paseo-hosted Change Initiate transition instead of introducing another CLI.
-- Extend that helper only as needed to atomically establish `change/<name>` at an exact already-qualified base when absent, leaving the primary checkout on default and never creating a plain Git worktree directly.
+- Extend that helper only as needed to atomically establish `change/<name>` at the exact already-qualified `--checkpoint` when absent and `--apply` is present, leaving the primary checkout on default and never creating a plain Git worktree directly. The same invocation without `--apply` remains read-only.
 - Reuse the helper's current exact-branch provisioning, title/isolation verification, one-shot creation, ambiguity reconciliation, and exact manual fallback.
 - Require every source provisioning result—verified, manual, unresolved, or conflicting—to end the producing session before scaffold or protected planning writes.
 - In the fresh destination session, require both read-only verification through the same helper and ordinary generic Git placement before the supported scaffold may run; a correct plain Git worktree alone is insufficient for this lifecycle transition.
@@ -38,7 +38,7 @@ The trusted planning base is `f7fa425edcf944a435a512d867264cbcec7bc605` on `chan
 
 ### Automated Evidence 1: Source transition owns branch preparation and provisioning
 
-In a repository-shaped disposable fixture, prove the existing helper receives the qualified base, atomically creates only the canonical branch ref, leaves primary `HEAD` unchanged, never calls `git worktree add`, composes the current Paseo provisioning path, creates no scaffold, and returns the exact terminal handoff state.
+In repository-shaped disposable fixtures on Windows and Linux when those hosts are available, prove the existing helper uses the qualified `--checkpoint`, atomically creates only the canonical branch ref under `--apply`, leaves primary `HEAD` unchanged, never calls `git worktree add`, composes the current Paseo provisioning path, creates no scaffold, and returns the exact terminal handoff state. Prove that the identical invocation without `--apply` performs no ref mutation.
 
 ### Automated Evidence 2: The observed plain-Git-worktree bypass is rejected
 
@@ -50,19 +50,23 @@ With one exact Paseo workspace record, prove read-only helper verification plus 
 
 ### Automated Evidence 4: Recovery and manual fallback preserve the boundary
 
-Reuse existing provisioning evidence and prove only the Change Initiate composition: eligible manual fallback, unresolved automatic/manual outcomes, and conflicts all stop the source; verified owner-run provisioning returns through the same destination gate; no second create attempt is introduced.
+Delegate unchanged launcher, manual-fallback, reconciliation, ambiguity, placement, and platform/provider claims to the still-applicable evidence from `make-governed-paseo-workspaces-predictable`. Focus new automation on the Change Initiate composition and prove that eligible manual fallback, unresolved automatic/manual outcomes, and conflicts stop the source without a second create attempt.
 
-### Automated Evidence 5: Whole-response advisory continuity is complete
+### Automated Evidence 5: Native and later lifecycle routes remain unchanged
 
-Using a representative artifact-ready packet, prove the source produces exactly one final continuation response containing exact identity and the full packet without silent summarization, introduction, or trailing footer; the destination recognizes prior inbound work and makes its proposal, design, specification, task, evidence, documentation, and host-validation substance available to authoring.
+Run focused structural and existing suites to prove native initiation and post-scaffold placement remain Paseo-independent; later lifecycle skills acquire no new transition dependency; and no admission type, registry, marker, provider gate, transient-file protocol, packet store, or generalized runtime is introduced. Use exact-text checks only for machine-consumed fields and generated or synchronized templates, not as proof of agent conduct.
 
-### Automated Evidence 6: Missing required advisory input fails closed
+### Review and Real-use Evidence 1: Whole-response advisory continuity is complete
 
-Prove a missing, truncated, inaccessible, or inconsistent required packet prevents proposal/specification/design/task authoring without redispatch or reconstruction, even though destination Git/workspace facts may still be inspected and reported.
+Independent Change Review will inspect whether the delivered canonical instructions prescribe one complete continuation with exact identity and the full packet, without silent summarization or excluded surrounding material. One bounded real source-to-destination observation will demonstrate that the packet crosses the session boundary and materially informs first-plan authoring.
 
-### Automated Evidence 7: Native and later lifecycle routes remain unchanged
+### Review and Real-use Evidence 2: Missing required advisory input fails closed
 
-Run focused structural and existing suites to prove native initiation and post-scaffold placement remain Paseo-independent; later lifecycle skills acquire no new transition dependency; and no admission type, registry, marker, provider gate, transient-file protocol, packet store, or generalized runtime is introduced.
+One bounded continuation attempt, or another existing faithful agent path, will demonstrate that a missing, truncated, inaccessible, or inconsistent required packet stops before proposal, specification, design, or task writes without redispatch or reconstruction. No response generator, parser, or agent-compliance harness will be introduced solely for this proof.
+
+### Installed Evidence 1: Automatic helper creation completes the source transition
+
+On one installed Linux Paseo host, start from an eligible primary `default` checkout with the target ref absent and run the actual supported helper path with `--apply`. Observe the canonical ref at the qualified checkpoint, unchanged primary `HEAD`, exactly one helper-triggered public Paseo create attempt, one reconciled exact workspace/worktree, and no source-side scaffold or planning writes. This closes the predecessor change's explicitly inconclusive automatic-helper result; it does not require duplicate Windows or Pi end-to-end runs unless the implementation or new evidence becomes platform- or provider-specific.
 
 ### Human Acceptance 1: One clean Paseo iOS handoff
 

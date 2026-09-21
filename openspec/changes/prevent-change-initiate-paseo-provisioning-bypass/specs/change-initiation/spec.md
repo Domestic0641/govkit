@@ -4,7 +4,7 @@
 
 Change Initiate SHALL run bootstrap-safe exact-version preflight, establish the unsuffixed `change/<change-name>` ref at the exact qualified governed base without switching the primary checkout, and, when initiation is operating through Paseo, SHALL perform branch preparation and workspace provisioning through the accepted bounded Paseo workspace operation rather than separately creating a Git worktree.
 
-For a Paseo-hosted new change, the existing Paseo workspace helper SHALL be the supported executable preparation boundary. It MAY atomically establish the canonical branch ref at an exact already-qualified base when that ref is absent, but SHALL NOT switch the primary checkout or create a plain Git worktree directly. It SHALL then create or reuse the exact Paseo workspace on that existing branch through the accepted shared provisioning behavior.
+For a Paseo-hosted new change, the existing Paseo workspace helper SHALL be the supported executable preparation boundary. During the explicitly mutating source invocation, `--apply` SHALL be the sole mutation gate and the helper MAY atomically establish an absent canonical branch ref at the exact already-qualified `--checkpoint`. Without `--apply`, including during destination verification, the helper SHALL NOT create or move a Git ref. It SHALL NOT switch the primary checkout or create a plain Git worktree directly. It SHALL then create or reuse the exact Paseo workspace on that existing branch through the accepted shared provisioning behavior. If implementation requires a distinct base input in addition to `--checkpoint`, the helper SHALL require those identities to be equal during source preparation and fail closed on disagreement.
 
 The producing Change Initiate session SHALL terminate after a verified workspace handoff, an eligible exact manual provisioning handoff, an unresolved provisioning result, or a concrete blocker. It SHALL NOT invoke the OpenSpec scaffold or begin protected planning from the producing session.
 
@@ -14,7 +14,7 @@ When those destination checks pass, the destination Change Initiate continuation
 
 When applicable external advisory work materially informs the first plan and the mandatory Paseo handoff occurs before that advisory work has been durably incorporated, the producing Change Initiate session's entire final response SHALL be one self-contained continuation packet. It SHALL contain the exact repository, change, branch, base, checkpoint, verified workspace identity, lifecycle position, destination instructions, and complete applicable External Governed Work Packet, unless one exact receiving-agent-accessible retained packet locator has already been validated.
 
-The whole-response continuation SHALL contain no introductory or trailing user-facing material outside its transfer envelope. The destination SHALL treat the attached packet as inbound prior advisory work, SHALL NOT redispatch or reconstruct it, and SHALL perform only current-host validation needed to adapt mechanics before faithfully materializing applicable advisory substance into the schema-reported proposal, design, specifications, tasks, Evidence and Acceptance Plan, Documentation Plan, and justified support material.
+The whole-response continuation SHALL use the qualified canonical Governance presentation exception for a terminal Paseo-hosted `Governed Change Initiate Continuation`. Its final response SHALL contain no introductory or trailing user-facing material, including the ordinary Governance footer, outside its transfer envelope. The exception SHALL change presentation only: it SHALL NOT omit source qualification, transfer authority, or authorize destination mutation before destination checks, and all nonqualifying Change Initiate responses SHALL retain the ordinary Governance footer. The destination SHALL treat the attached packet as inbound prior advisory work, SHALL NOT redispatch or reconstruct it, and SHALL perform only current-host validation needed to adapt mechanics before faithfully materializing applicable advisory substance into the schema-reported proposal, design, specifications, tasks, Evidence and Acceptance Plan, Documentation Plan, and justified support material.
 
 When Change Initiate knows that material external advisory work governs the first plan but the destination does not possess the complete applicable packet or a validated accessible retained locator, it SHALL stop before first-plan artifact authoring rather than recreate, summarize from memory, redispatch, or silently redesign the missing work.
 
@@ -33,6 +33,10 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 #### Scenario: Paseo-hosted source uses the existing executable boundary
 - **WHEN** a new Change Initiate run begins through Paseo in the primary `default` workspace
 - **THEN** the supported route performs bootstrap qualification, exact canonical branch-ref preparation, and shared Paseo provisioning through the existing Paseo workspace helper rather than composing a plain Git worktree manually
+
+#### Scenario: Read-only helper invocation cannot prepare the branch
+- **WHEN** the helper is invoked without `--apply`, including for destination verification, and the canonical ref is absent or disagrees
+- **THEN** it reports the state without creating or moving the ref
 
 #### Scenario: Provisioning stops for manual provider start
 - **WHEN** the exact Paseo workspace has been automatically verified
@@ -61,6 +65,10 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 #### Scenario: Whole response is the transferable continuation
 - **WHEN** the source session has reached its terminal verified workspace handoff and the owner is expected to continue through Paseo iOS or another client where partial multi-paragraph copying is impractical
 - **THEN** the final response contains only the complete Change Initiate continuation envelope, including any required attached advisory packet, with no introductory or trailing response material that the owner must exclude
+
+#### Scenario: Continuation presentation exception grants no authority
+- **WHEN** the terminal Paseo-hosted Change Initiate response qualifies for the canonical whole-response presentation exception
+- **THEN** the ordinary trailing Governance footer is omitted only from that envelope, all exact lifecycle facts remain present, and the destination gains no mutation authority before its own qualification
 
 #### Scenario: Destination consumes prior advisory work
 - **WHEN** the fresh destination session receives the whole-response continuation and attached External Governed Work Packet

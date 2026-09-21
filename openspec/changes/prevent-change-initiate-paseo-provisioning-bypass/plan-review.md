@@ -82,4 +82,28 @@ The corrected plan must retain stable sequential Automated Evidence and Human Ac
 
 The four accepted findings change protected plan meaning and therefore require explicit owner confirmation before planning artifacts may be edited. The requested sequence is one consolidated Change Update applying the accepted realization above, followed automatically by bounded Plan Review. This confirmation would authorize only the planning correction and review record/checkpoint effects. It would not authorize implementation, publication, Human Acceptance, completion, archive, external effects, or cleanup of unrelated work.
 
-**Current result:** Plan not stable; exact consolidated correction pending owner confirmation.
+**Initial Stage 2 result:** Plan not stable; exact consolidated correction pending owner confirmation.
+
+## Owner confirmation and Change Update
+
+The owner replied `approve.` to the consolidated correction and the requested Change Update → Plan Review sequence. That confirmation authorized the four planning corrections and review/checkpoint effects described above; it granted no implementation, publication, acceptance, completion, archive, external-effect, or unrelated-cleanup authority.
+
+Change Update created successor checkpoint `7ddd0f27e6c09e3748e297e7bd7d7368646e8ef2` from review checkpoint `24a9f08cc596d4a3b4ac2ec8ad171300bb1ebb05`. It changed only `proposal.md`, `design.md`, `specs/change-initiation/spec.md`, and `tasks.md`.
+
+## Bounded Plan Review return
+
+- **Coverage:** `bounded`. The correction touched only the four planned surfaces, every effect is known, and the standalone outcome, minimum architecture, exclusions, roadmap relationship, dependencies, and acceptance boundary remain unchanged.
+- **Rigor and composition:** Deep-challenge conclusions were rechecked in the presiding context without redispatch. Only the findings' affected presentation, helper permission/identity, documentation, and proof claims required renewed assessment.
+- **Review Finding 1:** Resolved. The design, delta, and tasks now require one narrow canonical Governance presentation exception, its managed projection, and Operations precedence while preserving ordinary footers, the existing External Advisory exception, qualification, and destination authority checks.
+- **Review Finding 2:** Resolved. `--apply` is now the sole ref-mutation gate, `--checkpoint` is the expected pre-scaffold tip, read-only invocation cannot mutate refs, recovery uses exact tip and occupancy, and any retained second base identity must equal the checkpoint.
+- **Review Finding 3:** Resolved. Deterministic automation is limited to executable seams. Whole-response and missing-packet behavior use independent instruction review and bounded faithful real-use observations; no response-compliance harness or prose proxy is planned.
+- **Review Finding 4:** Resolved. The plan distinguishes reusable predecessor evidence from the inconclusive automatic-helper result and requires one installed Linux `paseo-workspace.mjs --apply` source-transition smoke without rerunning unaffected platform/provider matrix arms.
+- **Nonblocking observations:** Incorporated. No freshness admission system is planned, and the evidence ledger separates deterministic checks, delegated predecessor evidence, one installed automatic-helper smoke, one bounded continuation/negative observation, and one post-review Human Acceptance journey.
+
+## Final validation and stability
+
+OpenSpec 1.8.0 reported all schema-selected artifacts complete and the existing-change action context valid. Strict validation and `git diff --check` passed. Direct archive-applicability comparison confirmed that the single `MODIFIED` requirement still preserves all nine accepted scenarios and adds only coherent mutation-mode and presentation-exception scenarios. The `skip_specs` classification remains false because accepted `change-initiation` behavior changes and the schema-reported delta remains present.
+
+The revised Documentation Plan covers the canonical Governance rule, managed entry-point projection, Operations precedence, Change Initiate procedure, harness and External Advisory consumers, owner journey, OpenSpec integration boundary, distribution synchronization, and their proportionate proof. The evidence and acceptance preview is feasible, uses the least elaborate faithful methods, and does not infer Human Acceptance.
+
+**Final result:** Stable and Apply-ready. Plan Review grants no execution authority; Change Execute requires a separately qualified owner request.
