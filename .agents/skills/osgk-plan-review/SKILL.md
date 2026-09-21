@@ -28,20 +28,11 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   footer.
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
-- The owner may use Operations'
-  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  for external Stage 1 composition. Operations owns direction classification
-  and any one-time safe publication of an outbound checkpoint; this skill does
-  not create that authority or duplicate the publication procedure. The
-  external advisory agent may perform only substantive read-only Stage 1 plan
-  assessment. Apply Review's
+- Owner-operated external Stage 1 follows the [External Advisory
+  standard](../../../.openspec-kit/standards/external-advisory.md) and Review's
   [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
-  The presiding governed agent retains Preflight applicability, current and
-  local evidence, coverage and rigor, Stage 2, records, checkpointing, routing,
-  and the stability decision.
-  Review & Response owns correction-ready finding realization; this skill
-  retains Plan Review's Preflight, Stage 2, record, routing, and stability
-  consequences without restating that shared method.
+  Plan Review retains Preflight, local evidence, Stage 2, records, routing, and
+  stability.
   Before Plan Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `plan-review.md` or its existing support-material decision.

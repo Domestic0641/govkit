@@ -1,7 +1,7 @@
 # External Governed Work Packet
 
-Use this Markdown packet to return owner-operated external advisory work under
-the [shared procedure](../../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+Use this Markdown packet to return work under the [External Advisory
+standard](../../standards/external-advisory.md).
 Keep the workflow result in its native form; do not turn this packet into a
 generic task, roadmap, plan, or finding schema.
 
@@ -19,7 +19,7 @@ copy-pastable Markdown code block with minimal surrounding text.
 
 ## Procedure basis
 
-- **Shared external-advisory procedure:**
+- **External Advisory standard:**
 - **Governed skill:**
 - **Eligible work performed:**
 

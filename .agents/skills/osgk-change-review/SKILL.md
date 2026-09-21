@@ -32,20 +32,11 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   footer.
 - Read the complete plan, stable Plan Review, roadmap trace, tasks, delivery,
   findings, evidence, history, dependencies, overlap, and delivery scope packet.
-- The owner may use Operations'
-  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  for external Stage 1 composition. Operations owns direction classification
-  and any one-time safe publication of an outbound checkpoint; this skill does
-  not create that authority or duplicate the publication procedure. The
-  external advisory agent may perform only substantive read-only Stage 1
-  delivery assessment. Apply Review's
+- Owner-operated external Stage 1 follows the [External Advisory
+  standard](../../../.openspec-kit/standards/external-advisory.md) and Review's
   [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
-  The presiding governed agent retains Preflight applicability, current local
-  and runtime evidence, coverage and rigor, Stage 2, records, acceptance,
-  correction routing, checkpointing, and all governed effects.
-  Review & Response owns remediation-ready finding realization; this skill
-  retains Change Review's Preflight, Stage 2, record, acceptance, correction,
-  and checkpoint consequences without restating that shared method.
+  Change Review retains Preflight, local and runtime evidence, Stage 2,
+  acceptance, correction routing, records, and lifecycle authority.
   Before Change Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `findings.md`, `evidence.md`, or its existing support-material

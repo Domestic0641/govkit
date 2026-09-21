@@ -44,8 +44,8 @@ and invokes the eligible review there; that session does not redispatch Stage 1.
 ### Compose owner-operated external Stage 1 work
 
 For Roadmap Develop Review, Plan Review, or Change Review, a human entry may
-bring applicable Stage 1 work completed through Operations'
-[external-advisory procedure](operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+bring applicable Stage 1 work completed through the [External Advisory
+standard](external-advisory.md).
 Preflight verifies the packet's workflow, target, repository, checkpoint,
 scope, evidence, limitations, and current applicability, reusing the existing
 frozen and contained read-only inputs where they apply.

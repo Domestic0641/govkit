@@ -290,239 +290,9 @@ records whose directories are already missing: run `git worktree prune --dry-run
 first and mutate only under exact cleanup authority. Pruning never replaces
 worktree removal or branch deletion.
 
-## Reuse owner-operated external advisory work
+## External advisory work
 
-An owner may ask an external advisory agent to perform the
-read-only thinking owned by Improvement Capture, Roadmap Develop, Change
-Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow is
-eligible under this procedure. The named skill remains the workflow owner, and
-the presiding governed agent retains its local duties and every authority or
-mutation decision.
-
-The owner may start with the presiding governed agent or directly with the
-external advisory agent.
-
-### Select the route and prepare an outbound assignment
-
-For governed-agent-first work, the presiding governed agent performs only the
-current or local qualification needed to prepare an accurate assignment. After
-successful publication and verification, its final response is the brief
-handoff, with no introduction, trailing commentary, Governance status, or
-instruction to extract part of the response. Transient progress updates may
-precede that final response only when higher-priority runtime instructions
-require them; they do not become part of the transferable handoff. Use this
-exact outer structure so the external agent can tell what belongs to its
-assignment:
-
-```markdown
-# External Governed Advisory Handoff
-
-This entire response is the assignment for the external advisory agent. It
-permits only read-only advisory work and grants no lifecycle, mutation,
-acceptance, or publication authority.
-
-<brief handoff content>
-
-— End of External Governed Advisory Handoff —
-```
-
-The brief handoff content:
-
-- names the workflow, target, repository, and exact externally inspectable Git
-  checkpoint;
-- tells the external agent to read root `AGENTS.md`, this section, the named
-  `osgk-*` skill, and the sources that skill requires for the assigned work;
-- asks it to perform only the skill's eligible read-only work, discuss needed
-  clarifications or confirmations with the owner, make no repository change or
-  unavailable local effect, and claim no lifecycle or mutation authority; and
-- asks it to return the
-  [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
-
-### Classify direction and publish the outbound checkpoint
-
-Before preparing or consuming a packet, determine the direction from the
-owner's request and supplied material:
-
-- An explicit request to send, assign, or hand work to an external agent is
-  outbound.
-- A supplied External Governed Work Packet together with a request to
-  continue is inbound.
-- If the wording or material supports both readings, ask the owner to choose
-  outbound or inbound. Produce or consume neither packet type until the
-  direction is clear.
-
-An explicit route does not need a redundant direction confirmation. For a
-governed-agent-first outbound route, a clear, qualified owner Direction to
-produce the handoff authorizes exactly one safe, non-force publication attempt
-needed to expose the exact checkpoint. The workflow consumes that authority;
-it does not create it. Do not retry after a failed or ambiguous attempt
-without renewed qualification. Inbound continuation does not publish the
-packet or the inbound work.
-
-Immediately before returning an outbound handoff, perform this sequence:
-
-1. Capture the exact committed checkpoint that the handoff will name. A dirty
-   worktree, uncommitted content, or prompt text is never included in the
-   publication.
-2. Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
-   to the attached branch. A detached, conflicting, absent, or ambiguous
-   destination stops before handoff production.
-3. Inspect the committed reachability that the update would expose. Fetch the
-   selected remote when the topology permits it, enumerate commits not yet
-   reachable from its mapped heads, and reject unintended, sensitive, or
-   otherwise unsafe committed history. A clean worktree is not evidence that
-   the proposed reachability is safe.
-4. Require a safe non-force update. If the remote branch exists, verify that
-   its current ref is an ancestor of the exact checkpoint with
-   `git merge-base --is-ancestor`; if it does not exist, treat creation as a
-   new branch and verify the destination remains unambiguous. Do not merge,
-   rewrite history, or use force semantics.
-5. Push the exact checkpoint to the same named remote branch with ordinary
-   `git push` semantics. Authentication failure, push failure, or an unsafe
-   result stops before the handoff is composed.
-6. Verify the remote ref independently with `git ls-remote` and compare its
-   resolved object ID with the exact checkpoint. A missing, changed, or
-   unverifiable result stops before the handoff is returned.
-
-Only after all six steps succeed may the brief handoff identify the externally
-usable repository, remote ref, and exact checkpoint. This bounded authority
-does not authorize a force push, tag, merge, pull request, release, prompt
-publication, unrelated branch update, inbound publication, or any later
-external effect. Deleting a remote ref would be a separate destructive effect
-and cannot retract objects already fetched by another party.
-
-Do not restate the skill in the handoff. The outbound prompt is transport, not
-governed state: do not write, version, publish, lock, or clean it up. When an
-actual review target is not externally visible, use an existing authorized
-repository publication or frozen-snapshot route; this procedure creates no
-special publication route for the prompt.
-
-### Perform and return external advisory work
-
-For external-agent-first work, the owner may begin without a presiding
-governed-agent session.
-The external advisory agent identifies the repository and exact Git checkpoint it
-actually inspects, reads root `AGENTS.md`, follows its link here, and reads the
-named `osgk-*` skill and the sources required for its assigned work. It performs
-only eligible read-only work, discusses needed clarification or confirmation
-with the owner, makes no repository change or unavailable local effect, claims
-no lifecycle or mutation authority, and returns the packet. Improvement
-Capture, Roadmap Develop, and Change Initiate may begin from a proposed target
-that does not yet exist as a repository artifact; the packet binds the result
-to the project-context checkpoint and proposed target for later local routing.
-
-Before returning, the external advisory agent re-reads this section and the named
-skill's applicable work. It corrects omitted assigned work, excess role or
-authority claims, unclear completed-versus-local work, missing material
-evidence or limitations, and missing checkpoint or skill identity. This is a
-producer self-check, not another reviewer or evaluation framework.
-
-One requested External Governed Work Packet returns as ordinary Markdown, not
-in the whole-response outbound handoff envelope. When an assignment explicitly
-requests several independent packets, each may be returned in a separate
-copy-pastable Markdown code block with minimal surrounding text. This is a
-transport choice, not a packet schema.
-
-### Qualify returned work and validate the host
-
-When the owner returns the packet and directs continuation, the presiding
-governed agent checks its
-repository, target or proposed target, exact checkpoint, eligible workflow,
-shared procedure and governed-skill basis, eligible work performed,
-workflow-specific result, completed and remaining work, evidence, assumptions,
-decisions, required local checks, authority boundaries, and limitations. Judge
-these observable facts; do not try to prove hidden reasoning or rerun the
-workflow merely to test compliance. The packet is advice, not approval,
-acceptance, lifecycle state, or mutation authority. An owner decision recorded
-in it may be reused only when Governance accepts its source and scope and the
-owner's continuation direction covers the same unchanged decision.
-
-If external-first work proposes the wrong eligible workflow, qualify the
-current route locally, correct only the affected routing or content, and
-preserve reusable analysis. The external recommendation does not establish the
-authoritative lifecycle route.
-
-Check current local facts only where they can materially change the result:
-relevant HEAD, branch or worktree identity, dirt, local commits, tool and
-harness versions, platform or runtime constraints, dependencies, private or
-generated artifacts, test capability, and project configuration. Do not expose
-private state to make the external view complete. If these checks agree, treat
-the applicable external reasoning as completed prior work. Do not repeat it
-merely because another agent performed it.
-
-When behavior or compatibility can materially change the result, use the least
-elaborate faithful fact, command, smoke invocation, integration exercise,
-generated-artifact load, runtime observation, or visual observation. Host
-validation is not limited to static repository facts.
-
-### Adopt validated substance without redesign
-
-An external advisory agent completes each material conclusion that owner direction, the
-inspected checkpoint, accepted specifications, Governance Kit standards,
-repository-visible evidence, and proportionate available external evidence can
-support. It does not leave architecture, alternatives, scope, requirements,
-tasks, evidence, corrections, or other supportable reasoning for the receiving
-agent merely because that agent owns local writes. Local work is limited to
-observable applicability and facts that are genuinely unavailable externally
-or current only on the host.
-
-For a consequential host-only check, state proportionately the unknown fact,
-why it is unavailable, the conclusion that depends on it, the expected result
-when supportable, what remains settled if that result is confirmed, and exactly
-what dependent material reopens if it is contradicted. The local check is a gap
-check, not a second semantic review.
-
-After applicability and current/local gap checks succeed, treat applicable
-artifact or correction realization as completed prior substantive work. The
-receiving agent may adapt host-established mechanics such as current schema
-paths, supported syntax, direct accepted-spec operation classification, code
-locations, command names, test invocation, and required formatting. It may not
-use translation to simplify away, broaden, replace, re-decompose, or reinterpret
-settled design, requirement, task, evidence, correction, or rationale. A
-substantive contradiction reopens only dependent material; unaffected advisory
-work remains settled. A new consequential choice returns through the owning
-workflow.
-
-Validated realization remains a write-time source alongside confirmed
-protected meaning, host-validation results, and explicit governed divergences.
-A concise confirmation or workflow summary does not replace the detailed
-realization. Actual writers use all four inputs together.
-
-Reopen only the affected conclusion when there is a concrete mismatch: wrong
-workflow, target, repository, or checkpoint; relevant drift; unavailable
-required evidence; conflicting current evidence; material local or
-environmental evidence; a missing required result; an improper authority
-claim; or a materially incomplete or contradictory packet.
-Preserve the packet's unaffected work. A determination that the governing
-workflow requires to be independent or local remains local.
-
-### Preserve the source proportionately
-
-When external work is incorporated into a durable governed result, preserve
-its material conclusions, reasons, credible alternatives and trade-offs,
-boundaries, deferrals, limitations, applicable owner decisions, and revisit
-conditions to the extent needed for the current decision and reasonably
-foreseeable reuse. Simplify and summarize freely when meaning survives. Do not
-silently change or discard material source reasoning merely because the owning
-artifact should be concise. When current facts, Governance, or an owner
-decision changes an external conclusion, preserve useful unaffected reasoning
-and make the material divergence visible.
-
-Put every current constraint in its normal canonical owner. Separately, before
-finishing durable incorporation, decide proportionately whether those owning
-records preserve the packet's useful source reasoning. If they do, the normal
-records are sufficient and no separate packet needs to be retained. If
-substantial original reasoning would otherwise be expensive to reconstruct,
-or would make the canonical artifact difficult to use if included there,
-preserve the complete curated External Governed Work Packet as a linked,
-attributed, checkpoint-bound, noncanonical source in an existing support or
-reference boundary appropriate to the workflow. Record one of these two
-results in the workflow's existing record or support-material decision, and
-include the packet locator in a retention result. The consuming workflow
-remains incomplete and must not report durable incorporation complete until
-that result is recorded. Do not create a universal packet store, registry,
-completeness matrix, semantic-diff process, fidelity score, transcript archive,
-or raw chain-of-thought record.
+External advisory semantics are owned by [External advisory work](external-advisory.md). Operations owns the generic checkpoint, publication, exact-state transfer, and recovery mechanics that external advisory and other agent handoffs reuse.
 
 ## Use structured OpenSpec diagnostics
 
@@ -708,15 +478,66 @@ include unrelated dirt. Do not commit failed validation, unsafe partial state,
 or inseparable overlap unless the owning lifecycle explicitly requires an
 evidence-only recovery record.
 
-## Hand off exact state
+## Hand off exact state between agents or environments
+
+Use the smallest transfer that gives the receiving agent or environment the
+exact governed state it needs. A handoff does not itself authorize publication
+or the next lifecycle action.
+
+### Choose how the receiving agent can access the state
+
+#### Supported same-environment or session transfer
+
+Use [Harness Workspaces](harness-workspaces.md) for supported session or
+workspace transfer. Do not publish remotely merely because another agent is
+taking over.
+
+#### Shared local repository or workspace
+
+Hand off the exact repository, worktree, branch, checkpoint, cleanliness,
+lifecycle state, and next governed action. Use the calling workflow's required
+checkpoint when durable state is needed.
+
+#### Different machine or environment without access
+
+Only when separately authorized, publish the exact committed checkpoint so the
+receiving environment can inspect it. Publication authority comes from the
+calling workflow or owner. The need for a handoff does not itself authorize
+publication.
+
+### Make a committed checkpoint remotely inspectable
+
+The calling workflow supplies the authority and explains why publication is
+required. This procedure supplies only the mechanics:
+
+1. Identify the exact committed checkpoint. Never publish dirt, uncommitted
+   content, or transient prompt text.
+2. Use [Resolve one publishing destination](#resolve-one-publishing-destination)
+   to select one valid remote and same-named branch.
+3. Inspect all committed history the update would newly make reachable and
+   reject unintended or sensitive history.
+4. Require safe non-force ancestry. If the remote ref exists, verify that it
+   is an ancestor of the checkpoint. If it does not exist, verify that creation
+   remains unambiguous.
+5. Publish the exact checkpoint with explicit ordinary push semantics.
+6. Independently verify the resulting remote object ID and require it to equal
+   the checkpoint.
+
+Stop on an absent or ambiguous destination, unsafe ancestry, unintended
+history, authentication or push failure, or an unverifiable result. Do not
+force, retry automatically, merge, tag, open a pull request, publish a prompt,
+or update another ref unless separately authorized.
+
+### Report the handoff
 
 Report:
 
 - phase, lifecycle gate, target, and roadmap relationship;
 - completed result and project-owned files changed;
 - artifacts and visible support records;
-- validation, real-use evidence, review/acceptance status, and limitations;
-- checkpoint and unrelated dirt; and
+- validation, real-use evidence, review or acceptance status, and limitations;
+- repository, worktree, branch, checkpoint, cleanliness, and unrelated dirt;
+  and
 - exactly one recommended next governed action plus required owner permission.
 
 End with the Governance footer. A handoff reports the current frame; it does

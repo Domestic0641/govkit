@@ -562,3 +562,43 @@ Plan Review, acceptance, publication, or roadmap mutation.
   Plan Review -> Change Execute remediation -> originating Change Review. This
   approval grants no acceptance, completion, archive, integration,
   publication, or roadmap authority.
+
+### Canonical-ownership remediation review
+
+- **Preflight:** Automatic bounded return from clean Execute checkpoint
+  `3348c74029293f49cd1cc5be724c9d0556b1b9a7` in the admitted Paseo
+  workspace. OpenSpec 1.8.0 is healthy, planning is complete, and all 41 tasks
+  are done.
+- **Conformity:** External Advisory now owns advisory semantics. Operations owns
+  generic checkpoint, publication, exact-state transfer, and recovery
+  mechanics. Harness Workspaces retains harness-specific placement and Review
+  & Response retains external Stage 1 and Stage 2 composition. Planning &
+  Exploration, Change Update, and the five eligible workflows are thin
+  consumers with their exact local consequences.
+- **Documentation:** Purpose precedes procedure, lifecycle order is explicit,
+  the canonical actor name is consistent, and owner guidance distinguishes
+  governed-agent-first, external-advisory-agent-first, and inbound continuation
+  without duplicating Git mechanics. The managed block, packet template, kit
+  overview, and references point to the new owner.
+- **Minimum sufficiency:** Delivery adds one standard and removes the long
+  semantic section and repeated wrappers. It adds no registry, route state,
+  schema, database, controller, orchestration system, phase, session
+  abstraction, model logic, or duplicate publication algorithm.
+- **Accepted behavior and proof:** All seven `MODIFIED` deltas preserve their
+  accepted scenarios; strict validation passes. The 16 triggered documentation,
+  distribution, and release checks pass from the clean delivery checkpoint,
+  and `git diff --check` passes.
+- **Disposition:** No new correction is required. Automated Evidence 1 and 2
+  are supported within their tested conditions. Human Acceptance 1 remains
+  pending and is not inferred from documentation or structural checks.
+- **Roadmap effect:** None.
+
+### Current Change Review result
+
+The corrected delivery is technically review-stable but not acceptance-ready.
+The remaining gate is the existing Human Acceptance 1: one genuine
+owner-authorized external Change Initiate journey, or another cheaper faithful
+venue approved by Change Review Stage 2, must show that detailed advisory
+realization survives host validation, confirmation, and canonical writing
+without repeated unchanged decisions. No acceptance, completion, archive,
+integration, or publication action is authorized.

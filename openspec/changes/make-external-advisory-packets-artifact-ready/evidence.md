@@ -600,3 +600,65 @@ faithful renewed journey shows that Stage 2 presents the practical disposition,
 records an unambiguous owner decision against the internal finding, proceeds
 without repeating that unchanged decision, and still stops for a genuinely
 distinct retained gate.
+## External Advisory ownership remediation evidence
+
+- **Delivered architecture:** `.openspec-kit/standards/external-advisory.md`
+  owns the advisory lifecycle. Operations retains a short pointer and a generic
+  exact-state handoff for supported transfer, shared local state, separately
+  authorized publication, and recovery. Harness Workspaces and Review &
+  Response retain their specialist responsibilities.
+- **Consumer reduction:** The five eligible workflow skills now link External
+  Advisory and state only local duties; Change Update retains one prior-work
+  consequence. Operations and those five wrappers remove 298 lines while
+  adding 86, before counting the focused new standard. The combined result
+  removes duplicated wrapper and Operations prose while preserving one
+  complete semantic owner.
+- **Accepted specifications:** `openspec show --json --deltas-only` reports
+  seven `MODIFIED` requirements. Direct comparison preserved all accepted
+  scenarios; strict OpenSpec validation passes. The `governed-work` delta
+  assigns semantic ownership to External Advisory and generic transfer and
+  publication mechanics to Operations. `governed-review` retains Stage 1 and
+  Stage 2 composition.
+- **Same-context rewrite reconciliation:** The new standard, generic Operations
+  handoff, Getting Started route, root and managed guidance, kit overview,
+  packet template, Planning bridge, Review link, and six skill consumers were
+  each rewritten for their actual reader. Shared explanation moved to the
+  canonical owner; consumers were materially simplified; precise transport,
+  authority, actor-name, validation, and lifecycle boundaries were retained
+  because they are decision-bearing.
+- **Triggered checks before checkpoint:** `documentation-target-review` and
+  `distribution-boundary` pass. The release-bundle group passes 12 of 13 cases;
+  its built-bundle case stops with the expected `release-source-dirty`
+  precondition while execution is uncommitted. Re-run that case from the clean
+  execution checkpoint. `git diff --check` and strict OpenSpec validation pass.
+- **Limitations:** Human Acceptance 1 remains pending. These checks establish
+  structure, distribution, and contract consistency, not the owner-visible
+  real-use journey.
+
+From clean execution checkpoint `d0188d16f6657d01e7160cb5f5364e402a342463`,
+all 13 release-bundle tests passed. This evidence-only amendment changes no
+distributable source exercised by that run.
+
+## External Advisory ownership Change Review verification
+
+Change Review inspected all 18 delivered paths against the stable corrected
+plan and confirmed the planned owner-consumer relationships. The new standard
+contains the advisory lifecycle and preserves the outbound Passio Mobile
+envelope, ordinary single-packet return, explicit multi-packet transport,
+state and behavior validation, faithful adoption, and proportional source
+preservation. Operations contains only the advisory pointer plus reusable
+exact-state transfer and remote-publication mechanics. No old anchor remains in
+current distributable guidance.
+
+OpenSpec reports every planning artifact complete and all 41 tasks done.
+`openspec validate make-external-advisory-packets-artifact-ready --strict` and
+`git diff --check` pass. From the clean delivery checkpoint, the combined
+`documentation-target-review`, `distribution-boundary`, and
+`osgk-release-bundle` run passes all 16 cases. The accepted-spec comparison
+continues to report seven complete `MODIFIED` requirements with accepted
+scenarios preserved.
+
+These observations support Automated Evidence 1 and 2 under their recorded
+conditions. They do not establish Human Acceptance 1. No genuine post-delivery
+external Change Initiate journey occurred during this remediation, and no
+synthetic permanent venue was created.

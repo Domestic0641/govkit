@@ -37,9 +37,9 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   approved delivery to `osgk-change-execute`, delivered work to
   `osgk-change-review`, and reviewed explicitly accepted work to
   `osgk-change-complete`.
-- External agents follow [Operations](.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  and its five named skills; Operations also owns direction classification and
-  any bounded pre-response publication of an outbound checkpoint.
+- External advisory agents follow [External advisory
+  work](.openspec-kit/standards/external-advisory.md) and its five named skills.
+  Operations owns generic exact-state transfer and publication mechanics.
 - Before governed OpenSpec mutation, run the exact-version preflight in the
   [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md).
   Generated `openspec-*` workflows are project-owned; custom `osgk-*` workflows

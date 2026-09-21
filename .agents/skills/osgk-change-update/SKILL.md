@@ -31,7 +31,7 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
   overlap, and qualified correction packet, including its source review and
   ultimate return route.
 - When Stage 2 accepts externally supplied correction realization, consume it
-  as prior work under Operations and Review & Response. Adapt only current
+  as prior work under External Advisory and Review & Response. Adapt only current
   OpenSpec mechanics, confirmed meaning, host results, and explicit Stage 2
   divergences; do not silently redesign accepted realization.
 
