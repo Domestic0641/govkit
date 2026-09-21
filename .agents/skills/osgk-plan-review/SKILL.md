@@ -38,10 +38,11 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   The presiding governed agent retains Preflight applicability, current and
   local evidence, coverage and rigor, Stage 2, records, checkpointing, routing,
   and the stability decision.
-  Supported external findings may be correction-ready under Review's common
-  rule: identify the defect and affected correction surface, then supply only
-  the applicable correction shape, preserved content, evidence consequences,
-  and remaining host checks. Stage 2 retains disposition and authority.
+  Supported material external findings are correction-ready when proportionate
+  to the defect and inspectable evidence. Identify the defect and affected
+  correction surface, then supply only the applicable correction shape,
+  preserved content, evidence consequences, and remaining host checks. Stage 2
+  retains disposition and authority.
   Before Plan Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `plan-review.md` or its existing support-material decision.

@@ -36,12 +36,14 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   retains local OpenSpec admission, schema-path resolution, roadmap or
   improvement effects, protected-meaning and mutation admission, writes,
   validation, checkpointing, and the Plan Review handoff.
-  When supportable, external work may develop detailed proposal, design,
-  requirement and scenario, task, evidence, documentation, and justified
-  support realization. After current qualification, materialize applicable
-  substance faithfully into schema-reported artifacts. Adapt current OpenSpec
-  mechanics only where local diagnostics or direct accepted-spec comparison
-  require it; do not reopen unaffected architecture or decomposition.
+  When available evidence supports artifact-level realization, external work
+  develops the applicable proposal, design, requirement and scenario, task,
+  evidence, documentation, and justified support substance. State when a
+  common artifact is unnecessary rather than manufacture irrelevant work.
+  After current qualification, materialize applicable substance faithfully
+  into schema-reported artifacts. Adapt current OpenSpec mechanics only where
+  local diagnostics or direct accepted-spec comparison require it; do not
+  reopen unaffected architecture or decomposition.
   Before Change Initiate reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing plan or support-material decision. Without that

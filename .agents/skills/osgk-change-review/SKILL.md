@@ -42,12 +42,13 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   The presiding governed agent retains Preflight applicability, current local
   and runtime evidence, coverage and rigor, Stage 2, records, acceptance,
   correction routing, checkpointing, and all governed effects.
-  Supported external findings may be remediation-ready under Review's common
-  rule. Distinguish an implementation defect against an adequate plan from a
-  plan, evidence, unnecessary-complexity, or possible roadmap defect, and
-  identify only applicable affected and preserved surfaces, remediation,
-  evidence consequences, and host checks. Stage 2 retains final routing
-  authority.
+  Supported material external findings are remediation-ready when
+  proportionate to the defect and inspectable evidence. Distinguish an
+  implementation defect against an adequate plan from a plan, evidence,
+  unnecessary-complexity, or possible roadmap defect, and identify only the
+  applicable remediation surface, affected and preserved surfaces,
+  remediation, evidence consequences, and host checks. Stage 2 retains final
+  routing authority.
   Before Change Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `findings.md`, `evidence.md`, or its existing support-material

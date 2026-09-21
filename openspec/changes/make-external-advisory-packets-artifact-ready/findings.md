@@ -194,3 +194,23 @@ roadmap classification remain unchanged. Human Acceptance is not yet eligible.
 The owner must next invoke Change Execute for the three thin skill corrections
 and the evidence correction above; that correction then returns to this Change
 Review for bounded verification.
+
+### Bounded correction review
+
+- **Correction checkpoint:** `06208c0baa79b19b7709603dd972fafce803187b`,
+  with review predecessor `1f1ea1a4dd49a5216c9f9a91e32fa43813a04fdb`.
+- **Coverage:** `bounded`; the three workflow-local skill passages, corrected
+  Human Acceptance evidence, and their dependent distribution/release proof.
+- **CR-RP-S1-001 resolution:** Resolved. Each skill now preserves the stable
+  delta's conditional obligation. The common Review & Response `MAY`, Stage 2
+  authority, proportionality, and all preserved surfaces remain unchanged.
+- **CR-RP-S1-002 resolution:** Resolved as an evidence defect. The recovery
+  journey is retained only as alignment evidence, and Human Acceptance 1 is
+  explicitly pending a faithful post-delivery observation and owner judgment.
+- **Verification:** Direct delta comparison, strict OpenSpec validation,
+  `git diff --check`, and all 15 triggered distribution/release checks passed.
+  The initial dirty-source release stop was resolved by the clean working
+  checkpoint rerun and is recorded in `evidence.md`.
+- **Disposition:** The correction is stable. It introduces no new defect and
+  changes neither the plan nor the roadmap relationship. Automated evidence is
+  verified; Human Acceptance 1 is the only unresolved acceptance condition.

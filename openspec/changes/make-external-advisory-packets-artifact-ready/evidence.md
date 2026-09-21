@@ -243,15 +243,11 @@ meaning required Change Update.
 
 ### Human Acceptance 1: Detailed external reasoning survives realization
 
-**Prepared; pending Change Review prerequisite verification and owner
-judgment.** The real external Change Initiate journey for this change supplies
-the observation venue. The complete corrected external source remains at
-`external-advisory.md`, bound to project-context checkpoint `69125e98`. Its
-host-validation architecture, common-owner/thin-consumer decomposition,
-workflow-specific realization, non-goals, rationale, evidence intent, and
-source-retention boundary were materialized into the corrected proposal,
-design, seven deltas, and 22 delivery tasks, then independently stabilized by
-Plan Review.
+**Pending a faithful post-delivery observation and owner judgment.** The
+replacement-planning journey demonstrates that the corrected external source
+and canonical replacement plan are materially aligned. It predates delivery of
+the corrected external-advisory contract and followed explicit owner recovery
+instructions, so it cannot establish Human Acceptance 1.
 
 Local checks confirmed OpenSpec 1.8.0, schema-reported artifact paths, seven
 `MODIFIED` accepted-spec operations, current repository ownership, and the
@@ -261,10 +257,12 @@ decomposition. No natural host-only contradiction arose, so no synthetic
 difference or permanent fake change was created. Previously recorded owner
 decisions were preserved rather than requested again.
 
-Change Review must first verify the corrected automated evidence and delivery
-checkpoint. The owner can then judge whether this real journey preserved the
-external reasoning through canonical materialization. Acceptance is not
-inferred here.
+After Change Review verifies the corrected automated evidence and delivery,
+Human Acceptance may use the next genuine owner-authorized external Change
+Initiate journey. If waiting for such a target is disproportionate, Change
+Review Stage 2 may approve a cheaper faithful post-delivery venue consistent
+with the stable plan. Do not create permanent fake change machinery or infer
+acceptance from an external Change Review packet.
 
 ### Corrected delivery reconciliation
 
@@ -313,3 +311,37 @@ delivery returns to Change Review, prerequisite automated evidence passes, and
 the owner judges a faithful post-delivery observation. No natural host-only
 contradiction occurred, and the plan does not require synthetic machinery to
 create one.
+
+## Review correction execution
+
+CR-RP-S1-001 is corrected in the three workflow-local skill passages. Change
+Initiate now develops applicable artifact-level realization when evidence
+supports it. Plan Review and Change Review now require supported material
+findings to be correction- or remediation-ready when proportionate to the
+defect and inspectable evidence. The common Review & Response `MAY`, Stage 2
+authority, all seven deltas, and every other delivery surface remain unchanged.
+
+CR-RP-S1-002 is corrected by preserving the replacement-planning journey only
+as alignment evidence and leaving Human Acceptance 1 pending for a faithful
+post-delivery observation and explicit owner judgment.
+
+Same-context rewrite covered the three revised skill passages and the Human
+Acceptance evidence. Each was simplified while retaining the conditional
+obligation, proportionality, Stage 2 boundary, post-delivery timing, and
+pending-acceptance stop; no protected meaning was changed.
+
+Direct comparison confirmed that the corrected passages implement the stable
+`change-initiation`, `plan-review`, and `change-review` delta semantics.
+Strict OpenSpec validation and `git diff --check` passed. The changed
+distributable skill files triggered `distribution-boundary` and
+`osgk-release-bundle`; all 15 selected checks passed from clean execution
+working commit `9d8195db`. The initial uncommitted-source run passed 14 checks
+and stopped only at the release builder's expected `release-source-dirty`
+guard. Unaffected archive-applicability, documentation, and prior automated
+evidence remain valid.
+
+Bounded Change Review independently compared the correction with the stable
+deltas and Stage 2 dispositions. Both findings are resolved without changing
+protected plan meaning or the standalone roadmap classification. Automated
+Evidence 1 and 2 remain supported within their recorded conditions. Human
+Acceptance 1 remains pending and is not inferred.
