@@ -13,6 +13,12 @@ checkpoint, and optional Kit draft-PR route.
 
 Apply the [External Advisory
 standard](../../../.openspec-kit/standards/external-advisory.md) when used.
+**External advisory output:** Develop the candidate proposal substance as
+completely as the evidence warrants: the problem or opportunity, evidence,
+credible alternatives, recommendation, likely value, boundaries, likely
+ownership, roadmap relationship, risks, and revisit conditions. Do not
+reproduce the complete final canonical improvement packet before capture
+approval.
 Capture retains privacy, capture approval, writes, validation, checkpointing,
 and external-effect authority.
 Before Capture reports durable incorporation of returned external work

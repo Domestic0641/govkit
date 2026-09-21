@@ -24,6 +24,11 @@ description: Research, author, maintain, and internally review one strategic roa
   history: exact target, dependencies, risks, and current truth.
 - Apply the [External Advisory
   standard](../../../.openspec-kit/standards/external-advisory.md) when used.
+  **External advisory output:** When developing roadmap strategy, provide the
+  applicable objective meaning, proposed item structure, sequence,
+  dependencies, boundaries, next usable states, and justified support or
+  correction content. For roadmap review, use Review & Response's external
+  Stage 1 rules rather than inventing a separate roadmap-review packet method.
   Roadmap Develop retains protected meaning, writes, review, Stage 2,
   validation, checkpointing, and lifecycle authority.
   Before Roadmap Develop reports durable incorporation of returned external

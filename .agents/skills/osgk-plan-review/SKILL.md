@@ -31,6 +31,10 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 - Owner-operated external Stage 1 follows the [External Advisory
   standard](../../../.openspec-kit/standards/external-advisory.md) and Review's
   [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
+  **External advisory output:** For each supported material Stage 1 finding,
+  follow Review & Response's correction-ready rule: identify the affected
+  planning surface and provide useful correction realization when inspectable
+  evidence supports it, without claiming Stage 2 or mutation authority.
   Plan Review retains Preflight, local evidence, Stage 2, records, routing, and
   stability.
   Before Plan Review reports durable incorporation of returned external Stage

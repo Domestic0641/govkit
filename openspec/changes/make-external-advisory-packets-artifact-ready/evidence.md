@@ -662,3 +662,52 @@ These observations support Automated Evidence 1 and 2 under their recorded
 conditions. They do not establish Human Acceptance 1. No genuine post-delivery
 external Change Initiate journey occurred during this remediation, and no
 synthetic permanent venue was created.
+
+## External-first and workflow-output correction evidence
+
+At reviewed-delivery base `6bb43541f9bdfa8badcea798cc7746e2b156ef45`,
+the named branch and remote-tracking tip matched, the worktree was clean, and
+the Paseo applicability probe admitted the current workspace. Exact-version
+preflight resolved OpenSpec 1.8.0 with a healthy Doctor result; Status and
+Apply reported complete planning artifacts and 41/41 completed tasks.
+
+Direct plan comparison confirmed that the `governed-work` delta already
+requires external-first discovery through root `AGENTS.md` and the actual
+skill, while the workflow deltas already require artifact-ready,
+correction-ready, or remediation-ready realization. The correction therefore
+changes no protected plan or accepted specification.
+
+The same-context rewrite covered the new External Advisory bootstrap and all
+five workflow-local output statements. It led with each reader's action,
+removed shared explanation from the consumers, and retained exact checkpoint,
+applicability, host-validation, Stage 2, routing, mutation, and publication
+boundaries. No target remained unresolved. Direct inspection confirmed that
+the root managed block still provides the first link, the packet template
+remains a generic container, and the six changed source files contain no
+duplicated shared method or prohibited machinery.
+
+Before checkpoint, these commands passed:
+
+- `openspec validate make-external-advisory-packets-artifact-ready --strict`;
+- `node --test tests/documentation-target-review.test.mjs tests/distribution-boundary.test.mjs`
+  (3/3 cases); and
+- `git diff --check`.
+
+The release-bundle group requires a clean source checkpoint and is deferred to
+that checkpoint. These structural and validation results do not satisfy Human
+Acceptance 1 or authorize acceptance, completion, archive, integration, or
+publication.
+
+From clean Execute checkpoint `eeefe946`,
+`node --test tests/osgk-release-bundle.test.mjs` passed all 13 cases. Bounded
+Change Review then inspected the six source edits against the stable plan,
+seven unchanged deltas, current findings, and the minimum-sufficiency boundary.
+It confirmed external-first discoverability, workflow-specific output clarity,
+thin-consumer ownership, the generic packet contract, and the absence of
+duplicated methodology or prohibited machinery. Existing archive-
+applicability evidence remains valid because no plan or delta changed.
+
+The correction supports the affected automated claims within the recorded
+OpenSpec 1.8.0, repository, and test conditions. It does not supply the genuine
+external Change Initiate journey required by Human Acceptance 1, which remains
+pending.

@@ -48,10 +48,33 @@ and returns the outbound handoff after any required exact-state transfer.
 
 ### External-advisory-agent-first
 
-The owner starts directly with the external advisory agent. Improvement
-Capture, Roadmap Develop, and Change Initiate may begin from a proposed target
-that does not yet exist. The returned packet binds the work to the exact
-project-context checkpoint and proposed target.
+The owner starts directly with the external advisory agent. Begin at
+repository-root `AGENTS.md`, follow its External Advisory link, identify the
+eligible workflow named or implied by the owner's request, and read that
+workflow's `osgk-*` skill before performing the assignment. If more than one
+eligible workflow remains materially plausible, ask the owner rather than
+inventing a route:
+
+- a defect, improvement, usability issue, or capability opportunity uses
+  `osgk-improvement-capture`;
+- strategy requiring roadmap development or roadmap review uses
+  `osgk-roadmap-develop`;
+- development of the first complete plan for one change outcome uses
+  `osgk-change-initiate`;
+- read-only review of one complete plan uses `osgk-plan-review`; and
+- read-only review of one completed delivery uses `osgk-change-review`.
+
+For Improvement Capture, Roadmap Develop, or Change Initiate, a proposed
+target may not yet exist. Bind the work to the repository, exact
+project-context checkpoint actually inspected, proposed workflow, and proposed
+target or objective. Do not create a target artifact or publish repository
+state.
+
+Formal Plan Review or Change Review requires an exact externally inspectable
+checkpoint containing the review target. If the owner has not supplied one and
+it cannot be established reliably through read-only inspection, identify that
+missing prerequisite rather than relying on vague current-branch state or
+inventing a checkpoint.
 
 ### Inbound continuation
 

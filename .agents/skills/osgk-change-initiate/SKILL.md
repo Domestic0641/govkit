@@ -25,6 +25,14 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   evidence, overlap, and history.
 - Apply the [External Advisory
   standard](../../../.openspec-kit/standards/external-advisory.md) when used.
+  **External advisory output:** For a first-plan assignment, realize each
+  applicable native planning artifact rather than returning only a general
+  recommendation: the proposal, design when required, each affected
+  specification requirement and scenario, delivery tasks, Evidence and
+  Acceptance Plan, Documentation Plan, and justified support material. When
+  exact OpenSpec paths, operations, or mechanics depend on the current host,
+  provide the intended substance and required host validation rather than
+  inventing the local mechanic.
   Change Initiate retains OpenSpec admission, accepted-spec applicability,
   protected-meaning admission, writes, validation, checkpointing, and Plan
   Review handoff.

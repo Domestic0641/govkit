@@ -602,3 +602,50 @@ venue approved by Change Review Stage 2, must show that detailed advisory
 realization survives host validation, confirmation, and canonical writing
 without repeated unchanged decisions. No acceptance, completion, archive,
 integration, or publication action is authorized.
+
+## External-first and workflow-output clarification
+
+- **Source and disposition:** The owner identified two remaining delivery
+  ambiguities and directed their smallest correction. Direct comparison with
+  the stable plan and current deltas classifies both as implementation and
+  documentation defects, not protected-plan changes: external-first entry
+  already requires discovery through root `AGENTS.md`, and the named skills
+  already own workflow-native realization. The bounded correction is accepted
+  for Change Execute remediation and automatic return to this Change Review.
+- **Correction:** External Advisory now tells an external advisory agent to
+  enter through root `AGENTS.md`, select one of the five eligible workflows,
+  read its named `osgk-*` skill, and bind external-first work to the appropriate
+  exact checkpoint. Each eligible skill states only its workflow-local output
+  consequence; Change Initiate requires applicable artifact-by-artifact first-
+  plan realization, while the review skills point to Review & Response's
+  correction-ready or remediation-ready rules.
+- **Preserved architecture:** External Advisory remains the semantic owner;
+  Operations retains generic exact-state transfer and publication mechanics;
+  Review & Response retains review composition; Planning & Exploration retains
+  the protected-meaning bridge; the packet template remains generic. Host
+  validation, source preservation, thin consumers, authority boundaries, and
+  packet transport are unchanged.
+- **Minimum sufficiency and roadmap:** No route registry, artifact schema,
+  manifest, parser, importer, orchestrator, lifecycle state, model behavior,
+  accepted-spec change, owner decision, or roadmap effect was introduced.
+  Human Acceptance 1 remains pending and is not inferred from this correction.
+
+### Bounded remediation review
+
+- **Preflight:** Automatic return from clean Execute checkpoint `eeefe946` in
+  the admitted Paseo workspace. Coverage is bounded to the six source edits and
+  their dependent documentation, distribution, and release proof.
+- **Conformity:** The shared standard now makes external-first discovery and
+  checkpoint prerequisites explicit. All five skills state only their local
+  realization consequence. Change Initiate covers every applicable first-plan
+  artifact without making design or support material unconditional, and the
+  review skills defer their method to Review & Response.
+- **Architecture and scope:** No protected architecture changed. External
+  Advisory, Operations, Review & Response, and Planning & Exploration retain
+  their approved ownership. The root entry and generic packet template remain
+  sufficient and unchanged. No shared method leaked into the thin consumers,
+  and no new owner decision or roadmap effect was introduced.
+- **Disposition:** The two ambiguities are resolved with no new finding or
+  correction required. Automated Evidence 1 and 2 remain supported within the
+  newly tested conditions. Human Acceptance 1 remains pending; the delivery is
+  technically review-stable but not acceptance-ready.
