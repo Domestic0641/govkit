@@ -10,6 +10,7 @@ The smallest complete correction is to let generic Git facts govern mutation pla
 - Retain only minimal cross-platform launcher resolution: a validated explicit `PASEO_CLI`, then the normal platform `PATH`, including native Windows `.cmd` handling.
 - Create one canonical `change/<change-name>` ref at the exact governed base without switching the primary/default checkout, and never create a suffixed retry identity.
 - Provision one Paseo-owned worktree/workspace by asking the public Paseo interface to check out that exact existing branch; precheck current state, attempt creation once, and reconcile ambiguous results read-only for up to 120 seconds without blind retry.
+- When automatic provisioning is unavailable before a create attempt, or remains unresolved after bounded reconciliation, return an exact platform-appropriate manual command for the same public existing-branch checkout contract whenever supported syntax and a usable launcher form are validated. The owner may run it once only after a fresh precheck proves no exact workspace/worktree exists and no earlier create remains ambiguous; otherwise return the exact incompatibility rather than invent a command.
 - Present the primary checkout workspace as `default` and each governed change workspace as its exact branch while keeping titles separate from Git identity; late bounded migration preserves one safe canonical primary record and archives only redundant inactive records through Paseo's public lifecycle.
 - Stop provisioning before provider launch. Return the workspace, path, branch, checkpoint, owner action, and continuation prompt so the owner can open it and manually start Codex or Pi.
 - Gate governed mutation on generic repository, branch, registered-worktree, cwd, ambiguity, active-operation, checkpoint, and independently required cleanliness facts.
@@ -62,7 +63,7 @@ Prove that the canonical branch is created at the qualified base without switchi
 
 ### Automated Evidence 2: idempotent and ambiguous creation
 
-Prove exact reuse, pre-create refusal for an unexpectedly occupied branch, exactly one create attempt, read-only reconciliation after timeout or ambiguity, delayed-success recognition, unresolved-without-duplicate behavior, and no suffix retry.
+Prove exact reuse, pre-create refusal for an unexpectedly occupied branch, exactly one automatic create attempt, read-only reconciliation after timeout or ambiguity, delayed-success recognition, unresolved-without-duplicate behavior, and no suffix retry. Also prove that an unavailable or unresolved automatic path returns the exact validated manual command and expected postconditions when constructible; manual execution remains one-shot and is permitted only after a fresh duplicate-safe precheck, while unsupported syntax or launcher resolution returns an exact incompatibility.
 
 ### Automated Evidence 3: default and change workspace naming
 
@@ -78,11 +79,11 @@ Prove that improvement, upgrade, and installation residue can converge locally a
 
 ### Automated Evidence 6: supported host/provider matrix
 
-Use real installed paths for Windows + Codex, Windows + Pi, Linux + Codex, and Linux + Pi. For each, prove only the relevant seam: start from the primary/default checkout, create the canonical branch, invoke the same provisioning interface, observe the workspace in Paseo, begin an owner-selected provider session in the exact worktree, pass generic Git placement, and involve no admission subsystem. Do not repeat a complete artificial change lifecycle four times, and record host-specific limitations without universalizing them.
+Use real installed paths for Windows + Codex, Windows + Pi, Linux + Codex, and Linux + Pi. For each, prove only the relevant seam: start from the primary/default checkout, create the canonical branch, invoke the same provisioning interface automatically or through its exact manual fallback, observe the workspace in Paseo, begin an owner-selected provider session in the exact worktree, pass generic Git placement, and involve no admission subsystem. Exercise the manual fallback on at least one Windows and one Linux journey. Do not repeat a complete artificial change lifecycle four times, and record host-specific limitations without universalizing them.
 
 ### Human Acceptance 1: normal owner provisioning journey
 
-Confirm that the owner sees one primary `default` workspace; requesting a governed change produces a visible `change/<name>` workspace without branch repair; the owner opens it in mobile Paseo and starts Codex or Pi; and the agent works without admission errors or Git administration.
+Confirm that the owner sees one primary `default` workspace; requesting a governed change produces a visible `change/<name>` workspace without branch repair; when automation cannot finish, the owner receives one exact copyable command rather than Git repair instructions; the owner opens the workspace in mobile Paseo and starts Codex or Pi; and the agent works without admission errors or Git administration.
 
 ### Human Acceptance 2: cleanup remains understandable and nonblocking
 

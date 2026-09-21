@@ -57,6 +57,16 @@ Before create, provisioning reads `git worktree list --porcelain` and public wor
 
 After timeout, interruption, or another ambiguous create result, provisioning makes no second mutation call. It polls only read-only Git and public Paseo facts for a bounded maximum of 120 seconds. This window is justified by prior Linux evidence of a 60-second client timeout followed by delayed server-side success, but that observation is not treated as a universal timing fact. If the exact worktree appears, provisioning verifies it and returns success with the original limitation. Otherwise it returns unresolved. It never asks Paseo to invent a suffix identity.
 
+### Decision: unavailable or unresolved automation returns one exact manual command
+
+The manual fallback uses the same public existing-branch checkout operation, launcher rules, branch, deterministic slug, exact title, JSON output, and postcondition checks as automatic provisioning. It is not a second provisioning implementation. The returned handoff names the validated platform launcher and invocation form, repository path, exact canonical branch and checkpoint, title, slug, expected workspace/worktree facts, and the command to copy and run. If supported public syntax or a usable launcher form cannot be established, OSGK returns that exact incompatibility instead of inventing a command.
+
+If automation becomes unavailable before making a create call, the owner may run that command once after the handoff's fresh Git and public-workspace precheck still proves the branch unoccupied and the exact workspace absent. If an automatic create was attempted and remains unresolved after the 120-second read-only window, the handoff still returns the exact command for later recovery, but it marks execution ineligible until a later fresh precheck proves the prior attempt is no longer ambiguous and the exact workspace/worktree remains absent. The fallback never converts uncertainty into permission for a second create call.
+
+After the owner runs the command once, OSGK performs only the same read-only postcondition verification. Verified success returns the ordinary manual provider-start handoff. Ambiguous manual completion remains unresolved and is not retried. The owner is never asked to create, switch, rename, or repair a Git branch or worktree.
+
+This fallback does not decide governance authority, create an OSGK-owned worktree, launch a provider, persist state, watch for completion, or broaden cleanup. It exists only to let the owner invoke the public Paseo operation directly when OSGK cannot safely invoke it.
+
 ### Decision: workspace display convention
 
 Workspace title is presentation metadata, not Git identity. The primary checkout's unique active local-checkout workspace is renamed to `default`; its configured default branch remains whatever Git reports. Zero matching records are nonblocking. Multiple records mapping to the primary checkout remain distinguishable until late bounded migration. That migration preserves one uniquely canonical or uniquely active/useful record, normalizes it to `default`, and archives only redundant inactive safely releasable records through Paseo's public workspace lifecycle. It never deletes or modifies the primary Git checkout. If multiple candidates have simultaneously active/useful state and no deterministic safe choice exists, they remain retained pending one owner selection. A governed workspace is titled exactly `change/<name>`.
@@ -107,7 +117,7 @@ Ordinary Change Complete performs its OpenSpec integration/archive contract with
 1. Implement and verify the minimal cross-platform launcher and public provisioning helper.
 2. Verify exact existing-branch checkout, reuse, occupancy refusal, and one-shot ambiguity handling.
 3. Replace admission callers with generic placement and preserve independent checkpoint/cleanliness gates.
-4. Update initiation and resumption so Local stays on default and provisioning ends at a manual provider-start handoff.
+4. Update initiation and resumption so Local stays on default and provisioning ends at a manual provider-start handoff, including the exact one-shot manual command when automatic invocation is unavailable or safely recoverable after an unresolved result.
 5. Implement exact workspace titles and bounded primary-workspace normalization.
 6. Implement shared conservative producer cleanup and the smallest clear entry point.
 7. Update canonical documentation, lifecycle consumers, distribution payloads, and projections.
@@ -128,6 +138,9 @@ Source rollback is ordinary Git rollback of the delivered change. Provisioning f
 - **Windows `.cmd` launch fails under direct executable semantics** → Use native Windows shim invocation and real-path verification.
 - **Daemon is unavailable** → Provisioning returns the exact failure; unrelated safe governance remains usable.
 - **Create times out after server-side success** → Attempt once and reconcile postconditions read-only for at most 120 seconds.
+- **Automatic invocation is unavailable** → Return the exact validated platform command and permit one owner-run attempt only after the same fresh duplicate-safe precheck.
+- **No supported launcher or public syntax can be established** → Return the exact incompatibility; do not fabricate a manual command or change governance authority.
+- **Automatic creation remains unresolved** → Return the command for recovery but mark it ineligible until later read-only facts prove the earlier attempt is no longer ambiguous and no exact workspace/worktree exists.
 - **Primary workspace records are duplicated** → Keep them distinguishable, archive only inactive safely releasable duplicates through Paseo's public lifecycle, and request one owner selection if multiple records retain active/useful state.
 - **Title rename fails** → Preserve branch/worktree identity, report the presentation limitation, and do not block unrelated work.
 - **Predecessor or suffix branches are stale but still valuable** → Treat them only as late migration candidates and apply content, occupancy, and recovery checks.

@@ -14,6 +14,7 @@
 - [ ] 2.3 Implement public workspace inventory parsing needed for exact target reconciliation.
 - [ ] 2.4 Implement existing-branch workspace create with explicit title and deterministic worktree slug.
 - [ ] 2.5 Return one small structured provisioning result rather than an admission decision.
+- [ ] 2.6 Render one exact platform-appropriate manual command with launcher, repository, branch, checkpoint, slug, title, JSON request, expected postconditions, and execution eligibility.
 
 ## 3. Make provisioning idempotent
 
@@ -24,6 +25,9 @@
 - [ ] 3.5 Reconcile an ambiguous create result read-only for a bounded 120 seconds.
 - [ ] 3.6 Recognize delayed success.
 - [ ] 3.7 Return unresolved without retry when postcondition cannot be proved.
+- [ ] 3.8 Permit the manual command as the first create attempt only when automation made no call and a fresh precheck remains duplicate-safe.
+- [ ] 3.9 After an unresolved automatic attempt, keep the manual command ineligible until later read-only facts clear the ambiguity and still prove absence.
+- [ ] 3.10 Reconcile one owner-run manual attempt read-only and never retry an ambiguous result.
 
 ## 4. Implement canonical workspace naming
 
@@ -51,10 +55,11 @@
 
 - [ ] 6.1 Change Initiate creates only canonical branch ref in Local.
 - [ ] 6.2 Initiate provisions exact branch through Paseo and returns manual provider-start handoff.
-- [ ] 6.3 Fresh destination session verifies Git placement then scaffolds.
-- [ ] 6.4 Update can reuse/provision an established canonical branch when its workspace is genuinely absent.
-- [ ] 6.5 Execute/Review/Complete never automatically launch replacement agents.
-- [ ] 6.6 Preserve immutable checkpoint and publication behavior.
+- [ ] 6.3 Initiate returns the exact manual provisioning fallback when automatic invocation is unavailable or unresolved.
+- [ ] 6.4 Fresh destination session verifies Git placement then scaffolds.
+- [ ] 6.5 Update can reuse/provision an established canonical branch when its workspace is genuinely absent.
+- [ ] 6.6 Execute/Review/Complete never automatically launch replacement agents.
+- [ ] 6.7 Preserve immutable checkpoint and publication behavior.
 
 ## 7. Implement producer-owned terminal reconciliation
 
@@ -93,12 +98,13 @@
 - [ ] 10.2 Test exact checkout-branch command construction and JSON parsing.
 - [ ] 10.3 Test existing/reuse/conflict/timeout/delayed-success/unresolved paths.
 - [ ] 10.4 Test no automatic second create call.
-- [ ] 10.5 Test default and change workspace titles independently from branches.
-- [ ] 10.6 Test generic placement negative/positive cases.
-- [ ] 10.7 Test root canonicalization and bootstrap ordering.
-- [ ] 10.8 Test improvement/updater/install cleanup and expected-tip races.
-- [ ] 10.9 Test one valid squash/rebase merged-PR cleanup case and closed-unmerged refusal for each shared proof path.
-- [ ] 10.10 Confirm no ordinary tests still depend on admission result types.
+- [ ] 10.5 Test exact Windows/Linux manual command rendering, eligibility, one-shot execution, postcondition verification, ambiguous-result refusal, and exact incompatibility when no supported command can be constructed.
+- [ ] 10.6 Test default and change workspace titles independently from branches.
+- [ ] 10.7 Test generic placement negative/positive cases.
+- [ ] 10.8 Test root canonicalization and bootstrap ordering.
+- [ ] 10.9 Test improvement/updater/install cleanup and expected-tip races.
+- [ ] 10.10 Test one valid squash/rebase merged-PR cleanup case and closed-unmerged refusal for each shared proof path.
+- [ ] 10.11 Confirm no ordinary tests still depend on admission result types.
 
 ## 11. Run real supported host/provider journeys
 
@@ -108,6 +114,7 @@
 - [ ] 11.4 Linux + Pi.
 - [ ] 11.5 Verify mobile Paseo visibility/opening of `default` and `change/<name>`.
 - [ ] 11.6 Record limitations precisely; do not promote one host observation into universal proof.
+- [ ] 11.7 Exercise the manual fallback on at least one supported Windows journey and one supported Linux journey without provider orchestration or Git repair.
 
 ## 12. Perform bounded historical migration only after the new behavior passes
 

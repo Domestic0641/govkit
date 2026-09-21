@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: New-change initiation qualifies runtime then provisions the canonical branch
-Change Initiate SHALL run bootstrap-safe exact-version preflight, create the unsuffixed `change/<change-name>` ref at the exact fetched governed base without switching the primary checkout, and use the shared bounded provisioning operation to create or reuse one Paseo workspace on that exact existing branch. A qualified dependency SHALL instead supply its exact trusted prerequisite ref and checkpoint, without implicit publication. Initiation SHALL preserve the base and binding facts through the first plan and presiding Plan Review. It SHALL then return a manual handoff containing workspace id, exact title, worktree path, branch, checkpoint, owner action, and continuation prompt. It SHALL NOT launch Codex or Pi. A fresh owner-started destination session SHALL verify generic Git placement before creating the supported OpenSpec scaffold and running ordinary preflight.
+Change Initiate SHALL run bootstrap-safe exact-version preflight, create the unsuffixed `change/<change-name>` ref at the exact fetched governed base without switching the primary checkout, and use the shared bounded provisioning operation to create or reuse one Paseo workspace on that exact existing branch. A qualified dependency SHALL instead supply its exact trusted prerequisite ref and checkpoint, without implicit publication. Initiation SHALL preserve the base and binding facts through the first plan and presiding Plan Review. It SHALL then return either the verified workspace handoff or, when automatic provisioning is unavailable or unresolved, the shared exact manual-command handoff with its execution eligibility and postconditions. It SHALL NOT launch Codex or Pi. A fresh owner-started destination session SHALL verify generic Git placement before creating the supported OpenSpec scaffold and running ordinary preflight.
 
 #### Scenario: Primary checkout stays on default
 - **WHEN** initiation creates the canonical branch ref from the qualified default base
@@ -10,6 +10,10 @@ Change Initiate SHALL run bootstrap-safe exact-version preflight, create the uns
 #### Scenario: Provisioning stops for manual provider start
 - **WHEN** the exact Paseo workspace has been verified
 - **THEN** initiation returns the complete handoff and stops before provider selection or launch
+
+#### Scenario: Initiation returns the exact manual provisioning fallback
+- **WHEN** automatic provisioning is unavailable or unresolved
+- **THEN** initiation returns the shared exact platform command, eligibility, expected postconditions, owner action, and continuation prompt without asking the owner to manipulate Git or starting a provider
 
 #### Scenario: Fresh destination session scaffolds
 - **WHEN** the owner opens the returned workspace and starts Codex or Pi there
