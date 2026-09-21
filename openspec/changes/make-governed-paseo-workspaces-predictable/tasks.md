@@ -112,7 +112,8 @@
 - [x] 11.2 Windows + Pi.
   - Installed Windows Pi 0.84.4 observed the exact governed workspace, branch, title, and pinned checkpoint; the corrected successor also passed harmless native CMD execution with Paseo CLI 0.8.0.
 - [x] 11.3 Linux + Codex.
-- [ ] 11.4 Linux + Pi.
+- [x] 11.4 Linux + Pi.
+  - Pi 0.84.4 ran through Paseo 0.8.0 in the exact clean canonical worktree at `938f1f372604fb64ee631908bf60ca50442d1c9c`; the returned read-only observation and an independent presiding recheck agreed on placement, inventory, and versions, with historical startup actions explicitly unproved.
 - [ ] 11.5 Verify mobile Paseo visibility/opening of `default` and `change/<name>`.
   - The owner opened this exact Linux change workspace into Codex through the iOS Paseo app. Visibility/opening of `default` remains unobserved, so the combined task remains pending.
 - [x] 11.6 Record limitations precisely; do not promote one host observation into universal proof.

@@ -179,6 +179,27 @@ with their existing limits; no Windows Codex result is inferred. The corrected
 execution obligation retains Linux Pi, completion of the mobile `default`
 observation, and the owner-visible picker assessment.
 
+### Linux Pi installed observation
+
+The owner returned a read-only observation from Pi session
+`01a0c419-1d96-7817-8bfe-c30b353c2c1d`. Pi 0.84.4 was live through Paseo
+0.8.0 in workspace `wks_0aa04567e96c07a3`, with both the process working
+directory and `PASEO_AGENT_CWD` set to the exact governed worktree. Git showed
+the canonical `change/make-governed-paseo-workspaces-predictable` branch at
+`938f1f372604fb64ee631908bf60ca50442d1c9c`, a clean worktree, no active Git
+operation markers, and exactly one registered non-primary worktree for the
+branch. Public `paseo workspace ls --json` showed the exact unsuffixed title,
+path, worktree isolation, and workspace id.
+
+The observing Pi session made no repository, workspace, task, remote, or
+configuration change. A fresh read-only reconciliation from the presiding
+session independently confirmed the Git placement, cleanliness, inventory,
+and installed versions. These point-in-time facts prove task 11.4's installed
+Linux Pi seam. They do not prove that no Git repair, workspace creation,
+provider orchestration, or admission action occurred before observation;
+process ancestry and environment identify the live placement and
+configuration, not an immutable startup event history.
+
 ## Documentation target reconciliation
 
 The canonical harness guide was materially simplified from admission,
@@ -190,10 +211,10 @@ Governance, the managed agent block, lifecycle skills, Improvement Capture,
 and installation guidance retain only their local action and consequence.
 Commands, identifiers, safeguards, authority boundaries, and retained-history
 rules were substantially retained where precision was required. No unresolved
-meaning arose during the original delivery rewrite. The Windows Pi and Linux
-manual-fallback evidence and task-status additions were materially simplified
-to the operator action, independently observed postconditions, required proof,
-and explicit exclusions.
+meaning arose during the original delivery rewrite. The Windows Pi, Linux
+manual-fallback, iOS opening, and Linux Pi evidence and task-status additions
+were materially simplified to the operator action, independently observed
+postconditions, required proof, and explicit exclusions.
 
 ## Human Acceptance
 
