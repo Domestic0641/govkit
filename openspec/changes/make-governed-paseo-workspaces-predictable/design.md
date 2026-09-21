@@ -123,7 +123,7 @@ Ordinary Change Complete performs its OpenSpec integration/archive contract with
 7. Update canonical documentation, lifecycle consumers, distribution payloads, and projections.
 8. Run installed Windows/Linux and Codex/Pi proof at the integration seams; a postponed journey remains pending within this change.
 9. Only after the replacement behavior passes, inventory and reconcile historical OSGK residue, including duplicate primary workspace records, the predecessor branch, generated suffix change branches, stale merged improvement state, terminal `osgk/upgrade-*` and `osgk/install-*` state, and known obsolete temporary worktrees. Name or age never authorizes deletion.
-10. Prepare the two Human Acceptance journeys without claiming their result.
+10. Preserve the two owner journeys as post-completion verification against the integrated default-branch installation; do not claim their result before that faithful test point and do not make them prerequisites for acceptance or completion.
 
 The late historical step protects diagnostic and rollback evidence until the new path is proven.
 

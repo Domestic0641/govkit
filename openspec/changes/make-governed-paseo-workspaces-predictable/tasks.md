@@ -142,4 +142,4 @@
 - [x] 13.5 Run focused project tests and `git diff --check`.
 - [x] 13.6 Verify distribution/install payload.
 - [x] 13.7 Confirm no registry, daemon, hidden state, automatic provider orchestration, blind retry, or generic Git garbage collector was added.
-- [x] 13.8 Prepare but do not claim Human Acceptance 1–2.
+- [x] 13.8 Preserve Post-completion Verification 1–2 without claiming their result or making them completion prerequisites.
