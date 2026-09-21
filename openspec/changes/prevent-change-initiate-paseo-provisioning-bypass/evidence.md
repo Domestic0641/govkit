@@ -116,6 +116,24 @@ path only under the named host, provider, client, version, prompts, and
 checkpoints. They do not prove universal agent compliance and do not become
 Human Acceptance.
 
+## Change Review Stage 2 evidence — checkpoint 108f96c990a04bf23876cba99dda5853b529c525
+
+**Result: delivery is not acceptance-ready; one consolidated correction is pending owner confirmation.**
+
+The owner-supplied external Change Review Stage 1 packet was validated against repository `Domestic0641/openspec-governance-kit`, the named change, reviewed checkpoint `108f96c990a04bf23876cba99dda5853b529c525`, reviewed-plan baseline `f0b1b4aff42f784e8f515276f34f542dfb45b922`, the exact one-commit delivery diff, and the current clean canonical worktree. No internal Stage 1 reviewer was dispatched.
+
+Fresh local preflight resolved `@fission-ai/openspec@1.8.0`, reported healthy Doctor state, complete planning artifacts, all 48 tasks marked complete, valid apply/archive instruction contracts, and exact generic Git placement at the reviewed checkpoint. `git diff --check` for the delivery range passed. No GitHub workflow or commit status was attached to the checkpoint, so local execution evidence is not represented as independent CI confirmation.
+
+Local inspection confirmed the source-level bases of CR-S1-01 through CR-S1-06. For the host-dependent premise in CR-S1-01, this Paseo-hosted agent had:
+
+- `PASEO_AGENT_CWD=/home/ubuntu/.paseo/worktrees/2zzjpg1o/prevent-change-initiate-paseo-provisioning-bypass`;
+- process cwd equal to that same canonical worktree; and
+- a child command executed after changing cwd to the primary checkout retained the original hosted-worktree `PASEO_AGENT_CWD`.
+
+This supports the proposed one-time session-binding mechanism within the current installed environment. It does not establish universal behavior across Paseo versions, platforms, or providers. Corrected-plan validation must retain the bounded fallback: if the installed host fact is contradicted, reopen only the session-binding mechanism.
+
+The complete Stage 2 dispositions, affected and preserved surfaces, correction routes, and source-preservation result are recorded in `findings.md`. Existing installed helper and whole-response observations remain usable only where the corrected plan leaves their code basis, assumptions, and claims unchanged.
+
 ## Human Acceptance 1 — post-review Paseo iOS journey
 
 **Status: prepared and pending.**
