@@ -16,7 +16,15 @@ unavailable externally, Stage 2, acceptance, correction routing, records,
 checkpointing, and all governed effects. It SHALL NOT repeat an applicable
 external Stage 1 merely to reproduce the same findings.
 
-Supported material external findings SHALL be remediation-ready where proportionate. They SHALL distinguish an implementation defect against an adequate stable plan from a plan defect, evidence or proof defect, unnecessary implementation complexity, or possible roadmap-layer effect. They SHALL identify the violated or unsupported plan or requirement, visible implementation surface, intended remediation, affected and preserved surfaces, evidence to repeat and preserve, remaining host or runtime checks, and the likely Execute, Change Update, or roadmap consequence without claiming final routing authority.
+Supported material external findings SHALL be remediation-ready when
+proportionate to the defect and inspectable evidence. They SHALL distinguish
+the applicable defect class and identify the affected remediation surface. As
+applicable, they SHALL identify the violated or unsupported plan or
+requirement, visible implementation surface, intended remediation, affected
+and preserved surfaces, evidence to repeat or preserve, remaining host or
+runtime checks, and the likely Execute, Change Update, or roadmap consequence.
+They SHALL NOT manufacture irrelevant categories or claim final routing
+authority.
 
 #### Scenario: External agent reviews completed delivery
 - **WHEN** the owner returns an applicable packet containing substantive Change Review Stage 1 work against the qualified delivery checkpoint

@@ -94,22 +94,35 @@ owner decisions, and later evidence remain authoritative.
 ## Evidence and Acceptance Plan
 
 - **Automated Evidence 1: Corrected OpenSpec deltas are structurally and
-  archivally valid.** Use structured OpenSpec diagnostics, direct comparison
-  of every modified requirement and complete scenario set with its current
-  accepted owner, strict validation, and `git diff --check`.
+  archivally valid.** Planned check: use structured OpenSpec diagnostics,
+  direct comparison of every modified requirement and complete scenario set
+  with its current accepted owner, strict validation, and `git diff --check`.
+  Expected result: all seven deltas resolve to the intended accepted owner,
+  every still-valid accepted scenario remains present, the changed requirement
+  inventory matches the intended seven modifications, strict validation
+  passes, and `git diff --check` reports no defect.
 - **Automated Evidence 2: Existing triggered repository checks pass.** Run
   only existing documentation, distribution, release, or other check groups
-  whose documented trigger matches the actual changed surfaces. Add no
-  prose-presence test and require no full-suite run without a named affected
-  shared risk or invalidated assumption.
+  whose documented trigger matches the actual changed surfaces, expanding
+  only for a named invalidated shared assumption. Expected result: every
+  legitimately triggered existing check passes; no prose-presence test or new
+  proof harness is required; and no unrelated full-suite run is treated as
+  proof of agent judgment.
 - **Human Acceptance 1: Detailed external reasoning survives realization.**
-  The owner observes one real external-advisory workflow in which the external
-  agent supplies detailed native-artifact realization and names genuinely
-  host-local checks; the receiving agent performs those checks, preserves
-  settled architecture and decomposition, adapts mechanical host differences
-  without substantive reinterpretation, produces canonical artifacts that
-  materially reflect the advisory substance, and does not ask the owner to
-  repeat unchanged decisions merely because they occurred externally.
+  Observation or decision: observe one genuine owner-authorized external
+  Change Initiate journey in which the external agent supplies detailed
+  native-artifact realization and names genuinely host-local checks, and the
+  receiving agent performs those checks. Expected result: material externally
+  settled architecture, decomposition, requirement intent, rationale, and
+  evidence intent survive canonical materialization; only qualified host
+  mechanics are adapted; a contradiction reopens only dependent material; and
+  unchanged valid owner decisions are not requested again solely because they
+  occurred externally. Timing: after corrected delivery and Change Review
+  verification of prerequisite automated evidence, and before final owner
+  acceptance and Change Complete. If no genuine Change Initiate target exists,
+  acceptance remains pending until an authorized faithful real-use observation
+  is available or Change Review Stage 2 approves a cheaper faithful venue; do
+  not create a permanent fake change solely for acceptance.
 
 Change Review inspects ownership and fidelity qualitatively. Automated checks
 cannot establish the Human Acceptance result, and acceptance is never inferred.

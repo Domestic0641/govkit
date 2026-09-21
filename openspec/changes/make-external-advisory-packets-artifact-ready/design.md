@@ -133,26 +133,65 @@ Roles are described by responsibility, never by model brand or rank.
 
 ## Documentation Plan
 
-- **Operations:** Own the shared host-validation boundary, completed-prior-work
-  realization rule, receiving-agent fidelity, affected-only reopening, and
-  dependency-aware validation contract.
-- **Review & Response:** Own common external Stage 1 correction/remediation
-  realization behavior.
-- **Packet template:** Provide the small reusable receiving-agent realization
-  prompt while retaining provenance, responsibility, evidence, and limitations.
-- **Change Initiate:** Own local planning-artifact realization and retained
-  admission/write duties.
-- **Plan Review:** Own the local correction-ready finding consequence.
-- **Change Review:** Own the local remediation-ready finding consequence.
-- **Improvement Capture:** Own complete advisory proposal development and the
-  unchanged approval-before-final-file boundary.
-- **Roadmap Develop:** Own external roadmap realization and review consequences.
-- **Owner guidance:** Change only if existing guidance would otherwise fail to
-  explain the external-advisor/receiving-agent division of labor.
+- **Operations — `.openspec-kit/standards/operations-and-handoffs.md`:**
+  External advisors and presiding governed agents need one shared
+  host-validation and receiving-fidelity contract. **Action: UPDATE** the
+  canonical owner with completed-prior-work realization, mechanical adaptation,
+  affected-only reopening, and dependency-aware host checks. Workflow skills
+  retain only their local consequence and link to this owner. Proof is direct
+  ownership and documentation review plus Automated Evidence 2 and Human
+  Acceptance 1.
+- **Review & Response — `.openspec-kit/standards/review-and-response.md`:**
+  Review workflows need one common rule for proportionate correction and
+  remediation realization without transferring Stage 2. **Action: UPDATE.**
+  Roadmap Develop Review, Plan Review, and Change Review retain only their
+  workflow-local behavior. Proof is direct ownership and duplication review
+  plus the `governed-review`, `plan-review`, and `change-review` deltas.
+- **External packet template —
+  `.openspec-kit/docs/templates/external-governed-work-packet.md`:** External
+  advisors need a small prompt for useful receiving-agent realization without
+  a typed schema. **Action: UPDATE** with the free-form prompt and remove
+  rejected presentation-only behavior wherever no corrected requirement
+  independently needs it. Consumers receive no universal workflow-specific
+  field inventory. Proof is direct template inspection and Human Acceptance 1.
+- **Change Initiate skill — `.agents/skills/osgk-change-initiate/SKILL.md`:**
+  External and presiding planning roles need the workflow-specific
+  artifact-realization consequence. **Action: UPDATE** while retaining local
+  admission, comparison, writes, validation, checkpointing, and handoff. Proof
+  is the `change-initiation` delta and Human Acceptance 1.
+- **Plan Review skill — `.agents/skills/osgk-plan-review/SKILL.md`:** External
+  and presiding reviewers need the local correction-ready consequence.
+  **Action: UPDATE** without copying the shared method or transferring Stage 2.
+  Proof is the `plan-review` delta and direct documentation review.
+- **Change Review skill — `.agents/skills/osgk-change-review/SKILL.md`:**
+  External and presiding reviewers need the local remediation-ready
+  consequence. **Action: UPDATE** without copying the shared method or
+  transferring Stage 2. Proof is the `change-review` delta and direct review.
+- **Improvement Capture skill —
+  `.agents/skills/osgk-improvement-capture/SKILL.md`:** External proposal
+  development and local capture need the complete-substance versus approval
+  distinction. **Action: UPDATE** while preserving approval before the complete
+  final canonical packet is reproduced or written. Proof is the
+  `improvement-reporting` delta and direct review.
+- **Roadmap Develop skill — `.agents/skills/osgk-roadmap-develop/SKILL.md`:**
+  External roadmap development or review and the presiding workflow need
+  faithful realization without changed roadmap authority. **Action: UPDATE.**
+  Proof is the `roadmap-development` delta and direct review.
+- **Owner-facing Getting Started or equivalent guidance:** Owners need the
+  corrected division of responsibility only if current instructions would
+  otherwise misstate or obscure it. **Action: NONE** unless delivery inspection
+  demonstrates that gap. If an update becomes necessary, execution must first
+  name the exact file, reader need, relationship to the canonical owners, and
+  proof.
 
-No new documentation hierarchy is warranted. Apply the same-context rewrite
-only to materially revised durable guidance and use the current distribution
-machinery rather than manufacturing mirrors.
+The complete shared explanations remain in Operations and Review & Response;
+the packet template prompts the external result; and the five skills retain
+only local invocation, consequence, authority, and stop information. No new
+documentation hierarchy or guide is warranted. Apply the same-context rewrite
+to materially revised durable guidance and use current distribution machinery
+rather than manufacturing mirrors. Tasks 2 through 7 implement these actions;
+Tasks 8.1 through 8.3 prepare structural and qualitative proof, and Task 8.4
+prepares the real-use observation.
 
 ## Risks / Trade-offs
 

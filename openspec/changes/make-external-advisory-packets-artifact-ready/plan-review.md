@@ -659,3 +659,164 @@ planning mutation. One exact owner confirmation of this correction packet and
 the Change Update -> Plan Review sequence remains required. No implementation,
 acceptance, push, publication, roadmap, or completion authority is requested
 or implied.
+
+## Five-finding Change Update result
+
+### Authority and lineage
+
+- **Confirmation:** The owner replied `Approve`, confirming the complete
+  correction packet above and its Change Update -> bounded Plan Review
+  sequence.
+- **Correction predecessor:** Manual Plan Review record checkpoint
+  `1da5e88ba15b1df9b6ff886d165ee9ade80e5f4d`.
+- **Published plan predecessor:**
+  `6dedb693d69feb3e688b7b356bc8b4eeb696cdf3` remains preserved.
+- **Implemented findings:** `PR-RP-S1-001` through `PR-RP-S1-005`.
+- **Roadmap and scope:** The standalone relationship is unchanged. No roadmap,
+  implementation, accepted specification, external effect, or unrelated plan
+  surface changed.
+
+### Corrected result
+
+- `external-advisory.md` is now a complete External Governed Work Packet with
+  provenance, procedure basis, responsibility, evidence and decisions,
+  limitations, unresolved matters, and the existing detailed substantive body
+  preserved under its Workflow result.
+- `proposal.md` now states the planned check and expected result for both
+  Automated Evidence labels, and the observation, expected result, and timing
+  for Human Acceptance 1. It leaves acceptance pending when no genuine target
+  is available rather than authorizing a manufactured permanent change.
+- `design.md` now maps every affected documentation scope element to its
+  audience and need, canonical owner and location, consumer treatment, action,
+  and proof. Shared explanation remains in Operations and Review & Response;
+  workflow skills stay thin; owner guidance remains a conditional `NONE`.
+- Task 8.3 now prepares delivery evidence for later Change Review rather than
+  assigning lifecycle review to Change Execute.
+- The `plan-review` and `change-review` deltas now require a defect and affected
+  correction/remediation surface, make the remaining realization categories
+  applicable rather than ceremonial, prohibit irrelevant categories, and
+  preserve Stage 2 authority.
+
+The corrected plan retains the owner-confirmed outcome, host-validation and
+fidelity architecture, common/local ownership split, authority boundaries,
+non-goals, proportional proof strategy, rejected-delivery history, and all
+accepted scenarios. No newly exposed consequential choice or separate outcome
+arose.
+
+### Coherence, policy, and archive applicability
+
+`skip_specs` remains absent and inapplicable because the change still modifies
+seven accepted behavior contracts through seven schema-reported delta files.
+OpenSpec 1.8.0 reports all four planning artifacts complete and the same seven
+`MODIFIED` requirements. Direct comparison confirms that every delta still
+uses the intended accepted requirement owner, retains the complete accepted
+requirement prose, and preserves the full accepted scenario inventory:
+
+- `governed-work`: 16 accepted scenarios preserved; 5 added;
+- `change-initiation`: 3 preserved; 3 added;
+- `governed-review`: 4 preserved; 1 added;
+- `plan-review`: 2 preserved; 1 added;
+- `change-review`: 2 preserved; 2 added;
+- `improvement-reporting`: 3 preserved; 2 added; and
+- `roadmap-development`: 4 preserved; 2 added.
+
+The materially revised packet, evidence plan, documentation plan, tasks, and
+delta paragraphs were rewritten in the producing context for directness while
+retaining every approved condition, authority boundary, exception, identifier,
+proof dependency, and stop. The headings and structured packet fields were
+substantially retained where their exact semantic roles are required. No
+rewrite ambiguity remains.
+
+### Validation and Plan Review return packet
+
+Strict OpenSpec validation and `git diff --check` pass. The exact changed paths
+are `external-advisory.md`, `proposal.md`, `design.md`, `tasks.md`,
+`specs/plan-review/spec.md`, `specs/change-review/spec.md`, and this record.
+Earlier structural and archive-applicability conclusions remain valid; the two
+changed delta paragraphs require bounded independent recheck. Human Acceptance
+remains future and is not inferred.
+
+The corrected plan returns automatically to Plan Review against immutable
+project-context base `69125e98083bbf19108766f8480d4534f1bb43bb` and the
+five-finding review baseline at `1da5e88b`. Preflight must verify the exact
+working commit and tree, classify coverage, and recheck corrected source
+retention, the Evidence and Acceptance Plan, the Documentation Plan and task
+mapping, the delivery-only ledger, proportional delta wording, direct archive
+applicability, strict validation, and complete-plan readiness.
+
+## Bounded Plan Review after five-finding correction
+
+### Preflight and coverage
+
+- **Entry provenance:** Automatic return from the owner-authorized Change
+  Update.
+- **Working checkpoint:** `a8000c1386ef34b7db1a2d76f4868b27709a21ba`,
+  a clean local `update:` commit in the admitted Paseo workspace.
+- **Review baseline:** The five-finding Stage 2 correction packet at
+  `1da5e88ba15b1df9b6ff886d165ee9ade80e5f4d`.
+- **Coverage:** `bounded`. Every changed path and direct effect matches the
+  authorized packet; the objective, architecture, ownership, authority,
+  roadmap relationship, non-goals, and execution surface remain stable.
+- **Rigor:** Verification. The correction supplies missing planning contracts
+  and restores proportional wording without introducing an alternative,
+  dependency, system, or consequential choice.
+- **Stage 1 mode:** Context-integrated. Bounded verification requires no new
+  isolated or external reviewer and reuses only preserved Deep-review
+  conclusions whose evidence and assumptions did not change.
+
+### Affected-surface verification
+
+`PR-RP-S1-001` is resolved. `external-advisory.md` now exposes the complete
+packet structure and binds its detailed Workflow result to the repository,
+target, exact project-context checkpoint, Change Initiate procedure and skill,
+external and local responsibilities, local checks, evidence and decisions,
+unresolved matters, limitations, and no-authority boundary. The substantive
+architecture remains intact.
+
+`PR-RP-S1-002` is resolved. Each Automated Evidence entry now names its
+planned check and expected result. Human Acceptance 1 names the genuine
+external Change Initiate observation, expected fidelity result, and timing
+after prerequisite Change Review evidence verification but before acceptance
+and completion. Lack of a real target leaves acceptance pending and creates no
+synthetic permanent change.
+
+`PR-RP-S1-003` is resolved. The Documentation Plan now covers Operations,
+Review & Response, the packet template, all five workflow consumers, and
+conditional owner guidance with audience and need, canonical path, consumer
+treatment, action or `NONE`, and proof. Tasks 2 through 7 implement the named
+actions, while Tasks 8.1 through 8.4 prepare the mapped proof. Shared ownership
+and thin consumers remain explicit; no duplicate guide is planned.
+
+`PR-RP-S1-004` is resolved. Task 8.3 prepares an ownership, fidelity, boundary,
+and non-overbuild evidence map for later review and expressly does not perform
+or record Change Review.
+
+`PR-RP-S1-005` is resolved. Both workflow-specific review deltas require the
+defect and affected correction or remediation surface, apply the remaining
+realization categories only when relevant, prohibit manufactured irrelevant
+categories, and retain Stage 2 or final routing authority.
+
+### Archive applicability and complete-plan readiness
+
+OpenSpec 1.8.0 reports `proposal`, `specs`, `design`, and `tasks` complete at
+their schema-resolved paths and reports seven `MODIFIED` delta requirements.
+Direct comparison confirms that each delta still targets its exact accepted
+requirement owner, retains the accepted prose, and preserves all accepted
+scenarios: 16/3/4/2/2/3/4 scenarios respectively for `governed-work`,
+`change-initiation`, `governed-review`, `plan-review`, `change-review`,
+`improvement-reporting`, and `roadmap-development`. The corrected deltas add
+5/3/1/1/2/2/2 scenarios respectively. `skip_specs` remains correctly absent.
+
+Strict validation and `git diff --check` pass. The Evidence and Acceptance
+Plan, Documentation Plan, retained source, delta requirements, and 22-task
+delivery ledger are coherent. No evidence is inferred: both Automated Evidence
+results and Human Acceptance 1 remain future delivery/review work.
+
+### Stability decision
+
+**Stable.** The corrected replacement plan is complete and Apply-ready. It
+preserves the Deep Stage 1 architecture while resolving all five bounded
+defects with the smallest complete correction. Plan Review grants no
+implementation, acceptance, push, publication, roadmap, completion, or
+workspace-archive authority. Change Execute requires separately qualified
+owner Direction from the final amended `update:` checkpoint.

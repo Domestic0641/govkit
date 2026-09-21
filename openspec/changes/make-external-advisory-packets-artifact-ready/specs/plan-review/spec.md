@@ -16,7 +16,14 @@ externally, Stage 2 disposition and routing, review records, checkpointing, and
 plan-stability decisions. It SHALL NOT repeat an applicable external Stage 1
 merely to reproduce the same findings.
 
-Supported material external findings SHALL be correction-ready where proportionate. They SHALL identify the defect and reason, affected planning artifacts, requirements, scenarios, and tasks, intended correction meaning, useful replacement wording or shape, valid content to preserve, host-local facts still requiring verification, invalidated and preserved evidence, and likely correction route without claiming Stage 2 authority.
+Supported material external findings SHALL be correction-ready when
+proportionate to the defect and inspectable evidence. They SHALL identify the
+defect, reason, and affected correction surface. As applicable to the finding,
+they SHALL also identify affected planning artifacts, requirements, scenarios,
+or tasks; intended correction meaning or useful replacement shape; valid
+content to preserve; host-local facts still requiring verification;
+invalidated or preserved evidence; and the likely correction route. They SHALL
+NOT require irrelevant categories or claim Stage 2 authority.
 
 #### Scenario: External agent reviews a complete plan
 - **WHEN** the owner returns an applicable packet containing substantive Plan Review Stage 1 work against the qualified plan checkpoint
