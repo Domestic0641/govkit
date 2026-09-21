@@ -104,9 +104,10 @@ The real creation observations used the public Paseo command/manual fallback.
 Recorded OSGK-helper runs reconciled existing workspaces with no create call.
 No installed journey proves that
 `node .openspec-kit/bin/paseo-workspace.mjs ... --apply` itself performed the
-create mutation. That automatic-wrapper claim remains inconclusive until a
-harmless real Windows and Linux journey exercises it, or the owner explicitly
-carries the limitation into Human Acceptance 1.
+create mutation. That automatic-wrapper claim remains inconclusive until
+Post-completion Verification 1 exercises the integrated default-branch
+installation. The owner explicitly accepted this limitation for completion;
+the deferral is not a passing observation.
 
 ### Windows Pi handoff preparation
 
@@ -395,9 +396,10 @@ CR06 is unaffected by the correction: the helper has now been exercised
 read-only against a real installed Linux workspace, but no real installed run
 used `--apply` to create a new workspace. Automated Evidence 6 therefore
 remains partially supported and automatic-wrapper creation remains
-inconclusive. CR07 remains resolved. Human Acceptance is not yet presented;
-the owner must choose whether to collect the remaining wrapper evidence before
-acceptance or carry that explicit limitation into Human Acceptance 1.
+inconclusive. CR07 remains resolved. The owner subsequently deferred the two
+owner-journey checks to post-completion verification and explicitly accepted
+the reviewed delivery for immediate completion. That decision resolves the
+pre-completion gate without changing the evidence result.
 
 ## Documentation target reconciliation
 
@@ -416,8 +418,35 @@ assessment evidence and task-status additions were materially simplified to
 the operator action, independently observed postconditions, required proof,
 and explicit exclusions.
 
-## Human Acceptance
+## Owner acceptance and post-completion verification
 
-Human Acceptance 1 and Human Acceptance 2 are prepared but unclaimed. They
-require the owner's visible cross-client journey and assessment of the
-fallback and cleanup experience.
+On 2026-09-21, the owner explicitly deferred both planned owner-journey checks
+until after completion and authorized immediate completion of the reviewed
+delivery. This is explicit acceptance of the known, bounded evidence risk; it
+does not claim either deferred check passed.
+
+Post-completion Verification 1 will exercise the normal owner provisioning
+journey through the integrated default-branch installation, including real
+automatic-wrapper creation. Post-completion Verification 2 will assess cleanup
+against naturally representative terminal producer state. Neither verification
+has automatic lifecycle, mutation, cleanup, publication, or rollback authority.
+
+### Terminal acceptance result
+
+Final bounded Change Review found the corrected delivery stable. The owner
+explicitly accepted the delivery and authorized immediate completion with both
+post-completion verifications deferred. Automated Evidence 1–5 retain their
+recorded supported results. Automated Evidence 6 remains partially supported
+within tested conditions, with automatic-wrapper creation inconclusive.
+Post-completion Verification 1 and 2 are `deferred by explicit owner decision`,
+not passed, failed, or silently omitted.
+
+## Completion result
+
+OpenSpec 1.8.0 archived the change on 2026-09-21 as
+`2026-09-21-make-governed-paseo-workspaces-predictable` and synchronized its
+delta specifications: 11 added requirements, 3 modified requirements, 8
+removed requirements, and no renames. The four adopted-improvement destination
+records and the archived proposal links now point to durable archived paths.
+There is no roadmap effect. Ordinary completion retains the Paseo workspace;
+no workspace archive or destructive cleanup was performed.

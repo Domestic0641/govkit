@@ -447,14 +447,17 @@ worktree per correction, agent, review, phase, or session.
 - **WHEN** exactly one matching bound workspace exists
 - **THEN** Change Update resumes it and refreshes the binding tip instead of creating another workspace
 
-### Requirement: Change Update uses shared workspace admission
+### Requirement: Change Update resumes the established branch through generic placement
+Change Update SHALL preserve the established canonical branch, base, and checkpoints; qualify the current repository/worktree through generic Git placement; and reuse the shared bounded provisioning operation only when that branch genuinely lacks a workspace. It SHALL return the same verified provider-start handoff or exact manual-command fallback when provisioning is required and SHALL NOT create a suffix branch, launch a provider, ask the owner to repair Git, or treat Paseo health as update authority.
 
-When Paseo is the active outer harness, before reading or mutating the complete plan as authoritative, Change Update SHALL pass the shared workspace-admission rule and operate through the one Paseo workspace bound to the existing governed branch and checkpoint. It SHALL automatically place a replacement Codex or Pi agent there through the installed-version-supported owner transition when the current agent is elsewhere, reconstruct one missing workspace only from the qualified established branch, and SHALL NOT ask the owner to move manually, create a phase-specific branch or workspace, or repair Paseo presentation by mutating private metadata. When Paseo is not the active outer harness, Change Update SHALL retain the supported native Codex or Pi adapter and SHALL NOT require Paseo state.
+#### Scenario: Established workspace resumes directly
+- **WHEN** the update session is in the unique registered worktree for the established branch and checkpoint
+- **THEN** Update proceeds without invoking provisioning or admission
 
-#### Scenario: Update starts in Local
-- **WHEN** an authorized Change Update begins from Local while one exact governed workspace exists
-- **THEN** the harness starts the replacement agent in that workspace and Local remains on the default branch
+#### Scenario: Established branch lacks a workspace
+- **WHEN** the canonical branch exists at its trusted checkpoint but has no registered worktree/workspace
+- **THEN** Update may provision that exact existing branch once or return the shared exact manual-command fallback, and stops before plan mutation until the destination workspace is verified
 
-#### Scenario: Update workspace is missing
-- **WHEN** the exact qualified branch and checkpoint exist but no registered Paseo workspace exists
-- **THEN** the harness creates one existing-branch workspace and the replacement agent re-verifies the branch, checkpoint, and complete plan before correction
+#### Scenario: Conflicting occupancy refuses
+- **WHEN** the established branch is checked out unexpectedly or ambiguously
+- **THEN** Update refuses without creating or renaming another branch

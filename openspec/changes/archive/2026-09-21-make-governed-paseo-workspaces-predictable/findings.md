@@ -68,10 +68,10 @@
 - **Source and claim:** External Stage 1 at `ba1a7f23`. The four recorded host/provider observations establish useful constituent seams, but not the complete primary-checkout-to-provisioned-workspace sequence for each cell, and no real installed journey used the OSGK automatic wrapper to perform creation.
 - **Verified evidence:** Windows Codex proves live placement in the exact existing workspace, not prior branch creation or provisioning. Windows Pi and Linux Codex include real public `checkout-branch` creation evidence. Linux Pi proves exact placement without repeating provisioning. Recorded helper observations reconcile existing workspaces with `createAttempts: 0`; the real create observations used the public Paseo command/manual fallback.
 - **Assessment:** Blocking to the current full evidence claim, not a reason to redesign the implementation. High confidence.
-- **Disposition and response:** `accept`; `local correction` to the review evidence. Automated Evidence 6 is `partially supported within tested conditions`; automatic-wrapper installed creation is `inconclusive`. Existing provider observations remain valid for their exact host/version/workspace conditions. Additional harmless Windows and Linux wrapper journeys may close the gap, but absent them the limitation must remain explicit and Human Acceptance 1 must cover automatic provisioning.
+- **Disposition and response:** `accept`; `local correction` to the review evidence. Automated Evidence 6 is `partially supported within tested conditions`; automatic-wrapper installed creation is `inconclusive`. Existing provider observations remain valid for their exact host/version/workspace conditions. The owner explicitly deferred faithful automatic-wrapper observation to Post-completion Verification 1 against the integrated default-branch installation and accepted the reviewed delivery for immediate completion without treating the deferred result as passed.
 - **Affected surfaces:** `evidence.md`, Automated Evidence 6, acceptance readiness, and interpretation of task 11.1.
 - **Roadmap effect:** No roadmap change.
-- **Route and status:** Evidence wording corrected in this review; terminal proof remains open pending implementation correction and either additional installed wrapper evidence or an explicit owner decision to carry that limitation into Human Acceptance. Open.
+- **Route and status:** Resolved as a pre-completion gate by the owner's explicit deferral and risk acceptance. The evidence claim remains inconclusive until Post-completion Verification 1; completion does not convert it into a pass.
 
 ### CR07 — interim evidence summaries contradict later observations
 
@@ -85,6 +85,25 @@
 
 ## Consolidated result
 
-The delivered architecture remains aligned with the confirmed objective and needs no plan or roadmap correction. CR01–CR05 are resolved by the bounded correction and review at `b4d088ac`. CR07 remains resolved. CR06 still requires either real installed automatic-wrapper creation evidence or an explicit owner decision to carry that limitation into Human Acceptance 1; neither outcome may be inferred from the passing implementation suite.
+The delivered architecture remains aligned with the confirmed objective and needs no roadmap correction. CR01–CR05 are resolved by the bounded correction and review at `b4d088ac`. CR07 remains resolved. The owner resolved CR06's timing decision by deferring the faithful observation to Post-completion Verification 1 and explicitly accepting the reviewed delivery for immediate completion; the automatic-wrapper claim remains inconclusive until that later observation.
 
-The exact next route is one owner decision for CR06: collect the remaining real automatic-wrapper evidence before acceptance, or carry the explicitly inconclusive wrapper claim into Human Acceptance 1.
+The exact next route is the authorized plan-correction review and immediate completion sequence. Post-completion Verification 1 and 2 remain later operational obligations with no automatic lifecycle authority.
+
+## Final bounded Change Review
+
+- **Baseline:** Stable corrected plan checkpoint
+  `b3c2aa6d3ac2b3907419027bac25be47e74bf59f`; no implementation or
+  specification changed after the previously reviewed delivery checkpoint.
+- **Coverage:** Bounded to the owner-authorized timing correction, CR06's
+  terminal disposition, evidence-label truthfulness, outcome preservation,
+  and completion eligibility.
+- **Result:** `stable and accepted`. CR01–CR05 and CR07 remain resolved. CR06
+  remains evidentially inconclusive but is no longer a pre-completion blocker
+  because the owner explicitly accepted that known risk and deferred its
+  faithful integrated observation to Post-completion Verification 1.
+- **Outcome:** The confirmed architecture and owner journey are delivered.
+  The two deferred checks test the integrated installation and naturally
+  occurring terminal cleanup state; they are not shifted implementation work
+  and their deferral does not turn either result into a pass.
+- **Route:** Immediate Change Complete is authorized. Preserve both later
+  verifications as unpassed obligations and retain the Paseo workspace.

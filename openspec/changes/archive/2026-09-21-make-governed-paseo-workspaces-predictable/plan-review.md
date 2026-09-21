@@ -290,3 +290,39 @@ Plan Review has not declared the plan stable and grants no Change Execute author
 - **Stage 2 disposition:** `stable`. Resume Change Execute for task 11.1 under
   the existing execution authority. Completed delivery and Change Review are
   not eligible until the Windows Codex journey is recorded.
+
+## Post-completion verification timing review
+
+- **Entry and coverage:** Automatic return from the owner-authorized Change
+  Update at `4028370fb0f24dcd74799258a738c961972a9e57`; bounded,
+  context-integrated Verification of the two owner-journey checks, CR06's
+  evidence status, completion eligibility, and record coherence.
+- **Owner decision:** On 2026-09-21 the owner explicitly deferred both checks
+  until after completion and authorized immediate completion. This is an
+  explicit acceptance of the known evidence limitation, not a claim that
+  either check passed.
+- **Changed meaning:** The former Human Acceptance journeys are now
+  Post-completion Verification 1 and 2 against the integrated default-branch
+  installation and naturally representative terminal producer state. They do
+  not gate acceptance or completion and grant no automatic mutation, cleanup,
+  publication, rollback, or lifecycle authority.
+- **Preserved meaning:** The implementation architecture, accepted behavior,
+  specifications, completed tasks, recorded host/provider observations,
+  cleanup safeguards, and every resolved implementation finding remain
+  unchanged. Automated Evidence 6 remains partially supported and the real
+  automatic-wrapper creation claim remains inconclusive until Verification 1.
+- **Archive applicability and classification:** No delta specification changed.
+  Accepted behavior still changes, so `skip_specs` remains correctly absent;
+  the previously reviewed archive-applicability result is unchanged.
+- **Minimum sufficiency:** Deferring these two real integrated journeys is the
+  only changed timing. No test, mechanism, registry, admission layer, or
+  completion exception was added. The surviving records clearly distinguish
+  owner risk acceptance from evidentiary success.
+- **Validation:** OpenSpec 1.8.0 reports a complete plan and task ledger.
+  Strict validation and `git diff --check` pass in the exact canonical
+  worktree.
+- **Stage 2 disposition:** `stable`. The correction is Apply-ready and requires
+  no implementation change. Under the owner's existing full-sequence
+  authority, proceed through final delivery review and immediate Change
+  Complete while preserving both post-completion verifications as unpassed
+  later obligations.

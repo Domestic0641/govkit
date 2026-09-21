@@ -46,16 +46,16 @@ The predecessor `make-paseo-placement-advisory-and-manual` is planning/review ev
 
 Four active advisory packets are adopted intact as bounded support and archived without being marked implemented:
 
-- [`enforce-change-origins-and-preserve-workspaces-on-cleanup`](../../../improvements/archive/2026-09-21-enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md)
-- [`prevent-paseo-initiation-postcondition-false-failure`](../../../improvements/archive/2026-09-21-prevent-paseo-initiation-postcondition-false-failure/improvement.md)
-- [`prioritize-paseo-placement-before-openspec-context-diagnostics`](../../../improvements/archive/2026-09-21-prioritize-paseo-placement-before-openspec-context-diagnostics/improvement.md)
-- [`reconcile-terminal-osgk-upgrade-worktrees`](../../../improvements/archive/2026-09-21-reconcile-terminal-osgk-upgrade-worktrees/improvement.md)
+- [`enforce-change-origins-and-preserve-workspaces-on-cleanup`](../../../../improvements/archive/2026-09-21-enforce-change-origins-and-preserve-workspaces-on-cleanup/improvement.md)
+- [`prevent-paseo-initiation-postcondition-false-failure`](../../../../improvements/archive/2026-09-21-prevent-paseo-initiation-postcondition-false-failure/improvement.md)
+- [`prioritize-paseo-placement-before-openspec-context-diagnostics`](../../../../improvements/archive/2026-09-21-prioritize-paseo-placement-before-openspec-context-diagnostics/improvement.md)
+- [`reconcile-terminal-osgk-upgrade-worktrees`](../../../../improvements/archive/2026-09-21-reconcile-terminal-osgk-upgrade-worktrees/improvement.md)
 
 Only independently applicable evidence and outcomes enter this plan. Admission-specific, automatic-provider, OSGK-owned-normal-worktree, and automatic-completion-archive mechanisms are superseded. `target-upgrade-pull-requests-to-default-branch` remains an active, separate proposal.
 
 Planning is bound to repository `Domestic0641/openspec-governance-kit`, canonical branch `change/make-governed-paseo-workspaces-predictable`, trusted base `origin/main` at `69125e98083bbf19108766f8480d4534f1bb43bb`, and the unique registered worktree for that branch. The scaffold and first plan were created at that same initial tip. The owner-authorized transition waiver applies only to planning and Plan Review of this successor; implementation must qualify its own route.
 
-## Evidence and Acceptance Plan
+## Evidence and Verification Plan
 
 ### Automated Evidence 1: exact-branch provisioning
 
@@ -79,12 +79,12 @@ Prove that improvement, upgrade, and installation residue can converge locally a
 
 ### Automated Evidence 6: supported host/provider matrix
 
-Use real installed paths for Windows + Codex, Windows + Pi, Linux + Codex, and Linux + Pi. For each, prove only the relevant seam: start from the primary/default checkout, create the canonical branch, invoke the same provisioning interface automatically or through its exact manual fallback, observe the workspace in Paseo, begin an owner-selected provider session in the exact worktree, pass generic Git placement, and involve no admission subsystem. Exercise the manual fallback on at least one Windows and one Linux journey. The owner may postpone a journey while other separable execution continues, but every matrix entry remains required within this change. Do not repeat a complete artificial change lifecycle four times, and record host-specific limitations without universalizing them.
+Use real installed paths for Windows + Codex, Windows + Pi, Linux + Codex, and Linux + Pi. For each, prove only the relevant seam: start from the primary/default checkout, create the canonical branch, invoke the same provisioning interface automatically or through its exact manual fallback, observe the workspace in Paseo, begin an owner-selected provider session in the exact worktree, pass generic Git placement, and involve no admission subsystem. Exercise the manual fallback on at least one Windows and one Linux journey. The owner may postpone a journey while other separable execution continues. Every host/provider cell remains required within this change, but an explicit owner decision may carry the automatic-wrapper end-to-end creation observation into Post-completion Verification 1 when faithful proof requires the completed, integrated implementation. Do not repeat a complete artificial change lifecycle four times, and record host-specific limitations without universalizing them.
 
-### Human Acceptance 1: normal owner provisioning journey
+### Post-completion Verification 1: normal owner provisioning journey
 
-Confirm that the owner sees one primary `default` workspace; requesting a governed change produces a visible `change/<name>` workspace without branch repair; when automation cannot finish, the owner receives one exact copyable command rather than Git repair instructions; the owner opens the workspace in mobile Paseo and starts Codex or Pi; and the agent works without admission errors or Git administration.
+After this change is completed and integrated, confirm from the resulting default-branch installation that the owner sees one primary `default` workspace; requesting a governed change produces a visible `change/<name>` workspace without branch repair; when automation cannot finish, the owner receives one exact copyable command rather than Git repair instructions; the owner opens the workspace in mobile Paseo and starts Codex or Pi; and the agent works without admission errors or Git administration. This verification is not a prerequisite for acceptance or completion, and no pre-completion observation may be promoted into its result.
 
-### Human Acceptance 2: cleanup remains understandable and nonblocking
+### Post-completion Verification 2: cleanup remains understandable and nonblocking
 
-With representative completed or merged producer state, confirm that active work stays visible; eligible stale local residue disappears or is reported as safely eligible; unsafe residue remains with a reason; the owner need not diagnose commits or divergence; and historical cleanup failure does not block ordinary current work.
+After this change is completed and integrated, use naturally representative terminal producer state to confirm that active work stays visible; eligible stale local residue disappears or is reported as safely eligible; unsafe residue remains with a reason; the owner need not diagnose commits or divergence; and historical cleanup failure does not block ordinary current work. This verification is not a prerequisite for acceptance or completion, and it does not authorize manufactured destructive cleanup.

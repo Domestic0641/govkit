@@ -833,7 +833,7 @@ operation itself is under review.
 
 ### Requirement: Change Review keeps review and acceptance on the governed branch
 
-When Paseo is the active outer harness, presiding Change Review SHALL pass shared workspace admission and verify the same bound branch, canonical Paseo workspace, trusted base, and delivered tip. Otherwise it SHALL preserve the supported native harness adapter. Each reviewed delivery checkpoint and accepted result SHALL remain immutable. Remediation SHALL create one coherent successor on the same branch and repeat only invalidated checks or Human Acceptance observations. Review SHALL NOT create a reviewer branch or silently move the change to another workspace. An internal isolated Stage 1 reviewer SHALL consume the exact frozen contained packet through the sanctioned harness mechanism without creating a durable local checkout. A genuinely cross-machine or owner-operated external reviewer SHALL inspect the exact verified published checkpoint when that route requires remote access. The presiding agent SHALL retain Stage 2, records, acceptance, and routing in its admitted workspace.
+Presiding Change Review SHALL verify the same bound branch, unique registered worktree in the repository's common Git directory, process cwd, trusted base, delivered tip, absence of conflicting same-branch worktrees, and absence of a relevant active Git operation through generic Git facts. It SHALL preserve the supported native harness adapter without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence. Each reviewed delivery checkpoint and accepted result SHALL remain immutable. Remediation SHALL create one coherent successor on the same branch and repeat only invalidated checks or Human Acceptance observations. Review SHALL NOT create a reviewer branch, launch a provider or replacement agent, or silently move the change to another workspace. An internal isolated Stage 1 reviewer SHALL consume the exact frozen contained packet through the sanctioned harness mechanism without creating a durable local checkout. A genuinely cross-machine or owner-operated external reviewer SHALL inspect the exact verified published checkpoint when that route requires remote access. The presiding agent SHALL retain Stage 2, records, acceptance, and routing in the correctly placed canonical worktree.
 
 #### Scenario: Delivered tip enters review
 - **WHEN** Execute hands off completed delivery on the governed branch
@@ -858,6 +858,10 @@ When Paseo is the active outer harness, presiding Change Review SHALL pass share
 #### Scenario: Dependent candidate receives a successor
 - **WHEN** a correction creates a successor to either exact checkpoint used by required composition evidence
 - **THEN** Change Review invalidates and repeats the affected composition and acceptance checks while preserving unrelated review results and the earlier checkpoint identities
+
+#### Scenario: Presiding review placement is wrong or ambiguous
+- **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or delivered checkpoint, or a conflicting same-branch worktree exists
+- **THEN** Change Review stops before review or acceptance mutation and reports the exact generic Git placement contradiction without launching another agent
 
 ### Requirement: Change Review completes correction and acceptance records without artificial checkpoint exhaustion
 
