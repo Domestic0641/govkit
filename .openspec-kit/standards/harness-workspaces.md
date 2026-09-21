@@ -22,7 +22,7 @@ When the exact workspace is absent, invoke Paseo's public interface once:
 
 ```sh
 paseo workspace create --json \
-  --project <project-id> --path <repository> \
+  --path <repository> \
   --isolation worktree --mode checkout-branch \
   --branch change/<change-name> \
   --worktree-slug <change-name> \

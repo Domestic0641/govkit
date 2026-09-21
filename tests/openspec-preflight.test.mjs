@@ -142,12 +142,16 @@ test('exact required version passes after contracts pass', async () => {
 
 test('bootstrap admission accepts an unused change without change-dependent probes', async () => {
   const callLog = join(await mkdtemp(join(tmpdir(), 'osgk-preflight-log-')), 'calls.log');
-  const fixture = await createFixture('1.8.0', { callLog });
+  const fixture = await createFixture('1.8.0', { callLog, primaryOnly: true });
   const result = invokeBootstrap(fixture);
   assert.equal(result.status, 0, result.stderr);
   const admission = JSON.parse(result.stdout);
   assert.equal(admission.admissionMode, 'bootstrap');
   assert.equal(admission.schema.name, 'spec-driven');
+  assert.equal(admission.placement.placement.outcome, 'bootstrap-source-only');
+  assert.equal(admission.placement.placement.mutationAuthorized, false);
+  assert.notEqual(spawnSync('git', ['show-ref', '--verify', '--quiet', 'refs/heads/change/x'], { cwd: fixture }).status, 0);
+  await assert.rejects(readFile(join(fixture, 'scaffold-name')), { code: 'ENOENT' });
   assert.equal(admission.changeDependentChecks.status, 'skipped: target change does not yet exist');
   const calls = await readFile(callLog, 'utf8');
   assert.doesNotMatch(calls, /^status$/m);
@@ -371,17 +375,29 @@ test('generic Git placement stops when the canonical branch checkpoint moves', a
   assert.equal(failure.placement.reason, 'primary-checkout-mutation-refused');
 });
 
+test('generic Git placement stops during an active Git operation', async () => {
+  const fixture = await createFixture('1.8.0');
+  const marker = gitRun(fixture, ['rev-parse', '--git-path', 'MERGE_HEAD']);
+  await writeFile(resolve(fixture, marker), `${gitRun(fixture, ['rev-parse', 'HEAD'])}\n`);
+  const result = invoke(fixture);
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'governed_placement_missing');
+  assert.equal(failure.placement.reason, 'active-git-operation');
+  assert.equal(failure.placement.operation, 'merge');
+});
+
 async function createFixture(version, options = {}) {
   const primary = await mkdtemp(join(tmpdir(), 'osgk-preflight-primary-'));
-  const root = `${primary}-wt`;
-  tempRoots.add(root);
+  const root = options.primaryOnly ? primary : `${primary}-wt`;
+  if (!options.primaryOnly) tempRoots.add(root);
   fixturePrimaries.set(root, primary);
   spawnSync('git', ['init', '-q'], { cwd: primary });
   spawnSync('git', ['config', 'user.email', 'fixture@example.test'], { cwd: primary });
   spawnSync('git', ['config', 'user.name', 'Fixture'], { cwd: primary });
   spawnSync('git', ['commit', '--allow-empty', '-m', 'base'], { cwd: primary });
   spawnSync('git', ['branch', '-M', 'main'], { cwd: primary });
-  spawnSync('git', ['worktree', 'add', '-b', 'change/x', root, 'main'], { cwd: primary });
+  if (!options.primaryOnly) spawnSync('git', ['worktree', 'add', '-b', 'change/x', root, 'main'], { cwd: primary });
   await mkdir(join(root, 'bin'), { recursive: true });
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
   await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(realConfig));

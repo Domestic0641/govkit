@@ -21,7 +21,7 @@
 - **Disposition and response:** `accept`; `local correction`. Preserve the approved architecture. Make bootstrap-safe qualification possible before the destination exists, establish the canonical branch/workspace, then require generic placement at the destination scaffold boundary and ordinary preflight immediately afterward. Add a primary-checkout/no-existing-branch regression that proves no scaffold is created there.
 - **Affected surfaces:** OpenSpec preflight, Change Initiate, bootstrap tests, runtime-integration proof, initiation proof, Automated Evidence 4, and the owner journey.
 - **Roadmap effect:** No roadmap change.
-- **Route and status:** One bounded Change Execute correction, then return to this Change Review. Open.
+- **Route and status:** Resolved at correction checkpoint `b4d088acf2da6a6d60d2042f359e3ca83175bc16`. Bounded Change Review verified the corrected sequence, primary-checkout/no-branch regression, exact preflight, and complete suite.
 
 ### CR02 — automatic provisioning requires an unowned project ID
 
@@ -31,7 +31,7 @@
 - **Disposition and response:** `accept`; `local correction`. Use the supported exact repository-path contract without a required project ID. If a supported Paseo version genuinely needs one, resolve it inside the helper through a public read-only exact-path lookup without a persistent registry.
 - **Affected surfaces:** Provisioning CLI/library, harness guidance, initiation/update consumers, tests, manual rendering, and Windows/Linux automatic provisioning evidence.
 - **Roadmap effect:** No roadmap change.
-- **Route and status:** Same bounded Change Execute correction. Open.
+- **Route and status:** Resolved at `b4d088ac`. The helper and documented public command no longer require or emit `--project`; installed read-only reconciliation passed without it.
 
 ### CR03 — provisioning readiness does not enforce title or worktree isolation
 
@@ -41,7 +41,7 @@
 - **Disposition and response:** `accept`; `local correction`. Reconcile expected title and publicly observable worktree isolation before `ready`, or narrow any ownership claim to facts the public interface can prove. Add negative mismatch regressions and do not report an unverified postcondition as established.
 - **Affected surfaces:** Provisioning CLI/library, focused tests, Automated Evidence 1, workspace naming, and Human Acceptance 1.
 - **Roadmap effect:** No roadmap change.
-- **Route and status:** Same bounded Change Execute correction. Open.
+- **Route and status:** Resolved at `b4d088ac`. Title and isolation mismatch regressions pass, and installed read-only reconciliation verified both facts before `ready`.
 
 ### CR04 — generic placement omits active Git operations
 
@@ -51,7 +51,7 @@
 - **Disposition and response:** `accept`; `local correction`. Restore generic active-operation detection and focused refusal tests, and use the Operations-required NUL-delimited worktree inventory. Do not reintroduce Paseo admission.
 - **Affected surfaces:** Generic workspace library, preflight, tests, governed-work proof, and Operations conformance.
 - **Roadmap effect:** No roadmap change.
-- **Route and status:** Same bounded Change Execute correction. Open.
+- **Route and status:** Resolved at `b4d088ac`. Active-operation and NUL-delimited inventory regressions pass through focused and complete suites.
 
 ### CR05 — Change Complete retains a deleted-admission instruction
 
@@ -61,7 +61,7 @@
 - **Disposition and response:** `accept`; `local correction`. Replace the instruction with generic Git placement and applicable archive-safety guards, then repeat a targeted Paseo-specific admission-reference search without removing unrelated OpenSpec qualification terminology.
 - **Affected surfaces:** Change Complete, task 13.1 proof, and later archive guidance.
 - **Roadmap effect:** No roadmap change.
-- **Route and status:** Same bounded Change Execute correction. Open.
+- **Route and status:** Resolved at `b4d088ac`. The later archive procedure names generic Git placement, and the targeted obsolete-reference search is clean.
 
 ### CR06 — installed evidence does not prove Automated Evidence 6 as frozen
 
@@ -85,6 +85,6 @@
 
 ## Consolidated result
 
-The delivered architecture remains aligned with the confirmed objective and needs no plan or roadmap correction. CR01–CR05 are one coherent, bounded implementation/procedure correction within the approved plan. CR06–CR07 correct evidence interpretation; they do not manufacture new implementation proof. Human Acceptance 1 and 2 must not be presented until the implementation correction returns to Change Review and the remaining Automated Evidence 6 limitation is either closed or explicitly carried as an owner-visible acceptance obligation.
+The delivered architecture remains aligned with the confirmed objective and needs no plan or roadmap correction. CR01–CR05 are resolved by the bounded correction and review at `b4d088ac`. CR07 remains resolved. CR06 still requires either real installed automatic-wrapper creation evidence or an explicit owner decision to carry that limitation into Human Acceptance 1; neither outcome may be inferred from the passing implementation suite.
 
-Change Review has no execution authority from this invocation. The exact next route is owner invocation of Change Execute for CR01–CR05, followed automatically by bounded Change Review of the changed surfaces and dependent proof.
+The exact next route is one owner decision for CR06: collect the remaining real automatic-wrapper evidence before acceptance, or carry the explicitly inconclusive wrapper claim into Human Acceptance 1.

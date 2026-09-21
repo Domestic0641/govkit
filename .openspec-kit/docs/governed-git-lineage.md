@@ -108,7 +108,7 @@ Inspect or perform exact provisioning with:
 
 ```sh
 node .openspec-kit/bin/paseo-workspace.mjs \
-  --change CHANGE_NAME --project PROJECT_ID --checkpoint COMMIT [--apply]
+  --change CHANGE_NAME --checkpoint COMMIT [--apply]
 ```
 
 Without `--apply`, the command is read-only and reports exact reuse, absence,

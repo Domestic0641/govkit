@@ -83,7 +83,7 @@ async function main() {
     }
   }
 
-  const placement = placementAdmission({ change, bootstrap: Boolean(args.bootstrap) });
+  const placement = args.bootstrap ? bootstrapSourceInspection(change) : placementAdmission({ change });
 
   const after = await realpath(await resolveExecutable(args.executable ?? 'openspec'));
   if (after !== before) fail('executable_changed', { failedContract: 'executable.identity', before, after });
@@ -323,14 +323,29 @@ function tryRun(command, commandArgs, cwd = projectRoot) {
   return result.stdout;
 }
 
-function placementAdmission({ change, bootstrap }) {
+function bootstrapSourceInspection(change) {
+  const checkout = inspectGitCheckout(process.cwd());
+  if (!checkout) fail('governed_placement_missing', { failedContract: 'placement.git', placement: { outcome: 'blocked', reason: 'not-a-git-checkout' } });
+  return {
+    expectedBranch: `change/${change}`,
+    checkpoint: null,
+    branch: checkout.branch,
+    head: checkout.checkpoint,
+    root: checkout.root,
+    repositoryRoot: checkout.repositoryRoot,
+    bootstrap: true,
+    placement: { outcome: 'bootstrap-source-only', mutationAuthorized: false },
+  };
+}
+
+function placementAdmission({ change }) {
   const expectedBranch = `change/${change}`;
   const caller = inspectGitCheckout(process.cwd());
   if (!caller) fail('governed_placement_missing', { failedContract: 'placement.git', placement: { outcome: 'blocked', reason: 'not-a-git-checkout' } });
   const checkpoint = tryRun('git', ['rev-parse', '--verify', '--quiet', `refs/heads/${expectedBranch}`])?.trim() ?? null;
   const worktrees = inspectRegisteredWorktrees(caller.repositoryRoot);
   const placement = evaluateGitPlacement({ checkout: caller, worktrees, branch: expectedBranch, checkpoint, requireChangeWorktree: true });
-  const report = { expectedBranch, checkpoint, branch: caller.branch, head: caller.checkpoint, root: caller.root, repositoryRoot: caller.repositoryRoot, bootstrap, placement };
+  const report = { expectedBranch, checkpoint, branch: caller.branch, head: caller.checkpoint, root: caller.root, repositoryRoot: caller.repositoryRoot, bootstrap: false, placement };
   if (placement.outcome !== 'placed-here') fail('governed_placement_missing', { failedContract: 'placement.git', ...report });
   return report;
 }

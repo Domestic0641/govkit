@@ -8,7 +8,6 @@ import {
 
 const value = name => { const index = process.argv.indexOf(name); return index < 0 ? null : process.argv[index + 1]; };
 const change = value('--change');
-const projectId = value('--project');
 const currentCheckout = inspectGitCheckout(process.cwd());
 const repository = resolve(value('--repository') ?? currentCheckout?.repositoryRoot ?? process.cwd());
 const branch = value('--branch') ?? (change ? `change/${change}` : null);
@@ -26,8 +25,8 @@ const run = args => {
 };
 
 try {
-  if (!branch || !checkpoint || !projectId) throw new Error('Usage: paseo-workspace.mjs --change <name> --project <id> --checkpoint <sha> [--repository <path>]');
-  const args = workspaceCreateArgs({ projectId, repository, branch, slug, title });
+  if (!branch || !checkpoint) throw new Error('Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>]');
+  const args = workspaceCreateArgs({ repository, branch, slug, title });
   const readState = async () => {
     const listed = run(['workspace', 'ls', '--json']);
     if (listed.status !== 0) throw new Error(listed.error ?? listed.stderr?.trim() ?? 'Paseo workspace inventory failed');
@@ -35,7 +34,7 @@ try {
   };
   const before = await readState();
   const checkout = inspectGitCheckout(repository);
-  const request = { repositoryRoot: checkout?.repositoryRoot ?? repository, branch, checkpoint };
+  const request = { repositoryRoot: checkout?.repositoryRoot ?? repository, branch, checkpoint, title, isolation: 'worktree' };
   const manualCommand = launcher.executable ? renderManualCommand({ launcher, args }) : null;
   const result = process.argv.includes('--apply') && launcher.executable
     ? await provisionWorkspace({ readState, create: async () => {

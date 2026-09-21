@@ -328,6 +328,77 @@ identified by CR01, CR03, and CR04. Direct delta inspection found no new plan
 or archive-applicability defect; the corrections remain within the accepted
 requirements. Human Acceptance is not ready to present.
 
+### CR01–CR05 bounded Execute correction
+
+The owner invoked Change Execute from reviewed checkpoint
+`4f9f4c46c48b1fb70b9802aa328be21c15d14fa8` for the consolidated correction.
+The implementation keeps the approved architecture and adds no registry,
+admission layer, provider launch, daemon, persistent state, or new authority.
+
+- **CR01:** Bootstrap preflight now reports source-checkout facts with
+  `mutationAuthorized: false` and does not require the not-yet-created branch
+  or destination worktree. Change Initiate and the integration guide now order
+  bootstrap qualification, canonical branch creation and provisioning, owner
+  handoff, destination placement, scaffold, then ordinary preflight. A fixture
+  starts in the primary checkout with no change branch and proves bootstrap
+  creates neither branch nor scaffold.
+- **CR02:** The helper and public command contract use the exact repository
+  path without requiring or emitting `--project`. A read-only installed Linux
+  invocation resolved Paseo 0.8.0 and reconciled the current exact workspace
+  successfully without a project identifier.
+- **CR03:** Reconciliation now refuses title and worktree-isolation mismatches
+  before returning `ready`. Focused negative tests cover each mismatch. The
+  installed read-only invocation verified the current workspace id, title,
+  worktree isolation, path, branch, and checkpoint with `createAttempts: 0`.
+- **CR04:** Generic checkout inspection now identifies merge, cherry-pick,
+  revert, bisect, and rebase markers. Placement refuses a relevant active
+  operation, and registered worktree inventory uses NUL-delimited porcelain.
+  Unit and repository-shaped regressions cover the refusal.
+- **CR05:** Change Complete now requires generic Git placement and archive-
+  safety guards for the later owner-directed Paseo archive route. A targeted
+  search found no remaining Paseo-specific “reruns admission” instruction.
+
+Focused governed-workspace and preflight verification passed 40 tests with one
+Windows-native case skipped on Linux. Lifecycle documentation and distribution
+boundary checks passed three tests. The first complete-suite run produced 139
+passes, one Windows-only skip, and one release-bundle failure because that test
+deliberately refuses a dirty source worktree. After checkpointing the exact
+correction, the clean-source complete suite passed 140 tests with zero failures
+and the same Windows-only skip; the release-bundle case passed.
+
+The durable writing rewrite covered Change Initiate's ordered procedure, the
+OpenSpec integration bootstrap explanation, Change Complete's later archive
+guard, the harness public command, and the governed-lineage helper command.
+The two ordered procedures were simplified around the actor's next action and
+stop. Exact commands and safety terms were substantially retained because
+they are executable or permission-bearing interfaces. No unresolved meaning
+or planning change was introduced.
+
+### Bounded Change Review of CR01–CR05
+
+Automatic return from Change Execute used exact clean checkpoint
+`b4d088acf2da6a6d60d2042f359e3ca83175bc16`, with reviewed checkpoint
+`4f9f4c46c48b1fb70b9802aa328be21c15d14fa8` as the immutable correction base.
+Preflight classified the return as bounded to CR01–CR05, their changed source,
+procedural consumers, focused regressions, and dependent evidence.
+
+Context-integrated Stage 1 compared each changed surface with its accepted
+requirement and the prior finding. Stage 2 found CR01–CR05 resolved without a
+plan, roadmap, `skip_specs`, archive-applicability, permission, or architecture
+change. Strict OpenSpec validation, exact preflight, focused tests, complete
+repository tests, distribution checks, and `git diff --check` pass. The clean
+complete-suite result is 140 passed, zero failed, and one Windows-native test
+skipped on Linux; the prior installed Windows result remains the applicable
+evidence for that platform-specific command path.
+
+CR06 is unaffected by the correction: the helper has now been exercised
+read-only against a real installed Linux workspace, but no real installed run
+used `--apply` to create a new workspace. Automated Evidence 6 therefore
+remains partially supported and automatic-wrapper creation remains
+inconclusive. CR07 remains resolved. Human Acceptance is not yet presented;
+the owner must choose whether to collect the remaining wrapper evidence before
+acceptance or carry that explicit limitation into Human Acceptance 1.
+
 ## Documentation target reconciliation
 
 The canonical harness guide was materially simplified from admission,

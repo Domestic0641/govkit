@@ -232,19 +232,27 @@ with these exact values:
 1. For a new target, run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap
    --schema <schema>` before any scaffold exists. Successful bootstrap
-   admission permits exactly one mutation: `openspec new change <name>
-   --schema <schema>`. If the upstream scaffold rejects the name, preserve its
-   diagnostic and stop without retrying under a rewritten name. Immediately
-   after scaffolding, run ordinary existing-change preflight before writing any
-   planning artifact. Bootstrap admission never substitutes for that check or
-   for a later mutation admission.
-   After ordinary admission and before the first protected plan write, invoke
-   Operations' governed-lineage procedure. Create `change/<change-name>` at the
+   preflight qualifies runtime, root, schema, templates, and unused change
+   identity only; it authorizes no change-relative mutation or scaffold.
+   Invoke Operations' governed-lineage procedure and create
+   `change/<change-name>` at the
    verified default-branch checkpoint or explicitly adopt the one eligible
    existing tool workspace; stop on ambiguity, Git branch or worktree
-   occupancy, dirt, or mismatched identity. Carry the exact repository,
-   worktree, branch, trusted base, and tip into the first plan and Plan Review
-   handoff. Inspect the project-owned
+   occupancy, dirt, or mismatched identity. Provision or reuse the exact
+   existing branch through the shared Paseo operation, return the verified
+   workspace or eligible manual-command handoff, and stop for the owner to
+   open it and start Codex or Pi.
+
+   The fresh destination session resumes this procedure by verifying generic
+   Git placement at the bound branch and checkpoint. Only then invoke
+   `openspec new change <name> --schema <schema>`. If the upstream scaffold
+   rejects the name, preserve its diagnostic and existing branch/workspace and
+   stop without retrying under a rewritten name. Immediately after
+   scaffolding, run ordinary existing-change preflight before writing any
+   planning artifact. Bootstrap preflight never substitutes for destination
+   placement, ordinary preflight, or a later mutation admission. Carry the
+   exact repository, worktree, branch, trusted base, and tip into the first
+   plan and Plan Review handoff. Inspect the project-owned
    portion of root `AGENTS.md` for `Repository publication policy` and its
    `Policy: <value>`. Treat `local-only`, `publish-on-reliance`, and
    `pull-request` as legacy values that require explicit migration. Otherwise,

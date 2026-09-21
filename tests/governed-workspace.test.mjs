@@ -28,13 +28,13 @@ test('workspace inventory rejects malformed public JSON', () => {
 });
 
 test('checkout-branch command binds repository, branch, slug and title', () => {
-  assert.deepEqual(workspaceCreateArgs({ projectId: 'p1', repository: '/repo', branch: 'change/x', slug: 'x', title: 'change/x' }), [
-    'workspace', 'create', '--json', '--project', 'p1', '--path', '/repo', '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', 'change/x', '--worktree-slug', 'x', '--title', 'change/x',
+  assert.deepEqual(workspaceCreateArgs({ repository: '/repo', branch: 'change/x', slug: 'x', title: 'change/x' }), [
+    'workspace', 'create', '--json', '--path', '/repo', '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', 'change/x', '--worktree-slug', 'x', '--title', 'change/x',
   ]);
 });
 
 test('manual commands are exact on Linux and Windows', () => {
-  const args = workspaceCreateArgs({ projectId: 'p 1', repository: '/repo with space', branch: 'change/x', slug: 'x', title: 'change/x' });
+  const args = workspaceCreateArgs({ repository: '/repo with space', branch: 'change/x', slug: 'x', title: 'change/x' });
   assert.match(renderManualCommand({ launcher: { executable: '/usr/bin/paseo', invocation: 'direct' }, args, platform: 'linux' }), /^'\/usr\/bin\/paseo' 'workspace'/u);
   assert.equal(
     renderManualCommand({ launcher: { executable: 'C:\\npm\\paseo.cmd', invocation: 'cmd' }, args: ['--version'], platform: 'win32' }),
@@ -59,12 +59,19 @@ test('generic placement refuses primary, wrong and ambiguous worktrees but ignor
   assert.equal(evaluateGitPlacement({ checkout, worktrees: [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc' }).outcome, 'placed-here');
   assert.equal(evaluateGitPlacement({ checkout: { ...checkout, root: '/repo', repositoryRoot: '/repo' }, worktrees: [{ cwd: '/repo', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc' }).reason, 'primary-checkout-mutation-refused');
   assert.equal(evaluateGitPlacement({ checkout, worktrees: [], branch: 'change/x', checkpoint: 'abc' }).reason, 'branch-worktree-missing');
+  assert.deepEqual(
+    evaluateGitPlacement({ checkout: { ...checkout, activeOperation: 'rebase' }, worktrees: [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc' }),
+    { outcome: 'blocked', reason: 'active-git-operation', operation: 'rebase', target: { cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' } },
+  );
 });
 
 test('provisioning reuses exact state and never makes an ambiguous retry eligible', () => {
-  const inventory = [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x' }];
+  const inventory = [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x', isolation: 'worktree' }];
   const worktrees = [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }];
-  assert.equal(reconcileProvisioning({ inventory, worktrees, branch: 'change/x', checkpoint: 'abc' }).status, 'ready');
+  const request = { inventory, worktrees, branch: 'change/x', checkpoint: 'abc', title: 'change/x' };
+  assert.equal(reconcileProvisioning(request).status, 'ready');
+  assert.equal(reconcileProvisioning({ ...request, title: 'change/y' }).reason, 'title-mismatch');
+  assert.equal(reconcileProvisioning({ ...request, isolation: 'local' }).reason, 'isolation-mismatch');
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: false }).manualEligible, true);
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: true }).manualEligible, false);
 });
@@ -72,8 +79,8 @@ test('provisioning reuses exact state and never makes an ambiguous retry eligibl
 test('automatic provisioning calls create once and recognizes delayed success', async () => {
   let reads = 0; let creates = 0; let clock = 0;
   const result = await provisionWorkspace({
-    request: { branch: 'change/x', checkpoint: 'abc' },
-    readState: async () => ({ inventory: reads++ > 1 ? [{ workspaceId: 'w1', cwd: '/repo/w' }] : [], worktrees: reads > 2 ? [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }] : [] }),
+    request: { branch: 'change/x', checkpoint: 'abc', title: 'change/x' },
+    readState: async () => ({ inventory: reads++ > 1 ? [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x', isolation: 'worktree' }] : [], worktrees: reads > 2 ? [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }] : [] }),
     create: async () => { creates += 1; return { workspaceId: 'w1' }; },
     now: () => clock,
     wait: async ms => { clock += ms; },

@@ -1,4 +1,4 @@
-import { accessSync, constants, realpathSync } from 'node:fs';
+import { accessSync, constants, existsSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { delimiter, dirname, isAbsolute, posix, resolve, win32 } from 'node:path';
 
@@ -55,20 +55,30 @@ export function inspectGitCheckout(cwd, { spawn = spawnSync } = {}) {
   const commonRaw = git(['rev-parse', '--git-common-dir']);
   if (!root || !commonRaw) return null;
   const commonDir = resolve(root, commonRaw);
+  const operationMarkers = [
+    ['merge', 'MERGE_HEAD'], ['cherry-pick', 'CHERRY_PICK_HEAD'],
+    ['revert', 'REVERT_HEAD'], ['bisect', 'BISECT_LOG'],
+    ['rebase', 'rebase-merge'], ['rebase', 'rebase-apply'],
+  ];
+  const activeOperation = operationMarkers.find(([, marker]) => {
+    const path = git(['rev-parse', '--git-path', marker]);
+    return path && existsSync(resolve(root, path));
+  })?.[0] ?? null;
   return {
     cwd: resolve(cwd), root: resolve(root), commonDir,
     repositoryRoot: commonDir.endsWith(`${apiFor(process.platform).sep}.git`) ? dirname(commonDir) : resolve(root),
     branch: git(['symbolic-ref', '--quiet', '--short', 'HEAD']),
     checkpoint: git(['rev-parse', 'HEAD']),
     dirty: Boolean(git(['status', '--porcelain=v1', '--untracked-files=all'])),
+    activeOperation,
   };
 }
 
 export function inspectRegisteredWorktrees(repositoryRoot, { spawn = spawnSync } = {}) {
-  const result = spawn('git', ['-C', repositoryRoot, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' });
+  const result = spawn('git', ['-C', repositoryRoot, 'worktree', 'list', '--porcelain', '-z'], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error('Registered Git worktrees are unavailable');
-  return result.stdout.trim().split(/\n\n+/u).filter(Boolean).map(block => {
-    const fields = Object.fromEntries(block.split('\n').map(line => [line.split(' ')[0], line.slice(line.indexOf(' ') + 1)]));
+  return result.stdout.split('\0\0').filter(Boolean).map(block => {
+    const fields = Object.fromEntries(block.split('\0').filter(Boolean).map(line => [line.split(' ')[0], line.includes(' ') ? line.slice(line.indexOf(' ') + 1) : true]));
     return { cwd: resolve(fields.worktree), checkpoint: fields.HEAD, branch: fields.branch?.replace(/^refs\/heads\//u, '') ?? null, detached: 'detached' in fields };
   });
 }
@@ -81,12 +91,13 @@ export function evaluateGitPlacement({ checkout, worktrees, branch, checkpoint, 
   if (target.checkpoint !== checkpoint) return { outcome: 'blocked', reason: 'checkpoint-mismatch', target };
   if (requireChangeWorktree && resolve(target.cwd) === resolve(checkout.repositoryRoot)) return { outcome: 'blocked', reason: 'primary-checkout-mutation-refused', target };
   if (resolve(target.cwd) !== resolve(checkout.root) || checkout.branch !== branch || checkout.checkpoint !== checkpoint) return { outcome: 'blocked', reason: 'wrong-worktree', target };
+  if (checkout.activeOperation) return { outcome: 'blocked', reason: 'active-git-operation', operation: checkout.activeOperation, target };
   return { outcome: 'placed-here', target, dirty: checkout.dirty };
 }
 
-export function workspaceCreateArgs({ projectId, repository, branch, slug, title }) {
-  for (const [name, value] of Object.entries({ projectId, repository, branch, slug, title })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
-  return ['workspace', 'create', '--json', '--project', projectId, '--path', repository, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title];
+export function workspaceCreateArgs({ repository, branch, slug, title }) {
+  for (const [name, value] of Object.entries({ repository, branch, slug, title })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
+  return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title];
 }
 
 const quotePosix = value => `'${String(value).replaceAll("'", "'\\''")}'`;
@@ -102,13 +113,15 @@ export function renderManualCommand({ launcher, args, platform = process.platfor
   return launcher.invocation === 'cmd' ? `${quote(process.env.ComSpec ?? 'cmd.exe')} /d /s /v:off /c "${command}"` : command;
 }
 
-export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, branch, checkpoint, attempted = false } = {}) {
+export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, branch, checkpoint, title, isolation = 'worktree', attempted = false } = {}) {
   const branchTrees = worktrees.filter(item => item.branch === branch);
   if (branchTrees.length > 1) return { status: 'conflict', reason: 'branch-worktree-ambiguous', manualEligible: false };
   if (branchTrees.length === 1) {
     const tree = branchTrees[0];
     const matches = inventory.filter(item => samePath(item.cwd, tree.cwd));
     if (tree.checkpoint !== checkpoint || matches.length !== 1) return { status: 'conflict', reason: tree.checkpoint !== checkpoint ? 'checkpoint-mismatch' : 'workspace-ambiguous', manualEligible: false };
+    if (matches[0].title !== title) return { status: 'conflict', reason: 'title-mismatch', workspace: matches[0], manualEligible: false };
+    if (matches[0].isolation !== isolation) return { status: 'conflict', reason: 'isolation-mismatch', workspace: matches[0], manualEligible: false };
     return { status: 'ready', workspace: matches[0], worktree: tree, reused: !attempted, manualEligible: false };
   }
   return attempted

@@ -144,10 +144,10 @@ with these exact values:
    workspace archive-safety guards pass. Paseo archival requires later exact
    owner Direction naming that workspace after disclosure that archival ends
    workspace activity, releases the backing worktree, and may run configured
-   teardown while retaining agent history. The later route reruns admission and
-   every archive-safety guard, invokes Paseo archive only after they pass,
-   verifies inactive state, worktree release, and retained history, and then
-   performs only remaining eligible merged-branch cleanup. Add `--skip-specs`
+   teardown while retaining agent history. The later route reruns generic Git
+   placement and every archive-safety guard, invokes Paseo archive only after
+   they pass, verifies inactive state, worktree release, and retained history,
+   and then performs only remaining eligible merged-branch cleanup. Add `--skip-specs`
    only for an exact authorized
    archive-without-spec-update decision. Never add `--no-validate` without an
    exact owner override naming that prerequisite and risk. Valid

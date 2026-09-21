@@ -43,17 +43,23 @@ different, or contract-incompatible runtime is a stop: report the detected and
 required versions. Do not install, upgrade, wrap, or rewrite a user's global
 command as an incidental workflow action.
 
-Bootstrap success permits only creation of the standard upstream scaffold.
-Change Initiate must then run ordinary existing-change preflight before writing
-any planning artifact. Every successful preflight qualifies only the immediately
-following governed mutation boundary. Run it again before a later governed
-OpenSpec mutation, even in the same agent run. Because generated workflows
+Bootstrap success qualifies only bootstrap-safe runtime, root, schema,
+template, and unused-name facts. It does not authorize a scaffold. Change
+Initiate next creates and provisions the canonical branch without switching the
+primary checkout. In the fresh owner-started destination session, generic Git
+placement must pass before creation of the standard upstream scaffold, and
+ordinary existing-change preflight must run immediately afterward before any
+planning artifact is written. Every successful preflight qualifies only its
+stated next boundary. Run it again before a later governed OpenSpec mutation,
+even in the same agent run. Because generated workflows
 intentionally retain the bare command, the check proves identity within
 preflight but does not bind one executable continuously between checks.
 
-Ordinary and bootstrap preflight verify generic Git placement. Mutation must
-run in the one registered non-primary worktree holding the canonical change
-branch at its required checkpoint. Missing, wrong, duplicate, or primary
+Ordinary preflight verifies generic Git placement. Bootstrap reports source
+checkout facts but grants no mutation authority because the canonical branch
+and destination do not exist yet. Change-relative mutation must run in the one
+registered non-primary worktree holding the canonical change branch at its
+required checkpoint. Missing, wrong, duplicate, primary, or active-operation
 placement stops before OpenSpec mutation. Ordinary dirt is neutral here and is
 handled separately by the lifecycle owner. Paseo environment, daemon,
 provider, model, version, and client facts are not preflight inputs. Optional
