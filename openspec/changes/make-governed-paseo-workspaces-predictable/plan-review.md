@@ -65,4 +65,60 @@ The reviewer returns only stable labeled findings with source, checkpoint, claim
 
 ## Current disposition
 
-Plan Review has completed Preflight and frozen the Deep Stage 1 packet. It has not dispatched Stage 1, performed Stage 2, declared the plan stable, or granted execution authority. The exact remaining owner decision is the isolated reviewer model and reasoning level.
+The owner selected the owner-operated external Stage 1 route. Operations published and independently verified this branch at `53275f4f4026918046895a3c3cfeb7932762a76f`. The owner returned an External Governed Work Packet bound to that exact repository, change, workflow, externally inspectable checkpoint, and frozen plan checkpoint.
+
+The packet's material findings, evidence, alternatives, and limitations are preserved below in this review record. Normal owning records preserve the useful source reasoning; no separate packet file is needed. The authoring conversation and raw transport packet remain noncanonical.
+
+## External Stage 1 source and limitations
+
+- **Source:** Owner-operated external `osgk-plan-review` Deep Stage 1 at externally verified checkpoint `53275f4f4026918046895a3c3cfeb7932762a76f`, reviewing plan checkpoint `122b774f688ea37664ed0365c59b501dd4a26efb`.
+- **Completed externally:** Read-only challenge of the complete plan, all 11 capability deltas and relevant accepted owners, current admission/preflight/updater/improvement behavior, active related packets, version-qualified Paseo 0.8.0 public workspace/worktree source, archive applicability, minimum sufficiency, documentation, tasks, proof burden, failure behavior, and owner journey.
+- **Local checks:** The presiding agent confirmed the exact clean branch and published checkpoint; re-read the three accepted requirements implicated by Findings P01 and P02; confirmed all five named active improvement directories; and re-ran the repository-policy report. Current policy is direct-eligible and merge-commit compatible, but that report does not prohibit squash or rebase for ordinary improvement/updater pull requests.
+- **Limitations:** No Windows host, mobile UI, cleanup candidate, provider journey, or Human Acceptance was exercised. Paseo implementation claims remain source-qualified to v0.8.0 until installed delivery evidence is collected.
+
+## Stage 2 dispositions
+
+### Review Finding P01: Plan Review and Change Review still retain mandatory Paseo admission
+
+- **Assessment:** Blocking now; high confidence. The additive deltas leave the accepted admission-bearing lineage requirements authoritative, contradicting the replacement architecture and preventing safe removal of admission callers.
+- **Disposition:** `accept` as a plan correction. Replace each accepted owner through a complete supported `MODIFIED` operation, preserving all four Plan Review and six Change Review scenarios and their checkpoint, external-review, correction, acceptance, and cross-change-composition meaning. Remove redundant added requirements unless they retain distinct behavior.
+- **Protected meaning:** This restores the owner-directed removal of presiding Paseo admission and does not change the selected architecture.
+- **Affected surfaces:** Plan Review and Change Review deltas, archive-applicability result, tasks, and lifecycle consumers.
+- **Route:** Change Update, then bounded Plan Review recheck.
+
+### Review Finding P02: Improvement cleanup authority conflicts with the accepted intake owner
+
+- **Assessment:** Blocking now; high confidence. A new standing local-hygiene requirement cannot override the accepted rule that every cleanup effect needs separate qualification and approval.
+- **Disposition:** `accept` as a plan correction. Modify the complete accepted draft-PR requirement to create one narrow standing-authority carve-out for exact terminal OSGK-owned local residue after every conservative predicate passes. Preserve all unrelated scenarios and retain separate authority for remote deletion, misroute cleanup, active or unique work, packet/lifecycle mutation, and ambiguous, divergent, or recovery-bearing state.
+- **Protected meaning:** This makes explicit the standing safe-local authority already required by the Owner Direction rather than adding a competing policy.
+- **Affected surfaces:** Improvement-reporting delta, producer-cleanup design, tasks, Automated Evidence 5, Improvement Capture, and improvement guidance.
+- **Route:** Change Update, then bounded Plan Review recheck.
+
+### Review Finding P03: Exact-commit containment excludes valid squash and rebase merges
+
+- **Assessment:** Blocking now; high confidence in the gap. Exact ancestry works for merge commits but cannot prove a legitimately squash- or rebase-merged improvement, upgrade, or installation PR. The Owner Direction explicitly specified exact merged-head containment, so replacing or supplementing that proof changes protected cleanup meaning.
+- **Recommendation:** Accept a narrow alternative terminal proof: either exact commit containment or an exact verified merged-PR record whose repository, head ref, expected head SHA, qualified base, merged state, and integration result all agree. A closed-unmerged PR never qualifies. Recheck every destructive local predicate immediately before cleanup; remote deletion remains separate.
+- **Simpler alternative considered:** Require merge-commit integration for all three producer types. Rejected as a broader operational constraint that changes ordinary improvement/updater merge policy merely to enable local cleanup.
+- **Affected surfaces:** Improvement, upgrade, and installation deltas; cleanup design; tasks; Automated Evidence 5; historical migration.
+- **Disposition:** `pending owner decision` for a plan correction because the recommended proof broadens the expressly directed containment rule.
+
+### Review Finding P04: Duplicate primary workspaces cannot converge to one `default`
+
+- **Assessment:** Blocking now for the promised migration outcome; high confidence. Detection alone cannot satisfy Human Acceptance 1 where duplicate primary local-checkout records already exist.
+- **Disposition:** `accept` as a plan correction. Add late bounded reconciliation that identifies records whose cwd is the exact primary checkout, preserves a uniquely canonical or uniquely active/useful record, normalizes it to `default`, and archives only redundant inactive safely releasable records through Paseo's public workspace lifecycle without changing or deleting the primary Git checkout. Ambiguous simultaneously useful records remain retained for one owner selection. Rename failure is a presentation defect, not a global development blocker.
+- **Protected meaning:** This completes the already-directed bounded duplicate reconciliation and single-`default` owner outcome without adding a registry or private metadata mutation.
+- **Affected surfaces:** Governed-work naming delta, display/migration design, tasks 4 and 12, Human Acceptance 1, harness guidance.
+- **Route:** Change Update, then bounded Plan Review recheck.
+
+### Review Finding P05: Four directly overlapping active improvement packets lack disposition
+
+- **Assessment:** Blocking before first-plan stability under the relevant-support rule. The packets remain advisory and active; the plan may not silently treat them as approved scope or leave adopted outcomes advertised as unresolved opportunities.
+- **Recommended dispositions:** Adopt intact into this standalone change, archive with links and explicit limitations, and do not mark implemented: `prevent-paseo-initiation-postcondition-false-failure`; `prioritize-paseo-placement-before-openspec-context-diagnostics`; `enforce-change-origins-and-preserve-workspaces-on-cleanup`; and `reconcile-terminal-osgk-upgrade-worktrees`. Adopt only still-applicable evidence and outcomes; explicitly supersede admission, automatic-provider, OSGK-owned-normal-worktree, or automatic-completion-archive mechanisms not selected here. Leave `target-upgrade-pull-requests-to-default-branch` active because its PR-base defect is separate.
+- **Affected surfaces:** Four intact packet directories and disposition records, proposal support/overlap account, design evidence limits, task groups 1/12/13, and plan links.
+- **Disposition:** `pending owner decision`. The original Direction required evidence inspection but did not explicitly authorize adopting and archiving these four active packets.
+
+## Correction scope awaiting owner decision
+
+The smallest complete correction is one Change Update that resolves P01-P04 and incorporates the exact authorized P05 packet dispositions, followed automatically by bounded Plan Review. P01, P02, and P04 restore or complete the already-confirmed outcome. P03 and P05 require exact owner approval before mutation. No implementation, cleanup, remote deletion, acceptance, completion, or new publication is included.
+
+Plan Review has not declared the plan stable and grants no Change Execute authority.
