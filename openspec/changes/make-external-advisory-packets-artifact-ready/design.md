@@ -22,8 +22,9 @@ or publication.
   separately selected, retain the packet.
 - Keep shared semantics in Operations and the template, with thin
   workflow-specific consumers.
-- Provide proportionate automated contract evidence plus a representative
-  human check of the actual saving workflow.
+- Use structural validation for machine-checkable relationships, direct review
+  for procedural judgment, and a representative human check of the actual
+  saving workflow.
 
 **Non-Goals:**
 
@@ -67,9 +68,9 @@ while making advisory judgments less readable.
 ### 3. Put the normative rule in Operations and accepted behavior
 
 Operations owns the cross-workflow response boundary. The template provides
-the copy-ready structure. Each of Improvement Capture, Roadmap Develop, Change
-Initiate, Plan Review, and Change Review keeps only the local instruction to
-return or consume the shared artifact and its own remaining duties. The
+the copy-ready structure. Inspect Improvement Capture, Roadmap Develop, Change
+Initiate, Plan Review, and Change Review, but edit only a consumer with a
+demonstrated local gap after the shared rule and template change. The
 getting-started guide explains the owner-visible result.
 
 Changing only the template would leave the normative
@@ -88,15 +89,16 @@ source-preservation result.
 This distinction prevents a usability correction from silently changing
 authority, lifecycle, or archival policy.
 
-### 5. Use focused contract checks and one real-use acceptance check
+### 5. Use structural checks, direct review, and one real-use acceptance check
 
-The existing source-oriented test style is sufficient for stable
-machine-consumed delimiters and distribution relationships. Extend the nearest
-focused tests to assert the shared owner, canonical heading/end marker,
-descriptive-title instruction, final-response-only rule, and retained
-no-authority/no-storage constraints across source and generated/distributed
-surfaces. Avoid broad exact prose snapshots. The proposal owns the complete
-Evidence and Acceptance Plan.
+Strict OpenSpec validation, direct delta/archive comparison, and
+`git diff --check` cover the machine-checkable plan and change structure. Run
+existing documentation, distribution, or release checks only when their
+established trigger applies to files actually changed. Do not create a
+prose-presence test or use a default full-suite run to claim that an agent will
+follow instructions. Change Review directly inspects ownership, coherence,
+authority boundaries, and duplication. The proposal owns the complete Evidence
+and Acceptance Plan.
 
 Human Acceptance begins where the owner actually starts: receive a
 representative eligible external-agent final response, save it without editing,
@@ -112,11 +114,13 @@ one-time workflow check, not durable experiment machinery.
 - **Canonical owners:** Operations owns normative cross-workflow behavior;
   `.openspec-kit/docs/templates/external-governed-work-packet.md` owns the
   reusable document shape; `.openspec-kit/docs/getting-started.md` owns the
-  short owner workflow; the five `osgk-*` skills own only their local actions.
-- **Related set:** Update those source files, their distributable mirrors where
-  required by `.openspec-kit/distribution.txt`, the accepted `governed-work`
-  specification through this delta, and existing navigation only if the
-  current links stop being sufficient.
+  short owner workflow; eligible `osgk-*` skills own only demonstrated local
+  actions.
+- **Related set:** Update those canonical source files, inspect all five
+  eligible skills and edit only those with a local gap, synchronize actual
+  distributable copies required by `.openspec-kit/distribution.txt`, apply the
+  accepted `governed-work` delta, and change navigation only if current links
+  stop being sufficient.
 - **Rewrite and verification:** Rewrite materially revised passages for their
   actual readers while preserving exact identifiers and delimiters. Check
   local links, source/mirror agreement, template readability, and that no
@@ -127,10 +131,10 @@ one-time workflow check, not durable experiment machinery.
 ## Dependencies and Sequencing
 
 The shared Operations rule and accepted delta establish semantics first. The
-template and eligible skills then compose that rule; user guidance describes
-the resulting workflow. Focused tests follow the final source locations, after
-which generation/distribution checks and the broader suite can run. Delivery
-prepares the candidate evidence and prompt; Change Review presents Human
+template, any consumer with a demonstrated gap, and user guidance then compose
+that rule. Applicable existing structural and distribution checks follow the
+actual changed paths. Delivery prepares the candidate evidence and prompt;
+Change Review performs direct procedural inspection and presents Human
 Acceptance to the owner.
 
 No external dependency, migration, remote publication, or roadmap transition
@@ -143,14 +147,14 @@ sufficient.
   Define the contract at the Markdown content boundary and verify one supported
   real workflow through Human Acceptance; reopen transport only on concrete
   incompatibility.
-- **Exact delimiter tests can become brittle** → Assert only the stable
-  machine-consumed heading and end marker plus semantic source anchors, not
-  whole-document prose.
+- **Static checks could be mistaken for behavioral proof** → Limit them to
+  OpenSpec and repository structure; use direct review and Human Acceptance for
+  human-facing procedural behavior.
 - **A descriptive title could be confused with a filename** → Keep it as
   document content and explicitly avoid a filename protocol.
-- **Thin skill edits may drift from the shared owner** → Test that they
-  reference the canonical procedure/template and do not duplicate its full
-  contract.
+- **Consumer guidance may drift from the shared owner** → Inspect every
+  eligible consumer, edit only demonstrated local gaps, and verify ownership
+  directly rather than adding prose-presence assertions.
 - **Artifact-ready may be mistaken for automatically retained** → Preserve
   the existing qualification and proportional preservation language in both
   Operations and the accepted requirement.

@@ -205,3 +205,107 @@ must not presume five mandatory skill edits or unspecified “payload mirrors.�
   only this correction, create one local `update:` successor because the
   predecessor is published, and return automatically to Plan Review. It grants
   no implementation, acceptance, push, or publication authority.
+
+## Change Update authorization
+
+The owner confirmed the exact qualified correction packet with “Approve.”
+Change Update may revise only `proposal.md`, `design.md`, `tasks.md`, and this
+record as described above, validate the complete plan, create one local
+`update:` successor, and return automatically to Plan Review. The delta,
+retained advisory, metadata, roadmap trace, implementation, acceptance, and
+remote branch remain unchanged.
+
+## Change Update result and bounded re-review
+
+- **Prior published plan:** `90d25baf45074261b982754ae045d7107d3d9144`.
+- **Review assessment predecessor:**
+  `361737e13764f0ece6acbccd82cead086fc24864`.
+- **Update mutation checkpoint before the bounded review record amendment:**
+  `fcd8b3e6174ea6874914d65f47bfa77b8986dbad`. The final reviewed update is the
+  amended local `update:` commit containing this record and is reported in the
+  lifecycle handoff.
+- **Implemented findings:** PR-S1-002 and PR-S1-003. PR-S1-001 remains
+  withdrawn with no plan effect.
+- **Changed paths:** `proposal.md`, `design.md`, `tasks.md`, and
+  `plan-review.md` only.
+- **Direct effects:** The plan removes the dedicated prose-presence test and
+  default full-suite requirement, narrows automated evidence to structural and
+  actually triggered existing checks, makes direct review and Human Acceptance
+  the judgment-bearing proof, and changes five mandatory skill edits to five
+  inspections with edits only for demonstrated local gaps. Distribution work
+  now names actual distributable copies rather than unspecified mirrors.
+- **Preserved effects:** The confirmed packet outcome, additive
+  `governed-work` delta, retained advisory source, documentation owners,
+  standalone roadmap trace, task count, no-authority boundaries, and absence
+  of implementation or remote authority are unchanged.
+- **Evidence and limitations:** OpenSpec 1.8.0 reports all schema artifacts
+  complete and all 12 tasks parse. Strict validation and `git diff --check`
+  pass. Direct comparison confirms the unchanged delta adds one new requirement
+  and four scenarios to the existing `governed-work` owner. Task 4.2 leaves
+  optional repository checks to delivery, where the actual changed files can
+  be compared with documented test triggers.
+
+### Re-entry Preflight
+
+- **Entry provenance:** Automatic return from the authorized Change Update.
+- **Coverage:** Bounded. Every changed path and direct effect matches the
+  approved correction packet; no cumulative or replacement-level reframing is
+  present.
+- **Rigor:** Verification. The correction removes unsupported apparatus and
+  speculative edits without introducing a new alternative, dependency, risk,
+  or behavior contract.
+- **Stage 1 mode:** Context-integrated. Bounded verification does not dispatch
+  another reviewer; the one external Stage 1 result and its Stage 2
+  dispositions remain the source-review route.
+
+### Complete-plan readiness result
+
+**Result: ready.** The proposal has one sequentially labeled Evidence and
+Acceptance Plan; the design has one Documentation Plan; the unchanged delta
+remains directly archive-applicable; and the 12-task ledger contains coherent
+delivery work without assigning owner acceptance to execution. The corrected
+evidence labels distinguish structural automated checks from direct procedural
+review and owner-visible Human Acceptance.
+
+### Verification findings and Stage 2 result
+
+The bounded recheck found no remaining correction defect. The proposal,
+design, and tasks now agree that:
+
+- no new prose-presence test is planned;
+- no full-suite run occurs without a named invalidated shared assumption;
+- existing checks run only when their established triggers apply;
+- all five eligible consumers are inspected but only demonstrated gaps are
+  edited;
+- actual distributable copies are synchronized through existing mechanisms;
+  and
+- direct Change Review inspection plus the real save-verbatim journey carry
+  the human-facing proof.
+
+The corrected plan preserves the smallest complete outcome. It removes proof
+that could not establish agent judgment and edits that had no demonstrated
+need. It retains only structure checks for machine-checkable claims, direct
+review for ownership and authority judgments, and Human Acceptance for the
+owner-visible workflow.
+
+### Acceptance preview
+
+- **Automated Evidence 1: The OpenSpec change remains structurally valid.**
+  The method and claim fit: strict validation, direct delta/archive comparison,
+  and `git diff --check` can prove the named structural facts. Delivery must
+  record their actual results.
+- **Automated Evidence 2: Existing triggered repository checks pass.** The
+  conditional method is proportionate. Delivery must identify each applicable
+  documented trigger from the actual changed files and must not infer that an
+  untriggered full suite proves the human-facing contract.
+- **Human Acceptance 1: The returned response is directly preservable.** The
+  prompt starts where the owner starts and observes the actual outcome: save
+  one representative return verbatim and inspect its boundary, title, content,
+  provenance, limitations, and advisory status. No acceptance is inferred.
+
+### Stability decision
+
+**Stable.** The complete corrected plan is Apply-ready. Plan Review grants no
+implementation, acceptance, push, or publication authority. Change Execute
+requires a separately qualified owner Direction and must begin from the final
+local `update:` checkpoint containing this record.

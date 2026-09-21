@@ -17,11 +17,11 @@ error-prone.
 - Keep the packet free-form where workflow judgment belongs, and retain the
   existing read-only, advisory, no-authority, and proportional-preservation
   boundaries.
-- Update the shared template, Operations procedure, user guidance, and the five
-  eligible workflow skills so producers and consumers follow one artifact-ready
-  return contract.
-- Add focused contract coverage for source and installed copies, without
-  introducing a packet registry, typed packet schema,
+- Update the shared template, Operations procedure, and user guidance; inspect
+  all five eligible workflow skills and change only consumers with a
+  demonstrated local need.
+- Use triggered structural checks, direct review, and one representative Human
+  Acceptance journey. Do not introduce a packet registry, typed packet schema,
   automated ingestion, filename protocol, or mandatory permanent retention.
 
 ## Capabilities
@@ -39,9 +39,9 @@ None.
 ## Impact
 
 The change affects the canonical external-work-packet template, the shared
-Operations procedure, getting-started guidance, the five eligible `osgk-*`
-consumer skills, accepted requirements, distributable payload copies, and
-focused documentation/contract tests. It changes no runtime API,
+Operations procedure, getting-started guidance, any eligible `osgk-*` consumer
+that inspection shows must change, accepted requirements, and actual
+distributable copies. It changes no runtime API,
 dependency, publication authority, lifecycle gate, or roadmap state.
 
 This is a standalone owner objective. The active CLI-experiment roadmap uses
@@ -60,18 +60,14 @@ authority.
 
 ## Evidence and Acceptance Plan
 
-- **Automated Evidence 1: Canonical packet contract is coherent.** A focused
-  source-contract test will verify the stable packet heading and end marker,
-  descriptive-title instruction, final-response-only boundary, permitted
-  transient updates, shared Operations ownership, thin eligible-skill
-  composition, and retained no-authority/no-storage constraints. It will test
-  stable tokens and relationships rather than snapshotting ordinary prose.
-- **Automated Evidence 2: Installed and accepted surfaces agree.** Distribution
-  and release-bundle checks will verify required source/mirror agreement;
-  documentation link checks will verify navigability; strict OpenSpec
-  validation will verify the accepted delta; and the full repository suite plus
-  `git diff --check` will catch shared-surface regressions and whitespace
-  defects.
+- **Automated Evidence 1: The OpenSpec change remains structurally valid.** Run
+  strict OpenSpec validation, compare the additive delta directly with its
+  accepted owner and archive result, and run `git diff --check`.
+- **Automated Evidence 2: Existing triggered repository checks pass.** Run only
+  current documentation/link, distribution, or release-bundle checks whose
+  established trigger is affected by the delivered files. Do not add a
+  prose-presence test or require the full repository suite without a named
+  invalidated shared assumption.
 - **Human Acceptance 1: The returned response is directly preservable.** The
   owner will receive one representative eligible external-agent final response,
   save it verbatim as Markdown, and inspect source and rendered forms. Acceptance
@@ -80,6 +76,9 @@ authority.
   prose or code fence, and no implication that artifact form makes the packet
   canonical or grants authority.
 
-Static checks prove the repository contract, not every external chat host.
-The representative acceptance check proves the intended owner workflow once;
-it is not a host compatibility matrix or controlled experiment.
+Automated checks prove structure and OpenSpec consistency; they do not prove
+that an external model follows human-facing instructions. Change Review must
+inspect the delivered Operations, template, and consumer guidance directly for
+coherence, ownership, authority boundaries, and duplicated procedure. Human
+Acceptance establishes the intended owner workflow once; it is not a host
+compatibility matrix or controlled experiment.
