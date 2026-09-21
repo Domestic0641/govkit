@@ -469,3 +469,193 @@ documentation ownership, and Apply readiness.
 
 No material owner choice remains inside the replacement plan. Stage 1 route
 selection and any publication effect remain outside this Preflight result.
+
+## External Deep Stage 1 return at replacement checkpoint
+
+### Applicability and source preservation
+
+- **Entry provenance:** Human return of owner-operated external Plan Review
+  Stage 1 work.
+- **Repository and checkpoint:** `Domestic0641/openspec-governance-kit`,
+  `change/make-external-advisory-packets-artifact-ready`, published clean
+  checkpoint `6dedb693d69feb3e688b7b356bc8b4eeb696cdf3`.
+- **Coverage and rigor:** Effectively new replacement plan; Deep challenge.
+- **Local applicability:** The admitted Paseo workspace is on the named branch
+  and exact checkpoint. OpenSpec 1.8.0 is healthy, reports all four planning
+  artifacts complete at their schema-resolved paths, and strict validation
+  passes. The CLI reports all 22 delivery tasks pending. No local fact
+  contradicts the external review's scope or conclusions.
+- **Source preservation:** The returned packet's complete useful reasoning is
+  preserved here through the five labeled findings, their concrete defects,
+  correction meanings, preserved conclusions, evidence consequences, and
+  exact route. Its repeated repository comparisons and explanatory examples
+  can be condensed without losing a decision, limitation, correction, or
+  verification dependency, so no second support file is warranted. The
+  distinct `external-advisory.md` source remains subject to finding
+  `PR-RP-S1-001` and is not represented by this review record.
+- **Limitations:** The external reviewer could not prove uncommitted local
+  runtime state. The presiding checks above establish the current branch,
+  checkpoint, cleanliness, placement, OpenSpec runtime, structured status,
+  task inventory, and strict-validation result. Final corrected archive
+  applicability and completeness remain future Change Update and bounded Plan
+  Review checks.
+
+### Preserved Deep-review conclusions
+
+The replacement plan correctly recovers the owner objective: faithful transfer
+of substantive external reasoning into workflow-native artifacts, not packet
+formatting. Its host-validation boundary, receiving-agent fidelity,
+affected-only reopening, shared ownership, proportional source retention,
+Improvement Capture approval boundary, Roadmap Develop boundary,
+presentation-only cleanup, and proportional proof categories remain sound.
+All seven `MODIFIED` deltas address their current accepted owners, retain the
+complete accepted requirement prose, and preserve every accepted scenario
+before adding new behavior. No active roadmap item owns this correction, so
+standalone treatment remains coherent. The five findings below do not justify
+returning to the rejected save-verbatim design or replacing the recovered
+architecture.
+
+### PR-RP-S1-001 — retained advisory source is not a complete packet
+
+**Disposition: accept as blocking now; response class `plan correction`.**
+`external-advisory.md` preserves strong substantive architecture but lacks the
+complete observable provenance, procedure, responsibility, decision,
+unresolved-matter, and limitation surface required of the complete curated
+External Governed Work Packet on which the plan relies. Until corrected, the
+plan's claims that the complete source or packet is retained are unsupported.
+
+Change Update should preserve the existing substantive body and place it
+inside a complete packet bound to project-context checkpoint
+`69125e98083bbf19108766f8480d4534f1bb43bb`. It should identify Change
+Initiate, the repository and target, shared procedure and skill, eligible work,
+completed external reasoning, retained local duties and checks, advisory and
+no-authority limitations, the confirmed reasoning-transfer objective, the
+observed outcome-substitution failure, and any unresolved matter. It need not
+restore the rejected presentation-only heading or end-marker behavior.
+
+**Affected surfaces:** `external-advisory.md`; the retained-source statements
+in `proposal.md`, `design.md`, and this record; and Task 8.5. The seven deltas
+need no redesign.
+
+### PR-RP-S1-002 — Evidence and Acceptance Plan is incomplete
+
+**Disposition: accept as blocking now; response class `plan correction`.**
+The three evidence labels choose proportionate methods, but Automated Evidence
+1 and 2 do not state explicit expected results, and Human Acceptance 1 does not
+separately state its observation or decision, expected result, and lifecycle
+timing as the accepted planning contract requires.
+
+Change Update should retain the current methods and add: for Automated
+Evidence 1, the expected seven-owner/seven-delta inventory, preservation of
+all still-valid accepted scenarios, strict-validation success, and clean
+`git diff --check`; for Automated Evidence 2, success of every legitimately
+triggered existing check without a prose-presence harness or unrelated full
+suite; and for Human Acceptance 1, one genuine owner-authorized external
+Change Initiate observation whose expected result is preservation of settled
+architecture, decomposition, requirement and evidence intent after named host
+checks. Its timing is after corrected delivery and Change Review verification
+of prerequisite automated evidence, and before final owner acceptance and
+Change Complete. If no genuine target exists, acceptance remains pending
+unless Stage 2 explicitly approves another faithful venue; execution must not
+manufacture a permanent fake change.
+
+**Affected surfaces:** primarily `proposal.md`, with Tasks 8.1, 8.2, and 8.4
+reconciled and `design.md` changed only if needed for consistency.
+
+### PR-RP-S1-003 — Documentation Plan lacks the Apply-ready mapping
+
+**Disposition: accept as blocking now; response class `plan correction`.**
+The current Documentation Plan identifies the correct owners but does not
+record, for every affected scope element, audience and need, canonical owner
+and location, consumer treatment, `UPDATE` or reasoned `NONE`, and proof. It
+therefore cannot yet demonstrate the intended canonical/consumer relationship
+or complete task coverage.
+
+Change Update should expand the existing section, not create another artifact.
+Operations should own and be updated for the common host-validation/fidelity
+contract; Review & Response for common correction/remediation realization; the
+packet template for the small free-form realization prompt and removal of
+rejected presentation-only behavior; and Change Initiate, Plan Review, Change
+Review, Improvement Capture, and Roadmap Develop for their thin local
+consequences. Each entry should identify its reader need, consumer treatment,
+and direct review, delta, automated, or Human Acceptance proof. Owner-facing
+Getting Started or equivalent guidance remains `NONE` unless delivery
+inspection demonstrates a reader gap; any later update must name the exact
+file, relationship, and proof before editing. No new guide or duplicated
+shared method is authorized.
+
+**Affected surfaces:** `design.md` and the downstream documentation work in
+Tasks 2 through 7. The architecture and seven delta owners remain unchanged.
+
+### PR-RP-S1-004 — Task 8.3 assigns lifecycle review to execution
+
+**Disposition: accept as blocking now; response class `plan correction`.**
+Task 8.3 currently directs Change Execute to have Change Review perform a
+qualitative inspection. Independent review belongs to Change Review, not the
+delivery ledger.
+
+Change Update should replace it with execution-owned evidence preparation:
+map the implemented common owners and workflow-local consumers, identify the
+applicable external realization and preserved boundaries, and record the
+absence of schema, registry, orchestration, storage, or model-policy overbuild
+for later Change Review inspection. The task must explicitly avoid performing
+or recording Change Review itself. The proposal may continue to state what
+Change Review will later inspect.
+
+**Affected surface:** `tasks.md` Task 8.3 and the resulting complete-plan task
+boundary.
+
+### PR-RP-S1-005 — workflow-specific findings are too schema-like
+
+**Disposition: accept as blocking now; response class `plan correction`.**
+The common `governed-review` delta is proportional, but the `plan-review` and
+`change-review` deltas require every material finding to populate a fixed
+inventory even when a category is irrelevant. That contradicts the settled
+free-form and proportional architecture and creates ceremonial finding fields.
+
+Change Update should require every supported material finding to identify the
+defect, reason or defect class, and affected correction or remediation surface.
+Only as applicable should it identify requirements, scenarios, tasks,
+implementation surfaces, intended correction/remediation, useful replacement
+shape, preserved content or surfaces, evidence consequences, remaining
+host/runtime checks, and likely route. Both requirements should prohibit
+manufactured irrelevant categories and preserve local Stage 2 authority. The
+existing added scenarios and every accepted scenario remain unchanged.
+
+**Affected surfaces:** `specs/plan-review/spec.md`,
+`specs/change-review/spec.md`, and Tasks 5.2 and 5.3 for wording
+reconciliation. The common `governed-review` delta remains unchanged.
+
+### Consolidated Stage 2 result and correction packet pending confirmation
+
+All five findings are correctness or Apply-readiness blockers and should be
+resolved in one bounded Change Update batch. They preserve the confirmed
+reasoning-transfer outcome, host-validation architecture, ownership split,
+authority boundaries, non-goals, standalone roadmap treatment, proportional
+proof approach, and rejected-delivery history. They change only source-packet
+completeness, evidence-plan completeness, documentation-plan completeness,
+the delivery/review task boundary, and proportional wording in two review
+deltas.
+
+A simpler faithful response does not exist: accepting fewer findings would
+leave a false complete-source claim, incomplete Apply-ready planning
+contracts, misplaced lifecycle work, or a fixed finding schema. A broader
+redesign, new capability, roadmap mutation, or proof system would add no value
+and is excluded.
+
+The proposed authorized sequence is Change Update -> bounded Plan Review.
+Change Update may edit only `external-advisory.md`, `proposal.md`, `design.md`,
+`tasks.md`, `specs/plan-review/spec.md`, `specs/change-review/spec.md`, and this
+review record for the exact corrections above. It must rerun fresh OpenSpec
+admission, structured status and diagnostics, direct archive-applicability
+comparison for any changed delta prose, strict validation, and
+`git diff --check`. The bounded return must verify corrected source retention,
+the Evidence and Acceptance Plan, the Documentation Plan and task mapping, the
+delivery-only ledger, proportional delta wording, planning completeness, and
+all preserved accepted scenarios.
+
+The owner-supplied packet is Feedback and does not itself approve protected
+planning mutation. One exact owner confirmation of this correction packet and
+the Change Update -> Plan Review sequence remains required. No implementation,
+acceptance, push, publication, roadmap, or completion authority is requested
+or implied.
