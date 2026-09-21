@@ -113,3 +113,84 @@ created, published history remains immutable, and no implementation rollback
 has occurred. The next lifecycle action is one replacement-level Change Update
 that restores the original substantive external-advisory objective before
 replanning; this review does not start or authorize that action.
+
+## Replacement delivery review
+
+### Preflight and external source preservation
+
+- **Entry provenance:** Owner-supplied external Change Review Stage 1 packet.
+- **Delivery checkpoint:** `1e3bde77ee671c10156c9aecb8c5c9b88453208a`.
+- **Reviewed-plan checkpoint:** `8e11ee173b5af47964761df3513ffc30c60fd2bc`.
+- **Coverage:** `effectively new`; the packet reviews the complete replacement
+  delivery after rejection of `950bad9c`.
+- **Applicability:** The current Paseo worktree, governed branch, clean state,
+  repository identity, and delivery checkpoint match the packet. OpenSpec
+  1.8.0 reports complete planning artifacts and 22/22 tasks complete.
+- **Roadmap relationship:** Standalone; no roadmap effect.
+- **Source preservation:** This section and the corresponding replacement
+  evidence preserve the packet's two material findings, reasons, affected and
+  preserved surfaces, proof limitations, and recommendations. The packet
+  remains advisory and grants no mutation, acceptance, completion, archive,
+  or publication authority.
+
+### CR-RP-S1-001 — Workflow skills make required realization optional
+
+- **Source:** Owner-supplied external Change Review Stage 1.
+- **Verified concern:** The `change-initiation`, `plan-review`, and
+  `change-review` deltas require artifact-, correction-, or remediation-ready
+  external work when their stated conditions are met. Their delivered skill
+  consumers instead say the work `may` provide that realization, which makes
+  the required behavior discretionary.
+- **Assessment:** `blocking now`; implementation defect against an adequate
+  stable plan.
+- **Disposition and response:** `accept`; `local correction`. Preserve
+  Operations, Review & Response, the packet template, Improvement Capture,
+  Roadmap Develop, all seven deltas, and the current architecture and
+  non-goals. Correct only the three thin workflow consequences so each retains
+  the reviewed conditional obligation without requiring elaborate treatment
+  for every finding or strengthening Review & Response's common `MAY`.
+- **Affected paths:** `.agents/skills/osgk-change-initiate/SKILL.md`,
+  `.agents/skills/osgk-plan-review/SKILL.md`, and
+  `.agents/skills/osgk-change-review/SKILL.md`.
+- **Evidence consequence:** Repeat same-context rewrite and direct delta
+  comparison for the corrected passages, `git diff --check`, and only the
+  distribution/release checks triggered by the distributable skill changes.
+  Preserve unaffected OpenSpec, archive-applicability, and documentation proof.
+- **Authority and route:** No roadmap or protected-plan change. This review has
+  no execution authority, so the owner must invoke Change Execute for the exact
+  implementation-only correction, which then returns to this Change Review.
+
+### CR-RP-S1-002 — Pre-delivery recovery does not prove Human Acceptance 1
+
+- **Source:** Owner-supplied external Change Review Stage 1.
+- **Verified concern:** The replacement evidence calls the corrected planning
+  journey the Human Acceptance venue. That journey predates the corrected
+  external-advisory contract and followed bespoke owner recovery instructions.
+  It proves that the retained advisory and replacement plan align, but not that
+  a receiving agent following the delivered contract will preserve that work.
+- **Assessment:** `blocking now`; acceptance-readiness evidence defect, with no
+  additional source-code or plan defect established.
+- **Disposition and response:** `accept`; `local correction`. Preserve the
+  journey as supporting fidelity evidence, but record Human Acceptance 1 as
+  pending. After corrected delivery and verification of prerequisite automated
+  evidence, use the next genuine owner-authorized external Change Initiate
+  journey or a cheaper faithful post-delivery venue approved by Change Review
+  Stage 2. Do not manufacture permanent test machinery or infer this acceptance
+  from the external Change Review packet.
+- **Affected path:**
+  `openspec/changes/make-external-advisory-packets-artifact-ready/evidence.md`.
+  Task 8.4 remains truthful as preparation only; its completion does not record
+  the observation or owner acceptance.
+- **Authority and route:** No roadmap or protected-plan change. The evidence
+  correction belongs in the same exact Change Execute correction batch as
+  CR-RP-S1-001; Human Acceptance remains unavailable until the correction
+  returns and its prerequisite proof passes.
+
+### Replacement Stage 2 result
+
+**Not acceptance-ready; one implementation-only correction batch is
+required.** Both external findings are accepted. The stable plan and standalone
+roadmap classification remain unchanged. Human Acceptance is not yet eligible.
+The owner must next invoke Change Execute for the three thin skill corrections
+and the evidence correction above; that correction then returns to this Change
+Review for bounded verification.

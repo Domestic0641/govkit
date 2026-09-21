@@ -275,3 +275,41 @@ new guide or hierarchy was needed. `950bad9c`, its findings, and its evidence
 remain intact as rejected-outcome history. The retained corrected advisory
 source remains noncanonical support. The change is standalone and has no
 roadmap effect.
+
+## Replacement Change Review verification
+
+The owner-supplied external Stage 1 packet inspected published replacement
+delivery `1e3bde77ee671c10156c9aecb8c5c9b88453208a` against reviewed plan
+`8e11ee173b5af47964761df3513ffc30c60fd2bc`. Local Preflight confirmed the
+same repository, branch, clean Paseo worktree, and checkpoint. The packet's
+material reasoning and limitations are preserved in `findings.md` and this
+record; a duplicate packet file is unnecessary.
+
+Independent local verification established:
+
+- OpenSpec 1.8.0 is healthy, reports the `spec-driven` schema, complete
+  planning artifacts, and 22/22 tasks complete.
+- The delta report contains seven `MODIFIED` requirements. Direct comparison
+  with their accepted owners preserved every accepted scenario and added
+  5/3/1/1/2/2/2 scenarios for `governed-work`, `change-initiation`,
+  `governed-review`, `plan-review`, `change-review`,
+  `improvement-reporting`, and `roadmap-development` respectively.
+- Strict OpenSpec validation and `git diff --check` passed.
+- The triggered `documentation-target-review`, `distribution-boundary`, and
+  `osgk-release-bundle` groups passed 16/16 checks at the current delivery
+  checkpoint. The local predecessor `cac96d2a` exists, is an ancestor of the
+  delivery, and differs from it only in this evidence record and task status,
+  consistent with the recorded pre-amend test basis.
+
+These results support Automated Evidence 1 and 2 only for the named repository,
+runtime, and checkpoint. They neither resolve CR-RP-S1-001 nor prove Human
+Acceptance.
+
+The corrected planning journey remains useful evidence that the retained
+external advisory and replacement plan are materially aligned. Because it
+predates the delivered contract and followed explicit recovery direction, it
+cannot satisfy Human Acceptance 1. Acceptance remains pending until corrected
+delivery returns to Change Review, prerequisite automated evidence passes, and
+the owner judges a faithful post-delivery observation. No natural host-only
+contradiction occurred, and the plan does not require synthetic machinery to
+create one.
