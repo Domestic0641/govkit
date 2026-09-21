@@ -214,3 +214,146 @@ Review for bounded verification.
 - **Disposition:** The correction is stable. It introduces no new defect and
   changes neither the plan nor the roadmap relationship. Automated evidence is
   verified; Human Acceptance 1 is the only unresolved acceptance condition.
+
+## Owner Feedback after bounded correction
+
+### Preflight, applicability, and source preservation
+
+- **Source:** Owner Feedback supplied as an External Governed Work Packet
+  directly to Change Review Stage 2. This is human input, not a manufactured
+  Stage 1 finding.
+- **Packet checkpoint:** `1e3bde77ee671c10156c9aecb8c5c9b88453208a`.
+- **Reviewed-plan checkpoint:** `8e11ee173b5af47964761df3513ffc30c60fd2bc`.
+- **Current checkpoint:** `113b1f1e7daf19500b7081ba819f1a3dbce74ff3`.
+- **Applicability:** The packet addresses the same repository, change,
+  standalone roadmap relationship, replacement plan, and external-advisory
+  architecture. Its two earlier defects are reconciled with their bounded
+  correction: `CR-RP-S1-001` remains resolved by the required conditional
+  language, and `CR-RP-S1-002` remains resolved as an evidence defect with
+  Human Acceptance 1 pending. The packet's broader architecture concern is
+  not superseded by that correction.
+- **Admission override:** The owner explicitly waived Paseo admission for
+  consuming this packet and proceeding. The working tree was clean and the
+  OpenSpec 1.8.0 compatibility preflight was healthy before this record write.
+  Actual Git overlap or drift remains a stop.
+- **Source-preservation result:** This finding and the corresponding evidence
+  preserve the packet's lifecycle architecture, transport distinction,
+  fidelity boundaries, affected surfaces, non-goals, and recommended
+  correction shape. The owner supplied the complete packet in the governing
+  conversation; the durable records retain every decision-bearing element
+  needed for correction and review, so a second packet copy is not required.
+
+### CR-OWNER-002 — Complete the shared lifecycle contract and thin its consumers
+
+- **Concern:** The delivered architecture centralizes important behavior in
+  Operations, but the five eligible workflow skills still restate role,
+  realization, fidelity, and authority concepts; Review & Response and Change
+  Update describe overlapping transfer behavior. The duplication weakens one
+  canonical contract and leaves detail-preservation gaps between external
+  reasoning, host validation, protected-meaning confirmation or Stage 2, and
+  canonical materialization.
+- **Material claim:** Verified. Operations owns direction, the external
+  reasoning boundary, prior-work treatment, affected-only reopening, and
+  source retention, while workflow skills repeat variants of the same actor,
+  host-validation, realization, and authority rules. Current shared text
+  treats host validation mainly as current facts rather than also naming
+  decision-bearing behavior and compatibility observations. Planning &
+  Exploration does not explicitly prevent a concise protected-meaning
+  confirmation from replacing detailed advisory realization. Review &
+  Response permits actionable realization but does not explicitly carry
+  accepted realization through Stage 2 into correction. These are coherent
+  gaps in the stable plan, not failures of the bounded implementation fix.
+- **Assessment:** `blocking now`; `pending owner decision`; response class
+  `plan correction`. Deferral would leave the change's central fidelity
+  outcome dependent on duplicated wrappers and unspecified compression
+  boundaries, while Human Acceptance 1 is still pending and the change has
+  not been accepted.
+- **Recommended protected meaning:** Use `external advisory agent` as the one
+  actor name. Make Operations the complete reusable contract organized by
+  lifecycle moment: purpose and route selection; outbound assignment;
+  advisory performance; returned work; applicability and host validation;
+  adoption of validated substance; and source preservation. Host validation
+  includes the least elaborate faithful fact, command, smoke, integration,
+  generated-artifact, runtime, or visual observation that can materially
+  change the result. Validated advisory realization is prior work and the
+  default proposed meaning, subject to minimum-sufficiency, safety, authority,
+  evidence, protected-meaning, and Stage 2 gates; those gates may reject
+  unsupported complexity but do not authorize silent redesign.
+- **Transport meaning:** Preserve the whole-response, start/end-delimited
+  External Governed Advisory Handoff because it crosses Passio Mobile. Do not
+  impose that envelope on a normally returned External Governed Work Packet.
+  One requested return packet remains ordinary Markdown; when an assignment
+  explicitly requests several independent packets, each may be returned in a
+  separate copy-pastable Markdown code block with minimal surrounding text.
+  This is transport behavior, not a new packet schema.
+- **Planning fidelity:** Owner-facing protected-meaning confirmation explains
+  decision-bearing outcome, boundaries, consequences, and material choices;
+  it does not replace detailed validated advisory realization. Actual writers
+  materialize from confirmed protected meaning, validated realization, host
+  results, and explicit divergences together rather than reconstructing the
+  detailed result from the shorter confirmation alone.
+- **Review fidelity:** Review & Response owns external Stage 1 composition,
+  proportionate actionable realization, and the Stage 1-to-Stage 2 fidelity
+  bridge. Stage 2 evaluates realization with its finding; accepted realization
+  remains part of the accepted result unless explicitly rejected, narrowed, or
+  superseded, and material divergence and evidence consequences are recorded.
+  Change Update consumes accepted realization as prior work and adapts only
+  current OpenSpec mechanics, confirmed meaning, host results, and explicit
+  Stage 2 divergences.
+- **Thin consumers:** Change Initiate, Improvement Capture, Roadmap Develop,
+  Plan Review, and Change Review retain only their local admission, write,
+  validation, review, checkpoint, and lifecycle consequences. Their shared
+  external-advisory explanations move to Operations or Review & Response.
+  Change Update receives only the local rule needed to consume accepted review
+  realization. A successful correction should make these wrappers visibly
+  shorter.
+- **Preserved meaning and non-goals:** External advisory work remains
+  read-only and advisory. The receiving governed agent retains current-host
+  validation, writes, owner confirmation, Stage 2, acceptance, and lifecycle
+  authority. Mechanical host adaptation remains allowed; substantive
+  contradictions reopen only dependent material. Preserve proportional source
+  reasoning. Add no registry, parser, universal schema, orchestration layer,
+  packet store, model policy, fidelity scorer, transcript system, database,
+  or lifecycle phase.
+- **Minimum-sufficiency result:** One shared lifecycle contract with thin
+  adapters is simpler and more complete than adding separate transport,
+  confirmation, review-transfer, or fidelity mechanisms. A wording-only local
+  correction would not cover the accepted requirements, protected-meaning
+  bridge, and Stage 2 transfer behavior. No new capability or roadmap item is
+  warranted unless direct accepted-spec comparison during Change Update proves
+  an ownership gap.
+- **Affected planning surfaces:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/governed-work/spec.md`, `specs/governed-review/spec.md`, only the
+  workflow-local delta requirements needed for thin-consumer consequences,
+  the Documentation Plan, `plan-review.md`, and related review/evidence
+  records. Change Update must directly compare every modified delta with its
+  accepted owner and use current OpenSpec diagnostics.
+- **Likely later delivery surfaces:** Operations, Review & Response, Planning
+  & Exploration, the work-packet template, Change Initiate, Change Update,
+  Plan Review, Change Review, Improvement Capture, and Roadmap Develop; owner
+  guidance only if the corrected contract otherwise remains unclear. This is
+  an implementation forecast, not current delivery authority.
+- **Evidence and acceptance consequence:** Require strict OpenSpec validation,
+  direct accepted-spec and archive-applicability comparison, `git diff
+  --check`, existing triggered documentation/distribution/release checks, and
+  direct inspection of canonical ownership and wrapper reduction. Add no prose
+  presence framework. Human Acceptance 1 remains a genuine post-delivery
+  Change Initiate journey, or another Stage-2-approved faithful temporary
+  venue, and must show detailed realization surviving validation,
+  confirmation, and writing with explicit divergences and no unnecessary
+  machinery.
+- **Roadmap effect:** No roadmap change. The correction preserves the same
+  standalone outcome and fits the existing change and execution boundary.
+- **Required route if confirmed:** bounded Change Update -> bounded Plan Review
+  -> Change Execute remediation -> originating Change Review. Execution,
+  acceptance, completion, and publication remain separately gated.
+
+### Stage 2 status for CR-OWNER-002
+
+The feedback is materially valid and the recommended response is one
+consolidated protected-plan correction, not a set of independent wording
+fixes. Stage 2 cannot accept or route that changed protected meaning from
+general continuation direction alone. Owner confirmation of the concrete
+before-and-after meaning and correction sequence remains required. Until then,
+the current delivery is not acceptance-ready and Human Acceptance 1 is not
+eligible.

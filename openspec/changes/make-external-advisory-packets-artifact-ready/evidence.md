@@ -345,3 +345,66 @@ deltas and Stage 2 dispositions. Both findings are resolved without changing
 protected plan meaning or the standalone roadmap classification. Automated
 Evidence 1 and 2 remain supported within their recorded conditions. Human
 Acceptance 1 remains pending and is not inferred.
+
+## Owner Feedback after bounded correction
+
+The owner supplied a complete External Governed Work Packet for Change Review
+Stage 2. It inspected replacement delivery
+`1e3bde77ee671c10156c9aecb8c5c9b88453208a` against reviewed plan
+`8e11ee173b5af47964761df3513ffc30c60fd2bc` and proposed one consolidated
+architecture correction. Current local checkpoint
+`113b1f1e7daf19500b7081ba819f1a3dbce74ff3` contains the later bounded
+correction for `CR-RP-S1-001` and `CR-RP-S1-002`.
+
+Local applicability checks established:
+
+- Git identifies the named repository, governed branch, clean worktree, and
+  current checkpoint.
+- OpenSpec 1.8.0 compatibility preflight is healthy; Status and Apply report
+  complete `spec-driven` planning artifacts and 22/22 tasks complete.
+- The packet's earlier conditional-obligation finding is already resolved in
+  the three skill consumers, and its post-delivery acceptance finding remains
+  resolved by keeping Human Acceptance 1 pending.
+- Operations remains the main cross-workflow owner but uses both `external
+  agent` and `external advisory agent`; the workflow skills and shared review
+  standard repeat related realization, host-check, authority, and transfer
+  language.
+- Operations identifies current/local fact checks but does not expressly name
+  behavioral compatibility observations such as a smoke invocation,
+  integration exercise, generated-artifact load, or visual result.
+- Planning & Exploration's protected-meaning confirmation rule does not state
+  that detailed validated advisory realization remains a write-time source
+  when the owner-facing confirmation is intentionally concise.
+- Review & Response permits proportionate correction or remediation
+  realization but does not expressly state that accepted realization survives
+  Stage 2 unless Stage 2 records a divergence, nor does Change Update contain
+  the corresponding prior-work consumer rule.
+
+These observations support `CR-OWNER-002` as a plan defect against the change's
+faithful-realization outcome. They do not authorize plan or implementation
+mutation. The owner explicitly waived Paseo admission for this review-record
+action; exact-version OpenSpec preflight and clean-tree checks still passed,
+and any actual concurrent Git drift remains a stop.
+
+### Source-preservation result
+
+`findings.md` preserves the packet's complete decision-bearing architecture:
+one actor and shared owner; lifecycle-moment organization; outbound Passio
+handoff versus returned-packet transport; behavioral host validation;
+validated realization as prior proposed meaning; minimum-sufficiency without
+silent redesign; protected-meaning and write-time fidelity; Stage 1-to-Stage 2
+fidelity; thin consumers; affected planning and delivery surfaces; evidence
+and acceptance consequences; and explicit non-goals. This record preserves
+applicability, local observations, limitations, and the pending authority
+boundary. Together the owning records preserve the useful source reasoning,
+so no second durable packet copy is needed.
+
+### Evidence consequence
+
+Existing proof for the bounded implementation correction remains truthful
+within its recorded conditions. It does not prove the newly recommended
+architecture. If the owner confirms `CR-OWNER-002`, Change Update must refresh
+the affected delta/archive-applicability comparisons and evidence plan; later
+delivery must repeat only checks triggered or invalidated by the corrected
+surfaces. Human Acceptance 1 remains pending and may not be inferred from this
+packet or the earlier replacement-planning recovery.
