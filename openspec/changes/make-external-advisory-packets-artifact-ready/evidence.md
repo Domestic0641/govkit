@@ -106,3 +106,70 @@ Documentation Plan without changing historical records. The retained advisory
 source remains at `external-advisory.md`. Automated Evidence 1 and Automated
 Evidence 2 are complete. Human Acceptance 1 remains pending for Change Review.
 The change is standalone and has no roadmap effect.
+
+## Change Review verification
+
+At delivery checkpoint `950bad9cd84f949e0904af6674623a726e491120`,
+the presiding reviewer independently observed:
+
+- OpenSpec status and Apply instructions report the `spec-driven` schema,
+  complete planning artifacts, and 12/12 tasks complete.
+- `openspec show make-external-advisory-packets-artifact-ready --json
+  --deltas-only` reports one `ADDED` `governed-work` requirement with all four
+  planned scenarios. Direct comparison confirms no accepted requirement or
+  scenario is replaced or omitted.
+- `openspec validate make-external-advisory-packets-artifact-ready --strict`
+  passed under OpenSpec 1.8.0.
+- The triggered `documentation-target-review`, `distribution-boundary`, and
+  `osgk-release-bundle` groups passed 16/16 checks.
+- `git diff --check` passed and the worktree was clean before review-record
+  mutation.
+
+These observations support Automated Evidence 1 and Automated Evidence 2
+within the recorded repository, runtime, and checkpoint conditions. They prove
+structure, source relationships, and the selected test contracts; they do not
+prove the owner's save-verbatim judgment.
+
+External Stage 1 found no material delivery defect and identified only
+CR-S1-001: use the actual returned external packet, rather than the prepared
+specimen alone, for Human Acceptance 1. The packet's material reasoning and
+limitations are preserved in `findings.md` and this evidence record; no second
+packet copy is needed.
+
+## Change Review Stage 2 owner correction
+
+The owner subsequently identified a protected-plan defect: the plan replaced
+the intended reasoning-transfer and faithful native-artifact realization
+outcome with a save-verbatim Markdown-packet outcome. `findings.md` preserves
+that input as CR-OWNER-001 under its original owner source and records its
+accepted, blocking plan-correction disposition.
+
+This changes the meaning of the earlier proof as follows:
+
+- The observations and Automated Evidence results above remain truthful
+  historical evidence for delivery checkpoint
+  `950bad9cd84f949e0904af6674623a726e491120` and its conformance to the then
+  stable plan.
+- They do not prove the corrected owner outcome and do not support acceptance
+  readiness after the plan defect was identified.
+- Human Acceptance 1 for direct Markdown preservation is void. It must not be
+  presented, inferred, or reused for the corrected plan.
+- The external Stage 1 assessment remains useful only for its review of
+  conformance to the rejected plan. It cannot establish that the governing
+  plan selected the right outcome.
+- The current `external-advisory.md` is evidence of the narrowed translation,
+  not an authoritative substantive source for the replacement plan.
+
+No delivery file, planning artifact, task checkbox, accepted specification,
+roadmap, or implementation surface was changed during this Stage 2 action. In
+particular, no source-level reversal of Operations, the packet template, or
+Getting Started has occurred. Published checkpoint `950bad9c` and its history
+remain preserved. Physical removal of rejected presentation-only behavior must
+wait for Change Execute after a replacement plan passes Plan Review and the
+owner separately authorizes execution.
+
+The qualified next action is a replacement-level Change Update in the same
+OpenSpec change, followed by an effectively-new Plan Review. The correction
+must restore the original substantive external-advisory objective before
+replanning; this review checkpoint grants no planning or implementation
+authority.
