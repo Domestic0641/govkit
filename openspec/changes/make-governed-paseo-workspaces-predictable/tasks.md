@@ -114,8 +114,8 @@
 - [x] 11.3 Linux + Codex.
 - [x] 11.4 Linux + Pi.
   - Pi 0.84.4 ran through Paseo 0.8.0 in the exact clean canonical worktree at `938f1f372604fb64ee631908bf60ca50442d1c9c`; the returned read-only observation and an independent presiding recheck agreed on placement, inventory, and versions, with historical startup actions explicitly unproved.
-- [ ] 11.5 Verify mobile Paseo visibility/opening of `default` and `change/<name>`.
-  - The owner opened this exact Linux change workspace into Codex through the iOS Paseo app. Visibility/opening of `default` remains unobserved, so the combined task remains pending.
+- [x] 11.5 Verify mobile Paseo visibility/opening of `default` and `change/<name>`.
+  - The owner opened this exact Linux change workspace into Codex through the iOS Paseo app, then confirmed that the manually pre-existing `default` workspace was visible and opened successfully.
 - [x] 11.6 Record limitations precisely; do not promote one host observation into universal proof.
 - [x] 11.7 Exercise the manual fallback on at least one supported Windows journey and one supported Linux journey without provider orchestration or Git repair.
   - The Windows Pi half is complete through one separately authorized native Node-to-CMD create and corrected harmless command execution. The owner-authorized Linux command created `wks_0aa04567e96c07a3`; independent read-only reconciliation confirmed the exact unsuffixed canonical workspace, branch, clean checkpoint, and absence of duplicate creation, Git repair, or provider orchestration.
@@ -129,7 +129,8 @@
 - [x] 12.5 Preserve unique/divergent/dirty/occupied/recovery state.
 - [x] 12.6 Remove only exactly qualified local residue.
 - [x] 12.7 Apply separate remote authority before any remote branch deletion.
-- [ ] 12.8 Verify the Paseo branch/workspace picker is materially cleaner after migration.
+- [x] 12.8 Verify the Paseo branch/workspace picker is materially cleaner after migration.
+  - The owner reported `Pass` for the post-migration picker in the iOS Paseo app; this is a bounded owner-visible assessment, not a universal client claim.
 
 ## 13. Final coherence and proof
 

@@ -200,6 +200,18 @@ provider orchestration, or admission action occurred before observation;
 process ancestry and environment identify the live placement and
 configuration, not an immutable startup event history.
 
+### iOS default opening and picker assessment
+
+In response to the two exact remaining owner-visible checks, the owner
+reported `Pass`: the manually pre-existing `default` workspace was visible and
+opened successfully from the iOS Paseo app, and the post-migration workspace
+picker was materially cleaner. Public inventory independently continued to
+show one primary local workspace titled `default` and the exact governed
+change workspace. The result completes tasks 11.5 and 12.8 for this owner's
+iOS view and current inventory; it does not attribute creation of `default` to
+this change, universalize the subjective picker assessment, or claim Human
+Acceptance 1 or 2.
+
 ## Documentation target reconciliation
 
 The canonical harness guide was materially simplified from admission,
@@ -212,9 +224,10 @@ and installation guidance retain only their local action and consequence.
 Commands, identifiers, safeguards, authority boundaries, and retained-history
 rules were substantially retained where precision was required. No unresolved
 meaning arose during the original delivery rewrite. The Windows Pi, Linux
-manual-fallback, iOS opening, and Linux Pi evidence and task-status additions
-were materially simplified to the operator action, independently observed
-postconditions, required proof, and explicit exclusions.
+manual-fallback, iOS opening, Linux Pi, and final owner-visible assessment
+evidence and task-status additions were materially simplified to the operator
+action, independently observed postconditions, required proof, and explicit
+exclusions.
 
 ## Human Acceptance
 
