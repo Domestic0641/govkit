@@ -2,7 +2,7 @@
 
 ### Requirement: Owner-operated external advisory work is reusable prior work
 
-OSGK SHALL support equal governed-agent-first and external-agent-first entry for eligible read-only cognitive work named by Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL be eligible under this requirement. Operations SHALL own one shared procedure; the named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer skills and the managed root `AGENTS.md` block SHALL contain only the local action and a reference to the shared procedure.
+OSGK SHALL support equal governed-agent-first and external-agent-first entry for eligible read-only cognitive work named by Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL be eligible under this requirement. Operations SHALL own one shared lifecycle procedure and use `external advisory agent` as the common actor name; the named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer skills and the managed root `AGENTS.md` block SHALL contain only the local action and a reference to the shared procedure.
 
 Before preparing an external handoff or consuming returned external work, the presiding governed agent SHALL determine whether the owner intends an outbound assignment from a governed agent to an external agent or inbound continuation from an external agent to a governed agent. When the request and supplied materials make the direction clear, the agent SHALL continue without another confirmation. When direction remains uncertain, the agent SHALL ask the owner to confirm outbound or inbound and SHALL NOT produce either packet type until confirmed.
 
@@ -37,6 +37,20 @@ The external agent SHALL complete eligible reasoning to the host-validation boun
 For every consequential host-only check, the packet SHALL identify proportionately the unknown fact, why it could not be established externally, the dependent advisory conclusion, the expected result when supportable, what remains settled if confirmed, and exactly what dependent material reopens if contradicted. The presiding agent's local check SHALL remain a gap check rather than a second cognitive review.
 
 After applicability and current/local gap qualification succeeds, applicable artifact-level or correction-level realization SHALL be completed prior substantive work. The presiding agent MAY adapt host-established mechanics such as current schema paths, supported syntax, direct accepted-spec operation classification, code locations, command names, test invocation, and required formatting. It SHALL NOT merely during translation simplify away, broaden, replace, re-decompose, or reinterpret settled substantive design, requirement, task, evidence, or rationale. A substantive host contradiction SHALL reopen only dependent material and preserve unaffected advisory substance; a new consequential choice SHALL return through the owning workflow.
+
+The whole-response start/end-delimited External Governed Advisory Handoff
+SHALL remain an outbound Passio Mobile transport contract and SHALL NOT become
+the normal return envelope for an External Governed Work Packet. One requested
+packet SHALL return as ordinary Markdown. When an assignment explicitly
+requests several independent packets, each MAY be returned in a separate
+copy-pastable Markdown code block with minimal surrounding text.
+
+Validated realization SHALL remain a write-time source alongside confirmed
+protected meaning, host-validation results, and explicit governed divergences.
+A concise owner-facing confirmation or later workflow summary SHALL NOT replace
+the detailed realization. Change Update SHALL consume accepted review
+realization as prior work and adapt only current OpenSpec mechanics, confirmed
+meaning, host results, and explicit Stage 2 divergences.
 
 #### Scenario: Presiding governed agent prepares a transferable handoff
 - **WHEN** the owner gives a clear, qualified Direction to the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow and the qualified checkpoint can be safely published
@@ -121,3 +135,11 @@ After applicability and current/local gap qualification succeeds, applicable art
 #### Scenario: Consequential host check identifies dependent conclusion
 - **WHEN** an external conclusion depends on a host-only fact whose result could change the realization
 - **THEN** the packet identifies the fact, local check, dependent conclusion, expected result when supportable, preserved meaning, and contradiction consequence in ordinary workflow-native language
+
+#### Scenario: Behavioral compatibility requires host observation
+- **WHEN** a current behavioral or compatibility fact can materially change otherwise applicable realization
+- **THEN** the receiving governed agent performs the least elaborate faithful fact, command, smoke, integration, generated-artifact, runtime, or visual observation and reopens only material affected by its result
+
+#### Scenario: Concise confirmation precedes canonical writing
+- **WHEN** the owner confirms protected meaning through a concise presentation after detailed advisory realization was validated
+- **THEN** the writer materializes from the confirmed meaning, validated realization, host results, and explicit divergences together rather than reconstructing detail from the confirmation alone

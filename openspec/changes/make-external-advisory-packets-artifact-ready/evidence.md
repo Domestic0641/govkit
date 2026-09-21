@@ -408,3 +408,13 @@ the affected delta/archive-applicability comparisons and evidence plan; later
 delivery must repeat only checks triggered or invalidated by the corrected
 surfaces. Human Acceptance 1 remains pending and may not be inferred from this
 packet or the earlier replacement-planning recovery.
+
+## CR-OWNER-002 Change Update evidence
+
+The confirmed correction changes the `governed-work` and `governed-review`
+contracts, proposal, design, and task ledger. Earlier automated evidence remains
+historically valid for its recorded delivery but does not prove the corrected
+lifecycle architecture. The corrected plan requires fresh direct accepted-spec
+and archive-applicability comparison, strict validation, `git diff --check`,
+triggered repository checks, and direct inspection of canonical ownership and
+consumer thinning. Human Acceptance 1 remains pending.

@@ -24,6 +24,14 @@ decomposition, requirement intent, evidence intent, and rationale.
   completed prior substantive work. Permit mechanical adaptation to current
   schema, paths, syntax, commands, formatting, and direct accepted-spec facts,
   but prohibit silent substantive redesign during translation.
+- Organize the shared Operations contract by lifecycle moment, use `external
+  advisory agent` consistently, and distinguish the Passio Mobile outbound
+  handoff envelope from normally returned free-form work packets.
+- Treat the least elaborate decision-bearing behavioral or compatibility
+  observation as a host check when it can materially change the result.
+- Preserve validated realization through concise protected-meaning
+  confirmation and through Stage 2: writers consume confirmed meaning,
+  validated realization, host results, and explicit divergences together.
 - Require consequential host checks to identify the unknown fact, dependent
   conclusion, expected result where supportable, preserved meaning, and the
   affected-only consequence of contradiction.
@@ -53,11 +61,13 @@ None.
 ### Modified Capabilities
 
 - `governed-work`: Complete external reasoning to the host-validation boundary
-  and preserve applicable native-artifact realization during local materialization.
+  and preserve applicable native-artifact realization, transport distinctions,
+  behavioral host checks, and write-time fidelity during local materialization.
 - `change-initiation`: Materialize detailed externally developed proposal,
   design, delta, task, evidence, documentation, and support realization.
 - `governed-review`: Permit proportionate correction or remediation
-  realization in external Stage 1 findings while preserving local Stage 2.
+  realization in external Stage 1 findings, carry accepted realization through
+  Stage 2 unless explicitly changed, and preserve local Stage 2 authority.
 - `plan-review`: Make supported external findings correction-ready.
 - `change-review`: Make supported external findings remediation-ready and
   distinguish implementation, plan, evidence, complexity, and roadmap effects.
@@ -68,8 +78,8 @@ None.
 
 ## Impact
 
-Expected canonical delivery surfaces are the Operations external-advisory
-procedure, Review & Response, the reusable packet template, and the local
+Expected canonical delivery surfaces are Operations, Review & Response,
+Planning & Exploration, the reusable packet template, Change Update, and the local
 external-work consequences in Change Initiate, Plan Review, Change Review,
 Improvement Capture, and Roadmap Develop. Owner-facing guidance changes only if
 the current explanation would otherwise obscure the division of responsibility.

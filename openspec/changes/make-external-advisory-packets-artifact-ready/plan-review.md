@@ -820,3 +820,56 @@ defects with the smallest complete correction. Plan Review grants no
 implementation, acceptance, push, publication, roadmap, completion, or
 workspace-archive authority. Change Execute requires separately qualified
 owner Direction from the final amended `update:` checkpoint.
+
+## CR-OWNER-002 Change Update return
+
+- **Source:** Change Review Stage 2 finding `CR-OWNER-002`, confirmed by the
+  owner with “agree.”
+- **Prior checkpoint:** `02aee7036561027e1e905d457457bed46bf405ed`.
+- **Changed plan surfaces:** `proposal.md`, `design.md`, `tasks.md`,
+  `specs/governed-work/spec.md`, and `specs/governed-review/spec.md`, with
+  corresponding updates to `findings.md`, `evidence.md`, and this record.
+- **Direct effect:** One lifecycle-organized Operations contract, one actor
+  name, distinct outbound and return transports, behavioral host validation,
+  write-time realization fidelity, Stage 2 realization continuity, a thin
+  Change Update consumer, and shorter workflow adapters.
+- **Preserved effect:** External work remains advisory and read-only; the
+  governed agent retains host validation, writes, protected meaning, Stage 2,
+  acceptance, and lifecycle authority. No registry, schema, parser, store,
+  orchestration layer, model policy, fidelity scorer, transcript system,
+  roadmap effect, or new lifecycle phase is introduced.
+- **Evidence consequence:** Prior proof remains historical but cannot prove the
+  corrected architecture. Delivery must repeat corrected delta comparison,
+  strict validation, `git diff --check`, triggered repository checks, and
+  direct ownership/wrapper inspection. Human Acceptance 1 remains pending.
+- **Return route:** bounded Plan Review verification; if stable, Change Execute
+  remediation returns to the originating Change Review.
+
+### CR-OWNER-002 bounded Plan Review
+
+- **Entry provenance:** Automatic return from the confirmed Change Update.
+- **Coverage and rigor:** Bounded Verification, context-integrated. The eight
+  changed paths are exactly the qualified correction surfaces; no new outcome,
+  roadmap effect, dependency, permission, or architecture mechanism appears.
+- **Readiness:** OpenSpec reports every schema artifact complete and 32 tracked
+  tasks: 22 historical delivery tasks complete and 10 corrected remediation
+  tasks pending. The proposal, design, two changed deltas, documentation plan,
+  evidence plan, and task ledger are coherent and Apply-ready.
+- **Archive applicability:** `governed-work` and `governed-review` remain full
+  `MODIFIED` requirements with their accepted scenarios preserved and the new
+  transport, behavioral-host-check, write-time-fidelity, and Stage 2 continuity
+  behavior added. Strict validation passes and `skip_specs` remains correctly
+  unset.
+- **Minimum sufficiency:** The baseline duplicated lifecycle meaning across
+  consumers and left fidelity gaps at confirmation and Stage 2. The correction
+  centralizes those rules in Operations and Review & Response, adds only the
+  two missing bridges, and requires shorter adapters. It adds no registry,
+  schema, parser, store, orchestration, scoring, transcript, or new phase.
+- **Evidence preview:** Corrected delta comparison, strict validation,
+  `git diff --check`, triggered repository checks, and direct ownership/wrapper
+  inspection are proportionate. Human Acceptance 1 remains pending and cannot
+  be inferred from planning or earlier delivery.
+- **Stability:** Stable. The corrected plan is Apply-ready. The prior Execute
+  Direction plus the owner's confirmation authorize the recorded continuation
+  to Change Execute remediation; they do not authorize acceptance or
+  publication.

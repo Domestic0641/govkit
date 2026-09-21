@@ -357,3 +357,11 @@ general continuation direction alone. Owner confirmation of the concrete
 before-and-after meaning and correction sequence remains required. Until then,
 the current delivery is not acceptance-ready and Human Acceptance 1 is not
 eligible.
+
+### CR-OWNER-002 owner confirmation
+
+The owner confirmed the exact correction with “agree” after asking whether the
+finding came from the recently shared external advisory packet. This authorizes
+only Change Update -> bounded Plan Review -> Change Execute remediation ->
+originating Change Review. It does not authorize implementation before stable
+Plan Review, acceptance, publication, or roadmap mutation.

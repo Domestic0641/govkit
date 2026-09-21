@@ -131,6 +131,31 @@ attributed, checkpoint-bound, noncanonical packet.
 
 Roles are described by responsibility, never by model brand or rank.
 
+### 8. Use one lifecycle contract and preserve realization across gates
+
+Operations is organized around purpose and route selection, outbound
+assignment, advisory performance, returned work, applicability and host
+validation, adoption of validated substance, and source preservation. It uses
+`external advisory agent` as the single actor name. The whole-response,
+start/end-delimited handoff remains specific to the Passio Mobile outbound
+transport. One returned work packet remains ordinary Markdown; an assignment
+requesting several independent packets may receive separate copy-pastable
+Markdown code blocks with minimal surrounding text.
+
+Host validation includes the least elaborate faithful fact, command, smoke,
+integration, generated-artifact, runtime, or visual observation that can
+materially change the result. A concise protected-meaning confirmation does
+not replace validated detailed realization. Writers consume confirmed meaning,
+validated realization, host results, and explicit divergences together.
+
+Review & Response carries external Stage 1 realization into Stage 2. Accepted
+realization remains part of the result unless Stage 2 explicitly rejects,
+narrows, or supersedes it and records the evidence consequence. Change Update
+consumes that accepted realization as prior work and adapts only current
+OpenSpec mechanics, confirmed meaning, host results, and explicit Stage 2
+divergences. Workflow skills retain only their local admission, write,
+validation, review, checkpoint, and lifecycle consequences.
+
 ## Documentation Plan
 
 - **Operations — `.openspec-kit/standards/operations-and-handoffs.md`:**
