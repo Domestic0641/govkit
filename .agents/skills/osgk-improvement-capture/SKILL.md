@@ -16,20 +16,11 @@ The owner may use Operations'
 Operations owns direction classification and any one-time safe publication of
 an outbound checkpoint; this skill does not create that authority or duplicate
 the publication procedure.
-The external agent may perform only Capture's read-only investigation,
-research, alternative comparison, recommendation, candidate-proposal
-development, smallest-complete challenge, and self-challenge, including work
-on a new opportunity with no existing artifact. The presiding governed agent
-retains repository qualification, privacy, fidelity, final same-context
-responsibility, approval, writes, validation, checkpointing, and remote-effect
-decisions.
-External work may develop a substantively complete candidate proposal,
-including the problem, evidence, alternatives, recommendation, likely value,
-boundaries, ownership, roadmap relationship, risks, and revisit conditions.
-It must not reproduce or write the complete proposed final canonical packet
-before capture approval. After approval, the presiding agent faithfully
-materializes applicable substance subject to current privacy, fidelity, and
-host-gap checks.
+The external advisory agent may develop eligible read-only candidate-proposal
+substance, including work on a new opportunity. Apply the shared realization
+contract. Capture retains repository qualification, privacy, same-context
+responsibility, approval before reproducing or writing the complete final
+canonical packet, writes, validation, checkpointing, and remote effects.
 Before Capture reports durable incorporation of returned external work
 complete, it must record the source-preservation result required by Operations
 in its existing packet or support-material decision. Without that result,

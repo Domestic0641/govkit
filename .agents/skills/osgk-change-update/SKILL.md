@@ -30,6 +30,10 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
   complete plan, roadmap trace, records, history,
   overlap, and qualified correction packet, including its source review and
   ultimate return route.
+- When Stage 2 accepts externally supplied correction realization, consume it
+  as prior work under Operations and Review & Response. Adapt only current
+  OpenSpec mechanics, confirmed meaning, host results, and explicit Stage 2
+  divergences; do not silently redesign accepted realization.
 
 ## Consult when applicable
 

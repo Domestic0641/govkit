@@ -36,19 +36,16 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
   for external Stage 1 composition. Operations owns direction classification
   and any one-time safe publication of an outbound checkpoint; this skill does
-  not create that authority or duplicate the publication procedure. The external agent may perform only the
-  substantive read-only Stage 1 delivery assessment. Apply Review's
+  not create that authority or duplicate the publication procedure. The
+  external advisory agent may perform only substantive read-only Stage 1
+  delivery assessment. Apply Review's
   [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
   The presiding governed agent retains Preflight applicability, current local
   and runtime evidence, coverage and rigor, Stage 2, records, acceptance,
   correction routing, checkpointing, and all governed effects.
-  Supported material external findings are remediation-ready when
-  proportionate to the defect and inspectable evidence. Distinguish an
-  implementation defect against an adequate plan from a plan, evidence,
-  unnecessary-complexity, or possible roadmap defect, and identify only the
-  applicable remediation surface, affected and preserved surfaces,
-  remediation, evidence consequences, and host checks. Stage 2 retains final
-  routing authority.
+  Review & Response owns remediation-ready finding realization; this skill
+  retains Change Review's Preflight, Stage 2, record, acceptance, correction,
+  and checkpoint consequences without restating that shared method.
   Before Change Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `findings.md`, `evidence.md`, or its existing support-material

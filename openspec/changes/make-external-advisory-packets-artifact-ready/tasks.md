@@ -46,19 +46,19 @@
 
 ## 9. Consolidate the shared lifecycle contract
 
-- [ ] 9.1 Reorganize Operations by lifecycle moment, use `external advisory agent` consistently, and preserve the Passio Mobile outbound handoff versus normally returned work-packet transport distinction.
-- [ ] 9.2 Add behavioral host validation and the rule that validated realization remains a write-time source through concise protected-meaning confirmation.
-- [ ] 9.3 Update the packet template only as needed for the corrected transport and realization contract without adding a schema, registry, parser, store, or orchestration layer.
+- [x] 9.1 Reorganize Operations by lifecycle moment, use `external advisory agent` consistently, and preserve the Passio Mobile outbound handoff versus normally returned work-packet transport distinction.
+- [x] 9.2 Add behavioral host validation and the rule that validated realization remains a write-time source through concise protected-meaning confirmation.
+- [x] 9.3 Update the packet template only as needed for the corrected transport and realization contract without adding a schema, registry, parser, store, or orchestration layer.
 
 ## 10. Preserve review realization and thin consumers
 
-- [ ] 10.1 Update Review & Response so Stage 2 evaluates realization with its finding and accepted realization survives unless explicitly rejected, narrowed, or superseded with recorded evidence consequences.
-- [ ] 10.2 Update Change Update with the thin prior-work rule for accepted realization and mechanical host adaptation.
-- [ ] 10.3 Shorten Change Initiate, Plan Review, Change Review, Improvement Capture, and Roadmap Develop to local admission, write, validation, review, checkpoint, and lifecycle consequences, leaving shared external-advisory behavior in Operations or Review & Response.
-- [ ] 10.4 Update Planning & Exploration so concise protected-meaning confirmation does not replace detailed validated realization used by actual writers.
+- [x] 10.1 Update Review & Response so Stage 2 evaluates realization with its finding and accepted realization survives unless explicitly rejected, narrowed, or superseded with recorded evidence consequences.
+- [x] 10.2 Update Change Update with the thin prior-work rule for accepted realization and mechanical host adaptation.
+- [x] 10.3 Shorten Change Initiate, Plan Review, Change Review, Improvement Capture, and Roadmap Develop to local admission, write, validation, review, checkpoint, and lifecycle consequences, leaving shared external-advisory behavior in Operations or Review & Response.
+- [x] 10.4 Update Planning & Exploration so concise protected-meaning confirmation does not replace detailed validated realization used by actual writers.
 
 ## 11. Validate the corrected architecture
 
-- [ ] 11.1 Run structured OpenSpec diagnostics, direct accepted-spec and archive-applicability comparisons for the modified requirements, strict validation, and `git diff --check`.
-- [ ] 11.2 Run only existing documentation, distribution, or release checks triggered by the actual corrected delivery and directly inspect canonical ownership, wrapper reduction, transport separation, and authority boundaries.
-- [ ] 11.3 Reconcile delivery evidence and prepare the still-pending Human Acceptance 1 journey without reusing earlier recovery evidence or creating permanent synthetic machinery.
+- [x] 11.1 Run structured OpenSpec diagnostics, direct accepted-spec and archive-applicability comparisons for the modified requirements, strict validation, and `git diff --check`.
+- [x] 11.2 Run only existing documentation, distribution, or release checks triggered by the actual corrected delivery and directly inspect canonical ownership, wrapper reduction, transport separation, and authority boundaries.
+- [x] 11.3 Reconcile delivery evidence and prepare the still-pending Human Acceptance 1 journey without reusing earlier recovery evidence or creating permanent synthetic machinery.

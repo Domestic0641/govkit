@@ -32,17 +32,16 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
   for external Stage 1 composition. Operations owns direction classification
   and any one-time safe publication of an outbound checkpoint; this skill does
-  not create that authority or duplicate the publication procedure. The external agent may perform only the
-  substantive read-only Stage 1 plan assessment. Apply Review's
+  not create that authority or duplicate the publication procedure. The
+  external advisory agent may perform only substantive read-only Stage 1 plan
+  assessment. Apply Review's
   [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
   The presiding governed agent retains Preflight applicability, current and
   local evidence, coverage and rigor, Stage 2, records, checkpointing, routing,
   and the stability decision.
-  Supported material external findings are correction-ready when proportionate
-  to the defect and inspectable evidence. Identify the defect and affected
-  correction surface, then supply only the applicable correction shape,
-  preserved content, evidence consequences, and remaining host checks. Stage 2
-  retains disposition and authority.
+  Review & Response owns correction-ready finding realization; this skill
+  retains Plan Review's Preflight, Stage 2, record, routing, and stability
+  consequences without restating that shared method.
   Before Plan Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `plan-review.md` or its existing support-material decision.

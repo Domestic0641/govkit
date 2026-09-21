@@ -292,7 +292,7 @@ worktree removal or branch deletion.
 
 ## Reuse owner-operated external advisory work
 
-An owner may ask an external, owner-operated advisory agent to perform the
+An owner may ask an external advisory agent to perform the
 read-only thinking owned by Improvement Capture, Roadmap Develop, Change
 Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow is
 eligible under this procedure. The named skill remains the workflow owner, and
@@ -300,7 +300,9 @@ the presiding governed agent retains its local duties and every authority or
 mutation decision.
 
 The owner may start with the presiding governed agent or directly with the
-external agent.
+external advisory agent.
+
+### Select the route and prepare an outbound assignment
 
 For governed-agent-first work, the presiding governed agent performs only the
 current or local qualification needed to prepare an accurate assignment. After
@@ -395,9 +397,11 @@ actual review target is not externally visible, use an existing authorized
 repository publication or frozen-snapshot route; this procedure creates no
 special publication route for the prompt.
 
+### Perform and return external advisory work
+
 For external-agent-first work, the owner may begin without a presiding
 governed-agent session.
-The external agent identifies the repository and exact Git checkpoint it
+The external advisory agent identifies the repository and exact Git checkpoint it
 actually inspects, reads root `AGENTS.md`, follows its link here, and reads the
 named `osgk-*` skill and the sources required for its assigned work. It performs
 only eligible read-only work, discusses needed clarification or confirmation
@@ -407,11 +411,19 @@ Capture, Roadmap Develop, and Change Initiate may begin from a proposed target
 that does not yet exist as a repository artifact; the packet binds the result
 to the project-context checkpoint and proposed target for later local routing.
 
-Before returning, the external agent re-reads this section and the named
+Before returning, the external advisory agent re-reads this section and the named
 skill's applicable work. It corrects omitted assigned work, excess role or
 authority claims, unclear completed-versus-local work, missing material
 evidence or limitations, and missing checkpoint or skill identity. This is a
 producer self-check, not another reviewer or evaluation framework.
+
+One requested External Governed Work Packet returns as ordinary Markdown, not
+in the whole-response outbound handoff envelope. When an assignment explicitly
+requests several independent packets, each may be returned in a separate
+copy-pastable Markdown code block with minimal surrounding text. This is a
+transport choice, not a packet schema.
+
+### Qualify returned work and validate the host
 
 When the owner returns the packet and directs continuation, the presiding
 governed agent checks its
@@ -438,7 +450,14 @@ private state to make the external view complete. If these checks agree, treat
 the applicable external reasoning as completed prior work. Do not repeat it
 merely because another agent performed it.
 
-An external agent completes each material conclusion that owner direction, the
+When behavior or compatibility can materially change the result, use the least
+elaborate faithful fact, command, smoke invocation, integration exercise,
+generated-artifact load, runtime observation, or visual observation. Host
+validation is not limited to static repository facts.
+
+### Adopt validated substance without redesign
+
+An external advisory agent completes each material conclusion that owner direction, the
 inspected checkpoint, accepted specifications, Governance Kit standards,
 repository-visible evidence, and proportionate available external evidence can
 support. It does not leave architecture, alternatives, scope, requirements,
@@ -464,6 +483,11 @@ substantive contradiction reopens only dependent material; unaffected advisory
 work remains settled. A new consequential choice returns through the owning
 workflow.
 
+Validated realization remains a write-time source alongside confirmed
+protected meaning, host-validation results, and explicit governed divergences.
+A concise confirmation or workflow summary does not replace the detailed
+realization. Actual writers use all four inputs together.
+
 Reopen only the affected conclusion when there is a concrete mismatch: wrong
 workflow, target, repository, or checkpoint; relevant drift; unavailable
 required evidence; conflicting current evidence; material local or
@@ -471,6 +495,8 @@ environmental evidence; a missing required result; an improper authority
 claim; or a materially incomplete or contradictory packet.
 Preserve the packet's unaffected work. A determination that the governing
 workflow requires to be independent or local remains local.
+
+### Preserve the source proportionately
 
 When external work is incorporated into a durable governed result, preserve
 its material conclusions, reasons, credible alternatives and trade-offs,

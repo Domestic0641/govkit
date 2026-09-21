@@ -27,19 +27,15 @@ description: Research, author, maintain, and internally review one strategic roa
   Operations owns direction classification and any one-time safe publication
   of an outbound checkpoint; this skill does not create that authority or
   duplicate the publication procedure.
-  The external agent may perform only read-only strategy development or
-  roadmap review, including work on a new objective with no existing roadmap.
+  The external advisory agent may perform only read-only strategy development
+  or roadmap review, including work on a new objective with no existing roadmap.
   The presiding governed agent retains current local and Governance
   qualification, protected-meaning and mutation admission, Authoring and
   review-record writes, Stage 2, validation, checkpointing, lifecycle effects,
   and later routing.
-  External work may develop detailed objective meaning, item structure,
-  sequence, dependencies, boundaries, next usable states, and review-correction
-  language through the shared host-validation boundary. Materialize applicable
-  strategy faithfully, adapt only qualified host mechanics, and reopen only
-  material affected by a contradictory current fact. This does not redesign
-  roadmap governance or transfer protected-meaning, write, Stage 2, or
-  lifecycle authority.
+  Apply Operations' shared host-validation and realization contract rather
+  than restating it here. This does not redesign roadmap governance or transfer
+  protected-meaning, write, Stage 2, or lifecycle authority.
   Before Roadmap Develop reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing review or support-material decision. Without that

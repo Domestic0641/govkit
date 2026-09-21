@@ -418,3 +418,44 @@ lifecycle architecture. The corrected plan requires fresh direct accepted-spec
 and archive-applicability comparison, strict validation, `git diff --check`,
 triggered repository checks, and direct inspection of canonical ownership and
 consumer thinning. Human Acceptance 1 remains pending.
+
+## CR-OWNER-002 remediation evidence
+
+- **Automated Evidence 1:** OpenSpec 1.8.0 compatibility preflight and strict
+  validation pass; the two changed deltas preserve their complete modified
+  requirements and add the reviewed scenarios; `git diff --check` passes.
+- **Automated Evidence 2:** Documentation-target and distribution-boundary
+  tests pass. The release-bundle group passed 12 of 13 applicable cases while
+  the built-bundle case correctly stopped with `release-source-dirty`; rerun
+  that precondition-sensitive case from the clean Execute checkpoint.
+- **Direct inspection:** Operations owns the lifecycle sequence, actor name,
+  transport split, behavioral host validation, and write-time fidelity. Review
+  & Response owns Stage 2 continuity; Planning & Exploration owns the
+  confirmation-to-writing bridge. Change Update and five workflow consumers
+  retain local consequences. No schema, registry, parser, store, orchestration
+  layer, model policy, scorer, transcript system, or new phase was added.
+- **Human Acceptance 1:** Pending. Earlier recovery evidence is not reused.
+
+After the clean Execute checkpoint `dee5caa20fc5b5515eabf93fd5c8616deb6d96b0`,
+all 13 release-bundle tests passed. This evidence-only amendment does not alter
+the distributable sources exercised by that run.
+
+## CR-OWNER-002 Change Review verification
+
+Change Review directly inspected all 12 delivery paths against the stable plan
+and the two changed delta requirements. OpenSpec reports 32/32 tasks complete;
+strict validation and `git diff --check` pass. Documentation-target and
+distribution-boundary tests pass, and all 13 release-bundle tests pass from the
+clean source checkpoint with identical distributable files. The automated
+claims are supported within these tested conditions. Human Acceptance 1 is not
+inferred and remains pending.
+
+## Human Acceptance 1 result
+
+**Result: not satisfied.** The owner reported that the awkward part of the
+observed journey was the redundant request to approve `CR-OWNER-002` after the
+owner had already directed “execute.” This directly contradicts the expected
+result that an unchanged valid owner decision is not requested again solely
+because of workflow translation. The owner also reported that the internal
+label did not explain what was being approved. Automated Evidence 1 and 2
+remain supported; they do not override these owner-visible failures.

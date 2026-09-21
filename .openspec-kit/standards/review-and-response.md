@@ -69,6 +69,12 @@ alone dispositions the finding, determines authority and route, and decides
 whether the result affects implementation, the stable plan, evidence,
 complexity, or roadmap meaning.
 
+Stage 2 assesses supplied realization with its finding. Accepted realization
+remains part of the accepted result unless Stage 2 explicitly rejects, narrows,
+or supersedes it. Record every material divergence and its evidence consequence
+so the correction or remediation workflow can consume accepted realization as
+prior work rather than redesign it silently.
+
 The common procedure is:
 
 1. **Preflight — scope the review:** verify the target-specific baseline,

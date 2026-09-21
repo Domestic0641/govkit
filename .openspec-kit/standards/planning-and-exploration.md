@@ -213,6 +213,14 @@ acceptance approach. A review proposing a protected-meaning correction uses
 concrete before-and-after terms for every intended correction, affected
 surface and consequence, and protected meaning that remains stable.
 
+When detailed external advisory realization has passed applicability and host
+validation, the owner-facing protected-meaning explanation may remain concise
+but does not replace that realization. Actual planning writers use the
+confirmed protected meaning, validated realization, host results, and explicit
+governed divergences together. They do not reconstruct detailed architecture,
+requirements, decomposition, evidence, or rationale from the shorter
+confirmation alone.
+
 Stop for exact confirmation or revision. Only an earlier Direction that
 already confirms every field and the named sequence may satisfy the gate;
 general feedback such as “address these comments” does not. After confirmation,

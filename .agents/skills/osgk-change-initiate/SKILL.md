@@ -28,22 +28,12 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   Operations owns direction classification and any one-time safe publication
   of an outbound checkpoint; this skill does not create that authority or
   duplicate the publication procedure.
-  The external agent may perform only read-only outcome and repository
-  analysis, architecture and alternative analysis, boundary and dependency
-  development, evidence and acceptance planning, owner-choice development,
-  and candidate protected meaning or artifact content, including work on a
-  new idea with no existing change artifact. The presiding governed agent
-  retains local OpenSpec admission, schema-path resolution, roadmap or
-  improvement effects, protected-meaning and mutation admission, writes,
-  validation, checkpointing, and the Plan Review handoff.
-  When available evidence supports artifact-level realization, external work
-  develops the applicable proposal, design, requirement and scenario, task,
-  evidence, documentation, and justified support substance. State when a
-  common artifact is unnecessary rather than manufacture irrelevant work.
-  After current qualification, materialize applicable substance faithfully
-  into schema-reported artifacts. Adapt current OpenSpec mechanics only where
-  local diagnostics or direct accepted-spec comparison require it; do not
-  reopen unaffected architecture or decomposition.
+  The external advisory agent may develop eligible read-only first-plan
+  substance, including work for a new idea with no change artifact. Apply the
+  shared realization contract rather than restating it here. Change Initiate
+  retains local OpenSpec admission, schema paths, roadmap or improvement
+  effects, protected-meaning admission, writes, validation, checkpointing,
+  and Plan Review handoff.
   Before Change Initiate reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing plan or support-material decision. Without that

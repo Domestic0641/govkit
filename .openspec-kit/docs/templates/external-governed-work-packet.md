@@ -5,6 +5,11 @@ the [shared procedure](../../standards/operations-and-handoffs.md#reuse-owner-op
 Keep the workflow result in its native form; do not turn this packet into a
 generic task, roadmap, plan, or finding schema.
 
+Return one requested packet as ordinary Markdown. Do not wrap it in the
+outbound External Governed Advisory Handoff envelope. If the assignment
+explicitly requests several independent packets, each may use a separate
+copy-pastable Markdown code block with minimal surrounding text.
+
 ## Provenance
 
 - **Workflow:**

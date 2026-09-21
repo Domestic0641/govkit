@@ -365,3 +365,45 @@ finding came from the recently shared external advisory packet. This authorizes
 only Change Update -> bounded Plan Review -> Change Execute remediation ->
 originating Change Review. It does not authorize implementation before stable
 Plan Review, acceptance, publication, or roadmap mutation.
+
+## CR-OWNER-002 bounded remediation review
+
+- **Preflight:** Automatic bounded return from Execute checkpoint
+  `bb065e321124de9091f8921b32eecad393666ff0`; context-integrated Verification.
+- **Conformity:** The delivery implements every corrected requirement and all
+  ten remediation tasks. Operations and Review & Response own shared behavior;
+  Planning & Exploration owns the write-time bridge; Change Update and the
+  five workflow consumers are thin local adapters.
+- **Minimum sufficiency:** The correction removes 70 lines of repeated consumer
+  guidance while adding the lifecycle, transport, host-validation, and fidelity
+  rules once in their canonical owners. No unplanned mechanism or authority
+  transfer appears.
+- **Disposition:** No implementation, plan, complexity, evidence, or roadmap
+  defect remains. Automated Evidence 1 and 2 are supported within their tested
+  conditions. Human Acceptance 1 remains the only unresolved condition.
+
+## CR-OWNER-003 — Execute direction was treated as a redundant approval gate
+
+- **Source:** Owner feedback during Human Acceptance 1.
+- **Observed failure:** With one exact pending `CR-OWNER-002` route in the
+  visible governed frame, the owner's Direction “execute” was not consumed as
+  approval to complete the required correction-and-execution sequence. The
+  presiding agent asked the owner to approve `CR-OWNER-002` again.
+- **Presentation failure:** `CR-OWNER-002` was an internal review identifier,
+  but the approval request relied on that identifier without making its plain-
+  language meaning clear: centralize the external-advisory lifecycle rules,
+  preserve detailed validated advisory work through approval and writing, and
+  remove duplicated shared rules from individual workflow skills.
+- **Assessment:** Human Acceptance 1 is not satisfied. The behavior contradicts
+  the intended no-repeat outcome for an unchanged owner decision and made the
+  external-advisory journey awkward.
+- **Disposition:** Blocking acceptance; response class `plan correction` unless
+  current shared authority rules already unambiguously permit the intended
+  contextual interpretation. The corrected behavior is: when the reliable
+  visible frame contains one exact pending correction-and-execution route and
+  the owner directs “execute,” consume that Direction as approval for that
+  route rather than requesting the same approval again. Ambiguous, multiple,
+  stale, or changed pending decisions still require clarification.
+- **Authority boundary:** This feedback records the failed acceptance result
+  and desired behavior. It does not authorize acceptance, publication, archive,
+  or an unrelated expansion of implicit approval.
