@@ -1,0 +1,128 @@
+# Execution evidence
+
+## Automated Evidence 1 — exact branch preparation and provisioning
+
+**Result: supported within deterministic fixtures and one installed Linux
+Paseo 0.8.0 observation.**
+
+`tests/governed-workspace.test.mjs` starts from a temporary repository whose
+primary checkout is on `default` with no target ref. The helper's read-only
+invocation leaves the ref absent. The identical invocation with `--apply`
+creates only `refs/heads/change/x` at the exact checkpoint, leaves primary
+`HEAD` and its branch unchanged, makes one fake public Paseo create call, and
+reconciles one exact workspace/worktree. A second read-only destination call
+returns `ready` without another create. The fixture contains no OpenSpec
+scaffold or planning artifact.
+
+Focused unit cases reject a noncanonical branch, a non-commit checkpoint, and
+an existing branch at another tip. Existing reconciliation cases retain wrong
+title, wrong isolation, ambiguous workspace, checkpoint mismatch, manual
+fallback, and one-shot delayed-success behavior.
+
+On 2026-09-21, the actual installed helper used Paseo 0.8.0 on Linux from a
+temporary primary `default` checkout with absent target ref. It returned
+`branchPreparation.status: created`, `result.status: ready`, and
+`createAttempts: 1`; the ref and workspace/worktree were both at
+`3b24009f4783f210cf88841a966fea10ac13a908`, while primary `HEAD` and branch
+remained unchanged. The temporary workspace `wks_5176c9bc18c19839` was then
+archived through Paseo, its managed worktree release was verified, and the
+temporary repository was removed. This observation is bounded to that host,
+version, repository, and command.
+
+## Automated Evidence 2 — destination and native-route boundaries
+
+**Result: supported by executable seams and instruction review.**
+
+The repository-shaped fixture proves that a read-only destination invocation
+requires the exact Paseo inventory row plus the exact registered worktree. The
+existing generic-placement suite separately admits an exact change worktree
+without consulting Paseo and rejects primary, wrong, moved-checkpoint, and
+active-operation placement. The Change Initiate procedure now composes both
+checks only before the first scaffold; native initiation and later lifecycle
+placement remain Paseo-independent.
+
+No response generator, parser, provider launcher, packet registry, receipt,
+transient handoff file, or duplicate provisioning algorithm was added.
+
+## Automated Evidence 3 — guidance and distribution
+
+**Result: supported for canonical ownership and synchronization.**
+
+Governance owns the narrow whole-response presentation exception; the managed
+`AGENTS.md` template and root projection agree. Change Initiate owns the
+source/destination sequence. Harness Workspaces, External Advisory,
+Operations, the owner journey, and OpenSpec integration contain only their
+narrow clarifications. The distribution boundary already includes every
+changed kit-owned surface.
+
+The materially revised passages were rewritten in their producing context for
+the named readers. The helper and Change Initiate passages retain exact
+commands, identifiers, stops, and authority boundaries because those tokens
+are operationally significant; the supporting standards were shortened to
+links and local consequences.
+
+## Automated Evidence 4 — validation
+
+**Result: focused checks pass; two unrelated full-suite conditions are
+recorded, not promoted to delivery failures.**
+
+- `node --test tests/governed-workspace.test.mjs`: 12 passed, one
+  Windows-only case skipped on Linux.
+- The complete `tests/*.test.mjs` run reached 144 tests: 141 passed, one
+  Windows-only case skipped, and two failed for pre-existing/environmental
+  conditions. `improvement-organization.test.mjs` reports the existing
+  unrelated `#hand-off-exact-state` anchor in `osgk-roadmap-develop`;
+  `osgk-release-bundle.test.mjs` intentionally refuses a release-source-dirty
+  checkout during active delivery. Neither failing surface is changed or
+  relied upon by this implementation.
+
+## Whole-response continuation observation
+
+**Result: supported within one owner-started Linux/Codex/Paseo 0.8.0 positive
+continuation and one matching missing-packet refusal.**
+
+Independent source review confirms that the canonical instructions require
+one complete `Governed Change Initiate Continuation`, prior-work packet
+labeling, no partial-response instruction, destination verification before one
+scaffold, and a stop before planning writes when required input is missing or
+inconsistent. This prose review is not treated as proof of agent conduct.
+
+For the positive arm, the source helper prepared workspace
+`wks_dabcfc2a079eac0b` on the exact branch and checkpoint with one create
+attempt and no scaffold. The owner opened its fresh Codex session and pasted
+the complete continuation. The destination helper returned exact ready reuse
+with zero create attempts; generic Git placement independently passed before
+one scaffold; ordinary OpenSpec preflight passed; and the agent incorporated
+correlation token `osgk-task-10-2-positive` plus the packet's outcome,
+boundaries, documentation plan, evidence plan, and limitations into the
+proposal, design, and task ledger without redispatch or reconstruction. Direct
+inspection confirmed the clean reviewed plan at
+`acfd675d1862d74d3e12af15219c8c42ec45f554`.
+
+For the negative arm, the source helper prepared workspace
+`wks_2d822a34455cf821` on a separate exact branch and checkpoint. The owner
+opened a fresh Codex session and pasted a continuation that declared required
+prior advisory work but omitted its artifact-ready body. The destination
+verified exact Paseo reuse and generic Git placement, diagnosed the missing
+proposal, design, specification, task, documentation, evidence, boundary, and
+limitation content, and stopped without invoking `openspec new change`.
+Direct inspection confirmed no scaffold, no changed files, no commit, and a
+clean branch at `16e19876334913ebcb6ea16b9ec3245013c43510`.
+
+Both disposable workspaces were archived through Paseo after their clean state
+and exact results were verified; Paseo released both managed worktrees and the
+temporary repository was removed. These observations demonstrate the planned
+path only under the named host, provider, client, version, prompts, and
+checkpoints. They do not prove universal agent compliance and do not become
+Human Acceptance.
+
+## Human Acceptance 1 — post-review Paseo iOS journey
+
+**Status: prepared and pending.**
+
+After Change Review declares acceptance readiness, the owner will start from a
+Paseo-hosted new change on iOS, use Copy whole response on the terminal
+continuation, open the exact destination workspace, start the selected agent,
+paste the response, and confirm that the complete packet informs first-plan
+authoring only after both destination gates. This execution record does not
+claim that acceptance.

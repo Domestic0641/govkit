@@ -83,6 +83,28 @@ export function inspectRegisteredWorktrees(repositoryRoot, { spawn = spawnSync }
   });
 }
 
+export function prepareCanonicalBranch({ repositoryRoot, change, branch, checkpoint, apply = false, spawn = spawnSync } = {}) {
+  const expectedBranch = change ? `change/${change}` : null;
+  if (!repositoryRoot || !change || !branch || !checkpoint) throw new Error('Branch preparation requires repository, change, branch, and checkpoint');
+  if (branch !== expectedBranch) throw new Error(`Canonical branch mismatch: expected ${expectedBranch}`);
+  const git = args => spawn('git', ['-C', repositoryRoot, ...args], { encoding: 'utf8' });
+  const object = git(['rev-parse', '--verify', `${checkpoint}^{commit}`]);
+  if (object.status !== 0 || object.stdout.trim() !== checkpoint) throw new Error('Checkpoint is not an exact commit object');
+  const ref = `refs/heads/${branch}`;
+  const existing = git(['rev-parse', '--verify', '--quiet', ref]);
+  if (existing.status === 0) {
+    const tip = existing.stdout.trim();
+    if (tip !== checkpoint) throw new Error(`Canonical branch checkpoint mismatch: expected ${checkpoint}, found ${tip}`);
+    return { status: 'existing', ref, checkpoint, mutated: false };
+  }
+  if (existing.status !== 1) throw new Error('Canonical branch lookup failed');
+  if (!apply) return { status: 'absent', ref, checkpoint, mutated: false };
+  const zero = '0000000000000000000000000000000000000000';
+  const updated = git(['update-ref', ref, checkpoint, zero]);
+  if (updated.status !== 0) throw new Error(updated.stderr?.trim() || 'Atomic canonical branch creation failed');
+  return { status: 'created', ref, checkpoint, mutated: true };
+}
+
 export function evaluateGitPlacement({ checkout, worktrees, branch, checkpoint, requireChangeWorktree = true } = {}) {
   if (!checkout || !branch || !checkpoint) return { outcome: 'blocked', reason: 'missing-lineage' };
   const candidates = worktrees.filter(item => item.branch === branch);

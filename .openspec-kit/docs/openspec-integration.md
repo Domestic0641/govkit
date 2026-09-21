@@ -44,10 +44,12 @@ required versions. Do not install, upgrade, wrap, or rewrite a user's global
 command as an incidental workflow action.
 
 Bootstrap success qualifies only bootstrap-safe runtime, root, schema,
-template, and unused-name facts. It does not authorize a scaffold. Change
-Initiate next creates and provisions the canonical branch without switching the
-primary checkout. In the fresh owner-started destination session, generic Git
-placement must pass before creation of the standard upstream scaffold, and
+template, and unused-name facts. It does not authorize a scaffold. For a
+Paseo-hosted initiation, Change Initiate next uses the existing workspace
+helper to prepare and provision the canonical branch without switching the
+primary checkout, then returns a terminal whole-response continuation. In the
+fresh owner-started destination session, read-only exact Paseo verification and
+generic Git placement must both pass before creation of the standard upstream scaffold, and
 ordinary existing-change preflight must run immediately afterward before any
 planning artifact is written. Every successful preflight qualifies only its
 stated next boundary. Run it again before a later governed OpenSpec mutation,

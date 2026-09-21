@@ -82,6 +82,15 @@ The owner supplies a completed External Governed Work Packet and asks the
 governed agent to continue. The receiving workflow validates and consumes the
 applicable work without redispatching or repeating it.
 
+When a session boundary occurs before Change Initiate has durably incorporated
+material advisory work, the continuation carries the complete applicable
+packet or one already-approved locator that the destination has verified it
+can access. Never presume that source conversation context transfers. Label
+the packet as prior inbound work; the destination validates and faithfully
+materializes it without redispatch or reconstruction. Missing, truncated,
+inaccessible, or materially inconsistent required input stops first-plan
+writing.
+
 ### Genuinely ambiguous direction
 
 Ask whether the owner wants outbound assignment or inbound continuation only

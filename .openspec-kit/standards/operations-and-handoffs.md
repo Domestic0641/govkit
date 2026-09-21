@@ -555,5 +555,7 @@ Report:
   and
 - exactly one recommended next governed action plus required owner permission.
 
-End with the Governance footer. A handoff reports the current frame; it does
-not activate a gate or authorize the next action.
+End with the Governance footer unless Governance requires the complete final
+response to be a qualified whole-response handoff. A handoff reports the
+current frame; its presentation does not activate a gate or authorize the next
+action.

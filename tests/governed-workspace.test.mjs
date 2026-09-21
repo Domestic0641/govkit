@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, execSync } from 'node:child_process';
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
-  classifyPrimaryWorkspaces, evaluateGitPlacement, parseWorkspaceInventory, provisionWorkspace, reconcileProvisioning,
+  classifyPrimaryWorkspaces, evaluateGitPlacement, parseWorkspaceInventory, prepareCanonicalBranch, provisionWorkspace, reconcileProvisioning,
   renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
 } from '../.openspec-kit/lib/governed-workspace.mjs';
 
@@ -90,6 +90,84 @@ test('automatic provisioning calls create once and recognizes delayed success', 
   assert.equal(result.status, 'ready');
   assert.equal(result.createAttempts, 1);
   assert.equal(creates, 1);
+});
+
+test('canonical branch preparation is read-only unless apply is selected', () => {
+  const calls = [];
+  const spawn = (_command, args) => {
+    calls.push(args.slice(2));
+    if (args[2] === 'rev-parse' && args[3] === '--verify' && args[4] === 'abc^{commit}') return { status: 0, stdout: 'abc\n' };
+    if (args[2] === 'rev-parse') return { status: 1, stdout: '' };
+    return { status: 0, stdout: '' };
+  };
+  const request = { repositoryRoot: '/repo', change: 'x', branch: 'change/x', checkpoint: 'abc', spawn };
+  assert.deepEqual(prepareCanonicalBranch(request), { status: 'absent', ref: 'refs/heads/change/x', checkpoint: 'abc', mutated: false });
+  assert.equal(calls.some(args => args[0] === 'update-ref'), false);
+  assert.deepEqual(prepareCanonicalBranch({ ...request, apply: true }), { status: 'created', ref: 'refs/heads/change/x', checkpoint: 'abc', mutated: true });
+  assert.deepEqual(calls.at(-1), ['update-ref', 'refs/heads/change/x', 'abc', '0000000000000000000000000000000000000000']);
+});
+
+test('canonical branch preparation rejects wrong identity, tip, and checkpoint object', () => {
+  assert.throws(() => prepareCanonicalBranch({ repositoryRoot: '/repo', change: 'x', branch: 'change/y', checkpoint: 'abc' }), /Canonical branch mismatch/u);
+  const invalidObject = () => ({ status: 1, stdout: '' });
+  assert.throws(() => prepareCanonicalBranch({ repositoryRoot: '/repo', change: 'x', branch: 'change/x', checkpoint: 'abc', spawn: invalidObject }), /exact commit object/u);
+  const wrongTip = (_command, args) => args.includes('abc^{commit}') ? { status: 0, stdout: 'abc\n' } : { status: 0, stdout: 'def\n' };
+  assert.throws(() => prepareCanonicalBranch({ repositoryRoot: '/repo', change: 'x', branch: 'change/x', checkpoint: 'abc', spawn: wrongTip }), /checkpoint mismatch/u);
+});
+
+test('helper prepares an absent ref once and delegates worktree creation to Paseo', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-paseo-transition-'));
+  const repository = join(directory, 'repository');
+  const workspace = join(directory, 'workspace');
+  const launcher = join(directory, 'paseo');
+  const attempts = join(directory, 'attempts');
+  try {
+    execFileSync('git', ['init', '-b', 'default', repository]);
+    execFileSync('git', ['-C', repository, 'config', 'user.email', 'test@example.invalid']);
+    execFileSync('git', ['-C', repository, 'config', 'user.name', 'OSGK Test']);
+    writeFileSync(join(repository, 'README.md'), 'fixture\n');
+    execFileSync('git', ['-C', repository, 'add', 'README.md']);
+    execFileSync('git', ['-C', repository, 'commit', '-m', 'fixture']);
+    const checkpoint = execFileSync('git', ['-C', repository, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    writeFileSync(launcher, `#!/usr/bin/env node
+import { appendFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+const args = process.argv.slice(2);
+if (args[0] !== 'workspace') process.exit(2);
+if (args[1] === 'ls') {
+  const value = existsSync(process.env.TEST_ATTEMPTS) ? [{ workspaceId: 'w1', cwd: process.env.TEST_WORKSPACE, name: 'change/x', isolation: 'worktree' }] : [];
+  process.stdout.write(JSON.stringify(value));
+} else if (args[1] === 'create') {
+  appendFileSync(process.env.TEST_ATTEMPTS, 'create\\n');
+  execFileSync('git', ['-C', process.env.TEST_REPOSITORY, 'worktree', 'add', process.env.TEST_WORKSPACE, 'change/x']);
+  process.stdout.write(JSON.stringify({ workspaceId: 'w1' }));
+} else process.exit(2);
+`);
+    chmodSync(launcher, 0o755);
+    const helper = resolve('.openspec-kit/bin/paseo-workspace.mjs');
+    const env = { ...process.env, PASEO_CLI: launcher, TEST_REPOSITORY: repository, TEST_WORKSPACE: workspace, TEST_ATTEMPTS: attempts };
+    const baseArgs = [helper, '--repository', repository, '--change', 'x', '--branch', 'change/x', '--checkpoint', checkpoint, '--title', 'change/x'];
+    const readOnly = JSON.parse(execFileSync(process.execPath, baseArgs, { encoding: 'utf8', env }));
+    assert.equal(readOnly.branchPreparation.status, 'absent');
+    assert.equal(execFileSync('git', ['-C', repository, 'branch', '--list', 'change/x'], { encoding: 'utf8' }).trim(), '');
+    const originalHead = execFileSync('git', ['-C', repository, 'symbolic-ref', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+    const applied = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--apply'], { encoding: 'utf8', env }));
+    assert.equal(applied.branchPreparation.status, 'created');
+    assert.equal(applied.result.status, 'ready');
+    assert.equal(applied.result.createAttempts, 1);
+    assert.equal(readFileSync(attempts, 'utf8'), 'create\n');
+    assert.equal(execFileSync('git', ['-C', repository, 'symbolic-ref', '--short', 'HEAD'], { encoding: 'utf8' }).trim(), originalHead);
+    assert.equal(execFileSync('git', ['-C', repository, 'rev-parse', 'change/x'], { encoding: 'utf8' }).trim(), checkpoint);
+    assert.equal(execFileSync('git', ['-C', workspace, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim(), workspace);
+    assert.equal(execFileSync('git', ['-C', workspace, 'status', '--porcelain'], { encoding: 'utf8' }).trim(), '');
+    assert.equal(execFileSync('git', ['-C', repository, 'ls-tree', '-r', '--name-only', 'change/x'], { encoding: 'utf8' }).includes('openspec/changes/x'), false);
+    const destination = JSON.parse(execFileSync(process.execPath, baseArgs, { cwd: workspace, encoding: 'utf8', env }));
+    assert.equal(destination.branchPreparation.status, 'existing');
+    assert.equal(destination.result.status, 'ready');
+    assert.equal(destination.result.createAttempts, 0);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('duplicate primary records preserve one useful record and retain active ambiguity', () => {

@@ -35,6 +35,22 @@ and Linux executables directly. The helper
 `.openspec-kit/bin/paseo-workspace.mjs` exposes the structured precheck and
 optional one-shot operation.
 
+For a Paseo-hosted new change, Change Initiate invokes that helper as the one
+source transition. The helper validates the exact canonical branch and
+checkpoint. With `--apply`, it may atomically create an absent branch ref at
+that checkpoint before using the same provisioning path; without `--apply`, it
+never creates or moves a ref. The source session never substitutes direct
+`git worktree add`, destination scaffolding, or provider launch for this
+transition. Its provisioning result is terminal and becomes either the exact
+owner continuation, one eligible manual command, or a stop.
+
+In the fresh destination session, invoke the helper without `--apply` to
+require the exact Paseo workspace, title, worktree isolation, branch, and
+checkpoint. Generic Git placement must pass independently before Change
+Initiate may create the OpenSpec scaffold. This initiation-specific gate does
+not change generic placement for an existing scaffold or any later lifecycle
+phase.
+
 After the one create call, reconcile inventory and registered Git worktrees
 read-only for at most 120 seconds. Success requires one workspace whose
 worktree has the canonical branch and checkpoint. A failure or timeout may

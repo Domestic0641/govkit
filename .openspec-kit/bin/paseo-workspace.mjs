@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { basename, resolve } from 'node:path';
 import {
   inspectGitCheckout, inspectRegisteredWorktrees, parseWorkspaceInventory,
-  provisionWorkspace, renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
+  prepareCanonicalBranch, provisionWorkspace, renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
 } from '../lib/governed-workspace.mjs';
 
 const value = name => { const index = process.argv.indexOf(name); return index < 0 ? null : process.argv[index + 1]; };
@@ -25,7 +25,9 @@ const run = args => {
 };
 
 try {
-  if (!branch || !checkpoint) throw new Error('Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>]');
+  if (!change || !branch || !checkpoint) throw new Error('Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>]');
+  const apply = process.argv.includes('--apply');
+  const branchPreparation = prepareCanonicalBranch({ repositoryRoot: repository, change, branch, checkpoint, apply });
   const args = workspaceCreateArgs({ repository, branch, slug, title });
   const readState = async () => {
     const listed = run(['workspace', 'ls', '--json']);
@@ -36,14 +38,14 @@ try {
   const checkout = inspectGitCheckout(repository);
   const request = { repositoryRoot: checkout?.repositoryRoot ?? repository, branch, checkpoint, title, isolation: 'worktree' };
   const manualCommand = launcher.executable ? renderManualCommand({ launcher, args }) : null;
-  const result = process.argv.includes('--apply') && launcher.executable
+  const result = apply && launcher.executable
     ? await provisionWorkspace({ readState, create: async () => {
       const created = run(args);
       if (created.status !== 0) throw new Error(created.stderr?.trim() || 'Paseo workspace create failed');
       try { return JSON.parse(created.stdout); } catch { throw new Error('Paseo workspace create returned malformed JSON'); }
     }, request })
     : { ...((await import('../lib/governed-workspace.mjs')).reconcileProvisioning({ ...before, ...request })), createAttempts: 0 };
-  process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', branch, checkpoint, title, slug, launcher, manual: { command: manualCommand, eligible: result.manualEligible === true }, result, expectedPostconditions: { branch, checkpoint, title } }, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', branch, checkpoint, title, slug, branchPreparation, launcher, manual: { command: manualCommand, eligible: result.manualEligible === true }, result, expectedPostconditions: { branch, checkpoint, title } }, null, 2)}\n`);
 } catch (error) {
   process.stderr.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', error: error.message, branch, checkpoint }, null, 2)}\n`);
   process.exitCode = 1;

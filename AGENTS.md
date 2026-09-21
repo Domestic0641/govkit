@@ -97,7 +97,8 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   to new or materially revised durable documents; required structured metadata
   remains unchanged.
 - Return control only when complete, one exact owner decision remains, or a
-  concrete blocker prevents progress. End responses with a governance footer;
-  preserve reliable fields, omit approved scope, and never treat footer as
+  concrete blocker prevents progress. End responses with a governance footer
+  unless Governance requires a qualified whole-response handoff; preserve
+  reliable fields, omit approved scope, and never treat presentation as
   authority.
 <!-- END OPENSPEC GOVERNANCE KIT -->
