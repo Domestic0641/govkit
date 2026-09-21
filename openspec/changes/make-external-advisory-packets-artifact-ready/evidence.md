@@ -470,3 +470,46 @@ defect is in plan, implementation, or both, and the smallest correction that
 preserves explicit authority and ambiguity stops. Human Acceptance 1 remains
 failed; existing automated evidence remains supported but cannot prove this
 owner-facing behavior.
+
+## CR-OWNER-004 external Stage 1 and Stage 2 evidence
+
+The owner-returned External Governed Work Packet assessed exact published
+checkpoint `219888fc1a597a8bc18e634691e950662d0ed2d3`. Local preflight confirmed
+OpenSpec 1.8.0, healthy Doctor output, the `spec-driven` schema, complete
+planning artifacts, 32/32 completed tasks, the matching governed branch and
+remote tip, a clean worktree, and admission in the current Paseo workspace.
+
+Direct comparison confirmed the packet's basis. Accepted `governed-work`
+requires plain-language owner governance and resumption from a recorded exact
+decision. Accepted `governed-review` requires a practical Stage 2 briefing,
+reuse of an approved sequence, and no redundant Change Update confirmation.
+Planning & Exploration requires practical before-and-after meaning rather than
+a technical inventory, and Change Review requires same-context rewriting of a
+substantial correction recommendation. Together these sources support treating
+CR-OWNER-004 as a local presentation defect without changing protected plan
+meaning.
+
+The durable review record confirms that one exact `CR-OWNER-002` correction-
+and-execution route was pending when the owner directed `execute`, and that the
+workflow then asked for approval of `CR-OWNER-002` again. No recorded state
+change explains the repeated approval. Hidden runtime reasoning is not
+available, so the CR-OWNER-003 conclusion is supported only for the visible
+frame and recorded interaction; the existing ambiguity stops remain valid.
+
+The packet's useful decision-bearing reasoning is preserved in the Stage 2
+disposition in `findings.md`: defect classification, accepted-contract basis,
+smallest canonical correction, CR-OWNER-003 overlap, preserved authority and
+ambiguity boundaries, evidence consequences, and no-roadmap result. The normal
+review records therefore preserve the source sufficiently; no duplicate packet
+file is needed.
+
+Automated Evidence 1 and 2 remain supported within their recorded delivery
+conditions because this assessment changes no delivery source. Any later local
+correction must run only the checks triggered by its actual changed surfaces,
+including strict OpenSpec validation when applicable, `git diff --check`, and
+applicable documentation, distribution, or release checks. Direct review must
+verify that durable records retain traceability while the owner-facing briefing
+is understandable without internal identifiers and adds no external-source-
+specific approval. Human Acceptance 1 remains failed until a faithful renewed
+journey demonstrates the practical disposition, automatic internal mapping,
+non-redundant routing, and retained ambiguity stops; acceptance is not inferred.

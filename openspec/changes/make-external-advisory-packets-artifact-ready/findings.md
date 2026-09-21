@@ -429,3 +429,59 @@ Plan Review, acceptance, publication, or roadmap mutation.
 - **Assessment status:** Owner-supplied Change Review feedback, pending external
   Stage 1 assessment and presiding Stage 2 disposition. No plan or delivery
   mutation is authorized by this record.
+
+### Stage 2 disposition for CR-OWNER-003 and CR-OWNER-004
+
+- **External Stage 1 source:** Owner-returned External Governed Work Packet
+  inspected exact published checkpoint
+  `219888fc1a597a8bc18e634691e950662d0ed2d3`. Its provenance, limitations,
+  accepted-contract comparison, implementation recommendation, preserved
+  boundaries, evidence consequences, and remaining host checks were validated
+  against the current admitted workspace and review records.
+- **Material claim:** Verified. Accepted behavior already requires Stage 2 to
+  explain the practical decision in plain language, obtain one exact
+  confirmation, reuse unchanged authority, and avoid redundant confirmation.
+  Planning & Exploration already requires the recommendation, before-and-after
+  meaning, consequences, preserved surfaces, decision, and route. Another plan
+  requirement would duplicate this protected meaning.
+- **Disposition:** `accept`; `blocking now`; response class `local correction`.
+  The delivery remains unready for acceptance because the observed journey
+  exposed an internal finding label as the apparent approval object and then
+  requested the same unchanged approval again. This is an implementation and
+  workflow-presentation defect against an adequate stable plan, not a plan or
+  roadmap defect.
+- **CR-OWNER-003 applicability:** The durable record identifies one exact
+  pending `CR-OWNER-002` correction-and-execution route in the visible frame
+  when the owner directed `execute`, followed by a request to approve
+  `CR-OWNER-002` again. No recorded checkpoint, scope, consequence, protected
+  meaning, or authority change explains the repeated request. Hidden runtime
+  reasoning is unavailable, so this conclusion is bounded to the visible frame
+  and recorded interaction. Ambiguous, multiple, stale, changed, or
+  unauthorized routes still stop for clarification.
+- **Exact local correction:** At the Review & Response Stage 2 briefing
+  boundary, keep provenance, packet mechanics, finding labels, and record
+  identifiers as review-record detail. Ask the owner to decide the practical
+  change and sequence after explaining preserved behavior and material
+  consequences. Show an identifier only when it helps traceability or
+  disambiguation; never require the owner to interpret or approve it
+  separately. After unambiguous approval, map the decision to the internal
+  findings and correction packet. Ask again only for a new material choice,
+  changed scope, stale state, ambiguity, or missing authority.
+- **Minimum sufficiency:** The canonical correction surface is
+  `.openspec-kit/standards/review-and-response.md`. Change Review already links
+  to the shared Stage 2 and same-context rules; leave
+  `.agents/skills/osgk-change-review/SKILL.md` unchanged unless implementation
+  inspection proves that a single thin pointer is necessary. Add no external-
+  advisory-specific approval path, template, identifier protocol, or plan
+  artifact change.
+- **Preserved behavior:** Stage 2 retains applicability, disposition,
+  authority, records, routing, acceptance, and completion decisions. External
+  advice remains advisory and durably attributed. Decision-relevant provenance
+  remains explainable in owner-friendly terms. Approval remains exact and does
+  not authorize acceptance, completion, archive, publication, roadmap mutation,
+  or unrelated work.
+- **Roadmap effect:** No roadmap change.
+- **Authority and route:** The packet and this disposition authorize review
+  records only. Implementation requires owner-invoked Change Execute for the
+  exact local correction, followed by bounded return to this originating Change
+  Review. Acceptance and completion remain separately gated.
