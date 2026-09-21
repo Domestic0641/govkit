@@ -2,8 +2,8 @@
 
 ### Requirement: Presiding review can consume owner-operated external Stage 1 work
 
-Roadmap Develop Review, Plan Review, and Change Review SHALL apply the shared
-external-advisory handoff procedure when the owner elects to have an external owner-operated agent
+Roadmap Develop Review, Plan Review, and Change Review SHALL apply the External
+Advisory standard and Review & Response's external Stage 1 composition when the owner elects to have an external advisory agent
 perform eligible substantive Stage 1 work against an exact externally
 inspectable checkpoint. This route SHALL reuse the existing frozen and
 contained read-only reviewer architecture where applicable and SHALL NOT
@@ -47,7 +47,7 @@ workflow.
 - **THEN** the presiding workflow retains current impact assessment, disposition, authority, routing, record, and acceptance responsibilities
 
 #### Scenario: External Stage 1 begins before the presiding session
-- **WHEN** the owner starts eligible Plan Review or Change Review Stage 1 directly with an external agent
+- **WHEN** the owner starts eligible Plan Review or Change Review Stage 1 directly with an external advisory agent
 - **THEN** the later presiding review applies the same Preflight, local-gap, truthful-attribution, and Stage 2 composition as for governed-agent-first external work
 
 #### Scenario: External finding includes realization detail

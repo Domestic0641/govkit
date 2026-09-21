@@ -2,13 +2,13 @@
 
 ### Requirement: Improvement Capture can consume external advisory development
 
-When the owner selects the shared external-advisory route, Improvement Capture
-SHALL permit the external agent to perform eligible read-only problem and
+When the owner selects the External Advisory route, Improvement Capture
+SHALL permit the external advisory agent to perform eligible read-only problem and
 opportunity analysis, repository investigation, research, related proposal and
 roadmap assessment, alternative comparison, recommendation development,
 smallest-complete-solution challenge, candidate proposal development, and
-proportional self-challenge. The skill SHALL link to the canonical shared
-handoff procedure rather than repeat it.
+proportional self-challenge. The skill SHALL link to the External Advisory
+standard rather than repeat it.
 
 Improvement Capture SHALL retain current repository qualification, privacy and
 fidelity checks, final same-context responsibility for the exact proposed
@@ -28,7 +28,7 @@ External advisory MAY develop a substantively complete candidate proposal specif
 - **THEN** Improvement Capture still performs its local privacy, fidelity, approval, write, validation, checkpoint, and external-effect gates
 
 #### Scenario: External-first capture begins from a new opportunity
-- **WHEN** the owner starts directly with an external agent and no improvement artifact exists yet
+- **WHEN** the owner starts directly with an external advisory agent and no improvement artifact exists yet
 - **THEN** the agent develops eligible advisory content against the recorded repository checkpoint and the presiding governed agent later performs normal capture routing, fidelity, and approval checks without repeating unaffected investigation
 
 #### Scenario: External advisor develops complete candidate substance

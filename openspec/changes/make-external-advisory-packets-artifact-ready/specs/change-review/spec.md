@@ -2,8 +2,8 @@
 
 ### Requirement: Change Review can consume external substantive delivery review
 
-Under the shared external-advisory route, Change Review SHALL allow the
-selected external agent to inspect the exact repository-visible delivery and
+Under the External Advisory route, Change Review SHALL allow the
+selected external advisory agent to inspect the exact repository-visible delivery and
 perform eligible read-only Stage 1 work, including implementation-versus-plan
 assessment, architecture, defects, unnecessary complexity, outcome
 achievement, repository-visible evidence, documentation and maintainability,
@@ -31,7 +31,7 @@ authority.
 - **THEN** Change Review checks current and local gaps and proceeds through presiding Stage 2 without materially repeating the external semantic review
 
 #### Scenario: Owner begins Change Review externally
-- **WHEN** the owner starts directly with an external agent against an exact inspectable completed-delivery checkpoint
+- **WHEN** the owner starts directly with an external advisory agent against an exact inspectable completed-delivery checkpoint
 - **THEN** the returned packet may supply eligible Stage 1 work without a prior governed-agent-created review session or handoff
 
 #### Scenario: External finding is remediation-ready

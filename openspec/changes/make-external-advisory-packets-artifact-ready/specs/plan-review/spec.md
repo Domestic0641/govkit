@@ -2,14 +2,14 @@
 
 ### Requirement: Plan Review can consume external substantive plan review
 
-Under the shared external-advisory route, Plan Review SHALL allow the selected
-external agent to inspect the exact plan checkpoint and perform eligible
+Under the External Advisory route, Plan Review SHALL allow the selected
+external advisory agent to inspect the exact plan checkpoint and perform eligible
 read-only Stage 1 work, including owner-objective and roadmap alignment,
 completeness, architecture, a credible simpler complete alternative,
 evidence and testing proportionality, outcome preservation, documentation and
 usability, findings, and limitations. The Plan Review skill SHALL state this
 local eligibility and its retained responsibilities, then link to the shared
-handoff rule without copying it.
+standard without copying it.
 
 the presiding governed agent SHALL retain current Preflight applicability, local evidence unavailable
 externally, Stage 2 disposition and routing, review records, checkpointing, and
@@ -30,7 +30,7 @@ NOT require irrelevant categories or claim Stage 2 authority.
 - **THEN** Plan Review checks current and local gaps and proceeds through presiding Stage 2 without materially repeating the external semantic review
 
 #### Scenario: Owner begins Plan Review externally
-- **WHEN** the owner starts directly with an external agent against an exact inspectable complete-plan checkpoint
+- **WHEN** the owner starts directly with an external advisory agent against an exact inspectable complete-plan checkpoint
 - **THEN** the returned packet may supply eligible Stage 1 work without a prior governed-agent-created review session or handoff
 
 #### Scenario: External finding supplies correction realization

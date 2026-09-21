@@ -62,3 +62,18 @@
 - [x] 11.1 Run structured OpenSpec diagnostics, direct accepted-spec and archive-applicability comparisons for the modified requirements, strict validation, and `git diff --check`.
 - [x] 11.2 Run only existing documentation, distribution, or release checks triggered by the actual corrected delivery and directly inspect canonical ownership, wrapper reduction, transport separation, and authority boundaries.
 - [x] 11.3 Reconcile delivery evidence and prepare the still-pending Human Acceptance 1 journey without reusing earlier recovery evidence or creating permanent synthetic machinery.
+
+## 12. Separate advisory semantics from exact-state transfer
+
+- [ ] 12.1 Create `.openspec-kit/standards/external-advisory.md` as the concise lifecycle-ordered semantic owner for purpose, routes, assignment, advisory work, return transport, host validation, adoption, and source preservation.
+- [ ] 12.2 Replace Operations' semantic advisory section with a short pointer and make its exact-state handoff section the generic owner for supported transfer, shared local state, separately authorized remote publication, and recovery.
+- [ ] 12.3 Move the existing safe publication sequence under Operations' generic handoff mechanics without duplicating it in External Advisory or moving harness-specific placement from Harness Workspaces.
+- [ ] 12.4 Keep Review & Response's Stage 1-to-Stage 2 fidelity and Planning & Exploration's confirmation-to-writing bridge in their existing owners.
+
+## 13. Thin consumers, correct ownership, and prove the result
+
+- [ ] 13.1 Update `governed-work` ownership and directly compare every affected delta with its accepted requirement; preserve review-specific behavior in `governed-review` and remove shared methodology from workflow-local deltas where possible.
+- [ ] 13.2 Reduce Change Initiate, Improvement Capture, Roadmap Develop, Plan Review, and Change Review to External Advisory references plus local duties; keep Change Update minimally aware of accepted prior realization.
+- [ ] 13.3 Update root and managed guidance, Getting Started, the packet template, kit overview, Review & Response links, and other directly affected navigation without compatibility links to the retired Operations anchor.
+- [ ] 13.4 Apply the same-context rewrite to every materially revised durable guidance surface and verify that the combined standard and wrappers are materially shorter and easier to scan than the current combined text.
+- [ ] 13.5 Run structured OpenSpec diagnostics, direct accepted-spec and archive-applicability comparison, strict validation, triggered link/distribution/release checks, and `git diff --check`; update delivery evidence while leaving Human Acceptance 1 pending for a genuine journey.

@@ -24,9 +24,17 @@ decomposition, requirement intent, evidence intent, and rationale.
   completed prior substantive work. Permit mechanical adaptation to current
   schema, paths, syntax, commands, formatting, and direct accepted-spec facts,
   but prohibit silent substantive redesign during translation.
-- Organize the shared Operations contract by lifecycle moment, use `external
-  advisory agent` consistently, and distinguish the Passio Mobile outbound
-  handoff envelope from normally returned free-form work packets.
+- Create one dedicated External Advisory standard, organized by lifecycle
+  moment, as the canonical owner of advisory purpose, routing, outbound
+  assignment, advisory work, return transport, host validation, adoption, and
+  source preservation. Use `external advisory agent` consistently.
+- Make Operations the generic owner of exact-state transfer between agents or
+  environments, including checkpoint publication and recovery. Keep
+  harness-specific placement in Harness Workspaces and review-specific
+  external Stage 1 composition in Review & Response.
+- Preserve the Passio Mobile whole-response outbound handoff while keeping one
+  returned work packet as ordinary Markdown and explicitly requested multiple
+  packets as independent copy-pastable blocks.
 - Treat the least elaborate decision-bearing behavioral or compatibility
   observation as a host check when it can materially change the result.
 - Preserve validated realization through concise protected-meaning
@@ -78,14 +86,13 @@ None.
 
 ## Impact
 
-Expected canonical delivery surfaces are Operations, Review & Response,
-Planning & Exploration, the reusable packet template, Change Update, and the local
-external-work consequences in Change Initiate, Plan Review, Change Review,
-Improvement Capture, and Roadmap Develop. Owner-facing guidance changes only if
-the current explanation would otherwise obscure the division of responsibility.
-Existing distribution mechanisms carry affected source naturally. Root
-Governance changes only if delivery discovers a concrete conflict; none is
-currently known.
+Expected canonical delivery surfaces are the new External Advisory standard,
+Operations, Harness Workspaces references, Review & Response, Planning &
+Exploration, the reusable packet template, Change Update, and thin local
+consequences in Change Initiate, Plan Review, Change Review, Improvement
+Capture, and Roadmap Develop. Root and managed guidance, Getting Started, the
+kit overview, and packet-template navigation point to the new canonical owner.
+Existing distribution mechanisms carry the new standard naturally.
 
 This remains one standalone change. The active roadmap uses external advisory
 as a supporting method but owns no objective, item, dependency, or transition
@@ -107,20 +114,21 @@ owner decisions, and later evidence remain authoritative.
   archivally valid.** Planned check: use structured OpenSpec diagnostics,
   direct comparison of every modified requirement and complete scenario set
   with its current accepted owner, strict validation, and `git diff --check`.
-  Expected result: all seven deltas resolve to the intended accepted owner,
-  every still-valid accepted scenario remains present, the changed requirement
-  inventory matches the intended seven modifications, strict validation
-  passes, and `git diff --check` reports no defect.
+  Expected result: External Advisory owns advisory semantics, Operations owns
+  generic transfer mechanics, review behavior remains with `governed-review`,
+  every still-valid accepted scenario remains present, unnecessary local
+  duplication is removed, strict validation passes, and `git diff --check`
+  reports no defect.
 - **Automated Evidence 2: Existing triggered repository checks pass.** Run
   only existing documentation, distribution, release, or other check groups
   whose documented trigger matches the actual changed surfaces, expanding
   only for a named invalidated shared assumption. Expected result: every
-  legitimately triggered existing check passes; no prose-presence test or new
-  proof harness is required; and no unrelated full-suite run is treated as
-  proof of agent judgment.
+  legitimately triggered existing check passes; links and distribution include
+  the new standard; no prose-presence test or new proof harness is required;
+  and no unrelated full-suite run is treated as proof of agent judgment.
 - **Human Acceptance 1: Detailed external reasoning survives realization.**
   Observation or decision: observe one genuine owner-authorized external
-  Change Initiate journey in which the external agent supplies detailed
+  Change Initiate journey in which the external advisory agent supplies detailed
   native-artifact realization and names genuinely host-local checks, and the
   receiving agent performs those checks. Expected result: material externally
   settled architecture, decomposition, requirement intent, rationale, and

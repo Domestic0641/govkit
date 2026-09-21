@@ -873,3 +873,79 @@ owner Direction from the final amended `update:` checkpoint.
   Direction plus the owner's confirmation authorize the recorded continuation
   to Change Execute remediation; they do not authorize acceptance or
   publication.
+
+## External Advisory ownership Change Update return
+
+- **Source:** Confirmed Change Review Stage 2 correction extending
+  `CR-OWNER-002`; owner confirmation was “appove.”
+- **Immutable run base:** Review checkpoint
+  `52059f7b1c61bc76731c737f3c6fe795070a13c6`.
+- **Changed planning paths:** `proposal.md`, `design.md`, `tasks.md`, all seven
+  existing workflow delta files, and this Plan Review record. No implementation
+  or roadmap path changed.
+- **Changed meaning:** External Advisory becomes the canonical semantic owner;
+  Operations becomes the generic checkpoint, publication, exact-state
+  transfer, and recovery owner; Harness Workspaces and Review & Response retain
+  their specialist responsibilities; consumers become thinner.
+- **Preserved meaning:** Eligible workflows, advisory and read-only status,
+  outbound Passio Mobile envelope, packet transports, host validation,
+  protected-meaning and Stage 2 gates, faithful adoption, source preservation,
+  acceptance boundary, and standalone no-roadmap status remain unchanged.
+- **Minimum sufficiency:** The correction adds one focused standard and removes
+  duplicated ownership. It adds no registry, route file, packet schema,
+  database, controller, orchestration system, phase, session abstraction,
+  model rule, or second publication algorithm.
+- **Evidence consequence:** Re-run direct accepted-spec and archive-
+  applicability comparison for every changed delta, strict validation, link
+  and distribution checks triggered by the changed documentation surfaces,
+  `git diff --check`, and direct canonical-ownership and wrapper-reduction
+  inspection. Human Acceptance 1 remains pending.
+- **Return route:** Bounded Plan Review; if stable, Change Execute remediation
+  returns to the originating Change Review.
+
+### External Advisory ownership bounded Plan Review
+
+- **Preflight:** Automatic bounded return from Change Update checkpoint
+  `c0a42c1b2b171af8a911a37eb78303878f3b80d1` in the admitted Paseo
+  workspace. OpenSpec 1.8.0 is healthy, reports every schema artifact complete,
+  and reports 41 tasks: 32 historical tasks complete and nine remediation tasks
+  pending.
+- **Coverage and rigor:** `bounded`; Verification; context-integrated. The
+  changed plan surfaces and dependencies match the confirmed correction. No
+  isolated reviewer or external redispatch is warranted.
+- **Objective and minimum sufficiency:** The objective remains faithful reuse
+  of external advisory reasoning. The smallest complete corrected plan adds one
+  semantic owner, reuses Operations' existing publication mechanics, and thins
+  consumers. Keeping the semantics in Operations would preserve the documented
+  ownership defect; adding another route object, schema, controller, registry,
+  or phase would exceed the outcome. The plan retains only the standard,
+  navigation, accepted-contract, consumer, and proof work needed to complete
+  the split.
+- **Canonical ownership:** External Advisory owns general advisory semantics;
+  Operations owns generic checkpoint, publication, exact-state transfer, and
+  recovery mechanics; Harness Workspaces owns harness placement and supported
+  transfer; Review & Response owns external Stage 1 and Stage 2 composition.
+  Planning & Exploration and Change Update retain only their local bridges.
+- **Documentation result:** The Documentation Plan covers the new canonical
+  standard, generic Operations mechanism, harness boundary, review boundary,
+  packet template, navigation, owner guidance, five workflow consumers, and
+  two minimal local bridges. The tasks implement each non-`NONE` action and
+  require the same-context rewrite and direct owner-readable inspection.
+- **Archive applicability:** All seven existing delta files remain complete
+  `MODIFIED` requirements. Direct accepted-spec comparison and strict OpenSpec
+  validation preserve every accepted requirement and scenario, including the
+  stable scenario identity `Owner starts with the external agent` while its
+  behavior adopts the canonical actor name. `skip_specs` remains correctly
+  absent.
+- **Evidence preview:** Automated Evidence 1 directly compares changed deltas
+  and validates ownership; Automated Evidence 2 covers only triggered link,
+  documentation, distribution, and release checks. Human Acceptance 1 remains
+  the genuine post-delivery advisory journey and is not inferred.
+- **Roadmap and authority:** No roadmap effect, new external effect, permission,
+  dependency, migration, or acceptance authority is introduced. The owner's
+  confirmation already authorizes Change Execute after stable bounded Plan
+  Review, followed by the originating Change Review.
+- **Stage 2 result:** No new finding or correction is required. The corrected
+  plan is coherent, minimum-sufficient, Apply-ready, and stable. Change Execute
+  may implement tasks 12.1 through 13.5 under the approved sequence; acceptance,
+  completion, archive, integration, and publication remain separately gated.

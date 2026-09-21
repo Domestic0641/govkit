@@ -2,15 +2,15 @@
 
 ### Requirement: Change Initiate can materialize externally developed planning substance
 
-When the owner selects the shared external-advisory route, Change Initiate
-SHALL permit the external agent to perform eligible read-only understanding of
+When the owner selects the External Advisory route, Change Initiate
+SHALL permit the external advisory agent to perform eligible read-only understanding of
 the authorized outcome; repository and history investigation; relevant
 roadmap and improvement review; research; architecture and alternative
 analysis; an explicit smallest-complete-solution challenge; boundary,
 non-goal, dependency, prerequisite, evidence, and acceptance development;
 owner discussion of consequential choices; candidate protected planning
 meaning; and candidate substantive OpenSpec artifact content. The skill SHALL
-link to the canonical shared handoff procedure rather than repeat it.
+link to the External Advisory standard rather than repeat it.
 
 Change Initiate SHALL retain current local preflight and diagnostics, local
 OpenSpec state and schema-reported path resolution, roadmap and improvement
@@ -32,7 +32,7 @@ After current qualification, Change Initiate SHALL faithfully materialize applic
 - **THEN** Change Initiate corrects only the affected mechanics or conclusion and preserves unaffected external planning work
 
 #### Scenario: External-first initiation begins before a change exists
-- **WHEN** the owner asks an external agent to develop a new change idea with no OpenSpec artifact
+- **WHEN** the owner asks an external advisory agent to develop a new change idea with no OpenSpec artifact
 - **THEN** the packet records the project-context checkpoint, proposed workflow and target, and candidate plan substance for later local routing and admission
 
 #### Scenario: External packet supplies artifact-ready first-plan substance
