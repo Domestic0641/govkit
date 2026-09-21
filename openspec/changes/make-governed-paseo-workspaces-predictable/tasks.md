@@ -108,7 +108,8 @@
 
 ## 11. Run real supported host/provider journeys
 
-- [x] 11.1 Defer Windows + Codex outside this change while preserving the completed bounded Windows evidence.
+- [ ] 11.1 Windows + Codex.
+  - Postponed at the owner's direction while Linux evidence proceeded; still required within this change.
 - [x] 11.2 Windows + Pi.
   - Installed Windows Pi 0.84.4 observed the exact governed workspace, branch, title, and pinned checkpoint; the corrected successor also passed harmless native CMD execution with Paseo CLI 0.8.0.
 - [x] 11.3 Linux + Codex.

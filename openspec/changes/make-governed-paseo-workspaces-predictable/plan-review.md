@@ -245,3 +245,48 @@ Plan Review has not declared the plan stable and grants no Change Execute author
   Execute at the amended `update:` checkpoint under the existing execution
   authority. No acceptance, completion, publication, or remote effect is
   granted.
+
+## Correction of the evidence-scope interpretation
+
+- **Source and authority:** During Change Review Preflight, the owner clarified
+  that `deferred` meant postponed for later completion within this change, not
+  removed from the change.
+- **Stage 2 assessment:** `accept` as a required plan correction. The preceding
+  evidence-scope correction misinterpreted the owner's direction and
+  incorrectly treated Windows Codex as out of scope and complete.
+- **Changed protected meaning:** Restore the complete Windows/Linux and
+  Codex/Pi installed matrix. Windows Codex is pending and may occur later than
+  the already-completed separable Linux work, but it remains an Execute
+  obligation before delivery review.
+- **Preserved protected meaning:** All implementation, specifications,
+  completed Windows Pi and manual-fallback evidence, Linux Codex and Pi
+  evidence, mobile evidence, picker assessment, limitations, and Human
+  Acceptance obligations remain unchanged.
+- **Affected paths and consequences:** Correct `proposal.md`, `design.md`,
+  `tasks.md`, `evidence.md`, and this review record. Change Review eligibility
+  is withdrawn until task 11.1 is complete. No implementation correction,
+  roadmap effect, publication, or external mutation is authorized.
+- **Validation and route:** Apply the exact correction through Change Update,
+  run strict OpenSpec validation and `git diff --check`, return automatically
+  to bounded Plan Review, then resume Execute under the existing authority.
+
+### Bounded postponed-proof correction review
+
+- **Entry and coverage:** Automatic return from Change Update at
+  `863cc7f4c1857deb77b97a5f171b265d6ecbc504`; bounded,
+  context-integrated Verification of evidence scope, task status, preserved
+  observations, and lifecycle routing.
+- **Result:** The original Windows/Linux and Codex/Pi installed matrix is
+  restored. Windows Codex is correctly pending within this change. Every
+  completed Windows Pi, manual-fallback, Linux Codex, Linux Pi, mobile, and
+  picker result remains unchanged and does not need repetition.
+- **Plan coherence:** Proposal, design, tasks, evidence, and review history now
+  distinguish postponement from removal. The specifications and implementation
+  are unaffected, `skip_specs` remains correctly absent, and no roadmap effect
+  exists.
+- **Validation:** Strict OpenSpec validation and `git diff --check` pass. The
+  schema-reported plan is complete and the Apply ledger reports 100 of 101
+  tasks complete.
+- **Stage 2 disposition:** `stable`. Resume Change Execute for task 11.1 under
+  the existing execution authority. Completed delivery and Change Review are
+  not eligible until the Windows Codex journey is recorded.
