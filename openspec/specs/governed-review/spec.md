@@ -1257,8 +1257,8 @@ but SHALL NOT enter the governance authority chain.
 
 ### Requirement: Presiding review can consume owner-operated external Stage 1 work
 
-Roadmap Develop Review, Plan Review, and Change Review SHALL apply the shared
-external-advisory handoff procedure when the owner elects to have an external owner-operated agent
+Roadmap Develop Review, Plan Review, and Change Review SHALL apply the External
+Advisory standard and Review & Response's external Stage 1 composition when the owner elects to have an external advisory agent
 perform eligible substantive Stage 1 work against an exact externally
 inspectable checkpoint. This route SHALL reuse the existing frozen and
 contained read-only reviewer architecture where applicable and SHALL NOT
@@ -1281,6 +1281,14 @@ responsibilities, checkpointing, and all governed effects. It SHALL reopen a
 packet conclusion only under the shared concrete-reason rule and only to the
 affected extent.
 
+An external Stage 1 finding MAY include proportionate correction or remediation realization, affected and preserved artifact or implementation surfaces, evidence invalidated and preserved, and consequential host-validation dependencies. That detail SHALL remain advisory. The presiding review SHALL retain all Stage 2 disposition, authority, routing, record, stability, and acceptance responsibilities.
+
+Stage 2 SHALL assess supplied realization with its finding. Realization accepted
+by Stage 2 SHALL remain part of the accepted result unless Stage 2 explicitly
+rejects, narrows, or supersedes it. Any material divergence and its evidence
+consequences SHALL be recorded for the downstream correction or remediation
+workflow.
+
 #### Scenario: Owner returns external Stage 1 work
 - **WHEN** the owner supplies an applicable External Governed Work Packet for Roadmap Develop Review, Plan Review, or Change Review and directs the presiding governed workflow to continue
 - **THEN** Preflight validates its applicability, the presiding governed agent fills material local gaps, and Stage 2 consumes the substantive result without repeating unchanged Stage 1 work
@@ -1294,8 +1302,16 @@ affected extent.
 - **THEN** the presiding workflow retains current impact assessment, disposition, authority, routing, record, and acceptance responsibilities
 
 #### Scenario: External Stage 1 begins before the presiding session
-- **WHEN** the owner starts eligible Plan Review or Change Review Stage 1 directly with an external agent
+- **WHEN** the owner starts eligible Plan Review or Change Review Stage 1 directly with an external advisory agent
 - **THEN** the later presiding review applies the same Preflight, local-gap, truthful-attribution, and Stage 2 composition as for governed-agent-first external work
+
+#### Scenario: External finding includes realization detail
+- **WHEN** an external Stage 1 reviewer can support a material finding and a proportionate correction or remediation shape from inspectable evidence
+- **THEN** the finding identifies affected and preserved surfaces, evidence consequences, and remaining host checks without claiming Stage 2 or mutation authority
+
+#### Scenario: Stage 2 accepts finding realization
+- **WHEN** Stage 2 accepts an external finding and its supported correction or remediation realization
+- **THEN** the downstream workflow consumes that realization as prior work together with explicit Stage 2 divergences rather than redesigning it silently
 
 ### Requirement: Shared review applies Documentation by lifecycle target
 

@@ -711,3 +711,49 @@ The correction supports the affected automated claims within the recorded
 OpenSpec 1.8.0, repository, and test conditions. It does not supply the genuine
 external Change Initiate journey required by Human Acceptance 1, which remains
 pending.
+
+## Human Acceptance 1 completion disposition
+
+**Result: waived.** On 2026-09-21, the owner directed: “I waive HA. Complete
+and merge now.” The waived prerequisite is the genuine post-delivery external
+Change Initiate journey required by Human Acceptance 1.
+
+The waiver does not convert the missing observation into a pass. Automated
+evidence and direct Change Review remain supported within their recorded
+conditions, but they cannot establish that detailed advisory realization will
+survive one real owner-operated planning journey without reinterpretation or
+repeated decisions. The owner accepted that limitation for completion of this
+named change. No roadmap, implementation, release, deployment, or Paseo
+workspace-archive authority follows from the waiver.
+
+## Change Complete
+
+- **Accepted checkpoint A:**
+  `d15627ac52f646a2037f32869101090ea8b24c39`.
+- **Target T before integration:** local and published `main` at
+  `c806a6d9d0282f47279a47bdab4ba06b99351d79`. GitHub policy reported
+  `direct-eligible`, merge commits compatible, and automatic branch deletion
+  disabled.
+- **Archive transaction:** `openspec archive
+  make-external-advisory-packets-artifact-ready --json --yes` returned
+  structured success without warnings as
+  `openspec/changes/archive/2026-09-21-make-external-advisory-packets-artifact-ready`.
+  It synchronized seven modified accepted capabilities with no additions,
+  removals, renames, migration, or retirement.
+- **Links and roadmap:** Relative links move with the complete archived change,
+  no outside Markdown link names the retired active path, and no rewrite is
+  required. The change is standalone, so no roadmap state changes.
+- **Validation:** Post-archive strict validation reports 21 passed and 0
+  failed. The focused documentation-target test passes. OpenSpec-generated
+  trailing blank lines were removed from the seven synchronized accepted specs;
+  this formatting-only correction changes no archived requirement meaning.
+- **Acceptance:** Human Acceptance 1 is `waived`, not passed, with the
+  limitation recorded above. All other evidence and review findings retain
+  their recorded terminal results.
+- **Workspace:** The Paseo workspace is retained by default. No Paseo archive
+  operation is authorized or performed.
+- **Integration:** Completion checkpoint **C** is the surrounding `complete:`
+  commit. Direct no-fast-forward integration into **T**, balanced publication,
+  and remote-topic reconciliation follow only after the remaining checkpoint
+  and integration guards pass; their exact result is reported in the final
+  completion handoff.
