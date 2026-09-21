@@ -430,3 +430,13 @@ journey through the integrated default-branch installation, including real
 automatic-wrapper creation. Post-completion Verification 2 will assess cleanup
 against naturally representative terminal producer state. Neither verification
 has automatic lifecycle, mutation, cleanup, publication, or rollback authority.
+
+### Terminal acceptance result
+
+Final bounded Change Review found the corrected delivery stable. The owner
+explicitly accepted the delivery and authorized immediate completion with both
+post-completion verifications deferred. Automated Evidence 1–5 retain their
+recorded supported results. Automated Evidence 6 remains partially supported
+within tested conditions, with automatic-wrapper creation inconclusive.
+Post-completion Verification 1 and 2 are `deferred by explicit owner decision`,
+not passed, failed, or silently omitted.
