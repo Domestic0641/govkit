@@ -108,8 +108,8 @@
 
 ## 11. Run real supported host/provider journeys
 
-- [ ] 11.1 Windows + Codex.
-  - Postponed at the owner's direction while Linux evidence proceeded; still required within this change.
+- [x] 11.1 Windows + Codex.
+  - Codex CLI 0.151.0 ran through Paseo 0.8.0 in the exact clean canonical Windows worktree at `b61da0576fafa336ada402ef1db8c0449b0283cd`; live process ancestry, session environment, public Paseo inventory, and Git facts agreed on the installed-session placement.
 - [x] 11.2 Windows + Pi.
   - Installed Windows Pi 0.84.4 observed the exact governed workspace, branch, title, and pinned checkpoint; the corrected successor also passed harmless native CMD execution with Paseo CLI 0.8.0.
 - [x] 11.3 Linux + Codex.

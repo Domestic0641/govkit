@@ -213,6 +213,51 @@ iOS view and current inventory; it does not attribute creation of `default` to
 this change, universalize the subjective picker assessment, or claim Human
 Acceptance 1 or 2.
 
+### Windows Codex installed observation
+
+The owner manually opened Paseo workspace `wks_0bf80a00ac0cca9b` and started
+this fresh Codex session in its exact Windows worktree. Read-only observation
+found `Paseo.exe` as an ancestor of the live `codex.exe` process, with
+`PASEO_AGENT_CWD` equal to
+`C:\Users\millard1\.paseo\worktrees\2mjvnuxd\make-governed-paseo-workspaces-predictable`.
+Public `paseo workspace ls --json`, invoked through the installed `PASEO_CLI`
+shim because its directory was not on this PowerShell session's `PATH`,
+uniquely identified the workspace with the exact
+`change/make-governed-paseo-workspaces-predictable` title, worktree isolation,
+and path. Git independently showed the unique registered non-primary worktree
+on that canonical branch at
+`b61da0576fafa336ada402ef1db8c0449b0283cd`, with a clean index and worktree
+and no active Git operation. The primary checkout remained
+`C:\Dev\openspec-governance-kit` and was not entered or modified.
+
+The observed host and tools were Windows NT 10.0.26100.0, PowerShell
+5.1.26100.9168, Git 2.55.0.windows.3, Paseo CLI 0.8.0, OpenSpec 1.8.0, and
+Codex CLI 0.151.0. These point-in-time facts complete task 11.1 for this
+installed Windows and Codex session. They do not prove immutable startup
+history, actions before observation, provider behavior on another session,
+cross-version or universal Windows compatibility, or Human Acceptance.
+
+### Bounded Windows Codex Change Review
+
+Automatic Change Review used the clean delivery checkpoint
+`2ef2317ce32c2ce04f79b7519a8086bf7c4969d7`, with
+`b61da0576fafa336ada402ef1db8c0449b0283cd` as the observation baseline.
+Preflight classified the return as bounded to task 11.1, its evidence entry,
+and dependent proof. Context-integrated Stage 1 independently compared the
+record with the live process ancestry, session environment, public Paseo
+inventory, Git placement and cleanliness, the accepted host/provider matrix,
+and the preserved prior delivery evidence.
+
+Stage 2 found no implementation, plan, roadmap, `skip_specs`, or archive-
+applicability contradiction. The Windows Codex claim is `supported within
+tested conditions`; earlier implementation, specification, and matrix proof
+remains reusable because this checkpoint changed no code or specification.
+The Apply ledger reports 101 of 101 tasks complete. Focused documentation and
+distribution checks, strict OpenSpec validation, and `git diff --check`
+passed. No review finding requires correction. Delivery is acceptance-ready,
+but Human Acceptance 1 and Human Acceptance 2 remain explicit owner decisions
+and are not inferred from this review.
+
 ## Documentation target reconciliation
 
 The canonical harness guide was materially simplified from admission,
@@ -225,10 +270,10 @@ and installation guidance retain only their local action and consequence.
 Commands, identifiers, safeguards, authority boundaries, and retained-history
 rules were substantially retained where precision was required. No unresolved
 meaning arose during the original delivery rewrite. The Windows Pi, Linux
-manual-fallback, iOS opening, Linux Pi, and final owner-visible assessment
-evidence and task-status additions were materially simplified to the operator
-action, independently observed postconditions, required proof, and explicit
-exclusions.
+manual-fallback, iOS opening, Linux Pi, Windows Codex, and final owner-visible
+assessment evidence and task-status additions were materially simplified to
+the operator action, independently observed postconditions, required proof,
+and explicit exclusions.
 
 ## Human Acceptance
 
