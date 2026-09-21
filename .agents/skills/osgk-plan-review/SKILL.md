@@ -88,9 +88,9 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, the presiding reviewer applies canonical
-[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission).
-Internal isolated Stage 1 remains checkout-free.
+The presiding reviewer requires Operations' exact generic Git placement.
+Internal isolated Stage 1 remains checkout-free; Plan Review never provisions
+or launches a replacement agent.
 
 Before deciding stability, challenge material evidence against that shared
 standard: actual source inspection and claim fit, provenance and

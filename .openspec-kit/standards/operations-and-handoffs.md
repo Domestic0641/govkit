@@ -85,13 +85,13 @@ through the [harness workspace adapters](harness-workspaces.md). These tools may
 be nested or concurrent rather than mutually exclusive. Harness convenience
 never overrides the common checks.
 
-When Paseo is the active outer harness, supply this section's repository,
-branch, checkpoint, worktree, cleanliness, publication, and Git-operation
-facts to the canonical
-[Paseo workspace admission](harness-workspaces.md#paseo-workspace-admission).
-Operations does not reinterpret its compatibility, placement, or archive
-result. References here to occupied branches, worktrees, and cleanup state
-retain their Git and resource-safety meanings.
+For every change-relative mutation, verify from Git that the process is in the
+one registered non-primary worktree for the canonical branch and required
+checkpoint. Missing, wrong, duplicate, detached, or primary-checkout placement
+stops mutation. Ordinary authorized dirt is neutral to placement; each
+lifecycle phase applies its separate cleanliness and checkpoint rules. The
+[Paseo provisioning adapter](harness-workspaces.md#paseo-workspace-provisioning)
+may create or open the exact workspace but never decides placement authority.
 
 ## Preserve relied-upon checkpoints and correct with successors
 
@@ -279,16 +279,31 @@ failed operation, and recovery owner.
 
 Historical cleanup is a separately invoked maintenance operation, not an
 ordinary Change Complete stage, prerequisite, or proof obligation. It begins
-with an exact read-only inventory of worktree paths, branches, tips, occupancy, dirt, merge
-reachability, remote refs, and recovery dependencies. Remove only a clean,
-contained worktree and then its branch when that branch is merged into the
-selected local target. A remote ref additionally needs standing or exact
-authority, current inspection, and containment in the published default branch.
-Dirty, occupied, unmerged, divergent, missing, or ambiguous state is retained
-and reported. `git worktree prune` is reserved for inspected administrative
-records whose directories are already missing: run `git worktree prune --dry-run`
-first and mutate only under exact cleanup authority. Pruning never replaces
-worktree removal or branch deletion.
+with an exact read-only inventory of producer, worktree paths, branches,
+expected tips, occupancy, dirt, divergence, remote refs, integration evidence,
+and dependency or recovery value. Store no cleanup registry.
+
+Standing local hygiene applies only to exact terminal OSGK-owned improvement,
+`osgk/upgrade-*`, `osgk/install-*`, or released completed-change residue. The
+producer, expected tip, clean and unoccupied worktree, nondivergent branch,
+unambiguous identity, and absence of dependency or recovery value must all be
+proved and rechecked immediately before mutation. Integration requires either
+exact commit containment or an exact verified merged-pull-request record that
+binds repository, head ref, recorded head SHA, qualified base, merged state,
+and an integration result present in qualified base history. A merely closed
+pull request never qualifies. `.openspec-kit/lib/local-residue.mjs` provides
+the shared pure assessment and race recheck.
+
+Remove only the exact qualified local worktree and branch, never force, and
+make cleanup failure nonblocking unless that residue conflicts with the
+current operation. A Paseo-owned change remains ineligible until Paseo archive
+has released its worktree. Open, unique, dirty, occupied, divergent,
+ambiguous, dependency-bearing, or recovery-bearing state is retained with its
+reason. Remote deletion, misroute correction, packet or lifecycle mutation,
+and active or unique work always require their own authority. `git worktree
+prune` is reserved for inspected administrative records whose directories are
+already missing: run `git worktree prune --dry-run` first. Pruning never
+replaces worktree removal or branch deletion.
 
 ## Reuse owner-operated external advisory work
 

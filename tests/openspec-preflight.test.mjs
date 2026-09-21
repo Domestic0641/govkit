@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import test, { after } from 'node:test';
 
 const tempRoots = new Set();
+const fixturePrimaries = new Map();
 const mkdtemp = async (...args) => {
   const root = await makeTemp(...args);
   tempRoots.add(root);
@@ -330,144 +331,60 @@ test('executable identity drift during preflight fails with complete facts', asy
   assert.notEqual(failure.before, failure.after);
 });
 
-test('Paseo evidence with the admitted placement continues and reports the probe', async () => {
-  const fixture = await createPaseoFixture();
-  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
+test('generic Git placement admits the exact change worktree without consulting Paseo', async () => {
+  const fixture = await createFixture('1.8.0');
+  const result = invoke(fixture);
   assert.equal(result.status, 0, result.stderr);
   const admission = JSON.parse(result.stdout);
-  assert.equal(admission.paseo.probe.outcome, 'paseo-active');
-  assert.equal(admission.paseo.placement.outcome, 'admitted-here');
-  assert.equal(admission.paseo.observed.localCheckout, false);
+  assert.equal(admission.placement.placement.outcome, 'placed-here');
+  assert.equal('paseo' in admission, false);
 });
 
-test('Paseo-hosted change mutation in the Local checkout stops with the exact correction', async () => {
-  const fixture = await createPaseoFixture();
-  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
+test('generic Git placement refuses mutation from the primary checkout', async () => {
+  const fixture = await createFixture('1.8.0');
+  const result = invoke(fixture, { cwd: fixturePrimaries.get(fixture) });
   assert.notEqual(result.status, 0);
   const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.probe.outcome, 'paseo-active');
-  assert.equal(failure.observed.localCheckout, true);
-  assert.equal(failure.placement.outcome, 'manual-handoff');
-  assert.equal(failure.placement.cwd, fixture.worktree);
+  assert.equal(failure.code, 'governed_placement_missing');
+  assert.equal(failure.placement.reason, 'wrong-worktree');
 });
 
-test('an unavailable qualified checkpoint preserves state instead of admitting Local', async () => {
-  const fixture = await createPaseoFixture({ branch: false });
-  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
-  assert.notEqual(result.status, 0);
-  const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.placement.outcome, 'blocked');
-  assert.equal(failure.placement.reason, 'local-checkout-mutation-refused');
-  assert.equal(failure.observed.checkpoint, null);
-});
-
-test('a mismatched checkpoint is stopped instead of admitted', async () => {
-  const fixture = await createPaseoFixture();
-  gitRun(fixture.worktree, ['checkout', '--detach']);
-  await writeFile(join(fixture.root, 'base.txt'), 'advanced\n');
-  gitRun(fixture.root, ['add', 'base.txt']);
-  gitRun(fixture.root, ['commit', '-m', 'advance']);
-  gitRun(fixture.root, ['update-ref', 'refs/heads/change/x', gitRun(fixture.root, ['rev-parse', 'HEAD'])]);
-  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
-  assert.notEqual(result.status, 0);
-  const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.placement.outcome, 'workspace-created');
-  assert.equal(failure.placement.operation, 'checkout-branch');
-  assert.notEqual(failure.observed.head, failure.observed.checkpoint);
-});
-
-test('Paseo-hosted bootstrap stops from the Local checkout before the scaffold', async () => {
-  const fixture = await createPaseoFixture();
-  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x', bootstrap: true });
-  assert.notEqual(result.status, 0);
-  const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.observed.localCheckout, true);
-  await assert.rejects(readFile(join(fixture.root, 'scaffold-name')), { code: 'ENOENT' });
-});
-
-test('Paseo-hosted bootstrap continues from the qualified workspace', async () => {
-  const fixture = await createPaseoFixture();
-  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x', bootstrap: true });
+test('Paseo environment and launcher failures are neutral to generic Git placement', async () => {
+  const fixture = await createFixture('1.8.0');
+  const result = invoke(fixture, { env: { PASEO_AGENT_ID: 'stale', PASEO_AGENT_CWD: '/wrong', PASEO_CLI: '/missing' } });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(JSON.parse(result.stdout).paseo.placement.outcome, 'admitted-here');
+  assert.equal(JSON.parse(result.stdout).placement.placement.outcome, 'placed-here');
 });
 
-test('a not-paseo probe continues without requiring a Paseo placement', async () => {
-  const fixture = await createPaseoFixture();
-  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x', env: { PASEO_AGENT_ID: '', PASEO_AGENT_CWD: '' } });
-  assert.equal(result.status, 0, result.stderr);
-  const admission = JSON.parse(result.stdout);
-  assert.equal(admission.paseo.probe.outcome, 'not-paseo');
-  assert.equal('placement' in admission.paseo, false);
-});
-
-test('present but unusable Paseo evidence stops before mutation', async () => {
-  const fixture = await createPaseoFixture();
-  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x', env: { PASEO_AGENT_CWD: '/different-directory' } });
+test('generic Git placement stops when the canonical branch checkpoint moves', async () => {
+  const fixture = await createFixture('1.8.0');
+  gitRun(fixture, ['checkout', '--detach']);
+  const primary = fixturePrimaries.get(fixture);
+  gitRun(primary, ['checkout', 'change/x']);
+  await writeFile(join(primary, 'advanced.txt'), 'advanced\n');
+  gitRun(primary, ['add', 'advanced.txt']);
+  gitRun(primary, ['commit', '-m', 'advance']);
+  const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.probe.outcome, 'paseo-present-unusable');
-  assert.equal(failure.placement.outcome, 'blocked');
-});
-
-test('ambiguous Paseo-owned workspaces stop without a creation correction', async () => {
-  const fixture = await createPaseoFixture({ duplicateWorkspaces: true });
-  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
-  assert.notEqual(result.status, 0);
-  const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.placement.outcome, 'blocked');
-  assert.equal(failure.placement.operation, undefined);
-  assert.ok(failure.placement.issues.some(entry => entry.code === 'workspace-ambiguous'), result.stderr);
-});
-
-test('unavailable Paseo workspace inventory stops instead of suggesting a new workspace', async () => {
-  const fixture = await createPaseoFixture({ listBehavior: 'fail' });
-  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
-  assert.notEqual(result.status, 0);
-  const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.placement.outcome, 'blocked');
-  assert.match(failure.workspaceFactsError, /unavailable/);
-  assert.ok(failure.placement.issues.some(entry => entry.code === 'workspace-facts-unavailable'), result.stderr);
-  assert.equal(failure.placement.operation, undefined);
-});
-
-test('malformed Paseo workspace inventory stops instead of suggesting a new workspace', async () => {
-  const fixture = await createPaseoFixture({ listBehavior: 'malformed' });
-  const result = invokePaseo(fixture, { cwd: fixture.worktree, change: 'x' });
-  assert.notEqual(result.status, 0);
-  const failure = JSON.parse(result.stderr);
-  assert.equal(failure.code, 'paseo_placement_missing');
-  assert.equal(failure.placement.outcome, 'blocked');
-  assert.match(failure.workspaceFactsError, /malformed/);
-  assert.ok(failure.placement.issues.some(entry => entry.code === 'workspace-facts-unavailable'), result.stderr);
-  assert.equal(failure.placement.operation, undefined);
-});
-
-test('the published checkpoint uses the qualified publishing remote, not origin', async () => {
-  const fixture = await createPaseoFixture({ branch: false, publishedRemote: { name: 'upstream' } });
-  const head = gitRun(fixture.root, ['rev-parse', 'HEAD']);
-  const result = invokePaseo(fixture, { cwd: fixture.root, change: 'x' });
-  assert.notEqual(result.status, 0);
-  const failure = JSON.parse(result.stderr);
-  assert.equal(failure.observed.checkpointSource, 'published');
-  assert.equal(failure.observed.checkpoint, head);
-  assert.equal(failure.placement.outcome, 'workspace-created');
-  assert.equal(failure.placement.operation, 'checkout-branch');
+  assert.equal(failure.code, 'governed_placement_missing');
+  assert.equal(failure.placement.reason, 'primary-checkout-mutation-refused');
 });
 
 async function createFixture(version, options = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
+  const primary = await mkdtemp(join(tmpdir(), 'osgk-preflight-primary-'));
+  const root = `${primary}-wt`;
+  tempRoots.add(root);
+  fixturePrimaries.set(root, primary);
+  spawnSync('git', ['init', '-q'], { cwd: primary });
+  spawnSync('git', ['config', 'user.email', 'fixture@example.test'], { cwd: primary });
+  spawnSync('git', ['config', 'user.name', 'Fixture'], { cwd: primary });
+  spawnSync('git', ['commit', '--allow-empty', '-m', 'base'], { cwd: primary });
+  spawnSync('git', ['branch', '-M', 'main'], { cwd: primary });
+  spawnSync('git', ['worktree', 'add', '-b', 'change/x', root, 'main'], { cwd: primary });
   await mkdir(join(root, 'bin'), { recursive: true });
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
   await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(realConfig));
-  spawnSync('git', ['init', '-q'], { cwd: root });
   const program = `#!/usr/bin/env node
 const args = process.argv.slice(2); const command = args[0];
 const fs = require('node:fs');
@@ -517,9 +434,11 @@ console.log(JSON.stringify(values[command] ?? values.instructions));
   return root;
 }
 
-function invoke(root) {
+function invoke(fixture, options = {}) {
+  const root = String(fixture);
+  const cwd = options.cwd ?? root;
   const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
-  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', executable], { encoding: 'utf8' });
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', executable], { encoding: 'utf8', cwd, env: { ...process.env, ...options.env } });
 }
 
 function spawnFixture(root, args) {
@@ -529,9 +448,10 @@ function spawnFixture(root, args) {
 }
 
 function invokeBootstrap(root, options = {}) {
+  root = String(root);
   const schema = options.schema === false ? [] : ['--schema', 'spec-driven'];
   const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
-  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', executable], { encoding: 'utf8' });
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', executable], { encoding: 'utf8', cwd: root });
 }
 
 const gitRun = (cwd, args) => {

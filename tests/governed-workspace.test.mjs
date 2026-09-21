@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  classifyPrimaryWorkspaces, evaluateGitPlacement, parseWorkspaceInventory, provisionWorkspace, reconcileProvisioning,
+  renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
+} from '../.openspec-kit/lib/governed-workspace.mjs';
+
+test('launcher resolution honors validated PASEO_CLI before PATH', () => {
+  const checked = [];
+  const result = resolvePaseoLauncher({ env: { PASEO_CLI: '/opt/paseo', PATH: '/ignored' }, platform: 'linux', access: value => checked.push(value) });
+  assert.deepEqual(result, { executable: '/opt/paseo', source: 'PASEO_CLI', invocation: 'direct' });
+  assert.deepEqual(checked, ['/opt/paseo']);
+});
+
+test('Windows PATH resolution finds a cmd shim with native invocation', () => {
+  const result = resolvePaseoLauncher({ env: { Path: 'C:\\npm', PATHEXT: '.EXE;.CMD' }, platform: 'win32', access: value => { if (!value.endsWith('.CMD')) throw new Error('missing'); } });
+  assert.equal(result.executable, 'C:\\npm\\paseo.CMD');
+  assert.equal(result.invocation, 'cmd');
+});
+
+test('workspace inventory rejects malformed public JSON', () => {
+  assert.throws(() => parseWorkspaceInventory('[{"workspaceId":1}]'), /item 0 is malformed/u);
+  assert.equal(parseWorkspaceInventory('[{"workspaceId":"w1","cwd":"/tmp/w","name":"change/x"}]')[0].title, 'change/x');
+});
+
+test('checkout-branch command binds repository, branch, slug and title', () => {
+  assert.deepEqual(workspaceCreateArgs({ projectId: 'p1', repository: '/repo', branch: 'change/x', slug: 'x', title: 'change/x' }), [
+    'workspace', 'create', '--json', '--project', 'p1', '--path', '/repo', '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', 'change/x', '--worktree-slug', 'x', '--title', 'change/x',
+  ]);
+});
+
+test('manual commands are exact on Linux and Windows', () => {
+  const args = workspaceCreateArgs({ projectId: 'p 1', repository: '/repo with space', branch: 'change/x', slug: 'x', title: 'change/x' });
+  assert.match(renderManualCommand({ launcher: { executable: '/usr/bin/paseo', invocation: 'direct' }, args, platform: 'linux' }), /^'\/usr\/bin\/paseo' 'workspace'/u);
+  assert.match(renderManualCommand({ launcher: { executable: 'C:\\npm\\paseo.cmd', invocation: 'cmd' }, args, platform: 'win32' }), /cmd\.exe.*paseo\.cmd.*checkout-branch/iu);
+});
+
+test('generic placement refuses primary, wrong and ambiguous worktrees but ignores dirt', () => {
+  const checkout = { root: '/repo/w', repositoryRoot: '/repo', branch: 'change/x', checkpoint: 'abc', dirty: true };
+  assert.equal(evaluateGitPlacement({ checkout, worktrees: [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc' }).outcome, 'placed-here');
+  assert.equal(evaluateGitPlacement({ checkout: { ...checkout, root: '/repo', repositoryRoot: '/repo' }, worktrees: [{ cwd: '/repo', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc' }).reason, 'primary-checkout-mutation-refused');
+  assert.equal(evaluateGitPlacement({ checkout, worktrees: [], branch: 'change/x', checkpoint: 'abc' }).reason, 'branch-worktree-missing');
+});
+
+test('provisioning reuses exact state and never makes an ambiguous retry eligible', () => {
+  const inventory = [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x' }];
+  const worktrees = [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }];
+  assert.equal(reconcileProvisioning({ inventory, worktrees, branch: 'change/x', checkpoint: 'abc' }).status, 'ready');
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: false }).manualEligible, true);
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: true }).manualEligible, false);
+});
+
+test('automatic provisioning calls create once and recognizes delayed success', async () => {
+  let reads = 0; let creates = 0; let clock = 0;
+  const result = await provisionWorkspace({
+    request: { branch: 'change/x', checkpoint: 'abc' },
+    readState: async () => ({ inventory: reads++ > 1 ? [{ workspaceId: 'w1', cwd: '/repo/w' }] : [], worktrees: reads > 2 ? [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }] : [] }),
+    create: async () => { creates += 1; return { workspaceId: 'w1' }; },
+    now: () => clock,
+    wait: async ms => { clock += ms; },
+    timeoutMs: 10,
+    intervalMs: 5,
+  });
+  assert.equal(result.status, 'ready');
+  assert.equal(result.createAttempts, 1);
+  assert.equal(creates, 1);
+});
+
+test('duplicate primary records preserve one useful record and retain active ambiguity', () => {
+  const inventory = [
+    { workspaceId: 'a', cwd: '/repo', title: 'Local' },
+    { workspaceId: 'b', cwd: '/repo', title: 'old' },
+  ];
+  const ready = classifyPrimaryWorkspaces({ inventory, primaryCwd: '/repo', activeWorkspaceIds: ['a'] });
+  assert.equal(ready.preserve.workspaceId, 'a');
+  assert.deepEqual(ready.archive.map(item => item.workspaceId), ['b']);
+  assert.deepEqual(ready.rename, { workspaceId: 'a', title: 'default' });
+  assert.equal(classifyPrimaryWorkspaces({ inventory, primaryCwd: '/repo', activeWorkspaceIds: ['a', 'b'] }).status, 'ambiguous');
+});

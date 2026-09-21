@@ -63,9 +63,9 @@ not load it merely because it is listed.
 
 ## Authority gate
 
-When Paseo is the active outer harness, apply canonical
-[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission).
-After integration and every cleanup guard passes, use its archive boundary.
+Require Operations' exact generic Git placement. Ordinary completion retains
+the Paseo workspace and worktree. Only later exact owner Direction may enter
+the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-later-archive).
 
 - **Entry:** One active change is requested for completion.
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and

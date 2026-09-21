@@ -56,42 +56,36 @@ come from their own fields.
 
 OSGK keeps Paseo's Local workspace on the default branch and gives each change
 one managed workspace. Change mutation requested from the Local checkout is
-refused and corrected to that workspace. Native Codex and Pi workflows are
-unchanged when Paseo is not in use.
+refused by the same generic Git placement rule used without Paseo.
 
 #### What OSGK checks
 
-Before an agent changes a governed change, OSGK checks:
+Before an agent changes a governed change, OSGK checks Git for:
 
 - the repository, branch, checkpoint, and qualified base;
-- workspace creation or reuse, provider placement, agent opening, normal owner
-  interaction, identity reporting, archive, and retained history;
-- the selected provider/session and the required capabilities; and
-- unsafe states such as dirt, divergence, duplicate workspaces, nested
-  workspaces, or an active Git operation.
+- the one registered non-primary worktree for that branch and checkpoint; and
+- unsafe states such as missing, wrong, duplicate, detached, divergent, or
+  active-operation placement.
 
-CLI `0.8.0`, daemon `0.8.0`, and iOS `0.8.0` are the tested baseline, not a
-version ceiling or gate. A different version or client produces a warning.
-OSGK continues when the required capabilities pass and there is no concrete
-evidence of incompatibility. Provider model identity is not a gate either: the
-tested Pi journey recorded that the installed default model failed and an
-explicit fallback worked, and OSGK blocks a specific model only when
-model-specific incompatibility is recorded.
-
-The client name and version are supplied by the caller because Paseo does not
-report the active client itself.
+Ordinary authorized dirt is not a placement failure; the active lifecycle
+phase applies its own cleanliness and checkpoint rules. Paseo daemon,
+provider, model, version, capability, and client state are not governance
+gates. A concrete incompatible public provisioning interface stops only the
+provisioning operation.
 
 #### How OSGK places the agent
 
-- For a new change, OSGK supplies the governed `change/<change-name>` branch
-  and workspace identity and creates the workspace from the qualified base.
-  Creation carries no first-agent naming context, so Paseo hosts the workspace
-  instead of generating a replacement name.
+- For a new change, OSGK creates only the governed `change/<change-name>` branch
+  ref in Local, then asks Paseo to check out that existing branch into the
+  exact `change/<change-name>` workspace.
 - OSGK verifies the created workspace's exact branch, checkpoint, and
   cleanliness before returning a governed handoff for a fresh provider session.
-- For an existing change, it reuses the established workspace or reconstructs
-  it from the exact branch and checkpoint in the same create-verify-handoff
-  order.
+- For an existing change, it reuses the established workspace or provisions
+  it once from the exact branch and checkpoint. An ambiguous create is
+  reconciled read-only and never retried blindly.
+- When automatic invocation is unavailable before a call, the owner receives
+  one exact eligible command. After an unresolved call, the command is
+  ineligible until later facts prove absence again.
 - You start Codex or Pi from that handoff. Changing directories in an existing
   process does not count as placement.
 - OpenSpec archival does not archive Paseo. The completed Paseo workspace and
@@ -106,41 +100,23 @@ report the active client itself.
 The owner chooses outcomes and lifecycle decisions. The agent handles these
 workspace steps and reports a specific recovery action if one fails. Paseo
 `0.8.0` has a known Files/Changes display limitation for reconstructed
-`checkout-branch` workspaces; it does not change OSGK's lineage or admission.
+`checkout-branch` workspaces; it does not change OSGK's Git lineage.
 
-#### Machine-readable admission
+#### Machine-readable provisioning
 
-First detect whether Paseo is in use with the fail-safe probe:
-
-```sh
-node .openspec-kit/bin/paseo-workspace-admission.mjs --probe
-```
-
-The probe needs no Paseo executable, takes no client, provider, change, or
-checkpoint input, changes no state, and always exits `0`. It returns
-`not-paseo`, `paseo-active`, or `paseo-present-unusable` with the observed
-fields and reason behind the outcome. `not-paseo` means the native route
-applies and no Paseo placement is required.
-
-When Paseo is in use, collect the admission facts with:
+Inspect or perform exact provisioning with:
 
 ```sh
-node .openspec-kit/bin/paseo-workspace-admission.mjs \
-  --live --client ios --client-version 0.8.0 --provider codex \
-  --change CHANGE_NAME \
-  --intent change-mutation
+node .openspec-kit/bin/paseo-workspace.mjs \
+  --change CHANGE_NAME --project PROJECT_ID --checkpoint COMMIT [--apply]
 ```
 
-The result includes one outcome and the facts behind it. A blocked result is a
-stop with a recovery action. Version differences appear as warnings. Change
-mutation requested from the Local checkout is never admitted; admission returns
-the placement correction for the same branch and checkpoint instead.
-
-Ordinary preflight reports the same probe outcome and stops Paseo-hosted
-change mutation that is not in the one admitted workspace on
-`change/<change-name>` at the qualified checkpoint. A stopped run reports the
-observed placement and, when one qualified Paseo-owned workspace exists, that
-exact workspace as the correction.
+Without `--apply`, the command is read-only and reports exact reuse, absence,
+conflict, the platform launcher, a copyable manual command when constructible,
+and whether that command is currently eligible. With `--apply`, it makes at
+most one public `checkout-branch` create call and verifies the postcondition.
+Ordinary OpenSpec preflight independently reports generic Git placement; it
+does not invoke or inspect Paseo.
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.

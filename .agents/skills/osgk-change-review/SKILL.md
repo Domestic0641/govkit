@@ -97,9 +97,9 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, the presiding reviewer applies canonical
-[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
-for the delivered checkpoint. Internal isolated Stage 1 creates no Paseo workspace.
+The presiding reviewer requires Operations' exact generic Git placement for
+the delivered checkpoint. Internal isolated Stage 1 creates no Paseo
+workspace, and Change Review never launches a replacement agent.
 
 Pass only for one complete delivered result with trustworthy target, scope
 packet, evidence dependencies, records, overlap, and checkpoint. Review has no

@@ -5,7 +5,7 @@ import { delimiter, dirname, join, resolve, win32 } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { evaluatePaseoPlacement, inspectGitCheckout, matchGovernedWorkspaces, paseoWorkspaceIssues, probePaseoApplicability, resolvePublishedChangeCheckpoint } from '../lib/paseo-workspace-admission.mjs';
+import { evaluateGitPlacement, inspectGitCheckout, inspectRegisteredWorktrees } from '../lib/governed-workspace.mjs';
 
 let failureContext = {};
 let projectRoot;
@@ -83,7 +83,7 @@ async function main() {
     }
   }
 
-  const paseo = paseoAdmission({ change, bootstrap: Boolean(args.bootstrap) });
+  const placement = placementAdmission({ change, bootstrap: Boolean(args.bootstrap) });
 
   const after = await realpath(await resolveExecutable(args.executable ?? 'openspec'));
   if (after !== before) fail('executable_changed', { failedContract: 'executable.identity', before, after });
@@ -101,7 +101,7 @@ async function main() {
     changeDependentChecks: args.bootstrap
       ? { status: 'skipped: target change does not yet exist', instructionsApply: 'skipped: target change does not yet exist', instructionsArchive: 'skipped: target change does not yet exist' }
       : { status: 'passed', instructionsApply: 'passed', instructionsArchive: 'passed' },
-    paseo
+    placement
   });
   } catch (error) {
     if (error?.osgkReported) process.exitCode = 1;
@@ -323,66 +323,16 @@ function tryRun(command, commandArgs, cwd = projectRoot) {
   return result.stdout;
 }
 
-function paseoAdmission({ change, bootstrap }) {
-  const probe = probePaseoApplicability({ env: process.env, cwd: process.cwd() });
-  if (probe.outcome === 'not-paseo') return { probe };
-  if (probe.outcome === 'paseo-present-unusable') {
-    fail('paseo_placement_missing', { failedContract: 'paseo.placement', probe, placement: { outcome: 'blocked', reason: 'paseo-present-unusable' } });
-  }
+function placementAdmission({ change, bootstrap }) {
   const expectedBranch = `change/${change}`;
   const caller = inspectGitCheckout(process.cwd());
-  const root = caller?.root ?? null;
-  const commonDir = caller?.commonDir ?? null;
-  const repositoryRoot = caller?.repositoryRoot ?? null;
-  const localCheckout = Boolean(caller && resolve(caller.root) === resolve(caller.repositoryRoot));
-  const localBranch = tryRun('git', ['rev-parse', '--verify', '--quiet', `refs/heads/${expectedBranch}`]);
-  const localCheckpoint = localBranch === null ? null : localBranch.trim();
-  // The qualified checkpoint is the local branch tip, or the verified published
-  // tip on the qualified publishing destination when no local ref exists.
-  const published = localCheckpoint === null ? resolvePublishedChangeCheckpoint({ repositoryRoot, branch: expectedBranch }) : null;
-  const checkpoint = localCheckpoint ?? published?.checkpoint ?? null;
-  const observed = {
-    expectedBranch,
-    checkpoint,
-    checkpointSource: localCheckpoint !== null ? 'local-branch' : published ? 'published' : null,
-    branch: caller?.branch ?? null,
-    head: caller?.checkpoint ?? null,
-    root,
-    localCheckout,
-  };
-  let workspaces = [];
-  let workspaceFactsError = null;
-  const raw = tryRun(probe.executable, ['workspace', 'ls', '--json']);
-  if (raw === null) workspaceFactsError = 'paseo workspace facts were unavailable';
-  else {
-    try {
-      workspaces = JSON.parse(raw);
-      if (!Array.isArray(workspaces)) throw new Error('workspace inventory is not an array');
-    } catch { workspaceFactsError = 'paseo workspace facts were malformed'; workspaces = []; }
-  }
-  const inspected = workspaces.map(workspace => ({ ...workspace, git: inspectGitCheckout(workspace.cwd) }));
-  const matched = matchGovernedWorkspaces({ workspaces: inspected, repositoryRoot, expectedBranch, expectedCheckpoint: checkpoint, cwd: root, changeMutation: true });
-  const workspace = {
-    ...matched.workspace,
-    current: Boolean(matched.currentWorkspace && matched.currentWorkspace.isolation !== 'local'),
-    local: matched.currentWorkspace ? matched.currentWorkspace.isolation === 'local' : localCheckout,
-  };
-  const repository = {
-    root: repositoryRoot,
-    commonDir,
-    branch: expectedBranch,
-    checkpoint,
-    establishedBranch: checkpoint !== null,
-    checkpointAvailable: checkpoint !== null,
-    localCheckout: localCheckout || workspace.local,
-  };
-  const issues = paseoWorkspaceIssues(workspace);
-  if (workspaceFactsError) issues.push({ code: 'workspace-facts-unavailable', observed: workspaceFactsError, recovery: 'obtain a readable Paseo workspace inventory before deciding placement' });
-  const report = { probe, observed, workspaceFactsError, currentOwned: Boolean(matched.currentWorkspace && matched.currentWorkspace.isolation !== 'local') };
-  if (issues.length) fail('paseo_placement_missing', { failedContract: 'paseo.placement', ...report, placement: { outcome: 'blocked', issues } });
-  const placement = evaluatePaseoPlacement({ changeMutation: true, initiation: bootstrap, repository, workspace });
-  if (placement.outcome !== 'admitted-here') fail('paseo_placement_missing', { failedContract: 'paseo.placement', ...report, placement });
-  return { ...report, placement };
+  if (!caller) fail('governed_placement_missing', { failedContract: 'placement.git', placement: { outcome: 'blocked', reason: 'not-a-git-checkout' } });
+  const checkpoint = tryRun('git', ['rev-parse', '--verify', '--quiet', `refs/heads/${expectedBranch}`])?.trim() ?? null;
+  const worktrees = inspectRegisteredWorktrees(caller.repositoryRoot);
+  const placement = evaluateGitPlacement({ checkout: caller, worktrees, branch: expectedBranch, checkpoint, requireChangeWorktree: true });
+  const report = { expectedBranch, checkpoint, branch: caller.branch, head: caller.checkpoint, root: caller.root, repositoryRoot: caller.repositoryRoot, bootstrap, placement };
+  if (placement.outcome !== 'placed-here') fail('governed_placement_missing', { failedContract: 'placement.git', ...report });
+  return report;
 }
 
 async function packageIdentity(executable) {

@@ -15,7 +15,7 @@ you. The structured mechanics below are maintainer reference detail.
 Installations currently require the globally resolved
 `@fission-ai/openspec@1.8.0`. Generated workflows intentionally call the bare
 `openspec` command. Before a governed workflow mutates OpenSpec artifacts or
-lifecycle records, run a fresh admission check:
+lifecycle records, run a fresh preflight:
 
 ```sh
 node .openspec-kit/bin/openspec-preflight.mjs --change <change-name>
@@ -33,9 +33,9 @@ command and structured-output contract recorded in
 On Windows, it follows native executable-suffix lookup and invokes a standard
 npm `openspec.cmd` launcher through `cmd.exe`; operators do not need to change
 PowerShell execution policy or machine configuration.
-Existing-change admission uses Status for the selected root and action context,
+Existing-change preflight uses Status for the selected root and action context,
 and calls Context only when that relationship is missing, ambiguous, or
-inconsistent. Bootstrap admission uses Doctor's root plus read-only List,
+inconsistent. Bootstrap preflight uses Doctor's root plus read-only List,
 Schemas, and Templates contracts; it does not call Status or change-scoped
 Instructions. It rejects a name already in use but leaves name syntax to
 `openspec new change`. A missing,
@@ -44,20 +44,21 @@ required versions. Do not install, upgrade, wrap, or rewrite a user's global
 command as an incidental workflow action.
 
 Bootstrap success permits only creation of the standard upstream scaffold.
-Change Initiate must then run ordinary existing-change admission before writing
-any planning artifact. Every successful preflight admits only the immediately
+Change Initiate must then run ordinary existing-change preflight before writing
+any planning artifact. Every successful preflight qualifies only the immediately
 following governed mutation boundary. Run it again before a later governed
 OpenSpec mutation, even in the same agent run. Because generated workflows
 intentionally retain the bare command, the check proves identity within
 preflight but does not bind one executable continuously between checks.
 
-Ordinary and bootstrap admission also report the fail-safe Paseo applicability
-probe. When the probe reports Paseo evidence, preflight stops change mutation
-that is not in the one admitted workspace for the change before the governed
-OpenSpec mutation, and reports the exact placement correction when one
-qualified Paseo-owned workspace exists. When the probe reports `not-paseo`,
-preflight continues unchanged. The canonical rule is in
-[Harness workspace adapters](../standards/harness-workspaces.md#paseo-workspace-admission).
+Ordinary and bootstrap preflight verify generic Git placement. Mutation must
+run in the one registered non-primary worktree holding the canonical change
+branch at its required checkpoint. Missing, wrong, duplicate, or primary
+placement stops before OpenSpec mutation. Ordinary dirt is neutral here and is
+handled separately by the lifecycle owner. Paseo environment, daemon,
+provider, model, version, and client facts are not preflight inputs. Optional
+workspace creation and owner handoff belong to
+[Harness workspace provisioning](../standards/harness-workspaces.md#paseo-workspace-provisioning).
 
 The global prerequisite is shared by every repository on the same `PATH`.
 This kit does not yet provide per-project OpenSpec runtimes. If repositories

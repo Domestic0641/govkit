@@ -264,10 +264,12 @@ choice, risk, effect, or scope appears and every retained gate passes.
 
 ### 7. Declare the complete state before mutation
 
-When Paseo is the active outer harness, first apply the canonical
-[Paseo workspace admission](standards/harness-workspaces.md#paseo-workspace-admission).
-A blocked result prevents change-relative mutation. Native Codex and Pi routes
-retain their existing adapters and do not require Paseo.
+Before change-relative mutation, verify the canonical branch, checkpoint, and
+registered worktree through Operations' generic Git placement rule. Refuse the
+primary checkout and any missing, wrong, or ambiguous placement. Paseo may
+provision the exact workspace through the
+[harness adapter](standards/harness-workspaces.md#paseo-workspace-provisioning),
+but daemon, provider, model, and client state do not govern mutation.
 
 After exact skill qualification and before state-changing work, emit this
 declaration. For a prompt-driven direct mutation, emit it after repository

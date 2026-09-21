@@ -188,9 +188,11 @@ execution authority or decide roadmap strategy.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, apply canonical
-[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
-to create and verify the change workspace before scaffold creation.
+Create only the canonical branch ref in the primary checkout. When Paseo is
+the active outer harness, use canonical
+[workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
+to check out that existing branch, verify its exact workspace, and return the
+manual fresh-session handoff before scaffold creation.
 
 When an Evidence and Acceptance Plan proposes or retains tests or supporting
 apparatus, apply the testing standard's proportional tests-and-verification

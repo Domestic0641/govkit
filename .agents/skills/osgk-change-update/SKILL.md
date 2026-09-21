@@ -73,9 +73,10 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-When Paseo is the active outer harness, apply canonical
-[workspace admission](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
-and reuse or reconstruct the established change workspace.
+Require Operations' generic Git placement. When the established canonical
+branch genuinely lacks a Paseo workspace, use canonical
+[workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
+once and return the manual fresh-session handoff; never launch a replacement.
 
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected existing

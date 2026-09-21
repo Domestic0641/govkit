@@ -195,6 +195,13 @@ branch and worktree. Check the exact remote branch and pull request before
 retrying; the updater never force-updates or automatically deletes a possible
 remote effect.
 
+After terminal integration, Operations may remove exact local
+`osgk/upgrade-*` or `osgk/install-*` residue under its producer-aware standing
+hygiene rule. Exact containment or an exact verified merged-PR record may
+prove integration; a merely closed PR never does. Dirty, occupied, divergent,
+ambiguous, dependency-bearing, or recovery-bearing state is retained. Remote
+deletion remains separately authorized.
+
 ## Understand refusals
 
 - `install-managed-collision` means the target already contains a managed OSGK

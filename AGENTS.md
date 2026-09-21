@@ -82,13 +82,11 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   Generated `openspec-*` workflows are project-owned; custom `osgk-*` workflows
   are kit-owned. Install or upgrade only with repository-root `osgk` from a
   qualified canonical checkout.
-- Before change-relative mutation, run the fail-safe Paseo applicability probe
-  in
-  [Harness workspaces](.openspec-kit/standards/harness-workspaces.md#paseo-workspace-admission)
-  and apply the admission rule whenever the probe reports Paseo evidence.
-  Ordinary preflight is the tripwire: it stops Paseo-hosted change mutation
-  that is not in the one admitted workspace for the change. Native Codex and Pi
-  routes do not require Paseo.
+- Before change-relative mutation, use ordinary preflight and Operations to
+  verify the exact canonical branch, checkpoint, and registered non-primary
+  worktree. [Harness workspaces](.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
+  owns optional Paseo provisioning, naming, and later archive; it grants no
+  mutation authority and adds no daemon, provider, model, or client gate.
 - Before mutation, emit the complete state declaration, including lifecycle
   position and approved scope. If it or its authority is unreliable, read
   Governance. Change only qualified scope; start no unapproved action.
