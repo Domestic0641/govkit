@@ -1,168 +1,188 @@
 ## Context
 
-See [proposal.md](proposal.md) for motivation. Today the outbound assignment
-has an exact response envelope, but the inbound result template only describes
-packet sections. The five eligible workflows share the Operations procedure
-and the same template, while repository tests protect installed copies. The
-retained [external advisory](external-advisory.md)
-contains the source analysis and remains noncanonical.
+See [proposal.md](proposal.md) for the observed outcome-substitution failure.
+The existing external-advisory mechanism already provides equal external-first
+and governed-agent-first entry, observable packet qualification, non-repetition,
+and proportional source preservation. The missing architectural boundary is
+between externally completed reasoning and the host-local facts a receiving
+agent must still verify, together with an enforceable fidelity rule for
+materializing the result into workflow-native artifacts.
 
-The confirmed outcome is that an owner can save the external agent's final
-response verbatim as a useful Markdown source artifact. The outcome does not
-change who decides admissibility, preservation, planning, review, acceptance,
-or publication.
+The corrected source at [external-advisory.md](external-advisory.md) is retained
+in full because this change itself shows that a concise but materially wrong
+translation can destroy useful reasoning. It remains noncanonical support.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Define one human-readable final-response boundary for every eligible
-  External Governed Work Packet.
-- Preserve all information needed to attribute, qualify, consume, and, when
-  separately selected, retain the packet.
-- Keep shared semantics in Operations and the template, with thin
-  workflow-specific consumers.
-- Use structural validation for machine-checkable relationships, direct review
-  for procedural judgment, and a representative human check of the actual
-  saving workflow.
+- Let external advisory work reach the boundary of what the external agent
+  genuinely cannot know.
+- Make workflow-native artifact or correction realization completed prior work
+  after applicability and local-gap qualification.
+- Limit local reopening to conclusions affected by a contradictory host fact.
+- Keep common rules centralized and workflow specializations thin.
+- Preserve useful source reasoning without overloading canonical artifacts.
 
 **Non-Goals:**
 
-- No packet registry, universal storage location, filename protocol, parser,
-  importer, export service, metadata sidecar, or semantic-fidelity score.
-- No mandatory packet retention and no change to the existing proportional
-  preservation decision.
-- No typed replacement for the free-form workflow result and no transcript or
-  hidden-reasoning capture.
-- No expansion beyond the five eligible workflows, no new external-agent
-  authority, and no automatic publication or other remote effect.
-- No roadmap change and no implementation during initiation.
+- No typed packet or validation schema, universal artifact fields, registry,
+  database, parser, importer, storage convention, completeness matrix,
+  semantic-diff mechanism, fidelity score, or transcript system.
+- No automatic external invocation, model policy, API orchestration, CLI
+  dispatcher, agent router, automatic acceptance, new phase, or sixth workflow.
+- No redesign of roadmap, review, improvement, or OpenSpec governance.
+- No implementation or history rewrite during planning.
 
 ## Decisions
 
-### 1. Treat the final response as the artifact boundary
+### 1. External work reaches the host-validation boundary
 
-The external agent returns one unfenced Markdown document as its final
-response. It starts with `# External Governed Work Packet` and ends with
-`— End of External Governed Work Packet —`. A descriptive `##` result title near
-the start makes a saved packet distinguishable without changing the stable
-packet class.
+Operations owns the shared rule. For each material question, an external
+advisor completes the reasoning when owner direction, the inspected checkpoint,
+accepted specifications, OSGK standards, repository-visible evidence, and
+proportionate available external evidence can establish it. The advisor does
+not defer supportable reasoning merely because another agent owns writes.
 
-This reuses the outbound handoff's clear boundary and lets the owner
-save the response without stripping prose or a code fence. A required filename
-was rejected because the external agent cannot decide the consuming workflow's
-local support location or retention outcome.
+The local receiving agent checks genuinely unavailable or current host facts,
+such as unpublished or dirty state, live branch/worktree placement, private or
+generated files, installed OpenSpec version, schema-reported paths,
+runtime/platform behavior, credentials, executable test capability, unavailable
+current configuration, or material drift after the external checkpoint. This
+is a gap check, not a second cognitive review.
 
-### 2. Keep the packet's semantic shape small and free-form
+The rejected alternative is generic “validate locally” language. It permits
+architecture, alternatives, scope, requirements, tasks, evidence, and
+correction design to be reopened even when already supportably resolved.
 
-The existing provenance, procedure basis, responsibility, evidence and
-decisions, and workflow-result sections remain. The template will clarify
-which text is the artifact and require the title/end marker; it will not add a
-large field inventory. Workflow-specific analysis stays under the free-form
-result shaped by the named skill.
+### 2. Keep one free-form packet and add native-realization guidance
 
-JSON/YAML, a typed Markdown schema, and a generated manifest were rejected:
-they would optimize machine ingestion that is neither required nor authorized,
-while making advisory judgments less readable.
+The existing Workflow result remains free-form. The packet template may add a
+small `Receiving-agent realization` prompt telling the advisor to identify
+native target artifacts or correction surfaces and provide settled substance
+for faithful materialization. Each owning workflow defines what realization
+means locally; universal proposal, design, task, spec, or finding fields are
+not required.
 
-### 3. Put the normative rule in Operations and accepted behavior
+A typed schema was rejected because workflows need different substantive
+outputs and no machine-ingestion outcome is authorized.
 
-Operations owns the cross-workflow response boundary. The template provides
-the copy-ready structure. Inspect Improvement Capture, Roadmap Develop, Change
-Initiate, Plan Review, and Change Review, but edit only a consumer with a
-demonstrated local gap after the shared rule and template change. The
-getting-started guide explains the owner-visible result.
+### 3. Applicable realization is completed prior work
 
-Changing only the template would leave the normative
-behavior implicit. Duplicating the full rule in all five skills was rejected
-because it would create six competing owners.
+Operations extends the existing non-repetition rule: after observable
+applicability and current/local gap checks pass, applicable artifact or
+correction realization is completed substantive work. A receiving agent may
+adapt host-established mechanics—current paths, supported syntax, direct
+ADDED-versus-MODIFIED classification, code locations, commands, tests, and
+required formatting—but may not simplify away, broaden, replace, re-decompose,
+or reinterpret settled substantive meaning merely during canonical translation.
 
-### 4. Preserve response transport and lifecycle distinctions
+A substantive contradiction reopens only dependent material. Unaffected
+advisory content remains settled. A consequential choice not controlled by
+existing rules or owner direction returns through the owning workflow.
 
-Higher-priority runtime-required progress updates may appear before the final
-response, but they are not part of the packet. The final response contains no
-introductory or trailing prose, footer, extraction instruction, or Markdown
-fence. Artifact readiness does not make a packet canonical or retained; the
-presiding workflow still validates it and records the existing proportional
-source-preservation result.
+### 4. Consequential host checks carry dependency information
 
-This distinction prevents a usability correction from silently changing
-authority, lifecycle, or archival policy.
+An external result states, proportionately and in ordinary language, the exact
+unknown fact, why it is unavailable, the dependent conclusion, the expected
+result where supportable, what remains settled if confirmed, and exactly what
+reopens if contradicted. No validation matrix or new schema is warranted.
 
-### 5. Use structural checks, direct review, and one real-use acceptance check
+### 5. Shared method and thin workflow specialization
 
-Strict OpenSpec validation, direct delta/archive comparison, and
-`git diff --check` cover the machine-checkable plan and change structure. Run
-existing documentation, distribution, or release checks only when their
-established trigger applies to files actually changed. Do not create a
-prose-presence test or use a default full-suite run to claim that an agent will
-follow instructions. Change Review directly inspects ownership, coherence,
-authority boundaries, and duplication. The proposal owns the complete Evidence
-and Acceptance Plan.
+Operations owns host-validation and receiving-fidelity behavior. Review &
+Response owns the common rule allowing proportionate correction/remediation
+realization, affected and preserved surfaces, evidence consequences, and
+host-validation dependencies in external Stage 1 findings. Change Initiate,
+Plan Review, Change Review, Improvement Capture, and Roadmap Develop retain only
+their local consequence and authority boundary.
 
-Human Acceptance begins where the owner actually starts: receive a
-representative eligible external-agent final response, save it without editing,
-and confirm the file is a coherent Markdown packet with clear provenance,
-responsibility, substantive result, limits, and end boundary. This is a cheap
-one-time workflow check, not durable experiment machinery.
+This avoids duplicated method text while preserving the semantic ownership of
+each workflow skill.
+
+### 6. Workflow-specific realization
+
+- Change Initiate external work may develop detailed proposal, design,
+  requirement/scenario, task, evidence, documentation, and support substance.
+  Local admission, schema resolution, accepted-spec comparison, roadmap and
+  improvement effects, protected-meaning admission, writes, validation,
+  checkpointing, and Plan Review handoff remain local.
+- Plan Review external findings are correction-ready where supportable, while
+  Stage 2 retains disposition, authority, routing, records, and stability.
+- Change Review external findings are remediation-ready and distinguish an
+  adequate-plan implementation defect from plan, evidence, complexity, or
+  possible roadmap-layer defects without claiming routing authority.
+- Improvement Capture may receive a substantively complete candidate proposal
+  specification but preserves the prohibition on reproducing a complete final
+  canonical packet before capture approval.
+- Roadmap Develop applies the same boundary and fidelity rules to objective,
+  structure, sequence, dependencies, boundaries, next states, and review
+  corrections without redesigning roadmap governance.
+
+### 7. Preserve source reasoning proportionately and remain model-neutral
+
+Canonical artifacts preserve material conclusions, rationale, evidence,
+assumptions, alternatives, trade-offs, boundaries, deferrals, limitations,
+owner decisions, dependencies, revisit conditions, and artifact/task
+consequences without copying wording mechanically. When concise canonical
+artifacts cannot preserve substantial reusable reasoning, the existing
+workflow-appropriate support boundary retains the complete curated,
+attributed, checkpoint-bound, noncanonical packet.
+
+Roles are described by responsibility, never by model brand or rank.
 
 ## Documentation Plan
 
-- **Audience and purpose:** Owners need to know that the final returned packet
-  can be saved verbatim; external agents need an exact producer contract;
-  presiding agents need the unchanged qualification and retention boundary.
-- **Canonical owners:** Operations owns normative cross-workflow behavior;
-  `.openspec-kit/docs/templates/external-governed-work-packet.md` owns the
-  reusable document shape; `.openspec-kit/docs/getting-started.md` owns the
-  short owner workflow; eligible `osgk-*` skills own only demonstrated local
-  actions.
-- **Related set:** Update those canonical source files, inspect all five
-  eligible skills and edit only those with a local gap, synchronize actual
-  distributable copies required by `.openspec-kit/distribution.txt`, apply the
-  accepted `governed-work` delta, and change navigation only if current links
-  stop being sufficient.
-- **Rewrite and verification:** Rewrite materially revised passages for their
-  actual readers while preserving exact identifiers and delimiters. Check
-  local links, source/mirror agreement, template readability, and that no
-  historical archive record was rewritten.
-- **Non-documentation:** No separate packet-storage guide or new navigation
-  hierarchy is justified for this bounded change.
+- **Operations:** Own the shared host-validation boundary, completed-prior-work
+  realization rule, receiving-agent fidelity, affected-only reopening, and
+  dependency-aware validation contract.
+- **Review & Response:** Own common external Stage 1 correction/remediation
+  realization behavior.
+- **Packet template:** Provide the small reusable receiving-agent realization
+  prompt while retaining provenance, responsibility, evidence, and limitations.
+- **Change Initiate:** Own local planning-artifact realization and retained
+  admission/write duties.
+- **Plan Review:** Own the local correction-ready finding consequence.
+- **Change Review:** Own the local remediation-ready finding consequence.
+- **Improvement Capture:** Own complete advisory proposal development and the
+  unchanged approval-before-final-file boundary.
+- **Roadmap Develop:** Own external roadmap realization and review consequences.
+- **Owner guidance:** Change only if existing guidance would otherwise fail to
+  explain the external-advisor/receiving-agent division of labor.
 
-## Dependencies and Sequencing
-
-The shared Operations rule and accepted delta establish semantics first. The
-template, any consumer with a demonstrated gap, and user guidance then compose
-that rule. Applicable existing structural and distribution checks follow the
-actual changed paths. Delivery prepares the candidate evidence and prompt;
-Change Review performs direct procedural inspection and presents Human
-Acceptance to the owner.
-
-No external dependency, migration, remote publication, or roadmap transition
-is required. The current OpenSpec 1.8.0 schema and repository test tooling are
-sufficient.
+No new documentation hierarchy is warranted. Apply the same-context rewrite
+only to materially revised durable guidance and use the current distribution
+machinery rather than manufacturing mirrors.
 
 ## Risks / Trade-offs
 
-- **Some chat clients may visually decorate or copy responses differently** →
-  Define the contract at the Markdown content boundary and verify one supported
-  real workflow through Human Acceptance; reopen transport only on concrete
-  incompatibility.
-- **Static checks could be mistaken for behavioral proof** → Limit them to
-  OpenSpec and repository structure; use direct review and Human Acceptance for
-  human-facing procedural behavior.
-- **A descriptive title could be confused with a filename** → Keep it as
-  document content and explicitly avoid a filename protocol.
-- **Consumer guidance may drift from the shared owner** → Inspect every
-  eligible consumer, edit only demonstrated local gaps, and verify ownership
-  directly rather than adding prose-presence assertions.
-- **Artifact-ready may be mistaken for automatically retained** → Preserve
-  the existing qualification and proportional preservation language in both
-  Operations and the accepted requirement.
+- **Fidelity wording could suppress necessary current checks** → Keep
+  observable applicability and host-gap qualification explicit, and reopen a
+  conclusion when a named current fact contradicts it.
+- **“Mechanical” adaptation could conceal substantive redesign** → Name the
+  allowed host-established categories and route consequential uncertainty back
+  through the owning workflow.
+- **Detailed external outputs could overload packets** → Keep the Workflow
+  result free-form and proportional; the owning workflow, not a universal
+  schema, determines useful detail.
+- **Common behavior could drift across consumers** → Put common rules in
+  Operations and Review & Response, with thin linked skill consequences.
+- **Canonical concision could repeat the original loss** → Preserve the
+  complete source when condensation would make substantial reasoning expensive
+  to reconstruct.
 
 ## Migration Plan
 
-This is a forward-only documentation and workflow-contract update. Existing
-historical packets remain valid and unchanged. New packets use the
-artifact-ready boundary after the updated kit is installed. Rollback is the
-ordinary reversal of the source and generated/distributed documentation
-changes; no stored data or runtime migration is involved.
+Later Change Execute first compares delivery `950bad9c` with the stable
+replacement plan and removes source behavior introduced solely for the rejected
+save-verbatim Markdown presentation outcome. It must inspect Operations, the
+packet template, and Getting Started and retain a piece only when the corrected
+requirements independently justify it. This is a content-level reversal, not a
+Git revert or history rewrite.
+
+Execution then layers the corrected host-validation and realization-fidelity
+behavior onto the reconciled source. Historical plan, delivery, findings, and
+evidence records remain intact. The former automated evidence remains useful
+only for the rejected delivery under its recorded conditions; its Human
+Acceptance is void. Rollback of the corrected delivery uses ordinary future
+versioned correction, not rewriting checkpoint history.

@@ -309,3 +309,163 @@ owner-visible workflow.
 implementation, acceptance, push, or publication authority. Change Execute
 requires a separately qualified owner Direction and must begin from the final
 local `update:` checkpoint containing this record.
+
+## Replacement-level Change Update after rejected delivery
+
+### Authority and predecessor
+
+- **Source correction:** Change Review Stage 2 item `CR-OWNER-001`, accepted as
+  blocking with response class `plan correction`, followed by the owner's exact
+  Plan-only replacement Direction.
+- **Trusted predecessor:** Change Review successor
+  `d2d12aca58c1d8a9ae9461a7390ce13649f00b75`.
+- **Immutable history:** Original project-context checkpoint
+  `69125e98083bbf19108766f8480d4534f1bb43bb`, prior plan checkpoints, and
+  rejected delivery `950bad9cd84f949e0904af6674623a726e491120`
+  remain preserved. No reset, revert, amendment, squash, or source rollback
+  occurred during Update.
+- **Roadmap relationship:** Standalone; fresh current inspection found no
+  roadmap objective, item, dependency, or transition that owns this outcome.
+
+### Change Update result
+
+The active plan now replaces the save-verbatim Markdown-packet objective with
+the owner-confirmed reasoning-transfer objective. It establishes a
+host-validation boundary, treats applicable workflow-native realization as
+completed prior work, permits qualified mechanical adaptation while prohibiting
+silent substantive redesign, and reopens only material dependent on a
+contradictory host fact.
+
+The corrected architecture keeps the packet free-form and adds only a small
+receiving-agent realization prompt. Operations owns the common host-validation
+and fidelity rules; Review & Response owns common external Stage 1
+correction/remediation realization; the five eligible workflow skills retain
+thin local consequences. The plan preserves Improvement Capture approval,
+Roadmap Develop governance, proportional source retention, and model-neutral
+roles. It introduces no registry, parser, store, typed schema, orchestration
+system, new phase, sixth workflow, model policy, reasoning score, transcript,
+or automatic acceptance.
+
+The complete corrected external source remains at `external-advisory.md`, is
+bound to `69125e98083bbf19108766f8480d4534f1bb43bb`, and is explicitly
+noncanonical and advisory. Its retained detail is justified by the observed
+loss that occurred when the earlier source was narrowed during translation.
+
+### Changed planning and support paths
+
+- `proposal.md`
+- `design.md`
+- `tasks.md`
+- `external-advisory.md`
+- `specs/governed-work/spec.md`
+- `specs/change-initiation/spec.md`
+- `specs/governed-review/spec.md`
+- `specs/plan-review/spec.md`
+- `specs/change-review/spec.md`
+- `specs/improvement-reporting/spec.md`
+- `specs/roadmap-development/spec.md`
+- `plan-review.md`
+
+### Archive applicability and planning coherence
+
+All seven deltas use `MODIFIED` because direct comparison found each exact
+accepted requirement in its current capability owner. Every delta copies the
+complete accepted requirement and preserves all accepted scenarios before
+adding corrected semantics and scenarios:
+
+- `governed-work`: 16 accepted scenarios preserved; 5 added;
+- `change-initiation`: 3 preserved; 3 added;
+- `governed-review`: 4 preserved; 1 added;
+- `plan-review`: 2 preserved; 1 added;
+- `change-review`: 2 preserved; 2 added;
+- `improvement-reporting`: 3 preserved; 2 added; and
+- `roadmap-development`: 4 preserved; 2 added.
+
+Archive will replace each named accepted requirement with its complete updated
+block and will not truncate an accepted scenario set. The proposal names the
+same seven modified capabilities. The design contains one Documentation Plan,
+the proposal contains one sequential Evidence and Acceptance Plan, and the
+CLI-reported ledger contains 22 unchecked delivery tasks. No `skip_specs`
+marker is applicable.
+
+### Superseded and preserved evidence
+
+The prior semantic Plan Review, delivery proof, and Change Review acceptance-
+readiness conclusion are superseded for the corrected outcome. The former
+Human Acceptance is void and cannot be reused. Evidence that `950bad9c`
+faithfully implemented and mechanically validated the rejected plan remains
+truthful historical evidence under its recorded conditions, as do the lineage,
+OpenSpec runtime, repository ownership, and distribution facts whose bases have
+not changed. Later execution must remove presentation-only source behavior at
+the content level before or while applying corrected functionality; it must not
+rewrite history.
+
+## Replacement Plan Review Preflight
+
+- **Entry provenance:** Automatic return from the owner-authorized Change
+  Update.
+- **Lifecycle position:** Complete replacement plan under review; no stability,
+  implementation, or acceptance is claimed.
+- **Review baseline:** The prior stable plan at
+  `502573b6252acc066626c78fbf12157b746b8712` is the exact independently
+  reviewed predecessor, but its substantive conclusions cover the rejected
+  packet-presentation architecture rather than this replacement.
+- **Coverage:** `effectively new`. The governing problem, behavior,
+  architecture, capability surface, task ledger, evidence, Human Acceptance,
+  and retained advisory meaning are replaced. Prior semantic review cannot be
+  reused as coverage of this plan.
+- **Risk:** Consequential governance behavior. A fidelity defect can silently
+  substitute an outcome across planning or review while leaving mechanically
+  valid artifacts and delivery evidence.
+- **Complexity:** Seven interacting accepted capabilities and shared ownership
+  across Operations, Review & Response, the packet template, and five workflow
+  skills; no runtime service, data migration, or external API is introduced.
+- **Uncertainty:** The owner objective and architecture are explicit, but
+  independent challenge must test whether the plan itself again narrows,
+  broadens, omits, or substitutes advisory meaning and whether common versus
+  local ownership is minimal.
+- **Reversibility:** Source and plan changes are versioned and highly
+  reversible, while an undetected fidelity failure can propagate through later
+  lifecycle artifacts and is therefore material despite technical
+  reversibility.
+- **Credible alternatives:** Generic local validation, a typed packet or
+  validation matrix, duplicated per-skill rules, presentation-only contracts,
+  and unrestricted receiving-agent redesign are all credible enough to require
+  explicit comparison and were rejected for recorded reasons.
+- **Direct provability:** Structure and archive applicability are directly
+  checkable. Reasoning-transfer fidelity, ownership, affected-only reopening,
+  and user burden require independent semantic challenge and later real-use
+  Human Acceptance.
+- **Rigor:** `Deep challenge`. The observed outcome-substitution failure,
+  cross-capability interactions, and several credible architecture boundaries
+  require more than focused verification, while high reversibility and the
+  absence of runtime, security, migration, or destructive effects do not
+  justify adversarial premise review.
+- **Stage 1 status:** Not dispatched and not published. This prompt authorizes
+  Preflight only; reviewer route selection and any external publication remain
+  separately gated.
+
+### External-review-ready scope
+
+Stage 1 must inspect the complete replacement plan—`proposal.md`, all seven
+delta specifications, `design.md`, and `tasks.md`—together with the complete
+corrected `external-advisory.md` as a first-class fidelity baseline. It must
+also compare the seven current accepted requirement owners and scenario sets,
+the Change Review correction record, the rejected delivery diff where needed
+to assess cleanup tasks, current Operations and Review & Response ownership,
+the packet template, the five eligible workflow skills, owner guidance,
+distribution boundaries, and the existing triggered-check inventory.
+
+The central additional question is whether the replacement plan faithfully
+realizes the material corrected advisory conclusions, or again simplifies,
+substitutes, broadens, narrows, or omits them while translating them into
+OpenSpec artifacts. Normal Plan Review must also assess host-validation and
+receiving fidelity, affected-only reopening, dependency-aware checks,
+workflow-specific realization, source preservation, minimum sufficiency,
+absence of platform overbuild, canonical ownership, direct archive
+applicability, cleanup sufficiency, proportional evidence, the real
+reasoning-transfer Human Acceptance journey, standalone roadmap treatment,
+documentation ownership, and Apply readiness.
+
+No material owner choice remains inside the replacement plan. Stage 1 route
+selection and any publication effect remain outside this Preflight result.

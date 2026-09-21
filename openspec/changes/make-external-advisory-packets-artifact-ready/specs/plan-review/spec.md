@@ -1,0 +1,31 @@
+## MODIFIED Requirements
+
+### Requirement: Plan Review can consume external substantive plan review
+
+Under the shared external-advisory route, Plan Review SHALL allow the selected
+external agent to inspect the exact plan checkpoint and perform eligible
+read-only Stage 1 work, including owner-objective and roadmap alignment,
+completeness, architecture, a credible simpler complete alternative,
+evidence and testing proportionality, outcome preservation, documentation and
+usability, findings, and limitations. The Plan Review skill SHALL state this
+local eligibility and its retained responsibilities, then link to the shared
+handoff rule without copying it.
+
+the presiding governed agent SHALL retain current Preflight applicability, local evidence unavailable
+externally, Stage 2 disposition and routing, review records, checkpointing, and
+plan-stability decisions. It SHALL NOT repeat an applicable external Stage 1
+merely to reproduce the same findings.
+
+Supported material external findings SHALL be correction-ready where proportionate. They SHALL identify the defect and reason, affected planning artifacts, requirements, scenarios, and tasks, intended correction meaning, useful replacement wording or shape, valid content to preserve, host-local facts still requiring verification, invalidated and preserved evidence, and likely correction route without claiming Stage 2 authority.
+
+#### Scenario: External agent reviews a complete plan
+- **WHEN** the owner returns an applicable packet containing substantive Plan Review Stage 1 work against the qualified plan checkpoint
+- **THEN** Plan Review checks current and local gaps and proceeds through presiding Stage 2 without materially repeating the external semantic review
+
+#### Scenario: Owner begins Plan Review externally
+- **WHEN** the owner starts directly with an external agent against an exact inspectable complete-plan checkpoint
+- **THEN** the returned packet may supply eligible Stage 1 work without a prior governed-agent-created review session or handoff
+
+#### Scenario: External finding supplies correction realization
+- **WHEN** an external Plan Review finding is material and inspectable evidence supports a correction shape
+- **THEN** the finding supplies affected plan meaning, proportionate correction realization, preserved content, evidence consequences, and remaining local checks while Stage 2 retains disposition and authority

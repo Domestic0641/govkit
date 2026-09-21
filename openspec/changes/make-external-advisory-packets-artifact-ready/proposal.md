@@ -1,28 +1,48 @@
 ## Why
 
-An External Governed Work Packet is meant to be reusable source material, but
-the current return contract does not make the response itself a clean Markdown
-artifact. Owners and presiding agents can therefore receive useful advisory
-work wrapped in conversational text, without a stable packet title or a clear
-document boundary, which makes exact preservation needlessly manual and
-error-prone.
+OSGK already treats applicable external advisory work as reusable prior work,
+but that rule did not prevent a receiving agent from materially changing the
+advisor's meaning while translating it into native artifacts. This change
+demonstrated the failure directly: Change Initiate interpreted
+“artifact-ready” as making the packet itself a Markdown artifact, retained that
+reinterpretation as source material, and subsequent planning and review
+evaluated the substituted outcome.
+
+The problem is reasoning loss, not packet formatting. A stronger external
+advisor should complete every supportable conclusion and native-artifact or
+correction realization, while the receiving agent checks only genuinely local
+facts and faithfully materializes the applicable result. Non-repetition alone
+is insufficient unless translation also preserves settled design,
+decomposition, requirement intent, evidence intent, and rationale.
 
 ## What Changes
 
-- Make the returned External Governed Work Packet a self-contained Markdown
-  artifact with a descriptive title, complete provenance, and an explicit end
-  marker.
-- Require the external agent's final response to contain only that artifact,
-  while preserving runtime-required transient progress updates outside it.
-- Keep the packet free-form where workflow judgment belongs, and retain the
-  existing read-only, advisory, no-authority, and proportional-preservation
-  boundaries.
-- Update the shared template, Operations procedure, and user guidance; inspect
-  all five eligible workflow skills and change only consumers with a
-  demonstrated local need.
-- Use triggered structural checks, direct review, and one representative Human
-  Acceptance journey. Do not introduce a packet registry, typed packet schema,
-  automated ingestion, filename protocol, or mandatory permanent retention.
+- Establish a host-validation boundary: finish externally supportable
+  reasoning externally and reserve local checks for facts unavailable at the
+  inspected checkpoint or inherently dependent on the live host.
+- Treat applicable workflow-native artifact and correction realization as
+  completed prior substantive work. Permit mechanical adaptation to current
+  schema, paths, syntax, commands, formatting, and direct accepted-spec facts,
+  but prohibit silent substantive redesign during translation.
+- Require consequential host checks to identify the unknown fact, dependent
+  conclusion, expected result where supportable, preserved meaning, and the
+  affected-only consequence of contradiction.
+- Keep the existing free-form packet and add only a small receiving-agent
+  realization prompt; do not create a packet schema, registry, parser, store,
+  importer, orchestration layer, or model-specific policy.
+- Make external Change Initiate artifact-ready, external Plan Review findings
+  correction-ready, and external Change Review findings remediation-ready.
+- Allow substantively complete external Improvement Capture proposal
+  development without bypassing capture approval, and apply the same
+  host-validation and fidelity rules to Roadmap Develop.
+- Preserve proportional source retention. Canonical artifacts stay concise
+  and authoritative; substantial useful source reasoning remains linked,
+  attributed, checkpoint-bound, and noncanonical when condensation would lose
+  it.
+- During later corrected execution, remove presentation-only source behavior
+  introduced by rejected delivery `950bad9cd84f949e0904af6674623a726e491120`
+  unless a corrected requirement independently justifies a specific part.
+  Preserve Git history and historical review evidence.
 
 ## Capabilities
 
@@ -32,53 +52,65 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: External advisory work returns as one self-contained,
-  directly preservable Markdown artifact without changing its advisory status
-  or the presiding workflow's authority.
+- `governed-work`: Complete external reasoning to the host-validation boundary
+  and preserve applicable native-artifact realization during local materialization.
+- `change-initiation`: Materialize detailed externally developed proposal,
+  design, delta, task, evidence, documentation, and support realization.
+- `governed-review`: Permit proportionate correction or remediation
+  realization in external Stage 1 findings while preserving local Stage 2.
+- `plan-review`: Make supported external findings correction-ready.
+- `change-review`: Make supported external findings remediation-ready and
+  distinguish implementation, plan, evidence, complexity, and roadmap effects.
+- `improvement-reporting`: Permit substantively complete external candidate
+  proposal development while preserving approval-before-capture.
+- `roadmap-development`: Apply the host-validation boundary and faithful
+  realization to external roadmap development and review.
 
 ## Impact
 
-The change affects the canonical external-work-packet template, the shared
-Operations procedure, getting-started guidance, any eligible `osgk-*` consumer
-that inspection shows must change, accepted requirements, and actual
-distributable copies. It changes no runtime API,
-dependency, publication authority, lifecycle gate, or roadmap state.
+Expected canonical delivery surfaces are the Operations external-advisory
+procedure, Review & Response, the reusable packet template, and the local
+external-work consequences in Change Initiate, Plan Review, Change Review,
+Improvement Capture, and Roadmap Develop. Owner-facing guidance changes only if
+the current explanation would otherwise obscure the division of responsibility.
+Existing distribution mechanisms carry affected source naturally. Root
+Governance changes only if delivery discovers a concrete conflict; none is
+currently known.
 
-This is a standalone owner objective. The active CLI-experiment roadmap uses
-external advisory as a supporting method but does not own this bounded
-usability correction or depend on it. The owner approved standalone treatment
-after disclosure of that relationship, so this plan creates no roadmap
-transition, sequencing dependency, or synchronization effect. OpenSpec reports
-no other active change, so there is no current change overlap to coordinate.
+This remains one standalone change. The active roadmap uses external advisory
+as a supporting method but owns no objective, item, dependency, or transition
+for this correction. The change adds no runtime dependency, automatic external
+invocation, model selection or ranking, API orchestration, CLI dispatch, agent
+routing, packet database, automatic acceptance, lifecycle phase, sixth
+eligible workflow, reasoning score, transcript archive, or raw chain-of-thought
+store.
 
-The owner-supplied inbound External Governed Work Packet is retained at
-[`external-advisory.md`](external-advisory.md) as attributed,
-checkpoint-bound, noncanonical change support. The plan carries its current
-constraints in their normal owners; the retained packet remains advisory and
-grants no planning, implementation, review, acceptance, or publication
-authority.
+The complete corrected external source is retained at
+[`external-advisory.md`](external-advisory.md), bound to project-context
+checkpoint `69125e98083bbf19108766f8480d4534f1bb43bb`. It is noncanonical and
+advisory; approved OpenSpec artifacts, accepted specifications, qualified
+owner decisions, and later evidence remain authoritative.
 
 ## Evidence and Acceptance Plan
 
-- **Automated Evidence 1: The OpenSpec change remains structurally valid.** Run
-  strict OpenSpec validation, compare the additive delta directly with its
-  accepted owner and archive result, and run `git diff --check`.
-- **Automated Evidence 2: Existing triggered repository checks pass.** Run only
-  current documentation/link, distribution, or release-bundle checks whose
-  established trigger is affected by the delivered files. Do not add a
-  prose-presence test or require the full repository suite without a named
-  invalidated shared assumption.
-- **Human Acceptance 1: The returned response is directly preservable.** The
-  owner will receive one representative eligible external-agent final response,
-  save it verbatim as Markdown, and inspect source and rendered forms. Acceptance
-  requires one clear start and end, a useful descriptive title, complete
-  provenance, responsibility, substantive result and limitations, no wrapper
-  prose or code fence, and no implication that artifact form makes the packet
-  canonical or grants authority.
+- **Automated Evidence 1: Corrected OpenSpec deltas are structurally and
+  archivally valid.** Use structured OpenSpec diagnostics, direct comparison
+  of every modified requirement and complete scenario set with its current
+  accepted owner, strict validation, and `git diff --check`.
+- **Automated Evidence 2: Existing triggered repository checks pass.** Run
+  only existing documentation, distribution, release, or other check groups
+  whose documented trigger matches the actual changed surfaces. Add no
+  prose-presence test and require no full-suite run without a named affected
+  shared risk or invalidated assumption.
+- **Human Acceptance 1: Detailed external reasoning survives realization.**
+  The owner observes one real external-advisory workflow in which the external
+  agent supplies detailed native-artifact realization and names genuinely
+  host-local checks; the receiving agent performs those checks, preserves
+  settled architecture and decomposition, adapts mechanical host differences
+  without substantive reinterpretation, produces canonical artifacts that
+  materially reflect the advisory substance, and does not ask the owner to
+  repeat unchanged decisions merely because they occurred externally.
 
-Automated checks prove structure and OpenSpec consistency; they do not prove
-that an external model follows human-facing instructions. Change Review must
-inspect the delivered Operations, template, and consumer guidance directly for
-coherence, ownership, authority boundaries, and duplicated procedure. Human
-Acceptance establishes the intended owner workflow once; it is not a host
-compatibility matrix or controlled experiment.
+Change Review inspects ownership and fidelity qualitatively. Automated checks
+cannot establish the Human Acceptance result, and acceptance is never inferred.
+The former save-verbatim Human Acceptance is void and cannot be reused.
