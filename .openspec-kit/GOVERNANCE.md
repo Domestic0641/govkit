@@ -442,6 +442,10 @@ points state only their local trigger, value, or consequence.
 
 ## Clear communication
 
+- Write responses and authored prose in plain, direct language, including brief
+  messages. Prefer concrete actions and familiar words, and explain necessary
+  technical terms. This general duty does not expand the trigger for the formal
+  same-context rewrite below.
 - Before presenting substantial or consequential communication—including
   reasoning, reviews, recommendations, plans, handoffs, or Explore results,
   invoke the [same-context rewrite](../.agents/skills/osgk-same-context-rewrite/SKILL.md)
@@ -468,6 +472,13 @@ points state only their local trigger, value, or consequence.
 - Use familiar words, direct sentences, and short, scannable paragraphs or
   lists. Omit context and routine narration that does not help someone act,
   decide, or verify.
+
+Compare a rewrite with its source before using it. Reject added jargon or
+abstraction that makes the result harder to understand without necessary
+precision. When an actual attempt produces no clearer faithful alternative,
+preserve clear owner-approved wording and state that reason in the separate
+reconciliation. Change for its own sake is not an improvement. Preserve
+necessary meaning, technical precision, and required metadata.
 
 Even when the communication appears clear and complete, make the bounded
 rewrite attempt and return its reconciliation. Do not create a worksheet,

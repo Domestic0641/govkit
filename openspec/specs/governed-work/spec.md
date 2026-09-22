@@ -1719,11 +1719,22 @@ meaning, host results, and explicit Stage 2 divergences.
 
 ### Requirement: Substantial communication uses the simplest faithful expression
 
+Agents SHALL write responses and authored prose in plain, direct language, including brief messages. This general duty SHALL NOT expand the existing trigger for the formal same-context rewrite operation.
+
 Before first presenting substantial reasoning, a recommendation, decision, review, plan or roadmap preview, handoff, Explore conclusion, or other consequential communication, the producer SHALL ask, “Can this be rewritten in simpler language without losing necessary meaning?” The producer SHALL identify the practical point, action, recommendation, or decision in ordinary language, compare the proposed response with that simpler statement, and revise when the same necessary meaning can be expressed materially more simply.
 
 The check SHALL consider whether avoidable conceptual layers, specialist, technical, project-specific, or internal governance terminology, repeated reasoning history, or background force the reader to translate the producer's mental model before acting. It SHALL ask whether each specialist term is necessary and understandable for the intended audience and whether stating the concrete action, condition, consequence, or decision would be clearer. Simplification SHALL preserve every important condition, distinction, responsibility, consequence, permission, uncertainty, safety rule, authority boundary, and stop. Necessary specialist or technical terminology SHALL remain permitted when precision requires it and it is understandable in context.
 
-Governance SHALL own the complete universal rule. The managed root block SHALL provide only a concise always-loaded pre-presentation trigger and canonical reference so the obligation applies before any plan, task ledger, or lifecycle skill exists. The corrected communication SHALL be the result; the kit SHALL NOT require a worksheet, score, invocation log, hidden draft, controlled vocabulary, banned-word system, fixed response template, or writing lifecycle.
+Governance SHALL own the complete universal rule. The managed root block SHALL provide a direct plain-writing instruction, the concise always-loaded pre-presentation trigger, and a canonical reference so the obligation applies before any plan, task ledger, or lifecycle skill exists. The corrected communication SHALL be the result; the kit SHALL NOT require a worksheet, score, invocation log, hidden draft, controlled vocabulary, banned-word system, fixed response template, or writing lifecycle.
+
+The producer SHALL compare a rewrite with its source before using it. It SHALL
+reject added jargon or abstraction that makes the text harder to understand
+without necessary precision. Clear owner-approved wording SHALL be preserved
+when an actual rewrite attempt produces no clearer faithful alternative;
+change for its own sake SHALL NOT count as improvement. Necessary meaning,
+technical precision, and required metadata SHALL remain intact. Governance
+SHALL retain ownership of this rule and the existing skill SHALL perform the
+bounded rewrite and reconciliation.
 
 #### Scenario: Substantial conversation precedes an artifact
 - **WHEN** an agent is about to present substantial governed reasoning before a plan or task ledger exists
@@ -1752,6 +1763,14 @@ Governance SHALL own the complete universal rule. The managed root block SHALL p
 #### Scenario: Simpler wording may change protected meaning
 - **WHEN** a proposed simplification may alter an important outcome, behavior, responsibility, authority, risk, architecture, permission, safety rule, or other protected meaning
 - **THEN** the producer leaves that change unapplied and uses the existing governed confirmation or correction route
+
+#### Scenario: Brief response needs plain language
+- **WHEN** an agent writes a brief response or ordinary progress message
+- **THEN** it uses plain, direct wording without requiring the formal rewrite operation solely because it is a message
+
+#### Scenario: Rewrite makes clear wording harder to understand
+- **WHEN** a rewrite of clear owner-approved wording adds unnecessary jargon or abstraction
+- **THEN** the producer rejects that candidate and preserves the clearer source wording, with the existing operation's concrete retention reason
 
 ### Requirement: Supporting work remains tied to the objective that requires it
 Supporting work SHALL continue to serve the roadmap objective or standalone owner objective that caused it to exist. It MAY use a separate OpenSpec change when combining it with the rest would create a material authority, safety, permission, rollback, recovery, delivery, risk, or proof problem. The separate change SHALL produce a coherent and safe result that can be implemented, reviewed, and proved honestly on its own, while preserving the original objective, discovery reason, relevant requirements, and stopping conditions.

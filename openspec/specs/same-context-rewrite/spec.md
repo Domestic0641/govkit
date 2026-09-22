@@ -10,10 +10,19 @@ model, create lifecycle state, grant authority, or perform an external effect.
 
 It SHALL first list each passage to rewrite and then associate each passage
 with the intended reader and what that reader needs to understand or do, using
-the audience and purpose supplied by the parent workflow. It SHALL actually
-rewrite every passage, preserve necessary meaning, flag ambiguity, and
+the audience and purpose supplied by the parent workflow. It SHALL attempt to
+rewrite every passage, compare the candidate with its source, preserve necessary meaning, flag ambiguity, and
 reconcile what was simplified, retained with a reason, or left unresolved.
 It SHALL NOT return PASS or substitute assessment for a rewrite attempt.
+
+It SHALL reject added jargon or abstraction that makes the result harder to
+understand without necessary precision. If an attempt produces no clearer
+faithful alternative, it SHALL retain clear owner-approved source wording and
+state that concrete reason in its separate reconciliation. Retention for
+clarity SHALL NOT exempt a target from the attempt or source comparison.
+Required metadata, quotations, identifiers, safeguards, and necessary technical
+precision SHALL remain intact. A possible change to protected meaning SHALL
+remain unresolved for the parent workflow rather than being guessed.
 
 For durable documentation, the parent workflow SHALL separately apply the
 Documentation requirements. The operation SHALL NOT decide completeness,
@@ -44,6 +53,14 @@ into the rewritten content unless the operation itself is the subject.
 #### Scenario: Reconciliation remains separate
 - **WHEN** rewritten content will be presented or applied to a durable document
 - **THEN** the parent uses only the rewritten content there and keeps required reconciliation in its owning record
+
+#### Scenario: Clear approved wording survives an attempt
+- **WHEN** an actual rewrite attempt offers no clearer faithful alternative to clear owner-approved wording
+- **THEN** the operation returns the source wording and separately explains why retaining it preserves clarity and meaning
+
+#### Scenario: Candidate adds unnecessary abstraction
+- **WHEN** a candidate replaces a concrete source explanation with jargon or abstraction that adds difficulty without necessary precision
+- **THEN** the operation rejects that candidate and returns a clearer faithful result or retains the source with a reason
 
 ### Requirement: Parent workflows retain ownership and consequences
 The invoking workflow SHALL select the authorized target and timing and SHALL
