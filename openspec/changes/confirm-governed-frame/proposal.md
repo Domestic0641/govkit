@@ -1,14 +1,13 @@
-## Current consolidated correction — 2026-09-19
+## Current approved correction — 2026-09-22
 
 ### Why
 
-The delivered confirmation path is mechanically careful but still makes an
-agent and maintainer reconstruct meaning from duplicated qualification prose,
-packet-shaped output, action-specific fact formatting, and retranscribed
-mechanical metadata. The correction makes the actual accepted frame,
-decision-bearing evidence, and authority reasoning understandable without
-weakening binding, safety, review, or acceptance controls. Readability—not a
-smaller byte count by itself—is the owner-facing outcome.
+Agents and maintainers must currently reconstruct the instruction from repeated
+procedures, raw records, and fact displays that do not use their declared
+renderers. This correction gives each stage one clear procedure, the facts
+needed for its decisions, and the rules that apply. The owner must be able to
+understand the actual frame, permission, changes, and next judgment. Binding,
+safety, independent review, and acceptance controls remain required.
 
 ### What Changes
 
@@ -22,10 +21,24 @@ smaller byte count by itself—is the owner-facing outcome.
 - Replace the inline/duplicated confirmation procedure with separate
   `.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md` and
   `confirm-frame-stage-2.md` sources. The finite action YAML selects those
-  procedures, facts, rules, and actual stage order; it remains declarative.
+  stage sources, facts, and rules. Each stage has one Markdown source that owns
+  its procedure and visible order; YAML contains no competing procedure prose
+  or ordering controls.
+- Give both instructions one title and exactly three main sections: Procedure,
+  Facts, Rules. Use numbered steps with short references to facts and rules;
+  keep submission and handoff in Procedure. Include relevant facts and shared
+  rules once, with conditional rules selected only when applicable.
+- Add the small authoring aid `.openspec-kit/templates/agent-instruction.md`,
+  linked and governed by the documentation standard. Static skills identify
+  required inputs and sources; generated instructions supply observations.
+  Other wrappers adopt it when they migrate into the CLI.
+- Interpret the whole request and lifecycle context without a mandatory message
+  label. Eligible feedback and direction enter the owning Review Stage 2;
+  explanatory questions may stay read-only. Preserve prior exact authority,
+  mixed requests, conditions, exclusions, pauses, and revocations.
 - Give each of the fourteen current facts one reusable, fact-owned presentation
-  contract. Actions may select, order, and group facts but may not maintain a
-  competing semantic overlay.
+  contract. Markdown places and groups selected facts; actions cannot change
+  their meaning through a separate display.
 - Replace normal descriptor/revision/digest retranscription with one opaque
   CLI-issued request reference plus semantic rationale and section decisions.
   The runtime continues to bind and verify revision, session/worktree,
@@ -48,10 +61,10 @@ smaller byte count by itself—is the owner-facing outcome.
 This remains roadmap Item 1 and changes behavior contracts, so `skip_specs`
 remains false. It does not deliver hooks, Pi production support, receipts, a
 workflow engine, a production Change Initiate-to-Plan Review transition, or
-accepted-spec synchronization. Tasks 21.1–21.14 supersede the affected claims
-in completed Tasks 19–20; those earlier checks remain historical evidence only
-where their assumptions are unchanged. Implementation starts only after stable
-Plan Review and applicable execution authority.
+accepted-spec synchronization. Tasks 22.1–22.8 replace the affected instruction
+and proof claims in Tasks 19–21. Earlier checked tasks record historical
+delivery. CR21-01 remains a separate changed-payload replay blocker.
+Implementation requires stable Plan Review and applicable execution authority.
 
 ## Historical plan rationale
 
@@ -218,7 +231,21 @@ required before production readiness and must reuse the same semantic contract.
 
 ## Evidence and Acceptance Plan
 
-The proof contract below is canonical. Cases C01–C32 in `design.md` refine
+The proof contract below is canonical. The primary real-use check begins with
+an ordinary owner message and follows the actual generated instruction through
+judgment and visible result. Earlier schematic excerpts cannot prove this
+correction. Tasks 22.1–22.8 refine AE2, AE4, AE5, and HA1–HA3; CR21-01
+separately prevents claiming AE1 complete.
+
+The Proof Method Gate retains existing focused tests and bounded Git/private-
+directory fixtures for binding, concurrency, and snapshot behavior. Direct
+source and complete-output inspection is cheaper and more faithful for writing
+and source ownership than a new harness or prose-presence checks. No new proof
+apparatus is planned. Broaden testing only when a changed shared interface
+invalidates its prior proof; stop and reframe if setup work displaces the actual
+owner journey. Consult project testing guidance and its executable inventory.
+
+ Cases C01–C32 in `design.md` refine
 these stable obligations; they do not define a competing completion standard.
 Use existing focused tests, repository-shaped fixtures only for behavior that
 requires them, direct source comparison for instruction and migration claims,
@@ -241,11 +268,14 @@ mechanical and semantic cases.
 ### Automated Evidence 2: Sources drive instructions and fact presentation
 
 Prove that Stage 1 shows the exact accepted frame; the two Markdown procedures
-and bounded canonical frame/routing units are selected once and their declared
-order controls presentation; each fact's reusable presentation comes from its
-definition and participates in request identity; and only selected sources run,
-at most once when coalesced. Missing, duplicate, unknown, or wrong canonical
-units must fail independently. C01–C04 and C13–C16 provide the detailed cases.
+and bounded canonical frame/routing units are selected once; each stage's one
+Markdown source owns Procedure → Facts → Rules and all visible order; each
+fact's declared presenter is actually dispatched and participates in request
+identity; unchanged values appear once and changed values show before/after; and only selected sources run,
+at most once when coalesced. Inspect both complete rendered instructions. Prove that inapplicable rules
+are excluded, needed rules remain, multiline values and meaningful Git spaces
+survive, and diagnostics stay accessible outside ordinary reading. Missing,
+duplicate, unknown, or wrong canonical units must fail independently. C01–C04 and C13–C16 provide the detailed cases.
 
 ### Automated Evidence 3: The transitional snapshot remains exact and limited
 

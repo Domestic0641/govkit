@@ -1,5 +1,105 @@
 # Delivery findings
 
+## Feedback Item INSTRUCTION-22 — approved instruction correction
+
+**Source and authority:** the owner approved the correction with: “Approve the
+correction. And make sure everything is written as simply and clearly as
+possible for owner and agent comprehension”. The continuation packet was
+`/tmp/confirm-governed-frame-approved-correction.md`; the current owner request
+explicitly directs carrying it through Plan Review and preserving that approval.
+This durable entry preserves the approval and its exact scope so continuation
+no longer depends on the temporary file. The packet grants no independent
+permission. Governance qualifies the exact plan-correction route directly;
+no repeat confirmation is needed.
+
+**Baseline and evidence:** delivery `1f68c0bd`, review successor and immutable
+run base `7fad97168c21964cb7d5294abfbaa1dcfcb684aa`, branch
+`change/confirm-governed-frame`. Local source inspection confirms that action
+YAML still contains procedure prose and competing order arrays, separate
+Markdown templates/procedures coexist, and `packet.mjs` repeats the full prior
+record and YAML steps. The supplied earlier renderer probe reported identical
+JSON output for different presenter selections, with escaped newlines; it was
+not a full suite run. Earlier redacted Stage 2 measurements (54,246 bytes,
+including 15,206 prior-record bytes and 17,698 diagnostic bytes) describe that
+committed example only. They are not new supported-client observations.
+
+**Assessment:** accept; blocking now; `plan correction` within Item 1. The
+existing active plan permits multiple instruction owners and unconditional
+conditional-rule transport. Cosmetic shortening alone cannot establish the
+approved readable instruction or remove those contradictions. No new strategic
+outcome or unresolved owner choice is introduced.
+
+**Changed protected meaning:** each stage has one title and exactly Procedure,
+Facts, Rules. Numbered procedure steps state actions/decisions and necessary
+results, conditions, or stops; short sub-bullets reference facts, rules, and
+useful scenarios. Submission and handoff are steps. Use meaningful subsections
+only when needed, not repeated per-step headings. Supply relevant facts/rules
+once; make conditional applicability effective. Show the exact accepted frame
+once, separately from a historical snapshot; preserve absent, unknown,
+conflicting, failed, and stale evidence. Both stages dispatch the same fact-owned
+presenters, show equal values once and changes as before/after, and preserve
+source meaning, multiline content, and meaningful Git whitespace. Keep raw
+records, internal action descriptions, schema dumps, and integrity diagnostics
+outside ordinary instruction reading, with full verification and access intact.
+One Markdown source per stage owns all procedure prose and visible order;
+remove competing YAML prose/order controls and renderer-authored copies.
+
+Interpret the whole request with lifecycle and authority context, without a
+mandatory message-label step. Preserve mixed requests, conditions, exclusions,
+pauses, and revocations even with unchanged Git. Eligible reviewed-plan or
+delivery feedback/direction enters owning Review Stage 2; feedback adds no
+permission but prior exact authority may apply. Direction skips no disposition
+or gate; explanatory questions can stay read-only. Reconcile every directly
+affected entry/routing/submission/review consumer. Documentation owns these
+writing requirements and links to the small authoring aid at
+`.openspec-kit/templates/agent-instruction.md`. Static skills identify inputs
+and sources; generated instructions supply observations. Other wrappers adopt
+it during their own CLI migration.
+
+**Preserved meaning and exclusions:** v2 target/currentAction/authority, full
+observation comparison, private-session and issued-request protection, binding,
+concurrency, integrity, retries, transitional snapshot, invocation-scoped direct
+safety, no-action handling, both OPERATE exits, same-action inheritance,
+receiving-owned admission, consequential unresolved stops, independent delivery
+review, and explicit HA1–HA3. No publication, archive, acceptance, restoration,
+roadmap sequence change, general wrapper rewrite, hook, production successor
+transition, or generic workflow/template framework is authorized. CR21-01 is
+separate and remains unresolved; this correction does not establish AE1 or HA.
+
+**Minimum sufficient result:** the objective remains readable, reliable frame
+confirmation. The smallest complete baseline is the existing two-stage runtime
+with one instruction source per stage, shared presenters, and effective rule
+selection. A prose-only edit is insufficient because YAML and renderer copies
+would still compete and declared presenters could remain unused. A new template
+engine or broad wrapper rewrite adds no needed result. The small authoring aid
+is retained to make the approved writing shape reusable without runtime logic.
+
+**Qualified effects and route:** Change Update may change only existing
+`proposal.md`, `design.md`, `tasks.md`, the three affected delta specs
+(`agent-action-runtime`, `governance-action-qualification`, `governed-work`),
+and `findings.md`, `evidence.md`, `plan-review.md` in this change. Inspect and
+preserve the fourth, `governed-review`, delta. Current source/runtime, canonical
+specs, roadmap, and historical journey remain unchanged in this planning run.
+The plan covers later source/loader/renderer/submission/validator changes,
+canonical guidance, authoring aid, focused tests, and regenerated actual journey.
+Run strict OpenSpec, direct accepted-spec archive-applicability, coherent-plan,
+and whitespace checks; `skip_specs` remains false. Automatically return to Plan
+Review. Execution must qualify its exact authority after stable review; completed
+remediation returns to the originating Change Review before HA.
+
+**Evidence effects:** instruction ownership, display, presenter dispatch,
+conditional selection, contextual intent, submission guidance, and actual
+journey claims are reopened under Tasks 22.1–22.8. Historical task marks and
+D/F/R/H/T registers remain source history, not current proof of these claims.
+The corresponding C01–C04, C07, C12–C15, C20–C21, and C28–C31 expectations
+must be checked against new delivery. Reuse only unaffected AE1–AE5 proof;
+CR21-01 already invalidates changed-payload retry evidence. C29 remains
+unavailable and HA1–HA3 pending. No claim is made that a renderer probe proved
+full integration, agent judgment, client placement, or owner acceptance.
+
+**Status:** applied to planning; delivery remains pending. The Plan Review
+return is recorded in `evidence.md` after its own admission and assessment.
+
 ## PR-S1-01–PR-S1-06 external Stage 1 return — 2026-09-19
 
 Source preservation: the owner supplied an External Governed Work Packet from

@@ -1,3 +1,11 @@
+## Current correction status — 2026-09-22
+
+Tasks 1–21 below record historical delivery. Where they require YAML procedure
+ownership, old stage order, repeated rule placement, or a message-label step,
+Tasks 22.1–22.8 and the current design supersede them. Their checked boxes do
+not prove the approved correction. CR21-01 remains a separate unresolved
+changed-payload replay defect; this writing correction does not close it.
+
 ## Current status after XCR-01–XCR-11
 
 Execution resumed under the owner's explicit `execute` direction. The
@@ -266,7 +274,7 @@ HA1–HA3 remain pending.
 
 ## 21. Deliver the human-manageable confirmation correction
 
-These unchecked tasks supersede only the affected instruction, display,
+These historical delivery tasks superseded only the affected instruction, display,
 submission, routing, and proof assumptions in completed Tasks 19–20. Earlier
 proof remains historical where its assumptions are unchanged. HA1–HA3 remain
 pending. Implementation requires stable Plan Review and applicable execution
@@ -292,3 +300,19 @@ sources and composition; 21.5–21.8 realize the public interaction; 21.9–21.1
 protect continuation/history; 21.11 may progress alongside them; 21.12–21.14
 verify and return the integrated result. These are work units, not mandatory
 separate commits or sessions.
+
+## 22. Deliver the approved Procedure / Facts / Rules correction
+
+- [ ] 22.1 Consolidate each stage into its existing procedure Markdown source with one title and Procedure, Facts, Rules. Use numbered steps, short references, exact results/stops, submission, recovery, and handoff. Remove separate template copies, YAML procedure prose, redundant order controls, and renderer-authored instruction copies; validate the remaining finite declarations.
+- [ ] 22.2 Wire actual fact-owned presenter dispatch into both stages and the disposable consumer. Show the accepted frame once, distinguish historical snapshots, show equal values once and changes as before/after, and preserve source meaning, failures, uncertainty, multiline content, and Git whitespace.
+- [ ] 22.3 Select conditional rules only when needed and include each applicable canonical rule once. Keep raw records, action descriptors, schemas, and integrity diagnostics accessible outside ordinary instructions while preserving full verification, source identity, applicability binding, and stale-request refusal.
+- [ ] 22.4 Reconcile Governance, managed root/template, canonical frame/routing rules, submission descriptions, and directly affected review consumers around contextual intent without a mandatory label step. Preserve owning Review Stage 2 disposition, exact prior authority, read-only questions, mixed requests, revocation, both OPERATE exits, same-action inheritance, receiving-owned admission, and unresolved stops.
+- [ ] 22.5 Add the small `.openspec-kit/templates/agent-instruction.md` authoring aid and its documentation-standard requirements/link. Explain static input/source references versus generated observations; update navigation/distribution checks without migrating other wrappers or adding a runtime framework.
+- [ ] 22.6 Update runtime use/maintenance guidance, generated fact references where their sources changed, and the actual generated HA journey. Show both complete instructions, submission parity, diagnostics access, mixed intent, and unchanged-observation revocation. Keep Generated, Diagnostic, Client-observed, and Owner-accepted evidence distinct and report missing client observations.
+- [ ] 22.7 Exercise real presenter dispatch, Markdown-owned ordering, conditional selection, complete-output fidelity, and submission parity using focused existing tests. Recheck binding, concurrency, integrity, retry, snapshot, and safety where shared code changed; preserve unaffected proof. Update project testing guidance/inventory only where test purpose or triggers changed; run strict OpenSpec, direct archive-applicability, affected packaging/navigation, and whitespace checks.
+- [ ] 22.8 Reconcile affected D/F/R/H/T and C01–C32 claims with AE1–AE5, preserving historical results and invalidating unsupported completion claims. Prepare the concrete owner journey and HA1–HA3 prompts for originating Change Review; keep CR21-01 separately unresolved unless its own authorized delivery and proof close it. Record same-context rewrite coverage for revised instructions without claiming acceptance.
+
+Dependencies: 22.1 establishes the stage source boundary; 22.2–22.3 implement
+fact/rule assembly; 22.4–22.5 reconcile canonical guidance; 22.6 consumes those
+results; 22.7–22.8 verify and record the integrated delivery. Stable Plan Review
+and applicable execution authority are required before implementation.

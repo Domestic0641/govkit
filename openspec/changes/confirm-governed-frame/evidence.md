@@ -1,5 +1,104 @@
 # Delivery evidence
 
+## INSTRUCTION-22 Change Update — 2026-09-22
+
+The current owner request resumes the exact approved correction through Plan
+Review. `findings.md#feedback-item-instruction-22--approved-instruction-correction`
+owns the preserved approval, assessment, changed/preserved meaning, path scope,
+evidence dependencies, and return route. This run uses direct reliable
+Governance because confirmation itself is affected. It does not use candidate
+retrieval, submission, rendering, or snapshot writing to approve itself. Normal
+confirmation can resume only after reviewed delivery, applicable Human
+Acceptance, and an explicit scoped owner restoration decision.
+
+Run `instruction-22-plan`, mutation owner Change Update, target
+`confirm-governed-frame`, roadmap Item 1, session identified by the current
+approved-correction request. Immutable base and predecessor:
+`7fad97168c21964cb7d5294abfbaa1dcfcb684aa`; prior independently reviewed plan
+`9a94b3dc`; delivered baseline `1f68c0bd`. Git confirmed the expected canonical
+worktree and common repository, exactly one matching branch checkout, a clean
+initial tree, and no merge, rebase, cherry-pick, or revert in progress. There
+was no unrelated dirt to absorb. Later checks must preserve that placement.
+
+Fresh `node .openspec-kit/bin/openspec-preflight.mjs --change
+confirm-governed-frame` resolved exact `@fission-ai/openspec@1.8.0`, healthy
+Doctor with no warnings, and the repository-local `spec-driven` schema.
+Structured Status reports all four artifact types complete and four concrete
+delta paths. Apply initially reported 136 historical completed tasks. The
+correction adds eight unfinished delivery tasks; it does not check off planned
+implementation. `skip_specs` remains false (no true marker), because behavior
+and instruction contracts change.
+
+Changed paths are the proposal, design, tasks, three affected delta specs,
+findings, evidence, and plan-review record. The fourth delta, accepted specs,
+source runtime, root guidance, roadmap, generated references, and historical HA
+journey are read-only dependencies. No source fix or fresh supported-client
+journey is claimed. The final run checkpoint is an `update:` successor of the
+immutable base. Candidate frame snapshot bytes are left as historical evidence
+under the direct-safety exception, not represented as this run's confirmation.
+
+### Validation and exact Update return packet
+
+Strict validation passed with OpenSpec 1.8.0. Direct archive-applicability
+inspection compared all four delta files with their accepted owners, complete
+scenario bodies, and `openspec show --json --deltas-only`. It exposed an existing
+second ADDED section in `governance-action-qualification`: Show omitted
+“Selected target facts invoke only required source operations” despite strict
+validation passing. Moving that unchanged requirement into the first ADDED
+section restores its already-approved effect. No new supplier behavior was
+added. The initial comparison script also needed its heading regex corrected;
+its malformed first result was discarded, not treated as specification evidence.
+
+The corrected inventory agrees with Show: 65 operations (53 ADDED, 4 MODIFIED,
+8 REMOVED). Every removed requirement has an accepted owner plus reason and
+migration. Added names do not collide with accepted requirements. Complete
+MODIFIED comparison preserves 16 accepted governed-review scenarios (17 in the
+delta), 22 phase-routing scenarios (25), 11 input-handling scenarios (12), and
+4 operation scenarios (6). The prior reviewed successor scenario narrows
+activation to authority plus the receiving gate; INSTRUCTION-22 changes the
+related-feedback scenario to preserve owning Stage 2 disposition. Other
+accepted scenario meaning remains, with only existing whitespace reflow.
+
+The proposal contains one current Evidence and Acceptance Plan with sequential
+AE1–AE5 and HA1–HA3 labels; design contains one current Documentation Plan.
+Historical sections are explicitly superseded. Structured Apply reports 144
+tracked tasks: 136 historical complete, eight correction tasks pending. The
+full ledger retains delivery work; the new tasks prepare evidence and prompts,
+not review, acceptance, archive, or roadmap transitions. The plan is ready for
+Review admission, not delivered. `git diff --check` passes. No runtime suite
+was rerun because this run changes only planning and records.
+
+Plan Review receives the immutable base above, the exact working commit/tree
+from Git, these nine changed paths, INSTRUCTION-22, the known and preserved
+CR21-01 blocker, the complete corrected artifacts, and the claim map in
+`findings.md`. No affected scope is unknown. The current owner request ends at
+Plan Review. Earlier execution directions remain historical grants for their
+qualified deliveries; none is treated as approval to execute this changed
+protected meaning automatically. No already-recorded approval is requested
+again.
+
+### Writing reconciliation
+
+Same-context rewriting targeted the current proposal's outcome/proof sections
+(owner: understand the approved result and its limits), design's stage/source,
+facts, routing, authoring-aid and documentation sections (agent/maintainer:
+implement one unambiguous contract), affected specification passages
+(implementer/reviewer: preserve observable requirements), Tasks 22.1–22.8
+(agent: deliver and verify coherent units), and the new correction/return
+records (owner/reviewer: recover authority, status, and next route).
+
+The rewrite replaced abstract ordering language with “one Markdown source per
+stage”, repeated procedural placements with references to Facts and Rules,
+and generic readability claims with concrete complete-output checks. It
+separated accepted frame from historical snapshot and prior authority from
+new permission. The applied text is in those named passages. Normative SHALL,
+scenario identities, commands, quoted approval, stable evidence labels, and
+historical records were substantially retained because changing them would
+obscure the contract or alter evidence. Every target was attempted and
+reconciled; no ambiguity was resolved by guessing. This editorial work proves
+neither delivery nor independent review nor Human Acceptance.
+
+
 ## PR-S1 plan-correction evidence — 2026-09-19
 
 The owner-operated external Stage 1 packet is preserved in `findings.md` by

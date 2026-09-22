@@ -21,15 +21,28 @@ observation envelopes need not be default reading solely because they exist.
 
 The action SHALL reference separate contained Markdown procedure sources for
 Stage 1 and Stage 2 and bounded canonical shared frame/routing rule units. Its
-finite YAML declaration SHALL select those sources and define the actual stage
-order. Each required unit SHALL occur once with source identity; missing,
+finite YAML declaration SHALL select sources; each stage's single Markdown
+source SHALL own its complete procedure and visible order. Each instruction
+SHALL have one title and exactly three main sections: Procedure, Facts, Rules.
+Procedure SHALL use numbered steps with short sub-bullets referencing facts,
+rules, and useful scenarios, and SHALL include submission and handoff. Each
+step SHALL state its action or decision and necessary result, condition, or
+stop. Meaningful subsections MAY be used when length warrants them without
+adding another main section or repeating subheadings under every step.
+YAML procedure prose, competing ordering controls, separate template copies,
+and renderer-authored instruction copies SHALL be removed. Each required unit
+SHALL occur once with source identity; missing,
 duplicate, unknown, or supported-but-wrong substitutions SHALL fail validation.
-Procedure YAML SHALL remain declarative and SHALL NOT provide expressions,
+Action YAML SHALL remain declarative and SHALL NOT provide expressions,
 loops, imports, executable content, or a general template language.
 
-#### Scenario: Declared stage order changes
-- **WHEN** a maintainer changes a valid finite stage ordering in the action declaration
-- **THEN** rendered output follows that order rather than a hard-coded packet layout
+#### Scenario: Markdown placement changes
+- **WHEN** a maintainer moves a valid insertion point within a stage's Markdown source while preserving Procedure, Facts, Rules
+- **THEN** the complete rendered instruction follows that placement without a competing YAML order or renderer-authored procedure
+
+#### Scenario: Instruction is read from beginning to end
+- **WHEN** either stage produces its ordinary instruction
+- **THEN** it has one title and Procedure, Facts, Rules as its three main sections, with submission and handoff in the numbered procedure
 
 #### Scenario: Required semantic unit is substituted
 - **WHEN** a supported but incorrect rule unit replaces a required frame or routing unit
@@ -248,9 +261,9 @@ interpretation establishes ordinary use of an accepted capability without a
 contract change, Stage 2 SHALL return the no-frame OPERATE result. Otherwise it
 SHALL qualify BUILD/CHANGE in this order: target determination, current-action
 determination, authority determination, whole-frame reconciliation, and
-submission. Each step
-SHALL identify and place the prior state, selected facts and exact canonical
-rule material it consumes. Stage 2 MAY return the discriminated no-frame
+submission. Each step SHALL reference the facts and rules it needs. Facts and
+Rules SHALL each supply the relevant content once rather than repeating it
+beside every consuming step. Stage 2 MAY return the discriminated no-frame
 OPERATE result but SHALL keep no-action questions and mixed consequential
 messages distinct. For BUILD/CHANGE, Stage 2 SHALL require exactly one `retain`, `replace`,
 or `unresolved` decision for every declared frame section. It SHALL copy a
@@ -261,7 +274,7 @@ meaning SHALL prevent admission.
 
 #### Scenario: Unchanged observations permit compact inheritance
 - **WHEN** the CLI verifies the accepted observation baseline and no observation or binding relevant to inheritance changed
-- **THEN** Stage 1 shows the complete previous frame and compact key factual basis, omits raw unchanged observation envelopes and full requalification instructions, and asks only for `inherit` or `requalify`
+- **THEN** Stage 1 shows the complete previous frame and compact key factual basis, omits raw unchanged observation envelopes and full requalification instructions, and asks for the applicable `inherit`, `requalify`, or no-frame `operate` result without activating a successor
 
 #### Scenario: Changed observations are reported as deltas
 - **WHEN** one or more observations change value, presence, failure state, freshness eligibility, or definition identity
@@ -317,7 +330,7 @@ on every value that can change the decision.
 The kit SHALL define the supported frame-confirmation action, canonical-rule
 catalog, and shared fact catalog in human-readable YAML. The action SHALL have a
 stable action identity, purpose, permitted effects, named fact and canonical
-rule references, ordered context composition, input contract, result contract,
+rule references, selected Markdown composition source, input contract, result contract,
 and failure boundary. Runtime code SHALL assemble the action from that
 definition, SHALL reject unknown or unsafe references, and SHALL NOT treat the
 YAML as executable shell or a general expression language.
@@ -444,22 +457,27 @@ result store.
 
 ### Requirement: Complete packet content is action-owned, template-shaped, and file-backed
 
-Two inert Markdown procedure sources, one for Stage 1 and one for Stage 2, SHALL own the
-agent-facing task, objective, authority boundary, ordered procedure,
-stop conditions, supporting-material placement,
-and exact response instruction. They SHALL use only a finite runtime-known set
+One inert Markdown source per stage SHALL own the complete agent instruction,
+including its title, Procedure / Facts / Rules structure, ordered steps,
+authority boundary, stops, supporting content, and submission/handoff. Each
+source SHALL use only a finite runtime-known set
 of named insertion anchors and SHALL NOT support expressions, loops, arbitrary
 conditionals, executable Markdown or general-purpose templating.
 
-The YAML action definition SHALL own template selection, finite anchor
-declarations, selected facts and fact-to-anchor mappings, selected canonical
-rules and rule-to-anchor mappings, schemas, decision modes, permitted effects,
-failure route and categorical automatic-requalification conditions. Fact
+The YAML action definition SHALL remain finite and declarative. It SHALL select
+the stage sources, facts, canonical rules, schemas, decision modes, permitted
+effects, failure route, and supported applicability/requalification conditions.
+Any retained insertion declarations SHALL validate Markdown placement without
+creating a second source of procedure prose or visible order. Fact
 definitions SHALL own their reusable labels, purposes/limitations, and finite
 presentation identities and SHALL NOT acquire competing action-specific
 target/action/authority formatting. Canonical rule text SHALL remain owned by its
-existing source, be inserted once at the first procedural step that uses it,
-and be referenced rather than duplicated when later steps also apply it.
+existing source, appear once under Rules when relevant, and be referenced
+from the steps that use it. Facts SHALL show the exact accepted frame once,
+separately from historical checkpoint evidence. Selected unchanged values SHALL
+appear once; changed values SHALL show before/after without duplicate key-fact
+and delta presentations. Missing, unknown, failed, conflicting, or stale
+evidence SHALL remain explicit.
 
 The runtime SHALL reject unknown, duplicate, missing or unresolved anchors,
 unsupported mappings and undeclared automatic conditions. It SHALL preserve
@@ -467,21 +485,32 @@ source identity, applicability and digest, bind the fully resolved template and
 technical material into existing packet identity, and write complete Stage 2
 content only through the existing private file transport. Detailed packet
 metadata, raw observations, supplier material and schema closure SHALL remain
-available as an explicit technical appendix or structured view. The runtime
+accessible outside the ordinary instruction through the existing private
+request or explicit structured diagnostic view. Complete mechanical verification
+SHALL remain mandatory. Failures or limitations needed for judgment SHALL stay
+visible in Facts; diagnostic separation SHALL NOT hide them. The runtime
 SHALL NOT add a semantic pre-confirmation router, generic invalidation engine,
 dependency graph, rule DSL or second rule corpus.
 
 #### Scenario: YAML packet definition is assembled
 - **WHEN** retrieval loads a valid action definition
-- **THEN** the selected template resolves every declared anchor exactly once, places selected facts and verified rule text at their declared reasoning steps, and ends with the completion marker
+- **THEN** the selected template resolves every declared anchor exactly once, places selected facts under Facts and applicable verified rule text under Rules, referenced by the numbered procedure, and ends with the completion marker
 
 #### Scenario: Template contract is incomplete or unsafe
 - **WHEN** a selected template or action mapping contains an unknown, duplicate, missing, unresolved or unsupported anchor or condition
 - **THEN** assembly fails closed before issuing a decision packet or changing accepted state
 
-#### Scenario: Bounded conditional rule is transported
-- **WHEN** retrieval assembles a packet and neither conditional rule is currently triggered
-- **THEN** the packet contains each bounded rule once with its validated applicability condition, and the agent applies the rule only when that condition holds
+#### Scenario: Conditional rule does not apply
+- **WHEN** retrieval establishes that a declared conditional rule is not triggered
+- **THEN** ordinary Rules omits its body while verification retains the selection basis
+
+#### Scenario: Conditional rule applies or remains uncertain
+- **WHEN** a rule is needed or its applicability cannot yet be established
+- **THEN** the instruction supplies the needed rule once with its condition, or preserves the uncertainty and requires the applicable source before consequential reliance
+
+#### Scenario: Diagnostics remain accessible
+- **WHEN** an agent inspects the ordinary instruction and then requests its diagnostic material
+- **THEN** ordinary reading contains no full-record, internal-action, schema, or integrity dump, while the diagnostic route exposes complete bound verification material
 
 #### Scenario: Rule applicability changes after packet issue
 - **WHEN** a selected rule's applicability condition changes without changing its text, path, or anchors

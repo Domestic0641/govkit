@@ -1,4 +1,4 @@
-## Current consolidated design — 2026-09-19
+## Current approved design — 2026-09-22
 
 ### Outcome, scope, and protected meaning
 
@@ -87,6 +87,16 @@ receiving-action continuation, new qualification, and OPERATE; and (5) return
 the required result and rationale without executing the selected substantive
 action merely because confirmation succeeded.
 
+Interpret user intent without a mandatory Question/Feedback/Direction label
+step. Determine the request, lifecycle context, and any permission or constraint
+change together. Eligible feedback and direction about a reviewed plan or
+delivery enter the owning Review Stage 2 for disposition. Feedback adds no
+authority, but a previously qualified grant may cover the exact correction;
+direction does not bypass disposition or retained gates. A simple explanation
+can remain read-only without correction disposition. Reconcile Governance,
+managed entry, routing, submission guidance, and directly affected review
+consumers so no active instruction demands a contradictory extra label step.
+
 The canonical examples cover a related question during unfinished review;
 feedback during Change Review; completed Change Initiate entering Plan Review
 Preflight; stable Plan Review without execution authority; an exact Change
@@ -97,7 +107,7 @@ accepted ordinary operational capability.
 
 ### Canonical ownership and fixed paths
 
-Execution will add `.openspec-kit/standards/governed-frame.md` for frame
+Execution will reconcile `.openspec-kit/standards/governed-frame.md` for frame
 meaning and continued-applicability rules and
 `.openspec-kit/standards/governed-routing.md` for contextual intent, authority,
 routing, and successor entry. Separate stage procedures live at
@@ -113,47 +123,76 @@ meaning-preserving rewrite, authorized correction, keep, duplicate removal, or
 unrelated deferral, then retargets every live consumer. Candidate runtime code
 must never be needed to locate the safe fallback.
 
-### Stage procedures and packet order
+### Stage instructions: one source, three sections
 
-Stage 1 order is: task and choices; exact accepted frame; selected prior/current
-facts; material deltas; bounded applicability/routing guidance; decision and
-submission. It allows `inherit`, `requalify`, expected-successor routing, or a
-brief no-frame OPERATE result. It never marks the successor active.
+Each generated stage has one document title and exactly three main sections,
+in this order: **Procedure**, **Facts**, **Rules**. Procedure uses numbered
+steps with short sub-bullets referring to relevant facts, rules, and useful
+scenarios. Each step states the action or decision and its necessary result,
+condition, or stop. Submission and handoff are procedure steps. Add meaningful
+subsections only when length warrants them; do not create the same set of
+subheadings under every step.
 
-Stage 1 evaluates OPERATE first as a possible semantic result without forcing
-no-action input into OPERATE, and it preserves mixed-message restrictions. For
-an already-legitimate successor it preserves the predecessor frame as input and
-routes to the receiver without full Stage 2 solely because `currentAction`
-will change; it does not add a generic `successor` decision to every Stage 1
-judgment. Ordinary same-action work uses the narrow inheritance test. Stage 2
-is used for missing or changed semantic meaning only after excluding that
-legitimate successor case.
+Use the existing `procedures/confirm-frame-stage-1.md` and
+`procedures/confirm-frame-stage-2.md` paths as the sole Markdown source for each
+complete stage. Fold the existing separate templates into those sources and
+remove the competing template copies. YAML selects the Markdown
+sources, facts, rules, schemas, and supported conditions. Remove its procedure
+prose, `contextOrder`, `stage1Order`, `stage2Order`, and redundant mapping or
+ordering controls when they compete with Markdown placement. Code resolves
+finite insertion points and validates content; it does not author another
+instruction. Missing, duplicate, unknown, unsafe, or unresolved insertion points
+fail before issue. Add no expression language, loops, imports, generic template
+engine, or new runtime interpretation layer.
 
-Stage 2 order is: task and authority boundary; exact prior frame/current
-observations; canonical field/routing rules; target decision; current-action
-decision; authority decision; reconciliation; semantic submission. Exactly one
-`retain`, `replace`, or `unresolved` decision is required per frame section for
-BUILD/CHANGE. A discriminated OPERATE result requires no fake sections.
-Procedure content appears once and precedes substantial evidence; diagnostics
-and raw schemas are supplemental.
+Stage 1's procedure interprets the whole request in the current lifecycle
+context, including authority changes. It preserves no-action handling and the
+no-frame OPERATE exit, checks same-action applicability, and routes an eligible
+successor to its receiving gate. It submits `inherit`, `requalify`, or `operate`
+with one issued request and rationale; successor entry is not a fourth decision
+and confirmation never activates the successor. An unchanged repository cannot
+justify inheriting revoked or paused authority.
 
-Stage 2 has already been entered and therefore contains no bootstrap or second
-Stage 1 retrieval instruction. Entry means Stage 1 could not retain the frame
-or requested deeper qualification; it does not irrevocably establish
-BUILD/CHANGE. Stage 2 uses the exact prior frame and current evidence, may still
-return OPERATE, and otherwise qualifies target → current action → authority with
-one retain/replace/unresolved decision per section. It never resubmits
-observations or mechanical bookkeeping, and confirmation never executes the
-lifecycle action. Human headings are `Current governed frame`, `Workspace and
-checkpoint`, and `Changes since confirmation`; `compact` is not a human-facing
-heading.
+Stage 2 states that retrieval has already occurred. It can still return OPERATE
+without section decisions. Otherwise it qualifies target, current action, and
+authority, reconciles the whole frame, and submits exactly one `retain`,
+`replace`, or `unresolved` decision per section. Retention requires a current
+reason; replacement supplies the complete section. Consequential unresolved
+meaning stops reliance; safe read-only work that does not rely on it may remain
+possible. Procedure includes exact submission, result placement, recovery, and
+handoff duties without another bootstrap instruction.
 
-The finite YAML default uses `stage1Procedure`, `stage2Procedure`,
-`stage1Order`, and `stage2Order`. Procedure paths resolve as contained ordinary
-Markdown files. If insertion points are used, their closed vocabulary is frame,
-selected observations, selected rules, changes, and submission. Unknown,
-duplicate, or missing required points fail validation; there are no expressions,
-loops, imports, or executable template features.
+Facts shows the exact accepted semantic `record.frame` once, explicitly labelled
+as the accepted candidate. An absent or unusable candidate stays absent or
+unusable. The historical checkpoint snapshot is separately labelled and cannot
+be presented as the current accepted frame. Show each selected unchanged value
+once; show before/after when changed. A fact selected as key evidence and as a
+delta is presented once with both roles. Preserve unknown, absent, conflicting,
+failed, and stale states and the limitations needed for judgment.
+
+Rules includes each relevant canonical shared unit once. Selection must make
+its finite applicability condition effective: omit a rule known not to apply;
+include a needed conditional rule with its condition; preserve uncertainty and
+require the applicable source before relying on an unresolved condition. Do not
+include every conditional rule merely because the catalog declares it. Bind
+selection and applicability into request identity so changed context cannot use
+a stale request. No new semantic message classifier is introduced.
+
+Keep full records, internal action descriptors, schemas, raw supplier envelopes,
+and integrity diagnostics outside ordinary instruction reading. Keep full verification and give the agent an explicit way to read those
+materials through the existing private request or structured diagnostic view. Semantic facts,
+failures, constraints, and stops cannot be hidden as diagnostics. Ordinary
+submission examples remain in Procedure because the agent needs them to act.
+
+### Shared authoring aid
+
+`.openspec-kit/standards/documentation.md` owns the writing requirements and
+links to `.openspec-kit/templates/agent-instruction.md`, a small Procedure / Facts /
+Rules skeleton. It is an authoring aid, not a runtime engine. For static skills,
+Facts identifies required inputs and authoritative sources; generated CLI
+instructions populate actual observations. Future wrapper migrations adopt the
+aid individually. This correction does not rewrite other wrappers generally or
+change the roadmap sequence.
 
 ### Fact-owned presentation and comparison
 
@@ -162,7 +201,10 @@ presenter. Small scalar, table, and multiline helpers are shared. The same fact
 must render equivalently in Stage 1, Stage 2, and the existing disposable
 alternate consumer. Presentation preserves provenance, typed absence/failure/
 conflict, multiline content, Git porcelain columns, and definition/freshness
-identity. Actions select/order/group facts but cannot alter their meaning.
+identity. The stage Markdown places selected facts without changing their meaning.
+The renderer must dispatch the declared presenter; validating its name while
+falling back to the same JSON dump is insufficient. Shared scalar, table, and
+multiline renderers preserve complete source meaning and readable newlines.
 
 All fourteen existing facts retain their current source and validation
 contracts. `repository.identity` and `worktree.identity` stay distinct;
@@ -248,10 +290,12 @@ overwrite the accepted frame or revive known-revoked permission.
 
 ### Implementation map
 
-Execution changes the two new standards and procedures; the existing action,
+Execution changes the canonical standards and stage Markdown sources; the
+existing action,
 rule, and fact declarations; `action.mjs`, `interfaces.mjs`, `inheritance.mjs`,
 `packet.mjs`, `facts.mjs`, and only necessary request/record/renderer/schema
-surfaces; Governance/kernel/template/affected skills; the runtime and generated
+surfaces; Governance, managed entry, and directly affected review consumers;
+the documentation standard and shared authoring aid; runtime and generated
 fact documentation; packaging/install fixtures; the current HA journey; and
 focused tests. It reuses `session.mjs`, `safe-files.mjs`, `records.mjs`, and
 `snapshot.mjs` unless the new request envelope exposes a concrete integration
@@ -260,7 +304,8 @@ required-unit coverage inventory independent of the assembly implementation.
 
 ### Proof and Documentation Plan
 
-Tasks 21.1–21.14 and evidence cases C01–C32 cover exact-frame display,
+Tasks 22.1–22.8 reopen the affected obligations of Tasks 21.1–21.14.
+Evidence cases C01–C32 cover exact-frame display,
 comparison, both OPERATE exits, instruction ownership/order, fact reuse,
 request integrity/retry/CAS, section assembly, receiving-owned successor entry,
 snapshot/history, fallback, distribution, documentation coherence, real-client
@@ -282,9 +327,9 @@ for S/C/H.
 | C10 | M/S | Stage 1 OPERATE returns rationale without frame/snapshot/gate revision. |
 | C11 | M/S | Stage 2 OPERATE needs no fake sections and leaves accepted state unchanged. |
 | C12 | S | No-action, mixed, and contract-changing inputs remain distinct. |
-| C13 | M/D | Declared order works; missing/duplicate/wrong canonical units fail independently. |
-| C14 | M | Each structured fact renders equivalently in both stages and the disposable consumer. |
-| C15 | M | Multiline, Unicode, JSON-looking, YAML-empty, conflict, and Git-space cases stay exact. |
+| C13 | M/D | One Markdown source per stage owns all order; complete outputs have one title and Procedure/Facts/Rules; missing/duplicate/wrong units fail; conditional selection excludes inapplicable rules. |
+| C14 | M | Actual declared presenter dispatch produces equivalent fact meaning in both stages and the disposable consumer; supported presenter changes affect output. |
+| C15 | M | Complete outputs preserve multiline, Unicode, JSON-looking, YAML-empty, failure, stale, conflict, and Git-space facts; equal values appear once and changed values show before/after. |
 | C16 | M | Only selected sources run once; each fact keeps independent validation/provenance/freshness. |
 | C17 | M | Foreign/unissued/tampered/stale references and mismatches refuse before overwrite. |
 | C18 | M | Exact payload replay is historical/idempotent; changed payload is refused. |
@@ -303,7 +348,7 @@ for S/C/H.
 | C31 | H | Owner can identify target/action/permission/source/change/judgment; HA remains explicit. |
 | C32 | M/D | Read-only/failure/cleanup preserves state and adds no audit/receipt system. |
 
-Agent instructions receive the short task/rules/procedure; owners receive one
+Agent instructions use the Procedure/Facts/Rules structure; owners receive one
 chronological actual journey; maintainers receive storage, recovery, extension,
 and schema details; generated fact reference comes from `facts.yaml`; kernel
 and skills contain pointers and local consequences; install/package tests prove
@@ -320,8 +365,13 @@ Documentation has one owner per concern:
 - `.openspec-kit/standards/governed-routing.md` owns contextual input,
   authority, the five-step routing algorithm, same-action/successor/full-
   qualification distinctions, and receiving-action entry.
-- `confirm-frame-stage-1.md` and `confirm-frame-stage-2.md` separately own the
-  exact agent procedure for their stage.
+- `confirm-frame-stage-1.md` and `confirm-frame-stage-2.md` each own the entire
+  generated stage instruction and its visible order. Remove separate template
+  copies, YAML procedure prose, and renderer-authored instructions.
+- `.openspec-kit/standards/documentation.md` owns the instruction-writing
+  requirements and links to `.openspec-kit/templates/agent-instruction.md`.
+  That small authoring skeleton guides maintainers; it adds no runtime layer.
+  Prove its navigation and single ownership by source inspection.
 - `.openspec-kit/config/agent-actions/facts.yaml` owns each fact and its reusable
   presentation; the owner-readable fact reference is generated from it.
 - `.openspec-kit/docs/agent-action-runtime.md` owns the chronological owner and
@@ -342,7 +392,10 @@ retry/recovery, and supported-client placement. Superseded runtime guidance and
 duplicate procedure text must be removed or explicitly historical. Owners must
 be able to follow the interaction without implementation code; maintainers must
 be able to locate each source of truth without creating a second one. Tasks
-21.2–21.4 and 21.11–21.14 deliver and verify this plan.
+22.1–22.8 deliver and verify this correction. Other wrappers receive only
+directly necessary intent/routing repairs; their full structural rewrite waits
+for each CLI migration. Inspect both complete generated instructions and the
+real journey, not just source fragments or expected strings.
 
 ## Historical design chronology
 

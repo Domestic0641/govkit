@@ -1,5 +1,13 @@
 # Plan Review
 
+## Current correction — 2026-09-22
+
+The approved INSTRUCTION-22 correction supersedes the affected instruction,
+rendering, and proof claims in the historical stable reviews below. Its
+authority and disposition are in `findings.md`; because execution has already
+begun, the current Update evidence and Plan Review result belong in
+`evidence.md`. The earlier records and checkpoint identities remain intact.
+
 ## PR-S1 correction return — 2026-09-19
 
 The previously stable result below is superseded for the current plan because

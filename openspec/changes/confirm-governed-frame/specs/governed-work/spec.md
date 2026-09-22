@@ -73,8 +73,16 @@ NOT require a second classifier, mandatory message labels, or submissions for
 ordinary questions and accepted operations. Existing capability contracts,
 permission and safety SHALL remain applicable. Contract-changing work SHALL
 continue through Governance. The CLI SHALL validate submitted frame decisions,
-not interpret owner intent. Existing consumers SHALL retain their safeguards;
-this change SHALL NOT require a broad migration of their category vocabulary.
+not interpret owner intent. Governance, managed entry, routing, submission
+instructions, and directly affected review consumers SHALL agree on contextual
+interpretation without a mandatory message-label step. Existing safeguards
+remain; unrelated wrapper rewrites and a broad category migration are excluded.
+Eligible feedback and direction about a reviewed plan or completed delivery
+SHALL enter the owning Review Stage 2 for disposition. Feedback SHALL grant no
+new correction authority, but an existing qualified grant MAY cover the exact
+correction. Direction SHALL NOT bypass disposition or retained gates. A simple
+explanatory question MAY remain read-only in its current context without
+correction disposition.
 
 #### Scenario: Current request is an operation
 - **WHEN** the agent determines that the request uses an accepted capability without changing its contract
@@ -147,9 +155,9 @@ Governance SHALL remain the canonical owner of frame, authority, routing,
 continuation, stop, declaration, and footer semantics. The managed root kernel
 and affected skills SHALL state only the local trigger, invocation duty, and
 action-specific consequences needed to use the certified frame and renderer.
-Question/Feedback/Direction, current operating modes, lifecycle ownership, and
-independent review SHALL remain compatible until separately reviewed changes
-replace them.
+The authority implications of questions, feedback, and direction, operating
+modes, lifecycle ownership, and independent review SHALL remain intact. This
+compatibility SHALL NOT require a separate message-label step.
 
 #### Scenario: Supported agent prepares its final response
 - **WHEN** the selected workflow reaches a control-return point on the supported path
@@ -162,6 +170,21 @@ replace them.
 #### Scenario: Non-pilot workflow is entered
 - **WHEN** an existing lifecycle action runs outside the supported frame-confirmation integration
 - **THEN** its accepted direct-entry and exact admission behavior remains available and no new persisted-frame prerequisite is imposed
+
+### Requirement: Shared instruction authoring has one documentation owner
+
+The documentation standard SHALL own the Procedure / Facts / Rules writing
+requirements and link to a small shared Markdown skeleton. The skeleton SHALL
+be an authoring aid, not another runtime interpretation layer or template
+engine. Static skills SHALL identify required inputs and their authoritative
+sources under Facts; generated CLI instructions SHALL supply actual
+observations. Other wrappers SHALL adopt the structure when each migrates into
+the CLI; this correction SHALL NOT require a general wrapper rewrite or change
+roadmap sequencing.
+
+#### Scenario: Author prepares a static or generated instruction
+- **WHEN** a maintainer follows the documentation standard and its linked skeleton
+- **THEN** the instruction has one clear procedure, facts or source references appropriate to its form, and only the shared rules needed for the judgment
 
 ## MODIFIED Requirements
 
@@ -351,12 +374,17 @@ wrapper, or authorize mutation.
 
 ### Requirement: Owner input uses Question, Feedback, and Direction
 
-Governed handling SHALL interpret Question, Feedback, and Direction for their
-authority implications separately from classifying requested action as
-BUILD/CHANGE or OPERATE. The frame CLI SHALL NOT require a second
-Question/Feedback/Direction field or classifier. Questions and Feedback SHALL
-grant no mutation authority by themselves; Direction SHALL affect authority
-only after qualification.
+Governed handling SHALL determine what the owner requests, the current
+lifecycle context, and any change to permission or constraints together, without
+a mandatory Question/Feedback/Direction label step or submission field.
+Questions and feedback SHALL grant no new mutation authority; direction SHALL
+carry only its qualified effect. Preserve mixed requests, pauses, revocations,
+conditions, and exclusions. Distinguish BUILD/CHANGE from accepted OPERATE and
+no-action input without turning those distinctions into a second message router.
+Eligible input about a reviewed plan or delivery SHALL enter its owning Review
+Stage 2 for disposition; a simple explanation MAY remain read-only. Previously
+qualified exact correction authority SHALL remain available unless narrowed,
+revoked, or otherwise inapplicable.
 
 #### Scenario: Feedback concerns a development contract
 - **WHEN** owner Feedback proposes a BUILD/CHANGE correction without authorizing implementation
@@ -372,7 +400,7 @@ only after qualification.
 
 #### Scenario: Related feedback stays in the active frame
 - **WHEN** an owner supplies a comment, Feedback, or proposed Direction about the active workflow and the complete visible frame remains reliable
-- **THEN** the current workflow assesses it without rereading full Governance and loads Governance only if assessment exposes a requalification trigger
+- **THEN** the current workflow preserves the input and routes eligible reviewed-plan or delivery input to its owning Review Stage 2, without rereading full Governance unless assessment exposes a requalification trigger
 
 #### Scenario: Direction names a clear correction
 - **WHEN** an owner directs a correction whose result and consequences are clear

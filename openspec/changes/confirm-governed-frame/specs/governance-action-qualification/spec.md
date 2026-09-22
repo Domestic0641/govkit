@@ -4,12 +4,17 @@
 
 Each selected fact SHALL declare one reusable presentation contract alongside
 its definition, including an owner-readable label, decision purpose or
-limitation, and a registered finite presenter. Actions MAY select, order, and
-group facts but SHALL NOT maintain an alternate action-specific rendering that
+limitation, and a registered finite presenter. Actions MAY select facts; their
+Markdown sources MAY place and group them.
+Actions SHALL NOT maintain an alternate rendering that
 changes, omits, or relabels their declared meaning. Presentation SHALL preserve
 meaningful values, provenance, absence/unavailable/conflict/failure
 distinctions, multiline content, definition/freshness identity, and Git
 porcelain columns. Small scalar, table, and multiline presenters MAY be shared.
+Rendering SHALL
+actually dispatch the declared presenter in both stages. Unchanged values SHALL
+appear once; changed values SHALL show before/after. Exact multiline content
+SHALL remain readable rather than hidden inside escaped JSON strings.
 
 #### Scenario: One fact is used by several consumers
 - **WHEN** Stage 1, Stage 2, and the disposable alternate action select the same observation
@@ -18,6 +23,14 @@ porcelain columns. Small scalar, table, and multiline presenters MAY be shared.
 #### Scenario: Successful fact has failure policy metadata
 - **WHEN** a fact succeeds but its definition also declares how failure would be handled
 - **THEN** the presentation reports the successful value and does not mislabel it as failed
+
+#### Scenario: Declared presenter is changed
+- **WHEN** a supported presenter selection changes for a suitable fact
+- **THEN** actual rendered output uses that presenter rather than returning identical generic JSON for every selection
+
+#### Scenario: Multiline and Git evidence is rendered
+- **WHEN** either stage renders multiline frame evidence or Git porcelain with meaningful leading spaces
+- **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
 
 ### Requirement: Presentation participates in request identity
 
@@ -144,6 +157,24 @@ contract remains applicable.
 - **WHEN** a consumer selection names a missing or inapplicable fact
 - **THEN** validation fails without falling through to another consumer or supplier
 
+### Requirement: Selected target facts invoke only required source operations
+
+The fact runtime SHALL map selected target fact identities to their required
+finite raw source operations, invoke only those operations, invoke each
+required operation at most once, and share one raw result among selected facts
+that require it. Each fact SHALL retain its own projection, validation,
+provenance, freshness, applicability, and typed failure contract. The mapping
+SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
+generic cache, or a dataflow engine.
+
+#### Scenario: Unneeded target source is not invoked
+- **WHEN** selected facts require OpenSpec Status but require neither Preflight nor Apply
+- **THEN** Status runs at most once and Preflight and Apply are not invoked
+
+#### Scenario: Several facts share one source
+- **WHEN** several selected facts require the same raw source operation
+- **THEN** that operation runs once and each fact independently projects and validates its observation
+
 ## REMOVED Requirements
 
 ### Requirement: Qualification begins from an explicit operation request
@@ -177,23 +208,3 @@ contract remains applicable.
 ### Requirement: Later shadow qualification has a bounded evidence contract
 **Reason**: Shadow evaluation of the advisory Plan Review pilot is outside the confirmed-frame outcome and the pilot is being retired.
 **Migration**: Remove pilot shadow-evaluation commitments; use the real governed sequence and focused consumer checks defined by this change.
-
-## ADDED Requirements
-
-### Requirement: Selected target facts invoke only required source operations
-
-The fact runtime SHALL map selected target fact identities to their required
-finite raw source operations, invoke only those operations, invoke each
-required operation at most once, and share one raw result among selected facts
-that require it. Each fact SHALL retain its own projection, validation,
-provenance, freshness, applicability, and typed failure contract. The mapping
-SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
-generic cache, or a dataflow engine.
-
-#### Scenario: Unneeded target source is not invoked
-- **WHEN** selected facts require OpenSpec Status but require neither Preflight nor Apply
-- **THEN** Status runs at most once and Preflight and Apply are not invoked
-
-#### Scenario: Several facts share one source
-- **WHEN** several selected facts require the same raw source operation
-- **THEN** that operation runs once and each fact independently projects and validates its observation
