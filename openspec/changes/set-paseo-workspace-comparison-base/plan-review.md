@@ -418,3 +418,68 @@ adopted improvement. Earlier reviewed/published commits are relied upon and
 must remain reachable. Use one linked update successor, not amendment of the
 execution checkpoint. The unresolved technical constraint is a Review input,
 not an Update-owned investigation or a request to reconfirm approved scope.
+
+## Automatic Plan Review return: existing-branch mechanism unresolved
+
+Entry is automatic from the owner-authorized Change Update. Frozen correction:
+`92654f52ef0513d6c5531ac7fdb3ca02c539dfc3`, tree
+`296d54bc60124042a4ed0f1d1cfa1a212f57c06c`, direct successor of
+`c67bdd7d846a6a348bf0c3ed5c87e93fd3a2842e`. The prior independent plan baseline
+is `dbd9c9949059434cabf78226383b8cb4f39f40dc` with its stable result in
+`1a7e8ee1`; that result does not establish stability of this changed contract.
+The seven-path correction packet is in planning-handoff.md. Review changes only
+this record and preserves the frozen correction in a linked update successor.
+
+### Complete-plan readiness result
+
+Fresh ordinary OpenSpec 1.8.0 preflight passed at the frozen correction: healthy
+Doctor, exact branch, registered non-primary worktree and clean HEAD. The current
+Paseo session remains in workspace `wks_7445f24e63ad0460`, with actual startup
+placement and PASEO_AGENT_CWD already independently corroborated at entry.
+Status selects the same four complete repo-local artifacts. Apply reports ready,
+12 tasks, two complete and ten pending. Proposal contains one Evidence and
+Acceptance Plan with stable Automated Evidence 1-4 and Human Acceptance 1 labels;
+design contains one Documentation Plan. New documentation and proof obligations
+map to the task ledger, and no acceptance/review lifecycle action is a task.
+
+Review directly compared the full placement and provisioning delta bodies to
+the accepted owners. All four placement and nine provisioning scenarios remain;
+their authorized session/creation changes are explicit. Totals are six and
+fourteen. The two additions collide with no accepted title; rename plus modify
+preserves the provisioning owner. Structured Show and strict validation agree.
+skip_specs remains absent. Link/whitespace checks pass. The retained evidence
+is bounded to prior tested behavior; wrong-base existing-branch refusal is no
+longer proof of the required creation outcome. No implementation or accepted
+spec changed during Update. Local state and packet scope show no inseparable
+concurrent overlap.
+
+Readiness result: **blocked on the existing-branch comparison mechanism**.
+Artifact completeness and CLI Apply readiness are structural facts. Design
+explicitly lacks a method satisfying a required supported creation route, so
+planning cannot treat the gap as a deferrable implementation question or declare
+stability. The owner requires preserving this uncertainty rather than removing
+existing-branch support. Stage 1 rigor/mode selection and reviewer dispatch are
+not entered while this readiness condition fails; no new isolated review or
+substantive passing result is claimed.
+
+The preserved constraint is precise: installed Paseo 0.8.0 checkout-branch rejects
+`--base` and records the checked-out branch as base. Branch-off creates a new
+branch and cannot safely substitute for the existing branch. Existing workspace
+metadata repair and Paseo source changes remain outside approved scope. This
+review does not claim exhaustive impossibility of every compliant mechanism.
+The user supplied the constraint and asked to preserve it; this run performs
+no new compatibility experiment and invents no resolution.
+
+Next eligible action: Plan Review qualification of a compliant creation-time
+mechanism for existing branches, followed by a qualified Change Update packet
+and return to Plan Review if design realization changes. The four corrections
+are already approved and must not be submitted for the same approval again.
+Until a mechanism is qualified, execution stays suspended. No acceptance,
+completion or workspace repair is authorized by this result.
+
+The owner-facing result was rewritten from a generic review failure to the
+concrete distinction: corrections are recorded, but existing-branch comparison
+setup remains unresolved. Exact checkpoint, route, uncertainty and authority
+conditions were retained after the rewrite attempt. This record is the durable
+review return; the final outgoing successor is published and independently
+verified under the owner's explicit instruction before its handoff is issued.
