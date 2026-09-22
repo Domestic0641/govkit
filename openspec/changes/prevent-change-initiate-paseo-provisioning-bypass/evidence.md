@@ -183,3 +183,11 @@ claim that acceptance.
 ## Bounded Change Review return
 
 **Result: corrected delivery is acceptance-ready.** Review rechecked the six accepted findings against the corrected source, tests, guidance, plan, and evidence mapping. The affected focused suite passed 13 tests with one Windows-only skip; strict OpenSpec validation and `git diff --check` passed. Previously recorded installed source provisioning and whole-response positive/negative observations remain supported within their tested conditions because their source architecture and packet behavior did not change. Human Acceptance 1 remains pending.
+
+## Human Acceptance 1 — accepted
+
+**Result: accepted by the owner.**
+
+The owner completed the Paseo iOS canary journey and explicitly replied `Accepted`. The complete continuation was copied as one response, pasted once into a fresh agent in workspace `change/ha-change-initiate-session-canary`, and required no Git repair or selective multi-paragraph copying. The destination returned `ready-for-scaffold`, created the scaffold once, passed ordinary preflight, and materially preserved the advisory packet in the canary plan.
+
+Local verification confirmed canary checkpoint `6e249f750f1e5460ffd5d1e67f2e38917caf2b3c`, its planning artifacts, stable Plan Review, and its base relationship to corrected reviewed delivery `83a24e7b3529dffc1c6c55529cb0f324963aa17a`. This acceptance is bounded to that observed iOS/Paseo journey and does not authorize completion, publication, integration, archive, or cleanup of either change.
