@@ -269,7 +269,11 @@ registered worktree through Operations' generic Git placement rule. Refuse the
 primary checkout and any missing, wrong, or ambiguous placement. Paseo may
 provision the exact workspace through the
 [harness adapter](standards/harness-workspaces.md#paseo-workspace-provisioning),
-but daemon, provider, model, and client state do not govern mutation.
+but daemon, provider, model, and client state do not govern mutation. When the
+current agent is Paseo-bound, its actual startup cwd and `PASEO_AGENT_CWD` must
+also identify that workspace; a command-specific cwd is not session placement.
+Provision or reuse the exact workspace and return an owner-started handoff when
+that check fails. Native operation remains independent of Paseo.
 
 After exact skill qualification and before state-changing work, emit this
 declaration. For a prompt-driven direct mutation, emit it after repository

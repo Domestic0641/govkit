@@ -98,8 +98,10 @@ not load it merely because it is listed.
 ## Authority gate and declaration
 
 The presiding reviewer requires Operations' exact generic Git placement for
-the delivered checkpoint. Internal isolated Stage 1 creates no Paseo
-workspace, and Change Review never launches a replacement agent.
+the delivered checkpoint. A Paseo-bound presiding agent also requires Harness
+Workspaces' actual-session check; provision or reuse the exact workspace and
+return an owner-started handoff when needed. Internal isolated Stage 1 remains
+checkout-free, and Change Review never launches or monitors a replacement.
 
 Pass only for one complete delivered result with trustworthy target, scope
 packet, evidence dependencies, records, overlap, and checkpoint. Review has no

@@ -63,8 +63,11 @@ not load it merely because it is listed.
 
 ## Authority gate
 
-Require Operations' exact generic Git placement. Ordinary completion retains
-the Paseo workspace and worktree. Only later exact owner Direction may enter
+Require Operations' exact generic Git placement. For a Paseo-bound presiding
+agent, also require Harness Workspaces' actual-session check; provision or
+reuse the exact workspace and return an owner-started handoff when needed.
+Ordinary completion retains the Paseo workspace and worktree. Only later exact
+owner Direction may enter
 the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-later-archive).
 
 - **Entry:** One active change is requested for completion.

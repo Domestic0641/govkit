@@ -43,7 +43,12 @@ try {
     process.exitCode = result.status === 'ready-for-scaffold' ? 0 : 1;
   } else {
   creationState = inspectPaseoCreationState({ repositoryRoot: repository, change, branch, checkpoint });
-  const args = creationState.defaultRef ? workspaceCreateArgs({ repository, branch, baseRef: creationState.defaultRef, slug, title }) : null;
+  if (creationState.branchCheckpoint && creationState.branchCheckpoint !== checkpoint) throw new Error(`Canonical branch checkpoint mismatch: expected ${checkpoint}, found ${creationState.branchCheckpoint}`);
+  const initialWorktrees = inspectRegisteredWorktrees(repository);
+  const branchTrees = initialWorktrees.filter(item => item.branch === branch);
+  if (branchTrees.length > 1) throw new Error('Canonical branch worktree is ambiguous');
+  const route = !creationState.branchCheckpoint ? 'branch-off' : branchTrees.length === 0 ? 'checkout-branch' : 'attach';
+  const args = workspaceCreateArgs({ route, repository, checkout: branchTrees[0]?.cwd, branch, baseRef: creationState.defaultRef, slug, title });
   const readState = async () => {
     const listed = run(['workspace', 'ls', '--json']);
     if (listed.status !== 0) throw new Error(listed.error ?? listed.stderr?.trim() ?? 'Paseo workspace inventory failed');
@@ -51,16 +56,27 @@ try {
     const worktrees = inspectRegisteredWorktrees(repository);
     const freshCreationState = inspectPaseoCreationState({ repositoryRoot: repository, change, branch, checkpoint });
     const branchTree = worktrees.find(item => item.branch === branch);
-    const comparison = branchTree ? inspectPaseoComparison(branchTree.cwd) : null;
+    const comparison = route === 'branch-off' && branchTree ? inspectPaseoComparison(branchTree.cwd) : null;
     return { inventory, worktrees, ...freshCreationState, comparison };
   };
   const before = await readState();
+  const exactWorkspaceExists = branchTrees[0] && before.inventory.some(item => resolve(item.cwd).toLowerCase() === resolve(branchTrees[0].cwd).toLowerCase());
+  if (route === 'attach' && !exactWorkspaceExists) {
+    const attachedCheckout = inspectGitCheckout(branchTrees[0].cwd);
+    if (!attachedCheckout || attachedCheckout.branch !== branch || attachedCheckout.checkpoint !== checkpoint) throw new Error('Existing checkout identity is not exact');
+    if (attachedCheckout.dirty || attachedCheckout.activeOperation) throw new Error('Existing checkout is not clean and idle');
+    if (resolve(attachedCheckout.root) === resolve(attachedCheckout.repositoryRoot)) throw new Error('Primary checkout attachment is refused');
+  }
   const checkout = inspectGitCheckout(repository);
-  const request = { repositoryRoot: checkout?.repositoryRoot ?? repository, branch, checkpoint, title, slug, isolation: 'worktree', baseRef: creationState.defaultRef, baseName: creationState.defaultBranch };
+  // The public workspace inventory's isolation is derived from Git worktree kind,
+  // not Paseo ownership. Retain topology for attachment verification; absent an
+  // independently supported ownership observation, never report attachment ready.
+  const attachmentBaseline = route === 'attach' ? before.worktrees.map(item => [item.cwd, item.branch, item.checkpoint]).sort((a, b) => a[0].localeCompare(b[0])) : null;
+  const request = { repositoryRoot: checkout?.repositoryRoot ?? repository, branch, checkpoint, title, slug, route, baseRef: creationState.defaultRef, baseName: creationState.defaultBranch, attachmentBaseline };
   const manualCommand = launcher.executable && args ? renderManualCommand({ launcher, args }) : null;
   const result = apply && launcher.executable
     ? await provisionWorkspace({ readState, create: async () => {
-      if (!args) throw new Error('Qualified local default ref is unavailable');
+      if (route === 'branch-off' && !creationState.defaultRef) throw new Error('Qualified local default ref is unavailable');
       const created = run(args);
       if (created.status !== 0) {
         const error = new Error(created.error?.message ?? (created.stderr?.trim() || 'Paseo workspace create failed'));
@@ -70,7 +86,7 @@ try {
       try { return JSON.parse(created.stdout); } catch { throw new Error('Paseo workspace create returned malformed JSON'); }
     }, request })
     : { ...((await import('../lib/governed-workspace.mjs')).reconcileProvisioning({ ...before, ...request })), createAttempts: 0 };
-  process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', branch, checkpoint, title, slug, creationState, launcher, manual: { command: manualCommand, eligible: result.manualEligible === true }, result, expectedPostconditions: { branch, checkpoint, title, baseRef: creationState.defaultRef, baseName: creationState.defaultBranch } }, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', branch, checkpoint, title, slug, route, creationState, launcher, manual: { command: manualCommand, eligible: result.manualEligible === true }, result, expectedPostconditions: { branch, checkpoint, title, comparison: route === 'branch-off' ? { baseRef: creationState.defaultRef, baseName: creationState.defaultBranch } : { required: false, limitation: 'Paseo comparison may omit committed changes; inspect exact history with Git.' } } }, null, 2)}\n`);
   }
 } catch (error) {
   process.stderr.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', error: error.message, branch, checkpoint, creationState }, null, 2)}\n`);

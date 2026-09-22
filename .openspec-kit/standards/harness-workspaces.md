@@ -12,16 +12,17 @@ user-visible Paseo title is `default`; the title never changes Git branch
 identity. Each governed change uses the canonical branch
 `change/<change-name>` and the exact workspace title `change/<change-name>`.
 
-Before provisioning, Operations must establish the repository, qualified local
-default branch, exact checkpoint, registered worktrees, and absence of a
-conflicting checkout. Reuse an exact existing workspace and worktree without a
-new comparison-base check. For new creation, require the canonical branch,
-target workspace, and target path to be absent and the qualified local default
-ref to resolve to the checkpoint. An existing branch without an exact reusable
-workspace is ineligible. Preserve it and stop without calling create; never
-accept a suffixed replacement identity.
+Before provisioning, Operations must establish the repository, exact canonical
+branch/checkpoint facts, registered worktrees, and absence of conflicting
+occupancy. Reuse an exact existing workspace without a comparison-base gate.
+When the branch is absent, also require the target path to be absent and the
+qualified local default ref to equal the checkpoint. When the branch exists at
+the checkpoint and is unoccupied, create a checkout-branch workspace without a
+base argument. When it occupies one exact clean registered non-primary checkout,
+attach a local workspace to that directory. Preserve its history and ownership;
+never delete or recreate it, accept a suffix, or repair comparison metadata.
 
-When the exact workspace is absent, invoke Paseo's public interface once:
+For an absent branch, invoke Paseo's public interface once:
 
 ```sh
 paseo workspace create --json \
@@ -32,6 +33,13 @@ paseo workspace create --json \
   --worktree-slug <change-name> \
   --title change/<change-name>
 ```
+
+For an existing unoccupied branch, use the same repository, slug, and title
+with `--mode checkout-branch --branch change/<change-name>` and no `--base`.
+For one qualified existing checkout, use `--isolation local --path <checkout>`
+and the exact title. Existing-branch success requires exact identity and
+checkpoint, but comparison metadata may be inaccurate or unavailable; report
+that limitation and use Git for exact history and diffs.
 
 Resolve a non-empty absolute `PASEO_CLI` first; otherwise resolve `paseo` on
 `PATH`. Invoke Windows `.cmd` launchers through the native command processor
@@ -50,17 +58,21 @@ session never substitutes direct
 transition. Its provisioning result is terminal and becomes either the exact
 owner continuation, one eligible manual command, or a stop.
 
-In the fresh destination session, invoke the helper with `--verify-session` to require exact generic Git placement and canonical `PASEO_AGENT_CWD` equality with the current governed worktree. This mode makes no Paseo CLI or daemon call before Change
-Initiate may create the OpenSpec scaffold. This initiation-specific gate does
-not change generic placement for an existing scaffold or any later lifecycle
-phase.
+At every lifecycle mutation boundary, a Paseo-bound presiding agent invokes the
+helper with `--verify-session`. Its actual startup cwd and canonical
+`PASEO_AGENT_CWD` must equal the exact governed worktree in addition to generic
+Git placement. A command-specific cwd is insufficient. This read-only check
+makes no Paseo CLI or daemon call. If the workspace is absent, provision or
+reuse it and return an owner-started destination handoff; never launch or wait
+for a replacement agent. Native operation remains independent of Paseo.
 
 After the one create call, reconcile inventory and registered Git worktrees
 read-only for at most 120 seconds. Success requires one workspace whose
-worktree has the canonical branch and checkpoint, plus read-only observation
-of the qualified default's display name and exact local ref in Paseo metadata.
-Malformed, redirected, unsupported, or mismatching metadata makes creation
-unsuccessful without repair or cleanup. A failure or timeout may have succeeded
+worktree has the canonical branch and checkpoint. New-branch branch-off also
+requires read-only observation of the qualified default's display name and
+exact local ref in Paseo metadata; existing-branch checkout and attachment do
+not. Malformed, redirected, unsupported, or mismatching required metadata makes
+new-branch creation unsuccessful without repair or cleanup. A failure or timeout may have succeeded
 remotely, so it is `unresolved`, never an instruction to retry.
 
 If automation made no create call and a fresh precheck still proves the branch,
@@ -72,8 +84,9 @@ attempt, return the command only as recovery context and keep it ineligible
 until later facts clear the ambiguity and still prove absence. Never fabricate
 a command when the launcher or supported syntax cannot be established.
 
-The manual command uses the same `branch-off`, `--base`, and `--new-branch`
-contract and receives the same postcondition verification. Provisioning ends
+The manual command uses the selected route's exact public syntax and receives
+the same route-specific postcondition verification. Existing-branch commands
+omit base selection; attachment targets the qualified checkout. Provisioning ends
 after postcondition verification. Tell the owner to open the
 exact workspace and manually start Codex or Pi there. Do not start, resume,
 configure, wait for, or monitor a replacement agent.

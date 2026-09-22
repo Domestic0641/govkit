@@ -33,6 +33,15 @@ test('branch-off command binds repository, base, new branch, slug and title', ()
   ]);
 });
 
+test('existing-branch commands omit comparison arguments for checkout and attachment', () => {
+  assert.deepEqual(workspaceCreateArgs({ route: 'checkout-branch', repository: '/repo', branch: 'change/x', slug: 'x', title: 'change/x' }), [
+    'workspace', 'create', '--json', '--path', '/repo', '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', 'change/x', '--worktree-slug', 'x', '--title', 'change/x',
+  ]);
+  assert.deepEqual(workspaceCreateArgs({ route: 'attach', checkout: '/repo/existing', branch: 'change/x', title: 'change/x' }), [
+    'workspace', 'create', '--json', '--isolation', 'local', '--path', '/repo/existing', '--title', 'change/x',
+  ]);
+});
+
 test('manual commands are exact on Linux and Windows', () => {
   const args = workspaceCreateArgs({ repository: '/repo with space', branch: 'change/x', baseRef: 'refs/heads/default', slug: 'x', title: 'change/x' });
   assert.match(renderManualCommand({ launcher: { executable: '/usr/bin/paseo', invocation: 'direct' }, args, platform: 'linux' }), /^'\/usr\/bin\/paseo' 'workspace'/u);
@@ -68,15 +77,20 @@ test('generic placement refuses primary, wrong and ambiguous worktrees but ignor
   );
 });
 
-test('provisioning reuses exact state and refuses an existing branch without a workspace', () => {
+test('provisioning reuses exact state and admits qualified existing-branch routes', () => {
   const inventory = [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x', isolation: 'worktree' }];
   const worktrees = [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }];
   const request = { inventory, worktrees, branch: 'change/x', checkpoint: 'abc', title: 'change/x' };
   assert.equal(reconcileProvisioning(request).status, 'ready');
   assert.equal(reconcileProvisioning({ ...request, title: 'change/y' }).reason, 'title-mismatch');
-  assert.equal(reconcileProvisioning({ ...request, isolation: 'local' }).reason, 'isolation-mismatch');
+  const attachmentBaseline = [['/repo/w', 'change/x', 'abc']];
+  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline }).reason, 'attachment-ownership-unproved');
+  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline, attachmentOwnership: false }).status, 'ready');
+  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline, attachmentOwnership: true }).reason, 'attachment-ownership-unproved');
+  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline: [] }).reason, 'attachment-topology-changed');
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', attempted: false }).manualEligible, true);
-  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', branchCheckpoint: 'abc', defaultCheckpoint: 'abc', attempted: false }).reason, 'existing-branch-without-reusable-workspace');
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', branchCheckpoint: 'abc', route: 'checkout-branch', attempted: false }).status, 'absent');
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [{ cwd: '/repo/existing', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc', branchCheckpoint: 'abc', route: 'attach', attempted: false }).status, 'absent');
   assert.equal(reconcileProvisioning({ inventory: [{ workspaceId: 'old', cwd: '/repo/old', title: 'change/x' }], worktrees: [], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', title: 'change/x', attempted: false }).reason, 'target-workspace-occupied');
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [{ cwd: '/managed/x', branch: 'change/other', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', title: 'change/x', slug: 'x', attempted: false }).reason, 'target-path-occupied');
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: true }).manualEligible, false);
@@ -212,13 +226,51 @@ test('new creation requires the exact comparison while legacy reuse does not', (
   assert.equal(reconcileProvisioning(request).status, 'ready');
   assert.equal(reconcileProvisioning({ ...request, attempted: true, comparison: { status: 'observed', baseRefName: 'change/x', baseRef: 'refs/heads/change/x' } }).reason, 'comparison-mismatch');
   assert.equal(reconcileProvisioning({ ...request, attempted: true, comparison: { status: 'unavailable', reason: 'metadata-shape-unsupported' } }).reason, 'metadata-shape-unsupported');
+  assert.equal(reconcileProvisioning({ ...request, route: 'checkout-branch', attempted: true, comparison: { status: 'unavailable', reason: 'metadata-unreadable' } }).status, 'ready');
+});
+
+test('exact handoff push and fetch preserve the referenced checkpoint under a later remote tip', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-handoff-'));
+  const remote = join(directory, 'remote.git');
+  const sender = join(directory, 'sender');
+  const receiver = join(directory, 'receiver');
+  try {
+    execFileSync('git', ['init', '--bare', remote]);
+    execFileSync('git', ['init', '-b', 'main', sender]);
+    execFileSync('git', ['-C', sender, 'config', 'user.email', 'test@example.invalid']);
+    execFileSync('git', ['-C', sender, 'config', 'user.name', 'OSGK Test']);
+    writeFileSync(join(sender, 'f.txt'), 'base\n');
+    execFileSync('git', ['-C', sender, 'add', 'f.txt']);
+    execFileSync('git', ['-C', sender, 'commit', '-m', 'base']);
+    execFileSync('git', ['-C', sender, 'switch', '-c', 'change/x']);
+    writeFileSync(join(sender, 'f.txt'), 'change\n');
+    execFileSync('git', ['-C', sender, 'commit', '-am', 'change']);
+    const checkpoint = execFileSync('git', ['-C', sender, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    execFileSync('git', ['-C', sender, 'remote', 'add', 'origin', remote]);
+    execFileSync('git', ['-C', sender, 'push', 'origin', `${checkpoint}:refs/heads/change/x`]);
+    const remoteTip = execFileSync('git', ['-C', sender, 'ls-remote', '--heads', 'origin', 'refs/heads/change/x'], { encoding: 'utf8' }).split(/\s/u)[0];
+    assert.equal(remoteTip, checkpoint);
+    execFileSync('git', ['clone', '--no-checkout', remote, receiver]);
+    execFileSync('git', ['-C', receiver, 'fetch', 'origin', 'refs/heads/change/x:refs/remotes/origin/change/x']);
+    execFileSync('git', ['-C', receiver, 'cat-file', '-e', `${checkpoint}^{commit}`]);
+    execFileSync('git', ['-C', receiver, 'merge-base', '--is-ancestor', checkpoint, 'refs/remotes/origin/change/x']);
+    writeFileSync(join(sender, 'f.txt'), 'descendant\n');
+    execFileSync('git', ['-C', sender, 'commit', '-am', 'descendant']);
+    execFileSync('git', ['-C', sender, 'push', 'origin', 'HEAD:refs/heads/change/x']);
+    execFileSync('git', ['-C', receiver, 'fetch', 'origin', 'refs/heads/change/x:refs/remotes/origin/change/x']);
+    execFileSync('git', ['-C', receiver, 'merge-base', '--is-ancestor', checkpoint, 'refs/remotes/origin/change/x']);
+    assert.notEqual(execFileSync('git', ['-C', receiver, 'rev-parse', 'refs/remotes/origin/change/x'], { encoding: 'utf8' }).trim(), checkpoint);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('helper leaves the branch absent and delegates branch-off creation to Paseo', () => {
   const directory = mkdtempSync(join(tmpdir(), 'osgk-paseo-transition-'));
   const repository = join(directory, 'repository');
   const workspace = join(directory, 'workspace');
-  const launcher = join(directory, 'paseo');
+  const launcherScript = join(directory, 'paseo.mjs');
+  const launcher = process.platform === 'win32' ? join(directory, 'paseo.cmd') : join(directory, 'paseo');
   const attempts = join(directory, 'attempts');
   try {
     execFileSync('git', ['init', '-b', 'default', repository]);
@@ -228,7 +280,7 @@ test('helper leaves the branch absent and delegates branch-off creation to Paseo
     execFileSync('git', ['-C', repository, 'add', 'README.md']);
     execFileSync('git', ['-C', repository, 'commit', '-m', 'fixture']);
     const checkpoint = execFileSync('git', ['-C', repository, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-    writeFileSync(launcher, `#!/usr/bin/env node
+    writeFileSync(launcherScript, `#!/usr/bin/env node
 import { appendFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
@@ -247,6 +299,9 @@ if (args[1] === 'ls') {
   process.stdout.write(JSON.stringify({ workspaceId: 'w1' }));
 } else process.exit(2);
 `);
+    if (process.platform === 'win32') writeFileSync(launcher, '@echo off\r\nnode "%~dp0paseo.mjs" %*\r\n');
+    else writeFileSync(launcher, `#!/bin/sh\nexec node "${launcherScript}" "$@"\n`);
+    chmodSync(launcherScript, 0o755);
     chmodSync(launcher, 0o755);
     const helper = resolve('.openspec-kit/bin/paseo-workspace.mjs');
     const env = { ...process.env, PASEO_CLI: launcher, TEST_REPOSITORY: repository, TEST_WORKSPACE: workspace, TEST_ATTEMPTS: attempts };
@@ -262,7 +317,7 @@ if (args[1] === 'ls') {
     assert.equal(readFileSync(attempts, 'utf8'), 'create\n');
     assert.equal(execFileSync('git', ['-C', repository, 'symbolic-ref', '--short', 'HEAD'], { encoding: 'utf8' }).trim(), originalHead);
     assert.equal(execFileSync('git', ['-C', repository, 'rev-parse', 'change/x'], { encoding: 'utf8' }).trim(), checkpoint);
-    assert.equal(execFileSync('git', ['-C', workspace, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim(), workspace);
+    assert.equal(resolve(execFileSync('git', ['-C', workspace, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()), resolve(workspace));
     assert.equal(execFileSync('git', ['-C', workspace, 'status', '--porcelain'], { encoding: 'utf8' }).trim(), '');
     assert.equal(execFileSync('git', ['-C', repository, 'ls-tree', '-r', '--name-only', 'change/x'], { encoding: 'utf8' }).includes('openspec/changes/x'), false);
     const destination = JSON.parse(execFileSync(process.execPath, baseArgs, { cwd: workspace, encoding: 'utf8', env }));

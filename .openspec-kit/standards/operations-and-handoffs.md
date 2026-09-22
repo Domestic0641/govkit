@@ -596,6 +596,17 @@ history, authentication or push failure, or an unverifiable result. Do not
 force, retry automatically, merge, tag, open a pull request, publish a prompt,
 or update another ref unless separately authorized.
 
+### Receive an exact published checkpoint
+
+Before assessing local branch/checkpoint availability or provisioning a
+workspace, fetch the named canonical remote branch. Verify that the referenced
+commit exists and is contained by the fetched same-named branch. A newer remote
+tip may contain the checkpoint but never substitutes for it. Continue from the
+referenced checkpoint only after this verification, preserving ordinary local
+tip, worktree, dirt, occupancy, and non-force guards. Stop on failed fetch,
+missing or wrong commit, divergent local state, or unverifiable ancestry; do
+not reset, force, recreate from default, or choose another branch identity.
+
 ### Report the handoff
 
 Report:

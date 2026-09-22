@@ -20,8 +20,9 @@ all of those commits even after the temporary branch name is deleted.
 When you ask to initiate a change natively, the agent verifies the repository
 and base, then finds, adopts, or creates `change/<change-name>`. In a
 Paseo-hosted initiation, the source session instead runs the kit's existing
-workspace helper once: it asks Paseo to create the absent branch and workspace
-together from the qualified local default, or reuses one exact workspace, and stops
+workspace helper once: it creates an absent branch/workspace together from the
+qualified local default, checks out an existing branch, attaches to one exact
+existing checkout, or reuses one exact workspace, and stops
 with one complete owner continuation. You open the named workspace and paste
 the whole continuation into a fresh session. That destination independently
 verifies the exact Paseo workspace and ordinary Git placement before creating
@@ -54,7 +55,7 @@ come from their own fields.
 | GitHub | Read access to effective default-branch rules; explicit authority for pushes, pull requests, merges, settings, and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Require pull requests; automatically delete merged head branches |
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
-| Paseo | Use the exact established branch for resumption and let OSGK supply the governed branch, workspace, and qualified local comparison base | Create a new branch and workspace together from the qualified local default; reuse exact existing workspaces unchanged | Qualified `paseo.json` setup/teardown and archive behavior |
+| Paseo | Use the exact established branch for resumption and let OSGK supply the governed branch and workspace | Create a new branch/workspace from the qualified local default; check out or attach existing branches without requiring accurate comparison metadata; reuse exact workspaces unchanged | Qualified `paseo.json` setup/teardown and archive behavior |
 | OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
 
 ### When Paseo manages the workspace
@@ -86,15 +87,17 @@ provisioning operation.
 - OSGK verifies the created workspace's exact branch, checkpoint, comparison
   base, and cleanliness before returning a governed handoff for a fresh
   provider session.
-- For an existing change, it reuses the exact established workspace without
-  repairing or newly gating its comparison base. An existing branch without a
-  reusable workspace is preserved and is not automatically provisioned. An ambiguous create is
+- For an existing change, it reuses the exact workspace, creates a worktree
+  workspace for an unoccupied branch, or attaches a local workspace to one
+  qualified existing checkout. It preserves history and checkout ownership,
+  passes no base argument, and accepts inaccurate comparison data. An ambiguous create is
   reconciled read-only and never retried blindly.
 - When automatic invocation is unavailable before a call, the owner receives
   one exact eligible command. After an unresolved call, the command is
   ineligible until later facts prove absence again.
-- You start Codex or Pi from that handoff. Changing directories in an existing
-  process does not count as placement.
+- You start Codex or Pi from that handoff. At every lifecycle mutation, actual
+  startup cwd and `PASEO_AGENT_CWD` must identify the exact workspace. Changing
+  a command's cwd does not count as placement.
 - OpenSpec archival does not archive Paseo. The completed Paseo workspace and
   backing worktree remain available by default, including when archive-safety
   checks pass.
@@ -106,9 +109,10 @@ provisioning operation.
 
 The owner chooses outcomes and lifecycle decisions. The agent handles these
 workspace steps and reports a specific recovery action if one fails. Newly
-created workspaces compare against the qualified local default, so their
-Changes view can show the complete branch diff and branch-only commits. Legacy
-workspaces are reused as they are; OSGK does not repair their comparison base.
+created new-branch workspaces compare against the qualified local default, so
+their Changes view can show the complete branch diff and branch-only commits.
+Existing-branch workspaces may omit commits from that view; inspect exact
+history with Git. OSGK does not repair their comparison base.
 
 #### Machine-readable provisioning
 
@@ -122,8 +126,9 @@ node .openspec-kit/bin/paseo-workspace.mjs \
 Without `--apply`, the command is read-only and reports exact reuse, absence,
 conflict, the platform launcher, a copyable manual command when constructible,
 and whether that command is currently eligible. With `--apply`, it makes at
-most one public `branch-off` create call and verifies the branch, checkpoint,
-workspace identity, and comparison base read-only.
+most one route-specific public create call. Every route verifies branch,
+checkpoint, and workspace identity; only new-branch `branch-off` verifies the
+comparison base.
 Ordinary OpenSpec preflight independently reports generic Git placement; it
 does not invoke or inspect Paseo.
 

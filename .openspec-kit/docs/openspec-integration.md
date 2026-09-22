@@ -46,9 +46,10 @@ command as an incidental workflow action.
 Bootstrap success qualifies only bootstrap-safe runtime, root, schema,
 template, and unused-name facts. It does not authorize a scaffold. For a
 Paseo-hosted initiation, Change Initiate next uses the existing workspace
-helper to verify the qualified local default and ask Paseo to create the absent
-canonical branch and managed worktree together, without switching the primary
-checkout. It then returns a terminal whole-response continuation. In the
+helper. It creates an absent branch/worktree together from the qualified local
+default, checks out an existing unoccupied branch, or attaches a workspace to
+one qualified existing checkout, without switching the primary checkout. It
+then returns a terminal whole-response continuation. In the
 fresh owner-started destination session, read-only exact Paseo verification and
 generic Git placement must both pass before creation of the standard upstream scaffold, and
 ordinary existing-change preflight must run immediately afterward before any
@@ -65,8 +66,10 @@ registered non-primary worktree holding the canonical change branch at its
 required checkpoint. Missing, wrong, duplicate, primary, or active-operation
 placement stops before OpenSpec mutation. Ordinary dirt is neutral here and is
 handled separately by the lifecycle owner. Paseo environment, daemon,
-provider, model, version, and client facts are not preflight inputs. Optional
-workspace creation and owner handoff belong to
+provider, model, version, and client facts are not preflight inputs, so ordinary
+preflight does not prove actual Paseo session placement. A Paseo-bound agent
+must separately pass Harness Workspaces' startup-cwd and `PASEO_AGENT_CWD`
+check at every mutation boundary. Optional workspace creation and owner handoff belong to
 [Harness workspace provisioning](../standards/harness-workspaces.md#paseo-workspace-provisioning).
 
 The global prerequisite is shared by every repository on the same `PATH`.

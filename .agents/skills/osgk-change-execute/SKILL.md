@@ -74,8 +74,10 @@ not load it merely because it is listed.
 ## Authority gate and declaration
 
 Before setup, implementation, generated effects, or validation, require
-Operations' exact generic Git placement. Execute never provisions or launches
-a replacement agent.
+Operations' exact generic Git placement. For a Paseo-bound agent, also require
+Harness Workspaces' actual-session check. If the exact workspace/session is
+absent, use its qualified provision-or-reuse route and return an owner-started
+handoff. Execute never launches or monitors a replacement agent.
 
 Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths

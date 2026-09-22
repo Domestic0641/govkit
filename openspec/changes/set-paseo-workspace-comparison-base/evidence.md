@@ -383,6 +383,81 @@ the exact outgoing commit is pushed and independently verified under the owner's
 standing handoff instruction. Publication facts are reported in the final handoff
 without a self-referential commit hash or an extra publication-only commit.
 
+## Execute evidence — Option B delivery
+
+Execution started from stable reviewed checkpoint
+`ca3ddad02dd5856c989eb97d99a306deae6e3856` under the owner's 2026-09-22
+`execute` direction. OpenSpec 1.8.0 ordinary preflight, generic Git placement,
+and daemon-independent Paseo session verification passed in the canonical
+Windows worktree. The source implementation now selects new-branch
+`branch-off`, existing unoccupied `checkout-branch`, or qualified existing-
+checkout local attachment. Only branch-off reads and verifies comparison
+metadata. Existing-branch routes omit `--base`, preserve the ref/checkpoint and
+checkout, and disclose that Paseo may omit commits from its comparison.
+
+**Automated Evidence 1 — supported within tested conditions.** The focused
+workspace group passed 21/21 on Windows with Node 24.20.0 and Git
+2.55.0.windows.3. It covers alternate-default branch-off arguments, exact
+route-specific commands, existing-branch success without comparison readback,
+legacy reuse, one-shot reconciliation, default advancement, conflict results,
+native Git preparation, and a real Windows CMD shim with spaced paths. The
+Linux-native execution required by task 2.1 remains unresolved because WSL is
+not installed on this host; no Windows result is relabeled as Linux proof.
+
+**Automated Evidence 2 — supported within tested conditions.** Unit and
+repository-shaped fixtures verify exact identity/checkpoint, branch/history
+preservation, no comparison gate for existing branches, no retry after an
+attempt, read-only `--verify-session`, wrong-session refusal, primary/dirty
+attachment refusal, and native Git operation without Paseo. A read-only call
+through installed Paseo 0.8.0 observed workspace `wks_7445f24e63ad0460` at the
+exact branch and checkpoint and returned `ready`, `reused: true`, and
+`createAttempts: 0` despite ordinary execution dirt. It performed no create,
+repair, retry, cleanup, or metadata write.
+
+**Automated Evidence 3 — partially supported, delivery blocker retained.**
+Installed Windows Paseo 0.8.0 help confirms branch-off with `--base` and
+`--new-branch`, checkout-branch with `--branch`, and local isolation. The live
+Windows Codex session had actual startup cwd and `PASEO_AGENT_CWD` equal to the
+canonical worktree; `--verify-session` passed without a daemon call. Archived
+evidence from `2026-09-21-make-governed-paseo-workspaces-predictable` remains
+applicable only to unchanged provider-placement seams for Windows Pi 0.84.4,
+Linux Pi 0.84.4, Linux Codex, and Windows Codex. It does not prove the newly
+changed checkout/attachment routes. This host has no Linux/WSL environment,
+and the workflow may not launch Pi or a replacement agent. Therefore fresh
+native Linux creation/attachment, fresh owner-started Pi destination checks,
+and live existing-checkout attachment remain unresolved. Task 2.2 stays open.
+
+**Automated Evidence 4 — supported within tested conditions.** A bounded bare-
+remote fixture pushed one exact checkpoint, independently matched the remote
+object ID, fetched the named branch before local availability assessment, and
+proved the referenced checkpoint remained an ancestor after the remote branch
+advanced. Documentation/distribution/publication tests and the focused suite
+passed 28/28 together before the final evidence edit; the executable inventory
+is valid. Strict OpenSpec validation passed and `git diff --check` reported no
+errors. Harness, Operations, Governance, managed `AGENTS.md`, all six lifecycle
+skills, integration guidance, owner Git-lineage guidance, and testing guidance
+were reconciled with the shared and lifecycle deltas.
+
+The same-context rewrite covered every changed durable guidance passage. The
+three routes and all-stage session rule were simplified around operator actions
+and consequences. Exact commands, identifiers, publication authority, native
+independence, checkout-free isolated review, attached-checkout ownership,
+no-provider-launch safeguards, uncertainty, and failure stops were retained.
+No protected-meaning ambiguity arose.
+
+### Owner-started Pi continuation (Windows)
+
+**Classification: supported within observed session conditions for placement; inconclusive for new creation/attachment routes and cross-platform delivery.** In this owner-started Pi 0.85.1 session, Windows 10.0.26100, Node v24.20.0 and Git 2.55.0.windows.3, the process/current startup cwd and `PASEO_AGENT_CWD` both equal `C:\Users\millard1\.paseo\worktrees\2mjvnuxd\set-paseo-workspace-comparison-base`. The exact branch is `change/set-paseo-workspace-comparison-base`; HEAD is reviewed-plan checkpoint `ca3ddad02dd5856c989eb97d99a306deae6e3856`. `node .openspec-kit/bin/paseo-workspace.mjs --change set-paseo-workspace-comparison-base --checkpoint ca3ddad02dd5856c989eb97d99a306deae6e3856 --verify-session` returned `ready-for-scaffold`, `placed-here`, the exact branch/cwd/checkpoint and `dirty: true`. This mode does not call the Paseo daemon. `node .openspec-kit/bin/openspec-preflight.mjs --change set-paseo-workspace-comparison-base` returned ready with OpenSpec 1.8.0, healthy Doctor and exact non-primary Git placement; Apply still reports 10/12. These are observations of this existing worktree, not a newly created disposable checkout/attachment fixture and not evidence that its comparison is correct. Archived provider-placement observations support only their unchanged seams, not the changed routes. No provider was launched, no creation attempted, and no ambiguous state was cleaned or retried.
+
+`wsl --status` reported that Windows Subsystem for Linux is not installed. This Pi session has no native Linux runtime; neither its Windows CMD transport nor a platform mock establishes native Linux launcher/CLI or Linux destination behavior. Native Linux focused tests and live branch-off/checkout/attachment observations, fresh provider checks in newly created fixtures, and live Windows attachment/checkout observations remain unproved. Tasks 2.1 and 2.2 remain unchecked, and there is no execute commit or Change Review handoff. Reconsider only after those reviewed proof obligations can be observed with authorized native runtimes and owner-started destinations; retain the 18 run-owned modified paths meanwhile.
+
+Human Acceptance 1 remains pending. The prepared observation is: open a newly
+created branch-off workspace and confirm the qualified default, full diff, and
+branch-only commits; then open an existing-branch workspace and confirm its
+exact branch/checkpoint and preserved checkout/history while accepting that its
+Paseo comparison may be inaccurate. Execution claims neither UI acceptance nor
+metadata repair.
+
 ## PR-L-01: Linux attachment classification and bounded plan correction
 
 Source: owner-supplied external Plan Review Stage 1 packet against reviewed-plan
@@ -465,3 +540,194 @@ original execution progress pending. Neither is a completed delivery claim.
 Execution may resume only after qualifying the corrected checkpoint and
 remediating the helper/tests/guidance under the existing Execute authority;
 no push, new fixture attempt or provider launch occurred in this review.
+
+## Linux execution continuation after PR-L-01
+
+At `78331be5dc7ef85148b78bb18cab710e47ebef47`, fresh OpenSpec 1.8.0
+preflight and read-only Paseo session verification passed in the exact registered
+non-primary Linux worktree. The 18 retained modified paths were execution-owned;
+no checkout or workspace was created, archived or removed in this continuation.
+
+**Automated Evidence 1–2 — supported within focused Linux test conditions,
+not live attachment proof.** `node --test tests/governed-workspace.test.mjs`
+passed 20 tests and skipped the Windows-only CMD case on Linux. The corrected
+attachment check no longer treats Paseo's Git-derived `worktree` display as
+ownership: a matching display with unchanged supplied topology still returns
+`attachment-ownership-unproved` unless independent read-only evidence establishes
+non-Paseo ownership. The focused fixture also checks changed topology and a
+Paseo-owned signal. The helper records pre-attempt topology and returns an
+unresolved result without waiting for a retry when ownership is unknown. These
+are deterministic guard checks, not a successful live attachment or proof that
+the installed public inventory exposes ownership. A caller supplying the
+ownership signal in a unit fixture does not qualify a production ownership
+source.
+
+**Automated Evidence 3 — unresolved.** The installed public `paseo workspace ls
+--json` returns id, cwd, title and a Git-derived isolation display, but no
+ownership field. CLI `workspace create` renders the same limited workspace row.
+No supported independent read-only ownership observation has yet been connected
+to the helper; claiming success from the display or attempting blind archive
+would violate the corrected plan. The earlier vanished Linux fixture remains
+unusable as ownership proof. Fresh native Linux attachment/checkout, native
+Windows route checks and newly created destination Codex/Pi observations remain
+open. No provider was launched and no ambiguous fixture was retried.
+
+**Automated Evidence 4 — bounded check only.** `openspec validate
+set-paseo-workspace-comparison-base --strict` and `git diff --check` passed in
+the dirty execution worktree. The integration runner and clean-checkpoint
+release-bundle check have not been rerun. Tasks 1.2, 2.1 and 2.2 remain open;
+no execute commit, independent Change Review or Human Acceptance 1 is claimed.
+The immediate blocker to claiming attachment delivery is a supported ownership
+observation; cross-platform and destination-session evidence remains separate.
+
+Writing reconciliation: for the owner and reviewer, the initial explanation
+“attachment classification needs proof” was rewritten as “the helper cannot
+claim attachment success from a `worktree` label”; the test result was narrowed
+to focused Linux conditions. Exact task numbers, commands, checkpoint and
+remaining native/provider limitations were retained because they distinguish
+observed behavior from outstanding delivery. No plan meaning was changed.
+
+## Public SDK ownership observation and bounded Plan Review Stage 2
+
+The owner's subsequent Direction identified the supported package-root SDK and
+requested a read-only host check, with no installation, dependency change,
+attachment retry, archive, retained-fixture mutation or metadata edit. This
+entry supersedes the preceding conclusion that no supported ownership
+observation was established. It does not supersede any outstanding attachment,
+platform or destination-session evidence obligation.
+
+### Automated Evidence 3: read-only host feasibility
+
+**Result: supported within this installed Linux environment.** Before the probe,
+the prediction was that the public SDK could connect to the CLI's daemon and
+return a boolean ownership field for this existing active Git workspace. Failed
+connection/listing or absent Git runtime data would leave that claim inconclusive.
+Only `connect()`, `workspaces.list()` and `close()` were invoked; no subscription,
+workspace creation, refresh, archive, provider or configuration mutation was
+requested. The Node process had a 15-second limit and reconnect disabled.
+
+- **SDK identity and resolution:** `@getpaseo/client` version `0.8.0` is already
+  installed as an explicit dependency of `@getpaseo/cli@0.8.0`. Its installed
+  package manifest exports the public root as `./dist/index.js`; its README
+  explicitly identifies the root as supported and `internal/*` as unsupported.
+  Ordinary resolution from the OSGK project returned `MODULE_NOT_FOUND`.
+  For this one-off host probe only, `createRequire(realpathSync(paseoLauncher))`
+  resolved the package name `@getpaseo/client` from the CLI's package context.
+  The launcher was `/home/ubuntu/.hermes/node/bin/paseo`; the resolved export was
+  `/home/ubuntu/.hermes/node/lib/node_modules/@getpaseo/cli/node_modules/@getpaseo/client/dist/index.js`.
+  Dynamic import used that resolved public export, not a deep or internal API.
+  This explicitly disclosed diagnostic resolution is not a proposed production
+  dependency-discovery mechanism.
+- **Daemon identity:** public `paseo daemon status --json` reported reachable
+  daemon `0.8.0`, CLI `0.8.0`, and listen address `127.0.0.1:6767`.
+  The SDK used `ws://127.0.0.1:6767/ws` on Node `v22.22.2`.
+- **List result:** public `createPaseoClient(...).workspaces.list()` succeeded,
+  returning four entries with `hasMore: false`. The selected descriptor's exact
+  id was `wks_2f5aac57288a4e56`, this change's existing active workspace; its
+  status was `running`.
+- **Ownership field:** the descriptor contained `gitRuntime`, and that object
+  contained the boolean `isPaseoOwnedWorktree: true`. This is an observation of
+  an existing Paseo-owned workspace, not a newly attached non-Paseo checkout.
+- **Access boundary:** the probe imported no `@getpaseo/client/internal/*` API,
+  CLI connection helper, private registry, metadata reader or private runtime
+  file. Endpoint/version discovery used the public CLI status command. Installed
+  package manifests, README, type declarations and implementation source were
+  inspected as code evidence; private daemon state files were not opened by the
+  probe. No package was installed and no OSGK dependency or runtime code changed.
+- **Limitations:** one populated Git snapshot proves host feasibility, not fresh
+  snapshot availability for every workspace or `false` on an attached fixture.
+  Installed server `dist/server/server/session.js`,
+  `describeWorkspaceRecordWithGitData`, returns the base descriptor when
+  `peekSnapshot` has no snapshot; `buildWorkspaceGitRuntimePayload` returns no
+  Git payload for non-Git state. Missing `gitRuntime` or an absent/nonboolean
+  ownership field must remain unproved, never default to `false`.
+
+Installed source corroborates the public observation: the SDK root declaration
+returns `WorkspaceDescriptorPayload`; server `workspace-directory.js`
+`listDescriptors()` includes Git data, and `session.js`
+`buildWorkspaceGitRuntimePayload()` copies ownership from the Git snapshot.
+The owner's GitHub/tag inspection remains owner-supplied provenance; this run
+independently inspected the installed 0.8.0 packages rather than claiming a new
+GitHub review. No additional live observation was needed to settle feasibility.
+The 20-pass Linux focused-suite result remains bounded fixture evidence; tasks
+1.2, 2.1 and 2.2 remain unchecked and Human Acceptance 1 remains pending.
+
+### Production consequence: Plan Review Stage 2 assessment
+
+Human entry from the owner's exact Direction, against stable reviewed-plan
+checkpoint `78331be5dc7ef85148b78bb18cab710e47ebef47` and its PR-L-01 ownership
+postcondition. Scope is bounded to the supported observation mechanism and its
+dependency/proof consequences, not a new full-plan or delivery review. Fresh
+OpenSpec 1.8.0 preflight, exact Git and Paseo session placement, complete planning
+Status, Apply progress (9/12), strict validation and whitespace checks passed.
+The 18 retained execution paths remain dirty; this assessment changes only this
+record and does not checkpoint or certify that unfinished delivery.
+
+**Disposition of the missing-surface claim: accept the owner's correction;
+local evidence correction.** A supported observation exists and works here.
+The former “no supported ownership observation” blocker is resolved in principle.
+The helper still lacks an admitted production connection to that surface, and
+successful attachment is still unproved. Neither fact permits restating the old
+SDK-unavailability claim.
+
+**SDK production option: plan correction if a new runtime dependency is needed.**
+The reviewed design and delta already permit supported read-only ownership
+observation; choosing the public SDK as an evidence source fits that meaning.
+They do not authorize a new package, dependency-installation step or architecture.
+OSGK has no declared client dependency, project-root resolution fails, and its
+source package manifest is outside the installed kit payload boundary. Shipping
+a supported runtime import therefore needs an explicit dependency/distribution
+contract or another qualified supported access mechanism. Reaching into the
+CLI's transitive installation is rejected as a production shortcut. No private
+protocol reimplementation, vendoring or new service is proposed.
+
+The smallest SDK integration would be attachment-only and would retain the
+existing one-shot CLI creation, independently match the returned descriptor to
+the exact workspace, and require a boolean `false` alongside unchanged Git
+identity/topology. Missing snapshot/field remains unresolved. It must preserve
+native Git independence and daemon-free session verification. Production design
+must also reconcile transport/authentication and platform/runtime compatibility:
+the SDK README relies on global WebSocket (Node 22 supplies it), while installed
+OSGK guidance currently allows Node 20. This Linux probe does not settle those
+contracts. A direct SDK runtime dependency and any required compatibility or
+installation change require owner-approved Change Update followed by Plan Review;
+this assessment grants none of those effects and selects no implementation.
+
+**Simpler alternative: route plus unchanged topology is insufficient as stated.**
+The public `--isolation local` route requests directory attachment and does not
+create a second Git checkout. That is valuable identity/preservation evidence,
+but it does not prove pre-existing non-Paseo ownership. Installed 0.8.0
+`workspace-provisioning-service.js` `createWorkspaceForDirectory()` obtains the
+checkout and calls `initialWorkspacePlacement({ source: "checkout", ... })`;
+`workspace-registry-model.js` copies `checkout.isPaseoOwnedWorktree` rather than
+unconditionally setting `false`. Thus a pre-existing Paseo-owned linked checkout
+can retain the same branch, HEAD and topology through a local-directory request.
+This is a source-supported counterexample, not a live attachment attempt.
+
+Archive ownership also cannot be inferred from the local request alone:
+`workspace-archive-service.js` checks backing ownership before directory removal
+and includes a compatibility ownership lookup for worktree records. No archive
+was invoked, and source inspection is not an archive-retention test. Separately
+qualifying the public contract and delivery evidence for known non-Paseo fixtures
+could support a narrower alternative, but neither replaces the current general
+read-only ownership postcondition without an explicit reviewed correction.
+Dropping the runtime check merely because the command says `local` is rejected;
+adding a runtime SDK probe merely because a field exists is not approved either.
+
+**Result:** the requested feasibility check and bounded consequence assessment
+are complete. Production mechanism selection remains with Plan Review Stage 2;
+any dependency exception or changed ownership proof requirement needs an exact
+owner-confirmed correction before Update and re-review. No plan, task, helper,
+dependency, accepted specification, roadmap or workspace was changed in this
+validation. No current live attachment, cross-platform delivery, independent
+Change Review or acceptance claim follows.
+
+Writing reconciliation covered this evidence entry and the owner-facing result,
+for the owner deciding next steps and the maintainer resuming delivery. “SDK
+admission unresolved” was rewritten as “the public SDK works here; production
+use needs a separately approved dependency contract.” The simpler-alternative
+explanation was rewritten around the concrete counterexample: local attachment
+preserves pre-existing ownership, including `true`. Exact APIs, boolean values,
+checkpoint, evidence limits and no-mutation boundaries were retained after the
+rewrite attempt because they distinguish feasibility from delivered behavior.
+No remaining wording ambiguity was used to authorize a plan or runtime change.

@@ -88,8 +88,10 @@ not load it merely because it is listed.
 ## Authority gate and declaration
 
 The presiding reviewer requires Operations' exact generic Git placement.
-Internal isolated Stage 1 remains checkout-free; Plan Review never provisions
-or launches a replacement agent.
+For a Paseo-bound presiding agent, also require Harness Workspaces' actual-
+session check; provision or reuse the exact workspace and return an owner-
+started handoff when needed. Internal isolated Stage 1 remains checkout-free,
+and Plan Review never launches or monitors a replacement agent.
 
 Before deciding stability, challenge material evidence against that shared
 standard: actual source inspection and claim fit, provenance and
