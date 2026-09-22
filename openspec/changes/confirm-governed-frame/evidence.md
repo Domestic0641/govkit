@@ -1,5 +1,42 @@
 # Delivery evidence
 
+## Final bounded Review return — 2026-09-22
+
+Reviewed correction `863762ef` against predecessor `f128ffba`, preserving initial
+delivery `395286bb`. Automatic provenance; bounded coverage; Focused challenge;
+context-integrated Stage 1. The correction changes one renderer branch and adds
+assertions to the existing actual-retry test. Its scope, risk, complexity, and
+reversibility do not invalidate the initial review's plan/roadmap assessment.
+The existing `presentReliance` field is displayed directly; no new state,
+protocol, dependency, or owner burden is introduced. A separate recovery flow
+would be unnecessary complexity for this presentation defect.
+
+Fresh exact-version preflight is healthy. Status and Apply still report 144/144
+nested tasks complete. Direct inspection confirms the historical branch precedes
+ordinary inheritance rendering and preserves the accepted frame. The 52/52
+runtime rerun and strict OpenSpec validation pass; the other 22 checks retain
+their unchanged basis. The generated catalogue, synchronized source consumers,
+and four MODIFIED-delta scenario comparisons retain their delivery evidence.
+Stage 2 closes CR22-01 and confirms CR21-01 repaired. No additional correction,
+plan effect, or roadmap effect was identified.
+
+Implementation correctness is supported within local conditions. C29 remains
+inconclusive because no actual supported-client placement/resume observation is
+available. HA1–HA3 remain pending and acceptance readiness is blocked on that
+outcome evidence. The next action is to supply the real-client observation to
+Change Review Stage 2. The journey provides CLI evidence for that assessment,
+but cannot substitute for it. No Human Acceptance, archive, publication, or
+normal-confirmation restoration occurs. Direct-source safety remains active;
+restoration still requires reviewed delivery, applicable Human Acceptance, and
+an explicit scoped owner decision.
+
+Same-context rewrite covered the closing finding, this evidence account, and
+final owner response. Explanations were shortened to outcome, proof, limitation,
+and next action. Exact IDs, checkpoint lineage, and safeguards were retained;
+no ambiguity remains. The final checkpoint contains only these two review
+records and preserves the substantively reviewed delivery commit.
+
+
 ## CR22-01 delivery return — 2026-09-22
 
 Predecessor: Review checkpoint `f128ffba`; implementation basis `395286bb`.

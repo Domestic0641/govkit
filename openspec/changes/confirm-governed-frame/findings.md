@@ -1,5 +1,21 @@
 # Delivery findings
 
+## CR22-01 resolved; client outcome evidence pending — 2026-09-22
+
+Bounded Review of correction `863762ef` confirms the ordinary Stage 1 retry
+now displays its historical limitation before the retained frame. The actual
+retry regression passes. Stage 2 closes CR22-01; CR21-01 is also resolved by
+the exact-payload checks in `395286bb`. No further implementation correction
+was identified. No roadmap change applies.
+
+C29 remains **pending owner observation / no change**: real-client placement
+and resume have not been observed independently. This limits the claimed
+end-to-end outcome and blocks acceptance readiness, not completion of the
+144 implementation tasks. Preserve HA1–HA3 as pending. Obtain that observation
+and return it to Change Review Stage 2; do not archive, grant acceptance, or
+restore normal confirmation use from CLI evidence alone.
+
+
 ## CR22-01 — historical Stage 1 retry warning (2026-09-22)
 
 Automatic bounded Review of `395286bb` found that Stage 1 exact-retry JSON
