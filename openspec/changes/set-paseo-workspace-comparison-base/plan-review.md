@@ -242,3 +242,122 @@ This is an owner-confirmed narrowing and necessary mechanism correction of the
 same usability result. It introduces no independent outcome or new architecture.
 The existing planning authority plus exact subsequent Direction covers these
 artifacts; no repeated per-artifact permission request is needed.
+
+
+## Corrected-plan automatic Review Preflight
+
+Frozen plan: `dbd9c9949059434cabf78226383b8cb4f39f40dc`, tree
+`6c0cbefe1f417f3b6986e519c6d5113a79432b27`, successor of correction base
+`2352cce049d6c8dc5b048d6b0e4a3892f66b97b8`. Entry is automatic from Change
+Update, not a new human-requested review. Fresh OpenSpec 1.8.0 preflight passed;
+Git placement and clean frozen plan were verified. Status reports all four
+artifacts complete, Apply reports nine unstarted tasks and ready. One Evidence
+and Acceptance Plan, Automated Evidence 1–4, Human Acceptance 1 and one
+Documentation Plan are present and mapped to delivery tasks.
+
+Coverage: **effectively new**. The objective is narrower, but replacing external
+metadata mutation with creation-owned branch-off changes the provisioning
+contract, branch ownership, manual fallback and proof. The old review cannot
+establish this mechanism by checking prose differences alone. Risk is bounded
+to initial creation, exact identity and checkpoint, native independence and
+truthful verification. Complexity falls because no writer coordination is
+needed; uncertainty remains in native Windows execution, actual helper/daemon
+creation and visible UI behavior. Source/prototype evidence supports feasibility,
+not delivery. Reversibility is local plan correction; unexpected created resources
+must be retained rather than deleted. Credible alternatives (argument-only
+change, live patch, upstream setter, offline repair) are explicitly reconciled
+against the narrowed outcome. Selected rigor: **Focused challenge**.
+
+Automatic/effectively-new/Focused selects one isolated read-only Stage 1 for
+this new frozen baseline. Current-session owner selection “astra medum” remains
+applicable to this change's required review; no replacement choice was supplied.
+Selected/requested configuration: `gpt-6-astra`, reasoning `medium`; actual
+runtime identity independently unavailable. Agent
+`/root/creation_only_plan_review` received a fresh contained packet without
+conversation history, bound to the commit/tree above. It may inspect only and
+cannot mutate, disposition, delegate or grant lifecycle authority.
+
+Presiding direct checks: all nine original provisioning scenario titles remain
+in the complete renamed/modified requirement, with explicit changed new-branch
+conditions; three new scenarios add refusal/native/race coverage. ADDED
+comparison requirement has six scenarios. Structured Show recognizes ADDED,
+MODIFIED and RENAMED; strict validation passes. `skip_specs` remains absent.
+Current main changes different writing requirements, not the provisioning owner.
+No accepted spec was mutated and no archive operation was performed.
+
+Evidence reuse was checked against the archived workspace evidence and its
+findings: terminal partial/inconclusive automatic-wrapper creation remains
+unproved, and earlier waiver does not transfer. The revised plan requires fresh
+native OS creation and limits inherited results to their unchanged claims.
+Unrelated provider auth/reviewer, release and full lifecycle reruns are excluded;
+platform transport and short destination checks cover the affected boundaries.
+Local links resolve and whitespace checks pass. Review result remains pending
+Stage 1 and presiding Stage 2; no delivery evidence is marked complete.
+
+
+## Corrected-plan Stage 1 and presiding Stage 2 result
+
+Isolated reviewer `/root/creation_only_plan_review` returned **no material
+findings** against frozen plan `dbd9c9949059434cabf78226383b8cb4f39f40dc`.
+It inspected every plan artifact and directly affected accepted requirement,
+helper, lifecycle guidance, archived evidence and installed Paseo implementation.
+The reviewer made no edits. Selected and requested configuration matched Astra
+medium; actual runtime identity remained independently unavailable.
+
+Stage 1 confirmed creation-owned initial metadata, read-only verification,
+qualified local ref/checkpoint, absent branch, suffix/moved-base refusal, manual
+creation verification, legacy reuse exclusion and independent native Git entry.
+It independently compared all accepted provisioning scenarios and the evidence
+reuse limits. The presiding Stage 2 rechecked those conclusions against the
+actual artifacts and current source rather than treating the advisory result
+as authority.
+
+Additional branch-naming challenge: installed
+`server/server/paseo-worktree-service.js:167` marks branch-off worktrees eligible
+for first-agent naming. Pending metadata alone does not prove a rename on this
+workflow. `worktree-session.js:367` schedules it only with creation-time
+`firstAgentContext`; public CLI workspace creation supplies source/title only.
+`agent/create-agent-lifecycle-dispatch.js:10–17` returns without worktree creation
+when an ordinary existing-workspace agent request has no worktree target. No
+rename trigger was found on the planned separate-session entry path. Retain
+native provider destination identity observations; do not add a private metadata
+write or claim all Paseo agent-creation modes equivalent.
+
+Stage 2 disposition of original Review Finding 1: **resolved for the corrected
+creation-only scope**. The external metadata writer has been removed from the
+plan, not declared safe. Legacy repair and upstream changes are excluded by
+owner Direction. The new method keeps Paseo optional and does not replace
+Operations' native branch/worktree creation. The existing requirement is
+explicitly revised, so accepted semantics are not bypassed by an additive-only
+delta. No new findings require another correction or review cycle.
+
+Evidence preview: Automated Evidence 1–2 cover changed command/identity/failure
+and native-independence risks; Evidence 3 requires native Linux and Windows
+helper/daemon creation, new argument transport and short Codex/Pi destination
+observations with exact-claim reuse; Evidence 4 covers affected guidance and
+registered tests. The small Git fixtures protect real lineage behavior. No
+new test framework, full four-cell lifecycle, provider-authentication or
+unrelated release rerun is justified. Human Acceptance 1 remains a distinct
+visible Changes-pane observation after independent delivery review. Missing
+host access remains unproved delivery evidence, never an inferred pass.
+
+Final checks: fresh OpenSpec 1.8.0 preflight, complete schema artifacts,
+nine unchecked tasks, absent skip_specs, recognized rename/modify/add deltas,
+direct archive-applicability comparison, strict validation, local links and
+whitespace all pass. The reviewed four artifacts remain byte-identical to the
+frozen plan. Only this review record changes in the review successor. Main's
+unrelated writing-rule differences and existing shared test/guidance overlap
+must be rechecked during delivery; they do not invalidate this planning result.
+
+Result: **stable plan; ready for separately authorized Change Execute**.
+No implementation, native Windows run, provider session launch, UI acceptance,
+publication or completion occurred in this review. Prior checkpoints remain
+preserved. The review successor records this conclusion without altering the
+frozen plan or marking any delivery task complete.
+
+Communication reconciliation for this review: the assessment and owner result
+were rewritten around optional Paseo creation, preserved Git-only operation and
+what the new tests must prove. “Resolved” explicitly applies only to the
+creation-only scope. Exact checkpoints, evidence labels, source guards,
+limitations and implementation-authority boundary were retained. No ambiguity
+was resolved by dropping a condition.
