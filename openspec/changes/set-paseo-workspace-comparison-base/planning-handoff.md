@@ -1,0 +1,108 @@
+# First-plan checkpoint and review handoff
+
+## Bound state and authority
+
+- Run: `set-paseo-workspace-comparison-base/initiate/2026-09-22`.
+- Workflow/session: Change Initiate, fresh Paseo destination Codex session.
+- Repository: `/home/ubuntu/Dev/openspec-governance-kit`.
+- Worktree: `/home/ubuntu/.paseo/worktrees/2zzjpg1o/set-paseo-workspace-comparison-base`.
+- Workspace: `wks_2f5aac57288a4e56` from the owner handoff; destination Git and
+  `PASEO_AGENT_CWD` verification passed independently.
+- Canonical branch: `change/set-paseo-workspace-comparison-base`.
+- Qualified base: `main` at `ecf064ca3e50362d62b4f1153563e1667de2f296`.
+- Initial tip and immutable run base: `ecf064ca3e50362d62b4f1153563e1667de2f296`.
+- Prior independently reviewed plan: none; first complete plan.
+- Checkpoint message: `initiate: plan Paseo workspace comparison-base setup`.
+- Publication policy: recorded `balanced`; this local plan needs no remote
+  consumer. No publication is authorized by this invocation.
+- Planning authority, exact confirmed explanation, exclusions and sequence:
+  [proposal](proposal.md#authority-and-standalone-relationship).
+
+The first commit containing this record is the initial plan checkpoint. Its
+exact commit/tree are supplied to Plan Review after commit creation; this
+record does not attempt to embed its own hash. The expected tree adds only
+this change directory's six files: `.openspec.yaml`, `proposal.md`, `design.md`,
+`tasks.md`, `specs/governed-work/spec.md`, and this record.
+
+## Readiness reconciliation
+
+OpenSpec 1.8.0 bootstrap passed, destination `--verify-session` returned
+`ready-for-scaffold`, the spec-driven scaffold was created, and ordinary
+preflight immediately passed with the exact non-primary worktree placement.
+Structured Status reports proposal, design, specs and tasks done,
+`isPlanningComplete: true`, and repo-local action context. Apply Instructions
+reports 8 tracked delivery tasks, all incomplete, and state `ready`.
+
+The actual proposal contains exactly one Evidence and Acceptance Plan with
+Automated Evidence 1–4 and Human Acceptance 1, in order. The actual design
+contains exactly one Documentation Plan. Every non-NONE documentation action
+has a delivery task. Tasks cover implementation, verification, documentation
+and evidence preparation; none assigns review, owner acceptance, completion,
+archive or roadmap transitions to execution.
+
+Delta applicability: structured Show reports one ADDED requirement in
+`governed-work`, “Helper-provisioned Paseo workspaces compare against the
+qualified default branch,” with seven scenarios: creation, reuse,
+already-correct metadata, alternate default, independently advanced base,
+unsupported setup, and read-only entry points. The accepted owner is
+`openspec/specs/governed-work/spec.md`. Its complete existing provisioning,
+generic-placement and title requirements were compared directly. None defines
+automatic comparison-base setup. ADDED preserves every existing requirement
+and scenario; there is no title collision, MODIFIED omission, removal, rename,
+or duplicate-scenario removal. `skip_specs` is absent because this is a new
+behavioral postcondition. Strict validation passed after that comparison.
+
+Result: **ready for Plan Review**, subject to the final unchanged-state and
+diff checks before checkpoint. This does not declare review stability.
+
+## Scope packet
+
+Only the six named first-plan files change. The plan proposes local helper
+comparison setup, the additive spec contract, focused verification, and
+documentation. It does not implement any of them. The authoritative evidence
+index is the design's Context and the proposal's Evidence and Acceptance Plan.
+No implementation task or acceptance item has passed.
+
+Relevant dependencies are the existing helper/library, workspace tests,
+test inventory/guide, harness standard, owner Git guide, accepted governed-work
+requirements, and installed Paseo 0.8.0 reader/metadata contracts. The code
+surface is isolated from other active changes. The `confirm-governed-frame`
+branch at `18e91c4be56ae3800bb5c6bc8c611c52b0d0a957` changes shared
+test inventory/guide and other governed-work requirements; `preserve-plain-writing`
+at `1e44c07b4a0942c1b9af0503e2aeb04ec55835f0` changes writing rules and
+different governed-work requirements. Neither changes this plan directory or
+the helper. Delivery must reconcile those separable shared surfaces against
+then-current state. No roadmap/advisory packet effects are authorized.
+
+Preserved claims: one-shot public provisioning, exact workspace identity,
+read-only inspection/session verification, generic Git admission, and retained
+Git history. New claims awaiting delivery proof: automatic local-default
+comparison setup for creation/reuse, field preservation, honest failure, and
+Paseo diff/commit behavior. No prior confirmatory evidence is being reused:
+the reported 8/89-commit repair observations remain exploratory. Material
+limits are private metadata compatibility, concurrent writers, local-default
+qualification, and UI visibility. No broad release exercise or scored experiment
+is proposed.
+
+## Writing reconciliation
+
+The same-context rewrite operation covered the owner-facing planning explanation
+and all four authored artifacts, for the owner deciding the result and the
+maintainer delivering it. The explanation was simplified around automatic
+setup and its scope. Proposal motivation was rewritten from “Kit-provisioned”
+to “Paseo workspaces created by the kit.” Design goals now state the observable
+success condition instead of “verified postcondition.” The delta's scope
+sentence explicitly ties the contract to helper use. Task 1.2 now states when
+setup runs and which entry points stay read-only. These changes were applied.
+The remaining technical requirements, evidence labels, command/path tokens,
+scenario conditions, failure limits and authority statements were substantially
+retained after rewrite attempts because shortening them would hide required
+conditions. No meaning ambiguity was resolved by wording alone. This support
+record was likewise rewritten to separate verified planning readiness from
+unproved delivery claims. No protected outcome or permission changed.
+
+## Automatic return
+
+After the `initiate:` checkpoint, enter `osgk-plan-review` Preflight with this
+packet and the exact commit/tree. Review owns coverage, rigor, reviewer
+configuration, Stage 1, Stage 2 and stability. Implementation remains unauthorized.
