@@ -188,11 +188,17 @@ execution authority or decide roadmap strategy.
 
 ## Authority gate and declaration
 
-Create only the canonical branch ref in the primary checkout. When Paseo is
-the active outer harness, use canonical
+When Paseo is the active outer harness, run the existing
+`.openspec-kit/bin/paseo-workspace.mjs` helper with `--apply` as the sole source
+transition after bootstrap qualification. Bind its change, repository,
+canonical branch, checkpoint, title, and worktree slug to the qualified facts.
+The helper alone may atomically create the absent canonical branch ref at the
+checkpoint and invoke Paseo's one-shot existing-branch provisioning. Do not
+create a worktree directly, delegate into the destination with `git -C`, create
+the scaffold, launch a provider, or continue this session after any helper
+result. Follow canonical
 [workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
-to check out that existing branch, verify its exact workspace, and return the
-manual fresh-session handoff before scaffold creation.
+for exact reuse, eligible manual fallback, unresolved creation, and conflicts.
 
 When an Evidence and Acceptance Plan proposes or retains tests or supporting
 apparatus, apply the testing standard's proportional tests-and-verification
@@ -234,17 +240,31 @@ with these exact values:
    --schema <schema>` before any scaffold exists. Successful bootstrap
    preflight qualifies runtime, root, schema, templates, and unused change
    identity only; it authorizes no change-relative mutation or scaffold.
-   Invoke Operations' governed-lineage procedure and create
-   `change/<change-name>` at the
-   verified default-branch checkpoint or explicitly adopt the one eligible
-   existing tool workspace; stop on ambiguity, Git branch or worktree
-   occupancy, dirt, or mismatched identity. Provision or reuse the exact
-   existing branch through the shared Paseo operation, return the verified
-   workspace or eligible manual-command handoff, and stop for the owner to
-   open it and start Codex or Pi.
+   For native initiation, invoke Operations' governed-lineage procedure and
+   create or adopt `change/<change-name>` at the verified default-branch
+   checkpoint. For Paseo-hosted initiation, call the existing helper once with
+   `--apply`; do not separately run branch, worktree, scaffold, or destination
+   commands. Every automatic, reused, manual-eligible, unresolved, or
+   conflicting result terminates the source session with its exact owner
+   action.
 
-   The fresh destination session resumes this procedure by verifying generic
-   Git placement at the bound branch and checkpoint. Only then invoke
+   A successful automatic or reused result returns exactly one final response
+   titled `# Governed Change Initiate Continuation`. The whole response must
+   contain the workflow, repository, change, branch, qualified base,
+   checkpoint, exact Paseo workspace identity, lifecycle position, and fresh
+   destination instructions. When material pre-incorporation external advice
+   applies, include the complete External Governed Work Packet and label it as
+   prior inbound work. Use Governance's qualified presentation exception: no
+   introduction, trailing prose, ordinary footer, or instruction to select a
+   fragment. This presentation grants no destination authority. If required
+   input is missing, truncated, inaccessible, or inconsistent, stop instead of
+   reconstructing or summarizing it.
+
+   The fresh destination session resumes this procedure by invoking the same
+   helper with `--verify-session`. That daemon-independent mode requires exact
+   generic Git placement at the bound branch and checkpoint plus canonical
+   `PASEO_AGENT_CWD` equality with the current governed worktree. It makes no
+   Paseo CLI or daemon call. Only after that gate passes invoke
    `openspec new change <name> --schema <schema>`. If the upstream scaffold
    rejects the name, preserve its diagnostic and existing branch/workspace and
    stop without retrying under a rewritten name. Immediately after

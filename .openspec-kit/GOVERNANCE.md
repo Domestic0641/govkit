@@ -380,16 +380,20 @@ Then add:
 
 `**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`
 
-The sole presentation exception is a qualified governed-agent-first final
-  response used wholly as an owner-operated external-agent handoff under the
-  External Advisory standard. After Operations successfully
-publishes and verifies the exact outbound checkpoint, that final response
-contains only the prescribed external-handoff heading, read-only authority
-statement, brief handoff, and end marker. Transient progress updates may
-precede it only when higher-priority runtime instructions require them. The
-final response contains no ordinary Governance footer, owner-only commentary,
-or instruction to extract part of the response. This changes presentation
-only; it omits no qualification and grants no authority.
+Two qualified whole-response handoffs omit the ordinary footer:
+
+- a governed-agent-first owner-operated external-agent handoff under the
+  External Advisory standard, after Operations publishes and verifies any
+  required outbound checkpoint; and
+- a terminal Paseo-hosted `Governed Change Initiate Continuation` after the
+  exact source workspace transition has reached its required owner handoff.
+
+Each final response contains only its prescribed envelope. Transient progress
+updates may precede it only when higher-priority runtime instructions require
+them. The final response contains no ordinary Governance footer, owner-only
+commentary, trailing prose, or instruction to extract part of the response.
+This changes presentation only; it omits no qualification, transfers no
+authority, and does not waive the receiving workflow's own admission checks.
 
 The footer omits `Approved scope`. Re-read the branch at control return and
 report location only; it supplies neither authority nor checkpoint trust. Keep

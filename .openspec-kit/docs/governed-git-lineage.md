@@ -17,11 +17,16 @@ all of those commits even after the temporary branch name is deleted.
 
 ## What happens during a change
 
-When you ask to initiate a change, the agent verifies the repository and base,
-then finds, adopts, or creates `change/<change-name>`. If the current session can
-continue safely in that workspace, it does. If the active tool cannot transfer
-there safely, the agent prepares the workspace and returns one exact handoff for
-a fresh session; you do not reconstruct the Git state. Plan Review, Update,
+When you ask to initiate a change natively, the agent verifies the repository
+and base, then finds, adopts, or creates `change/<change-name>`. In a
+Paseo-hosted initiation, the source session instead runs the kit's existing
+workspace helper once: it atomically prepares the exact branch ref when
+authorized, asks Paseo to create or reuse that branch's workspace, and stops
+with one complete owner continuation. You open the named workspace and paste
+the whole continuation into a fresh session. That destination independently
+verifies the exact Paseo workspace and ordinary Git placement before creating
+the OpenSpec scaffold once. You do not reconstruct the Git state or select a
+fragment of the continuation. Plan Review, Update,
 Execute, and Change Review rediscover and reuse that branch rather than trusting
 a copied status label or creating phase-specific branches. Completion creates
 its authorized descendant, verifies incoming links and post-archive consumers
