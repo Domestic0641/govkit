@@ -40,7 +40,7 @@ consistency. The two specification deltas and change-local evidence describe
 and verify those effects. No runtime or CLI behavior changes.
 
 This is the owner's standalone correction. The active
-[roadmap](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
+[roadmap](../../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
 contains related completed Items 4 and 5A. Preserve their completion, accepted
 history, dependencies, and the CLI experiment sequence. This change neither
 reopens them nor adds a roadmap prerequisite or transition. There are no other

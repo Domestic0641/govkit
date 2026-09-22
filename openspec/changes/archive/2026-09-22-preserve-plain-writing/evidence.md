@@ -141,8 +141,12 @@ future agent follows the instruction.
 
 ## Human Acceptance 1: The three examples are clear and faithful
 
-**Status: pending.** Change Review will present the three examples after
-independent assessment. Execution does not infer the owner's decision.
+**Result: passed.** After independent review, bounded remediation, and the
+source/result walkthrough, the owner approved the examples and directed
+completion with: “HA approved. complete.” The decision confirms that the
+response and proposal examples are understandable and faithful and that the
+already-clear wording is correctly retained. The historical replay limits and
+the disclosed unrelated baseline test failure remain unchanged.
 
 ## Change Review return
 
@@ -174,9 +178,32 @@ correction. Automated Evidence 1 and 2 remain supported within their stated
 conditions. The unchanged fast-suite anchor failure remains a disclosed
 baseline limitation.
 
-The confirmed outcome is achieved subject to Human Acceptance: the kernel now
+The confirmed outcome is achieved: the kernel now
 directly instructs plain writing, Governance owns the complete comparison rule,
 the rewrite skill and Documentation preserve clearer approved wording after an
 actual attempt, and the three examples exercise simplification and justified
-retention without claiming general compliance. Human Acceptance 1 is now
-eligible and remains pending the owner's decision.
+retention without claiming general compliance. Human Acceptance 1 subsequently
+passed through the owner's explicit instruction recorded above.
+
+## Completion
+
+OpenSpec 1.8.0 archived the accepted change as
+`2026-09-22-preserve-plain-writing` and synchronized two modified
+requirements into the accepted `governed-work` and `same-context-rewrite`
+specifications. No requirements were added, removed, renamed, migrated, or
+retired. Direct comparison confirmed that all seven previously accepted
+`governed-work` scenarios and all five previously accepted
+`same-context-rewrite` scenarios remain, with two approved scenarios added to
+each requirement.
+
+All planned evidence labels have terminal results, including the owner's
+explicit Human Acceptance 1 result above. Archive-relative links were updated
+to their durable destinations and checked after the move. This standalone
+change has no roadmap effect. Ordinary completion retains Paseo workspace
+`wks_03fd6c243b979091` and its backing worktree; no Paseo archive or destructive
+workspace cleanup was performed. Accepted checkpoint **A** is
+`1e44c07b4a0942c1b9af0503e2aeb04ec55835f0`; the surrounding `complete:`
+commit is completion checkpoint **C**. The final completion report records the
+qualified target **T**, integration merge **M**, publication, and topic-ref
+result because those identities are established only after this evidence is
+checkpointed.

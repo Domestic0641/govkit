@@ -61,7 +61,7 @@ archived sources. Preserve quotations exactly and write replay results only
 in this change's eventual `evidence.md`; do not edit history.
 
 1. **Response:** Use the recorded presentation failure in
-   [CR-OWNER-003](../archive/2026-09-21-make-external-advisory-packets-artifact-ready/findings.md#cr-owner-003--execute-direction-was-treated-as-a-redundant-approval-gate).
+   [CR-OWNER-003](../2026-09-21-make-external-advisory-packets-artifact-ready/findings.md#cr-owner-003--execute-direction-was-treated-as-a-redundant-approval-gate).
    Replay a short response that explains the recorded correction in ordinary
    language instead of relying on `CR-OWNER-002`. The record identifies the
    label and missing explanation, not a complete verbatim response. Label the
@@ -72,15 +72,15 @@ in this change's eventual `evidence.md`; do not edit history.
    `bee092251fa5cac17683b21f7a81768ddecb8180:openspec/changes/simplify-proposed-solutions-and-preserve-parent-objective/proposal.md`,
    beginning “Make Change Boundaries the canonical owner”. Compare a rewrite
    with the source and the intended behavior documented in
-   [Review Finding 4](../archive/2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/findings.md#review-finding-4-the-delivered-rules-use-undefined-and-compressed-language).
+   [Review Finding 4](../2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/findings.md#review-finding-4-the-delivered-rules-use-undefined-and-compressed-language).
    The reader must understand choosing the simplest complete result, keeping
    support tied to its objective, approving a separate objective, and assessing
    several fixes together without losing the canonical ownership distinction.
 3. **Clear approved wording:** Use the final archived proposal's `What Changes`
    bullet beginning “If a series of fixes would materially change the approved
    plan” in the
-   [same change](../archive/2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/proposal.md).
-   Its [final acceptance record](../archive/2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/evidence.md#final-human-acceptance)
+   [same change](../2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/proposal.md).
+   Its [final acceptance record](../2026-09-08-simplify-proposed-solutions-and-preserve-parent-objective/evidence.md#final-human-acceptance)
    establishes owner approval of the corrected result, not owner authorship of
    that sentence. Attempt a rewrite, compare it with the approved source, and
    preserve the source when the attempt adds no clarity. Do not invent a
@@ -96,11 +96,11 @@ claim about a model's general behavior. Prepare them during execution before
 requesting the owner's satisfaction decision through Change Review.
 
 The archived
-[writing-evaluation evidence](../../../improvements/archive/2026-09-06-strengthen-writing-evaluation-for-human-usability/evidence.md)
+[writing-evaluation evidence](../../../../improvements/archive/2026-09-06-strengthen-writing-evaluation-for-human-usability/evidence.md)
 supports the need to compare actual wording rather than trust a prior pass.
 Its within-case observations do not prove why the checks failed. The Item 5
 terminal record reports both acceptance labels accepted; the external-advisory
-change's [terminal record](../archive/2026-09-21-make-external-advisory-packets-artifact-ready/evidence.md#human-acceptance-1-completion-disposition)
+change's [terminal record](../2026-09-21-make-external-advisory-packets-artifact-ready/evidence.md#human-acceptance-1-completion-disposition)
 reports its real-use acceptance waived. Preserve that distinction. No prior
 passing test or waiver counts as proof of this correction.
 
@@ -118,7 +118,7 @@ passing test or waiver counts as proof of this correction.
 No new permanent guide or index entry is needed. These are local revisions in
 existing locations, and the examples belong to this change's evidence rather
 than installed guidance. Use the existing documentation-link check and the
-project's [testing guide](../../../docs/testing.md); its group purposes and
+project's [testing guide](../../../../docs/testing.md); its group purposes and
 triggers remain unchanged, so no testing-guide or inventory edit is planned.
 
 ## Risks / Trade-offs
