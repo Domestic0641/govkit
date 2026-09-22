@@ -69,11 +69,23 @@ paths. No `skip_specs` marker exists; the behavior change requires these deltas.
 `openspec show reconcile-checkpoint-amendment-rules --json --deltas-only`
 reports exactly three `MODIFIED` operations:
 
-| Capability / complete requirement | Accepted scenarios | Delta scenarios | Inventory result |
-| --- | --- | --- | --- |
-| governed-review / One governed workflow run finalizes one durable commit | 16 | 17 | All retained; adds relied-upon successor continuation. |
-| plan-review / Plan Review owns every complete-plan mutation gate | 14 | 15 | All retained; adds later correction of a reviewed successor. |
-| change-update / Update interprets input and intended result | 11 | 15 | All retained; adds unpublished review, later successor, narration, and unresolved safety cases. |
+**governed-review / One governed workflow run finalizes one durable commit**
+
+- **Accepted scenarios:** 16
+- **Delta scenarios:** 17
+- **Inventory result:** All retained; adds relied-upon successor continuation.
+
+**plan-review / Plan Review owns every complete-plan mutation gate**
+
+- **Accepted scenarios:** 14
+- **Delta scenarios:** 15
+- **Inventory result:** All retained; adds later correction of a reviewed successor.
+
+**change-update / Update interprets input and intended result**
+
+- **Accepted scenarios:** 11
+- **Delta scenarios:** 15
+- **Inventory result:** All retained; adds unpublished review, later successor, narration, and unresolved safety cases.
 
 Direct full-block comparison preceded strict validation. In governed-review,
 six existing scenarios change only reliance/amendment ordering and qualified
@@ -104,14 +116,35 @@ actual instructions against the reviewed cases, not an executed-agent benchmark
 or a prose-presence test. The stable plan froze the expected outcomes before
 implementation; any contradictory action selection would fail this evidence.
 
-| Case | Operations decision | Specifications and consumers |
-| --- | --- | --- |
-| Safe pre-reliance amendment | Reliance is absent; expected HEAD, parent/tree, ownership, validation, dependency and fresh publication checks must all pass. Amend current batch. | All three deltas condition amendment; Plan Review and Change Review name the pre-reliance limit; Update invokes the table after validation. Preserved governed-work agrees. |
-| Substantively reviewed, unpublished HEAD | Reliance rule and first operative reliance row preserve the identity before Git safety can select amendment. Step 8 checks reliance again. | All three deltas explicitly preserve reviewed unpublished identities; both review skills identify their substantive baseline/result event; Update consumes that evidence. Preserved change-review fixes the delivery identity. |
-| Provisional narration only | Commentary or a pre-review packet alone does not freeze identity; all remaining predicates still apply. | Each delta separates narration from review; Plan Review says so locally and all three skills consume Operations. No preserved owner requires a successor just for narration. |
-| Relied-upon S1, later authorized work | Preserve S1; next independently authorized coherent batch may use S2. | Each delta covers later successors. Review skills invoke the applicable batch; Update preserves predecessors and successors. Governed-work and change-review already forbid artificial exhaustion. |
-| Several findings in one batch | Consolidate into one successor; amend it only while provisional and safe. | All three deltas reject per-finding history; consumers retain lifecycle correction limits and use the shared table. No new authority comes from another available successor. |
-| Unresolved ordinary safety fact | Preserve state and use existing stop/qualification rule; successor availability does not cure missing evidence, including after reliance. | Governed-review and Change Update explicitly fail closed; Plan Review forbids automatic permission from safety failure; every consumer uses the Operations stop route. Preserved governed-work retains overlap/validation refusal. |
+**Safe pre-reliance amendment**
+
+- **Operations decision:** Reliance is absent; expected HEAD, parent/tree, ownership, validation, dependency and fresh publication checks must all pass. Amend current batch.
+- **Specifications and consumers:** All three deltas condition amendment; Plan Review and Change Review name the pre-reliance limit; Update invokes the table after validation. Preserved governed-work agrees.
+
+**Substantively reviewed, unpublished HEAD**
+
+- **Operations decision:** Reliance rule and first operative reliance row preserve the identity before Git safety can select amendment. Step 8 checks reliance again.
+- **Specifications and consumers:** All three deltas explicitly preserve reviewed unpublished identities; both review skills identify their substantive baseline/result event; Update consumes that evidence. Preserved change-review fixes the delivery identity.
+
+**Provisional narration only**
+
+- **Operations decision:** Commentary or a pre-review packet alone does not freeze identity; all remaining predicates still apply.
+- **Specifications and consumers:** Each delta separates narration from review; Plan Review says so locally and all three skills consume Operations. No preserved owner requires a successor just for narration.
+
+**Relied-upon S1, later authorized work**
+
+- **Operations decision:** Preserve S1; next independently authorized coherent batch may use S2.
+- **Specifications and consumers:** Each delta covers later successors. Review skills invoke the applicable batch; Update preserves predecessors and successors. Governed-work and change-review already forbid artificial exhaustion.
+
+**Several findings in one batch**
+
+- **Operations decision:** Consolidate into one successor; amend it only while provisional and safe.
+- **Specifications and consumers:** All three deltas reject per-finding history; consumers retain lifecycle correction limits and use the shared table. No new authority comes from another available successor.
+
+**Unresolved ordinary safety fact**
+
+- **Operations decision:** Preserve state and use existing stop/qualification rule; successor availability does not cure missing evidence, including after reliance.
+- **Specifications and consumers:** Governed-review and Change Update explicitly fail closed; Plan Review forbids automatic permission from safety failure; every consumer uses the Operations stop route. Preserved governed-work retains overlap/validation refusal.
 
 The first-plan procedure applies the same boundary to Initiate, Plan Review and
 Update. The unchanged fresh-fetch procedure still establishes only current
@@ -279,3 +312,30 @@ completed implementation and remaining model choice lead; the distinction
 between delivery proof, independent review, and acceptance remains explicit.
 Exact identifiers, profile choices, authority, and the dispatch stop were
 retained for precision. No meaning ambiguity remains in these writing targets.
+
+## Owner-directed table formatting correction
+
+The owner requested removal of Markdown tables and exact before/after quotes.
+Change Review Stage 2 classifies this as an authorized local presentation
+correction, with no protected behavior, permission, risk, or roadmap change.
+Execute replaced Operations' checkpoint table with labeled condition/action
+paragraphs and both evidence tables with labeled sections. This applies the
+owner's explicit presentation preference to the existing decision mapping;
+its canonical owner, entry anchor, ordering, conditions and actions remain.
+No repository-wide conversion or historical-plan rewrite is included.
+
+The correction starts at preserved `f68ae791a6e12631e41f2eb4fc2c51cd008a9753`.
+Only Operations and this evidence record change. Direct cell-text comparison
+confirms every data cell survives verbatim. The same-context rewrite changes
+layout for readable individual cases and retains exact normative wording to
+avoid altering the rule. Owner-facing exact quotations are retained verbatim;
+only their introductions are simplified. No unresolved meaning remains.
+Fresh OpenSpec preflight, all three focused structural tests, strict validation,
+and diff formatting checks pass. The six-case reasoning and delta comparisons
+retain their unchanged basis. No new runtime or test apparatus was added.
+
+Checkpoint this coherent formatting batch as one linked `execute:` successor
+and return automatically to Change Review Preflight. The full delivery still
+has no completed independent review baseline, so this formatting correction
+does not remove the pending first-delivery isolated review or supply the missing
+owner-selected model/reasoning pair. Human Acceptance remains pending.

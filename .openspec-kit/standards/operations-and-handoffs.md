@@ -404,17 +404,41 @@ Then select the applicable action below before the numbered Git procedure.
 Narration alone is provisional; substantive use of the named identity as a
 review baseline or result is reliance. A favorable Git check cannot undo it.
 
-| Observed state | Required action |
-| --- | --- |
-| No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
-| An approved non-lifecycle local write has no checkpoint yet | After its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor. |
-| The working commit has become a substantive review baseline/result or another meaningful reliance boundary | Preserve it. Put the current separately authorized coherent correction or acceptance-record batch in one explicitly linked successor. A package manifest embedding the source commit is a genuine dependency: preserve that source and use one coherent successor for package evidence and automatic review. |
-| No meaningful reliance has used the expected working commit, it is dependency-free `HEAD`, its parent and tree are reliable, all dirt is run-owned, validation passes, and the current-ref publication procedure below passes | Amend it through pre-reliance automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
-| Commentary or a pre-review packet merely names a provisional working hash | Narration alone does not freeze the identity. Apply every remaining amendment-safety check before amending. |
-| A provisional consolidated successor already exists | Amend it only while no meaningful reliance has used it and every remaining safety check passes. |
-| The current successor has itself become meaningfully relied upon | Preserve it. A later independently authorized coherent batch may use the next explicitly linked successor; existing lifecycle gates and correction limits still apply. |
-| The candidate is not `HEAD`, contains unrelated paths, or base, tree, ownership, validation, publication, dependency, overlap, or current-state evidence is unresolved or unreliable | Preserve state and follow the existing stop or qualification rule. An unsafe fact does not automatically authorize a successor, even after reliance. |
-| A human invokes review outside an active mutation/review run and only the review record changes | The manual record-only exception may create one `review:` commit. |
+**No working commit exists for this run**
+
+Stage only run-owned paths, validate, and create the first mutation-prefixed working commit.
+
+**An approved non-lifecycle local write has no checkpoint yet**
+
+After its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor.
+
+**The working commit has become a substantive review baseline/result or another meaningful reliance boundary**
+
+Preserve it. Put the current separately authorized coherent correction or acceptance-record batch in one explicitly linked successor. A package manifest embedding the source commit is a genuine dependency: preserve that source and use one coherent successor for package evidence and automatic review.
+
+**No meaningful reliance has used the expected working commit, it is dependency-free `HEAD`, its parent and tree are reliable, all dirt is run-owned, validation passes, and the current-ref publication procedure below passes**
+
+Amend it through pre-reliance automatic review and bounded same-run correction; preserve its lifecycle prefix and message.
+
+**Commentary or a pre-review packet merely names a provisional working hash**
+
+Narration alone does not freeze the identity. Apply every remaining amendment-safety check before amending.
+
+**A provisional consolidated successor already exists**
+
+Amend it only while no meaningful reliance has used it and every remaining safety check passes.
+
+**The current successor has itself become meaningfully relied upon**
+
+Preserve it. A later independently authorized coherent batch may use the next explicitly linked successor; existing lifecycle gates and correction limits still apply.
+
+**The candidate is not `HEAD`, contains unrelated paths, or base, tree, ownership, validation, publication, dependency, overlap, or current-state evidence is unresolved or unreliable**
+
+Preserve state and follow the existing stop or qualification rule. An unsafe fact does not automatically authorize a successor, even after reliance.
+
+**A human invokes review outside an active mutation/review run and only the review record changes**
+
+The manual record-only exception may create one `review:` commit.
 
 Automatic review never creates a separate `review:` commit. Immediately before
 every amendment, repeat the safety checks in step 8 below. These instructions
