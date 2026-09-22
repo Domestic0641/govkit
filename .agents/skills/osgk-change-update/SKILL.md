@@ -150,10 +150,12 @@ with these exact values:
 6. When the correction changes a delta specification, apply Operations'
    archive-applicability protocol before checkpointing and include its result
    in the Plan Review packet.
-7. Validate every mutation. For successive corrections to the same unpublished
-   plan, amend its existing governed working commit through stability. If it is
-   published, depended on, or otherwise unsafe to amend, preserve it and put
-   all remaining corrections in one explicitly linked consolidated successor.
+7. Validate every mutation, then apply Operations' [checkpoint decision
+   table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+   using the correction packet and recorded reliance evidence. Preserve any
+   identity already used by substantive review, even when unpublished; record
+   only the authorized coherent batch through the selected amendment, successor,
+   or stop route. Existing correction limits remain controlling.
 8. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
@@ -179,10 +181,11 @@ with these exact values:
 - Follow Operations for one governed plan-correction run. Supply exact paths,
   dependencies, `update:` message, handoff, amendment-safety evidence, and
   stops. Use its [checkpoint decision
-  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action):
-  amend the safe plan-run working commit and create a consolidated successor
-  only after a genuine amendment-safety failure. Do not create one commit per
-  correction.
+  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  before returning the correction to Plan Review. Preserve reviewed predecessors
+  and successors; later batches still require their own qualified authority.
+  Successor availability does not resolve missing safety evidence or permit a
+  commit per finding.
 
 ## Stop and return
 

@@ -95,25 +95,34 @@ may create or open the exact workspace but never decides placement authority.
 
 ## Preserve relied-upon checkpoints and correct with successors
 
-One lifecycle workflow normally produces one working commit. Amendment remains
-allowed only while the expected working commit is unpublished `HEAD`, has its
-expected parent and tree, has no dependent commit, contains only run-owned
-paths, passes validation, and has not become a substantive review or other
-reliance boundary. Narrating a provisional hash before substantive review is
-not reliance. Substantive review using it as a baseline or result, publication,
-reference, acceptance, handoff, downstream use, or any other dependency makes
-the identity immutable.
+First decide whether anyone has relied on the checkpoint. Substantive review
+using it as its baseline or result, publication, evidence/reference
+dependency, acceptance, handoff, downstream use, an actual dependent commit,
+or another genuine dependency makes that identity immutable—even when Git
+still reports unpublished, dependency-free `HEAD`. Merely naming a provisional
+hash in commentary or a pre-review packet does not establish reliance.
+
+Before reliance, one lifecycle workflow normally uses one working commit.
+Amend it only when every remaining safety check passes: expected unpublished
+`HEAD`, reliable parent and tree, no dependent commit, run-owned paths,
+validation, and current publication evidence. An unresolved or ambiguous fact
+fails closed; it does not authorize another commit.
 
 After reliance, keep every predecessor reachable and put each coherent,
 qualified correction or explicit acceptance-record batch into one explicitly
-linked successor on the same governed branch. Do not create a commit per
-finding or restart complete review by default. Keep known pending review and
-acceptance records in the current safe tip until a qualified remote consumer
-needs that exact tip. If that tip has itself become relied upon, preserve it
-and use the next normal linked batch; this is ordinary continuation, not an
-override or a lineage-wide successor quota. Record which assumptions and
-checks the batch invalidates and repeat only those checks; preserve unaffected
-evidence. Apply the rule to the combined correction batch and return
+linked successor on the same governed branch. Amend that successor only while
+it remains provisional and every safety check passes. If it becomes relied
+upon, preserve it; a later independently authorized batch may use the next
+linked successor. Successor mechanics grant no correction or lifecycle
+authority and relax no correction limit. Do not create a commit per finding or
+record, impose a lineage-wide successor quota, or restart complete review by
+default.
+
+Keep pending review and acceptance records in the current provisional safe tip
+unless a qualified remote consumer needs that exact tip. Once that tip is
+relied upon, use the qualified next batch instead. Record which assumptions
+and checks the batch invalidates and repeat only those checks; preserve
+unaffected evidence. Assess the combined correction batch and return
 plan-changing effects through the owning review and update route.
 
 ## Compose two changes without moving either lineage
@@ -382,25 +391,29 @@ completion guard; an upstream pass does not waive that final check.
 A **governed workflow run** begins with an owner invocation or automatic
 handoff, includes one lifecycle workflow's mutation, required review, and
 authorized corrections owned by that same workflow, and ends stable, stopped,
-or handed to another lifecycle workflow. Its initial mutation, review record,
-consolidated correction batch, bounded recheck in the presiding context, and at
-most one newly introduced-defect follow-up finalize as one durable commit.
+or handed to another lifecycle workflow. Before meaningful reliance, its initial
+mutation, review record, consolidated correction batch, bounded recheck in the
+presiding context, and at most one newly introduced-defect follow-up finalize
+as one durable commit while amendment remains safe. Reliance preserves that
+checkpoint; later authorized work follows the linked-batch rule above.
 
 ### Choose the checkpoint action
 
-Choose the action below before performing the numbered procedure. A hash
-mentioned in commentary or a review packet is provisional narration, not Git
-dependency evidence.
+First establish whether meaningful reliance has used the candidate identity.
+Then select the applicable action below before the numbered Git procedure.
+Narration alone is provisional; substantive use of the named identity as a
+review baseline or result is reliance. A favorable Git check cannot undo it.
 
 | Observed state | Required action |
 | --- | --- |
 | No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
 | An approved non-lifecycle local write has no checkpoint yet | After its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor. |
-| The expected working commit is dependency-free `HEAD`, its base and tree are reliable, all dirt is run-owned, and the current-ref publication procedure below passes | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
-| Commentary or a review packet names that safe working hash, but no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
-| The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. A package manifest that embeds the source commit is a genuine dependency: preserve that immutable source and put package evidence plus automatic review into the one successor. |
-| A safe consolidated successor already exists | Amend that successor through stability. |
-| The consolidated successor also fails amendment safety | Stop; do not create another correction commit. |
+| The working commit has become a substantive review baseline/result or another meaningful reliance boundary | Preserve it. Put the current separately authorized coherent correction or acceptance-record batch in one explicitly linked successor. A package manifest embedding the source commit is a genuine dependency: preserve that source and use one coherent successor for package evidence and automatic review. |
+| No meaningful reliance has used the expected working commit, it is dependency-free `HEAD`, its parent and tree are reliable, all dirt is run-owned, validation passes, and the current-ref publication procedure below passes | Amend it through pre-reliance automatic review and bounded same-run correction; preserve its lifecycle prefix and message. |
+| Commentary or a pre-review packet merely names a provisional working hash | Narration alone does not freeze the identity. Apply every remaining amendment-safety check before amending. |
+| A provisional consolidated successor already exists | Amend it only while no meaningful reliance has used it and every remaining safety check passes. |
+| The current successor has itself become meaningfully relied upon | Preserve it. A later independently authorized coherent batch may use the next explicitly linked successor; existing lifecycle gates and correction limits still apply. |
+| The candidate is not `HEAD`, contains unrelated paths, or base, tree, ownership, validation, publication, dependency, overlap, or current-state evidence is unresolved or unreliable | Preserve state and follow the existing stop or qualification rule. An unsafe fact does not automatically authorize a successor, even after reliance. |
 | A human invokes review outside an active mutation/review run and only the review record changes | The manual record-only exception may create one `review:` commit. |
 
 Automatic review never creates a separate `review:` commit. Immediately before
@@ -416,6 +429,10 @@ authority grants no branch, push, merge, publication, or lifecycle effect.
 
 ### Establish current publication evidence before amendment
 
+Use this check only after the reliance decision leaves amendment available.
+It establishes current publication evidence, not absence of substantive review
+or other meaningful reliance. A favorable result cannot make a relied-upon
+identity amendable.
 Immediately before amendment, capture the predecessor commit and intended tree.
 Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
 to the current branch. A repository with no compatible remote may proceed as
@@ -459,10 +476,14 @@ After selecting the action, use these ordinary, inspectable Git commands:
    when required resolve and dispatch one isolated reviewer. The mutation
    workflow does not choose review mode or a reviewer configuration. Stage 2
    writes records, routes corrections, and decides stability.
-8. Immediately before amendment, run
+8. Immediately before amendment, confirm that no substantive review or other
+   meaningful reliance has used the candidate identity. If reliance exists,
+   preserve it and select the qualified successor or stop action above. Only
+   for a still-provisional candidate, run
    [Establish current publication evidence before amendment](#establish-current-publication-evidence-before-amendment).
    Stop unless that fresh check passes.
 9. Verify all of the following. Missing evidence fails closed:
+   - no substantive review or other meaningful reliance has used the identity;
    - expected working commit is unpublished `HEAD` with expected tree/parent;
    - the immediately preceding publication-evidence procedure passed and no
      dependent commit names it as parent;
@@ -474,15 +495,16 @@ After selecting the action, use these ordinary, inspectable Git commands:
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
 11. A first-plan mutation, its Plan Review record, and successive Change Update
-    corrections for that same unpublished plan are one governed correction
-    run. While amendment remains safe, every Update return and bounded recheck
-    amends the same working commit; do not finalize merely to cross between
-    Plan Review and Change Update. Finalize when the plan becomes stable or the
-    run stops. For other cross-owner handoffs, finalize before the next
-    workflow begins.
-    **Published, depended-on, or otherwise unsafe-to-amend working commit ->
-    preserve it; create one explicitly linked consolidated successor for all
-    remaining plan corrections; never create one commit per correction.**
+    corrections share one working commit only before substantive review or
+    another meaningful dependency relies on its identity and while all safety
+    checks pass. A provisional route between Plan Review and Change Update
+    alone does not finalize it. Once review uses that identity as its baseline
+    or result, preserve it and checkpoint the authorized contributions through
+    the applicable linked batch above. Preserve a relied-upon successor too;
+    later independently authorized work may use the next successor. Do not
+    rewrite reviewed history to keep a run in one commit or create a commit
+    per finding. Finalize when stable or stopped; finalize other cross-owner
+    mutation handoffs before the next workflow begins.
 12. Report final commit, evidence, predecessor/successor links, limitations,
     and remaining dirty paths.
 

@@ -272,13 +272,15 @@ with these exact values:
   be mirrored into the roadmap.
 - If no item requires disposition or correction, record supplied nonblocking
   items, run scoped validation and the acceptance preview, and return stable.
-- Route an exact authorized plan correction to Change Update. The initial plan,
-  Plan Review record, successive Update corrections, and bounded rechecks stay
-  in one governed run and amend one unpublished working commit while safe. If
-  publication, dependency, or verified safety prevents amendment, preserve the
-  predecessor and consolidate all remaining corrections in one explicitly
-  linked successor. Every Update return re-enters Plan Review
-  Preflight. Preflight records `new`, `bounded`, `effectively new`, or
+- Route an exact authorized plan correction to Change Update. When substantive
+  Plan Review uses a checkpoint as its baseline or result, preserve its identity.
+  Apply Operations' [checkpoint decision
+  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  before checkpointing records or corrections: preserve each relied-upon
+  identity and use the applicable authorized coherent successor batch. Mere
+  narration before substantive review does not establish reliance. Every
+  Update return re-enters Plan Review Preflight. Preflight records `new`,
+  `bounded`, `effectively new`, or
   `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
   1, or Governance requalification under the target-specific mode rules.
 - Allow one newly introduced/exposed-defect batch, then stop.
@@ -307,8 +309,11 @@ with these exact values:
   safe commit; isolated Stage 1 cannot.
 - Apply Operations' canonical [checkpoint decision
   table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
-  During an automatic plan run, amend the safe mutation-owner working commit;
-  `review:` is only for a human record-only review outside an active run.
+  During an automatic plan run, amend the mutation-owner working commit only
+  before substantive review or other reliance and only when Operations selects
+  amendment. Otherwise use its qualified successor or stop route; keep the
+  mutation prefix. `review:` is only for a human record-only review outside an
+  active run.
 
 ## Stop and return
 
