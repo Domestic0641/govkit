@@ -323,3 +323,62 @@ record use a linked update successor. Stage 1 reported no other material finding
 PR-B-01 direct archive-applicability result with OpenSpec 1.8.0: change-initiation: 21 accepted scenarios preserved; change-execution: 2 accepted scenarios preserved; plan-review: 5 accepted scenarios preserved; change-review: 7 accepted scenarios preserved; change-completion: 4 accepted scenarios preserved. Full-body comparison limits edits to source branch creation, Paseo-bound session checks, presiding handoff and attached-checkout ownership. Strict validation and whitespace pass. No accepted requirement is removed or renamed in the five added lifecycle deltas. The existing governed-work rename remains explicit.
 
 The same-context rewrite covered each lifecycle delta and the capability/task/handoff reconciliation for implementers and reviewers. Unconditional exclusions were rewritten as native-operation independence plus the precise Paseo-bound presiding-session condition. Exact accepted scenario text and advisory/retention safeguards were substantially retained to avoid changing unrelated meaning. The finding explanation now names the concrete conflicting rules rather than describing a generic review failure. No uncertainty was hidden or implementation claimed.
+
+## Option B final Plan Review result
+
+Automatic bounded return from PR-B-01 correction. Corrected plan checkpoint:
+`77aad2874b71dc13900b49975e10940789e1d611`, tree
+`ec07dc9b2389a7a9a5e9e75a2c0e747622b66c31`, preserving the isolated-reviewed
+`30a33e3607ea44ee3771e3cd1e759f9d792d3217` and initial base `884e11bf`.
+Fresh OpenSpec 1.8.0 ordinary preflight passed at this clean, correctly placed
+checkpoint. Schema artifacts remain complete; task count is 12, with one retained
+completion and eleven pending. Status, strict validation and diff checks pass.
+
+Coverage is bounded to the accepted PR-B-01 correction: no additional protected
+meaning changed, only the missing specification realization and its proposal/
+documentation/task mapping. Verification is context-integrated and inspects the
+five full accepted/delta requirement bodies, source-sequence changes, all 39
+preserved scenario titles and their changed conditions, native exclusions,
+presiding-session handoff and checkout-free isolated review. Shared governed-work
+remains unchanged from the independently reviewed Option B target. Review also
+checks attachment ownership against completion: workspace attachment does not
+authorize deletion or transfer ownership of the pre-existing checkout. No new
+reviewer is dispatched and no unresolved material discrepancy remains.
+
+PR-B-01 disposition: resolved. Each conflicting lifecycle requirement now
+explicitly distinguishes native operation from Paseo-bound presiding mutation.
+Initiation delegates absent-branch creation to Paseo and retains session checks
+after scaffolding. Review/execution/completion retain their independent gates,
+no provider launch and exact handoff. Full accepted scenarios remain present;
+ten structured delta operations are coherent with their accepted owners.
+The former existing-branch comparison blocker is superseded by the owner's
+approved exception, not technically solved or marked as successful comparison.
+
+Evidence preview: Automated Evidence 1 covers route selection and comparison
+only for branch-off; Evidence 2 protects identity/history/checkout preservation,
+wrong occupancy and bounded failures, including existing-branch success despite
+bad or missing comparison data. Evidence 3 requires native route/attachment and
+provider-session observations, with full Paseo diff/history proof only for new
+branches and reuse limited to unchanged prior claims. Evidence 4 covers exact
+transfer ordering, lifecycle documentation/spec consistency and existing test
+inventory. Small Git fixtures protect real topology/remote-state regressions;
+no new framework, broad four-cell lifecycle, provider authentication or release
+exercise is added. Human Acceptance 1 requires visible new-branch diff and
+existing-branch workspace/preservation with the limitation disclosed; it remains
+pending after independent delivery review. Existing host and broad-suite limits
+are retained, never promoted to passing evidence.
+
+Result: stable corrected plan, ready for separately authorized Change Execute.
+No implementation, accepted-spec synchronization, runtime attachment experiment,
+metadata repair, checkout deletion, provider launch, acceptance or completion
+occurred in this run. Current approval covers this planning correction and
+review, not execution of the revised behavior. The next action is to resume
+Change Execute under qualified authority for the final plan.
+
+The final result was rewritten for the owner as "existing-branch workspaces are
+allowed with inaccurate comparisons; new branches still require correct diffs."
+Checkpoint, retained safeguards, pending implementation and acceptance boundaries
+remain explicit. This record is checkpointed as a linked update successor and
+the exact outgoing commit is pushed and independently verified under the owner's
+standing handoff instruction. Publication facts are reported in the final handoff
+without a self-referential commit hash or an extra publication-only commit.
