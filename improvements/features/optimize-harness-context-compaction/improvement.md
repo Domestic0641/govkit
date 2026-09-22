@@ -126,9 +126,37 @@ token model would couple unrelated concerns.
 
 ### Require a third-party Pi extension
 
-Do not require one. Third-party packages show that early compaction is
-practical, but OSGK's existing extension and Pi's supported API provide the
-small capability required without another privileged dependency.
+Do not require one initially. Keep native compaction through OSGK's existing
+extension as the smallest complete baseline. Consider `pi-blackhole` as an
+optional Pi comparison to determine whether its additional compression
+justifies another dependency.
+
+Black Hole combines deterministic conversation compression, searchable session
+history, and optional background memory workers. Its upstream demonstration
+reduces about 143,000 conversation tokens to a 6,300-token summary: a 95.6%
+reduction in the demonstrated material, not a measured reduction in total
+session usage or an incremental saving over native compaction.
+
+Compare native compaction and Black Hole at the same 150,000-token trigger,
+initially with Black Hole's memory workers disabled. This separates the value
+of its compression from the cost and complexity of background memory. Consider
+memory workers separately only if the simpler comparison exposes continuity
+loss that they could address.
+
+The incremental saving is unknown. As an illustration using this packet's
+existing model, reducing post-compaction context from 35,000 to an assumed
+15,000 tokens lowers mean context from 92,500 to 82,500: 10.8% less repeated
+context before other costs. Neither the 15,000-token outcome nor that saving
+has been measured locally. The existing total-usage ranges remain hypotheses;
+do not add this illustration to them.
+
+Retain Black Hole only if total measured consumption falls without losing
+owner directions, unfinished work, rejected alternatives, authority boundaries,
+or review isolation. Include memory-worker usage when enabled, recall,
+compaction, cache effects, and repeated work. The
+[support brief](support-brief.md#optional-pi-blackhole-comparison) records the
+source basis, comparison conditions, and limitations. This candidate changes
+no Codex behavior and grants no installation or experiment authority.
 
 ### Use native Codex configuration and the existing OSGK Pi extension
 

@@ -133,6 +133,95 @@ sensitive to context growth, post-compaction size, summary length, cache
 behavior, and workload composition. Those variables must be recorded during
 paired real work rather than hidden behind one headline percentage.
 
+## Optional pi-blackhole comparison
+
+Keep native 150,000-token compaction as the first candidate. `pi-blackhole`
+is a credible optional comparison for Pi sessions, not a required OSGK
+dependency or a replacement for the Codex configuration proposal. Its additional
+value must be measured against early native compaction, not against an
+uncompacted conversation.
+
+### Source basis and applicability
+
+Upstream material inspected on 2026-09-22 at commit
+`4eabb7fe49f9ef2006b7d192f888af5b93fe1261` establishes these bounded facts:
+
+- The [README](https://github.com/k0valik/pi-blackhole/blob/4eabb7fe49f9ef2006b7d192f888af5b93fe1261/README.md)
+  describes deterministic compression, searchable history, and three optional
+  background memory workers. It demonstrates roughly 143,000 conversation
+  tokens reduced to a 6,300-token structured summary. This is upstream
+  demonstration evidence, not a local benchmark or a complete billing result.
+- The [configuration reference](https://github.com/k0valik/pi-blackhole/blob/4eabb7fe49f9ef2006b7d192f888af5b93fe1261/docs/CONFIG.md)
+  documents a fixed trigger, independent memory control, and retained-history
+  settings. `memory: false` disables memory workers and their injected content
+  while allowing deterministic compaction. Memory is enabled by default.
+- That reference documents `sessionFallback: true` by default. The README's
+  prose about the default fallback is inconsistent with its own parenthetical
+  value. Any later worker experiment must verify effective configuration and
+  account for fallback-model usage rather than assume workers cannot consume
+  the main model's allowance.
+
+These sources make reuse a credible alternative and reveal costs that the
+headline compression example omits. They do not prove compatibility with the
+project's installed Pi version or preserve governed meaning by themselves.
+Local inspection of OSGK's existing Pi extension confirms compatible-project
+and provider gates and `noExtensions: true` for contained Stage 1 children.
+An optional trial must preserve those boundaries and avoid competing compaction
+triggers. Do not enable the extension globally as part of proposal capture.
+
+### What the savings numbers mean
+
+The upstream example removes approximately 136,700 tokens from the summarized
+material, or 95.6%. It does not establish the size of the complete next request,
+net session savings, or savings relative to native compaction.
+
+For a comparison tied to this packet's sensitivity model, retain its
+150,000-token trigger and assume linear context growth between compactions:
+
+| Assumed post-compaction context | Mean context, `(150k + retained) / 2` | Reduction in repeated-context component versus 35k retained |
+| ---: | ---: | ---: |
+| 35,000 | 92,500 | baseline |
+| 15,000 | 82,500 | 10.8% |
+
+The 15,000-token value is an illustrative assumption, not a prediction from the
+upstream demonstration. Smaller retained context also changes compaction
+frequency. Total usage therefore needs a separate measurement that includes
+ordinary model calls, summarization, background workers when enabled, recall,
+retries, and rediscovery. Report cached input separately and count it only once in total usage. Report
+output and reasoning usage according to the provider's accounting, without
+counting reasoning twice when it is included in output. Price-weighted cost and raw token
+volume are different measures. Included-plan allowance changes remain unknown
+unless directly observable under the relevant plan.
+
+Do not add the illustrative 10.8% to the proposal's existing 5–15% or 10–25%
+total-consumption hypotheses. Those ranges concern a different comparison.
+Black Hole's incremental total-session benefit could be positive, negligible,
+or negative.
+
+### Smallest useful comparison and decision
+
+After separate experiment authorization, compare the same representative work
+under native Pi compaction at 150,000 tokens and Black Hole at the same trigger
+with `memory: false`. Hold the task, repository checkpoint, model, reasoning,
+tools, Pi version, and project/provider eligibility constant as far as practical.
+Pin the extension version and record the actual recent-history retention and
+post-compaction context in each arm. Different retention is part of the
+candidate behavior, not evidence of equal continuity.
+
+Reuse the existing continuity canary and paired-work measures. Include owner
+directions, unfinished tasks, rejected alternatives, tentative findings,
+authority boundaries, and the prohibited next action. Keep contained Stage 1
+children extension-free. Summaries and recalled memories remain convenience
+state; recover authoritative meaning from owner direction and durable records.
+
+Prefer the native baseline unless Black Hole lowers total consumption
+materially without increasing lost state, repeated work, owner correction, or
+failed delivery. If the simpler compression loses necessary continuity,
+consider whether a separately authorized memory-worker comparison is worth its
+additional model use and maintenance. Stop or retain native compaction when
+there is no net benefit or compatibility cannot be established. This proposal
+authorizes neither comparison, installation, nor configuration changes.
+
 ## Minimum implementation shape
 
 ### Codex setup behavior
