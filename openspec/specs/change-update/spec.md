@@ -355,12 +355,27 @@ separately invoked arbitrary next action, SHALL determine whether the corrected
 plan is stable. Later execution remains separately qualified and may resume
 only when the stable plan and applicable authority cover it.
 
-Successive Change Update mutations and Plan Review records for the same plan
-SHALL remain in one governed run and SHALL amend one unpublished working commit
-through stability. Change Update SHALL NOT create a new intermediate commit for
-each returned correction. When the current checkpoint is published, depended
-on, or otherwise unsafe to amend, Update SHALL preserve it and consolidate the
-remaining authorized correction batch in one explicitly linked successor.
+Before substantive review or another meaningful dependency relies on a
+checkpoint identity, successive Change Update mutations and Plan Review records
+for the same plan SHALL share one governed run and amend one unpublished working
+commit only while every remaining amendment-safety predicate passes. Mere
+narration of a provisional hash SHALL NOT by itself establish reliance. Change
+Update SHALL NOT create a new intermediate commit for each returned correction.
+
+Once substantive review uses the checkpoint as its baseline or result, or
+publication, reference, acceptance, handoff, downstream use, an actual dependent
+commit, or another meaningful dependency relies on its identity, Update SHALL
+preserve it even if it remains unpublished, dependency-free `HEAD`. The current
+coherent authorized correction batch SHALL use one explicitly linked successor.
+That successor MAY be amended only while it remains provisional and every
+amendment-safety predicate passes. If the successor itself becomes relied upon,
+Update SHALL preserve it; later independently authorized coherent batches MAY
+use the next linked successor. Successor mechanics SHALL NOT grant correction
+or lifecycle authority, relax existing correction limits, or create one commit
+per finding or record. An unresolved non-reliance safety failure SHALL preserve
+state and fail closed under the existing stop or qualification rule; it SHALL
+NOT automatically permit another successor. Operations SHALL own the shared
+checkpoint decision and safety procedure.
 
 For a post-execution source, Change Update SHALL NOT treat stable Plan Review
 as a delivery-review result. Stable Plan Review gates Change Execute
@@ -375,7 +390,7 @@ remediation, which then returns automatically to the originating Change Review.
 - **THEN** Update applies the smallest correction and automatically hands its checkpoint to Plan Review
 
 #### Scenario: Review sends successive corrections
-- **WHEN** Plan Review sends another authorized correction for the same plan and its working commit remains unpublished and safe to amend
+- **WHEN** Plan Review sends another authorized correction for the same plan before substantive review or another meaningful reliance uses its working identity, and the commit remains unpublished and passes every amendment-safety predicate
 - **THEN** Change Update amends that working commit and returns it without creating an additional durable commit
 
 #### Scenario: Direction changes intended result
@@ -409,6 +424,22 @@ remediation, which then returns automatically to the originating Change Review.
 #### Scenario: Roadmap alignment is strategic or uncertain
 - **WHEN** a proposed roadmap edit may change the objective, outcome, sequence, dependencies, boundaries, status, or later items
 - **THEN** Change Update stops without editing the roadmap and routes the strategic correction to Roadmap Develop
+
+#### Scenario: Review relies on an unpublished plan checkpoint
+- **WHEN** substantive Plan Review uses an unpublished plan checkpoint as its baseline or result and a coherent correction batch is authorized
+- **THEN** Change Update preserves that identity and puts the batch in one explicitly linked successor on the same governed lineage
+
+#### Scenario: A relied-upon correction successor needs later work
+- **WHEN** a correction successor becomes relied upon and a later coherent correction batch is independently authorized
+- **THEN** Change Update preserves that successor and uses the next linked successor without relaxing correction limits or creating a commit per finding
+
+#### Scenario: A provisional hash is only narrated
+- **WHEN** a packet or commentary names a provisional hash before substantive review or another meaningful dependency uses it
+- **THEN** narration alone does not prevent amendment and Change Update applies every remaining Operations safety check
+
+#### Scenario: Non-reliance safety evidence is unresolved
+- **WHEN** no meaningful reliance establishes qualified continuation and ordinary amendment-safety evidence is unavailable, ambiguous, or unreliable
+- **THEN** Change Update preserves state and follows the existing stop or qualification rule without treating a successor as automatic permission
 
 ### Requirement: Update uses lifecycle-specific records
 

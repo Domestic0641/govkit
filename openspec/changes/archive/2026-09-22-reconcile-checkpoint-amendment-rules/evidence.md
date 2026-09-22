@@ -199,7 +199,7 @@ expansion.
 ## Automated Evidence 5: The observed failure class selects preservation
 
 Result: supported as a reasoning reconstruction. The source is the preserved
-[improvement incident](../../../improvements/archive/2026-09-21-reconcile-checkpoint-amendment-rules/improvement.md#observed-confirm-governed-frame-incident).
+[improvement incident](../../../../improvements/archive/2026-09-21-reconcile-checkpoint-amendment-rules/improvement.md#observed-confirm-governed-frame-incident).
 It reports delivery `61b96068c4ff8702ebfc833412f7b8609098e228` used for substantive
 Change Review, then replaced by amendment to
 `6ebe7245fa225dc75e2d57bfc0295b54651732a7` after Git checks found unpublished HEAD
@@ -461,3 +461,66 @@ Because substantive review relied on `9da8c50f`, preserve it. Checkpoint this
 review record in one linked successor retaining the `execute:` prefix and
 message. No remote publication is required. Human Acceptance remains the only
 outstanding condition before Change Complete can be considered.
+
+## Human Acceptance and completion input
+
+On 2026-09-22, after the independent Change Review result was presented, the
+owner responded “complete.” This is explicit Human Acceptance 1 and an exact
+request to run Change Complete for `reconcile-checkpoint-amendment-rules`.
+
+Human Acceptance 1: **passed**. The owner accepts the rule as understandable
+and proportional: provisional commits may be safely amended; substantive
+review preserves the exact commit it assesses; later authorized work uses
+linked commits; related findings remain one batch; and the change adds no new
+checkpoint machinery.
+
+The proposal evidence labels now have these terminal results:
+
+- Automated Evidence 1: **passed** — direct accepted/delta comparison retains
+  every applicable scenario and strict validation agrees.
+- Automated Evidence 2: **passed** — independent semantic inspection confirms
+  all six checkpoint cases across Operations, specifications and consumers.
+- Automated Evidence 3: **passed** — the three focused structural and
+  distribution tests pass with no failures.
+- Automated Evidence 4: **passed** — exact OpenSpec preflight, strict
+  validation, link checks and diff formatting checks pass.
+- Automated Evidence 5: **passed** — applying the corrected rule to the
+  preserved incident selects checkpoint preservation before amendment checks.
+- Human Acceptance 1: **passed** — explicit owner acceptance quoted above.
+
+The confirmed outcome is achieved within the reviewed limits. No blocking
+finding, roadmap effect, successor work or waiver remains. Completion must
+still repeat archive applicability against the current accepted specifications,
+verify the transactional archive and exact link replacements, and apply the
+qualified Git integration and publication procedure. The retained limits about
+agent-behavior benchmarking, publication races and overlapping unfinished
+branches remain limitations rather than completion blockers.
+
+## Change Complete record
+
+On 2026-09-22, Change Complete repeated the exact-version preflight with
+OpenSpec 1.8.0, confirmed the accepted review checkpoint
+`5f9ba43d1187626260d8360e7d5020771da7eeb8` and a clean entry state, and
+rechecked archive applicability against the current accepted specifications.
+The change remained standalone, with no authorized roadmap effect.
+
+The single transactional command
+`openspec archive reconcile-checkpoint-amendment-rules --json --yes` succeeded
+without warnings. It archived the change as
+`2026-09-22-reconcile-checkpoint-amendment-rules`, removed the active change,
+and synchronized three complete `MODIFIED` requirements into the accepted
+`governed-review`, `plan-review`, and `change-update` specifications. It added,
+removed, and renamed no requirements.
+
+Archive-relative links to the source improvement and Change Update skill were
+adjusted for the archive's deeper path. The archived improvement disposition
+now points to the archived proposal. Validation and focused test results after
+these rewrites are recorded by the completion checkpoint and final completion
+report.
+
+The qualified integration target is the freshly fetched `origin/main` commit
+`fac0f262f524b57512f8dbf33f4474d9386ccf04`. The repository policy permits
+direct integration and uses merge commits. Completion will create one
+`complete:` checkpoint from this archived state, integrate it with a no-ff
+merge, validate the merged tree, and publish the resulting default-branch tip
+once. The Paseo workspace remains retained under the default workspace policy.

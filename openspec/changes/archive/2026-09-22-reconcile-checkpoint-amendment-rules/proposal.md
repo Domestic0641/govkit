@@ -2,7 +2,7 @@
 
 OSGK can currently replace a checkpoint after substantive review has relied on its identity. The shared reliance rule says to preserve that checkpoint, but later operative instructions can still select amendment when Git reports an unpublished, dependency-free `HEAD`. Those instructions can also treat one correction successor as the end of the lineage, contrary to the accepted rule that a relied-upon successor remains immutable and later authorized work continues in another coherent linked batch.
 
-The active [source improvement](../../../improvements/archive/2026-09-21-reconcile-checkpoint-amendment-rules/improvement.md) records an observed Change Review incident in which a substantively reviewed delivery checkpoint was replaced by amendment. This standalone correctness repair restores the already-established checkpoint model without joining or changing the active Plan Review CLI roadmap.
+The active [source improvement](../../../../improvements/archive/2026-09-21-reconcile-checkpoint-amendment-rules/improvement.md) records an observed Change Review incident in which a substantively reviewed delivery checkpoint was replaced by amendment. This standalone correctness repair restores the already-established checkpoint model without joining or changing the active Plan Review CLI roadmap.
 
 ## What Changes
 

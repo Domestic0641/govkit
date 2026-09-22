@@ -124,7 +124,7 @@ review reliance first. The later requirement “Change Update corrects the same
 governed lineage” explicitly requires preserving a reviewed checkpoint. This
 is the same competing-instruction pattern the proposed repair removes elsewhere.
 
-The [Change Update skill](../../../.agents/skills/osgk-change-update/SKILL.md)
+The [Change Update skill](../../../../.agents/skills/osgk-change-update/SKILL.md)
 repeats it in step 7: amend the unpublished plan through stability; otherwise
 put all remaining corrections in one consolidated successor. Its checkpoint
 section repeats the successor instruction. Following those local commands can
