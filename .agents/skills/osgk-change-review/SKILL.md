@@ -280,15 +280,13 @@ with these exact values:
   checks, links/structure, and `git diff --check`.
 - Supply Operations only exact record paths, evidence dependencies,
   predecessor mutation-owner prefix/message, handoff, and stop conditions.
-- Apply Operations' canonical [checkpoint decision
-  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
-  When substantive Change Review uses a checkpoint as its baseline or result,
-  preserve its identity. Amend `findings.md` and `evidence.md` into the
-  `execute:` working commit only before that or another reliance boundary and
-  only when Operations selects amendment. Otherwise preserve the identity and
-  use its qualified linked-batch or stop route, retaining the mutation prefix.
-  Only a human record-only review outside an active Execute/Review run may use
-  `review:`.
+- Once substantive Change Review assesses an exact commit as its baseline or
+  result, preserve that commit. Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  to record subsequent review results and authorized corrections. Amend only
+  before anyone relies on the commit and only when Operations permits it;
+  otherwise use its authorized successor or stop route. Retain the `execute:`
+  prefix and message. Only a human record-only review outside an active
+  Execute/Review run may use `review:`.
 
 ## Stop and return
 

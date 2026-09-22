@@ -272,13 +272,10 @@ with these exact values:
   be mirrored into the roadmap.
 - If no item requires disposition or correction, record supplied nonblocking
   items, run scoped validation and the acceptance preview, and return stable.
-- Route an exact authorized plan correction to Change Update. When substantive
-  Plan Review uses a checkpoint as its baseline or result, preserve its identity.
-  Apply Operations' [checkpoint decision
-  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
-  before checkpointing records or corrections: preserve each relied-upon
-  identity and use the applicable authorized coherent successor batch. Mere
-  narration before substantive review does not establish reliance. Every
+- Route an exact authorized plan correction to Change Update. Once substantive
+  Plan Review assesses an exact commit as its baseline or result, preserve that
+  commit. Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  to record review results and authorized corrections. Every
   Update return re-enters Plan Review Preflight. Preflight records `new`,
   `bounded`, `effectively new`, or
   `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
@@ -307,12 +304,10 @@ with these exact values:
   paths, evidence dependencies, the source workflow's commit prefix/message,
   handoff, and stop conditions. Shared Stage 2 may add records to the current
   safe commit; isolated Stage 1 cannot.
-- Apply Operations' canonical [checkpoint decision
-  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
-  During an automatic plan run, amend the mutation-owner working commit only
-  before substantive review or other reliance and only when Operations selects
-  amendment. Otherwise use its qualified successor or stop route; keep the
-  mutation prefix. `review:` is only for a human record-only review outside an
+- Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
+  Amend only a commit that no one has relied on and that passes every safety
+  check. Otherwise follow its authorized successor or stop route. Keep the
+  mutation prefix; `review:` is only for a human record-only review outside an
   active run.
 
 ## Stop and return

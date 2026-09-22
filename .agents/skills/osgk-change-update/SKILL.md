@@ -150,12 +150,11 @@ with these exact values:
 6. When the correction changes a delta specification, apply Operations'
    archive-applicability protocol before checkpointing and include its result
    in the Plan Review packet.
-7. Validate every mutation, then apply Operations' [checkpoint decision
-   table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
-   using the correction packet and recorded reliance evidence. Preserve any
-   identity already used by substantive review, even when unpublished; record
-   only the authorized coherent batch through the selected amendment, successor,
-   or stop route. Existing correction limits remain controlling.
+7. Validate every mutation, then use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+   with the correction packet and evidence of prior reliance. Preserve commits
+   already used by substantive review, even if unpublished. Record only the
+   authorized corrections; follow Operations if amendment is unsafe or another
+   commit is needed. Existing correction limits still apply.
 8. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
@@ -180,12 +179,10 @@ with these exact values:
   checks, and `git diff --check`.
 - Follow Operations for one governed plan-correction run. Supply exact paths,
   dependencies, `update:` message, handoff, amendment-safety evidence, and
-  stops. Use its [checkpoint decision
-  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
-  before returning the correction to Plan Review. Preserve reviewed predecessors
-  and successors; later batches still require their own qualified authority.
-  Successor availability does not resolve missing safety evidence or permit a
-  commit per finding.
+  stops. Use its [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  before returning to Plan Review. Preserve every reviewed commit. Each later
+  batch still needs authorization; another commit cannot bypass missing safety
+  evidence or justify a commit per finding.
 
 ## Stop and return
 

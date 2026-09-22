@@ -339,3 +339,44 @@ and return automatically to Change Review Preflight. The full delivery still
 has no completed independent review baseline, so this formatting correction
 does not remove the pending first-delivery isolated review or supply the missing
 owner-selected model/reasoning pair. Human Acceptance remains pending.
+
+## Approved plain-language correction
+
+The owner approved the proposed simpler explanation and skill instructions.
+Stage 2 classifies this as a local wording correction under the existing plan:
+keep the precise safety conditions in Operations and use shorter local actions
+in Plan Review, Change Review and Change Update. Authority is the owner's
+“approve” response to that exact proposal. No planning, permission, behavior,
+roadmap, acceptance or review-selection change follows.
+
+Execute starts from preserved `04cd9b96a2feeee886be0f6ce4761fafea72a681` and changes
+only those four instruction files plus this record. Operations now explains
+“relied on that exact commit” before its detailed conditions, keeps every
+reliance example and safety predicate, and describes later authorized commits
+without a lifetime successor limit. The affected skills retain review timing,
+correction limits, commit prefixes, automatic return routes and stop conditions.
+Their link label now says “checkpoint procedure”; the target anchor is unchanged.
+No tables were introduced.
+
+The same-context rewrite covered the Operations explanation, decision preamble,
+selected condition labels and publication explanation, and each skill's routing
+or checkpoint passage. It replaced abstract identity terminology with concrete
+commit actions and removed repeated shared instructions from consumers.
+Detailed predicates, exceptions, authority limits, publication uncertainty and
+concurrency limits were retained for precision. No meaning ambiguity remains.
+The six cases still select the same actions: safe provisional amendment;
+reviewed unpublished commit preservation; narration alone is insufficient;
+later authorized work after a relied-upon successor; consolidated related
+findings; and refusal when safety evidence is unresolved.
+
+Fresh OpenSpec 1.8.0 preflight passed. The two focused test files passed all
+three tests; strict change validation, 109 local links/anchors, direct delta
+inventory comparison and `git diff --check` passed. Existing semantic evidence
+was rechecked for the changed wording; unchanged runtime and publication
+mechanics require no broader rerun. All 25 delivery tasks remain complete.
+
+Create one linked `execute:` wording-correction checkpoint and immediately
+return its exact commit/tree and five changed paths to Change Review Preflight.
+The earlier checkpoints remain intact. This correction supplies no independent
+review baseline: the full first delivery still requires isolated Stage 1 and
+its pending owner-selected model/reasoning pair. Human Acceptance remains open.
