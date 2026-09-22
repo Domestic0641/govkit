@@ -1,5 +1,169 @@
 # Delivery evidence
 
+## INSTRUCTION-22 Plan Review — 2026-09-22
+
+**Result:** stable and Apply-ready for the approved correction. This is a plan
+review result, not delivery verification or Human Acceptance. The recorded
+approval is preserved; it was not requested again. Eight delivery tasks remain
+pending, CR21-01 remains a separate blocking delivery defect, C29 remains
+unavailable, and HA1–HA3 remain pending.
+
+### Preflight and review scope
+
+Entry is **automatic**, from the authorized Change Update return. Review fixed
+`27c70b7d53e22b51b01133a59a71058f94c82bae`, tree
+`6a292e0f6e75849b8c76543d108081f73a51c3ae`, as the corrected-plan baseline.
+Its parent is the immutable review successor `7fad9716`; the previous stable
+plan `9a94b3dc` is an ancestor. Git placement is unchanged and the review began
+clean. All nine changed paths are planning or lifecycle records. There is no
+source, accepted-spec, roadmap, snapshot, or publication mutation.
+
+Complete-plan readiness is **ready**. Fresh exact-version preflight resolved
+OpenSpec 1.8.0 and healthy Doctor. Status resolves the four complete schema
+artifact types to proposal, design, tasks, and all four nested delta paths.
+Apply reports 144 tracked tasks, 136 historical complete and eight pending.
+The canonical proposal has one Evidence and Acceptance Plan with sequential
+AE1–AE5 and HA1–HA3; design has one Documentation Plan. Historical sections are
+labelled. The new ledger units cover implementation, documentation, verification,
+and evidence preparation; no unit claims owner acceptance or lifecycle review
+as delivery work. Delta comparison and strict validation agree; `skip_specs`
+remains false.
+
+Coverage is **bounded**, rigor **Focused challenge**, Stage 1
+**context-integrated**. Factor evidence:
+
+- Scope: one exact approved instruction correction, nine known planning/record
+  paths, one preserved runtime, and unchanged four-item roadmap.
+- Risk: source ownership, conditional applicability, and contextual authority
+  can affect later judgments; complete-output and authority-boundary proof is
+  required, not a wording-only pass.
+- Complexity: two existing stages and finite catalogs interact, but no new
+  runtime layer, storage model, lifecycle action, or deployment is introduced.
+- Uncertainty: actual implementation and client usability remain unproved;
+  these are explicit execution/HA obligations, not unresolved planning choices.
+- Reversibility: local planning edits only; no external effect or destructive
+  migration. Later runtime removal remains subject to delivery review.
+- Invalidated claims: the identified instruction/rendering/routing/journey
+  assumptions can be isolated; unrelated binding, snapshot, and safety evidence
+  remains historical support only where its basis survives.
+- Alternatives and direct proof: prose-only edits cannot remove competing
+  owners or prove presenter dispatch. Consolidating existing sources and using
+  focused tests plus full-output inspection is sufficient without a framework.
+
+The exact instruction contract changes, but it does not replace the overall
+frame architecture or require first-review coverage. No isolated reviewer was
+selected or dispatched. This review claims a complete in-context assessment,
+not a separate reviewer or fresh-context review.
+
+### Stage 1 assessment
+
+The plan preserves the practical objective: the owner and agent can identify
+the actual frame, permission, changes, and next judgment. Each stage has one
+Markdown owner and one Procedure / Facts / Rules structure. The design removes
+competing template/YAML/renderer prose, gives submission and handoff explicit
+procedure steps, separates accepted frame from snapshot evidence, and requires
+actual shared presenter dispatch. Diagnostics remain available and mechanically
+verified without becoming ordinary instruction reading. Conditional selection
+preserves unknown applicability and blocks unsupported consequential reliance.
+
+The routing correction preserves all material authority effects. Eligible
+reviewed-plan and delivery input enters its owning Review Stage 2; feedback
+adds no authority, prior exact grants remain available, and direction bypasses
+no gate. Read-only explanations, mixed requests, pauses, exclusions, revocations
+with unchanged Git, both OPERATE exits, same-action inheritance, receiving-owned
+successors, and unresolved stops are all covered. Removing a message-label step
+does not remove these distinctions or add CLI intent interpretation.
+
+Minimum sufficiency was independently challenged against the approved outcome.
+The baseline is the existing runtime with consolidated instructions, real fact
+presentation, and applicable rules. Merely trimming text leaves conflicting
+owners and ineffective presenters. General template infrastructure or rewriting
+all wrappers would exceed the needed outcome. The small documentation-owned
+authoring aid is justified as reusable writing guidance, with static source
+references distinguished from generated observations. No later roadmap item is
+absorbed. Item 1 remains Active; Items 2–4, sequence, dependencies, and production
+transition boundaries remain unchanged. Stage 2 classification: no roadmap change.
+
+Documentation responsibility and actual planning text were assessed separately.
+The plan identifies agent, owner, maintainer, and generated-reference audiences;
+canonical owners; necessary entry/routing consumers; removal of duplicate
+sources; authoring-aid navigation; runtime guidance; and the real HA journey.
+Tasks 22.1–22.8 cover these effects. The actual revised passages state concrete
+actions and limits, retain exact identifiers where needed, and distinguish
+future delivery from recorded evidence. Producer rewrite coverage identifies
+all revised material targets; this review inspected their result independently
+and did not substitute for that rewrite.
+
+Proof remains proportional. Full generated output and direct source inspection
+address instruction quality/ownership; focused existing tests exercise actual
+presenter dispatch, condition selection, ordering, multiline/Git fidelity,
+submission parity, and request integrity. Mixed intent and unchanged-observation
+revocation require semantic observations, not string-presence assertions.
+Existing bounded filesystem/Git fixtures remain justified only for binding,
+concurrency, snapshot, and safe-write behavior. They introduce no new setup or
+maintenance surface. Broad reruns require a named changed shared risk, and
+Task 22.7 updates existing testing guidance/inventory when its trigger changes.
+The actual owner journey, client observation, and acceptance remain distinct.
+
+Review independently repeated the archive-applicability comparison. All 65
+operations agree with the source inventory. Every accepted MODIFIED scenario
+is accounted for; no scenario disappears by omission. The selected-source
+requirement moved out of the duplicate ADDED section without changing its
+meaning. Its two scenarios now appear in Show. The unchanged governed-review
+delta preserves all 16 accepted scenarios and its existing additional scenario.
+Retirements retain their explicit reasons and migration. Strict validation and
+whitespace checks pass. No additional blocking plan finding was exposed.
+
+### Stage 2 disposition, acceptance preview, and return
+
+INSTRUCTION-22 is **resolved in the plan; delivery pending**. The current owner
+approval covers the changed meaning and Update-to-Plan-Review route, including
+the source-ownership correction and necessary archive-preservation repair.
+The earlier D/F/R/H/T register stays historical; Tasks 22.1–22.8 require delivery
+to reconcile the affected rows rather than reuse unsupported completion claims.
+CR21-01 is unchanged and unresolved. It needs its own corrected delivery and
+changed-payload replay proof; this writing correction does not fix it.
+
+AE1 retains complete request/session/retry safeguards, with CR21-01 explicitly
+blocking its affected completion claim. AE2 now requires complete-output,
+source/order, conditional-selection, real presenter, and fidelity proof. AE3
+retains snapshot truthfulness and its bounded fixtures. AE4 retains semantic
+projections, both OPERATE exits, mixed intent and revocation, with no fixture
+claim of agent judgment. AE5 covers affected guidance, distribution, navigation,
+and direct safety. Every label has a feasible method and expected result;
+implementation will establish actual outcomes.
+
+After independent delivery review, HA1 asks the owner to inspect the actual
+supported journey and understand frame, authority, evidence, and judgment. HA2
+covers recovery, refusal, and supported lifetime limits. HA3 covers canonical
+ownership, migration, and the authoring aid. The current plan review previews
+these obligations and records no acceptance. C29's missing client observation
+remains visible and cannot be replaced by generated output.
+
+The latest owner request authorizes work **through Plan Review**. Earlier
+execution directions were inspected but do not independently establish an
+Execute-after-stable-review grant for this changed protected meaning. The next
+eligible action is Change Execute after its exact authority gate; completed
+remediation returns automatically to originating Change Review. No repeated
+approval is sought for the completed correction. No implementation, acceptance,
+restoration, archive, publication, or roadmap advancement occurred.
+
+The review assessment and final owner handoff received a same-context rewrite:
+“stable plan with retained delivery blockers” became “the approved correction
+is recorded and Plan Review is stable; eight implementation tasks and CR21-01
+remain.” This simplified the owner result while retaining approval provenance,
+review limits, and the execution/HA gates. Required review classifications,
+checkpoint identities, AE/HA labels, and technical distinctions were retained
+for traceability. No target remains unresolved.
+
+Because substantive review now relies on `27c70b7d`, that checkpoint is immutable.
+This automatic review record is placed in one linked `update:` successor on the
+same branch under Operations' reliance rule; it is not a manual `review:` commit
+or an amendment of reviewed history. Its only changed path is this evidence
+record. The inherited frame snapshot remains historical under the direct-safety
+exception. Final Git placement, strict validation, and whitespace are checked
+before control returns.
+
 ## INSTRUCTION-22 Change Update — 2026-09-22
 
 The current owner request resumes the exact approved correction through Plan
