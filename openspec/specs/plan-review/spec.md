@@ -149,30 +149,49 @@ returns one labeled advisory packet and SHALL NOT be resumed or followed up.
 The presiding main-agent context SHALL perform every bounded Plan Review
 without dispatching a reviewer.
 
-Before substantive review fixes a checkpoint as its baseline or result, the
-initial complete-plan mutation, Plan Review record, every successive Change
-Update correction, bounded recheck, and permitted follow-up for the same plan
-SHALL share one governed run and one unpublished working commit. Plan Review
-SHALL NOT finalize an intermediate commit merely to route an authorized
-correction to Change Update. While amendment remains safe and no substantive
-review has relied on its identity, Change Update SHALL amend that working
-commit and return it to Plan Review. When substantive review uses the identity
-as its baseline or result, or publication, a dependent commit, or another
-verified safety condition makes amendment unsafe, the workflows SHALL preserve
-the predecessor and consolidate all remaining corrections in one explicitly
-linked successor. Plan Review SHALL record execution permission and same-session continuation policy separately and SHALL NOT infer either from plan stability. When reconciliation finds repeated scenario names, it SHALL compare those blocks and require the final accepted result to retain the reviewed occurrence of each repeated scenario exactly once. It SHALL reject unresolved repeated names even when strict schema validation passes, except when the current OpenSpec runtime demonstrably requires temporary pre-archive multiplicity and the stable plan contains one exact Completion-owned post-synchronization normalization with direct final-inventory proof.
+Before substantive review or another meaningful dependency fixes a checkpoint
+as its baseline or result, the initial complete-plan mutation, Plan Review
+record, every successive Change Update correction, bounded recheck, and
+permitted follow-up for the same plan SHALL share one governed run and one
+unpublished working commit when every amendment-safety predicate passes. Plan
+Review SHALL NOT finalize an intermediate commit merely to route an authorized
+correction to Change Update. Mere narration of a provisional hash SHALL NOT by
+itself create reliance. Once substantive review uses the identity as its
+baseline or result, or another meaningful reliance boundary is crossed, the
+workflows SHALL preserve that checkpoint regardless of whether it remains
+unpublished, dependency-free `HEAD`. The current coherent authorized
+correction batch SHALL use one explicitly linked successor. That successor MAY
+be amended while it remains provisional and every amendment-safety predicate
+passes. If the successor later becomes meaningfully relied upon, the workflows
+SHALL preserve it; a later independently authorized coherent batch MAY use the
+next linked successor. Successor mechanics SHALL NOT grant correction or
+lifecycle authority, create one commit per finding, or turn an unresolved
+non-reliance safety failure into automatic permission for another commit.
+Plan Review SHALL record execution permission and same-session continuation
+policy separately and SHALL NOT infer either from plan stability. When
+reconciliation finds repeated scenario names, it SHALL compare those blocks
+and require the final accepted result to retain the reviewed occurrence of
+each repeated scenario exactly once. It SHALL reject unresolved repeated names
+even when strict schema validation passes, except when the current OpenSpec
+runtime demonstrably requires temporary pre-archive multiplicity and the
+stable plan contains one exact Completion-owned post-synchronization
+normalization with direct final-inventory proof.
 
 #### Scenario: Modified requirement contains duplicate scenario meaning
 - **WHEN** delta reconciliation finds repeated scenario names whose blocks differ
 - **THEN** Plan Review blocks stability until the plan identifies the reviewed occurrence to retain and any runtime-required temporary multiplicity has one exact normalization and final-inventory proof
 
 #### Scenario: Successive plan corrections remain one commit
-- **WHEN** Plan Review routes authorized corrections before substantive review relies on the working identity and every amendment-safety predicate passes
-- **THEN** every Update return and review record amends the same working commit
+- **WHEN** Plan Review routes authorized corrections before substantive review or another meaningful reliance fixes the working identity and every amendment-safety predicate passes
+- **THEN** every Update return and review record in the current coherent batch amends the same working commit
 
 #### Scenario: Published plan checkpoint cannot be amended
-- **WHEN** a correction follows substantive review, publication, dependency, or another reliance on the plan checkpoint
-- **THEN** the checkpoint remains unchanged and all remaining corrections converge in one explicitly linked successor commit
+- **WHEN** a correction follows substantive review, publication, dependency, or another meaningful reliance on the plan checkpoint
+- **THEN** Plan Review preserves that checkpoint and routes the current coherent authorized correction batch through one explicitly linked successor
+
+#### Scenario: A reviewed successor needs a later correction
+- **WHEN** a plan-correction successor has itself become a substantive Plan Review baseline or result and a later correction batch is independently authorized
+- **THEN** Plan Review preserves that relied-upon successor, routes the later batch through the next linked successor, and repeats only checks invalidated by that later batch
 
 #### Scenario: First-plan boundary is incomplete
 - **WHEN** a first plan has a missing, duplicate, misplaced, unreadable, or
