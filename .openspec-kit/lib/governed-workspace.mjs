@@ -1,4 +1,4 @@
-import { accessSync, constants, existsSync, realpathSync } from 'node:fs';
+import { accessSync, constants, existsSync, readFileSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { delimiter, dirname, isAbsolute, posix, resolve, win32 } from 'node:path';
 
@@ -105,6 +105,49 @@ export function prepareCanonicalBranch({ repositoryRoot, change, branch, checkpo
   return { status: 'created', ref, checkpoint, mutated: true };
 }
 
+export function inspectPaseoCreationState({ repositoryRoot, change, branch, checkpoint, spawn = spawnSync } = {}) {
+  if (!repositoryRoot || !change || !branch || !checkpoint) throw new Error('Creation inspection requires repository, change, branch, and checkpoint');
+  if (branch !== `change/${change}`) throw new Error(`Canonical branch mismatch: expected change/${change}`);
+  const git = args => spawn('git', ['-C', repositoryRoot, ...args], { encoding: 'utf8' });
+  const object = git(['rev-parse', '--verify', `${checkpoint}^{commit}`]);
+  if (object.status !== 0 || object.stdout.trim() !== checkpoint) throw new Error('Checkpoint is not an exact commit object');
+  const primaryBranch = git(['symbolic-ref', '--quiet', '--short', 'HEAD']);
+  const defaultBranch = primaryBranch.status === 0 ? primaryBranch.stdout.trim() || null : null;
+  const defaultRef = defaultBranch ? `refs/heads/${defaultBranch}` : null;
+  const defaultTip = defaultRef ? git(['rev-parse', '--verify', defaultRef]) : { status: 1, stdout: '' };
+  const branchRef = `refs/heads/${branch}`;
+  const branchTip = git(['rev-parse', '--verify', '--quiet', branchRef]);
+  if (![0, 1].includes(branchTip.status)) throw new Error('Canonical branch lookup failed');
+  return {
+    defaultBranch,
+    defaultRef,
+    defaultCheckpoint: defaultTip.status === 0 ? defaultTip.stdout.trim() : null,
+    branchRef,
+    branchCheckpoint: branchTip.status === 0 ? branchTip.stdout.trim() : null,
+  };
+}
+
+export function inspectPaseoComparison(worktreeRoot, { spawn = spawnSync } = {}) {
+  const git = args => spawn('git', ['-C', worktreeRoot, ...args], { encoding: 'utf8' });
+  const gitDirResult = git(['rev-parse', '--absolute-git-dir']);
+  const metadataResult = git(['rev-parse', '--git-path', 'paseo/worktree.json']);
+  if (gitDirResult.status !== 0 || metadataResult.status !== 0) return { status: 'unavailable', reason: 'git-metadata-path-unavailable' };
+  const gitDir = resolve(gitDirResult.stdout.trim());
+  const metadataPath = resolve(worktreeRoot, metadataResult.stdout.trim());
+  const expectedPath = resolve(gitDir, 'paseo', 'worktree.json');
+  if (metadataPath !== expectedPath) return { status: 'unavailable', reason: 'unsafe-metadata-path', metadataPath };
+  let metadata;
+  try {
+    if (realpathSync.native(metadataPath) !== metadataPath) return { status: 'unavailable', reason: 'unsafe-metadata-path', metadataPath };
+    metadata = JSON.parse(readFileSync(metadataPath, 'utf8'));
+  }
+  catch { return { status: 'unavailable', reason: 'metadata-unreadable', metadataPath }; }
+  if (!metadata || ![1, 2].includes(metadata.version) || typeof metadata.baseRefName !== 'string' || !metadata.baseRefName || typeof metadata.baseRef !== 'string' || !metadata.baseRef) {
+    return { status: 'unavailable', reason: 'metadata-shape-unsupported', metadataPath, version: metadata?.version ?? null };
+  }
+  return { status: 'observed', baseRefName: metadata.baseRefName, baseRef: metadata.baseRef, version: metadata.version, metadataPath };
+}
+
 export function evaluateGitPlacement({ checkout, worktrees, branch, checkpoint, requireChangeWorktree = true } = {}) {
   if (!checkout || !branch || !checkpoint) return { outcome: 'blocked', reason: 'missing-lineage' };
   const candidates = worktrees.filter(item => item.branch === branch);
@@ -117,9 +160,9 @@ export function evaluateGitPlacement({ checkout, worktrees, branch, checkpoint, 
   return { outcome: 'placed-here', target, dirty: checkout.dirty };
 }
 
-export function workspaceCreateArgs({ repository, branch, slug, title }) {
-  for (const [name, value] of Object.entries({ repository, branch, slug, title })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
-  return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title];
+export function workspaceCreateArgs({ repository, branch, baseRef, slug, title }) {
+  for (const [name, value] of Object.entries({ repository, branch, baseRef, slug, title })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
+  return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'branch-off', '--base', baseRef, '--new-branch', branch, '--worktree-slug', slug, '--title', title];
 }
 
 const quotePosix = value => `'${String(value).replaceAll("'", "'\\''")}'`;
@@ -135,7 +178,7 @@ export function renderManualCommand({ launcher, args, platform = process.platfor
   return launcher.invocation === 'cmd' ? `${quote(process.env.ComSpec ?? 'cmd.exe')} /d /s /v:off /c "${command}"` : command;
 }
 
-export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, branch, checkpoint, title, isolation = 'worktree', attempted = false } = {}) {
+export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, branch, checkpoint, title, slug = null, isolation = 'worktree', attempted = false, branchCheckpoint = null, defaultCheckpoint = null, baseRef = null, baseName = null, comparison = null } = {}) {
   const branchTrees = worktrees.filter(item => item.branch === branch);
   if (branchTrees.length > 1) return { status: 'conflict', reason: 'branch-worktree-ambiguous', manualEligible: false };
   if (branchTrees.length === 1) {
@@ -144,10 +187,18 @@ export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, br
     if (tree.checkpoint !== checkpoint || matches.length !== 1) return { status: 'conflict', reason: tree.checkpoint !== checkpoint ? 'checkpoint-mismatch' : 'workspace-ambiguous', manualEligible: false };
     if (matches[0].title !== title) return { status: 'conflict', reason: 'title-mismatch', workspace: matches[0], manualEligible: false };
     if (matches[0].isolation !== isolation) return { status: 'conflict', reason: 'isolation-mismatch', workspace: matches[0], manualEligible: false };
-    return { status: 'ready', workspace: matches[0], worktree: tree, reused: !attempted, manualEligible: false };
+    if (attempted) {
+      if (comparison?.status !== 'observed') return { status: 'conflict', reason: comparison?.reason ?? 'comparison-unproved', workspace: matches[0], worktree: tree, comparison, manualEligible: false };
+      if (comparison.baseRef !== baseRef || comparison.baseRefName !== baseName) return { status: 'conflict', reason: 'comparison-mismatch', workspace: matches[0], worktree: tree, comparison, manualEligible: false };
+    }
+    return { status: 'ready', workspace: matches[0], worktree: tree, comparison: attempted ? comparison : undefined, reused: !attempted, manualEligible: false };
   }
+  if (!attempted && branchCheckpoint) return { status: 'conflict', reason: 'existing-branch-without-reusable-workspace', branchCheckpoint, manualEligible: false };
+  if (!attempted && defaultCheckpoint !== checkpoint) return { status: 'conflict', reason: 'default-checkpoint-mismatch', defaultCheckpoint, manualEligible: false };
+  if (!attempted && inventory.some(item => item.title === title)) return { status: 'conflict', reason: 'target-workspace-occupied', workspaces: inventory.filter(item => item.title === title), manualEligible: false };
+  if (!attempted && slug && worktrees.some(item => apiFor(process.platform).basename(item.cwd) === slug)) return { status: 'conflict', reason: 'target-path-occupied', worktrees: worktrees.filter(item => apiFor(process.platform).basename(item.cwd) === slug), manualEligible: false };
   return attempted
-    ? { status: 'unresolved', reason: 'create-result-unproved', manualEligible: false }
+    ? { status: 'unresolved', reason: 'create-result-unproved', inventory, worktrees, branchCheckpoint, defaultCheckpoint, manualEligible: false }
     : { status: 'absent', manualEligible: true, repositoryRoot };
 }
 
@@ -156,6 +207,8 @@ export async function provisionWorkspace({ readState, create, request, timeoutMs
   const before = await readState();
   const initial = reconcileProvisioning({ ...before, ...request, attempted: false });
   if (initial.status !== 'absent') return { ...initial, createAttempts: 0 };
+  const fresh = reconcileProvisioning({ ...(await readState()), ...request, attempted: false });
+  if (fresh.status !== 'absent') return { ...fresh, createAttempts: 0 };
   let result;
   try { result = await create(); }
   catch (error) {

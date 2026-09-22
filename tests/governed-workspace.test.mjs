@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync, execSync } from 'node:child_process';
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
-  classifyPrimaryWorkspaces, evaluateGitPlacement, parseWorkspaceInventory, prepareCanonicalBranch, provisionWorkspace, reconcileProvisioning,
+  classifyPrimaryWorkspaces, evaluateGitPlacement, inspectGitCheckout, inspectPaseoComparison, inspectPaseoCreationState, inspectRegisteredWorktrees, parseWorkspaceInventory, prepareCanonicalBranch, provisionWorkspace, reconcileProvisioning,
   renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
 } from '../.openspec-kit/lib/governed-workspace.mjs';
 
@@ -27,14 +27,14 @@ test('workspace inventory rejects malformed public JSON', () => {
   assert.equal(parseWorkspaceInventory('[{"workspaceId":"w1","cwd":"/tmp/w","name":"change/x"}]')[0].title, 'change/x');
 });
 
-test('checkout-branch command binds repository, branch, slug and title', () => {
-  assert.deepEqual(workspaceCreateArgs({ repository: '/repo', branch: 'change/x', slug: 'x', title: 'change/x' }), [
-    'workspace', 'create', '--json', '--path', '/repo', '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', 'change/x', '--worktree-slug', 'x', '--title', 'change/x',
+test('branch-off command binds repository, base, new branch, slug and title', () => {
+  assert.deepEqual(workspaceCreateArgs({ repository: '/repo', branch: 'change/x', baseRef: 'refs/heads/default', slug: 'x', title: 'change/x' }), [
+    'workspace', 'create', '--json', '--path', '/repo', '--isolation', 'worktree', '--mode', 'branch-off', '--base', 'refs/heads/default', '--new-branch', 'change/x', '--worktree-slug', 'x', '--title', 'change/x',
   ]);
 });
 
 test('manual commands are exact on Linux and Windows', () => {
-  const args = workspaceCreateArgs({ repository: '/repo with space', branch: 'change/x', slug: 'x', title: 'change/x' });
+  const args = workspaceCreateArgs({ repository: '/repo with space', branch: 'change/x', baseRef: 'refs/heads/default', slug: 'x', title: 'change/x' });
   assert.match(renderManualCommand({ launcher: { executable: '/usr/bin/paseo', invocation: 'direct' }, args, platform: 'linux' }), /^'\/usr\/bin\/paseo' 'workspace'/u);
   assert.equal(
     renderManualCommand({ launcher: { executable: 'C:\\npm\\paseo.cmd', invocation: 'cmd' }, args: ['--version'], platform: 'win32' }),
@@ -42,13 +42,16 @@ test('manual commands are exact on Linux and Windows', () => {
   );
 });
 
-test('rendered Windows cmd command executes a harmless version request natively', { skip: process.platform !== 'win32' }, () => {
+test('rendered Windows cmd command transports branch-off arguments and spaced paths natively', { skip: process.platform !== 'win32' }, () => {
   const directory = mkdtempSync(join(tmpdir(), 'osgk paseo command '));
   const launcherPath = join(directory, 'paseo.cmd');
+  const capturePath = join(directory, 'capture.mjs');
   try {
-    writeFileSync(launcherPath, '@echo off\r\nif "%~1"=="--version" (echo 0.8.0& exit /b 0)\r\nexit /b 2\r\n');
-    const command = renderManualCommand({ launcher: { executable: launcherPath, invocation: 'cmd' }, args: ['--version'], platform: 'win32' });
-    assert.equal(execSync(command, { encoding: 'utf8' }).trim(), '0.8.0');
+    writeFileSync(capturePath, 'process.stdout.write(JSON.stringify(process.argv.slice(2)));\n');
+    writeFileSync(launcherPath, '@echo off\r\nnode "%~dp0capture.mjs" %*\r\n');
+    const args = workspaceCreateArgs({ repository: 'C:\\source repo', branch: 'change/x', baseRef: 'refs/heads/trunk', slug: 'x', title: 'change/x' });
+    const command = renderManualCommand({ launcher: { executable: launcherPath, invocation: 'cmd' }, args, platform: 'win32' });
+    assert.deepEqual(JSON.parse(execSync(command, { encoding: 'utf8' })), args);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -65,22 +68,25 @@ test('generic placement refuses primary, wrong and ambiguous worktrees but ignor
   );
 });
 
-test('provisioning reuses exact state and never makes an ambiguous retry eligible', () => {
+test('provisioning reuses exact state and refuses an existing branch without a workspace', () => {
   const inventory = [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x', isolation: 'worktree' }];
   const worktrees = [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }];
   const request = { inventory, worktrees, branch: 'change/x', checkpoint: 'abc', title: 'change/x' };
   assert.equal(reconcileProvisioning(request).status, 'ready');
   assert.equal(reconcileProvisioning({ ...request, title: 'change/y' }).reason, 'title-mismatch');
   assert.equal(reconcileProvisioning({ ...request, isolation: 'local' }).reason, 'isolation-mismatch');
-  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: false }).manualEligible, true);
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', attempted: false }).manualEligible, true);
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', branchCheckpoint: 'abc', defaultCheckpoint: 'abc', attempted: false }).reason, 'existing-branch-without-reusable-workspace');
+  assert.equal(reconcileProvisioning({ inventory: [{ workspaceId: 'old', cwd: '/repo/old', title: 'change/x' }], worktrees: [], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', title: 'change/x', attempted: false }).reason, 'target-workspace-occupied');
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [{ cwd: '/managed/x', branch: 'change/other', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', title: 'change/x', slug: 'x', attempted: false }).reason, 'target-path-occupied');
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: true }).manualEligible, false);
 });
 
 test('automatic provisioning calls create once and recognizes delayed success', async () => {
   let reads = 0; let creates = 0; let clock = 0;
   const result = await provisionWorkspace({
-    request: { branch: 'change/x', checkpoint: 'abc', title: 'change/x' },
-    readState: async () => ({ inventory: reads++ > 1 ? [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x', isolation: 'worktree' }] : [], worktrees: reads > 2 ? [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }] : [] }),
+    request: { branch: 'change/x', checkpoint: 'abc', title: 'change/x', baseRef: 'refs/heads/default', baseName: 'default' },
+    readState: async () => ({ inventory: reads++ > 2 ? [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x', isolation: 'worktree' }] : [], worktrees: reads > 3 ? [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }] : [], defaultCheckpoint: 'abc', comparison: reads > 3 ? { status: 'observed', baseRef: 'refs/heads/default', baseRefName: 'default' } : null }),
     create: async () => { creates += 1; return { workspaceId: 'w1' }; },
     now: () => clock,
     wait: async ms => { clock += ms; },
@@ -96,12 +102,24 @@ test('pre-launch create failure preserves eligible manual fallback', async () =>
   const error = new Error('spawn failed'); error.beforeLaunch = true;
   const result = await provisionWorkspace({
     request: { repositoryRoot: '/repo', branch: 'change/x', checkpoint: 'abc', title: 'change/x' },
-    readState: async () => ({ inventory: [], worktrees: [] }),
+    readState: async () => ({ inventory: [], worktrees: [], defaultCheckpoint: 'abc' }),
     create: async () => { throw error; },
   });
   assert.equal(result.manualEligible, true);
   assert.equal(result.createAttempts, 0);
   assert.equal(result.createResult.beforeLaunch, true);
+});
+
+test('fresh precheck stops when the default advances before creation', async () => {
+  let reads = 0; let creates = 0;
+  const result = await provisionWorkspace({
+    request: { branch: 'change/x', checkpoint: 'abc', title: 'change/x' },
+    readState: async () => ({ inventory: [], worktrees: [], defaultCheckpoint: reads++ === 0 ? 'abc' : 'def' }),
+    create: async () => { creates += 1; },
+  });
+  assert.equal(result.reason, 'default-checkpoint-mismatch');
+  assert.equal(result.createAttempts, 0);
+  assert.equal(creates, 0);
 });
 
 test('canonical branch preparation is read-only unless apply is selected', () => {
@@ -127,7 +145,76 @@ test('canonical branch preparation rejects wrong identity, tip, and checkpoint o
   assert.throws(() => prepareCanonicalBranch({ repositoryRoot: '/repo', change: 'x', branch: 'change/x', checkpoint: 'abc', spawn: wrongTip }), /checkpoint mismatch/u);
 });
 
-test('helper prepares an absent ref once and delegates worktree creation to Paseo', () => {
+test('native Git preparation and placement require no Paseo launcher', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-native-workspace-'));
+  const repository = join(directory, 'repository');
+  const workspace = join(directory, 'workspace');
+  try {
+    execFileSync('git', ['init', '-b', 'default', repository]);
+    execFileSync('git', ['-C', repository, 'config', 'user.email', 'test@example.invalid']);
+    execFileSync('git', ['-C', repository, 'config', 'user.name', 'OSGK Test']);
+    execFileSync('git', ['-C', repository, 'commit', '--allow-empty', '-m', 'fixture']);
+    const checkpoint = execFileSync('git', ['-C', repository, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    assert.equal(prepareCanonicalBranch({ repositoryRoot: repository, change: 'x', branch: 'change/x', checkpoint, apply: true }).status, 'created');
+    execFileSync('git', ['-C', repository, 'worktree', 'add', workspace, 'change/x']);
+    const checkout = inspectGitCheckout(workspace);
+    const placement = evaluateGitPlacement({ checkout, worktrees: inspectRegisteredWorktrees(repository), branch: 'change/x', checkpoint });
+    assert.equal(placement.outcome, 'placed-here');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('creation inspection qualifies an alternate local default and preserves an existing branch', () => {
+  const calls = [];
+  const spawn = (_command, args) => {
+    const gitArgs = args.slice(2);
+    calls.push(gitArgs);
+    if (gitArgs.at(-1) === 'abc^{commit}') return { status: 0, stdout: 'abc\n' };
+    if (gitArgs[0] === 'symbolic-ref') return { status: 0, stdout: 'trunk\n' };
+    if (gitArgs.at(-1) === 'refs/heads/trunk') return { status: 0, stdout: 'abc\n' };
+    if (gitArgs.at(-1) === 'refs/heads/change/x') return { status: 0, stdout: 'abc\n' };
+    return { status: 2, stdout: '' };
+  };
+  assert.deepEqual(inspectPaseoCreationState({ repositoryRoot: '/repo', change: 'x', branch: 'change/x', checkpoint: 'abc', spawn }), {
+    defaultBranch: 'trunk', defaultRef: 'refs/heads/trunk', defaultCheckpoint: 'abc', branchRef: 'refs/heads/change/x', branchCheckpoint: 'abc',
+  });
+  assert.throws(() => inspectPaseoCreationState({ repositoryRoot: '/repo', change: 'x', branch: 'change/y', checkpoint: 'abc', spawn }), /Canonical branch mismatch/u);
+  assert.equal(calls.some(args => args[0] === 'update-ref'), false);
+});
+
+test('comparison inspection accepts recognized metadata and rejects a redirected path', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-paseo-metadata-'));
+  const gitDir = join(directory, '.git');
+  const metadataPath = join(gitDir, 'paseo', 'worktree.json');
+  try {
+    const spawn = (_command, args) => args.includes('--absolute-git-dir')
+      ? { status: 0, stdout: `${gitDir}\n` }
+      : { status: 0, stdout: `${metadataPath}\n` };
+    mkdirSync(join(gitDir, 'paseo'), { recursive: true });
+    writeFileSync(metadataPath, JSON.stringify({ version: 2, baseRefName: 'trunk', baseRef: 'refs/heads/trunk', runtime: { worktreePort: 1234 } }));
+    assert.deepEqual(inspectPaseoComparison(directory, { spawn }), {
+      status: 'observed', baseRefName: 'trunk', baseRef: 'refs/heads/trunk', version: 2, metadataPath,
+    });
+    const redirected = (_command, args) => args.includes('--absolute-git-dir')
+      ? { status: 0, stdout: `${gitDir}\n` }
+      : { status: 0, stdout: `${join(directory, 'other.json')}\n` };
+    assert.equal(inspectPaseoComparison(directory, { spawn: redirected }).reason, 'unsafe-metadata-path');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('new creation requires the exact comparison while legacy reuse does not', () => {
+  const inventory = [{ workspaceId: 'w1', cwd: '/repo/w', title: 'change/x', isolation: 'worktree' }];
+  const worktrees = [{ cwd: '/repo/w', branch: 'change/x', checkpoint: 'abc' }];
+  const request = { inventory, worktrees, branch: 'change/x', checkpoint: 'abc', title: 'change/x', baseRef: 'refs/heads/trunk', baseName: 'trunk' };
+  assert.equal(reconcileProvisioning(request).status, 'ready');
+  assert.equal(reconcileProvisioning({ ...request, attempted: true, comparison: { status: 'observed', baseRefName: 'change/x', baseRef: 'refs/heads/change/x' } }).reason, 'comparison-mismatch');
+  assert.equal(reconcileProvisioning({ ...request, attempted: true, comparison: { status: 'unavailable', reason: 'metadata-shape-unsupported' } }).reason, 'metadata-shape-unsupported');
+});
+
+test('helper leaves the branch absent and delegates branch-off creation to Paseo', () => {
   const directory = mkdtempSync(join(tmpdir(), 'osgk-paseo-transition-'));
   const repository = join(directory, 'repository');
   const workspace = join(directory, 'workspace');
@@ -151,7 +238,12 @@ if (args[1] === 'ls') {
   process.stdout.write(JSON.stringify(value));
 } else if (args[1] === 'create') {
   appendFileSync(process.env.TEST_ATTEMPTS, 'create\\n');
-  execFileSync('git', ['-C', process.env.TEST_REPOSITORY, 'worktree', 'add', process.env.TEST_WORKSPACE, 'change/x']);
+  if (args[args.indexOf('--mode') + 1] !== 'branch-off' || args[args.indexOf('--base') + 1] !== 'refs/heads/default' || args[args.indexOf('--new-branch') + 1] !== 'change/x') process.exit(3);
+  execFileSync('git', ['-C', process.env.TEST_REPOSITORY, 'worktree', 'add', '-b', 'change/x', process.env.TEST_WORKSPACE, 'refs/heads/default']);
+  const gitDir = execFileSync('git', ['-C', process.env.TEST_WORKSPACE, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();
+  const { mkdirSync, writeFileSync } = await import('node:fs');
+  mkdirSync(gitDir + '/paseo', { recursive: true });
+  writeFileSync(gitDir + '/paseo/worktree.json', JSON.stringify({ version: 1, baseRefName: 'default', baseRef: 'refs/heads/default' }));
   process.stdout.write(JSON.stringify({ workspaceId: 'w1' }));
 } else process.exit(2);
 `);
@@ -160,11 +252,11 @@ if (args[1] === 'ls') {
     const env = { ...process.env, PASEO_CLI: launcher, TEST_REPOSITORY: repository, TEST_WORKSPACE: workspace, TEST_ATTEMPTS: attempts };
     const baseArgs = [helper, '--repository', repository, '--change', 'x', '--branch', 'change/x', '--checkpoint', checkpoint, '--title', 'change/x'];
     const readOnly = JSON.parse(execFileSync(process.execPath, baseArgs, { encoding: 'utf8', env }));
-    assert.equal(readOnly.branchPreparation.status, 'absent');
+    assert.equal(readOnly.creationState.branchCheckpoint, null);
     assert.equal(execFileSync('git', ['-C', repository, 'branch', '--list', 'change/x'], { encoding: 'utf8' }).trim(), '');
     const originalHead = execFileSync('git', ['-C', repository, 'symbolic-ref', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
     const applied = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--apply'], { encoding: 'utf8', env }));
-    assert.equal(applied.branchPreparation.status, 'created');
+    assert.equal(applied.creationState.branchCheckpoint, null);
     assert.equal(applied.result.status, 'ready');
     assert.equal(applied.result.createAttempts, 1);
     assert.equal(readFileSync(attempts, 'utf8'), 'create\n');
@@ -174,7 +266,7 @@ if (args[1] === 'ls') {
     assert.equal(execFileSync('git', ['-C', workspace, 'status', '--porcelain'], { encoding: 'utf8' }).trim(), '');
     assert.equal(execFileSync('git', ['-C', repository, 'ls-tree', '-r', '--name-only', 'change/x'], { encoding: 'utf8' }).includes('openspec/changes/x'), false);
     const destination = JSON.parse(execFileSync(process.execPath, baseArgs, { cwd: workspace, encoding: 'utf8', env }));
-    assert.equal(destination.branchPreparation.status, 'existing');
+    assert.equal(destination.creationState.branchCheckpoint, checkpoint);
     assert.equal(destination.result.status, 'ready');
     assert.equal(destination.result.createAttempts, 0);
     const session = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: workspace, PASEO_CLI: '/must-not-run' } }));

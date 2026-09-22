@@ -7,6 +7,7 @@ export const FAST_TEST_FILES = Object.freeze([
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
+  'tests/governed-workspace.test.mjs',
   'tests/governance-qualification.test.mjs',
   'tests/guidance-evaluation-harness.test.mjs',
   'tests/openspec-feature-policy.test.mjs',
