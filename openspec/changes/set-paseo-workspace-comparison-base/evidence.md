@@ -930,3 +930,32 @@ identity, one-shot/no-retry behavior, native independence and workspace
 retention safeguards were retained because removing them would change the
 accepted boundary. The record distinguishes the completed source correction
 from unproved platform and acceptance claims.
+
+### Clean-checkpoint verification and delivery limit
+
+The bounded implementation correction was checkpointed at
+`6e550d52d172f0abca28c31b2ab5d014a12534e3`, successor of stable plan
+`f96a6f06`. With no worktree dirt, `./osgk-test --integration` returned zero:
+133 tests passed, one Windows-only CMD test skipped on Linux, no failures, in
+38.9 seconds. This covers the registered workspace group in the project
+integration tier and its clean-source release-bundle boundary. The focused
+27-pass/one-skip combined run, inventory check, strict OpenSpec validation and
+whitespace check also passed before this checkpoint. These results do not
+supply native Windows helper/CLI behavior or owner-visible Paseo Changes.
+
+Automated Evidence 1 and 2 are supported for the corrected helper's tested
+Linux/fixture boundaries. Automated Evidence 3 remains partial: real Linux
+0.8.0 new-branch reader behavior is reused only where the branch-off code basis
+and conditions match; Windows live creation, diff and commit proof remains
+unobserved. Automated Evidence 4's integration entry point now passes from a
+clean checkpoint. Human Acceptance 1 remains pending after independent Change
+Review. Task 3.3's evidence consolidation and validation preparation are done;
+tasks 2.1 and 2.2 remain open for native Windows and any invalidated new-branch
+proof. No completion, stable-delivery or Change Review claim follows from a
+clean test run.
+
+The clean-checkpoint evidence paragraph was rewritten for the owner from
+“integration green” to “133 pass, one Windows-only skip, but Windows live
+comparison and owner acceptance remain unproved.” Its exact checkpoint and
+limitations are retained so the result cannot be mistaken for cross-platform
+or user-visible proof.
