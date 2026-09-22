@@ -222,3 +222,60 @@ exact execution commit/tree from Git, these six changed paths, tasks
 not an independent delivery-review baseline. Review must assess the full first
 delivery and retain Human Acceptance as pending. No remote consumer requires
 this local checkpoint; balanced publication policy causes no remote write.
+
+## Automatic Change Review Preflight
+
+Review entered automatically from completed Execute on 2026-09-22. Fresh
+OpenSpec 1.8.0 preflight passed with healthy Doctor, exact canonical placement,
+and clean entry state. Status independently reports complete planning; Apply
+reports all 25 tasks complete. The mutation packet's six paths match Git's
+base-to-delivery diff. The plan and its authority remain unchanged.
+
+- Immutable execution base: `06ce0c6c39390d056acd99433a34f05fa0c6f492`.
+- Exact delivery input: `567ccdfc6b91fd8363c163891e43bc4ed48f1859`.
+- Delivery tree: `a6fb21b949a562ed762dfc4d1e8900e8b62f961b`.
+- Prior independently reviewed delivery baseline: none. Stable Plan Review
+  assessed planning, not this delivered result.
+- Provenance: automatic. Coverage: `new`. Stage 1: isolated, read-only.
+
+Scope is one canonical checkpoint procedure and three local consumers, with
+known tasks and evidence. Risk is loss of an identity used by review and
+accidental permission from successor availability. Complexity is normative
+ordering across existing surfaces, without runtime or architecture additions.
+Uncertainty remains whether independent inspection will find a contradictory
+instruction; structural tests cannot settle that. Reversibility uses a later
+qualified successor, never replacement of a relied-upon checkpoint. Earlier
+planning feasibility remains useful, but no delivery claim has an independent
+review result yet. A precedence-only repair is the smaller incomplete
+alternative; the delivered canonical reconciliation is directly inspectable
+against the six frozen cases. These factors require full first-delivery
+coverage, not relabeling this as a bounded return because the patch is small.
+
+The controlling design contains no `Isolated Stage 1 reviewer` choice. Current
+owner Direction authorizes Execute but specifies no reviewer model or reasoning
+level. The owner must choose the reviewer model and reasoning level before
+dispatch, as required by the isolated-agent profile standard. No reviewer was launched, and no selected, requested,
+or actual runtime identity is inferred. Supported choices are
+`gpt-5.6-luna`, `gpt-5.6-terra`, `gpt-5.6-sol`, or `gpt-6-astra`, each with
+`low`, `medium`, `high`, or `xhigh` reasoning.
+
+Stage 1 and Stage 2 substantive review, acceptance readiness, and Human
+Acceptance remain pending. Resume this automatic review after the owner supplies
+the pair; verify placement and unchanged inputs, then freeze the contained
+packet and dispatch through the supported harness. That packet needs the exact
+delivery diff, current normative owners, complete plan/deltas, this evidence
+index and limits; it excludes authoring conversation and unrelated history.
+
+This qualified selection stop preserves the exact delivered input above.
+Checkpoint only this Preflight record in one linked `execute:` successor,
+retaining the execution message. It creates no per-finding correction cycle and
+changes no delivery surface or proof basis. The final successor identity comes
+from Git; its parent supplies the exact link. No amendment or remote publication
+is needed. Later review records use Operations according to their actual
+reliance state and qualified authority.
+
+The Preflight and owner-facing handoff received a same-context rewrite: the
+completed implementation and remaining model choice lead; the distinction
+between delivery proof, independent review, and acceptance remains explicit.
+Exact identifiers, profile choices, authority, and the dispatch stop were
+retained for precision. No meaning ambiguity remains in these writing targets.
