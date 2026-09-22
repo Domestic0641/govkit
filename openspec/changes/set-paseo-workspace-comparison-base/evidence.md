@@ -231,3 +231,95 @@ text now asks for full diffs only on new branches. These passages were simplifie
 commands, normative conditions, IDs and exact checkpoints were retained where
 precision is necessary. Historical records were not rewritten. All seven targets
 were reconciled; no remaining wording ambiguity grants repair or execution.
+
+## Option B automatic Plan Review preflight
+
+Frozen plan `30a33e3607ea44ee3771e3cd1e759f9d792d3217`, tree
+`0f7ab51b09c41ba43bc045851ce645ba510b06a4`, succeeds correction base
+`884e11bfb50a183bb1e68ce3ea0410594bce6f58`. This automatic return continues the
+same change's review after the owner approved Option B. The prior substantive
+plan baseline is `dbd9c9949059434cabf78226383b8cb4f39f40dc`; the intervening
+Plan Review return stopped at readiness and did not independently review the
+new transfer/session requirements. Review records now remain here because
+execution has already begun; earlier plan-review entries remain preserved.
+
+Complete-plan readiness: ready for substantive review. Fresh OpenSpec 1.8.0
+Doctor/preflight passed at the clean frozen checkpoint with exact canonical
+non-primary worktree. Actual session and PASEO_AGENT_CWD remain in the qualified
+Paseo workspace. Status resolves four complete artifacts; Apply reports ready,
+12 delivery units, one complete and eleven pending. Evidence/acceptance labels
+and the single Documentation Plan are complete and mapped to tasks. Direct full
+accepted-body/scenario comparison preserves four placement and nine provisioning
+scenarios; current totals are six/fifteen, with comparison six and transfer four.
+Show recognizes two MODIFIED, two ADDED and one RENAMED operation; strict
+validation, local file targets and whitespace pass. skip_specs remains absent.
+The prior missing-mechanism gate no longer applies to the approved exception.
+
+Coverage: effectively new relative to the last substantive plan review. Scope
+is fully identified but cumulative transfer/session changes plus restored
+checkout and local attachment require assessment beyond the former branch-off
+plan. Risk centers on exact checkpoint transfer, checkout preservation, truthful
+comparison limits and actual-session admission. Complexity is three public
+routes with shared identity/reconciliation, no metadata writer or new service.
+Uncertainty concerns live local attachment and platform transport, explicitly
+planned as early evidence. Reversibility is limited to plan edits now; delivery
+preserves all existing checkouts and unexpected resources. Invalidated claims
+are existing-branch refusal and all-route comparison correctness; prior bounded
+branch-off observations remain limited. Removing/rebuilding a checkout does not
+solve the existing-ref limitation; accepting its comparison state is the smaller
+approved complete outcome. Direct fixtures cover command/identity/failure risks;
+live public operations and owner observation cover actual integration.
+
+Rigor: Focused challenge. Automatic/effectively-new/Focused requires one isolated
+read-only Stage 1. The continuing same-change owner selection recorded earlier
+as "astra medum" remains Astra medium; no replacement selection was supplied.
+Selected/requested configuration: `gpt-6-astra`, reasoning `medium`. Actual
+runtime configuration is independently unavailable. Internal reviewer
+`/root/option_b_plan_review` received the frozen current artifacts, exact prior
+baseline, owner scope and directly affected source/evidence index without the
+authoring conversation. It may not edit, delegate, disposition or grant authority.
+The presiding context retains its own source/requirement and evidence checks.
+
+## PR-B-01: conflicting lifecycle contracts
+
+Source: isolated Stage 1 against `30a33e3607ea44ee3771e3cd1e759f9d792d3217`.
+The reviewer reported one material finding: the shared governed-work delta left
+accepted lifecycle requirements forbidding the approved later-stage session
+checks/provisioning. Primary evidence: change-initiation's runtime/provisioning
+requirement, change-execution's open-worktree requirement, plan-review's lineage
+requirement and change-completion's retained-workspace requirement. Presiding
+inspection also found the same unconditional native-only wording in the directly
+related change-review lineage requirement. These are accepted-contract conflicts,
+not missing implementation proof.
+
+Stage 2 disposition: accept, blocking plan correction. Existing owner approval
+already covers all-stage actual session placement, safe provision/reuse handoff,
+native independence and Option B. The remedy changes no approved outcome: add
+complete lifecycle deltas for those five existing capabilities and reconcile
+proposal/design/tasks. Preserve all accepted scenarios, native operation,
+checkout-free isolated Stage 1, no provider launch, exact checkpoint/transfer
+and attached-checkout ownership. No roadmap, implementation or accepted-spec
+mutation is authorized. The smaller shared-only delta leaves contradictions and
+is therefore incomplete; no broader lifecycle redesign is justified.
+
+The correction adds five files under the already-existing schema specs artifact:
+specs/change-initiation/spec.md, specs/change-execution/spec.md,
+specs/plan-review/spec.md, specs/change-review/spec.md and
+specs/change-completion/spec.md. These directly related specification surfaces
+are necessary to implement the owner's already-approved all-stage behavior.
+The generated Update workflow's existing-file-only mechanic cannot express the
+complete correction; the owner-authorized result and direct-related-rule scope
+control this bounded addition. Schema specs instructions supply normal MODIFIED
+mechanics; no schema, generated workflow or new lifecycle frontier is changed.
+The complete accepted requirement bodies are copied, then only the conflicting
+clauses and affected scenario conditions are changed. No scenario is discarded.
+
+This is the one newly exposed-defect batch, applied through Change Update with
+fresh OpenSpec preflight and followed by bounded presiding Plan Review. The
+reviewer terminated after its one advisory result and is not relaunched. Exact
+reviewed checkpoint 30a33e36 remains immutable; this authorized batch and review
+record use a linked update successor. Stage 1 reported no other material findings.
+
+PR-B-01 direct archive-applicability result with OpenSpec 1.8.0: change-initiation: 21 accepted scenarios preserved; change-execution: 2 accepted scenarios preserved; plan-review: 5 accepted scenarios preserved; change-review: 7 accepted scenarios preserved; change-completion: 4 accepted scenarios preserved. Full-body comparison limits edits to source branch creation, Paseo-bound session checks, presiding handoff and attached-checkout ownership. Strict validation and whitespace pass. No accepted requirement is removed or renamed in the five added lifecycle deltas. The existing governed-work rename remains explicit.
+
+The same-context rewrite covered each lifecycle delta and the capability/task/handoff reconciliation for implementers and reviewers. Unconditional exclusions were rewritten as native-operation independence plus the precise Paseo-bound presiding-session condition. Exact accepted scenario text and advisory/retention safeguards were substantially retained to avoid changing unrelated meaning. The finding explanation now names the concrete conflicting rules rather than describing a generic review failure. No uncertainty was hidden or implementation claimed.

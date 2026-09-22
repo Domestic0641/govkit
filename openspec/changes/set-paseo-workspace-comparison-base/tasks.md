@@ -17,6 +17,6 @@
 
 ## 3. Document and prepare delivery evidence
 
-- [ ] 3.1 Update Harness and Operations owners, Governance/managed AGENTS, lifecycle skills, integration and Git-lineage guides per the Documentation Plan for both creation routes, exact handoff transfer and actual session placement; verify consumers and links.
+- [ ] 3.1 Update Harness and Operations owners, Governance/managed AGENTS, lifecycle skills, integration and Git-lineage guides per the Documentation Plan for both creation routes, exact handoff transfer and actual session placement; verify consumers and links against the shared and five lifecycle deltas, including native independence, checkout-free isolated review and attached-checkout retention.
 - [ ] 3.2 Update docs/testing.md with the workspace group's purpose, risk, apparatus, trigger, limits and reconsideration condition for restored creation, transfer order and all-stage session placement.
 - [ ] 3.3 Consolidate Automated Evidence 1–4 in evidence.md, run strict validation and git diff --check, and prepare the newly created Changes-pane observation for Human Acceptance 1 without claiming acceptance.

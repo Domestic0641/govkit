@@ -266,5 +266,11 @@ changes future creation only and requires no Git or metadata rollback.
 | Test maintenance | `docs/testing.md`; executable membership in `scripts/test-inventory.mjs` | Describe bounded fixture cost, creation/identity regression risks, triggers, integration limits and reconsideration when public semantics change; verify one registration and required runner. |
 | Root index, generated skills, installer | Existing navigation/payload owners | NONE: no new entry point, dependency or generated integration change. |
 
+The lifecycle delta specifications modify the directly conflicting accepted
+requirements in change-initiation, change-execution, plan-review, change-review
+and change-completion. Each copies its full accepted requirement and preserves
+all still-valid scenarios. Shared governed-work remains the rule owner; these
+deltas state lifecycle triggers and preserve native/reviewer/retention limits.
+
 Every non-NONE action has a delivery task. Apply documentation writing rules and
 same-context rewrite to changed guidance; retain one canonical procedure.

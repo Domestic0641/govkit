@@ -39,6 +39,13 @@ None.
   comparison postcondition, exact handoff transfer and actual Paseo session
   placement throughout the change lifecycle.
 
+- `change-initiation`: reconcile branch-off source preparation and continued
+  actual-session checks with preserved native and advisory-transfer behavior.
+- `change-execution`, `plan-review`, `change-review`, `change-completion`:
+  preserve native independence while applying the approved presiding-session
+  check and provision/reuse handoff; retain checkout-free isolated review and
+  workspace ownership/retention boundaries.
+
 ## Impact
 
 Delivery affects the existing workspace helper/library and tests, Operations

@@ -242,3 +242,15 @@ accepted scenario is removed. skip_specs remains absent because behavior changes
 Return to Plan Review with this packet, its predecessor, changed paths and exact
 new commit/tree. Implementation remains suspended until review stability and
 execution authority are established.
+
+### PR-B-01 completion of the delta scope
+
+The current packet additionally includes five lifecycle delta files under the
+schema-reported specs artifact: change-initiation, change-execution, plan-review,
+change-review and change-completion. They reconcile directly contradictory
+accepted clauses with the already-approved all-stage session/hand-off behavior.
+Proposal, design and task mapping are updated; evidence.md records the finding,
+exact authority, source comparison and bounded review route. No accepted spec
+is edited. The predecessor reviewed plan is 30a33e3607ea44ee3771e3cd1e759f9d792d3217;
+the linked successor preserves its identity. Scope is now twelve plan/record
+files across the Option B and PR-B-01 batches, not the earlier seven-file packet.
