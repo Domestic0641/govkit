@@ -87,7 +87,7 @@ When automatic invocation is unavailable before a create attempt, or when one au
 
 #### Scenario: Qualified existing checkout receives a workspace without reconstruction
 - **WHEN** the existing branch occupies one exact clean registered non-primary checkout at the verified checkpoint and no workspace record exists for it
-- **THEN** OSGK may attach one workspace through the supported local-directory interface, verifies its exact cwd and local isolation, preserves checkout ownership/history, and never deletes/recreates the checkout or requests a second worktree
+- **THEN** OSGK may attach one workspace through the supported local-directory interface and verifies its exact cwd, branch and checkpoint, unchanged registered Git-worktree identity, no second checkout, and preserved non-Paseo ownership using supported read-only evidence; a Git-derived `worktree` display alone neither fails the route nor proves ownership or archive authority, and OSGK never deletes/recreates the checkout or requests a second worktree
 
 #### Scenario: Native initiation needs no Paseo
 - **WHEN** OSGK initiates a change outside the optional Paseo workflow

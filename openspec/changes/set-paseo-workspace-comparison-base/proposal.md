@@ -100,8 +100,12 @@ Cover existing-branch checkout and local-directory attachment with known commits
 including inaccurate comparison metadata, no unsupported --base argument,
 wrong/default checkpoint, conflicting occupancy, suffix results, ambiguous/failed creation, missing or incompatible
 comparison observations on new-branch creation, and a default advancing during
-branch-off creation. Cover exact eligible attachment versus unexpected occupancy. Assert no
-existing-ref movement, history/index/content changes or helper metadata writes.
+branch-off creation. Cover exact eligible attachment versus unexpected occupancy. For an existing
+linked checkout, distinguish the public local-directory request from Paseo's
+Git-derived `worktree` display: accept that display only when supported read-only
+evidence proves unchanged Git topology and non-Paseo ownership; reject an
+unproved or Paseo-owned checkout. Assert no existing-ref movement,
+history/index/content changes or helper metadata writes.
 All read-only modes remain so. Prove native branch/worktree creation and generic
 placement with Paseo absent, using the existing Git preparation capability.
 That route must make no Paseo lookup or daemon call or require a provider.
@@ -117,7 +121,10 @@ advance the base independently. Compare actual Paseo reader output with
 ordinary reuse. Record runtime, refs, identities and limitations in evidence.md.
 Earlier branch-off evidence covers only new-branch creation. Existing-branch
 checkout and attachment observations instead prove preserved identity/history,
-success despite inaccurate comparisons, and the correct destination session. Unavailable
+success despite inaccurate comparisons, and the correct destination session.
+For attachment, record exact pre/post Git topology and supported read-only
+non-Paseo ownership evidence; a `worktree` display alone proves neither
+ownership nor failure. Unavailable
 runtime access leaves evidence unresolved.
 
 Prove branch-off and existing-branch checkout on native Linux and Windows,

@@ -382,3 +382,46 @@ remain explicit. This record is checkpointed as a linked update successor and
 the exact outgoing commit is pushed and independently verified under the owner's
 standing handoff instruction. Publication facts are reported in the final handoff
 without a self-referential commit hash or an extra publication-only commit.
+
+## PR-L-01: Linux attachment classification and bounded plan correction
+
+Source: owner-supplied external Plan Review Stage 1 packet against reviewed-plan
+checkpoint `ca3ddad02dd5856c989eb97d99a306deae6e3856`, followed by the
+owner's exact correction and Update → Plan Review direction. Stage 2 accepts
+the finding as blocking current delivery: the planned attachment postcondition
+required `isolation=local`, but installed Paseo 0.8.0 renders isolation from
+Git-derived workspace kind, not from the local-directory creation request or
+Paseo ownership. The helper therefore can reject a valid linked-worktree
+attachment solely for its `worktree` display. The public creation command and
+Option B outcome remain; the corrected plan requires exact workspace/branch/
+checkpoint identity, unchanged registered Git topology, no second checkout,
+and non-Paseo ownership established by supported read-only evidence. The
+display alone proves neither success nor ownership. This corrects a normative
+verification requirement, not the approved ownership outcome. The owner
+confirmed the exact correction and Change Update → Plan Review sequence, and
+separately waived Update's clean-worktree prerequisite only for bounded plan
+writes while retaining the 18 Execute edits. No implementation change is
+admitted by that waiver.
+
+Linux observation, limited: one public local-directory attempt returned
+workspace `wks_3df5d7a66d145389` at `/tmp/osgk-linux-evidence-IKnIpV/attached checkout with spaces`, reported `worktree`, and the helper returned
+`conflict: isolation-mismatch`. Git still registered that clean checkout at
+`change/linux-attach`, checkpoint `2e78663327827beda6ed79c7a15e008b666647ae`.
+Later Paseo inventory no longer listed this or the other two disposable fixture
+workspaces; the source of that drift is unknown. The vanished record cannot
+prove its persisted ownership or archive safety. No retry, repair, archive,
+checkout removal or successful attachment is claimed. Fresh delivery proof on
+native Linux and Windows must use new authorized fixtures, not recover this
+ambiguous one. Tasks 1.2, 2.1 and 2.2 remain open.
+
+External packet applicability: installed CLI/daemon both reported 0.8.0; local
+source inspection confirmed CLI `shared.js` derives `isolation` from
+`workspaceKind`, server `workspace-registry-model.js` derives linked-worktree
+kind from `mainRepoRoot` and retains `isPaseoOwnedWorktree` separately, and
+`workspace-archive-service.js` gates directory removal on ownership. The
+packet's narrower interpretation is adopted for plan correction, not as proof
+of this fixture's ownership. Its material rationale, alternative rejection,
+conditions and local-proof limits are preserved here and in the corrected
+design; separate packet retention is unnecessary. New-branch comparison,
+transfer order, actual-session placement, native independence, no-repair and
+one-shot safeguards remain unchanged. No Human Acceptance is claimed.

@@ -97,12 +97,18 @@ checkout using `paseo workspace create --json --isolation local --path <checkout
 --title change/<change-name>`. Treat the displayed line break as whitespace.
 This route creates a workspace record, not a new Git worktree. Qualify exact
 repository/common directory, branch, checkpoint, clean checkout and absent
-workspace identity first. Accept only inventory whose cwd is that exact
-checkout and whose isolation is local; checkout-branch requires worktree
-isolation. Reject an unexpected occupied path, duplicate record, wrong identity
-or primary checkout. Never force a second checkout, switch a shared branch or
-remove an existing directory. Supported syntax is established by installed CLI
-help; live attachment behavior remains a delivery observation, not claimed proof.
+workspace identity first. The `local` request attaches a directory; Paseo
+0.8.0 may still display `worktree` because the directory is a Git linked
+worktree. Do not use that display as ownership evidence or reject it alone.
+Verify the returned workspace's exact cwd and identity, the unchanged branch,
+checkpoint and registered Git topology, no second checkout, and preserved
+non-Paseo ownership through supported read-only observation. If ownership
+cannot be established, report unresolved rather than success. Checkout-branch
+still requires worktree isolation. Reject an unexpected occupied path,
+duplicate record, wrong identity or primary checkout. Never force a second
+checkout, switch a shared branch or remove an existing directory. Supported
+syntax is established by installed CLI help; live ownership remains a delivery
+observation, not claimed proof.
 
 Both routes verify workspace identity and Git checkpoint but impose no
 comparison-base observation or accuracy gate and write no comparison metadata.
@@ -234,9 +240,10 @@ or permission to claim cross-platform support.
 
 - Existing-branch workspaces may omit committed changes in Paseo. The owner
   accepts that limitation; report it clearly and preserve exact Git history.
-- Local-directory attachment must preserve checkout ownership and match exact
-  inventory/path facts. Verify it live before claiming delivery; retain failed
-  or ambiguous state without reconstruction or automatic cleanup.
+- Local-directory attachment must preserve checkout ownership and exact Git
+  topology. Paseo's Git-derived `worktree` display does not establish ownership;
+  verify non-Paseo ownership through supported read-only evidence before claiming
+  delivery. Retain failed or ambiguous state without reconstruction or cleanup.
 - Default or name races can leave an unexpected Paseo-created resource. Detect
   and report it, preserve it for recovery, and never retry or clean up blindly.
 - Read-only metadata observation depends on the installed format. Fail new-branch
