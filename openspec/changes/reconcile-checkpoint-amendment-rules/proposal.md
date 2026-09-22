@@ -9,8 +9,8 @@ The active [source improvement](../../../improvements/archive/2026-09-21-reconci
 - Reconcile the canonical Operations reliance rule, decision table, publication check, and numbered Git procedure so meaningful reliance is decided before amendment safety.
 - Preserve the distinction between merely narrating a provisional hash and substantively using that identity as a review baseline or result.
 - Define successors per coherent, independently authorized batch: amend the current successor while it remains provisional and safe, preserve it after reliance, and use the next linked successor for later authorized work.
-- Reconcile the accepted `governed-review` and `plan-review` contracts with that behavior while preserving their complete applicable scenario inventories.
-- Make Plan Review and Change Review thin consumers of Operations so neither can amend an identity after substantive review has relied on it.
+- Reconcile the accepted `governed-review`, `plan-review`, and `change-update` contracts with that behavior while preserving their complete applicable scenario inventories.
+- Make Plan Review, Change Review, and Change Update thin consumers of Operations so none can amend an identity after substantive review has relied on it.
 - Add focused semantic, structural, OpenSpec, and owner-readable acceptance evidence without recreating a broad Git fixture suite.
 
 The change does not add commit-per-action, commit-per-review, or commit-per-finding history; a checkpoint registry or ledger; a helper, service, controller, state machine, hook, sidecar, daemon, runtime, or CLI; automatic race recovery; a new review stage; or a lineage-wide successor quota.
@@ -25,10 +25,11 @@ None.
 
 - `governed-review`: Make reliance-before-amendment explicit and remove the false one-successor lifetime ceiling while preserving fail-closed safety and lifecycle authority.
 - `plan-review`: Preserve every substantively reviewed plan identity and express post-reliance correction as coherent successor batches rather than one lifetime successor.
+- `change-update`: Make amendment conditional on no meaningful reliance and all remaining safety checks; preserve reviewed successors and use linked successors for later independently authorized coherent batches.
 
 ## Impact
 
-Delivery will update the canonical checkpoint instructions in `.openspec-kit/standards/operations-and-handoffs.md` and the thin consumers in `.agents/skills/osgk-plan-review/SKILL.md` and `.agents/skills/osgk-change-review/SKILL.md`. It will verify, but is expected not to change, `.openspec-kit/docs/governed-git-lineage.md`, root entry-point documentation, `.openspec-kit/GOVERNANCE.md`, `governed-work`, and `change-review`.
+Delivery will update the canonical checkpoint instructions in `.openspec-kit/standards/operations-and-handoffs.md` and the thin consumers in `.agents/skills/osgk-plan-review/SKILL.md`, `.agents/skills/osgk-change-review/SKILL.md`, and `.agents/skills/osgk-change-update/SKILL.md`. It will verify, but is expected not to change, `.openspec-kit/docs/governed-git-lineage.md`, root entry-point documentation, `.openspec-kit/GOVERNANCE.md`, `governed-work`, and `change-review`.
 
 No production runtime, dependency, API, branch topology, publication policy, or roadmap state changes. The change remains inside existing distribution roots.
 
@@ -36,11 +37,11 @@ No production runtime, dependency, API, branch topology, publication policy, or 
 
 ### Automated Evidence 1: Delta operations preserve accepted checkpoint behavior
 
-Directly compare each complete `MODIFIED` requirement with its current accepted owner and full scenario inventory, run the archive-applicability protocol, inspect `openspec show reconcile-checkpoint-amendment-rules --json --deltas-only`, and run strict validation. The resulting accepted contracts must preserve unaffected scenarios while removing only the false successor ceiling and conflicting amendment ordering.
+For `governed-review`, `plan-review`, and `change-update`, directly compare each complete `MODIFIED` requirement with its current accepted owner and full scenario inventory, run the archive-applicability protocol, inspect `openspec show reconcile-checkpoint-amendment-rules --json --deltas-only`, and run strict validation. Compare Change Update’s separate “Change Update corrects the same governed lineage” requirement and retain its already-correct preservation behavior. The resulting accepted contracts must preserve unaffected scenarios while removing only the false successor ceiling and conflicting amendment ordering.
 
 ### Automated Evidence 2: Canonical and consumer surfaces agree on six checkpoint cases
 
-Inspect the actual meaning of Operations, `governed-review`, `plan-review`, preserved `governed-work` and `change-review`, and both review skills against six cases: safe pre-reliance amendment; unpublished but substantively reviewed identity preservation; provisional narration without reliance; a relied-upon successor followed by later authorized work; several findings consolidated into one batch; and an unresolved non-reliance safety failure that still fails closed.
+Inspect the actual meaning of Operations, `governed-review`, `plan-review`, `change-update`, preserved `governed-work` and `change-review`, and all three affected lifecycle skills against six cases: safe pre-reliance amendment; unpublished but substantively reviewed identity preservation; provisional narration without reliance; a relied-upon successor followed by later authorized work; several findings consolidated into one batch; and an unresolved non-reliance safety failure that still fails closed.
 
 ### Automated Evidence 3: Existing structural and distribution protections remain valid
 

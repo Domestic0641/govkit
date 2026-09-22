@@ -1,6 +1,6 @@
 ## Context
 
-OSGK intentionally keeps one provisional working commit for a governed workflow run and amends it while doing so remains safe. The architecture already distinguishes meaningful reliance from mechanical Git safety, but the later Operations table and procedure, two accepted review contracts, and two lifecycle consumers do not apply that distinction consistently.
+OSGK intentionally keeps one provisional working commit for a governed workflow run and amends it while doing so remains safe. The architecture already distinguishes meaningful reliance from mechanical Git safety, but the later Operations table and procedure, three accepted contracts, and three lifecycle consumers do not apply that distinction consistently.
 
 The accepted `governed-work` requirement already makes meaningful reliance an immutable boundary and allows a normal later linked batch after a successor becomes relied upon. The accepted `change-review` requirement likewise rejects artificial checkpoint exhaustion. Those contracts are the preserved baseline. The source improvement's `confirm-governed-frame` incident demonstrates the concrete failure class: substantive Change Review relied on an unpublished delivery identity, after which lower-level Git checks selected amendment and replaced it.
 
@@ -52,9 +52,11 @@ The distinction is between legitimate immutable reliance, which permits ordinary
 
 ### 5. Operations remains the single owner of checkpoint mechanics
 
-`.openspec-kit/standards/operations-and-handoffs.md` continues to own the reliance rule, decision table, publication evidence, numbered Git procedure, and predecessor/successor mechanics. Plan Review and Change Review identify when their substantive work creates reliance and then consume the shared decision; they do not copy its table or Git procedure.
+`.openspec-kit/standards/operations-and-handoffs.md` continues to own the reliance rule, decision table, publication evidence, numbered Git procedure, and predecessor/successor mechanics. Plan Review and Change Review identify when their substantive work creates reliance. Change Update consumes that reliance state before checkpointing a correction. All three skills invoke Operations instead of repeating its amendment and successor instructions; each retains its local timing, authority, handoff, and stops.
 
-Accepted specifications own observable behavior. `governed-review` and `plan-review` receive complete `MODIFIED` deltas because their current requirements encode the contradiction. `governed-work` and `change-review` remain unchanged because direct comparison shows that they already own the intended preserved behavior.
+Accepted specifications own observable behavior. `governed-review`, `plan-review`, and `change-update` receive complete `MODIFIED` deltas because their current requirements encode the contradiction. `governed-work` and `change-review` remain unchanged because direct comparison shows that they already own the intended preserved behavior.
+
+The separate `change-update` requirement “Change Update corrects the same governed lineage” already preserves reviewed checkpoints and coherent linked batches. Leave it unchanged, along with every unaffected input, authority, roadmap, routing, and execution-resumption obligation in “Update interprets input and intended result.”
 
 ### 6. Evidence stays proportional to a normative repair
 
@@ -80,9 +82,9 @@ A restored broad Git fixture, checkpoint interpreter, semantic classifier, or ex
 
 ## Migration Plan
 
-1. Update the complete `governed-review` and `plan-review` requirements through their delta operations, preserving every unaffected scenario.
+1. Update the complete `governed-review`, `plan-review`, and `change-update` requirements through their delta operations, preserving every unaffected scenario.
 2. Reconcile the Operations high-level rule, decision table, publication-check relationship, numbered procedure, and first-plan special case.
-3. Update Plan Review and Change Review as thin consumers of the canonical decision.
+3. Update Plan Review, Change Review, and Change Update as thin consumers of the canonical decision.
 4. Verify the already-correct `governed-work`, `change-review`, and governed Git lineage documentation without changing them unless delivery discovers a direct contradiction.
 5. Validate archive applicability, focused structure/distribution behavior, links, and the six-case semantic matrix.
 
@@ -95,6 +97,9 @@ Rollback before acceptance is ordinary Git restoration to the reviewed-plan base
 - `.openspec-kit/standards/operations-and-handoffs.md`: reconcile the canonical reliance rule, decision table, publication-check relationship, numbered procedure, and first-plan continuation language.
 - `.agents/skills/osgk-plan-review/SKILL.md`: identify substantive Plan Review baseline/result use as reliance and consume coherent successor batches.
 - `.agents/skills/osgk-change-review/SKILL.md`: condition automatic review-record amendment on the checkpoint still being unrelied-upon and selected for amendment by Operations.
+- `.agents/skills/osgk-change-update/SKILL.md`: replace step 7 and the checkpoint section’s local amendment/successor commands with a short invocation of Operations. Preserve validation timing, correction limits, exact-path checkpointing, automatic Plan Review return, and all other authority and safety boundaries.
+
+The audience is lifecycle agents and maintainers deciding how to checkpoint reviewed work. Operations owns the complete decision; skills retain only local duties and links. Automated Evidence 1–2 and tasks 1.6, 3.5, and 5.1 cover the added Change Update requirement and consumer.
 
 ### Verify without expected changes
 
