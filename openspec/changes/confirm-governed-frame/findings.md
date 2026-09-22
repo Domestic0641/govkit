@@ -1,5 +1,18 @@
 # Delivery findings
 
+## CR22-01 — historical Stage 1 retry warning (2026-09-22)
+
+Automatic bounded Review of `395286bb` found that Stage 1 exact-retry JSON
+carries `historical` and `presentReliance`, but ordinary CLI rendering drops
+both. Stage 2 already displays the historical warning.
+
+Stage 2: **accept / local correction**, blocking now for truthful recovery
+output. Display the warning and exercise the renderer on the actual retry
+result. The existing execute request covers this within-plan repair. No plan,
+authority, state, acceptance, or roadmap meaning changes. Route to Execute and
+return to this Review; this is the single newly exposed-defect batch.
+
+
 ## INSTRUCTION-22 and CR21-01 delivery return — 2026-09-22
 
 The current owner Execute request authorized Tasks 22.1–22.8 and the separate

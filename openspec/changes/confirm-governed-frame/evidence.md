@@ -1,5 +1,44 @@
 # Delivery evidence
 
+## INSTRUCTION-22 automatic Review Preflight — 2026-09-22
+
+Baseline: stable plan `eab59699`; delivered tip `395286bb`; bound branch
+`change/confirm-governed-frame`, initially clean. Provenance: automatic Execute
+handoff. OpenSpec 1.8.0 diagnostics, status, and Apply report healthy context and
+144/144 nested tasks complete.
+
+Coverage: **bounded**; rigor: **Focused challenge**; Stage 1: context-integrated.
+The 36 changed paths implement Tasks 22.1–22.8 and CR21-01. Risk concerns
+instruction fidelity, request identity, and replay. Complexity decreases through
+single instruction ownership; the verified private view preserves diagnostics
+without ordinary-reading burden, and the payload digest prevents changed retries.
+Both additions are locally reversible and preserve storage/permission architecture.
+Instruction-layout and replay claims require new proof; unchanged session,
+snapshot, and supplier claims retain their tested basis. Client behavior remains
+uncertain (C29). Separate templates or an ordinary diagnostic dump would preserve
+the duplication/burden the plan removes; omitting payload identity leaves CR21-01.
+No new roadmap or protected-plan meaning was identified.
+
+Stage 1 inspected the changed loader, presenters, packet/view verification,
+conditional binding, replay paths, canonical guidance, synchronized consumers,
+generated guide, authoring aid, journey, and tests. CR22-01 is the only identified
+local correction. Anchor-like inserted values deliberately fail closed under the
+existing tested resolver contract; that is not a new defect. The unchanged 65
+OpenSpec delta operations retain every accepted scenario in the four MODIFIED
+requirements; no archive-applicability defect was found.
+
+AE1–AE5 are supported within recorded local conditions, subject to CR22-01's
+visible-output repair. Reuse the 74-test and strict-validation results, refreshing
+the affected renderer/retry evidence. C29 is unavailable and HA1–HA3 are pending;
+CLI captures do not prove actual client placement/resume. Acceptance readiness
+and normal confirmation restoration remain withheld pending that outcome proof.
+
+Same-context rewrite covered this account, CR22-01, and the owner handoff:
+explanations were simplified to lead with the defect, route, and limits; exact
+IDs, checkpoints, response classes, and safeguards were retained for precision.
+No unresolved ambiguity remains.
+
+
 ## INSTRUCTION-22 delivery — 2026-09-22
 
 The owner requested `change/confirm-governed-frame execute`. That request
