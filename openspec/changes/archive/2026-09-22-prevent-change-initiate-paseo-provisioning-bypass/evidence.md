@@ -191,3 +191,7 @@ claim that acceptance.
 The owner completed the Paseo iOS canary journey and explicitly replied `Accepted`. The complete continuation was copied as one response, pasted once into a fresh agent in workspace `change/ha-change-initiate-session-canary`, and required no Git repair or selective multi-paragraph copying. The destination returned `ready-for-scaffold`, created the scaffold once, passed ordinary preflight, and materially preserved the advisory packet in the canary plan.
 
 Local verification confirmed canary checkpoint `6e249f750f1e5460ffd5d1e67f2e38917caf2b3c`, its planning artifacts, stable Plan Review, and its base relationship to corrected reviewed delivery `83a24e7b3529dffc1c6c55529cb0f324963aa17a`. This acceptance is bounded to that observed iOS/Paseo journey and does not authorize completion, publication, integration, archive, or cleanup of either change.
+
+## Completion
+
+OpenSpec 1.8.0 archived the accepted change as `2026-09-22-prevent-change-initiate-paseo-provisioning-bypass` and synchronized one modified `change-initiation` requirement into the accepted specification. All planned evidence labels had terminal results and Human Acceptance 1 was explicitly accepted before completion. The standalone change had no roadmap effect. The archived improvement disposition link was updated to this durable path. The Paseo workspace and the separate canary branch/workspace remain retained; their cleanup was not part of completion.

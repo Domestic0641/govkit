@@ -2,7 +2,7 @@
 
 - **Result:** Adopted into `prevent-change-initiate-paseo-provisioning-bypass`.
 - **Authority:** Owner-supplied External Governed Work Packet and explicit direction to continue `osgk-change-initiate` for this target.
-- **Canonical destination:** `openspec/changes/prevent-change-initiate-paseo-provisioning-bypass/`
+- **Canonical destination:** `openspec/changes/archive/2026-09-22-prevent-change-initiate-paseo-provisioning-bypass/`
 - **Source:** Intact packet from commit `63e2b90006ed52202305404dd9567e1f9abe6857` on `improvement/prevent-change-initiate-paseo-provisioning-bypass`; the change is based independently on current `origin/main` checkpoint `f7fa425edcf944a435a512d867264cbcec7bc605`.
 - **Adopted substance:** The observed Change Initiate bypass; the distinction between valid generic Git placement and completion of the Paseo-hosted initiation transition; use of the existing provisioning boundary for executable branch/workspace preparation; terminal source-session behavior; exact destination verification; and preservation of artifact-ready advisory input across the mandatory fresh-session boundary.
 - **Additional owner-directed realization:** Reuse and minimally extend `.openspec-kit/bin/paseo-workspace.mjs`; use one whole-response source continuation containing the complete applicable External Governed Work Packet so Paseo iOS can transfer it with Copy whole response; treat it as prior inbound work; and stop plan authoring if required advisory input is unavailable.
