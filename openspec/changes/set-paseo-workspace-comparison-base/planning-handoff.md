@@ -206,3 +206,39 @@ Paseo 0.8.0 existing-branch comparison mechanism. The corrected requirements are
 explicit, but structural completeness and validation do not establish a usable
 implementation method or plan stability. Return first to Plan Review Preflight;
 do not resume execution or remove support to pass that gate.
+
+## Option B correction handoff
+
+This is the current scope packet; earlier entries remain historical. Run:
+`set-paseo-workspace-comparison-base/update/option-b`, immutable predecessor
+`884e11bfb50a183bb1e68ce3ea0410594bce6f58`. The commit containing this entry is
+the correction successor; its exact commit/tree are supplied to Review after
+creation. Expected tree changes only the seven existing plan/record files named
+in the review record's Approved Option B packet. Prior reviewed and published
+checkpoints remain reachable. Workspace, canonical branch, actual session and
+PASEO_AGENT_CWD are unchanged; incoming fetch and fresh ordinary preflight passed
+at the clean predecessor. No competing dirt or dependency changes were observed.
+
+Effect: retain correct comparisons for new branches, exempt existing-branch
+checkout and local-directory attachment, preserve existing checkouts and history.
+Transfer and all-stage session rules are unchanged from the prior correction.
+The previous existing-branch comparison blocker is superseded by exact approval,
+not treated as solved technically. No source, roadmap, accepted spec or metadata
+is changed. No delivery or acceptance result is promoted to a pass.
+
+Task 1.2 reopens because verification must distinguish routes. The ledger retains
+12 units with only inventory task 2.3 complete. Evidence 1-4 and Human Acceptance 1
+keep stable labels; their scopes now distinguish new-branch full-diff proof from
+existing-branch identity/preservation and accepted inaccurate comparison.
+Attachment introduces a bounded preservation/ownership check and live observation,
+not a new harness. Exact checkout-branch tests may reuse qualified prior evidence;
+new all-stage/session/transfer work still needs its planned checks.
+
+Archive applicability: all four accepted placement and nine provisioning scenarios
+remain. Placement has six scenarios; provisioning has fifteen, including exact
+attachment and the comparison exception. ADDED comparison has six scenarios and
+transfer has four. Two MODIFIED, two ADDED and one RENAMED operation remain; no
+accepted scenario is removed. skip_specs remains absent because behavior changes.
+Return to Plan Review with this packet, its predecessor, changed paths and exact
+new commit/tree. Implementation remains suspended until review stability and
+execution authority are established.

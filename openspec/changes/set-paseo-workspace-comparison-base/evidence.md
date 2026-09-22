@@ -202,3 +202,32 @@ pending obligations. An initial auxiliary title check matched the rename mapping
 instead of the requirement heading; correcting the checker resolved that false
 omission without changing the delta. No source tests were run for this planning
 correction; required delivery tests remain planned.
+
+## Option B correction: evidence and writing reconciliation
+
+Owner approval supersedes the previous existing-branch comparison blocker.
+Paseo 0.8.0 still rejects --base for checkout-branch and may compare the branch
+against itself; no fix or successful comparison is claimed. Correct comparison
+is now required only when creating a new branch and its workspace together.
+Existing-branch checkout/attachment succeeds by exact identity, checkpoint and
+preservation, with inaccurate or unavailable comparison data explicitly accepted.
+No metadata repair, checkout reconstruction or provider launch occurred.
+
+Earlier Linux branch-off proof retains its original limits. Existing-branch
+success must no longer be tested as a refusal or require comparison correctness.
+Local-directory attachment needs early live proof of preserved checkout ownership
+and exact cwd/isolation. Installed public CLI help establishes the syntax, not
+live behavior. Task 1.2 reopens for route-specific verification; task 2.3 retains
+only its unchanged inventory/run completion. Windows/provider/transfer/session
+proof obligations remain unproved where earlier records say so.
+
+Same-context rewrite targets: proposal outcome/authority/acceptance, design
+routes/alternatives/risks, affected task units and delta scenarios, and current
+review packet/handoff/evidence scope. Readers are the owner deciding readiness,
+the implementer and resuming reviewer. The actual revisions replace the missing-
+mechanism explanation with "existing branches are exempt from comparison accuracy"
+and distinguish preserving a checkout from creating another. The acceptance
+text now asks for full diffs only on new branches. These passages were simplified;
+commands, normative conditions, IDs and exact checkpoints were retained where
+precision is necessary. Historical records were not rewritten. All seven targets
+were reconciled; no remaining wording ambiguity grants repair or execution.

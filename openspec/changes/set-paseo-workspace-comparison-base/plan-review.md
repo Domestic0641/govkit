@@ -483,3 +483,38 @@ setup remains unresolved. Exact checkpoint, route, uncertainty and authority
 conditions were retained after the rewrite attempt. This record is the durable
 review return; the final outgoing successor is published and independently
 verified under the owner's explicit instruction before its handoff is issued.
+
+## Approved Option B: existing-branch comparison exception
+
+The owner answered "approve" to the recommendation to preserve existing
+branches/checkouts and accept inaccurate comparisons in their Paseo workspaces.
+This supersedes the existing-branch comparison obligation and the associated
+readiness blocker recorded above; it does not change the installed Paseo facts.
+Immutable correction base: `884e11bfb50a183bb1e68ce3ea0410594bce6f58`.
+
+Qualified changed meaning: new-branch branch-off retains exact default comparison
+verification; existing-branch checkout and qualified local-directory attachment
+require exact identity/checkpoint but no comparison-base accuracy or readback.
+Preserve checkout/branch/history and report the accepted comparison limitation.
+No deletion/recreation or metadata repair is authorized. Installed checkout-
+branch rejecting --base is compatible with this result: do not pass --base.
+A qualified existing registered non-primary checkout may receive a local workspace
+record; unexpected occupancy, primary checkout, duplicate or dirty/ambiguous state
+still stops. Attachment never grants ownership transfer or later deletion.
+
+Preserved scope: native independence, exact outgoing publication/incoming fetch,
+all-stage actual Paseo session placement, one-shot bounded reconciliation,
+manual syntax honesty, no provider launch, no roadmap effects and separate
+execution/review/acceptance gates. Paths: existing proposal, design, tasks,
+specs/governed-work/spec.md, planning-handoff.md, plan-review.md and evidence.md.
+The approved sequence is Change Update then Plan Review. Earlier exact outgoing
+publication authority remains applicable. This approval does not start execution.
+
+Stage 2 accepts this exact owner decision as a same-change scope correction.
+It resolves the missing comparison mechanism by removing that obligation only
+for existing branches, not by claiming the mechanism exists. Public CLI help
+supports checkout-branch and local isolation/path syntax. Early native live tests
+must establish actual attachment and retained-checkout behavior; helper fixtures
+alone do not establish it. Prior branch-off evidence remains scoped to new branches.
+Update validates full delta applicability, structured OpenSpec 1.8.0 output,
+artifact coherence, links and whitespace, and returns the complete plan to Review.

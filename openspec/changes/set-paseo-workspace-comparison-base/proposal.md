@@ -1,14 +1,15 @@
 ## Why
 
 Paseo workspaces created by OSGK can compare a branch with itself, hiding its
-committed changes. New workspaces should start with the qualified local default
-branch as their comparison base (`main` here), without manual repair.
+committed changes. Workspaces created with a new branch should compare against the qualified
+local default (`main` here). Existing branches keep their history and may use
+Paseo workspaces with inaccurate comparisons, without repair.
 
 ## What Changes
 
 - Preserve workspace creation for existing Git branches and native Git-only
-  operation. The only creation behavior change is correct comparison metadata
-  in each newly created Paseo workspace, whether its branch is new or existing.
+  operation. Set and verify comparison metadata only when creating a new branch and
+  workspace together. Existing branches are exempt from comparison accuracy.
 - Keep exact reuse of existing workspaces. Do not impose a comparison-base
   admission gate or repair their metadata; incorrect comparisons are acceptable.
 - Publish and independently verify the exact outgoing handoff commit. On receipt,
@@ -20,10 +21,11 @@ branch as their comparison base (`main` here), without manual repair.
 - Preserve one-shot creation, exact identity, bounded reconciliation, safe
   manual fallback and native operation without Paseo.
 
-Existing-branch creation remains required, but its comparison setup is
-unresolved: installed Paseo 0.8.0 checkout-branch rejects `--base` and records
-that branch as its base. Do not replace this requirement with a branch-exists
-refusal or call the current implementation complete.
+For an existing branch, create a workspace through checkout-branch when it is
+unoccupied, or attach a workspace to its qualified existing checkout through
+Paseo's supported local-directory route. Preserve the branch, checkout and
+commits. Report the comparison limitation; do not delete/recreate resources or
+repair metadata. Actual branch, checkpoint and session placement remain required.
 
 ## Capabilities
 
@@ -33,7 +35,7 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: retain new/existing-branch provisioning with a creation-only
+- `governed-work`: retain new/existing-branch provisioning with a new-branch-only
   comparison postcondition, exact handoff transfer and actual Paseo session
   placement throughout the change lifecycle.
 
@@ -43,14 +45,14 @@ Delivery affects the existing workspace helper/library and tests, Operations
 and Harness standards, generic placement guidance, lifecycle skill consumers,
 and their documentation and test inventory. The design's Documentation Plan
 names the directly affected owners. No metadata repair, Paseo source change,
-package, plugin, service or daemon restart is authorized. A compliant mechanism
-for existing-branch comparison setup has not yet been established.
+package, plugin, service or daemon restart is authorized. Existing-branch comparison accuracy is explicitly outside the revised outcome.
 
 ### Authority and standalone relationship
 
-The current owner Direction approves the four corrections above and explicitly
-requests Change Update followed by Plan Review without repeating approval.
-The required starting checkpoint is `c67bdd7d846a6a348bf0c3ed5c87e93fd3a2842e`.
+The owner approved Option B: preserve existing branches and checkouts and
+allow their workspaces without correct comparison metadata. This correction
+starts at `884e11bfb50a183bb1e68ce3ea0410594bce6f58` and retains the authorized
+Change Update followed by Plan Review sequence and exact outgoing publication.
 It supersedes the earlier exclusion of existing-branch provisioning and the
 initiation-only session check. Existing implementation and historical proof
 remain recorded, but execution cannot resume until the corrected plan is stable
@@ -66,9 +68,10 @@ same outcome, not a separate strategy or upstream-development project.
 ## Evidence and Acceptance Plan
 
 Primary scenario: receive an exact published handoff, fetch and verify it,
-create a workspace for its existing branch, start the agent there, and inspect
-the full branch diff in Paseo. Also retain new-branch creation coverage. Exercise
-the actual helper path early after its unresolved mechanism is qualified.
+create or attach a workspace for its existing branch, and start the agent there
+at the exact checkpoint without reconstructing its checkout. Accept an inaccurate
+Paseo comparison on that route. Separately create a new branch/workspace and
+verify its full diff. Exercise both real entry paths early in delivery.
 
 ### Automated Evidence
 
@@ -79,16 +82,18 @@ and the existing fake launcher. Prove new-branch branch-off arguments and
 restored existing-branch creation,
 qualified local default/ref and checkpoint, alternate default names, one
 invocation, exact postconditions and manual-fallback parity. Existing-branch
-HEAD may differ from the default tip and must retain the handoff commit. New
-creation must verify both base fields before success. Exact workspace reuse
+HEAD may differ from the default tip and must retain the handoff commit. Only
+new-branch creation must verify both base fields before success. Existing-branch
+creation/attachment must succeed with incorrect or unavailable comparison data. Exact workspace reuse
 must create nothing and must not impose a legacy comparison-base requirement.
 
 #### Automated Evidence 2: Provisioning preserves state and fails safely
 
-Cover successful existing-branch creation with known commits once its mechanism
-is qualified, the precise installed checkout-branch incompatibility,
+Cover existing-branch checkout and local-directory attachment with known commits,
+including inaccurate comparison metadata, no unsupported --base argument,
 wrong/default checkpoint, conflicting occupancy, suffix results, ambiguous/failed creation, missing or incompatible
-comparison observations, and a default advancing during creation. Assert no
+comparison observations on new-branch creation, and a default advancing during
+branch-off creation. Cover exact eligible attachment versus unexpected occupancy. Assert no
 existing-ref movement, history/index/content changes or helper metadata writes.
 All read-only modes remain so. Prove native branch/worktree creation and generic
 placement with Paseo absent, using the existing Git preparation capability.
@@ -98,20 +103,24 @@ retry or deletion, and never reports a mismatching creation as success.
 
 #### Automated Evidence 3: Paseo reads the full branch diff and commit history
 
-Exercise the implemented helper through the installed public CLI/daemon in an
-authorized disposable fixture. After creation add multiple known commits and
+Exercise new-branch creation through the implemented helper and installed public
+CLI/daemon in an authorized disposable fixture. Add known branch commits and
 advance the base independently. Compare actual Paseo reader output with
 `git diff <base>...HEAD` and `git log <base>..HEAD`; repeat observations after
 ordinary reuse. Record runtime, refs, identities and limitations in evidence.md.
-Earlier branch-off evidence covers only new-branch creation; it establishes
-neither existing-branch feasibility nor that end-to-end obligation. Unavailable
+Earlier branch-off evidence covers only new-branch creation. Existing-branch
+checkout and attachment observations instead prove preserved identity/history,
+success despite inaccurate comparisons, and the correct destination session. Unavailable
 runtime access leaves evidence unresolved.
 
-Prove each creation route once on native Linux and once on native Windows, with recorded Node/Git/Paseo versions and exact delivery checkpoint.
+Prove branch-off and existing-branch checkout on native Linux and Windows,
+recording Node/Git/Paseo versions and the delivery checkpoint. Exercise the
+local-directory attachment route once per OS in a bounded existing-checkout
+fixture; reuse applicable earlier observations only for unchanged claims.
 Run the focused suite on both OSes; use its portable fake launcher
 so Windows exercises real CMD argument transport, including paths with spaces
 and the new base/new-branch arguments. Test manual argument transport natively
-on each OS without another live workspace solely for quoting. Cover both routes; an existing-branch comparison failure leaves the outcome unfinished.
+on each OS without another live workspace solely for quoting. An inaccurate existing-branch comparison is acceptable and must not block success.
 
 Cover Windows+Codex, Windows+Pi, Linux+Codex and Linux+Pi in a small evidence
 matrix. Reuse qualified earlier launcher/provider-placement evidence only for
@@ -147,9 +156,10 @@ using prose-presence assertions as proof.
 
 #### Human Acceptance 1: A newly created workspace shows the full branch comparison
 
-After independent Change Review, the owner opens helper-created workspaces
-for both an existing branch and a new branch, each containing known branch
-commits. The owner confirms the qualified default base (`main` here), views the full
-diff and opens individual commits. Ordinary refresh is permitted; metadata
-editing and manual base selection are not. Execution prepares the observation
-but does not claim acceptance. Legacy repair is not an acceptance condition.
+After independent Change Review, the owner opens the workspace created with a
+new branch and known commits, confirms the qualified default comparison base,
+and views the full diff and individual commits without manual base selection.
+For an existing branch, the owner confirms the correct workspace and preserved
+checkout/history with the comparison limitation clearly stated; accurate Paseo
+diffs are not required. Ordinary refresh is permitted. Execution prepares these
+observations but does not claim acceptance or repair metadata.

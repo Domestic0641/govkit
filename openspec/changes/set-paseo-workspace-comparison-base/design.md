@@ -23,9 +23,10 @@ lose a concurrent runtime update despite successful base readback.
 
 ## Goals / Non-Goals
 
-**Goals:** New OSGK-created workspaces start with the qualified local default
-comparison base through Paseo's supported creation interface, with exact Git
-identity, verified results and bounded failure handling.
+**Goals:** New branches receive a workspace with the qualified default comparison
+base. Existing branches receive a workspace while preserving their checkout and
+history, accepting inaccurate comparisons. Every route verifies identity and
+checkpoint and uses bounded failure handling.
 
 **Non-Goals:** Legacy repair, bulk migration, Paseo source changes, private
 metadata writes, daemon management, new services and agent launching. Native
@@ -78,24 +79,39 @@ base can yield the wrong checkpoint. Such results are unresolved, never success:
 retain all observed identities, create no second workspace, and do no automatic
 cleanup. The helper cannot promise exclusion of unrelated concurrent Git actors.
 
-### Restore creation for existing branches; preserve the unresolved mechanism
+### Preserve existing branches and accept their comparison metadata
 
-An existing canonical branch at the required checkpoint, without conflicting
-occupancy or an existing workspace, must remain eligible for workspace creation.
-It may contain commits absent from the default. Preserve its exact ref, history
-and checkpoint; do not require its HEAD to equal the default tip.
+The owner approved Option B. Existing branches are eligible regardless of their
+comparison metadata and need not share the default tip. Preserve their exact
+checkpoint, history and existing checkout. Never delete/recreate the checkout
+or branch to obtain a correct comparison.
 
-The existing-branch checkout route creates the correct branch identity, but
-installed Paseo 0.8.0 rejects `--base` in that mode and records the checked-out
-branch as its comparison base. Branch-off is not a replacement: it can choose a
-suffixed branch when the requested one exists. No compliant public creation-time
-mechanism has been established for the required existing-branch comparison.
-This is a blocking technical constraint for Plan Review, not a deferrable design
-question or permission to remove support. Preserve the requirement and return
-the missing mechanism to Plan Review for qualification before execution resumes.
-Do not invent a supported command, patch metadata, modify Paseo or weaken success.
-A concrete incompatible runtime may stop an attempt honestly; that stop does
-not fulfill the existing-branch creation outcome.
+If the branch is unoccupied and has no workspace, use public worktree creation
+with `--mode checkout-branch --branch change/<change-name>`, the existing
+repository/slug/title arguments and no `--base`. Installed Paseo 0.8.0 records
+the checked-out branch as base; this is an accepted limitation, not a failure.
+
+If the branch already occupies one qualified registered non-primary worktree,
+reuse its exact existing workspace or attach a new local workspace at that
+checkout using `paseo workspace create --json --isolation local --path <checkout>
+--title change/<change-name>`. Treat the displayed line break as whitespace.
+This route creates a workspace record, not a new Git worktree. Qualify exact
+repository/common directory, branch, checkpoint, clean checkout and absent
+workspace identity first. Accept only inventory whose cwd is that exact
+checkout and whose isolation is local; checkout-branch requires worktree
+isolation. Reject an unexpected occupied path, duplicate record, wrong identity
+or primary checkout. Never force a second checkout, switch a shared branch or
+remove an existing directory. Supported syntax is established by installed CLI
+help; live attachment behavior remains a delivery observation, not claimed proof.
+
+Both routes verify workspace identity and Git checkpoint but impose no
+comparison-base observation or accuracy gate and write no comparison metadata.
+Report that Paseo's diff may omit committed changes and that Git remains the
+source for exact history/diff inspection. No base setter or upstream change is
+needed for this approved result. Preserve one-shot creation, bounded read-only
+reconciliation and exact manual fallback; an ambiguous result never authorizes
+retry, repair or cleanup. Attachment does not transfer ownership of the existing
+checkout or grant later deletion/archive authority.
 
 ### Transfer the exact handoff before assessing availability
 
@@ -138,7 +154,9 @@ session evidence establishes actual startup placement where available.
 
 Retain bounded read-only reconciliation for at most 120 seconds after the one
 create call. Verify workspace id, title, registered worktree, branch, exact path
-and checkpoint. For this newly created result, also observe the comparison base.
+and checkpoint. Only when creating the branch and workspace together, also
+observe the comparison base. Existing-branch checkout and attachment skip this
+comparison check entirely.
 Use a reliable public observation if available; otherwise a narrowly qualified
 read-only adapter may inspect Paseo's worktree metadata through Git's resolved
 administrative path. Reject unsafe path redirection, malformed/unrecognized
@@ -147,35 +165,35 @@ local ref. Version 1/2 compatibility is an observation contract, not permission
 to construct or rewrite records. Record installed runtime compatibility.
 
 Separate created-and-verified success, unchanged exact reuse, and unresolved
-creation in the output. A comparison read failure preserves the new workspace
-and yields unsuccessful creation setup; it never triggers retry or repair.
+creation in the output. For new-branch creation, a comparison read failure
+preserves the workspace and yields unsuccessful setup without retry or repair.
+Existing-branch success explicitly carries the accepted comparison limitation.
 Existing unrelated metadata and Git state receive no helper writes. Paseo owns
 its normal creation/runtime metadata writes. No external writer race remains.
 
 No-apply mode inspects/plans without creating refs or modifying metadata.
 `--verify-session` remains daemon-independent and does not gain a base gate.
 Manual fallback follows the qualified new- or existing-branch route and its
-exact preconditions and comparison postconditions. Unsupported existing-branch
-comparison syntax remains unresolved, never fabricated. After ambiguity, the command
+exact preconditions and route-specific postconditions. Existing-branch manual
+commands omit base selection; attachment targets the existing checkout. After
+ambiguity, the command
 is recovery context only. Preserve the terminal source-session handoff and
 fresh destination-session admission at every lifecycle mutation boundary.
 
 ### Minimum sufficient outcome and alternatives
 
-The objective is correct initial configuration of new OSGK workspaces. Public
-branch-off plus exact verification covers only the absent-branch case. Merely changing
-`--mode` leaves helper-created branches in place and invites replacement names.
-Direct metadata patching is unnecessary and recreates the demonstrated race.
-No inspected setter resolves the existing-branch constraint. An upstream change
-requires separate authority. Offline repair is outside the approved scope.
-A helper-only lock does not coordinate Paseo's writer. None is retained.
+The revised objective combines correct comparisons for new branches with safe
+workspace access for existing branches. Branch-off handles the former; existing-
+branch checkout or local-directory attachment handles the latter without repair.
+Removing a checkout would leave the branch and its comparison limitation intact.
+Deleting/reconstructing the branch as well adds recovery risk for an accuracy
+requirement the owner has explicitly dropped. Private metadata writes recreate
+the known concurrency risk; upstream modification adds an unnecessary dependency.
 
-The complete outcome retains both creation routes, exact transfer and actual
-session placement. Removing existing-branch support is smaller but loses the
-required outcome; restoring checkout-branch alone fails the comparison promise.
-Neither is sufficient. The provisioning and placement requirements and their
-direct lifecycle/transfer consumers need corresponding consistency edits. Existing one-shot, manual eligibility,
-platform launcher, exact identity and non-control-plane safeguards remain.
+This is the smallest complete result under Option B. It retains exact transfer,
+actual session placement, native independence, one-shot reconciliation and manual
+eligibility. Existing-branch comparison accuracy is intentionally excluded, not
+reported as proven. Documentation and tests must distinguish the routes.
 
 ### Keep evidence proportional
 
@@ -197,7 +215,7 @@ not the whole evidence label or a universal compatibility claim.
 | Boundary | Reuse / new proof |
 | --- | --- |
 | Shared launcher resolution and session placement | Reuse applicable archived observations and retained tests; verify source/dependency changes before relying on them. |
-| Both creation routes and comparison readback | Fresh focused tests and one real helper/public CLI creation per route per native OS after mechanism qualification; earlier Linux branch-off evidence may be reused only if its exact basis is unchanged. |
+| Creation/attachment routes and new-branch comparison | Fresh focused tests and one real helper/public CLI creation per route per native OS, including bounded local-directory attachment; earlier Linux branch-off evidence may be reused only if its exact basis is unchanged. |
 | Windows CMD and Linux manual transport | Execute new arguments through native harmless capturing launchers, including spaces; no extra live creation solely for transport. |
 | Codex/Pi destination entry | Four short OS/provider observations, sharing the created fixtures sequentially; qualify prior evidence only for unchanged claims. |
 | Native OSGK without Paseo | Bounded Git branch/worktree/placement fixture with Paseo absent; verify no dependency or invocation. |
@@ -214,13 +232,15 @@ or permission to claim cross-platform support.
 
 ## Risks / Trade-offs
 
-- Existing-branch comparison setup has no qualified mechanism on Paseo 0.8.0.
-  Keep Plan Review unresolved; do not resume execution or replace support with
-  a branch-exists refusal.
+- Existing-branch workspaces may omit committed changes in Paseo. The owner
+  accepts that limitation; report it clearly and preserve exact Git history.
+- Local-directory attachment must preserve checkout ownership and match exact
+  inventory/path facts. Verify it live before claiming delivery; retain failed
+  or ambiguous state without reconstruction or automatic cleanup.
 - Default or name races can leave an unexpected Paseo-created resource. Detect
   and report it, preserve it for recovery, and never retry or clean up blindly.
-- Read-only metadata observation depends on the installed format. Fail the new
-  creation verification honestly if unsupported; do not block ordinary legacy reuse.
+- Read-only metadata observation depends on the installed format. Fail new-branch
+  comparison verification honestly if unsupported; exempt existing-branch routes.
 - Local default comparison does not mean latest remote state. Existing Operations
   qualification and publication policy remain authoritative.
 - UI refresh remains unproved until acceptance. Backend evidence cannot replace it.
@@ -230,19 +250,19 @@ or permission to claim cross-platform support.
 
 ## Migration Plan
 
-No migration. New eligible workspaces receive the correct base at creation;
-existing workspaces keep their state and ordinary reuse. Reverting the helper
+No migration. Only new-branch workspaces require the correct base at creation;
+existing-branch workspaces and checkouts retain their state without repair. Reverting the helper
 changes future creation only and requires no Git or metadata rollback.
 
 ## Documentation Plan
 
 | Scope and audience | Canonical owner and consumer treatment | Action and proof |
 | --- | --- | --- |
-| Provisioning procedure for agents/maintainers | `.openspec-kit/standards/harness-workspaces.md` | Retain existing-branch creation and new-branch branch-off; own creation-only comparison, actual Paseo session placement, reuse, manual parity and unresolved results. Inspect against helper evidence 1–3. |
+| Provisioning procedure for agents/maintainers | `.openspec-kit/standards/harness-workspaces.md` | Retain existing-branch creation and new-branch branch-off; own new-branch-only comparison and the existing-branch exception, actual Paseo session placement, reuse, manual parity and unresolved results. Inspect against helper evidence 1–3. |
 | Transfer and placement operators | `.openspec-kit/standards/operations-and-handoffs.md` owns transfer and generic placement; `.openspec-kit/GOVERNANCE.md` and managed `AGENTS.md` consume it | State outgoing exact publication verification, incoming fetch before availability, and Paseo session prerequisite via Harness. Retain publication authority and native independence. Inspect sequence against evidence 4. |
 | Lifecycle agents | `.agents/skills/osgk-change-initiate/SKILL.md`, `osgk-change-update/SKILL.md`, `osgk-change-execute/SKILL.md`, `osgk-plan-review/SKILL.md`, `osgk-change-review/SKILL.md`, `osgk-change-complete/SKILL.md` under the same skills root | Link the shared session/provisioning rule with local pre-mutation stop and owner handoff; remove initiation-only exceptions and conflicting later-stage no-provision instructions. Avoid duplicating the shared procedure. Inspect all lifecycle consumers. |
 | Preflight readers | `.openspec-kit/docs/openspec-integration.md` | Explain that generic preflight alone does not establish actual Paseo session placement; link Harness. Preserve runtime and native admission. |
-| Owner-visible behavior | `.openspec-kit/docs/governed-git-lineage.md` | Explain both creation routes, exact handoff order, actual session placement and excluded legacy repair, linking to canonical owners. Inspect against actual integration and UI evidence. |
+| Owner-visible behavior | `.openspec-kit/docs/governed-git-lineage.md` | Explain new-branch comparison, existing-branch checkout/attachment with accepted inaccurate diffs, exact handoff order, actual session placement and excluded repair, linking to canonical owners. Inspect against actual integration and UI evidence. |
 | Test maintenance | `docs/testing.md`; executable membership in `scripts/test-inventory.mjs` | Describe bounded fixture cost, creation/identity regression risks, triggers, integration limits and reconsideration when public semantics change; verify one registration and required runner. |
 | Root index, generated skills, installer | Existing navigation/payload owners | NONE: no new entry point, dependency or generated integration change. |
 
