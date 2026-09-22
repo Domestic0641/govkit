@@ -254,3 +254,32 @@ exact authority, source comparison and bounded review route. No accepted spec
 is edited. The predecessor reviewed plan is 30a33e3607ea44ee3771e3cd1e759f9d792d3217;
 the linked successor preserves its identity. Scope is now twelve plan/record
 files across the Option B and PR-B-01 batches, not the earlier seven-file packet.
+
+## Owner-approved minimum-sufficient correction return
+
+The current scope packet supersedes the attachment obligations of earlier
+handoffs without erasing their evidence. Owner Direction and Stage 2 disposition
+are recorded in `findings.md`; stable reviewed-plan base `78331be5`, provisional
+unfinished execution checkpoint `f31fe078` and Stage 2 record successor
+`75ce063f` are preserved. The correction successor containing this section
+supplies the new exact plan commit/tree to automatic Plan Review. No plan
+checkpoint claims to deliver or accept the implementation in `f31fe078`.
+
+The correction changes existing proposal, design, tasks, all six existing delta
+spec files, this handoff and evidence. It does not edit source, accepted specs,
+roadmap, SDK dependencies or Paseo. Branch-off guarantees qualified new-branch
+comparison; exact reuse and optional unoccupied checkout-branch remain with a
+Git-authoritative existing-branch warning; occupied foreign checkouts are not
+attached automatically. Generic placement, transfer, session checks, one-shot
+creation, native independence and later Paseo archive ownership remain.
+
+The previous 12-task ledger is retained with 1.4, 1.5, 2.3 and 2.4 complete
+within their unchanged proof limits; tasks 1.1–1.3, 2.1–2.2 and 3.1–3.3 are
+open for removal/reconciliation of unfinished attachment work and new-branch
+native proof. Automated Evidence 1–4 and Human Acceptance 1 remain stable labels.
+Earlier Linux 0.8.0 branch-off reader output and focused Linux/Windows fixtures
+keep only exact unchanged claims; no 0.9.1 host result or attachment success is
+promoted. `skip_specs` stays absent: changed provisioning semantics remain an
+accepted-behavior delta. Plan Review must directly compare modified full accepted
+scenario sets and validate the owner-confirmed simplification. Execute stays
+suspended until plan stability and separately qualified execution authority.

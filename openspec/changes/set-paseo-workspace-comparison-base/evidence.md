@@ -731,3 +731,74 @@ preserves pre-existing ownership, including `true`. Exact APIs, boolean values,
 checkpoint, evidence limits and no-mutation boundaries were retained after the
 rewrite attempt because they distinguish feasibility from delivered behavior.
 No remaining wording ambiguity was used to authorize a plan or runtime change.
+
+## Owner-confirmed simplification: evidence applicability
+
+The owner subsequently confirmed the original outcome—accurate Paseo Changes
+for *new* governed branches—and rejected automatic attachment/SDK ownership
+machinery for foreign checkouts. The owner-approved disposition and exact
+correction packet are in `findings.md`. The provisional execution commit
+`f31fe078cbf1c3f4650c131c7495e22c8d94f66f` preserves 18 prior modified
+paths, including unfinished attachment code and historical evidence; it is not
+a delivered checkpoint. Stage 2 record `75ce063f4b699e963810984fe780ea9b04aed3ad`
+follows it. No source, SDK dependency, Paseo installation, live workspace or
+fixture was changed in the plan correction.
+
+Read-only upstream inspection on 2026-09-22 found `getpaseo/paseo` issue
+[#1873](https://github.com/getpaseo/paseo/issues/1873) open and PR
+[#1874](https://github.com/getpaseo/paseo/pull/1874) open/unmerged. GitHub's
+release API lists v0.9.0 at 2026-09-22T10:48:16Z and v0.9.1 at
+2026-09-22T19:00:04Z. Tagged v0.9.1 `packages/server/src/utils/worktree.ts`
+still assigns the checked-out branch as its own `metadataBaseRefName` for
+checkout-branch. v0.9.0 release notes attribute restored archived-workspace
+Changes/Commits repair to PR #4926, a separate behavior. UI issue #1969 is
+closed; it does not justify this change fixing UI state. The installed Linux
+CLI/daemon were 0.8.0, not upgraded. These are version-bounded source/release
+facts, not a fresh live 0.9.1 run. A later supported-release fix to #1873
+needs focused OSGK validation before the limitation is lifted; no version floor
+is justified solely by current testing.
+
+Automated Evidence 1–2: retained new-branch and transfer/placement test claims
+remain limited to their exact code basis; attachment-only checks no longer
+measure a required result. Automated Evidence 3: the earlier live Linux
+branch-off diff/commit observation remains limited to 0.8.0 Linux. The SDK
+read-only probe was feasible but not delivery proof, and the vanished attachment
+fixture proves no ownership/success. The newly scoped proof requires native
+Linux/Windows new-branch helper/CLI comparison against Git; a current-version
+checkout-branch observation is optional and needs only one host if useful.
+Automated Evidence 4 retains exact transfer and inventory claims, with
+guidance/runner results to be rechecked for changed surfaces. The earlier 20-pass
+Linux fixture does not prove live Paseo or native Windows behavior. Human
+Acceptance 1 remains pending: the owner views the new-branch diff/commits and
+sees a clear existing-branch Git-authoritative limitation. No four-cell provider
+matrix or attachment-specific archive proof is carried into the corrected
+outcome. The corrected task ledger reopens affected work rather than counting
+removed proof as completed.
+
+Writing reconciliation for owner and resuming reviewer: the scope explanation
+was rewritten from “prove every existing checkout can attach safely” to
+“guarantee the new-branch Paseo diff; leave occupied foreign checkouts native.”
+The distinct checkout-branch warning, exact upstream version dates, retained
+history and no-acceptance boundary were preserved. Earlier evidence paragraphs
+remain historical and are superseded only for the named proof obligations.
+
+Update reconciliation: the rewrite attempt covered proposal outcome and all
+Automated/Human Evidence passages (owner and implementer), design route,
+alternatives, risk and Documentation Plan (implementer), tasks (implementer),
+six changed delta requirements/scenarios (reviewer), and the handoff/evidence
+summary (resuming reviewer). The proposal now leads with the new-branch diff;
+design separates absent, unoccupied existing and occupied foreign cases; tasks
+replace attachment proof with new-branch native validation. Delta text retains
+normative exact branch/checkpoint, no-retry, native/session and archive guards
+because simplifying them would hide required constraints. Each materially
+changed target was reconciled; no requirement or owner permission was changed
+by wording alone. Direct accepted-owner comparison with OpenSpec 1.8.0 shows
+all four original generic-placement scenarios, all nine original provisioning
+scenarios, and all 21/2/5/7/4 accepted scenarios for change-initiation,
+change-execution, plan-review, change-review and change-completion respectively
+still present in their complete MODIFIED bodies. The existing provisioning
+RENAMED operation is explicit; the two ADDED requirements remain new. Structured
+Show reports ten supported delta operations and strict validation passes.
+`skip_specs` remains absent because the corrected plan still changes accepted
+provisioning behavior. These checks establish archive applicability of the
+plan, not delivered behavior or acceptance.
