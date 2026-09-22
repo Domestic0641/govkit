@@ -194,9 +194,10 @@ transition after bootstrap qualification. Bind its change, repository,
 canonical branch, checkpoint, title, and worktree slug to the qualified facts.
 For an absent branch the helper verifies that the qualified local default ref
 equals the checkpoint, then asks Paseo once to create the branch and worktree
-together by public branch-off semantics. For an existing branch it preserves
-the exact ref and uses checkout-branch, or attaches a local workspace to one
-qualified existing non-primary checkout. Do not
+together by public branch-off semantics. For an unoccupied existing branch it may preserve the exact ref through
+checkout-branch with an explicit Paseo comparison limitation; an exact workspace
+may be reused. An occupied foreign checkout without one remains native or
+stops Paseo-bound initiation with the exact limitation, never an attachment. Do not
 create a worktree directly, delegate into the destination with `git -C`, create
 the scaffold, launch a provider, or continue this session after any helper
 result. Follow canonical

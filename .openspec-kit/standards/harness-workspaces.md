@@ -18,9 +18,11 @@ occupancy. Reuse an exact existing workspace without a comparison-base gate.
 When the branch is absent, also require the target path to be absent and the
 qualified local default ref to equal the checkpoint. When the branch exists at
 the checkpoint and is unoccupied, create a checkout-branch workspace without a
-base argument. When it occupies one exact clean registered non-primary checkout,
-attach a local workspace to that directory. Preserve its history and ownership;
-never delete or recreate it, accept a suffix, or repair comparison metadata.
+base argument. When it occupies one exact registered non-Paseo checkout without
+a reusable workspace, do not attach or create a second checkout. Preserve its
+history and ownership; continue native Git work or report the exact Paseo-bound
+session limitation. Never delete or recreate it, accept a suffix, or repair
+comparison metadata.
 
 For an absent branch, invoke Paseo's public interface once:
 
@@ -36,10 +38,10 @@ paseo workspace create --json \
 
 For an existing unoccupied branch, use the same repository, slug, and title
 with `--mode checkout-branch --branch change/<change-name>` and no `--base`.
-For one qualified existing checkout, use `--isolation local --path <checkout>`
-and the exact title. Existing-branch success requires exact identity and
-checkpoint, but comparison metadata may be inaccurate or unavailable; report
-that limitation and use Git for exact history and diffs.
+An already-checked-out foreign branch has no automatic Paseo creation route.
+Existing-branch checkout success requires exact identity and checkpoint, but
+comparison metadata may be inaccurate or unavailable; report that limitation
+and use Git for exact history and diffs.
 
 Resolve a non-empty absolute `PASEO_CLI` first; otherwise resolve `paseo` on
 `PATH`. Invoke Windows `.cmd` launchers through the native command processor
@@ -62,31 +64,34 @@ At every lifecycle mutation boundary, a Paseo-bound presiding agent invokes the
 helper with `--verify-session`. Its actual startup cwd and canonical
 `PASEO_AGENT_CWD` must equal the exact governed worktree in addition to generic
 Git placement. A command-specific cwd is insufficient. This read-only check
-makes no Paseo CLI or daemon call. If the workspace is absent, provision or
-reuse it and return an owner-started destination handoff; never launch or wait
+makes no Paseo CLI or daemon call. If the workspace is absent, provision only an eligible route or
+reuse an exact workspace, then return an owner-started destination handoff;
+for an occupied foreign checkout, retain the native route and report the
+Paseo-bound limitation instead; never launch or wait
 for a replacement agent. Native operation remains independent of Paseo.
 
 After the one create call, reconcile inventory and registered Git worktrees
 read-only for at most 120 seconds. Success requires one workspace whose
 worktree has the canonical branch and checkpoint. New-branch branch-off also
 requires read-only observation of the qualified default's display name and
-exact local ref in Paseo metadata; existing-branch checkout and attachment do
-not. Malformed, redirected, unsupported, or mismatching required metadata makes
+exact local ref in Paseo metadata; existing-branch checkout does not. Malformed, redirected, unsupported, or mismatching required metadata makes
 new-branch creation unsuccessful without repair or cleanup. A failure or timeout may have succeeded
 remotely, so it is `unresolved`, never an instruction to retry.
 
-If automation made no create call and a fresh precheck still proves the branch,
-workspace, and path absent and the default ref still at the checkpoint,
-return one copyable platform-specific command as eligible for one owner-run
+If automation made no create call and a fresh precheck proves absence and
+route-specific eligibility—absent branch/path/workspace with default ref at
+the checkpoint, or existing unoccupied branch at the checkpoint without a
+workspace—return one copyable platform-specific command for one owner-run
 attempt. Bind the launcher, repository, branch, checkpoint, slug, title, JSON
 request, and expected postconditions. After an unresolved automatic or manual
 attempt, return the command only as recovery context and keep it ineligible
 until later facts clear the ambiguity and still prove absence. Never fabricate
 a command when the launcher or supported syntax cannot be established.
 
-The manual command uses the selected route's exact public syntax and receives
-the same route-specific postcondition verification. Existing-branch commands
-omit base selection; attachment targets the qualified checkout. Provisioning ends
+The manual command uses the eligible route's exact public syntax and receives
+the same route-specific postcondition verification. Existing-branch checkout
+commands omit base selection; no automatic attachment command is offered.
+Provisioning ends
 after postcondition verification. Tell the owner to open the
 exact workspace and manually start Codex or Pi there. Do not start, resume,
 configure, wait for, or monitor a replacement agent.

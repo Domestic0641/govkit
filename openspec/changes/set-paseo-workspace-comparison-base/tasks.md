@@ -1,8 +1,8 @@
 ## 1. Implement the qualified Paseo creation boundary
 
-- [ ] 1.1 Retain absent-branch branch-off with explicit qualified base, exact branch/checkpoint and comparison verification, and exact workspace reuse; keep checkout-branch only for an unoccupied existing branch with a Git-authoritative comparison warning. Remove automatic local-directory attachment of occupied foreign checkouts while preserving them and native Git operation.
-- [ ] 1.2 Reconcile every route against current Git/workspace occupancy: stop a Paseo-bound mutation when a foreign checkout cannot be reused, never create a second checkout or suffix branch, and preserve one-shot bounded reconciliation, no repair/retry, read-only entry points and daemon-independent session verification.
-- [ ] 1.3 Restrict manual creation to eligible branch-off and unoccupied checkout-branch routes, with exact preconditions, one-attempt eligibility, truthful route-specific postconditions and no attachment command.
+- [x] 1.1 Retain absent-branch branch-off with explicit qualified base, exact branch/checkpoint and comparison verification, and exact workspace reuse; keep checkout-branch only for an unoccupied existing branch with a Git-authoritative comparison warning. Remove automatic local-directory attachment of occupied foreign checkouts while preserving them and native Git operation.
+- [x] 1.2 Reconcile every route against current Git/workspace occupancy: stop a Paseo-bound mutation when a foreign checkout cannot be reused, never create a second checkout or suffix branch, and preserve one-shot bounded reconciliation, no repair/retry, read-only entry points and daemon-independent session verification.
+- [x] 1.3 Restrict manual creation to eligible branch-off and unoccupied checkout-branch routes, with exact preconditions, one-attempt eligibility, truthful route-specific postconditions and no attachment command.
 - [x] 1.4 Apply actual-session placement at every Paseo-bound lifecycle mutation boundary, with qualified provision-or-reuse owner handoff when eligible and no command-cwd substitution. Recheck only affected foreign-checkout stop language after the plan correction.
 - [x] 1.5 Apply outgoing exact-commit publication verification and incoming named-branch fetch/commit verification before availability checks or provisioning, preserving authority and non-force guards.
 
@@ -15,6 +15,6 @@
 
 ## 3. Document and prepare delivery evidence
 
-- [ ] 3.1 Reconcile Harness, Operations, Governance/managed AGENTS, lifecycle skills, integration and Git-lineage guides with new-branch accurate diff, eligible checkout-branch limitation, foreign-checkout native/stop behavior, exact transfer, session placement and shared/lifecycle delta meaning. Preserve independent archive and checkout-free isolated review safeguards; remove attachment-only claims.
-- [ ] 3.2 Update docs/testing.md with the reduced workspace group's purpose, risk, fixture cost, trigger, limits and reconsideration condition; remove attachment-only proof burden.
+- [x] 3.1 Reconcile Harness, Operations, Governance/managed AGENTS, lifecycle skills, integration and Git-lineage guides with new-branch accurate diff, eligible checkout-branch limitation, foreign-checkout native/stop behavior, exact transfer, session placement and shared/lifecycle delta meaning. Preserve independent archive and checkout-free isolated review safeguards; remove attachment-only claims.
+- [x] 3.2 Update docs/testing.md with the reduced workspace group's purpose, risk, fixture cost, trigger, limits and reconsideration condition; remove attachment-only proof burden.
 - [ ] 3.3 Preserve historical observations in evidence.md, reconcile Automated Evidence 1–4 to the corrected plan, run strict validation and `git diff --check`, and prepare the new-branch Changes-pane observation and existing-branch limitation for Human Acceptance 1 without claiming acceptance.

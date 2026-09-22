@@ -160,13 +160,8 @@ export function evaluateGitPlacement({ checkout, worktrees, branch, checkpoint, 
   return { outcome: 'placed-here', target, dirty: checkout.dirty };
 }
 
-export function workspaceCreateArgs({ route = 'branch-off', repository, checkout, branch, baseRef, slug, title }) {
-  for (const [name, value] of Object.entries({ branch, title })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
-  if (route === 'attach') {
-    if (typeof checkout !== 'string' || !checkout) throw new Error('checkout is required');
-    return ['workspace', 'create', '--json', '--isolation', 'local', '--path', checkout, '--title', title];
-  }
-  for (const [name, value] of Object.entries({ repository, slug })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
+export function workspaceCreateArgs({ route = 'branch-off', repository, branch, baseRef, slug, title }) {
+  for (const [name, value] of Object.entries({ repository, branch, slug, title })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
   if (route === 'checkout-branch') {
     return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title];
   }
@@ -188,28 +183,23 @@ export function renderManualCommand({ launcher, args, platform = process.platfor
   return launcher.invocation === 'cmd' ? `${quote(process.env.ComSpec ?? 'cmd.exe')} /d /s /v:off /c "${command}"` : command;
 }
 
-export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, branch, checkpoint, title, slug = null, route = 'branch-off', attempted = false, branchCheckpoint = null, defaultCheckpoint = null, baseRef = null, baseName = null, comparison = null, attachmentBaseline = null, attachmentOwnership = null } = {}) {
+export function reconcileProvisioning({ inventory, worktrees, repositoryRoot, branch, checkpoint, title, slug = null, route = 'branch-off', attempted = false, branchCheckpoint = null, defaultCheckpoint = null, baseRef = null, baseName = null, comparison = null } = {}) {
   const branchTrees = worktrees.filter(item => item.branch === branch);
   if (branchTrees.length > 1) return { status: 'conflict', reason: 'branch-worktree-ambiguous', manualEligible: false };
   if (branchTrees.length === 1) {
     const tree = branchTrees[0];
     const matches = inventory.filter(item => samePath(item.cwd, tree.cwd));
     if (tree.checkpoint !== checkpoint) return { status: 'conflict', reason: 'checkpoint-mismatch', manualEligible: false };
-    if (matches.length === 0 && route === 'attach' && !attempted) return { status: 'absent', route, checkout: tree.cwd, manualEligible: true, repositoryRoot };
-    if (matches.length !== 1) return { status: attempted ? 'unresolved' : 'conflict', reason: attempted ? 'create-result-unproved' : 'workspace-ambiguous', manualEligible: false, worktree: tree };
+    if (matches.length !== 1) return { status: attempted ? 'unresolved' : 'conflict', reason: attempted ? 'create-result-unproved' : 'existing-checkout-without-workspace', manualEligible: false, worktree: tree };
     if (matches[0].title !== title) return { status: 'conflict', reason: 'title-mismatch', workspace: matches[0], manualEligible: false };
-    if (attempted && route === 'attach') {
-      const topology = worktrees.map(item => [item.cwd, item.branch, item.checkpoint]).sort((a, b) => a[0].localeCompare(b[0]));
-      if (!attachmentBaseline || JSON.stringify(topology) !== JSON.stringify(attachmentBaseline)) return { status: 'conflict', reason: 'attachment-topology-changed', workspace: matches[0], manualEligible: false };
-      if (attachmentOwnership !== false) return { status: 'unresolved', reason: 'attachment-ownership-unproved', workspace: matches[0], manualEligible: false };
-    } else if (attempted && matches[0].isolation !== 'worktree') return { status: 'conflict', reason: 'isolation-mismatch', workspace: matches[0], manualEligible: false };
+    if (attempted && matches[0].isolation !== 'worktree') return { status: 'conflict', reason: 'isolation-mismatch', workspace: matches[0], manualEligible: false };
     if (attempted && route === 'branch-off') {
       if (comparison?.status !== 'observed') return { status: 'conflict', reason: comparison?.reason ?? 'comparison-unproved', workspace: matches[0], worktree: tree, comparison, manualEligible: false };
       if (comparison.baseRef !== baseRef || comparison.baseRefName !== baseName) return { status: 'conflict', reason: 'comparison-mismatch', workspace: matches[0], worktree: tree, comparison, manualEligible: false };
     }
     return { status: 'ready', route, workspace: matches[0], worktree: tree, comparison: attempted && route === 'branch-off' ? comparison : undefined, comparisonLimited: route !== 'branch-off', reused: !attempted, manualEligible: false };
   }
-  if (route === 'attach') return { status: 'conflict', reason: 'attachment-checkout-missing', manualEligible: false };
+  if (route === 'occupied') return { status: 'conflict', reason: 'existing-checkout-without-workspace', manualEligible: false };
   if (route === 'checkout-branch' && branchCheckpoint !== checkpoint) return { status: 'conflict', reason: 'checkpoint-mismatch', branchCheckpoint, manualEligible: false };
   if (route === 'branch-off' && branchCheckpoint) return { status: 'conflict', reason: 'branch-unexpectedly-exists', branchCheckpoint, manualEligible: false };
   if (!attempted && route === 'branch-off' && defaultCheckpoint !== checkpoint) return { status: 'conflict', reason: 'default-checkpoint-mismatch', defaultCheckpoint, manualEligible: false };
@@ -236,7 +226,7 @@ export async function provisionWorkspace({ readState, create, request, timeoutMs
   const deadline = now() + timeoutMs;
   do {
     const after = reconcileProvisioning({ ...(await readState()), ...request, attempted: true });
-    if (after.status === 'ready' || after.status === 'conflict' || after.reason === 'attachment-ownership-unproved') return { ...after, createAttempts: 1, createResult: result };
+    if (after.status === 'ready' || after.status === 'conflict') return { ...after, createAttempts: 1, createResult: result };
     if (now() >= deadline) return { ...after, createAttempts: 1, createResult: result };
     await wait(Math.min(intervalMs, Math.max(0, deadline - now())));
   } while (true);

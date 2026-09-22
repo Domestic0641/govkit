@@ -872,3 +872,61 @@ review conclusion “plan corrected” was rewritten as “new-branch diff guara
 in the plan; attachment is no longer required, but the committed work still
 needs correction.” The checkpoint, unchanged safeguards, lack of runtime proof
 and execution gate were retained so a plan pass is not mistaken for delivery.
+
+## Execute continuation — remove the automatic attachment route
+
+After stable Plan Review checkpoint `f96a6f06db9598c91d8e97a954c25637adda6046`,
+the owner-directed provisional revision removes the helper's `attach` command,
+attachment-baseline and ownership-signal state, its attachment-only assertions,
+and the associated instructions from Harness, Change Initiate, integration and
+owner Git guidance. The branch-off arguments, explicit qualified local base,
+read-only metadata comparison, exact reuse, optional unoccupied checkout-branch,
+manual parity for eligible routes, transfer and session checks remain. An
+occupied existing checkout without an exact workspace returns
+`existing-checkout-without-workspace`, no manual command and zero create calls;
+a native Git route is unaffected. No SDK import or new dependency was added.
+
+**Automated Evidence 1–2 — focused conditions only.** On native Linux Node
+22.22.2, `node --test tests/governed-workspace.test.mjs` passed 20 and skipped
+the native Windows CMD case. A repository-shaped fake-public-launcher fixture
+creates one new branch with the explicit default; in the same bounded fixture,
+an already checked-out foreign branch returns the stop above without another
+create call and retains its HEAD. `node --test` over that suite plus the
+`documentation-target-review` and `distribution-boundary` groups passed 23,
+skipped one. The `governed-publication-policy` group passed four; the
+machine-consumed documentation anchor passed. `git diff --check` and strict
+OpenSpec validation passed before this evidence write. The fixture does not
+prove live Paseo diff/UI behavior or native Windows transport.
+
+**Automated Evidence 3 — new-branch Linux reuse qualified narrowly.** The earlier
+installed Linux 0.8.0 real helper/public CLI branch-off reader observation in
+this record exercised explicit `refs/heads/trunk`, two branch-only commits and
+an independently advanced base. Current branch-off argument construction and
+Paseo metadata comparison are unchanged for an absent branch; only route
+selection for *occupied* branches changed. That observation remains applicable
+only to the tested Linux 0.8.0/new-branch behavior; it is not evidence for
+Windows, v0.9.1, an existing-branch accurate Paseo diff, or owner-visible
+acceptance. It prevents an unnecessary second live Linux workspace solely to
+repeat unchanged behavior. Native Windows live new-branch comparison is still
+unobserved on this Linux host. No host Paseo upgrade or fresh creation was
+performed here. The old vanished attachment fixture and SDK probe remain
+historical exploration, not delivery proof.
+
+**Automated Evidence 4 — pending clean checkpoint/broader evidence.** Exact
+transfer and later-stage placement observations remain supported for unchanged
+surfaces by the earlier evidence; the revised foreign-checkout stop is covered
+by the focused helper fixture and direct guidance inspection. Full integration
+and clean-source release checks have not been rerun on this dirty revision.
+Tasks 2.1, 2.2 and 3.3 remain open. Independent Change Review and Human
+Acceptance 1 have not begun. The confirmed outcome is not complete without
+native Windows proof or a separately qualified disposition; neither the Linux
+fixture nor published upstream source substitutes for it.
+
+Writing reconciliation for maintainers and the owner: helper guidance was
+rewritten from “attach an exact checkout” to “preserve it and report a
+Paseo-bound limitation”; the owner guide now leads with the usable new-branch
+path and Git-authoritative existing-branch diff. Direct commands, checkpoint
+identity, one-shot/no-retry behavior, native independence and workspace
+retention safeguards were retained because removing them would change the
+accepted boundary. The record distinguishes the completed source correction
+from unproved platform and acceptance claims.

@@ -47,9 +47,11 @@ Bootstrap success qualifies only bootstrap-safe runtime, root, schema,
 template, and unused-name facts. It does not authorize a scaffold. For a
 Paseo-hosted initiation, Change Initiate next uses the existing workspace
 helper. It creates an absent branch/worktree together from the qualified local
-default, checks out an existing unoccupied branch, or attaches a workspace to
-one qualified existing checkout, without switching the primary checkout. It
-then returns a terminal whole-response continuation. In the
+default, checks out an eligible unoccupied existing branch with a comparison
+warning, or reuses an exact workspace, without switching the primary checkout.
+An occupied foreign checkout is not automatically attached; native Git work
+remains available and Paseo-bound work reports the limitation. The helper then
+returns a terminal whole-response continuation when provisioning succeeds. In the
 fresh owner-started destination session, read-only exact Paseo verification and
 generic Git placement must both pass before creation of the standard upstream scaffold, and
 ordinary existing-change preflight must run immediately afterward before any

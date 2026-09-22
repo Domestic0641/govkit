@@ -21,9 +21,9 @@ When you ask to initiate a change natively, the agent verifies the repository
 and base, then finds, adopts, or creates `change/<change-name>`. In a
 Paseo-hosted initiation, the source session instead runs the kit's existing
 workspace helper once: it creates an absent branch/workspace together from the
-qualified local default, checks out an existing branch, attaches to one exact
-existing checkout, or reuses one exact workspace, and stops
-with one complete owner continuation. You open the named workspace and paste
+qualified local default, checks out an eligible unoccupied existing branch,
+or reuses one exact workspace. It does not automatically attach a workspace
+to a foreign checkout. On success, it stops with one complete owner continuation. You open the named workspace and paste
 the whole continuation into a fresh session. That destination independently
 verifies the exact Paseo workspace and ordinary Git placement before creating
 the OpenSpec scaffold once. You do not reconstruct the Git state or select a
@@ -55,7 +55,7 @@ come from their own fields.
 | GitHub | Read access to effective default-branch rules; explicit authority for pushes, pull requests, merges, settings, and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Require pull requests; automatically delete merged head branches |
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
-| Paseo | Use the exact established branch for resumption and let OSGK supply the governed branch and workspace | Create a new branch/workspace from the qualified local default; check out or attach existing branches without requiring accurate comparison metadata; reuse exact workspaces unchanged | Qualified `paseo.json` setup/teardown and archive behavior |
+| Paseo | Use the exact established branch for resumption and let OSGK supply the governed branch and workspace | Create a new branch/workspace from the qualified local default; check out an eligible unoccupied existing branch with an explicit inaccurate-diff warning; reuse exact workspaces unchanged; leave occupied foreign checkouts native | Qualified `paseo.json` setup/teardown and archive behavior |
 | OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
 
 ### When Paseo manages the workspace
@@ -87,11 +87,12 @@ provisioning operation.
 - OSGK verifies the created workspace's exact branch, checkpoint, comparison
   base, and cleanliness before returning a governed handoff for a fresh
   provider session.
-- For an existing change, it reuses the exact workspace, creates a worktree
-  workspace for an unoccupied branch, or attaches a local workspace to one
-  qualified existing checkout. It preserves history and checkout ownership,
-  passes no base argument, and accepts inaccurate comparison data. An ambiguous create is
-  reconciled read-only and never retried blindly.
+- For an existing change, it reuses an exact workspace or creates a worktree
+  workspace for an unoccupied branch. It preserves history, passes no base
+  argument, and warns that Git is authoritative when Paseo's comparison is
+  inaccurate. An occupied foreign checkout stays native; if the action needs
+  a Paseo-bound session, OSGK reports that limitation rather than attach it.
+  An ambiguous create is reconciled read-only and never retried blindly.
 - When automatic invocation is unavailable before a call, the owner receives
   one exact eligible command. After an unresolved call, the command is
   ineligible until later facts prove absence again.

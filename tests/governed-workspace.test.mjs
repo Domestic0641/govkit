@@ -33,13 +33,11 @@ test('branch-off command binds repository, base, new branch, slug and title', ()
   ]);
 });
 
-test('existing-branch commands omit comparison arguments for checkout and attachment', () => {
+test('unoccupied existing-branch checkout omits comparison arguments and attachment is unsupported', () => {
   assert.deepEqual(workspaceCreateArgs({ route: 'checkout-branch', repository: '/repo', branch: 'change/x', slug: 'x', title: 'change/x' }), [
     'workspace', 'create', '--json', '--path', '/repo', '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', 'change/x', '--worktree-slug', 'x', '--title', 'change/x',
   ]);
-  assert.deepEqual(workspaceCreateArgs({ route: 'attach', checkout: '/repo/existing', branch: 'change/x', title: 'change/x' }), [
-    'workspace', 'create', '--json', '--isolation', 'local', '--path', '/repo/existing', '--title', 'change/x',
-  ]);
+  assert.throws(() => workspaceCreateArgs({ route: 'attach', repository: '/repo', branch: 'change/x', slug: 'x', title: 'change/x' }), /Unsupported workspace creation route/u);
 });
 
 test('manual commands are exact on Linux and Windows', () => {
@@ -83,14 +81,12 @@ test('provisioning reuses exact state and admits qualified existing-branch route
   const request = { inventory, worktrees, branch: 'change/x', checkpoint: 'abc', title: 'change/x' };
   assert.equal(reconcileProvisioning(request).status, 'ready');
   assert.equal(reconcileProvisioning({ ...request, title: 'change/y' }).reason, 'title-mismatch');
-  const attachmentBaseline = [['/repo/w', 'change/x', 'abc']];
-  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline }).reason, 'attachment-ownership-unproved');
-  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline, attachmentOwnership: false }).status, 'ready');
-  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline, attachmentOwnership: true }).reason, 'attachment-ownership-unproved');
-  assert.equal(reconcileProvisioning({ ...request, route: 'attach', attempted: true, attachmentBaseline: [] }).reason, 'attachment-topology-changed');
+  assert.equal(reconcileProvisioning({ ...request, route: 'occupied' }).status, 'ready');
+  const foreign = { ...request, inventory: [], route: 'occupied' };
+  assert.deepEqual([reconcileProvisioning(foreign).status, reconcileProvisioning(foreign).reason, reconcileProvisioning(foreign).manualEligible], ['conflict', 'existing-checkout-without-workspace', false]);
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', attempted: false }).manualEligible, true);
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', branchCheckpoint: 'abc', route: 'checkout-branch', attempted: false }).status, 'absent');
-  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [{ cwd: '/repo/existing', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc', branchCheckpoint: 'abc', route: 'attach', attempted: false }).status, 'absent');
+  assert.equal(reconcileProvisioning({ inventory: [], worktrees: [{ cwd: '/repo/existing', branch: 'change/x', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc', branchCheckpoint: 'abc', route: 'occupied', attempted: false }).reason, 'existing-checkout-without-workspace');
   assert.equal(reconcileProvisioning({ inventory: [{ workspaceId: 'old', cwd: '/repo/old', title: 'change/x' }], worktrees: [], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', title: 'change/x', attempted: false }).reason, 'target-workspace-occupied');
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [{ cwd: '/managed/x', branch: 'change/other', checkpoint: 'abc' }], branch: 'change/x', checkpoint: 'abc', defaultCheckpoint: 'abc', title: 'change/x', slug: 'x', attempted: false }).reason, 'target-path-occupied');
   assert.equal(reconcileProvisioning({ inventory: [], worktrees: [], branch: 'change/x', checkpoint: 'abc', attempted: true }).manualEligible, false);
@@ -327,6 +323,16 @@ if (args[1] === 'ls') {
     const session = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: workspace, PASEO_CLI: '/must-not-run' } }));
     assert.equal(session.result.status, 'ready-for-scaffold');
     assert.throws(() => execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: repository, PASEO_CLI: '/must-not-run' }, stdio: 'pipe' }));
+    const foreign = join(directory, 'foreign checkout');
+    execFileSync('git', ['-C', repository, 'worktree', 'add', '-b', 'change/y', foreign, 'refs/heads/default']);
+    const occupiedArgs = [helper, '--repository', repository, '--change', 'y', '--branch', 'change/y', '--checkpoint', checkpoint, '--title', 'change/y', '--apply'];
+    const occupied = JSON.parse(execFileSync(process.execPath, occupiedArgs, { encoding: 'utf8', env }));
+    assert.equal(occupied.route, 'occupied');
+    assert.equal(occupied.result.reason, 'existing-checkout-without-workspace');
+    assert.equal(occupied.result.createAttempts, 0);
+    assert.equal(occupied.manual.command, null);
+    assert.equal(readFileSync(attempts, 'utf8'), 'create\n');
+    assert.equal(execFileSync('git', ['-C', foreign, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), checkpoint);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

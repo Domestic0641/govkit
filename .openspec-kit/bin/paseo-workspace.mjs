@@ -47,8 +47,8 @@ try {
   const initialWorktrees = inspectRegisteredWorktrees(repository);
   const branchTrees = initialWorktrees.filter(item => item.branch === branch);
   if (branchTrees.length > 1) throw new Error('Canonical branch worktree is ambiguous');
-  const route = !creationState.branchCheckpoint ? 'branch-off' : branchTrees.length === 0 ? 'checkout-branch' : 'attach';
-  const args = workspaceCreateArgs({ route, repository, checkout: branchTrees[0]?.cwd, branch, baseRef: creationState.defaultRef, slug, title });
+  const route = !creationState.branchCheckpoint ? 'branch-off' : branchTrees.length === 0 ? 'checkout-branch' : 'occupied';
+  const args = route === 'occupied' ? null : workspaceCreateArgs({ route, repository, branch, baseRef: creationState.defaultRef, slug, title });
   const readState = async () => {
     const listed = run(['workspace', 'ls', '--json']);
     if (listed.status !== 0) throw new Error(listed.error ?? listed.stderr?.trim() ?? 'Paseo workspace inventory failed');
@@ -60,22 +60,12 @@ try {
     return { inventory, worktrees, ...freshCreationState, comparison };
   };
   const before = await readState();
-  const exactWorkspaceExists = branchTrees[0] && before.inventory.some(item => resolve(item.cwd).toLowerCase() === resolve(branchTrees[0].cwd).toLowerCase());
-  if (route === 'attach' && !exactWorkspaceExists) {
-    const attachedCheckout = inspectGitCheckout(branchTrees[0].cwd);
-    if (!attachedCheckout || attachedCheckout.branch !== branch || attachedCheckout.checkpoint !== checkpoint) throw new Error('Existing checkout identity is not exact');
-    if (attachedCheckout.dirty || attachedCheckout.activeOperation) throw new Error('Existing checkout is not clean and idle');
-    if (resolve(attachedCheckout.root) === resolve(attachedCheckout.repositoryRoot)) throw new Error('Primary checkout attachment is refused');
-  }
   const checkout = inspectGitCheckout(repository);
-  // The public workspace inventory's isolation is derived from Git worktree kind,
-  // not Paseo ownership. Retain topology for attachment verification; absent an
-  // independently supported ownership observation, never report attachment ready.
-  const attachmentBaseline = route === 'attach' ? before.worktrees.map(item => [item.cwd, item.branch, item.checkpoint]).sort((a, b) => a[0].localeCompare(b[0])) : null;
-  const request = { repositoryRoot: checkout?.repositoryRoot ?? repository, branch, checkpoint, title, slug, route, baseRef: creationState.defaultRef, baseName: creationState.defaultBranch, attachmentBaseline };
+  const request = { repositoryRoot: checkout?.repositoryRoot ?? repository, branch, checkpoint, title, slug, route, baseRef: creationState.defaultRef, baseName: creationState.defaultBranch };
   const manualCommand = launcher.executable && args ? renderManualCommand({ launcher, args }) : null;
   const result = apply && launcher.executable
     ? await provisionWorkspace({ readState, create: async () => {
+      if (!args) throw new Error('An occupied checkout without an exact workspace cannot be provisioned through Paseo');
       if (route === 'branch-off' && !creationState.defaultRef) throw new Error('Qualified local default ref is unavailable');
       const created = run(args);
       if (created.status !== 0) {
