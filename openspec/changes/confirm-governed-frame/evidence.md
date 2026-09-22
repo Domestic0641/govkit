@@ -1,5 +1,21 @@
 # Delivery evidence
 
+## CR22-01 delivery return — 2026-09-22
+
+Predecessor: Review checkpoint `f128ffba`; implementation basis `395286bb`.
+The ordinary Stage 1 exact-retry output now leads with its historical status
+and the existing `presentReliance` instruction, retaining the accepted frame
+and revision. The regression check uses the actual retry result and verifies
+both the leading limitation and retained frame. No state or permission changes.
+
+Validation: `node --test tests/agent-action-runtime.test.mjs` passes 52/52;
+`openspec validate confirm-governed-frame --strict --json` and `git diff --check`
+pass. The other 22 previously passing tests have unchanged dependencies. The
+captured journey remains an immutable prior-output example; this renderer-only
+correction changes the Stage 1 retry banner, not either captured instruction.
+Return automatically to bounded Change Review. C29 and HA1–HA3 remain pending.
+
+
 ## INSTRUCTION-22 automatic Review Preflight — 2026-09-22
 
 Baseline: stable plan `eab59699`; delivered tip `395286bb`; bound branch

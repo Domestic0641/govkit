@@ -16,7 +16,7 @@ import { run as runConfirmFrame } from '../.openspec-kit/bin/governance-confirm-
 import { deliverPacket, packetText, preservePacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { atomicPrivateWrite, privateDirectory, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
-import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, readStructuredInput } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
+import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, readStructuredInput, renderAgentCliResult } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
 import { verifyCommittedGovernedRecord, writeGovernedRecord } from '../.openspec-kit/lib/agent-action-runtime/records.mjs';
 import { buildInheritanceCheck, compareObservationBaseline, renderInheritanceCheck, validateInheritanceDecision } from '../.openspec-kit/lib/agent-action-runtime/inheritance.mjs';
 import { observationText, renderFacts, factPresenters, resolveInstructionTemplate } from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
@@ -808,6 +808,9 @@ test('compact Stage 1 inherits without loading Stage 2 and stale decisions prese
     const inherited = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.')); assert.equal(inherited.acceptedRevision, 2); assert.equal(inherited.decision, 'inherit');
     const retry = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.'));
     assert.equal(retry.update.status, 'exact-retry'); assert.equal(retry.historical, true); assert.match(retry.presentReliance, /Fresh Stage 1 retrieval/);
+    const retryDisplay = renderAgentCliResult(retry);
+    assert.ok(retryDisplay.startsWith(`Historical retry — ${retry.presentReliance}`));
+    assert.ok(retryDisplay.includes(retry.rendered));
     assert.equal(retry.recordDigest, decision.request);
     for (const changed of [{ ...decision, decision: 'operate' }, { ...decision, decision: 'requalify' }, { ...decision, rationale: 'Changed rationale' }]) {
       await writeFile(decisionPath, JSON.stringify(changed));
