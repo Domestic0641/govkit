@@ -126,3 +126,100 @@ No new test code or apparatus was introduced. Future delivery still needs the
 planned checks, actual examples, independent Change Review, and the owner's
 Human Acceptance decision. The complete plan now hands off automatically to
 Plan Review Preflight; Initiate does not declare it stable.
+
+## Plan Review Preflight
+
+- **Entry:** Automatic from Change Initiate, 2026-09-22.
+- **Reviewed commit:** `ca040a959df8aa5f8989ca98af6c414d6b26efed`.
+- **Reviewed tree:** `4e8914257333b82f88740f458fcfbd3e331e98c4`.
+- **Placement:** Ordinary preflight independently passed exact OpenSpec 1.8.0,
+  healthy root, canonical branch, and registered non-primary worktree; clean
+  input. The immutable base and seven changed paths match the handoff.
+- **Complete-plan readiness:** Independently `ready`. Status resolves the same
+  four artifact types and reports planning complete. Apply reports the nine
+  delivery-only tasks above, all unfinished. The proposal and design contain
+  their single correctly placed required sections and stable evidence labels.
+  The parsed delta operations agree with the accepted owners: all seven and
+  five original scenarios remain, respectively, with two new scenarios each.
+  Strict validation passes. No missing task, scenario, or obligation was found.
+
+Coverage is **new**: this target has no prior reviewed plan. Rigor is
+**Verification**, with context-integrated Stage 1 under the automatic Plan
+Review rule. Factor evidence:
+
+- Scope: one plain-writing and retention correction; each affected owner and
+  consumer is named.
+- Risk: wording could obscure or drop meaning; source comparison and the
+  existing protected-meaning route address that risk without new permissions.
+- Complexity: existing instructions, synchronized kernel copies, and three
+  example pairs; no runtime, apparatus, or new workflow.
+- Uncertainty: future compliance and model causality are unknown and excluded
+  from the claims. The response reconstruction is explicitly labeled.
+- Reversibility: ordinary source-text restoration; no external or data effect.
+- Invalidated claims: no prior review of this target and no historical evidence
+  relabeled. Delivery proof remains prospective.
+- Alternatives: reminder-only and Governance-only edits leave the explicit
+  skill-retention gap open; more machinery has no demonstrated value.
+- Direct provability: inspect the rule relationships and three concrete pairs;
+  leave owner comprehension to Human Acceptance.
+
+No isolated reviewer or reviewer configuration is needed at this rigor.
+
+## Stage 1 result
+
+No material finding. The proposed outcome addresses both initial wording and
+preservation during rewrites. The skill clarification is necessary because
+its current retention reasons are narrower than the confirmed outcome. The
+kernel copy has a real distribution role; it is not duplicate rule ownership.
+Documentation remains a consumer of the communication and rewrite method.
+
+The Documentation Plan names the required readers, owners, local changes,
+conditional retention clarification, and checks. Separately, the actual
+proposal, design, deltas, and tasks explain the practical result, exact source
+examples, limits, and planning-only authority. The source comparison does not
+replace an actual attempt, and retention does not waive meaning safeguards.
+
+Historical reconstruction is usable for this bounded writing check but cannot
+prove the old approval-routing defect was fixed. The design preserves that
+limit and the external-advisory change's waived acceptance. The accepted
+clear-wording source is distinguished from owner-authored text. The active
+roadmap remains unchanged; this change claims no roadmap lifecycle effect.
+
+## Stage 2 disposition and acceptance preview
+
+**Result: stable plan.** No correction, new owner planning decision, or change
+to the confirmed scope is needed. The producer's rewrite reconciliation is
+separate from this review and does not itself establish the result.
+
+- **Automated Evidence 1:** Feasible and proportionate for delta validity,
+  links, and formatting. Its explicitly identified direct inspections and
+  limitations prevent treating a structural pass as comprehension proof.
+- **Automated Evidence 2:** Feasible for kernel equality and payload boundaries
+  using existing checks; no test apparatus or group change is justified.
+- **Human Acceptance 1:** After delivery and independent Change Review, the
+  owner reads the three source/result pairs and decides whether they are clear
+  and faithful. It remains pending and is not inferred from planning review.
+
+The next eligible action is owner-authorized `osgk-change-execute` for this
+plan. No implementation or publication authority exists in this session.
+
+The review-record and owner-facing conclusion received a same-context rewrite
+attempt for the owner and next implementing agent. The result leads with the
+stable plan and pending execution authority; exact evidence labels, limits,
+and checkpoint identities were substantially retained for precision. No
+ambiguity was introduced.
+
+### Checkpoint disposition
+
+The reviewed commit above is now a substantive review reliance boundary. Keep
+it immutable under Governance's checkpoint-preservation rule and Operations'
+relied-upon-checkpoint rule. Record this review in one linked successor with
+the `initiate:` prefix. This avoids amendment across that boundary; it is not
+a separate manual `review:` run. The successor changes only this record, so
+the five substantive planning artifacts and schema metadata retain their exact
+reviewed content. No publication or history replacement is performed.
+
+Strict validation was repeated at review entry and passed. The earlier three
+focused structural checks and link results remain applicable because review
+changed no dependency they inspect. Final record checks cover formatting and
+the exact record-only diff; no delivery result or task completion is claimed.
