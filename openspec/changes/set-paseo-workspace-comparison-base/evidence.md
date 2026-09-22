@@ -1,5 +1,10 @@
 # Delivery evidence
 
+The sections below preserve execution observations at predecessor
+`c67bdd7d846a6a348bf0c3ed5c87e93fd3a2842e`. They are historical results, not
+proof of the subsequently corrected plan. See the correction applicability
+section at the end for current limits.
+
 ## Automated Evidence 1: Creation records the qualified comparison base
 
 **Status:** supported on native Linux; native Windows execution remains
@@ -126,3 +131,74 @@ checkpoint conditions, one-shot/no-retry behavior, manual eligibility,
 read-only comparison verification, native Git independence, and legacy reuse
 exclusion were retained because simplifying them further would weaken the
 contract. No unresolved wording ambiguity changed protected meaning.
+
+## Applicability after the owner-approved Windows correction
+
+The owner continued Change Update from `c67bdd7d846a6a348bf0c3ed5c87e93fd3a2842e`
+and approved restored existing-branch creation, exact outgoing/incoming transfer,
+actual Paseo session placement at every lifecycle stage, and no existing-workspace
+metadata repair. This Windows session changes the plan only.
+
+Automated Evidence 1-2 retain their bounded branch-off, read-only observation,
+legacy reuse and native-independence observations. The test that treats an
+existing branch without a workspace as ineligible no longer proves accepted
+behavior. Existing-branch success and actual-session checks at later lifecycle
+boundaries require new proof. Automated Evidence 3 remains Linux branch-off
+reader evidence only; it proves neither existing-branch setup nor a fresh Windows
+creation or the outstanding provider observations. Automated Evidence 4's
+inventory registration remains valid, but changed transfer/placement guidance
+needs new verification. Earlier broad-suite failures and Human Acceptance 1
+remain unresolved; no result is promoted to a pass by this update.
+
+Tasks 1.1, 1.3, 3.1 and 3.2 are reopened for changed obligations. Tasks 1.2
+(read-only creation verification) and 2.3 (inventory registration/run) retain
+completion only for their unchanged delivered units and stated evidence limits.
+Tasks 1.4, 1.5 and 2.4 capture the additional implementation and focused proof.
+The current helper/source is intentionally unchanged and does not yet implement
+the restored support or all-stage session rule.
+
+Installed Paseo 0.8.0 checkout-branch rejects `--base` and records the checked-out
+branch as its comparison base, as supplied in the exact owner correction and
+consistent with the earlier design/review evidence. No new runtime experiment
+was performed and no supported solution is claimed. This unresolved mechanism
+prevents stable-plan and completed-delivery claims; it does not authorize
+removing existing-branch support or repairing any workspace metadata.
+
+Current admission observations: agent `234361b5-7456-4aa1-9497-6933fa1f8165`
+is running in workspace `wks_7445f24e63ad0460`; Paseo agent inspection, initial
+session cwd, `PASEO_AGENT_CWD`, workspace inventory and registered Git worktree
+agree with the owner-specified Windows path. Branch and clean HEAD equal the
+required predecessor. Fetch of `origin`'s exact named branch returned that same
+commit. OpenSpec 1.8.0 Doctor is healthy and ordinary preflight passed. Read-only
+`--verify-session` also passed its current initiation-named result; it alone
+is not treated as proof of all-stage implementation. No metadata was repaired.
+
+## Correction validation and communication reconciliation
+
+Rewrite targets were the proposal's outcome, authority and proof plan (owner and
+implementer); design decisions, constraint and documentation map (implementer
+and reviewer); changed tasks (implementer); delta requirements/scenarios
+(reviewer); and the correction packet, evidence applicability and handoff
+(resuming reviewer and owner). Historical records, commands, identifiers and
+evidence labels were excluded from wording changes.
+
+Actual rewrite attempts simplified the proposal around preserving both creation
+routes, replaced the design's prior smallest-complete-path claim with its limited
+absent-branch scope, and stated the session rule as actual startup placement.
+Evidence now explicitly limits branch-off proof. Those rewritten passages were
+applied. Task labels, normative SHALL clauses, checkpoints and failure conditions
+were substantially retained after attempts because shortening them would hide
+obligations or authority. The handoff separates verified entry from unresolved
+feasibility. No wording ambiguity was resolved by inventing a mechanism. This
+covers all seven changed files; it does not establish review or delivery success.
+
+OpenSpec 1.8.0 strict validation and git diff --check pass. Structured Show reports
+five operations. Direct full-body accepted-owner comparison, supplemented by an
+anchored scenario-title omission check, preserves all four accepted placement
+scenarios and all nine accepted provisioning scenarios. Corrected totals are six
+and fourteen. Both ADDED titles are absent from accepted specs. Local Markdown
+file targets resolve. The 12 task units contain two retained completions and ten
+pending obligations. An initial auxiliary title check matched the rename mapping
+instead of the requirement heading; correcting the checker resolved that false
+omission without changing the delta. No source tests were run for this planning
+correction; required delivery tests remain planned.

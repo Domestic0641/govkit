@@ -151,3 +151,58 @@ new OS creation checks and short provider observations. Exact commands,
 scenario conditions, stable evidence labels and failure boundaries were retained
 because shortening them would obscure the required behavior. No wording change
 introduced authority or marked planned evidence passed.
+
+## Windows correction return to Plan Review
+
+This section supersedes earlier handoff scope for the current plan. Run:
+`set-paseo-workspace-comparison-base/update/2026-09-22-windows`. Immutable base
+and predecessor: `c67bdd7d846a6a348bf0c3ed5c87e93fd3a2842e`. The previous stable
+plan is `dbd9c9949059434cabf78226383b8cb4f39f40dc`, with review recorded in
+`1a7e8ee1`; implementation began in the required predecessor. The new update
+commit containing this section supplies the corrected tree; its exact identity
+is provided to Review after commit creation, without a self-referential hash.
+
+Target branch: `change/set-paseo-workspace-comparison-base`. Workspace:
+`wks_7445f24e63ad0460`. Registered worktree and actual session:
+`C:\Users\millard1\.paseo\worktrees\2mjvnuxd\set-paseo-workspace-comparison-base`.
+Canonical remote: `origin`, `https://github.com/Domestic0641/openspec-governance-kit`.
+Incoming named-branch fetch returned the required predecessor. Actual agent
+inspection and PASEO_AGENT_CWD agree; ordinary OpenSpec 1.8.0 preflight and
+read-only session verification passed with a clean starting worktree.
+
+Implemented correction labels are Owner Correction 1-4 in the review record.
+Seven existing files change: proposal.md, design.md, tasks.md,
+specs/governed-work/spec.md, planning-handoff.md, plan-review.md and evidence.md.
+Expected tree is the predecessor plus only those planning/record changes.
+Source, accepted specs, roadmaps and workspace metadata remain unchanged.
+
+The corrected delta modifies full generic-placement and renamed provisioning
+requirements and adds comparison and exact-handoff requirements. Direct accepted
+comparison preserves all four original placement scenarios and all nine original
+provisioning scenarios. Placement adds two session scenarios; provisioning adds
+five scenarios, including restored existing-branch support, new branch creation,
+native independence, races and truthful runtime incompatibility. Comparison has
+six scenarios; transfer has four. The existing-branch scenario is restored rather
+than removed at archive. No accepted requirement or scenario is silently omitted.
+OpenSpec 1.8.0 Show recognizes two MODIFIED, two ADDED and one RENAMED operation;
+strict validation passes. skip_specs remains absent before and after correction.
+
+Preserved proof and limits are recorded in evidence.md. Existing-branch refusal
+is invalidated as a success criterion; branch-off proof cannot cover that route.
+Tasks 1.1, 1.3, 3.1 and 3.2 reopen. Tasks 1.2 and 2.3 retain only their unchanged
+completed units. Transfer and all-stage placement add tasks 1.4, 1.5 and 2.4.
+All 12 task units are delivery/proof work, with two completed and ten pending.
+Stable Automated Evidence 1-4 and Human Acceptance 1 labels are preserved.
+No new acceptance, cross-platform or completed-delivery claim is made.
+
+Overlap is bounded to this change directory; entry had no dirt or competing
+local modifications. Shared source/accepted-spec dependencies are not edited.
+Later delivery must reconcile Operations, Harness, lifecycle guidance and test
+inventory against current main; their source state has not changed during this
+correction. No global locking or unrelated worktree mutation is introduced.
+
+Review must assess the complete corrected contract, especially the unresolved
+Paseo 0.8.0 existing-branch comparison mechanism. The corrected requirements are
+explicit, but structural completeness and validation do not establish a usable
+implementation method or plan stability. Return first to Plan Review Preflight;
+do not resume execution or remove support to pass that gate.

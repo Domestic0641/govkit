@@ -5,14 +5,41 @@
 
 ## MODIFIED Requirements
 
-### Requirement: Paseo provisioning creates one exact workspace with a qualified base
-OSGK SHALL expose one bounded Paseo provisioning operation that resolves a validated explicit `PASEO_CLI` before normal platform `PATH`, supports Windows command shims and Linux executables, inspects Git worktrees and public workspace inventory when available, and creates at most one Paseo-owned worktree/workspace by public branch-off semantics that create the absent exact canonical branch from the qualified local default ref at the authorized checkpoint. It SHALL verify the resulting workspace id, title, worktree path, branch, and checkpoint and return those facts with one owner action and continuation prompt. It SHALL NOT decide governance admission, launch a provider, choose a model, wait for an agent, persist a registry, or act as a control plane.
+### Requirement: Governed mutation uses generic Git placement
+Governed change mutation SHALL qualify the exact repository, canonical `change/<change-name>` branch, registered worktree in the repository's common Git directory, process cwd, same-branch worktree ambiguity, relevant active Git operation, lifecycle checkpoint, and any independently required cleanliness. Native non-Paseo placement SHALL NOT depend on Paseo installation, launcher, daemon, provider, model, version, inventory, agent identifier, or startup-cwd environment variables. For a Paseo-bound agent at every lifecycle mutation boundary, actual session/startup cwd and canonical `PASEO_AGENT_CWD` SHALL identify the exact branch workspace; changing a command cwd SHALL NOT substitute for actual session placement. Ordinary Git placement, checkpoint and lifecycle cleanliness checks remain required. When necessary, OSGK SHALL provision or reuse that workspace and return an owner-started session handoff before mutation. A concrete provisioning incompatibility SHALL stop dependent mutation without imposing a global native gate. Existing workspace comparison metadata SHALL NOT be repaired or used as a new admission condition. Questions and unrelated safe work SHALL remain available when Paseo provisioning, naming, diagnostics, or cleanup fails.
 
-When automatic invocation is unavailable before a create attempt, or when one automatic attempt remains unresolved after bounded read-only reconciliation, provisioning SHALL return an exact platform-appropriate manual command for the same public new-branch branch-off contract whenever supported public syntax and a usable launcher form have been validated. The command handoff SHALL include the validated launcher/invocation form, repository path, exact canonical branch and checkpoint, deterministic slug, exact title, JSON request, expected postconditions, and current eligibility to execute. The owner MAY run it at most once only after a fresh precheck proves the branch does not exist and the qualified default still equals the checkpoint, the exact workspace/worktree is absent, and no earlier create attempt remains ambiguous. Manual execution SHALL receive the same read-only postcondition verification and SHALL NOT be retried automatically or manually while its result is ambiguous. If no supported public syntax or usable launcher form can be established, provisioning SHALL return that exact incompatibility and SHALL NOT fabricate a command.
+#### Scenario: Correct registered placement proceeds
+- **WHEN** the process cwd is inside the unique registered worktree for the canonical branch at the required checkpoint and no relevant active Git operation conflicts
+- **THEN** native governed mutation may proceed without a Paseo admission decision; a Paseo-bound agent also satisfies actual session placement
+
+#### Scenario: Protected primary checkout refuses mutation
+- **WHEN** change-relative mutation is requested from the primary checkout on the configured default branch
+- **THEN** placement refuses the mutation and identifies the canonical change branch and worktree needed
+
+#### Scenario: Wrong or ambiguous worktree refuses mutation
+- **WHEN** cwd is outside the canonical worktree, the branch is wrong, or more than one plausible same-branch worktree exists
+- **THEN** placement refuses without changing branch or worktree identity
+
+#### Scenario: Ordinary dirt is placement-neutral
+- **WHEN** the unique repository, branch, worktree, cwd, operation, and checkpoint facts agree but the worktree contains ordinary authorized changes
+- **THEN** placement remains valid unless the current lifecycle independently requires cleanliness
+
+#### Scenario: Later lifecycle mutation requires the actual Paseo session
+- **WHEN** a Paseo-bound agent prepares planning, update, execution, review-record or completion mutation
+- **THEN** its actual session/startup cwd and PASEO_AGENT_CWD identify the canonical branch workspace before mutation, in addition to ordinary Git, checkpoint, cleanliness and OpenSpec checks
+
+#### Scenario: Command cwd cannot replace session placement
+- **WHEN** the agent session is outside the canonical Paseo workspace even though a command runs inside it
+- **THEN** OSGK stops governed mutation and hands off to the exact existing workspace, or provisions once and hands off when absent and eligible, without launching a replacement agent
+
+### Requirement: Paseo provisioning creates one exact workspace with a qualified base
+OSGK SHALL expose one bounded Paseo provisioning operation that resolves a validated explicit `PASEO_CLI` before normal platform `PATH`, supports Windows command shims and Linux executables, inspects Git worktrees and public workspace inventory when available, and creates at most one Paseo-owned worktree/workspace for the exact canonical branch, preserving existing-branch checkout support and allowing branch-off when the branch is absent. Existing branches SHALL retain their exact checkpoint and history, including commits absent from the default. New workspaces from either route SHALL satisfy the creation-only comparison requirement before success. It SHALL verify the resulting workspace id, title, worktree path, branch, and checkpoint and return those facts with one owner action and continuation prompt. It SHALL NOT decide governance admission, launch a provider, choose a model, wait for an agent, persist a registry, or act as a control plane.
+
+When automatic invocation is unavailable before a create attempt, or when one automatic attempt remains unresolved after bounded read-only reconciliation, provisioning SHALL return an exact platform-appropriate manual command for the same qualified new- or existing-branch creation contract whenever supported public syntax and a usable launcher form have been validated. The command handoff SHALL include the validated launcher/invocation form, repository path, exact canonical branch and checkpoint, deterministic slug, exact title, JSON request, expected postconditions, and current eligibility to execute. The owner MAY run it at most once only after a fresh precheck proves the exact workspace/worktree is absent, no branch occupancy conflicts, no earlier create attempt remains ambiguous, and the applicable branch preconditions hold: an existing branch retains the verified handoff checkpoint; an absent branch is created from the qualified default at the authorized checkpoint. Manual execution SHALL receive the same read-only postcondition verification and SHALL NOT be retried automatically or manually while its result is ambiguous. If no supported public syntax or usable launcher form can be established, provisioning SHALL return that exact incompatibility and SHALL NOT fabricate a command.
 
 #### Scenario: Exact workspace is provisioned
-- **WHEN** the canonical branch and target workspace/path are absent and the qualified local default ref equals the authorized checkpoint
-- **THEN** provisioning requests one branch-off workspace that creates the exact canonical branch with deterministic slug and exact branch title and verifies the returned identity
+- **WHEN** the canonical branch exists at the qualified checkpoint and is not checked out in another worktree
+- **THEN** provisioning supports one workspace on that existing branch with deterministic slug and exact title, preserving its checkpoint/history and verifying its identity and creation-only comparison base
 
 #### Scenario: Exact existing workspace is reused
 - **WHEN** Git and public Paseo inventory identify one workspace/worktree already matching the canonical branch, path, and checkpoint
@@ -31,12 +58,12 @@ When automatic invocation is unavailable before a create attempt, or when one au
 - **THEN** the handoff returns the exact manual command, expected postconditions, and execution eligibility without becoming a global governance failure or blocking unrelated safe work
 
 #### Scenario: Exact manual command cannot be constructed
-- **WHEN** no supported public branch-off syntax or usable platform launcher form can be validated
+- **WHEN** no supported public syntax for the applicable creation route or usable platform launcher form can be validated
 - **THEN** provisioning returns the exact incompatibility without fabricating a command, changing Git state, or becoming a governance admission gate
 
 #### Scenario: Manual fallback is the first create attempt
-- **WHEN** automatic invocation became unavailable before any create call and a fresh precheck still proves the exact branch and workspace/worktree absent and the qualified default at the authorized checkpoint
-- **THEN** the owner may run the returned branch-off command once and OSGK verifies only its postconditions before returning the ordinary provider-start handoff
+- **WHEN** automatic invocation became unavailable before any create call and a fresh precheck proves the branch unoccupied, workspace/worktree absent and the applicable new- or existing-branch checkpoint conditions satisfied
+- **THEN** the owner may run the qualified returned command once and OSGK verifies only its postconditions before returning the ordinary provider-start handoff
 
 #### Scenario: Unresolved automatic create does not become a blind manual retry
 - **WHEN** one automatic create attempt remains ambiguous after bounded reconciliation
@@ -47,8 +74,16 @@ When automatic invocation is unavailable before a create attempt, or when one au
 - **THEN** OSGK performs read-only reconciliation and returns verified success or unresolved without another create call, suffix identity, branch repair, provider launch, registry, or watcher
 
 #### Scenario: Existing branch without a reusable workspace is preserved
-- **WHEN** the canonical branch already exists but no exact workspace can be reused
-- **THEN** the Paseo adapter reports new creation as ineligible without deleting, moving or renaming that branch or asking Paseo to create a replacement branch
+- **WHEN** the canonical branch exists at the verified handoff commit but no workspace can be reused
+- **THEN** creation remains a supported case, preserves that branch and its history, and does not require its HEAD to equal the default tip or substitute a replacement branch
+
+#### Scenario: Absent branch is created from the qualified default
+- **WHEN** the canonical branch and target workspace/path are absent and the qualified local default ref equals the authorized checkpoint
+- **THEN** provisioning requests one branch-off workspace creating that exact branch and verifies identity, checkpoint and comparison base
+
+#### Scenario: Installed creation interface cannot satisfy the comparison contract
+- **WHEN** the installed existing-branch interface cannot initialize the required comparison base
+- **THEN** OSGK reports the exact unresolved incompatibility without claiming creation success or fulfillment of the supported existing-branch outcome, removing support, fabricating syntax or repairing metadata
 
 #### Scenario: Native initiation needs no Paseo
 - **WHEN** OSGK initiates a change outside the optional Paseo workflow
@@ -63,8 +98,8 @@ When automatic invocation is unavailable before a create attempt, or when one au
 ### Requirement: Helper-provisioned Paseo workspaces compare against the qualified default branch
 
 For a new workspace created through its optional Paseo adapter, OSGK SHALL
-supply the qualified local default branch to Paseo's public branch-off
-operation and verify the resulting exact comparison ref before reporting
+ensure creation records the qualified local default branch as its comparison
+base for both new and existing Git branches, and verify that exact ref before reporting
 successful creation. Paseo SHALL be able to expose the full branch diff from
 the common ancestor with that ref and individual branch-only commits. No
 manual base selection or metadata repair SHALL be required.
@@ -82,7 +117,7 @@ facts, no false success, no second create attempt and no metadata repair.
 This SHALL NOT become a global governance or native Git admission gate.
 
 #### Scenario: New workspace records the qualified local default
-- **WHEN** OSGK successfully creates a new Paseo workspace and canonical branch
+- **WHEN** OSGK successfully creates a new Paseo workspace for a new or existing canonical branch
 - **THEN** the workspace records and verifies the qualified display name and exact local default ref before creation success is reported
 
 #### Scenario: A differently named default branch is respected
@@ -104,3 +139,36 @@ This SHALL NOT become a global governance or native Git admission gate.
 #### Scenario: Read-only entry points stay independent
 - **WHEN** the helper runs without apply or in session-verification mode
 - **THEN** it writes no refs or metadata and session verification retains its daemon-independent placement contract
+
+### Requirement: Governed handoffs transfer a verified exact checkpoint
+
+Before issuing an outgoing committed-state handoff, OSGK SHALL push the exact
+checkpoint to the qualified canonical remote and same-named branch under the
+applicable publication authority, then independently verify the remote object
+ID equals that checkpoint. Unavailable authority, unsafe ancestry, failed push
+or unverifiable publication SHALL stop the outgoing handoff without force,
+implicit publication of other refs or a false success claim.
+
+On incoming handoff, OSGK SHALL fetch the named branch from the named canonical
+remote and verify the referenced commit exists and belongs to the fetched
+branch before assessing local checkpoint/branch availability or provisioning a
+workspace. A newer remote tip SHALL NOT silently replace the required commit.
+Ordinary local identity, occupancy, divergence and cleanliness guards SHALL
+apply after transfer verification; unavailable or conflicting state SHALL be
+preserved without resetting refs or recreating the change from default.
+
+#### Scenario: Exact outgoing commit is published and independently verified
+- **WHEN** an authorized outgoing checkpoint handoff is prepared
+- **THEN** publication uses the exact commit and same-named remote branch without force, and independent remote observation proves that exact object ID before the handoff is issued
+
+#### Scenario: Incoming checkpoint is absent locally before fetch
+- **WHEN** the named incoming commit is not yet available in the local object database
+- **THEN** OSGK fetches the named branch and verifies the commit before reporting availability or attempting provisioning
+
+#### Scenario: Remote branch has advanced after the handoff
+- **WHEN** the fetched named branch contains a descendant of the referenced checkpoint
+- **THEN** OSGK verifies the referenced commit's ancestry and retains that exact required checkpoint, preserving local conflict guards instead of substituting the remote tip
+
+#### Scenario: Transfer verification fails
+- **WHEN** push verification, incoming fetch, commit existence or named-branch ancestry cannot be established
+- **THEN** OSGK reports the failed transfer and does not issue a successful outgoing handoff or provision from an unverified incoming checkpoint

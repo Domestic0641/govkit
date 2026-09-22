@@ -361,3 +361,60 @@ what the new tests must prove. “Resolved” explicitly applies only to the
 creation-only scope. Exact checkpoints, evidence labels, source guards,
 limitations and implementation-authority boundary were retained. No ambiguity
 was resolved by dropping a condition.
+
+## Owner-approved correction packet: restore support and exact session transfer
+
+Current Direction on 2026-09-22 directly qualifies Change Update through
+Governance. It names this change, workspace `wks_7445f24e63ad0460`, canonical
+branch `change/set-paseo-workspace-comparison-base` and required checkpoint
+`c67bdd7d846a6a348bf0c3ed5c87e93fd3a2842e`. The owner explicitly approves:
+
+1. Push and verify the exact outgoing handoff commit; fetch the named branch
+   and verify the referenced commit before incoming availability/provisioning.
+2. Restore workspace creation for existing Git branches. Correct comparison
+   metadata in newly created workspaces is the only creation behavior change.
+3. Do not repair existing workspace metadata; incorrect comparisons there
+   are acceptable.
+4. Require the actual Paseo-bound agent session in the branch workspace before
+   governed mutation at every lifecycle stage; provision and hand off when
+   needed, with no command-cwd substitution.
+
+The same Direction explicitly preserves the installed Paseo 0.8.0 constraint:
+checkout-branch rejects `--base` and records the checked-out branch as base.
+No correction artifacts had been edited at entry. Prior review stability is
+superseded for the changed contract; it is not evidence that these corrections
+are already delivered. Execution was unfinished at the required checkpoint.
+
+Changed protected meaning: restore existing-branch eligibility and success
+obligation, extend actual session admission beyond initiation, and require
+exact outgoing publication/incoming fetch ordering. Preserved meaning: native
+Git independence, exact refs/history, one-shot creation, bounded read-only
+reconciliation, no retry/cleanup after ambiguity, manual syntax honesty,
+legacy reuse without repair, no provider launching and separate acceptance.
+The existing-branch mechanism remains unresolved and must return to Plan Review;
+no implementation choice or authority expansion is inferred to conceal it.
+
+Scope and authority: the exact owner correction authorizes edits to existing
+proposal.md, design.md, tasks.md, specs/governed-work/spec.md, planning-handoff.md,
+plan-review.md and evidence.md in this change. Reconcile direct delivery owners
+and invalidated proof in those plans; edit no implementation, accepted spec,
+roadmap or generated integration. It authorizes the correction successor and
+exact outgoing checkpoint push/verification to canonical origin. No repeated
+artifact approval is required. The route is Change Update then automatic Plan
+Review; execution remains suspended until stable-plan and execution gates pass.
+
+Validation and dependencies: OpenSpec 1.8.0 fresh healthy ordinary preflight,
+structured artifact/task discovery and Show, direct comparison of complete
+accepted scenarios, strict validation, local links and whitespace. Relevant
+source dependencies are the workspace helper, Git placement/session verification,
+Operations/Harness/lifecycle consumers, tests and inventory. New transfer and
+all-stage placement proof plus existing-branch success remain delivery work.
+Current session placement was independently corroborated by Paseo agent inspect,
+workspace inventory, initial cwd and PASEO_AGENT_CWD. Named-branch fetch returned
+the exact clean starting commit. No workspace or metadata mutation was needed.
+
+This is an exact same-change correction; it introduces no roadmap outcome or
+adopted improvement. Earlier reviewed/published commits are relied upon and
+must remain reachable. Use one linked update successor, not amendment of the
+execution checkpoint. The unresolved technical constraint is a Review input,
+not an Update-owned investigation or a request to reconfirm approved scope.
