@@ -8,7 +8,7 @@ For a Paseo-hosted new change, the existing Paseo workspace helper SHALL be the 
 
 The producing Change Initiate session SHALL terminate after a verified workspace handoff, an eligible exact manual provisioning handoff, an unresolved provisioning result, or a concrete blocker. It SHALL NOT invoke the OpenSpec scaffold or begin protected planning from the producing session.
 
-After the owner opens the exact returned workspace and starts Codex or Pi there, the destination continuation SHALL verify both ordinary generic Git placement and one exact public Paseo workspace record corresponding to the canonical worktree, title, branch, checkpoint, and worktree isolation before it invokes the supported OpenSpec scaffold. Generic Git placement by itself SHALL NOT prove that the Paseo-hosted initiation transition completed.
+After the owner opens the exact returned workspace and starts Codex or Pi there, the destination continuation SHALL invoke one daemon-independent mode on the existing helper before scaffold. That mode SHALL verify exact ordinary generic Git placement and require canonical `PASEO_AGENT_CWD` to equal the current governed worktree. It SHALL make no Paseo CLI, daemon, provider, model, or version call. Generic Git placement by itself SHALL NOT prove that the Paseo-hosted initiation transition completed, and `PASEO_AGENT_CWD` SHALL NOT be consulted after this first-scaffold boundary.
 
 When those destination checks pass, the destination Change Initiate continuation MAY invoke the supported OpenSpec scaffold exactly once and SHALL immediately run ordinary existing-change preflight before any proposal, specification, design, task, or other protected planning write.
 
@@ -47,16 +47,16 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 - **THEN** initiation returns that command, its eligibility, expected postconditions, owner action, and continuation requirement and terminates without scaffolding or asking the owner to manipulate Git
 
 #### Scenario: Plain Git worktree does not complete Paseo initiation
-- **WHEN** the canonical branch is checked out in a directly created Git worktree but public Paseo inventory does not identify the exact required governed workspace for that worktree
-- **THEN** destination Change Initiate refuses scaffold creation even if ordinary generic Git placement would otherwise regard the branch, checkpoint, and worktree as correct
+- **WHEN** the source/default hosted session targets a correct canonical change worktree and generic Git placement passes but canonical `PASEO_AGENT_CWD` still identifies the source worktree
+- **THEN** destination Change Initiate refuses scaffold creation without invoking Paseo inventory or another Paseo CLI/daemon operation
 
 #### Scenario: Unresolved provisioning cannot fall through to scaffold
 - **WHEN** automatic or owner-run provisioning remains ambiguous under the shared provisioning contract
 - **THEN** Change Initiate stops with the exact unresolved state and does not scaffold, create another worktree, issue a suffix identity, or treat generic placement as proof that provisioning completed
 
 #### Scenario: Fresh destination session scaffolds
-- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, and destination verification confirms both generic Git placement and the exact public Paseo workspace identity
-- **THEN** destination Change Initiate invokes the supported scaffold exactly once, runs ordinary existing-change preflight immediately afterward, and only then permits planning-artifact work
+- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
+- **THEN** destination Change Initiate invokes the supported scaffold exactly once without a Paseo CLI/daemon check, runs ordinary existing-change preflight immediately afterward, and only then permits planning-artifact work
 
 #### Scenario: External advisory survives the fresh-session handoff
 - **WHEN** a Paseo-hosted Change Initiate has applicable External Governed Work Packet input and provisioning requires a fresh destination agent before the first OpenSpec plan exists

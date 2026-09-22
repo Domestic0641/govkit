@@ -15,7 +15,7 @@ The adopted improvement packet is archived intact with this plan. Its evidence, 
 - Make the existing Paseo helper the single supported executable preparation boundary for a Paseo-hosted new change.
 - Add atomic, exact-base canonical branch-ref preparation without switching the primary checkout or directly creating a worktree.
 - Make every source provisioning outcome terminal before scaffold.
-- Require one exact Paseo workspace plus generic Git placement in the destination before scaffold.
+- Require generic Git placement plus one-time equality between canonical `PASEO_AGENT_CWD` and the current governed worktree in the destination before scaffold, without a Paseo CLI/daemon call.
 - Carry all non-repository planning input in one whole-response continuation and fail closed when required advisory material is absent.
 - Preserve existing provisioning, generic placement, OpenSpec preflight, native initiation, and later lifecycle architecture.
 
@@ -46,11 +46,11 @@ Verified automatic/reused provisioning yields the owner continuation. Eligible m
 
 This enforces the important invariant—source provisioning result means stop—without inventing a new status vocabulary where current `ready`, `absent`, `conflict`, `unresolved`, `manualEligible`, and `createAttempts` fields already suffice.
 
-### Reuse the helper read-only as the destination gate
+### Add one daemon-independent destination mode to the existing helper
 
-The destination invokes the same helper without `--apply`, bound to the exact change, branch, checkpoint, title, and worktree isolation. It separately runs ordinary generic Git placement. Only helper `ready` plus generic `placed-here` makes scaffold eligible.
+The destination invokes the same helper in a dedicated session-verification mode. That mode performs exact generic Git placement, canonicalizes the host-supplied `PASEO_AGENT_CWD`, and requires it to equal the current governed worktree. It performs no Paseo inventory, daemon, provider, model, or version call.
 
-This deliberately adds Paseo provenance only to the pre-scaffold Change Initiate transition. After scaffold and ordinary existing-change preflight, generic Git placement again governs normal mutation without consulting Paseo.
+This is the only new runtime mechanism and applies once, immediately before first scaffold. The source-side provisioning architecture remains unchanged, while the helper also receives bounded corrections for truthful residual-ref reporting and the already-promised safe manual fallback. After scaffold and ordinary existing-change preflight, generic Git placement again governs normal mutation without consulting `PASEO_AGENT_CWD`.
 
 ### Keep scaffold ownership in the destination
 

@@ -12,7 +12,7 @@ This standalone change adopts the owner-confirmed improvement packet `prevent-ch
 - Extend that helper only as needed to atomically establish `change/<name>` at the exact already-qualified `--checkpoint` when absent and `--apply` is present, leaving the primary checkout on default and never creating a plain Git worktree directly. The same invocation without `--apply` remains read-only.
 - Reuse the helper's current exact-branch provisioning, title/isolation verification, one-shot creation, ambiguity reconciliation, and exact manual fallback.
 - Require every source provisioning result—verified, manual, unresolved, or conflicting—to end the producing session before scaffold or protected planning writes.
-- In the fresh destination session, require both read-only verification through the same helper and ordinary generic Git placement before the supported scaffold may run; a correct plain Git worktree alone is insufficient for this lifecycle transition.
+- In the fresh destination session, use one daemon-independent mode on the same helper to require ordinary generic Git placement and canonical `PASEO_AGENT_CWD` equality with the current governed worktree before the supported scaffold may run. This mode makes zero Paseo CLI/daemon calls and applies only at the first-scaffold boundary.
 - Make the source session's entire final response one self-contained Change Initiate continuation. When applicable external advisory work materially informs the plan, include the complete packet so an iOS owner can copy the whole response, open the new workspace, start an agent, and paste once.
 - Treat the attached packet as prior inbound work. Missing, truncated, inaccessible, or materially inconsistent required advisory input stops first-plan authoring rather than triggering reconstruction or redispatch.
 - Keep immediate packet transport separate from the later durable source-preservation decision; normal owning artifacts and the intact archived improvement packet are expected to preserve this packet's useful reasoning without an additional permanent copy.
@@ -42,11 +42,11 @@ In repository-shaped disposable fixtures on Windows and Linux when those hosts a
 
 ### Automated Evidence 2: The observed plain-Git-worktree bypass is rejected
 
-Reproduce a correct canonical Git worktree with no matching Paseo workspace. Prove generic placement can independently pass while destination Change Initiate refuses before scaffold or planning writes specifically because the lifecycle transition is incomplete.
+Reproduce the source/default session targeting a correct canonical change worktree. Prove generic placement independently passes while the destination session gate refuses because canonical `PASEO_AGENT_CWD` still identifies the source worktree, and prove the gate makes zero Paseo CLI/daemon calls.
 
 ### Automated Evidence 3: An exact destination reaches scaffold once
 
-With one exact Paseo workspace record, prove read-only helper verification plus generic placement allows the supported scaffold exactly once and immediately runs ordinary preflight. Wrong title, path, isolation, checkpoint, or duplicate records must refuse before artifact creation.
+With generic placement exact and canonical `PASEO_AGENT_CWD` equal to the current governed worktree, prove the destination-only helper mode allows the supported scaffold exactly once and immediately runs ordinary preflight. Wrong path, branch, checkpoint, or session cwd must refuse before artifact creation.
 
 ### Automated Evidence 4: Recovery and manual fallback preserve the boundary
 

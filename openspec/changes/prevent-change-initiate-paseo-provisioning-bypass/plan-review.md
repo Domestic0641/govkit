@@ -107,3 +107,13 @@ OpenSpec 1.8.0 reported all schema-selected artifacts complete and the existing-
 The revised Documentation Plan covers the canonical Governance rule, managed entry-point projection, Operations precedence, Change Initiate procedure, harness and External Advisory consumers, owner journey, OpenSpec integration boundary, distribution synchronization, and their proportionate proof. The evidence and acceptance preview is feasible, uses the least elaborate faithful methods, and does not infer Human Acceptance.
 
 **Final result:** Stable and Apply-ready. Plan Review grants no execution authority; Change Execute requires a separately qualified owner request.
+
+## Change Review correction return — destination session binding
+
+The owner approved the consolidated correction and clarified its minimum surface: the source provisioning architecture remains unchanged; residual-ref reporting and safe manual fallback repair the existing helper contract; and the destination session check is the only new runtime mechanism.
+
+Bounded Plan Review confirmed that the corrected proposal, design, delta, and tasks implement that meaning. The destination now uses one daemon-independent helper mode combining exact generic Git placement with canonical `PASEO_AGENT_CWD` equality only before first scaffold. It makes no Paseo CLI/daemon/provider/model/version call, creates no persistent state, and leaves post-scaffold work on ordinary generic Git placement. The source path remains bootstrap → existing helper `--apply` → canonical branch preparation → existing Paseo provisioning → terminal handoff.
+
+All prior accepted scenarios remain represented. The changed bypass and fresh-destination scenarios now test the actual session distinction rather than inventory state. OpenSpec 1.8.0 strict validation and `git diff --check` passed. The plan remains standalone, minimum-sufficient, and `skip_specs: false`.
+
+**Result:** Stable and authorized for the already-approved Change Execute correction, returning automatically to the originating Change Review.

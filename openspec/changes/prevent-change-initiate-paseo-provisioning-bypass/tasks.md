@@ -21,8 +21,8 @@
 
 ## 4. Enforce the destination scaffold boundary
 
-- [x] 4.1 Run the existing helper read-only in the fresh destination for the exact change, branch, checkpoint, title, path, and worktree isolation.
-- [x] 4.2 Independently require ordinary generic Git placement and reject a correct plain Git worktree that lacks the exact Paseo workspace.
+- [ ] 4.1 Add one destination-only helper mode that verifies exact generic Git placement plus canonical `PASEO_AGENT_CWD` equality with the current governed worktree and makes zero Paseo CLI/daemon calls.
+- [ ] 4.2 Reject source/default session continuation when it targets the correct change worktree but `PASEO_AGENT_CWD` identifies another worktree; stop consulting that variable after first scaffold.
 - [x] 4.3 Refuse wrong title, path, isolation, branch/checkpoint, duplicate workspace, or conflicting worktree state before scaffold.
 - [x] 4.4 Invoke `openspec new change <name> --schema <schema>` exactly once only after both gates pass, then immediately run ordinary existing-change preflight.
 - [x] 4.5 Preserve a successful scaffold and stop before planning writes if subsequent ordinary preflight fails; do not implement destructive rollback.
@@ -50,8 +50,8 @@
 - [x] 7.1 Add a repository-shaped fixture beginning in a primary default checkout with no target branch or scaffold.
 - [x] 7.2 Prove source preparation creates only the canonical ref at the exact checkpoint, leaves primary `HEAD` unchanged, delegates worktree creation to Paseo, and reaches a terminal handoff without scaffold or planning artifacts.
 - [x] 7.3 Prove the identical helper invocation without `--apply` performs no ref mutation, including when the canonical ref is absent or disagrees.
-- [x] 7.4 Reproduce the incident with a manually created correct Git worktree and no matching Paseo workspace; prove generic placement can pass while destination continuation refuses before scaffold.
-- [x] 7.5 Prove one exact Paseo workspace plus correct generic placement permits one scaffold and immediate ordinary preflight.
+- [ ] 7.4 Reproduce the incident with correct generic placement but source/default `PASEO_AGENT_CWD`; prove destination continuation refuses before scaffold and invokes no Paseo executable.
+- [ ] 7.5 Prove correct generic placement plus matching canonical `PASEO_AGENT_CWD` permits one scaffold and immediate ordinary preflight.
 - [x] 7.6 Prove wrong/duplicate presentation, wrong branch/checkpoint, eligible manual fallback, and ambiguous results preserve the required stop without a second create, suffix identity, provider launch, registry, marker, or persisted receipt.
 
 ## 8. Prepare advisory-continuity review and real-use evidence
