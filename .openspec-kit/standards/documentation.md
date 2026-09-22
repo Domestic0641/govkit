@@ -209,12 +209,14 @@ For every new or materially revised document covered by this contract, the
 producing workflow must identify the material writing targets and invoke
 Governance's [same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)
 over the actual authorized text before presenting it as ready. The operation
-must make a genuine rewrite attempt, return the rewritten text, and reconcile
-every target as simplified, substantially retained with a reason, or unresolved.
-It is proportional to the targets, but a small or already-clear passage still
-receives an attempt; it is never reported as a pass or exempted because of its
-size. Required structured metadata, commands, identifiers, quoted evidence,
-and immutable historical records remain unchanged.
+must make a genuine rewrite attempt, compare the candidate with its source,
+return the clearer faithful text, and reconcile every target as simplified,
+substantially retained with a reason, or unresolved. It is proportional to the
+targets, but a small or already-clear passage still receives an attempt and
+source comparison; it is never reported as a pass or exempted because of its
+size. Clear owner-approved wording remains when an attempt produces no clearer
+faithful alternative. Required structured metadata, commands, identifiers,
+quoted evidence, and immutable historical records remain unchanged.
 
 The producer remains responsible for the actual result: correct observable
 factual, structural, navigation, ownership, and comprehension defects, and

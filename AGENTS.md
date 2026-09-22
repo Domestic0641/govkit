@@ -90,6 +90,12 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
 - Before mutation, emit the complete state declaration, including lifecycle
   position and approved scope. If it or its authority is unreliable, read
   Governance. Change only qualified scope; start no unapproved action.
+- Write responses and authored prose in plain, direct language, including brief
+  messages. Prefer concrete actions and familiar words; explain necessary
+  technical terms. When rewriting, compare the result with its source:
+  preserve clear owner-approved wording when no clearer faithful alternative
+  results, and reject unnecessary added jargon or abstraction. Preserve
+  necessary meaning, technical precision, and required metadata.
 - Before presenting substantial communication, apply Governance's
   [clear communication rule](.openspec-kit/GOVERNANCE.md#clear-communication)
   and invoke the [same-context rewrite](.agents/skills/osgk-same-context-rewrite/SKILL.md).
