@@ -380,3 +380,84 @@ return its exact commit/tree and five changed paths to Change Review Preflight.
 The earlier checkpoints remain intact. This correction supplies no independent
 review baseline: the full first delivery still requires isolated Stage 1 and
 its pending owner-selected model/reasoning pair. Human Acceptance remains open.
+
+## Independent Change Review
+
+The owner selected `gpt-6-astra` with low reasoning for the isolated Stage 1
+review. That selection came from the owner's current Direction after the
+controlling plan supplied no reviewer choice. The reviewer was requested with
+the `stage-1-reviewer` profile, `gpt-6-astra`, and low reasoning. The harness
+did not independently expose the actual runtime identity, so actual model and
+reasoning remain unavailable rather than inferred.
+
+Stage 1 reviewed exact checkpoint
+`9da8c50f61c42ae6f20baac7b351b11355b08b5a`, tree
+`8a11cd733893281d882f68f4e95d7d92d229db37`, against execution base
+`06ce0c6c39390d056acd99433a34f05fa0c6f492`. The reviewer remained read-only,
+changed no files, and returned one terminal advisory packet.
+
+### Stage 1 result
+
+Stage 1 found no material defects. It independently confirmed:
+
+- Status reports complete planning and Apply reports all 25 tasks complete.
+- The three `MODIFIED` deltas preserve all accepted scenarios: 16 plus one for
+  `governed-review`, 14 plus one for `plan-review`, and 11 plus four for
+  `change-update`, with no omitted or duplicate scenario titles.
+- Operations and its three consumers agree on safe provisional amendment,
+  preservation of reviewed unpublished commits, provisional hash narration,
+  later authorized work after a relied-upon successor, one coherent batch for
+  related findings, and refusal when ordinary safety evidence is unresolved.
+- Operations remains the complete procedure owner, while each skill retains
+  only its local timing, authority, checkpoint prefix, return route and stop.
+- The simplified wording and labeled condition/action layout remain clear and
+  preserve the planned behavior without new runtime machinery or excess proof
+  apparatus.
+
+Independent Stage 1 ran strict OpenSpec validation, the focused distribution
+and documentation tests, and the base-to-checkpoint diff formatting check. All
+passed; three focused tests passed and none failed. External research was not
+needed. The reviewer correctly limited those automated checks to structural
+claims and based its semantic conclusion on direct inspection.
+
+Residual limits remain: no agent-behavior benchmark, publication-race
+experiment, archive mutation, or integration with the overlapping
+`confirm-governed-frame` branch was performed. The incident reconstruction is
+reasoning over preserved evidence, not a new reproduction or evidence about
+private model intent. Completion must repeat archive applicability against the
+then-current accepted specifications.
+
+### Stage 2 disposition
+
+The presiding Stage 2 accepts the no-finding result. Independent review covers
+the whole first delivery, including the owner-directed table removal and
+plain-language correction. Direct rechecks confirmed the frozen commit and
+tree, clean state, strict validation, three focused test passes, and a clean
+base-to-review diff. No implementation correction, plan correction, roadmap
+effect, separate outcome, or additional proof work is warranted.
+
+Automated Evidence 1 through 5 are supported within their recorded conditions.
+The delivered result meets the confirmed outcome: a review or other reliance
+event preserves the exact commit before Git amendment checks are considered;
+safe provisional amendment remains available; later independently authorized
+batches may use linked successors; unresolved safety evidence still stops;
+and related findings do not create one commit each.
+
+The review assessment and owner acceptance request received a same-context
+plain-language rewrite. The practical rule and remaining owner decision lead;
+exact hashes, evidence labels, limitations, authority boundaries and the
+pending acceptance condition remain unchanged. No ambiguity remains.
+
+Change Review is stable and ready for Human Acceptance 1. Acceptance remains
+an explicit owner decision; neither tests, Stage 1 nor Stage 2 infer it. The
+owner is asked to confirm that the following history is understandable and
+proportional: a provisional commit may be safely amended; substantive review
+of `P0` preserves it; authorized batch `S1` follows; review of `S1` preserves
+it; and a later independently authorized correction uses `S2`. Publication is
+not required for reliance, mentioning a hash alone is not reliance, related
+findings stay in one batch, and no new checkpoint machinery was introduced.
+
+Because substantive review relied on `9da8c50f`, preserve it. Checkpoint this
+review record in one linked successor retaining the `execute:` prefix and
+message. No remote publication is required. Human Acceptance remains the only
+outstanding condition before Change Complete can be considered.
