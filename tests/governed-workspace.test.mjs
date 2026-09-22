@@ -92,6 +92,18 @@ test('automatic provisioning calls create once and recognizes delayed success', 
   assert.equal(creates, 1);
 });
 
+test('pre-launch create failure preserves eligible manual fallback', async () => {
+  const error = new Error('spawn failed'); error.beforeLaunch = true;
+  const result = await provisionWorkspace({
+    request: { repositoryRoot: '/repo', branch: 'change/x', checkpoint: 'abc', title: 'change/x' },
+    readState: async () => ({ inventory: [], worktrees: [] }),
+    create: async () => { throw error; },
+  });
+  assert.equal(result.manualEligible, true);
+  assert.equal(result.createAttempts, 0);
+  assert.equal(result.createResult.beforeLaunch, true);
+});
+
 test('canonical branch preparation is read-only unless apply is selected', () => {
   const calls = [];
   const spawn = (_command, args) => {
@@ -165,6 +177,9 @@ if (args[1] === 'ls') {
     assert.equal(destination.branchPreparation.status, 'existing');
     assert.equal(destination.result.status, 'ready');
     assert.equal(destination.result.createAttempts, 0);
+    const session = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: workspace, PASEO_CLI: '/must-not-run' } }));
+    assert.equal(session.result.status, 'ready-for-scaffold');
+    assert.throws(() => execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: repository, PASEO_CLI: '/must-not-run' }, stdio: 'pipe' }));
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

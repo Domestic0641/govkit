@@ -261,10 +261,10 @@ with these exact values:
    reconstructing or summarizing it.
 
    The fresh destination session resumes this procedure by invoking the same
-   helper without `--apply` and requiring an exact ready Paseo workspace, then
-   independently verifying generic Git placement at the bound branch and
-   checkpoint. A plain Git worktree is insufficient. Only after both gates
-   pass invoke
+   helper with `--verify-session`. That daemon-independent mode requires exact
+   generic Git placement at the bound branch and checkpoint plus canonical
+   `PASEO_AGENT_CWD` equality with the current governed worktree. It makes no
+   Paseo CLI or daemon call. Only after that gate passes invoke
    `openspec new change <name> --schema <schema>`. If the upstream scaffold
    rejects the name, preserve its diagnostic and existing branch/workspace and
    stop without retrying under a rewritten name. Immediately after

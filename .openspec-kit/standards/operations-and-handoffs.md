@@ -72,7 +72,10 @@ workspace:
    or common directory, missing path, dirty or ambiguous ownership, unresolved
    Git operation, divergent tip, or more than one plausible workspace. Retain
    and report state; never force a second checkout or silently move a ref.
-5. Create a workspace only when none can be adopted. Initial creation starts
+5. Create a workspace only when none can be adopted. A lifecycle-specific
+   harness route may narrow these generic mechanics: when new Paseo-hosted
+   Change Initiate assigns destination worktree creation to Harness Workspaces,
+   do not substitute direct `git worktree add`. Initial creation starts
    the default branch at the verified trusted base. First publication and
    resumption are different operations: publication resolves and verifies an
    authorized same-named destination independently of any unsuitable upstream;

@@ -158,7 +158,10 @@ export async function provisionWorkspace({ readState, create, request, timeoutMs
   if (initial.status !== 'absent') return { ...initial, createAttempts: 0 };
   let result;
   try { result = await create(); }
-  catch (error) { result = { error: error instanceof Error ? error.message : String(error) }; }
+  catch (error) {
+    if (error?.beforeLaunch === true) return { ...initial, createAttempts: 0, createResult: { error: error.message, beforeLaunch: true } };
+    result = { error: error instanceof Error ? error.message : String(error) };
+  }
   const deadline = now() + timeoutMs;
   do {
     const after = reconcileProvisioning({ ...(await readState()), ...request, attempted: true });

@@ -83,3 +83,18 @@ No roadmap-layer effect is identified. Human Acceptance 1 remains pending and mu
 ## Source preservation
 
 The external packet was validated against the repository, workflow, target, checkpoint, baseline, inspected sources, limitations, and current authority. Its six findings, remediation realization, preserved behavior, host limitations, proof obligations, minimum-sufficiency rationale, and source-preservation recommendation are preserved in this record and the corresponding evidence entry. Normal owning records are sufficient; no separate permanent copy of the complete packet is needed.
+
+## Corrected delivery return — 9fc0fb9c9bbb79aa311fd749a4d003cac6bd7a59
+
+Bounded Change Review inspected the corrected plan and delivery surfaces.
+
+- **CR-S1-01: resolved.** The same helper now has a destination-only `--verify-session` mode using exact generic Git placement plus canonical `PASEO_AGENT_CWD` equality. It resolves no Paseo launcher and makes no inventory/daemon call. Change Initiate invokes it only before first scaffold; later work remains generic-Git-only.
+- **CR-S1-02: resolved.** Structured error output preserves available `branchPreparation`, so a created canonical ref is no longer hidden by a later failure.
+- **CR-S1-03: resolved.** A proven pre-launch spawn failure returns zero create attempts and retains eligible manual fallback; launched or ambiguous attempts retain the no-retry contract.
+- **CR-S1-04: resolved.** The repository-shaped test now covers matching and mismatching hosted-session cwd while the worktree itself is exact, and uses an invalid `PASEO_CLI` value to prove the mode does not invoke Paseo.
+- **CR-S1-05: resolved.** Operations now states that lifecycle-selected Harness Workspaces ownership forbids substituting direct `git worktree add`.
+- **CR-S1-06: resolved.** `evidence.md` maps terminal results to every exact proposal evidence label and identifies reused bounded observations.
+
+Focused tests passed: 13 passed and one Windows-only case skipped. OpenSpec 1.8.0 strict validation and `git diff --check` passed. No new executable, registry, receipt, daemon gate, provider logic, persistent state, or generalized transition framework was introduced.
+
+**Review result:** corrected delivery is stable and ready for Human Acceptance 1. No acceptance is inferred.

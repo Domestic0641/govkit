@@ -44,9 +44,7 @@ never creates or moves a ref. The source session never substitutes direct
 transition. Its provisioning result is terminal and becomes either the exact
 owner continuation, one eligible manual command, or a stop.
 
-In the fresh destination session, invoke the helper without `--apply` to
-require the exact Paseo workspace, title, worktree isolation, branch, and
-checkpoint. Generic Git placement must pass independently before Change
+In the fresh destination session, invoke the helper with `--verify-session` to require exact generic Git placement and canonical `PASEO_AGENT_CWD` equality with the current governed worktree. This mode makes no Paseo CLI or daemon call before Change
 Initiate may create the OpenSpec scaffold. This initiation-specific gate does
 not change generic placement for an existing scaffold or any later lifecycle
 phase.

@@ -144,3 +144,42 @@ continuation, open the exact destination workspace, start the selected agent,
 paste the response, and confirm that the complete packet informs first-plan
 authoring only after both destination gates. This execution record does not
 claim that acceptance.
+
+
+## Corrected delivery evidence
+
+### Automated Evidence 1: Source transition owns branch preparation and provisioning
+
+**Result: supported within tested conditions.** Existing source provisioning evidence remains applicable. The corrected helper now preserves `branchPreparation` in structured failures after ref creation.
+
+### Automated Evidence 2: The observed plain-Git-worktree bypass is rejected
+
+**Result: supported within deterministic fixtures.** The repository-shaped fixture proves exact generic placement plus matching `PASEO_AGENT_CWD` passes and a mismatching hosted cwd refuses. The mode resolves no Paseo launcher and makes no Paseo CLI/daemon call.
+
+### Automated Evidence 3: An exact destination reaches scaffold once
+
+**Result: supported at the corrected executable boundary.** `--verify-session` returns `ready-for-scaffold` only for exact placement and hosted-worktree equality. Existing scaffold/preflight composition remains unchanged.
+
+### Automated Evidence 4: Recovery and manual fallback preserve the boundary
+
+**Result: supported within focused tests.** A proven pre-launch spawn failure returns zero create attempts and preserves eligible manual fallback; ambiguous launched attempts retain the existing no-retry behavior.
+
+### Automated Evidence 5: Native and later lifecycle routes remain unchanged
+
+**Result: supported by source inspection and focused validation.** The new mode is invoked only by Paseo-hosted Change Initiate before first scaffold. Later lifecycle placement remains generic-Git-only.
+
+### Review and Real-use Evidence 1: Whole-response advisory continuity is complete
+
+**Result: supported within the previously recorded Linux/Codex/Paseo 0.8.0 observation.** The session-gate correction does not alter packet transport or incorporation.
+
+### Review and Real-use Evidence 2: Missing required advisory input fails closed
+
+**Result: supported within the previously recorded bounded refusal.** The correction does not alter missing-input behavior.
+
+### Installed Evidence 1: Automatic helper creation completes the source transition
+
+**Result: supported within the previously recorded installed Linux Paseo 0.8.0 observation.** Source provisioning architecture and its observed create path are unchanged.
+
+## Bounded Change Review return
+
+**Result: corrected delivery is acceptance-ready.** Review rechecked the six accepted findings against the corrected source, tests, guidance, plan, and evidence mapping. The affected focused suite passed 13 tests with one Windows-only skip; strict OpenSpec validation and `git diff --check` passed. Previously recorded installed source provisioning and whole-response positive/negative observations remain supported within their tested conditions because their source architecture and packet behavior did not change. Human Acceptance 1 remains pending.

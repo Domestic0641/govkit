@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import {
-  inspectGitCheckout, inspectRegisteredWorktrees, parseWorkspaceInventory,
+  evaluateGitPlacement, inspectGitCheckout, inspectRegisteredWorktrees, parseWorkspaceInventory,
   prepareCanonicalBranch, provisionWorkspace, renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
 } from '../lib/governed-workspace.mjs';
 
@@ -14,7 +15,8 @@ const branch = value('--branch') ?? (change ? `change/${change}` : null);
 const checkpoint = value('--checkpoint');
 const title = value('--title') ?? branch;
 const slug = value('--worktree-slug') ?? (change ?? (branch ? basename(branch) : null));
-const launcher = resolvePaseoLauncher();
+const verifySession = process.argv.includes('--verify-session');
+const launcher = verifySession ? { executable: null, source: 'not-consulted', invocation: null } : resolvePaseoLauncher();
 
 const run = args => {
   if (!launcher.executable) return { status: null, error: launcher.error };
@@ -24,10 +26,23 @@ const run = args => {
   return spawnSync(command, commandArgs, { encoding: 'utf8', windowsVerbatimArguments: commandScript });
 };
 
+let branchPreparation;
 try {
   if (!change || !branch || !checkpoint) throw new Error('Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>]');
   const apply = process.argv.includes('--apply');
-  const branchPreparation = prepareCanonicalBranch({ repositoryRoot: repository, change, branch, checkpoint, apply });
+  if (verifySession) {
+    if (apply) throw new Error('--verify-session is read-only');
+    const worktrees = inspectRegisteredWorktrees(repository);
+    const placement = evaluateGitPlacement({ checkout: currentCheckout, worktrees, branch, checkpoint });
+    const canonical = value => { try { return realpathSync.native(value); } catch { return resolve(value); } };
+    const hostedCwd = process.env.PASEO_AGENT_CWD;
+    const result = placement.outcome === 'placed-here' && hostedCwd && canonical(hostedCwd) === canonical(currentCheckout.root)
+      ? { status: 'ready-for-scaffold', placement, hostedCwd: canonical(hostedCwd) }
+      : { status: 'blocked', reason: placement.outcome !== 'placed-here' ? placement.reason : 'hosted-session-cwd-mismatch', placement, hostedCwd: hostedCwd ? canonical(hostedCwd) : null };
+    process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', mode: 'verify-session', branch, checkpoint, result }, null, 2)}\n`);
+    process.exitCode = result.status === 'ready-for-scaffold' ? 0 : 1;
+  } else {
+  branchPreparation = prepareCanonicalBranch({ repositoryRoot: repository, change, branch, checkpoint, apply });
   const args = workspaceCreateArgs({ repository, branch, slug, title });
   const readState = async () => {
     const listed = run(['workspace', 'ls', '--json']);
@@ -41,12 +56,17 @@ try {
   const result = apply && launcher.executable
     ? await provisionWorkspace({ readState, create: async () => {
       const created = run(args);
-      if (created.status !== 0) throw new Error(created.stderr?.trim() || 'Paseo workspace create failed');
+      if (created.status !== 0) {
+        const error = new Error(created.error?.message ?? (created.stderr?.trim() || 'Paseo workspace create failed'));
+        error.beforeLaunch = Boolean(created.error) && created.status === null;
+        throw error;
+      }
       try { return JSON.parse(created.stdout); } catch { throw new Error('Paseo workspace create returned malformed JSON'); }
     }, request })
     : { ...((await import('../lib/governed-workspace.mjs')).reconcileProvisioning({ ...before, ...request })), createAttempts: 0 };
   process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', branch, checkpoint, title, slug, branchPreparation, launcher, manual: { command: manualCommand, eligible: result.manualEligible === true }, result, expectedPostconditions: { branch, checkpoint, title } }, null, 2)}\n`);
+  }
 } catch (error) {
-  process.stderr.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', error: error.message, branch, checkpoint }, null, 2)}\n`);
+  process.stderr.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', error: error.message, branch, checkpoint, branchPreparation }, null, 2)}\n`);
   process.exitCode = 1;
 }
