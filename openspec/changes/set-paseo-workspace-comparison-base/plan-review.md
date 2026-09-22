@@ -71,7 +71,7 @@ assumptions warrant more than narrow Verification; the bounded, reversible
 scope does not require Deep or Adversarial review. Automatic/new/Focused
 selects one isolated read-only Stage 1 under the shared review rule.
 
-## Reviewer selection and current stop
+## Reviewer selection and dispatch
 
 The controlling design contains no `Isolated Stage 1 reviewer` choice, and
 the supplied owner continuation names none. The
@@ -81,21 +81,103 @@ The owner was asked to select a pair; `gpt-5.6-sol`, reasoning `high`, was
 recommended. All supported models (Luna, Terra, Sol, Astra) allow low, medium,
 high or xhigh reasoning. No choice is inferred from that recommendation.
 
-- Owner selection source: pending.
-- Selected configuration: pending.
-- Requested runtime configuration: none; no dispatch occurred.
-- Actual runtime identity: unavailable; no reviewer ran.
-- Contained packet: not frozen until selection is resolved.
-- Stage 1 findings: not yet available.
-- Stage 2 dispositions and stability: pending Stage 1.
+- Owner selection source: subsequent exact Direction, “astra medum,” interpreted
+  unambiguously as Astra with medium reasoning.
+- Selected configuration: `gpt-6-astra`, reasoning `medium`.
+- Requested runtime configuration: `gpt-6-astra`, reasoning `medium`.
+- Actual runtime identity: independently unavailable; the dispatch request
+  and reviewer self-report do not prove actual runtime identity.
+- Contained packet: frozen against plan `70ec8b82` after fresh placement,
+  unchanged-artifact and strict-validation checks at `4d3b86fd`.
+- Stage 1: one fresh-context read-only agent, `/root/comparison_plan_review`,
+  dispatched without conversation history; returned one finding and terminated.
+- Stage 2: finding accepted below; plan is not stable.
 
-The eligible next action is to resume this automatic Plan Review after the
-owner names one supported pair, recheck the unchanged plan and placement,
-freeze the contained packet, and dispatch exactly one read-only reviewer.
-Include the four plan artifacts, relevant accepted requirements, direct helper
-and metadata-reader evidence and risk map; exclude the authoring conversation
-and unrelated branch history. This remains the same review episode, not a new
-human-entry review. No implementation or acceptance is authorized.
+The dispatched packet included the four plan artifacts, relevant accepted
+requirements, direct helper and metadata-reader evidence, and the risk map.
+It excluded the authoring conversation and unrelated branch history. This
+continued the same automatic review episode. No implementation or acceptance
+was authorized, and no second reviewer was dispatched.
+
+## Review Finding 1: Metadata preservation lacks a qualified write boundary
+
+Source: isolated Stage 1 against plan `70ec8b82`. The reviewer found that the
+design's required quiet write interval is not established by workspace identity
+reconciliation. Installed Paseo 0.8.0 can schedule background metadata writes
+after creation; a helper write can overwrite one even when readback succeeds.
+
+Primary evidence, independently inspected by the presiding reviewer:
+
+- Installed server `dist/server/server/worktree-session.js:366–395` schedules
+  background setup with `setTimeout` after creation. Its setup path calls
+  `resolveWorktreeRuntimeEnv` around line 535; setup can also be requested for
+  an existing workspace at lines 445–470.
+- `dist/server/utils/worktree.js:463–472` obtains a port asynchronously and can
+  then write runtime metadata.
+- `dist/server/utils/worktree-metadata.js:196–213` reads and replaces the
+  metadata object; its writer at lines 273–279 uses rename without coordination
+  with the proposed helper.
+- The installed public `paseo workspace --help` exposes setup, create, list,
+  rename and archive, with no comparison-base setter. The inspected inventory
+  route establishes workspace identity, not exclusion of metadata writers.
+
+Confidence: source-supported concurrency capability. Neither reviewer reproduced
+an actual lost update or claimed exhaustive impossibility of every safe approach.
+No live metadata, daemon, workspace or Git history was changed during review.
+
+### Stage 2 assessment and disposition
+
+Disposition: **accept**. Governing response: **plan correction**, blocking now.
+The exact protected claim is preservation of unrelated workspace metadata during
+automatic creation and reuse. The design acknowledges the race but defers the
+compatibility condition to execution. Current source already shows that ordinary
+post-create reconciliation does not establish the condition. Successful JSON
+readback cannot detect an unrelated update that was overwritten before readback.
+
+The minimum complete result remains one helper-owned comparison update with
+preservation. A smaller implementation based on a delay, unchanged-file check,
+or repeated readback is incomplete because it cannot exclude that interleaving.
+A supported setter or a source-proven writer-free boundary would preserve the
+outcome; adding a coordination service or modifying Paseo itself is not approved.
+No safe concrete mechanism has yet been established within the inspected helper
+and public command boundary. Do not weaken preservation to mark the plan stable.
+
+Affected surfaces: design's metadata update and concurrency conditions;
+Automated Evidence 2 and real-use applicability in the proposal; tasks 1.1–1.2
+and 2.1–2.2. The delta's preservation guarantee remains the controlling outcome.
+Any correction must define how both creation and reuse qualify the safe boundary,
+their failure result, and focused asynchronous-setup evidence. The rest of the
+plan remains intact: exact local refs, one-shot creation, read-only inspection,
+Git history, default qualification, documentation ownership, additive spec,
+and separate UI acceptance. No roadmap effects or packet adoption follow.
+
+Authority and route: existing planning authority covers read-only investigation
+and a same-outcome correction once its exact mechanism is qualified. There is
+currently no complete correction packet to send to Change Update. A mechanism
+requiring upstream/daemon changes, new coordination, expanded permission or
+weaker preservation needs a new exact owner decision before mutation. Keep this
+finding unresolved; return a qualified correction through Change Update and
+bounded Plan Review when the missing mechanism is established. No implementation
+is authorized.
+
+## Evidence preview and result
+
+Automated Evidence 1 (creation/reuse), 3 (real Paseo diff/history), and 4
+(documentation/inventory) have clear claims and proportional methods. Human
+Acceptance 1 correctly requires visible created/reused Changes-pane observations
+after independent Change Review. They remain planned, not passed. Automated
+Evidence 2 must cover the asynchronous runtime writer and a demonstrated safe
+boundary; testing only detected source changes would miss this finding.
+
+Stage 1 reported no other material findings. Stage 2 preserves that bounded
+result without treating it as proof of implementation. Strict OpenSpec validation
+still passes; structural validity does not resolve the concurrency defect.
+
+Result: **not stable — blocked on an unqualified safe metadata-update mechanism**.
+The sole next action is to resolve Review Finding 1's design boundary, then
+qualify the exact correction and return through Change Update and Plan Review.
+Preserve the frozen plan and earlier review checkpoints; this review result is
+one linked `initiate:` successor containing only this record.
 
 ## Communication reconciliation
 
@@ -103,5 +185,8 @@ The same-context rewrite covered this record's readiness conclusion and owner
 selection explanation for the owner and resuming reviewer. The result states
 “ready for substantive review” instead of implying a validated plan is stable,
 and directly names the missing model/reasoning choice. Required checkpoint,
-configuration and evidence labels remain precise. No unresolved wording
-ambiguity changes the stop or grants permission.
+configuration and evidence labels remain precise. The finding explanation was
+rewritten around the concrete effect—overwriting Paseo's runtime metadata—rather
+than abstract concurrency terminology. The owner-facing conclusion distinguishes
+a completed review from a stable plan. No unresolved wording ambiguity changes
+the stop or grants permission.
