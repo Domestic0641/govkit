@@ -7,10 +7,10 @@ evidence or derived views; none grants permission.
 
 ## Target
 
-`target.identity` names the exact objective or OpenSpec change.
+`target.identity` names the exact objective, OpenSpec change, improvement proposal,
+documentation surface, or prompt-driven subject.
 `target.roadmap`, when present, names the already-qualified roadmap
-relationship. Absence means no relationship has been qualified; it does not
-mean one was disproved.
+relationship. Omit it only after absence is established; uncertainty is not absence.
 
 ## Current action
 
@@ -54,3 +54,13 @@ target and action, and current owner direction plus durable accepted decisions
 qualify authority. Facts support that judgment but never make it. Independent
 review checks the result against the governing objective and approved plan; it
 does not inherit authority merely because the frame is valid.
+
+## Continued applicability
+
+Retain a section only when current owner intent and consequential evidence leave
+its meaning reliable. Requalify affected target, action, authority, scope, risk,
+consequence, protected meaning, or trusted checkpoint when they change or
+conflict. Unchanged observations do not justify ignoring a pause or revocation;
+an explained authorized HEAD advance does not by itself require different
+semantic meaning. Prefer the named authoritative source to remembered state.
+Missing or conflicting permission prevents consequential reliance.

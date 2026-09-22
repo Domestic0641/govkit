@@ -1,51 +1,49 @@
 import { createHash } from 'node:crypto';
 import { lstat, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { compareObservationBaseline } from './inheritance.mjs';
 import { runtimeRoot, bindingKey } from './session.mjs';
 import { atomicPrivateWrite, existingContainedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
-import { fenced, mappedObservations, mappedRules, resolveInstructionTemplate } from './template.mjs';
+import { fenced, renderFacts, renderRules, resolveInstructionTemplate } from './template.mjs';
 const FRAME_PACKET_CONTRACT = Object.freeze({ id: 'governance.confirm-frame', contextSchema: 'osgk-agent-context/v1', completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' });
 
 export function packetText(context) {
   if (context.action !== 'governance.confirm-frame' || !Array.isArray(context.sections)) return `${JSON.stringify(context, null, 2)}\n${context.completionMarker}\n`;
   const byId = new Map(context.sections.map((section) => [section.id, section.value]));
-  const metadata = { schema: context.schema, action: context.action, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision: byId.get('prior-record')?.revision ?? null };
-  const procedure = byId.get('procedure') ?? [];
-  const rules = byId.get('canonical-rules') ?? [];
-  if (context.instructionContract?.templates?.stage2) {
-    const contract = context.instructionContract; const observations = byId.get('observations') ?? [];
-    const rendered = resolveInstructionTemplate(contract.templates.stage2, {
-      'owner-message-guidance': contract.procedures?.stage2?.text ?? 'Interpret the newest owner message already present in the conversation.',
-      'target-evidence': mappedObservations(observations, contract.factMappings, 'target-evidence', contract.presentations),
-      'target-rules': mappedRules(rules, contract.ruleMappings, 'target-rules'),
-      'action-evidence': mappedObservations(observations, contract.factMappings, 'action-evidence', contract.presentations),
-      'action-rules': mappedRules(rules, contract.ruleMappings, 'action-rules'),
-      'authority-context': mappedObservations(observations, contract.factMappings, 'authority-context', contract.presentations),
-      'authority-rules': mappedRules(rules, contract.ruleMappings, 'authority-rules'),
-      'reconciliation-guidance': `${procedure.map((item, index) => `${index + 1}. ${item}`).join('\n')}\n\nPrevious accepted record:\n\n${fenced(byId.get('prior-record'))}`,
-      'output-contract': fenced(byId.get('submission')),
-      'technical-appendix': `<!-- OSGK_PACKET_METADATA_BEGIN -->\n${fenced(metadata)}\n<!-- OSGK_PACKET_METADATA_END -->\n\nAction contract:\n\n${fenced(byId.get('action'))}\n\nRaw observations:\n\n${fenced(observations)}`,
-      'completion-marker': context.completionMarker,
-    });
-    for (const rule of rules) if (rendered.split(rule.text).length !== 2) throw new Error('canonical-rule-insertion-invalid');
-    return rendered;
-  }
-  const lines = ['# Governed-frame Stage 2 requalification', '', 'Read this complete file, then submit one section decision for target, current action, and authority.', '', '<!-- OSGK_PACKET_METADATA_BEGIN -->', fenced(metadata), '<!-- OSGK_PACKET_METADATA_END -->', '', '## Procedure', '', ...procedure.map((item) => `- ${item}`), '', '## Action contract', '', fenced(byId.get('action')), '', '## Prior accepted record', '', fenced(byId.get('prior-record')), '', '## Current observations', '', fenced(byId.get('observations')), '', '## Applicable governing instructions', ''];
-  for (const rule of rules) lines.push(`### ${rule.id}`, '', `Source: \`${rule.path}\` · applicability: \`${rule.applicability}\` · SHA-256: \`${rule.sha256}\``, '', rule.text, '');
-  lines.push('## Submission contract', '', fenced(byId.get('submission')), '', context.completionMarker, '');
-  return lines.join('\n');
+  const contract = context.instructionContract;
+  if (!contract?.procedures?.stage2) throw new Error('instruction-contract-missing');
+  const previous = byId.get('prior-record')?.observations ?? [];
+  const observations = byId.get('observations') ?? [];
+  const deltas = previous.length ? compareObservationBaseline(previous, observations).deltas : [];
+  return resolveInstructionTemplate(contract.procedures.stage2, {
+    'accepted-frame': fenced(byId.get('prior-record')?.frame ?? null),
+    facts: renderFacts(observations, previous, contract.presentations, null, deltas),
+    rules: renderRules(contract),
+    'completion-marker': context.completionMarker,
+  });
 }
+
 export async function preservePacket(binding, context, env = process.env) {
-  const text = packetText(context); const identity = createHash('sha256').update(text).digest('hex');
+  const body = packetText(context);
+  const priorRevision = context.sections?.find((section) => section.id === 'prior-record')?.value?.revision ?? null;
+  const metadata = { schema: context.schema, action: context.action, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision };
+  const text = context.action === FRAME_PACKET_CONTRACT.id ? `${body}\n<!-- OSGK_PACKET_METADATA_BEGIN -->\n${fenced(metadata)}\n<!-- OSGK_PACKET_METADATA_END -->\n${fenced(context)}\n${context.completionMarker}\n` : body;
+  const identity = createHash('sha256').update(text).digest('hex');
   const directory = join(runtimeRoot(env), 'packets', bindingKey(binding)); await privateDirectory(directory);
   const path = join(directory, `${identity}.packet`);
   try { await lstat(path); await privateFile(path); if (await readFile(path, 'utf8') !== text) throw Object.assign(new Error('packet-content-conflict'), { code: 'packet-content-conflict' }); }
   catch (error) { if (error.code !== 'ENOENT') throw error; await atomicPrivateWrite(directory, path, text); }
-  return { identity, path, bytes: Buffer.byteLength(text), text };
+  let instructionPath = path;
+  if (context.action === FRAME_PACKET_CONTRACT.id) {
+    instructionPath = join(directory, `${identity}.md`);
+    try { await lstat(instructionPath); await privateFile(instructionPath); if (await readFile(instructionPath, 'utf8') !== body) throw new Error('packet-content-conflict'); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; await atomicPrivateWrite(directory, instructionPath, body); }
+  }
+  return { identity, path, instructionPath, body, bytes: Buffer.byteLength(text), text };
 }
 export function deliverPacket(packet, context) {
   if (context.action !== FRAME_PACKET_CONTRACT.id) return { mode: 'file', action: context.action, packet: packet.identity, path: packet.path, bytes: packet.bytes, sha256: packet.identity, manifest: context.order, expectedMarker: context.completionMarker, instruction: 'Read this exact private packet file completely before judgment; submission verifies it mechanically.' };
-  return { mode: 'file', action: context.action, request: packet.identity, path: packet.path, bytes: packet.bytes, sha256: packet.identity, instruction: 'Read this exact private packet file completely, then submit its opaque request reference with the semantic judgment.' };
+  return { mode: 'file', action: context.action, request: packet.identity, path: packet.instructionPath, diagnosticPath: packet.path, bytes: Buffer.byteLength(packet.body), sha256: createHash('sha256').update(packet.body).digest('hex'), instruction: 'Read the complete instruction file, then submit the issued request with your semantic judgment. The diagnostic file preserves full verification context.' };
 }
 export async function verifyRequest(request, binding, env = process.env, contract = FRAME_PACKET_CONTRACT) {
   if (!/^[a-f0-9]{64}$/u.test(request ?? '')) throw Object.assign(new Error('request-reference-invalid'), { code: 'request-reference-invalid' });
@@ -57,6 +55,10 @@ export async function verifyRequest(request, binding, env = process.env, contrac
   const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text);
   if (!match) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   const metadata = JSON.parse(match[1]);
+  const instructionPath = resolve(root, `${request}.md`);
+  await existingContainedPrivatePath(root, instructionPath); await privateFile(instructionPath);
+  const body = text.slice(0, text.indexOf('\n<!-- OSGK_PACKET_METADATA_BEGIN -->'));
+  if (await readFile(instructionPath, 'utf8') !== body) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   if (metadata.action !== contract.id || metadata.completionMarker !== contract.completionMarker) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   return { ...metadata, sections: [{ id: 'prior-record', value: metadata.priorRevision === null ? null : { revision: metadata.priorRevision } }] };
 }
@@ -77,4 +79,10 @@ export async function verifyPacket(descriptor, binding, env = process.env, contr
   } catch { throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' }); }
   if (!contract || descriptor.action !== contract.id || packet.schema !== contract.contextSchema || packet.action !== contract.id || descriptor.expectedMarker !== contract.completionMarker || JSON.stringify(packet.order) !== JSON.stringify(descriptor.manifest) || packet.completionMarker !== descriptor.expectedMarker) throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' });
   return packet;
+}
+
+export async function inspectRequest(request, binding, env = process.env) {
+  const metadata = await verifyRequest(request, binding, env);
+  const path = join(runtimeRoot(env), 'packets', bindingKey(binding), `${request}.packet`);
+  return { metadata, diagnosticPath: path, diagnostic: await readFile(path, 'utf8') };
 }

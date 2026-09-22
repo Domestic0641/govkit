@@ -1,5 +1,367 @@
 # Delivery evidence
 
+## INSTRUCTION-22 delivery — 2026-09-22
+
+The owner requested `change/confirm-governed-frame execute`. That request
+qualifies execution of stable plan `eab59699fb5ad059569128b85c35409e00949aa8`,
+including Tasks 22.1–22.8 and the separately recorded within-plan CR21-01 repair.
+No previous approval was requested again. The run uses the existing dedicated
+branch/worktree and creates a linked `execute:` successor; the reviewed plan,
+prior delivery `1f68c0bd`, and review `7fad9716` remain immutable.
+
+### Delivered behavior and source ownership
+
+Each stage now has one Markdown procedure source and exactly Procedure, Facts,
+Rules. The old template files, action YAML procedure prose, order arrays, and
+fact/rule overlays are removed. The finite loader validates required insertion
+points and canonical units; Markdown controls placement. Shared presenters
+actually dispatch for path, branch, scalar, field/table, multiline, binding,
+and Git porcelain values. Both stages use the same rendering path, show equal
+values once and differences before/after, retain typed failures and changes,
+and label the committed snapshot historical. Selected supplier operations and
+independent fact validators are preserved.
+
+Conditional rule applicability is an explicit finite agent input. Applicable
+bodies appear once, inapplicable bodies are omitted, and unknown conditions
+retain a source reference and a before-reliance consultation duty. These inputs
+are not permission or a message classifier. Their selection, canonical sources,
+procedure bytes, presentation implementation, declarations, and schema closure
+participate in request identity. A changed applicability or tampered instruction
+is refused before accepted-state mutation.
+
+The existing private request packet retains complete diagnostic context. Its
+ordinary `.md` view contains only the instruction; retrieval returns both paths,
+and submission checks their byte agreement and the packet digest. `inspect`
+provides access to the issued diagnostic packet. The additional view is a
+verified projection in the same private request namespace, not another state,
+audit, or authority store. It is necessary to keep diagnostic material available
+without making it ordinary reading. The loader and finite insertion resolver
+remain small; no general template language or workflow runtime was added.
+
+CR21-01 is repaired by retaining a digest of the complete accepted semantic
+payload in the existing session record. An identical replay remains historical
+and idempotent. Changed decision or rationale refuses; the result reports the
+current request digest. Stage 2 uses the same exact-payload boundary, including
+section rationale. Legacy records without payload identity require fresh
+qualification. Session CAS, safety, snapshot, and roadmap contracts are unchanged.
+The confirmation header now displays actual scope restrictions, rather than
+only their count, and accepted submissions render the header without dumping
+the full storage record into ordinary output.
+
+### Automated Evidence 1: Request, session, and semantic-contract integrity
+
+Supported within tested conditions. The runtime suite checks issued/foreign/
+tampered requests, schema and applicability drift, unchanged-baseline identity,
+CAS/concurrency, exact retry, changed Stage 1 decisions and rationale, changed
+Stage 2 rationale, missing/unresolved sections, and unchanged accepted state
+on refusal. A timestamp accidentally included in Stage 1 display-pair identity
+was exposed during development and removed before final verification. No claim
+is made that these mechanical checks detect unseen owner messages.
+
+### Automated Evidence 2: Sources drive instructions and fact presentation
+
+Supported within tested conditions. Existing tests now exercise actual declared
+presenter dispatch through Stage 1, Stage 2, and another consumer; changing a
+supported presenter changes output. Checks cover multiline snapshot content,
+Unicode, empty values, Git status spaces, before/after values, single insertion,
+Markdown placement, missing/duplicate/unknown insertion points, canonical-unit
+coverage, conditional selection, source identity, and independent selected
+supplier operations. Full generated instructions were read and compared with
+their procedure and rule owners. The final example contains all fourteen facts;
+Stage 1 is 4,664 bytes and Stage 2 is 18,592 bytes before path redaction.
+Those measurements describe this example, not a universal bound. Prose-presence tests for writing quality were
+removed; structural tests retain machine-consumed headings, anchors, and paths.
+
+### Automated Evidence 3: The transitional snapshot remains exact and limited
+
+The existing runtime suite again passes schema-plus-frame round trip, safe
+write, committed blob, retry, failed-write, and historical-content checks.
+Snapshot, record writer, session storage, and safe-file implementations retain
+their reviewed basis. The real session remains under direct-source safety;
+this run does not invoke the affected mechanism to certify itself or claim a
+fresh real-session snapshot event. The inherited tracked snapshot is historical.
+
+### Automated Evidence 4: Semantic projections and visible results are correct
+
+Both OPERATE exits, unresolved refusal, inheritance, exact historical retry,
+recovery, and visible permission limits are exercised. The generated journey
+submits an unchanged-observation revocation and mixed-operation restriction;
+these are producer-supplied semantic examples, not independent agent judgment
+or real owner grants. The existing receiving-action fixture is test-only and
+covers successful entry and wrong target/checkpoint/gate/route/effect/return
+refusal. Production transitions and automatic host detection remain excluded.
+
+### Automated Evidence 5: Integration and packaging remain compatible
+
+The combined command below passes 74/74 tests:
+
+```sh
+node --test tests/agent-action-runtime.test.mjs tests/governance-fact-catalog.test.mjs tests/documentation-target-review.test.mjs tests/distribution-boundary.test.mjs tests/osgk-updater.test.mjs
+```
+
+The existing updater apparatus now installs the actual two procedure sources
+and authoring aid, removes a retired managed template, and preserves unrelated
+owner files. Distribution includes the whole kit root, so its boundary needs
+no new manifest entry. Documentation links and generated fact reference pass;
+the managed root block matches its template. The project testing guide explains
+the new risks; executable file/tier membership is unchanged. Broad unrelated
+Pi, release publication, archive-transaction, and preflight suites are reused
+only for their unchanged implementation claims, not as new delivery proof.
+
+Fresh OpenSpec admission resolves exact 1.8.0 and healthy Doctor. Strict
+validation passes. Direct comparison finds 65 delta operations; all accepted
+scenarios remain in the four MODIFIED requirements: phase routing 22/25,
+owner input 11/12, accepted operations 4/6, and checkpoint review 16/17
+(accepted/delta counts). No accepted specification was edited, no archive ran,
+and `skip_specs` remains false. Whitespace and exact-scope inspection pass.
+
+### Documentation treatment and same-context rewrite reconciliation
+
+The producer applied the same-context rewrite in this conversation to the
+actual changed passages before stabilization. Reader/purpose and treatment:
+
+- Governance frame/input passages, governed-frame/routing standards, and the
+  synchronized root/template kernel: agents must identify work and permission.
+  Moved field ownership to the frame standard, removed duplicate lists, and
+  applied the approved contextual-input correction. Rewrote “classify input as”
+  to “interpret the whole request in its lifecycle and authority context”.
+  Conditions, prior grants, revocations, and review gates remain explicit.
+- Both stage procedures: agents must decide and submit. Consolidated competing
+  copies and materially simplified them into numbered actions with Facts/Rules
+  references. Rewrote the unresolved stop to distinguish prohibited reliance
+  from unrelated safe read-only work. Exact JSON keys, commands, and tokens
+  remain because they are executable interfaces.
+- Review consumers and review-standard source-preservation passage: agents
+  must route input without manufacturing authority. Simplified the message-label
+  requirement to recording the exact permission supplied or preserved. Existing
+  review admission and correction duties remain with their owners.
+- Documentation standard and new authoring aid: maintainers must author one
+  coherent instruction. Rewrote the skeleton around decisions, required inputs,
+  source precedence, conditional rules, failure, and handoff. Static source
+  references and generated observations remain distinct.
+- Runtime guide, fact labels/limitations and generated reference: owners and
+  maintainers must follow the actual flow and locate diagnostics. Replaced the
+  obsolete section list and template ownership with the three-section flow,
+  explicit conditional inputs, verified instruction view, and exact-retry limits.
+  Unchanged storage/snapshot/safety explanations were retained for precision.
+- Project testing guide: maintainers must know when the existing group runs.
+  Added the changed presenter, ordering, applicability, and replay risks while
+  retaining fixture costs and limits; inventory membership stays executable.
+- HA journey and this delivery account: owner/reviewer must inspect actual
+  output and assess its limits. Replaced schematic/repeated output with complete
+  generated stage captures, actual public inputs/results, and distinct evidence
+  classes. Generated instructions are immutable captures, not prose to rewrite;
+  the surrounding explanation was simplified. All 135 source-row identities,
+  C01–C32, AE1–AE5, and HA1–HA3 remain traceable.
+
+No rewrite target remains ambiguous. These producer edits do not establish
+independent review, client usability, or owner acceptance. Unrelated wrappers,
+roadmap text, accepted specifications, and generated upstream skills were deferred
+because this correction does not change their contracts.
+
+### Case reconciliation
+
+Each case retains its original meaning and evidence type. “Mechanical” means
+supported within the test boundary; it does not establish semantic judgment,
+client behavior, or Human Acceptance.
+
+| Case | Current result and limit | Evidence |
+| --- | --- | --- |
+| C01 | Mechanical exact frame display; no summary replacement. | Runtime and complete journey; AE2 |
+| C02 | Procedure first; storage metadata outside normal instruction. | Full-output/source inspection; AE2 |
+| C03 | Mechanical old/new comparison retained in both stages. | Runtime; AE2 |
+| C04 | Added/removed/failure/definition/stale distinctions preserved. | Runtime baseline cases and shared display; AE1/AE2 |
+| C05 | Bad baseline cannot inherit. | Runtime; AE1 |
+| C06 | Source/schema/presentation/applicability identity bound. | Runtime; AE1 |
+| C07 | Guidance and generated revocation demonstrate intended restriction; independent client behavior unproved. | Journey; AE4/HA1 |
+| C08 | Authorized HEAD-change guidance retained; semantic judgment remains agent-owned. | Source inspection; AE4 |
+| C09 | Historical snapshot remains historical; unexplained dirt requires qualification. | Snapshot tests, source inspection; AE3/AE4 |
+| C10 | Stage 1 OPERATE leaves revision unchanged. | Runtime and journey; AE4 |
+| C11 | Stage 2 OPERATE needs no sections and leaves revision unchanged. | Runtime and journey; AE4 |
+| C12 | Mixed/no-action/contract-change guidance and generated demonstration; independent client behavior unproved. | Journey/source inspection; AE4/HA1 |
+| C13 | One Markdown owner, finite validation, conditional rules and three sections. | Runtime/source inspection; AE2 |
+| C14 | Real declared presenter reuse in both stages and another consumer. | Runtime; AE2 |
+| C15 | Readable multiline, Unicode, empty values, failures and Git spaces. | Runtime and full output; AE2 |
+| C16 | Independent selected supplier/projection and source coalescing retained. | Runtime/fact catalog; AE2 |
+| C17 | Unissued/foreign/tampered/stale request refusal. | Runtime; AE1 |
+| C18 | Exact historical replay; changed Stage 1/2 payload refused. | Runtime and CR21-01 journey; AE1 |
+| C19 | CAS/concurrent-update protection retained. | Runtime; AE1 |
+| C20 | Section validation and unresolved state preserved. | Runtime and journey; AE1/AE4 |
+| C21 | Permission restrictions remain authority; header now shows scope. | Runtime/source/journey; AE4 |
+| C22 | Receiving gate success remains test-only proof. | Unchanged fixture rerun; AE4 |
+| C23 | Receiver refuses target/checkpoint/gate/return/route/effect failures. | Unchanged fixture rerun; AE4 |
+| C24 | No production transition, graph, hooks or receipts. | Exact diff inspection; AE5 |
+| C25 | Exact snapshot and safe-write contracts retained. | Runtime temporary-Git checks; AE3 |
+| C26 | Historical blob is not a fresh governed event. | Snapshot/source inspection; AE3 |
+| C27 | Direct fallback remains independent; no self-restoration. | Existing safety cases and current direct-source execution; AE5 |
+| C28 | New sources installed; obsolete managed template removed. | Actual-source updater fixture; AE5 |
+| C29 | Unavailable; real-client placement/resume remains unproved. | Explicit gap; HA1/HA2 |
+| C30 | Current source relationships inspected; historical plans remain labelled. | Guide/kernel/review/source inspection; AE5 |
+| C31 | Pending owner decision; no usability or acceptance award. | Complete journey; HA1–HA3 |
+| C32 | Read-only/failure preserves state; no audit/receipt store. | Runtime and exact diff; AE1/AE5 |
+
+### Individual source-row reconciliation
+
+This table rechecks each original row against the cases above. Original
+D/F/R/H/T wording, approvals, and earlier results in `findings.md` remain
+historical; superseded instruction ownership is not reused as proof. A row
+with semantic or HA cases inherits their explicit unproved boundary above.
+
+| Row | Current treatment | Case/evidence mapping |
+| --- | --- | --- |
+| D01 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01 |
+| D02 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01–C02/AE2/HA1 |
+| D03 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C03–C04 |
+| D04 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C13 |
+| D05 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C21/C30/HA3 |
+| D06 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07–C12 |
+| D07 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07/C12/C21 |
+| D08 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C21 |
+| D09 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C30/HA3 |
+| D10 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C30 |
+| D11 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/AE2 |
+| D12 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13 |
+| D13 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14–C16 |
+| D14 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14–C16 |
+| D15 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C05–C09 |
+| D16 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07–C09 |
+| D17 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C10–C12/AE4/HA1 |
+| D18 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C12 |
+| D19 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C17–C20 |
+| D20 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C11/C13/C20 |
+| D21 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C17–C20/AE1 |
+| D22 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C20 |
+| D23 | Unchanged contract retained; affected runtime checks rerun. | C17–C20/C32 |
+| D24 | Unchanged contract retained; affected runtime checks rerun. | C25–C26/AE3 |
+| D25 | Excluded future effect remains excluded; inspected. | C24/C26/C32 |
+| D26 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| D27 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| D28 | Receiving contract retained; test-only proof rerun. | C22 |
+| D29 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07/C23 |
+| D30 | Excluded future effect remains excluded; inspected. | C24 |
+| D31 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C16/C30 |
+| D32 | Unchanged contract retained; affected runtime checks rerun. | C16 |
+| D33 | Journey/guidance delivered; client and owner result pending. | C29–C31/HA1–HA3 |
+| D34 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C27/C30 |
+| D35 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | AE1–AE5 |
+| D36 | Excluded future effect remains excluded; inspected. | C24 |
+| F01 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C13 |
+| F02 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C30/HA1 |
+| F03 | Unchanged contract retained; affected runtime checks rerun. | C03–C04 |
+| F04 | Unchanged contract retained; affected runtime checks rerun. | C01/C03 |
+| F05 | Unchanged contract retained; affected runtime checks rerun. | C03–C06 |
+| F06 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C05/C22–C23 |
+| F07 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01–C32 |
+| F08 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01–C04 |
+| F09 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14–C16 |
+| F10 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14–C16 |
+| F11 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C06–C09/C17 |
+| F12 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C14 |
+| F13 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C03–C04/C14 |
+| F14 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C13 |
+| F15 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C24 |
+| F16 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01–C02 |
+| F17 | Unchanged contract retained; affected runtime checks rerun. | C25–C26 |
+| F18 | Unchanged contract retained; affected runtime checks rerun. | C25–C26 |
+| F19 | Excluded future effect remains excluded; inspected. | C24/C32 |
+| F20 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C10–C12 |
+| F21 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07/C12 |
+| F22 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C21 |
+| F23 | Unchanged contract retained; affected runtime checks rerun. | C25–C26 |
+| F24 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C15/C25 |
+| F25 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14–C16 |
+| F26 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C10–C12 |
+| F27 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C17–C20 |
+| F28 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C30 |
+| F29 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07/C21 |
+| F30 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01/C13 |
+| F31 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C21/C30 |
+| F32 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C21 |
+| F33 | Unchanged contract retained; affected runtime checks rerun. | C14–C16 |
+| F34 | Unchanged contract retained; affected runtime checks rerun. | C15–C16 |
+| F35 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C16/C30 |
+| F36 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13–C15 |
+| F37 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C30 |
+| F38 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C30 |
+| F39 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C11/C13 |
+| F40 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C30 |
+| F41 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C16 |
+| F42 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C21/C30 |
+| F43 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C17 |
+| F44 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C13 |
+| F45 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13–C16/C30 |
+| F46 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01–C02 |
+| F47 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C03–C04/C14 |
+| F48 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C17–C20/AE1 |
+| F49 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C13 |
+| F50 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/AE2 |
+| F51 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C13 |
+| F52 | Journey/guidance delivered; client and owner result pending. | C29/C31/HA1–HA3 |
+| F53 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | AE1–AE5 |
+| R01 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01 |
+| R02 | Unchanged contract retained; affected runtime checks rerun. | C25–C26 |
+| R03 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C21/C30 |
+| R04 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07/C21 |
+| R05 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C17–C20 |
+| R06 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C10 |
+| R07 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C11 |
+| R08 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C10–C11 |
+| R09 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13/C30 |
+| R10 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13 |
+| R11 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| R12 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C02/C13 |
+| R13 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14–C16 |
+| R14 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14 |
+| R15 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C14–C16 |
+| R16 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C05–C09 |
+| R17 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C16/C30 |
+| R18 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C30 |
+| H01 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| H02 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C24/C30 |
+| H03 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C01/C20 |
+| H04 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13 |
+| H05 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07/C21 |
+| H06 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C21 |
+| H07 | Unchanged contract retained; affected runtime checks rerun. | C25–C26 |
+| H08 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C07/C17/C27 |
+| H09 | Journey/guidance delivered; client and owner result pending. | C29–C31/HA1–HA3 |
+| H10 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C30/HA3 |
+| H11 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C13–C16 |
+| H12 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C20 |
+| H13 | Excluded future effect remains excluded; inspected. | C24 |
+| H14 | Excluded future effect remains excluded; inspected. | C24/C30 |
+| H15 | Reconciled with Tasks 22.1–22.8; proof and limits in mapped cases. | C30/HA3 |
+| H16 | Excluded future effect remains excluded; inspected. | C24/C32 |
+| T01 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| T02 | Receiving contract retained; test-only proof rerun. | C22 |
+| T03 | Receiving contract retained; test-only proof rerun. | C22 |
+| T04 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| T05 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| T06 | Receiving contract retained; test-only proof rerun. | C22 |
+| T07 | Receiving contract retained; test-only proof rerun. | C21–C23 |
+| T08 | Receiving contract retained; test-only proof rerun. | C21–C23 |
+| T09 | Receiving contract retained; test-only proof rerun. | C23 |
+| T10 | Receiving contract retained; test-only proof rerun. | C22–C23 |
+| T11 | Excluded future effect remains excluded; inspected. | C22–C24 |
+| T12 | Journey/guidance delivered; client and owner result pending. | C27/C29–C31 |
+
+### Handoff and retained limits
+
+The complete delivery returns automatically to originating Change Review.
+Review owns coverage, rigor, findings, and acceptance readiness. Item 1 remains
+Active with the existing exact `change-review confirm-governed-frame` pointer;
+no roadmap edit is necessary. Items 2–4 and all exclusions remain unchanged.
+Balanced publication needs no push for this local review, and none occurred.
+
+Invocation-scoped safety remains active because this delivery changes the
+confirmation path and its instructions. The reliable sources are root
+Governance, Execute/Review skills, shared standards, and reviewed plan/decision
+records at the run base. The affected mechanism was exercised only in isolated
+generated/test bindings, never used to grant this run's authority. Normal use
+requires reviewed delivery, applicable Human Acceptance, and an explicit scoped
+owner restoration decision. C29 remains unavailable; HA1–HA3 remain pending.
+
+
 ## INSTRUCTION-22 Plan Review — 2026-09-22
 
 **Result:** stable and Apply-ready for the approved correction. This is a plan

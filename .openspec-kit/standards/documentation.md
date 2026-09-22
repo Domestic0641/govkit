@@ -155,6 +155,24 @@ must be reconstructed or requalified, and what happens when state is missing,
 conflicting, or stale. Do not impose this state machinery on an ordinary human
 procedure that does not depend on it.
 
+### Write agent instructions around decisions
+
+For a new CLI instruction or a wrapper migrating into the CLI, use one title
+and three main sections: Procedure, Facts, Rules. The small
+[agent instruction authoring aid](../templates/agent-instruction.md) supplies
+the skeleton; it is not a runtime template or another policy owner.
+
+Use numbered steps for actions and decisions. State each necessary result,
+condition, stop, submission, recovery, and handoff at the step that needs it;
+refer briefly to relevant facts and canonical rules. Add subsections only when
+they help the reader. Static skills identify required inputs and authoritative
+sources; generated instructions supply observed values and their limitations.
+Show shared facts and applicable rules once, preserve uncertainty, and keep
+technical diagnostics accessible outside ordinary instruction reading. Do not
+create competing procedure prose or order in YAML or renderer code. Existing
+wrappers adopt this structure when they migrate; this rule requires no general
+wrapper rewrite.
+
 ## Plan, produce, and rewrite documentation
 
 Governed work turns the responsibility decision into delivery and proof. The

@@ -2,27 +2,78 @@ const TOKEN = /\{\{([a-z][a-z0-9-]*)\}\}/gu;
 
 export function resolveInstructionTemplate(template, values) {
   if (!template || typeof template.text !== 'string' || !Array.isArray(template.anchors)) throw new Error('instruction-template-invalid');
-  const supplied = new Set(Object.keys(values));
-  if (template.anchors.some((anchor) => !supplied.has(anchor))) throw new Error('missing-template-anchor');
+  const anchors = [...template.text.matchAll(TOKEN)].map((match) => match[1]);
+  if (new Set(anchors).size !== anchors.length) throw new Error('duplicate-template-anchor');
+  if (anchors.some((anchor) => !template.anchors.includes(anchor))) throw new Error('unknown-template-anchor');
+  if (template.anchors.some((anchor) => !anchors.includes(anchor) || !Object.hasOwn(values, anchor))) throw new Error('missing-template-anchor');
   const rendered = template.text.replace(TOKEN, (_token, anchor) => String(values[anchor]));
-  if (TOKEN.test(rendered)) throw new Error('unresolved-template-anchor');
+  if (/\{\{[a-z][a-z0-9-]*\}\}/u.test(rendered)) throw new Error('unresolved-template-anchor');
   return rendered.endsWith('\n') ? rendered : `${rendered}\n`;
 }
 
-export function fenced(value) { return `\`\`\`json\n${JSON.stringify(value, null, 2)}\n\`\`\``; }
+export function fenced(value) { return block(JSON.stringify(value, null, 2), 'json'); }
+function block(text, language = '') {
+  const runs = String(text).match(/`+/gu) ?? [];
+  const fence = '`'.repeat(Math.max(3, ...runs.map((run) => run.length + 1)));
+  return `${fence}${language}\n${text}\n${fence}`;
+}
+function scalar(value) {
+  if (typeof value === 'string') return block(value);
+  if (value === null) return '`null`';
+  if (typeof value !== 'object') return String(value);
+  if (Array.isArray(value)) return value.length ? value.map((item, index) => `${index + 1}. ${scalar(item)}`).join('\n\n') : '`[]`';
+  const entries = Object.entries(value);
+  return entries.length ? entries.map(([key, item]) => `**${key}**\n\n${scalar(item)}`).join('\n\n') : '`{}`';
+}
+function cell(value) { return JSON.stringify(value).replaceAll('|', '&#124;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
+function table(value) {
+  const rows = Array.isArray(value) ? value : Object.entries(value ?? {}).map(([field, item]) => ({ field, value: item }));
+  if (!rows.length) return '`[]`';
+  // Multiline cells use the lossless field view instead of escaped line breaks.
+  if (rows.some((row) => JSON.stringify(row).includes('\\n'))) return scalar(value);
+  const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))];
+  return [`| ${columns.join(' | ')} |`, `| ${columns.map(() => '---').join(' | ')} |`, ...rows.map((row) => `| ${columns.map((key) => Object.hasOwn(row, key) ? cell(row[key]) : '—').join(' | ')} |`)].join('\n');
+}
+export const factPresenters = Object.freeze({
+  scalar,
+  path: (value) => `Path:\n\n${scalar(value)}`,
+  branch: (value) => value === null ? 'Detached HEAD.' : `Branch:\n\n${scalar(value)}`,
+  fields: (value) => value && typeof value === 'object' && !Array.isArray(value) ? table(value) : scalar(value),
+  table,
+  multiline: (value) => scalar(value),
+  binding: (value) => scalar(value),
+  'git-porcelain': (value) => value.length ? `Index/worktree columns and paths (verbatim):\n\n${block(value.join('\n'))}` : 'Clean worktree.',
+});
 
-export function observationText(observation, presentation = {}) {
-  const result = observation.failureResult ? { failure: observation.failureResult } : { value: observation.value };
-  const label = presentation.label ?? observation.definition;
-  return `### ${label} (\`${observation.definition}\`)\n\n${fenced(result)}\n\nSource: ${observation.source} · freshness: \`${observation.freshness}\` · failure: \`${observation.failure}\`\n\nUse: ${presentation.limitation ?? observation.limitation}`;
+export function observationText(observation, presentation = {}, previous, change = null) {
+  const current = observation;
+  const representative = current ?? previous;
+  if (!representative) throw new Error('fact-observation-missing');
+  const presenter = factPresenters[presentation.presenter ?? 'fields'];
+  if (!presenter) throw new Error('unknown-fact-presenter');
+  const valueText = (item) => !item ? '_Absent from selection._' : item.failureResult ? `**${item.failureResult.kind}**\n\n${scalar(item.failureResult.diagnostic)}` : presenter(item.value);
+  const same = previous && current && JSON.stringify(previous.value) === JSON.stringify(current.value) && JSON.stringify(previous.failureResult) === JSON.stringify(current.failureResult);
+  const metadata = (item) => item ? `Source: ${item.source} · freshness: \`${item.freshness}\`` : '';
+  let content;
+  if (presentation.presenter === 'binding' && previous?.value && current?.value && !previous.failureResult && !current.failureResult && !same) {
+    const keys = [...new Set([...Object.keys(previous.value), ...Object.keys(current.value)])].filter((key) => previous.value[key] !== current.value[key]);
+    content = `Binding mismatch:\n\n${table(keys.map((field) => ({ field, before: previous.value[field] ?? null, after: current.value[field] ?? null })))}\n\n${metadata(current)}`;
+  } else if (previous !== undefined && !same) content = `Before:\n\n${valueText(previous)}\n\n${metadata(previous)}\n\nAfter:\n\n${valueText(current)}\n\n${metadata(current)}`;
+  else if (presentation.presenter === 'binding' && same) content = `Binding matched; no distinct mismatches.\n\n${metadata(current)}`;
+  else content = `${valueText(current)}\n\n${metadata(current)}`;
+  if (change && !['changed','added','removed','newly-available','newly-unavailable'].includes(change.kind)) content += `\n\nComparison: ${scalar(Object.fromEntries(Object.entries(change).filter(([key]) => !['definition','kind'].includes(key))))}`;
+  return `### ${presentation.label ?? representative.definition} (\`${representative.definition}\`)${change ? ` — ${change.kind}` : ''}\n\n${content}\n\nUse: ${presentation.limitation ?? representative.limitation}`;
 }
 
-export function mappedObservations(observations, mappings, anchor, presentations = {}) {
-  const selected = mappings.filter((mapping) => mapping.anchor === anchor).map((mapping) => observations.find((item) => item.definition === mapping.id)).filter(Boolean);
-  return selected.length ? selected.map((observation) => observationText(observation, presentations[observation.definition])).join('\n\n') : '_No applicable selected facts._';
+export function renderFacts(observations, previous = [], presentations = {}, selected = null, deltas = []) {
+  const ids = [...new Set([...(selected ?? observations.map((item) => item.definition)), ...deltas.map((item) => item.definition)])];
+  return ids.map((id) => observationText(observations.find((item) => item.definition === id), presentations[id], previous.find((item) => item.definition === id), deltas.find((item) => item.definition === id))).join('\n\n');
 }
 
-export function mappedRules(rules, mappings, anchor) {
-  const selected = mappings.filter((mapping) => mapping.anchor === anchor).map((mapping) => rules.find((item) => item.id === mapping.id)).filter(Boolean);
-  return selected.length ? selected.map((rule) => `### ${rule.id}\n\nSource: \`${rule.path}\` · applicability: \`${rule.applicability}\` · SHA-256: \`${rule.sha256}\`\n\n${rule.text}`).join('\n\n') : '_No applicable canonical rule._';
+export function renderRules(contract, { referencesOnly = false } = {}) {
+  const parts = contract.rules.map((rule) => referencesOnly
+    ? `- \`${rule.id}\`: read \`${rule.path}\` (${rule.anchor}) before relying on it.`
+    : `### ${rule.id}\n\nSource: \`${rule.path}\` · condition: ${rule.applicability}\n\n${rule.text.replace(/^(#{1,6}) /gmu, (_match, hashes) => `${'#'.repeat(Math.min(6, hashes.length + 3))} `)}`);
+  for (const rule of contract.conditionalRules) parts.push(`- Conditional rule \`${rule.id}\` (${rule.applicability}): applicability is unknown. If this condition affects the response, read \`${rule.path}\` (${rule.anchor}) before relying on it; otherwise no rule body is needed.`);
+  return parts.join('\n\n');
 }

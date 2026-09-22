@@ -13,9 +13,11 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   Return incomplete planning to Initiate and direct attempts to review
   executing/delivered implementation to Execute or Change Review; this does
   not reject the active lifecycle owner's required plan-input route.
-- Eligible human Feedback, Direction, comments, or a review request concerning
+- Eligible human feedback, direction, comments, or a review request concerning
   the complete plan enters Plan Review Stage 2 directly after Preflight
-  preserves its source and qualified authority.
+  preserves its source and qualified authority. Interpret the whole request in
+  context without a mandatory label; preserve exact prior grants and mixed
+  restrictions. Explanatory questions may remain read-only.
 - Run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`, and current validation before any review-record mutation.
 

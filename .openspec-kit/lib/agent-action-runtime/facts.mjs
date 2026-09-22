@@ -34,7 +34,7 @@ const applicabilityHandlers = { always, 'openspec-target': openspecTarget, 'open
 const freshnessHandlers = { 'session-binding': ({ bindingChanged }) => !bindingChanged, 'every-confirmation': () => false, 'head-bound': ({ headChanged }) => !headChanged, invocation: () => false };
 const failureHandlers = Object.fromEntries(['unknown','blocker','unsupported','qualified-absence','conflict'].map((id) => [id, (diagnostic = null) => ({ kind: id, diagnostic })]));
 const provenanceContracts = {
-  'repository.identity': ['git rev-parse --show-toplevel', 'Identifies a repository; it does not establish authority or readiness.'],
+  'repository.identity': ['git rev-parse --show-toplevel', 'Identifies the local filesystem root, not a remote or global repository identity; grants no authority.'],
   'worktree.identity': ['realpath(repository root)', 'Identifies the canonical worktree only.'],
   'git.branch': ['git branch --show-current', 'Branch identity does not activate a phase.'],
   'git.head': ['git rev-parse HEAD', 'Observed HEAD is distinct from the trusted checkpoint.'],

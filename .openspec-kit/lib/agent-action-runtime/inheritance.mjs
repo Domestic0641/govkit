@@ -1,22 +1,17 @@
 import { createHash } from 'node:crypto';
 import { factValueIsFresh } from './facts.mjs';
-import { fenced, resolveInstructionTemplate } from './template.mjs';
+import { fenced, renderFacts, renderRules, resolveInstructionTemplate } from './template.mjs';
 
 function digest(value) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 function stableObservation({ observedAt, ...observation }) { return observation; }
 function same(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
 function failureKind(observation) { return observation?.failureResult?.kind ?? null; }
-function compactFact(observation) { return observation?.failureResult ? { failure: observation.failureResult } : { value: observation?.value ?? null }; }
 function factPairs(priorRecord, observations, selected = []) {
-  return selected.map((definition) => {
-    const previous = priorRecord?.observations?.find((item) => item.definition === definition);
-    const current = observations.find((item) => item.definition === definition);
-    return { definition, previous: compactFact(previous), current: compactFact(current), limitation: current?.limitation ?? previous?.limitation ?? 'No declared limitation available.' };
-  });
-}
-function renderFactPairs(pairs, mappings, anchor) {
-  const selected = mappings.filter((mapping) => mapping.anchor === anchor).map((mapping) => pairs.find((pair) => pair.definition === mapping.id)).filter(Boolean);
-  return selected.length ? selected.map((pair) => `### \`${pair.definition}\`\n\n${fenced({ previous: pair.previous, current: pair.current })}\n\nUse: ${pair.limitation}`).join('\n\n') : '_No applicable selected facts._';
+  const stable = (item) => item ? stableObservation(item) : null;
+  return selected.map((definition) => ({ definition,
+    previous: stable(priorRecord?.observations?.find((item) => item.definition === definition)),
+    current: stable(observations.find((item) => item.definition === definition)),
+  }));
 }
 
 export function observationSetDigest(observations) {
@@ -75,7 +70,7 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
     bindingDigest: bindingDigest(binding), bindingStatus: blockers.includes('session-binding-mismatch') ? 'mismatch' : 'matched',
     qualificationDigest, observationSetDigest: observationSetDigest(observations),
     previousFrame: priorRecord?.frame ?? null,
-    keyFacts: factPairs(priorRecord, observations, instructionContract?.stage1Facts),
+    keyFacts: factPairs(priorRecord, observations, [...new Set([...(instructionContract?.stage1Facts ?? []), ...comparison.deltas.map((item) => item.definition)])]),
     ...comparison,
     inheritanceAvailable: blockers.length === 0,
     blockers,
@@ -86,39 +81,12 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
   return validateInheritanceCheck(check);
 }
 
-function display(value) { return typeof value === 'string' ? value : `\`${JSON.stringify(value)}\``; }
 export function renderInheritanceCheck(check, instructionContract) {
-  if (instructionContract?.templates?.stage1) {
-    const deltas = check.deltas.length ? check.deltas.map((delta) => `### \`${delta.definition}\` — ${delta.kind}\n\n${fenced(Object.fromEntries(Object.entries(delta).filter(([key]) => !['definition','kind'].includes(key))))}`).join('\n\n') : '_No mechanical observation deltas._';
-    return resolveInstructionTemplate(instructionContract.templates.stage1, {
-      'previous-frame': fenced(check.previousFrame),
-      'inheritance-evidence': `${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'target-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'action-evidence')}\n\n${renderFactPairs(check.keyFacts, instructionContract.factMappings, 'authority-context')}`,
-      deltas,
-      'inheritance-guidance': `${instructionContract.procedures?.stage1?.text ?? ''}\n\nEach fact below states its limitation. Facts support applicability, identity, freshness, and contradiction checks; they do not grant permission or decide semantic inheritance.`,
-      'output-contract': `## Exact output\n\nReturn only \`request\`, \`decision\`, and a nonempty \`rationale\`.\n\nRequest: \`${check.compactDigest}\`\n\nNext command: \`${check.decision.command}\``,
-      'technical-appendix': `- Accepted revision: \`${check.acceptedRevision}\`\n- Accepted frame: \`${check.acceptedFrameDigest}\`\n- Binding: ${check.bindingStatus} (\`${check.bindingDigest}\`)\n- Qualification: \`${check.qualificationDigest}\`\n- Observation set: \`${check.observationSetDigest}\`\n- Unchanged: ${check.unchangedCount} (\`${check.unchangedDigest}\`)\n- Request: \`${check.compactDigest}\``,
-    });
-  }
-  const lines = [
-    '# Governed-frame inheritance check', '',
-    `- Accepted revision: \`${check.acceptedRevision}\``,
-    `- Inheritance available: **${check.inheritanceAvailable ? 'yes' : 'no'}**`,
-    `- Binding: ${check.bindingStatus} (\`${check.bindingDigest}\`)`,
-    `- Qualification identity: \`${check.qualificationDigest}\``,
-    `- Changed observations: ${check.deltas.length}`,
-    `- Checked and unchanged: ${check.unchangedCount} (\`${check.unchangedDigest}\`)`,
-    `- Observation set: \`${check.observationSetDigest}\``,
-    `- Compact packet: \`${check.compactDigest}\``, '',
-  ];
-  if (check.blockers.length) lines.push('## Mechanical blockers', '', ...check.blockers.map((item) => `- ${item}`), '');
-  if (check.deltas.length) {
-    lines.push('## Changed observations', '');
-    for (const delta of check.deltas) {
-      lines.push(`### \`${delta.definition}\` — ${delta.kind}`, '');
-      for (const [key, value] of Object.entries(delta)) if (!['definition','kind'].includes(key)) lines.push(`- ${key}: ${display(value)}`);
-      lines.push('');
-    }
-  }
-  lines.push('## Decision', '', check.inheritanceAvailable ? 'Return exactly one decision: `inherit` or `requalify`.' : 'Inheritance is unavailable. Return `requalify` to obtain full Stage 2 instructions.', '', `Next command: \`${check.decision.command}\``);
-  return `${lines.join('\n')}\n`;
+  if (!instructionContract?.procedures?.stage1) throw new Error('instruction-contract-missing');
+  return resolveInstructionTemplate(instructionContract.procedures.stage1, {
+    request: check.compactDigest,
+    'accepted-frame': fenced(check.previousFrame),
+    facts: renderFacts(check.keyFacts.map((pair) => pair.current).filter(Boolean), check.keyFacts.map((pair) => pair.previous).filter(Boolean), instructionContract.presentations, check.keyFacts.map((pair) => pair.definition), check.deltas),
+    rules: renderRules(instructionContract, { referencesOnly: true }),
+  });
 }

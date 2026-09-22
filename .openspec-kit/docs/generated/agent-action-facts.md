@@ -9,14 +9,14 @@ Use this table to understand what the agent can observe. A fact can inform quali
 
 | Fact | Label | Presenter | What it tells the agent | How obtained | When refreshed and included | If unavailable | What it cannot decide |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `repository.identity` | Repository root | `path` | absolute repository-root path string | git rev-parse --show-toplevel | session-binding; always | unknown | Identifies a repository; it does not establish authority or readiness. |
+| `repository.identity` | Repository root | `path` | absolute repository-root path string | git rev-parse --show-toplevel | session-binding; always | unknown | Identifies the local filesystem root, not a remote or global repository identity; grants no authority. |
 | `worktree.identity` | Canonical worktree | `path` | canonical absolute worktree path string | realpath(repository root) | session-binding; always | blocker | Identifies the canonical worktree only. |
 | `git.branch` | Git branch | `branch` | branch-name string or null for detached HEAD | git branch --show-current | every-confirmation; always | unknown | Branch identity does not activate a phase. |
 | `git.head` | Observed commit | `scalar` | 40-character lowercase hexadecimal commit ID | git rev-parse HEAD | every-confirmation; always | blocker | Observed HEAD is distinct from the trusted checkpoint. |
 | `git.changes` | Worktree changes | `git-porcelain` | array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | every-confirmation; always | blocker | Dirt requires semantic attribution; presence alone proves no authority. |
 | `runtime.codex-paseo` | Codex through Paseo adapter | `fields` | status plus nullable Codex-thread and Paseo-agent identifiers | CODEX_THREAD_ID and PASEO_AGENT_ID | every-confirmation; always | unsupported | Environment bindings identify only the supported development adapter. |
 | `session.binding` | Session binding | `binding` | repository/worktree and nullable Codex-thread/Paseo-agent object | current user, repository, worktree, Codex thread, Paseo agent | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
-| `checkpoint.frame` | Committed frame snapshot | `multiline` | qualified absent status or committed UTF-8 snapshot content | git show observed HEAD root governed-frame snapshot | head-bound; always | qualified-absence | File presence associates committed content only; it authenticates no governed event. |
+| `checkpoint.frame` | Historical committed frame snapshot | `multiline` | qualified absent status or committed UTF-8 snapshot content | git show observed HEAD root governed-frame snapshot | head-bound; always | qualified-absence | File presence associates committed content only; it authenticates no governed event. |
 | `openspec.runtime` | OpenSpec runtime | `fields` | structured OpenSpec version and compatibility status | OpenSpec compatibility preflight | invocation; openspec-target | unknown | Runtime identity does not establish plan quality. |
 | `openspec.health` | OpenSpec health | `fields` | structured Doctor health status | OpenSpec Doctor | invocation; openspec-target | blocker | Health does not establish readiness. |
 | `openspec.schema` | OpenSpec schema agreement | `fields` | selected schema identity and source | OpenSpec schema diagnostics | invocation; openspec-target | conflict | Schema identity does not establish plan quality. |
@@ -57,7 +57,7 @@ The fields below connect each owner-visible fact to its implementation and valid
 - Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.freshnessHandler:session-binding`
 - Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.failureHandler:unknown`
 - Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.repository.identity.selector:always`
-- Limitation: Identifies a repository; it does not establish authority or readiness.
+- Limitation: Identifies the local filesystem root, not a remote or global repository identity; grants no authority.
 
 ### `worktree.identity`
 
@@ -169,7 +169,7 @@ The fields below connect each owner-visible fact to its implementation and valid
 
 ### `checkpoint.frame`
 
-- Label: Committed frame snapshot
+- Label: Historical committed frame snapshot
 - Presenter: `multiline`
 - Value contract: qualified absent status or committed UTF-8 snapshot content
 - Supplier: `git`

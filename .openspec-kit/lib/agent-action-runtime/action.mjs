@@ -3,6 +3,7 @@ import { dirname, resolve, relative, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
 import { factValueIsFresh, validateFactDefinition, validateFactValue, supplierImplementations } from './facts.mjs';
+import { factPresenters } from './template.mjs';
 import { actionRegistry as defaultActionRegistry } from './interfaces.mjs';
 
 const SUPPLIERS = new Set(['git','environment','caller','osgk-preflight','openspec','openspec-status','openspec-apply']);
@@ -13,39 +14,22 @@ const APPLICABILITY = new Set(['always','openspec-target','openspec-change']);
 const RULE_APPLICABILITY = new Set(['always','owner-override-triggered','substantial-communication-triggered']);
 const TEMPLATE_ANCHOR = /\{\{([a-z][a-z0-9-]*)\}\}/gu;
 
-function mapping(value, label) {
-  const match = /^([^@]+)@([a-z][a-z0-9-]*)$/u.exec(value);
-  if (!match) throw new Error(`${label}-mapping-invalid`);
-  return { id: match[1], anchor: match[2] };
-}
-
-async function loadTemplates(root, action) {
-  if (!action.stage1Template && !action.stage2Template && !action.anchors) return null;
-  const declared = new Set(action.anchors);
-  if (declared.size !== action.anchors.length) throw new Error('duplicate-template-anchor');
-  const result = {};
-  for (const [stage, path] of [['stage1', action.stage1Template], ['stage2', action.stage2Template]]) {
-    const text = await readFile(await containedFile(root, path), 'utf8');
-    const found = [...text.matchAll(TEMPLATE_ANCHOR)].map((match) => match[1]);
-    if (new Set(found).size !== found.length) throw new Error('duplicate-template-anchor');
-    if (found.some((anchor) => !declared.has(anchor))) throw new Error('unknown-template-anchor');
-    result[stage] = { path, text, anchors: found, sha256: createHash('sha256').update(text).digest('hex') };
-  }
-  const used = new Set([...result.stage1.anchors, ...result.stage2.anchors]);
-  if ([...declared].some((anchor) => !used.has(anchor))) throw new Error('unused-template-anchor');
-  return result;
-}
-
+const STAGE_ANCHORS = {
+  stage1: ['request', 'accepted-frame', 'facts', 'rules'],
+  stage2: ['accepted-frame', 'facts', 'rules', 'completion-marker'],
+};
 async function loadProcedures(root, action) {
-  if (!action.stage1Procedure && !action.stage2Procedure && !action.stage1Order && !action.stage2Order) return null;
-  const allowed = new Set(['procedure','frame','selected-observations','selected-rules','changes','submission']);
+  if (!action.stage1Procedure && !action.stage2Procedure) return null;
   const result = {};
-  for (const [stage, path, order] of [['stage1', action.stage1Procedure, action.stage1Order], ['stage2', action.stage2Procedure, action.stage2Order]]) {
-    if (!path || !Array.isArray(order) || new Set(order).size !== order.length || order.some((unit) => !allowed.has(unit))) throw new Error(`procedure-order-invalid:${stage}`);
-    for (const required of ['procedure','frame','selected-observations','selected-rules','changes','submission']) if (!order.includes(required)) throw new Error(`procedure-unit-missing:${stage}:${required}`);
+  for (const stage of ['stage1', 'stage2']) {
+    const path = action[`${stage}Procedure`];
     const text = await readFile(await containedFile(root, path), 'utf8');
-    if (!text.trim()) throw new Error(`procedure-empty:${stage}`);
-    result[stage] = { path, text, order, sha256: createHash('sha256').update(text).digest('hex') };
+    const anchors = [...text.matchAll(TEMPLATE_ANCHOR)].map((match) => match[1]);
+    if (new Set(anchors).size !== anchors.length) throw new Error('duplicate-template-anchor');
+    if (anchors.some((anchor) => !STAGE_ANCHORS[stage].includes(anchor))) throw new Error('unknown-template-anchor');
+    if (STAGE_ANCHORS[stage].some((anchor) => !anchors.includes(anchor))) throw new Error('missing-template-anchor');
+    if ([...text.matchAll(/^# .+$/gmu)].length !== 1 || JSON.stringify([...text.matchAll(/^## (.+)$/gmu)].map((m) => m[1])) !== JSON.stringify(['Procedure','Facts','Rules'])) throw new Error(`procedure-structure-invalid:${stage}`);
+    result[stage] = { path, text, anchors, sha256: createHash('sha256').update(text).digest('hex') };
   }
   return result;
 }
@@ -116,6 +100,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
     if (!FRESHNESS.has(definition.freshness)) throw new Error(`unsupported-fact-freshness:${definition.id}`);
     if (!FAILURES.has(definition.failure)) throw new Error(`unsupported-fact-failure:${definition.id}`);
     if (!APPLICABILITY.has(definition.applicability)) throw new Error(`unsupported-fact-applicability:${definition.id}`);
+    if (definition.presenter && !Object.hasOwn(factPresenters, definition.presenter)) throw new Error(`unknown-fact-presenter:${definition.id}`);
     validateFactDefinition(definition, options.factRegistry);
   }
   if (catalog.schema !== 'osgk-fact-catalog/v1' || !Array.isArray(catalog.baseSelection) || action.facts.some((fact) => !factIds.has(fact) || (contract.requireBaseSelection && !catalog.baseSelection.includes(fact)))) throw new Error('unknown-or-inapplicable-fact');
@@ -133,19 +118,15 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
     canonicalRules.push({ id: id2, path: rule.path, anchor: rule.anchor, endAnchor: rule.endAnchor, applicability: rule.applicability, sha256: createHash('sha256').update(text).digest('hex'), text });
   }
   contract.validateRules?.(canonicalRules);
-  const templates = await loadTemplates(root, action);
   const procedures = await loadProcedures(root, action);
-  const factMappings = (action.factMappings ?? []).map((value) => mapping(value, 'fact'));
-  const ruleMappings = (action.ruleMappings ?? []).map((value) => mapping(value, 'rule'));
-  if (!templates) return { action, catalog, canonicalRules, source: await realpath(path) };
-  if (new Set(action.factMappings).size !== action.factMappings.length || factMappings.some(({ id, anchor }) => !factIds.has(id) || !action.anchors.includes(anchor))) throw new Error('fact-mapping-invalid');
-  if (new Set(action.ruleMappings).size !== action.ruleMappings.length || ruleMappings.some(({ id, anchor }) => !action.rules.includes(id) || !action.anchors.includes(anchor))) throw new Error('rule-mapping-invalid');
-  if (new Set(action.automaticConditions).size !== action.automaticConditions.length || action.automaticConditions.some((condition) => !contract.automaticConditions.includes(condition))) throw new Error('automatic-condition-invalid');
-  if (new Set(action.stage1Facts).size !== action.stage1Facts.length || action.stage1Facts.some((id) => !factIds.has(id) || !factMappings.some((mapping2) => mapping2.id === id))) throw new Error('stage-one-fact-selection-invalid');
-  return { action, catalog, canonicalRules, templates, procedures, factMappings, ruleMappings, source: await realpath(path) };
+  if (procedures) {
+    if (new Set(action.automaticConditions).size !== action.automaticConditions.length || action.automaticConditions.some((condition) => !contract.automaticConditions.includes(condition))) throw new Error('automatic-condition-invalid');
+    if (new Set(action.stage1Facts).size !== action.stage1Facts.length || action.stage1Facts.some((id) => !factIds.has(id))) throw new Error('stage-one-fact-selection-invalid');
+  }
+  return { action, catalog, canonicalRules, procedures, source: await realpath(path) };
 }
 
-export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], actionId = 'governance.confirm-frame', actionRegistry, factRegistry }) {
+export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], actionId = 'governance.confirm-frame', actionRegistry, factRegistry, ruleApplicability = {} }) {
   const loaded = await loadAction(root, actionId, { actionRegistry, factRegistry });
   const selectedFacts = [...loaded.action.facts, ...targetFacts];
   if (!Array.isArray(observations) || JSON.stringify(observations.map(({ definition }) => definition)) !== JSON.stringify(selectedFacts)) throw new Error('observation-selection-mismatch');
@@ -163,14 +144,21 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   if (!contract) throw new Error('unknown-action');
   const contractSchemas = await localSchemaClosure(root, contract.schemaPaths);
   const boundSubmission = contract.buildSubmission(loaded.action, contractSchemas);
-  const values = { procedure: loaded.action.procedure, action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': loaded.canonicalRules, submission: boundSubmission };
-  const order = loaded.action.contextOrder;
+  const applicability = Object.fromEntries(loaded.canonicalRules.map((rule) => {
+    const state = rule.applicability === 'always' ? 'applicable' : ruleApplicability[rule.applicability] ?? 'unknown';
+    if (!['applicable','inapplicable','unknown'].includes(state)) throw new Error('rule-applicability-invalid');
+    return [rule.id, state];
+  }));
+  const selectedRules = loaded.canonicalRules.filter((rule) => applicability[rule.id] === 'applicable');
+  const conditionalRules = loaded.canonicalRules.filter((rule) => applicability[rule.id] === 'unknown');
+  const values = { procedure: loaded.action.procedure, action: loaded.action, 'prior-record': priorRecord, observations, 'canonical-rules': selectedRules, submission: boundSubmission };
+  const order = loaded.action.contextOrder ?? ['action','prior-record','observations','canonical-rules','submission'];
   const sections = order.map((id) => ({ id, value: values[id] }));
-  const templateIdentity = Object.fromEntries(Object.entries(loaded.templates ?? {}).map(([stage, value]) => [stage, { path: value.path, sha256: value.sha256 }]));
-  const procedureIdentity = Object.fromEntries(Object.entries(loaded.procedures ?? {}).map(([stage, value]) => [stage, { path: value.path, order: value.order, sha256: value.sha256 }]));
+  const procedureIdentity = Object.fromEntries(Object.entries(loaded.procedures ?? {}).map(([stage, value]) => [stage, { path: value.path, sha256: value.sha256 }]));
   const presentations = Object.fromEntries(loaded.catalog.facts.map(({ id: fact, label, presenter, limitation }) => [fact, { label: label ?? fact, presenter: presenter ?? 'fields', limitation }]));
-  const instructionContract = loaded.templates ? { templates: loaded.templates, procedures: loaded.procedures, presentations, factMappings: loaded.factMappings, ruleMappings: loaded.ruleMappings, automaticConditions: loaded.action.automaticConditions, stage1Facts: loaded.action.stage1Facts } : null;
-  const digestInput = { action: loaded.action, templates: templateIdentity, procedures: procedureIdentity, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation), canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
-  const qualificationInput = { action: loaded.action, templates: templateIdentity, procedures: procedureIdentity, presentations, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
+  const instructionContract = loaded.procedures ? { procedures: loaded.procedures, presentations, rules: selectedRules, conditionalRules, applicability, automaticConditions: loaded.action.automaticConditions, stage1Facts: loaded.action.stage1Facts } : null;
+  const presentationSource = createHash('sha256').update(await readFile(await containedFile(root, '.openspec-kit/lib/agent-action-runtime/template.mjs'))).digest('hex');
+  const qualificationInput = { presentationSource, action: loaded.action, procedures: procedureIdentity, presentations, applicability, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
+  const digestInput = { ...qualificationInput, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
   return { schema: contract.contextSchema, action: loaded.action.id, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
 }

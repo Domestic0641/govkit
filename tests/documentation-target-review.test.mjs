@@ -40,12 +40,9 @@ test('Documentation links and generated locators resolve to the canonical owner'
   assert.match(catalog, /## Maintainer details/);
 });
 
-test('agent-action guide explains the complete packet, schema, and state boundaries', async () => {
-  const guide = await read('.openspec-kit/docs/agent-action-runtime.md');
-  for (const section of ['current governed frame', 'workspace and checkpoint', 'changes since confirmation', 'reconciliation', 'submission', 'diagnostic details']) assert.match(guide, new RegExp(section.replaceAll(' ', '\\s+'), 'iu'));
-  assert.match(guide, /opaque request reference/u);
-  assert.doesNotMatch(guide, /--expected-revision|"sourceRevision"|"contextDigest"/u);
-  for (const boundary of ['`authority`', 'compatibility', 'result', 'frame', 'judgment', 'observations', 'record', 'session status']) assert.match(guide, new RegExp(boundary, 'u'));
-  for (const distinction of ['observed HEAD', 'trustedCheckpoint', 'prior record', 'currentAction', 'controlReturnReason']) assert.match(guide, new RegExp(distinction, 'u'));
-  assert.doesNotMatch(guide, /confirmFrameAudit|OSGK_CONFIRM_FRAME_AUDIT|governanceSafety/);
+test('instruction authoring aid is linked from its canonical documentation owner', async () => {
+  const owner = await read('.openspec-kit/standards/documentation.md');
+  assert.ok(owner.includes('(../templates/agent-instruction.md)'));
+  const aid = await read('.openspec-kit/templates/agent-instruction.md');
+  assert.deepEqual([...aid.matchAll(/^## (.+)$/gm)].map((match) => match[1]), ['Procedure','Facts','Rules']);
 });

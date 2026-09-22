@@ -7,9 +7,11 @@ The [frame standard](.openspec-kit/standards/governed-frame.md) owns the exact
 three-section model; the [routing standard](.openspec-kit/standards/governed-routing.md)
 owns contextual continuation, requalification, and receiving-action entry.
 
-- Classify input as Question, Feedback, or Direction. Questions are read-only;
-  Feedback requests assessment; Direction still requires qualified scope,
-  permission, and safety.
+- Interpret the whole request in its lifecycle and authority context; no
+  message label is required. Questions and feedback grant no new permission.
+  Eligible reviewed-plan or delivery input enters its owning Review Stage 2;
+  exact prior authority may still cover a correction. Preserve mixed requests,
+  conditions, pauses, and revocations; direction bypasses no retained gate.
 - Classify action before frame discovery.
   BUILD/CHANGE alters source, architecture, governed behavior, defining
   configuration, specifications, workflows, policy, or deployment contracts

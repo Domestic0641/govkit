@@ -8,8 +8,9 @@ claim.
 
 ## Owner and agent journey
 
-Questions, feedback, and accepted operations that request no development action
-stay outside this mechanism. For BUILD/CHANGE, the agent:
+Simple explanations and pure accepted operations need no development submission.
+Interpret mixed requests and authority changes together; reviewed-plan or delivery
+feedback enters its owning Review Stage 2 without granting new permission. For BUILD/CHANGE, the agent:
 
 1. retrieves a compact Stage 1 inheritance check;
 2. compares the newest owner message with the complete previous frame, its
@@ -28,13 +29,15 @@ Retrieve with the applicable target so target-dependent facts are selected:
 osgk governance.confirm-frame retrieve --change <change-name>
 ```
 
-With an accepted baseline, retrieval returns native Markdown organized around
-the inheritance decision. It shows the complete previous frame; only the key
-prior/current facts mapped by the action; changed observations; each fact's
-limitation; the semantic comparison procedure; and the exact output contract.
-Integrity digests remain in a technical section. It omits full Governance,
-schemas, raw supplier material, the complete accepted record, and Stage 2
-instructions. Use `--json` for the equivalent typed result.
+Both stages have one title and Procedure, Facts, Rules. The procedure owns the
+judgment, submission, recovery, and handoff. Facts shows the exact accepted
+candidate once, with selected evidence: equal values appear once and changed
+values appear as before/after. A committed snapshot is labelled historical and
+never substituted for the accepted candidate. Fact presenters preserve readable
+multiline content, typed failures, source limitations, and Git status columns.
+Stage 1 references the shared rules; Stage 2 includes applicable rule bodies.
+`--json` returns the structured result; integrity data stays outside ordinary
+instruction reading.
 
 Before Stage 1 is rendered, the action checks a closed list of categorical
 conditions: missing or unusable accepted state, an unverifiable observation
@@ -72,17 +75,31 @@ Stage 2 returns an opaque request reference and a private Markdown path. Read
 that file completely. The runtime binds the reference to the stage, action,
 source revision, session, observations, rules, procedures, presentation,
 schemas, and preserved body; the judgment does not retranscribe them. Its
-agent-facing order is procedure, current governed frame, workspace and
-checkpoint, changes since confirmation, reconciliation, submission, and
-diagnostic details. Selected facts and canonical rules appear where they are
-first used; every canonical rule body appears exactly once. Fenced JSON is
-reserved for exact structured values and progressive technical verification.
-Submission resolves and verifies the issued request again.
+ordinary instruction uses the same Procedure / Facts / Rules structure.
+Each stage is authored only in its `procedures/confirm-frame-stage-N.md` file.
+The private `.md` view contains that instruction; the corresponding `.packet`
+contains the body and complete diagnostic context, including schemas and raw
+records. Retrieval returns both paths, the instruction byte count and hash,
+and the opaque request. Submission verifies both files before accepting meaning.
+To inspect the bound technical context, use:
+
+```sh
+osgk governance.confirm-frame inspect --request <request> --json
+```
+
+Conditional rules use `--owner-override applicable|inapplicable|unknown` and
+`--substantial-communication applicable|inapplicable|unknown`. Use the same
+options on retrieval, decision, and submission. These are agent-supplied
+applicability judgments, never permission grants. Unknown is the default:
+the instruction names the condition and source and requires consultation before
+reliance. Known-inapplicable bodies are omitted; applicable bodies appear once.
+Changing applicability invalidates an outstanding request. The CLI does not
+classify the owner message. Ordinary frame/routing rules always apply.
 
 The CLI supplies mechanical facts and canonical instruction text. The agent
 alone judges semantic meaning. `retain` requires a current applicability
 reason; `replace` supplies the complete section; `unresolved` supplies the
-reason and exact owner decision. Consequential unresolved meaning prevents
+reason and exact missing evidence or owner decision. Consequential unresolved meaning prevents
 admission.
 
 Keep the same target on Stage 2 submission:
@@ -177,11 +194,11 @@ dependency language, executable YAML, dynamic loader, or generic cache.
 The runtime has finite registries for actions, rules, facts, structured input
 and output, and action-declared governed records. An action contract owns its
 schemas, effects, failure route, semantic validators, renderer, packet marker,
-optional safety fallback, two inert Markdown templates, finite anchor set,
-fact/rule placement, and categorical Stage 2 conditions. Templates support no
-expressions, loops, executable Markdown, or arbitrary conditionals. Unknown,
-duplicate, missing, or unresolved anchors and unsupported mappings fail closed.
-The fully resolved template bytes participate in packet identity. An
+optional safety fallback, two Markdown procedure sources, finite insertion
+points, selected facts/rules, and categorical Stage 2 conditions. Markdown owns
+visible order; YAML contains no competing procedure or order arrays. Unknown,
+duplicate, missing, or unresolved insertion points fail closed. The complete
+source and presentation identities participate in request binding. An
 unregistered action cannot dispatch. A fact declaration without a matching
 implementation fails startup. YAML supplies no shell, expressions, or dynamic
 imports.
@@ -191,7 +208,9 @@ imports.
 Session records live in one current-user OSGK directory below the temporary
 runtime location, partitioned by user, repository, canonical worktree, Codex
 thread, and Paseo agent. They contain structured frame, observations, result,
-compatibility, and session status—never raw prompts or transcripts. The runtime
+compatibility, session status, and an exact-submission digest—never raw prompts
+or transcripts. A changed rationale, decision, or section payload is not an
+exact retry. Old records without that digest require fresh qualification. The runtime
 rejects unsafe links and object types, serializes updates with compare-and-swap,
 and writes atomically.
 
@@ -224,3 +243,14 @@ The complete chronological Human Acceptance surface is the active change's
 Client-observed, and Owner acceptance: pending evidence. Formal acceptance,
 restoration of ordinary confirmation use, completion, and production readiness
 remain separate owner-controlled decisions.
+
+## Authoring and reconsideration
+
+Use the [documentation requirements](../standards/documentation.md#write-agent-instructions-around-decisions)
+and [small authoring aid](../templates/agent-instruction.md) when maintaining an
+instruction or migrating another wrapper. Static skills name required inputs
+and sources; generated instructions supply observations. This does not authorize
+other wrapper migrations. Reconsider this experiment if agents repeatedly omit
+required retrieval/display, isolation fails, or a supported native host route
+can provide the same contract with materially less burden. Do not silently add
+hooks or another state store.

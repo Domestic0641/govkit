@@ -1,5 +1,16 @@
 # Delivery findings
 
+## INSTRUCTION-22 and CR21-01 delivery return — 2026-09-22
+
+The current owner Execute request authorized Tasks 22.1–22.8 and the separate
+within-plan CR21-01 repair. The instruction correction is implemented; a digest
+of the accepted semantic payload now rejects changed Stage 1 decision/rationale
+replay, returns the correct public request digest, and also protects Stage 2
+rationale replay. Focused real CLI tests and the generated journey confirm the
+repair. These findings return to originating Change Review; earlier evidence
+and dispositions below remain historical. C29 is unproved and HA1–HA3 pending.
+
+
 ## Feedback Item INSTRUCTION-22 — approved instruction correction
 
 **Source and authority:** the owner approved the correction with: “Approve the

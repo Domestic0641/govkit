@@ -2,7 +2,7 @@ import { validateCompatibility, validateFrame, validateObservation, validateResu
 
 function line(label, value) { return `- **${label}:** ${value}`; }
 function action(frame) { return `${frame.currentAction.id} (${frame.currentAction.status})`; }
-function authority(frame) { return `${frame.authority.authorizedEffect}; scope entries: ${frame.authority.scope.length}`; }
+function authority(frame) { return `${frame.authority.authorizedEffect}; ${frame.authority.scope.length ? frame.authority.scope.join("; ") : "no permitted scope"}`; }
 function sequence(frame) {
   return frame.authority.authorizedSequence.length ? frame.authority.authorizedSequence.map((item) => {
     const details = Object.entries(item).filter(([key]) => key !== 'action').map(([key, value]) => `${key}=${typeof value === 'string' ? value : JSON.stringify(value)}`);

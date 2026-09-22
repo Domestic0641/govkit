@@ -9,7 +9,7 @@ workflows; linked standards own shared quality and operations.
 The [governed-frame standard](standards/governed-frame.md) owns the exact
 three-section semantic model, field assignment, evidence boundary, and
 compatibility projections. The [governed-routing standard](standards/governed-routing.md)
-owns contextual input classification, same-action continuation, successor
+owns contextual input interpretation, same-action continuation, successor
 entry, and full requalification. The rules below retain Governance entry,
 local consequences, stops, and handoffs.
 
@@ -18,20 +18,11 @@ position, and the agent's authority. Keep it visible and reconstructable from
 durable records. Do not create hidden session state, a controller, or a
 lifecycle database.
 
-The governed frame contains only these semantic fields:
-
-- **Target:** Exact objective, OpenSpec change, documentation surface, or
-  prompt-driven subject, plus its optional qualified roadmap relationship. The
-  owner message proposes it; the selected artifact or action skill verifies it.
-- **Authority:** Current permission: read-only assessment, bounded mutation,
-  exact correction, or exact sequence. Authority is the sole owner of current
-  permission and prospective or pre-authorized sequences, including retained
-  gates, conditions, required returns, stops, exclusions, pauses, revocations,
-  and provenance. Use current Direction and durable approval or decision records.
-Mechanical observations, compatibility projections, session status, history,
-and generic validity data stay outside the frame. Approved scope comes from
-authority. Current observations and packet identity support applicability but
-never become another semantic owner.
+The [frame standard](standards/governed-frame.md) defines the three semantic
+sections—target, current action, and authority—and their assignment, evidence,
+absence, and continued-applicability rules. Authority alone owns permission
+and prospective sequences. Consult that source directly when the confirmation
+mechanism is under development.
 
 The live session record separately owns outstanding owner decisions, current
 blockers, the recommended next action, and the control-return reason. If one of
@@ -60,7 +51,7 @@ or mutate from that field.
 ## Establish the frame once and process later messages within it
 
 Complete the procedure below for the first message about a target or when a
-requalification trigger occurs. For a related later message, classify it,
+requalification trigger occurs. For a related later message, interpret it in context,
 preserve every reliable frame field, and perform only the qualification,
 authority, action, or stop steps it requires.
 
@@ -85,8 +76,8 @@ candidate action. Resume ordinary confirmation only after reviewed delivery,
 applicable Human Acceptance, and an explicit scoped owner decision. This rule
 adds no persistent mode, restoration configuration, controller, or registry.
 
-On the supported Codex-through-Paseo development path, first classify the
-newest input. An ordinary accepted operation or no-action Question/Feedback
+On the supported Codex-through-Paseo development path, first interpret the
+whole newest input. An ordinary accepted operation or no-action explanation
 continues read-only under its own contract without development-frame retrieval
 or submission. For BUILD/CHANGE, and only when the full-Governance exception
 above does not apply, the agent invokes `osgk governance.confirm-frame
@@ -118,19 +109,13 @@ Identify the message's operative meaning, apparent target, and focus before
 comparing it with an existing frame. The target remains provisional until
 relevant evidence or the requested skill verifies it.
 
-Interpret input by what it asks for:
-
-- **Question:** asks for explanation, inspection, analysis, or status. It is
-  read-only unless the same message also contains clear Direction.
-- **Feedback:** supplies an observation, concern, suggestion, possible defect,
-  or alternative. It requests assessment and grants no mutation authority.
-- **Direction:** states a desired result, chosen option, correction, approval,
-  or requested action. It may authorize mutation only after materiality,
-  consequence, scope, permission, and safety checks cover the exact result.
-
-Approval, Decision, Phase request, Correction, and Sequence are Direction
-subtypes. None bypasses qualification or grants authority beyond its exact
-target, result, and effects.
+Use the [contextual routing rule](standards/governed-routing.md) to interpret
+the request, lifecycle context, and permission effects together. Do not require
+a Question/Feedback/Direction label or a second classification pass. A message
+may combine an explanation request, feedback, direction, and restrictions.
+Questions and feedback grant no new mutation authority; exact prior authority
+may remain applicable after the owning review dispositions a correction.
+Direction authorizes only its qualified result and bypasses no retained gate.
 
 Before looking for or reconstructing a governed frame, the agent classifies
 any requested action as BUILD/CHANGE or OPERATE; the user need only state the
@@ -146,14 +131,12 @@ authority, safety, and external-effect rules. The classification grants no
 permission. If the operation cannot complete without changing its contract,
 reclassify it as BUILD/CHANGE before mutation.
 
-When a Question or Feedback proposes no action, do not force it into either
-class. Continue read-only handling against the relevant governed frame when
-one applies.
-
-For example, “Could Package X simplify this?” is Feedback unless it clearly
-directs adoption. “Replace the approved mechanism with Package X” is
-Direction, but its plan and delivery effects must be reconciled before
-mutation.
+A simple explanation can remain read-only in its current context. Eligible
+feedback or direction about a reviewed plan or completed delivery enters the
+owning Review Stage 2 for disposition. Preserve its source and exact authority;
+do not turn feedback into approval or require another approval for an already
+qualified correction. When no action is proposed, do not force a BUILD/CHANGE
+or OPERATE choice.
 
 ### 2. Find the current visible frame
 

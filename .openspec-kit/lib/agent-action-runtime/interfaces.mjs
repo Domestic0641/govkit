@@ -26,9 +26,9 @@ export const frameActionContract = Object.freeze({
     '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json',
     '.openspec-kit/config/agent-actions/schemas/judgment.schema.json',
   ],
-  definitionKeys: ['schema','id','purpose','safetyFallback','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','stage1Template','stage2Template','stage1Procedure','stage2Procedure','stage1Order','stage2Order','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
-  listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','stage1Order','stage2Order','anchors','factMappings','ruleMappings','automaticConditions','stage1Facts','procedure','frameSections','decisionModes'],
-  buildSubmission: (action, schemas) => ({ interface: 'one structured BUILD/CHANGE judgment on standard input or one file; ordinary operations and no-action input exit before retrieval', classification: ['build-change'], sections: action.frameSections, decisions: action.decisionModes, schemas }),
+  definitionKeys: ['schema','id','purpose','safetyFallback','inputSchema','resultSchema','consumer','facts','rules','permittedEffects','failureRoute','stage1Procedure','stage2Procedure','automaticConditions','stage1Facts','frameSections','decisionModes'],
+  listDefinitionKeys: ['facts','rules','permittedEffects','automaticConditions','stage1Facts','frameSections','decisionModes'],
+  buildSubmission: (action, schemas) => ({ interface: 'Submit one section judgment, or an OPERATE outcome without sections, using the issued request reference', classification: ['build-change'], sections: action.frameSections, decisions: action.decisionModes, schemas }),
   validateRules: (rules) => {
     const required = new Map([
       ['governance.frame-definition', ['# Governed frame','## Target','## Current action','## Authority','## Qualified absence, evidence, and projections','## Assignment and review']],
@@ -102,7 +102,9 @@ export function writeCliSuccess(value, stream = process.stdout) { stream.write(`
 export function writeCliFailure(error, stream = process.stderr) { stream.write(`${JSON.stringify({ status: 'failed', code: error.code ?? error.message })}\n`); }
 export function renderAgentCliResult(value) {
   if (value.renderedAgent) return value.renderedAgent;
-  if (value.stage === 2 && value.delivery) return `# Governed-frame Stage 2 required\n\nReason: ${value.reason}\n\nRead the complete Markdown instructions at:\n\n\`${value.delivery.path}\`\n\n- Bytes: ${value.delivery.bytes}\n- SHA-256: \`${value.delivery.sha256}\`\n- Accepted revision: ${value.session.revision}\n\nAfter reading the file, submit the section judgment with \`osgk governance.confirm-frame submit\`.\n`;
+  if (value.schema === 'osgk-frame-confirmation-submission/v1' && value.rendered) return `${value.rendered}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? value.permittedContinuation}\n`;
+  if (value.historical && value.renderedHistorical) return `Historical recovery — fresh qualification required.\n\n${value.renderedHistorical}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? ''}\n`;
+  if (value.stage === 2 && value.delivery) return `# Governed-frame Stage 2 required\n\nReason: ${value.reason}\n\nRead the complete Markdown instructions at:\n\n\`${value.delivery.path}\`\n\n- Request: \`${value.delivery.request}\`\n- Diagnostics: \`${value.delivery.diagnosticPath}\`\n- Bytes: ${value.delivery.bytes}\n- SHA-256: \`${value.delivery.sha256}\`\n- Accepted revision: ${value.session.revision}\n\nAfter reading the file, submit the section judgment with \`osgk governance.confirm-frame submit\`.\n`;
   if (value.schema === 'osgk-frame-inheritance-result/v1') return `${value.rendered}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? 'Exact retry returned the existing accepted revision.'}\n`;
   return `${JSON.stringify(value, null, 2)}\n`;
 }

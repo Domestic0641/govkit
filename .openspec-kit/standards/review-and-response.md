@@ -386,8 +386,9 @@ recommendation, owner choice, authority decision, and route.
 Preserve each material item under its original source. Use `Feedback Item
 <number>` for supplied human input and `Review Finding <number>` for an
 additional Stage 1 defect. Record source, target/checkpoint, claim, affected
-surface, evidence, confidence or limitation, suggested remedy, and whether
-human input is Feedback or already-qualified Direction. Do not manufacture a
+surface, evidence, confidence or limitation, suggested remedy, and the exact
+permission the input supplies or preserves. Interpret mixed input in context;
+no mandatory message label is needed. Do not manufacture a
 Stage 1 finding merely to carry human input into Stage 2.
 
 ## Stage 2 — assess, decide, and route

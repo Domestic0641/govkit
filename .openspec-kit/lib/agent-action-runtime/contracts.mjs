@@ -194,7 +194,7 @@ export function validateResult(result) {
 
 export function validateRecord(record) {
   object(record, 'record-invalid');
-  keys(record, ['schema','revision','binding','frame','compatibility','observations','semanticResult','sessionStatus'], 'record-invalid', ['qualificationDigest']);
+  keys(record, ['schema','revision','binding','frame','compatibility','observations','semanticResult','sessionStatus'], 'record-invalid', ['qualificationDigest','submissionDigest']);
   if (record.schema !== RECORD || !Number.isInteger(record.revision) || record.revision < 1) fail('record-invalid');
   validateFrame(record.frame); validateResult(record.semanticResult);
   if (record.semanticResult.sourceRevision !== record.revision - 1) fail('record-source-revision-contradiction');
@@ -202,6 +202,7 @@ export function validateRecord(record) {
   validateBinding(record.binding); validateCompatibility(record.compatibility, record.frame); validateSessionStatus(record.sessionStatus);
   if (!Array.isArray(record.observations)) fail('observations-invalid');
   record.observations.forEach(validateObservation);
+  if ('submissionDigest' in record && !/^[a-f0-9]{64}$/u.test(record.submissionDigest)) fail('record-invalid');
   if ('qualificationDigest' in record && !/^[a-f0-9]{64}$/u.test(record.qualificationDigest)) fail('record-invalid');
   return record;
 }

@@ -19,7 +19,7 @@ import { atomicPrivateWrite, privateDirectory, privateFile } from '../.openspec-
 import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, readStructuredInput } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
 import { verifyCommittedGovernedRecord, writeGovernedRecord } from '../.openspec-kit/lib/agent-action-runtime/records.mjs';
 import { buildInheritanceCheck, compareObservationBaseline, renderInheritanceCheck, validateInheritanceDecision } from '../.openspec-kit/lib/agent-action-runtime/inheritance.mjs';
-import { resolveInstructionTemplate } from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
+import { observationText, renderFacts, factPresenters, resolveInstructionTemplate } from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -35,7 +35,7 @@ const frame = (target = 'confirm-governed-frame') => ({
 const result = (outcome = 'requalified') => ({ schema: 'osgk-frame-confirmation-result/v1', outcome, source: 'agent', sourceRevision: 0, contextDigest: 'b'.repeat(64), resultingFrame: frame(), contradictions: [] });
 const observation = (definition, value) => ({ schema: 'osgk-observation/v1', definition, definitionDigest: 'd'.repeat(64), value, supplier: 'test', source: 'fixture', freshness: 'invocation', failure: 'unknown', applicability: 'always', observedAt: '2026-09-13T00:00:00.000Z', dependencies: {}, limitation: 'fixture only' });
 const observations = [observation('git.branch', 'change/example'), observation('git.head', 'a'.repeat(40)), observation('git.changes', [])];
-async function deliveredContext(retrieval) { const text = await readFile(retrieval.delivery.path, 'utf8'); const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text); return match ? JSON.parse(match[1]) : JSON.parse(text.slice(0, text.lastIndexOf('\nOSGK_CONFIRM_FRAME_PACKET_COMPLETE'))); }
+async function deliveredContext(retrieval) { const text = await readFile(retrieval.delivery.diagnosticPath ?? retrieval.delivery.path, 'utf8'); const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text); return match ? JSON.parse(match[1]) : JSON.parse(text.slice(0, text.lastIndexOf('\nOSGK_CONFIRM_FRAME_PACKET_COMPLETE'))); }
 function sectionDecisions(next, prior = false) { return ['target','currentAction','authority'].map((section) => prior ? { section, decision: 'retain', rationale: `${section} remains applicable to the current input.` } : { section, decision: 'replace', value: next[section] }); }
 function requestReference(retrieval) { return retrieval.delivery.request; }
 function receiveSuccessor({ predecessor, target, checkpoint, route, gate, effect, explicitReturn = false }) {
@@ -164,10 +164,10 @@ test('owner-readable action resolves exact full Governance context and explicit 
   assert.match(loaded.canonicalRules[3].text, /Clear communication/);
   assert.deepEqual(loaded.canonicalRules.map(({ applicability }) => applicability), ['always','always','owner-override-triggered','substantial-communication-triggered']);
   const context = await assembleContext({ root: resolve('.'), observations: await observeFrameFacts(resolve('.')), priorRecord: null });
-  assert.equal(context.complete, true); assert.deepEqual(context.sections.find(({ id }) => id === 'canonical-rules').value, loaded.canonicalRules);
-  const independentPacketOrder = ['procedure','action','prior-record','observations','canonical-rules','submission'];
-  assert.deepEqual(loaded.action.contextOrder, independentPacketOrder); assert.deepEqual(context.order, independentPacketOrder);
-  for (const duty of ['Stage 2 retrieval has already occurred', 'recover the accepted revision', 'Render the returned header']) assert.ok(loaded.action.procedure.some((line) => line.includes(duty)), duty);
+  assert.equal(context.complete, true); assert.deepEqual(context.sections.find(({ id }) => id === 'canonical-rules').value, loaded.canonicalRules.filter((rule) => rule.applicability === 'always'));
+  const independentPacketOrder = ['action','prior-record','observations','canonical-rules','submission'];
+  assert.equal(loaded.action.contextOrder, undefined); assert.deepEqual(context.order, independentPacketOrder);
+  assert.equal(loaded.action.procedure, undefined);
   assert.equal((await import('node:crypto')).createHash('sha256').update(loaded.canonicalRules[0].text).digest('hex'), loaded.canonicalRules[0].sha256);
 });
 
@@ -191,11 +191,11 @@ test('context identity changes when procedure or schema semantics change', async
   await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
   const completeObservations = await observeFrameFacts(resolve('.'));
   const baseline = await assembleContext({ root, observations: completeObservations, priorRecord: null });
-  const actionPath = join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml');
-  await writeFile(actionPath, (await readFile(actionPath, 'utf8')).replace('Interpret the newest owner message', 'Interpret the current owner message'));
+  const actionPath = join(root, '.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md');
+  await writeFile(actionPath, (await readFile(actionPath, 'utf8')).replace('Interpret the whole newest owner message', 'Interpret the whole current owner message'));
   const changedAction = await assembleContext({ root, observations: completeObservations, priorRecord: null });
   assert.notEqual(changedAction.contextDigest, baseline.contextDigest);
-  await writeFile(actionPath, await readFile('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'));
+  await writeFile(actionPath, await readFile('.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md'));
   const schemaPath = join(root, '.openspec-kit/config/agent-actions/schemas/judgment.schema.json');
   const schema = JSON.parse(await readFile(schemaPath, 'utf8')); schema.description = 'semantic revision'; await writeFile(schemaPath, JSON.stringify(schema));
   const changedSchema = await assembleContext({ root, observations: completeObservations, priorRecord: null });
@@ -498,14 +498,6 @@ test('snapshot replacement accepts collaborative project modes and preserves bou
   await rm(tempPath); await symlink(outside, tempPath); await assert.rejects(writeSnapshot(project, snapshot), /EEXIST/); assert.equal(await readlink(tempPath), outside); assert.equal(await readFile(outside, 'utf8'), 'outside');
 });
 
-test('canonical Governance describes one authority sequence owner and a separate session status', async () => {
-  const governance = await readFile('.openspec-kit/GOVERNANCE.md', 'utf8');
-  assert.match(governance, /Authority is the sole owner/);
-  assert.match(governance, /live session record separately owns outstanding owner decisions/);
-  assert.doesNotMatch(governance.slice(governance.indexOf('The governed frame contains'), governance.indexOf('Roadmaps, OpenSpec')), /\*\*Authorized sequence:\*\*/);
-  const canonical = frame(); assert.equal(validateFrame(canonical), canonical);
-});
-
 test('session adapter isolates identities, enforces CAS and permissions, recovers missing state, and preserves prior state', async () => {
   const base = await temporary('osgk-runtime-'); const env = { XDG_RUNTIME_DIR: base };
   const binding = { user: '1001', repository: '/repo', worktree: '/repo/wt', codexThread: 'thread-a', paseoAgent: 'agent-a' };
@@ -637,6 +629,12 @@ test('Stage 2 OPERATE uses only the issued request and never revises development
     await writeFile(input, JSON.stringify({ request: requestReference(retrieval), outcome: 'operate', rationale: 'The newest request uses an accepted operation and changes no development contract.' }));
     const before = await runConfirmFrame(['submit','--judgment',input], resolve('.')); assert.equal(before.developmentStateChanged, false); assert.equal(before.frameRevision, 0);
     assert.equal((await runConfirmFrame(['submit','--judgment',input], resolve('.'))).frameRevision, 0);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',input,'--owner-override','applicable'], resolve('.')), /confirmation-context-changed/);
+    const body = await readFile(retrieval.delivery.path, 'utf8');
+    await writeFile(retrieval.delivery.path, `${body}tampered`);
+    await assert.rejects(runConfirmFrame(['submit','--judgment',input], resolve('.')), /request-integrity-mismatch/);
+    await writeFile(retrieval.delivery.path, body);
+
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
 
@@ -678,6 +676,9 @@ test('public exact replay preserves an accepted nonzero predecessor revision', a
     const second = { outcome: 'inherited', classification: 'build-change', request: requestReference(secondRetrieval), sections: sectionDecisions(frame(), true), rationale: 'Every section remains applicable.', compatibility: compatibility(), sessionStatus: status };
     await writeFile(path, JSON.stringify(second)); const accepted = await runConfirmFrame(['submit','--judgment',path], resolve('.')); assert.equal(accepted.acceptedRevision, 2);
     const replay = await runConfirmFrame(['submit','--judgment',path], resolve('.')); assert.equal(replay.update.status, 'exact-retry'); assert.equal(replay.acceptedRevision, 2);
+    await writeFile(path, JSON.stringify({ ...second, rationale: 'Different rationale for the same frame.' }));
+    await assert.rejects(runConfirmFrame(['submit','--judgment',path], resolve('.')), /confirmation-source-revision-mismatch/);
+
     assert.equal((await runConfirmFrame(['recover','--revision','2'], resolve('.'))).acceptedRevision, 2);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
@@ -807,6 +808,13 @@ test('compact Stage 1 inherits without loading Stage 2 and stale decisions prese
     const inherited = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.')); assert.equal(inherited.acceptedRevision, 2); assert.equal(inherited.decision, 'inherit');
     const retry = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.'));
     assert.equal(retry.update.status, 'exact-retry'); assert.equal(retry.historical, true); assert.match(retry.presentReliance, /Fresh Stage 1 retrieval/);
+    assert.equal(retry.recordDigest, decision.request);
+    for (const changed of [{ ...decision, decision: 'operate' }, { ...decision, decision: 'requalify' }, { ...decision, rationale: 'Changed rationale' }]) {
+      await writeFile(decisionPath, JSON.stringify(changed));
+      await assert.rejects(runConfirmFrame(['decide','--decision',decisionPath], resolve('.')), /changed-inheritance-replay/);
+    }
+    await writeFile(decisionPath, JSON.stringify(decision));
+
     const next = await runConfirmFrame(['retrieve'], resolve('.')); const stale = { ...decision, request: 'f'.repeat(64) };
     await writeFile(decisionPath, JSON.stringify(stale));
     await writeFile(join(resolve('.'), '.stage-one-stale-probe'), 'changed');
@@ -815,7 +823,7 @@ test('compact Stage 1 inherits without loading Stage 2 and stale decisions prese
     assert.equal((await retrieveSession(established.record.binding, process.env)).record.revision, 2);
     const recheck = await runConfirmFrame(['retrieve'], resolve('.')); const requalify = { decision: 'requalify', request: recheck.compactDigest, rationale: 'Inspect full qualification instructions.' };
     await writeFile(decisionPath, JSON.stringify(requalify)); const stage2 = await runConfirmFrame(['decide','--decision',decisionPath], resolve('.')); assert.equal(stage2.stage, 2); assert.equal(stage2.reason, 'agent-requested-requalification');
-    const markdown = await readFile(stage2.delivery.path, 'utf8'); assert.match(markdown, /^# Requalify the governed frame/); assert.match(markdown, /### Target rules/); assert.doesNotMatch(markdown, /\\n## Understand the governed frame/);
+    const markdown = await readFile(stage2.delivery.path, 'utf8'); assert.match(markdown, /^# Requalify the governed frame/); assert.match(markdown, /### governance.frame-definition/); assert.doesNotMatch(markdown, /\\n## Understand the governed frame/);
     assert.equal((await retrieveSession(established.record.binding, process.env)).record.revision, 2);
   } finally { for (const [key, value] of Object.entries(previous)) value === undefined ? delete process.env[key] : process.env[key] = value; }
 });
@@ -825,8 +833,9 @@ test('compact structured and Markdown views carry the same decision values', asy
   const binding = { user: process.getuid ? String(process.getuid()) : process.env.USER, ...current.find(({ definition }) => definition === 'session.binding').value };
   const qualificationDigest = 'a'.repeat(64);
   const prior = { schema: 'osgk-governed-frame-record/v1', revision: 1, binding, frame: frame(), compatibility: compatibility(), observations: current, qualificationDigest, semanticResult: result(), sessionStatus: status };
-  const check = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'candidate', qualificationDigest }); const markdown = renderInheritanceCheck(check);
-  for (const value of [check.acceptedRevision, check.compactDigest, check.observationSetDigest, check.bindingDigest, check.qualificationDigest, check.unchangedCount]) assert.match(markdown, new RegExp(String(value)));
+  const context = await assembleContext({ root: resolve('.'), observations: current });
+  const check = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'candidate', qualificationDigest, instructionContract: context.instructionContract }); const markdown = renderInheritanceCheck(check, context.instructionContract);
+  for (const value of [check.compactDigest]) assert.match(markdown, new RegExp(String(value)));
   assert.doesNotMatch(markdown, /"procedure"|"canonicalRules"/);
 });
 
@@ -838,20 +847,20 @@ test('Stage 1 pairs the accepted and current selected fact basis', async () => {
   const prior = { revision: 1, binding, frame: frame(), observations: priorObservations, qualificationDigest: context.qualificationDigest };
   const check = buildInheritanceCheck({ priorRecord: prior, observations: current, binding, sessionStatus: 'candidate', qualificationDigest: context.qualificationDigest, instructionContract: context.instructionContract });
   const branch = check.keyFacts.find(({ definition }) => definition === 'git.branch');
-  assert.deepEqual(branch.previous, { value: 'change/previous' });
-  assert.deepEqual(branch.current, { value: 'change/confirm-governed-frame' });
+  assert.equal(branch.previous.value, 'change/previous');
+  assert.equal(branch.current.value, 'change/confirm-governed-frame');
   const markdown = renderInheritanceCheck(check, context.instructionContract);
-  assert.match(markdown, /Workspace and checkpoint/u);
-  assert.match(markdown, /"previous"[\s\S]*change\/previous[\s\S]*"current"[\s\S]*change\/confirm-governed-frame/u);
+  assert.match(markdown, /## Facts/u);
+  assert.match(markdown, /Before:[\s\S]*change\/previous[\s\S]*After:[\s\S]*change\/confirm-governed-frame/u);
   assert.ok(Buffer.byteLength(markdown) <= 5390);
 });
 
 test('reasoning-shaped templates keep semantic owner judgment and finite anchors', async () => {
   const loaded = await loadAction(resolve('.'));
   assert.match(loaded.procedures.stage1.text, /newest owner message/u);
-  assert.match(loaded.templates.stage1.text, /\{\{previous-frame\}\}/u);
-  assert.match(loaded.templates.stage2.text, /## Current governed frame[\s\S]*## Workspace and checkpoint[\s\S]*## Changes since confirmation/u);
-  assert.doesNotMatch(loaded.templates.stage2.text, /classify.*OPERATE/iu);
+  assert.match(loaded.procedures.stage1.text, /\{\{accepted-frame\}\}/u);
+  assert.match(loaded.procedures.stage2.text, /## Procedure[\s\S]*## Facts[\s\S]*## Rules/u);
+  assert.doesNotMatch(loaded.procedures.stage2.text, /classify.*OPERATE/iu);
   assert.throws(() => resolveInstructionTemplate({ text: '{{known}} {{missing}}', anchors: ['known','missing'] }, { known: 'value' }), /missing-template-anchor/);
   assert.throws(() => resolveInstructionTemplate({ text: '{{known}}', anchors: ['known'] }, { known: '{{unresolved}}' }), /unresolved-template-anchor/);
 });
@@ -861,8 +870,65 @@ test('action mappings place every canonical rule once and bind resolved packet i
   const context = await assembleContext({ root: resolve('.'), observations });
   const text = packetText(context);
   const rules = context.sections.find(({ id }) => id === 'canonical-rules').value;
-  for (const rule of rules) assert.equal(text.split(rule.text).length, 2);
-  assert.match(text, /## Current governed frame[\s\S]*## Workspace and checkpoint[\s\S]*## Changes since confirmation[\s\S]*## Reconcile target, action, and authority/u);
-  const changed = { ...context, instructionContract: { ...context.instructionContract, templates: { ...context.instructionContract.templates, stage2: { ...context.instructionContract.templates.stage2, text: context.instructionContract.templates.stage2.text.replace('# Requalify the governed frame', '# Requalify the changed governed frame') } } } };
+  for (const rule of rules) assert.equal(text.split(rule.id).length, 2);
+  assert.match(text, /## Procedure[\s\S]*## Facts[\s\S]*## Rules/u);
+  const changed = { ...context, instructionContract: { ...context.instructionContract, procedures: { ...context.instructionContract.procedures, stage2: { ...context.instructionContract.procedures.stage2, text: context.instructionContract.procedures.stage2.text.replace('# Requalify the governed frame', '# Requalify the changed governed frame') } } } };
   assert.notEqual(createHash('sha256').update(packetText(context)).digest('hex'), createHash('sha256').update(packetText(changed)).digest('hex'));
+});
+
+test('declared presenters dispatch across both stages and another consumer without losing values', async () => {
+  const values = [
+    ['git.branch', 'branch', null],
+    ['git.changes', 'git-porcelain', [' M spaced file', '?? 雪.md']],
+    ['checkpoint.frame', 'multiline', { status: 'present', content: 'schema: example\nempty: []\nobject: {}\ntext: "{json}"\n雪: null' }],
+    ['plan.artifacts', 'table', [{ id: 'tasks', status: 'done', requires: [], outputPath: 'tasks.md' }]],
+  ];
+  const context = await assembleContext({ root: resolve('.'), observations: await observeFrameFacts(resolve('.')) });
+  for (const [id, presenter, value] of values) {
+    const item = observation(id, value); const presentation = { label: id, presenter, limitation: 'Test-only evidence.' };
+    const rendered = observationText(item, presentation);
+    const contract = { ...context.instructionContract, presentations: { [id]: presentation } };
+    const secondConsumer = renderFacts([item], [], contract.presentations);
+    assert.equal(secondConsumer, rendered);
+    const stage2 = packetText({ ...context, instructionContract: contract, sections: [{ id: 'observations', value: [item] }, { id: 'prior-record', value: null }] });
+    assert.ok(stage2.includes(rendered));
+    const stage1 = renderInheritanceCheck({ previousFrame: frame(), compactDigest: 'a'.repeat(64), keyFacts: [{ definition: id, current: item, previous: null }], deltas: [] }, contract);
+    assert.ok(stage1.includes(rendered));
+    if (id === 'git.changes') for (const line of value) assert.ok(rendered.includes(line));
+    if (id === 'checkpoint.frame') assert.ok(rendered.includes(value.content));
+  }
+  const item = observation('repository.identity', '/example');
+  assert.notEqual(observationText(item, { presenter: 'path' }), observationText(item, { presenter: 'scalar' }));
+  assert.throws(() => observationText(item, { presenter: 'unknown' }), /unknown-fact-presenter/);
+  const failed = { ...item, value: null, failureResult: { kind: 'conflict', diagnostic: 'before\nafter' } };
+  assert.ok(observationText(failed, { presenter: 'path' }).includes('before\nafter'));
+  const equal = renderFacts([item], [item], { [item.definition]: { presenter: 'path' } });
+  assert.equal(equal.split('/example').length, 2);
+  const changed = renderFacts([{ ...item, value: '/after' }], [item], { [item.definition]: { presenter: 'path' } }, [item.definition], [{ definition: item.definition, kind: 'changed' }]);
+  assert.equal(changed.split('###').length, 2); assert.ok(changed.includes('/example')); assert.ok(changed.includes('/after'));
+});
+
+test('Markdown owns placement and finite validation; conditional selection binds request context', async () => {
+  const root = await temporary('osgk-instruction-order-'); await cp('.openspec-kit', join(root, '.openspec-kit'), { recursive: true });
+  const observations = await observeFrameFacts(resolve('.'));
+  const baseline = await assembleContext({ root, observations });
+  const inactive = await assembleContext({ root, observations, ruleApplicability: { 'owner-override-triggered': 'inapplicable', 'substantial-communication-triggered': 'inapplicable' } });
+  const active = await assembleContext({ root, observations, ruleApplicability: { 'owner-override-triggered': 'applicable', 'substantial-communication-triggered': 'applicable' } });
+  assert.notEqual(baseline.contextDigest, inactive.contextDigest); assert.notEqual(active.contextDigest, inactive.contextDigest);
+  assert.equal(inactive.instructionContract.rules.length, 2); assert.equal(inactive.instructionContract.conditionalRules.length, 0);
+  assert.equal(active.instructionContract.rules.length, 4); assert.equal(baseline.instructionContract.conditionalRules.length, 2);
+  for (const context of [baseline, inactive, active]) {
+    const text = packetText(context);
+    assert.deepEqual([...text.matchAll(/^## (.+)$/gmu)].map((m) => m[1]), ['Procedure','Facts','Rules']);
+    assert.equal([...text.matchAll(/^# /gmu)].length, 1);
+    assert.equal(text.includes('OSGK_PACKET_METADATA_BEGIN'), false);
+  }
+  const path = join(root, '.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md');
+  const original = await readFile(path, 'utf8');
+  await writeFile(path, original.replace('{{accepted-frame}}\n\n{{facts}}', '{{facts}}\n\n{{accepted-frame}}'));
+  const moved = await assembleContext({ root, observations }); assert.notEqual(moved.contextDigest, baseline.contextDigest);
+  assert.ok(packetText(moved).indexOf('### Repository root') < packetText(moved).indexOf('```json\nnull'));
+  for (const altered of [original.replace('{{facts}}', ''), original.replace('{{facts}}', '{{facts}}\n{{facts}}'), original.replace('{{facts}}', '{{unknown}}'), original.replace('## Facts', '## Other')]) {
+    await writeFile(path, altered); await assert.rejects(loadAction(root), /template-anchor|procedure-structure-invalid/);
+  }
 });

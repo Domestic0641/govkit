@@ -30,9 +30,11 @@ entry and independent review remain available.
 - Use after Change Execute completes first delivery or a later correction, or
   for an exact owner request to review eligible completed delivery. Return
   incomplete execution to Change Execute and planning/strategy to their owners.
-- Eligible human Feedback, Direction, comments, or a review request concerning
+- Eligible human feedback, direction, comments, or a review request concerning
   completed delivery enters Change Review Stage 2 directly after Preflight
-  preserves its source and qualified authority.
+  preserves its source and qualified authority. Interpret the whole request in
+  context without a mandatory label; preserve exact prior grants and mixed
+  restrictions. Explanatory questions may remain read-only.
 - For automatic entry, the frozen Execute result and scope packet are
   sufficient review-entry authority. Enter Preflight immediately without a
   new owner invocation; Change Review still performs its own eligibility,

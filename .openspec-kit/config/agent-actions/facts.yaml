@@ -19,7 +19,7 @@ facts:
     freshness: session-binding
     failure: unknown
     applicability: always
-    limitation: Identifies a repository; it does not establish authority or readiness.
+    limitation: Identifies the local filesystem root, not a remote or global repository identity; grants no authority.
   - id: worktree.identity
     label: Canonical worktree
     presenter: path
@@ -87,7 +87,7 @@ facts:
     applicability: always
     limitation: A matching binding permits lookup, not inheritance or authority.
   - id: checkpoint.frame
-    label: Committed frame snapshot
+    label: Historical committed frame snapshot
     presenter: multiline
     implementation: checkpoint.frame
     valueContract: qualified absent status or committed UTF-8 snapshot content
