@@ -1,5 +1,12 @@
 # Plan review: preserve reviewed checkpoints
 
+## Current result
+
+The corrected plan is **stable and ready for separately authorized implementation**.
+The bounded automatic recheck below resolves Review Finding 1. Implementation has
+not started; all 25 delivery tasks remain unchecked. Human Acceptance 1 remains
+outstanding for delivery review, with its original decision unchanged.
+
 ## Initial review result (superseded by the correction and recheck below)
 
 The first plan is complete, but it is **not ready for implementation**. One blocking omission remains: Change Update contains the same
@@ -316,3 +323,170 @@ is not independent review or acceptance.
 **Automatic route:** Change Update ends at its successor checkpoint; Plan Review
 Preflight receives the complete plan and packet immediately. Stop before
 implementation, publication, PR creation, merge, archive, or roadmap changes.
+
+## Automatic Plan Review after Review Finding 1 correction
+
+### Preflight and complete-plan readiness
+
+- **Entry:** automatic Change Update return, explicitly authorized by the owner.
+- **Reviewed plan checkpoint:** `caf41131f6df68ce322d0c51e4542d69bb2376a1`.
+- **Reviewed tree:** `14c2677c0339f190193cdb8226853210c5351148`.
+- **Run base / predecessor:** `0174fa481f30fe21f3028a34b2c20e4e1208b44d`.
+- **Prior independent plan baseline:** `bb5b21ef092d482fe70250aed8dc52c1723d76f6`,
+  assessed in the preserved initial review record at `0174fa48`.
+- **Target and mode:** complete pre-execution plan; standalone, change-driven.
+- **Placement:** exact canonical branch and registered non-primary workspace;
+  clean at review entry, with no active Git operation.
+
+Fresh OpenSpec 1.8.0 preflight passed. The presiding review independently inspected
+Status, Apply's complete task ledger, Show's three parsed `MODIFIED` operations,
+and the actual proposal, design, tasks, and all three nested deltas. Status
+reports complete planning; all 25 tasks are delivery or evidence-preparation
+work and remain unchecked. The proposal has one Evidence and Acceptance Plan
+with Automated Evidence 1–5 and Human Acceptance 1. The design has one
+Documentation Plan. No `skip_specs` marker exists or is warranted. No isolated
+reviewer preference is declared or needed for this bounded return.
+
+The archive-applicability check independently compared each full accepted block
+with its delta: governed-review retains 16 scenarios and adds one; plan-review
+retains 14 and adds one; change-update retains 11 and adds four. No titles are
+missing or duplicated. Direct textual comparison confirms that only the new
+Change Update checkpoint paragraph and successive-correction scenario change
+existing meaning; its ten unaffected scenarios and other normative paragraphs
+are preserved. The separate same-lineage requirement already requires the
+intended preservation and needs no delta. The two earlier deltas are unchanged
+from the reviewed plan and remain consistent with the added requirement.
+Strict validation agrees with those comparisons.
+
+**Complete-plan readiness: ready.** No missing artifact, misplaced planning
+object, omitted accepted scenario, incomplete delivery unit, or acceptance task
+blocks substantive review.
+
+### Coverage and rigor
+
+Coverage is `bounded` and rigor is Focused challenge; Stage 1 is context-integrated.
+No sub-agent was dispatched. The factors are:
+
+- **Scope:** the four authorized correction points map to the five checkpointed
+  paths; the missing capability is now explicit, without changing the outcome.
+- **Risk:** checkpoint identity and retained authority need semantic comparison;
+  the correction adds no runtime, external effect, data migration, or new gate.
+- **Complexity:** one additional accepted requirement and its existing consumer
+  fit the same shared Operations ownership model.
+- **Uncertainty:** all changed clauses and consumer instructions are inspectable;
+  the original incident remains historical evidence, not a new agent execution.
+- **Reversibility:** ordinary successor correction remains available under the
+  existing lifecycle limits; no predecessor needs rewriting.
+- **Invalidated claims:** the prior coverage omission is rechecked across the
+  requirement, skill treatment, inventory, documentation, tasks, and evidence.
+  Other review conclusions remain applicable because their basis is unchanged.
+- **Alternatives and proof:** leaving Update implicit fails the known requirement;
+  copying the Operations table into Update creates unnecessary competing owners.
+  Explicit inclusion plus a shared-rule reference is sufficient. Full requirement
+  comparison and the planned six-case matrix directly address the normative risk.
+
+### Stage 1 assessment
+
+The correction supplies the omitted behavior without changing the objective:
+reviewed identities remain intact, safe provisional amendment remains available,
+and later independently authorized coherent batches can continue in linked
+successors. The added paragraph also explicitly preserves correction limits and
+rejects automatic continuation from unresolved safety evidence. The existing
+`governed-work`, `change-review`, and Change Update same-lineage rules support
+this interpretation. No new framework, checkpoint machinery, or per-finding
+commit rule is planned.
+
+The six cases remain coherent across the three deltas and the planned consumer
+edits:
+
+| Case | Required plan result |
+| --- | --- |
+| Safe pre-reliance amendment | Amend only after all remaining safety predicates pass. |
+| Reviewed unpublished checkpoint | Preserve the identity and use the qualified linked batch. |
+| Provisional narration | Narration alone does not freeze the identity. |
+| Relied-upon successor | Preserve it; independently authorized later work may use the next successor. |
+| Several findings in one batch | Consolidate them; no commit per finding. |
+| Unresolved non-reliance safety state | Preserve state and apply the existing stop or qualification rule. |
+
+The Documentation Plan now identifies all three affected skills and keeps the
+complete procedure in Operations. Its Change Update entry names the two local
+instruction sites, the duties that must remain, and the task/evidence coverage.
+This gives implementing agents and maintainers a followable delivery plan without
+copying the shared table. The proposal, design, task wording, and delta were
+separately inspected for completeness, accuracy, and owner comprehension. No
+material writing or navigation defect remains.
+
+The objective-to-outcome comparison is unchanged: reconcile conflicting commands
+so substantive reliance cannot be overridden by mechanical amendment checks.
+The outcome-to-plan correction adds only the omitted requirement and consumer.
+A precedence note or implicit consumer sweep is insufficient; rewriting every
+lifecycle skill or adding runtime enforcement is unnecessary. Direct inspection
+and existing structural checks are proportionate. No experiment, new fixture,
+new test group, or broad test rerun is needed for this planning-only correction.
+
+**Stage 1 result:** no new material finding; Review Finding 1's remedy is fully
+represented. This is an independent assessment step in the presiding context,
+not an isolated or fresh-context review and not verification of delivered code.
+
+### Stage 2 disposition and acceptance preview
+
+**Review Finding 1:** retain `accept` / `plan correction`; status **resolved**.
+The owner authorized `Plan only` followed by Plan Review. The correction's
+inventory, complete delta, consumer treatment, and evidence/tasks now satisfy
+all four points. Authority, protected meaning, roadmap independence, safety,
+recovery, rollback, and execution boundaries remain as recorded above. No newly
+introduced-defect correction cycle was needed.
+
+The plan is stable. This result grants no execution permission. The owner's
+explicit stop before implementation remains controlling.
+
+Every evidence and acceptance label was assessed:
+
+- **Automated Evidence 1:** full accepted/delta comparison and strict validation
+  cover all three owners. Planning applicability is verified; final delivered
+  applicability must still be checked at its lifecycle gates.
+- **Automated Evidence 2:** the six-case semantic matrix now includes the
+  Change Update requirement and skill. It is feasible and proportionate;
+  delivery must inspect the actual corrected instructions, not phrase presence.
+- **Automated Evidence 3:** the prior three passing structural/distribution checks
+  remain usable for their unchanged structural claims. This correction changes
+  no test, delivered skill, distribution boundary, or locator assumption, so a
+  repeat would add no evidence about the new normative meaning. Delivery retains
+  its planned affected-check obligation.
+- **Automated Evidence 4:** fresh strict validation, direct comparisons, planning
+  links, and diff formatting checks pass; these establish plan consistency,
+  not successful future agent behavior.
+- **Automated Evidence 5:** the incident reconstruction remains a feasible
+  reasoning check of the corrected rule, with the original causal limitations.
+- **Human Acceptance 1:** unchanged and outstanding. After independent delivery
+  review, present safe provisional amendment beside `P0 -> review -> S1 ->
+  review -> S2` and ask whether the preserved identity and proportional history
+  are understandable. Plan stability does not supply that acceptance.
+
+### Validation, checkpoint, and stop
+
+The prior and current planning checkpoints are now substantively relied upon.
+The owner's explicit preserve-checkpoints instruction and Operations' relied-upon
+checkpoint rule control this run; conflicting lower-level amendment language is
+not used to rewrite them. Checkpoint this review result as one linked `update:`
+successor of `caf41131`, preserving the mutation prefix. Its exact parent links
+the unchanged reviewed plan to the result. It changes only `plan-review.md` and
+is not a new correction cycle or a manual `review:` invocation. The final commit
+identity is reported from Git after creation; no self-referential hash is needed.
+
+The review result, resolution, preview, and final handoff received a same-context
+rewrite for the owner: the stable result and implementation boundary lead;
+evidence limitations and the pending acceptance decision remain explicit.
+Necessary requirement titles, labels, checkpoint identities, and normative
+conditions were retained. No unresolved meaning remained. This editorial step
+is separate from Stage 1 assessment and Stage 2 disposition.
+
+The concurrent-work boundary remains unchanged: this run edits only its planning
+and review paths. Before any later delivery or integration, recheck current
+`change/confirm-governed-frame` and reconcile shared Operations, skill, and
+accepted-spec edits without overwriting its work. Remote main was reobserved at
+`fac0f262f524b57512f8dbf33f4474d9386ccf04` during review. No remote write occurred.
+
+**Next route:** separately authorized Change Execute, with fresh placement,
+dependency, and overlap qualification. Stop here before implementation, push,
+PR creation, merge, archive, roadmap mutation, or Human Acceptance.
