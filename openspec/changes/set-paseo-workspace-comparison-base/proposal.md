@@ -1,20 +1,22 @@
 ## Why
 
-Paseo workspaces created by the kit can compare a branch with itself, hiding
-committed changes. Owners should see the complete branch diff and individual
-branch commits against the repository's qualified default branch (`main` here)
-without repairing workspace metadata.
+Paseo workspaces created by OSGK can compare a branch with itself, hiding its
+committed changes. New workspaces should start with the qualified local default
+branch as their comparison base (`main` here), without manual repair.
 
 ## What Changes
 
-- Set and verify the comparison base after the existing helper creates or
-  reuses an exact workspace. Use the common ancestor for the branch diff.
-- Preserve unrelated metadata, Git history, branch identity, and existing
-  one-shot provisioning and read-only session-verification behavior.
-- Report incompatible metadata or an unqualified base honestly; never return
-  successful comparison setup or retry workspace creation after such a failure.
-- Cover creation, reuse, preservation, and failure with focused checks; retain
-  visible Changes-pane confirmation as Human Acceptance.
+- Preserve native OSGK branch/worktree creation through Git without Paseo installed, running or configured. Only the optional Paseo adapter changes.
+- For a new Paseo-hosted change with no existing branch or workspace, let Paseo create both
+  through its public branch-off operation, using the qualified default branch.
+- Verify exact branch, checkpoint, workspace identity and comparison base before
+  reporting successful creation. Never repair metadata from the helper.
+- Preserve ordinary exact reuse without a new comparison-base gate. Legacy
+  incorrect workspaces are outside this change. An existing branch without an
+  exact reusable workspace is ineligible for automatic creation; preserve it.
+- Keep one-shot creation, bounded reconciliation, read-only inspection and
+  daemon-independent destination verification. Manual fallback uses the same
+  branch-off contract and fresh preconditions.
 
 ## Capabilities
 
@@ -24,110 +26,102 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: add a comparison-base postcondition for helper-created and
-  helper-reused Paseo workspaces. Existing provisioning requirements remain.
+- `governed-work`: revise existing provisioning semantics to create a new branch
+  through Paseo, and add a creation-only comparison-base postcondition.
 
 ## Impact
 
-Delivery is bounded to `.openspec-kit/bin/paseo-workspace.mjs`,
-`.openspec-kit/lib/governed-workspace.mjs`, their existing
-`tests/governed-workspace.test.mjs`, its test-inventory registration and rationale,
-and the harness-workspace and governed-Git-lineage guidance. No new dependency
-or service is needed. Direct Paseo creation outside this helper, global repair,
-publication, agent launching, and workspace archival are outside the outcome.
+Delivery changes the existing helper/library, workspace tests and integration
+inventory, harness standard, initiation skill, OpenSpec integration guidance,
+owner Git-lineage guide and testing guide. No Paseo modification, package,
+plugin, service, metadata writer, migration or daemon restart is needed.
 
 ### Authority and standalone relationship
 
-The owner-supplied destination continuation authorizes this first plan and
-automatic Plan Review, preserving the original instruction, “please initate
-this as a change.” It explicitly excludes implementation. Its confirmed
-explanation is: make kit-created and reused workspaces automatically show the
-full branch diff from their common ancestor with `main`, plus individual branch
-commits; set and verify the comparison base through the existing provisioning
-helper; preserve other workspace metadata and Git history; qualify metadata
-compatibility and default-branch handling; verify creation, reuse, and visible
-Changes-pane behavior. Earlier backend repair is exploratory evidence only.
+The owner authorized initiation and automatic Plan Review, excluding
+implementation. After the metadata-writer race was established, the owner
+rejected modifying Paseo and clarified: “I am only concerned about ensuring the
+workspacs created by ogsk are created with correct base... if there are legacy
+incorrect ones i dont care about that.” This confirms the immediately preceding
+creation-only branch-off recommendation and removes legacy repair from scope.
+The owner subsequently required OSGK to remain independent of Paseo and authorized proceeding with proportional Windows/Linux and Pi/Codex testing. The authorized sequence is Change Update followed by Plan Review. Implementation,
+publication, acceptance and completion remain unauthorized.
 
-This is a standalone usability outcome. The active
+This remains a standalone usability change. The
 [CLI experiment roadmap](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
-has a different next usable state and no dependency on this fix. No roadmap
-item or improvement packet is adopted, moved, or closed. Other active branches
-do not change the helper; shared documentation and test-inventory edits must
-be reconciled at delivery without importing their unrelated work.
-
-- **Scope:** Automatic comparison-base setup through the existing helper.
-- **Authority:** Owner-supplied continuation and the quoted initiation Direction.
-- **Intended mutation surfaces:** This change's proposal, design, delta spec,
-  delivery tasks, and planning/review support records.
-- **Excluded authority:** Implementation, publication, acceptance, completion.
-- **Authorized sequence:** Verify destination, admit and scaffold, complete and
-  validate the plan, create an `initiate:` checkpoint, enter Plan Review.
+is unchanged; no improvement packet is adopted. This is a correction of the
+same outcome, not a separate strategy or upstream-development project.
 
 ## Evidence and Acceptance Plan
 
-Primary real-use scenario: an owner opens a workspace created by the helper
-for a branch with multiple commits. Paseo shows all branch changes and individual
-commits against `main` without an owner editing metadata. Reusing the same
-workspace produces the same result without another creation. Execution should
-exercise this path early enough to reveal UI refresh or metadata incompatibility.
+Primary scenario: start a new change from the qualified primary checkout,
+provision its new branch/workspace through OSGK, add known branch commits, and
+open Paseo's Changes pane. Exercise the real helper path early in delivery.
 
 ### Automated Evidence
 
-#### Automated Evidence 1: Creation and reuse establish the qualified comparison base
+#### Automated Evidence 1: Creation records the qualified comparison base
 
-- **Check:** Extend and run `node --test tests/governed-workspace.test.mjs` using
-  the existing bounded Git fixture and fake public Paseo launcher. Cover one
-  creation, exact reuse, already-correct metadata, version 1 and 2 metadata,
-  `main`, and a differently named qualified default branch.
-- **Expected result:** Both apply paths store the expected display name and
-  exact local ref, re-read them before success, and create at most once. Reuse
-  does not create; already-correct metadata needs no rewrite. Default selection
-  never guesses from the change branch or hard-codes `main` for every repository.
+Extend `node --test tests/governed-workspace.test.mjs` with bounded Git fixtures
+and the existing fake launcher. Prove exact branch-off arguments, absent branch
+before invocation, qualified local default/ref and checkpoint, alternate default
+names, one invocation, exact postconditions and manual-fallback parity. New
+creation must verify both base fields before success. Exact workspace reuse
+must create nothing and must not impose a legacy comparison-base requirement.
 
-#### Automated Evidence 2: Setup preserves unrelated state and fails safely
+#### Automated Evidence 2: Provisioning preserves state and fails safely
 
-- **Check:** In the same focused suite compare metadata fields other than the
-  two base fields, worktree contents/index, existing refs and commit identities
-  before/after. Exercise missing, malformed, unsupported or changed metadata,
-  unresolved default branch, failed write/readback, and conflicting placement.
-  Check ordinary inspection and `--verify-session` for zero metadata writes.
-- **Expected result:** Unrelated values and Git state remain intact (apart from
-  existing authorized branch/worktree creation). Failure is explicit, preserves
-  recovery state, and never triggers another create or a false ready result.
+Cover existing branch without workspace, wrong/default checkpoint, conflicting
+occupancy, suffix results, ambiguous/failed creation, missing or incompatible
+comparison observations, and a default advancing during creation. Assert no
+existing-ref movement, history/index/content changes or helper metadata writes.
+All read-only modes remain so. Prove native branch/worktree creation and generic placement with Paseo absent, using the existing Git preparation capability; no Paseo lookup, daemon call or provider gate is permitted on that route. Failure preserves recovery facts, permits no blind
+retry or deletion, and never reports a mismatching creation as success.
 
 #### Automated Evidence 3: Paseo reads the full branch diff and commit history
 
-- **Check:** After implementation, use an authorized helper-created workspace
-  with multiple known commits, then its reuse path. Compare installed Paseo's
-  actual Git reader results with `git diff <base>...HEAD` and
-  `git log <base>..HEAD`; record version, refs, commits and observations in
-  `evidence.md`. Include a base advanced independently after divergence so a
-  tip-to-tip comparison cannot pass accidentally. Use read-only Git reader
-  calls and keep any isolated test workspace within its authorized lifetime.
-- **Expected result:** Paseo reports the merge-base branch diff and the expected
-  individual branch commits. A fake launcher or plain Git result alone cannot
-  satisfy this obligation. Missing runtime access is unresolved evidence.
+Exercise the implemented helper through the installed public CLI/daemon in an
+authorized disposable fixture. After creation add multiple known commits and
+advance the base independently. Compare actual Paseo reader output with
+`git diff <base>...HEAD` and `git log <base>..HEAD`; repeat observations after
+ordinary reuse. Record runtime, refs, identities and limitations in evidence.md.
+The earlier primitive probe supports feasibility only; it does not satisfy this
+end-to-end obligation. Unavailable runtime access leaves evidence unresolved.
+
+Prove the changed public creation seam once on native Linux and once on native
+Windows, with recorded Node/Git/Paseo versions and exact delivery checkpoint.
+Run the focused suite on both OSes; adapt its current POSIX-only fake launcher
+so Windows exercises real CMD argument transport, including paths with spaces
+and the new base/new-branch arguments. Test manual argument transport natively
+on each OS without requiring a second live workspace solely for quoting.
+
+Cover Windows+Codex, Windows+Pi, Linux+Codex and Linux+Pi in a small evidence
+matrix. Reuse qualified earlier launcher/provider-placement evidence only for
+unchanged claims; record its source, checkpoint, conditions, limits and current
+applicability. For each provider/OS cell, use a short owner-started destination
+check in the newly created test workspace: exact cwd/branch/checkpoint,
+PASEO_AGENT_CWD and read-only session verification, with no branch preparation
+or provider orchestration. The two providers may inspect the same workspace
+sequentially, without concurrent mutations. Do not repeat four creations, full
+lifecycles, provider authentication or isolated-review harness tests. A missing
+host/provider observation stays unproved unless an exact applicable prior
+observation supports that unchanged claim; do not substitute platform mocks
+for native Windows execution.
 
 #### Automated Evidence 4: Documentation and test entry points match the delivered contract
 
-- **Check:** Inspect the Documentation Plan's affected guidance and links; run
-  strict OpenSpec validation, `git diff --check`, the focused documentation
-  check, and inventory validation. Register the existing workspace test in the
-  integration tier and run the required integration entry point for that change.
-- **Expected result:** One canonical explanation covers automatic setup and
-  recovery; consumers link to it; the existing workspace tests run through the
-  repository inventory without duplication. No prose-presence check substitutes
-  for review of the instructions.
+Inspect every Documentation Plan owner/consumer and its links. Register the
+workspace tests once in the integration inventory, validate that inventory,
+run its required integration entry point, strict OpenSpec validation and
+`git diff --check`. Review guidance for procedural consistency rather than
+using prose-presence assertions as proof.
 
 ### Human Acceptance
 
-#### Human Acceptance 1: The Changes pane shows the full branch comparison without manual repair
+#### Human Acceptance 1: A newly created workspace shows the full branch comparison
 
-- **Observation or decision:** The owner opens the created workspace and the
-  reused workspace result in Paseo, confirms the base is `main`, inspects the
-  complete expected branch diff, and opens individual branch commits. An ordinary
-  refresh is acceptable; manual JSON edits or base selection are not.
-- **Expected result:** Both paths expose the expected changes and commit history
-  without extra setup. Backend results do not establish this UI result.
-- **Timing:** After independent Change Review; execution prepares the concrete
-  evidence and observation prompts but does not record owner acceptance.
+After independent Change Review, the owner opens the helper-created workspace
+containing known branch commits, confirms its base is `main`, views the full
+diff and opens individual commits. Ordinary refresh is permitted; metadata
+editing and manual base selection are not. Execution prepares the observation
+but does not claim acceptance. Legacy repair is not an acceptance condition.

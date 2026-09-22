@@ -106,3 +106,48 @@ unproved delivery claims. No protected outcome or permission changed.
 After the `initiate:` checkpoint, enter `osgk-plan-review` Preflight with this
 packet and the exact commit/tree. Review owns coverage, rigor, reviewer
 configuration, Stage 1, Stage 2 and stability. Implementation remains unauthorized.
+
+
+## Creation-only correction handoff
+
+This section supersedes the first-plan scope and evidence claims above for the
+current artifacts. Correction base is `2352cce049d6c8dc5b048d6b0e4a3892f66b97b8`;
+the first plan `70ec8b82` and review successors remain preserved. The exact
+Stage 2 correction packet and owner Direction are in
+[the review record](plan-review.md#owner-directed-correction-creation-only-optional-paseo).
+The next update commit containing this entry is the corrected plan checkpoint;
+its exact commit/tree is supplied to automatic Plan Review after creation.
+
+Six existing files change: proposal.md, design.md, tasks.md,
+specs/governed-work/spec.md, planning-handoff.md and plan-review.md. No code,
+accepted spec, schema metadata or roadmap changes. Nine tasks remain unchecked.
+`skip_specs` remains absent: provisioning semantics change accepted behavior.
+
+Archive applicability with OpenSpec 1.8.0: explicitly rename the existing
+provisioning requirement, modify its complete body/scenario set, and retain the
+comparison requirement as ADDED with creation-only meaning. All nine accepted
+provisioning scenarios remain, with deliberate new-branch/manual eligibility
+changes; three scenarios add existing-branch preservation, native independence
+and concurrent-result refusal. The comparison requirement has six scenarios.
+No unrelated requirement is removed. Current main's governed-work difference
+is confined to writing rules and does not change this requirement; delivery
+must still recheck overlap and accepted state before integration.
+
+Invalidated proof: old checkout-branch arguments, helper-side precreation,
+creation/reuse metadata repair and the original seven-scenario additive-only
+archive analysis. Preserved obligations: exact identity/checkpoint, one-shot
+reconciliation, manual eligibility, native independence, read-only admission,
+history preservation, no provider orchestration, explicit UI acceptance.
+The native OS/provider evidence plan is in proposal Automated Evidence 3 and
+the design's evidence-reuse table. No prior waiver is transferred to this change.
+
+Writing reconciliation: the same-context rewrite covered the four changed plan
+artifacts, correction packet and this handoff for the owner and implementer.
+The practical explanation was rewritten as “Let Paseo create the new branch
+and workspace together”; the native route is explicitly independent. Metadata
+preservation now states “observe ... read-only” rather than describing a
+coordination mechanism. The evidence plan separates reused placement results,
+new OS creation checks and short provider observations. Exact commands,
+scenario conditions, stable evidence labels and failure boundaries were retained
+because shortening them would obscure the required behavior. No wording change
+introduced authority or marked planned evidence passed.

@@ -190,3 +190,55 @@ rewritten around the concrete effect—overwriting Paseo's runtime metadata—ra
 than abstract concurrency terminology. The owner-facing conclusion distinguishes
 a completed review from a stable plan. No unresolved wording ambiguity changes
 the stop or grants permission.
+
+
+## Owner-directed correction: creation only, optional Paseo
+
+This entry supersedes the prior unresolved-design conclusion for the corrected
+scope; historical findings and checkpoints above remain immutable evidence.
+The owner rejected a Paseo source change, then stated: “I am only concerned
+about ensuring the workspacs created by ogsk are created with correct base...
+if there are legacy incorrect ones i dont care about that.” The owner also
+required native branch creation without Paseo, then explicitly directed:
+“ok please proceed and ensure there is robust testing to ensure this works inw
+ondows/linux and fo rpi and codex. but make thesting proportional to what has
+not alrady been proven as working.”
+
+Stage 2 disposition of Review Finding 1: accept the creation-time alternative
+for correction. The confirmed outcome no longer includes legacy repair. The
+public branch-off operation owns initial metadata writing; OSGK only verifies.
+The demonstrated external read-modify-write race therefore need not be solved.
+This does not claim live repair safe or dismiss the original finding.
+
+### Qualified Change Update packet
+
+- Target: the same standalone change; immutable correction base
+  `2352cce049d6c8dc5b048d6b0e4a3892f66b97b8`.
+- Changed protected meaning: new Paseo workspace creation delegates absent
+  branch creation to public branch-off from the qualified local default;
+  metadata is observed only; existing branch-only cases are ineligible for new
+  Paseo provisioning; legacy repair is excluded; manual fallback matches.
+- Preserved meaning: native Git-only branch/worktree creation, generic admission,
+  platform launchers, exact naming/checkpoint, no duplicate/retry/cleanup,
+  ordinary exact reuse, terminal source handoff, fresh destination, history and
+  metadata preservation, no provider launch, no implementation authority.
+- Evidence: inspected installed Paseo 0.8.0 branch-off code and the disposable
+  creation primitive probe; full diff/two branch commits and exact base observed.
+  This is feasibility evidence, not helper/daemon/UI acceptance. Prior archived
+  platform/provider results may support only their exact unchanged claims.
+- Paths: existing proposal, design, tasks, specs/governed-work/spec.md,
+  planning-handoff.md and this record. Delivery surfaces include initiation
+  guidance because its branch-precreation instruction must change; no source
+  or accepted spec is edited during this correction.
+- Validation/dependencies: exact OpenSpec 1.8.0 preflight, complete-plan checks,
+  direct scenario comparison, structured deltas, strict validation, links and
+  whitespace. Planned native OS creation and provider seam observations cannot
+  be replaced by existing checkout-branch or primitive tests.
+- Route: Change Update then automatic Plan Review. No roadmap effect, adopted
+  packet, publication, execution, acceptance or completion. Prior relied-upon
+  checkpoints remain intact; append an update successor.
+
+This is an owner-confirmed narrowing and necessary mechanism correction of the
+same usability result. It introduces no independent outcome or new architecture.
+The existing planning authority plus exact subsequent Direction covers these
+artifacts; no repeated per-artifact permission request is needed.

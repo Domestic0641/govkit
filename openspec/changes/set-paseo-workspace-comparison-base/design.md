@@ -1,174 +1,185 @@
 ## Context
 
-See [the proposal](proposal.md) for the owner outcome and authority. The current
-helper returns after `provisionWorkspace` reconciles workspace identity. Its
-reuse path returns immediately and neither path sets a comparison base.
+The helper currently calls `prepareCanonicalBranch` before creating a Paseo
+workspace with checkout-branch. Installed Paseo 0.8.0 stores that checked-out
+branch as its comparison base. Its public branch-off operation accepts a base
+and creates the branch itself. See the [proposal](proposal.md) for the current
+creation-only scope and owner authority.
 
-Read-only inspection in this planning session found that this workspace's
-`paseo/worktree.json` has `version: 1` and `baseRefName` equal to its own branch.
-Installed `@getpaseo/cli` and its server package are 0.8.0. Server files under
-`dist/server/utils/` establish the applicable local behavior:
+Installed `dist/server/utils/worktree.js` resolves branch-off's supplied base
+and writes `baseRefName` and `baseRef` during creation. If the requested branch
+already exists, it chooses another branch name; OSGK must therefore qualify
+absence rather than pass an existing branch. This is why changing command
+arguments alone is insufficient.
 
-- `worktree.js`, `resolveWorktreeSourcePlan`: checkout-branch stores the branch
-  itself as `metadataBaseRefName`.
-- `worktree-metadata.js`: versions 1 and 2 accept `baseRefName` and optional
-  `baseRef`; version 2 can also hold runtime and first-agent naming data.
-- `checkout-git.js`: the reader prefers `baseRef` over `baseRefName` and resolves
-  an exact qualified branch ref without substituting a remote ref.
-- `paseo workspace create --help`: `--base` belongs to branch-off mode, not the
-  required checkout-branch mode.
-
-These files were inspected beneath the resolved installed CLI package, not
-imported as a new production dependency. The
-[upstream defect report](https://github.com/getpaseo/paseo/issues/1873)
-(accessed 2026-09-22) independently describes the same checkout-branch defect.
-It is supporting problem evidence, not a compatibility guarantee. Current
-[upstream worktree documentation](https://github.com/getpaseo/paseo/blob/main/public-docs/worktrees.md)
-(accessed 2026-09-22) distinguishes branch-off's base argument from existing-branch
-checkout and recommends remote bases for branch-off freshness. This plan keeps
-the owner's qualified local `main` comparison; publication/freshness policy
-remains owned by Operations.
-
-The prior repair yielding 8 and 89 branch commits is owner-supplied exploratory
-evidence. This session did not reproduce those results, and neither that report
-nor installed-source inspection proves UI acceptance.
+A disposable probe against the installed creation primitive on 2026-09-22
+created exactly `change/probe` from `refs/heads/main`, recorded `main` and
+`refs/heads/main`, preserved the starting checkpoint and main, and returned two
+branch commits and a diff matching Git after two commits were added. This was
+not a public CLI/daemon or UI test. Earlier 8/89-commit observations are also
+exploratory. Review Finding 1 established that an external metadata edit can
+lose a concurrent runtime update despite successful base readback.
 
 ## Goals / Non-Goals
 
-**Goals:** Before the helper reports successful creation or reuse, verify the
-comparison base. Keep the metadata update small and report failures explicitly.
+**Goals:** New OSGK-created workspaces start with the qualified local default
+comparison base through Paseo's supported creation interface, with exact Git
+identity, verified results and bounded failure handling.
 
-**Non-Goals:** No Paseo fork, new daemon, global metadata migration, direct-Paseo
-creation interception, branch-history manipulation, remote publication, provider
-launch, or change to generic Git admission. Read-only entry points remain so.
+**Non-Goals:** Legacy repair, bulk migration, Paseo source changes, private
+metadata writes, daemon management, new services, agent launching, publication,
+and changes to generic Git admission. Existing workspace reuse remains allowed.
 
 ## Decisions
 
-### Keep creation upstream and update only comparison metadata
+### Keep Paseo optional
 
-Continue using the public existing-branch create command once. After exact
-workspace/worktree reconciliation, apply the same base-setting operation to
-both new and reused workspaces in the existing helper/library. Keep bounded
-creation polling read-only; comparison setup runs after identity is resolved.
-An error here retains the created/reused identity, reports comparison setup
-as unsuccessful with a nonzero exit, and never makes another create eligible.
+Native initiation continues through Operations using Git to create/adopt the
+canonical branch and registered worktree. Preserve the existing direct Git
+preparation capability (`prepareCanonicalBranch`); remove its mutating use only
+from the Paseo creation path. Native operation requires no Paseo installation,
+lookup, daemon, environment, workspace or provider selection. An unavailable
+Paseo adapter must not become a global branch-creation prerequisite. Do not
+silently fall back from an ambiguous Paseo attempt into another creation path.
 
-The smallest complete outcome is automatic setup in both paths. A manual JSON
-repair does not deliver it. A credible smaller implementation would pass a
-public base option or call an upstream setter; inspected 0.8.0 creation syntax
-does not supply that capability for checkout-branch, and creation-only setup
-would still miss reuse. The local adapter is therefore necessary now. Revisit
-it if a supported public setter covers creation, reuse, and field preservation.
+### Let Paseo create the new branch and workspace together
 
-### Use the already-qualified local default branch
+For new creation, replace helper-side ref creation plus checkout-branch with:
 
-The harness contract keeps the repository's primary checkout on its real
-default branch. Resolve its symbolic local branch from the exact repository
-root, consistent with the lifecycle's qualified default-branch facts. Require
-that local ref to resolve to a commit and share history with the change branch;
-reject detached, self-comparison, missing, or contradictory facts. For this
-change, that is `main` / `refs/heads/main`. Do not use the process cwd's change
-branch, `init.defaultBranch`, a workspace title, or a guessed main/master fallback.
-If upstream/default identity contradicts the qualified primary branch, stop
-for requalification instead of choosing one silently. This helper consumes
-the existing primary-default invariant; it does not prove a hosting service's
-default branch independently or fetch/move refs.
+```sh
+paseo workspace create --json --path <repository> \
+  --isolation worktree --mode branch-off \
+  --base refs/heads/<qualified-default> --new-branch change/<change-name> \
+  --worktree-slug <change-name> --title change/<change-name>
+```
 
-This avoids a new user configuration setting. A differently named default
-branch receives the same behavior, using its exact `refs/heads/...` ref. Check
-these facts before creation where possible and again before metadata mutation.
+Keep existing launcher validation and Windows/Linux invocation handling. Inspect
+inventory and Git state first. Reuse one exact workspace under the existing
+contract; do not read or repair its base as a new admission condition. For new
+creation require the canonical branch, target workspace and target path to be
+absent and no conflicting occupancy. An existing branch without an exact
+workspace is explicitly ineligible: never delete, move, rename or branch off
+that branch to manufacture success. Preserve its recovery facts.
 
-### Preserve the metadata object and verify the result
+Resolve the primary checkout's symbolic local default under existing Operations
+qualification, not the current change cwd, a title, init.defaultBranch or a
+main/master guess. Require the exact local ref to resolve to the authorized
+checkpoint before invocation. A differently named default works identically.
+Contradictory default facts, a detached primary or a mismatching checkpoint stop
+without creation. Do not fetch or move refs to make the condition true.
 
-Resolve the worktree-specific metadata path using Git's path query, not by
-assuming `.git` is a directory or constructing a worktree administrative name.
-Bind it to the already-verified target worktree and repository. Reject unsafe
-path/symlink redirection. Read the existing JSON object and qualify the observed
-version 1 or 2 comparison-field shape. Missing, malformed, unknown-version, or
-invalid comparison-field records stop; do not manufacture a replacement.
+Paseo resolves the base at invocation time. Recheck facts immediately before
+create and verify the created HEAD equals the bound checkpoint afterward.
+A concurrent branch/path creation can make Paseo choose a suffix; a moving
+base can yield the wrong checkpoint. Such results are unresolved, never success:
+retain all observed identities, create no second workspace, and do no automatic
+cleanup. The helper cannot promise exclusion of unrelated concurrent Git actors.
 
-Change only `baseRefName` and `baseRef`, preserving the version and all other
-values, including unknown fields. Do not use an upstream constructor that
-rebuilds a version-1 object and discards unrelated data. If already correct,
-return verified unchanged. Otherwise stage the complete updated object in the
-same directory, preserve file permissions, recheck the source and target identity
-before replacement, replace atomically, and re-read to verify both base fields
-and unrelated values. Clean up only operation-owned temporary files.
+### Verify creation without becoming a metadata writer
 
-An observed concurrent change aborts instead of overwriting it. A read/check/
-rename sequence alone does not exclude a writer racing after the last check;
-perform this bounded operation at a quiescent provisioning boundary. If the
-installed runtime can concurrently rewrite this file during that boundary,
-stop and return the compatibility problem through plan review rather than
-claiming unconditional preservation or adding a coordination service.
+Retain bounded read-only reconciliation for at most 120 seconds after the one
+create call. Verify workspace id, title, registered worktree, branch, exact path
+and checkpoint. For this newly created result, also observe the comparison base.
+Use a reliable public observation if available; otherwise a narrowly qualified
+read-only adapter may inspect Paseo's worktree metadata through Git's resolved
+administrative path. Reject unsafe path redirection, malformed/unrecognized
+shape or unprovable exact base. Require the qualified display name and exact
+local ref. Version 1/2 compatibility is an observation contract, not permission
+to construct or rewrite records. Record installed runtime compatibility.
 
-The returned JSON should distinguish workspace identity success from comparison
-setup success and identify the expected/observed base and a useful failure
-reason. A verified base is required for complete apply success. Existing
-non-apply inspection never repairs metadata, and `--verify-session` keeps its
-current daemon-independent purpose without a new comparison-base gate.
-The existing manual-create fallback remains read-only on return; only a later
-authorized helper apply/reuse performs comparison setup. Do not claim the bare
-manual Paseo command has gained this behavior.
+Separate created-and-verified success, unchanged exact reuse, and unresolved
+creation in the output. A comparison read failure preserves the new workspace
+and yields unsuccessful creation setup; it never triggers retry or repair.
+Existing unrelated metadata and Git state receive no helper writes. Paseo owns
+its normal creation/runtime metadata writes. No external writer race remains.
 
-### Reuse the existing focused tests and retain one real reader observation
+No-apply mode inspects/plans without creating refs or modifying metadata.
+`--verify-session` remains daemon-independent and does not gain a base gate.
+Manual fallback uses the same branch-off arguments, absent-branch/default-tip
+precheck and postconditions; once any create attempt is ambiguous, the command
+is recovery context only. Preserve the terminal source-session handoff and
+fresh destination-session scaffold admission.
 
-Use `tests/governed-workspace.test.mjs` for deterministic compatibility,
-preservation, and both orchestration paths. Extend its bounded Git fixture;
-Git shape is necessary to prove linked-worktree path handling and history
-preservation. Small JSON cases suffice for malformed/unsupported metadata.
-The file currently exists outside `scripts/test-inventory.mjs`; register it
-once in the integration tier so the new regression coverage actually runs.
+### Minimum sufficient outcome and alternatives
 
-The retained group's cost is a small temporary Git repository, fake launcher,
-and short Node tests. Its distinct value is protecting one-shot creation,
-read-only entry points, exact-path metadata updates and Git-state preservation.
-Run for helper, metadata compatibility, placement, or inventory changes. Narrow
-the adapter-specific cases if upstream removes the gap; do not expand a fake
-Paseo implementation. Update `docs/testing.md` to document this group and limits.
-The inventory change triggers the repository-required integration run, not an
-unrelated release exercise. Backend/UI evidence stays separate: actual Paseo
-readers prove integration; owner observation proves the visible result.
+The objective is correct initial configuration of new OSGK workspaces. Public
+branch-off plus exact verification is the smallest complete path. Merely changing
+`--mode` leaves helper-created branches in place and invites replacement names.
+Direct metadata patching is unnecessary and recreates the demonstrated race.
+An upstream setter solves the excluded legacy-repair problem but adds an
+unneeded dependency. Offline repair adds an interruption for an excluded result.
+A helper-only lock does not coordinate Paseo's writer. None is retained.
+
+The complete plan also changes the existing accepted provisioning requirement
+and every instruction that mandates precreating the branch. These are necessary
+consistency edits, not a new workflow. Existing one-shot, manual eligibility,
+platform launcher, exact identity and non-control-plane safeguards remain.
+
+### Keep evidence proportional
+
+Extend the existing workspace test group with small Git fixtures and fake CLI
+responses for command selection, preconditions and failure paths. Do not model
+Paseo's daemon. Actual CLI/reader evidence covers integration and the owner's
+Changes-pane observation covers visibility. Register the existing group once in
+the integration tier and update its purpose/trigger/limits in docs/testing.md.
+
+### Reuse established platform/provider evidence narrowly
+
+The archived [workspace evidence](../archive/2026-09-21-make-governed-paseo-workspaces-predictable/evidence.md)
+records Windows Pi native CMD correction, Windows Codex placement, Linux Pi
+placement and Linux Codex observations. It explicitly leaves automatic-wrapper
+creation inconclusive; later CR01–CR05 corrections also limit earlier claims.
+Reuse only the exact supported launcher and provider-placement observations,
+not the whole evidence label or a universal compatibility claim.
+
+| Boundary | Reuse / new proof |
+| --- | --- |
+| Shared launcher resolution and session placement | Reuse applicable archived observations and retained tests; verify source/dependency changes before relying on them. |
+| New branch-off command and comparison readback | Fresh focused tests and one real helper/public CLI creation per native OS; primitive probe is feasibility only. |
+| Windows CMD and Linux manual transport | Execute new arguments through native harmless capturing launchers, including spaces; no extra live creation solely for transport. |
+| Codex/Pi destination entry | Four short OS/provider observations, sharing the two created fixtures sequentially; qualify prior evidence only for unchanged claims. |
+| Native OSGK without Paseo | Bounded Git branch/worktree/placement fixture with Paseo absent; verify no dependency or invocation. |
+
+Make the current fake launcher portable with a Windows CMD shim and common
+Node fixture; retain one group rather than add a testing framework. Run that
+group natively on both OSes. Run the affected integration inventory once in
+the available qualified environment; repeat broader checks only for changed
+platform-sensitive dependencies or failures. Do not rerun unrelated Pi
+review/authentication, release, archive, or full four-cell lifecycle suites.
+Record skipped, inherited and fresh results separately. Unavailable native
+Windows access is an unresolved delivery evidence item, not a planning blocker
+or permission to claim cross-platform support.
 
 ## Risks / Trade-offs
 
-- **Private metadata compatibility:** Shape changes can invalidate the adapter.
-  Qualify versions 1/2 from inspected runtime, fail closed for other formats,
-  and record runtime versions in delivery evidence.
-- **Concurrent writes:** Atomic replacement avoids partial JSON, not lost
-  updates from an uncooperative writer. Require the bounded quiescent condition
-  above and preserve any detected conflict for requalification.
-- **Local base freshness:** Comparison is against the qualified local default,
-  not whichever remote is newest. Existing Operations publication rules retain
-  remote-aware-view obligations; this change grants no push or fetch authority.
-- **UI caching:** The backend may be correct while the visible pane is stale.
-  Exercise the real path early; failure to show the expected diff/commits leaves
-  the outcome unfinished and routes any necessary scope change through review.
-- **Other active branches:** `confirm-governed-frame` changes shared test
-  inventory/guidance and `governed-work`; `preserve-plain-writing` changes other
-  requirements in that spec. This additive requirement and bounded test-guide
-  entry are separable. Re-read these dependencies before delivery/integration;
-  do not import their governance or roadmap changes.
+- Existing branch-only cases become explicitly ineligible for new provisioning;
+  this preserves their history instead of silently using a wrong-base path.
+- Default or name races can leave an unexpected Paseo-created resource. Detect
+  and report it, preserve it for recovery, and never retry or clean up blindly.
+- Read-only metadata observation depends on the installed format. Fail the new
+  creation verification honestly if unsupported; do not block ordinary legacy reuse.
+- Local default comparison does not mean latest remote state. Existing Operations
+  qualification and publication policy remain authoritative.
+- UI refresh remains unproved until acceptance. Backend evidence cannot replace it.
+- Shared governed-work, initiation guidance and test-inventory changes must be
+  reconciled with then-current main and active branches before delivery. No
+  unrelated governance changes are imported.
 
 ## Migration Plan
 
-Deliver the helper through the ordinary kit payload; no installer or release
-contract changes. Existing workspaces are corrected only when exactly reused
-through helper apply, with no bulk migration. Reverting the helper stops future
-automatic updates; previously corrected comparison metadata remains valid.
-If an exact metadata rollback is needed, restore only the two recorded prior
-base values after rechecking current identity and unrelated state. Never reset
-Git history, remove the workspace, or restore a stale whole-object snapshot.
+No migration. New eligible workspaces receive the correct base at creation;
+existing workspaces keep their state and ordinary reuse. Reverting the helper
+changes future creation only and requires no Git or metadata rollback.
 
 ## Documentation Plan
 
 | Scope and audience | Canonical owner and consumer treatment | Action and proof |
 | --- | --- | --- |
-| Automatic setup and recovery for workflow agents and maintainers | `.openspec-kit/standards/harness-workspaces.md` owns the complete procedure | Add comparison setup after creation/reuse, local-default meaning, metadata compatibility and failure limits; inspect against the helper and evidence 1–3. |
-| Visible comparison for owners | `.openspec-kit/docs/governed-git-lineage.md` is the human entry point and links to the harness standard | Replace the blanket checkout-branch display-limitation wording with the verified helper behavior and remaining direct-Paseo/manual-fallback limits; inspect links and the real-use route. |
-| Retained test rationale for maintainers | `docs/testing.md`; executable membership only in `scripts/test-inventory.mjs` | Add the existing workspace group's expanded risk, setup, trigger, limits and retirement condition; verify one integration registration and its runner. |
-| Lifecycle skills, root index, generated integration, installer | Existing links already reach the canonical owners | NONE: no new lifecycle, entry point, payload root or generated command; avoid duplicating the shared procedure. |
+| Provisioning procedure for agents/maintainers | `.openspec-kit/standards/harness-workspaces.md` | Replace precreated-branch checkout with new-branch branch-off; document default/checkpoint, creation verification, reuse, manual parity and unresolved results. Inspect against helper evidence 1–3. |
+| Initiation and preflight readers | `.agents/skills/osgk-change-initiate/SKILL.md` and `.openspec-kit/docs/openspec-integration.md` consume the harness procedure | Remove instructions requiring helper-side ref creation; preserve native Git-only initiation, terminal Paseo source handoff, fresh destination and generic admission. Review all direct consumers for consistency. |
+| Owner-visible behavior | `.openspec-kit/docs/governed-git-lineage.md` | Explain new-workspace comparison and excluded legacy repair, linking to harness procedure. Inspect against actual integration and UI evidence. |
+| Test maintenance | `docs/testing.md`; executable membership in `scripts/test-inventory.mjs` | Describe bounded fixture cost, creation/identity regression risks, triggers, integration limits and reconsideration when public semantics change; verify one registration and required runner. |
+| Root index, generated skills, installer | Existing navigation/payload owners | NONE: no new entry point, dependency or generated integration change. |
 
-Every non-NONE action is delivery work in tasks. New guidance receives the
-required same-context rewrite and factual/link inspection; no new documentation
-index or standalone adapter guide is needed.
+Every non-NONE action has a delivery task. Apply documentation writing rules and
+same-context rewrite to changed guidance; retain one canonical procedure.

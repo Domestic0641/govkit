@@ -1,16 +1,17 @@
-## 1. Implement comparison setup
+## 1. Implement creation-time comparison setup
 
-- [ ] 1.1 Add local-default qualification and a guarded version-1/version-2 metadata update in the existing governed-workspace library, preserving unrelated fields and recording verified changed/unchanged or failed results.
-- [ ] 1.2 Run comparison setup after the CLI verifies creation or reuse; retain one-shot creation, report recovery facts on failure, and keep inspection and session verification read-only and session verification daemon-independent.
+- [ ] 1.1 Update helper/library orchestration to qualify default/checkpoint and absent branch/path before a single public branch-off creation, only in the optional Paseo adapter, preserving native Git-only branch/worktree creation and exact reuse and making existing branch-only cases ineligible without mutation.
+- [ ] 1.2 Verify new workspace identity, checkpoint and comparison base read-only; preserve bounded reconciliation, honest recovery facts, no retries or cleanup, read-only modes and daemon-independent session verification.
+- [ ] 1.3 Align manual fallback arguments, fresh preconditions, eligibility and postcondition verification with the same new-branch contract.
 
 ## 2. Verify behavior
 
-- [ ] 2.1 Extend the existing workspace tests for creation/reuse, alternate default names, metadata preservation, malformed/unsupported input, update/readback failure, and read-only modes; run the focused suite for Automated Evidence 1 and 2.
-- [ ] 2.2 Exercise the implemented helper and installed Paseo Git readers early on authorized created/reused state with known branch commits and an independently advanced base; record the actual diff/commit results and limits for Automated Evidence 3.
-- [ ] 2.3 Register the workspace test exactly once in the integration inventory and verify inventory completeness and the required integration entry point for Automated Evidence 4.
+- [ ] 2.1 Extend and run workspace tests for Automated Evidence 1–2, including alternate defaults, existing branches, legacy reuse, wrong/suffixed results, default advancement, ambiguous creation, failed observation and state preservation and native operation without Paseo; make the fake launcher portable and execute new arguments through native Linux and Windows launchers with paths containing spaces.
+- [ ] 2.2 Exercise the actual helper/public CLI/daemon early in an authorized disposable fixture, once per native OS, then Paseo readers with branch commits and independent base advancement; record short Codex/Pi destination observations for each OS and qualify reused evidence by exact claim; record Automated Evidence 3 and distinguish it from exploratory primitive evidence.
+- [ ] 2.3 Register the existing workspace suite once in the integration inventory, validate inventory and run the required integration entry point for Automated Evidence 4.
 
 ## 3. Document and prepare delivery evidence
 
-- [ ] 3.1 Update the harness-workspace standard and its governed-Git-lineage consumer to explain automatic comparison setup, supported metadata, local-default handling, and bounded failure recovery; verify factual consistency and links.
-- [ ] 3.2 Add the workspace test group's rationale, apparatus, triggers, limitations, and reconsideration condition to docs/testing.md, keeping executable membership in the inventory.
-- [ ] 3.3 Consolidate observed results under Automated Evidence 1–4 in evidence.md, run strict OpenSpec validation and git diff --check, and prepare the concrete created/reused Changes-pane observations for Human Acceptance 1 without claiming acceptance.
+- [ ] 3.1 Update the harness standard, initiation skill, integration guide and owner Git-lineage guide for new branch-off creation and legacy exclusion; preserve admission/handoff rules and verify all affected links and consumers.
+- [ ] 3.2 Update docs/testing.md with the workspace group's purpose, risk, apparatus, trigger, limits and reconsideration condition.
+- [ ] 3.3 Consolidate Automated Evidence 1–4 in evidence.md, run strict validation and git diff --check, and prepare the newly created Changes-pane observation for Human Acceptance 1 without claiming acceptance.
