@@ -425,3 +425,43 @@ conditions and local-proof limits are preserved here and in the corrected
 design; separate packet retention is unnecessary. New-branch comparison,
 transfer order, actual-session placement, native independence, no-repair and
 one-shot safeguards remain unchanged. No Human Acceptance is claimed.
+
+### PR-L-01 automatic Plan Review return
+
+Review target: corrected-plan commit `4f34f8497832e2556d9a95fe9241432453520591`,
+parent and last stable Plan Review result `ca3ddad02dd5856c989eb97d99a306deae6e3856`.
+Automatic return follows the owner-confirmed single correction. OpenSpec 1.8.0
+preflight and Status passed; all four plan artifacts remain complete. Strict
+validation and whitespace passed. The changed governed-work delta modifies
+only the named attachment scenario of the already-reviewed full requirement;
+it preserves its title and other scenarios. No accepted scenario is silently
+omitted, and `skip_specs` remains absent for changed accepted behavior.
+
+Preflight coverage is bounded to the wrong attachment success predicate and
+its directly affected plan/evidence surfaces. Risk is checkout ownership and
+archive safety; complexity is one public route with a revised read-only
+postcondition. Uncertainty is the availability of a supported ownership
+observation in actual fixtures; the plan requires unresolved, not false success,
+if it cannot be proved. Reversibility preserves the pre-existing checkout.
+The only credible smaller option, accepting any `worktree` label, is incomplete
+because genuinely Paseo-owned worktrees use the same display. A different
+create route, private metadata edit or checkout reconstruction adds risk and
+contradicts Option B. Focused context-integrated Stage 1 inspects the single
+normative scenario, proposal evidence, design route, tasks and installed
+Paseo 0.8.0 source; no second external reviewer is dispatched. Stage 2 finds
+no new plan contradiction. The correction restores the approved ownership
+outcome while explicitly changing its verification requirement; the owner
+confirmed that exact effect. Stable corrected plan for this bounded correction;
+not delivered or accepted implementation.
+
+Automated Evidence 1's branch-off claim and Evidence 4's transfer-order claim
+remain unchanged. Evidence 2's attachment label-based success claim is
+invalidated, and Evidence 3's live attachment proof remains open on both OSes.
+The archived Linux fixture is not ownership/archive proof. Human Acceptance 1
+remains pending. Current source checkout has unstaged Execute files, including
+Windows task progress and evidence not in the corrected-plan commit. Apply
+reports 9/12 in that dirty worktree; the committed plan itself leaves the
+original execution progress pending. Neither is a completed delivery claim.
+Execution may resume only after qualifying the corrected checkpoint and
+remediating the helper/tests/guidance under the existing Execute authority;
+no push, new fixture attempt or provider launch occurred in this review.
