@@ -802,3 +802,73 @@ Show reports ten supported delta operations and strict validation passes.
 `skip_specs` remains absent because the corrected plan still changes accepted
 provisioning behavior. These checks establish archive applicability of the
 plan, not delivered behavior or acceptance.
+
+## Simplified-plan automatic Plan Review
+
+Review target: complete corrected plan commit
+`d60851cec2a8b2e7cbfc2c9698aab61f56ec570d`, tree
+`68d2457f2e4c1f59e6d309f62fec8833b352c983`. It succeeds Stage 2
+`75ce063f`, provisional unfinished execution `f31fe078` and prior stable
+reviewed plan `78331be5`; all remain reachable. This is automatic entry from
+Change Update after the owner's confirmed simplification. Entry is clean at the
+exact non-primary branch worktree with matching Paseo session. Fresh OpenSpec
+1.8.0 preflight, Status, Apply, Show and strict validation passed: four done
+schema artifacts, `isPlanningComplete: true`, 12 task units with 4 retained
+completions and 8 pending, 10 recognized delta operations, no `skip_specs`.
+One Evidence and Acceptance Plan holds stable Automated Evidence 1–4 and Human
+Acceptance 1 labels, and one Documentation Plan maps its non-NONE work to tasks.
+The full accepted requirement/scenario comparison in the previous section
+preserves original scenarios and explicit rename; link-target test and
+`git diff --check` passed before Update checkpoint.
+
+Coverage: **bounded** relative to the prior reviewed plan. The owner changed
+protected provisioning meaning, but all changed surfaces are identified:
+proposal, design, tasks, six delta files, evidence and handoff. Risk decreases
+by removing automatic foreign-checkout attachment, SDK observation and
+attachment archive proof; new risk is a truthful stop instead of an unwanted
+Paseo workspace. Complexity becomes branch-off plus optional unoccupied
+checkout-branch and exact reuse. The limited uncertainty is native-platform
+new-branch CLI behavior and owner-visible Changes; these remain Execute and
+Human Acceptance obligations. Reversibility preserves existing refs,
+checkouts, workspaces and earlier commits. Invalidated claims are attachment
+success/ownership evidence and the fresh four-provider matrix; previous
+branch-off, transfer and placement observations are reused only within their
+original conditions. The credible simpler option of dropping checkout-branch
+would delete already implemented useful access without improving the principal
+new-branch comparison; the retained route requires only the existing explicit
+limitation. The opposite option—using branch-off on an existing branch—cannot
+preserve that exact branch/checkpoint and is not a safe workaround. Direct
+proof is small Git fixtures, real branch-off on each native OS and one
+owner-visible observation, not an SDK or attachment apparatus.
+
+Rigor: **Focused challenge** for the existing-branch/native fallback boundary,
+accepted scenario preservation and evidence reduction. Automatic bounded
+coverage selects context-integrated Stage 1; no isolated reviewer was
+launched or substituted. Stage 1 challenged the updated artifacts against
+accepted provisioning and all five lifecycle owners, the preserved exact
+transfer/session rules, current provisional helper/fixture evidence and the
+upstream v0.9.1 tagged checkout source. Stage 2 rechecked that the six delta
+files do not silently require attachment when no eligible route exists, native
+work remains independent, manual fallback is route-limited, and completion
+retains its general Paseo-owned-worktree archive guards. No new material
+finding or contradictory owner decision remains. The changed scenario about
+an occupied foreign checkout is explicit; no acceptance or successful
+attachment claim is smuggled into plan stability.
+
+**Result: stable corrected plan, implementation unfinished.** The provisional
+`f31fe078` implementation still contains an attachment route, attachment-only
+tests and guidance that contradict the corrected plan. Tasks 1.1–1.3,
+2.1–2.2 and 3.1–3.3 stay open until revised delivery and native proof. This
+review neither repairs those files nor accepts delivery, starts a provider,
+upgrades Paseo, publishes a commit or performs Human Acceptance. The current
+owner's “make a provisional commit and then revise it” direction authorizes
+revising the retained unfinished work only to the confirmed smaller result;
+Execute must independently requalify its implementation and external proof
+gates before resuming. No automatic Change Review is entered from this plan
+review.
+
+Writing reconciliation for the owner and resuming implementer: the initial
+review conclusion “plan corrected” was rewritten as “new-branch diff guaranteed
+in the plan; attachment is no longer required, but the committed work still
+needs correction.” The checkpoint, unchanged safeguards, lack of runtime proof
+and execution gate were retained so a plan pass is not mistaken for delivery.
