@@ -1099,11 +1099,11 @@ When a plan proposes or retains tests or supporting apparatus—including unit o
 
 Change Initiate SHALL run bootstrap-safe exact-version preflight, establish the unsuffixed `change/<change-name>` ref at the exact qualified governed base without switching the primary checkout, and, when initiation is operating through Paseo, SHALL perform branch preparation and workspace provisioning through the accepted bounded Paseo workspace operation rather than separately creating a Git worktree.
 
-For a Paseo-hosted new change, the existing Paseo workspace helper SHALL be the supported executable preparation boundary. During the explicitly mutating source invocation, `--apply` SHALL be the sole mutation gate and the helper MAY atomically establish an absent canonical branch ref at the exact already-qualified `--checkpoint`. Without `--apply`, including during destination verification, the helper SHALL NOT create or move a Git ref. It SHALL NOT switch the primary checkout or create a plain Git worktree directly. It SHALL then create or reuse the exact Paseo workspace on that existing branch through the accepted shared provisioning behavior. If implementation requires a distinct base input in addition to `--checkpoint`, the helper SHALL require those identities to be equal during source preparation and fail closed on disagreement.
+For a Paseo-hosted new change, the existing Paseo workspace helper SHALL be the supported executable preparation boundary. During the explicitly mutating source invocation, `--apply` SHALL be the sole mutation gate and Paseo MAY create the absent canonical branch and workspace together through branch-off at the exact already-qualified `--checkpoint`. Without `--apply`, including during destination verification, the helper SHALL NOT create or move a Git ref. It SHALL NOT switch the primary checkout or create a plain Git worktree directly. For an absent branch it SHALL delegate branch/worktree creation together to public branch-off; for an existing unoccupied branch it MAY use checkout-branch with an explicit Paseo comparison limitation, and it SHALL reuse an exact existing workspace. An occupied foreign checkout without such a workspace SHALL remain native or stop Paseo-bound initiation with the exact limitation; it SHALL NOT be automatically attached. New-branch creation SHALL meet the shared comparison requirement, while existing-branch routes SHALL retain the approved comparison exception. If implementation requires a distinct base input in addition to `--checkpoint`, the helper SHALL require those identities to be equal during source preparation and fail closed on disagreement.
 
 The producing Change Initiate session SHALL terminate after a verified workspace handoff, an eligible exact manual provisioning handoff, an unresolved provisioning result, or a concrete blocker. It SHALL NOT invoke the OpenSpec scaffold or begin protected planning from the producing session.
 
-After the owner opens the exact returned workspace and starts Codex or Pi there, the destination continuation SHALL invoke one daemon-independent mode on the existing helper before scaffold. That mode SHALL verify exact ordinary generic Git placement and require canonical `PASEO_AGENT_CWD` to equal the current governed worktree. It SHALL make no Paseo CLI, daemon, provider, model, or version call. Generic Git placement by itself SHALL NOT prove that the Paseo-hosted initiation transition completed, and `PASEO_AGENT_CWD` SHALL NOT be consulted after this first-scaffold boundary.
+After the owner opens the exact returned workspace and starts Codex or Pi there, the destination continuation SHALL invoke one daemon-independent mode on the existing helper before scaffold. That mode SHALL verify exact ordinary generic Git placement and require canonical `PASEO_AGENT_CWD` to equal the current governed worktree. It SHALL make no Paseo CLI, daemon, provider, model, or version call. Generic Git placement by itself SHALL NOT prove that the Paseo-hosted initiation transition completed, and later Paseo-bound planning or lifecycle mutation SHALL retain the shared actual-session placement check, including `PASEO_AGENT_CWD`.
 
 When those destination checks pass, the destination Change Initiate continuation MAY invoke the supported OpenSpec scaffold exactly once and SHALL immediately run ordinary existing-change preflight before any proposal, specification, design, task, or other protected planning write.
 
@@ -1117,7 +1117,7 @@ Immediate whole-response transport SHALL NOT itself decide durable packet retent
 
 A qualified dependency SHALL continue to supply its exact trusted prerequisite ref and checkpoint without implicit publication. The first complete plan and presiding Plan Review SHALL remain on the same canonical branch and worktree.
 
-The transition SHALL reuse the shared provisioning implementation and its one-shot, exact-manual-fallback, and ambiguous-result safeguards. It SHALL NOT restore Paseo admission, provider/model qualification, automatic provider launch, persistent transition state, transient worktree handoff files, a workspace or packet registry, automatic conversation transfer, a new lifecycle phase, another Change Initiate CLI system, or a generic workflow controller.
+The transition SHALL reuse the shared provisioning implementation and its one-shot, exact-manual-fallback, and ambiguous-result safeguards. It SHALL NOT impose Paseo daemon-health admission or provider/model qualification, automatic provider launch, persistent transition state, transient worktree handoff files, a workspace or packet registry, automatic conversation transfer, a new lifecycle phase, another Change Initiate CLI system, or a generic workflow controller.
 
 A supported native Codex or Pi initiation that is not using the Paseo-hosted transition SHALL retain its existing adapter and SHALL NOT acquire a Paseo requirement merely because this correction exists.
 
@@ -1127,7 +1127,7 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 
 #### Scenario: Paseo-hosted source uses the existing executable boundary
 - **WHEN** a new Change Initiate run begins through Paseo in the primary `default` workspace
-- **THEN** the supported route performs bootstrap qualification, exact canonical branch-ref preparation, and shared Paseo provisioning through the existing Paseo workspace helper rather than composing a plain Git worktree manually
+- **THEN** the supported route performs bootstrap qualification, exact canonical branch/checkpoint qualification, and shared Paseo branch/workspace creation or reuse through the existing Paseo workspace helper rather than composing a plain Git worktree manually
 
 #### Scenario: Read-only helper invocation cannot prepare the branch
 - **WHEN** the helper is invoked without `--apply`, including for destination verification, and the canonical ref is absent or disagrees
@@ -1198,7 +1198,7 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 - **THEN** initiation stops before scaffold or protected planning mutation and reports the mismatch without renaming, recreating, or retrying
 
 #### Scenario: Paseo attempts generated identity
-- **WHEN** the installed create path would generate or suffix a branch instead of checking out the existing canonical branch
+- **WHEN** the installed create path would generate or suffix a branch instead of producing the exact canonical branch under the selected shared creation route
 - **THEN** initiation stops and preserves the observation without changing provider configuration or Paseo internals
 
 #### Scenario: Native route remains independent of Paseo provisioning

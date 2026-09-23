@@ -1,5 +1,50 @@
 # Delivery evidence
 
+## Human Acceptance 1
+
+**Status: passed.** After independent Change Review declared checkpoint
+`216b0e691a2c8ed486b752f9ba288b96476f596b` acceptance-ready, the owner
+reviewed the delivered non-planning documentation changes, including the
+new-branch comparison behavior, the Git-authoritative existing-branch
+limitation, occupied-foreign-checkout preservation, transfer-before-placement
+rule, and complete same-response continuation. The owner then stated
+"i approve this ... please complete." This is the explicit post-review
+acceptance decision required by Human Acceptance 1. It relies on the preserved
+native Windows new-branch Changes/Commits observation and its recorded Git
+corroboration; it does not convert the separately recorded broad Windows
+integration failures into passes or assert accurate Paseo comparison behavior
+for existing-branch workspaces.
+
+## Change Complete
+
+Completion entered from accepted delivery checkpoint **A**
+`216b0e691a2c8ed486b752f9ba288b96476f596b` with a clean canonical Paseo
+workspace and explicit owner acceptance. OpenSpec 1.8.0 preflight and Doctor
+passed; Status reported complete planning, Apply reported 16/16 tasks complete,
+and strict change validation passed. The repository's `balanced` publication
+policy and the effective GitHub report select the direct route and permit the
+required no-fast-forward merge commit. The qualified target **T** is
+`cdd1acdcd0a9f8cc14a2f9c8bd5659195be0b1c3` on `main`.
+
+The single structured archive transaction succeeded as
+`2026-09-23-set-paseo-workspace-comparison-base`. It synchronized six accepted
+capabilities through 10 recognized delta operations: 2 added requirements,
+7 modified requirements, 1 renamed requirement, and no removals. The active
+change path is absent and the archived path is the sole change copy. Three
+repository-relative links were adjusted for their new archive depth; same-file,
+fragment-only, and external links remain unchanged. No roadmap effect applies.
+Strict validation reports all 21 accepted specifications valid, and
+`git diff --check` passes after removing archive-generated trailing blank lines.
+
+The completion checkpoint **C** is the commit containing this record, the
+synchronized specifications, and the archive move. The direct integration
+result **M** is the required no-fast-forward merge whose first parent is **T**
+and second parent is **C**; its exact identities and independently verified
+remote refs are reported in the terminal completion handoff because no
+post-merge evidence successor is permitted. Paseo workspace
+`wks_303691c71b855215` and its worktree are retained by default. No fixture or
+Paseo workspace cleanup is authorized by ordinary completion.
+
 ## Default-checkout transfer correction execution
 
 Execution resumed from stable bounded Plan Review checkpoint

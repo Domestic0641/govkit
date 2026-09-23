@@ -219,7 +219,7 @@ the integration tier and update its purpose/trigger/limits in docs/testing.md.
 
 ### Reuse established platform/provider evidence narrowly
 
-The archived [workspace evidence](../archive/2026-09-21-make-governed-paseo-workspaces-predictable/evidence.md)
+The archived [workspace evidence](../2026-09-21-make-governed-paseo-workspaces-predictable/evidence.md)
 records Windows Pi native CMD correction, Windows Codex placement, Linux Pi
 placement and Linux Codex observations. It explicitly leaves automatic-wrapper
 creation inconclusive; later CR01–CR05 corrections also limit earlier claims.

@@ -75,7 +75,7 @@ selects one isolated read-only Stage 1 under the shared review rule.
 
 The controlling design contains no `Isolated Stage 1 reviewer` choice, and
 the supplied owner continuation names none. The
-[profile standard](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)
+[profile standard](../../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)
 requires an exact owner-selected model and reasoning level before dispatch.
 The owner was asked to select a pair; `gpt-5.6-sol`, reasoning `high`, was
 recommended. All supported models (Luna, Terra, Sol, Astra) allow low, medium,

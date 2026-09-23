@@ -82,7 +82,7 @@ completion. Historical Option B approval remains the source for preserved
 existing-branch support and comparison limitations.
 
 This remains a standalone usability change. The
-[CLI experiment roadmap](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
+[CLI experiment roadmap](../../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
 is unchanged; no improvement packet is adopted. This is a correction of the
 same outcome, not a separate strategy or upstream-development project.
 
