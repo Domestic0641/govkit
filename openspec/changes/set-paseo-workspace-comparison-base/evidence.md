@@ -1,5 +1,64 @@
 # Delivery evidence
 
+## Change Review Stage 2 validation at `df09a4de7f4806b89ad856176ddaea5e1db566cf`
+
+**Review placement and structure.** On 2026-09-23, the presiding session's
+actual cwd and `PASEO_AGENT_CWD` both identified
+`C:\Users\jonat\.paseo\worktrees\04l0hsq6\set-paseo-workspace-comparison-base`.
+Git identified the canonical branch
+`change/set-paseo-workspace-comparison-base`, the unique registered non-primary
+worktree, clean HEAD `df09a4de7f4806b89ad856176ddaea5e1db566cf`, and the
+primary checkout separately on `main`. `openspec status --change
+set-paseo-workspace-comparison-base --json` reported all four planning
+artifacts complete. `openspec instructions apply --change
+set-paseo-workspace-comparison-base --json` reported 12/12 tasks complete.
+Those are structural and ledger facts, not acceptance readiness.
+
+**HV-01 — triggering session was Paseo-bound: supported.** The preserved
+Codex rollout for session `01a0cc32-d7ab-7cd1-b016-7ff6ccf1695c` records its
+startup cwd as `C:\Users\jonat\dev\openspec-governance-kit`. During the run,
+the agent reported that `PASEO_AGENT_CWD` pointed to that same primary checkout
+and later received `hosted-session-cwd-mismatch` from `--verify-session` after
+creating the ordinary secondary worktree. The preserved Paseo agent metadata
+maps that exact Codex session id to the default-checkout agent. This resolves
+the external packet's conditional attribution: the run was Paseo-bound before
+generic worktree creation. The transcript is historical host evidence; no live
+reproduction or environment mutation was needed.
+
+**HV-03 — guidance projection failure: attributed to unchanged Windows line
+endings.** `node --test tests/guidance-evaluation-harness.test.mjs` reproduced
+the exact result: 6 pass, 1 fail. The failing test is `projection set comes
+from one immutable commit and changes only config` at
+`tests/guidance-evaluation-harness.test.mjs:93`; it expects literal
+`'frozen\n'` but reads `'frozen\r\n'` from a Git-projected fixture on Windows.
+Neither that test nor its harness changed between stable plan checkpoint
+`f96a6f06db9598c91d8e97a954c25637adda6046` and reviewed checkpoint
+`df09a4de7f4806b89ad856176ddaea5e1db566cf`. This is an unaffected
+cross-platform test-apparatus assumption, not evidence against the changed
+workspace/comparison implementation. It remains project verification debt and
+does not belong in this correction unless a later changed surface makes it
+dependent.
+
+**Evidence disposition.** Automated Evidence 1 remains supported within its
+focused helper conditions. Automated Evidence 2 remains supported for helper
+state preservation and failure behavior, not lifecycle selection order.
+Automated Evidence 3 remains supported within its recorded native-host limits
+and is not Human Acceptance. Automated Evidence 4 is contradicted for the
+default-checkout lifecycle-entry consistency claim while exact checkpoint
+transfer and daemon-independent session verification remain supported. The
+128-pass/6-fail native Windows integration result remains a failing broad
+suite; the five unaffected archive/line-ending failures are not promoted into
+this change's correction scope.
+
+**Remaining proof.** HV-02 is intentionally not run before correction. After
+an owner-confirmed Change Update, reviewed plan, and authorized execution, one
+bounded Paseo-bound default-checkout continuation must show: exact incoming
+checkpoint qualification; helper provision/reuse before any ordinary
+`git worktree add`; exact workspace; workspace action and copyable continuation
+in the first successful response; source stop; and destination-session generic
+placement plus `--verify-session`. This is correction evidence, not automatic
+Human Acceptance 1.
+
 The sections below preserve execution observations at predecessor
 `c67bdd7d846a6a348bf0c3ed5c87e93fd3a2842e`. They are historical results, not
 proof of the subsequently corrected plan. See the correction applicability
