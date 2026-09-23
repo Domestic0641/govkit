@@ -1,5 +1,54 @@
 # Execution findings and dispositions
 
+## Bounded Change Review: default-checkout correction resolved
+
+Automatic return from Change Execute. Reviewed delivery checkpoint:
+`444975709143eee7361dbf840da91f9bb1aa0654`, tree
+`c0306b09ab55d74db03ccf1093e824a74d3dadab`; stable corrected-plan review
+checkpoint: `96dd76be1e29023c32b067b8fb7e30f0cbc18dce`. Entry was clean in
+the exact canonical Paseo workspace/session. OpenSpec 1.8.0 preflight and
+Doctor passed; Status reports every planning artifact complete; Apply reports
+16/16 tasks complete; strict validation and `git diff --check` pass.
+
+Coverage is **bounded** and context-integrated. Review inspected every changed
+shared owner, thin lifecycle consumer, managed entry point, owner/integration
+guide, focused test, task, and evidence record from the stable corrected plan.
+No additional Stage 1 finding was identified.
+
+`CR-S1-01` is **resolved**. Harness now owns transfer before mutation placement
+for an out-of-place Paseo-bound lifecycle. Operations' exception covers every
+qualified Harness-owned transfer, and Update, Execute, Plan Review, Change
+Review and Complete no longer lead with generic worktree creation. Native
+non-Paseo placement and occupied foreign-checkout preservation remain intact.
+
+`CR-S1-02` is **resolved**. Harness requires the first successful provision or
+reuse response to contain both the exact workspace/open action and complete
+copyable receiving-agent continuation. The bounded real journey did so without
+a second owner request. No prompt registry, generator, provider launch or
+automatic conversation transfer was added.
+
+`CR-S1-03` is **resolved**. Successor tasks 1.6, 2.5, 3.4 and 3.5 truthfully
+isolate the invalidated composition work and are complete. The new repository-
+shaped seam passed within the 22/22 native Windows focused suite. The real
+default-checkout journey verified a Paseo-bound source, zero ordinary competing
+worktrees, exact workspace reuse with zero create attempts, same-response
+continuation, source stop, and independent destination `--verify-session`.
+
+Evidence disposition is stable. Automated Evidence 1-3 retain their earlier
+supported-within-tested-conditions classifications. Automated Evidence 4 is now
+supported for the corrected default-checkout entry and handoff claim; exact
+transfer and daemon-independent session proof remain valid. The historic
+128/134 Windows integration result is still a failing broad suite with the
+recorded unrelated line-ending/archive limitations; no broad pass is claimed.
+No roadmap change applies, and archive applicability remains coherent with
+`skip_specs` absent.
+
+Result: **stable reviewed delivery; acceptance-ready**. Human Acceptance 1
+remains pending and is not inferred from the earlier screenshot, focused tests,
+or correction journey. Completion, archive, publication and fixture cleanup
+remain unauthorized until the owner explicitly accepts the remaining Human
+Acceptance observation.
+
 ## Bounded Plan Review: default-checkout transfer correction
 
 Automatic return from Change Update. Immutable review baseline:
