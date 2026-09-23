@@ -1,5 +1,50 @@
 # First-plan checkpoint and review handoff
 
+## Owner-approved default-checkout transfer correction
+
+Change Review Stage 2 accepted `CR-S1-01` through `CR-S1-03` at reviewed
+delivery checkpoint `df09a4de7f4806b89ad856176ddaea5e1db566cf`; its record
+successor is `19263c6b186aed51fe7d5db318e31c5a43a180a6`. The owner then
+explicitly approved the bounded protected-plan correction and the sequence
+Change Update -> Plan Review -> Change Execute -> the originating Change Review.
+
+Changed protected meaning: for a Paseo-bound lifecycle entered outside the
+canonical workspace, exact transfer qualification and eligible Harness
+provision/reuse precede generic mutation placement. The source does not create
+or adopt an ordinary Git worktree merely to satisfy placement. Its first
+successful handoff response contains both the exact workspace/open action and
+the complete copyable receiving-agent continuation, then stops. Only the
+owner-started destination performs generic placement plus actual-session
+verification before mutation.
+
+Preserved protected meaning: native non-Paseo entry continues through
+Operations' generic Git worktree mechanics; occupied foreign checkouts remain
+preserved and unattached; helper branch-off, checkout-branch, exact reuse,
+comparison limitations, one-shot reconciliation, manual fallback, exact
+checkpoint transfer, daemon-independent `--verify-session`, provider-manual-
+start, archive retention, and Human Acceptance 1 remain unchanged. This is a
+standalone plan correction with no roadmap effect and no new executable,
+helper mode, registry, receipt, daemon admission, provider automation,
+controller, or provider/platform matrix.
+
+Affected artifacts: `proposal.md`, `design.md`, `tasks.md`, and the existing
+`governed-work`, `change-execution`, `plan-review`, `change-review`, and
+`change-completion` delta specifications. Successor tasks 1.6, 2.5, 3.4 and
+3.5 preserve the truth of earlier completed component proof while adding the
+invalidated lifecycle-composition work. Automated Evidence 1-3 retain their
+recorded limits. Automated Evidence 4 is contradicted for default-checkout
+entry consistency until correction and one bounded real continuation pass.
+Human Acceptance 1 remains pending.
+
+Archive applicability remains behavior-changing and `skip_specs` remains
+absent. The corrected deltas clarify sequencing in existing modified
+requirements and remove no accepted requirement or scenario. Plan Review must
+check those affected clauses, task/evidence coherence, and minimum sufficiency.
+If stable, Change Execute changes the shared Harness and Operations owners,
+thin later-lifecycle consumers, only any necessary managed-kernel sentence,
+the focused repository seam, and evidence. It reuses all proof whose code
+basis and claim remain unchanged and returns to the originating Change Review.
+
 ## Bound state and authority
 
 - Run: `set-paseo-workspace-comparison-base/initiate/2026-09-22`.

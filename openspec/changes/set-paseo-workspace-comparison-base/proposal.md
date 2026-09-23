@@ -19,8 +19,11 @@ Git remains the authoritative comparison, and OSGK does not repair Paseo.
   fetch the named branch and verify that commit before deciding checkpoint or
   branch availability or provisioning a workspace.
 - Require a Paseo-bound agent to actually run in the branch's Paseo workspace
-  before governed mutation at every lifecycle stage. Provision and hand off
-  there when needed; a command-specific cwd is insufficient.
+  before governed mutation at every lifecycle stage. From an out-of-place
+  source session, qualify and perform eligible Paseo provision/reuse before
+  generic mutation placement, then return the workspace action and complete
+  receiving-agent continuation together and stop. A command-specific cwd is
+  insufficient; the owner-started destination repeats placement before mutation.
 - Preserve one-shot creation, exact identity, bounded reconciliation, safe
   manual fallback and native operation without Paseo.
 
@@ -147,11 +150,16 @@ on each OS without another live workspace solely for quoting. An inaccurate exis
 Reuse qualified earlier Codex/Pi placement observations only for unchanged
 startup cwd, branch, checkpoint and `PASEO_AGENT_CWD` claims; record sources,
 conditions and limits. Focused fixtures and consumer inspection cover the
-all-stage session rule and wrong-session refusal. If new-branch usability needs
-a fresh destination smoke observation, use one representative owner-started
-session rather than a four-cell provider matrix. Neither a provider launch nor
-full lifecycle rerun is part of execution. A missing platform observation
-remains unproved; mocks do not replace native Windows new-branch proof.
+all-stage session rule and wrong-session refusal. Add one repository-shaped
+existing-unoccupied-branch/default-entry seam showing helper selection before
+any ordinary Git worktree creation. Then run one bounded real Paseo-bound
+default-checkout continuation: qualify the exact incoming checkpoint, invoke
+eligible provision/reuse without `git worktree add`, return the workspace
+action and copyable continuation in the first successful response, stop the
+source, and verify generic placement plus `--verify-session` in the owner-
+started destination. This replaces, rather than adds to, a generalized provider
+matrix or full lifecycle rerun. A missing observation remains unproved; mocks
+do not replace native Windows new-branch proof.
 
 #### Automated Evidence 4: Documentation and test entry points match the delivered contract
 
@@ -164,7 +172,10 @@ publication authority and its failure stop. Register the
 workspace tests once in the integration inventory, validate that inventory,
 run its required integration entry point, strict OpenSpec validation and
 `git diff --check`. Review guidance for procedural consistency rather than
-using prose-presence assertions as proof.
+using prose-presence assertions as proof. Reconcile the default-checkout
+consumer-ordering counterexample and do not claim entry-point consistency until
+the bounded continuation above passes. Preserve unrelated broad-suite failures
+under their existing limitations rather than expanding this correction.
 
 ### Human Acceptance
 

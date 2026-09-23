@@ -131,8 +131,17 @@ force, duplicate checkout or another branch identity.
 
 ### Require the real Paseo session at every lifecycle mutation boundary
 
-Operations owns generic Git placement; Harness owns the additional Paseo-bound
-session check. A Paseo-bound agent must actually run in the branch's exact Paseo
+Operations owns generic Git placement in the mutation destination; Harness owns
+Paseo-bound transfer and the additional actual-session check. When a qualified
+Paseo-bound lifecycle begins outside the canonical workspace, transfer precedes
+mutation placement: after exact repository, branch and checkpoint qualification,
+do not create or adopt a generic Git worktree merely to satisfy placement.
+Provision or reuse the eligible Paseo workspace, return the owner-started
+handoff, and stop. Only the owner-started destination session applies ordinary
+generic Git placement plus the actual-session check before mutation. Native
+non-Paseo entry continues to use Operations' generic worktree mechanics.
+
+A Paseo-bound destination agent must actually run in the branch's exact Paseo
 workspace before planning, update, execution, review-record or completion
 mutation. Verify actual session/startup cwd, canonical `PASEO_AGENT_CWD`,
 workspace identity, registered non-primary worktree, branch, required checkpoint,
@@ -146,7 +155,12 @@ limitation. If an exact workspace exists but the session is elsewhere, hand
 off there without creation or repair.
 The owner starts the receiving agent; the source does not launch or monitor a
 replacement and does not mutate the change. The receiver repeats admission.
-Existing workspace comparison accuracy is not a condition. Keep native operation
+The successful source response supplies both the exact workspace/open action
+and a complete copyable receiving-agent continuation; it does not defer the
+continuation until another owner request. The continuation carries the lifecycle
+action, repository, change, branch, checkpoint, workspace/path identity,
+authority reference, unresolved evidence, and instruction to requalify generic
+and actual-session placement. Existing workspace comparison accuracy is not a condition. Keep native operation
 free of Paseo dependencies and add no daemon/provider/model admission gate.
 Read-only session verification remains daemon-independent; current harness
 session evidence establishes actual startup placement where available.

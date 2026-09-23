@@ -5,6 +5,7 @@
 - [x] 1.3 Restrict manual creation to eligible branch-off and unoccupied checkout-branch routes, with exact preconditions, one-attempt eligibility, truthful route-specific postconditions and no attachment command.
 - [x] 1.4 Apply actual-session placement at every Paseo-bound lifecycle mutation boundary, with qualified provision-or-reuse owner handoff when eligible and no command-cwd substitution. Recheck only affected foreign-checkout stop language after the plan correction.
 - [x] 1.5 Apply outgoing exact-commit publication verification and incoming named-branch fetch/commit verification before availability checks or provisioning, preserving authority and non-force guards.
+- [ ] 1.6 Correct later-lifecycle entry so qualified Paseo provision/reuse precedes generic mutation placement when the source session is out of place, generic Git worktree creation cannot substitute for Harness transfer, and the first successful handoff contains both the workspace action and complete receiving-agent continuation. Preserve already-proved session, native and foreign-checkout behavior.
 
 ## 2. Verify behavior proportionately
 
@@ -12,8 +13,12 @@
 - [x] 2.2 Use one authorized disposable new-branch fixture on each native OS through the helper and public CLI/daemon, record Node/Git/Paseo versions and checkpoint, add branch commits and advance the base, then compare Paseo Changes/branch-only commits with Git. Reuse earlier unchanged provider-placement evidence, adding at most one representative owner-started destination smoke if necessary. If current-release checkout-branch behavior still needs direct observation, use one bounded fixture on one OS, not an attachment fixture or provider matrix. Record Automated Evidence 3 and limitations without claiming Human Acceptance.
 - [x] 2.3 Register the existing workspace suite once in the integration inventory, validate inventory and run the required integration entry point for Automated Evidence 4; repeat only proof invalidated by the corrected implementation.
 - [x] 2.4 Verify exact transfer order and failures with bounded Git remote fixtures, and actual-session versus command-cwd mismatch plus later-stage placement checks with focused fixtures and consumer inspection; retain native independence.
+- [ ] 2.5 Preserve exact Git transfer and session-verification proof, then add one repository-shaped existing-unoccupied-branch/default-entry seam proving helper selection occurs before any ordinary Git worktree creation and one bounded real default-checkout continuation through destination `--verify-session`; retain native independence.
 
 ## 3. Document and prepare delivery evidence
+
+- [ ] 3.4 Reconcile Harness as owner of Paseo transfer precedence and same-response continuation, broaden Operations' no-generic-worktree-substitution rule to all Harness-owned lifecycle transfers, and make Update, Execute, Plan Review, Change Review and Complete thin ordered consumers. Update managed AGENTS only if needed to remove entry ambiguity.
+- [ ] 3.5 Preserve historical observations and unaffected Automated Evidence 1-3, reconcile Automated Evidence 4 after the default-checkout correction and bounded real-use journey, run strict validation and `git diff --check`, and retain Human Acceptance 1 as pending without claiming acceptance.
 
 - [x] 3.1 Reconcile Harness, Operations, Governance/managed AGENTS, lifecycle skills, integration and Git-lineage guides with new-branch accurate diff, eligible checkout-branch limitation, foreign-checkout native/stop behavior, exact transfer, session placement and shared/lifecycle delta meaning. Preserve independent archive and checkout-free isolated review safeguards; remove attachment-only claims.
 - [x] 3.2 Update docs/testing.md with the reduced workspace group's purpose, risk, fixture cost, trigger, limits and reconsideration condition; remove attachment-only proof burden.
