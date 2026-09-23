@@ -63,9 +63,12 @@ not load it merely because it is listed.
 
 ## Authority gate
 
-Require Operations' exact generic Git placement. For a Paseo-bound presiding
-agent, also require Harness Workspaces' actual-session check; provision or
-reuse the exact workspace and return an owner-started handoff when needed.
+An out-of-place Paseo-bound presiding agent first applies Harness Workspaces'
+transfer-before-placement rule. It does not create or adopt a generic Git
+worktree as a substitute; it provisions or reuses the exact workspace, returns
+the complete owner-started handoff, and stops. The destination requires
+Operations' exact generic Git placement plus Harness Workspaces' actual-session
+check. Native operation uses Operations directly.
 Ordinary completion retains the Paseo workspace and worktree. Only later exact
 owner Direction may enter
 the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-later-archive).

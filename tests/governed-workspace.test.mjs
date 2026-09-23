@@ -338,6 +338,60 @@ if (args[1] === 'ls') {
   }
 });
 
+test('default-checkout entry delegates an existing unoccupied branch to Paseo before any ordinary worktree', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-paseo-existing-transfer-'));
+  const repository = join(directory, 'repository');
+  const workspace = join(directory, 'workspace');
+  const launcherScript = join(directory, 'paseo.mjs');
+  const launcher = process.platform === 'win32' ? join(directory, 'paseo.cmd') : join(directory, 'paseo');
+  const attempts = join(directory, 'attempts');
+  try {
+    execFileSync('git', ['init', '-b', 'default', repository]);
+    execFileSync('git', ['-C', repository, 'config', 'user.email', 'test@example.invalid']);
+    execFileSync('git', ['-C', repository, 'config', 'user.name', 'OSGK Test']);
+    writeFileSync(join(repository, 'README.md'), 'fixture\n');
+    execFileSync('git', ['-C', repository, 'add', 'README.md']);
+    execFileSync('git', ['-C', repository, 'commit', '-m', 'fixture']);
+    const checkpoint = execFileSync('git', ['-C', repository, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    execFileSync('git', ['-C', repository, 'branch', 'change/existing', checkpoint]);
+    assert.equal(execFileSync('git', ['-C', repository, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' }).match(/^worktree /gmu)?.length, 1);
+    writeFileSync(launcherScript, `#!/usr/bin/env node
+import { appendFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+const args = process.argv.slice(2);
+if (args[0] !== 'workspace') process.exit(2);
+if (args[1] === 'ls') {
+  const value = existsSync(process.env.TEST_ATTEMPTS) ? [{ workspaceId: 'existing-w1', cwd: process.env.TEST_WORKSPACE, name: 'change/existing', isolation: 'worktree' }] : [];
+  process.stdout.write(JSON.stringify(value));
+} else if (args[1] === 'create') {
+  appendFileSync(process.env.TEST_ATTEMPTS, 'create\\n');
+  if (args[args.indexOf('--mode') + 1] !== 'checkout-branch' || args[args.indexOf('--branch') + 1] !== 'change/existing' || args.includes('--base')) process.exit(3);
+  execFileSync('git', ['-C', process.env.TEST_REPOSITORY, 'worktree', 'add', process.env.TEST_WORKSPACE, 'change/existing']);
+  process.stdout.write(JSON.stringify({ workspaceId: 'existing-w1' }));
+} else process.exit(2);
+`);
+    if (process.platform === 'win32') writeFileSync(launcher, '@echo off\r\nnode "%~dp0paseo.mjs" %*\r\n');
+    else writeFileSync(launcher, `#!/bin/sh\nexec node "${launcherScript}" "$@"\n`);
+    chmodSync(launcherScript, 0o755);
+    chmodSync(launcher, 0o755);
+    const helper = resolve('.openspec-kit/bin/paseo-workspace.mjs');
+    const env = { ...process.env, PASEO_CLI: launcher, TEST_REPOSITORY: repository, TEST_WORKSPACE: workspace, TEST_ATTEMPTS: attempts };
+    const args = [helper, '--repository', repository, '--change', 'existing', '--branch', 'change/existing', '--checkpoint', checkpoint, '--title', 'change/existing', '--apply'];
+    const applied = JSON.parse(execFileSync(process.execPath, args, { cwd: repository, encoding: 'utf8', env }));
+    assert.equal(applied.route, 'checkout-branch');
+    assert.equal(applied.result.status, 'ready');
+    assert.equal(applied.result.createAttempts, 1);
+    assert.equal(readFileSync(attempts, 'utf8'), 'create\n');
+    const records = execFileSync('git', ['-C', repository, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' });
+    assert.equal(records.match(/^worktree /gmu)?.length, 2);
+    assert.ok(records.replaceAll('\\', '/').includes(`worktree ${workspace.replaceAll('\\', '/')}`));
+    assert.equal(execFileSync('git', ['-C', repository, 'symbolic-ref', '--short', 'HEAD'], { encoding: 'utf8' }).trim(), 'default');
+    assert.equal(execFileSync('git', ['-C', workspace, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), checkpoint);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('duplicate primary records preserve one useful record and retain active ambiguity', () => {
   const inventory = [
     { workspaceId: 'a', cwd: '/repo', title: 'Local' },

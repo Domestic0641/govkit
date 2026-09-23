@@ -61,8 +61,11 @@ come from their own fields.
 ### When Paseo manages the workspace
 
 OSGK keeps Paseo's Local workspace on the default branch and gives each change
-one managed workspace. Change mutation requested from the Local checkout is
-refused by the same generic Git placement rule used without Paseo.
+one managed workspace. When a Paseo-bound lifecycle starts from Local, OSGK
+qualifies the incoming checkpoint and transfers through eligible Paseo
+provision/reuse before generic mutation placement. It does not create an
+ordinary Git worktree first. Native non-Paseo mutation still uses the generic
+Git placement rule directly.
 
 #### What OSGK checks
 
@@ -98,7 +101,9 @@ provisioning operation.
   ineligible until later facts prove absence again.
 - You start Codex or Pi from that handoff. At every lifecycle mutation, actual
   startup cwd and `PASEO_AGENT_CWD` must identify the exact workspace. Changing
-  a command's cwd does not count as placement.
+  a command's cwd does not count as placement. The successful handoff response
+  includes both the workspace/open action and the complete continuation to
+  paste into that fresh destination session.
 - OpenSpec archival does not archive Paseo. The completed Paseo workspace and
   backing worktree remain available by default, including when archive-safety
   checks pass.

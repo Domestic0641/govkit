@@ -1,5 +1,39 @@
 # Delivery evidence
 
+## Default-checkout transfer correction execution
+
+Execution resumed from stable bounded Plan Review checkpoint
+`96dd76be1e29023c32b067b8fb7e30f0cbc18dce` in the exact Paseo
+workspace/session. The correction changes no workspace-helper route. Harness
+Workspaces now owns transfer-before-placement and the complete same-response
+continuation; Operations forbids direct `git worktree add` substitution for
+every qualified Harness-owned Paseo lifecycle transfer. Update, Execute, Plan
+Review, Change Review and Complete are thin consumers. Managed `AGENTS.md`, the
+OpenSpec integration guide and the owner Git-lineage guide project the same
+entry rule. Native non-Paseo placement, occupied-checkout preservation,
+provider-manual-start, comparison behavior and archive retention remain
+unchanged.
+
+The focused repository-shaped seam starts in a primary/default checkout with
+an exact existing canonical branch that is unoccupied. It asserts one worktree
+before invocation, calls the real helper with `--apply`, observes route
+`checkout-branch`, exactly one fake public Paseo create call, no `--base`, the
+unchanged primary branch, and the exact destination workspace/checkpoint. The
+Paseo stub alone performs the managed `git worktree add`; OSGK creates no
+ordinary worktree first. On native Windows,
+`node --test tests/governed-workspace.test.mjs` passed 22/22 with no skips after
+one assertion-only correction normalized Git's forward-slash porcelain path.
+The prior 21 cases remain unchanged; this new case protects caller-order
+preconditions at the helper boundary, not agent procedural compliance.
+
+Tasks 1.6 and 3.4 are complete. Task 2.5 remains pending only for the approved
+bounded real default-checkout continuation through a fresh owner-started source
+and destination. Task 3.5 remains pending on that observation and final
+Automated Evidence 4 reconciliation. The current correctly placed destination
+session cannot truthfully recreate a session that started in Paseo's default
+workspace. No provider is launched automatically and no substitute command-cwd
+observation is claimed.
+
 ## Change Review Stage 2 validation at `df09a4de7f4806b89ad856176ddaea5e1db566cf`
 
 **Review placement and structure.** On 2026-09-23, the presiding session's

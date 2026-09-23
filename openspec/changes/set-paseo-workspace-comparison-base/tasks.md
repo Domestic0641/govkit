@@ -5,7 +5,7 @@
 - [x] 1.3 Restrict manual creation to eligible branch-off and unoccupied checkout-branch routes, with exact preconditions, one-attempt eligibility, truthful route-specific postconditions and no attachment command.
 - [x] 1.4 Apply actual-session placement at every Paseo-bound lifecycle mutation boundary, with qualified provision-or-reuse owner handoff when eligible and no command-cwd substitution. Recheck only affected foreign-checkout stop language after the plan correction.
 - [x] 1.5 Apply outgoing exact-commit publication verification and incoming named-branch fetch/commit verification before availability checks or provisioning, preserving authority and non-force guards.
-- [ ] 1.6 Correct later-lifecycle entry so qualified Paseo provision/reuse precedes generic mutation placement when the source session is out of place, generic Git worktree creation cannot substitute for Harness transfer, and the first successful handoff contains both the workspace action and complete receiving-agent continuation. Preserve already-proved session, native and foreign-checkout behavior.
+- [x] 1.6 Correct later-lifecycle entry so qualified Paseo provision/reuse precedes generic mutation placement when the source session is out of place, generic Git worktree creation cannot substitute for Harness transfer, and the first successful handoff contains both the workspace action and complete receiving-agent continuation. Preserve already-proved session, native and foreign-checkout behavior.
 
 ## 2. Verify behavior proportionately
 
@@ -17,7 +17,7 @@
 
 ## 3. Document and prepare delivery evidence
 
-- [ ] 3.4 Reconcile Harness as owner of Paseo transfer precedence and same-response continuation, broaden Operations' no-generic-worktree-substitution rule to all Harness-owned lifecycle transfers, and make Update, Execute, Plan Review, Change Review and Complete thin ordered consumers. Update managed AGENTS only if needed to remove entry ambiguity.
+- [x] 3.4 Reconcile Harness as owner of Paseo transfer precedence and same-response continuation, broaden Operations' no-generic-worktree-substitution rule to all Harness-owned lifecycle transfers, and make Update, Execute, Plan Review, Change Review and Complete thin ordered consumers. Update managed AGENTS only if needed to remove entry ambiguity.
 - [ ] 3.5 Preserve historical observations and unaffected Automated Evidence 1-3, reconcile Automated Evidence 4 after the default-checkout correction and bounded real-use journey, run strict validation and `git diff --check`, and retain Human Acceptance 1 as pending without claiming acceptance.
 
 - [x] 3.1 Reconcile Harness, Operations, Governance/managed AGENTS, lifecycle skills, integration and Git-lineage guides with new-branch accurate diff, eligible checkout-branch limitation, foreign-checkout native/stop behavior, exact transfer, session placement and shared/lifecycle delta meaning. Preserve independent archive and checkout-free isolated review safeguards; remove attachment-only claims.

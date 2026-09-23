@@ -60,15 +60,20 @@ session never substitutes direct
 transition. Its provisioning result is terminal and becomes either the exact
 owner continuation, one eligible manual command, or a stop.
 
-At every lifecycle mutation boundary, a Paseo-bound presiding agent invokes the
-helper with `--verify-session`. Its actual startup cwd and canonical
-`PASEO_AGENT_CWD` must equal the exact governed worktree in addition to generic
-Git placement. A command-specific cwd is insufficient. This read-only check
-makes no Paseo CLI or daemon call. If the workspace is absent, provision only an eligible route or
-reuse an exact workspace, then return an owner-started destination handoff;
-for an occupied foreign checkout, retain the native route and report the
-Paseo-bound limitation instead; never launch or wait
-for a replacement agent. Native operation remains independent of Paseo.
+At every lifecycle mutation boundary, transfer precedes mutation placement for
+a Paseo-bound agent outside the canonical workspace. After Operations qualifies
+the exact repository, branch and checkpoint, do not create or adopt a generic
+Git worktree merely to satisfy placement. Provision only an eligible route or
+reuse the exact workspace, return the destination handoff, and stop. For an
+occupied foreign checkout, retain the native route and report the Paseo-bound
+limitation instead. Native non-Paseo entry continues through Operations' generic
+worktree mechanics.
+
+The owner-started destination invokes the helper with `--verify-session`. Its
+actual startup cwd and canonical `PASEO_AGENT_CWD` must equal the exact governed
+worktree in addition to generic Git placement. A command-specific cwd is
+insufficient. This read-only check makes no Paseo CLI or daemon call. Never
+launch or wait for a replacement agent.
 
 After the one create call, reconcile inventory and registered Git worktrees
 read-only for at most 120 seconds. Success requires one workspace whose
@@ -93,7 +98,12 @@ the same route-specific postcondition verification. Existing-branch checkout
 commands omit base selection; no automatic attachment command is offered.
 Provisioning ends
 after postcondition verification. Tell the owner to open the
-exact workspace and manually start Codex or Pi there. Do not start, resume,
+exact workspace and manually start Codex or Pi there. In that same successful
+response, include the complete copyable receiving-agent continuation: lifecycle
+action, repository, change, canonical branch, exact checkpoint, workspace/path
+identity, applicable authority, unresolved evidence, and the requirement to
+requalify generic and actual-session placement before mutation. Do not defer
+the continuation until another owner request. Do not start, resume,
 configure, wait for, or monitor a replacement agent.
 
 ## Workspace naming and duplicate primary records

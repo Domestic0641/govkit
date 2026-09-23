@@ -89,6 +89,8 @@ declarations, stops, and handoffs. Continue only with a reliable governed frame.
   agent must also have actual startup cwd and `PASEO_AGENT_CWD` in that exact
   workspace; a command cwd is insufficient. Native operation remains Paseo-
   independent, and the adapter grants no authority or daemon/provider gate.
+  For an out-of-place Paseo-bound lifecycle, Harness transfer precedes generic
+  mutation placement; do not create a generic worktree as a substitute.
 - Before mutation, emit the complete state declaration, including lifecycle
   position and approved scope. If it or its authority is unreliable, read
   Governance. Change only qualified scope; start no unapproved action.
