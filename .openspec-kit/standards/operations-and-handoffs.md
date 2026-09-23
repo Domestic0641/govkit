@@ -73,9 +73,10 @@ workspace:
    Git operation, divergent tip, or more than one plausible workspace. Retain
    and report state; never force a second checkout or silently move a ref.
 5. Create a workspace only when none can be adopted. A lifecycle-specific
-   harness route may narrow these generic mechanics: when new Paseo-hosted
-   Change Initiate assigns destination worktree creation to Harness Workspaces,
-   do not substitute direct `git worktree add`. Initial creation starts
+   harness route may narrow these generic mechanics: whenever a qualified
+   Paseo-bound lifecycle assigns destination placement to Harness Workspaces,
+   transfer precedes mutation placement and the source must not substitute
+   direct `git worktree add`. Initial creation starts
    the default branch at the verified trusted base. First publication and
    resumption are different operations: publication resolves and verifies an
    authorized same-named destination independently of any unsuitable upstream;
@@ -595,6 +596,17 @@ Stop on an absent or ambiguous destination, unsafe ancestry, unintended
 history, authentication or push failure, or an unverifiable result. Do not
 force, retry automatically, merge, tag, open a pull request, publish a prompt,
 or update another ref unless separately authorized.
+
+### Receive an exact published checkpoint
+
+Before assessing local branch/checkpoint availability or provisioning a
+workspace, fetch the named canonical remote branch. Verify that the referenced
+commit exists and is contained by the fetched same-named branch. A newer remote
+tip may contain the checkpoint but never substitutes for it. Continue from the
+referenced checkpoint only after this verification, preserving ordinary local
+tip, worktree, dirt, occupancy, and non-force guards. Stop on failed fetch,
+missing or wrong commit, divergent local state, or unverifiable ancestry; do
+not reset, force, recreate from default, or choose another branch identity.
 
 ### Report the handoff
 

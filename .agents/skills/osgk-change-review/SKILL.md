@@ -97,9 +97,14 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-The presiding reviewer requires Operations' exact generic Git placement for
-the delivered checkpoint. Internal isolated Stage 1 creates no Paseo
-workspace, and Change Review never launches a replacement agent.
+An out-of-place Paseo-bound presiding agent first applies Harness Workspaces'
+transfer-before-placement rule for the delivered checkpoint. It does not create
+or adopt a generic Git worktree as a substitute; it provisions or reuses the
+exact workspace, returns the complete owner-started handoff, and stops. The
+destination requires Operations' exact generic Git placement plus Harness
+Workspaces' actual-session check. Native operation uses Operations directly.
+Internal isolated Stage 1 remains checkout-free, and Change Review never
+launches or monitors a replacement.
 
 Pass only for one complete delivered result with trustworthy target, scope
 packet, evidence dependencies, records, overlap, and checkpoint. Review has no

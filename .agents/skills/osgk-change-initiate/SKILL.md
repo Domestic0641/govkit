@@ -192,8 +192,12 @@ When Paseo is the active outer harness, run the existing
 `.openspec-kit/bin/paseo-workspace.mjs` helper with `--apply` as the sole source
 transition after bootstrap qualification. Bind its change, repository,
 canonical branch, checkpoint, title, and worktree slug to the qualified facts.
-The helper alone may atomically create the absent canonical branch ref at the
-checkpoint and invoke Paseo's one-shot existing-branch provisioning. Do not
+For an absent branch the helper verifies that the qualified local default ref
+equals the checkpoint, then asks Paseo once to create the branch and worktree
+together by public branch-off semantics. For an unoccupied existing branch it may preserve the exact ref through
+checkout-branch with an explicit Paseo comparison limitation; an exact workspace
+may be reused. An occupied foreign checkout without one remains native or
+stops Paseo-bound initiation with the exact limitation, never an attachment. Do not
 create a worktree directly, delegate into the destination with `git -C`, create
 the scaffold, launch a provider, or continue this session after any helper
 result. Follow canonical

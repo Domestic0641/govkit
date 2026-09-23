@@ -77,10 +77,14 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
-Require Operations' generic Git placement. When the established canonical
-branch genuinely lacks a Paseo workspace, use canonical
-[workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
-once and return the manual fresh-session handoff; never launch a replacement.
+For a Paseo-bound agent outside the canonical workspace, apply Harness
+Workspaces' transfer-before-placement rule before Operations' generic mutation
+placement. Do not create or adopt a generic Git worktree as a substitute. Use
+canonical [workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
+once, return its complete owner-started fresh-session handoff, and stop. The
+destination then requires Operations' generic Git placement plus actual startup
+cwd and `PASEO_AGENT_CWD` in the canonical workspace. Native operation uses
+Operations directly. Never launch a replacement.
 
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected existing
