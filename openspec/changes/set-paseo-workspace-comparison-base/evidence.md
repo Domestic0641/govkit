@@ -34,6 +34,46 @@ session cannot truthfully recreate a session that started in Paseo's default
 workspace. No provider is launched automatically and no substitute command-cwd
 observation is claimed.
 
+The owner then ran the exact continuation in a fresh Codex session whose cwd
+and `PASEO_AGENT_CWD` both matched the primary/default checkout. That source
+verified the canonical branch at execution checkpoint
+`6176453ae0193670b022b7f5d2f89229f70639b2`, did not run `git worktree add`,
+and invoked the existing helper's qualified reuse route. The helper returned
+workspace `wks_303691c71b855215` at
+`C:\Users\jonat\.paseo\worktrees\04l0hsq6\set-paseo-workspace-comparison-base`
+on the exact branch/checkpoint with `reused: true` and `createAttempts: 0`;
+`--apply` was unnecessary. The source checkout remained clean on `main`.
+
+In that first successful source response, the owner received both the single
+workspace/open action and a complete copyable destination continuation. The
+owner started this fresh destination session in the named workspace and passed
+that continuation. Here, actual startup cwd and `PASEO_AGENT_CWD` both equal
+the exact workspace path; Git reports the unique registered non-primary
+worktree, branch `change/set-paseo-workspace-comparison-base`, clean checkpoint
+`6176453ae0193670b022b7f5d2f89229f70639b2`; and the helper's daemon-independent
+`--verify-session` returned `ready-for-scaffold` and `placed-here`. OpenSpec
+1.8.0 preflight and Doctor passed at the same checkpoint.
+
+This bounded journey supports the corrected lifecycle-entry claim within the
+observed Windows Codex/Paseo conditions: transfer preceded generic mutation
+placement, no ordinary competing worktree was created, reuse made zero create
+attempts, the first response carried the complete continuation, the source
+stopped, and the destination independently passed both generic and actual-
+session placement. It is not Human Acceptance 1 and does not prove another
+provider/platform combination.
+
+Final evidence reconciliation: Automated Evidence 1 remains supported within
+the focused helper conditions; Automated Evidence 2 remains supported for
+state preservation and failure behavior; Automated Evidence 3 remains
+supported within its recorded native-host limits; and Automated Evidence 4 is
+now supported for the corrected default-checkout entry and handoff claim by
+direct guidance inspection, the 22/22 focused suite, and the bounded real-use
+journey. Exact-transfer and daemon-independent session evidence remain reused
+because their code basis and claims did not change. The previously recorded
+128/134 Windows integration result remains a failing broad suite with its five
+unrelated residual failures; no broad pass is claimed. Human Acceptance 1
+remains pending.
+
 ## Change Review Stage 2 validation at `df09a4de7f4806b89ad856176ddaea5e1db566cf`
 
 **Review placement and structure.** On 2026-09-23, the presiding session's
