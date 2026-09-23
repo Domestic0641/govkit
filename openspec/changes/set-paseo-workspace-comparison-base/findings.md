@@ -1,5 +1,65 @@
 # Execution findings and dispositions
 
+## Bounded Plan Review: default-checkout transfer correction
+
+Automatic return from Change Update. Immutable review baseline:
+`30670f19884f1b459ab9c282d390f53cfb0ccf08`, tree
+`32d30572702a74500f01fe1407d540bcd50e750f`, linked from Change Review
+record checkpoint `19263c6b186aed51fe7d5db318e31c5a43a180a6`. Entry was clean in
+the exact canonical non-primary worktree with actual `PASEO_AGENT_CWD` equality.
+OpenSpec 1.8.0 preflight and Doctor passed; Status reports all four planning
+artifacts complete; Apply reports 12/16 tasks complete and the four correction
+successors pending; strict validation and `git diff --check` pass.
+
+Coverage is **bounded** and rigor is **Verification**, context-integrated. The
+review target is limited to the accepted `CR-S1-01` through `CR-S1-03`
+correction: transfer precedence, same-response continuation, affected lifecycle
+deltas, and successor proof. The objective, helper routes, comparison choices,
+native behavior, occupied-checkout preservation, and acceptance label are
+unchanged. No isolated reviewer or OpenSpec Explore is warranted.
+
+Stage 1 found no material defect. The corrected governed-work requirement
+clearly separates an out-of-place Paseo-bound source from the mutation
+destination: exact repository/branch/checkpoint qualification and eligible
+Harness provision/reuse occur first; no generic Git worktree substitutes for
+that transfer; the first successful response contains both the workspace action
+and complete receiving continuation; the source stops; and only the owner-
+started destination applies generic placement plus actual-session verification.
+Execution, Plan Review, Change Review and Complete project that shared rule
+without duplicating a new controller. Design and task 3.4 also cover Change
+Update as a thin consumer. Native non-Paseo Operations mechanics and every
+settled failure/recovery boundary remain explicit.
+
+Minimum sufficiency passes. The lower bound is one shared Harness rule, one
+widened Operations exception, thin lifecycle consumers, one bounded repository
+seam, one real default-checkout continuation, and evidence reconciliation. The
+plan retains exactly that shape. It rejects the larger alternatives identified
+by Stage 2: no executable, helper mode, registry, receipt, daemon admission,
+provider automation, generalized controller, or provider/platform matrix.
+The repository-shaped seam protects the named caller-order behavior that helper-
+only tests cannot prove; the real journey is necessary because the defect was
+agent orchestration and handoff behavior, not helper mechanics.
+
+Archive applicability passes. `skip_specs` remains absent. The schema reports
+the existing lifecycle MODIFIED operations plus governed-work modification and
+provisioning rename; the correction changes only sequencing and handoff
+projection within those owners. No accepted requirement or scenario is removed,
+and initiation's stronger existing whole-response contract remains preserved.
+
+Evidence preview: Automated Evidence 1-3 remain supported only within their
+recorded conditions. Automated Evidence 4 stays contradicted for default-
+checkout entry consistency until tasks 1.6, 2.5, 3.4 and 3.5 complete. The
+existing 128/134 Windows broad result remains failing and its unrelated line-
+ending/archive limitations are not expanded into this correction. Human
+Acceptance 1 remains pending and cannot be inferred from correction evidence.
+
+Stage 2 result: **stable corrected plan** with **no roadmap change** and no
+remaining planning decision. The owner's exact approval already authorizes the
+next sequence step. Change Execute may implement only the four pending successor
+tasks, reuse unaffected proof, and return automatically to the originating
+Change Review. Plan stability grants no publication, Human Acceptance,
+completion, archive or cleanup authority.
+
 ## Change Review Stage 2: default-checkout transfer and handoff
 
 Source: owner-supplied External Governed Work Packet for Change Review Stage 1,
