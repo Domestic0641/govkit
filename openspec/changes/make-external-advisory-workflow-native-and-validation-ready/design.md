@@ -1,0 +1,60 @@
+## Context
+
+The existing External Advisory standard, Review & Response, Operations, five consumer skills, and seven accepted capability requirements already support reusable detailed advice. The [attributed source](external-advisory.md) supplies the recommended architecture at checkpoint `385af1377c7e314af3d378f122ab2f471277ddf4`. The owner's standalone choice and instruction to proceed confirm this first-plan sequence. The active roadmap owns no item for the change. Current OpenSpec is `1.8.0`, schema `spec-driven`; direct comparison found existing requirement owners for all seven deltas.
+
+## Goals / Non-Goals
+
+**Goals:** Make the external advisor's cognitive front-loading explicit, preserve existing local gate order, give both entry sources one procedure, make remote return narrow and verifiable, and make accepted realization a faithful downstream input. Keep the method usable by native Codex without external work.
+
+**Non-goals:** A new lifecycle phase, mandatory advisory gate, duplicate research or planning method, new agent orchestration, PR solely for advisory return, persistent packet registry, or general GitHub write authority.
+
+## Decisions
+
+### Shared method with conditional prospective realization
+
+The external advisor follows the owning workflow's materially triggered cognitive methods. It can then continue read-only from a candidate result into detailed realization that the local workflow may write only after its normal gate. This gives the receiving workflow a specific blueprint while preserving the authority sequence. The alternative of equal stopping depth would leave external design value unused; a new workflow or gate would duplicate existing ownership.
+
+### One route, two entries, two access profiles
+
+Governed-agent initiation and advisor initiation converge once workflow, target, checkpoint, scope, and access are known. A short invocation routes through `AGENTS.md`, External Advisory, the owning skill, and triggered canonical references. The only profiles are local inspection and remote inspection with advisory return. A certified frame is assignment input, requalified only for concrete contradiction. This avoids copied bootstrap prompts and performer-specific governance.
+
+### Retain each workflow's local gate
+
+Change Initiate still confirms before first canonical plan writing; Roadmap Develop confirms protected strategy before protected writes; Improvement Capture obtains capture approval before writing its canonical packet; review keeps Stage 1 and Stage 2. The advisor may prospectively detail corresponding artifacts, roadmap mutations, candidate packet sections, or finding remedies before these gates. The owner may discuss and revise candidate authoring meaning before explicitly formalizing the handoff.
+
+### One review result, two presentations
+
+External Stage 1 should develop supported correction or remediation detail for each material finding, including preserved surfaces and evidence consequences. Stage 2 assesses the finding and prescription together. The owner receives a concise summary derived from the same finding set; the agent receives the full prescription. Stage 2 records every material narrowing, rejection, or supersession before downstream use.
+
+### Remote return is transport only
+
+External Advisory owns content and limits; Operations owns Issue selection, permissions, read-before-write, publication, read-back, ambiguous failure, supersession, closure, and fallback. Prefer an ordinary Issue comment only if the selected connector actually supports it. The currently exposed connector comment call requires `pr_number`, so it does not establish ordinary Issue-comment support. Use an Issue-body response section only after safe preservation and read-back are verified; otherwise use manual packet return. Never invent a PR for the comment surface. No remote credential grants governed mutation authority.
+
+### Preserve source and bounded validation
+
+Retain the source as linked, attributed, checkpoint-bound, noncanonical change support. Canonical artifacts state the approved plan concisely. Receiving work separates mechanical adaptation from host-behavior validation and substantive contradiction. Reopen only conclusions dependent on an actual contradiction, record any material divergence, and otherwise materialize accepted realization without redesign.
+
+## Risks / Trade-offs
+
+- **Advisor detail may look like premature approval.** Label realization conditional and retain each workflow's explicit gate and no-write rule.
+- **A current host fact may contradict one prescribed mutation.** Record the exact assumption, expected observation, dependent recommendation, and limited reopening route.
+- **An ordinary Issue comment may be unavailable to the selected connector.** Validate actual callable operations and a read-back round trip before choosing transport; retain manual return if no safe route works.
+- **Broad spec edits could erase accepted scenarios.** Use complete copied `MODIFIED` blocks, direct scenario comparison, `openspec show --deltas-only`, and strict validation.
+- **Verbose advisory text could burden canonical artifacts.** Keep detailed source in linked support and thinly compose standards and skills with their existing method owners.
+
+## Documentation Plan
+
+| Audience and need | Canonical owner and location | Consumer treatment | Proof |
+| --- | --- | --- | --- |
+| External advisors need the mission, route, conditional realization, and authority limit. | `.openspec-kit/standards/external-advisory.md` | Rewrite and organize the existing standard around progressive discovery, prospective realization, return, validation, and adoption; link to canonical methods rather than copying them. | Follow an advisor-started and a governed-agent-started journey against the written procedure. |
+| Presiding reviewers need the Stage 1/Stage 2 boundary and faithful owner summary. | `.openspec-kit/standards/review-and-response.md` | Add the review-specific consequence and point to External Advisory for shared semantics. | Trace one supported finding through summary, Stage 2 narrowing, and downstream correction. |
+| Operators need safe remote-return mechanics. | `.openspec-kit/standards/operations-and-handoffs.md` | Add narrow Issue transport, read-back, ambiguity, and fallback rules; leave cognitive rules in External Advisory. | Inspect connector operations and verify an authorized return/read-back or document the manual fallback. |
+| Advisors and receiving agents need an adequate packet without a rigid schema. | `.openspec-kit/docs/templates/external-governed-work-packet.md` | Add entry source, access profile, and applied methods; retain the free-form workflow result. | Check a completed packet includes the added context and full workflow substance. |
+| Workflow operators need local gate timing and the advisory extension. | Five `osgk-*` consumer skills | Add thin local consequences and links for Change Initiate, Roadmap Develop, Improvement Capture, Plan Review, and Change Review; do not duplicate shared methods. | Compare each skill with its accepted delta and local authority gate. |
+| New users need a short starting instruction and optional native path. | `.openspec-kit/docs/getting-started.md` and directly linked entry navigation | Summarize the one route and short prompt, with links to the standard and owning skills; retain complete native Codex guidance. | Follow the links from Getting Started to both entry sources and native operation. |
+
+Research & Decisions, Planning & Exploration, Architecture & Design, Testing & Evidence, and Change Boundaries require **no content change**: they already own the underlying cognitive methods. Their existing links remain canonical. This plan uses progressive disclosure: the entry page is brief, External Advisory owns the cross-workflow rule, and each workflow skill states only its local effect.
+
+## Migration Plan
+
+This changes documentation and workflow contracts without stored data migration. Delivery updates the standards, consumers, template, guidance, focused checks, and seven spec deltas in one governed execution. If a transport check fails, keep manual return and report the unresolved connector limitation without weakening native operation or authority. Roll back the change as one documentation/spec unit if review finds the proposed gate semantics invalid.
