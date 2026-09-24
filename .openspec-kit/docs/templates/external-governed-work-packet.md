@@ -23,7 +23,6 @@ packet; it does not replace or shorten the packet.
 - **Exact inspected Git checkpoint:**
 - **Target:**
 - **Entry source:** Governed-agent initiated / advisor initiated
-- **Access profile:** Local inspection / remote inspection with advisory return
 
 ## Procedure basis
 

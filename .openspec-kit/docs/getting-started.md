@@ -38,16 +38,16 @@ or a concrete blocker prevents safe progress.
 
 You can start with the governed agent: “Develop roadmap X using an external
 advisory agent.” It returns a complete outbound assignment for you to send. If
-the external advisory agent needs repository state that is not already
-reachable, a clear qualified outbound request authorizes one safe non-force
-publication attempt for remote inspection. The governed agent uses Operations'
+the exact Git checkpoint is not already remotely reachable, a clear qualified
+outbound request authorizes one safe non-force publication attempt for remote
+inspection. The governed agent uses Operations'
 exact-state transfer mechanics and independently verifies the remote checkpoint
 before returning the assignment. An unsafe or unverifiable transfer returns a
 blocker, not a local worktree path or an external assignment.
 
-You can also start directly with the external advisory agent: “Inspect this
-repository at checkpoint X, follow `AGENTS.md` and its External Advisory
-procedure, and propose the first plan for Y.” It discovers the owning skill
+You can also start directly with an external advisory agent: “Inspect this
+repository at remotely accessible Git checkpoint X, follow `AGENTS.md` and its
+External Advisory procedure, and propose the first plan for Y.” It discovers the owning skill
 and the methods the assignment triggers. This route does not require a prior
 governed-agent session or automatic publication.
 
@@ -57,9 +57,12 @@ continue. It validates current host facts and governing gates without repeating
 reasoning that still applies. It asks which route you intend only when your
 request and supplied material are genuinely ambiguous.
 
-An advisor can inspect an available local checkpoint or an exact remote
-checkpoint. The outbound assignment needs no Issue. For remote return, the
-advisor shows you a faithful summary for Plan or Change Review, the entire
+An external advisor inspects an exact remotely accessible Git checkpoint under
+either starting route. ChatGPT is one possible advisor, not a required service.
+If only a local checkout or unpublished commit is available, the advisor needs
+a qualified remote checkpoint before inspecting repository state. The outbound
+assignment needs no Issue. For remote return, the advisor shows you a faithful
+summary for Plan or Change Review, the entire
 exact agent-facing packet, and the repository and existing Issue or proposed
 creation of one dedicated Issue. It then asks directly whether to publish that
 packet there. Only your exact Direction permits publication; a changed packet

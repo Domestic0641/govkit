@@ -57,9 +57,9 @@ or lifecycle authority.
 The owner asks the governed agent to engage an external advisory agent. The
 governed agent qualifies enough current state to prepare an accurate assignment
 and returns the outbound handoff after any required exact-state transfer.
-For either access profile, the brief handoff names the exact lifecycle work or
-stage, its owning `osgk-*` skill, the applicable shared lifecycle procedure,
-and this External Advisory standard. Use [Improvement
+The brief handoff names the exact remotely accessible Git checkpoint, the
+lifecycle work or stage, its owning `osgk-*` skill, the applicable shared
+lifecycle procedure, and this External Advisory standard. Use [Improvement
 Proposals](improvement-proposals.md) for Improvement Capture,
 [Roadmaps](roadmaps.md) for Roadmap Develop authoring, and [Review &
 Response](review-and-response.md) as well when roadmap review is assigned. Use
@@ -74,8 +74,9 @@ rules or the workflow skill into the handoff.
 
 ### External-advisory-agent-first
 
-The owner starts directly with the external advisory agent. Begin at
-repository-root `AGENTS.md`, follow its External Advisory link, identify the
+The owner starts directly with an external advisory agent using an exact
+remotely accessible Git checkpoint. Begin at repository-root `AGENTS.md`,
+follow its External Advisory link, identify the
 eligible workflow named or implied by the owner's request, and read that
 workflow's `osgk-*` skill before performing the assignment. The owner may give
 a short request. Discover the workflow progressively from `AGENTS.md`, this
@@ -94,16 +95,15 @@ inventing a route:
 - read-only review of one completed delivery uses `osgk-change-review`.
 
 For Improvement Capture, Roadmap Develop, or Change Initiate, a proposed
-target may not yet exist. Bind the work to the repository, exact
-project-context checkpoint actually inspected, proposed workflow, and proposed
-target or objective. Do not create a target artifact or publish repository
-state.
+target may not yet exist. Bind the work to the repository, exact remotely
+accessible project-context checkpoint actually inspected, proposed workflow,
+and proposed target or objective. Do not create a target artifact or publish
+repository state.
 
-Formal Plan Review or Change Review requires an exact externally inspectable
-checkpoint containing the review target. If the owner has not supplied one and
-it cannot be established reliably through read-only inspection, identify that
-missing prerequisite rather than relying on vague current-branch state or
-inventing a checkpoint.
+Formal Plan Review or Change Review requires an exact remotely accessible
+checkpoint containing the review target. Under either entry source, if that
+checkpoint is unavailable, identify the missing prerequisite instead of using
+a local path, vague current-branch state, or an invented checkpoint.
 
 ### Inbound continuation
 
@@ -143,7 +143,7 @@ Qualify only enough current or local state to identify:
 - required sources; and
 - the required External Governed Work Packet return.
 
-For remote inspection, a local Paseo worktree, filesystem path, or unpublished
+For external inspection, a local Paseo worktree, filesystem path, or unpublished
 branch is not an inspectable source. If the exact required checkpoint is not
 already remotely reachable, a clear, qualified owner Direction to produce this
 governed-agent-first outbound assignment supplies the separate authority for
@@ -154,8 +154,7 @@ for destination, history, ancestry, publication, and independent verification
 that the remote ref equals the exact checkpoint. Construct and return the
 external assignment only after that verification succeeds. If transfer is
 unsafe, fails, or cannot be verified, report the blocker to the owner without
-an external handoff or a local-only substitute. For local inspection, use the
-qualified exact local checkpoint without remote publication. External Advisory
+an external handoff or a local-only substitute. External Advisory
 supplies this outbound authority rule; Operations owns Git mechanics.
 
 For the Passio Mobile outbound assignment, return this whole-response envelope:
@@ -196,10 +195,12 @@ actual current host behavior, private information unavailable externally,
 owner authority, or an independently local determination required by
 Governance or the owning workflow.
 
-Use one of two access profiles. **Local inspection** reads an available exact
-repository checkpoint and returns the packet to the owner. **Remote inspection
-with advisory return** reads an exact remotely inspectable checkpoint and may
-use only a separately qualified transport return. A certified assignment frame
+External advisors inspect an exact remotely accessible Git checkpoint and may
+use only a separately qualified transport return. The advisor may be ChatGPT or
+another capable chatbot or agent; the service does not change the access rule.
+If remote access to the exact checkpoint is unavailable, stop and request a
+qualified remote locator or return the packet manually when the work can be
+completed from already inspected remote sources. A certified assignment frame
 is input, not new authority; requalify only a concrete contradiction. Repository
 credentials and packet access do not grant lifecycle or write authority.
 
