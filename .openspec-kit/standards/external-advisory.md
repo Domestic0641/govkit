@@ -283,10 +283,21 @@ write task. Narrowed realization carries only the accepted portion and its
 changed proof obligation. Do not silently restore rejected detail at write
 time or discard accepted detail in a concise confirmation.
 
-For remote return, use only the verified Issue transport in [Operations and
+Substantive external advisory work is read-only. The advisory role grants no
+write authority. A separate, exact owner Direction may authorize the disclosed
+Issue transport effect under [Operations and
 handoffs](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue).
-Transport permission authorizes no governed file, branch, review, lifecycle,
-merge, or release action.
+The ordinary outbound assignment needs no Issue. Before any remote return,
+show the owner the complete publishable Markdown, identify the repository and
+the exact existing Issue or proposed creation of one dedicated return Issue,
+and request Direction for that exact publication. For external Plan Review or
+Change Review, the preview is the Executive Summary immediately followed by
+the complete packet. Resolve chat-only formatting before this preview. A
+change to the text, including an editorial change, requires a new preview and
+Direction. Viewing or drafting the preview is not publication authority.
+Issue transport grants no governed file, branch, review, lifecycle, merge, or
+release authority. Native Codex work remains available without an advisor or
+Issue.
 
 ## Preserve useful source reasoning
 

@@ -325,31 +325,73 @@ External advisory semantics are owned by [External advisory work](external-advis
 
 ### Return an external advisory packet through an Issue
 
-Use an Issue only as a narrow transport when the owner has authorized the
-specific repository and disposable or designated Issue. It is not an
-Improvement Capture packet, roadmap decision, change authority, or publication
-approval. Verify repository identity, private access, Issue number, request
-body, and the connector's actual read and write operations before writing.
-Prefer an ordinary Issue comment only when that exact operation and later
-comment read-back are available. A pull-request conversation comment tool does
-not establish ordinary Issue-comment support.
+Substantive advisory work is read-only; the advisory role grants no write
+authority. An outbound assignment requires no Issue. Issue return is a narrow,
+separately authorized transport effect, not an Improvement Capture packet,
+roadmap decision, change authority, or approval to publish anything else.
+Before a write, disclose the repository, complete final Markdown, and either
+the exact designated Issue or the proposed creation of one dedicated return
+Issue. Obtain owner Direction for that exact publication. A changed preview
+requires renewed Direction. Verify private access and the connector's actual
+read and write operations. Prefer an ordinary Issue comment only when that
+exact operation and independent comment read-back are available; a PR
+conversation comment operation does not establish this capability.
 
-When comments are unavailable, use a designated `## Advisory response` section
-in the Issue body only if body replacement and read-back are supported. Read
-the current body first. Preserve the request and all unrelated content byte
-for byte; replace only the designated response section with one complete
-packet. Re-read the Issue after writing and compare the packet, request, Issue
-identity, and response section. Do not report successful delivery from a write
-receipt alone. If a write has an ambiguous result, read before any retry. If
-identity or body changed unexpectedly, stop instead of overwriting it.
+When the comment path is unavailable, use a designated `## Advisory response`
+section in the Issue body if body replacement and independent read-back are
+supported. The approved response is one complete payload. For external Plan
+Review or Change Review it contains the Executive Summary immediately followed
+by the complete packet. Convert chat-only formatting to portable Markdown
+before preview; do not shorten the payload or add a newly assigned Issue number
+to approved substantive text. Keep the number in transport framing.
 
-For a revision, identify the earlier response as superseded while retaining a
-recoverable prior version or a clear locator. Close a disposable transport
-Issue only after read-back and its stated test purpose are complete. If no
-safe Issue operation or permission is available, return the complete packet
-manually to the owner and state that no remote round trip was verified. Issue
-transport grants no permission to alter governed files, branches, review
-records, lifecycle state, merges, or releases.
+For a new destination, create only the disclosed title and initial body: a
+short assignment and checkpoint provenance followed by one empty final
+`## Advisory response` section. Verify the resulting repository, number,
+title, assignment, and response boundary before updating it. For an existing
+destination, bind the authority to its exact number and verify the same
+identity and boundary. Labels, assignees, milestones, PRs, other objects, and
+other effects require separate disclosure and authority. On ambiguous
+creation, inspect the exact remote state before any retry; do not select the
+newest similar Issue or create a duplicate blindly. Preserve and report any
+visible partial object. No automatic close, deletion, or replacement is
+authorized as cleanup.
+
+Coordinate single-writer ownership before whole-body replacement. Read the
+Issue immediately before writing and verify the repository, number,
+assignment, expected body, and one unambiguous response boundary. Preserve
+the request and all unrelated body text exactly, replacing only that section.
+The current connector offers no conditional-version update argument: the read
+and later comparison cannot prevent an intervening edit. When concurrent
+editing is credible, stop and use manual return or a separately proven method
+that cannot overwrite another writer. Do not induce a race to test this rule.
+
+Independently fetch after writing. Compare repository, Issue number,
+assignment, workflow, target, checkpoint, preserved unrelated text, and the
+entire extracted response with the approved preview. Define any line-ending
+normalization before comparing; do not silently trim or edit the payload.
+A token, substring, or write receipt is insufficient. On mismatch, truncation,
+missing markers, wrong identity, unexpected body, or ambiguous update, report
+the exact residual state and keep the complete manual return available. Read
+before any retry and retry only if the original authority still covers the
+exact action. Do not overwrite a relied-on earlier response: retain its full
+version or a recoverable locator, and obtain a new preview and Direction for a
+revision. A successor Issue or cleanup needs its own exact authority.
+
+After verified publication, return the exact locator and leave a production
+Issue open. The receiver first qualifies its governing workflow, then checks
+packet applicability and material host facts, performs the required local
+confirmation or Stage 2 assessment, records accepted, narrowed, rejected, or
+superseded consumption, and preserves needed source reasoning. Retrieval alone
+is not consumption; adopting every recommendation is not required. Only after
+consumption may separately authorized state-only closure occur, followed by
+read-back of closed state and retained content. Closure is housekeeping, not
+acceptance; failure to close does not undo substantive use. A disposable test
+Issue may be closed within its explicit test authority. If capability,
+permission, destination, single-writer ownership, or verification is missing,
+return the complete packet manually and state the precise unverified limit.
+Issue transport grants no governed file, branch, review, lifecycle, merge, or
+release authority.
 
 ## Use structured OpenSpec diagnostics
 

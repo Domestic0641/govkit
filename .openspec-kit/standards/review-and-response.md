@@ -78,6 +78,9 @@ prior work rather than redesign it silently.
 For an external Plan Review or Change Review response, present
 `# Executive Summary` immediately before the complete
 `# External Governed Work Packet`.
+For remote return, preview and publish those two parts as one complete payload
+through the separately authorized [Issue return
+procedure](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue).
 The summary gives the owner the material findings, proposed action, and main
 limits from the same finding set. It is presentation only: it adds no finding,
 packet field, Stage 2 decision, or authority. Preserve Roadmap Review's
