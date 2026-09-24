@@ -5,10 +5,22 @@ expensive reasoning can materially improve investigation, planning, or review
 while the governed agent retains repository access, current-host validation,
 writes, and lifecycle authority.
 
-The goal is leverage: complete as much useful reasoning as available evidence
-permits, preserve it through later workflow steps, and avoid making the
-receiving governed agent reconstruct it. External advice remains advisory until
-the normal validation, protected-meaning, Stage 2, or authority gates adopt it.
+The advisor applies the owning workflow's materially triggered investigation,
+research, evidence, alternatives, minimum-sufficiency, architecture, and review
+methods. Its distinct contribution is to carry supportable reasoning further
+into conditional, read-only prospective realization: a specific blueprint for
+work the governed agent may perform only after its normal gate. Preserve that
+work through later steps so the receiving agent can use it without redesigning
+settled meaning. Advice remains advisory until normal validation,
+protected-meaning, Stage 2, or authority gates adopt it. Codex can perform the
+complete workflow natively; an external advisor is optional.
+
+Use the owning skill and the canonical [research and decisions](research-and-decisions.md),
+[planning and exploration](planning-and-exploration.md),
+[architecture and design](architecture-and-design.md),
+[change boundaries](change-boundaries.md), and
+[testing and evidence](testing-and-evidence.md) rules when their triggers
+apply. This advisory procedure does not replace those methods.
 
 The external advisory agent:
 
@@ -45,13 +57,18 @@ or lifecycle authority.
 The owner asks the governed agent to engage an external advisory agent. The
 governed agent qualifies enough current state to prepare an accurate assignment
 and returns the outbound handoff after any required exact-state transfer.
+It names the owning skill and materially triggered methods. It does not copy
+their instructions into a second bootstrap procedure.
 
 ### External-advisory-agent-first
 
 The owner starts directly with the external advisory agent. Begin at
 repository-root `AGENTS.md`, follow its External Advisory link, identify the
 eligible workflow named or implied by the owner's request, and read that
-workflow's `osgk-*` skill before performing the assignment. If more than one
+workflow's `osgk-*` skill before performing the assignment. The owner may give
+a short request. Discover the workflow progressively from `AGENTS.md`, this
+standard, the owning skill, and the canonical references triggered by the
+actual assignment. Apply the same method after either entry. If more than one
 eligible workflow remains materially plausible, ask the owner rather than
 inventing a route:
 
@@ -79,8 +96,13 @@ inventing a checkpoint.
 ### Inbound continuation
 
 The owner supplies a completed External Governed Work Packet and asks the
-governed agent to continue. The receiving workflow validates and consumes the
-applicable work without redispatching or repeating it.
+governed agent to continue. First qualify the current governed frame, lifecycle
+position, eligible target, route, authority, and the selected workflow's normal
+admission. Only then check packet applicability and consume its prior work.
+A packet's named workflow or target cannot enter that workflow. If the current
+position belongs to another workflow, preserve reusable advice and route it to
+the qualified owner. An admitted target may reuse applicable advice without
+redispatch or repeated investigation.
 
 When a session boundary occurs before Change Initiate has durably incorporated
 material advisory work, the continuation carries the complete applicable
@@ -152,6 +174,13 @@ Stop only where the issue genuinely requires current or unavailable host state,
 actual current host behavior, private information unavailable externally,
 owner authority, or an independently local determination required by
 Governance or the owning workflow.
+
+Use one of two access profiles. **Local inspection** reads an available exact
+repository checkpoint and returns the packet to the owner. **Remote inspection
+with advisory return** reads an exact remotely inspectable checkpoint and may
+use only a separately qualified transport return. A certified assignment frame
+is input, not new authority; requalify only a concrete contradiction. Repository
+credentials and packet access do not grant lifecycle or write authority.
 
 An external advisory agent performing Plan Review Stage 1 or Change Review
 Stage 1 follows [Review & Response](review-and-response.md) for review-specific
@@ -225,6 +254,11 @@ work remains settled. Route any new consequential choice through the owning
 workflow. An external recommendation does not establish the authoritative
 lifecycle route.
 
+For each host-only dependency, perform the smallest faithful check named in the
+packet. A matching result settles that dependency. Adapt paths, syntax, and
+placement mechanically. A contrary result reopens the conclusion that depends
+on it and its downstream effects; preserve unaffected conclusions and evidence.
+
 ## Adopt validated advisory substance
 
 External advice remains advisory until the receiving workflow completes its
@@ -242,6 +276,17 @@ Minimum-sufficiency, safety, authority, evidence, and protected-meaning checks
 may reject unsupported complexity. They do not authorize silent redesign
 merely because another solution is possible. Make any material divergence
 visible and preserve unaffected reasoning.
+
+Record the effect of each decision. Accepted realization becomes the later
+workflow's settled input once its gate passes. Rejected realization creates no
+write task. Narrowed realization carries only the accepted portion and its
+changed proof obligation. Do not silently restore rejected detail at write
+time or discard accepted detail in a concise confirmation.
+
+For remote return, use only the verified Issue transport in [Operations and
+handoffs](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue).
+Transport permission authorizes no governed file, branch, review, lifecycle,
+merge, or release action.
 
 ## Preserve useful source reasoning
 

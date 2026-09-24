@@ -40,6 +40,11 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   delivery or plan surface and provide useful remediation realization when
   inspectable evidence supports it, without claiming Stage 2, routing, or
   mutation authority.
+  Distinguish delivery defects, plan defects, and evidence gaps. Name affected
+  and preserved delivery and proof, and the local check that could change the
+  remedy. In an external return, put `# Executive Summary` immediately before
+  the complete `# External Governed Work Packet`; both describe one finding
+  set. Stage 2 records narrowing or rejection before remediation reuses it.
   Change Review retains Preflight, local and runtime evidence, Stage 2,
   acceptance, correction routing, records, and lifecycle authority.
   Before Change Review reports durable incorporation of returned external Stage

@@ -16,12 +16,15 @@ copy-pastable Markdown code block with minimal surrounding text.
 - **Repository:**
 - **Exact inspected Git checkpoint:**
 - **Target:**
+- **Entry source:** Governed-agent initiated / advisor initiated
+- **Access profile:** Local inspection / remote inspection with advisory return
 
 ## Procedure basis
 
 - **External Advisory standard:**
 - **Governed skill:**
 - **Eligible work performed:**
+- **Material methods applied:**
 
 ## Responsibility
 

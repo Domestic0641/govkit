@@ -34,7 +34,7 @@ The agent continues through automatic review handoffs. It returns control when
 the requested result is complete, one exact approval or human judgment remains,
 or a concrete blocker prevents safe progress.
 
-### Use an external advisory agent for the heavy reading
+### Use an external advisory agent when it helps
 
 You can start with the governed agent: “Develop roadmap X using an external
 advisory agent.” It returns a complete outbound assignment for you to send. If
@@ -42,16 +42,26 @@ the external advisory agent needs repository state that is not already
 reachable, the governed agent uses Operations' separately authorized
 exact-state transfer and publication mechanics first.
 
-You can also start directly with the external advisory agent. Ask it to inspect
-the repository at an exact checkpoint and follow the External Advisory link in
-root `AGENTS.md`. This route does not require a prior governed-agent session or
-automatic publication.
+You can also start directly with the external advisory agent: “Inspect this
+repository at checkpoint X, follow `AGENTS.md` and its External Advisory
+procedure, and propose the first plan for Y.” It discovers the owning skill
+and the methods the assignment triggers. This route does not require a prior
+governed-agent session or automatic publication.
 
 For inbound continuation, give the governed agent the completed [External
 Governed Work Packet](templates/external-governed-work-packet.md) and ask it to
 continue. It validates current host facts and governing gates without repeating
 reasoning that still applies. It asks which route you intend only when your
 request and supplied material are genuinely ambiguous.
+
+An advisor can inspect an available local checkpoint or an exact remote
+checkpoint. For remote return, use the narrow Issue transport described in
+[Operations and handoffs](../standards/operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue)
+only when that operation and permission are verified. Otherwise return the
+complete packet manually. A packet never starts a workflow by itself: the
+governed agent checks its current lifecycle and the owning skill's admission
+before using advice. You may use Codex for the entire workflow without an
+external advisor.
 
 See [External advisory work](../standards/external-advisory.md) for the five
 eligible workflows, outbound and return transports, host validation, adoption,

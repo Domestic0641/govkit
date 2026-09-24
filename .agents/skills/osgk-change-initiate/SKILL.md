@@ -33,6 +33,14 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   exact OpenSpec paths, operations, or mechanics depend on the current host,
   provide the intended substance and required host validation rather than
   inventing the local mechanic.
+  External advice may detail this candidate plan before local confirmation;
+  the governed agent still confirms protected meaning before the first
+  canonical plan write. Carry each validated prescription that can be
+  implemented or proved independently into a separate `tasks.md` task or
+  selective subtask. Name its responsibility and point unambiguously to the
+  settled proposal, design, specification, or retained advisory meaning and
+  its proof. Leave only mechanical path or syntax choices to Execute; a broad
+  task that makes Execute redesign settled meaning is incomplete.
   Change Initiate retains OpenSpec admission, accepted-spec applicability,
   protected-meaning admission, writes, validation, checkpointing, and Plan
   Review handoff.

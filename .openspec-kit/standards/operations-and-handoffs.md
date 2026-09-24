@@ -323,6 +323,34 @@ replaces worktree removal or branch deletion.
 
 External advisory semantics are owned by [External advisory work](external-advisory.md). Operations owns the generic checkpoint, publication, exact-state transfer, and recovery mechanics that external advisory and other agent handoffs reuse.
 
+### Return an external advisory packet through an Issue
+
+Use an Issue only as a narrow transport when the owner has authorized the
+specific repository and disposable or designated Issue. It is not an
+Improvement Capture packet, roadmap decision, change authority, or publication
+approval. Verify repository identity, private access, Issue number, request
+body, and the connector's actual read and write operations before writing.
+Prefer an ordinary Issue comment only when that exact operation and later
+comment read-back are available. A pull-request conversation comment tool does
+not establish ordinary Issue-comment support.
+
+When comments are unavailable, use a designated `## Advisory response` section
+in the Issue body only if body replacement and read-back are supported. Read
+the current body first. Preserve the request and all unrelated content byte
+for byte; replace only the designated response section with one complete
+packet. Re-read the Issue after writing and compare the packet, request, Issue
+identity, and response section. Do not report successful delivery from a write
+receipt alone. If a write has an ambiguous result, read before any retry. If
+identity or body changed unexpectedly, stop instead of overwriting it.
+
+For a revision, identify the earlier response as superseded while retaining a
+recoverable prior version or a clear locator. Close a disposable transport
+Issue only after read-back and its stated test purpose are complete. If no
+safe Issue operation or permission is available, return the complete packet
+manually to the owner and state that no remote round trip was verified. Issue
+transport grants no permission to alter governed files, branches, review
+records, lifecycle state, merges, or releases.
+
 ## Use structured OpenSpec diagnostics
 
 Workflow operators use these commands to establish whether a selected change

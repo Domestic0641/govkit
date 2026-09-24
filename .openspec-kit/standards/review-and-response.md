@@ -75,6 +75,19 @@ or supersedes it. Record every material divergence and its evidence consequence
 so the correction or remediation workflow can consume accepted realization as
 prior work rather than redesign it silently.
 
+For an external Plan Review or Change Review response, present
+`# Executive Summary` immediately before the complete
+`# External Governed Work Packet`.
+The summary gives the owner the material findings, proposed action, and main
+limits from the same finding set. It is presentation only: it adds no finding,
+packet field, Stage 2 decision, or authority. Preserve Roadmap Review's
+existing response composition. A Plan Review finding should identify affected
+and preserved plan surfaces and local checks needed for its correction. A
+Change Review finding should distinguish a delivery defect from a plan defect
+or evidence gap and identify affected and preserved delivery and proof. Stage 2
+records any accepted, narrowed, rejected, or superseded prescription before
+the next workflow uses it.
+
 The common procedure is:
 
 1. **Preflight — scope the review:** verify the target-specific baseline,

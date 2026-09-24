@@ -35,6 +35,10 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   follow Review & Response's correction-ready rule: identify the affected
   planning surface and provide useful correction realization when inspectable
   evidence supports it, without claiming Stage 2 or mutation authority.
+  Name preserved plan surfaces and local checks needed for the correction.
+  In an external return, put `# Executive Summary` immediately before the
+  complete `# External Governed Work Packet`; both describe one finding set.
+  Stage 2 records narrowing or rejection before Change Update reuses it.
   Plan Review retains Preflight, local evidence, Stage 2, records, routing, and
   stability.
   Before Plan Review reports durable incorporation of returned external Stage

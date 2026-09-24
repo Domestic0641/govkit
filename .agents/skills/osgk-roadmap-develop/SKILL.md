@@ -27,8 +27,11 @@ description: Research, author, maintain, and internally review one strategic roa
   **External advisory output:** When developing roadmap strategy, provide the
   applicable objective meaning, proposed item structure, sequence,
   dependencies, boundaries, next usable states, and justified support or
-  correction content. For roadmap review, use Review & Response's external
-  Stage 1 rules rather than inventing a separate roadmap-review packet method.
+  correction content. A conditional roadmap blueprint may be detailed before local
+  protected-strategy confirmation; it authorizes no roadmap write. The
+  governed workflow confirms protected meaning and checks current facts before
+  materializing accepted content. For roadmap review, use Review & Response's
+  external Stage 1 rules rather than inventing a separate roadmap-review packet method.
   Roadmap Develop retains protected meaning, writes, review, Stage 2,
   validation, checkpointing, and lifecycle authority.
   Before Roadmap Develop reports durable incorporation of returned external

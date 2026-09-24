@@ -16,9 +16,11 @@ standard](../../../.openspec-kit/standards/external-advisory.md) when used.
 **External advisory output:** Develop the candidate proposal substance as
 completely as the evidence warrants: the problem or opportunity, evidence,
 credible alternatives, recommendation, likely value, boundaries, likely
-ownership, roadmap relationship, risks, and revisit conditions. Do not
-reproduce the complete final canonical improvement packet before capture
-approval.
+ownership, roadmap relationship, risks, and revisit conditions. The advisor
+may provide a complete conditional candidate proposal specification, including
+sections and supporting evidence for faithful later materialization. The
+governed agent still qualifies privacy and fidelity and obtains capture
+approval before writing the canonical improvement packet.
 Capture retains privacy, capture approval, writes, validation, checkpointing,
 and external-effect authority.
 Before Capture reports durable incorporation of returned external work
@@ -214,7 +216,9 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 Apply the shared [repository-selection and remote-effect rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). After a Governance Kit packet checkpoint, show the exact preview and ask to push the branch, then create or update the draft pull request. One exact approval covers this sequence if the preview does not change. Without approval, make no remote change and return `Approval required`. If the preview changes, stop and ask again. Maintainer edits, merge, packet or lifecycle mutation, misroute repair, and remote cleanup need separate approval. Exact terminal local residue may use Operations' narrow standing hygiene authority only after every producer-aware predicate and the expected-tip recheck pass. If the route or an effect fails, use the shared manual handoff and report what remains.
 
-Never create a GitHub Issue, push to the default branch, merge, assume
-credentials or write access, or activate roadmap/change scope. Proposal
+Never create a GitHub Issue as an improvement effect, push to the default branch,
+merge, assume credentials or write access, or activate roadmap/change scope. A
+separately authorized External Advisory transport Issue is only a return
+channel; it does not count as an improvement packet or capture approval. Proposal
 development and capture do not authorize implementation, acceptance, release,
 publication, or deployment.
