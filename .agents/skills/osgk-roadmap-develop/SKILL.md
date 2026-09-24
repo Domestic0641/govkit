@@ -29,8 +29,10 @@ description: Research, author, maintain, and internally review one strategic roa
 
 For **Authoring**, perform read-only `## Authoring procedure` steps 1–4 and
 develop the recommended protected strategy that step 5 would present; do not
-confirm it. Apply materially triggered Roadmaps, Research & Decisions, Planning
-& Exploration, and Documentation methods. Develop roadmap content, item
+confirm it. In steps 3–4, develop the proposed write set and packet
+disposition without materializing, archiving, closing, or changing any packet.
+Apply materially triggered Roadmaps, Research & Decisions, Planning &
+Exploration, and Documentation methods. Develop roadmap content, item
 structure, sequence, dependencies, boundaries, next usable states,
 support/evidence, proposal disposition, and significant drafts. For **Review**,
 perform only `### Stage 1 — inspect and challenge` and triggered read-only
