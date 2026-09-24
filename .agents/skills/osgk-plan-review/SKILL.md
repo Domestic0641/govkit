@@ -40,14 +40,20 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   complete `# External Governed Work Packet`; both describe one finding set.
   For remote return, show the owner that summary and the entire exact packet
   preview; publish the complete packet without owner-only negotiation, as the
-  shared External Advisory procedure requires.
+  shared External Advisory procedure requires. Do not end the remote-return
+  interaction before showing the exact destination and asking the direct
+  publication question. Conditional Issue closure waits for sufficient local
+  preservation and the resulting work's stable terminal gate.
   Stage 2 records narrowing or rejection before Change Update reuses it.
   Plan Review retains Preflight, local evidence, Stage 2, records, routing, and
   stability.
   Before Plan Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `plan-review.md` or its existing support-material decision.
-  Without that result, Plan Review remains incomplete.
+  Without that result, Plan Review remains incomplete. Retain material
+  findings, correction detail, preserved boundaries, proof and disposition
+  reasons in `plan-review.md` or existing change-local support so a later agent
+  can continue without the return Issue.
 
 ## Consult when applicable
 

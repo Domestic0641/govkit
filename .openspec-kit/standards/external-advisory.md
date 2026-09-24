@@ -320,6 +320,17 @@ packet. Resolve chat-only formatting before preview. A change to the payload,
 including an editorial change, requires a new preview and Direction. The
 question, preview, silence, or refusal grants no publication authority.
 
+Before ending a remote-return response, check that the complete final preview
+has been followed by the exact destination and a direct question asking the
+owner whether to publish that payload there. If either is missing, finish the
+owner interaction before returning; do not publish or imply approval. Disclose
+with that decision whether exact publication Direction also covers one later
+state-only close of the same Issue. That close is conditional on qualified
+receiver consumption, sufficient repository-local preservation, and the
+applicable stable terminal gate of authorized resulting work. It grants no
+authority to close at publication. A changed payload or destination requires a
+new preview and Direction. Older Issues gain no retroactive closure authority.
+
 After verified publication, automatically return a compact receiving-agent
 handoff with the target, owning workflow, exact Issue locator, and advisor-
 inspected checkpoint. Direct the receiver to root `AGENTS.md`, the owning
@@ -346,14 +357,26 @@ values without copying the packet's findings:
 
 Canonical artifacts remain authoritative and should stay concise.
 
-Preserve the material conclusions, rationale, alternatives, assumptions,
-trade-offs, limitations, applicable owner decisions, and revisit conditions
-needed for the current decision or reasonably foreseeable reuse.
+Before reporting durable incorporation or closure-ready preservation, check
+whether a later governed agent could continue from repository-local lifecycle
+records without retrieving the return Issue. Record the disposition, material
+rationale, detailed work or correction, preserved boundaries, proof,
+assumptions, consequential host checks, and revisit conditions when they matter.
+Retain attribution and the advisor-inspected checkpoint. Material reasons for
+rejection or narrowing also belong locally. If normal owning records carry
+this substance, record that result; no separate packet copy is needed. If they
+do not, place missing useful substance in existing workflow-appropriate local
+support or reference material. The Issue remains historical source evidence,
+not the sole operational memory for later work. A link alone does not
+establish local continuation. Do not require verbatim packet archival.
 
-If normal owning records preserve that meaning, record that no separate packet
-retention is needed. If substantial source reasoning would otherwise be
-expensive to reconstruct or would overload canonical artifacts, retain the
-complete packet as linked, attributed, checkpoint-bound, noncanonical support.
+For a return whose exact publication Direction disclosed conditional closure,
+the receiver supplies Operations its recorded consumption, local-preservation
+result, and applicable stable terminal-gate evidence after authorized resulting
+work. While that work is active or failed, leave the Issue open. Rejected,
+superseded, or no-mutation outcomes have no resulting mutation terminal gate;
+close them only under separately qualified authority. Closure does not prove
+acceptance or lifecycle completion.
 
 Do not create a universal packet store, registry, completeness matrix,
 semantic-diff system, fidelity score, transcript archive, or raw

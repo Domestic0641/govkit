@@ -83,6 +83,11 @@ proposed for publication. Publish the complete packet with minimal assignment
 and provenance framing, leaving the owner summary and publication negotiation
 outside the Issue response, through the separately authorized [Issue return
 procedure](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue).
+The remote-return interaction remains open until the advisor shows the exact
+destination and asks the owner directly whether to publish the final preview,
+as External Advisory requires. The receiver records sufficient local source
+preservation before treating incorporation as complete; any conditional Issue
+close waits for the authorized work's stable terminal gate.
 The summary gives the owner the material findings, proposed action, and main
 limits from the same finding set. It is presentation only: it adds no finding,
 packet field, Stage 2 decision, or authority. Preserve Roadmap Review's

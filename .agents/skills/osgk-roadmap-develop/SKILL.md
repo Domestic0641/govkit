@@ -37,7 +37,10 @@ description: Research, author, maintain, and internally review one strategic roa
   Before Roadmap Develop reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing review or support-material decision. Without that
-  result, Roadmap Develop remains incomplete.
+  result, Roadmap Develop remains incomplete. Use its roadmap review and
+  references to retain material rationale, detailed blueprint, boundaries,
+  proof and revisit conditions locally, including reasons for material
+  rejection or narrowing, so continuation does not depend on the return Issue.
 
 ## Consult when applicable
 

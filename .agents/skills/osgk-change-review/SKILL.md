@@ -47,13 +47,19 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   set. Stage 2 records narrowing or rejection before remediation reuses it.
   For remote return, show the owner that summary and the entire exact packet
   preview; publish the complete packet without owner-only negotiation, as the
-  shared External Advisory procedure requires.
+  shared External Advisory procedure requires. Do not end the remote-return
+  interaction before showing the exact destination and asking the direct
+  publication question. Conditional Issue closure waits for sufficient local
+  preservation and the resulting work's stable terminal gate.
   Change Review retains Preflight, local and runtime evidence, Stage 2,
   acceptance, correction routing, records, and lifecycle authority.
   Before Change Review reports durable incorporation of returned external Stage
   1 work complete, it must record the source-preservation result required by
   Operations in `findings.md`, `evidence.md`, or its existing support-material
-  decision. Without that result, Change Review remains incomplete.
+  decision. Without that result, Change Review remains incomplete. Retain
+  material findings, remediation detail, preserved boundaries, proof and
+  disposition reasons in `findings.md`, `evidence.md`, or existing change-local
+  support so a later agent can continue without the return Issue.
 
 ## Consult when applicable
 

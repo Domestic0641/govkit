@@ -26,7 +26,10 @@ and external-effect authority.
 Before Capture reports durable incorporation of returned external work
 complete, it must record the source-preservation result required by External Advisory
 in its existing packet or support-material decision. Without that result,
-Capture remains incomplete.
+Capture remains incomplete. Keep the material disposition, rationale, detailed
+proposal, proof and revisit conditions in the packet or existing local support
+so a later agent can continue without the return Issue. Retain attribution and
+material reasons for rejecting or narrowing advice.
 
 ## 1. Qualify the request
 

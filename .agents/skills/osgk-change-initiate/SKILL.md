@@ -47,7 +47,10 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   Before Change Initiate reports durable incorporation of returned external
   work complete, it must record the source-preservation result required by
   Operations in its existing plan or support-material decision. Without that
-  result, Change Initiate remains incomplete.
+  result, Change Initiate remains incomplete. Keep material rationale, plan
+  detail, boundaries, proof and revisit conditions in the plan and existing
+  change-local support, including reasons for material rejection or narrowing,
+  so later execution does not depend on the return Issue.
 
 ## Consult when applicable
 

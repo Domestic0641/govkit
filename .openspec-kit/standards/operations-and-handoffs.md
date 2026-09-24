@@ -331,7 +331,9 @@ separately authorized transport effect, not an Improvement Capture packet,
 roadmap decision, change authority, or approval to publish anything else.
 Before a write, disclose the repository, entire exact agent-facing payload,
 and either the exact designated Issue or the proposed creation of one dedicated
-return Issue. Obtain owner Direction for that exact publication. External
+return Issue. Disclose whether that same Direction also covers a later
+conditional state-only close of that Issue. Obtain owner Direction for that
+exact publication. External
 Advisory owns the direct owner question after that preview. A changed preview
 requires renewed Direction. Verify private access and the connector's actual
 read and write operations. Prefer an ordinary Issue comment only when that
@@ -381,14 +383,26 @@ version or a recoverable locator, and obtain a new preview and Direction for a
 revision. A successor Issue or cleanup needs its own exact authority.
 
 After verified publication, return the compact receiving-agent handoff specified
-by External Advisory and leave a production
-Issue open. The receiver first qualifies its governing workflow, then checks
+by External Advisory and leave a production Issue open. The receiver first
+qualifies its governing workflow, then checks
 packet applicability and material host facts, performs the required local
 confirmation or Stage 2 assessment, records accepted, narrowed, rejected, or
 superseded consumption, and preserves needed source reasoning. Retrieval alone
 is not consumption; adopting every recommendation is not required. Only after
-consumption may separately authorized state-only closure occur, followed by
-read-back of closed state and retained content. Closure is housekeeping, not
+consumption may state-only closure occur under separate qualified authority or
+the exact publication Direction that disclosed conditional closure. For the
+conditional route, require caller-supplied recorded disposition, sufficient
+repository-local preservation, and the applicable stable terminal gate for
+authorized resulting mutation. The calling workflow judges whether local
+records preserve the material advisory substance; Operations does not replace
+that judgment. Rejected, superseded, or no-mutation outcomes require separate
+closure authority. Earlier Issue approvals do not gain this authority later.
+Before closing, verify the exact repository, Issue number, assignment, and
+retained complete response against the approved return. Close only the Issue
+state, then independently read back the same identity, closed state, and
+retained content. Changed content, missing evidence, a failed close, or an
+ambiguous write/read-back leaves the observed residual state visible and
+stops without blind retry. Closure is housekeeping, not
 acceptance; failure to close does not undo substantive use. A disposable test
 Issue may be closed within its explicit test authority. If capability,
 permission, destination, single-writer ownership, or verification is missing,

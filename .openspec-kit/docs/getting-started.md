@@ -64,17 +64,27 @@ exact agent-facing packet, and the repository and existing Issue or proposed
 creation of one dedicated Issue. It then asks directly whether to publish that
 packet there. Only your exact Direction permits publication; a changed packet
 needs a new preview and Direction. The summary and publication discussion stay
-outside the published agent packet.
+outside the published agent packet. The advisor also tells you whether that
+publication decision would cover a later conditional state-only close of the
+same Issue. It must finish by showing the destination and asking you directly
+whether to publish the final preview.
 The [Issue return procedure](../standards/operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue)
 checks the destination and complete published text; if it cannot do so safely,
 the advisor returns the packet manually. After verified publication, it
 automatically returns a short receiving-agent handoff with the Issue locator,
 inspected checkpoint, and instructions to check the canonical workspace and
 applicable Paseo session placement before mutation. The complete packet stays
-in the Issue. A production Issue stays open until
-the receiving Codex agent qualifies its workflow, assesses the advice, and
-records what it used, narrowed, rejected, or superseded. Closing it requires
-separate authority. A packet never starts a workflow by itself. You may use
+in the Issue. The receiving Codex agent qualifies its workflow, assesses the
+advice, and records what it used, narrowed, rejected, or superseded in local
+project records. Those records must let a later agent continue without the
+Issue; when the normal records lack useful detail, the agent adds it to existing
+local support. A production Issue stays open while resulting authorized work
+is active. If your exact publication Direction disclosed conditional closure,
+the receiving agent may close that same Issue after local preservation and the
+work's stable terminal gate, with an identity and content check before closure
+and read-back afterward. Rejected advice or a result with no authorized
+mutation needs separate closure authority. Closing an Issue does not accept a
+change. A packet never starts a workflow by itself. You may use
 Codex for the entire workflow without an external advisor or Issue.
 
 See [External advisory work](../standards/external-advisory.md) for the five
