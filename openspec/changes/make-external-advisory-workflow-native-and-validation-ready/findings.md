@@ -355,3 +355,11 @@ advisor will ask the owner the question in a natural interaction; Human
 Acceptance 1–7 remains open. Closure is a transport effect after an eligible
 future return, not acceptance of this change. No Issue operation, push,
 publication, archive, or acceptance occurred in this review.
+
+## Automatic Change Review — Issue #70 writing correction
+
+**Entry and scope.** Automatic review entered from clean Execute commit `e5cf80883fba5363690c7cef10d2e1b784bfeeb8`, based on owner approval of accepted CR-70-01 through CR-70-04. The delivery changed External Advisory, Operations Issue return, the five eligible consumer skills, and the evidence record. OpenSpec 1.8.0 preflight passed in the canonical non-primary worktree with matching Paseo startup placement; structured Apply reported 73/73 tasks complete. This is a bounded correction, reviewed through context-integrated Stage 1 and presiding Stage 2. Issue #70 remains source evidence, not publication or mutation authority.
+
+**Stage 2 disposition: all four writing findings corrected on inspected delivery.** CR-70-01 now has one chronological start → perform/return → consume procedure, with the outbound qualification and envelope together. CR-70-02 now has one shared six-use lifecycle map and shorter local two-job instructions. CR-70-03 now names each consumer's relevant shared owners and normal local preservation records. CR-70-04 now gives eight ordered Issue-return actions, preserving permission, pre-write checks, full read-back, ambiguity stops, manual fallback, and separately eligible closure. Direct prose inspection found no new permission, lifecycle, access, or plan effect; the current remote-only vendor-neutral rule remains intact. No further implementation or plan correction is identified within this review scope.
+
+The affected documentation, distribution, and publication workflow checks passed 9/9; strict OpenSpec validation passed, and the full delivery diff had no whitespace errors. Those checks support link and mechanical contracts, while direct inspection supports the writing assessment. They do not prove future agent judgment, a natural remote return, or Human Acceptance 1–8. The source-review packet's Finding 7 proof limit remains. No Issue, remote branch, acceptance, or completion effect occurred. Acceptance remains open under the existing Human Acceptance items.
