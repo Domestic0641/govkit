@@ -57,8 +57,20 @@ or lifecycle authority.
 The owner asks the governed agent to engage an external advisory agent. The
 governed agent qualifies enough current state to prepare an accurate assignment
 and returns the outbound handoff after any required exact-state transfer.
-It names the owning skill and materially triggered methods. It does not copy
-their instructions into a second bootstrap procedure.
+For either access profile, the brief handoff names the exact lifecycle work or
+stage, its owning `osgk-*` skill, the applicable shared lifecycle procedure,
+and this External Advisory standard. Use [Improvement
+Proposals](improvement-proposals.md) for Improvement Capture,
+[Roadmaps](roadmaps.md) for Roadmap Develop authoring, and [Review &
+Response](review-and-response.md) as well when roadmap review is assigned. Use
+[Planning & Exploration](planning-and-exploration.md) for Change Initiate and
+Review & Response for Plan Review Stage 1 or Change Review Stage 1. Direct the
+advisor to complete the eligible read-only work of that lifecycle phase,
+including methods and references materially triggered by its owning skill.
+Then direct it to apply this standard's additional cognitive extension and
+develop conditional prospective realization. The packet is complete only when
+both jobs are done. Point to the canonical procedures without copying their
+rules or the workflow skill into the handoff.
 
 ### External-advisory-agent-first
 
