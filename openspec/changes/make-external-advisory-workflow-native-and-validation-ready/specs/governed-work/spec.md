@@ -56,6 +56,8 @@ External Advisory SHALL use the owning workflow's materially triggered cognitive
 
 The route SHALL have governed-agent-initiated and advisor-initiated entry that converges on one repository-defined procedure. Discovery SHALL proceed from root `AGENTS.md` through External Advisory and the owning skill to materially triggered canonical methods. Local inspection and remote inspection with advisory return SHALL be the only access profiles. Remote transport credentials SHALL NOT grant governed repository mutation authority. Native Codex operation SHALL remain complete without an external packet. A certified governed frame SHALL be consumed as assignment input unless a concrete contradiction requires requalification.
 
+Receipt, discovery, or accessibility of an External Governed Work Packet SHALL NOT establish lifecycle position, workflow entry, target eligibility, or mutation authority. Before consuming it as applicable prior work, the receiving governed agent SHALL apply the current governed frame, lifecycle position, target, route, authority, and selected wrapper's ordinary entry or admission predicates. If that qualification selects another lifecycle owner, the agent SHALL preserve reusable advisory substance and route it through the qualified workflow. Packet receipt SHALL NOT create a separate admission workflow, a new gate, or duplicate frame reconstruction.
+
 #### Scenario: Presiding governed agent prepares a transferable handoff
 - **WHEN** the owner gives a clear, qualified Direction to the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow and the qualified checkpoint can be safely published
 - **THEN** the presiding governed agent non-force pushes and verifies the exact checkpoint at the qualified remote ref before returning a final response intended only for the external advisory agent and containing the brief canonical handoff; only higher-priority-required transient progress updates may precede it
@@ -163,3 +165,15 @@ The route SHALL have governed-agent-initiated and advisor-initiated entry that c
 #### Scenario: Remote credential is transport-only
 - **WHEN** an advisor can technically update a GitHub advisory return surface
 - **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
+
+#### Scenario: Packet does not create workflow entry
+- **WHEN** an external packet names an OSGK workflow
+- **THEN** the receiving agent applies that workflow's ordinary qualification and admission before consuming the packet as prior work
+
+#### Scenario: Packet names an ineligible review target
+- **WHEN** a packet contains Plan Review advice but the current target is not a complete review-eligible plan
+- **THEN** the agent does not enter Plan Review because of the packet and returns reusable advice to the qualified lifecycle owner
+
+#### Scenario: Qualified wrapper admits the packet
+- **WHEN** normal qualification admits the named workflow and packet applicability succeeds
+- **THEN** the wrapper consumes the external result as prior advisory work without repeating it

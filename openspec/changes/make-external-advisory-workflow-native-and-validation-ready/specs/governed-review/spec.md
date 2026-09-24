@@ -34,7 +34,7 @@ rejects, narrows, or supersedes it. Any material divergence and its evidence
 consequences SHALL be recorded for the downstream correction or remediation
 workflow.
 
-External Stage 1 SHALL normally extend a supported material finding into proportionate prospective correction or remediation when inspectable evidence permits useful detail. It SHALL identify affected and preserved surfaces, proposed replacement meaning or mutations, evidence consequences, and exact host checks; it SHALL stop only at genuinely unavailable facts. Stage 2 SHALL assess finding and realization together, and accepted realization SHALL survive downstream unless Stage 2 explicitly rejects, narrows, or supersedes it. A substantial external review SHALL provide one faithful plain-language executive summary for the owner alongside the complete agent-facing result; the summary SHALL NOT be a second finding set or disposition.
+External Stage 1 SHALL normally extend a supported material finding into proportionate prospective correction or remediation when inspectable evidence permits useful detail. It SHALL identify affected and preserved surfaces, proposed replacement meaning or mutations, evidence consequences, and exact host checks; it SHALL stop only at genuinely unavailable facts. Stage 2 SHALL assess finding and realization together, and accepted realization SHALL survive downstream unless Stage 2 explicitly rejects, narrows, or supersedes it. For external Plan Review and Change Review Stage 1, the returned response SHALL present `# Executive Summary` immediately before the complete `# External Governed Work Packet`. The summary SHALL faithfully convey the same material findings and practical implications and SHALL NOT be a packet field, second finding set, review stage, Stage 2 disposition, durable canonical record, or authority grant. This presentation rule SHALL NOT add a mandatory preface for Change Initiate, Roadmap Develop authoring, Improvement Capture, or Roadmap Review.
 
 #### Scenario: Owner returns external Stage 1 work
 - **WHEN** the owner supplies an applicable External Governed Work Packet for Roadmap Develop Review, Plan Review, or Change Review and directs the presiding governed workflow to continue
@@ -65,9 +65,17 @@ External Stage 1 SHALL normally extend a supported material finding into proport
 - **THEN** Stage 1 supplies the conditional mutation prescription before Stage 2
 
 #### Scenario: Owner summary reflects the full result
-- **WHEN** a substantial external Stage 1 result is returned
-- **THEN** the owner receives a concise summary of every material finding, likely fix, preserved work, and important uncertainty while the agent receives the full prescription
+- **WHEN** external Plan Review or Change Review Stage 1 returns a substantial result
+- **THEN** `# Executive Summary` appears immediately before the complete packet and faithfully summarizes every material finding, likely fix, preserved work, and important uncertainty
 
 #### Scenario: Stage 2 narrows one prescription
 - **WHEN** Stage 2 accepts a finding but narrows one proposed correction
 - **THEN** the record states that divergence and downstream work preserves unaffected accepted realization
+
+#### Scenario: Summary and packet agree
+- **WHEN** a material finding appears in the complete external Plan or Change Review packet
+- **THEN** its practical meaning appears in the preceding Executive Summary without changing disposition or evidence
+
+#### Scenario: Roadmap Review keeps its return contract
+- **WHEN** external Roadmap Review returns Stage 1 work
+- **THEN** it follows its existing review composition without inheriting the Plan/Change-specific mandatory Executive Summary envelope

@@ -25,6 +25,8 @@ After current qualification, Change Initiate SHALL faithfully materialize applic
 
 Change Initiate SHALL preserve confirmation of protected first-plan meaning before canonical plan writing. External Change Initiate SHALL, where useful evidence permits, develop conditional prospective proposal, design, capability deltas, requirements and scenarios, tasks, Evidence and Acceptance Plan, Documentation Plan, and justified support before that confirmation. After confirmation, Change Initiate SHALL validate current assumptions and use applicable realization rather than independently rebuilding the plan from the concise confirmation. A changed owner decision SHALL reopen only dependent content.
 
+When validated external prospective realization identifies delivery work that can be independently implemented or proved, Change Initiate SHALL preserve those boundaries as separate tracked tasks or selective subtasks. Each resulting task SHALL name a concrete delivery responsibility and SHALL contain or point unambiguously to its settled proposal, design, specification, or retained advisory realization and relevant proof. It SHALL NOT compress applicable realization into a generic checkbox that requires Change Execute to choose consequential architecture, requirement meaning, decomposition, documentation ownership, or evidence strategy already settled by the plan. Normal mechanical path or syntax choices MAY remain with Execute.
+
 #### Scenario: External packet contains a developed first plan
 - **WHEN** an applicable packet contains candidate protected meaning and substantive plan content for one eligible outcome
 - **THEN** Change Initiate checks current local and Governance-owned gaps, preserves applicable owner decisions, and materializes the plan without repeating unaffected planning reasoning
@@ -56,3 +58,19 @@ Change Initiate SHALL preserve confirmation of protected first-plan meaning befo
 #### Scenario: Confirmation narrows the plan
 - **WHEN** the owner confirms only part of the recommendation
 - **THEN** Change Initiate uses the applicable realization and reopens only content dependent on the rejected part
+
+#### Scenario: Detailed realization becomes executable work
+- **WHEN** validated external realization identifies several independently executable or provable delivery changes
+- **THEN** Change Initiate preserves them as separate tasks or selective subtasks rather than collapsing them into one generic checkbox
+
+#### Scenario: Task points to settled realization
+- **WHEN** a task depends on detailed meaning already preserved elsewhere in the plan
+- **THEN** it may point unambiguously to that realization and proof without copying it or requiring the executor to rediscover a consequential decision
+
+#### Scenario: Executor would have to redesign
+- **WHEN** completing a proposed task would require Change Execute to select among materially different consequential choices already settled by the plan
+- **THEN** the first plan is not ready and the task is corrected before execution
+
+#### Scenario: Mechanical detail remains executable
+- **WHEN** only current file paths, command syntax, or another normal implementation mechanic remains
+- **THEN** the task may leave that bounded choice to Change Execute
