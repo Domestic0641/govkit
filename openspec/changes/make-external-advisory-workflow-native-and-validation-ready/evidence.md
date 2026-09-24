@@ -343,3 +343,28 @@ At reviewed-plan base `f8833041`, the canonical branch and registered non-primar
 **Automated Evidence 7 — owner interaction.** The final remote-return check now requires the complete exact preview, disclosed destination, and direct publication question before the advisor can end the interaction. Review & Response and Plan/Change Review carry only that terminal consequence. A withheld-publication case stays read-only; changed text requires a new preview and Direction. Issue #69's observed return omitted the question and remains negative real-use evidence, not a repaired live interaction. The next natural eligible return must still demonstrate Human Acceptance 7. Human Acceptance 1–6 also remains unrecorded.
 
 **Automated Evidence 1–2 — affected checks.** Parsed OpenSpec Show reported six `MODIFIED` deltas; only the complete `governed-work` delta changed in the corrected plan, and direct accepted-owner comparison retains all 23 accepted scenario headings. Strict `openspec validate make-external-advisory-workflow-native-and-validation-ready --strict` passed. The affected documentation, distribution, and publication workflow group passed 9/9 with `node --test tests/documentation-target-review.test.mjs tests/distribution-boundary.test.mjs tests/external-advisory-publication.test.mjs tests/governed-publication-policy.test.mjs`; these checks do not simulate semantic preservation or a live owner decision. `git diff --check` passed. Prior connector, transport, and platform observations remain bounded by their recorded checkpoints. No Issue, branch, or acceptance effect was performed for this correction.
+
+## Automatic Change Review — bounded task group 13 delivery
+
+Preflight fixed `3adbc01e953d00bf345be2b713bf73d93a98301a` as the clean
+delivered tip on the registered canonical non-primary worktree, with matching
+startup cwd and `PASEO_AGENT_CWD`. The automatic Execute handoff identified
+tasks 13.1–13.8, 11 changed paths, the stable reviewed-plan base `f8833041`,
+and the affected local-continuation, conditional-close, and publication-question
+claims. Structured Apply reported 67/67 tasks complete. This was a bounded
+correction, so context-integrated Stage 1 inspected the actual changes and
+Stage 2 found no new material finding.
+
+Direct comparison of the complete changed `governed-work` block with its
+accepted owner counted 23 accepted scenario headings, all retained, among 51
+distinct changed-block scenarios. OpenSpec Show reported six `MODIFIED`
+operations and no `skip_specs` marker. Strict validation passed. The focused
+documentation, distribution, and publication workflow checks passed 9/9;
+`git diff --check` passed. Review inspected the changed entry guidance and
+five consumer skills rather than treating those tests as proof of writing or
+agent judgment. No broader test basis changed. Automated Evidence 1, 2, 7,
+and 8 supports the written-contract and local-record results within those
+conditions. Existing transport and platform evidence remains at its recorded
+limits. A natural advisor return, its complete approved-preview comparator,
+conditional close, and Human Acceptance 1–7 remain unobserved or pending as
+previously recorded. No remote effect or acceptance was inferred.

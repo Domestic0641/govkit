@@ -245,3 +245,33 @@ At `aac569fc`, fresh Preflight confirmed the same clean canonical branch, regist
 Stage 2 accepts the corrected plan as stable and Apply-ready. The local continuation test and conditional close are one bounded extension of the standalone external advisory outcome; the publication-question repair remains a separately classified delivery defect within the same execution group. A shorter wording-only repair would leave the Issue as possible sole operational memory and would not implement conditional closure. The existing owners, local gates, owner-first publication, safety limits, native path, and manual fallback remain. OpenSpec 1.8.0 reports 67 nested tasks, 59 completed historical tasks and 8 open correction tasks. The changed `governed-work` `MODIFIED` requirement retains all 23 accepted scenarios, now with 51 scenarios; the other five deltas are unchanged, and `skip_specs` correctly remains absent. Strict validation and diff hygiene pass. The planned checks use existing document and workflow inspections plus a later natural interaction; no new fixture or prose-presence test claims agent judgment. Automated Evidence 1–8 remain scoped to their stated claims; Human Acceptance 1–7 remains explicit and unachieved.
 
 The approved planning sequence is complete. Change Execute is the next lifecycle owner for task group 13, but this Plan Review grants no execution, Issue, publication, acceptance, or completion authority. The prior owner confirmation covered planning and gated return; an exact Execute invocation is still needed before source or workflow files change. After authorized delivery, the result returns to the originating Change Review.
+
+## Automatic Change Review of task group 13
+
+The owner invoked Execute for the stable Issue #69 correction plan. Its clean
+`execute:` checkpoint `3adbc01e` completed the eight remaining tasks. This is a
+bounded delivery return, so Stage 1 stayed in the presiding context. The review
+compared the 11 changed paths with task group 13, the corrected `governed-work`
+requirement, the design's owner and proof boundaries, and the earlier stable
+review baseline. No new material defect or plan contradiction was found.
+
+**Stage 1 and Stage 2 result: stable within observed limits.** The delivered
+procedure requires repository-local continuation before incorporation can be
+called complete, gives each of the five workflows a normal record placement,
+discloses conditional closure in the exact publication decision, and leaves
+Issue identity, retained-response checks, state-only close, and independent
+read-back with Operations. The final remote-return check and two review
+consumers require the direct question after preview and destination. The
+accepted 23 `governed-work` scenarios remain present in its complete changed
+block. The delivery adds no registry, service, mandatory Issue, new workflow,
+or transfer of lifecycle authority. There is no new finding to route.
+
+The records for Issue #69 now contain its classification, remedy, retained
+boundaries, owner decision, plan, task result, and proof limits locally; a later
+agent can continue this accepted correction without the Issue. Issue #68 and
+#69 remain historical specimens and were not changed for proof. Focused tests
+and strict validation passed. Written instructions cannot prove that a future
+advisor will ask the owner the question in a natural interaction; Human
+Acceptance 1–7 remains open. Closure is a transport effect after an eligible
+future return, not acceptance of this change. No Issue operation, push,
+publication, archive, or acceptance occurred in this review.
