@@ -56,6 +56,12 @@ External Advisory SHALL use the owning workflow's materially triggered cognitive
 
 The route SHALL have governed-agent-initiated and advisor-initiated entry that converges on one repository-defined procedure. Discovery SHALL proceed from root `AGENTS.md` through External Advisory and the owning skill to materially triggered canonical methods. Local inspection and remote inspection with advisory return SHALL be the only access profiles. Remote transport credentials SHALL NOT grant governed repository mutation authority. Native Codex operation SHALL remain complete without an external packet. A certified governed frame SHALL be consumed as assignment input unless a concrete contradiction requires requalification.
 
+Selecting External Advisory SHALL NOT itself require a GitHub Issue. The ordinary outbound assignment SHALL remain a transient qualified handoff, with exact-checkpoint transfer only where separately required and authorized. Before any remote advisory-return effect, the advisor SHALL display the complete proposed return in publishable form and disclose the destination repository and either an existing designated Issue or proposed creation of one dedicated return Issue. For external Plan Review and Change Review, the complete return SHALL contain the Executive Summary immediately before the full External Governed Work Packet. A request to explore, prepare, or review advice SHALL NOT authorize remote publication. Publication SHALL require qualified owner Direction covering that displayed content and the exact disclosed Issue effect. Any material or editorial change to the displayed return SHALL require a new preview and Direction.
+
+Separately qualified transport authority MAY cover creation of one dedicated Issue in the named repository, reading it, publishing the authorized return into a designated response section, and verifying the result. The advisory role and credentials SHALL grant no governed-file, branch, lifecycle, Stage 2, acceptance, merge, or release authority. The published substantive return SHALL match the displayed authorized return in full. The advisor SHALL retain manual return when content, destination, capability, authority, single-writer ownership, or verification cannot be established. A body-replacement path SHALL state that pre-write reading, coordinated single-writer ownership, and post-write read-back do not provide atomic concurrent-edit protection; when concurrent body editing is credible, the advisor SHALL stop before replacement.
+
+Publication or receipt of an Issue SHALL NOT establish lifecycle entry or adoption. The receiver SHALL apply normal workflow qualification, packet applicability, host validation, and governing decision gates before consuming advice as prior work. A production return Issue SHALL remain open after publication. Later closure SHALL require qualified transport authority and recorded consumption and necessary source preservation. Closure SHALL NOT establish plan stability, Human Acceptance, or lifecycle completion.
+
 Receipt, discovery, or accessibility of an External Governed Work Packet SHALL NOT establish lifecycle position, workflow entry, target eligibility, or mutation authority. Before consuming it as applicable prior work, the receiving governed agent SHALL apply the current governed frame, lifecycle position, target, route, authority, and selected wrapper's ordinary entry or admission predicates. If that qualification selects another lifecycle owner, the agent SHALL preserve reusable advisory substance and route it through the qualified workflow. Packet receipt SHALL NOT create a separate admission workflow, a new gate, or duplicate frame reconstruction.
 
 #### Scenario: Presiding governed agent prepares a transferable handoff
@@ -165,6 +171,50 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 #### Scenario: Remote credential is transport-only
 - **WHEN** an advisor can technically update a GitHub advisory return surface
 - **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
+
+#### Scenario: Outbound advisory routing without an Issue
+- **WHEN** the governed agent prepares a qualified outbound assignment and the remote return is not yet ready
+- **THEN** the handoff may proceed through its ordinary exact-state transfer without creating an Issue
+
+#### Scenario: Displayed return awaits publication Direction
+- **WHEN** the advisor shows a complete return but the owner has not authorized the disclosed repository and Issue effect
+- **THEN** no GitHub Issue is created or changed
+
+#### Scenario: Dedicated return Issue is created after preview
+- **WHEN** the owner authorizes the displayed return and creation of one dedicated Issue in a named repository
+- **THEN** the advisor may create that Issue, verify its identity and response boundary, publish the authorized return, and verify its full content
+
+#### Scenario: Designated return Issue is reused
+- **WHEN** the owner authorizes the displayed return to one existing identified Issue
+- **THEN** the advisor verifies that exact Issue and its safe response boundary before publication
+
+#### Scenario: Changed preview requires renewed direction
+- **WHEN** the substantive return changes after the owner authorized an earlier displayed version
+- **THEN** the changed version is displayed and qualified publication Direction is renewed before any write of that version
+
+#### Scenario: Published response differs from preview
+- **WHEN** post-write read-back is truncated, altered, or fails whole-response comparison with the authorized preview
+- **THEN** the advisor reports the exact observed state, does not claim successful delivery, and retains the complete manual return
+
+#### Scenario: Creation or update result is ambiguous
+- **WHEN** a transport action returns without a reliable result
+- **THEN** the advisor inspects the exact intended object before considering a separately authorized retry and does not blindly create another Issue or overwrite unexpected text
+
+#### Scenario: Concurrent body editing is credible
+- **WHEN** coordinated single-writer ownership cannot be established for whole-body replacement
+- **THEN** the advisor stops before replacement and uses manual return or another separately supported non-overwriting method
+
+#### Scenario: Production return remains open
+- **WHEN** the advisor has published and verified the complete authorized response
+- **THEN** the advisor supplies its exact locator and leaves the production Issue open for the receiving workflow
+
+#### Scenario: Qualified receiver closes consumed transport
+- **WHEN** the receiver has qualified the workflow, recorded consumption and necessary source preservation, and has separate authority to close that Issue
+- **THEN** it may perform a state-only closure, read back retained content, and report the closure without treating it as acceptance
+
+#### Scenario: Missing GitHub capability uses manual return
+- **WHEN** the required Issue operation, permission, safe ownership, or complete read-back is unavailable
+- **THEN** the advisor returns the complete packet manually and states that no verified remote publication occurred
 
 #### Scenario: Packet does not create workflow entry
 - **WHEN** an external packet names an OSGK workflow
